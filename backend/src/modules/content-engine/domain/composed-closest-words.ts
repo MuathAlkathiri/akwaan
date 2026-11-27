@@ -41,12 +41,12 @@ export const WORD_CLOSEST_VARIANTS = {
     'ends-group',
   ],
   'word-paths': [
+    'grid-small',
     'grid-five',
     'grid-six',
     'grid-wide',
-    'grid-big',
     'grid-tall',
-    'with-fillers',
+    'grid-big',
   ],
   'column-words': [
     'three-columns',
@@ -419,32 +419,23 @@ function composeSurvivors(seed: string, variantKey: string): WordReading {
 // «كم طريق للكلمة؟» — walks across a grid of letters, counted by search
 // ---------------------------------------------------------------------------
 
-const PATH_FILLERS = 'هوطعصنكدفخزث'.split('');
-
 /**
- * A three-letter word on a grid of its own three letters: the walks run into
- * the twenties, which is far past tracing them one by one inside the clock.
- * Mixing fillers in cuts the count down, so the bigger boards stay pure.
+ * A three-letter word on a board of its own three letters, and nothing else
+ * (owner, 2026-11-28): foreign letters cut the walks down to a handful, and
+ * a board the players can trace one by one is not a question worth guessing.
+ * The six boards differ by size alone, and no two of them are the same board
+ * turned on its side.
  */
 export const PATH_SHAPES: Record<
   string,
-  {
-    rows: number;
-    cols: number;
-    share: number;
-    max: number;
-    low: number;
-    high: number;
-  }
+  { rows: number; cols: number; max: number; low: number; high: number }
 > = {
-  'grid-five': { rows: 5, cols: 6, share: 0.95, max: 25, low: 4, high: 16 },
-  'grid-six': { rows: 6, cols: 6, share: 1, max: 30, low: 6, high: 19 },
-  'grid-wide': { rows: 6, cols: 7, share: 1, max: 35, low: 8, high: 23 },
-  'grid-big': { rows: 7, cols: 7, share: 1, max: 40, low: 10, high: 28 },
-  // 6×7 and 7×6 at the same share draw the same board turned on its side,
-  // so the tall one keeps a few fillers to make it a board of its own.
-  'grid-tall': { rows: 7, cols: 6, share: 0.94, max: 35, low: 7, high: 21 },
-  'with-fillers': { rows: 6, cols: 6, share: 0.88, max: 30, low: 4, high: 17 },
+  'grid-small': { rows: 5, cols: 5, max: 25, low: 3, high: 15 },
+  'grid-five': { rows: 5, cols: 6, max: 25, low: 4, high: 16 },
+  'grid-six': { rows: 6, cols: 6, max: 30, low: 6, high: 19 },
+  'grid-wide': { rows: 6, cols: 7, max: 35, low: 8, high: 23 },
+  'grid-tall': { rows: 8, cols: 5, max: 35, low: 7, high: 21 },
+  'grid-big': { rows: 7, cols: 7, max: 40, low: 10, high: 28 },
 };
 
 /**
@@ -511,16 +502,11 @@ function composePaths(seed: string, variantKey: string): WordReading {
   for (let attempt = 0; attempt < 400; attempt += 1) {
     const word = words[Math.floor(random() * words.length)];
     const letters = word.split('');
-    const fillers = PATH_FILLERS.filter((one) => !letters.includes(one));
     const grid: string[][] = [];
     for (let row = 0; row < shape.rows; row += 1) {
       const line: string[] = [];
       for (let col = 0; col < shape.cols; col += 1)
-        line.push(
-          random() < shape.share
-            ? letters[Math.floor(random() * letters.length)]
-            : fillers[Math.floor(random() * fillers.length)],
-        );
+        line.push(letters[Math.floor(random() * letters.length)]);
       grid.push(line);
     }
     const value = wordPaths(grid, word);

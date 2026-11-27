@@ -1458,7 +1458,7 @@ The block below is the structured form of the 15 canonical families approved for
     {
       "familyKey": "word-paths",
       "name": "كم طريق للكلمة؟",
-      "description": "شبكة حروف، واللاعب يخمّن كم طريق يقدر يكوّن فيه الكلمة بالتنقل بين خانتين متلاصقتين بدون ما يعيد خانة.",
+      "description": "شبكة كلها من حروف الكلمة الثلاثة، واللاعب يخمّن كم طريق يقدر يكوّن فيه الكلمة بالتنقل بين خانتين متلاصقتين بدون ما يعيد خانة.",
       "playerSolve": "عدّ الخانات اللي تبدأ منها الكلمة، قدّر كم طريق يطلع من كل وحدة، واضرب.",
       "modality": "composed-visual",
       "scalability": "HIGH",
@@ -1473,34 +1473,34 @@ The block below is the structured form of the 15 canonical families approved for
       ],
       "variants": [
         {
+          "key": "grid-small",
+          "name": "شبكة 5×5",
+          "brief": "The smallest board, twenty-five cells."
+        },
+        {
           "key": "grid-five",
           "name": "شبكة 5×6",
-          "brief": "A 5×6 board, a few foreign letters mixed in."
+          "brief": "Thirty cells."
         },
         {
           "key": "grid-six",
           "name": "شبكة 6×6",
-          "brief": "A 6×6 board of the word’s own letters."
+          "brief": "Thirty-six cells."
         },
         {
           "key": "grid-wide",
           "name": "شبكة 6×7",
-          "brief": "A wider 6×7 board."
+          "brief": "A wider board, forty-two cells."
+        },
+        {
+          "key": "grid-tall",
+          "name": "شبكة 8×5",
+          "brief": "A tall board, forty cells."
         },
         {
           "key": "grid-big",
           "name": "شبكة 7×7",
-          "brief": "The widest board, walks into the twenties."
-        },
-        {
-          "key": "grid-tall",
-          "name": "شبكة 7×6",
-          "brief": "A tall board with a few foreign letters."
-        },
-        {
-          "key": "with-fillers",
-          "name": "شبكة مخلوطة",
-          "brief": "A 6×6 board with foreign letters throughout."
+          "brief": "The widest board; walks reach the twenties."
         }
       ],
       "capacity": 200
