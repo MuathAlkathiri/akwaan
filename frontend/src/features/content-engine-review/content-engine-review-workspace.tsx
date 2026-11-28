@@ -31,6 +31,7 @@ import { CreativeSlotInspector } from "./creative-slot-inspector";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { CandidateMediaPanel } from "./candidate-media-panel";
 import { MediaLibraryPanel } from "./media-library-panel";
+import { BatchQuickReview } from "./batch-quick-review";
 
 /** Recorded with a rights acknowledgment made as part of a one-click approval. */
 const QUICK_RIGHTS_NOTE =
@@ -1317,6 +1318,14 @@ export function ContentEngineReviewWorkspace() {
           selectedJobId={activeJobId}
           onSelectJobId={setActiveJobId}
           onHandoffToReview={handleCandidateHandoff}
+        />
+      )}
+
+      {activeSurface === "review" && (
+        <BatchQuickReview
+          candidates={list.data ?? []}
+          onChanged={() => client.invalidateQueries({ queryKey: ["content-engine-review"] })}
+          onOpenDetail={(candidateId) => setSelectedId(candidateId)}
         />
       )}
 

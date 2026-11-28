@@ -1,0 +1,267 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { Check, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { getMediaUrl } from "@/lib/api/media-url";
+import * as api from "./api";
+import type { CandidateMediaSlot, ReviewCandidate } from "./types";
+
+/**
+ * The whole batch on one screen (owner, 2026-11-28): picture, question and
+ * answer for every pending candidate, and one button that approves and
+ * publishes all of them. A card is taken out of the batch by marking it
+ * rejected; a card with no picture offers its suggestions to pick from.
+ *
+ * Nothing here is a new server path. Each card runs the same recorded steps
+ * the one-click approval runs — media review, approval, draft, publish — one
+ * candidate after another, so a failure stops at that card and names it.
+ */
+
+type Outcome = "approved" | "rejected" | "failed";
+
+const gameplaySlot = (candidate: ReviewCandidate): CandidateMediaSlot | undefined =>
+  (candidate.mediaPlan ?? []).find((slot) => slot.purpose === "gameplay" && slot.required);
+
+const pictureOf = (candidate: ReviewCandidate): string | null => {
+  const slot = gameplaySlot(candidate);
+  const url = slot?.status === "resolved" ? slot.asset?.url?.trim() : "";
+  return url || candidate.draft?.media?.assets?.[0]?.url || null;
+};
+
+function answerOf(candidate: ReviewCandidate): string {
+  const payload = candidate.draft?.answerPayload;
+  if (!payload) return "—";
+  if (payload.acceptedAnswers?.length) return payload.acceptedAnswers.join(" · ");
+  if (payload.options?.length) {
+    const right = payload.options.find((option) => option.id === payload.correctOptionId);
+    return right?.label?.ar ?? "—";
+  }
+  if (typeof payload.correctValue === "number") return String(payload.correctValue);
+  return "—";
+}
+
+const canGoInOneClick = (candidate: ReviewCandidate): boolean => {
+  const quick = candidate.reviewEligibility?.quickReview;
+  return Boolean(quick?.eligible || quick?.eligibleWithMediaSteps);
+};
+
+async function approveAndPublish(candidate: ReviewCandidate): Promise<void> {
+  let mediaRevision = candidate.mediaReviewRevision ?? 0;
+  for (const step of candidate.reviewEligibility?.quickReview?.mediaSteps ?? []) {
+    if (!step.review) continue;
+    const reviewed = await api.reviewCandidateMedia(candidate.candidateId, step.slotKey, {
+      expectedMediaReviewRevision: mediaRevision,
+      status: "approved",
+    });
+    mediaRevision = reviewed.mediaReviewRevision ?? mediaRevision + 1;
+  }
+  const approved = await api.approveCandidate(candidate.candidateId, {
+    expectedRevision: candidate.reviewRevision,
+    assessmentBasis: "HUMAN_DIRECT_REVIEW",
+    readyPublicationAuthorized: true,
+  });
+  if (!approved.publishedContentItemId)
+    await api.createCanonicalDraft(approved.candidateId, approved.reviewRevision);
+  const fresh = await api.getCandidate(approved.candidateId);
+  await api.publishCandidateReady(fresh.candidateId, fresh.reviewRevision);
+}
+
+const messageOf = (error: unknown): string => {
+  const data = (error as { response?: { data?: { message?: string; reasons?: string[] } } })?.response?.data;
+  return data?.reasons?.join("، ") || data?.message || (error as Error)?.message || "تعذر التنفيذ";
+};
+
+export function BatchQuickReview({
+  candidates,
+  onChanged,
+  onOpenDetail,
+}: {
+  candidates: ReviewCandidate[];
+  onChanged: () => Promise<unknown> | void;
+  onOpenDetail: (candidateId: string) => void;
+}) {
+  const pending = useMemo(
+    () => candidates.filter((candidate) => candidate.reviewStatus === "pending" && !candidate.publishedContentItemId),
+    [candidates],
+  );
+  const [rejected, setRejected] = useState<Set<string>>(new Set());
+  const [outcomes, setOutcomes] = useState<Record<string, { outcome: Outcome; note?: string }>>({});
+  const [running, setRunning] = useState<string | null>(null);
+  const [choosing, setChoosing] = useState<string | null>(null);
+
+  const ready = pending.filter((candidate) => !rejected.has(candidate.candidateId) && canGoInOneClick(candidate));
+  const marked = pending.filter((candidate) => rejected.has(candidate.candidateId));
+  const waiting = pending.filter((candidate) => !rejected.has(candidate.candidateId) && !canGoInOneClick(candidate));
+
+  const toggle = (candidateId: string) =>
+    setRejected((current) => {
+      const next = new Set(current);
+      if (next.has(candidateId)) next.delete(candidateId);
+      else next.add(candidateId);
+      return next;
+    });
+
+  const runAll = async () => {
+    const done: Record<string, { outcome: Outcome; note?: string }> = {};
+    for (const candidate of [...ready, ...marked]) {
+      setRunning(candidate.candidateId);
+      try {
+        if (rejected.has(candidate.candidateId)) {
+          await api.rejectCandidate(candidate.candidateId, {
+            expectedRevision: candidate.reviewRevision,
+            reasonCode: "LOW_QUALITY",
+          });
+          done[candidate.candidateId] = { outcome: "rejected" };
+        } else {
+          await approveAndPublish(candidate);
+          done[candidate.candidateId] = { outcome: "approved" };
+        }
+      } catch (error) {
+        done[candidate.candidateId] = { outcome: "failed", note: messageOf(error) };
+      }
+      setOutcomes((current) => ({ ...current, ...done }));
+    }
+    setRunning(null);
+    setRejected(new Set());
+    await onChanged();
+  };
+
+  const choose = async (candidate: ReviewCandidate, downloadUrl: string) => {
+    const slot = gameplaySlot(candidate);
+    if (!slot) return;
+    setChoosing(candidate.candidateId);
+    try {
+      await api.chooseCandidateMediaSuggestion(candidate.candidateId, slot.slotKey, {
+        expectedMediaReviewRevision: candidate.mediaReviewRevision ?? 0,
+        downloadUrl,
+      });
+      await onChanged();
+    } catch (error) {
+      setOutcomes((current) => ({
+        ...current,
+        [candidate.candidateId]: { outcome: "failed", note: messageOf(error) },
+      }));
+    } finally {
+      setChoosing(null);
+    }
+  };
+
+  if (!pending.length && !Object.keys(outcomes).length) return null;
+  const busy = Boolean(running);
+
+  return (
+    <section data-testid="batch-quick-review" className="space-y-4 rounded-xl border bg-card p-4">
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-lg font-bold">مراجعة الدفعة</h2>
+          <p className="text-sm text-muted-foreground">
+            {ready.length} جاهز للاعتماد
+            {marked.length ? ` · ${marked.length} للرفض` : ""}
+            {waiting.length ? ` · ${waiting.length} يحتاج صورة أو مراجعة تفصيلية` : ""}
+          </p>
+        </div>
+        <Button
+          data-testid="button-approve-batch"
+          disabled={busy || ready.length + marked.length === 0}
+          onClick={() => void runAll()}
+        >
+          <Check className="me-2 size-4" />
+          {busy
+            ? "جارٍ التنفيذ…"
+            : marked.length
+              ? `اعتماد ${ready.length} ورفض ${marked.length}`
+              : `اعتماد ونشر الكل (${ready.length})`}
+        </Button>
+      </header>
+
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {pending.map((candidate) => {
+          const picture = pictureOf(candidate);
+          const slot = gameplaySlot(candidate);
+          const isRejected = rejected.has(candidate.candidateId);
+          const eligible = canGoInOneClick(candidate);
+          const result = outcomes[candidate.candidateId];
+          const reasons = candidate.reviewEligibility?.quickReview?.reasons ?? [];
+          const suggestions = (slot?.suggestions ?? []).filter(
+            (suggestion) => suggestion.visualCheck?.status !== "leaks",
+          );
+          return (
+            <article
+              key={candidate.candidateId}
+              data-testid={`batch-card-${candidate.candidateId}`}
+              className={`flex flex-col gap-2 rounded-lg border p-3 ${
+                isRejected ? "border-destructive/60 bg-destructive/5 opacity-70" : eligible ? "" : "border-dashed"
+              }`}
+            >
+              {picture ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={getMediaUrl(picture)}
+                  alt=""
+                  className="h-44 w-full rounded-md bg-muted object-contain"
+                />
+              ) : (
+                <div className="space-y-2">
+                  <p className="text-xs text-muted-foreground">ما فيه صورة. اختر وحدة:</p>
+                  <div className="grid grid-cols-3 gap-1">
+                    {suggestions.slice(0, 6).map((suggestion) => (
+                      <button
+                        key={suggestion.downloadUrl}
+                        type="button"
+                        disabled={busy || choosing === candidate.candidateId}
+                        title={suggestion.title}
+                        onClick={() => void choose(candidate, suggestion.downloadUrl)}
+                        className="overflow-hidden rounded border hover:ring-2 hover:ring-primary disabled:opacity-50"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={suggestion.previewUrl ?? suggestion.downloadUrl}
+                          alt={suggestion.title}
+                          className="h-16 w-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                  {!suggestions.length && (
+                    <p className="text-xs text-destructive">ما فيه مقترحات نظيفة؛ افتح التفاصيل وارفع صورة.</p>
+                  )}
+                </div>
+              )}
+              <p className="font-semibold leading-snug">{candidate.draft?.prompt?.ar ?? "—"}</p>
+              <p className="rounded bg-muted px-2 py-1 text-sm" data-testid="batch-card-answer">
+                {answerOf(candidate)}
+              </p>
+              {!eligible && !isRejected && picture && reasons.length > 0 && (
+                <p className="text-xs text-amber-700">{reasons[0]}</p>
+              )}
+              {result && (
+                <p className={`text-xs ${result.outcome === "failed" ? "text-destructive" : "text-emerald-700"}`}>
+                  {result.outcome === "approved" ? "تم الاعتماد والنشر" : result.outcome === "rejected" ? "تم الرفض" : `فشل: ${result.note}`}
+                </p>
+              )}
+              <div className="mt-auto flex items-center justify-between gap-2 pt-1">
+                <Button
+                  size="sm"
+                  variant={isRejected ? "destructive" : "outline"}
+                  disabled={busy}
+                  onClick={() => toggle(candidate.candidateId)}
+                >
+                  <X className="me-1 size-4" /> {isRejected ? "تراجع عن الرفض" : "رفض"}
+                </Button>
+                <button
+                  type="button"
+                  className="text-xs text-muted-foreground underline"
+                  onClick={() => onOpenDetail(candidate.candidateId)}
+                >
+                  تفاصيل
+                </button>
+              </div>
+              {running === candidate.candidateId && <p className="text-xs text-muted-foreground">جارٍ…</p>}
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
