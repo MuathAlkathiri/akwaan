@@ -524,7 +524,12 @@ describeIf(
           // the drawn القنبلة family; e2f55f7d… reproduces from the files before.
           // Refreshed again the same day: that family became ألغاز الأرقام
           // (5a2db7db… before).
-          '2aa61d8f27e9cc8544cbe25a3c87351c11d8ace3aa3d428aef8e72b53fc01219',
+          // Refreshed 2026-11-28: only the Puzzles World profile changed — it
+          // gained the board composition roadmap §3.1 settles (the World's own
+          // Signature plus اقرأ خصمك, مين أقرب and القنبلة), alongside the same
+          // line being written into the other twelve World profiles.
+          // 2aa61d8f… reproduces from the file before it.
+          'a2a9b43e0441969e9413bd9a4434bd63996915d8fc2f7020dda3dc75badc00dc',
         );
       });
 

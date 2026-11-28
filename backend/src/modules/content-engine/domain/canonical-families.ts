@@ -25,14 +25,56 @@ const FAMILY_BLOCK = /```akwaan-families\s*\n([\s\S]*?)\n```/g;
 
 const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
+/**
+ * Column headers a Scope's mechanic matrix may use, mapped to runtime keys.
+ *
+ * A board is the World's own Signature plus the Shared Core (roadmap §3.1), so
+ * the fourth column differs from World to World: عالم الألغاز heads it «Moving
+ * XO», كرة القدم heads it «أفضل 5», الأنمي «الكومبو». A header this map does not
+ * know is silently dropped, which would leave the family looking as though it
+ * fits no Signature at all — so every Signature in §16.2, §16.5 and §16.7 is
+ * listed here, in English and in Arabic, whether or not its mechanic is built.
+ */
 const MECHANIC_HEADER_MAP: Record<string, string> = {
-  'moving xo': 'moving-xo',
-  'moving-xo': 'moving-xo',
+  // Shared Core — on every World's board
   ryo: 'read-your-opponent',
   'read-your-opponent': 'read-your-opponent',
   'read your opponent': 'read-your-opponent',
+  'اقرأ خصمك': 'read-your-opponent',
   bomb: 'bomb',
+  'القنبلة': 'bomb',
   closest: 'closest',
+  'مين أقرب': 'closest',
+  // Signatures — one World each
+  'moving xo': 'moving-xo',
+  'moving-xo': 'moving-xo',
+  'إكس أو المتحركة': 'moving-xo',
+  'top 5': 'top-5',
+  'top-5': 'top-5',
+  'أفضل 5': 'top-5',
+  combo: 'combo',
+  'الكومبو': 'combo',
+  marhala: 'marhala',
+  'المرحلة': 'marhala',
+  'odd piece': 'odd-piece',
+  'odd-piece': 'odd-piece',
+  'القطعة الدخيلة': 'odd-piece',
+  laqatha: 'laqatha',
+  'القطها': 'laqatha',
+  ekshifni: 'ekshifni',
+  'اكشفني': 'ekshifni',
+  'first note': 'first-note',
+  'first-note': 'first-note',
+  'من أول نغمة': 'first-note',
+  'la tahriqha': 'la-tahriqha',
+  'la-tahriqha': 'la-tahriqha',
+  'لا تحرقها': 'la-tahriqha',
+  // Still in the runtime, no longer a forward Signature (§16.5)
+  'one clue': 'one-clue',
+  'one-clue': 'one-clue',
+  'بدليل واحد': 'one-clue',
+  rakkibha: 'rakkibha',
+  'ركّبها': 'rakkibha',
 };
 
 const cleanCell = (cell: string): string => cell.replace(/[`*]/g, '').trim();
