@@ -76,7 +76,6 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
 | 23 | `top5-biggest-wins` | أكبر 5 انتصارات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 24 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
 | 25 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
-| 26 | `trophy-photo` | أي بطولة هذا كأسها؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 titles) · Bomb: Match (typed or spoken) |
 
 ---
 
@@ -1091,47 +1090,6 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
           "key": "touchline",
           "name": "على الخط",
           "brief": "صورة من جانب الملعب"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "trophy-photo",
-      "name": "أي بطولة هذا كأسها؟",
-      "description": "صورة كأس أو ميدالية، واللاعب يسمّي البطولة.",
-      "playerSolve": "شكل الكأس وحده يميّز كل بطولة.",
-      "modality": "image",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "EXCELLENT",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "multiple_choice",
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "league",
-          "name": "كأس الدوري",
-          "brief": "كأس بطولة محلية"
-        },
-        {
-          "key": "cup",
-          "name": "كأس محلية",
-          "brief": "كأس مسابقة الكأس"
-        },
-        {
-          "key": "continental",
-          "name": "قاري",
-          "brief": "كأس بطولة قارية"
-        },
-        {
-          "key": "medal",
-          "name": "ميدالية",
-          "brief": "ميدالية أو درع"
         }
       ],
       "capacity": 200

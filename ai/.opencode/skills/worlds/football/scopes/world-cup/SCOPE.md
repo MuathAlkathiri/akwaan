@@ -8,7 +8,7 @@
 - `excludedChallengeTypeIds`: []
 - Pattern exclusions: live rankings and disputed unofficial records.
 
-## Approved Canonical Families (26 Families — V1)
+## Approved Canonical Families (25 Families — V1)
 
 | # | Family | Arabic | Media | Answer Modes |
 |---|---|---|---|---|
@@ -37,4 +37,3 @@
 | 23 | `top5-host-cities` | أكثر 5 استضافة | Text Layout | `ranking` |
 | 24 | `player-photo` | مين هذا اللاعب؟ | Image | `multiple_choice, match` |
 | 25 | `coach-photo` | مين هذا المدرب؟ | Image | `multiple_choice, match` |
-| 26 | `trophy-photo` | أي بطولة هذا كأسها؟ | Image | `multiple_choice, match` |
