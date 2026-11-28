@@ -6,6 +6,13 @@ Rapid-fire, high-pressure recognition. The clock is continuous; hesitation is pu
 ## Gameplay / Authoring Contract
 No extra reading. No complex inference. The prompt must be $<70$ chars. The image MUST be instantly clear.
 
+**The picture is the question; the prompt is a bare instruction** (owner, 2026-11-28).
+It never repeats what the picture shows and never adds a clue beside it — no
+epithet, no nickname, no hint of the era, the club or the arc. «في ناروتو، إيش
+اسم هذي الشخصية؟» is the whole prompt; «وميض كونوها الأصفر… مين؟» is not a Bomb
+prompt at all, because the clue belongs in the image or nowhere. A prompt that
+would still be answerable with the image removed is the wrong prompt.
+
 ## Item Structure
 1 Prompt (Text). Exactly 1 image.
 

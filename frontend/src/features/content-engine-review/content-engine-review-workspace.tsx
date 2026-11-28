@@ -31,6 +31,7 @@ import { CreativeSlotInspector } from "./creative-slot-inspector";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { CandidateMediaPanel } from "./candidate-media-panel";
 import { MediaLibraryPanel } from "./media-library-panel";
+import { BatchQuickReview } from "./batch-quick-review";
 
 /** Recorded with a rights acknowledgment made as part of a one-click approval. */
 const QUICK_RIGHTS_NOTE =
@@ -681,6 +682,12 @@ export function ContentEngineReviewWorkspace() {
     [clearSelectionAndUrlParam],
   );
 
+  // A new surface starts at its top; the browser otherwise keeps the old
+  // scroll offset and lands the reviewer on the footer.
+  useEffect(() => {
+    window.scrollTo?.({ top: 0 });
+  }, [activeSurface]);
+
   const activeFilterJobId = filters.jobId.trim();
   const activeFilterJobIdRef = useRef(activeFilterJobId);
   activeFilterJobIdRef.current = activeFilterJobId;
@@ -1317,6 +1324,14 @@ export function ContentEngineReviewWorkspace() {
           selectedJobId={activeJobId}
           onSelectJobId={setActiveJobId}
           onHandoffToReview={handleCandidateHandoff}
+        />
+      )}
+
+      {activeSurface === "review" && (
+        <BatchQuickReview
+          candidates={list.data ?? []}
+          onChanged={() => client.invalidateQueries({ queryKey: ["content-engine-review"] })}
+          onOpenDetail={(candidateId) => setSelectedId(candidateId)}
         />
       )}
 

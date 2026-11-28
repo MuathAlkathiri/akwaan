@@ -3763,8 +3763,8 @@ export class ContentEngineReviewService {
    * The media actions one quick approval may take on the reviewer's behalf:
    * approving the image they are looking at, and acknowledging its unknown
    * rights. Null when media needs a decision a single click must not make —
-   * a missing or rejected image, blocked rights, an image a model saw the
-   * answer written in, or one from a web search that states no licence.
+   * a missing or rejected image, blocked rights, or an image a model saw the
+   * answer written in.
    */
   private quickMediaSteps(candidate: PresentableCandidate, job: PresentableJob | null): { steps: Array<{ slotKey: string; review: boolean; acknowledgeRights: boolean }> } | { blocked: string } {
     if (!job) return { blocked: 'تعذر التحقق من هدف المرشح.' };
@@ -3776,11 +3776,11 @@ export class ContentEngineReviewService {
       if (!slot?.asset?.url || slot.status !== 'resolved') return { blocked: 'ما فيه صورة مرفقة للسؤال؛ اختر من المقترحات أو ارفع صورة أول.' };
       if (slot.visualCheck?.status === 'leaks') return { blocked: 'الصورة المرفقة عليها علامة إنها تكشف الإجابة.' };
       const step = steps.get(blocker.slotKey) ?? { slotKey: blocker.slotKey, review: false, acknowledgeRights: false };
+      // Uncleared rights stopped being a blocker on 2026-11-28 (owner): they
+      // are a warning now, so no acknowledgment step is ever needed and a
+      // web-search image no longer has to go to detailed review.
       if (blocker.code === 'MEDIA_REVIEW_REQUIRED') step.review = true;
-      else if (blocker.code === 'MEDIA_RIGHTS_ACKNOWLEDGMENT_REQUIRED') {
-        if (slot.provenance?.provider === 'brave-search') return { blocked: 'الصورة من بحث الويب وترخيصها غير معروف؛ الإقرار بحقوقها يكون يدوي.' };
-        step.acknowledgeRights = true;
-      } else return { blocked: `الوسائط تحتاج قرار تفصيلي (${blocker.code}).` };
+      else return { blocked: `الوسائط تحتاج قرار تفصيلي (${blocker.code}).` };
       steps.set(blocker.slotKey, step);
     }
     return { steps: [...steps.values()] };

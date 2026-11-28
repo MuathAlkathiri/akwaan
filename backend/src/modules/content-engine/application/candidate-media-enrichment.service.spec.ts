@@ -332,6 +332,27 @@ describe('CandidateMediaEnrichmentService', () => {
         ...over,
       });
 
+    // Owner, 2026-11-28: an empty slot is worse than a best guess the reviewer
+    // sees beside the question and the answer before approving.
+    it('takes its best guess when nothing is tied to the subject, once a model has looked', async () => {
+      const { service, ingestRemote } = build({
+        found: [
+          media('foxes', 'Common foxes in the snow.jpg'),
+          media('den', 'A den.jpg'),
+        ],
+        looks: { foxes: 'leaks' },
+      });
+      const outcome = await service.enrich(checked());
+      expect(ingestRemote).toHaveBeenCalledTimes(1);
+      expect(outcome.resolved).toEqual(['item-image']);
+      const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      expect(slot.asset?.url).toContain('den');
+      // The one that shows the answer stays behind as a flagged suggestion.
+      expect(slot.suggestions?.map((s) => s.visualCheck?.status)).toEqual([
+        'leaks',
+      ]);
+    });
+
     it('does not look when the check is off or the candidate gave no question', async () => {
       const off = build({});
       await off.service.enrich(checked());

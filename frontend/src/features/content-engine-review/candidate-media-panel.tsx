@@ -383,15 +383,18 @@ function MediaSlotCard({
     slot?.review && assetUrl && slot.review.assetUrl === assetUrl,
   );
   const rightsStatus = slot?.rights?.status ?? (assetUrl ? "UNKNOWN" : null);
-  // Unacknowledged on a drafted asset it is a blocker; once acknowledged (or
-  // when the draft does not carry the asset) it is a warning.
+  // Owner, 2026-11-28: uncleared rights are a warning, never a blocker. The
+  // acknowledgment is still offered, and is now the reviewer's choice rather
+  // than the price of approving. The old blocking code is kept in the match so
+  // a candidate evaluated before the change still reads correctly.
   const rightsWarning = findings.find(
     (finding) =>
       finding.code === "MEDIA_RIGHTS_ACKNOWLEDGMENT_REQUIRED" ||
       finding.code === "MEDIA_RIGHTS_NOT_CLEARED",
   );
-  const rightsAckRequired =
-    rightsWarning?.code === "MEDIA_RIGHTS_ACKNOWLEDGMENT_REQUIRED";
+  const rightsAckRequired = Boolean(
+    rightsWarning && !rightsWarning.acknowledged,
+  );
   const uploadSupported = descriptor ? descriptor.uploadSupported : false;
   const busy = mutation.isPending;
 
@@ -510,9 +513,7 @@ function MediaSlotCard({
         >
           {rightsWarning.acknowledged
             ? `تم الإقرار بحالة الحقوق (${rightsWarning.rightsStatus}). الإقرار لا يغيّر حالة الترخيص.`
-            : rightsAckRequired
-              ? `حالة الحقوق ${rightsWarning.rightsStatus}: مانع للاعتماد وإنشاء المسودة حتى يقرّ المشرف صراحة. الإقرار لا يُخلي الحقوق.`
-              : `حالة الحقوق ${rightsWarning.rightsStatus}: تحذير؛ هذه الوسائط لا تُنقل إلى المسودة.`}
+            : `حالة الحقوق ${rightsWarning.rightsStatus}: الترخيص غير مخلّى، والاعتماد يستخدم الصورة على هذا الأساس. تقدر تسجّل إقرارًا أدناه، والإقرار لا يُخلي الحقوق.`}
         </p>
       )}
 
@@ -689,7 +690,7 @@ function MediaSlotCard({
 
       {rightsAckOpen && descriptor && rightsAckRequired && (
         <fieldset className="mt-3 space-y-2" disabled={busy}>
-          <legend className="text-sm font-medium">الإقرار بتحذير الحقوق</legend>
+          <legend className="text-sm font-medium">الإقرار بتحذير الحقوق (اختياري)</legend>
           <Textarea
             aria-label="ملاحظة الإقرار بالحقوق"
             value={ackNote}

@@ -90,6 +90,8 @@ const pickDefaultMechanic = (
  * running a read-only preflight, submitting an exact generation specification,
  * and executing/monitoring that exact job.
  */
+const LAST_CHOICE_KEY = "akwaan.engine.last-choice";
+
 export function BatchSubmissionPanel({
   onBatchReady,
   onJobSubmitted,
@@ -159,6 +161,18 @@ export function BatchSubmissionPanel({
   const [errorCode, setErrorCode] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!worldKey || !scopeKey || !mechanicKey) return;
+    try {
+      window.localStorage.setItem(
+        LAST_CHOICE_KEY,
+        JSON.stringify({ worldKey, scopeKey, mechanicKey, targetCount: targetCountInput }),
+      );
+    } catch {
+      // Storage is a convenience; a browser that refuses it changes nothing.
+    }
+  }, [worldKey, scopeKey, mechanicKey, targetCountInput]);
+
   // Synchronous lock to prevent duplicate submit/run clicks in the same event tick
   const inFlightLockRef = useRef(false);
   const initializedFromOptionsRef = useRef(false);
@@ -177,6 +191,32 @@ export function BatchSubmissionPanel({
       : false;
     if (pending && pendingStillOffered) {
       applyFormRequest(pending);
+      return;
+    }
+
+    // The last combination asked for, so a second batch is one click.
+    let remembered: { worldKey?: string; scopeKey?: string; mechanicKey?: string; targetCount?: string } | null = null;
+    try {
+      remembered = JSON.parse(window.localStorage.getItem(LAST_CHOICE_KEY) ?? "null");
+    } catch {
+      remembered = null;
+    }
+    const rememberedMechanic = remembered
+      ? options.worlds
+          .find((w) => w.worldKey === remembered?.worldKey)
+          ?.scopes.find((s) => s.scopeKey === remembered?.scopeKey)
+          ?.mechanics.find((m) => m.mechanicKey === remembered?.mechanicKey)
+      : undefined;
+    if (remembered?.worldKey && remembered.scopeKey && rememberedMechanic) {
+      setWorldKey(remembered.worldKey);
+      setScopeKey(remembered.scopeKey);
+      setMechanicKey(rememberedMechanic.mechanicKey);
+      if (remembered.targetCount) setTargetCountInput(remembered.targetCount);
+      setDifficulty(
+        rememberedMechanic.supportsDifficultySelection
+          ? (rememberedMechanic.defaultDifficulty ?? "mixed")
+          : "mixed",
+      );
       return;
     }
 
@@ -1726,7 +1766,7 @@ export function BatchSubmissionPanel({
         {preflightPending && <span>جارٍ التحقق من التكلفة…</span>}
         {!preflightPending && preflight && !validCost && <span role="alert">تعذر تحديد الحد الأقصى للتكلفة من الخادم.</span>}
         {!preflightPending && !preflight && error && <button type="button" onClick={() => setPreflightAttempt((value) => value + 1)} className="rounded-xl border px-4 py-2 text-sm">إعادة التحقق</button>}
-        <button type="button" data-testid="button-submit-job" disabled={!canSubmitJob} onClick={() => setConfirmOpen(true)} className="rounded-xl bg-amber-500 px-6 py-3 text-sm font-semibold text-white disabled:opacity-40">
+        <button type="button" data-testid="button-submit-job" disabled={!canSubmitJob} onClick={() => void handleSubmitJob()} className="rounded-xl bg-amber-500 px-6 py-3 text-sm font-semibold text-white disabled:opacity-40">
           {busy ? "جارٍ تنفيذ الطلب…" : `توليد ${parsedTargetCount || 0} أسئلة${validCost ? ` — حتى ${maximumCost.toFixed(4)} ر.س` : ""}`}
         </button>
         {job && !isTerminalJobStatus(job.status) && !job.cancellationRequested && (

@@ -361,13 +361,15 @@ describe("Candidate media panel", () => {
       );
     });
 
-    it("requires an explicit note to acknowledge UNKNOWN rights, which block approval until then", async () => {
+    // Owner, 2026-11-28: uncleared rights warn rather than block, and the
+    // acknowledgment is offered as a choice. The note is still required to make
+    // one, because an acknowledgment with nothing written is not a record.
+    it("requires an explicit note to acknowledge UNKNOWN rights, which no longer block approval", async () => {
       vi.mocked(api.acknowledgeCandidateMediaRights).mockResolvedValue(candidate({ mediaReviewRevision: 2 }));
       renderPanel(candidate());
       expect(within(slotCard()).getByTestId("media-rights-warning")).toHaveTextContent(
-        "مانع للاعتماد وإنشاء المسودة",
+        "الترخيص غير مخلّى",
       );
-      expect(screen.getByTestId("media-blockers")).toHaveTextContent("must acknowledge");
       const acknowledge = within(slotCard()).getByRole("button", {
         name: "أقر بالتحذير (لا يغيّر حالة الترخيص)",
       });
@@ -429,10 +431,11 @@ describe("Candidate media panel", () => {
           }),
         }),
       );
-      expect(within(slotCard()).getByTestId("media-rights-warning")).toHaveTextContent("لا تُنقل إلى المسودة");
+      expect(within(slotCard()).getByTestId("media-rights-warning")).toHaveTextContent("الترخيص غير مخلّى");
+      // An asset the draft will not carry can still be acknowledged.
       expect(
-        within(slotCard()).queryByRole("button", { name: "أقر بالتحذير (لا يغيّر حالة الترخيص)" }),
-      ).not.toBeInTheDocument();
+        within(slotCard()).getByRole("button", { name: "أقر بالتحذير (لا يغيّر حالة الترخيص)" }),
+      ).toBeInTheDocument();
     });
 
     it("shows an acknowledged warning without offering to acknowledge again", () => {

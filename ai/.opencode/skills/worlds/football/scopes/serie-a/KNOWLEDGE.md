@@ -1267,7 +1267,9 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
           "brief": "أعلام الجيل الحالي"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "No composer draws the pitch of flags yet; without one the engine searches the web for a team photo, which shows the answer. Unpause when the composer exists."
     }
   ]
 }
