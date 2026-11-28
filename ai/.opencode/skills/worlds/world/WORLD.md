@@ -37,8 +37,13 @@ Avoid breaking the core experience of world.
   insensitive ethnic/religious generalizations. Balance geographic coverage
   across the Middle East, Asia, Europe, Africa, North America, South America,
   and Oceania.
-- Signature mechanic: unassigned; the World is not launch-ready. Keep the World
-  and Scopes draft; do not activate or configure boards.
+- Signature mechanic: على الخريطة — exclusive to this World and never on another
+  World's board.
+  Design approved. Not built.
+- Board composition (roadmap §3.1, authoritative): four slots — this World's
+  Signature plus the Shared Core, `read-your-opponent` (اقرأ خصمك),
+  `closest` (مين أقرب) and `bomb` (القنبلة). The composition is the invariant,
+  not the slot numbers; nothing may key on a slot number.
 
 This World supplies presentation context only.
 

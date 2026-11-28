@@ -38,8 +38,14 @@ Avoid breaking the core experience of saudi-arabia.
   volatile numeric facts. Natural Arabic terminology throughout.
 - Time-sensitive: Saudi Arabia Today facts require up-to-date verification and
   should be date-bound where necessary.
-- Signature mechanic: unassigned; the World is not launch-ready. Keep the World
-  and Scopes draft; do not activate or configure boards.
+- Signature mechanic: **not assigned.** Roadmap §16.2 lists this World among those
+  blocked on product design and states plainly that a Signature must not be
+  invented for it. Until one is approved, author only for the Shared Core, and
+  keep the World and its Scopes draft: do not activate or configure boards.
+- Board composition (roadmap §3.1, authoritative): four slots — this World's
+  Signature plus the Shared Core, `read-your-opponent` (اقرأ خصمك),
+  `closest` (مين أقرب) and `bomb` (القنبلة). The composition is the invariant,
+  not the slot numbers; nothing may key on a slot number.
 
 This World supplies presentation context only.
 

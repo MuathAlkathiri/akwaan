@@ -38,7 +38,14 @@ Avoid breaking the core experience of movies.
   or identity reveals through prompts, clues, or metadata.
 - Presentation: cinematic input framing, film-score sound profile, and
   scene-reveal motion.
-- Signature mechanic: unassigned; the World is not launch-ready.
+- Signature mechanic: `one-clue` (بدليل واحد) — exclusive to this World and never on another
+  World's board.
+  Design approved. The mechanic exists but has not been re-owned as the Movies
+  Signature, and its Movies-specific form is undefined.
+- Board composition (roadmap §3.1, authoritative): four slots — this World's
+  Signature plus the Shared Core, `read-your-opponent` (اقرأ خصمك),
+  `closest` (مين أقرب) and `bomb` (القنبلة). The composition is the invariant,
+  not the slot numbers; nothing may key on a slot number.
 
 This World supplies presentation context only.
 
