@@ -24,6 +24,15 @@ Common pitfalls (e.g., remakes, reboots, localized names) specific to premier-le
 ## Scope-Specific Taste
 Questions must feel like a satisfying premier-league moment.
 
+**Counting questions are allowed here (owner, 2026-11-28).** `title-count-choice`
+and `season-goals-choice` ask «كم بطولة» and «كم هدف في موسم» on purpose: the
+owner named both as good material for اقرأ خصمك and مين أقرب. `WORLD.md` still
+lists *Generic stat counting* among the archetypes to limit, and that line has
+not been lifted — these two families are a deliberate, named exception to it,
+not a drift. Keep them on famous figures a fan can approach — a giant club's
+league titles, a Golden Boot season — and off mid-table season stats, which is
+what the World-level limit is really guarding against.
+
 ### Legacy Taxonomy Data:
 # Premier League Knowledge
 
@@ -32,3 +41,1234 @@ derbies, iconic matches, goals, awards, kits, and records. Useful stable
 classifications require a named season: club, position, home city, stadium,
 champion status, and match stage. Prefer league, club, and authoritative match
 records; label live or changing data with an effective date.
+
+---
+
+## Mechanic Compatibility Matrix
+
+| # | Family Slug | Arabic Name | أفضل 5 | RYO | Bomb | Closest | Primary Media | Typical Phone Interaction |
+|---|---|---|:---:|:---:|:---:|:---:|---|---|
+| 1 | `club-nickname` | ألقاب الأندية | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 clubs) |
+| 2 | `career-path` | مسار اللاعب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
+| 3 | `crest-recognition` | شعار النادي | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 clubs) · Bomb: Match (typed or spoken) |
+| 4 | `stadium-recognition` | الملعب من صورته | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 stadiums) · Bomb: Match (typed or spoken) |
+| 5 | `name-fragment` | جزء من الاسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 names) |
+| 6 | `manager-clubs` | المدرب وأنديته | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 7 | `iconic-shirt-number` | الرقم الأيقوني | DO_NOT_FORCE | **GOOD** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 numbers) |
+| 8 | `derby-pairing` | الديربي | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 clubs) |
+| 9 | `odd-club-out` | النادي الشاذ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 clubs) |
+| 10 | `before-after` | أيهما قبل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 11 | `iconic-moment` | اللحظة المشهورة | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
+| 12 | `kit-colours` | ألوان القميص | DO_NOT_FORCE | **GOOD** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 clubs) · Bomb: Match (typed or spoken) |
+| 13 | `title-count-choice` | كم بطولة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | Text Layout | Multiple Choice (4 numbers) |
+| 14 | `season-goals-choice` | كم هدف في موسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | Text Layout | Multiple Choice (4 numbers) |
+| 15 | `event-year` | سنة الحدث | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 16 | `age-at-moment` | العمر في اللحظة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 17 | `goal-minute` | دقيقة الهدف | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 18 | `stadium-capacity` | سعة الملعب | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 19 | `years-between` | الفارق بين حدثين | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 20 | `career-total` | إجمالي المسيرة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 21 | `top5-club-titles` | أكثر 5 تتويجًا | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 22 | `top5-scorers` | أفضل 5 هدافين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 23 | `top5-appearances` | أكثر 5 مشاركة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 24 | `top5-transfer-fees` | أغلى 5 صفقات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 25 | `top5-stadium-size` | أكبر 5 ملاعب | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 26 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
+| 27 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
+| 28 | `trophy-photo` | أي بطولة هذا كأسها؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 titles) · Bomb: Match (typed or spoken) |
+| 29 | `lineup-flags` | خمّن الفريق من جنسيات لاعبيه | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 teams) · Bomb: Match (typed or spoken) |
+
+---
+
+## Machine-Readable Family Catalog
+
+الكتلة أدناه هي الصورة المهيكلة لعوائل هذا السكوب. أعمدتها الأربعة هي لوح العالم كما يحدده §3.1 من الرودماب: توقيع كرة القدم «أفضل 5» مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. كل عائلة قنبلة هنا صورة واحدة وجواب واحد قصير، كما يفرض عقد القنبلة، لا سلسلة تسميات.
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "football.premier-league",
+  "families": [
+    {
+      "familyKey": "club-nickname",
+      "name": "ألقاب الأندية",
+      "description": "لقب النادي المعروف بين الجماهير، واللاعب يرجّعه لناديه.",
+      "playerSolve": "اربط اللقب بالنادي من ذاكرة المدرجات لا من قائمة.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "english-giants",
+          "name": "أندية كبيرة",
+          "brief": "ألقاب الأندية الكبيرة"
+        },
+        {
+          "key": "london-clubs",
+          "name": "أندية لندن",
+          "brief": "ألقاب أندية العاصمة"
+        },
+        {
+          "key": "north-west",
+          "name": "الشمال الغربي",
+          "brief": "ألقاب أندية الشمال"
+        },
+        {
+          "key": "historic",
+          "name": "ألقاب قديمة",
+          "brief": "ألقاب ارتبطت بتاريخ النادي"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "career-path",
+      "name": "مسار اللاعب",
+      "description": "سلسلة أندية مرّ عليها لاعب بالترتيب، واللاعب يعرف من هو.",
+      "playerSolve": "اقرأ السلسلة من أولها؛ النادي الأول غالبًا يحسمها.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "three-clubs",
+          "name": "ثلاثة أندية",
+          "brief": "مسار من ثلاث محطات"
+        },
+        {
+          "key": "four-clubs",
+          "name": "أربعة أندية",
+          "brief": "مسار أطول"
+        },
+        {
+          "key": "one-club-man",
+          "name": "ابن النادي",
+          "brief": "لاعب ما غادر ناديه"
+        },
+        {
+          "key": "late-move",
+          "name": "انتقال متأخر",
+          "brief": "انتقال في آخر المسيرة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "crest-recognition",
+      "name": "شعار النادي",
+      "description": "شعار نادٍ أو جزء منه، واللاعب يحدد صاحبه.",
+      "playerSolve": "ابحث عن العنصر المميز في الشعار: حيوان، سفينة، تاج.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "full-crest",
+          "name": "الشعار كامل",
+          "brief": "الشعار كما هو"
+        },
+        {
+          "key": "crop",
+          "name": "جزء من الشعار",
+          "brief": "قصاصة من الشعار"
+        },
+        {
+          "key": "silhouette",
+          "name": "ظل الشعار",
+          "brief": "الشعار بلون واحد"
+        },
+        {
+          "key": "old-crest",
+          "name": "شعار قديم",
+          "brief": "شعار سابق للنادي"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "stadium-recognition",
+      "name": "الملعب من صورته",
+      "description": "صورة ملعب، واللاعب يحدد صاحبه.",
+      "playerSolve": "المدرج أو الواجهة أو شكل السقف يميّز كل ملعب.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "exterior",
+          "name": "من الخارج",
+          "brief": "واجهة الملعب"
+        },
+        {
+          "key": "stand",
+          "name": "مدرج مميز",
+          "brief": "مدرج يعرفه المشجع"
+        },
+        {
+          "key": "aerial",
+          "name": "من فوق",
+          "brief": "لقطة علوية"
+        },
+        {
+          "key": "night",
+          "name": "تحت الأضواء",
+          "brief": "مباراة ليلية"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "name-fragment",
+      "name": "جزء من الاسم",
+      "description": "جزء من اسم لاعب أو مدرب، واللاعب يكمّله.",
+      "playerSolve": "الاسم الشهير بين الجماهير غالبًا هو المطلوب.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "first-name",
+          "name": "الاسم الأول",
+          "brief": "اللقب معطى والاسم مطلوب"
+        },
+        {
+          "key": "surname",
+          "name": "اللقب",
+          "brief": "الاسم معطى واللقب مطلوب"
+        },
+        {
+          "key": "nickname",
+          "name": "الكنية",
+          "brief": "كنية اللاعب بين الجماهير"
+        },
+        {
+          "key": "initials",
+          "name": "الحروف الأولى",
+          "brief": "حروف الاسم"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "manager-clubs",
+      "name": "المدرب وأنديته",
+      "description": "مدرب وأنديته، واللاعب يحدد الناقص.",
+      "playerSolve": "المدرب يترك بصمة في كل نادٍ؛ ابدأ من أشهرها.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "which-club",
+          "name": "أي نادٍ",
+          "brief": "نادٍ من مسيرة المدرب"
+        },
+        {
+          "key": "who-managed",
+          "name": "من درّب",
+          "brief": "المدرب من قائمة أنديته"
+        },
+        {
+          "key": "title-with",
+          "name": "توّج مع",
+          "brief": "النادي الذي توّج معه"
+        },
+        {
+          "key": "first-job",
+          "name": "أول نادٍ",
+          "brief": "بداية المدرب"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "iconic-shirt-number",
+      "name": "الرقم الأيقوني",
+      "description": "رقم قميص ارتبط بلاعب أو بنادٍ.",
+      "playerSolve": "فكّر في اللاعب الذي صار الرقم يُذكر باسمه.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "player-number",
+          "name": "رقم اللاعب",
+          "brief": "الرقم الذي لبسه"
+        },
+        {
+          "key": "retired-number",
+          "name": "رقم معلّق",
+          "brief": "رقم اعتزل مع صاحبه"
+        },
+        {
+          "key": "number-club",
+          "name": "الرقم والنادي",
+          "brief": "الرقم المرتبط بنادٍ"
+        },
+        {
+          "key": "swap",
+          "name": "تبديل الأرقام",
+          "brief": "رقم تغيّر بين موسمين"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "derby-pairing",
+      "name": "الديربي",
+      "description": "مواجهة تاريخية بين ناديين، واللاعب يحدد الطرف الثاني.",
+      "playerSolve": "الديربي جغرافيا قبل أن يكون نتائج.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "city-derby",
+          "name": "ديربي المدينة",
+          "brief": "ناديان من مدينة واحدة"
+        },
+        {
+          "key": "regional",
+          "name": "ديربي المنطقة",
+          "brief": "مواجهة إقليمية"
+        },
+        {
+          "key": "named-derby",
+          "name": "ديربي له اسم",
+          "brief": "مواجهة لها لقب معروف"
+        },
+        {
+          "key": "fixture",
+          "name": "قمة الموسم",
+          "brief": "مواجهة تتكرر كل موسم"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "odd-club-out",
+      "name": "النادي الشاذ",
+      "description": "أربعة أندية تجمعها صفة إلا واحدًا.",
+      "playerSolve": "استنتج الصفة من ثلاثة ثم امشِ على الرابع.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "no-title",
+          "name": "بلا لقب",
+          "brief": "النادي الذي لم يتوّج"
+        },
+        {
+          "key": "city",
+          "name": "غير المدينة",
+          "brief": "نادٍ من مدينة أخرى"
+        },
+        {
+          "key": "relegated",
+          "name": "هبط",
+          "brief": "النادي الذي هبط"
+        },
+        {
+          "key": "founded",
+          "name": "التأسيس",
+          "brief": "نادٍ خارج الحقبة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "before-after",
+      "name": "أيهما قبل",
+      "description": "حدثان، واللاعب يرتّبهما زمنيًا.",
+      "playerSolve": "اربط كل حدث بحقبة تعرفها ثم قارن.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "two-titles",
+          "name": "لقبان",
+          "brief": "أي لقب جاء أولًا"
+        },
+        {
+          "key": "two-transfers",
+          "name": "انتقالان",
+          "brief": "أي انتقال سبق"
+        },
+        {
+          "key": "manager-order",
+          "name": "ترتيب المدربين",
+          "brief": "من درّب قبل من"
+        },
+        {
+          "key": "era",
+          "name": "الحقبة",
+          "brief": "حدث داخل حقبة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "iconic-moment",
+      "name": "اللحظة المشهورة",
+      "description": "لحظة يعرفها كل متابع، واللاعب يحدد صاحبها أو موسمها.",
+      "playerSolve": "اللحظات الكبيرة قليلة؛ استرجعها بالاحتفال أو المعلّق.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "celebration",
+          "name": "الاحتفال",
+          "brief": "احتفال ارتبط بلاعب"
+        },
+        {
+          "key": "last-minute",
+          "name": "هدف قاتل",
+          "brief": "هدف في الوقت الأخير"
+        },
+        {
+          "key": "comeback",
+          "name": "ريمونتادا",
+          "brief": "قلب النتيجة"
+        },
+        {
+          "key": "farewell",
+          "name": "وداع",
+          "brief": "مباراة وداع لاعب"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "kit-colours",
+      "name": "ألوان القميص",
+      "description": "قميص أو ألوانه، واللاعب يحدد النادي.",
+      "playerSolve": "اللون والخطوط تكفي عادة قبل الشعار.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "home",
+          "name": "القميص الأساسي",
+          "brief": "ألوان الأرض"
+        },
+        {
+          "key": "away",
+          "name": "القميص الاحتياطي",
+          "brief": "ألوان الخارج"
+        },
+        {
+          "key": "stripes",
+          "name": "المقلّم",
+          "brief": "قميص بخطوط"
+        },
+        {
+          "key": "classic",
+          "name": "قميص كلاسيكي",
+          "brief": "قميص من حقبة سابقة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "title-count-choice",
+      "name": "كم بطولة",
+      "description": "عدد ألقاب نادٍ أو منتخب، بأربعة خيارات.",
+      "playerSolve": "قرّب العدد من نادٍ تعرف رصيده ثم عدّل.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "league",
+          "name": "الدوري",
+          "brief": "ألقاب الدوري"
+        },
+        {
+          "key": "domestic-cup",
+          "name": "الكأس",
+          "brief": "ألقاب الكأس المحلية"
+        },
+        {
+          "key": "europe",
+          "name": "أوروبا",
+          "brief": "الألقاب القارية"
+        },
+        {
+          "key": "all",
+          "name": "مجموع الألقاب",
+          "brief": "كل الألقاب"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "season-goals-choice",
+      "name": "كم هدف في موسم",
+      "description": "حصيلة لاعب في موسم محدد، بأربعة خيارات.",
+      "playerSolve": "اربطها بموسم تتذكره: هل كان هدّافًا أم صانعًا؟",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "golden-boot",
+          "name": "الحذاء الذهبي",
+          "brief": "موسم هدّاف البطولة"
+        },
+        {
+          "key": "record-season",
+          "name": "موسم قياسي",
+          "brief": "موسم استثنائي"
+        },
+        {
+          "key": "debut",
+          "name": "موسم أول",
+          "brief": "أول موسم للاعب"
+        },
+        {
+          "key": "assists",
+          "name": "صناعة",
+          "brief": "عدد الصناعات"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "event-year",
+      "name": "سنة الحدث",
+      "description": "سنة وقوع حدث معروف، على مسطرة سنوات.",
+      "playerSolve": "ثبّت الحقبة أولًا ثم ضيّق داخلها.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "first-title",
+          "name": "أول لقب",
+          "brief": "سنة أول تتويج"
+        },
+        {
+          "key": "famous-match",
+          "name": "مباراة مشهورة",
+          "brief": "سنة مباراة"
+        },
+        {
+          "key": "club-founded",
+          "name": "تأسيس النادي",
+          "brief": "سنة التأسيس"
+        },
+        {
+          "key": "rule-change",
+          "name": "تغيير قانون",
+          "brief": "سنة قرار غيّر اللعبة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "age-at-moment",
+      "name": "العمر في اللحظة",
+      "description": "عمر لاعب لحظة حدث معروف.",
+      "playerSolve": "احسب من سنة ميلاده التقريبية إلى سنة الحدث.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "debut",
+          "name": "أول ظهور",
+          "brief": "العمر في أول مباراة"
+        },
+        {
+          "key": "first-title",
+          "name": "أول لقب",
+          "brief": "العمر عند أول تتويج"
+        },
+        {
+          "key": "retirement",
+          "name": "الاعتزال",
+          "brief": "العمر عند الاعتزال"
+        },
+        {
+          "key": "transfer",
+          "name": "الانتقال",
+          "brief": "العمر عند صفقة كبيرة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "goal-minute",
+      "name": "دقيقة الهدف",
+      "description": "دقيقة هدف في مباراة يعرفها الجميع.",
+      "playerSolve": "هل كان الهدف مبكرًا أم قاتلًا؟ هذا نصف الجواب.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "last-minute",
+          "name": "هدف قاتل",
+          "brief": "هدف في الدقائق الأخيرة"
+        },
+        {
+          "key": "early",
+          "name": "هدف مبكر",
+          "brief": "هدف في أول المباراة"
+        },
+        {
+          "key": "extra-time",
+          "name": "وقت إضافي",
+          "brief": "هدف في الإضافي"
+        },
+        {
+          "key": "equaliser",
+          "name": "هدف التعادل",
+          "brief": "هدف أعاد النتيجة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "stadium-capacity",
+      "name": "سعة الملعب",
+      "description": "عدد المقاعد في ملعب معروف.",
+      "playerSolve": "رتّب الملاعب في ذهنك من الأكبر للأصغر ثم قدّر.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "biggest",
+          "name": "الأكبر",
+          "brief": "أكبر الملاعب"
+        },
+        {
+          "key": "smallest",
+          "name": "الأصغر",
+          "brief": "أصغر ملاعب البطولة"
+        },
+        {
+          "key": "new",
+          "name": "ملعب جديد",
+          "brief": "ملعب افتُتح حديثًا"
+        },
+        {
+          "key": "national",
+          "name": "ملعب المنتخب",
+          "brief": "الملعب الوطني"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "years-between",
+      "name": "الفارق بين حدثين",
+      "description": "عدد السنوات بين حدثين معروفين.",
+      "playerSolve": "ثبّت أحد الحدثين ثم قِس المسافة للثاني.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "title-drought",
+          "name": "انتظار اللقب",
+          "brief": "سنوات بين لقبين"
+        },
+        {
+          "key": "two-cups",
+          "name": "بطولتان",
+          "brief": "الفارق بين تتويجين"
+        },
+        {
+          "key": "player-career",
+          "name": "طول المسيرة",
+          "brief": "سنوات اللعب"
+        },
+        {
+          "key": "manager-stay",
+          "name": "مدة المدرب",
+          "brief": "سنوات في نادٍ واحد"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "career-total",
+      "name": "إجمالي المسيرة",
+      "description": "حصيلة لاعب عبر مسيرته كاملة.",
+      "playerSolve": "اضرب معدّل الموسم في عدد المواسم.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "goals",
+          "name": "الأهداف",
+          "brief": "أهداف المسيرة"
+        },
+        {
+          "key": "appearances",
+          "name": "المباريات",
+          "brief": "عدد المباريات"
+        },
+        {
+          "key": "assists",
+          "name": "الصناعات",
+          "brief": "صناعات المسيرة"
+        },
+        {
+          "key": "caps",
+          "name": "المباريات الدولية",
+          "brief": "مباريات المنتخب"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "top5-club-titles",
+      "name": "أكثر 5 تتويجًا",
+      "description": "قائمة أكثر خمسة أندية تتويجًا بالبطولة.",
+      "playerSolve": "الأسماء الكبيرة أولًا، والخامس هو موضع الخلاف.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "league",
+          "name": "الدوري",
+          "brief": "ألقاب الدوري"
+        },
+        {
+          "key": "cup",
+          "name": "الكأس",
+          "brief": "ألقاب الكأس"
+        },
+        {
+          "key": "europe",
+          "name": "أوروبا",
+          "brief": "الألقاب القارية"
+        },
+        {
+          "key": "recent",
+          "name": "العقد الأخير",
+          "brief": "الألقاب الحديثة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "top5-scorers",
+      "name": "أفضل 5 هدافين",
+      "description": "قائمة أكثر خمسة لاعبين تسجيلًا.",
+      "playerSolve": "ابدأ بالهدافين المعاصرين ثم ارجع للتاريخ.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "all-time",
+          "name": "عبر التاريخ",
+          "brief": "هدافو البطولة"
+        },
+        {
+          "key": "one-club",
+          "name": "في نادٍ واحد",
+          "brief": "هدافو نادٍ"
+        },
+        {
+          "key": "season",
+          "name": "موسم واحد",
+          "brief": "هدافو موسم"
+        },
+        {
+          "key": "foreign",
+          "name": "الأجانب",
+          "brief": "أكثر الأجانب تسجيلًا"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "top5-appearances",
+      "name": "أكثر 5 مشاركة",
+      "description": "قائمة أكثر خمسة لاعبين خوضًا للمباريات.",
+      "playerSolve": "طول المسيرة أهم من مستوى اللاعب هنا.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "all-time",
+          "name": "عبر التاريخ",
+          "brief": "مباريات البطولة"
+        },
+        {
+          "key": "one-club",
+          "name": "في نادٍ واحد",
+          "brief": "مباريات مع نادٍ"
+        },
+        {
+          "key": "goalkeepers",
+          "name": "الحراس",
+          "brief": "أكثر الحراس مشاركة"
+        },
+        {
+          "key": "managers",
+          "name": "المدربون",
+          "brief": "أكثر المدربين مباريات"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "top5-transfer-fees",
+      "name": "أغلى 5 صفقات",
+      "description": "قائمة أغلى خمس صفقات في البطولة.",
+      "playerSolve": "الصفقات الحديثة تتصدر عادة.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "all-time",
+          "name": "عبر التاريخ",
+          "brief": "أغلى الصفقات"
+        },
+        {
+          "key": "one-club",
+          "name": "نادٍ واحد",
+          "brief": "أغلى صفقات نادٍ"
+        },
+        {
+          "key": "position",
+          "name": "مركز واحد",
+          "brief": "أغلى صفقات مركز"
+        },
+        {
+          "key": "outgoing",
+          "name": "الصادرة",
+          "brief": "أغلى الصفقات الخارجة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "top5-stadium-size",
+      "name": "أكبر 5 ملاعب",
+      "description": "قائمة أكبر خمسة ملاعب بالسعة.",
+      "playerSolve": "الأندية الكبيرة ليست دائمًا أصحاب أكبر ملعب.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "capacity",
+          "name": "بالسعة",
+          "brief": "أكبر الملاعب"
+        },
+        {
+          "key": "oldest",
+          "name": "الأقدم",
+          "brief": "أقدم الملاعب"
+        },
+        {
+          "key": "newest",
+          "name": "الأحدث",
+          "brief": "أحدث الملاعب"
+        },
+        {
+          "key": "attendance",
+          "name": "الحضور",
+          "brief": "أعلى معدل حضور"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "player-photo",
+      "name": "مين هذا اللاعب؟",
+      "description": "صورة لاعب، واللاعب يسمّيه.",
+      "playerSolve": "الوجه أو القميص يكفي؛ قل الاسم المشهور.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "current",
+          "name": "لاعب اليوم",
+          "brief": "لاعب من الجيل الحالي"
+        },
+        {
+          "key": "legend",
+          "name": "أسطورة",
+          "brief": "لاعب من التاريخ"
+        },
+        {
+          "key": "young",
+          "name": "في بدايته",
+          "brief": "صورة قديمة للاعب"
+        },
+        {
+          "key": "celebration",
+          "name": "لحظة احتفال",
+          "brief": "صورة من احتفال"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "coach-photo",
+      "name": "مين هذا المدرب؟",
+      "description": "صورة مدرب، واللاعب يسمّيه.",
+      "playerSolve": "الوجه وبدلة الملعب؛ قل الاسم المشهور.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "current",
+          "name": "مدرب اليوم",
+          "brief": "مدرب حالي"
+        },
+        {
+          "key": "historic",
+          "name": "مدرب تاريخي",
+          "brief": "مدرب من حقبة سابقة"
+        },
+        {
+          "key": "foreign",
+          "name": "أجنبي",
+          "brief": "مدرب أجنبي"
+        },
+        {
+          "key": "touchline",
+          "name": "على الخط",
+          "brief": "صورة من جانب الملعب"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "trophy-photo",
+      "name": "أي بطولة هذا كأسها؟",
+      "description": "صورة كأس أو ميدالية، واللاعب يسمّي البطولة.",
+      "playerSolve": "شكل الكأس وحده يميّز كل بطولة.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "league",
+          "name": "كأس الدوري",
+          "brief": "كأس بطولة محلية"
+        },
+        {
+          "key": "cup",
+          "name": "كأس محلية",
+          "brief": "كأس مسابقة الكأس"
+        },
+        {
+          "key": "continental",
+          "name": "قاري",
+          "brief": "كأس بطولة قارية"
+        },
+        {
+          "key": "medal",
+          "name": "ميدالية",
+          "brief": "ميدالية أو درع"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "lineup-flags",
+      "name": "خمّن الفريق من جنسيات لاعبيه",
+      "description": "تشكيلة على الملعب، كل لاعب ممثَّل بعلم بلده بدل اسمه، واللاعب يحدد الفريق.",
+      "playerSolve": "ابدأ من العلم النادر في التشكيلة؛ واحد منها يضيّق الاحتمالات بسرعة.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "starting-eleven",
+          "name": "التشكيلة الأساسية",
+          "brief": "أحد عشر علمًا على الملعب"
+        },
+        {
+          "key": "title-season",
+          "name": "موسم التتويج",
+          "brief": "تشكيلة موسم فاز فيه الفريق"
+        },
+        {
+          "key": "attack-line",
+          "name": "الخط الأمامي",
+          "brief": "أعلام المهاجمين وحدهم"
+        },
+        {
+          "key": "defence-line",
+          "name": "الخط الخلفي",
+          "brief": "أعلام المدافعين والحارس"
+        },
+        {
+          "key": "one-match",
+          "name": "مباراة واحدة",
+          "brief": "تشكيلة مباراة بعينها"
+        },
+        {
+          "key": "current",
+          "name": "تشكيلة اليوم",
+          "brief": "أعلام الجيل الحالي"
+        }
+      ],
+      "capacity": 200
+    }
+  ]
+}
+```

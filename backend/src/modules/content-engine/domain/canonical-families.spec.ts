@@ -663,10 +663,15 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
     });
 
     it('leaves scopes without family catalogs with empty family catalogs', () => {
+      // Any Scope that has not been given a catalog yet will do. This was
+      // football/world-cup until 2026-11-28, when كرة القدم's nine Scopes were
+      // catalogued; الرياضة is used now because it has no Signature assigned
+      // (roadmap §16.2) and is therefore among the last in line. Repoint it at
+      // another catalogue-less Scope when this one is organised.
       const resolved = service.resolve({
         mechanicKey: 'closest',
-        worldKey: 'football',
-        scopeKey: 'world-cup',
+        worldKey: 'sports',
+        scopeKey: 'ufc',
       });
       expect(resolved.canonicalFamilies.families).toEqual([]);
       expect(resolved.canonicalFamilies.structuredSources).toEqual([]);

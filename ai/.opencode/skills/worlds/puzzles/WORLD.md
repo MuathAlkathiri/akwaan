@@ -42,6 +42,10 @@ Avoid breaking the core experience of puzzles.
   independent mechanic with its own runtime, validators and content. Neither
   replaces the other, and Moving XO is **not** a renamed ركّبها. Neither is
   intended to run across Anime, Football, or Video Games.
+- Board composition (roadmap §3.1, authoritative): four slots — this World's
+  Signature plus the Shared Core, `read-your-opponent` (اقرأ خصمك),
+  `closest` (مين أقرب) and `bomb` (القنبلة). The composition is the invariant,
+  not the slot numbers; nothing may key on a slot number.
 - Current product direction (approved 2026-10-21): **`moving-xo` is the active
   authoring target for this World; `rakkibha` is retired from current product
   usage and is not authored against today.**
