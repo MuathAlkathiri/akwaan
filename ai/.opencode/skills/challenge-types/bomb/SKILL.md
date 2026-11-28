@@ -13,6 +13,12 @@ epithet, no nickname, no hint of the era, the club or the arc. «في ناروت
 prompt at all, because the clue belongs in the image or nowhere. A prompt that
 would still be answerable with the image removed is the wrong prompt.
 
+**No dates in the prompt.** A moment pinned in the text — a season, a final's
+year, «حاليًا» — is a clue standing beside the picture rather than in it, and
+the screen refuses it. An answer that is only true at a moment is the wrong
+answer for Bomb: the picture shows a person, a crest, a stadium, a trophy, and
+those keep their names. Ask for the name the picture carries.
+
 ## Item Structure
 1 Prompt (Text). Exactly 1 image.
 

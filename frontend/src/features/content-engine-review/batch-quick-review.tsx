@@ -20,6 +20,18 @@ import type { CandidateMediaSlot, ReviewCandidate } from "./types";
 
 type Outcome = "approved" | "rejected" | "failed";
 
+/** The same reasons the detailed page offers, so a batch rejection reads the
+ *  same in the record as a single one. */
+const REASONS: Array<[string, string]> = [
+  ["LOW_QUALITY", "جودة سيئة"],
+  ["FACTUAL_ERROR", "معلومة خاطئة"],
+  ["DUPLICATE", "مكرر"],
+  ["UNSUPPORTED_CLAIM", "غير مدعومة"],
+  ["MECHANIC_MISMATCH", "ما تناسب الميكانيكية"],
+  ["SCOPE_MISMATCH", "خارج السكوب"],
+  ["UNSAFE_OR_INAPPROPRIATE", "غير لائقة"],
+];
+
 const gameplaySlot = (candidate: ReviewCandidate): CandidateMediaSlot | undefined =>
   (candidate.mediaPlan ?? []).find((slot) => slot.purpose === "gameplay" && slot.required);
 
@@ -85,7 +97,7 @@ export function BatchQuickReview({
     () => candidates.filter((candidate) => candidate.reviewStatus === "pending" && !candidate.publishedContentItemId),
     [candidates],
   );
-  const [rejected, setRejected] = useState<Set<string>>(new Set());
+  const [rejected, setRejected] = useState<Map<string, string>>(new Map());
   const [outcomes, setOutcomes] = useState<Record<string, { outcome: Outcome; note?: string }>>({});
   const [running, setRunning] = useState<string | null>(null);
   const [choosing, setChoosing] = useState<string | null>(null);
@@ -96,11 +108,14 @@ export function BatchQuickReview({
 
   const toggle = (candidateId: string) =>
     setRejected((current) => {
-      const next = new Set(current);
+      const next = new Map(current);
       if (next.has(candidateId)) next.delete(candidateId);
-      else next.add(candidateId);
+      else next.set(candidateId, REASONS[0][0]);
       return next;
     });
+
+  const setReason = (candidateId: string, reasonCode: string) =>
+    setRejected((current) => new Map(current).set(candidateId, reasonCode));
 
   const runAll = async () => {
     const done: Record<string, { outcome: Outcome; note?: string }> = {};
@@ -110,7 +125,7 @@ export function BatchQuickReview({
         if (rejected.has(candidate.candidateId)) {
           await api.rejectCandidate(candidate.candidateId, {
             expectedRevision: candidate.reviewRevision,
-            reasonCode: "LOW_QUALITY",
+            reasonCode: rejected.get(candidate.candidateId) ?? REASONS[0][0],
           });
           done[candidate.candidateId] = { outcome: "rejected" };
         } else {
@@ -123,7 +138,7 @@ export function BatchQuickReview({
       setOutcomes((current) => ({ ...current, ...done }));
     }
     setRunning(null);
-    setRejected(new Set());
+    setRejected(new Map());
     await onChanged();
   };
 
@@ -241,14 +256,31 @@ export function BatchQuickReview({
                 </p>
               )}
               <div className="mt-auto flex items-center justify-between gap-2 pt-1">
-                <Button
-                  size="sm"
-                  variant={isRejected ? "destructive" : "outline"}
-                  disabled={busy}
-                  onClick={() => toggle(candidate.candidateId)}
-                >
-                  <X className="me-1 size-4" /> {isRejected ? "تراجع عن الرفض" : "رفض"}
-                </Button>
+                <div className="flex items-center gap-1">
+                  <Button
+                    size="sm"
+                    variant={isRejected ? "destructive" : "outline"}
+                    disabled={busy}
+                    onClick={() => toggle(candidate.candidateId)}
+                  >
+                    <X className="me-1 size-4" /> {isRejected ? "تراجع" : "رفض"}
+                  </Button>
+                  {isRejected && (
+                    <select
+                      aria-label="سبب الرفض"
+                      className="rounded-md border bg-background px-1 py-1 text-xs"
+                      disabled={busy}
+                      value={rejected.get(candidate.candidateId)}
+                      onChange={(event) => setReason(candidate.candidateId, event.target.value)}
+                    >
+                      {REASONS.map(([code, label]) => (
+                        <option key={code} value={code}>
+                          {label}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </div>
                 <button
                   type="button"
                   className="text-xs text-muted-foreground underline"
