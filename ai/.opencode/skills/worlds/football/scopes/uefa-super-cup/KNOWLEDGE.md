@@ -56,36 +56,35 @@ A single annual fixture that opens the European season. Content must prioritize 
 | 1 | `winner-by-edition` | بطل النسخة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 2 | `final-venue` | ملعب النهائي | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 venues) |
 | 3 | `career-path` | مسار اللاعب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
-| 4 | `crest-recognition` | شعار النادي | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Image | Multiple Choice (4 clubs) |
-| 5 | `iconic-moment` | اللحظة المشهورة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Image | Multiple Choice (4 options) |
+| 4 | `crest-recognition` | شعار النادي | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 clubs) · Bomb: Match (typed or spoken) |
+| 5 | `iconic-moment` | اللحظة المشهورة | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
 | 6 | `manager-titles` | المدرب والتتويج | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 7 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 8 | `before-after` | أيهما قبل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
-| 9 | `name-fragment` | جزء من الاسم | DO_NOT_FORCE | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | Text Layout | Multiple Choice (4 names) |
+| 9 | `name-fragment` | جزء من الاسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 names) |
 | 10 | `host-recall` | المستضيف | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 countries) |
 | 11 | `title-count-choice` | كم بطولة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | Text Layout | Multiple Choice (4 numbers) |
 | 12 | `edition-goals-choice` | كم هدف في النسخة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | Text Layout | Multiple Choice (4 numbers) |
-| 13 | `bomb-winners` | سمِّ الأبطال | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
-| 14 | `bomb-finalists` | سمِّ أصحاب النهائيات | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
-| 15 | `bomb-hosts` | سمِّ المستضيفين | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
-| 16 | `bomb-scorers` | سمِّ الهدافين | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
-| 17 | `event-year` | سنة الحدث | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 18 | `goal-minute` | دقيقة الهدف | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 19 | `age-at-moment` | العمر في اللحظة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 20 | `years-between` | الفارق بين حدثين | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 21 | `final-attendance` | حضور المباراة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 22 | `career-total` | إجمالي المسيرة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 23 | `top5-winners` | أكثر 5 تتويجًا | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 24 | `top5-scorers` | أفضل 5 هدافين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 25 | `top5-appearances` | أكثر 5 مشاركة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 26 | `top5-biggest-wins` | أكبر 5 انتصارات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 27 | `top5-host-cities` | أكثر 5 استضافة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 13 | `event-year` | سنة الحدث | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 14 | `goal-minute` | دقيقة الهدف | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 15 | `age-at-moment` | العمر في اللحظة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 16 | `years-between` | الفارق بين حدثين | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 17 | `final-attendance` | حضور المباراة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 18 | `career-total` | إجمالي المسيرة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 19 | `top5-winners` | أكثر 5 تتويجًا | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 20 | `top5-scorers` | أفضل 5 هدافين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 21 | `top5-appearances` | أكثر 5 مشاركة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 22 | `top5-biggest-wins` | أكبر 5 انتصارات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 23 | `top5-host-cities` | أكثر 5 استضافة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 24 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
+| 25 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
+| 26 | `trophy-photo` | أي بطولة هذا كأسها؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 titles) · Bomb: Match (typed or spoken) |
 
 ---
 
 ## Machine-Readable Family Catalog
 
-الكتلة أدناه هي الصورة المهيكلة لعوائل هذا السكوب. أعمدتها الأربعة هي لوح العالم كما يحدده §3.1 من الرودماب: توقيع كرة القدم «أفضل 5» مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. وُضعت هنا ليفحص المحرك هويات العوائل وملاءمتها للميكانيكيات دون قراءة نثر غير مهيكل.
+الكتلة أدناه هي الصورة المهيكلة لعوائل هذا السكوب. أعمدتها الأربعة هي لوح العالم كما يحدده §3.1 من الرودماب: توقيع كرة القدم «أفضل 5» مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. كل عائلة قنبلة هنا صورة واحدة وجواب واحد قصير، كما يفرض عقد القنبلة، لا سلسلة تسميات.
 
 ```akwaan-families
 {
@@ -222,11 +221,12 @@ A single annual fixture that opens the European season. Content must prioritize 
       "mechanicFit": {
         "top-5": "DO_NOT_FORCE",
         "read-your-opponent": "EXCELLENT",
-        "bomb": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
-        "multiple_choice"
+        "multiple_choice",
+        "match"
       ],
       "variants": [
         {
@@ -262,11 +262,12 @@ A single annual fixture that opens the European season. Content must prioritize 
       "mechanicFit": {
         "top-5": "DO_NOT_FORCE",
         "read-your-opponent": "EXCELLENT",
-        "bomb": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
-        "multiple_choice"
+        "multiple_choice",
+        "match"
       ],
       "variants": [
         {
@@ -422,7 +423,7 @@ A single annual fixture that opens the European season. Content must prioritize 
       "mechanicFit": {
         "top-5": "DO_NOT_FORCE",
         "read-your-opponent": "EXCELLENT",
-        "bomb": "GOOD",
+        "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
@@ -570,166 +571,6 @@ A single annual fixture that opens the European season. Content must prioritize 
           "key": "one-match",
           "name": "أهداف مباراة",
           "brief": "حصيلة مباراة واحدة"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "bomb-winners",
-      "name": "سمِّ الأبطال",
-      "description": "سلسلة سريعة: فرق توّجت بالبطولة.",
-      "playerSolve": "امشِ على الحقب لا على السنوات.",
-      "modality": "text",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "all-time",
-          "name": "كل الأبطال",
-          "brief": "أي فريق توّج"
-        },
-        {
-          "key": "decade",
-          "name": "عقد واحد",
-          "brief": "أبطال عقد"
-        },
-        {
-          "key": "once-only",
-          "name": "توّج مرة",
-          "brief": "فريق توّج مرة واحدة"
-        },
-        {
-          "key": "repeat",
-          "name": "توّج مرارًا",
-          "brief": "فريق توّج أكثر من مرة"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "bomb-finalists",
-      "name": "سمِّ أصحاب النهائيات",
-      "description": "سلسلة سريعة: فرق بلغت النهائي.",
-      "playerSolve": "ابدأ بالأبطال ثم انتقل لمن خسر النهائي.",
-      "modality": "text",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "runners-up",
-          "name": "الوصفاء",
-          "brief": "من خسر النهائي"
-        },
-        {
-          "key": "both",
-          "name": "بطل ووصيف",
-          "brief": "من بلغ النهائي مرة على الأقل"
-        },
-        {
-          "key": "decade",
-          "name": "عقد واحد",
-          "brief": "نهائيات عقد"
-        },
-        {
-          "key": "never-won",
-          "name": "لم يتوّج",
-          "brief": "بلغ النهائي ولم يفز"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "bomb-hosts",
-      "name": "سمِّ المستضيفين",
-      "description": "سلسلة سريعة: دول أو مدن استضافت البطولة.",
-      "playerSolve": "امشِ على القارات واحدة واحدة.",
-      "modality": "text",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "countries",
-          "name": "الدول",
-          "brief": "دول استضافت"
-        },
-        {
-          "key": "cities",
-          "name": "المدن",
-          "brief": "مدن استضافت"
-        },
-        {
-          "key": "continent",
-          "name": "قارة واحدة",
-          "brief": "مستضيفون من قارة"
-        },
-        {
-          "key": "recent",
-          "name": "نسخ حديثة",
-          "brief": "مستضيفو العقود الأخيرة"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "bomb-scorers",
-      "name": "سمِّ الهدافين",
-      "description": "سلسلة سريعة: لاعبون سجلوا في البطولة.",
-      "playerSolve": "ابدأ بالأشهر ثم انتقل بين النسخ.",
-      "modality": "text",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "top-scorers",
-          "name": "الهدافون",
-          "brief": "أكثر من سجّل"
-        },
-        {
-          "key": "final-scorers",
-          "name": "هدافو النهائيات",
-          "brief": "من سجّل في نهائي"
-        },
-        {
-          "key": "one-team",
-          "name": "فريق واحد",
-          "brief": "هدافو فريق"
-        },
-        {
-          "key": "country",
-          "name": "دولة واحدة",
-          "brief": "هدافو دولة"
         }
       ],
       "capacity": 200
@@ -1170,6 +1011,129 @@ A single annual fixture that opens the European season. Content must prioritize 
           "key": "continent",
           "name": "القارات",
           "brief": "الاستضافة بالقارة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "player-photo",
+      "name": "مين هذا اللاعب؟",
+      "description": "صورة لاعب، واللاعب يسمّيه.",
+      "playerSolve": "الوجه أو القميص يكفي؛ قل الاسم المشهور.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "current",
+          "name": "لاعب اليوم",
+          "brief": "لاعب من الجيل الحالي"
+        },
+        {
+          "key": "legend",
+          "name": "أسطورة",
+          "brief": "لاعب من التاريخ"
+        },
+        {
+          "key": "young",
+          "name": "في بدايته",
+          "brief": "صورة قديمة للاعب"
+        },
+        {
+          "key": "celebration",
+          "name": "لحظة احتفال",
+          "brief": "صورة من احتفال"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "coach-photo",
+      "name": "مين هذا المدرب؟",
+      "description": "صورة مدرب، واللاعب يسمّيه.",
+      "playerSolve": "الوجه وبدلة الملعب؛ قل الاسم المشهور.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "current",
+          "name": "مدرب اليوم",
+          "brief": "مدرب حالي"
+        },
+        {
+          "key": "historic",
+          "name": "مدرب تاريخي",
+          "brief": "مدرب من حقبة سابقة"
+        },
+        {
+          "key": "foreign",
+          "name": "أجنبي",
+          "brief": "مدرب أجنبي"
+        },
+        {
+          "key": "touchline",
+          "name": "على الخط",
+          "brief": "صورة من جانب الملعب"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "trophy-photo",
+      "name": "أي بطولة هذا كأسها؟",
+      "description": "صورة كأس أو ميدالية، واللاعب يسمّي البطولة.",
+      "playerSolve": "شكل الكأس وحده يميّز كل بطولة.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "league",
+          "name": "كأس الدوري",
+          "brief": "كأس بطولة محلية"
+        },
+        {
+          "key": "cup",
+          "name": "كأس محلية",
+          "brief": "كأس مسابقة الكأس"
+        },
+        {
+          "key": "continental",
+          "name": "قاري",
+          "brief": "كأس بطولة قارية"
+        },
+        {
+          "key": "medal",
+          "name": "ميدالية",
+          "brief": "ميدالية أو درع"
         }
       ],
       "capacity": 200

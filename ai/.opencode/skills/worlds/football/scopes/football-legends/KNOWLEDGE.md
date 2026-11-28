@@ -46,39 +46,38 @@ A global celebration of the greatest figures in football history across eras, em
 | # | Family Slug | Arabic Name | أفضل 5 | RYO | Bomb | Closest | Primary Media | Typical Phone Interaction |
 |---|---|---|:---:|:---:|:---:|:---:|---|---|
 | 1 | `career-path` | مسار اللاعب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
-| 2 | `player-nickname` | كنية اللاعب | DO_NOT_FORCE | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
+| 2 | `player-nickname` | كنية اللاعب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
 | 3 | `position-recall` | المركز | DO_NOT_FORCE | **GOOD** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 positions) |
-| 4 | `national-team` | المنتخب | DO_NOT_FORCE | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | Text Layout | Multiple Choice (4 teams) |
+| 4 | `national-team` | المنتخب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 teams) |
 | 5 | `ballon-dor` | الكرة الذهبية | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
-| 6 | `iconic-moment` | اللحظة المشهورة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Image | Multiple Choice (4 options) |
-| 7 | `name-fragment` | جزء من الاسم | DO_NOT_FORCE | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | Text Layout | Multiple Choice (4 names) |
+| 6 | `iconic-moment` | اللحظة المشهورة | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
+| 7 | `name-fragment` | جزء من الاسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 names) |
 | 8 | `odd-player-out` | اللاعب الشاذ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
 | 9 | `before-after` | أيهما قبل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `manager-after` | من اللعب للتدريب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 11 | `shirt-number` | الرقم | DO_NOT_FORCE | **GOOD** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 numbers) |
 | 12 | `title-count-choice` | كم لقبًا | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | Text Layout | Multiple Choice (4 numbers) |
 | 13 | `season-goals-choice` | كم هدف في موسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | Text Layout | Multiple Choice (4 numbers) |
-| 14 | `bomb-ballon-dor` | سمِّ أصحاب الكرة الذهبية | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
-| 15 | `bomb-club-legends` | سمِّ أساطير النادي | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
-| 16 | `bomb-country-legends` | سمِّ أساطير المنتخب | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
-| 17 | `bomb-position` | سمِّ من مركز | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
-| 18 | `event-year` | سنة الحدث | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 19 | `age-at-moment` | العمر في اللحظة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 20 | `career-total` | إجمالي المسيرة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 21 | `years-between` | الفارق بين حدثين | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 22 | `caps-count` | المباريات الدولية | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 23 | `goal-minute` | دقيقة الهدف | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 24 | `top5-scorers` | أفضل 5 هدافين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 25 | `top5-ballon-dor` | أكثر 5 بالكرة الذهبية | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 26 | `top5-appearances` | أكثر 5 مشاركة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 27 | `top5-transfer-fees` | أغلى 5 صفقات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 28 | `top5-trophies` | أكثر 5 تتويجًا | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 14 | `event-year` | سنة الحدث | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 15 | `age-at-moment` | العمر في اللحظة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 16 | `career-total` | إجمالي المسيرة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 17 | `years-between` | الفارق بين حدثين | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 18 | `caps-count` | المباريات الدولية | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 19 | `goal-minute` | دقيقة الهدف | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 20 | `top5-scorers` | أفضل 5 هدافين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 21 | `top5-ballon-dor` | أكثر 5 بالكرة الذهبية | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 22 | `top5-appearances` | أكثر 5 مشاركة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 23 | `top5-transfer-fees` | أغلى 5 صفقات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 24 | `top5-trophies` | أكثر 5 تتويجًا | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 25 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
+| 26 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
+| 27 | `trophy-photo` | أي بطولة هذا كأسها؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 titles) · Bomb: Match (typed or spoken) |
 
 ---
 
 ## Machine-Readable Family Catalog
 
-الكتلة أدناه هي الصورة المهيكلة لعوائل هذا السكوب. أعمدتها الأربعة هي لوح العالم كما يحدده §3.1 من الرودماب: توقيع كرة القدم «أفضل 5» مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. وُضعت هنا ليفحص المحرك هويات العوائل وملاءمتها للميكانيكيات دون قراءة نثر غير مهيكل.
+الكتلة أدناه هي الصورة المهيكلة لعوائل هذا السكوب. أعمدتها الأربعة هي لوح العالم كما يحدده §3.1 من الرودماب: توقيع كرة القدم «أفضل 5» مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. كل عائلة قنبلة هنا صورة واحدة وجواب واحد قصير، كما يفرض عقد القنبلة، لا سلسلة تسميات.
 
 ```akwaan-families
 {
@@ -135,7 +134,7 @@ A global celebration of the greatest figures in football history across eras, em
       "mechanicFit": {
         "top-5": "DO_NOT_FORCE",
         "read-your-opponent": "EXCELLENT",
-        "bomb": "GOOD",
+        "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
@@ -215,7 +214,7 @@ A global celebration of the greatest figures in football history across eras, em
       "mechanicFit": {
         "top-5": "DO_NOT_FORCE",
         "read-your-opponent": "EXCELLENT",
-        "bomb": "GOOD",
+        "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
@@ -295,11 +294,12 @@ A global celebration of the greatest figures in football history across eras, em
       "mechanicFit": {
         "top-5": "DO_NOT_FORCE",
         "read-your-opponent": "EXCELLENT",
-        "bomb": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
-        "multiple_choice"
+        "multiple_choice",
+        "match"
       ],
       "variants": [
         {
@@ -335,7 +335,7 @@ A global celebration of the greatest figures in football history across eras, em
       "mechanicFit": {
         "top-5": "DO_NOT_FORCE",
         "read-your-opponent": "EXCELLENT",
-        "bomb": "GOOD",
+        "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
@@ -603,166 +603,6 @@ A global celebration of the greatest figures in football history across eras, em
           "key": "last",
           "name": "موسم أخير",
           "brief": "آخر موسم"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "bomb-ballon-dor",
-      "name": "سمِّ أصحاب الكرة الذهبية",
-      "description": "سلسلة سريعة: لاعبون نالوا الجائزة.",
-      "playerSolve": "امشِ على العقود من الأحدث للأقدم.",
-      "modality": "text",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "all-time",
-          "name": "كل الفائزين",
-          "brief": "أي فائز"
-        },
-        {
-          "key": "decade",
-          "name": "عقد واحد",
-          "brief": "فائزو عقد"
-        },
-        {
-          "key": "country",
-          "name": "من دولة",
-          "brief": "فائزون من دولة"
-        },
-        {
-          "key": "multiple",
-          "name": "أكثر من مرة",
-          "brief": "من نالها مرارًا"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "bomb-club-legends",
-      "name": "سمِّ أساطير النادي",
-      "description": "سلسلة سريعة: لاعبون كبار لعبوا لنادٍ واحد.",
-      "playerSolve": "ابدأ بالحقبة التي تعرفها ثم توسّع.",
-      "modality": "text",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "big-club",
-          "name": "نادٍ كبير",
-          "brief": "أساطير نادٍ كبير"
-        },
-        {
-          "key": "era",
-          "name": "حقبة",
-          "brief": "أساطير حقبة"
-        },
-        {
-          "key": "position",
-          "name": "مركز",
-          "brief": "أساطير مركز"
-        },
-        {
-          "key": "captains",
-          "name": "القادة",
-          "brief": "من حمل الشارة"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "bomb-country-legends",
-      "name": "سمِّ أساطير المنتخب",
-      "description": "سلسلة سريعة: لاعبون كبار من منتخب واحد.",
-      "playerSolve": "ابدأ بالجيل الذهبي للمنتخب.",
-      "modality": "text",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "country",
-          "name": "دولة واحدة",
-          "brief": "أساطير دولة"
-        },
-        {
-          "key": "generation",
-          "name": "جيل",
-          "brief": "جيل واحد"
-        },
-        {
-          "key": "world-cup",
-          "name": "المونديال",
-          "brief": "من شارك في كأس العالم"
-        },
-        {
-          "key": "captains",
-          "name": "القادة",
-          "brief": "قادة المنتخب"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "bomb-position",
-      "name": "سمِّ من مركز",
-      "description": "سلسلة سريعة: لاعبون كبار في مركز واحد.",
-      "playerSolve": "تنقّل بين الدوريات لا بين المراكز.",
-      "modality": "text",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "keepers",
-          "name": "الحراس",
-          "brief": "حراس كبار"
-        },
-        {
-          "key": "defenders",
-          "name": "المدافعون",
-          "brief": "مدافعون كبار"
-        },
-        {
-          "key": "midfield",
-          "name": "الوسط",
-          "brief": "صنّاع كبار"
-        },
-        {
-          "key": "strikers",
-          "name": "المهاجمون",
-          "brief": "مهاجمون كبار"
         }
       ],
       "capacity": 200
@@ -1203,6 +1043,129 @@ A global celebration of the greatest figures in football history across eras, em
           "key": "national",
           "name": "مع المنتخب",
           "brief": "ألقاب المنتخبات"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "player-photo",
+      "name": "مين هذا اللاعب؟",
+      "description": "صورة لاعب، واللاعب يسمّيه.",
+      "playerSolve": "الوجه أو القميص يكفي؛ قل الاسم المشهور.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "current",
+          "name": "لاعب اليوم",
+          "brief": "لاعب من الجيل الحالي"
+        },
+        {
+          "key": "legend",
+          "name": "أسطورة",
+          "brief": "لاعب من التاريخ"
+        },
+        {
+          "key": "young",
+          "name": "في بدايته",
+          "brief": "صورة قديمة للاعب"
+        },
+        {
+          "key": "celebration",
+          "name": "لحظة احتفال",
+          "brief": "صورة من احتفال"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "coach-photo",
+      "name": "مين هذا المدرب؟",
+      "description": "صورة مدرب، واللاعب يسمّيه.",
+      "playerSolve": "الوجه وبدلة الملعب؛ قل الاسم المشهور.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "current",
+          "name": "مدرب اليوم",
+          "brief": "مدرب حالي"
+        },
+        {
+          "key": "historic",
+          "name": "مدرب تاريخي",
+          "brief": "مدرب من حقبة سابقة"
+        },
+        {
+          "key": "foreign",
+          "name": "أجنبي",
+          "brief": "مدرب أجنبي"
+        },
+        {
+          "key": "touchline",
+          "name": "على الخط",
+          "brief": "صورة من جانب الملعب"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "trophy-photo",
+      "name": "أي بطولة هذا كأسها؟",
+      "description": "صورة كأس أو ميدالية، واللاعب يسمّي البطولة.",
+      "playerSolve": "شكل الكأس وحده يميّز كل بطولة.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "league",
+          "name": "كأس الدوري",
+          "brief": "كأس بطولة محلية"
+        },
+        {
+          "key": "cup",
+          "name": "كأس محلية",
+          "brief": "كأس مسابقة الكأس"
+        },
+        {
+          "key": "continental",
+          "name": "قاري",
+          "brief": "كأس بطولة قارية"
+        },
+        {
+          "key": "medal",
+          "name": "ميدالية",
+          "brief": "ميدالية أو درع"
         }
       ],
       "capacity": 200

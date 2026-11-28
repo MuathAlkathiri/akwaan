@@ -53,9 +53,9 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
 |---|---|---|:---:|:---:|:---:|:---:|---|---|
 | 1 | `player-club` | نادي اللاعب الدولي | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 clubs) |
 | 2 | `coach-era` | المدرب وحقبته | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 coaches) |
-| 3 | `iconic-moment` | اللحظة المشهورة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Image | Multiple Choice (4 options) |
-| 4 | `kit-colours` | القميص | DO_NOT_FORCE | **GOOD** | DO_NOT_FORCE | DO_NOT_FORCE | Image | Multiple Choice (4 kits) |
-| 5 | `name-fragment` | جزء من الاسم | DO_NOT_FORCE | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | Text Layout | Multiple Choice (4 names) |
+| 3 | `iconic-moment` | اللحظة المشهورة | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
+| 4 | `kit-colours` | القميص | DO_NOT_FORCE | **GOOD** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 kits) · Bomb: Match (typed or spoken) |
+| 5 | `name-fragment` | جزء من الاسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 names) |
 | 6 | `opponent-recall` | الخصم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 teams) |
 | 7 | `tournament-recall` | البطولة والمشاركة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 8 | `odd-player-out` | اللاعب الشاذ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
@@ -63,27 +63,26 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
 | 10 | `captain-recall` | قائد المنتخب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
 | 11 | `title-count-choice` | كم بطولة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | Text Layout | Multiple Choice (4 numbers) |
 | 12 | `tournament-goals-choice` | كم هدف في بطولة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | Text Layout | Multiple Choice (4 numbers) |
-| 13 | `bomb-squad` | سمِّ لاعبي المنتخب | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
-| 14 | `bomb-coaches` | سمِّ المدربين | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
-| 15 | `bomb-opponents` | سمِّ الخصوم | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
-| 16 | `bomb-scorers` | سمِّ الهدافين | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
-| 17 | `event-year` | سنة الحدث | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 18 | `goal-minute` | دقيقة الهدف | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 19 | `age-at-moment` | العمر في اللحظة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 20 | `years-between` | الفارق بين حدثين | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 21 | `caps-count` | المباريات الدولية | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 22 | `stadium-capacity` | سعة الملعب | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 23 | `top5-scorers` | أفضل 5 هدافين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 24 | `top5-caps` | أكثر 5 مشاركة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 25 | `top5-coaches` | أكثر 5 مدربين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 26 | `top5-tournaments` | أكثر 5 بطولات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 27 | `top5-biggest-wins` | أكبر 5 انتصارات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 13 | `event-year` | سنة الحدث | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 14 | `goal-minute` | دقيقة الهدف | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 15 | `age-at-moment` | العمر في اللحظة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 16 | `years-between` | الفارق بين حدثين | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 17 | `caps-count` | المباريات الدولية | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 18 | `stadium-capacity` | سعة الملعب | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 19 | `top5-scorers` | أفضل 5 هدافين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 20 | `top5-caps` | أكثر 5 مشاركة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 21 | `top5-coaches` | أكثر 5 مدربين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 22 | `top5-tournaments` | أكثر 5 بطولات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 23 | `top5-biggest-wins` | أكبر 5 انتصارات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 24 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
+| 25 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
+| 26 | `trophy-photo` | أي بطولة هذا كأسها؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 titles) · Bomb: Match (typed or spoken) |
 
 ---
 
 ## Machine-Readable Family Catalog
 
-الكتلة أدناه هي الصورة المهيكلة لعوائل هذا السكوب. أعمدتها الأربعة هي لوح العالم كما يحدده §3.1 من الرودماب: توقيع كرة القدم «أفضل 5» مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. وُضعت هنا ليفحص المحرك هويات العوائل وملاءمتها للميكانيكيات دون قراءة نثر غير مهيكل.
+الكتلة أدناه هي الصورة المهيكلة لعوائل هذا السكوب. أعمدتها الأربعة هي لوح العالم كما يحدده §3.1 من الرودماب: توقيع كرة القدم «أفضل 5» مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. كل عائلة قنبلة هنا صورة واحدة وجواب واحد قصير، كما يفرض عقد القنبلة، لا سلسلة تسميات.
 
 ```akwaan-families
 {
@@ -180,11 +179,12 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
       "mechanicFit": {
         "top-5": "DO_NOT_FORCE",
         "read-your-opponent": "EXCELLENT",
-        "bomb": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
-        "multiple_choice"
+        "multiple_choice",
+        "match"
       ],
       "variants": [
         {
@@ -220,11 +220,12 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
       "mechanicFit": {
         "top-5": "DO_NOT_FORCE",
         "read-your-opponent": "GOOD",
-        "bomb": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
-        "multiple_choice"
+        "multiple_choice",
+        "match"
       ],
       "variants": [
         {
@@ -260,7 +261,7 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
       "mechanicFit": {
         "top-5": "DO_NOT_FORCE",
         "read-your-opponent": "EXCELLENT",
-        "bomb": "GOOD",
+        "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
@@ -568,166 +569,6 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
           "key": "qualifiers",
           "name": "التصفيات",
           "brief": "أهداف التصفيات"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "bomb-squad",
-      "name": "سمِّ لاعبي المنتخب",
-      "description": "سلسلة سريعة: لاعبون مثّلوا المنتخب.",
-      "playerSolve": "ابدأ بالجيل الحالي ثم ارجع للحقب السابقة.",
-      "modality": "text",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "current",
-          "name": "الجيل الحالي",
-          "brief": "لاعبو اليوم"
-        },
-        {
-          "key": "world-cup",
-          "name": "المونديال",
-          "brief": "من شارك في كأس العالم"
-        },
-        {
-          "key": "position",
-          "name": "مركز",
-          "brief": "لاعبو مركز"
-        },
-        {
-          "key": "era",
-          "name": "حقبة",
-          "brief": "لاعبو حقبة"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "bomb-coaches",
-      "name": "سمِّ المدربين",
-      "description": "سلسلة سريعة: مدربون قادوا المنتخب.",
-      "playerSolve": "امشِ على البطولات واحدة واحدة.",
-      "modality": "text",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "all-time",
-          "name": "كل المدربين",
-          "brief": "أي مدرب"
-        },
-        {
-          "key": "foreign",
-          "name": "الأجانب",
-          "brief": "مدربون أجانب"
-        },
-        {
-          "key": "local",
-          "name": "المحليون",
-          "brief": "مدربون محليون"
-        },
-        {
-          "key": "tournament",
-          "name": "في البطولات",
-          "brief": "مدربون قادوا في بطولة"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "bomb-opponents",
-      "name": "سمِّ الخصوم",
-      "description": "سلسلة سريعة: منتخبات واجهها المنتخب.",
-      "playerSolve": "ابدأ بالقارة ثم اخرج منها.",
-      "modality": "text",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "asia",
-          "name": "آسيا",
-          "brief": "خصوم قاريون"
-        },
-        {
-          "key": "world-cup",
-          "name": "في المونديال",
-          "brief": "خصوم كأس العالم"
-        },
-        {
-          "key": "friendly",
-          "name": "وديات",
-          "brief": "خصوم في وديات"
-        },
-        {
-          "key": "arab",
-          "name": "عرب",
-          "brief": "خصوم عرب"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "bomb-scorers",
-      "name": "سمِّ الهدافين",
-      "description": "سلسلة سريعة: لاعبون سجلوا للمنتخب.",
-      "playerSolve": "ابدأ بالأشهر ثم انتقل بين الحقب.",
-      "modality": "text",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "all-time",
-          "name": "عبر التاريخ",
-          "brief": "هدافو المنتخب"
-        },
-        {
-          "key": "world-cup",
-          "name": "في المونديال",
-          "brief": "من سجّل في كأس العالم"
-        },
-        {
-          "key": "tournament",
-          "name": "في بطولة",
-          "brief": "هدافو بطولة"
-        },
-        {
-          "key": "era",
-          "name": "حقبة",
-          "brief": "هدافو حقبة"
         }
       ],
       "capacity": 200
@@ -1168,6 +1009,129 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
           "key": "comeback",
           "name": "قلب النتيجة",
           "brief": "أكبر عودة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "player-photo",
+      "name": "مين هذا اللاعب؟",
+      "description": "صورة لاعب، واللاعب يسمّيه.",
+      "playerSolve": "الوجه أو القميص يكفي؛ قل الاسم المشهور.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "current",
+          "name": "لاعب اليوم",
+          "brief": "لاعب من الجيل الحالي"
+        },
+        {
+          "key": "legend",
+          "name": "أسطورة",
+          "brief": "لاعب من التاريخ"
+        },
+        {
+          "key": "young",
+          "name": "في بدايته",
+          "brief": "صورة قديمة للاعب"
+        },
+        {
+          "key": "celebration",
+          "name": "لحظة احتفال",
+          "brief": "صورة من احتفال"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "coach-photo",
+      "name": "مين هذا المدرب؟",
+      "description": "صورة مدرب، واللاعب يسمّيه.",
+      "playerSolve": "الوجه وبدلة الملعب؛ قل الاسم المشهور.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "current",
+          "name": "مدرب اليوم",
+          "brief": "مدرب حالي"
+        },
+        {
+          "key": "historic",
+          "name": "مدرب تاريخي",
+          "brief": "مدرب من حقبة سابقة"
+        },
+        {
+          "key": "foreign",
+          "name": "أجنبي",
+          "brief": "مدرب أجنبي"
+        },
+        {
+          "key": "touchline",
+          "name": "على الخط",
+          "brief": "صورة من جانب الملعب"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "trophy-photo",
+      "name": "أي بطولة هذا كأسها؟",
+      "description": "صورة كأس أو ميدالية، واللاعب يسمّي البطولة.",
+      "playerSolve": "شكل الكأس وحده يميّز كل بطولة.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "league",
+          "name": "كأس الدوري",
+          "brief": "كأس بطولة محلية"
+        },
+        {
+          "key": "cup",
+          "name": "كأس محلية",
+          "brief": "كأس مسابقة الكأس"
+        },
+        {
+          "key": "continental",
+          "name": "قاري",
+          "brief": "كأس بطولة قارية"
+        },
+        {
+          "key": "medal",
+          "name": "ميدالية",
+          "brief": "ميدالية أو درع"
         }
       ],
       "capacity": 200

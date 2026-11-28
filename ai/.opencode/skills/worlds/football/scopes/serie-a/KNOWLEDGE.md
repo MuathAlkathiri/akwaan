@@ -48,41 +48,40 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
 
 | # | Family Slug | Arabic Name | أفضل 5 | RYO | Bomb | Closest | Primary Media | Typical Phone Interaction |
 |---|---|---|:---:|:---:|:---:|:---:|---|---|
-| 1 | `club-nickname` | ألقاب الأندية | DO_NOT_FORCE | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | Text Layout | Multiple Choice (4 clubs) |
+| 1 | `club-nickname` | ألقاب الأندية | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 clubs) |
 | 2 | `career-path` | مسار اللاعب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
-| 3 | `crest-recognition` | شعار النادي | DO_NOT_FORCE | **EXCELLENT** | **LIMITED** | DO_NOT_FORCE | Image | Multiple Choice (4 clubs) |
-| 4 | `stadium-recognition` | الملعب من صورته | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Image | Multiple Choice (4 stadiums) |
-| 5 | `name-fragment` | جزء من الاسم | DO_NOT_FORCE | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | Text Layout | Multiple Choice (4 names) |
+| 3 | `crest-recognition` | شعار النادي | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 clubs) · Bomb: Match (typed or spoken) |
+| 4 | `stadium-recognition` | الملعب من صورته | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 stadiums) · Bomb: Match (typed or spoken) |
+| 5 | `name-fragment` | جزء من الاسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 names) |
 | 6 | `manager-clubs` | المدرب وأنديته | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 7 | `iconic-shirt-number` | الرقم الأيقوني | DO_NOT_FORCE | **GOOD** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 numbers) |
-| 8 | `derby-pairing` | الديربي | DO_NOT_FORCE | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | Text Layout | Multiple Choice (4 clubs) |
+| 8 | `derby-pairing` | الديربي | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 clubs) |
 | 9 | `odd-club-out` | النادي الشاذ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 clubs) |
 | 10 | `before-after` | أيهما قبل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
-| 11 | `iconic-moment` | اللحظة المشهورة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Image | Multiple Choice (4 options) |
-| 12 | `kit-colours` | ألوان القميص | DO_NOT_FORCE | **GOOD** | DO_NOT_FORCE | DO_NOT_FORCE | Image | Multiple Choice (4 clubs) |
+| 11 | `iconic-moment` | اللحظة المشهورة | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
+| 12 | `kit-colours` | ألوان القميص | DO_NOT_FORCE | **GOOD** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 clubs) · Bomb: Match (typed or spoken) |
 | 13 | `title-count-choice` | كم بطولة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | Text Layout | Multiple Choice (4 numbers) |
 | 14 | `season-goals-choice` | كم هدف في موسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | Text Layout | Multiple Choice (4 numbers) |
-| 15 | `bomb-club-players` | سمِّ لاعبي النادي | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
-| 16 | `bomb-champions` | سمِّ الأبطال | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
-| 17 | `bomb-stadiums` | سمِّ الملاعب | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
-| 18 | `bomb-nationalities` | سمِّ من جنسية | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
-| 19 | `event-year` | سنة الحدث | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 20 | `age-at-moment` | العمر في اللحظة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 21 | `goal-minute` | دقيقة الهدف | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 22 | `stadium-capacity` | سعة الملعب | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 23 | `years-between` | الفارق بين حدثين | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 24 | `career-total` | إجمالي المسيرة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 25 | `top5-club-titles` | أكثر 5 تتويجًا | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 26 | `top5-scorers` | أفضل 5 هدافين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 27 | `top5-appearances` | أكثر 5 مشاركة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 28 | `top5-transfer-fees` | أغلى 5 صفقات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 29 | `top5-stadium-size` | أكبر 5 ملاعب | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 15 | `event-year` | سنة الحدث | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 16 | `age-at-moment` | العمر في اللحظة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 17 | `goal-minute` | دقيقة الهدف | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 18 | `stadium-capacity` | سعة الملعب | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 19 | `years-between` | الفارق بين حدثين | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 20 | `career-total` | إجمالي المسيرة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 21 | `top5-club-titles` | أكثر 5 تتويجًا | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 22 | `top5-scorers` | أفضل 5 هدافين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 23 | `top5-appearances` | أكثر 5 مشاركة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 24 | `top5-transfer-fees` | أغلى 5 صفقات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 25 | `top5-stadium-size` | أكبر 5 ملاعب | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 26 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
+| 27 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
+| 28 | `trophy-photo` | أي بطولة هذا كأسها؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 titles) · Bomb: Match (typed or spoken) |
 
 ---
 
 ## Machine-Readable Family Catalog
 
-الكتلة أدناه هي الصورة المهيكلة لعوائل هذا السكوب. أعمدتها الأربعة هي لوح العالم كما يحدده §3.1 من الرودماب: توقيع كرة القدم «أفضل 5» مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. وُضعت هنا ليفحص المحرك هويات العوائل وملاءمتها للميكانيكيات دون قراءة نثر غير مهيكل.
+الكتلة أدناه هي الصورة المهيكلة لعوائل هذا السكوب. أعمدتها الأربعة هي لوح العالم كما يحدده §3.1 من الرودماب: توقيع كرة القدم «أفضل 5» مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. كل عائلة قنبلة هنا صورة واحدة وجواب واحد قصير، كما يفرض عقد القنبلة، لا سلسلة تسميات.
 
 ```akwaan-families
 {
@@ -99,7 +98,7 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
       "mechanicFit": {
         "top-5": "DO_NOT_FORCE",
         "read-your-opponent": "EXCELLENT",
-        "bomb": "GOOD",
+        "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
@@ -179,11 +178,12 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
       "mechanicFit": {
         "top-5": "DO_NOT_FORCE",
         "read-your-opponent": "EXCELLENT",
-        "bomb": "LIMITED",
+        "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
-        "multiple_choice"
+        "multiple_choice",
+        "match"
       ],
       "variants": [
         {
@@ -219,11 +219,12 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
       "mechanicFit": {
         "top-5": "DO_NOT_FORCE",
         "read-your-opponent": "EXCELLENT",
-        "bomb": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
-        "multiple_choice"
+        "multiple_choice",
+        "match"
       ],
       "variants": [
         {
@@ -259,7 +260,7 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
       "mechanicFit": {
         "top-5": "DO_NOT_FORCE",
         "read-your-opponent": "EXCELLENT",
-        "bomb": "GOOD",
+        "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
@@ -379,7 +380,7 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
       "mechanicFit": {
         "top-5": "DO_NOT_FORCE",
         "read-your-opponent": "EXCELLENT",
-        "bomb": "GOOD",
+        "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
@@ -499,11 +500,12 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
       "mechanicFit": {
         "top-5": "DO_NOT_FORCE",
         "read-your-opponent": "EXCELLENT",
-        "bomb": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
-        "multiple_choice"
+        "multiple_choice",
+        "match"
       ],
       "variants": [
         {
@@ -539,11 +541,12 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
       "mechanicFit": {
         "top-5": "DO_NOT_FORCE",
         "read-your-opponent": "GOOD",
-        "bomb": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
-        "multiple_choice"
+        "multiple_choice",
+        "match"
       ],
       "variants": [
         {
@@ -647,166 +650,6 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
           "key": "assists",
           "name": "صناعة",
           "brief": "عدد الصناعات"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "bomb-club-players",
-      "name": "سمِّ لاعبي النادي",
-      "description": "سلسلة سريعة: لاعبون لعبوا لنادٍ واحد.",
-      "playerSolve": "ابدأ بالأسماء الكبيرة ثم انزل للحقب الأقدم.",
-      "modality": "text",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "big-club",
-          "name": "نادٍ كبير",
-          "brief": "لاعبو نادٍ كبير"
-        },
-        {
-          "key": "one-era",
-          "name": "حقبة واحدة",
-          "brief": "لاعبو حقبة محددة"
-        },
-        {
-          "key": "position",
-          "name": "مركز واحد",
-          "brief": "لاعبون في مركز"
-        },
-        {
-          "key": "foreign",
-          "name": "أجانب",
-          "brief": "لاعبون أجانب في النادي"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "bomb-champions",
-      "name": "سمِّ الأبطال",
-      "description": "سلسلة سريعة: أندية توّجت بالبطولة.",
-      "playerSolve": "امشِ على الحقب لا على السنوات.",
-      "modality": "text",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "all-time",
-          "name": "كل الأبطال",
-          "brief": "أي نادٍ توّج"
-        },
-        {
-          "key": "decade",
-          "name": "عقد واحد",
-          "brief": "أبطال عقد"
-        },
-        {
-          "key": "once-only",
-          "name": "توّج مرة",
-          "brief": "نادٍ توّج مرة واحدة"
-        },
-        {
-          "key": "runners-up",
-          "name": "الوصيف",
-          "brief": "أندية حلّت ثانية"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "bomb-stadiums",
-      "name": "سمِّ الملاعب",
-      "description": "سلسلة سريعة: ملاعب أندية البطولة.",
-      "playerSolve": "اربط كل ملعب بناديه ثم امشِ على الجدول.",
-      "modality": "text",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "current",
-          "name": "ملاعب اليوم",
-          "brief": "ملاعب الأندية الحالية"
-        },
-        {
-          "key": "old",
-          "name": "ملاعب قديمة",
-          "brief": "ملاعب هُجرت"
-        },
-        {
-          "key": "big",
-          "name": "الكبيرة",
-          "brief": "أكبر الملاعب"
-        },
-        {
-          "key": "city",
-          "name": "مدينة واحدة",
-          "brief": "ملاعب مدينة"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "bomb-nationalities",
-      "name": "سمِّ من جنسية",
-      "description": "سلسلة سريعة: لاعبون من جنسية واحدة لعبوا في البطولة.",
-      "playerSolve": "ابدأ بالأشهر ثم انتقل بين الأندية.",
-      "modality": "text",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "country",
-          "name": "دولة واحدة",
-          "brief": "لاعبو دولة"
-        },
-        {
-          "key": "continent",
-          "name": "قارة",
-          "brief": "لاعبو قارة"
-        },
-        {
-          "key": "rare",
-          "name": "جنسية نادرة",
-          "brief": "جنسية قليلة الحضور"
-        },
-        {
-          "key": "captains",
-          "name": "قادة",
-          "brief": "قادة منتخبات لعبوا هنا"
         }
       ],
       "capacity": 200
@@ -1247,6 +1090,129 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
           "key": "attendance",
           "name": "الحضور",
           "brief": "أعلى معدل حضور"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "player-photo",
+      "name": "مين هذا اللاعب؟",
+      "description": "صورة لاعب، واللاعب يسمّيه.",
+      "playerSolve": "الوجه أو القميص يكفي؛ قل الاسم المشهور.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "current",
+          "name": "لاعب اليوم",
+          "brief": "لاعب من الجيل الحالي"
+        },
+        {
+          "key": "legend",
+          "name": "أسطورة",
+          "brief": "لاعب من التاريخ"
+        },
+        {
+          "key": "young",
+          "name": "في بدايته",
+          "brief": "صورة قديمة للاعب"
+        },
+        {
+          "key": "celebration",
+          "name": "لحظة احتفال",
+          "brief": "صورة من احتفال"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "coach-photo",
+      "name": "مين هذا المدرب؟",
+      "description": "صورة مدرب، واللاعب يسمّيه.",
+      "playerSolve": "الوجه وبدلة الملعب؛ قل الاسم المشهور.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "current",
+          "name": "مدرب اليوم",
+          "brief": "مدرب حالي"
+        },
+        {
+          "key": "historic",
+          "name": "مدرب تاريخي",
+          "brief": "مدرب من حقبة سابقة"
+        },
+        {
+          "key": "foreign",
+          "name": "أجنبي",
+          "brief": "مدرب أجنبي"
+        },
+        {
+          "key": "touchline",
+          "name": "على الخط",
+          "brief": "صورة من جانب الملعب"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "trophy-photo",
+      "name": "أي بطولة هذا كأسها؟",
+      "description": "صورة كأس أو ميدالية، واللاعب يسمّي البطولة.",
+      "playerSolve": "شكل الكأس وحده يميّز كل بطولة.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "league",
+          "name": "كأس الدوري",
+          "brief": "كأس بطولة محلية"
+        },
+        {
+          "key": "cup",
+          "name": "كأس محلية",
+          "brief": "كأس مسابقة الكأس"
+        },
+        {
+          "key": "continental",
+          "name": "قاري",
+          "brief": "كأس بطولة قارية"
+        },
+        {
+          "key": "medal",
+          "name": "ميدالية",
+          "brief": "ميدالية أو درع"
         }
       ],
       "capacity": 200
