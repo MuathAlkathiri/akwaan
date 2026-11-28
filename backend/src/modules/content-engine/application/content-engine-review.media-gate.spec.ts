@@ -252,8 +252,12 @@ describe('ContentEngineReviewService media gate (§30.22 Phase 1)', () => {
     expect(candidates.findOneAndUpdate).not.toHaveBeenCalled();
   });
 
+  // Owner, 2026-11-28: uncleared rights warn, they do not block. The gate was
+  // unreachable in practice — the only screen that could record the
+  // acknowledgment refuses to do it for a web-search image — so a reviewer who
+  // wanted the picture had no way through at all.
   it.each(['UNKNOWN', 'PENDING', 'EXPIRED'])(
-    'blocks approval while %s rights on the drafted asset are unacknowledged',
+    'approves with unacknowledged %s rights on the drafted asset',
     async (status) => {
       const { service, candidates } = build(
         candidate({
@@ -261,18 +265,8 @@ describe('ContentEngineReviewService media gate (§30.22 Phase 1)', () => {
           mediaReviewRevision: 1,
         }),
       );
-      await expect(approve(service)).rejects.toMatchObject({
-        response: {
-          code: 'MEDIA_NOT_READY',
-          blockers: [
-            expect.objectContaining({
-              code: 'MEDIA_RIGHTS_ACKNOWLEDGMENT_REQUIRED',
-              rightsStatus: status,
-            }),
-          ],
-        },
-      });
-      expect(candidates.findOneAndUpdate).not.toHaveBeenCalled();
+      await expect(approve(service)).resolves.toBeDefined();
+      expect(candidates.findOneAndUpdate).toHaveBeenCalled();
     },
   );
 

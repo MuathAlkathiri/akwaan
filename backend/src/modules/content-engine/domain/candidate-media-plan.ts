@@ -439,14 +439,25 @@ function decorativeWarnings(
 }
 
 /**
- * The approved rights policy (§30.22 decision 6), for one resolved asset:
+ * The rights policy for one resolved asset:
  *
  * - CLEARED: nothing to report;
  * - BLOCKED: a hard blocker, never acknowledgeable;
- * - UNKNOWN / PENDING / EXPIRED on an asset the canonical draft will carry:
- *   blocking until an Admin acknowledges this exact asset at this exact
- *   status, then a non-blocking warning marked acknowledged;
- * - the same statuses on an asset the draft will not carry: a warning only.
+ * - UNKNOWN / PENDING / EXPIRED: a warning, whether or not the draft carries
+ *   the asset and whether or not anyone has acknowledged it.
+ *
+ * **Softened on the owner's instruction, 2026-11-28.** Until then an
+ * unacknowledged asset the draft would carry was a hard blocker (§30.22
+ * decision 6), which left web-search images unapprovable: the quick path
+ * refuses to acknowledge them by design, and no other screen calls the
+ * acknowledgment endpoint, so a reviewer who wanted the image had nowhere to
+ * record the decision. The owner chose to warn rather than block. The warning
+ * still says the rights are not cleared, the approval still records who made
+ * it, and BLOCKED is still a blocker — what is gone is the friction, which was
+ * the only thing standing between an approval and an image nobody licensed.
+ *
+ * §30.22 decision 6 in the roadmap still describes the old rule and has not
+ * been edited.
  *
  * Acknowledgment never changes the status itself.
  */
@@ -474,17 +485,9 @@ function rightsFindings(
   const acknowledged = Boolean(
     ack && ack.assetUrl?.trim() === url && ack.rightsStatus === status,
   );
-  if (includedInDraft && !acknowledged) {
-    blockers.push({
-      code: 'MEDIA_RIGHTS_ACKNOWLEDGMENT_REQUIRED',
-      slotKey: slot.slotKey,
-      severity: 'blocking',
-      rightsStatus: status,
-      acknowledged: false,
-      message: `Media rights are ${status}; an Admin must acknowledge this asset before approval or draft creation. Acknowledgment does not clear the rights.`,
-    });
-    return [];
-  }
+  const carried = includedInDraft
+    ? ' The canonical draft will carry it.'
+    : '';
   return [
     {
       code: 'MEDIA_RIGHTS_NOT_CLEARED',
@@ -493,8 +496,8 @@ function rightsFindings(
       rightsStatus: status,
       acknowledged,
       message: acknowledged
-        ? `Media rights are ${status}; an admin acknowledged this asset without clearing it.`
-        : `Media rights are ${status}; an admin may acknowledge this asset, which does not clear it.`,
+        ? `Media rights are ${status}; an admin acknowledged this asset without clearing it.${carried}`
+        : `Media rights are ${status} and nobody has cleared them; approving uses the asset anyway.${carried}`,
     },
   ];
 }

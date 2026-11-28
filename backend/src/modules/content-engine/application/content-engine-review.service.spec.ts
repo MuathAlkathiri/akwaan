@@ -230,24 +230,30 @@ describe('ContentEngineReviewService enforcement characterization', () => {
     const quick = async (current: Record<string, unknown>) =>
       (await build({ current, jobOverride: bombJob }).service.detail('candidate-1')).reviewEligibility.quickReview;
 
-    it('offers one click that also approves the image and acknowledges its unknown rights', async () => {
+    // Owner, 2026-11-28: uncleared rights warn rather than block, so the one
+    // click no longer has an acknowledgment to make and a web-search image is
+    // no longer sent to detailed review for its licence.
+    it('offers one click that also approves the image', async () => {
       expect(await quick(bomb())).toMatchObject({
         eligible: false,
         eligibleWithMediaSteps: true,
-        mediaSteps: [{ slotKey: 'item-image', review: true, acknowledgeRights: true }],
+        mediaSteps: [{ slotKey: 'item-image', review: true, acknowledgeRights: false }],
       });
     });
 
     it('asks only for what is still missing', async () => {
       const reviewed = { status: 'approved', assetUrl: URL, mediaReviewRevision: 1, actorId: 'a', actorEmail: 'a', at: 'x' };
-      expect((await quick(bomb({}, { review: reviewed }))).mediaSteps).toEqual([
-        { slotKey: 'item-image', review: false, acknowledgeRights: true },
-      ]);
+      expect((await quick(bomb({}, { review: reviewed }))).mediaSteps).toEqual([]);
+    });
+
+    it('takes a web-search image in one click like any other', async () => {
+      expect(await quick(bomb({}, { provenance: { acquisition: 'retrieve', provider: 'brave-search' } }))).toMatchObject({
+        eligibleWithMediaSteps: true,
+      });
     });
 
     it.each([
       ['an image a model saw the answer written in', { visualCheck: { status: 'leaks', evidence: 'HENRY 14' } }],
-      ['an image from a web search that states no licence', { provenance: { acquisition: 'retrieve', provider: 'brave-search' } }],
       ['blocked rights', { rights: { status: 'BLOCKED', source: 'media-rights' } }],
       ['no image at all', { status: 'planned', asset: null }],
     ])('sends %s to detailed review', async (_name, slotOver) => {
