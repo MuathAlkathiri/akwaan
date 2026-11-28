@@ -9,7 +9,7 @@
 - Pattern exclusions: live rankings, disputed unofficial records, and any edition named without its year.
 - Safety & Precision: Anchor every fact to a named edition and year.
 
-## Approved Canonical Families (27 Families — V1)
+## Approved Canonical Families (24 Families — V1)
 
 | # | Family | Arabic | Media | Answer Modes |
 |---|---|---|---|---|
@@ -30,16 +30,13 @@
 | 15 | `age-at-moment` | العمر في اللحظة | Text only | `closest` |
 | 16 | `years-between` | الفارق بين حدثين | Text only | `closest` |
 | 17 | `final-attendance` | حضور المباراة | Text only | `closest` |
-| 18 | `career-total` | إجمالي المسيرة | Text only | `closest` |
-| 19 | `top5-winners` | أكثر 5 تتويجًا | Text Layout | `ranking` |
-| 20 | `top5-scorers` | أفضل 5 هدافين | Text Layout | `ranking` |
-| 21 | `top5-appearances` | أكثر 5 مشاركة | Text Layout | `ranking` |
-| 22 | `top5-biggest-wins` | أكبر 5 انتصارات | Text Layout | `ranking` |
-| 23 | `top5-host-cities` | أكثر 5 استضافة | Text Layout | `ranking` |
-| 24 | `player-photo` | مين هذا اللاعب؟ | Image | `multiple_choice, match` |
-| 25 | `coach-photo` | مين هذا المدرب؟ | Image | `multiple_choice, match` |
-| 26 | `trophy-photo` | أي بطولة هذا كأسها؟ | Image | `multiple_choice, match` |
-| 27 | `lineup-flags` | خمّن الفريق من جنسيات لاعبيه | Composed picture | `multiple_choice, match` |
+| 18 | `top5-winners` | أكثر 5 تتويجًا | Text Layout | `ranking` |
+| 19 | `top5-scorers` | أفضل 5 هدافين | Text Layout | `ranking` |
+| 20 | `top5-biggest-wins` | أكبر 5 انتصارات | Text Layout | `ranking` |
+| 21 | `top5-host-cities` | أكثر 5 استضافة | Text Layout | `ranking` |
+| 22 | `player-photo` | مين هذا اللاعب؟ | Image | `multiple_choice, match` |
+| 23 | `coach-photo` | مين هذا المدرب؟ | Image | `multiple_choice, match` |
+| 24 | `lineup-flags` | خمّن الفريق من جنسيات لاعبيه | Composed picture | `multiple_choice, match` |
 
 > **Not a live Scope yet (owner, 2026-11-28).** السوبر الأوروبي is not defined
 > on the site today. Its catalog is written in full anyway so the engine knows

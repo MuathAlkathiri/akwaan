@@ -9,7 +9,7 @@
 - Pattern exclusions: current squad or coach without an effective date, live rankings, and disputed unofficial records.
 - Safety & Precision: Anchor every fact to a named tournament, match or year.
 
-## Approved Canonical Families (26 Families — V1)
+## Approved Canonical Families (25 Families — V1)
 
 | # | Family | Arabic | Media | Answer Modes |
 |---|---|---|---|---|
@@ -38,4 +38,3 @@
 | 23 | `top5-biggest-wins` | أكبر 5 انتصارات | Text Layout | `ranking` |
 | 24 | `player-photo` | مين هذا اللاعب؟ | Image | `multiple_choice, match` |
 | 25 | `coach-photo` | مين هذا المدرب؟ | Image | `multiple_choice, match` |
-| 26 | `trophy-photo` | أي بطولة هذا كأسها؟ | Image | `multiple_choice, match` |

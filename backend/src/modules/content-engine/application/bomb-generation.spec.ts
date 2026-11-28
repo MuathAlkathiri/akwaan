@@ -265,6 +265,20 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       expect(candidate.authoring?.mediaIntent?.kind).toBe('other');
     });
 
+    // Owner, 2026-11-28: an item died in review for repeating its own answer,
+    // because «إشبيلية» and «اشبيلية» differ only by a hamza. The grader folds
+    // them; the parser did not, so it kept both and the screen called the item
+    // a duplicate of itself.
+    it('folds two spellings the grader cannot tell apart', () => {
+      const [candidate] = parse({
+        acceptedAnswers: ['إشبيلية', 'اشبيلية', 'الهلال', 'هلال'],
+      });
+      expect(
+        (candidate.draft.answerPayload as { acceptedAnswers: string[] })
+          .acceptedAnswers,
+      ).toEqual(['إشبيلية', 'الهلال']);
+    });
+
     it('drops a repeated answer instead of grading it twice', () => {
       const [candidate] = parse({
         acceptedAnswers: ['فينغر', ' فينغر ', 'Wenger'],
@@ -482,20 +496,29 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       },
     );
 
-    it('accepts a changeable answer once it is pinned to a season in the prompt', () => {
+    // Owner, 2026-11-28: the picture is the question and the prompt is a bare
+    // instruction. Pinning the moment in the prompt used to be the way out of
+    // a changeable answer; it is now the clue the rule forbids, so the way out
+    // is to ask for something the picture names and that keeps its name.
+    it('refuses a prompt that pins a moment, because the date is a clue beside the picture', () => {
       const [candidate] = parse({
         angle: 'affiliation',
         timeAnchor: 'موسم 2003-04',
       });
-      const pinned = {
+      const authoring = candidate.authoring as Record<string, unknown>;
+      const dated = {
         prompt: { ar: 'وش النادي اللي درّبه هذا المدرب موسم 2003-04؟' },
         answerPayload: { mode: 'match', acceptedAnswers: ['أرسنال'] },
       };
-      const authoring = candidate.authoring as Record<string, unknown>;
-      expect(findings(pinned, { authoring })).toEqual([]);
-      expect(
-        findings(pinned, { authoring, severity: 'warning' }),
-      ).not.toContain('BOMB_TIME_ANCHOR_NOT_IN_PROMPT');
+      expect(findings(dated, { authoring })).toContain(
+        'BOMB_PROMPT_CARRIES_ITS_OWN_CLUE',
+      );
+
+      const named = {
+        prompt: { ar: 'مين هذا المدرب؟' },
+        answerPayload: { mode: 'match', acceptedAnswers: ['أرسين فينغر'] },
+      };
+      expect(findings(named)).toEqual([]);
     });
 
     it('warns when the item names a moment its prompt never mentions', () => {

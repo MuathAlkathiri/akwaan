@@ -75,8 +75,7 @@ records; label live or changing data with an effective date.
 | 25 | `top5-stadium-size` | أكبر 5 ملاعب | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 26 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
 | 27 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
-| 28 | `trophy-photo` | أي بطولة هذا كأسها؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 titles) · Bomb: Match (typed or spoken) |
-| 29 | `lineup-flags` | خمّن الفريق من جنسيات لاعبيه | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 teams) · Bomb: Match (typed or spoken) |
+| 28 | `lineup-flags` | خمّن الفريق من جنسيات لاعبيه | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 teams) · Bomb: Match (typed or spoken) |
 
 ---
 
@@ -592,24 +591,24 @@ records; label live or changing data with an effective date.
       ],
       "variants": [
         {
-          "key": "league",
-          "name": "الدوري",
-          "brief": "ألقاب الدوري"
+          "key": "titles",
+          "name": "الألقاب",
+          "brief": "عدد ألقاب الدوري"
         },
         {
-          "key": "domestic-cup",
-          "name": "الكأس",
-          "brief": "ألقاب الكأس المحلية"
+          "key": "back-to-back",
+          "name": "تتويج متتالٍ",
+          "brief": "ألقاب متتالية"
         },
         {
-          "key": "europe",
-          "name": "أوروبا",
-          "brief": "الألقاب القارية"
+          "key": "era",
+          "name": "حقبة",
+          "brief": "ألقاب حقبة واحدة"
         },
         {
-          "key": "all",
-          "name": "مجموع الألقاب",
-          "brief": "كل الألقاب"
+          "key": "runner-up",
+          "name": "الوصافة",
+          "brief": "مرات الحلول ثانيًا"
         }
       ],
       "capacity": 200
@@ -913,24 +912,24 @@ records; label live or changing data with an effective date.
       ],
       "variants": [
         {
-          "key": "league",
-          "name": "الدوري",
-          "brief": "ألقاب الدوري"
-        },
-        {
-          "key": "cup",
-          "name": "الكأس",
-          "brief": "ألقاب الكأس"
-        },
-        {
-          "key": "europe",
-          "name": "أوروبا",
-          "brief": "الألقاب القارية"
+          "key": "titles",
+          "name": "بعدد الألقاب",
+          "brief": "الأكثر تتويجًا بالدوري"
         },
         {
           "key": "recent",
           "name": "العقد الأخير",
-          "brief": "الألقاب الحديثة"
+          "brief": "ألقاب العقد الأخير"
+        },
+        {
+          "key": "era",
+          "name": "حقبة",
+          "brief": "الأكثر تتويجًا في حقبة"
+        },
+        {
+          "key": "runners-up",
+          "name": "الوصافة",
+          "brief": "الأكثر حلولًا ثانيًا"
         }
       ],
       "capacity": 200
@@ -1173,47 +1172,6 @@ records; label live or changing data with an effective date.
           "key": "touchline",
           "name": "على الخط",
           "brief": "صورة من جانب الملعب"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "trophy-photo",
-      "name": "أي بطولة هذا كأسها؟",
-      "description": "صورة كأس أو ميدالية، واللاعب يسمّي البطولة.",
-      "playerSolve": "شكل الكأس وحده يميّز كل بطولة.",
-      "modality": "image",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "EXCELLENT",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "multiple_choice",
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "league",
-          "name": "كأس الدوري",
-          "brief": "كأس بطولة محلية"
-        },
-        {
-          "key": "cup",
-          "name": "كأس محلية",
-          "brief": "كأس مسابقة الكأس"
-        },
-        {
-          "key": "continental",
-          "name": "قاري",
-          "brief": "كأس بطولة قارية"
-        },
-        {
-          "key": "medal",
-          "name": "ميدالية",
-          "brief": "ميدالية أو درع"
         }
       ],
       "capacity": 200

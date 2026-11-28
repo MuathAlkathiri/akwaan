@@ -8,7 +8,7 @@
 - `excludedChallengeTypeIds`: []
 - Safety & Precision: Anchor titles and stats to explicit seasons (e.g. Juventus 9 consecutive titles 2012-2020, Napoli 2022-23 Scudetto).
 
-## Approved Canonical Families (29 Families — V1)
+## Approved Canonical Families (28 Families — V1)
 
 | # | Family | Arabic | Media | Answer Modes |
 |---|---|---|---|---|
@@ -39,5 +39,4 @@
 | 25 | `top5-stadium-size` | أكبر 5 ملاعب | Text Layout | `ranking` |
 | 26 | `player-photo` | مين هذا اللاعب؟ | Image | `multiple_choice, match` |
 | 27 | `coach-photo` | مين هذا المدرب؟ | Image | `multiple_choice, match` |
-| 28 | `trophy-photo` | أي بطولة هذا كأسها؟ | Image | `multiple_choice, match` |
-| 29 | `lineup-flags` | خمّن الفريق من جنسيات لاعبيه | Composed picture | `multiple_choice, match` |
+| 28 | `lineup-flags` | خمّن الفريق من جنسيات لاعبيه | Composed picture | `multiple_choice, match` |

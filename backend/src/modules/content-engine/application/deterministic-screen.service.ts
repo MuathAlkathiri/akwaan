@@ -1276,14 +1276,28 @@ export class DeterministicScreenService {
       );
     }
 
-    // A changeable answer has to be pinned to a moment, in the prompt itself:
-    // "who does he play for" is right today and wrong after a transfer.
+    // The picture is the question and the prompt is a bare instruction (owner,
+    // 2026-11-28), so a date in the prompt is a clue standing beside the
+    // picture rather than in it — and a Bomb answer the picture cannot carry
+    // on its own is the wrong question, not a question needing a date.
+    const dated = prompt.match(/[0-9٠-٩]{4}/);
+    if (dated) {
+      findings.push(
+        blocking(
+          'BOMB_PROMPT_CARRIES_ITS_OWN_CLUE',
+          `the prompt pins a moment ("${dated[0]}"), which is a clue beside the picture; ask for what the picture names outright`,
+        ),
+      );
+    }
+
+    // A changeable answer is the wrong answer for Bomb: the picture shows a
+    // person, a crest, a stadium, and those keep their names.
     const unpinned = BOMB_UNPINNED_NOW.find((word) => prompt.includes(word));
     if (unpinned) {
       findings.push(
         blocking(
           'BOMB_ANSWER_NOT_PINNED_IN_TIME',
-          `the prompt asks about "${unpinned}", so its answer will change; name the season, year or event instead`,
+          `the prompt asks about "${unpinned}", so its answer will change; ask instead for something the picture names and that keeps its name`,
         ),
       );
     }
@@ -1299,7 +1313,7 @@ export class DeterministicScreenService {
       findings.push(
         warning(
           'BOMB_TIME_ANCHOR_NOT_IN_PROMPT',
-          `the item says its answer is true for "${anchor.trim()}", but the prompt does not say so; a player cannot know which moment is meant`,
+          `the item says its answer is only true for "${anchor.trim()}"; an answer that depends on a moment is not a Bomb answer, because the prompt may not carry the moment — ask for something the picture names outright`,
         ),
       );
     }

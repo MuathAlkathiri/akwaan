@@ -70,16 +70,13 @@ A single annual fixture that opens the European season. Content must prioritize 
 | 15 | `age-at-moment` | العمر في اللحظة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 16 | `years-between` | الفارق بين حدثين | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 17 | `final-attendance` | حضور المباراة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 18 | `career-total` | إجمالي المسيرة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 19 | `top5-winners` | أكثر 5 تتويجًا | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 20 | `top5-scorers` | أفضل 5 هدافين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 21 | `top5-appearances` | أكثر 5 مشاركة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 22 | `top5-biggest-wins` | أكبر 5 انتصارات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 23 | `top5-host-cities` | أكثر 5 استضافة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
-| 24 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
-| 25 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
-| 26 | `trophy-photo` | أي بطولة هذا كأسها؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 titles) · Bomb: Match (typed or spoken) |
-| 27 | `lineup-flags` | خمّن الفريق من جنسيات لاعبيه | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 teams) · Bomb: Match (typed or spoken) |
+| 18 | `top5-winners` | أكثر 5 تتويجًا | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 19 | `top5-scorers` | أفضل 5 هدافين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 20 | `top5-biggest-wins` | أكبر 5 انتصارات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 21 | `top5-host-cities` | أكثر 5 استضافة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 22 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
+| 23 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
+| 24 | `lineup-flags` | خمّن الفريق من جنسيات لاعبيه | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 teams) · Bomb: Match (typed or spoken) |
 
 ---
 
@@ -777,46 +774,6 @@ A single annual fixture that opens the European season. Content must prioritize 
       "capacity": 200
     },
     {
-      "familyKey": "career-total",
-      "name": "إجمالي المسيرة",
-      "description": "حصيلة لاعب في البطولة عبر مشاركاته.",
-      "playerSolve": "اضرب معدّل النسخة في عدد النسخ التي شارك فيها.",
-      "modality": "text",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "DO_NOT_FORCE",
-        "closest": "EXCELLENT"
-      },
-      "answerModes": [
-        "closest"
-      ],
-      "variants": [
-        {
-          "key": "goals",
-          "name": "الأهداف",
-          "brief": "أهداف البطولة"
-        },
-        {
-          "key": "appearances",
-          "name": "المباريات",
-          "brief": "عدد المباريات"
-        },
-        {
-          "key": "assists",
-          "name": "الصناعات",
-          "brief": "صناعات البطولة"
-        },
-        {
-          "key": "editions",
-          "name": "النسخ",
-          "brief": "عدد النسخ التي شارك فيها"
-        }
-      ],
-      "capacity": 200
-    },
-    {
       "familyKey": "top5-winners",
       "name": "أكثر 5 تتويجًا",
       "description": "قائمة أكثر خمسة فرق تتويجًا.",
@@ -892,46 +849,6 @@ A single annual fixture that opens the European season. Content must prioritize 
           "key": "country",
           "name": "من دولة",
           "brief": "هدافو دولة"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "top5-appearances",
-      "name": "أكثر 5 مشاركة",
-      "description": "قائمة أكثر خمسة لاعبين خوضًا للمباريات.",
-      "playerSolve": "طول المسيرة أهم من المستوى هنا.",
-      "modality": "text",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "DO_NOT_FORCE",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "ranking"
-      ],
-      "variants": [
-        {
-          "key": "players",
-          "name": "اللاعبون",
-          "brief": "أكثر اللاعبين مشاركة"
-        },
-        {
-          "key": "teams",
-          "name": "الفرق",
-          "brief": "الأكثر مشاركة من الفرق"
-        },
-        {
-          "key": "managers",
-          "name": "المدربون",
-          "brief": "أكثر المدربين مباريات"
-        },
-        {
-          "key": "goalkeepers",
-          "name": "الحراس",
-          "brief": "أكثر الحراس مشاركة"
         }
       ],
       "capacity": 200
@@ -1094,47 +1011,6 @@ A single annual fixture that opens the European season. Content must prioritize 
           "key": "touchline",
           "name": "على الخط",
           "brief": "صورة من جانب الملعب"
-        }
-      ],
-      "capacity": 200
-    },
-    {
-      "familyKey": "trophy-photo",
-      "name": "أي بطولة هذا كأسها؟",
-      "description": "صورة كأس أو ميدالية، واللاعب يسمّي البطولة.",
-      "playerSolve": "شكل الكأس وحده يميّز كل بطولة.",
-      "modality": "image",
-      "scalability": "HIGH",
-      "mechanicFit": {
-        "top-5": "DO_NOT_FORCE",
-        "read-your-opponent": "EXCELLENT",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "multiple_choice",
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "league",
-          "name": "كأس الدوري",
-          "brief": "كأس بطولة محلية"
-        },
-        {
-          "key": "cup",
-          "name": "كأس محلية",
-          "brief": "كأس مسابقة الكأس"
-        },
-        {
-          "key": "continental",
-          "name": "قاري",
-          "brief": "كأس بطولة قارية"
-        },
-        {
-          "key": "medal",
-          "name": "ميدالية",
-          "brief": "ميدالية أو درع"
         }
       ],
       "capacity": 200

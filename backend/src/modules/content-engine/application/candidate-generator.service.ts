@@ -1,3 +1,4 @@
+import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
@@ -1758,8 +1759,11 @@ export class CandidateGeneratorService {
       );
     }
 
-    // Case and surrounding space are not a different answer; the duplicate
-    // check uses a folded key but the authored spelling is what is kept.
+    // Two spellings the grader cannot tell apart are one answer, so the
+    // duplicate check folds them the way grading does — إشبيلية and اشبيلية
+    // differ by a hamza and nothing else. A lowercase key kept both, and the
+    // screen then killed the item for repeating its own answer (owner,
+    // 2026-11-28). The authored spelling of the first is what is kept.
     const seen = new Set<string>();
     const acceptedAnswers: string[] = [];
     for (const raw of Array.isArray(value.acceptedAnswers)
@@ -1767,8 +1771,8 @@ export class CandidateGeneratorService {
       : []) {
       const answer = text(raw);
       if (!answer) continue;
-      const key = answer.toLocaleLowerCase();
-      if (seen.has(key)) continue;
+      const key = normalizeAnswer(answer);
+      if (!key || seen.has(key)) continue;
       seen.add(key);
       acceptedAnswers.push(answer);
     }
@@ -1852,8 +1856,8 @@ export class CandidateGeneratorService {
       : []) {
       const answer = text(raw);
       if (!answer) continue;
-      const key = answer.toLocaleLowerCase();
-      if (seen.has(key)) continue;
+      const key = normalizeAnswer(answer);
+      if (!key || seen.has(key)) continue;
       seen.add(key);
       acceptedAnswers.push(answer);
     }
