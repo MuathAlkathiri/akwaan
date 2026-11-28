@@ -643,7 +643,7 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     expect(submitBtn).not.toBeDisabled();
 
     fireEvent.click(submitBtn);
-    fireEvent.click(screen.getByRole("button", { name: "تأكيد التوليد" }));
+   
     await screen.findByTestId("plan-drift-alert");
     expect(submitSpy).toHaveBeenCalledTimes(1);
     // Old preflight is invalidated so stale planDigest cannot be resubmitted
@@ -720,10 +720,9 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
 
     const submitBtn = await screen.findByTestId("button-submit-job");
     await waitFor(() => expect(submitBtn).not.toBeDisabled());
+    // No confirmation step any more: the button itself is the double-click.
     fireEvent.click(submitBtn);
-    const confirm = screen.getByRole("button", { name: "تأكيد التوليد" });
-    fireEvent.click(confirm);
-    fireEvent.click(confirm);
+    fireEvent.click(submitBtn);
     await waitFor(() => expect(runSpy).toHaveBeenCalledTimes(1));
     expect(submitSpy).toHaveBeenCalledTimes(1);
     expect(runSpy).toHaveBeenCalledWith("671000000000000000000099");
@@ -796,7 +795,7 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     render(<WithQueryClient><BatchSubmissionPanel /></WithQueryClient>);
     const button = await screen.findByTestId("button-submit-job");
     await waitFor(() => expect(button).toBeEnabled());
-    fireEvent.click(button); fireEvent.click(screen.getByRole("button", { name: "تأكيد التوليد" }));
+    fireEvent.click(button);
     await screen.findByText(/تعذر التأكد من نتيجة التشغيل/);
     expect(run).toHaveBeenCalledTimes(1); expect(run).toHaveBeenCalledWith("job-exact");
   });
@@ -1224,7 +1223,7 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     render(<WithQueryClient><BatchSubmissionPanel /></WithQueryClient>);
     const button = await screen.findByTestId("button-submit-job");
     await waitFor(() => expect(button).toBeEnabled());
-    fireEvent.click(button); fireEvent.click(screen.getByRole("button", { name: "تأكيد التوليد" }));
+    fireEvent.click(button);
     await screen.findByText(/تم العثور على دفعة مطابقة موجودة/);
     expect(run).not.toHaveBeenCalled();
   });
@@ -1735,7 +1734,7 @@ describe("Review Studio — independent batch identity (batchIntentId)", () => {
     const button = screen.getByTestId("button-submit-job");
     await waitFor(() => expect(button).toBeEnabled());
     fireEvent.click(button);
-    fireEvent.click(screen.getByRole("button", { name: "تأكيد التوليد" }));
+   
   };
 
   it("sends one intent to Preflight and Submit, then mints a new intent for the next Generate of identical parameters", async () => {

@@ -424,7 +424,7 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
       expect(options.specVersion).toBe(GENERATION_SPEC_VERSION);
       expect(options.limits).toMatchObject({
         minTargetCount: 1,
-        maxTargetCount: 10,
+        maxTargetCount: 40,
         maxBatchGuidanceLength: 1000,
       });
 

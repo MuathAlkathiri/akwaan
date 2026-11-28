@@ -4,7 +4,8 @@ import type { ResolvedAuthoringContext } from '../application/authoring-context.
 
 export const GENERATION_SPEC_VERSION = 'generation-spec-v1' as const;
 
-export const DEFAULT_BATCH_SIZE = 10;
+// 40 since 2026-11-28 (owner): one request should fill a review grid.
+export const DEFAULT_BATCH_SIZE = 40;
 export const MAX_SUPPORTED_BATCH_SIZE = 50;
 export const MAX_BATCH_GUIDANCE_LENGTH = 1000;
 export const OUTPUT_TOKENS_PER_CANDIDATE = 800;

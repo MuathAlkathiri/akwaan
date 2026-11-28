@@ -682,6 +682,12 @@ export function ContentEngineReviewWorkspace() {
     [clearSelectionAndUrlParam],
   );
 
+  // A new surface starts at its top; the browser otherwise keeps the old
+  // scroll offset and lands the reviewer on the footer.
+  useEffect(() => {
+    window.scrollTo?.({ top: 0 });
+  }, [activeSurface]);
+
   const activeFilterJobId = filters.jobId.trim();
   const activeFilterJobIdRef = useRef(activeFilterJobId);
   activeFilterJobIdRef.current = activeFilterJobId;
