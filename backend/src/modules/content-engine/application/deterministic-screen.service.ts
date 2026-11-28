@@ -76,7 +76,11 @@ export interface HistoricalScopeLoadResult {
 
 export interface HistoricalContentRecord {
   id: string;
-  sourceType: 'CANONICAL_READY' | 'CANONICAL_DRAFT' | 'APPROVED_CANDIDATE';
+  sourceType:
+    | 'CANONICAL_READY'
+    | 'CANONICAL_DRAFT'
+    | 'APPROVED_CANDIDATE'
+    | 'SETTLED_CANDIDATE';
   scopeKey?: string;
   worldKey?: string;
   draft: Record<string, unknown>;
@@ -109,6 +113,40 @@ const BOMB_UNPINNED_NOW = [
   'الآن',
   'هذا الموسم',
   'الموسم الحالي',
+] as const;
+
+/**
+ * A Bomb picture of a person is taken in that person's working clothes, so the
+ * club, the team and the national side are printed on the shirt, the badge and
+ * the training jacket. Asking which club a pictured person belongs to therefore
+ * asks for an answer the picture itself spells out, and the visual check
+ * rejects every photograph of them in turn: the batch of 2026-11-28 came back
+ * with no pictures at all for exactly this reason, every suggestion refused
+ * with "the badge on the jacket displays Bayern München".
+ *
+ * Nationality is safe and stays allowed ("من أي بلد هذا المدرب؟" cleared on the
+ * same batch), because nobody wears their passport. A crest, a trophy or a
+ * stadium may still be asked which club it belongs to — the answer names the
+ * pictured thing itself rather than a second entity beside it.
+ */
+const BOMB_PICTURED_PERSON = [
+  'المدرب',
+  'اللاعب',
+  'الحارس',
+  'المهاجم',
+  'المدافع',
+  'الحكم',
+  'النجم',
+  'الشخصية',
+] as const;
+
+const BOMB_WORN_AFFILIATION = [
+  'نادي',
+  'النادي',
+  'فريق',
+  'الفريق',
+  'منتخب',
+  'المنتخب',
 ] as const;
 
 export interface DeterministicScreenSession {
@@ -780,6 +818,70 @@ export class DeterministicScreenService {
         }
       }
 
+      // 4. Fetch candidates already put in front of the owner and not approved:
+      //    the ones rejected, and the ones left undecided in an earlier batch.
+      //    Until 2026-11-28 the comparison corpus held approved work only, so a
+      //    question the owner had rejected, or had simply not reached yet, was
+      //    invisible to the screen and came back in the next batch — which is
+      //    how the same Jürgen Klopp question was generated twice. These are
+      //    reported as warnings, not blockers: a question rejected over its
+      //    picture is a fair thing to generate again, and the owner decides.
+      if (this.candidates && this.jobs) {
+        // A candidate carries its job, not its Scope, so the Scope's jobs come
+        // first and the candidates are read against those.
+        const scopeJobs = await useMongoSession(
+          this.jobs.find({ worldKey, scopeKey }),
+          mongoSession,
+        )
+          .select('_id')
+          .sort({ createdAt: -1, _id: -1 })
+          .limit(200)
+          .lean()
+          .exec();
+        const scopeJobIds = scopeJobs.map((job) => String(job._id));
+
+        const settledRaw = scopeJobIds.length
+          ? await useMongoSession(
+              this.candidates.find({
+                jobId: { $in: scopeJobIds },
+                reviewStatus: { $in: ['rejected', 'pending'] },
+              }),
+              mongoSession,
+            )
+              .sort({ createdAt: -1, _id: -1 })
+              .limit(boundedLimit)
+              .lean()
+              .exec()
+          : [];
+
+        for (const cand of settledRaw) {
+          if (cand.publishedContentItemId) continue;
+          const candDraft = (cand.draft ?? {}) as Record<string, unknown>;
+          const candMetadata = candidateIdentityMetadata(
+            candDraft,
+            cand.authoring,
+          );
+          records.push({
+            id: cand.candidateId,
+            sourceType: 'SETTLED_CANDIDATE',
+            scopeKey,
+            worldKey,
+            draft: candDraft,
+            identity: extractContentIdentity({
+              scopeKey,
+              worldKey,
+              prompt: candDraft.prompt as any,
+              answerPayload: (candDraft.answerPayload ?? {}) as any,
+              mechanicPayload: candDraft.mechanicPayload as any,
+              media: candDraft.media as any,
+              revealMedia: candDraft.revealMedia as any,
+              metadata: candMetadata as any,
+            }),
+            contentHash: contentVersionHash(candDraft, candMetadata),
+          });
+        }
+      }
+
       this.registerHistoricalRecords(records, targetSession);
 
       const isTruncated = isCanonicalTruncated || isCandidateTruncated;
@@ -1286,6 +1388,22 @@ export class DeterministicScreenService {
         blocking(
           'BOMB_PROMPT_CARRIES_ITS_OWN_CLUE',
           `the prompt pins a moment ("${dated[0]}"), which is a clue beside the picture; ask for what the picture names outright`,
+        ),
+      );
+    }
+
+    const picturedPerson = BOMB_PICTURED_PERSON.find((word) =>
+      prompt.includes(`هذا ${word}`) || prompt.includes(`هذي ${word}`) ||
+      prompt.includes(`هذه ${word}`) || prompt.includes(`هالـ${word}`),
+    );
+    const wornAnswer = picturedPerson
+      ? BOMB_WORN_AFFILIATION.find((word) => prompt.includes(word))
+      : undefined;
+    if (picturedPerson && wornAnswer) {
+      findings.push(
+        blocking(
+          'BOMB_ANSWER_WORN_IN_THE_PICTURE',
+          `the picture shows ${picturedPerson} and the answer is their ${wornAnswer}, which the shirt or badge in any photograph of them spells out; ask what the picture names about them instead (their name, their nationality)`,
         ),
       );
     }
@@ -1897,6 +2015,18 @@ export class DeterministicScreenService {
       }
 
       if (comparison.result === 'DUPLICATE') {
+        // A question the owner rejected, or left undecided, is a repeat worth
+        // seeing — not a blocker. Rejections carry no reason the screen can
+        // read, so a question rejected over its picture must stay regenerable.
+        if (record.sourceType === 'SETTLED_CANDIDATE') {
+          findings.push(
+            warning(
+              'REPEAT_OF_UNAPPROVED_CANDIDATE',
+              `Same question as candidate ${record.id}, which was generated for this Scope before and not approved: ${comparison.explanation}`,
+            ),
+          );
+          continue;
+        }
         const code =
           record.sourceType === 'CANONICAL_READY'
             ? 'DUPLICATE_HISTORICAL_CONTENT'
@@ -1910,6 +2040,15 @@ export class DeterministicScreenService {
           ),
         );
       } else if (comparison.result === 'POTENTIAL_OVERLAP') {
+        if (record.sourceType === 'SETTLED_CANDIDATE') {
+          findings.push(
+            warning(
+              'REPEAT_OF_UNAPPROVED_CANDIDATE',
+              `Close to candidate ${record.id}, generated for this Scope before and not approved: ${comparison.explanation}`,
+            ),
+          );
+          continue;
+        }
         const code =
           record.sourceType === 'CANONICAL_READY'
             ? 'POTENTIAL_OVERLAP_HISTORICAL_CONTENT'
