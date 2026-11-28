@@ -19,6 +19,18 @@ the screen refuses it. An answer that is only true at a moment is the wrong
 answer for Bomb: the picture shows a person, a crest, a stadium, a trophy, and
 those keep their names. Ask for the name the picture carries.
 
+**Never ask a pictured person which club, team or national side they belong
+to.** A photograph of a footballer or a coach is taken in their working clothes,
+so the badge is on the chest and the sponsor on the sleeve: the answer is
+printed inside the picture, and the visual check refuses every photograph of
+them in turn. On 2026-11-28 a whole champions-league batch came back with no
+pictures at all for this one reason — every suggestion refused with «the badge
+on the jacket displays Bayern München». Ask instead for what the person carries
+invisibly: their name, or their nationality («من أي بلد هذا المدرب؟» cleared on
+that same batch). A crest, a trophy or a stadium may still be asked which club
+it belongs to, because there the answer names the pictured thing itself rather
+than a second thing standing beside it.
+
 ## Item Structure
 1 Prompt (Text). Exactly 1 image.
 

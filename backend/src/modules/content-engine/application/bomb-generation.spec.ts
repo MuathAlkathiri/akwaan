@@ -534,6 +534,31 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       ).toContain('BOMB_TIME_ANCHOR_NOT_IN_PROMPT');
     });
 
+    it('blocks asking a pictured person for an answer their shirt spells out', () => {
+      // The batch of 2026-11-28 came back with no pictures at all because of
+      // this shape: every photograph of the coach wore the answer.
+      expect(
+        findings({
+          prompt: { ar: 'من أي نادي جاء هذا المدرب إلى مانشستر سيتي؟' },
+        }),
+      ).toContain('BOMB_ANSWER_WORN_IN_THE_PICTURE');
+      expect(
+        findings({ prompt: { ar: 'مع أي منتخب لعب هذا اللاعب؟' } }),
+      ).toContain('BOMB_ANSWER_WORN_IN_THE_PICTURE');
+    });
+
+    it('leaves nationality and the crest itself alone', () => {
+      // "من أي بلد هذا المدرب؟" was the one card in that batch that kept its
+      // picture, and a crest answers for itself rather than for someone beside
+      // it.
+      expect(findings({ prompt: { ar: 'من أي بلد هذا المدرب؟' } })).not.toContain(
+        'BOMB_ANSWER_WORN_IN_THE_PICTURE',
+      );
+      expect(findings({ prompt: { ar: 'لأي نادي هذا الشعار؟' } })).not.toContain(
+        'BOMB_ANSWER_WORN_IN_THE_PICTURE',
+      );
+    });
+
     it('blocks a prompt too long to read at a glance', () => {
       const long = 'من هذا المدرب الذي '.repeat(5);
       expect([...long.trim()].length).toBeGreaterThanOrEqual(

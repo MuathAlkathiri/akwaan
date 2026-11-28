@@ -53,6 +53,15 @@ function answerOf(candidate: ReviewCandidate): string {
   return "—";
 }
 
+/** A question generated for this Scope before and never approved. The screen
+ *  reports it as a warning rather than a blocker, so the card has to say it
+ *  outright or the repeat goes through unnoticed — which is how the same
+ *  Jürgen Klopp question reached two batches running. */
+const isRepeat = (candidate: ReviewCandidate): boolean =>
+  (candidate.findings ?? []).some(
+    (finding) => finding.code === "REPEAT_OF_UNAPPROVED_CANDIDATE",
+  );
+
 const canGoInOneClick = (candidate: ReviewCandidate): boolean => {
   const quick = candidate.reviewEligibility?.quickReview;
   return Boolean(quick?.eligible || quick?.eligibleWithMediaSteps);
@@ -242,6 +251,11 @@ export function BatchQuickReview({
                     <p className="text-xs text-destructive">ما فيه مقترحات نظيفة؛ افتح التفاصيل وارفع صورة.</p>
                   )}
                 </div>
+              )}
+              {isRepeat(candidate) && (
+                <p className="rounded bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-900">
+                  مكرر: هذا السؤال جا في دفعة سابقة وما اعتمدته
+                </p>
               )}
               <p className="font-semibold leading-snug">{candidate.draft?.prompt?.ar ?? "—"}</p>
               <p className="rounded bg-muted px-2 py-1 text-sm" data-testid="batch-card-answer">
