@@ -9,7 +9,7 @@
 - Pattern exclusions: live rankings, disputed unofficial records, and any edition named without its year.
 - Safety & Precision: Anchor every fact to a named edition and year.
 
-## Approved Canonical Families (26 Families — V1)
+## Approved Canonical Families (27 Families — V1)
 
 | # | Family | Arabic | Media | Answer Modes |
 |---|---|---|---|---|
@@ -39,3 +39,11 @@
 | 24 | `player-photo` | مين هذا اللاعب؟ | Image | `multiple_choice, match` |
 | 25 | `coach-photo` | مين هذا المدرب؟ | Image | `multiple_choice, match` |
 | 26 | `trophy-photo` | أي بطولة هذا كأسها؟ | Image | `multiple_choice, match` |
+| 27 | `lineup-flags` | خمّن الفريق من جنسيات لاعبيه | Composed picture | `multiple_choice, match` |
+
+> **Not a live Scope yet (owner, 2026-11-28).** السوبر الأوروبي is not defined
+> on the site today. Its catalog is written in full anyway so the engine knows
+> the Scope exists and can author for it the day the owner decides to put it
+> on the board. It is one match a year, so its real material is thinner than a
+> catalog this size suggests — expect its questions to run out before the
+> other Scopes'. Keep it as it is; do not trim it and do not activate it.

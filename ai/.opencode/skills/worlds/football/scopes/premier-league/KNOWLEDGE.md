@@ -76,6 +76,7 @@ records; label live or changing data with an effective date.
 | 26 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
 | 27 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
 | 28 | `trophy-photo` | أي بطولة هذا كأسها؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 titles) · Bomb: Match (typed or spoken) |
+| 29 | `lineup-flags` | خمّن الفريق من جنسيات لاعبيه | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 teams) · Bomb: Match (typed or spoken) |
 
 ---
 
@@ -1213,6 +1214,57 @@ records; label live or changing data with an effective date.
           "key": "medal",
           "name": "ميدالية",
           "brief": "ميدالية أو درع"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "lineup-flags",
+      "name": "خمّن الفريق من جنسيات لاعبيه",
+      "description": "تشكيلة على الملعب، كل لاعب ممثَّل بعلم بلده بدل اسمه، واللاعب يحدد الفريق.",
+      "playerSolve": "ابدأ من العلم النادر في التشكيلة؛ واحد منها يضيّق الاحتمالات بسرعة.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "starting-eleven",
+          "name": "التشكيلة الأساسية",
+          "brief": "أحد عشر علمًا على الملعب"
+        },
+        {
+          "key": "title-season",
+          "name": "موسم التتويج",
+          "brief": "تشكيلة موسم فاز فيه الفريق"
+        },
+        {
+          "key": "attack-line",
+          "name": "الخط الأمامي",
+          "brief": "أعلام المهاجمين وحدهم"
+        },
+        {
+          "key": "defence-line",
+          "name": "الخط الخلفي",
+          "brief": "أعلام المدافعين والحارس"
+        },
+        {
+          "key": "one-match",
+          "name": "مباراة واحدة",
+          "brief": "تشكيلة مباراة بعينها"
+        },
+        {
+          "key": "current",
+          "name": "تشكيلة اليوم",
+          "brief": "أعلام الجيل الحالي"
         }
       ],
       "capacity": 200
