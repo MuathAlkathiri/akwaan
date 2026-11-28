@@ -265,6 +265,20 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       expect(candidate.authoring?.mediaIntent?.kind).toBe('other');
     });
 
+    // Owner, 2026-11-28: an item died in review for repeating its own answer,
+    // because «إشبيلية» and «اشبيلية» differ only by a hamza. The grader folds
+    // them; the parser did not, so it kept both and the screen called the item
+    // a duplicate of itself.
+    it('folds two spellings the grader cannot tell apart', () => {
+      const [candidate] = parse({
+        acceptedAnswers: ['إشبيلية', 'اشبيلية', 'الهلال', 'هلال'],
+      });
+      expect(
+        (candidate.draft.answerPayload as { acceptedAnswers: string[] })
+          .acceptedAnswers,
+      ).toEqual(['إشبيلية', 'الهلال']);
+    });
+
     it('drops a repeated answer instead of grading it twice', () => {
       const [candidate] = parse({
         acceptedAnswers: ['فينغر', ' فينغر ', 'Wenger'],
