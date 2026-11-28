@@ -7,3 +7,35 @@
 - Excluded: domestic leagues, Europa League, youth events, and unstable live claims without dates.
 - `excludedChallengeTypeIds`: []
 - Pattern exclusions: coefficient or qualification grouping without season context.
+
+## Approved Canonical Families (27 Families — V1)
+
+| # | Family | Arabic | Media | Answer Modes |
+|---|---|---|---|---|
+| 1 | `winner-by-edition` | بطل النسخة | Text Layout | `multiple_choice` |
+| 2 | `final-venue` | ملعب النهائي | Text Layout | `multiple_choice` |
+| 3 | `career-path` | مسار اللاعب | Text Layout | `multiple_choice` |
+| 4 | `crest-recognition` | شعار النادي | Image | `multiple_choice` |
+| 5 | `iconic-moment` | اللحظة المشهورة | Image | `multiple_choice` |
+| 6 | `manager-titles` | المدرب والتتويج | Text Layout | `multiple_choice` |
+| 7 | `odd-one-out` | الشاذ من أربعة | Text Layout | `multiple_choice` |
+| 8 | `before-after` | أيهما قبل | Text Layout | `multiple_choice` |
+| 9 | `name-fragment` | جزء من الاسم | Text Layout | `multiple_choice` |
+| 10 | `host-recall` | المستضيف | Text Layout | `multiple_choice` |
+| 11 | `title-count-choice` | كم بطولة | Text Layout | `multiple_choice, closest` |
+| 12 | `edition-goals-choice` | كم هدف في النسخة | Text Layout | `multiple_choice, closest` |
+| 13 | `bomb-winners` | سمِّ الأبطال | Composed picture | `match` |
+| 14 | `bomb-finalists` | سمِّ أصحاب النهائيات | Composed picture | `match` |
+| 15 | `bomb-hosts` | سمِّ المستضيفين | Composed picture | `match` |
+| 16 | `bomb-scorers` | سمِّ الهدافين | Composed picture | `match` |
+| 17 | `event-year` | سنة الحدث | Text only | `closest` |
+| 18 | `goal-minute` | دقيقة الهدف | Text only | `closest` |
+| 19 | `age-at-moment` | العمر في اللحظة | Text only | `closest` |
+| 20 | `years-between` | الفارق بين حدثين | Text only | `closest` |
+| 21 | `final-attendance` | حضور المباراة | Text only | `closest` |
+| 22 | `career-total` | إجمالي المسيرة | Text only | `closest` |
+| 23 | `top5-winners` | أكثر 5 تتويجًا | Text Layout | `ranking` |
+| 24 | `top5-scorers` | أفضل 5 هدافين | Text Layout | `ranking` |
+| 25 | `top5-appearances` | أكثر 5 مشاركة | Text Layout | `ranking` |
+| 26 | `top5-biggest-wins` | أكبر 5 انتصارات | Text Layout | `ranking` |
+| 27 | `top5-host-cities` | أكثر 5 استضافة | Text Layout | `ranking` |

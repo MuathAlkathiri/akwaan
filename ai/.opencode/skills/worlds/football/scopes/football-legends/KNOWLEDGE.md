@@ -38,3 +38,1175 @@ A global celebration of the greatest figures in football history across eras, em
 ## Ambiguity Traps & Exclusions
 - Ensure questions test recognizable legend milestones rather than minute statistics.
 - Avoid obscure journeymen; maintain an undeniable "Legend" threshold.
+
+---
+
+## Mechanic Compatibility Matrix
+
+| # | Family Slug | Arabic Name | أفضل 5 | RYO | Bomb | Closest | Primary Media | Typical Phone Interaction |
+|---|---|---|:---:|:---:|:---:|:---:|---|---|
+| 1 | `career-path` | مسار اللاعب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
+| 2 | `player-nickname` | كنية اللاعب | DO_NOT_FORCE | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
+| 3 | `position-recall` | المركز | DO_NOT_FORCE | **GOOD** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 positions) |
+| 4 | `national-team` | المنتخب | DO_NOT_FORCE | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | Text Layout | Multiple Choice (4 teams) |
+| 5 | `ballon-dor` | الكرة الذهبية | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
+| 6 | `iconic-moment` | اللحظة المشهورة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Image | Multiple Choice (4 options) |
+| 7 | `name-fragment` | جزء من الاسم | DO_NOT_FORCE | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | Text Layout | Multiple Choice (4 names) |
+| 8 | `odd-player-out` | اللاعب الشاذ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
+| 9 | `before-after` | أيهما قبل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 10 | `manager-after` | من اللعب للتدريب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 11 | `shirt-number` | الرقم | DO_NOT_FORCE | **GOOD** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 numbers) |
+| 12 | `title-count-choice` | كم لقبًا | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | Text Layout | Multiple Choice (4 numbers) |
+| 13 | `season-goals-choice` | كم هدف في موسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | Text Layout | Multiple Choice (4 numbers) |
+| 14 | `bomb-ballon-dor` | سمِّ أصحاب الكرة الذهبية | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
+| 15 | `bomb-club-legends` | سمِّ أساطير النادي | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
+| 16 | `bomb-country-legends` | سمِّ أساطير المنتخب | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
+| 17 | `bomb-position` | سمِّ من مركز | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed or spoken) |
+| 18 | `event-year` | سنة الحدث | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 19 | `age-at-moment` | العمر في اللحظة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 20 | `career-total` | إجمالي المسيرة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 21 | `years-between` | الفارق بين حدثين | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 22 | `caps-count` | المباريات الدولية | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 23 | `goal-minute` | دقيقة الهدف | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 24 | `top5-scorers` | أفضل 5 هدافين | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 25 | `top5-ballon-dor` | أكثر 5 بالكرة الذهبية | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 26 | `top5-appearances` | أكثر 5 مشاركة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 27 | `top5-transfer-fees` | أغلى 5 صفقات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 28 | `top5-trophies` | أكثر 5 تتويجًا | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+
+---
+
+## Machine-Readable Family Catalog
+
+الكتلة أدناه هي الصورة المهيكلة لعوائل هذا السكوب. أعمدتها الأربعة هي لوح العالم كما يحدده §3.1 من الرودماب: توقيع كرة القدم «أفضل 5» مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. وُضعت هنا ليفحص المحرك هويات العوائل وملاءمتها للميكانيكيات دون قراءة نثر غير مهيكل.
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "football.football-legends",
+  "families": [
+    {
+      "familyKey": "career-path",
+      "name": "مسار اللاعب",
+      "description": "سلسلة أندية مرّ عليها لاعب بالترتيب.",
+      "playerSolve": "اقرأ السلسلة من أولها؛ النادي الأول غالبًا يحسمها.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "three-clubs",
+          "name": "ثلاثة أندية",
+          "brief": "مسار من ثلاث محطات"
+        },
+        {
+          "key": "four-clubs",
+          "name": "أربعة أندية",
+          "brief": "مسار أطول"
+        },
+        {
+          "key": "one-club-man",
+          "name": "ابن النادي",
+          "brief": "لاعب ما غادر ناديه"
+        },
+        {
+          "key": "two-countries",
+          "name": "دولتان",
+          "brief": "مسار بين دوريين"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "player-nickname",
+      "name": "كنية اللاعب",
+      "description": "لقب ارتبط بلاعب بين الجماهير.",
+      "playerSolve": "الكنية تصف صفة فيه: سرعة، قامة، بلد.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "speed",
+          "name": "السرعة",
+          "brief": "كنى ارتبطت بالسرعة"
+        },
+        {
+          "key": "country",
+          "name": "البلد",
+          "brief": "كنى من الجنسية"
+        },
+        {
+          "key": "style",
+          "name": "الأسلوب",
+          "brief": "كنى من طريقة اللعب"
+        },
+        {
+          "key": "era",
+          "name": "الحقبة",
+          "brief": "كنى حقبة معينة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "position-recall",
+      "name": "المركز",
+      "description": "مركز لعب فيه لاعب معروف.",
+      "playerSolve": "فكّر في موقعه على الملعب لا في أهدافه.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "defender",
+          "name": "مدافع",
+          "brief": "لاعبو الخط الخلفي"
+        },
+        {
+          "key": "midfield",
+          "name": "وسط",
+          "brief": "صنّاع اللعب"
+        },
+        {
+          "key": "winger",
+          "name": "جناح",
+          "brief": "لاعبو الأطراف"
+        },
+        {
+          "key": "keeper",
+          "name": "حارس",
+          "brief": "حراس المرمى"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "national-team",
+      "name": "المنتخب",
+      "description": "منتخب لعب له لاعب معروف.",
+      "playerSolve": "ابدأ من الاسم وجنسيته الظاهرة ثم تحقق.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "europe",
+          "name": "أوروبا",
+          "brief": "لاعبو منتخبات أوروبية"
+        },
+        {
+          "key": "south-america",
+          "name": "أمريكا الجنوبية",
+          "brief": "لاعبو الجنوب"
+        },
+        {
+          "key": "africa",
+          "name": "أفريقيا",
+          "brief": "لاعبو أفريقيا"
+        },
+        {
+          "key": "arab",
+          "name": "عربي",
+          "brief": "لاعبو منتخبات عربية"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "ballon-dor",
+      "name": "الكرة الذهبية",
+      "description": "جائزة فردية ومن نالها.",
+      "playerSolve": "الفائزون قليلون؛ ثبّت الحقبة أولًا.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "winner",
+          "name": "الفائز",
+          "brief": "من نال الجائزة"
+        },
+        {
+          "key": "year",
+          "name": "السنة",
+          "brief": "سنة التتويج"
+        },
+        {
+          "key": "runner-up",
+          "name": "الوصيف",
+          "brief": "من حلّ ثانيًا"
+        },
+        {
+          "key": "first-from",
+          "name": "أول من بلده",
+          "brief": "أول فائز من دولته"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "iconic-moment",
+      "name": "اللحظة المشهورة",
+      "description": "لحظة ارتبطت بلاعب بعينه.",
+      "playerSolve": "استرجعها بالاحتفال أو بالمباراة.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "goal",
+          "name": "هدف",
+          "brief": "هدف ارتبط باسمه"
+        },
+        {
+          "key": "celebration",
+          "name": "احتفال",
+          "brief": "احتفال يعرفه الجميع"
+        },
+        {
+          "key": "farewell",
+          "name": "وداع",
+          "brief": "مباراة الاعتزال"
+        },
+        {
+          "key": "debut",
+          "name": "أول ظهور",
+          "brief": "أول مباراة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "name-fragment",
+      "name": "جزء من الاسم",
+      "description": "جزء من اسم لاعب، واللاعب يكمّله.",
+      "playerSolve": "الاسم الشهير بين الجماهير هو المطلوب غالبًا.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "first-name",
+          "name": "الاسم الأول",
+          "brief": "اللقب معطى"
+        },
+        {
+          "key": "surname",
+          "name": "اللقب",
+          "brief": "الاسم معطى"
+        },
+        {
+          "key": "full-name",
+          "name": "الاسم الكامل",
+          "brief": "الاسم الرسمي"
+        },
+        {
+          "key": "initials",
+          "name": "الحروف الأولى",
+          "brief": "حروف الاسم"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "odd-player-out",
+      "name": "اللاعب الشاذ",
+      "description": "أربعة لاعبين تجمعهم صفة إلا واحدًا.",
+      "playerSolve": "استنتج الصفة من ثلاثة ثم امشِ على الرابع.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "no-world-cup",
+          "name": "بلا مونديال",
+          "brief": "من لم يتوّج بكأس العالم"
+        },
+        {
+          "key": "position",
+          "name": "مركز مختلف",
+          "brief": "لاعب من مركز آخر"
+        },
+        {
+          "key": "country",
+          "name": "دولة مختلفة",
+          "brief": "لاعب من دولة أخرى"
+        },
+        {
+          "key": "era",
+          "name": "حقبة مختلفة",
+          "brief": "لاعب من حقبة أخرى"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "before-after",
+      "name": "أيهما قبل",
+      "description": "حدثان في مسيرتي لاعبين، واللاعب يرتّبهما.",
+      "playerSolve": "اربط كل حدث بحقبة تعرفها ثم قارن.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "two-debuts",
+          "name": "أول ظهور",
+          "brief": "أي لاعب ظهر أولًا"
+        },
+        {
+          "key": "two-retirements",
+          "name": "اعتزالان",
+          "brief": "أي اعتزال سبق"
+        },
+        {
+          "key": "two-transfers",
+          "name": "انتقالان",
+          "brief": "أي انتقال سبق"
+        },
+        {
+          "key": "two-awards",
+          "name": "جائزتان",
+          "brief": "أي تتويج فردي سبق"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "manager-after",
+      "name": "من اللعب للتدريب",
+      "description": "لاعب صار مدربًا، واللاعب يربطه بناديه.",
+      "playerSolve": "لاعب كبير لا يعني مدربًا كبيرًا؛ تذكّر الوجوه.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "which-club",
+          "name": "أي نادٍ",
+          "brief": "النادي الذي درّبه"
+        },
+        {
+          "key": "national",
+          "name": "منتخب",
+          "brief": "منتخب درّبه"
+        },
+        {
+          "key": "same-club",
+          "name": "نفس ناديه",
+          "brief": "درّب ناديه السابق"
+        },
+        {
+          "key": "never",
+          "name": "لم يدرّب",
+          "brief": "من لم يتجه للتدريب"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "shirt-number",
+      "name": "الرقم",
+      "description": "رقم قميص ارتبط بلاعب.",
+      "playerSolve": "الرقم الذي صار يُذكر باسمه هو المقصود.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "career-number",
+          "name": "رقم المسيرة",
+          "brief": "الرقم الذي لازمه"
+        },
+        {
+          "key": "retired",
+          "name": "رقم معلّق",
+          "brief": "رقم اعتزل معه"
+        },
+        {
+          "key": "changed",
+          "name": "رقم تغيّر",
+          "brief": "رقم اختلف بين ناديين"
+        },
+        {
+          "key": "national",
+          "name": "رقم المنتخب",
+          "brief": "رقمه مع منتخبه"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "title-count-choice",
+      "name": "كم لقبًا",
+      "description": "عدد ألقاب لاعب، بأربعة خيارات.",
+      "playerSolve": "قرّب العدد من لاعب تعرف رصيده ثم عدّل.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "individual",
+          "name": "فردية",
+          "brief": "الجوائز الفردية"
+        },
+        {
+          "key": "league",
+          "name": "الدوري",
+          "brief": "ألقاب الدوري"
+        },
+        {
+          "key": "europe",
+          "name": "أوروبا",
+          "brief": "الألقاب القارية"
+        },
+        {
+          "key": "all",
+          "name": "المجموع",
+          "brief": "كل الألقاب"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "season-goals-choice",
+      "name": "كم هدف في موسم",
+      "description": "حصيلة لاعب في موسم محدد، بأربعة خيارات.",
+      "playerSolve": "اربطها بموسم تتذكره: هل كان موسمه الكبير؟",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "best-season",
+          "name": "أفضل موسم",
+          "brief": "موسمه الأعلى تسجيلًا"
+        },
+        {
+          "key": "record",
+          "name": "رقم قياسي",
+          "brief": "موسم قياسي"
+        },
+        {
+          "key": "debut",
+          "name": "موسم أول",
+          "brief": "أول موسم"
+        },
+        {
+          "key": "last",
+          "name": "موسم أخير",
+          "brief": "آخر موسم"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "bomb-ballon-dor",
+      "name": "سمِّ أصحاب الكرة الذهبية",
+      "description": "سلسلة سريعة: لاعبون نالوا الجائزة.",
+      "playerSolve": "امشِ على العقود من الأحدث للأقدم.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "all-time",
+          "name": "كل الفائزين",
+          "brief": "أي فائز"
+        },
+        {
+          "key": "decade",
+          "name": "عقد واحد",
+          "brief": "فائزو عقد"
+        },
+        {
+          "key": "country",
+          "name": "من دولة",
+          "brief": "فائزون من دولة"
+        },
+        {
+          "key": "multiple",
+          "name": "أكثر من مرة",
+          "brief": "من نالها مرارًا"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "bomb-club-legends",
+      "name": "سمِّ أساطير النادي",
+      "description": "سلسلة سريعة: لاعبون كبار لعبوا لنادٍ واحد.",
+      "playerSolve": "ابدأ بالحقبة التي تعرفها ثم توسّع.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "big-club",
+          "name": "نادٍ كبير",
+          "brief": "أساطير نادٍ كبير"
+        },
+        {
+          "key": "era",
+          "name": "حقبة",
+          "brief": "أساطير حقبة"
+        },
+        {
+          "key": "position",
+          "name": "مركز",
+          "brief": "أساطير مركز"
+        },
+        {
+          "key": "captains",
+          "name": "القادة",
+          "brief": "من حمل الشارة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "bomb-country-legends",
+      "name": "سمِّ أساطير المنتخب",
+      "description": "سلسلة سريعة: لاعبون كبار من منتخب واحد.",
+      "playerSolve": "ابدأ بالجيل الذهبي للمنتخب.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "country",
+          "name": "دولة واحدة",
+          "brief": "أساطير دولة"
+        },
+        {
+          "key": "generation",
+          "name": "جيل",
+          "brief": "جيل واحد"
+        },
+        {
+          "key": "world-cup",
+          "name": "المونديال",
+          "brief": "من شارك في كأس العالم"
+        },
+        {
+          "key": "captains",
+          "name": "القادة",
+          "brief": "قادة المنتخب"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "bomb-position",
+      "name": "سمِّ من مركز",
+      "description": "سلسلة سريعة: لاعبون كبار في مركز واحد.",
+      "playerSolve": "تنقّل بين الدوريات لا بين المراكز.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "keepers",
+          "name": "الحراس",
+          "brief": "حراس كبار"
+        },
+        {
+          "key": "defenders",
+          "name": "المدافعون",
+          "brief": "مدافعون كبار"
+        },
+        {
+          "key": "midfield",
+          "name": "الوسط",
+          "brief": "صنّاع كبار"
+        },
+        {
+          "key": "strikers",
+          "name": "المهاجمون",
+          "brief": "مهاجمون كبار"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "event-year",
+      "name": "سنة الحدث",
+      "description": "سنة وقوع حدث في مسيرة لاعب.",
+      "playerSolve": "ثبّت الحقبة أولًا ثم ضيّق داخلها.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "debut",
+          "name": "أول ظهور",
+          "brief": "سنة أول مباراة"
+        },
+        {
+          "key": "retirement",
+          "name": "الاعتزال",
+          "brief": "سنة الاعتزال"
+        },
+        {
+          "key": "big-transfer",
+          "name": "صفقة كبيرة",
+          "brief": "سنة انتقال كبير"
+        },
+        {
+          "key": "award",
+          "name": "جائزة",
+          "brief": "سنة تتويج فردي"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "age-at-moment",
+      "name": "العمر في اللحظة",
+      "description": "عمر لاعب لحظة حدث معروف.",
+      "playerSolve": "احسب من سنة ميلاده التقريبية إلى سنة الحدث.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "debut",
+          "name": "أول ظهور",
+          "brief": "العمر في أول مباراة"
+        },
+        {
+          "key": "first-title",
+          "name": "أول لقب",
+          "brief": "العمر عند أول تتويج"
+        },
+        {
+          "key": "retirement",
+          "name": "الاعتزال",
+          "brief": "العمر عند الاعتزال"
+        },
+        {
+          "key": "last-goal",
+          "name": "آخر هدف",
+          "brief": "العمر عند آخر هدف"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "career-total",
+      "name": "إجمالي المسيرة",
+      "description": "حصيلة لاعب عبر مسيرته كاملة.",
+      "playerSolve": "اضرب معدّل الموسم في عدد المواسم.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "goals",
+          "name": "الأهداف",
+          "brief": "أهداف المسيرة"
+        },
+        {
+          "key": "appearances",
+          "name": "المباريات",
+          "brief": "عدد المباريات"
+        },
+        {
+          "key": "assists",
+          "name": "الصناعات",
+          "brief": "صناعات المسيرة"
+        },
+        {
+          "key": "trophies",
+          "name": "الألقاب",
+          "brief": "مجموع الألقاب"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "years-between",
+      "name": "الفارق بين حدثين",
+      "description": "عدد السنوات بين حدثين في مسيرة لاعب.",
+      "playerSolve": "ثبّت أحد الحدثين ثم قِس المسافة للثاني.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "career-length",
+          "name": "طول المسيرة",
+          "brief": "من أول مباراة لآخرها"
+        },
+        {
+          "key": "between-titles",
+          "name": "بين لقبين",
+          "brief": "سنوات بين تتويجين"
+        },
+        {
+          "key": "at-one-club",
+          "name": "في نادٍ واحد",
+          "brief": "سنوات البقاء في نادٍ"
+        },
+        {
+          "key": "comeback",
+          "name": "بين غياب وعودة",
+          "brief": "سنوات الابتعاد"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "caps-count",
+      "name": "المباريات الدولية",
+      "description": "عدد مباريات لاعب مع منتخبه.",
+      "playerSolve": "اضرب متوسط المباريات في السنة في سنوات اللعب الدولي.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "caps",
+          "name": "المباريات",
+          "brief": "عدد المباريات الدولية"
+        },
+        {
+          "key": "goals",
+          "name": "الأهداف الدولية",
+          "brief": "أهدافه مع المنتخب"
+        },
+        {
+          "key": "tournaments",
+          "name": "البطولات",
+          "brief": "عدد البطولات الكبرى"
+        },
+        {
+          "key": "captain",
+          "name": "بالشارة",
+          "brief": "مباريات حملها الشارة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "goal-minute",
+      "name": "دقيقة الهدف",
+      "description": "دقيقة هدف مشهور للاعب.",
+      "playerSolve": "هل كان الهدف مبكرًا أم قاتلًا؟ هذا نصف الجواب.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "famous-goal",
+          "name": "هدف مشهور",
+          "brief": "دقيقة هدف يعرفه الجميع"
+        },
+        {
+          "key": "last-minute",
+          "name": "هدف قاتل",
+          "brief": "هدف في الدقائق الأخيرة"
+        },
+        {
+          "key": "final",
+          "name": "في نهائي",
+          "brief": "هدف في مباراة نهائية"
+        },
+        {
+          "key": "debut-goal",
+          "name": "أول هدف",
+          "brief": "دقيقة أول هدف"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "top5-scorers",
+      "name": "أفضل 5 هدافين",
+      "description": "قائمة أكثر خمسة لاعبين تسجيلًا.",
+      "playerSolve": "ابدأ بالمعاصرين ثم ارجع للتاريخ.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "all-time",
+          "name": "عبر التاريخ",
+          "brief": "هدافو اللعبة"
+        },
+        {
+          "key": "national",
+          "name": "مع المنتخبات",
+          "brief": "أكثر الهدافين الدوليين"
+        },
+        {
+          "key": "one-club",
+          "name": "في نادٍ واحد",
+          "brief": "هدافو نادٍ"
+        },
+        {
+          "key": "era",
+          "name": "حقبة",
+          "brief": "هدافو حقبة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "top5-ballon-dor",
+      "name": "أكثر 5 بالكرة الذهبية",
+      "description": "قائمة أكثر خمسة لاعبين نيلًا للجائزة.",
+      "playerSolve": "الفائزون أكثر من مرة قليلون جدًا.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "wins",
+          "name": "عدد المرات",
+          "brief": "بعدد التتويجات"
+        },
+        {
+          "key": "country",
+          "name": "بالدولة",
+          "brief": "الأكثر من دولة"
+        },
+        {
+          "key": "position",
+          "name": "بالمركز",
+          "brief": "الأكثر من مركز"
+        },
+        {
+          "key": "era",
+          "name": "بالحقبة",
+          "brief": "الأكثر في حقبة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "top5-appearances",
+      "name": "أكثر 5 مشاركة",
+      "description": "قائمة أكثر خمسة لاعبين خوضًا للمباريات.",
+      "playerSolve": "طول المسيرة أهم من المستوى هنا.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "career",
+          "name": "المسيرة",
+          "brief": "أكثر المباريات"
+        },
+        {
+          "key": "national",
+          "name": "مع المنتخب",
+          "brief": "أكثر المباريات الدولية"
+        },
+        {
+          "key": "one-club",
+          "name": "في نادٍ واحد",
+          "brief": "الأكثر مع نادٍ"
+        },
+        {
+          "key": "keepers",
+          "name": "الحراس",
+          "brief": "أكثر الحراس مشاركة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "top5-transfer-fees",
+      "name": "أغلى 5 صفقات",
+      "description": "قائمة أغلى خمس صفقات ارتبطت بلاعبين كبار.",
+      "playerSolve": "الصفقات الحديثة تتصدر عادة.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "all-time",
+          "name": "عبر التاريخ",
+          "brief": "أغلى الصفقات"
+        },
+        {
+          "key": "position",
+          "name": "بالمركز",
+          "brief": "أغلى صفقات مركز"
+        },
+        {
+          "key": "era",
+          "name": "بالحقبة",
+          "brief": "أغلى صفقات حقبة"
+        },
+        {
+          "key": "young",
+          "name": "الصغار",
+          "brief": "أغلى صفقات اللاعبين الصغار"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "top5-trophies",
+      "name": "أكثر 5 تتويجًا",
+      "description": "قائمة أكثر خمسة لاعبين حصدًا للألقاب.",
+      "playerSolve": "من لعب لأندية كبيرة طويلًا يتصدر.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "all",
+          "name": "كل الألقاب",
+          "brief": "مجموع الألقاب"
+        },
+        {
+          "key": "europe",
+          "name": "أوروبا",
+          "brief": "الألقاب القارية"
+        },
+        {
+          "key": "league",
+          "name": "الدوري",
+          "brief": "ألقاب الدوري"
+        },
+        {
+          "key": "national",
+          "name": "مع المنتخب",
+          "brief": "ألقاب المنتخبات"
+        }
+      ],
+      "capacity": 200
+    }
+  ]
+}
+```
