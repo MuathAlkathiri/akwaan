@@ -4,7 +4,7 @@ import { createContext, useContext } from "react";
 import { createPortal } from "react-dom";
 
 import { cn } from "@/lib/utils";
-import { ScopeTab } from "./scope-tab";
+import { ScopeTab, scopeHostClass } from "./scope-tab";
 
 /**
  * Where a challenge's progress goes when the shared screen has a context strip.
@@ -171,9 +171,7 @@ export function ChallengeFrame({
           // is what lets a mechanic push its primary action down to the thumb
           // instead of stacking it under the question.
           "flex min-h-0 flex-1 flex-col gap-3.5 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper p-4 text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))]",
-          // Half the tab rides above the border and half sits inside it: room
-          // for both, only when there is a tab.
-          scopeName && "relative mt-3 pt-8",
+          scopeHostClass(scopeName, true),
           className,
         )}
       >
@@ -224,7 +222,7 @@ export function ChallengeFrame({
         // The approved question card: the content on one side, the clock on the
         // other, centred against it. Below `lg` the clock moves above.
         "flex flex-col-reverse gap-6 rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper px-6 py-6 text-[hsl(var(--brand-navy))] shadow-[7px_8px_0_hsl(var(--brand-navy))] sm:px-9 sm:py-7 lg:flex-row lg:items-center lg:gap-10",
-        scopeName && "relative mt-4 pt-10 sm:pt-11",
+        scopeHostClass(scopeName),
         className,
       )}
     >

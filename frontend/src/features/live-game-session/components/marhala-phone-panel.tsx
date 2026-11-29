@@ -6,6 +6,11 @@ import { Check, Loader2, Mic, Square } from "lucide-react";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import {
+  ScopeTab,
+  runtimeScopeName,
+  scopeHostClass,
+} from "../match/components/scope-tab";
 import { ChallengeCountdown } from "../match/components/challenge-countdown";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
@@ -167,6 +172,10 @@ export function MarhalaPhonePanel({
       : undefined;
   const calm = !revealing && !rolled && !waitingForNext;
 
+  const scopeName =
+    view.phase === "question" && !revealing && !rolled
+      ? runtimeScopeName(runtime)
+      : undefined;
   return (
     <section
       dir="rtl"
@@ -175,8 +184,10 @@ export function MarhalaPhonePanel({
       className={cn(
         "flex min-h-0 w-full flex-1 flex-col gap-3.5 rounded-[22px] bg-brand-paper p-4",
         STICKER,
+        scopeHostClass(scopeName, true),
       )}
     >
+      <ScopeTab name={scopeName} compact />
       {revealing && view.lastTurn && (
         <MarhalaAnswerReveal
           compact

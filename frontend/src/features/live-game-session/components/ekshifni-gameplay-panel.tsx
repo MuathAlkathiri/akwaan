@@ -11,7 +11,11 @@ import {
   useChallengeContext,
 } from "../match/components/challenge-context-strip";
 import { ChallengeFrame } from "../match/components/challenge-frame";
-import { runtimeScopeName } from "../match/components/scope-tab";
+import {
+  ScopeTab,
+  runtimeScopeName,
+  scopeHostClass,
+} from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import {
   ResolutionAnswerRow,
@@ -132,6 +136,7 @@ export function EkshifniGameplayPanel({
   runtime: GameplayRuntimeSnapshot;
   actor: MatchActor;
 }) {
+  const scopeName = runtimeScopeName(runtime);
   const { snapshot, gameplayCommand, connection } = useLiveSession();
   const context = useChallengeContext();
   const view = useMemo(
@@ -472,7 +477,13 @@ export function EkshifniGameplayPanel({
         <div className="grid min-h-0 flex-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
           {/* The shared board is the hero. A phone renders no picture at all —
               the server sends it none. */}
-          <main className="flex min-h-[420px] items-center justify-center rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper p-4 shadow-[7px_8px_0_hsl(var(--brand-navy))]">
+          <main
+            className={cn(
+              "flex min-h-[420px] items-center justify-center rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper p-4 shadow-[7px_8px_0_hsl(var(--brand-navy))]",
+              scopeHostClass(scopeName),
+            )}
+          >
+            <ScopeTab name={scopeName} />
             {image && (
               <EkshifniBoard
                 url={image.url}

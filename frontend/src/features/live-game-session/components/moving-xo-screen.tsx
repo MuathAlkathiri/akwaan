@@ -1,6 +1,11 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import {
+  ScopeTab,
+  runtimeScopeName,
+  scopeHostClass,
+} from "../match/components/scope-tab";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
@@ -112,6 +117,11 @@ export function MovingXoScreen({
           : "يختارون خانة من الخانات المحددة بالذهبي."
         : "كل فريق له 3 علامات بس. الحركة الرابعة تنقل أقدم علامة، وهي الباهتة المكتوب عليها «بتنتقل».";
 
+  // The question card wears the scope only while a question is on it.
+  const scopeName =
+    phase === "answering" && view.question
+      ? runtimeScopeName(runtime)
+      : undefined;
   return (
     <section
       dir="rtl"
@@ -181,8 +191,10 @@ export function MovingXoScreen({
             className={cn(
               "flex min-w-0 flex-1 flex-col justify-center gap-6 bg-brand-paper px-[34px] py-7 text-[hsl(var(--brand-navy))]",
               STICKER,
+              scopeHostClass(scopeName),
             )}
           >
+            <ScopeTab name={scopeName} />
             {view.decisivePhase && !terminal && (
               <p
                 role="status"

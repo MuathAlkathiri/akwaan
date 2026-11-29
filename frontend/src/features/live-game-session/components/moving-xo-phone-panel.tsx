@@ -5,6 +5,11 @@ import { Check, Loader2 } from "lucide-react";
 
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { cn } from "@/lib/utils";
+import {
+  ScopeTab,
+  runtimeScopeName,
+  scopeHostClass,
+} from "../match/components/scope-tab";
 import { authoredText } from "../authored-text";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
@@ -149,13 +154,21 @@ export function MovingXoPhonePanel({
     ) : null;
   const otherTeam = activeTeam?.name ?? "الفريق الآخر";
 
+  const scopeName =
+    phase === "answering" && view.question
+      ? runtimeScopeName(runtime)
+      : undefined;
   return (
     <section
       dir="rtl"
       data-testid="moving-xo-phone"
       data-moving-xo-phase={phase}
-      className="flex min-h-0 w-full flex-1 flex-col gap-3.5 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper p-4 shadow-[5px_6px_0_hsl(var(--brand-navy))]"
+      className={cn(
+        "flex min-h-0 w-full flex-1 flex-col gap-3.5 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper p-4 shadow-[5px_6px_0_hsl(var(--brand-navy))]",
+        scopeHostClass(scopeName, true),
+      )}
     >
+      <ScopeTab name={scopeName} compact />
       {phase === "question-pending" && <PendingPhone />}
 
       {phase === "answering" && view.question && mayAnswer && (

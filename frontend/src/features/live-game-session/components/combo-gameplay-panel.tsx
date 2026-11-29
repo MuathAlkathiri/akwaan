@@ -12,7 +12,11 @@ import {
   useChallengeContext,
 } from "../match/components/challenge-context-strip";
 import { ChallengeFrame } from "../match/components/challenge-frame";
-import { runtimeScopeName } from "../match/components/scope-tab";
+import {
+  ScopeTab,
+  runtimeScopeName,
+  scopeHostClass,
+} from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { ComboAnswerReveal } from "../match/components/combo-answer-reveal";
 import { useResolutionReveal } from "../match/use-resolution-reveal";
@@ -80,6 +84,7 @@ export function ComboGameplayPanel({
 }: {
   runtime: GameplayRuntimeSnapshot;
 }) {
+  const scopeName = runtimeScopeName(runtime);
   const { snapshot, gameplayCommand, connection } = useLiveSession();
   const context = useChallengeContext();
   const [answer, setAnswer] = useState("");
@@ -234,8 +239,10 @@ export function ComboGameplayPanel({
             className={cn(
               "flex min-h-[420px] flex-col gap-5 rounded-[28px] bg-brand-paper px-[34px] py-7 shadow-[7px_8px_0_hsl(var(--brand-navy))]",
               NAVY_BORDER,
+              scopeHostClass(scopeName),
             )}
           >
+            <ScopeTab name={scopeName} />
             <div className="flex flex-wrap items-center justify-between gap-4">
               {view.forcedQuestion ? (
                 <p

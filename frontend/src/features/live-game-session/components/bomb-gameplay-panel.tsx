@@ -37,7 +37,11 @@ import {
 } from "../match/components/countdown-presentation";
 import { CountdownSoundToggle } from "../match/components/challenge-countdown";
 import { ChallengeFrame } from "../match/components/challenge-frame";
-import { runtimeScopeName } from "../match/components/scope-tab";
+import {
+  ScopeTab,
+  runtimeScopeName,
+  scopeHostClass,
+} from "../match/components/scope-tab";
 import {
   AnswerEntry,
   AnswerListeningPill,
@@ -276,6 +280,7 @@ export function BombGameplayPanel({
 }: {
   runtime: GameplayRuntimeSnapshot;
 }) {
+  const scopeName = runtimeScopeName(runtime);
   const { snapshot, gameplayCommand, connection } = useLiveSession();
   // Which surface is rendering this, from the shell that mounted it. The shared
   // screen reads `false` and keeps its existing room presentation untouched.
@@ -824,7 +829,13 @@ export function BombGameplayPanel({
           />
         ))}
 
-        <main className="flex min-h-[360px] flex-col items-center gap-6 rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper px-7 py-[22px] lg:order-2 lg:flex-row">
+        <main
+          className={cn(
+            "flex min-h-[360px] flex-col items-center gap-6 rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper px-7 py-[22px] lg:order-2 lg:flex-row",
+            scopeHostClass(phase === "presenting" ? scopeName : undefined),
+          )}
+        >
+          <ScopeTab name={phase === "presenting" ? scopeName : undefined} />
           {phase === "presenting" && question && (
             <div className="w-full shrink-0 lg:w-[300px]">{question}</div>
           )}

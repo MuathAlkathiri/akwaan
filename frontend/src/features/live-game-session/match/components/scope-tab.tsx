@@ -10,6 +10,24 @@ export function runtimeScopeName(
 }
 
 /**
+ * What a card needs to carry the tab: something to position it against, room
+ * above for the half that rides over the border, and room inside for the half
+ * that sits within it. Nothing at all without a Scope — the card is then exactly
+ * as it was, with no space kept for a tab that is not there.
+ *
+ * One place for these numbers, because the tab is drawn on two kinds of card:
+ * the shared `ChallengeFrame`, and the cards a few mechanics draw for
+ * themselves on the shared screen.
+ */
+export function scopeHostClass(
+  scope: string | undefined,
+  compact = false,
+): string | undefined {
+  if (!scope) return undefined;
+  return compact ? "relative mt-3 pt-8" : "relative mt-4 pt-10 sm:pt-11";
+}
+
+/**
  * Which Scope this question came from, stamped on the challenge card's top edge.
  *
  * Context for the question, not a footnote to it: the same sentence has
@@ -24,15 +42,17 @@ export function runtimeScopeName(
  * One line, always: «دوري أبطال أوروبا» is the long case, and it fits whole on
  * a phone with room to spare. The cap and ellipsis are a safety net for a name
  * no Scope has, so a typo in admin cannot push the tab off the card.
- * Positioned by `ChallengeFrame`, which owns the card it sits on.
+ * Positioned by the card it sits on, which takes `scopeHostClass`.
  */
 export function ScopeTab({
   name,
   compact = false,
 }: {
-  name: string;
+  /** Nothing to stamp draws nothing, so a card can render this unconditionally. */
+  name: string | undefined;
   compact?: boolean;
 }) {
+  if (!name) return null;
   return (
     <p
       data-testid="scope-tab"

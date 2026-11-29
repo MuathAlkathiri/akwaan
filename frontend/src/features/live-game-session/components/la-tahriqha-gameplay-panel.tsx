@@ -11,7 +11,11 @@ import {
   useChallengeContext,
 } from "../match/components/challenge-context-strip";
 import { ChallengeFrame } from "../match/components/challenge-frame";
-import { runtimeScopeName } from "../match/components/scope-tab";
+import {
+  ScopeTab,
+  runtimeScopeName,
+  scopeHostClass,
+} from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useMobileSurface } from "../match/components/mobile-gameplay-shell";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
@@ -433,6 +437,7 @@ export function LaTahriqhaGameplayPanel({
 }: {
   runtime: GameplayRuntimeSnapshot;
 }) {
+  const scopeName = runtimeScopeName(runtime);
   const { snapshot, gameplayCommand, connection } = useLiveSession();
   const phone = useMobileSurface();
   const context = useChallengeContext();
@@ -683,8 +688,10 @@ export function LaTahriqhaGameplayPanel({
               className={cn(
                 "flex flex-col gap-4 rounded-[28px] bg-brand-paper p-5 shadow-[7px_8px_0_hsl(var(--brand-navy))]",
                 NAVY,
+                scopeHostClass(scopeName),
               )}
             >
+              <ScopeTab name={scopeName} />
               {!revealed && (
                 <div className="flex flex-wrap items-center gap-4">
                   {/* The dish photograph is optional content, so its absence is
