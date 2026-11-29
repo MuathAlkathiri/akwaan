@@ -1,5 +1,5 @@
 import { createHash } from 'crypto';
-import { CupFinal, CupRecord, cupForScope } from './cup-finals';
+import { CUP_RECORDS, CupFinal, CupRecord, cupForScope } from './cup-finals';
 
 /**
  * Questions assembled from a cup's finals. Same principle as the league
@@ -158,7 +158,15 @@ export function composeCupFact(
             ? [
                 `كم كم انتهى ترجيح نهائي ${named} ${final.edition}؟`,
                 final.shootout!,
-                [...new Set(cup.finals.map((f) => f.shootout).filter(Boolean))] as string[],
+                // This cup's own shootouts are too few to furnish three
+                // wrong options — the Super Cup has three distinct scores in
+                // all — so the pool is every shootout recorded in European
+                // finals here. Each is still a real one.
+                ([...new Set(
+                  CUP_RECORDS.flatMap((record) =>
+                    record.finals.map((f) => f.shootout),
+                  ).filter(Boolean),
+                )] as string[]),
                 `حُسم نهائي ${named} ${final.edition} بركلات الترجيح ${final.shootout} لصالح ${final.winner}.`,
               ]
             : asksCity

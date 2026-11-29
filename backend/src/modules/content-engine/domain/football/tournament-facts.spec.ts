@@ -101,3 +101,34 @@ describe('questions composed from a tournament record', () => {
     }
   });
 });
+
+describe("a question's identity", () => {
+  it('never asks who a side met in a group, where it met three', () => {
+    for (const scope of [WC, SNT]) {
+      for (const family of ['knockout-opponent', 'opponent-recall'] as const) {
+        for (let i = 0; i < 300; i += 1) {
+          const item = composeTournamentFact(family, `g:${i}`, scope);
+          if (item) expect(item.prompt).not.toContain('دور المجموعات');
+        }
+      }
+    }
+  });
+
+  it('separates matches that share an edition and a round', () => {
+    // A national side is always the home name in its own record, so three
+    // group matches of one edition would share one identity if the away
+    // side were left out — and the duplicate screen would call them repeats.
+    const ids = new Set<string>();
+    const prompts = new Set<string>();
+    for (let i = 0; i < 600; i += 1) {
+      const item = composeTournamentFact('opponent-recall', `i:${i}`, SNT);
+      if (!item) continue;
+      ids.add(item.concept);
+      prompts.add(item.prompt);
+    }
+    // And no two questions may share a prompt: identical wording with
+    // different right answers is a question nobody can answer.
+    expect(ids.size).toBe(prompts.size);
+    expect(ids.size).toBeGreaterThan(3);
+  });
+});

@@ -89,6 +89,12 @@ function eligible(
   record: TournamentRecord,
   family: TournamentFactFamily,
 ): TournamentMatch[] {
+  // «مين واجه X في هذا الدور» only has one answer in a knockout, where a
+  // side plays once. In a group it has three, and the question would be
+  // unanswerable however the options fell.
+  if (family === 'knockout-opponent' || family === 'opponent-recall') {
+    return record.matches.filter((match) => match.round !== 'دور المجموعات');
+  }
   if (family === 'knockout-eliminator') return record.matches.filter(eliminates);
   if (family === 'shootout-score')
     return record.matches.filter((match) => match.shootout);
@@ -137,9 +143,15 @@ const sameRound = (record: TournamentRecord, match: TournamentMatch): string[] =
   // widens to everyone who reached the knockout of that edition — each of
   // them genuinely still in the tournament.
   if (new Set(here).size >= 5) return here;
-  return record.matches
+  const edition = record.matches
     .filter((m) => m.edition === match.edition)
     .flatMap((m) => [m.home, m.away]);
+  if (new Set(edition).size >= 5) return edition;
+  // An edition that is a single match — an Asian Cup final in a national
+  // team's record — leaves two sides and no alternatives at all. The last
+  // resort is everyone in the record: every one of them a side this team
+  // really met.
+  return record.matches.flatMap((m) => [m.home, m.away]);
 };
 
 export function composeTournamentFact(
@@ -264,7 +276,10 @@ export function composeTournamentFact(
     prompt,
     options,
     correctOptionId: options[ordered.indexOf(answer)].id,
-    concept: `${record.scopeKey}:${familyKey}:${match.edition}:${match.round}:${match.home}`,
+    // Both sides, not just the first: a national team is always the home
+    // name in its own record, so three group matches of one edition would
+    // otherwise share one identity and read as duplicates of each other.
+    concept: `${record.scopeKey}:${familyKey}:${match.edition}:${match.round}:${match.home}:${match.away}`,
     factualClaim: claim,
     source: record.source,
   };

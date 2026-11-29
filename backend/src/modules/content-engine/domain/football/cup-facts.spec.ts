@@ -120,3 +120,24 @@ describe('questions composed from an award record', () => {
     expect(earlier.some((y) => y.club !== year.club)).toBe(true);
   });
 });
+
+describe('a cup with few shootouts', () => {
+  it('still offers four options, all of them real shootout scores', () => {
+    // The Super Cup records three distinct shootout scores in all, so the
+    // pool widens to every European final recorded here.
+    const real = new Set(
+      [CHAMPIONS_LEAGUE, UEFA_SUPER_CUP]
+        .flatMap((cup) => cup.finals.map((final) => final.shootout))
+        .filter(Boolean),
+    );
+    let built = 0;
+    for (let i = 0; i < 300; i += 1) {
+      const item = composeCupFact('final-shootout', `g:${i}`, USC);
+      if (!item) continue;
+      built += 1;
+      expect(item.options).toHaveLength(4);
+      for (const option of item.options) expect(real.has(option.label)).toBe(true);
+    }
+    expect(built).toBeGreaterThan(0);
+  });
+});
