@@ -8,8 +8,10 @@ rows = []
 LEAGUE = 'الدوري الإيطالي'
 
 def season_ar(s):
-    head, tail = s.split('-')
-    return f'{head}-{head[:2]}{tail}'
+    # The end year is the start plus one. Gluing the start's century to the
+    # stored digits gave «1999-1900» for 1999-00: the century had turned.
+    head = int(s.split('-')[0])
+    return f'{head}-{head + 1}'
 
 def add(family, q, answer, options, src, key, mech='RYO', note=''):
     pool = [o for o in dict.fromkeys(options) if o != answer]
