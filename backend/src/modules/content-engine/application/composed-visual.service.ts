@@ -12,6 +12,10 @@ import {
   isAwardFactFamily,
 } from '../domain/football/award-facts';
 import {
+  composeTournamentFact,
+  isTournamentFactFamily,
+} from '../domain/football/tournament-facts';
+import {
   composeClosest,
   isComposedClosestFamily,
 } from '../domain/composed-closest';
@@ -170,6 +174,21 @@ export class ComposedVisualService {
       if (!fact) {
         throw new Error(
           `no recorded season to ask ${familyKey} about in ${target?.scopeKey ?? 'this Scope'}`,
+        );
+      }
+      return this.factCandidate(fact);
+    }
+
+    if (isTournamentFactFamily(familyKey)) {
+      const fact = composeTournamentFact(
+        familyKey,
+        seed,
+        target?.scopeKey,
+        variantKey,
+      );
+      if (!fact) {
+        throw new Error(
+          `no recorded match to ask ${familyKey} about in ${target?.scopeKey ?? 'this Scope'}`,
         );
       }
       return this.factCandidate(fact);

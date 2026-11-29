@@ -14,6 +14,10 @@ import {
   AwardFactFamily,
   isAwardFactFamily,
 } from './football/award-facts';
+import {
+  TournamentFactFamily,
+  isTournamentFactFamily,
+} from './football/tournament-facts';
 
 /**
  * Pictures the engine draws itself (roadmap: "مركّب الصور").
@@ -48,7 +52,8 @@ export type ComposedFamily =
   | BombFamily
   | LeagueFactFamily
   | CupFactFamily
-  | AwardFactFamily;
+  | AwardFactFamily
+  | TournamentFactFamily;
 
 export const isComposedFamily = (
   familyKey: string | null | undefined,
@@ -61,6 +66,7 @@ export const isComposedFamily = (
   isLeagueFactFamily(familyKey) ||
   isCupFactFamily(familyKey) ||
   isAwardFactFamily(familyKey) ||
+  isTournamentFactFamily(familyKey) ||
   isComposedBombFamily(familyKey);
 
 export const COMPOSED_VISUAL_WIDTH = 1200;
