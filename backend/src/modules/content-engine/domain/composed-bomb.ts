@@ -49,6 +49,10 @@ import {
   thingSvg,
   toThe,
 } from './drawn-things';
+import {
+  GROUP_MISSING_VARIANTS,
+  composeGroupMissing,
+} from './composed-football';
 
 /**
  * القنبلة in عالم الألغاز: one drawing, one typed answer, read in a glance.
@@ -75,6 +79,11 @@ export const BOMB_VARIANTS = {
     'wrong-sum',
   ],
   'bomb-spot-difference': DIFFERENCE_VARIANTS,
+  // Football's only composed family. Unlike every other entry here it draws
+  // from recorded fact rather than from a seed alone, because a group table
+  // cannot be invented — but the drawing and its answer still come from the
+  // same four rows, so the item is correct by construction all the same.
+  'group-missing-side': GROUP_MISSING_VARIANTS,
 } as const;
 
 export type BombFamily = keyof typeof BOMB_VARIANTS;
@@ -584,6 +593,8 @@ function drawBomb(
   chosen: string,
 ): ComposedBombItem {
   switch (familyKey) {
+    case 'group-missing-side':
+      return composeGroupMissing(seed, chosen) as unknown as ComposedBombItem;
     case 'bomb-number-puzzles': {
       const puzzle = composeNumberBomb(seed, chosen);
       return {

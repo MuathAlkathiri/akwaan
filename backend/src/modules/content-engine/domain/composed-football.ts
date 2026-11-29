@@ -232,3 +232,108 @@ export function lineupSvg(drawing: LineupDrawing): string {
 
   return frame(parts.join(''));
 }
+
+/* ------------------------------------------------------------------ */
+/* 3. The composed item: a group table with one side withheld          */
+/* ------------------------------------------------------------------ */
+
+import { createHash } from 'crypto';
+import {
+  WORLD_CUP_GROUPS,
+  WorldCupGroup,
+  isHostGroup,
+  isUpsetGroup,
+} from './football-groups';
+
+export const GROUP_MISSING_VARIANTS = [
+  'winner-hidden',
+  'runner-hidden',
+  'host-group',
+  'upset-group',
+] as const;
+
+export type GroupMissingVariant = (typeof GROUP_MISSING_VARIANTS)[number];
+
+export interface ComposedGroupItem {
+  familyKey: 'group-missing-side';
+  variantKey: GroupMissingVariant;
+  variant: string;
+  prompt: string;
+  acceptedAnswers: string[];
+  altText: string;
+  concept: string;
+  factualClaim: string;
+  svg: string;
+}
+
+const pick = <T>(items: readonly T[], seed: string): T =>
+  items[createHash('sha256').update(seed).digest().readUInt32BE(0) % items.length];
+
+/**
+ * Draws a finished group with one row withheld and asks which side is missing.
+ *
+ * The prompt carries no year: the Bomb rule is that the picture is the
+ * question, and the table's own title says which tournament it is. The answer
+ * and the drawing come from the same four rows, so the item cannot disagree
+ * with itself.
+ */
+export function composeGroupMissing(
+  seed: string,
+  variantKey?: string,
+): ComposedGroupItem {
+  const variant: GroupMissingVariant =
+    variantKey && (GROUP_MISSING_VARIANTS as readonly string[]).includes(variantKey)
+      ? (variantKey as GroupMissingVariant)
+      : pick(GROUP_MISSING_VARIANTS, `${seed}:variant`);
+
+  const pool: readonly WorldCupGroup[] =
+    variant === 'host-group'
+      ? WORLD_CUP_GROUPS.filter(isHostGroup)
+      : variant === 'upset-group'
+        ? WORLD_CUP_GROUPS.filter(isUpsetGroup)
+        : WORLD_CUP_GROUPS;
+  const group = pick(pool.length ? pool : WORLD_CUP_GROUPS, `${seed}:group`);
+
+  // Which row goes blank. The two group-flavoured variants still have to
+  // withhold somebody, and the side worth asking about is one that went
+  // through.
+  const hidden =
+    variant === 'runner-hidden'
+      ? 1
+      : variant === 'winner-hidden'
+        ? 0
+        : createHash('sha256').update(`${seed}:row`).digest()[0] % 2;
+
+  const answer = group.table[hidden].team;
+  const names: Record<GroupMissingVariant, string> = {
+    'winner-hidden': 'المتصدر مخفي',
+    'runner-hidden': 'الوصيف مخفي',
+    'host-group': 'مجموعة المضيف',
+    'upset-group': 'مجموعة المفاجأة',
+  };
+
+  return {
+    familyKey: 'group-missing-side',
+    variantKey: variant,
+    variant: names[variant],
+    prompt: 'مين المنتخب الناقص من الجدول؟',
+    acceptedAnswers: [answer],
+    altText: `جدول المجموعة ${group.letter} من مونديال ${group.host} ${group.year}، وصف واحد مخفي`,
+    concept: `world-cup-group:${group.year}:${group.letter}`,
+    factualClaim: `في مونديال ${group.host} ${group.year}، ضمت المجموعة ${group.letter} ${group.table.map((row) => row.team).join('، ')}، وأنهى ${answer} المجموعة في المركز ${hidden + 1} بـ${group.table[hidden].points} نقاط.`,
+    svg: tableSvg({
+      // A comma, not an em dash: the composer font has no «—», and the
+      // title would render as an empty box.
+      title: `مجموعة ${group.letter}، مونديال ${group.host} ${group.year}`,
+      headings: ['نقاط', 'فرق', 'لعب'],
+      rows: group.table.map((row, index) => ({
+        team: index === hidden ? null : row.team,
+        cells: [
+          row.points,
+          row.difference > 0 ? `+${row.difference}` : String(row.difference),
+          3,
+        ],
+      })),
+    }),
+  };
+}
