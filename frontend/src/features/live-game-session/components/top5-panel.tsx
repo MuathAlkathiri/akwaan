@@ -5,6 +5,7 @@ import {
   ChallengeFrame,
   ChallengeProgress,
 } from "../match/components/challenge-frame";
+import { runtimeScopeName } from "../match/components/scope-tab";
 import {
   ChallengeContextStrip,
   TeamDot,
@@ -150,6 +151,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
       <ChallengeFrame
         compact
         progressLabel={counter}
+        scope={runtimeScopeName(runtime)}
         className="flex min-h-0 flex-1 flex-col"
       >
         <div

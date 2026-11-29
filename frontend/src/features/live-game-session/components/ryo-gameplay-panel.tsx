@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { HelpCircle, Lock, Swords } from "lucide-react";
 import { TeamStatusCard } from "../match/components/team-status-card";
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import { runtimeScopeName } from "../match/components/scope-tab";
 import { ChallengeCountdown } from "../match/components/challenge-countdown";
 import type { CountdownThresholds } from "../match/components/countdown-urgency";
 import { AnswerOption } from "../match/components/answer-option";
@@ -631,6 +632,9 @@ export function RyoGameplayPanel({
       // The navy strip above names the challenge and the question opens the
       // body, so the card adds no heading of its own.
       progressLabel={`السؤال ${Math.min(3, itemIndex + 1)} من 3`}
+      // «اقرأ خصمك» is the challenge every World shares, and its questions are
+      // the ones most often ambiguous without their Scope.
+      {...(item ? { scope: runtimeScopeName(runtime) } : {})}
       aside={
         // In a ~10-second blind window the clock is the only tension driver in
         // the mechanic: it takes the side of the card, the same round face as
@@ -966,6 +970,7 @@ function PhoneRyoController({
       {...(completed
         ? { title: "انتهى التحدي" }
         : { progressLabel: `السؤال ${Math.min(3, itemIndex + 1)} من 3` })}
+      {...(!completed && item ? { scope: runtimeScopeName(runtime) } : {})}
       aside={
         remainingMs !== undefined && !outcome ? (
           <ChallengeCountdown remainingMs={remainingMs} />

@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { TeamStatusCard, TeamStatusRow } from "../match/components/team-status-card";
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import { runtimeScopeName } from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useMobileSurface } from "../match/components/mobile-gameplay-shell";
 import { authoredText, type AuthoredText } from "../authored-text";
@@ -277,6 +278,7 @@ export function ClosestGameplayPanel({
 
   return (
     <ChallengeFrame
+      scope={runtimeScopeName(runtime)}
       // The phone's shell header already names the world and the challenge, so
       // repeating it here is the duplication that made a controller feel like a
       // small television. The progress ("السؤال 2 من 3") is not duplicated and stays.

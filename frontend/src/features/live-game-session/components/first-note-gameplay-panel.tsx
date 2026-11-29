@@ -9,6 +9,7 @@ import {
   useChallengeContext,
 } from "../match/components/challenge-context-strip";
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import { runtimeScopeName } from "../match/components/scope-tab";
 import { ChallengeCountdown } from "../match/components/challenge-countdown";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
@@ -480,6 +481,7 @@ export function FirstNoteGameplayPanel({
   return (
     <ChallengeFrame
       compact
+      scope={view.phase === "completed" ? undefined : runtimeScopeName(runtime)}
       aside={
         remainingMs !== undefined ? (
           <ChallengeCountdown remainingMs={remainingMs} sound={false} />

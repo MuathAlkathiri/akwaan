@@ -11,6 +11,7 @@ import {
   useChallengeContext,
 } from "../match/components/challenge-context-strip";
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import { runtimeScopeName } from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useMobileSurface } from "../match/components/mobile-gameplay-shell";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
@@ -783,6 +784,7 @@ export function LaTahriqhaGameplayPanel({
   const ownCount = view.ownSelected.length;
   return (
     <ChallengeFrame
+      scope={view.phase === "completed" ? undefined : runtimeScopeName(runtime)}
       title={view.phase === "completed" ? "نتيجة التحدي" : step}
       progressValue={
         view.phase === "completed"

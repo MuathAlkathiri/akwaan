@@ -12,6 +12,7 @@ import {
   useChallengeContext,
 } from "../match/components/challenge-context-strip";
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import { runtimeScopeName } from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { ComboAnswerReveal } from "../match/components/combo-answer-reveal";
 import { useResolutionReveal } from "../match/use-resolution-reveal";
@@ -171,6 +172,7 @@ export function ComboGameplayPanel({
     return (
       <PhoneComboController
         view={view}
+        scope={runtimeScopeName(runtime)}
         answer={answer}
         setAnswer={setAnswer}
         sending={sending}
@@ -602,6 +604,7 @@ function ComboLadder({
 
 function PhoneComboController({
   view,
+  scope,
   answer,
   setAnswer,
   sending,
@@ -615,6 +618,8 @@ function PhoneComboController({
   holderName,
   reveal,
 }: {
+  /** The Scope this question came from, for the card's tab. */
+  scope?: string | undefined;
   view: ComboView;
   answer: string;
   setAnswer: (value: string) => void;
@@ -643,6 +648,7 @@ function PhoneComboController({
   return (
     <ChallengeFrame
       compact
+      scope={view.phase === "completed" ? undefined : scope}
       title={
         view.phase === "completed"
           ? "انتهى التحدي"

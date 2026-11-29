@@ -30,6 +30,7 @@ function pointsLabel(count: number) {
 /** The hotspot answer window is five seconds. */
 const ODD_PIECE_ANSWER_THRESHOLDS = countdownThresholdsForWindow(5);
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import { runtimeScopeName } from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useTeamActionHold } from "../hooks/use-team-action-hold";
@@ -153,6 +154,7 @@ function OddPieceHotspotGameplayPanel({
     return (
       <OddPieceHotspotPhoneController
         view={view}
+        scope={runtimeScopeName(runtime)}
         title={title}
         image={image}
         live={live}
@@ -379,6 +381,7 @@ function HotspotPresentationGate({
 
 function OddPieceHotspotPhoneController({
   view,
+  scope,
   title,
   image,
   live,
@@ -389,6 +392,8 @@ function OddPieceHotspotPhoneController({
   send,
 }: {
   view: HotspotView;
+  /** The Scope this puzzle came from, for the card's tab. */
+  scope?: string | undefined;
   title: string;
   image?: HotspotView["modifiedImage"];
   live: boolean;
@@ -428,6 +433,7 @@ function OddPieceHotspotPhoneController({
   return (
     <ChallengeFrame
       compact
+      scope={view.phase === "completed" ? undefined : scope}
       title={title}
       progressValue={
         view.phase === "completed"

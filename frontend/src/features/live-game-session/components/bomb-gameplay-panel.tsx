@@ -37,6 +37,7 @@ import {
 } from "../match/components/countdown-presentation";
 import { CountdownSoundToggle } from "../match/components/challenge-countdown";
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import { runtimeScopeName } from "../match/components/scope-tab";
 import {
   AnswerEntry,
   AnswerListeningPill,
@@ -616,6 +617,7 @@ export function BombGameplayPanel({
       <ChallengeFrame
         compact
         title="القنبلة عندك!"
+        scope={runtimeScopeName(runtime)}
         aside={
           // The one authoritative clock, from the session's own TeamClock,
           // worn on the bomb. Neither surface counts locally.
