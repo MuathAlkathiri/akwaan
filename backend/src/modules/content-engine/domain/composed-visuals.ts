@@ -9,6 +9,11 @@ import {
   LeagueFactFamily,
   isLeagueFactFamily,
 } from './football/league-facts';
+import { CupFactFamily, isCupFactFamily } from './football/cup-facts';
+import {
+  AwardFactFamily,
+  isAwardFactFamily,
+} from './football/award-facts';
 
 /**
  * Pictures the engine draws itself (roadmap: "مركّب الصور").
@@ -41,7 +46,9 @@ export type ComposedFamily =
   | ComposedPuzzleFamily
   | ClosestFamily
   | BombFamily
-  | LeagueFactFamily;
+  | LeagueFactFamily
+  | CupFactFamily
+  | AwardFactFamily;
 
 export const isComposedFamily = (
   familyKey: string | null | undefined,
@@ -52,6 +59,8 @@ export const isComposedFamily = (
   // Composed from recorded fact rather than from a seed, and the only kind
   // that draws nothing. See `league-facts`.
   isLeagueFactFamily(familyKey) ||
+  isCupFactFamily(familyKey) ||
+  isAwardFactFamily(familyKey) ||
   isComposedBombFamily(familyKey);
 
 export const COMPOSED_VISUAL_WIDTH = 1200;

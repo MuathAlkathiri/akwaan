@@ -20,7 +20,11 @@ describe('questions composed from a league record', () => {
   });
 
   it('declines a Scope it holds no league for, rather than inventing one', () => {
-    expect(composeLeagueFact('season-champion', 'x', 'serie-a')).toBeUndefined();
+    // A Scope with no league record. `serie-a` stood here until it gained
+    // one; move this again the day the World Cup becomes a league.
+    expect(
+      composeLeagueFact('season-champion', 'x', 'world-cup'),
+    ).toBeUndefined();
     expect(composeLeagueFact('season-champion', 'x', undefined)).toBeUndefined();
   });
 

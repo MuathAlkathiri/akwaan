@@ -4,6 +4,14 @@ import {
   isLeagueFactFamily,
 } from '../domain/football/league-facts';
 import {
+  composeCupFact,
+  isCupFactFamily,
+} from '../domain/football/cup-facts';
+import {
+  composeAwardFact,
+  isAwardFactFamily,
+} from '../domain/football/award-facts';
+import {
   composeClosest,
   isComposedClosestFamily,
 } from '../domain/composed-closest';
@@ -49,6 +57,25 @@ export interface ComposedCandidate {
  * screen then blocks that one candidate, and the rest of the batch — which a
  * model was paid for — is kept.
  */
+/**
+ * What every fact composer returns. A cup has no tally and a league has no
+ * ground, so the fields they do not use are simply absent rather than
+ * declared empty on both.
+ */
+interface RecordedFactItem {
+  familyKey: string;
+  variant: string;
+  variantKey: string;
+  prompt: string;
+  options?: { id: string; label: string }[];
+  correctOptionId?: string;
+  value?: number;
+  slider?: { min: number; max: number; step: number };
+  concept: string;
+  factualClaim: string;
+  source: string;
+}
+
 @Injectable()
 export class ComposedVisualService {
   constructor(
@@ -91,9 +118,7 @@ export class ComposedVisualService {
    * about the same season of the same family are the same question however
    * the options fell.
    */
-  private factCandidate(
-    fact: NonNullable<ReturnType<typeof composeLeagueFact>>,
-  ): ComposedCandidate {
+  private factCandidate(fact: RecordedFactItem): ComposedCandidate {
     const composedVisual = {
       familyKey: fact.familyKey,
       variant: fact.variant,
@@ -145,6 +170,26 @@ export class ComposedVisualService {
       if (!fact) {
         throw new Error(
           `no recorded season to ask ${familyKey} about in ${target?.scopeKey ?? 'this Scope'}`,
+        );
+      }
+      return this.factCandidate(fact);
+    }
+
+    if (isAwardFactFamily(familyKey)) {
+      const fact = composeAwardFact(familyKey, seed, target?.scopeKey, variantKey);
+      if (!fact) {
+        throw new Error(
+          `no recorded year to ask ${familyKey} about in ${target?.scopeKey ?? 'this Scope'}`,
+        );
+      }
+      return this.factCandidate(fact);
+    }
+
+    if (isCupFactFamily(familyKey)) {
+      const fact = composeCupFact(familyKey, seed, target?.scopeKey, variantKey);
+      if (!fact) {
+        throw new Error(
+          `no recorded final to ask ${familyKey} about in ${target?.scopeKey ?? 'this Scope'}`,
         );
       }
       return this.factCandidate(fact);
