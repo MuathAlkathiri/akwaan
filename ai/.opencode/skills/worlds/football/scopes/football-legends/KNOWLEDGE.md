@@ -72,6 +72,7 @@ A global celebration of the greatest figures in football history across eras, em
 | 25 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
 | 26 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
 | 27 | `trophy-photo` | أي بطولة هذا كأسها؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 titles) · Bomb: Match (typed or spoken) |
+| 28 | `ballon-dor-club` | نادي صاحب الكرة الذهبية | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 
 ---
 
@@ -1169,6 +1170,46 @@ A global celebration of the greatest figures in football history across eras, em
         }
       ],
       "capacity": 200
+    },
+    {
+      "familyKey": "ballon-dor-club",
+      "name": "نادي صاحب الكرة الذهبية",
+      "description": "فائز بالكرة الذهبية في سنة محددة، واللاعب يحدد ناديه حينها.",
+      "playerSolve": "كثير منهم بدّلوا أنديتهم؛ السؤال عن سنة الجائزة لا عن المسيرة.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "nineties",
+          "name": "التسعينات",
+          "brief": "فائزو التسعينات"
+        },
+        {
+          "key": "two-thousands",
+          "name": "الألفينات",
+          "brief": "فائزو العقد الأول"
+        },
+        {
+          "key": "recent",
+          "name": "سنوات حديثة",
+          "brief": "فائزو العقد الأخير"
+        },
+        {
+          "key": "after-move",
+          "name": "بعد انتقاله",
+          "brief": "فائز نالها مع نادٍ انتقل له حديثًا"
+        }
+      ],
+      "capacity": 35
     }
   ]
 }

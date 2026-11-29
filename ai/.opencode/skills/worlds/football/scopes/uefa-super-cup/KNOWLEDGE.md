@@ -77,6 +77,9 @@ A single annual fixture that opens the European season. Content must prioritize 
 | 22 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
 | 23 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
 | 24 | `lineup-flags` | خمّن النادي من جنسيات لاعبيه | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 teams) · Bomb: Match (typed or spoken) |
+| 25 | `final-opponent` | الخصم في النهائي | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 26 | `final-scoreline` | نتيجة النهائي | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 27 | `final-shootout` | نتيجة الترجيح | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 
 ---
 
@@ -1067,6 +1070,126 @@ A single annual fixture that opens the European season. Content must prioritize 
       "capacity": 200,
       "status": "paused",
       "pausedReason": "No composer draws the pitch of flags yet; without one the engine searches the web for a team photo, which shows the answer. Unpause when the composer exists."
+    },
+    {
+      "familyKey": "final-opponent",
+      "name": "الخصم في النهائي",
+      "description": "نسخة محددة من السوبر، واللاعب يحدد من واجه النادي فيها.",
+      "playerSolve": "طرفا السوبر بطل الأبطال وبطل الدوري الأوروبي؛ ابدأ من هناك.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "nineties",
+          "name": "التسعينات",
+          "brief": "نسخ التسعينات"
+        },
+        {
+          "key": "two-thousands",
+          "name": "الألفينات",
+          "brief": "نسخ العقد الأول"
+        },
+        {
+          "key": "recent",
+          "name": "نسخ حديثة",
+          "brief": "نسخ العقد الأخير"
+        },
+        {
+          "key": "two-legs",
+          "name": "نسختا الذهاب والإياب",
+          "brief": "نسخة لُعبت على مباراتين"
+        }
+      ],
+      "capacity": 37
+    },
+    {
+      "familyKey": "final-scoreline",
+      "name": "نتيجة النهائي",
+      "description": "نسخة محددة من السوبر، واللاعب يحدد كيف انتهت.",
+      "playerSolve": "السوبر مباراة واحدة منذ 1998؛ قبلها كان على مباراتين.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "narrow",
+          "name": "بهدف واحد",
+          "brief": "نسخة حُسمت بفارق هدف"
+        },
+        {
+          "key": "rout",
+          "name": "فارق واسع",
+          "brief": "نسخة انتهت بفارق كبير"
+        },
+        {
+          "key": "draw",
+          "name": "تعادل قبل الترجيح",
+          "brief": "نتيجة الوقت الأصلي"
+        },
+        {
+          "key": "extra-time",
+          "name": "في الوقت الإضافي",
+          "brief": "نسخة حُسمت بعد التمديد"
+        }
+      ],
+      "capacity": 30
+    },
+    {
+      "familyKey": "final-shootout",
+      "name": "نتيجة الترجيح",
+      "description": "نسخة من السوبر حُسمت من علامة الجزاء، واللاعب يحدد نتيجة الركلات.",
+      "playerSolve": "عدد الضائعة هو ما يصنع الفارق، لا عدد المسجّلة.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "tight",
+          "name": "بركلة واحدة",
+          "brief": "ترجيح بفارق ركلة"
+        },
+        {
+          "key": "long",
+          "name": "ترجيح طويل",
+          "brief": "تجاوز خمس ركلات لكل طرف"
+        },
+        {
+          "key": "classic",
+          "name": "نسخة قديمة",
+          "brief": "ترجيح من نسخة قديمة"
+        },
+        {
+          "key": "recent",
+          "name": "نسخة حديثة",
+          "brief": "ترجيح من نسخة حديثة"
+        }
+      ],
+      "capacity": 5
     }
   ]
 }

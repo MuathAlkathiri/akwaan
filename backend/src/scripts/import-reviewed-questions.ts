@@ -78,6 +78,16 @@ const FAMILY_KEYS: Record<string, Record<string, string>> = {
     'نتيجة النهائي': 'match-scoreline',
     'نتيجة مباراة': 'match-scoreline',
   },
+  'football-legends': {
+    'صاحب الكرة الذهبية': 'ballon-dor',
+    'نادي صاحب الكرة الذهبية': 'ballon-dor-club',
+  },
+  'uefa-super-cup': {
+    'بطل السوبر': 'winner-by-edition',
+    'الخصم في النهائي': 'final-opponent',
+    'نتيجة النهائي': 'final-scoreline',
+    'نتيجة الترجيح': 'final-shootout',
+  },
   'champions-league': {
     'بطل النسخة': 'winner-by-edition',
     'ملعب النهائي': 'final-venue',
