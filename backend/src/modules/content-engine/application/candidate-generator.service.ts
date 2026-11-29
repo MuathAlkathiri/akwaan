@@ -50,7 +50,6 @@ import { ComposedVisualService } from './composed-visual.service';
 import { isComposedFamily } from '../domain/composed-visuals';
 import { EngineBudgetService } from './engine-budget.service';
 import { GenerationJobService } from './generation-job.service';
-
 /**
  * Output tokens allowed per requested candidate.
  *
@@ -64,10 +63,8 @@ import { GenerationJobService } from './generation-job.service';
  * the entire paid call, and that is the worse failure.
  */
 export const OUTPUT_TOKENS_PER_CANDIDATE = 800;
-
 /** الكومبو grading contract: at most ten accepted spellings of one answer. */
 export const COMBO_MAX_ACCEPTED_ANSWERS = 10;
-
 /**
  * Re-exported, never redeclared: the mechanic map, its prompt versions and the
  * capability lookup live in the domain module, which is what job creation and
@@ -75,10 +72,8 @@ export const COMBO_MAX_ACCEPTED_ANSWERS = 10;
  * the rest of the pipeline refuses.
  */
 export { MECHANIC_ANSWER_MODES, PROMPT_VERSIONS, generatorAnswerModeFor };
-
 /** Back-compat for callers and stored candidates written before per-mechanic versions. */
 export const PROMPT_VERSION = PROMPT_VERSIONS['multiple_choice'];
-
 /**
  * Which item answer mode a mechanic's content is authored in.
  *
@@ -102,13 +97,11 @@ export const RYO_CONFIDENCE_BANDS = [
   'near-impossible',
 ] as const;
 export type RyoConfidenceBand = (typeof RYO_CONFIDENCE_BANDS)[number];
-
 /** The bands that leave the opponent's decision genuinely open. */
 export const RYO_TARGET_CONFIDENCE_BANDS: readonly RyoConfidenceBand[] = [
   'likely',
   'even',
 ];
-
 /**
  * Experimental batch guidance, not measured player performance or balance.
  *
@@ -121,19 +114,16 @@ export const DEFAULT_RYO_DIFFICULTY_TARGETS = {
   medium: 50,
   relativelyDifficult: 25,
 } as const;
-
 export const RYO_DIFFICULTY_CONFIG_KEYS = {
   easy: 'ENGINE_RYO_DIFFICULTY_EASY_PERCENT',
   medium: 'ENGINE_RYO_DIFFICULTY_MEDIUM_PERCENT',
   relativelyDifficult: 'ENGINE_RYO_DIFFICULTY_RELATIVELY_DIFFICULT_PERCENT',
 } as const;
-
 interface RyoDifficultyTargets {
   easy: number;
   medium: number;
   relativelyDifficult: number;
 }
-
 /**
  * What the model must return. Passed to the provider as `responseSchema`, so a
  * provider that supports structured output cannot drift from the shape, and
@@ -241,7 +231,6 @@ export const RYO_CANDIDATE_SCHEMA: Record<string, unknown> = {
     },
   },
 };
-
 /**
  * Closest candidates.
  *
@@ -374,7 +363,6 @@ export const CLOSEST_CANDIDATE_SCHEMA: Record<string, unknown> = {
     },
   },
 };
-
 export const COMBO_CANDIDATE_SCHEMA: Record<string, unknown> = {
   type: 'object',
   additionalProperties: false,
@@ -438,7 +426,6 @@ export const COMBO_CANDIDATE_SCHEMA: Record<string, unknown> = {
     },
   },
 };
-
 export const COMBO_TASK_GUIDANCE = [
   '## COMBO TASK',
   'الكومبو is a ladder inside one Scope: four stages, each strictly harder than the one below it. The stage is the difficulty, never the topic.',
@@ -450,10 +437,8 @@ export const COMBO_TASK_GUIDANCE = [
   'Digits are NOT folded: ٧ and 7 grade as different answers, so an answer that is a number belongs to another mechanic.',
   'Spread the batch across the four stages rather than clustering on one rung.',
 ].join('\n');
-
 /** The Bomb Skill's own bound: a prompt a player reads in one glance. */
 export const BOMB_MAX_PROMPT_LENGTH = 70;
-
 /**
  * What a Bomb question asks about the thing in its picture. Named so a batch
  * can be told to spread across them: left alone, a generator settles on "who
@@ -470,9 +455,7 @@ export const BOMB_ANGLES = [
   'opponent',
   'succession',
 ] as const;
-
 export type BombAngle = (typeof BOMB_ANGLES)[number];
-
 export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
   type: 'object',
   additionalProperties: false,
@@ -509,12 +492,12 @@ export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
             type: 'string',
             enum: [...BOMB_ANGLES],
             description:
-              'What the question asks about the pictured subject. identify: its name. name-part: a part of its name, the rest given in the prompt. affiliation: the team, club, maker, series or organisation it belongs to or is best known for. origin: the country, national team or city it comes from. home: for a place, what is based there or which city holds it. known-for: the title, role, work or event it is famous for. moved: where it came from or went next — a transfer, a move, a previous or following work. opponent: who it faced or beat at a named event. succession: who or what came immediately before or after it in the same role or series.',
+              'What the question asks about the pictured subject, and only angles this picture can legally carry. ALWAYS AVAILABLE: identify — its name. name-part — a part of its name, the rest given in the prompt. origin — the country or city it comes from (for a person, the COUNTRY, never the national team). NOT FOR A PICTURED PERSON, because a photograph of a person shows a shirt and a badge that either spell the answer out or contradict it: affiliation — the team, club, maker, series or organisation it belongs to; moved — where it came from or went next. Those two are for a crest, a product, a stadium or a vehicle, never for `imageKind` of "person". home — for a place only: what is based there or which city holds it. NOT AVAILABLE AT ALL, because each needs a date or event named in the prompt and a Bomb prompt carries none: known-for, opponent, succession. Choosing an angle this picture cannot carry wastes the item: it is rejected before review.',
           },
           timeAnchor: {
             type: 'string',
             description:
-              'The season, year or named event the answer is true for, exactly as it appears in the prompt — "موسم 2015-16", "نهائي 2005". Empty string ONLY when the answer can never change (a name, a birthplace, a nationality, the city a stadium stands in).',
+              'Always the empty string for a Bomb item. A Bomb prompt carries no season, year or event (the picture is the question), so an answer that is only true for one moment is the wrong answer here — ask instead for something that can never change: a name, a nationality, a birthplace, the city a stadium stands in. A non-empty value means the item should be replaced, not dated.',
           },
           imageSubject: {
             type: 'string',
@@ -565,18 +548,18 @@ export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
     },
   },
 };
-
 export const BOMB_TASK_GUIDANCE = [
   '## BOMB TASK',
   'القنبلة is a recognition race against a running clock. A player glances, knows, types. Anything that needs working out belongs to another mechanic.',
   'EVERY item is about ONE real picture. Decide the picture first, then write the question for it.',
-  'The picture always shows the subject; what changes is what you ask about it. Choose the `angle` before the wording. identify — name what the picture shows ("من هذا اللاعب؟", "وش اسم هذا الملعب؟"). name-part — the prompt gives part of the name and asks for the rest ("وش الاسم الأول لمودريتش؟"). affiliation — what it belongs to or is best known for ("وش النادي اللي اشتهر فيه هذا اللاعب؟", "وش الشركة اللي تصنع هذي السيارة؟"). origin — where it is from ("من أي منتخب هذا اللاعب؟", "من أي بلد هذا المدرب؟"). home — for a place, what is based there or where it stands ("وش النادي صاحب هذا الملعب؟", "في أي مدينة هذا الملعب؟"). known-for — the title, award, role or event a person or club is famous for, pinned to when ("وش الجائزة اللي فاز فيها هذا اللاعب سنة 2018؟"). moved — where it came from or went next ("من أي نادي انتقل هذا اللاعب لليفربول؟", "وش النادي اللي راح له بعد أرسنال؟"). opponent — who it faced at a named event ("ضد مين سجل هذا اللاعب في نهائي 2014؟"). succession — who came right before or after it in the same role ("مين المدرب اللي جا بعده في مانشستر يونايتد؟").',
-  'moved, opponent and succession ask the player to recall, not just recognise, so they are the slow ones. Use at most ceil(N / 3) of them in a batch of N, and only where the fact is one a follower of this Scope actually remembers: a famous transfer, a final everyone watched, a succession people argued about.',
+  'The picture always shows the subject; what changes is what you ask about it. Choose the `angle` before the wording, and only an angle this picture can carry. identify — name what the picture shows ("مين هذا اللاعب؟", "وش اسم هذا الملعب؟"). name-part — the prompt gives part of the name and asks for the rest ("وش الاسم الأول لمودريتش؟"). origin — where it is from; for a person this is the COUNTRY ("من أي بلد هذا اللاعب؟", "من أي بلد هذا المدرب؟"), for a crest the country or city of the club ("من أي بلد هذا النادي؟"). home — for a place only, what is based there or where it stands ("وش النادي صاحب هذا الملعب؟", "في أي مدينة هذا الملعب؟"). affiliation and moved — what it belongs to, or where it came from and went next ("وش الشركة اللي تصنع هذي السيارة؟") — ONLY when the picture is NOT a person.',
+  'NEVER ASK A PICTURED PERSON WHICH CLUB OR NATIONAL TEAM. A photograph of a player or a manager shows a kit and a badge: either it spells the answer out, or it shows a different club and makes the item look wrong. So for `imageKind` of "person" the only questions are their NAME, a PART of their name, and the COUNTRY they come from. Not their club, not their former club, not their next club, not their national team. This is not a preference: such an item is rejected before a human sees it.',
+  'known-for, opponent and succession need a season, a year or a named event stated in the prompt, and a Bomb prompt may not carry one (see below), so do not choose them at all.',
+  'moved asks the player to recall rather than recognise, so it is the slow one, and it is available only for a picture that is not a person. Use at most ceil(N / 3) of them in a batch of N, and only where the fact is one a follower of this Scope actually remembers.',
   'SPREAD THE ANGLES. A batch that asks the same thing five times is a drill, not a game. In a batch of N items use at least min(N, 4) different angles, use no angle more than ceil(N / 3) times, and never give two items the same prompt wording. `name-part` is one angle among nine, not the default: at most one item per batch.',
   'Spread the pictures too: players, managers, stadiums, kits, crests, and whatever else this Scope has that people know on sight. Not five photographs of five players.',
   'NO TROPHY QUIZZES. Never make the picture a trophy, cup, medal, ball or other object and ask which competition or award it stands for. The picture is a person, a club or a place; a competition or an award may be the ANSWER about them, never the thing shown.',
-  'ANSWERS THAT CAN CHANGE MUST BE PINNED TO A DATE. Who someone plays for, who manages a club, who is captain, who holds a record — all of these change, and an item that was right when written becomes wrong in play. Either ask for something that cannot change (a name, a nationality, a birthplace, the city a stadium stands in, a finished event) or pin the question to a season, a year or a named event inside the prompt itself: "وش النادي اللي لعب له هذا اللاعب موسم 2015-16؟", "من درّب هذا الفريق في نهائي 2005؟". Put that same anchor in `timeAnchor`. Never write "currently", "now", "this season", "الحين", "حاليًا" or "هذا الموسم": an unpinned changeable answer is not allowed at all.',
-  'A pinned question still needs an answer the table can recall. Pin to seasons and events people remember — a title win, a famous final, a long spell at one club — not to an arbitrary year.',
+  'A BOMB ANSWER MUST BE ONE THAT CAN NEVER CHANGE, AND THE PROMPT CARRIES NO DATE. The picture is the question and the prompt is a bare instruction, so no season, year or event may appear in it — a prompt holding four digits is rejected outright, and `timeAnchor` stays an empty string. Who someone plays for, who manages a club, who is captain, who holds a record all change, and none of them can be saved by pinning a date here. So ask only for what the picture names and keeps: a name, a nationality, a birthplace, the city a stadium stands in, the club a crest belongs to. Never write "currently", "now", "this season", "الحين", "حاليًا" or "هذا الموسم" either: a changeable answer is not allowed in any form.',
   'The subject must be something a real photograph of already exists: a named person, club, stadium, vehicle, place, object or work. Give its exact encyclopedia name in `imageSubject`. Never describe an illustration to be drawn, never invent a scene, never ask for two subjects in one picture.',
   'The picture must not answer the question in writing. List in `imageMustNotShow` whatever would: for a completion item that is the answer itself appearing as readable text; for a recognition item it is the name on a shirt, a caption, a scoreboard, a spelled-out badge.',
   `The prompt is under ${BOMB_MAX_PROMPT_LENGTH} characters and is one plain spoken question. No scene-setting, no clauses, no "which of the following".`,
@@ -588,12 +571,10 @@ export const BOMB_TASK_GUIDANCE = [
   'Vary the subjects across the batch: do not return several items about the same person, club or place.',
   'An answer is still ONE short name whatever the angle: a club, a country, a city, a person. If the honest answer is a number, a date or a sentence, pick another angle.',
 ].join('\n');
-
 /** Steps a slider may fall back to, roundest first. */
 const CLOSEST_ROUND_STEPS = [
   1000, 500, 250, 200, 100, 50, 25, 20, 10, 5, 2, 1,
 ] as const;
-
 /**
  * The step a derived مين أقرب answer can actually be reached on.
  *
@@ -638,7 +619,6 @@ export function settleClosestGrid(input: {
   const resolved = settled ?? 1;
   return { step: resolved, stepsFromMin: (correctValue - min) / resolved };
 }
-
 /**
  * Extends a candidate generation schema with an explicit `slotIndex` property
  * for jobs with pinned creative slots. Preserves strict-mode requirements by
@@ -660,7 +640,6 @@ export function schemaWithCreativeSlots(
       };
     }
   ).candidates;
-
   const baseItems = candidatesProp.items;
   return {
     ...baseSchema,
@@ -684,7 +663,6 @@ export function schemaWithCreativeSlots(
     },
   };
 }
-
 /**
  * What the Skills cannot say generically, said once for Closest.
  *
@@ -730,7 +708,6 @@ export const ORIGINALITY_GUIDANCE = [
   'If a concept you are considering is one of the examples, discard it and think',
   'of another. That is the work.',
 ].join('\n');
-
 /**
  * What the Skills cannot say generically, said once for RYO.
  *
@@ -790,7 +767,6 @@ export const MOVING_XO_CANDIDATE_SCHEMA: Record<string, unknown> = (() => {
     },
   };
 })();
-
 export const MOVING_XO_TASK_GUIDANCE = [
   'GAMEPLAY-FIRST INTENT. This is a turn of X-O. One team is on turn, sees the',
   'puzzle on the shared screen and taps one of three text buttons on a phone.',
@@ -837,7 +813,6 @@ export const MOVING_XO_TASK_GUIDANCE = [
   'its answer, and discards whatever you return for it. For such a slot return',
   'the shortest valid item you can and spend no thought on it.',
 ].join('\n');
-
 /**
  * اقرأ خصمك inside عالم الألغاز — owner decision 2026-11-25.
  *
@@ -883,7 +858,6 @@ export const PUZZLES_RYO_TASK_GUIDANCE = [
   '',
   'Text only. Nothing is drawn yet.',
 ].join('\n');
-
 export const RYO_TASK_GUIDANCE = [
   'GAMEPLAY-FIRST INTENT. Design the Steal/Trust decision before choosing the',
   'question. The subject must come from the resolved World and Scope, but the',
@@ -932,7 +906,6 @@ export const RYO_TASK_GUIDANCE = [
   '  - NEVER write unsolvable anagrams (FAIL: Clue letters "ن م ب ج" but answer is "منجا" — missing "ا" and dropping "ب"). Clue letters must match answer letters with 100% multiset precision.',
   '  - NEVER leak the answer in the prompt text (FAIL: Clue asks "ما الحيوان في جملة طائر العصفور يغرد؟" with answer "العصفور"). The answer must never appear in the prompt.',
 ].join('\n');
-
 export const CLOSEST_TASK_GUIDANCE = [
   'GAMEPLAY-FIRST INTENT. Design the estimation conversation before choosing the',
   'fact or writing the prompt. The item should give ordinary players plausible',
@@ -987,12 +960,10 @@ export const CLOSEST_TASK_GUIDANCE = [
   '',
   'DRAWN BY THE ENGINE. A slot whose Direction begins DRAWN BY THE ENGINE is not yours to author: the engine draws its picture and sets its answer itself, and discards whatever you return for it. For such a slot return the shortest valid item you can (a one-line prompt, numeric-range, min 0, max 100, step 1, correctValue 1) and spend no thought on it.',
 ].join('\n');
-
 import {
   GenerationPlannerService,
   GenerationPlan,
 } from './generation-planner.service';
-
 export interface GenerateInput {
   jobId: string;
   leaseEpoch: number;
@@ -1006,10 +977,8 @@ export interface GenerateInput {
   /** Prompts already in this Scope's library; see `formatExistingContent`. */
   existingPrompts?: readonly string[];
 }
-
 export const EXISTING_CONTENT_MAX_ITEMS = 80;
 export const EXISTING_CONTENT_MAX_CHARS = 160;
-
 /**
  * The questions this Scope already holds, as a list the generator must not
  * repeat.
@@ -1052,7 +1021,6 @@ export function formatExistingContent(
     ...lines.slice(-EXISTING_CONTENT_MAX_ITEMS).map((line) => `  - ${line}`),
   ].join('\n');
 }
-
 export interface BuildPromptOptions {
   existingPrompts?: readonly string[];
   difficulty?: RyoRequestedDifficulty | string | null;
@@ -1060,7 +1028,6 @@ export interface BuildPromptOptions {
   batchGuidance?: string | null;
   generationPlan?: GenerationPlan | null;
 }
-
 export function buildRyoDifficultyGuidance(
   difficulty: RyoRequestedDifficulty = 'mixed',
   targetsOverride?: Readonly<RyoDifficultyTargets> | null,
@@ -1084,7 +1051,6 @@ export function buildRyoDifficultyGuidance(
     'performance and do not override the certainty, clarity or fairness rules.',
   ].join('\n');
 }
-
 /**
  * Shared canonical prompt composer used by both `CandidateGeneratorService`
  * and `EngineJobAdminService` preflight/submit cost estimation so token
@@ -1126,7 +1092,6 @@ export function composeGenerationPrompt(
             options?.difficulty,
           );
   const normalizedGuidance = normalizeBatchGuidance(options?.batchGuidance);
-
   const planner = new GenerationPlannerService();
   const generationPlan =
     options?.generationPlan ??
@@ -1139,7 +1104,6 @@ export function composeGenerationPrompt(
       batchGuidance: normalizedGuidance,
     });
   const formattedPlan = planner.formatPlanForPrompt(generationPlan);
-
   return [
     '# AKWAAN AUTHORING CONTEXT',
     '## 1. GLOBAL GOVERNANCE',
@@ -1195,7 +1159,6 @@ export function composeGenerationPrompt(
     ORIGINALITY_GUIDANCE,
   ].join('\n\n');
 }
-
 /**
  * Estimates generation prompt tokens from prompt character length for preflight reservations.
  *
@@ -1212,20 +1175,17 @@ export function estimateGenerationPromptTokens(prompt: string): number {
   if (!trimmed) return 0;
   return Math.ceil(trimmed.length / 2.0);
 }
-
 export {
   MAX_BATCH_GUIDANCE_LENGTH,
   RYO_REQUESTED_DIFFICULTIES,
   type RyoRequestedDifficulty,
 };
-
 export interface GeneratedCandidate {
   candidateId: string;
   ordinal: number;
   draft: Record<string, unknown>;
   factualClaims: string[];
 }
-
 /** Authoring rationale. Not a ContentItem field and never published. */
 export interface CandidateAuthoring {
   concept?: string;
@@ -1252,17 +1212,14 @@ export interface CandidateAuthoring {
     cognitiveTask?: string;
   };
 }
-
 /** Trimmed string, or undefined for anything empty or non-string. */
 const text = (raw: unknown): string | undefined =>
   typeof raw === 'string' && raw.trim() ? raw.trim() : undefined;
-
 interface ParsedCandidate {
   draft: Record<string, unknown>;
   factualClaims: string[];
   authoring?: CandidateAuthoring;
 }
-
 /**
  * Turns an authoring context into structured candidates.
  *
@@ -1275,7 +1232,6 @@ interface ParsedCandidate {
 @Injectable()
 export class CandidateGeneratorService {
   private readonly logger = new Logger(CandidateGeneratorService.name);
-
   constructor(
     @InjectModel(EngineCandidateDocument.name)
     private readonly candidates: Model<EngineCandidateDocument>,
@@ -1287,15 +1243,12 @@ export class CandidateGeneratorService {
     private readonly provider?: AiProvider,
     @Optional() private readonly composedVisuals?: ComposedVisualService,
   ) {}
-
   maxBatchSize(): number {
     return resolveMaxBatchSize(this.config);
   }
-
   private batchSize(requested: number): number {
     return validateTargetCount(requested, this.maxBatchSize());
   }
-
   resolveSpecification(input: {
     context: ResolvedAuthoringContext;
     targetCount: number;
@@ -1310,7 +1263,6 @@ export class CandidateGeneratorService {
       batchGuidance: input.batchGuidance,
     });
   }
-
   /** Stable across regeneration: same job, same slot, same context → same id. */
   private candidateId(
     jobId: string,
@@ -1322,7 +1274,6 @@ export class CandidateGeneratorService {
       .digest('hex')
       .slice(0, 32);
   }
-
   /**
    * Output tokens allowed per candidate, overridable per deployment.
    *
@@ -1336,7 +1287,6 @@ export class CandidateGeneratorService {
   private outputTokensPerCandidate(): number {
     return resolveOutputTokensPerCandidate(this.config);
   }
-
   private ryoDifficultyTargets(): RyoDifficultyTargets {
     try {
       return resolveRyoMixedDifficultyTargets(this.config);
@@ -1354,7 +1304,6 @@ export class CandidateGeneratorService {
       throw error;
     }
   }
-
   buildPrompt(
     context: ResolvedAuthoringContext,
     count: number,
@@ -1365,7 +1314,6 @@ export class CandidateGeneratorService {
       this.ryoDifficultyTargets(),
     );
   }
-
   /**
    * Generate and persist a batch.
    *
@@ -1377,7 +1325,6 @@ export class CandidateGeneratorService {
     if (!(await this.jobs.holdsLease(input.jobId, input.leaseEpoch))) {
       throw new LeaseLostError(input.jobId, input.leaseEpoch);
     }
-
     const spec = input.generationSpec;
     const count = spec
       ? validateTargetCount(
@@ -1475,7 +1422,6 @@ export class CandidateGeneratorService {
       spec !== undefined
         ? spec.reasoningEffort
         : resolveReasoningEffort(this.config);
-
     if (!fullyComposed) {
       await this.budget.reserve({
         reservationId,
@@ -1491,7 +1437,6 @@ export class CandidateGeneratorService {
         },
       });
     }
-
     const hasCreativeSlots = Boolean(input.generationPlan?.slots?.length);
     const baseSchema =
       answerMode === 'closest'
@@ -1506,7 +1451,6 @@ export class CandidateGeneratorService {
     const responseSchema = hasCreativeSlots
       ? schemaWithCreativeSlots(baseSchema)
       : baseSchema;
-
     let raw = '';
     if (!fullyComposed) {
       try {
@@ -1586,14 +1530,12 @@ export class CandidateGeneratorService {
         );
       }
     }
-
     // Re-check the lease *after* the call: a slow call may have outlived it,
     // and persisting candidates under a lost lease is how two workers write
     // conflicting batches for one job.
     if (!(await this.jobs.holdsLease(input.jobId, input.leaseEpoch))) {
       throw new LeaseLostError(input.jobId, input.leaseEpoch);
     }
-
     const parsed: ParsedCandidate[] = fullyComposed
       ? Array.from({ length: count }, () => ({ draft: {}, factualClaims: [] }))
       : this.parse(raw, count, answerMode, {
@@ -1602,7 +1544,6 @@ export class CandidateGeneratorService {
         });
     const saved: GeneratedCandidate[] = [];
     const effectiveContextHash = spec?.contextHash ?? input.context.contextHash;
-
     for (let ordinal = 0; ordinal < parsed.length; ordinal += 1) {
       let { draft, factualClaims, authoring } = parsed[ordinal];
       const candidateId = this.candidateId(
@@ -1653,13 +1594,17 @@ export class CandidateGeneratorService {
                 ...(assignedSlot.variantKey
                   ? { variantKey: assignedSlot.variantKey }
                   : {}),
+                // The sentence the template fixed, so the screen can tell a
+                // written question from the one it was asked for.
+                ...(assignedSlot.variantPrompt
+                  ? { variantPrompt: assignedSlot.variantPrompt }
+                  : {}),
               },
             }
           : {}),
       };
       const candidateAuthoring =
         Object.keys(mergedAuthoring).length > 0 ? mergedAuthoring : null;
-
       // Upsert on (jobId, ordinal): a recovered job refills the same slots
       // instead of growing a second batch.
       await this.candidates
@@ -1699,7 +1644,6 @@ export class CandidateGeneratorService {
     }
     return saved;
   }
-
   /**
    * Parse the structured response, strictly.
    *
@@ -1732,7 +1676,6 @@ export class CandidateGeneratorService {
       acceptedAnswers?: unknown;
       factualClaims?: unknown;
     };
-
     const factualClaims = Array.isArray(value.factualClaims)
       ? value.factualClaims.filter(
           (claim): claim is string =>
@@ -1745,7 +1688,6 @@ export class CandidateGeneratorService {
         'every candidate must state its answer-critical claim',
       );
     }
-
     const stage = value.comboStage;
     if (
       typeof stage !== 'number' ||
@@ -1758,7 +1700,6 @@ export class CandidateGeneratorService {
         'comboStage must be an integer from 1 to 4',
       );
     }
-
     // Two spellings the grader cannot tell apart are one answer, so the
     // duplicate check folds them the way grading does — إشبيلية and اشبيلية
     // differ by a hamza and nothing else. A lowercase key kept both, and the
@@ -1785,7 +1726,6 @@ export class CandidateGeneratorService {
         `acceptedAnswers must hold 1 to ${COMBO_MAX_ACCEPTED_ANSWERS} distinct non-empty answers`,
       );
     }
-
     return {
       factualClaims,
       draft: {
@@ -1801,7 +1741,6 @@ export class CandidateGeneratorService {
       },
     };
   }
-
   /**
    * One القنبلة candidate, parsed strictly.
    *
@@ -1827,7 +1766,6 @@ export class CandidateGeneratorService {
       angle?: unknown;
       timeAnchor?: unknown;
     };
-
     const factualClaims = Array.isArray(value.factualClaims)
       ? value.factualClaims.filter(
           (claim): claim is string =>
@@ -1840,7 +1778,6 @@ export class CandidateGeneratorService {
         'every candidate must state its answer-critical claim',
       );
     }
-
     const subject = text(value.imageSubject);
     if (!subject) {
       throw new CandidateParseError(
@@ -1848,7 +1785,6 @@ export class CandidateGeneratorService {
         'every Bomb candidate must name the real subject its picture shows',
       );
     }
-
     const seen = new Set<string>();
     const acceptedAnswers: string[] = [];
     for (const raw of Array.isArray(value.acceptedAnswers)
@@ -1870,7 +1806,6 @@ export class CandidateGeneratorService {
         `acceptedAnswers must hold 1 to ${COMBO_MAX_ACCEPTED_ANSWERS} distinct non-empty answers`,
       );
     }
-
     const angle = text(value.angle);
     const kind = text(value.imageKind);
     const mustNotShow = (
@@ -1893,7 +1828,6 @@ export class CandidateGeneratorService {
         ? { altText: text(value.imageAltText) }
         : {}),
     };
-
     return {
       factualClaims,
       draft: {
@@ -1914,7 +1848,6 @@ export class CandidateGeneratorService {
       },
     };
   }
-
   private parseClosest(item: unknown): ParsedCandidate {
     const value = item as {
       concept?: unknown;
@@ -1934,7 +1867,6 @@ export class CandidateGeneratorService {
       displayFormat?: unknown;
       factualClaims?: unknown;
     };
-
     const num = (raw: unknown, field: string): number => {
       if (typeof raw !== 'number' || !Number.isFinite(raw)) {
         throw new CandidateParseError(
@@ -1944,7 +1876,6 @@ export class CandidateGeneratorService {
       }
       return raw;
     };
-
     const factualClaims = Array.isArray(value.factualClaims)
       ? (value.factualClaims as unknown[]).filter(
           (claim): claim is string =>
@@ -1957,14 +1888,12 @@ export class CandidateGeneratorService {
         'every candidate must state its answer-critical claim',
       );
     }
-
     const displayFormat =
       value.displayFormat === 'calendar-year' ? 'calendar-year' : 'number';
     const unit =
       typeof value.unit === 'string' && value.unit.trim()
         ? value.unit.trim()
         : undefined;
-
     // Absent on replies shaped before the second slider existed: those are
     // ordinary numeric sliders.
     const betweenAnchors = value.sliderMode === 'between-anchors';
@@ -1983,7 +1912,6 @@ export class CandidateGeneratorService {
         'a between-anchors slider needs two distinct labels of at most 80 characters',
       );
     }
-
     const correctValue = num(value.correctValue, 'correctValue');
     const min = num(value.min, 'min');
     const max = num(value.max, 'max');
@@ -2022,7 +1950,6 @@ export class CandidateGeneratorService {
             ...(statedStepsFromMin !== undefined ? { statedStepsFromMin } : {}),
           }
         : undefined;
-
     return {
       factualClaims,
       draft: {
@@ -2087,7 +2014,6 @@ export class CandidateGeneratorService {
       },
     };
   }
-
   public parse(
     raw: string,
     count: number,
@@ -2129,7 +2055,6 @@ export class CandidateGeneratorService {
         `expected exactly ${count} candidate(s), received ${candidates.length}`,
       );
     }
-
     // Inspect for explicit slot indexing (slotIndex or slotNumber)
     let orderedCandidates = candidates;
     const explicitIndices: Array<number | null> = candidates.map(
@@ -2142,7 +2067,6 @@ export class CandidateGeneratorService {
           itemObj.slotIndex !== undefined && itemObj.slotIndex !== null;
         const hasSlotNumber =
           itemObj.slotNumber !== undefined && itemObj.slotNumber !== null;
-
         if (!hasSlotIndex && !hasSlotNumber) {
           if (options?.requireSlotIdentity) {
             throw new CandidateParseError(
@@ -2152,7 +2076,6 @@ export class CandidateGeneratorService {
           }
           return null;
         }
-
         let parsedSlotIndex: number | null = null;
         if (hasSlotIndex) {
           if (
@@ -2166,7 +2089,6 @@ export class CandidateGeneratorService {
           }
           parsedSlotIndex = itemObj.slotIndex;
         }
-
         let parsedSlotNumber: number | null = null;
         if (hasSlotNumber) {
           if (
@@ -2180,7 +2102,6 @@ export class CandidateGeneratorService {
           }
           parsedSlotNumber = itemObj.slotNumber;
         }
-
         if (parsedSlotIndex !== null && parsedSlotNumber !== null) {
           const normNumber =
             parsedSlotNumber >= 1 && parsedSlotNumber <= count
@@ -2193,7 +2114,6 @@ export class CandidateGeneratorService {
             );
           }
         }
-
         if (parsedSlotIndex !== null) {
           if (parsedSlotIndex >= 0 && parsedSlotIndex < count) {
             return parsedSlotIndex;
@@ -2203,7 +2123,6 @@ export class CandidateGeneratorService {
             `slotIndex ${parsedSlotIndex} is out of bounds for batch size ${count}`,
           );
         }
-
         if (parsedSlotNumber !== null) {
           if (parsedSlotNumber >= 1 && parsedSlotNumber <= count) {
             return parsedSlotNumber - 1;
@@ -2216,11 +2135,9 @@ export class CandidateGeneratorService {
             `slotNumber ${parsedSlotNumber} is out of bounds for batch size ${count}`,
           );
         }
-
         return null;
       },
     );
-
     const hasExplicitIndices = explicitIndices.some((idx) => idx !== null);
     if (hasExplicitIndices) {
       if (explicitIndices.some((idx) => idx === null)) {
@@ -2241,7 +2158,6 @@ export class CandidateGeneratorService {
         orderedCandidates[explicitIndices[i] as number] = candidates[i];
       }
     }
-
     if (answerMode === 'closest') {
       return orderedCandidates.map((item) => this.parseClosest(item));
     }
@@ -2327,7 +2243,6 @@ export class CandidateGeneratorService {
     });
   }
 }
-
 export class CandidateParseError extends Error {
   constructor(
     readonly code: string,

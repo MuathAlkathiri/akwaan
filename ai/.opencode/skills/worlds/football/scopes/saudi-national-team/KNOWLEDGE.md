@@ -1032,24 +1032,28 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
       ],
       "variants": [
         {
-          "key": "current",
-          "name": "لاعب اليوم",
-          "brief": "لاعب من الجيل الحالي"
+          "key": "name-current",
+          "name": "مين اللاعب (لاعب اليوم)",
+          "brief": "لاعب من الجيل الحالي",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "legend",
-          "name": "أسطورة",
-          "brief": "لاعب من التاريخ"
+          "key": "name-legend",
+          "name": "مين اللاعب (أسطورة)",
+          "brief": "لاعب من تاريخ هذا السكوب",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "young",
-          "name": "في بدايته",
-          "brief": "صورة قديمة للاعب"
+          "key": "name-young",
+          "name": "مين اللاعب (في بدايته)",
+          "brief": "صورة قديمة للاعب في أول مسيرته",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "celebration",
-          "name": "لحظة احتفال",
-          "brief": "صورة من احتفال"
+          "key": "name-celebration",
+          "name": "مين اللاعب (لحظة احتفال)",
+          "brief": "صورة من احتفال باللقب أو بهدف",
+          "prompt": "مين هذا اللاعب؟"
         }
       ],
       "capacity": 200
@@ -1073,24 +1077,28 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
       ],
       "variants": [
         {
-          "key": "current",
-          "name": "مدرب اليوم",
-          "brief": "مدرب حالي"
+          "key": "name-current",
+          "name": "مين المدرب (مدرب اليوم)",
+          "brief": "مدرب من الحقبة الحالية",
+          "prompt": "مين هذا المدرب؟"
         },
         {
-          "key": "historic",
-          "name": "مدرب تاريخي",
-          "brief": "مدرب من حقبة سابقة"
+          "key": "name-historic",
+          "name": "مين المدرب (مدرب تاريخي)",
+          "brief": "مدرب من حقبة سابقة",
+          "prompt": "مين هذا المدرب؟"
         },
         {
-          "key": "foreign",
-          "name": "أجنبي",
-          "brief": "مدرب أجنبي"
+          "key": "name-touchline",
+          "name": "مين المدرب (على الخط)",
+          "brief": "صورة من جانب الملعب",
+          "prompt": "مين هذا المدرب؟"
         },
         {
-          "key": "touchline",
-          "name": "على الخط",
-          "brief": "صورة من جانب الملعب"
+          "key": "country",
+          "name": "بلد المدرب",
+          "brief": "مدرب أجنبي عن هذا السكوب؛ الصورة لا تذكر بلده",
+          "prompt": "من أي بلد هذا المدرب؟"
         }
       ],
       "capacity": 200

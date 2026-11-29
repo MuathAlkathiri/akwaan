@@ -31,6 +31,13 @@ export interface GenerationSlot {
   selectionReason: string;
   /** The family template this slot must be written in, when it has any. */
   variantKey?: string;
+  /**
+   * The question this slot's template fixes, when it fixes one.
+   *
+   * Carried on the slot so the screen can hold the written item to the
+   * sentence it was given, without resolving the catalogue a second time.
+   */
+  variantPrompt?: string;
 }
 
 /** What the previous batch for the same target drew, so the next differs. */

@@ -140,6 +140,17 @@ const BOMB_PICTURED_PERSON = [
   'الشخصية',
 ] as const;
 
+/**
+ * Angles a photograph of a person cannot carry.
+ *
+ * Any photograph of a player or a manager shows a kit and a badge. Asked which
+ * club or national team they belong to, the picture either spells the answer
+ * out or shows a different one and makes a correct item look wrong. The angle
+ * is declared beside the candidate, so this is caught without reading the
+ * Arabic: `imageKind` of "person" and one of these angles cannot be an item.
+ */
+const BOMB_ANGLES_NOT_FOR_A_PERSON = ['affiliation', 'moved'] as const;
+
 const BOMB_WORN_AFFILIATION = [
   'نادي',
   'النادي',
@@ -1001,6 +1012,9 @@ export class DeterministicScreenService {
     // Whatever it is answered with, a composed item needs its picture.
     findings.push(...this.composedPictureFindings(draft, authoring));
 
+    // A slot whose template fixed the question was not asked for a wording.
+    findings.push(...this.screenFixedPrompt(prompt, authoring));
+
     // --- answer payload integrity (mirrors the backend policy's rules) ---
     if (payload.mode === 'closest') {
       findings.push(
@@ -1369,7 +1383,8 @@ export class DeterministicScreenService {
         ),
       );
     }
-    if (!mediaIntentOf(authoring, BOMB_IMAGE_SLOT)) {
+    const intent = mediaIntentOf(authoring, BOMB_IMAGE_SLOT);
+    if (!intent) {
       findings.push(
         warning(
           'BOMB_IMAGE_SUBJECT_MISSING',
@@ -1392,9 +1407,29 @@ export class DeterministicScreenService {
       );
     }
 
-    const picturedPerson = BOMB_PICTURED_PERSON.find((word) =>
-      prompt.includes(`هذا ${word}`) || prompt.includes(`هذي ${word}`) ||
-      prompt.includes(`هذه ${word}`) || prompt.includes(`هالـ${word}`),
+    // What the item set out to ask, checked before how it was worded: the
+    // angle and the picture's kind are both declared, so a person asked for a
+    // club is caught whatever words were used for it.
+    const declaredAngle = (authoring as { angle?: unknown } | null)?.angle;
+    const forbiddenAngle =
+      intent?.kind === 'person' && typeof declaredAngle === 'string'
+        ? BOMB_ANGLES_NOT_FOR_A_PERSON.find((angle) => angle === declaredAngle)
+        : undefined;
+    if (forbiddenAngle) {
+      findings.push(
+        blocking(
+          'BOMB_ANGLE_NOT_FOR_A_PICTURED_PERSON',
+          `the picture is a person and the angle is "${forbiddenAngle}", so the answer is a club or a national team that the kit and badge in any photograph of them either spell out or contradict; ask for their name, a part of their name, or the country they come from`,
+        ),
+      );
+    }
+
+    const picturedPerson = BOMB_PICTURED_PERSON.find(
+      (word) =>
+        prompt.includes(`هذا ${word}`) ||
+        prompt.includes(`هذي ${word}`) ||
+        prompt.includes(`هذه ${word}`) ||
+        prompt.includes(`هالـ${word}`),
     );
     const wornAnswer = picturedPerson
       ? BOMB_WORN_AFFILIATION.find((word) => prompt.includes(word))
@@ -1438,6 +1473,33 @@ export class DeterministicScreenService {
 
     findings.push(...this.screenPromptHygiene(prompt));
     return findings;
+  }
+
+  /**
+   * A template that fixed its question, held to it.
+   *
+   * Where the catalogue writes the sentence, the generator's only work is the
+   * subject, and a prompt that came back different is a question nobody asked
+   * for: its answer may not even be about the picture that was found. Compared
+   * after folding the spacing and the Arabic forms grading already folds, so a
+   * stray space or a different أ is not an incident.
+   */
+  private screenFixedPrompt(
+    prompt: string,
+    authoring?: Record<string, unknown> | null,
+  ): ScreenFinding[] {
+    const fixed = (
+      (authoring as { assignedSlot?: { variantPrompt?: unknown } } | null)
+        ?.assignedSlot as { variantPrompt?: unknown } | undefined
+    )?.variantPrompt;
+    if (typeof fixed !== 'string' || !fixed.trim()) return [];
+    if (normalizeAnswer(prompt) === normalizeAnswer(fixed)) return [];
+    return [
+      blocking(
+        'FIXED_PROMPT_NOT_USED',
+        `this slot's template fixes its question as «${fixed.trim()}», and the item asks «${prompt.trim()}» instead; the wording is not the author's to choose here, only the subject of the picture is`,
+      ),
+    ];
   }
 
   /** What every text-matched answer list is held to, whatever the mechanic. */

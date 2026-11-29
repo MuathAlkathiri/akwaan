@@ -1,4 +1,7 @@
 import { ConfigService } from '@nestjs/config';
+import { existsSync, readdirSync, readFileSync } from 'fs';
+import { join } from 'path';
+import { resolveCanonicalFamilies } from '../domain/canonical-families';
 import { DeterministicScreenService } from './deterministic-screen.service';
 import {
   BOMB_ANGLES,
@@ -169,8 +172,18 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
         'Use at most ceil(N / 3) of them in a batch of N',
       );
       expect(BOMB_TASK_GUIDANCE).toContain('two or three seconds of thought');
-      expect(BOMB_TASK_GUIDANCE).toContain(
+      // Pinning a changeable answer to a date in the prompt was the way out
+      // until the owner made the prompt a bare instruction (2026-11-28); the
+      // date is now the clue the screen blocks, so the instruction is gone and
+      // the answer itself has to be one that never changes.
+      expect(BOMB_TASK_GUIDANCE).not.toContain(
         'ANSWERS THAT CAN CHANGE MUST BE PINNED TO A DATE',
+      );
+      expect(BOMB_TASK_GUIDANCE).toContain(
+        'A BOMB ANSWER MUST BE ONE THAT CAN NEVER CHANGE',
+      );
+      expect(BOMB_TASK_GUIDANCE).toContain(
+        'NEVER ASK A PICTURED PERSON WHICH CLUB OR NATIONAL TEAM',
       );
       // The old instruction that there were only two shapes is gone.
       expect(BOMB_TASK_GUIDANCE).not.toContain('only two');
@@ -551,12 +564,158 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       // "من أي بلد هذا المدرب؟" was the one card in that batch that kept its
       // picture, and a crest answers for itself rather than for someone beside
       // it.
-      expect(findings({ prompt: { ar: 'من أي بلد هذا المدرب؟' } })).not.toContain(
-        'BOMB_ANSWER_WORN_IN_THE_PICTURE',
+      expect(
+        findings({ prompt: { ar: 'من أي بلد هذا المدرب؟' } }),
+      ).not.toContain('BOMB_ANSWER_WORN_IN_THE_PICTURE');
+      expect(
+        findings({ prompt: { ar: 'لأي نادي هذا الشعار؟' } }),
+      ).not.toContain('BOMB_ANSWER_WORN_IN_THE_PICTURE');
+    });
+
+    // The wording rule reads Arabic, so it only catches the shapes it knows.
+    // The angle is declared beside the candidate, so a person asked for a club
+    // is caught whatever words were chosen for it.
+    it.each(['affiliation', 'moved'])(
+      'blocks the "%s" angle on a picture of a person, whatever the wording',
+      (angle) => {
+        const [candidate] = parse({
+          angle,
+          prompt: { ar: 'وين كان قبل؟' } as unknown as string,
+        });
+        expect(
+          findings(
+            { prompt: { ar: 'وين كان قبل؟' } },
+            { authoring: candidate.authoring as Record<string, unknown> },
+          ),
+        ).toContain('BOMB_ANGLE_NOT_FOR_A_PICTURED_PERSON');
+      },
+    );
+
+    it('leaves those angles alone when the picture is not a person', () => {
+      const [candidate] = parse({
+        angle: 'affiliation',
+        imageKind: 'club-or-brand-mark',
+        imageSubject: 'Real Madrid CF crest',
+        prompt: 'لأي نادي هذا الشعار؟',
+        acceptedAnswers: ['ريال مدريد'],
+      });
+      expect(
+        findings(
+          { prompt: { ar: 'لأي نادي هذا الشعار؟' } },
+          { authoring: candidate.authoring as Record<string, unknown> },
+        ),
+      ).not.toContain('BOMB_ANGLE_NOT_FOR_A_PICTURED_PERSON');
+    });
+
+    it('leaves the angles a pictured person can carry alone', () => {
+      const [candidate] = parse({ angle: 'origin' });
+      expect(
+        findings(
+          { prompt: { ar: 'من أي بلد هذا اللاعب؟' } },
+          { authoring: candidate.authoring as Record<string, unknown> },
+        ),
+      ).toEqual([]);
+    });
+
+    // A template that fixes its question leaves the generator only the
+    // subject. A prompt that came back different is a question nobody asked
+    // for, and its answer may not even be about the picture that was found.
+    it('holds a slot to the question its template fixed', () => {
+      const [candidate] = parse();
+      const authoring = {
+        ...(candidate.authoring as Record<string, unknown>),
+        assignedSlot: { variantPrompt: 'مين هذا اللاعب؟' },
+      };
+      expect(
+        findings({ prompt: { ar: 'من أي بلد هذا اللاعب؟' } }, { authoring }),
+      ).toContain('FIXED_PROMPT_NOT_USED');
+      expect(
+        findings({ prompt: { ar: 'مين هذا اللاعب؟' } }, { authoring }),
+      ).not.toContain('FIXED_PROMPT_NOT_USED');
+    });
+
+    it('does not mind the spacing and letter forms grading already folds', () => {
+      const [candidate] = parse();
+      const authoring = {
+        ...(candidate.authoring as Record<string, unknown>),
+        assignedSlot: { variantPrompt: 'مين هذا اللاعب؟' },
+      };
+      expect(
+        findings({ prompt: { ar: '  مين هذا اللاعب ؟ ' } }, { authoring }),
+      ).not.toContain('FIXED_PROMPT_NOT_USED');
+    });
+
+    /**
+     * The instructions, read by the screen that judges their output.
+     *
+     * The batch of 2026-11-29 came back almost empty, and the cause was not
+     * the model: six of the sixteen example questions the generator hands it
+     * as patterns to copy were shapes this screen rejects — a pictured person
+     * asked which club, and a date inside the prompt. The model obeyed its
+     * instructions and the screen killed every item. Nothing stops that
+     * drifting apart again except a test that reads one against the other.
+     */
+    it('teaches no question its own screen rejects', () => {
+      const examples = [
+        ...BOMB_TASK_GUIDANCE.matchAll(/"([^"]*[\u0600-\u06FF][^"]*)"/g),
+      ]
+        .map((match) => match[1])
+        .filter((example) => example.includes('؟'));
+      expect(examples.length).toBeGreaterThanOrEqual(6);
+      const rejected = examples.filter((example) =>
+        findings({ prompt: { ar: example } }).some((code) =>
+          [
+            'BOMB_ANSWER_WORN_IN_THE_PICTURE',
+            'BOMB_PROMPT_CARRIES_ITS_OWN_CLUE',
+            'BOMB_ANSWER_NOT_PINNED_IN_TIME',
+          ].includes(code),
+        ),
       );
-      expect(findings({ prompt: { ar: 'لأي نادي هذا الشعار؟' } })).not.toContain(
-        'BOMB_ANSWER_WORN_IN_THE_PICTURE',
+      expect(rejected).toEqual([]);
+    });
+
+    /**
+     * The catalogue's own fixed questions, read by the same screen.
+     *
+     * A template that writes the question takes the wording out of the
+     * generator's hands, which only helps while the sentence the catalogue
+     * wrote is one the screen accepts. A template holding a rejected sentence
+     * would turn every slot drawn for it into a certain loss, so each is
+     * checked here rather than in a batch.
+     */
+    it('fixes no question its own screen rejects, in any football Scope', () => {
+      const scopes = join(
+        __dirname,
+        '../../../../../ai/.opencode/skills/worlds/football/scopes',
       );
+      const prompts = readdirSync(scopes)
+        .flatMap((scope) => {
+          const path = join(scopes, scope, 'KNOWLEDGE.md');
+          if (!existsSync(path)) return [];
+          const catalog = resolveCanonicalFamilies(
+            [
+              {
+                slot: 'knowledge',
+                source: path,
+                text: readFileSync(path, 'utf8'),
+              },
+            ],
+            { worldKey: 'football', scopeKey: scope },
+            { skipParityCheck: true },
+          );
+          return catalog.families.flatMap((family) =>
+            (family.variants ?? [])
+              .map((variant) => variant.prompt)
+              .filter((prompt): prompt is string => Boolean(prompt)),
+          );
+        })
+        .filter((prompt, index, all) => all.indexOf(prompt) === index);
+
+      expect(prompts.length).toBeGreaterThanOrEqual(5);
+      const rejected = prompts.filter(
+        (prompt) => findings({ prompt: { ar: prompt } }).length > 0,
+      );
+      expect(rejected).toEqual([]);
     });
 
     it('blocks a prompt too long to read at a glance', () => {

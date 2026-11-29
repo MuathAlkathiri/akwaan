@@ -31,6 +31,18 @@ that same batch). A crest, a trophy or a stadium may still be asked which club
 it belongs to, because there the answer names the pictured thing itself rather
 than a second thing standing beside it.
 
+The ban held and the batches still came back empty, because a ban is not an
+instruction: on 2026-11-29 the champions-league batch produced two usable
+cards out of a full grid, and every lost one asked a photographed player or
+manager about a club. The reason was that the generator was asked to invent
+the wording and six of the sixteen example questions it is shown were shapes
+this very check rejects. So where a family's picture is a person, the question
+is no longer the author's to write: the template in the Scope's catalogue
+carries the sentence («مين هذا اللاعب؟», «من أي بلد هذا اللاعب؟»), the author
+chooses only who is in the picture, and a prompt that comes back different is
+refused as `FIXED_PROMPT_NOT_USED`. Write the sentence the template gives,
+word for word.
+
 ## Item Structure
 1 Prompt (Text). Exactly 1 image.
 

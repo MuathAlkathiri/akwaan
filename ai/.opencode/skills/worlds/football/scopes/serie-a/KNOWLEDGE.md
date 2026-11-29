@@ -190,24 +190,34 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
       ],
       "variants": [
         {
-          "key": "full-crest",
-          "name": "الشعار كامل",
-          "brief": "الشعار كما هو"
+          "key": "club-full",
+          "name": "النادي (الشعار كامل)",
+          "brief": "الشعار كامل وواضح",
+          "prompt": "لأي نادي هذا الشعار؟"
         },
         {
-          "key": "crop",
-          "name": "جزء من الشعار",
-          "brief": "قصاصة من الشعار"
+          "key": "club-crop",
+          "name": "النادي (جزء من الشعار)",
+          "brief": "جزء مقرَّب من الشعار",
+          "prompt": "لأي نادي هذا الشعار؟"
         },
         {
-          "key": "silhouette",
-          "name": "ظل الشعار",
-          "brief": "الشعار بلون واحد"
+          "key": "club-silhouette",
+          "name": "النادي (ظل الشعار)",
+          "brief": "ظل الشعار بلون واحد",
+          "prompt": "لأي نادي هذا الشعار؟"
         },
         {
-          "key": "old-crest",
-          "name": "شعار قديم",
-          "brief": "شعار سابق للنادي"
+          "key": "club-old",
+          "name": "النادي (شعار قديم)",
+          "brief": "شعار قديم للنادي قبل تحديثه",
+          "prompt": "لأي نادي هذا الشعار؟"
+        },
+        {
+          "key": "city",
+          "name": "مدينة النادي",
+          "brief": "الشعار كامل، والمطلوب مدينة النادي",
+          "prompt": "من أي مدينة هذا النادي؟"
         }
       ],
       "capacity": 200
@@ -1116,24 +1126,40 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
       ],
       "variants": [
         {
-          "key": "current",
-          "name": "لاعب اليوم",
-          "brief": "لاعب من الجيل الحالي"
+          "key": "name-current",
+          "name": "مين اللاعب (لاعب اليوم)",
+          "brief": "لاعب من الجيل الحالي",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "legend",
-          "name": "أسطورة",
-          "brief": "لاعب من التاريخ"
+          "key": "name-legend",
+          "name": "مين اللاعب (أسطورة)",
+          "brief": "لاعب من تاريخ هذا السكوب",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "young",
-          "name": "في بدايته",
-          "brief": "صورة قديمة للاعب"
+          "key": "name-young",
+          "name": "مين اللاعب (في بدايته)",
+          "brief": "صورة قديمة للاعب في أول مسيرته",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "celebration",
-          "name": "لحظة احتفال",
-          "brief": "صورة من احتفال"
+          "key": "name-celebration",
+          "name": "مين اللاعب (لحظة احتفال)",
+          "brief": "صورة من احتفال باللقب أو بهدف",
+          "prompt": "مين هذا اللاعب؟"
+        },
+        {
+          "key": "country-current",
+          "name": "بلد اللاعب (لاعب اليوم)",
+          "brief": "لاعب حالي بقميص نادٍ؛ القميص لا يذكر بلده",
+          "prompt": "من أي بلد هذا اللاعب؟"
+        },
+        {
+          "key": "country-legend",
+          "name": "بلد اللاعب (أسطورة)",
+          "brief": "أسطورة بقميص نادٍ؛ القميص لا يذكر بلده",
+          "prompt": "من أي بلد هذا اللاعب؟"
         }
       ],
       "capacity": 200
@@ -1157,24 +1183,28 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
       ],
       "variants": [
         {
-          "key": "current",
-          "name": "مدرب اليوم",
-          "brief": "مدرب حالي"
+          "key": "name-current",
+          "name": "مين المدرب (مدرب اليوم)",
+          "brief": "مدرب من الحقبة الحالية",
+          "prompt": "مين هذا المدرب؟"
         },
         {
-          "key": "historic",
-          "name": "مدرب تاريخي",
-          "brief": "مدرب من حقبة سابقة"
+          "key": "name-historic",
+          "name": "مين المدرب (مدرب تاريخي)",
+          "brief": "مدرب من حقبة سابقة",
+          "prompt": "مين هذا المدرب؟"
         },
         {
-          "key": "foreign",
-          "name": "أجنبي",
-          "brief": "مدرب أجنبي"
+          "key": "name-touchline",
+          "name": "مين المدرب (على الخط)",
+          "brief": "صورة من جانب الملعب",
+          "prompt": "مين هذا المدرب؟"
         },
         {
-          "key": "touchline",
-          "name": "على الخط",
-          "brief": "صورة من جانب الملعب"
+          "key": "country",
+          "name": "بلد المدرب",
+          "brief": "مدرب أجنبي عن هذا السكوب؛ الصورة لا تذكر بلده",
+          "prompt": "من أي بلد هذا المدرب؟"
         }
       ],
       "capacity": 200
