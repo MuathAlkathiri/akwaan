@@ -5,6 +5,19 @@ import {
   ComposedPuzzleFamily,
   isComposedPuzzleFamily,
 } from './composed-puzzles';
+import {
+  LeagueFactFamily,
+  isLeagueFactFamily,
+} from './football/league-facts';
+import { CupFactFamily, isCupFactFamily } from './football/cup-facts';
+import {
+  AwardFactFamily,
+  isAwardFactFamily,
+} from './football/award-facts';
+import {
+  TournamentFactFamily,
+  isTournamentFactFamily,
+} from './football/tournament-facts';
 
 /**
  * Pictures the engine draws itself (roadmap: "مركّب الصور").
@@ -31,9 +44,16 @@ export const isComposedVisualFamily = (
 ): familyKey is ComposedVisualFamily =>
   (COMPOSED_VISUAL_FAMILIES as readonly string[]).includes(familyKey ?? '');
 
-/** Every family the engine draws, whichever way it is answered. */
+/** Every family the engine composes, whichever way it is answered. */
 export type ComposedFamily =
-  ComposedVisualFamily | ComposedPuzzleFamily | ClosestFamily | BombFamily;
+  | ComposedVisualFamily
+  | ComposedPuzzleFamily
+  | ClosestFamily
+  | BombFamily
+  | LeagueFactFamily
+  | CupFactFamily
+  | AwardFactFamily
+  | TournamentFactFamily;
 
 export const isComposedFamily = (
   familyKey: string | null | undefined,
@@ -41,6 +61,12 @@ export const isComposedFamily = (
   isComposedVisualFamily(familyKey) ||
   isComposedPuzzleFamily(familyKey) ||
   isComposedClosestFamily(familyKey) ||
+  // Composed from recorded fact rather than from a seed, and the only kind
+  // that draws nothing. See `league-facts`.
+  isLeagueFactFamily(familyKey) ||
+  isCupFactFamily(familyKey) ||
+  isAwardFactFamily(familyKey) ||
+  isTournamentFactFamily(familyKey) ||
   isComposedBombFamily(familyKey);
 
 export const COMPOSED_VISUAL_WIDTH = 1200;

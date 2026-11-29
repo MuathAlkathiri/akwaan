@@ -76,6 +76,7 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
 | 23 | `top5-biggest-wins` | أكبر 5 انتصارات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 24 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
 | 25 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
+| 26 | `match-scoreline` | نتيجة مباراة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 
 ---
 
@@ -1093,6 +1094,46 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
         }
       ],
       "capacity": 200
+    },
+    {
+      "familyKey": "match-scoreline",
+      "name": "نتيجة مباراة",
+      "description": "مباراة محددة للمنتخب ببطولتها وسنتها، واللاعب يحدد كيف انتهت.",
+      "playerSolve": "استرجع المباراة نفسها: نتيجة المفاجأة نادرًا ما تكون متوقعة.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "world-cup",
+          "name": "في المونديال",
+          "brief": "مباراة من كأس العالم"
+        },
+        {
+          "key": "asian-final",
+          "name": "نهائي كأس آسيا",
+          "brief": "نتيجة نهائي قاري"
+        },
+        {
+          "key": "upset",
+          "name": "مفاجأة",
+          "brief": "مباراة فاز فيها الأخضر على منتخب أكبر"
+        },
+        {
+          "key": "heavy",
+          "name": "خسارة ثقيلة",
+          "brief": "مباراة بفارق واسع"
+        }
+      ],
+      "capacity": 13
     }
   ]
 }

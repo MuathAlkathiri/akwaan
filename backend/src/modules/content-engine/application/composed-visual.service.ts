@@ -1,5 +1,21 @@
 import { composeBomb, isComposedBombFamily } from '../domain/composed-bomb';
 import {
+  composeLeagueFact,
+  isLeagueFactFamily,
+} from '../domain/football/league-facts';
+import {
+  composeCupFact,
+  isCupFactFamily,
+} from '../domain/football/cup-facts';
+import {
+  composeAwardFact,
+  isAwardFactFamily,
+} from '../domain/football/award-facts';
+import {
+  composeTournamentFact,
+  isTournamentFactFamily,
+} from '../domain/football/tournament-facts';
+import {
   composeClosest,
   isComposedClosestFamily,
 } from '../domain/composed-closest';
@@ -45,6 +61,25 @@ export interface ComposedCandidate {
  * screen then blocks that one candidate, and the rest of the batch — which a
  * model was paid for — is kept.
  */
+/**
+ * What every fact composer returns. A cup has no tally and a league has no
+ * ground, so the fields they do not use are simply absent rather than
+ * declared empty on both.
+ */
+interface RecordedFactItem {
+  familyKey: string;
+  variant: string;
+  variantKey: string;
+  prompt: string;
+  options?: { id: string; label: string }[];
+  correctOptionId?: string;
+  value?: number;
+  slider?: { min: number; max: number; step: number };
+  concept: string;
+  factualClaim: string;
+  source: string;
+}
+
 @Injectable()
 export class ComposedVisualService {
   constructor(
@@ -81,6 +116,45 @@ export class ComposedVisualService {
     return outcome.png;
   }
 
+  /**
+   * A fact item's draft. No media, no rasterizer, no ingestion: there is no
+   * picture to make. Identity is the season and the family, so two items
+   * about the same season of the same family are the same question however
+   * the options fell.
+   */
+  private factCandidate(fact: RecordedFactItem): ComposedCandidate {
+    const composedVisual = {
+      familyKey: fact.familyKey,
+      variant: fact.variant,
+      variantKey: fact.variantKey,
+      recordedFact: true,
+    };
+    return {
+      factualClaims: [fact.factualClaim],
+      draft: {
+        prompt: { ar: fact.prompt },
+        answerPayload:
+          fact.value !== undefined
+            ? { mode: 'closest', correctValue: fact.value }
+            : {
+                mode: 'multiple_choice',
+                options: (fact.options ?? []).map((option) => ({
+                  id: option.id,
+                  label: { ar: option.label },
+                })),
+                correctOptionId: fact.correctOptionId,
+              },
+        ...(fact.slider ? { mechanicPayload: { closestSlider: fact.slider } } : {}),
+        metadata: {
+          notes: COMPOSED_NOTE,
+          entityId: `${COMPOSED_ENTITY_PREFIX}${fact.concept}`,
+          source: fact.source,
+        },
+      },
+      authoring: { concept: fact.concept, composedVisual },
+    };
+  }
+
   async compose(
     familyKey: ComposedFamily,
     seed: string,
@@ -88,6 +162,58 @@ export class ComposedVisualService {
     /** The template the slot was given; the seed chooses when there is none. */
     variantKey?: string,
   ): Promise<ComposedCandidate> {
+    // Composed from recorded fact, and the only kind that draws nothing: it
+    // returns before the picture machinery below is reached at all.
+    if (isLeagueFactFamily(familyKey)) {
+      const fact = composeLeagueFact(
+        familyKey,
+        seed,
+        target?.scopeKey,
+        variantKey,
+      );
+      if (!fact) {
+        throw new Error(
+          `no recorded season to ask ${familyKey} about in ${target?.scopeKey ?? 'this Scope'}`,
+        );
+      }
+      return this.factCandidate(fact);
+    }
+
+    if (isTournamentFactFamily(familyKey)) {
+      const fact = composeTournamentFact(
+        familyKey,
+        seed,
+        target?.scopeKey,
+        variantKey,
+      );
+      if (!fact) {
+        throw new Error(
+          `no recorded match to ask ${familyKey} about in ${target?.scopeKey ?? 'this Scope'}`,
+        );
+      }
+      return this.factCandidate(fact);
+    }
+
+    if (isAwardFactFamily(familyKey)) {
+      const fact = composeAwardFact(familyKey, seed, target?.scopeKey, variantKey);
+      if (!fact) {
+        throw new Error(
+          `no recorded year to ask ${familyKey} about in ${target?.scopeKey ?? 'this Scope'}`,
+        );
+      }
+      return this.factCandidate(fact);
+    }
+
+    if (isCupFactFamily(familyKey)) {
+      const fact = composeCupFact(familyKey, seed, target?.scopeKey, variantKey);
+      if (!fact) {
+        throw new Error(
+          `no recorded final to ask ${familyKey} about in ${target?.scopeKey ?? 'this Scope'}`,
+        );
+      }
+      return this.factCandidate(fact);
+    }
+
     const puzzle = isComposedPuzzleFamily(familyKey)
       ? composePuzzle(familyKey, seed, variantKey)
       : undefined;

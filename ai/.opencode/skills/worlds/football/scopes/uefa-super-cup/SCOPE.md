@@ -36,7 +36,10 @@
 | 21 | `top5-host-cities` | أكثر 5 استضافة | Text Layout | `ranking` |
 | 22 | `player-photo` | مين هذا اللاعب؟ | Image | `multiple_choice, match` |
 | 23 | `coach-photo` | مين هذا المدرب؟ | Image | `multiple_choice, match` |
-| 24 | `lineup-flags` | خمّن الفريق من جنسيات لاعبيه | Composed picture | `multiple_choice, match` |
+| 24 | `lineup-flags` | خمّن النادي من جنسيات لاعبيه | Composed picture | `multiple_choice, match` |
+| 25 | `final-opponent` | الخصم في النهائي | Text Layout | `multiple_choice` |
+| 26 | `final-scoreline` | نتيجة النهائي | Text Layout | `multiple_choice` |
+| 27 | `final-shootout` | نتيجة الترجيح | Text Layout | `multiple_choice` |
 
 > **Not a live Scope yet (owner, 2026-11-28).** السوبر الأوروبي is not defined
 > on the site today. Its catalog is written in full anyway so the engine knows
