@@ -1576,14 +1576,6 @@ export class DeterministicScreenService {
         );
       }
       seen.add(key);
-      if (/\p{Nd}/u.test(answer)) {
-        findings.push(
-          warning(
-            'ACCEPTED_ANSWER_CONTAINS_DIGITS',
-            `"${answer}" contains digits, which grading does not normalize across Arabic and Latin numerals`,
-          ),
-        );
-      }
       if (this.detectAnswerLeakage(prompt, answer)) {
         findings.push(
           blocking(

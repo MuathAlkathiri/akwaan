@@ -434,7 +434,7 @@ export const COMBO_TASK_GUIDANCE = [
   'The answer is typed and graded by text match, so it must be ONE short canonical name or phrase — not a sentence, not a list, not a spelled-out number.',
   'If two correct players would plausibly type genuinely different words, the question has no stable written answer and belongs to another mechanic. Replace it.',
   'Grading folds أ/إ/آ, ة/ه, ى/ي, diacritics, punctuation, case and a leading ال, so never spend an accepted answer on those. List only forms that differ as words.',
-  'Digits are NOT folded: ٧ and 7 grade as different answers, so an answer that is a number belongs to another mechanic.',
+  'A number is a fine answer (owner, 2026-11-30): grading folds ٧ and 7 to one numeral, so the player may type either script. Write it once, in whichever script reads naturally, and do not spend a second accepted answer on the other one.',
   'Spread the batch across the four stages rather than clustering on one rung.',
 ].join('\n');
 /** The Bomb Skill's own bound: a prompt a player reads in one glance. */
@@ -566,7 +566,7 @@ export const BOMB_TASK_GUIDANCE = [
   'The answer is typed and graded by text match, so it must be ONE short canonical name — the shortest name people actually use for it. Not a sentence, not a list.',
   'If two correct players would plausibly type genuinely different words, the item has no stable written answer. Replace it.',
   'Grading folds أ/إ/آ, ة/ه, ى/ي, diacritics, punctuation, case and a leading ال, so never spend an accepted answer on those. List only forms that differ as words.',
-  'Digits are NOT folded: ٧ and 7 grade as different answers, so an answer that is a number belongs to another mechanic.',
+  'A number is a fine answer (owner, 2026-11-30): grading folds ٧ and 7 to one numeral, so the player may type either script. Write it once, in whichever script reads naturally, and do not spend a second accepted answer on the other one.',
   'DIFFICULTY HAS ONE TARGET: someone who follows this Scope well — not an expert, not a casual — should need two or three seconds of thought and then know it. If that person answers before the picture has finished loading, it is too easy: drop it or change the angle. If they would have to guess, look it up, or be a specialist, it is too hard: drop it. A world-famous face asked "who is this?" is too easy; the same face asked where he moved from is about right. An obscure squad player is too hard from any angle.',
   'Vary the subjects across the batch: do not return several items about the same person, club or place.',
   'An answer is still ONE short name whatever the angle: a club, a country, a city, a person. If the honest answer is a number, a date or a sentence, pick another angle.',

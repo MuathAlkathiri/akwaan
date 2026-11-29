@@ -183,6 +183,20 @@ describe('matchAcceptedAnswer — C4_GUARDED_V1', () => {
       });
     });
 
+    // The owner allowed numeric answers on 2026-11-30, and an Arabic keyboard
+    // gives ٢ rather than 2: the two scripts grade as one number, so the
+    // answer is written once and typed either way.
+    it('accepts a year typed in either digit system', () => {
+      expect(judge('٢٠١٨', ['2018'])).toMatchObject({
+        matched: true,
+        kind: 'exact',
+      });
+      expect(judge('2018', ['٢٠١٨'])).toMatchObject({
+        matched: true,
+        kind: 'exact',
+      });
+    });
+
     it('accepts Hnter for Hunter', () => {
       expect(judge('Hnter', ['Hunter'])).toMatchObject({
         matched: true,
@@ -282,7 +296,7 @@ describe('matchAcceptedAnswer — C4_GUARDED_V1', () => {
       ['a three-letter Latin word', 'Zen', ['Zed']],
       ['a doubled letter on a three-letter word', 'نيوو', ['نيو']],
       ['a different year', '2019', ['2018']],
-      ['the same year in other digits', '٢٠١٨', ['2018']],
+      ['a different year in Arabic digits', '٢٠١٩', ['2018']],
       ['a different edition', 'FIFA 22', ['FIFA 23']],
       ['an acronym one letter off', 'NEON', ['NEOM']],
       ['two fuzzy words', 'ريل مدرد', ['ريال مدريد']],
