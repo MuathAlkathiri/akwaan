@@ -121,8 +121,29 @@ export function buildOptions(row: ReviewedRow): {
   };
 }
 
+/**
+ * Tournaments a question must name for itself. The player picked the Scope,
+ * but the question is read aloud: «مين فاز بنهائي 2014؟» is the Champions
+ * League, the World Cup and a domestic cup all at once (owner, 2026-11-29).
+ * A host does not name one either — Germany held 1974 and 2006, Brazil 1950
+ * and 2014 — so a question naming a host carries its year too.
+ */
+const NAMES_ITS_COMPETITION = [
+  'مونديال',
+  'كأس العالم',
+  'أبطال أوروبا',
+  'كأس أوروبا',
+  'الدوري',
+  'السوبر',
+  'كأس آسيا',
+  'الكأس',
+];
+
 export function rowProblems(row: ReviewedRow, scopeKey: string): string[] {
   const problems: string[] = [];
+  if (!NAMES_ITS_COMPETITION.some((name) => row.question_ar.includes(name))) {
+    problems.push('السؤال ما يسمّي بطولته، فهو مبهم لو قُرئ وحده');
+  }
   const known = FAMILY_KEYS[scopeKey];
   if (!known) problems.push(`سكوب بلا خريطة عوائل: ${scopeKey}`);
   else if (!known[row.family]) {

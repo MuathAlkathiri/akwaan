@@ -72,6 +72,19 @@ describe('importing reviewed questions', () => {
     expect(rowProblems(row({ family: 'شي ثاني' }), 'world-cup')[0]).toMatch(/عائلة غير معروفة/);
   });
 
+  it('refuses a question that does not name its competition', () => {
+    // Read aloud, «مين فاز بنهائي 2014؟» is three different finals.
+    expect(
+      rowProblems(row({ question_ar: 'مين فاز بنهائي 2014؟' }), 'world-cup'),
+    ).toContain('السؤال ما يسمّي بطولته، فهو مبهم لو قُرئ وحده');
+    expect(
+      rowProblems(
+        row({ question_ar: 'مين فاز بنهائي أبطال أوروبا 2014؟' }),
+        'world-cup',
+      ),
+    ).not.toContain('السؤال ما يسمّي بطولته، فهو مبهم لو قُرئ وحده');
+  });
+
   it('passes a sound row', () => {
     expect(rowProblems(row(), 'world-cup')).toEqual([]);
   });
