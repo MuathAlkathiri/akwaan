@@ -3,7 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { AiProvider } from '../../ai-agent/domain/ai-provider.interface';
 import { DifferenceRequest } from '../domain/composed-difference';
 import {
-  ENGINE_AI_PROVIDER,
+  ENGINE_IMAGE_PROVIDER,
   ENGINE_MEDIA_VISION_MODEL,
 } from '../domain/content-engine.constants';
 import { DifferenceSceneStore } from '../infrastructure/difference-scene.store';
@@ -74,7 +74,9 @@ export class DifferenceSceneService {
     private readonly budget: EngineBudgetService,
     private readonly config: ConfigService,
     @Optional()
-    @Inject(ENGINE_AI_PROVIDER)
+    // The drawing slot, not the text one: this service needs a model that
+    // draws, and the text provider may be Claude, which does not.
+    @Inject(ENGINE_IMAGE_PROVIDER)
     private readonly provider?: AiProvider,
     @Optional() private readonly store?: DifferenceSceneStore,
   ) {}
