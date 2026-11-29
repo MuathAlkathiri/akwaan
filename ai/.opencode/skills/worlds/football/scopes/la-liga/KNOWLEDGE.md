@@ -57,7 +57,7 @@ The premier men's football league in Spain. Content must prioritize league ident
 | 8 | `derby-pairing` | الديربي | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 clubs) |
 | 9 | `odd-club-out` | النادي الشاذ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 clubs) |
 | 10 | `before-after` | أيهما قبل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
-| 11 | `iconic-moment` | اللحظة المشهورة | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
+| 11 | `iconic-moment` | مين في اللحظة المشهورة؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
 | 12 | `kit-colours` | ألوان القميص | DO_NOT_FORCE | **GOOD** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 clubs) · Bomb: Match (typed or spoken) |
 | 13 | `title-count-choice` | كم بطولة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | Text Layout | Multiple Choice (4 numbers) |
 | 14 | `season-goals-choice` | كم هدف في موسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | Text Layout | Multiple Choice (4 numbers) |
@@ -240,24 +240,34 @@ The premier men's football league in Spain. Content must prioritize league ident
       ],
       "variants": [
         {
-          "key": "exterior",
-          "name": "من الخارج",
-          "brief": "واجهة الملعب"
+          "key": "name-exterior",
+          "name": "اسم الملعب (واجهة)",
+          "brief": "واجهة الملعب من الخارج؛ لا لافتة تحمل الاسم",
+          "prompt": "وش اسم هذا الملعب؟"
         },
         {
-          "key": "stand",
-          "name": "مدرج مميز",
-          "brief": "مدرج يعرفه المشجع"
+          "key": "name-aerial",
+          "name": "اسم الملعب (لقطة علوية)",
+          "brief": "لقطة علوية تُظهر الشكل المميّز",
+          "prompt": "وش اسم هذا الملعب؟"
         },
         {
-          "key": "aerial",
-          "name": "من فوق",
-          "brief": "لقطة علوية"
+          "key": "club-stand",
+          "name": "نادي الملعب (مدرج)",
+          "brief": "مدرج يعرفه المشجع؛ لا شعار ولا اسم مقروء",
+          "prompt": "وش النادي صاحب هذا الملعب؟"
         },
         {
-          "key": "night",
-          "name": "تحت الأضواء",
-          "brief": "مباراة ليلية"
+          "key": "club-night",
+          "name": "نادي الملعب (مباراة ليلية)",
+          "brief": "الملعب تحت الأضواء؛ لا شعار ولا اسم مقروء",
+          "prompt": "وش النادي صاحب هذا الملعب؟"
+        },
+        {
+          "key": "city",
+          "name": "مدينة الملعب",
+          "brief": "واجهة أو لقطة علوية، والمطلوب المدينة",
+          "prompt": "في أي مدينة هذا الملعب؟"
         }
       ],
       "capacity": 200
@@ -504,9 +514,9 @@ The premier men's football league in Spain. Content must prioritize league ident
     },
     {
       "familyKey": "iconic-moment",
-      "name": "اللحظة المشهورة",
-      "description": "لحظة يعرفها كل متابع، واللاعب يحدد صاحبها أو موسمها.",
-      "playerSolve": "اللحظات الكبيرة قليلة؛ استرجعها بالاحتفال أو المعلّق.",
+      "name": "مين في اللحظة المشهورة؟",
+      "description": "صورة من لحظة يعرفها كل متابع لهذا السكوب، والسؤال عن صاحب الصورة لا عن اللحظة. اللحظة هي مصدر الصورة، وهي اللي تخلي الوجه مألوفًا.",
+      "playerSolve": "الوجه أو القميص يكفي؛ اللحظة تساعدك تتذكر، بس الجواب هو الاسم أو النادي.",
       "modality": "image",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -521,24 +531,28 @@ The premier men's football league in Spain. Content must prioritize league ident
       ],
       "variants": [
         {
-          "key": "celebration",
-          "name": "الاحتفال",
-          "brief": "احتفال ارتبط بلاعب"
+          "key": "player-final",
+          "name": "مين اللاعب (لحظة نهائي)",
+          "brief": "صورة من نهائي أو مباراة حاسمة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "last-minute",
-          "name": "هدف قاتل",
-          "brief": "هدف في الوقت الأخير"
+          "key": "player-comeback",
+          "name": "مين اللاعب (ريمونتادا)",
+          "brief": "صورة من ريمونتادا أو قلب نتيجة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "comeback",
-          "name": "ريمونتادا",
-          "brief": "قلب النتيجة"
+          "key": "player-red-card",
+          "name": "مين اللاعب (طرد مشهور)",
+          "brief": "صورة من طرد غيّر مباراة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "farewell",
-          "name": "وداع",
-          "brief": "مباراة وداع لاعب"
+          "key": "kit-moment",
+          "name": "النادي من القميص في اللحظة",
+          "brief": "صورة من لحظة مشهورة، والمطلوب النادي من القميص",
+          "prompt": "أي نادي هذا قميصه؟"
         }
       ],
       "capacity": 200
@@ -562,24 +576,22 @@ The premier men's football league in Spain. Content must prioritize league ident
       ],
       "variants": [
         {
-          "key": "home",
-          "name": "القميص الأساسي",
-          "brief": "ألوان الأرض"
+          "key": "club-home",
+          "name": "النادي من قميص الأرض",
+          "brief": "قميص الأرض؛ لا اسم نادٍ مقروء ولا شعار واضح",
+          "prompt": "أي نادي هذا قميصه؟"
         },
         {
-          "key": "away",
-          "name": "القميص الاحتياطي",
-          "brief": "ألوان الخارج"
+          "key": "club-away",
+          "name": "النادي من قميص الخارج",
+          "brief": "قميص الخارج، وهو أقل شهرة فأصعب",
+          "prompt": "أي نادي هذا قميصه؟"
         },
         {
-          "key": "stripes",
-          "name": "المقلّم",
-          "brief": "قميص بخطوط"
-        },
-        {
-          "key": "classic",
-          "name": "قميص كلاسيكي",
-          "brief": "قميص من حقبة سابقة"
+          "key": "club-classic",
+          "name": "النادي من قميص قديم",
+          "brief": "قميص من حقبة سابقة يعرفه المتابع القديم",
+          "prompt": "أي نادي هذا قميصه؟"
         }
       ],
       "capacity": 200

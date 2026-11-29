@@ -17,7 +17,7 @@
 | 3 | `position-recall` | المركز | Text Layout | `multiple_choice` |
 | 4 | `national-team` | المنتخب | Text Layout | `multiple_choice` |
 | 5 | `ballon-dor` | الكرة الذهبية | Text Layout | `multiple_choice` |
-| 6 | `iconic-moment` | اللحظة المشهورة | Image | `multiple_choice, match` |
+| 6 | `iconic-moment` | مين في اللحظة المشهورة؟ | Image | `multiple_choice, match` |
 | 7 | `name-fragment` | جزء من الاسم | Text Layout | `multiple_choice` |
 | 8 | `odd-player-out` | اللاعب الشاذ | Text Layout | `multiple_choice` |
 | 9 | `before-after` | أيهما قبل | Text Layout | `multiple_choice` |

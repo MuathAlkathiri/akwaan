@@ -53,7 +53,7 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
 |---|---|---|:---:|:---:|:---:|:---:|---|---|
 | 1 | `player-club` | نادي اللاعب الدولي | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 clubs) |
 | 2 | `coach-era` | المدرب وحقبته | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 coaches) |
-| 3 | `iconic-moment` | اللحظة المشهورة | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
+| 3 | `iconic-moment` | مين في اللحظة المشهورة؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
 | 4 | `kit-colours` | القميص | DO_NOT_FORCE | **GOOD** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 kits) · Bomb: Match (typed or spoken) |
 | 5 | `name-fragment` | جزء من الاسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 names) |
 | 6 | `opponent-recall` | الخصم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 teams) |
@@ -171,9 +171,9 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
     },
     {
       "familyKey": "iconic-moment",
-      "name": "اللحظة المشهورة",
-      "description": "لحظة من تاريخ المنتخب يعرفها الجميع.",
-      "playerSolve": "استرجعها بالاحتفال أو بصوت المعلّق.",
+      "name": "مين في اللحظة المشهورة؟",
+      "description": "صورة من لحظة يعرفها كل متابع لهذا السكوب، والسؤال عن صاحب الصورة لا عن اللحظة. اللحظة هي مصدر الصورة، وهي اللي تخلي الوجه مألوفًا.",
+      "playerSolve": "الوجه أو القميص يكفي؛ اللحظة تساعدك تتذكر، بس الجواب هو الاسم أو النادي.",
       "modality": "image",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -188,24 +188,22 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
       ],
       "variants": [
         {
-          "key": "famous-goal",
-          "name": "هدف مشهور",
-          "brief": "هدف بقي في الذاكرة"
+          "key": "player-final",
+          "name": "مين اللاعب (لحظة حاسمة)",
+          "brief": "صورة من مباراة حاسمة للمنتخب",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "qualification",
-          "name": "التأهل",
-          "brief": "لحظة حسم التأهل"
+          "key": "player-comeback",
+          "name": "مين اللاعب (قلب نتيجة)",
+          "brief": "صورة من مباراة قلب فيها المنتخب النتيجة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "upset",
-          "name": "مفاجأة",
-          "brief": "فوز على منتخب كبير"
-        },
-        {
-          "key": "farewell",
-          "name": "وداع",
-          "brief": "مباراة وداع لاعب"
+          "key": "player-celebration",
+          "name": "مين اللاعب (احتفال)",
+          "brief": "صورة من احتفال بتأهل أو لقب",
+          "prompt": "مين هذا اللاعب؟"
         }
       ],
       "capacity": 200
@@ -229,24 +227,22 @@ The men's senior team of Saudi Arabia, a member of the Asian Football Confederat
       ],
       "variants": [
         {
-          "key": "home",
-          "name": "الأساسي",
-          "brief": "قميص الأرض"
+          "key": "edition-mondial",
+          "name": "مونديال القميص",
+          "brief": "قميص المنتخب في مونديال معروف",
+          "prompt": "في أي مونديال لبس المنتخب هذا القميص؟"
         },
         {
-          "key": "away",
-          "name": "الاحتياطي",
-          "brief": "قميص الخارج"
+          "key": "edition-asia",
+          "name": "بطولة القميص",
+          "brief": "قميص من كأس آسيا أو خليجي",
+          "prompt": "في أي بطولة لبس المنتخب هذا القميص؟"
         },
         {
-          "key": "tournament",
-          "name": "بطولة",
-          "brief": "قميص بطولة محددة"
-        },
-        {
-          "key": "classic",
-          "name": "قميص قديم",
-          "brief": "قميص من حقبة سابقة"
+          "key": "decade",
+          "name": "حقبة القميص",
+          "brief": "قميص من حقبة يعرفها المشجع",
+          "prompt": "من أي حقبة هذا القميص؟"
         }
       ],
       "capacity": 200

@@ -57,7 +57,7 @@ A single annual fixture that opens the European season. Content must prioritize 
 | 2 | `final-venue` | ملعب النهائي | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 venues) |
 | 3 | `career-path` | مسار اللاعب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
 | 4 | `crest-recognition` | شعار النادي | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 clubs) · Bomb: Match (typed or spoken) |
-| 5 | `iconic-moment` | اللحظة المشهورة | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
+| 5 | `iconic-moment` | مين في اللحظة المشهورة؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
 | 6 | `manager-titles` | المدرب والتتويج | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 7 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 8 | `before-after` | أيهما قبل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
@@ -271,9 +271,9 @@ A single annual fixture that opens the European season. Content must prioritize 
     },
     {
       "familyKey": "iconic-moment",
-      "name": "اللحظة المشهورة",
-      "description": "لحظة من البطولة يعرفها كل متابع.",
-      "playerSolve": "استرجعها بالاحتفال أو بصوت المعلّق.",
+      "name": "مين في اللحظة المشهورة؟",
+      "description": "صورة من لحظة يعرفها كل متابع لهذا السكوب، والسؤال عن صاحب الصورة لا عن اللحظة. اللحظة هي مصدر الصورة، وهي اللي تخلي الوجه مألوفًا.",
+      "playerSolve": "الوجه أو القميص يكفي؛ اللحظة تساعدك تتذكر، بس الجواب هو الاسم أو النادي.",
       "modality": "image",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -288,24 +288,28 @@ A single annual fixture that opens the European season. Content must prioritize 
       ],
       "variants": [
         {
-          "key": "final-goal",
-          "name": "هدف نهائي",
-          "brief": "هدف حسم نهائيًا"
+          "key": "player-final",
+          "name": "مين اللاعب (لحظة نهائي)",
+          "brief": "صورة من نهائي أو مباراة حاسمة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "comeback",
-          "name": "قلب النتيجة",
-          "brief": "ريمونتادا مشهورة"
+          "key": "player-comeback",
+          "name": "مين اللاعب (ريمونتادا)",
+          "brief": "صورة من ريمونتادا أو قلب نتيجة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "penalty",
-          "name": "ركلات الترجيح",
-          "brief": "لحظة من الترجيح"
+          "key": "player-red-card",
+          "name": "مين اللاعب (طرد مشهور)",
+          "brief": "صورة من طرد غيّر مباراة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "red-card",
-          "name": "طرد",
-          "brief": "طرد غيّر مباراة"
+          "key": "kit-moment",
+          "name": "النادي من القميص في اللحظة",
+          "brief": "صورة من لحظة مشهورة، والمطلوب النادي من القميص",
+          "prompt": "أي نادي هذا قميصه؟"
         }
       ],
       "capacity": 200

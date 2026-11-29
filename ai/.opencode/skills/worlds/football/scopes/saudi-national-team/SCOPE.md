@@ -15,7 +15,7 @@
 |---|---|---|---|---|
 | 1 | `player-club` | نادي اللاعب الدولي | Text Layout | `multiple_choice` |
 | 2 | `coach-era` | المدرب وحقبته | Text Layout | `multiple_choice` |
-| 3 | `iconic-moment` | اللحظة المشهورة | Image | `multiple_choice, match` |
+| 3 | `iconic-moment` | مين في اللحظة المشهورة؟ | Image | `multiple_choice, match` |
 | 4 | `kit-colours` | القميص | Image | `multiple_choice, match` |
 | 5 | `name-fragment` | جزء من الاسم | Text Layout | `multiple_choice` |
 | 6 | `opponent-recall` | الخصم | Text Layout | `multiple_choice` |

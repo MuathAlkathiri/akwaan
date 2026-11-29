@@ -17,7 +17,7 @@
 | 2 | `final-venue` | ملعب النهائي | Text Layout | `multiple_choice` |
 | 3 | `career-path` | مسار اللاعب | Text Layout | `multiple_choice` |
 | 4 | `crest-recognition` | شعار النادي | Image | `multiple_choice, match` |
-| 5 | `iconic-moment` | اللحظة المشهورة | Image | `multiple_choice, match` |
+| 5 | `iconic-moment` | مين في اللحظة المشهورة؟ | Image | `multiple_choice, match` |
 | 6 | `manager-titles` | المدرب والتتويج | Text Layout | `multiple_choice` |
 | 7 | `odd-one-out` | الشاذ من أربعة | Text Layout | `multiple_choice` |
 | 8 | `before-after` | أيهما قبل | Text Layout | `multiple_choice` |
