@@ -39,4 +39,4 @@
 | 25 | `top5-stadium-size` | أكبر 5 ملاعب | Text Layout | `ranking` |
 | 26 | `player-photo` | مين هذا اللاعب؟ | Image | `multiple_choice, match` |
 | 27 | `coach-photo` | مين هذا المدرب؟ | Image | `multiple_choice, match` |
-| 28 | `lineup-flags` | خمّن الفريق من جنسيات لاعبيه | Composed picture | `multiple_choice, match` |
+| 28 | `lineup-flags` | خمّن النادي من جنسيات لاعبيه | Composed picture | `multiple_choice, match` |

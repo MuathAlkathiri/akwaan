@@ -37,4 +37,4 @@
 | 23 | `top5-host-cities` | أكثر 5 استضافة | Text Layout | `ranking` |
 | 24 | `player-photo` | مين هذا اللاعب؟ | Image | `multiple_choice, match` |
 | 25 | `coach-photo` | مين هذا المدرب؟ | Image | `multiple_choice, match` |
-| 26 | `lineup-flags` | خمّن الفريق من جنسيات لاعبيه | Composed picture | `multiple_choice, match` |
+| 26 | `lineup-flags` | خمّن النادي من جنسيات لاعبيه | Composed picture | `multiple_choice, match` |

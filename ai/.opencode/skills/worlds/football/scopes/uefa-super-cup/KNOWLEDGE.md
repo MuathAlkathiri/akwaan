@@ -76,7 +76,7 @@ A single annual fixture that opens the European season. Content must prioritize 
 | 21 | `top5-host-cities` | أكثر 5 استضافة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 22 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
 | 23 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
-| 24 | `lineup-flags` | خمّن الفريق من جنسيات لاعبيه | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 teams) · Bomb: Match (typed or spoken) |
+| 24 | `lineup-flags` | خمّن النادي من جنسيات لاعبيه | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 teams) · Bomb: Match (typed or spoken) |
 
 ---
 
@@ -1017,8 +1017,8 @@ A single annual fixture that opens the European season. Content must prioritize 
     },
     {
       "familyKey": "lineup-flags",
-      "name": "خمّن الفريق من جنسيات لاعبيه",
-      "description": "تشكيلة على الملعب، كل لاعب ممثَّل بعلم بلده بدل اسمه، واللاعب يحدد الفريق.",
+      "name": "خمّن النادي من جنسيات لاعبيه",
+      "description": "تشكيلة نادٍ على الملعب، كل لاعب ممثَّل بعلم بلده بدل اسمه، واللاعب يحدد النادي. للأندية وحدها: تشكيلة منتخب تظهر أحد عشر علمًا متطابقًا، فالسؤال بلا جواب يُستدل عليه.",
       "playerSolve": "ابدأ من العلم النادر في التشكيلة؛ واحد منها يضيّق الاحتمالات بسرعة.",
       "modality": "composed-visual",
       "scalability": "HIGH",

@@ -75,7 +75,7 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
 | 25 | `top5-stadium-size` | أكبر 5 ملاعب | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 26 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
 | 27 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
-| 28 | `lineup-flags` | خمّن الفريق من جنسيات لاعبيه | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 teams) · Bomb: Match (typed or spoken) |
+| 28 | `lineup-flags` | خمّن النادي من جنسيات لاعبيه | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 teams) · Bomb: Match (typed or spoken) |
 
 ---
 
@@ -1178,8 +1178,8 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
     },
     {
       "familyKey": "lineup-flags",
-      "name": "خمّن الفريق من جنسيات لاعبيه",
-      "description": "تشكيلة على الملعب، كل لاعب ممثَّل بعلم بلده بدل اسمه، واللاعب يحدد الفريق.",
+      "name": "خمّن النادي من جنسيات لاعبيه",
+      "description": "تشكيلة نادٍ على الملعب، كل لاعب ممثَّل بعلم بلده بدل اسمه، واللاعب يحدد النادي. للأندية وحدها: تشكيلة منتخب تظهر أحد عشر علمًا متطابقًا، فالسؤال بلا جواب يُستدل عليه.",
       "playerSolve": "ابدأ من العلم النادر في التشكيلة؛ واحد منها يضيّق الاحتمالات بسرعة.",
       "modality": "composed-visual",
       "scalability": "HIGH",
