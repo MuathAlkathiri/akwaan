@@ -37,3 +37,10 @@
 | 23 | `top5-host-cities` | أكثر 5 استضافة | Text Layout | `ranking` |
 | 24 | `player-photo` | مين هذا اللاعب؟ | Image | `multiple_choice, match` |
 | 25 | `coach-photo` | مين هذا المدرب؟ | Image | `multiple_choice, match` |
+| 26 | `knockout-opponent` | الخصم في الدور | Text Layout | `multiple_choice` |
+| 27 | `knockout-eliminator` | من أقصى من | Text Layout | `multiple_choice` |
+| 28 | `match-scoreline` | نتيجة مباراة | Text Layout | `multiple_choice` |
+| 29 | `shootout-score` | نتيجة الترجيح | Text Layout | `multiple_choice` |
+| 30 | `edition-winner` | بطل المونديال | Text Layout | `multiple_choice` |
+| 31 | `group-qualifiers` | المتأهل من المجموعة | Text Layout | `multiple_choice` |
+| 32 | `group-missing-side` | الناقص من الجدول | Composed picture | `multiple_choice, match` |

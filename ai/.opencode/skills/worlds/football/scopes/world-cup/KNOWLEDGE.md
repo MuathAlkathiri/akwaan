@@ -70,6 +70,13 @@ FIFA sources and authoritative match records; label the exact edition.
 | 23 | `top5-host-cities` | أكثر 5 استضافة | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 24 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
 | 25 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
+| 26 | `knockout-opponent` | الخصم في الدور | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 27 | `knockout-eliminator` | من أقصى من | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 28 | `match-scoreline` | نتيجة مباراة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 29 | `shootout-score` | نتيجة الترجيح | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 30 | `edition-winner` | بطل المونديال | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 31 | `group-qualifiers` | المتأهل من المجموعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 32 | `group-missing-side` | الناقص من الجدول | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
 
 ---
 
@@ -1087,6 +1094,287 @@ FIFA sources and authoritative match records; label the exact edition.
         }
       ],
       "capacity": 200
+    },
+    {
+      "familyKey": "knockout-opponent",
+      "name": "الخصم في الدور",
+      "description": "دور إقصائي من نسخة محددة، واللاعب يحدد من واجه المنتخب فيه.",
+      "playerSolve": "ابدأ من موقع المنتخب في الشجرة: من تصدّر مجموعته يقابل وصيف مجموعة أخرى.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "r16",
+          "name": "دور الـ16",
+          "brief": "مواجهة في دور الستة عشر"
+        },
+        {
+          "key": "qf",
+          "name": "ربع النهائي",
+          "brief": "مواجهة في ربع النهائي"
+        },
+        {
+          "key": "sf",
+          "name": "نصف النهائي",
+          "brief": "مواجهة في نصف النهائي"
+        },
+        {
+          "key": "final",
+          "name": "النهائي",
+          "brief": "طرفا النهائي"
+        }
+      ],
+      "capacity": 64
+    },
+    {
+      "familyKey": "knockout-eliminator",
+      "name": "من أقصى من",
+      "description": "منتخب خرج من نسخة محددة، واللاعب يحدد من أقصاه.",
+      "playerSolve": "تذكّر من واصل بعده: المقصي هو من ظهر في الدور التالي.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "r16",
+          "name": "خروج مبكر",
+          "brief": "إقصاء في دور الستة عشر"
+        },
+        {
+          "key": "qf",
+          "name": "خروج من الربع",
+          "brief": "إقصاء في ربع النهائي"
+        },
+        {
+          "key": "sf",
+          "name": "خروج من النصف",
+          "brief": "إقصاء في نصف النهائي"
+        },
+        {
+          "key": "upset",
+          "name": "مفاجأة",
+          "brief": "إقصاء مرشح على يد من هو أقل"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "match-scoreline",
+      "name": "نتيجة مباراة",
+      "description": "مباراة محددة بنسخة ودور، واللاعب يحدد كيف انتهت.",
+      "playerSolve": "استرجع المباراة نفسها لا منطق الورق: نتيجة المفاجأة نادرًا ما تكون متوقعة.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "final",
+          "name": "نتيجة النهائي",
+          "brief": "كم كم انتهى النهائي"
+        },
+        {
+          "key": "rout",
+          "name": "نتيجة كبيرة",
+          "brief": "مباراة بفارق واسع"
+        },
+        {
+          "key": "draw",
+          "name": "تعادل قبل الترجيح",
+          "brief": "نتيجة الوقت الأصلي قبل ركلات الترجيح"
+        },
+        {
+          "key": "tight",
+          "name": "مباراة قريبة",
+          "brief": "نتيجة بهدف واحد"
+        }
+      ],
+      "capacity": 50
+    },
+    {
+      "familyKey": "shootout-score",
+      "name": "نتيجة الترجيح",
+      "description": "ركلات ترجيح حسمت مباراة محددة، واللاعب يحدد نتيجتها.",
+      "playerSolve": "عدد الركلات الضائعة هو ما يحدد الفارق، لا عدد المسجّلة.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "r16",
+          "name": "ترجيح دور الـ16",
+          "brief": "ترجيح في دور الستة عشر"
+        },
+        {
+          "key": "qf",
+          "name": "ترجيح ربع النهائي",
+          "brief": "ترجيح في ربع النهائي"
+        },
+        {
+          "key": "final",
+          "name": "ترجيح النهائي",
+          "brief": "ترجيح حسم اللقب"
+        },
+        {
+          "key": "wide",
+          "name": "فارق واسع",
+          "brief": "ترجيح انتهى بفارق ركلتين فأكثر"
+        }
+      ],
+      "capacity": 15
+    },
+    {
+      "familyKey": "edition-winner",
+      "name": "بطل المونديال",
+      "description": "نسخة محددة، واللاعب يحدد من رفع الكأس فيها.",
+      "playerSolve": "اربط النسخة بمضيفها: البطل غالبًا يُذكر مع البلد الذي توّج فيه.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "recent",
+          "name": "نسخ حديثة",
+          "brief": "نسخ العقدين الأخيرين"
+        },
+        {
+          "key": "classic",
+          "name": "نسخ كلاسيكية",
+          "brief": "نسخ أقدم"
+        },
+        {
+          "key": "penalties",
+          "name": "حُسم بالترجيح",
+          "brief": "لقب حُسم من علامة الجزاء"
+        },
+        {
+          "key": "host",
+          "name": "البطل المضيف",
+          "brief": "نسخة توّج فيها صاحب الأرض"
+        }
+      ],
+      "capacity": 5
+    },
+    {
+      "familyKey": "group-qualifiers",
+      "name": "المتأهل من المجموعة",
+      "description": "مجموعة من نسخة محددة، واللاعب يحدد المنتخبين اللذين عبرا منها.",
+      "playerSolve": "المتصدر غالبًا واضح؛ السؤال الحقيقي من أخذ البطاقة الثانية.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "expected",
+          "name": "كما توقع الجميع",
+          "brief": "عبر المرشحان"
+        },
+        {
+          "key": "upset",
+          "name": "خروج مرشح",
+          "brief": "مجموعة خرج منها اسم كبير"
+        },
+        {
+          "key": "tight",
+          "name": "حُسمت في الجولة الأخيرة",
+          "brief": "تأهل تقرر في آخر جولة"
+        },
+        {
+          "key": "host",
+          "name": "مجموعة المضيف",
+          "brief": "المجموعة التي ضمت صاحب الأرض"
+        }
+      ],
+      "capacity": 38
+    },
+    {
+      "familyKey": "group-missing-side",
+      "name": "الناقص من الجدول",
+      "description": "جدول مجموعة مرسوم وفيه صف واحد مخفي، واللاعب يحدد المنتخب الناقص.",
+      "playerSolve": "اقرأ النقاط والفوارق المعروضة: الصف المخفي له موقع واحد يصح فيه.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "winner-hidden",
+          "name": "المتصدر مخفي",
+          "brief": "الصف الأول هو المخفي"
+        },
+        {
+          "key": "runner-hidden",
+          "name": "الوصيف مخفي",
+          "brief": "صاحب البطاقة الثانية هو المخفي"
+        },
+        {
+          "key": "host-group",
+          "name": "مجموعة المضيف",
+          "brief": "جدول ضم صاحب الأرض"
+        },
+        {
+          "key": "upset-group",
+          "name": "مجموعة المفاجأة",
+          "brief": "جدول خرج منه اسم كبير"
+        }
+      ],
+      "capacity": 39
     }
   ]
 }

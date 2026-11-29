@@ -39,6 +39,8 @@
     "migrate:remove-legacy-tutorial-text": "ts-node -r tsconfig-paths/register src/scripts/migrate-remove-legacy-tutorial-text.ts",
     "provision:production-mechanics": "ts-node -r tsconfig-paths/register src/scripts/provision-production-mechanics.ts",
     "provision:production-mechanics:dist": "node dist/scripts/provision-production-mechanics.js",
+    "import:questions": "ts-node -r dotenv/config src/scripts/import-reviewed-questions.ts",
+
     "seed:staging": "ts-node -r tsconfig-paths/register src/scripts/seed-staging-content.ts"
   },
   "dependencies": {
