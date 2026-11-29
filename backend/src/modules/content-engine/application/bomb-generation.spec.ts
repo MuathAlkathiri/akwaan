@@ -172,15 +172,13 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
         'Use at most ceil(N / 3) of them in a batch of N',
       );
       expect(BOMB_TASK_GUIDANCE).toContain('two or three seconds of thought');
-      // Pinning a changeable answer to a date in the prompt was the way out
-      // until the owner made the prompt a bare instruction (2026-11-28); the
-      // date is now the clue the screen blocks, so the instruction is gone and
-      // the answer itself has to be one that never changes.
-      expect(BOMB_TASK_GUIDANCE).not.toContain(
-        'ANSWERS THAT CAN CHANGE MUST BE PINNED TO A DATE',
-      );
       expect(BOMB_TASK_GUIDANCE).toContain(
-        'A BOMB ANSWER MUST BE ONE THAT CAN NEVER CHANGE',
+        'ANSWERS THAT CAN CHANGE MUST BE PINNED TO A MOMENT IN THE PROMPT',
+      );
+      // The moment belongs in the prompt and is not the clue the bare-prompt
+      // rule forbids: it says which fact is asked, not who is pictured.
+      expect(BOMB_TASK_GUIDANCE).toContain(
+        'The moment is not a clue about the subject',
       );
       expect(BOMB_TASK_GUIDANCE).toContain(
         'NEVER ASK A PICTURED PERSON WHICH CLUB OR NATIONAL TEAM',
@@ -509,29 +507,42 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       },
     );
 
-    // Owner, 2026-11-28: the picture is the question and the prompt is a bare
-    // instruction. Pinning the moment in the prompt used to be the way out of
-    // a changeable answer; it is now the clue the rule forbids, so the way out
-    // is to ask for something the picture names and that keeps its name.
-    it('refuses a prompt that pins a moment, because the date is a clue beside the picture', () => {
+    /**
+     * A moment named in the prompt is allowed, and asked for.
+     *
+     * A screen rule blocking every four-digit number was added on 2026-11-28
+     * and credited to an owner decision never made; the owner caught it on
+     * 2026-11-30. What the bare-prompt rule forbids is a clue that would
+     * answer the question with the picture removed, and a season is not one:
+     * it says which fact is asked, not who is pictured.
+     */
+    it('lets a prompt name the season its answer belongs to', () => {
       const [candidate] = parse({
         angle: 'affiliation',
+        imageKind: 'club-or-brand-mark',
+        imageSubject: 'Arsenal FC crest',
         timeAnchor: 'موسم 2003-04',
+        prompt: 'مين درّب هذا النادي موسم 2003-04؟',
+        acceptedAnswers: ['أرسين فينغر'],
       });
-      const authoring = candidate.authoring as Record<string, unknown>;
-      const dated = {
-        prompt: { ar: 'وش النادي اللي درّبه هذا المدرب موسم 2003-04؟' },
-        answerPayload: { mode: 'match', acceptedAnswers: ['أرسنال'] },
-      };
-      expect(findings(dated, { authoring })).toContain(
-        'BOMB_PROMPT_CARRIES_ITS_OWN_CLUE',
-      );
+      expect(
+        findings(
+          { prompt: { ar: 'مين درّب هذا النادي موسم 2003-04؟' } },
+          { authoring: candidate.authoring as Record<string, unknown> },
+        ),
+      ).toEqual([]);
+    });
 
-      const named = {
-        prompt: { ar: 'مين هذا المدرب؟' },
-        answerPayload: { mode: 'match', acceptedAnswers: ['أرسين فينغر'] },
-      };
-      expect(findings(named)).toEqual([]);
+    // The bare-prompt rule itself — a prompt that would still be answerable
+    // with the picture removed — has no deterministic check, and an epithet
+    // like «صاحب الموسم بلا خسارة» passes this screen. Blocking every date was
+    // a proxy for it and a bad one: it refused the pinning the owner asked
+    // for. Whether that rule can be checked at all, or belongs to review, is
+    // the owner's call.
+    it('does not pretend to catch an epithet that names the subject', () => {
+      expect(
+        findings({ prompt: { ar: 'مين هذا المدرب صاحب الموسم بلا خسارة؟' } }),
+      ).toEqual([]);
     });
 
     it('warns when the item names a moment its prompt never mentions', () => {
@@ -649,11 +660,12 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
      * The instructions, read by the screen that judges their output.
      *
      * The batch of 2026-11-29 came back almost empty, and the cause was not
-     * the model: six of the sixteen example questions the generator hands it
-     * as patterns to copy were shapes this screen rejects — a pictured person
-     * asked which club, and a date inside the prompt. The model obeyed its
-     * instructions and the screen killed every item. Nothing stops that
-     * drifting apart again except a test that reads one against the other.
+     * the model: example questions the generator hands it as patterns to copy
+     * were shapes this screen rejects — a pictured person asked which club,
+     * and, until the owner caught it on 2026-11-30, any prompt naming a
+     * season. The model obeyed its instructions and the screen killed the
+     * items. Nothing stops the two drifting apart again except a test that
+     * reads one against the other.
      */
     it('teaches no question its own screen rejects', () => {
       const examples = [
@@ -666,7 +678,6 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
         findings({ prompt: { ar: example } }).some((code) =>
           [
             'BOMB_ANSWER_WORN_IN_THE_PICTURE',
-            'BOMB_PROMPT_CARRIES_ITS_OWN_CLUE',
             'BOMB_ANSWER_NOT_PINNED_IN_TIME',
           ].includes(code),
         ),

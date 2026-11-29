@@ -13,11 +13,18 @@ epithet, no nickname, no hint of the era, the club or the arc. «في ناروت
 prompt at all, because the clue belongs in the image or nowhere. A prompt that
 would still be answerable with the image removed is the wrong prompt.
 
-**No dates in the prompt.** A moment pinned in the text — a season, a final's
-year, «حاليًا» — is a clue standing beside the picture rather than in it, and
-the screen refuses it. An answer that is only true at a moment is the wrong
-answer for Bomb: the picture shows a person, a crest, a stadium, a trophy, and
-those keep their names. Ask for the name the picture carries.
+A season or a year in the prompt is **not** one of those clues, and it is
+asked for: it does not say who is pictured, it says which fact about them is
+being asked, and the owner's own example is «كم كم انتهت نتيجة الكلاسيكو عام
+2018-2019؟». An answer that can change — who someone plays for, who manages a
+club, who holds a record — must name its moment in the prompt, and repeat it
+in `timeAnchor`. «حاليًا» and «هذا الموسم» are still refused, because they pin
+nothing.
+
+A screen rule that blocked every four-digit number in a Bomb prompt was added
+on 2026-11-28 and credited to an owner decision that was never made. It
+refused most of two batches before the owner caught it on 2026-11-30. It is
+gone.
 
 **Never ask a pictured person which club, team or national side they belong
 to.** A photograph of a footballer or a coach is taken in their working clothes,
@@ -34,9 +41,9 @@ than a second thing standing beside it.
 The ban held and the batches still came back empty, because a ban is not an
 instruction: on 2026-11-29 the champions-league batch produced two usable
 cards out of a full grid, and every lost one asked a photographed player or
-manager about a club. The reason was that the generator was asked to invent
-the wording and six of the sixteen example questions it is shown were shapes
-this very check rejects. So where a family's picture is a person, the question
+manager about a club. The generator was being asked to invent the wording
+while three of the example questions it is shown are exactly this shape. So
+where a family's picture is a person, the question
 is no longer the author's to write: the template in the Scope's catalogue
 carries the sentence («مين هذا اللاعب؟», «من أي بلد هذا اللاعب؟»), the author
 chooses only who is in the picture, and a prompt that comes back different is
