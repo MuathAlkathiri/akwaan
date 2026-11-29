@@ -105,15 +105,45 @@ export interface ScreenOptions {
 }
 
 /** Words that ask about the present moment, which no stored item can answer for long. */
-const BOMB_UNPINNED_NOW = [
-  'حاليًا',
-  'حالياً',
+/**
+ * Words that say "now", which an answer may not depend on.
+ *
+ * Written twice for the same idea, a month apart: `TIME_UNSTABLE_MARKERS`
+ * (2026-10-21, a warning for every mechanic) held «حتى اليوم» and «هذا العام»,
+ * `BOMB_UNPINNED_NOW` (2026-11-23, blocking for Bomb) held «الحين» and «الآن»,
+ * and each missed what the other had — so a Bomb prompt saying «حتى اليوم» was
+ * only warned about, and «الحين» anywhere else was not noticed at all. One
+ * list now, matched against the folded prompt so a spelling of «حاليًا» does
+ * not have to be listed three times. What differs between mechanics is the
+ * severity, not the vocabulary.
+ */
+const NOW_WORDS = [
   'حاليا',
   'الحين',
-  'الآن',
+  'الان',
   'هذا الموسم',
   'الموسم الحالي',
+  'هذا العام',
+  'هذه السنة',
+  'حتى الان',
+  'حتى اليوم',
+  'في الوقت الحالي',
 ] as const;
+
+/**
+ * A prompt, or a now-word, with the forms grading folds removed.
+ *
+ * Both sides are folded. Folding only the prompt silently broke «حتى اليوم»,
+ * whose ى became ي while the list still held ى — the kind of miss a word list
+ * never announces.
+ */
+const foldForNowWords = (text: string): string =>
+  text
+    .replace(/[\u064B-\u0652\u0670]/g, '')
+    .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')
+    .replace(/\u0649/g, '\u064A');
+
+const FOLDED_NOW_WORDS: readonly string[] = NOW_WORDS.map(foldForNowWords);
 
 /**
  * A Bomb picture of a person is taken in that person's working clothes, so the
@@ -218,15 +248,6 @@ const OPTION_REFERENCES = [
 const MIN_SLIDER_POSITIONS = 10;
 
 /** Written without diacritics and with alef folded; see `timeStability`. */
-const TIME_UNSTABLE_MARKERS = [
-  'حتى الان',
-  'حتى اليوم',
-  'حاليا',
-  'هذا العام',
-  'هذا الموسم',
-  'في الوقت الحالي',
-];
-
 /**
  * Roadmap §6.1: a multiple-choice prompt carries 2-4 options. Four is a phone
  * screen's comfortable limit, and the ceiling is a gameplay rule rather than a
@@ -1012,6 +1033,15 @@ export class DeterministicScreenService {
     // Whatever it is answered with, a composed item needs its picture.
     findings.push(...this.composedPictureFindings(draft, authoring));
 
+    // An answer that moves is the wrong answer in every mechanic, but this
+    // rule (2026-10-21) was only ever called from inside the Closest screen,
+    // so a الكومبو or اقرأ خصمك prompt saying «حاليًا» passed clean. It is a
+    // warning here and nothing more: القنبلة blocks the same words outright,
+    // and would otherwise say it twice.
+    if (screenOptions?.mechanicKey !== BOMB_SLUG) {
+      findings.push(...this.timeStability(prompt));
+    }
+
     // A slot whose template fixed the question was not asked for a wording.
     findings.push(...this.screenFixedPrompt(prompt, authoring));
 
@@ -1440,7 +1470,8 @@ export class DeterministicScreenService {
     // Reading a date as a clue and blocking it was this screen's own
     // invention, credited to a decision never made; it refused most of two
     // batches before the owner caught it on 2026-11-30.
-    const unpinned = BOMB_UNPINNED_NOW.find((word) => prompt.includes(word));
+    const folded = foldForNowWords(prompt);
+    const unpinned = FOLDED_NOW_WORDS.find((word) => folded.includes(word));
     if (unpinned) {
       findings.push(
         blocking(
@@ -1923,7 +1954,6 @@ export class DeterministicScreenService {
       }
     }
 
-    findings.push(...this.timeStability(prompt));
     findings.push(...this.batchDuplicate(prompt, options));
     findings.push(...this.screenHistoricalOnly(draft, authoring, options));
     findings.push(
@@ -2324,10 +2354,8 @@ export class DeterministicScreenService {
    * Phrases that mark an answer as a moving target.
    */
   private timeStability(prompt: string): ScreenFinding[] {
-    const folded = prompt
-      .replace(/[\u064B-\u0652\u0670]/g, '')
-      .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627');
-    const hit = TIME_UNSTABLE_MARKERS.find((marker) => folded.includes(marker));
+    const folded = foldForNowWords(prompt);
+    const hit = FOLDED_NOW_WORDS.find((marker) => folded.includes(marker));
     return hit
       ? [
           warning(

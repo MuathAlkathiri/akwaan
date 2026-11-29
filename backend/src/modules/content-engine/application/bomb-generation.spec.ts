@@ -1,7 +1,4 @@
 import { ConfigService } from '@nestjs/config';
-import { existsSync, readdirSync, readFileSync } from 'fs';
-import { join } from 'path';
-import { resolveCanonicalFamilies } from '../domain/canonical-families';
 import { DeterministicScreenService } from './deterministic-screen.service';
 import {
   BOMB_ANGLES,
@@ -496,7 +493,19 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       );
     });
 
-    it.each(['حاليًا', 'الحين', 'هذا الموسم'])(
+    // One vocabulary of now-words for every mechanic (see NOW_WORDS): the two
+    // lists written a month apart each missed what the other had, so «حتى
+    // اليوم» only warned in a Bomb prompt and «الحين» was unnoticed elsewhere.
+    it.each([
+      'حاليًا',
+      'حالياً',
+      'الحين',
+      'الآن',
+      'هذا الموسم',
+      'هذا العام',
+      'حتى اليوم',
+      'في الوقت الحالي',
+    ])(
       'blocks a question about the present moment (%s), whose answer will change',
       (word) => {
         expect(
@@ -656,78 +665,10 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       ).not.toContain('FIXED_PROMPT_NOT_USED');
     });
 
-    /**
-     * The instructions, read by the screen that judges their output.
-     *
-     * The batch of 2026-11-29 came back almost empty, and the cause was not
-     * the model: example questions the generator hands it as patterns to copy
-     * were shapes this screen rejects — a pictured person asked which club,
-     * and, until the owner caught it on 2026-11-30, any prompt naming a
-     * season. The model obeyed its instructions and the screen killed the
-     * items. Nothing stops the two drifting apart again except a test that
-     * reads one against the other.
-     */
-    it('teaches no question its own screen rejects', () => {
-      const examples = [
-        ...BOMB_TASK_GUIDANCE.matchAll(/"([^"]*[\u0600-\u06FF][^"]*)"/g),
-      ]
-        .map((match) => match[1])
-        .filter((example) => example.includes('؟'));
-      expect(examples.length).toBeGreaterThanOrEqual(6);
-      const rejected = examples.filter((example) =>
-        findings({ prompt: { ar: example } }).some((code) =>
-          [
-            'BOMB_ANSWER_WORN_IN_THE_PICTURE',
-            'BOMB_ANSWER_NOT_PINNED_IN_TIME',
-          ].includes(code),
-        ),
-      );
-      expect(rejected).toEqual([]);
-    });
-
-    /**
-     * The catalogue's own fixed questions, read by the same screen.
-     *
-     * A template that writes the question takes the wording out of the
-     * generator's hands, which only helps while the sentence the catalogue
-     * wrote is one the screen accepts. A template holding a rejected sentence
-     * would turn every slot drawn for it into a certain loss, so each is
-     * checked here rather than in a batch.
-     */
-    it('fixes no question its own screen rejects, in any football Scope', () => {
-      const scopes = join(
-        __dirname,
-        '../../../../../ai/.opencode/skills/worlds/football/scopes',
-      );
-      const prompts = readdirSync(scopes)
-        .flatMap((scope) => {
-          const path = join(scopes, scope, 'KNOWLEDGE.md');
-          if (!existsSync(path)) return [];
-          const catalog = resolveCanonicalFamilies(
-            [
-              {
-                slot: 'knowledge',
-                source: path,
-                text: readFileSync(path, 'utf8'),
-              },
-            ],
-            { worldKey: 'football', scopeKey: scope },
-            { skipParityCheck: true },
-          );
-          return catalog.families.flatMap((family) =>
-            (family.variants ?? [])
-              .map((variant) => variant.prompt)
-              .filter((prompt): prompt is string => Boolean(prompt)),
-          );
-        })
-        .filter((prompt, index, all) => all.indexOf(prompt) === index);
-
-      expect(prompts.length).toBeGreaterThanOrEqual(5);
-      const rejected = prompts.filter(
-        (prompt) => findings({ prompt: { ar: prompt } }).length > 0,
-      );
-      expect(rejected).toEqual([]);
-    });
+    // The instructions and the catalogue templates are read through this same
+    // screen, for every mechanic and every Scope, in
+    // engine-rules-consistency.spec.ts — the drift of 2026-11-28/29 is guarded
+    // there rather than here.
 
     it('blocks a prompt too long to read at a glance', () => {
       const long = 'من هذا المدرب الذي '.repeat(5);
