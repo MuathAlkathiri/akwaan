@@ -65,6 +65,9 @@ and numeric claims. Prefer UEFA sources and official club archives.
 | 24 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
 | 25 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
 | 26 | `lineup-flags` | خمّن النادي من جنسيات لاعبيه | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 teams) · Bomb: Match (typed or spoken) |
+| 27 | `final-opponent` | الخصم في النهائي | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 28 | `final-scoreline` | نتيجة النهائي | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 29 | `final-shootout` | نتيجة الترجيح | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 
 ---
 
@@ -1135,6 +1138,126 @@ and numeric claims. Prefer UEFA sources and official club archives.
       "capacity": 200,
       "status": "paused",
       "pausedReason": "No composer draws the pitch of flags yet; without one the engine searches the web for a team photo, which shows the answer. Unpause when the composer exists."
+    },
+    {
+      "familyKey": "final-opponent",
+      "name": "الخصم في النهائي",
+      "description": "نهائي من نسخة محددة، واللاعب يحدد من واجه النادي فيه.",
+      "playerSolve": "تذكّر النهائي نفسه: الطرف الآخر غالبًا من دوري مختلف.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "recent",
+          "name": "نهائيات حديثة",
+          "brief": "نهائيات العقد الأخير"
+        },
+        {
+          "key": "classic",
+          "name": "نهائيات كلاسيكية",
+          "brief": "نهائيات التسعينات والألفينات"
+        },
+        {
+          "key": "repeat",
+          "name": "نهائي تكرر",
+          "brief": "ناديان التقيا في أكثر من نهائي"
+        },
+        {
+          "key": "first-time",
+          "name": "أول نهائي",
+          "brief": "ناد بلغ نهائيه الأول"
+        }
+      ],
+      "capacity": 37
+    },
+    {
+      "familyKey": "final-scoreline",
+      "name": "نتيجة النهائي",
+      "description": "نهائي من نسخة محددة، واللاعب يحدد كيف انتهى.",
+      "playerSolve": "النهائيات تميل للنتائج الضيقة؛ الفارق الواسع هو الاستثناء الذي يُتذكر.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "narrow",
+          "name": "بهدف واحد",
+          "brief": "نهائي حُسم بفارق هدف"
+        },
+        {
+          "key": "rout",
+          "name": "فارق واسع",
+          "brief": "نهائي انتهى بفارق كبير"
+        },
+        {
+          "key": "draw",
+          "name": "تعادل قبل الترجيح",
+          "brief": "نتيجة الوقت الأصلي قبل الركلات"
+        },
+        {
+          "key": "comeback",
+          "name": "بعد تأخر",
+          "brief": "نهائي قُلبت فيه النتيجة"
+        }
+      ],
+      "capacity": 37
+    },
+    {
+      "familyKey": "final-shootout",
+      "name": "نتيجة الترجيح",
+      "description": "نهائي حُسم من علامة الجزاء، واللاعب يحدد نتيجة الركلات.",
+      "playerSolve": "عدد الضائعة هو ما يصنع الفارق، لا عدد المسجّلة.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "tight",
+          "name": "بركلة واحدة",
+          "brief": "ترجيح حُسم بفارق ركلة"
+        },
+        {
+          "key": "long",
+          "name": "ترجيح طويل",
+          "brief": "تجاوز خمس ركلات لكل طرف"
+        },
+        {
+          "key": "classic",
+          "name": "ترجيح كلاسيكي",
+          "brief": "ترجيح من نهائي قديم"
+        },
+        {
+          "key": "recent",
+          "name": "ترجيح حديث",
+          "brief": "ترجيح من نهائي حديث"
+        }
+      ],
+      "capacity": 9
     }
   ]
 }

@@ -24,15 +24,34 @@ import { MongoClient, ObjectId } from 'mongodb';
  * Without --apply it says what it would write and writes nothing.
  */
 
-/** Arabic family name in the CSV → the familyKey the catalog knows. */
-const FAMILY_KEYS: Record<string, string> = {
-  'الخصم في الدور': 'knockout-opponent',
-  'من أقصى من': 'knockout-eliminator',
-  'نتيجة مباراة': 'match-scoreline',
-  'نتيجة الترجيح': 'shootout-score',
-  'بطل المونديال': 'edition-winner',
-  'المتأهل من المجموعة': 'group-qualifiers',
-  'الناقص من الجدول': 'group-missing-side',
+/**
+ * Arabic family name in the CSV → the familyKey that Scope's catalog knows.
+ *
+ * Keyed by Scope, not globally: the same Arabic name is a different family in
+ * different Scopes. «نتيجة الترجيح» is `shootout-score` in the World Cup and
+ * `final-shootout` in the Champions League, and a global map would quietly
+ * import one Scope's rows under the other's key.
+ */
+const FAMILY_KEYS: Record<string, Record<string, string>> = {
+  'world-cup': {
+    'الخصم في الدور': 'knockout-opponent',
+    'من أقصى من': 'knockout-eliminator',
+    'نتيجة مباراة': 'match-scoreline',
+    'نتيجة الترجيح': 'shootout-score',
+    'بطل المونديال': 'edition-winner',
+    'المتأهل من المجموعة': 'group-qualifiers',
+    'الناقص من الجدول': 'group-missing-side',
+  },
+  // Three of the Champions League's situation families already existed in its
+  // catalog with nothing to fill them, so those rows map to the keys that are
+  // there rather than adding a second family saying the same thing.
+  'champions-league': {
+    'بطل النسخة': 'winner-by-edition',
+    'ملعب النهائي': 'final-venue',
+    'الخصم في النهائي': 'final-opponent',
+    'نتيجة النهائي': 'final-scoreline',
+    'نتيجة الترجيح': 'final-shootout',
+  },
 };
 
 export interface ReviewedRow {
@@ -47,6 +66,8 @@ export interface ReviewedRow {
   source: string;
   note: string;
   match_key: string;
+  /** Optional: which of the family's templates this row is written in. */
+  variant?: string;
 }
 
 /** A small reader rather than a dependency: the file is ours and plain. */
@@ -100,9 +121,13 @@ export function buildOptions(row: ReviewedRow): {
   };
 }
 
-export function rowProblems(row: ReviewedRow): string[] {
+export function rowProblems(row: ReviewedRow, scopeKey: string): string[] {
   const problems: string[] = [];
-  if (!FAMILY_KEYS[row.family]) problems.push(`عائلة غير معروفة: ${row.family}`);
+  const known = FAMILY_KEYS[scopeKey];
+  if (!known) problems.push(`سكوب بلا خريطة عوائل: ${scopeKey}`);
+  else if (!known[row.family]) {
+    problems.push(`عائلة غير معروفة في ${scopeKey}: ${row.family}`);
+  }
   if (!row.question_ar) problems.push('سؤال فارغ');
   if (!row.answer_ar) problems.push('جواب فارغ');
   const wrong = [row.opt2, row.opt3, row.opt4].filter((o) => o);
@@ -126,7 +151,7 @@ async function main(): Promise<void> {
 
   const rows = parseCsv(readFileSync(file, 'utf8')) as unknown as ReviewedRow[];
   const bad = rows.flatMap((row, i) =>
-    rowProblems(row).map((problem) => `سطر ${i + 2}: ${problem}`),
+    rowProblems(row, scopeKey).map((problem) => `سطر ${i + 2}: ${problem}`),
   );
   if (bad.length) {
     console.error(`${bad.length} سطرًا فيه مشكلة:`);
@@ -158,10 +183,14 @@ async function main(): Promise<void> {
         status: 'DRAFT',
         metadata: {
           source: row.source,
-          familyKey: FAMILY_KEYS[row.family],
+          familyKey: FAMILY_KEYS[scopeKey][row.family],
           subject: row.edition,
           notes: [row.note, `match_key=${row.match_key}`].filter(Boolean).join(' · '),
-          tags: ['imported', 'reviewed-by-owner'],
+          tags: [
+            'imported',
+            'reviewed-by-owner',
+            ...(row.variant ? [`variant:${row.variant}`] : []),
+          ],
         },
         createdAt: new Date(),
         updatedAt: new Date(),

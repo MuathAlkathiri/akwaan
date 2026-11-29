@@ -59,20 +59,20 @@ describe('importing reviewed questions', () => {
   });
 
   it('refuses a row whose answer is also one of the wrong options', () => {
-    expect(rowProblems(row({ opt2: 'أمريكا' }))).toContain(
+    expect(rowProblems(row({ opt2: 'أمريكا' }), 'world-cup')).toContain(
       'الجواب مكرر في الخيارات',
     );
   });
 
   it('refuses a row with two identical options, a missing source, or an unknown family', () => {
-    expect(rowProblems(row({ opt2: 'بولندا', opt3: 'بولندا' }))).toContain(
+    expect(rowProblems(row({ opt2: 'بولندا', opt3: 'بولندا' }), 'world-cup')).toContain(
       'خياران متطابقان',
     );
-    expect(rowProblems(row({ source: '' }))).toContain('بلا مصدر');
-    expect(rowProblems(row({ family: 'شي ثاني' }))[0]).toMatch(/عائلة غير معروفة/);
+    expect(rowProblems(row({ source: '' }), 'world-cup')).toContain('بلا مصدر');
+    expect(rowProblems(row({ family: 'شي ثاني' }), 'world-cup')[0]).toMatch(/عائلة غير معروفة/);
   });
 
   it('passes a sound row', () => {
-    expect(rowProblems(row())).toEqual([]);
+    expect(rowProblems(row(), 'world-cup')).toEqual([]);
   });
 });
