@@ -1,0 +1,146 @@
+# -*- coding: utf-8 -*-
+# Every row below was read from the tournament's Wikipedia article on
+# 2026-11-29. Nothing here is written from memory.
+
+AR = {
+ 'Netherlands':'هولندا','United States':'أمريكا','Argentina':'الأرجنتين','Australia':'أستراليا',
+ 'France':'فرنسا','Poland':'بولندا','England':'إنجلترا','Senegal':'السنغال','Japan':'اليابان',
+ 'Croatia':'كرواتيا','Brazil':'البرازيل','South Korea':'كوريا الجنوبية','Morocco':'المغرب',
+ 'Spain':'إسبانيا','Portugal':'البرتغال','Switzerland':'سويسرا','Qatar':'قطر','Ecuador':'الإكوادور',
+ 'Iran':'إيران','Wales':'ويلز','Mexico':'المكسيك','Saudi Arabia':'السعودية','Tunisia':'تونس',
+ 'Denmark':'الدنمارك','Germany':'ألمانيا','Costa Rica':'كوستاريكا','Belgium':'بلجيكا','Canada':'كندا',
+ 'Cameroon':'الكاميرون','Serbia':'صربيا','Uruguay':'الأوروغواي','Ghana':'غانا','Russia':'روسيا',
+ 'Egypt':'مصر','Peru':'بيرو','Nigeria':'نيجيريا','Iceland':'آيسلندا','Sweden':'السويد',
+ 'Panama':'بنما','Colombia':'كولومبيا','Chile':'تشيلي','Greece':'اليونان','Ivory Coast':'ساحل العاج',
+ 'Italy':'إيطاليا','Honduras':'هندوراس','Bosnia and Herzegovina':'البوسنة','Algeria':'الجزائر',
+ 'South Africa':'جنوب أفريقيا','Slovenia':'سلوفينيا','Slovakia':'سلوفاكيا','New Zealand':'نيوزيلندا',
+ 'North Korea':'كوريا الشمالية','Paraguay':'باراغواي','Czech Republic':'التشيك','Togo':'توغو',
+ 'Ukraine':'أوكرانيا','Angola':'أنغولا','Trinidad and Tobago':'ترينيداد وتوباغو',
+ 'Serbia and Montenegro':'صربيا والجبل الأسود',
+}
+
+EDITIONS = {2022:'قطر', 2018:'روسيا', 2014:'البرازيل', 2010:'جنوب أفريقيا', 2006:'ألمانيا'}
+
+SRC = {
+ 2022:'https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_knockout_stage',
+ 2018:'https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_knockout_stage',
+ 2014:'https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_knockout_stage',
+ 2010:'https://en.wikipedia.org/wiki/2010_FIFA_World_Cup_knockout_stage',
+ 2006:'https://en.wikipedia.org/wiki/2006_FIFA_World_Cup',
+}
+SRC_GROUP = {y:'https://en.wikipedia.org/wiki/%d_FIFA_World_Cup'%y for y in EDITIONS}
+
+R16, QF, SF, F3, FIN = 'r16','qf','sf','third','final'
+ROUND_AR = {R16:'دور الـ١٦', QF:'ربع النهائي', SF:'نصف النهائي', F3:'مباراة المركز الثالث', FIN:'النهائي'}
+
+# (round, home, away, score at the end of play, winner, shootout score or None)
+KO = {
+2022:[
+ (R16,'Netherlands','United States','3-1','Netherlands',None),
+ (R16,'Argentina','Australia','2-1','Argentina',None),
+ (R16,'France','Poland','3-1','France',None),
+ (R16,'England','Senegal','3-0','England',None),
+ (R16,'Japan','Croatia','1-1','Croatia','3-1'),
+ (R16,'Brazil','South Korea','4-1','Brazil',None),
+ (R16,'Morocco','Spain','0-0','Morocco','3-0'),
+ (R16,'Portugal','Switzerland','6-1','Portugal',None),
+ (QF,'Croatia','Brazil','1-1','Croatia','4-2'),
+ (QF,'Netherlands','Argentina','2-2','Argentina','4-3'),
+ (QF,'Morocco','Portugal','1-0','Morocco',None),
+ (QF,'England','France','1-2','France',None),
+ (SF,'Argentina','Croatia','3-0','Argentina',None),
+ (SF,'France','Morocco','2-0','France',None),
+ (F3,'Croatia','Morocco','2-1','Croatia',None),
+ (FIN,'Argentina','France','3-3','Argentina','4-2'),
+],
+2018:[
+ (R16,'France','Argentina','4-3','France',None),
+ (R16,'Uruguay','Portugal','2-1','Uruguay',None),
+ (R16,'Brazil','Mexico','2-0','Brazil',None),
+ (R16,'Belgium','Japan','3-2','Belgium',None),
+ (R16,'Sweden','Switzerland','1-0','Sweden',None),
+ (R16,'England','Colombia','1-1','England','4-3'),
+ (QF,'Uruguay','France','0-2','France',None),
+ (QF,'Brazil','Belgium','1-2','Belgium',None),
+ (QF,'Sweden','England','0-2','England',None),
+ (SF,'France','Belgium','1-0','France',None),
+ (SF,'England','Croatia','1-2','Croatia',None),
+ (F3,'Belgium','England','2-0','Belgium',None),
+ (FIN,'France','Croatia','4-2','France',None),
+],
+2014:[
+ (R16,'Brazil','Chile','1-1','Brazil','3-2'),
+ (R16,'Colombia','Uruguay','2-0','Colombia',None),
+ (R16,'Netherlands','Mexico','2-1','Netherlands',None),
+ (R16,'Costa Rica','Greece','1-1','Costa Rica','5-3'),
+ (R16,'France','Nigeria','2-0','France',None),
+ (R16,'Germany','Algeria','2-1','Germany',None),
+ (R16,'Argentina','Switzerland','1-0','Argentina',None),
+ (R16,'Belgium','United States','2-1','Belgium',None),
+ (QF,'Brazil','Colombia','2-1','Brazil',None),
+ (QF,'Netherlands','Costa Rica','0-0','Netherlands','4-3'),
+ (QF,'France','Germany','0-1','Germany',None),
+ (QF,'Argentina','Belgium','1-0','Argentina',None),
+ (SF,'Brazil','Germany','1-7','Germany',None),
+ (SF,'Netherlands','Argentina','0-0','Argentina','4-2'),
+ (F3,'Brazil','Netherlands','0-3','Netherlands',None),
+ (FIN,'Germany','Argentina','1-0','Germany',None),
+],
+2010:[
+ (R16,'Uruguay','South Korea','2-1','Uruguay',None),
+ (R16,'United States','Ghana','1-2','Ghana',None),
+ (R16,'Germany','England','4-1','Germany',None),
+ (R16,'Argentina','Mexico','3-1','Argentina',None),
+ (R16,'Netherlands','Slovakia','2-1','Netherlands',None),
+ (R16,'Brazil','Chile','3-0','Brazil',None),
+ (R16,'Paraguay','Japan','0-0','Paraguay','5-3'),
+ (R16,'Spain','Portugal','1-0','Spain',None),
+ (QF,'Netherlands','Brazil','2-1','Netherlands',None),
+ (QF,'Uruguay','Ghana','1-1','Uruguay','4-2'),
+ (QF,'Germany','Argentina','4-0','Germany',None),
+ (QF,'Spain','Paraguay','1-0','Spain',None),
+ (SF,'Netherlands','Uruguay','3-2','Netherlands',None),
+ (SF,'Spain','Germany','1-0','Spain',None),
+ (F3,'Germany','Uruguay','3-2','Germany',None),
+ (FIN,'Spain','Netherlands','1-0','Spain',None),
+],
+2006:[
+ (R16,'Germany','Sweden','2-0','Germany',None),
+ (R16,'England','Ecuador','1-0','England',None),
+ (R16,'Portugal','Netherlands','1-0','Portugal',None),
+ (R16,'Brazil','Ghana','3-0','Brazil',None),
+ (R16,'France','Spain','3-1','France',None),
+ (QF,'Germany','Argentina','1-1','Germany','4-2'),
+ (QF,'England','Portugal','0-0','Portugal','3-1'),
+ (QF,'Italy','Ukraine','3-0','Italy',None),
+ (QF,'France','Brazil','1-0','France',None),
+ (SF,'Germany','Italy','0-2','Italy',None),
+ (SF,'Portugal','France','0-1','France',None),
+ (F3,'Germany','Portugal','3-1','Germany',None),
+ (FIN,'Italy','France','1-1','Italy','5-3'),
+],
+}
+
+# Final group standings, teams in finishing order.
+GROUPS = {
+2022:{'A':['Netherlands','Senegal','Ecuador','Qatar'],'B':['England','United States','Iran','Wales'],
+ 'C':['Argentina','Poland','Mexico','Saudi Arabia'],'D':['France','Australia','Tunisia','Denmark'],
+ 'E':['Japan','Spain','Germany','Costa Rica'],'F':['Morocco','Croatia','Belgium','Canada'],
+ 'G':['Brazil','Switzerland','Cameroon','Serbia'],'H':['Portugal','South Korea','Uruguay','Ghana']},
+2018:{'A':['Uruguay','Russia','Saudi Arabia','Egypt'],'B':['Spain','Portugal','Iran','Morocco'],
+ 'C':['France','Denmark','Peru','Australia'],'D':['Croatia','Argentina','Nigeria','Iceland'],
+ 'E':['Brazil','Switzerland','Serbia','Costa Rica'],'F':['Sweden','Mexico','South Korea','Germany'],
+ 'G':['Belgium','England','Tunisia','Panama'],'H':['Colombia','Japan','Senegal','Poland']},
+2014:{'A':['Brazil','Mexico','Croatia','Cameroon'],'B':['Netherlands','Chile','Spain','Australia'],
+ 'C':['Colombia','Greece','Ivory Coast','Japan'],'D':['Costa Rica','Uruguay','Italy','England'],
+ 'E':['France','Switzerland','Ecuador','Honduras'],'F':['Argentina','Nigeria','Bosnia and Herzegovina','Iran'],
+ 'G':['Germany','United States','Portugal','Ghana'],'H':['Belgium','Algeria','Russia','South Korea']},
+2010:{'A':['Uruguay','Mexico','South Africa','France'],'B':['Argentina','South Korea','Greece','Nigeria'],
+ 'C':['United States','England','Slovenia','Algeria'],'D':['Germany','Ghana','Australia','Serbia'],
+ 'E':['Netherlands','Japan','Denmark','Cameroon'],'F':['Paraguay','Slovakia','New Zealand','Italy'],
+ 'G':['Brazil','Portugal','Ivory Coast','North Korea'],'H':['Spain','Chile','Switzerland','Honduras']},
+2006:{'A':['Germany','Ecuador','Poland','Costa Rica'],'B':['England','Sweden','Paraguay','Trinidad and Tobago'],
+ 'C':['Argentina','Netherlands','Ivory Coast','Serbia and Montenegro'],'D':['Portugal','Mexico','Angola','Iran'],
+ 'E':['Italy','Ghana','Czech Republic','United States'],'F':['Brazil','Australia','Croatia','Japan'],
+ 'G':['Switzerland','France','South Korea','Togo'],'H':['Spain','Ukraine','Tunisia','Saudi Arabia']},
+}
