@@ -143,22 +143,19 @@ export function buildOptions(row: ReviewedRow): {
 }
 
 /**
- * Tournaments a question must name for itself. The player picked the Scope,
- * but the question is read aloud: «مين فاز بنهائي 2014؟» is the Champions
- * League, the World Cup and a domestic cup all at once (owner, 2026-11-29).
- * A host does not name one either — Germany held 1974 and 2006, Brazil 1950
- * and 2014 — so a question naming a host carries its year too.
+ * The badge on the challenge screen names the Scope, so a question no longer
+ * has to name its competition — and padding it in to explain the Scope is
+ * noise the player reads twenty times a session (owner, 2026-11-29). The
+ * competition stays only where it is the subject of the question («مين هداف
+ * الدوري الإيطالي موسم كذا؟»), not where it is a modifier wedged in beside
+ * one («مع أي نادٍ كان فيالي هداف الدوري الإيطالي موسم كذا؟»).
+ *
+ * What the badge cannot give is *which* instance. It says «الدوري الإيطالي»;
+ * it cannot say 1993-94. So the rule that remains is the one the badge does
+ * not cover: a question must pin its season, year or edition, or it is
+ * unanswerable however clearly the Scope is shown.
  */
-const NAMES_ITS_COMPETITION = [
-  'مونديال',
-  'كأس العالم',
-  'أبطال أوروبا',
-  'كأس أوروبا',
-  'الدوري',
-  'السوبر',
-  'كأس آسيا',
-  'الكأس',
-];
+const PINS_ITS_MOMENT = /[0-9٠-٩]{4}/;
 
 /** A row answered on a slider rather than with four options. */
 export const isSlider = (row: ReviewedRow): boolean =>
@@ -166,8 +163,8 @@ export const isSlider = (row: ReviewedRow): boolean =>
 
 export function rowProblems(row: ReviewedRow, scopeKey: string): string[] {
   const problems: string[] = [];
-  if (!NAMES_ITS_COMPETITION.some((name) => row.question_ar.includes(name))) {
-    problems.push('السؤال ما يسمّي بطولته، فهو مبهم لو قُرئ وحده');
+  if (!PINS_ITS_MOMENT.test(row.question_ar)) {
+    problems.push('السؤال ما يحدد موسمه ولا سنته، والبادج ما يعطي النسخة');
   }
   const known = FAMILY_KEYS[scopeKey];
   if (!known) problems.push(`سكوب بلا خريطة عوائل: ${scopeKey}`);

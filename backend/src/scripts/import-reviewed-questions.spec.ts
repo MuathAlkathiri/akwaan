@@ -9,7 +9,7 @@ const row = (over: Partial<ReviewedRow> = {}): ReviewedRow => ({
   family: 'الخصم في الدور',
   mechanic: 'RYO',
   edition: 'قطر 2022',
-  question_ar: 'مين واجه هولندا في دور الـ١٦ بمونديال قطر؟',
+  question_ar: 'مين واجه هولندا في دور الـ١٦ بمونديال قطر 2022؟',
   answer_ar: 'أمريكا',
   opt2: 'بولندا',
   opt3: 'البرازيل',
@@ -72,17 +72,14 @@ describe('importing reviewed questions', () => {
     expect(rowProblems(row({ family: 'شي ثاني' }), 'world-cup')[0]).toMatch(/عائلة غير معروفة/);
   });
 
-  it('refuses a question that does not name its competition', () => {
-    // Read aloud, «مين فاز بنهائي 2014؟» is three different finals.
+  it('refuses a question that pins no season, which the badge cannot supply', () => {
+    // The badge says «أبطال أوروبا»; it cannot say which final.
+    expect(
+      rowProblems(row({ question_ar: 'مين فاز بالنهائي؟' }), 'world-cup'),
+    ).toContain('السؤال ما يحدد موسمه ولا سنته، والبادج ما يعطي النسخة');
     expect(
       rowProblems(row({ question_ar: 'مين فاز بنهائي 2014؟' }), 'world-cup'),
-    ).toContain('السؤال ما يسمّي بطولته، فهو مبهم لو قُرئ وحده');
-    expect(
-      rowProblems(
-        row({ question_ar: 'مين فاز بنهائي أبطال أوروبا 2014؟' }),
-        'world-cup',
-      ),
-    ).not.toContain('السؤال ما يسمّي بطولته، فهو مبهم لو قُرئ وحده');
+    ).not.toContain('السؤال ما يحدد موسمه ولا سنته، والبادج ما يعطي النسخة');
   });
 
   it('passes a sound row', () => {
