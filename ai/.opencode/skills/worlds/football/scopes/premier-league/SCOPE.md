@@ -40,3 +40,7 @@
 | 26 | `player-photo` | مين هذا اللاعب؟ | Image | `multiple_choice, match` |
 | 27 | `coach-photo` | مين هذا المدرب؟ | Image | `multiple_choice, match` |
 | 28 | `lineup-flags` | خمّن النادي من جنسيات لاعبيه | Composed picture | `multiple_choice, match` |
+| 29 | `season-champion` | بطل الموسم | Text Layout | `multiple_choice` |
+| 30 | `season-runner-up` | وصيف الموسم | Text Layout | `multiple_choice` |
+| 31 | `season-top-scorer` | هداف الموسم | Text Layout | `multiple_choice` |
+| 32 | `top-scorer-club` | نادي الهداف | Text Layout | `multiple_choice` |

@@ -89,3 +89,44 @@ describe('importing reviewed questions', () => {
     expect(rowProblems(row(), 'world-cup')).toEqual([]);
   });
 });
+
+describe('slider rows', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { isSlider } = require('./import-reviewed-questions');
+
+  const tally = (over: Partial<ReviewedRow> = {}): ReviewedRow => ({
+    family: 'أهداف الهداف',
+    mechanic: 'مين أقرب',
+    edition: 'الدوري الإنجليزي',
+    question_ar: 'كم هدف سجّل هالاند في موسم 2022-2023 بالدوري الإنجليزي؟',
+    answer_ar: '36',
+    opt2: '',
+    opt3: '',
+    opt4: '',
+    source: 'https://example.org/x',
+    note: '',
+    match_key: 'pl:2022-23',
+    ...over,
+  });
+
+  it('knows a tally from a four-option question', () => {
+    expect(isSlider(tally())).toBe(true);
+    expect(isSlider({ ...tally(), mechanic: 'RYO' })).toBe(false);
+  });
+
+  it('accepts a tally with no options at all', () => {
+    expect(rowProblems(tally(), 'premier-league')).toEqual([]);
+  });
+
+  it('refuses a tally whose answer is not a number', () => {
+    expect(rowProblems(tally({ answer_ar: 'هالاند' }), 'premier-league')).toContain(
+      'جواب الشريط ليس رقمًا',
+    );
+  });
+
+  it('refuses a tally that carries options, which would mean nothing', () => {
+    expect(rowProblems(tally({ opt2: '20' }), 'premier-league')).toContain(
+      'سؤال الشريط ما له خيارات',
+    );
+  });
+});

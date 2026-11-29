@@ -45,6 +45,15 @@ const FAMILY_KEYS: Record<string, Record<string, string>> = {
   // Three of the Champions League's situation families already existed in its
   // catalog with nothing to fill them, so those rows map to the keys that are
   // there rather than adding a second family saying the same thing.
+  // The Premier League's «كم هدف في موسم» already existed and already
+  // accepted a slider, so the tally rows map to it.
+  'premier-league': {
+    'بطل الموسم': 'season-champion',
+    'وصيف الموسم': 'season-runner-up',
+    'هداف الموسم': 'season-top-scorer',
+    'نادي الهداف': 'top-scorer-club',
+    'أهداف الهداف': 'season-goals-choice',
+  },
   'champions-league': {
     'بطل النسخة': 'winner-by-edition',
     'ملعب النهائي': 'final-venue',
@@ -139,6 +148,10 @@ const NAMES_ITS_COMPETITION = [
   'الكأس',
 ];
 
+/** A row answered on a slider rather than with four options. */
+export const isSlider = (row: ReviewedRow): boolean =>
+  row.mechanic.trim() === 'مين أقرب';
+
 export function rowProblems(row: ReviewedRow, scopeKey: string): string[] {
   const problems: string[] = [];
   if (!NAMES_ITS_COMPETITION.some((name) => row.question_ar.includes(name))) {
@@ -152,9 +165,15 @@ export function rowProblems(row: ReviewedRow, scopeKey: string): string[] {
   if (!row.question_ar) problems.push('سؤال فارغ');
   if (!row.answer_ar) problems.push('جواب فارغ');
   const wrong = [row.opt2, row.opt3, row.opt4].filter((o) => o);
-  if (wrong.length < 3) problems.push('أقل من ثلاثة خيارات خاطئة');
-  if (wrong.includes(row.answer_ar)) problems.push('الجواب مكرر في الخيارات');
-  if (new Set(wrong).size !== wrong.length) problems.push('خياران متطابقان');
+  if (isSlider(row)) {
+    // The answer is the number itself; options would be meaningless.
+    if (!/^[0-9]+$/.test(row.answer_ar)) problems.push('جواب الشريط ليس رقمًا');
+    if (wrong.length) problems.push('سؤال الشريط ما له خيارات');
+  } else {
+    if (wrong.length < 3) problems.push('أقل من ثلاثة خيارات خاطئة');
+    if (wrong.includes(row.answer_ar)) problems.push('الجواب مكرر في الخيارات');
+    if (new Set(wrong).size !== wrong.length) problems.push('خياران متطابقان');
+  }
   if (!row.source) problems.push('بلا مصدر');
   return problems;
 }
@@ -193,12 +212,17 @@ async function main(): Promise<void> {
     // naming a family the Scope does not carry would be invisible to the
     // planner and to every coverage report.
     const items = rows.map((row) => {
-      const { options, correctOptionId } = buildOptions(row);
+      const answerPayload = isSlider(row)
+        ? { mode: 'closest', correctValue: Number(row.answer_ar) }
+        : (() => {
+            const { options, correctOptionId } = buildOptions(row);
+            return { mode: 'multiple_choice', options, correctOptionId };
+          })();
       return {
         scopeId: scope._id as ObjectId,
         worldId: scope.worldId as ObjectId,
         prompt: { ar: row.question_ar },
-        answerPayload: { mode: 'multiple_choice', options, correctOptionId },
+        answerPayload,
         compatibleChallengeTypeIds: [],
         isReusableAcrossSessions: false,
         status: 'DRAFT',

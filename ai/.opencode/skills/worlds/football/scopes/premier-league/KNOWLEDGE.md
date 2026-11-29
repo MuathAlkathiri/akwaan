@@ -76,6 +76,10 @@ records; label live or changing data with an effective date.
 | 26 | `player-photo` | مين هذا اللاعب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
 | 27 | `coach-photo` | مين هذا المدرب؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 names) · Bomb: Match (typed or spoken) |
 | 28 | `lineup-flags` | خمّن النادي من جنسيات لاعبيه | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 teams) · Bomb: Match (typed or spoken) |
+| 29 | `season-champion` | بطل الموسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 30 | `season-runner-up` | وصيف الموسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 31 | `season-top-scorer` | هداف الموسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 32 | `top-scorer-club` | نادي الهداف | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 
 ---
 
@@ -1228,6 +1232,166 @@ records; label live or changing data with an effective date.
       "capacity": 200,
       "status": "paused",
       "pausedReason": "No composer draws the pitch of flags yet; without one the engine searches the web for a team photo, which shows the answer. Unpause when the composer exists."
+    },
+    {
+      "familyKey": "season-champion",
+      "name": "بطل الموسم",
+      "description": "موسم محدد من الدوري، واللاعب يحدد من رفع اللقب فيه.",
+      "playerSolve": "اربط الموسم بحقبته: لكل عقد ناد كان يسيطر عليه.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "nineties",
+          "name": "التسعينات",
+          "brief": "مواسم التسعينات"
+        },
+        {
+          "key": "two-thousands",
+          "name": "الألفينات",
+          "brief": "مواسم العقد الأول"
+        },
+        {
+          "key": "recent",
+          "name": "مواسم حديثة",
+          "brief": "مواسم العقد الأخير"
+        },
+        {
+          "key": "surprise",
+          "name": "لقب مفاجئ",
+          "brief": "موسم فاز فيه غير المرشح"
+        }
+      ],
+      "capacity": 34
+    },
+    {
+      "familyKey": "season-runner-up",
+      "name": "وصيف الموسم",
+      "description": "موسم محدد من الدوري، واللاعب يحدد من أنهاه في المركز الثاني.",
+      "playerSolve": "الوصيف أصعب من البطل: تذكّر من نافس لا من فاز.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "nineties",
+          "name": "التسعينات",
+          "brief": "مواسم التسعينات"
+        },
+        {
+          "key": "two-thousands",
+          "name": "الألفينات",
+          "brief": "مواسم العقد الأول"
+        },
+        {
+          "key": "recent",
+          "name": "مواسم حديثة",
+          "brief": "مواسم العقد الأخير"
+        },
+        {
+          "key": "close-race",
+          "name": "سباق قريب",
+          "brief": "موسم حُسم في جولاته الأخيرة"
+        }
+      ],
+      "capacity": 34
+    },
+    {
+      "familyKey": "season-top-scorer",
+      "name": "هداف الموسم",
+      "description": "موسم محدد من الدوري، واللاعب يحدد هدافه.",
+      "playerSolve": "الهداف ليس دائمًا من نادي البطل؛ كثير منهم من أندية الوسط.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "nineties",
+          "name": "التسعينات",
+          "brief": "هدافو التسعينات"
+        },
+        {
+          "key": "two-thousands",
+          "name": "الألفينات",
+          "brief": "هدافو العقد الأول"
+        },
+        {
+          "key": "recent",
+          "name": "مواسم حديثة",
+          "brief": "هدافو العقد الأخير"
+        },
+        {
+          "key": "repeat",
+          "name": "تكرر لقبه",
+          "brief": "هداف فاز باللقب أكثر من مرة"
+        }
+      ],
+      "capacity": 29
+    },
+    {
+      "familyKey": "top-scorer-club",
+      "name": "نادي الهداف",
+      "description": "هداف موسم محدد، واللاعب يحدد النادي الذي كان يلعب له حينها.",
+      "playerSolve": "كثير من الهدافين بدّلوا أنديتهم؛ السؤال عن الموسم لا عن المسيرة.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "same-club",
+          "name": "بقي في ناديه",
+          "brief": "هداف عُرف بنادٍ واحد"
+        },
+        {
+          "key": "moved",
+          "name": "بعد انتقاله",
+          "brief": "هداف سجّل لناد انتقل له حديثًا"
+        },
+        {
+          "key": "mid-table",
+          "name": "من نادٍ متوسط",
+          "brief": "هداف من خارج أندية القمة"
+        },
+        {
+          "key": "champion",
+          "name": "من نادي البطل",
+          "brief": "هداف كان في نادي اللقب"
+        }
+      ],
+      "capacity": 29
     }
   ]
 }
