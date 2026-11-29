@@ -54,6 +54,18 @@ const FAMILY_KEYS: Record<string, Record<string, string>> = {
     'نادي الهداف': 'top-scorer-club',
     'أهداف الهداف': 'season-goals-choice',
   },
+  'la-liga': {
+    'بطل الموسم': 'season-champion',
+    'هداف الموسم': 'season-top-scorer',
+    'نادي الهداف': 'top-scorer-club',
+    'أهداف الهداف': 'season-goals-choice',
+  },
+  'serie-a': {
+    'بطل الموسم': 'season-champion',
+    'هداف الموسم': 'season-top-scorer',
+    'نادي الهداف': 'top-scorer-club',
+    'أهداف الهداف': 'season-goals-choice',
+  },
   'champions-league': {
     'بطل النسخة': 'winner-by-edition',
     'ملعب النهائي': 'final-venue',
