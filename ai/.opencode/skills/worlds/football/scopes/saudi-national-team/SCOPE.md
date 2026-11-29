@@ -38,3 +38,4 @@
 | 23 | `top5-biggest-wins` | أكبر 5 انتصارات | Text Layout | `ranking` |
 | 24 | `player-photo` | مين هذا اللاعب؟ | Image | `multiple_choice, match` |
 | 25 | `coach-photo` | مين هذا المدرب؟ | Image | `multiple_choice, match` |
+| 26 | `match-scoreline` | نتيجة مباراة | Text Layout | `multiple_choice` |
