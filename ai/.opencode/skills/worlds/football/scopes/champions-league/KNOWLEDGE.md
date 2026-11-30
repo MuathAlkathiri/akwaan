@@ -68,6 +68,10 @@ and numeric claims. Prefer UEFA sources and official club archives.
 | 27 | `final-opponent` | الخصم في النهائي | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 28 | `final-scoreline` | نتيجة النهائي | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 29 | `final-shootout` | نتيجة الترجيح | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 30 | `top5-season-points` | أكثر 5 نقاطًا في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 31 | `top5-season-wins` | أكثر 5 انتصارًا في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 32 | `top5-season-goals-for` | أكثر 5 تسجيلًا في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 33 | `top5-season-goals-against` | أقل 5 استقبالًا في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 
 ---
 
@@ -862,7 +866,9 @@ and numeric claims. Prefer UEFA sources and official club archives.
           "brief": "الأكثر تتويجًا من قارة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول الألقاب في هذا السكوب. وعدّ الألقاب صالح للميكانيكا: التعادل داخل الخمسة لم يعد مانعًا، والمانع الوحيد أن يتعادل الخامس مع السادس. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-scorers",
@@ -902,7 +908,8 @@ and numeric claims. Prefer UEFA sources and official club archives.
           "brief": "هدافو دولة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "active"
     },
     {
       "familyKey": "top5-appearances",
@@ -942,7 +949,9 @@ and numeric claims. Prefer UEFA sources and official club archives.
           "brief": "أكثر الحراس مشاركة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول أكثر اللاعبين مباريات في هذا السكوب. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-biggest-wins",
@@ -982,7 +991,9 @@ and numeric claims. Prefer UEFA sources and official club archives.
           "brief": "أكبر عودة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول أكبر الانتصارات بفارق الأهداف. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-host-cities",
@@ -1022,7 +1033,9 @@ and numeric claims. Prefer UEFA sources and official club archives.
           "brief": "الاستضافة بالقارة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول المدن المستضيفة بمقياس مرتب. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "player-photo",
@@ -1177,7 +1190,7 @@ and numeric claims. Prefer UEFA sources and official club archives.
       ],
       "capacity": 200,
       "status": "paused",
-      "pausedReason": "No composer draws the pitch of flags yet; without one the engine searches the web for a team photo, which shows the answer. Unpause when the composer exists."
+      "pausedReason": "The composer exists — `lineupSvg` draws the pitch with real circular flags, built 2026-11-29 — so the reason recorded here until 2026-11-30 was wrong and would have had someone unpause a family that still cannot be built. What is missing is the data: a club XI for a named season has no single authoritative source, and any eleven chosen without one is a judgement call dressed as a fact. Owner, 2026-11-30: it stays paused until someone supplies the lineups. Unpause when the data exists, not when the composer does."
     },
     {
       "familyKey": "final-opponent",
@@ -1298,6 +1311,102 @@ and numeric claims. Prefer UEFA sources and official club archives.
         }
       ],
       "capacity": 9
+    },
+    {
+      "familyKey": "top5-season-points",
+      "name": "أكثر 5 نقاطًا في موسم",
+      "description": "قائمة أكثر خمسة أندية جمعًا للنقاط في موسم واحد.",
+      "playerSolve": "ابدأ بالبطل ووصيفه، ثم نازع على المركزين الأخيرين.",
+      "modality": "text",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "one-season",
+          "name": "موسم واحد",
+          "brief": "جدول موسم مكتمل"
+        }
+      ]
+    },
+    {
+      "familyKey": "top5-season-wins",
+      "name": "أكثر 5 انتصارًا في موسم",
+      "description": "قائمة أكثر خمسة أندية تحقيقًا للانتصارات في موسم واحد.",
+      "playerSolve": "قريب من ترتيب النقاط لكن التعادلات تخلخله.",
+      "modality": "text",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "one-season",
+          "name": "موسم واحد",
+          "brief": "جدول موسم مكتمل"
+        }
+      ]
+    },
+    {
+      "familyKey": "top5-season-goals-for",
+      "name": "أكثر 5 تسجيلًا في موسم",
+      "description": "قائمة أكثر خمسة أندية تسجيلًا للأهداف في موسم واحد.",
+      "playerSolve": "الهجوم لا يتبع الترتيب دائمًا؛ فكّر في الأندية الهجومية.",
+      "modality": "text",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "one-season",
+          "name": "موسم واحد",
+          "brief": "جدول موسم مكتمل"
+        }
+      ]
+    },
+    {
+      "familyKey": "top5-season-goals-against",
+      "name": "أقل 5 استقبالًا في موسم",
+      "description": "قائمة أقل خمسة أندية استقبالًا للأهداف في موسم واحد.",
+      "playerSolve": "ادفاعًا لا هجومًا: نادٍ متوسط الترتيب قد يسبق بطلًا.",
+      "modality": "text",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "one-season",
+          "name": "موسم واحد",
+          "brief": "جدول موسم مكتمل"
+        }
+      ]
     }
   ]
 }

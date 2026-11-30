@@ -41,3 +41,7 @@
 | 27 | `final-opponent` | الخصم في النهائي | Text Layout | `multiple_choice` |
 | 28 | `final-scoreline` | نتيجة النهائي | Text Layout | `multiple_choice` |
 | 29 | `final-shootout` | نتيجة الترجيح | Text Layout | `multiple_choice` |
+| 30 | `top5-season-points` | أكثر 5 نقاطًا في موسم | Text Layout | `ranking` |
+| 31 | `top5-season-wins` | أكثر 5 انتصارًا في موسم | Text Layout | `ranking` |
+| 32 | `top5-season-goals-for` | أكثر 5 تسجيلًا في موسم | Text Layout | `ranking` |
+| 33 | `top5-season-goals-against` | أقل 5 استقبالًا في موسم | Text Layout | `ranking` |

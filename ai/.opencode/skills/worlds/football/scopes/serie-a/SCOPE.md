@@ -43,3 +43,8 @@
 | 29 | `season-champion` | بطل الموسم | Text Layout | `multiple_choice` |
 | 30 | `season-top-scorer` | هداف الموسم | Text Layout | `multiple_choice` |
 | 31 | `top-scorer-club` | نادي الهداف | Text Layout | `multiple_choice` |
+| 32 | `top5-season-points` | أكثر 5 نقاطًا في موسم | Text Layout | `ranking` |
+| 33 | `top5-season-wins` | أكثر 5 انتصارًا في موسم | Text Layout | `ranking` |
+| 34 | `top5-season-goals-for` | أكثر 5 تسجيلًا في موسم | Text Layout | `ranking` |
+| 35 | `top5-season-goals-against` | أقل 5 استقبالًا في موسم | Text Layout | `ranking` |
+| 36 | `top5-season-goal-difference` | أفضل 5 فارق أهداف في موسم | Text Layout | `ranking` |

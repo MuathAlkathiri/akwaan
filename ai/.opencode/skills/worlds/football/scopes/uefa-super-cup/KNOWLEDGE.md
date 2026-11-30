@@ -834,7 +834,9 @@ A single annual fixture that opens the European season. Content must prioritize 
           "brief": "الأكثر تتويجًا من قارة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول الألقاب في هذا السكوب. وعدّ الألقاب صالح للميكانيكا: التعادل داخل الخمسة لم يعد مانعًا، والمانع الوحيد أن يتعادل الخامس مع السادس. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-scorers",
@@ -874,7 +876,9 @@ A single annual fixture that opens the European season. Content must prioritize 
           "brief": "هدافو دولة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول هدافي هذا السكوب التاريخيين بأرقام مرتبة وحدٍّ حاسم بين الخامس والسادس. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-biggest-wins",
@@ -914,7 +918,9 @@ A single annual fixture that opens the European season. Content must prioritize 
           "brief": "أكبر عودة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول أكبر الانتصارات بفارق الأهداف. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-host-cities",
@@ -954,7 +960,9 @@ A single annual fixture that opens the European season. Content must prioritize 
           "brief": "الاستضافة بالقارة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول المدن المستضيفة بمقياس مرتب. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "player-photo",
@@ -1109,7 +1117,7 @@ A single annual fixture that opens the European season. Content must prioritize 
       ],
       "capacity": 200,
       "status": "paused",
-      "pausedReason": "No composer draws the pitch of flags yet; without one the engine searches the web for a team photo, which shows the answer. Unpause when the composer exists."
+      "pausedReason": "The composer exists — `lineupSvg` draws the pitch with real circular flags, built 2026-11-29 — so the reason recorded here until 2026-11-30 was wrong and would have had someone unpause a family that still cannot be built. What is missing is the data: a club XI for a named season has no single authoritative source, and any eleven chosen without one is a judgement call dressed as a fact. Owner, 2026-11-30: it stays paused until someone supplies the lineups. Unpause when the data exists, not when the composer does."
     },
     {
       "familyKey": "final-opponent",

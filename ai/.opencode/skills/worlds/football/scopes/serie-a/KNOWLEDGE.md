@@ -79,6 +79,11 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
 | 29 | `season-champion` | بطل الموسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 30 | `season-top-scorer` | هداف الموسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 31 | `top-scorer-club` | نادي الهداف | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 32 | `top5-season-points` | أكثر 5 نقاطًا في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 33 | `top5-season-wins` | أكثر 5 انتصارًا في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 34 | `top5-season-goals-for` | أكثر 5 تسجيلًا في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 35 | `top5-season-goals-against` | أقل 5 استقبالًا في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 36 | `top5-season-goal-difference` | أفضل 5 فارق أهداف في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 
 ---
 
@@ -957,7 +962,9 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
           "brief": "الأكثر حلولًا ثانيًا"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول ألقاب أندية هذا السكوب. وعدّ الألقاب صالح للميكانيكا: التعادل داخل الخمسة لم يعد مانعًا، والمانع الوحيد أن يتعادل الخامس مع السادس. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-scorers",
@@ -997,7 +1004,8 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
           "brief": "أكثر الأجانب تسجيلًا"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "active"
     },
     {
       "familyKey": "top5-appearances",
@@ -1037,7 +1045,9 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
           "brief": "أكثر المدربين مباريات"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول أكثر اللاعبين مباريات في هذا السكوب. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-transfer-fees",
@@ -1077,7 +1087,9 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
           "brief": "أغلى الصفقات الخارجة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول أغلى صفقات هذا السكوب. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-stadium-size",
@@ -1117,7 +1129,9 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
           "brief": "أعلى معدل حضور"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول سعات ملاعب أندية هذا السكوب. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "player-photo",
@@ -1272,7 +1286,7 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
       ],
       "capacity": 200,
       "status": "paused",
-      "pausedReason": "No composer draws the pitch of flags yet; without one the engine searches the web for a team photo, which shows the answer. Unpause when the composer exists."
+      "pausedReason": "The composer exists — `lineupSvg` draws the pitch with real circular flags, built 2026-11-29 — so the reason recorded here until 2026-11-30 was wrong and would have had someone unpause a family that still cannot be built. What is missing is the data: a club XI for a named season has no single authoritative source, and any eleven chosen without one is a judgement call dressed as a fact. Owner, 2026-11-30: it stays paused until someone supplies the lineups. Unpause when the data exists, not when the composer does."
     },
     {
       "familyKey": "season-champion",
@@ -1393,6 +1407,126 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
         }
       ],
       "capacity": 32
+    },
+    {
+      "familyKey": "top5-season-points",
+      "name": "أكثر 5 نقاطًا في موسم",
+      "description": "قائمة أكثر خمسة أندية جمعًا للنقاط في موسم واحد.",
+      "playerSolve": "ابدأ بالبطل ووصيفه، ثم نازع على المركزين الأخيرين.",
+      "modality": "text",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "one-season",
+          "name": "موسم واحد",
+          "brief": "جدول موسم مكتمل"
+        }
+      ]
+    },
+    {
+      "familyKey": "top5-season-wins",
+      "name": "أكثر 5 انتصارًا في موسم",
+      "description": "قائمة أكثر خمسة أندية تحقيقًا للانتصارات في موسم واحد.",
+      "playerSolve": "قريب من ترتيب النقاط لكن التعادلات تخلخله.",
+      "modality": "text",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "one-season",
+          "name": "موسم واحد",
+          "brief": "جدول موسم مكتمل"
+        }
+      ]
+    },
+    {
+      "familyKey": "top5-season-goals-for",
+      "name": "أكثر 5 تسجيلًا في موسم",
+      "description": "قائمة أكثر خمسة أندية تسجيلًا للأهداف في موسم واحد.",
+      "playerSolve": "الهجوم لا يتبع الترتيب دائمًا؛ فكّر في الأندية الهجومية.",
+      "modality": "text",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "one-season",
+          "name": "موسم واحد",
+          "brief": "جدول موسم مكتمل"
+        }
+      ]
+    },
+    {
+      "familyKey": "top5-season-goals-against",
+      "name": "أقل 5 استقبالًا في موسم",
+      "description": "قائمة أقل خمسة أندية استقبالًا للأهداف في موسم واحد.",
+      "playerSolve": "ادفاعًا لا هجومًا: نادٍ متوسط الترتيب قد يسبق بطلًا.",
+      "modality": "text",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "one-season",
+          "name": "موسم واحد",
+          "brief": "جدول موسم مكتمل"
+        }
+      ]
+    },
+    {
+      "familyKey": "top5-season-goal-difference",
+      "name": "أفضل 5 فارق أهداف في موسم",
+      "description": "قائمة أفضل خمسة أندية من حيث فارق الأهداف في موسم واحد.",
+      "playerSolve": "يجمع الهجوم والدفاع، فيقارب القمة ويفترق عند الذيل.",
+      "modality": "text",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "one-season",
+          "name": "موسم واحد",
+          "brief": "جدول موسم مكتمل"
+        }
+      ]
     }
   ]
 }

@@ -77,6 +77,7 @@ FIFA sources and authoritative match records; label the exact edition.
 | 30 | `edition-winner` | بطل المونديال | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 31 | `group-qualifiers` | المتأهل من المجموعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 32 | `group-missing-side` | الناقص من الجدول | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
+| 33 | `squad-edition` | هذي التشكيلة في أي مونديال؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
 
 ---
 
@@ -857,7 +858,9 @@ FIFA sources and authoritative match records; label the exact edition.
           "brief": "الأكثر تتويجًا من قارة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول الألقاب في هذا السكوب. وعدّ الألقاب صالح للميكانيكا: التعادل داخل الخمسة لم يعد مانعًا، والمانع الوحيد أن يتعادل الخامس مع السادس. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-scorers",
@@ -897,7 +900,9 @@ FIFA sources and authoritative match records; label the exact edition.
           "brief": "هدافو دولة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول هدافي هذا السكوب التاريخيين بأرقام مرتبة وحدٍّ حاسم بين الخامس والسادس. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-appearances",
@@ -937,7 +942,9 @@ FIFA sources and authoritative match records; label the exact edition.
           "brief": "أكثر الحراس مشاركة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول أكثر اللاعبين مباريات في هذا السكوب. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-biggest-wins",
@@ -977,7 +984,9 @@ FIFA sources and authoritative match records; label the exact edition.
           "brief": "أكبر عودة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول أكبر الانتصارات بفارق الأهداف. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-host-cities",
@@ -1017,7 +1026,9 @@ FIFA sources and authoritative match records; label the exact edition.
           "brief": "الاستضافة بالقارة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول المدن المستضيفة بمقياس مرتب. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "player-photo",
@@ -1383,6 +1394,39 @@ FIFA sources and authoritative match records; label the exact edition.
         }
       ],
       "capacity": 39
+    },
+    {
+      "familyKey": "squad-edition",
+      "name": "هذي التشكيلة في أي مونديال؟",
+      "description": "تشكيلة منتخب كما بدأت مباراة فعلية في المونديال، مرسومة على الملعب بمراكزها، والبطاقة تظهر الدور فقط — لا السنة ولا الخصم ولا اسم المنتخب. واللاعب يحدد النسخة. أي مباراة موثّقة تصلح: نهائي أو نصف نهائي أو دور مجموعات.",
+      "playerSolve": "اقرأ الوجوه المألوفة وحدّد الحقبة، ثم ضيّقها باللاعب اللي ما لعب إلا نسخة وحدة.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "edition-year",
+          "name": "سنة المونديال",
+          "brief": "المطلوب سنة النسخة",
+          "prompt": "هذي التشكيلة في أي مونديال؟"
+        },
+        {
+          "key": "host-country",
+          "name": "بلد المونديال",
+          "brief": "المطلوب البلد المستضيف؛ تتخطى النسخ المشتركة الاستضافة والنسخة اللي استضافها نفس المنتخب",
+          "prompt": "هذي التشكيلة في مونديال أي بلد؟"
+        }
+      ],
+      "capacity": 60
     }
   ]
 }
