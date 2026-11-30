@@ -272,6 +272,69 @@ describe('CandidateMediaEnrichmentService', () => {
     expect(slot.suggestions).toHaveLength(1);
   });
 
+  /**
+   * Owner, 2026-11-30, watching a crest slot die unresolved: most club crests
+   * carry the club's name, the leak screen refuses every one that shows it,
+   * and searching the plain club name spends the whole limit on pictures that
+   * cannot be used. Providers stop once the limit is filled, so what is asked
+   * first is the whole of the fix — and it costs nothing: same limit, same
+   * vision checks.
+   */
+  describe('looking for a crest without the club name on it', () => {
+    const markIntent = (mustNotShow: string[]) =>
+      input({
+        authoring: {
+          mediaIntent: {
+            slotKey: 'item-image',
+            subject: 'Leicester City F.C.',
+            kind: 'club-or-brand-mark',
+            mustNotShow,
+          },
+        },
+      });
+
+    it('leads with phrasings that favour the mark alone', async () => {
+      const { service, discover } = build({});
+      await service.enrich(markIntent(['Leicester']));
+      expect(discover).toHaveBeenCalledWith(
+        expect.objectContaining({
+          leadPhrases: [
+            'Leicester City F.C. crest icon',
+            'Leicester City F.C. emblem symbol only',
+          ],
+          subject: 'Leicester City F.C.',
+        }),
+      );
+    });
+
+    it('does not lead when the question forbids nothing', async () => {
+      const { service, discover } = build({});
+      await service.enrich(markIntent([]));
+      expect(discover).toHaveBeenCalledWith(
+        expect.not.objectContaining({ leadPhrases: expect.anything() }),
+      );
+    });
+
+    it('leaves other kinds of subject alone', async () => {
+      const { service, discover } = build({});
+      await service.enrich(
+        input({
+          authoring: {
+            mediaIntent: {
+              slotKey: 'item-image',
+              subject: 'Bukayo Saka',
+              kind: 'person',
+              mustNotShow: ['Saka'],
+            },
+          },
+        }),
+      );
+      expect(discover).toHaveBeenCalledWith(
+        expect.not.objectContaining({ leadPhrases: expect.anything() }),
+      );
+    });
+  });
+
   describe('web search as a last resort', () => {
     const web = [
       {

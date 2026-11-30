@@ -11,6 +11,7 @@ import {
   replaceMediaSlotAsset,
 } from '../domain/candidate-media-plan';
 import {
+  markPhrasesWithoutText,
   DiscoveredMedia,
   licenceNoteOf,
   titleNamesSubject,
@@ -252,6 +253,14 @@ export class CandidateMediaEnrichmentService {
         const result = await this.discovery.discover({
           subject: intent.subject,
           alternatives: intent.subjectAr ? [intent.subjectAr] : [],
+          // A crest with the club's name written on it is refused by the leak
+          // screen, so searching the plain club name first spends the whole
+          // limit on pictures that cannot be used. Leading with phrasings
+          // that favour the mark alone costs nothing extra — the same limit,
+          // the same vision checks — and changes what is offered first.
+          ...(intent.kind === 'club-or-brand-mark' && intent.mustNotShow.length
+            ? { leadPhrases: markPhrasesWithoutText(intent.subject) }
+            : {}),
           kind: intent.kind,
           limit: ENRICHMENT_DISCOVERY_LIMIT,
         });

@@ -25,6 +25,17 @@ export interface MediaDiscoveryQuery {
   subject: string;
   /** Other phrases, tried in order only while results are still short. */
   alternatives?: string[];
+  /**
+   * Phrases tried *before* the subject.
+   *
+   * Providers are asked phrase by phrase and stop once the limit is filled,
+   * so order decides what comes back, not length. A crest search that leads
+   * with the plain club name returns the club name written across every
+   * result; leading with a phrasing that favours the mark alone returns a
+   * better mix at the same cost — the same limit, the same number of vision
+   * checks.
+   */
+  leadPhrases?: string[];
   /** What sort of thing the subject is, where the caller knows. */
   kind?: string;
   /** Which providers to ask. Defaults to the primary ones. */
@@ -173,11 +184,15 @@ export function licenceNoteOf(media: DiscoveredMedia): string {
   return parts.join(' — ');
 }
 
-/** Normalised, de-duplicated search phrases, subject first. */
+/** Normalised, de-duplicated search phrases: lead phrases, subject, rest. */
 export function discoveryPhrases(query: MediaDiscoveryQuery): string[] {
   const seen = new Set<string>();
   const phrases: string[] = [];
-  for (const raw of [query.subject, ...(query.alternatives ?? [])]) {
+  for (const raw of [
+    ...(query.leadPhrases ?? []),
+    query.subject,
+    ...(query.alternatives ?? []),
+  ]) {
     if (typeof raw !== 'string') continue;
     const phrase = raw.replace(/\s+/g, ' ').trim();
     const key = phrase.toLowerCase();
@@ -244,4 +259,22 @@ export function titleNamesSubject(
     const wanted = subject ? subjectTokens(subject) : [];
     return wanted.length > 0 && wanted.every((token) => inTitle.has(token));
   });
+}
+
+/**
+ * Phrasings that favour a mark drawn without its owner's name on it.
+ *
+ * Most club crests carry the club's name, the leak screen refuses every one
+ * that shows it, and the slot dies unresolved. These do not guarantee a clean
+ * picture — nothing short of looking at it does, which is what the screen is
+ * for — they only change which pictures are offered first. The screen stays
+ * the gate; this is the odds.
+ *
+ * Deliberately few. Providers stop once the limit is filled, so a long list
+ * would only push the plain subject out of reach when none of them match.
+ */
+export function markPhrasesWithoutText(subject: string): string[] {
+  const name = subject.replace(/\s+/g, ' ').trim();
+  if (!name) return [];
+  return [`${name} crest icon`, `${name} emblem symbol only`];
 }
