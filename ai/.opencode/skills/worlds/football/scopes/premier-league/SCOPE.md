@@ -48,3 +48,4 @@
 | 34 | `top5-season-goals-for` | أكثر 5 تسجيلًا في موسم | Text Layout | `ranking` |
 | 35 | `top5-season-goals-against` | أقل 5 استقبالًا في موسم | Text Layout | `ranking` |
 | 36 | `top5-season-goal-difference` | أفضل 5 فارق أهداف في موسم | Text Layout | `ranking` |
+| 37 | `kit-season` | قميص أي موسم | Image | `multiple_choice, closest` |

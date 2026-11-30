@@ -83,6 +83,7 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
 | 33 | `top5-season-goals-for` | أكثر 5 تسجيلًا في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 34 | `top5-season-goals-against` | أقل 5 استقبالًا في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 35 | `top5-season-goal-difference` | أفضل 5 فارق أهداف في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 36 | `kit-season` | قميص أي موسم | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | **EXCELLENT** | Image | Multiple Choice (4 seasons) · 1D Numeric Slider |
 
 ---
 
@@ -1487,6 +1488,42 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
           "brief": "جدول موسم مكتمل"
         }
       ]
+    },
+    {
+      "familyKey": "kit-season",
+      "name": "قميص أي موسم",
+      "description": "صورة قميص نادٍ، واللاعب يحدد الموسم الذي لُبس فيه.",
+      "playerSolve": "التصميم والراعي وقصّة الياقة تتغيّر كل موسم؛ الشعار لا يفيدك هنا.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "home",
+          "name": "الأساسي",
+          "brief": "القميص الأساسي"
+        },
+        {
+          "key": "away",
+          "name": "الاحتياطي",
+          "brief": "القميص الاحتياطي"
+        },
+        {
+          "key": "classic",
+          "name": "قديم",
+          "brief": "قميص من حقبة سابقة"
+        }
+      ],
+      "note": "سؤال الموسم لا الهوية: الشعار على الصدر لم يعد تسريبًا لأنه لا يجيب عن السنة. ولا حدّ أدنى للفارق بين الخيارات — قرار معاذ 2026-11-30: المراجع يحكم على كل بطاقة بعينه، فالمواسم المتجاورة قد تتشابه وقد لا تتشابه، ولا قاعدة تعرف الفرق أفضل من عينه. وقميص يحمل سنة مطبوعة عليه (قميص يوبيل مثلًا) يلتقطه فحص التسريب القائم نفسه."
     }
   ]
 }
