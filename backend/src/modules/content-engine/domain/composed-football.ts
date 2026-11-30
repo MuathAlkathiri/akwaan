@@ -86,7 +86,9 @@ export function tableSvg(drawing: TableDrawing): string {
       `a withheld-row table needs exactly one unnamed row, got ${withheld}`,
     );
   }
-  if (drawing.rows.some((row) => row.cells.length !== drawing.headings.length)) {
+  if (
+    drawing.rows.some((row) => row.cells.length !== drawing.headings.length)
+  ) {
     throw new Error('every row must carry one cell per heading');
   }
 
@@ -165,6 +167,11 @@ export interface LineupDrawing {
    * player's name as the picture should show it.
    */
   labels: readonly string[];
+  /**
+   * A picture for each badge, in the order of `labels`, when every player has
+   * one. Partly filled is not drawn: the caller passes all eleven or none.
+   */
+  faces?: readonly string[];
 }
 
 export function lineupSvg(drawing: LineupDrawing): string {
@@ -218,11 +225,29 @@ export function lineupSvg(drawing: LineupDrawing): string {
       } else {
         // The same circular badge the flags use, with the name beneath it:
         // a circle cannot hold «ليزارازو», and the two lineups have to look
-        // like one family (owner, 2026-11-29). The badge is also where a face
-        // goes the day the pictures exist.
-        parts.push(
-          `<circle cx="${x}" cy="${y}" r="32" fill="${SHIRT}" stroke="${INK}" stroke-width="3"/>`,
-        );
+        // like one family (owner, 2026-11-29).
+        //
+        // A face goes inside that badge when one is on hand. All eleven or
+        // none: a board with eight faces and three blanks reads as broken,
+        // so the caller passes faces only when it has the full set. The clip
+        // and the transform sit on different elements, as they must — a clip
+        // path resolves in the coordinate system of the element referencing
+        // it, and a circle written beside the scale would shrink with the
+        // picture and land off the badge, which is how every flag first
+        // rendered empty.
+        const face = drawing.faces?.[label];
+        if (face) {
+          const prefix = `p${band}${index}`;
+          parts.push(
+            `<clipPath id="${prefix}-clip"><circle cx="${x}" cy="${y}" r="32"/></clipPath>`,
+            `<image href="${esc(face)}" x="${x - 32}" y="${y - 32}" width="64" height="64" preserveAspectRatio="xMidYMid slice" clip-path="url(#${prefix}-clip)"/>`,
+            `<circle cx="${x}" cy="${y}" r="32" fill="none" stroke="${INK}" stroke-width="3"/>`,
+          );
+        } else {
+          parts.push(
+            `<circle cx="${x}" cy="${y}" r="32" fill="${SHIRT}" stroke="${INK}" stroke-width="3"/>`,
+          );
+        }
         const size = value.length > 10 ? 17 : 19;
         parts.push(text(value, x, y + 56, size, PITCH_LINE, 700));
       }
@@ -244,6 +269,11 @@ import {
   isHostGroup,
   isUpsetGroup,
 } from './football-groups';
+import {
+  MATCH_LINEUPS,
+  lineupNames,
+  lineupShape,
+} from './football/match-lineups';
 
 export const GROUP_MISSING_VARIANTS = [
   'winner-hidden',
@@ -267,7 +297,9 @@ export interface ComposedGroupItem {
 }
 
 const pick = <T>(items: readonly T[], seed: string): T =>
-  items[createHash('sha256').update(seed).digest().readUInt32BE(0) % items.length];
+  items[
+    createHash('sha256').update(seed).digest().readUInt32BE(0) % items.length
+  ];
 
 /**
  * Draws a finished group with one row withheld and asks which side is missing.
@@ -282,7 +314,8 @@ export function composeGroupMissing(
   variantKey?: string,
 ): ComposedGroupItem {
   const variant: GroupMissingVariant =
-    variantKey && (GROUP_MISSING_VARIANTS as readonly string[]).includes(variantKey)
+    variantKey &&
+    (GROUP_MISSING_VARIANTS as readonly string[]).includes(variantKey)
       ? (variantKey as GroupMissingVariant)
       : pick(GROUP_MISSING_VARIANTS, `${seed}:variant`);
 
@@ -334,6 +367,83 @@ export function composeGroupMissing(
           3,
         ],
       })),
+    }),
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. The composed item: eleven of a squad, and which edition it is    */
+/* ------------------------------------------------------------------ */
+
+export const SQUAD_EDITION_VARIANTS = ['edition-year', 'host-country'] as const;
+
+export type SquadEditionVariant = (typeof SQUAD_EDITION_VARIANTS)[number];
+
+export interface ComposedSquadItem {
+  familyKey: 'squad-edition';
+  variantKey: SquadEditionVariant;
+  variant: string;
+  prompt: string;
+  acceptedAnswers: string[];
+  altText: string;
+  concept: string;
+  factualClaim: string;
+  svg: string;
+}
+
+/**
+ * The eleven that started a World Cup match, and the player names the edition.
+ *
+ * The owner's reference is the lineup graphic a fan knows on sight: eleven on
+ * a pitch in their positions. An earlier build drew eleven from the squad list
+ * instead, which was wrong twice over — it was not the picture he asked for,
+ * and eleven squad members in a formation claim a shape nobody played
+ * (2026-11-30).
+ *
+ * The card shows the round and nothing else. The year is the answer; the two
+ * sides would hand it over.
+ */
+export function composeSquadEdition(
+  seed: string,
+  variantKey?: string,
+): ComposedSquadItem | null {
+  const variant: SquadEditionVariant =
+    variantKey &&
+    (SQUAD_EDITION_VARIANTS as readonly string[]).includes(variantKey)
+      ? (variantKey as SquadEditionVariant)
+      : pick(SQUAD_EDITION_VARIANTS, `${seed}:variant`);
+
+  // A co-hosted edition has no single country to name, and an edition the
+  // side itself hosted is answerable from the names alone.
+  const pool = MATCH_LINEUPS.filter(
+    (lineup) =>
+      variant === 'edition-year' ||
+      (lineup.singleHost && lineup.host !== lineup.team),
+  );
+  if (!pool.length) return null;
+
+  const lineup = pick(pool, `${seed}:lineup`);
+  const answer = variant === 'edition-year' ? String(lineup.year) : lineup.host;
+
+  return {
+    familyKey: 'squad-edition',
+    variantKey: variant,
+    variant: variant === 'edition-year' ? 'سنة المونديال' : 'بلد المونديال',
+    prompt:
+      variant === 'edition-year'
+        ? 'هذي التشكيلة في أي مونديال؟'
+        : 'هذي التشكيلة في مونديال أي بلد؟',
+    acceptedAnswers: [answer],
+    altText: `تشكيلة منتخب على الملعب بمراكزها، من ${lineup.round} في مونديال`,
+    concept: `world-cup-lineup:${lineup.year}:${lineup.team}:${lineup.opponent}:${lineup.round}`,
+    factualClaim: `${lineupNames(lineup).join('، ')} بدأوا مباراة ${lineup.team} ضد ${lineup.opponent} في ${lineup.round} بمونديال ${lineup.host} ${lineup.year}.`,
+    svg: lineupSvg({
+      // The round alone: it narrows nothing by itself, and the two sides or
+      // the year would be the answer printed on the picture.
+      title: lineup.round,
+      shape: lineupShape(lineup),
+      kind: 'names',
+      labels: lineupNames(lineup),
     }),
   };
 }

@@ -52,6 +52,8 @@ import {
 import {
   GROUP_MISSING_VARIANTS,
   composeGroupMissing,
+  composeSquadEdition,
+  SQUAD_EDITION_VARIANTS,
 } from './composed-football';
 
 /**
@@ -84,6 +86,7 @@ export const BOMB_VARIANTS = {
   // cannot be invented — but the drawing and its answer still come from the
   // same four rows, so the item is correct by construction all the same.
   'group-missing-side': GROUP_MISSING_VARIANTS,
+  'squad-edition': SQUAD_EDITION_VARIANTS,
 } as const;
 
 export type BombFamily = keyof typeof BOMB_VARIANTS;
@@ -595,6 +598,17 @@ function drawBomb(
   switch (familyKey) {
     case 'group-missing-side':
       return composeGroupMissing(seed, chosen) as unknown as ComposedBombItem;
+    case 'squad-edition': {
+      // Declines when the eleven it drew would fit a second edition: a
+      // question with two right answers is worse than an undrawn slot.
+      const squad = composeSquadEdition(seed, chosen);
+      if (!squad) {
+        throw new Error(
+          'squad-edition could not draw eleven that name one edition only',
+        );
+      }
+      return squad as unknown as ComposedBombItem;
+    }
     case 'bomb-number-puzzles': {
       const puzzle = composeNumberBomb(seed, chosen);
       return {
