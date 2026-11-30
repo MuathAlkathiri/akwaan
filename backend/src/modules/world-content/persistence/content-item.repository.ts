@@ -28,6 +28,15 @@ export class ContentItemRepository {
       .exec();
   }
 
+  /** Several items at once, for a caller that holds a list of ids. */
+  async findByIds(ids: readonly string[]): Promise<ContentItem[]> {
+    const valid = ids.filter((id) => Types.ObjectId.isValid(id));
+    if (!valid.length) return [];
+    return this.model
+      .find({ _id: { $in: valid.map((id) => new Types.ObjectId(id)) } })
+      .exec();
+  }
+
   findById(id: string, session?: ClientSession): Promise<ContentItem | null> {
     const query = this.model.findById(id);
     if (session) query.session(session);

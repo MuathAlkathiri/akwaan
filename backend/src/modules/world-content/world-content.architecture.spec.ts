@@ -118,6 +118,10 @@ describe('World Content architecture', () => {
       // declaring a second copy of it.
       'modules/live-game-sessions/application/marhala-question-source.registry.ts',
       'modules/live-game-sessions/application/marhala-turn.supplier.ts',
+      // Names the Scope behind each question a runtime plays, once at launch,
+      // so the badge on the question card can change from question to
+      // question without the snapshot ever reaching a database.
+      'modules/live-game-sessions/application/scope-naming.service.ts',
       'modules/live-game-sessions/application/start-bomb-from-content.use-case.ts',
       'modules/live-game-sessions/application/start-closest-gameplay.use-case.ts',
       'modules/live-game-sessions/application/start-combo-gameplay.use-case.ts',
