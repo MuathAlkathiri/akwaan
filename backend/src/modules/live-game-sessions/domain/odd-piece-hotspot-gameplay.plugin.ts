@@ -1,3 +1,4 @@
+import { idsFrom } from './gameplay-content-ids';
 import {
   pointWithinNormalizedPolygon,
   validateHotspotTolerance,
@@ -432,6 +433,7 @@ export const ODD_PIECE_HOTSPOT_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: ODD_PIECE_HOTSPOT_MODE_KEY,
   version: ODD_PIECE_HOTSPOT_VERSION,
   stateSchemaVersion: 2,
+  contentItemIds: idsFrom('puzzlesJson', 'id'),
   currentContentItemId: (runtimeState, roundState) => {
     try {
       if (typeof runtimeState.puzzlesJson !== 'string') return undefined;

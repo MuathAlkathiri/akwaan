@@ -1,3 +1,4 @@
+import { idsFrom } from './gameplay-content-ids';
 import {
   GameplayCommandPayload,
   GameplayCommandResult,
@@ -577,6 +578,7 @@ export const CLOSEST_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: CLOSEST_MODE_KEY,
   version: 1,
   stateSchemaVersion: 1,
+  contentItemIds: idsFrom('itemsJson', 'id'),
   currentContentItemId: (runtimeState, roundState) => {
     try {
       if (typeof runtimeState.itemsJson !== 'string') return undefined;
