@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { getMediaUrl } from "@/lib/api/media-url";
 import * as api from "./api";
+import { PlayerFacesPanel } from "./player-faces-panel";
 import type { MediaLibraryEntry } from "./types";
 
 /**
@@ -38,6 +39,19 @@ function errorMessage(err: unknown): string {
 }
 
 export function MediaLibraryPanel() {
+  const [view, setView] = useState<"library" | "player-faces">("library");
+  return (
+    <div className="space-y-4">
+      <nav aria-label="أقسام مكتبة الصور" className="flex flex-wrap gap-2">
+        <Button type="button" variant={view === "library" ? "default" : "outline"} onClick={() => setView("library")}>صور المكتبة</Button>
+        <Button type="button" variant={view === "player-faces" ? "default" : "outline"} onClick={() => setView("player-faces")}>وجوه اللاعبين</Button>
+      </nav>
+      {view === "library" ? <LibraryEntries /> : <PlayerFacesPanel />}
+    </div>
+  );
+}
+
+function LibraryEntries() {
   const client = useQueryClient();
   const [name, setName] = useState("");
   const [nameAr, setNameAr] = useState("");

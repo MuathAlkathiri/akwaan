@@ -367,3 +367,19 @@ export interface MediaLibraryEntry {
   createdByEmail: string;
   createdAt: string | null;
 }
+
+/** Players known to authored lineups, with their library coverage. */
+export interface PlayerFaceRow {
+  latin: string | null;
+  ar: string;
+  teams: string[];
+  neededFor: string[];
+  hasFace: boolean;
+  assetUrl: string | null;
+}
+
+export interface PlayerFacesCatalog {
+  total: number;
+  withFace: number;
+  players: PlayerFaceRow[];
+}

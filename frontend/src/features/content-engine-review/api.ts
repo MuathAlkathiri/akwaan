@@ -1,6 +1,7 @@
 import apiClient from "@/lib/api/client";
 import type {
   MediaLibraryEntry,
+  PlayerFacesCatalog,
   QualityRubric,
   ReviewCandidate,
   SpendingSummary,
@@ -563,13 +564,17 @@ const LIBRARY_PATH = "/admin/content-engine/media-library";
 export const listMediaLibrary = () =>
   unwrap<MediaLibraryEntry[]>(apiClient.get(LIBRARY_PATH));
 
+export const listPlayerFaces = () =>
+  unwrap<PlayerFacesCatalog>(apiClient.get(`${LIBRARY_PATH}/player-faces`));
+
 export const addMediaLibraryEntry = (
   fields: { name: string; nameAr?: string; aliases?: string; kind: string },
   file: File,
+  options?: { preserveNames?: boolean },
 ) => {
   const form = new FormData();
-  form.append("name", fields.name.trim());
-  if (fields.nameAr?.trim()) form.append("nameAr", fields.nameAr.trim());
+  form.append("name", options?.preserveNames ? fields.name : fields.name.trim());
+  if (fields.nameAr?.trim()) form.append("nameAr", options?.preserveNames ? fields.nameAr : fields.nameAr.trim());
   if (fields.aliases?.trim()) form.append("aliases", fields.aliases.trim());
   form.append("kind", fields.kind);
   form.append("asset", file);
