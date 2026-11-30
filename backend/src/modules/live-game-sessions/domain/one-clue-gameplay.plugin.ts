@@ -1,3 +1,4 @@
+import { idsFrom } from './gameplay-content-ids';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
   ONE_CLUE_ITEM_COUNT,
@@ -511,6 +512,7 @@ export const ONE_CLUE_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: ONE_CLUE_MODE_KEY,
   version: 1,
   stateSchemaVersion: 1,
+  contentItemIds: idsFrom('itemsJson', 'id'),
   currentContentItemId: (runtimeState, roundState) => {
     try {
       if (typeof runtimeState.itemsJson !== 'string') return undefined;

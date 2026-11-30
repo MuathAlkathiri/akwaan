@@ -1,3 +1,4 @@
+import { idsFrom } from './gameplay-content-ids';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
   FIRST_NOTE_ITEM_COUNT,
@@ -655,6 +656,7 @@ export const FIRST_NOTE_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: FIRST_NOTE_MODE_KEY,
   version: 1,
   stateSchemaVersion: 1,
+  contentItemIds: idsFrom('songsJson', 'contentItemId'),
   currentContentItemId: (runtimeState, roundState) => {
     try {
       if (typeof runtimeState.songsJson !== 'string') return undefined;

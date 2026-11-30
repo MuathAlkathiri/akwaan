@@ -145,7 +145,22 @@ export interface Scope {
   sortOrder: number;
   contentItemCount: number;
   readyContentItemCount: number;
+  /**
+   * Ready questions per challenge, not just per Scope.
+   *
+   * A Scope reading forty ready questions can hold none for one of its
+   * mechanics, and the board offers that position anyway. Zero is the most
+   * useful number here, so every usable challenge appears.
+   */
+  readyByChallenge?: ScopeChallengeReadyCount[];
   compatibility: ScopeCompatibility;
+}
+
+export interface ScopeChallengeReadyCount {
+  challengeTypeId: string;
+  challengeTypeSlug: string;
+  displayName: string;
+  ready: number;
 }
 
 export interface ChallengeType {
