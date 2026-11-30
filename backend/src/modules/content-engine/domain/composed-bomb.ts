@@ -52,8 +52,10 @@ import {
 import {
   GROUP_MISSING_VARIANTS,
   composeGroupMissing,
+  composeLineupFlags,
   composeSquadEdition,
   FaceLookup,
+  LINEUP_FLAGS_VARIANTS,
   SQUAD_EDITION_VARIANTS,
 } from './composed-football';
 
@@ -88,6 +90,7 @@ export const BOMB_VARIANTS = {
   // same four rows, so the item is correct by construction all the same.
   'group-missing-side': GROUP_MISSING_VARIANTS,
   'squad-edition': SQUAD_EDITION_VARIANTS,
+  'lineup-flags': LINEUP_FLAGS_VARIANTS,
 } as const;
 
 export type BombFamily = keyof typeof BOMB_VARIANTS;
@@ -560,11 +563,19 @@ export function distinctAnswers(answers: readonly string[]): string[] {
   });
 }
 
+/** What a drawing needs from outside the domain. */
+export interface BombDrawContext {
+  /** The library's faces, for a lineup badge that can show all eleven. */
+  faceFor?: FaceLookup;
+  /** Which Scope is being drawn for: some families hold data per Scope. */
+  scopeKey?: string;
+}
+
 export function composeBomb(
   familyKey: BombFamily,
   seed: string,
   variantKey?: string,
-  faceFor?: FaceLookup,
+  context: BombDrawContext = {},
 ): ComposedBombItem {
   const variants = BOMB_VARIANTS[familyKey] as readonly string[];
   const chosen =
@@ -575,7 +586,7 @@ export function composeBomb(
             seededRandom(`${familyKey}:variant:${seed}`)() * variants.length,
           )
         ];
-  const item = drawBomb(familyKey, seed, chosen, faceFor);
+  const item = drawBomb(familyKey, seed, chosen, context);
   const named = namedThings().find(
     (thing) => bombNames().get(thing.key)?.[0] === item.acceptedAnswers[0],
   );
@@ -596,7 +607,7 @@ function drawBomb(
   familyKey: BombFamily,
   seed: string,
   chosen: string,
-  faceFor?: FaceLookup,
+  context: BombDrawContext,
 ): ComposedBombItem {
   switch (familyKey) {
     case 'group-missing-side':
@@ -604,13 +615,24 @@ function drawBomb(
     case 'squad-edition': {
       // Declines when the eleven it drew would fit a second edition: a
       // question with two right answers is worse than an undrawn slot.
-      const squad = composeSquadEdition(seed, chosen, faceFor);
+      const squad = composeSquadEdition(seed, chosen, context.faceFor);
       if (!squad) {
         throw new Error(
           'squad-edition could not draw eleven that name one edition only',
         );
       }
       return squad as unknown as ComposedBombItem;
+    }
+    case 'lineup-flags': {
+      // Declines when this Scope holds no eleven readable from its flags.
+      // An unanswerable board is worse than an undrawn slot.
+      const flags = composeLineupFlags(seed, context.scopeKey, chosen);
+      if (!flags) {
+        throw new Error(
+          'lineup-flags has no club eleven for this Scope that its flags can identify',
+        );
+      }
+      return flags as unknown as ComposedBombItem;
     }
     case 'bomb-number-puzzles': {
       const puzzle = composeNumberBomb(seed, chosen);

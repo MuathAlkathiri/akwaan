@@ -25,11 +25,29 @@ import {
 } from './composed-bomb-numbers';
 
 const seeds = Array.from({ length: 40 }, (_, index) => `job:${index}`);
+/**
+ * A Scope for the families whose data is held per Scope.
+ *
+ * Most bomb families invent their own item from a seed and need nothing from
+ * outside. `lineup-flags` reads a recorded club eleven, and the elevens are
+ * filed by Scope, so drawn with no Scope it has nothing and declines — which
+ * is correct, and would fail this sweep as a missing drawing rather than as
+ * the missing data it is.
+ */
+const SCOPE_FOR: Record<string, string> = {
+  'lineup-flags': 'champions-league',
+};
+
 const all = Object.entries(BOMB_VARIANTS).flatMap(([family, variants]) =>
   (variants as readonly string[]).map(
     (variant) => [family, variant] as [never, string],
   ),
 );
+
+const draw = (family: string, seed: string, variant: string) =>
+  composeBomb(family as never, seed, variant, {
+    ...(SCOPE_FOR[family] ? { scopeKey: SCOPE_FOR[family] } : {}),
+  });
 
 describe('القنبلة in عالم الألغاز, drawn by the engine', () => {
   it('asks by name only drawings with a reviewed list of names', () => {
@@ -52,7 +70,7 @@ describe('القنبلة in عالم الألغاز, drawn by the engine', () =>
     '%s / %s: a short question with typed answers it does not give away',
     (family, variant) => {
       for (const seed of seeds) {
-        const item = composeBomb(family, seed, variant);
+        const item = draw(family, seed, variant);
         expect(item.variantKey).toBe(variant);
         expect([...item.prompt].length).toBeLessThan(70);
         expect(item.acceptedAnswers.length).toBeGreaterThan(0);
@@ -65,7 +83,7 @@ describe('القنبلة in عالم الألغاز, drawn by the engine', () =>
           expect(answer.trim()).toBe(answer);
           if (answer.length > 2) expect(item.prompt).not.toContain(answer);
         }
-        expect(composeBomb(family, seed, variant)).toEqual(item);
+        expect(draw(family, seed, variant)).toEqual(item);
       }
     },
   );
@@ -233,7 +251,7 @@ describe('only what the composer font can draw', () => {
   const drawable = /^[؀-ۿ0-9A-Za-z\s.,:؟?+=\-×()%«»⁦⁩٠-٩]*$/;
   it.each(all)('%s / %s', (family, variant) => {
     for (const seed of seeds.slice(0, 15)) {
-      const item = composeBomb(family, `${seed}:1`, variant);
+      const item = draw(family, `${seed}:1`, variant);
       for (const [, words] of item.svg.matchAll(
         /<text[^>]*>([^<]*)<\/text>/g,
       )) {

@@ -440,6 +440,44 @@ describe('ComposedVisualService', () => {
     },
   );
 
+  /**
+   * Owner's first real batch, 2026-11-30: five read-your-opponent cards for
+   * the Champions League, three refused as COMPOSED_VISUAL_MISSING — «في أي
+   * ملعب صار نهائي 2012؟» among them. A fact family is composed from a
+   * recorded final and draws nothing, which `isComposedFamily` has said in a
+   * comment since it was written; the screen read that list as "has a
+   * picture" and refused correct cards for lacking one they never had.
+   */
+  it('lets a fact family through with no picture, because it draws none', async () => {
+    const candidate = await new ComposedVisualService().compose(
+      'final-venue',
+      'job-1:0',
+      { mechanicKey: 'read-your-opponent', scopeKey: 'champions-league' },
+    );
+    expect(candidate.draft).not.toHaveProperty('media');
+    expect(candidate.authoring.composedVisual).toMatchObject({
+      recordedFact: true,
+    });
+    expect(blockingCodes(candidate as never)).not.toContain(
+      'COMPOSED_VISUAL_MISSING',
+    );
+  });
+
+  it.each([
+    ['final-venue', 'ملعب النهائي'],
+    ['final-shootout', 'نتيجة الترجيح'],
+    ['winner-by-edition', 'بطل النسخة'],
+  ])('%s passes the picture screen', async (familyKey) => {
+    const candidate = await new ComposedVisualService().compose(
+      familyKey as never,
+      'job-batch:1',
+      { mechanicKey: 'read-your-opponent', scopeKey: 'champions-league' },
+    );
+    expect(blockingCodes(candidate as never)).not.toContain(
+      'COMPOSED_VISUAL_MISSING',
+    );
+  });
+
   it('is blocked, not silently text-only, when nothing can draw', async () => {
     const candidate = await new ComposedVisualService().compose(
       'battery-level',

@@ -1205,7 +1205,7 @@ A global celebration of the greatest figures in football history across eras, em
       ],
       "capacity": 200,
       "status": "paused",
-      "pausedReason": "Every trophy looks like every other trophy in a photograph, so the player guesses rather than knows — and the Bomb guidance forbids making the picture a cup and asking which competition it stands for. Paused by the owner, 2026-11-30; the competition may still be the ANSWER about a person or a club, never the thing shown."
+      "pausedReason": "كل كأس يشبه كل كأس في الصورة، فاللاعب يخمّن لا يعرف. قرار معاذ 2026-11-30: تبقى موقوفة لا مُلغاة — تُستأنف مستقبلًا إن احتجنا توسيع العائلات، وحينها تحتاج زاوية تميّز الكأس عن غيره لا صورة مجردة له."
     },
     {
       "familyKey": "ballon-dor-club",

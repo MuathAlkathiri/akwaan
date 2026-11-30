@@ -115,6 +115,28 @@ export class CandidateMediaReviewService {
     }
     this.assertExpectedRevision(candidate, dto.expectedMediaReviewRevision);
 
+    // A crop keeps its origin. The reviewer cuts a crest away from the club
+    // name printed beside it, and what reaches here is new bytes — anonymous
+    // unless the client says which proposed image they came out of. The URL is
+    // checked against this slot's own suggestions, so the record cannot be
+    // made to name an address nobody proposed.
+    let derivedFrom: string | undefined;
+    if (dto.derivedFromUrl) {
+      const slot = this.state(candidate).mediaPlan.find(
+        (entry) => entry.slotKey === slotKey,
+      );
+      const known = (slot?.suggestions ?? []).some(
+        (suggestion) => suggestion.downloadUrl === dto.derivedFromUrl,
+      );
+      if (!known) {
+        throw new BadRequestException({
+          code: 'MEDIA_DERIVED_SOURCE_UNKNOWN',
+          message: 'derivedFromUrl must name an image this slot proposed',
+        });
+      }
+      derivedFrom = dto.derivedFromUrl;
+    }
+
     // Bytes are verified and stored (content-addressed, mirrored) before any
     // candidate write. If the write then loses a race, the stored file is a
     // harmless shared object that a retry reuses.
@@ -140,7 +162,14 @@ export class CandidateMediaReviewService {
         requirement,
         expectedMediaReviewRevision: dto.expectedMediaReviewRevision,
         asset: ingested.asset,
-        provenance: { ...ingested.provenance, actorId: actor.id },
+        // The origin is the reviewer's statement about bytes they cut, not
+        // something the ingestion layer observed, so it is recorded here
+        // rather than relied on to come back out of the ingest.
+        provenance: {
+          ...ingested.provenance,
+          actorId: actor.id,
+          ...(derivedFrom ? { derivedFromUrl: derivedFrom } : {}),
+        },
         rights,
       }),
     );

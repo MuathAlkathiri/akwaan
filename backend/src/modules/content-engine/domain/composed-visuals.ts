@@ -5,15 +5,9 @@ import {
   ComposedPuzzleFamily,
   isComposedPuzzleFamily,
 } from './composed-puzzles';
-import {
-  LeagueFactFamily,
-  isLeagueFactFamily,
-} from './football/league-facts';
+import { LeagueFactFamily, isLeagueFactFamily } from './football/league-facts';
 import { CupFactFamily, isCupFactFamily } from './football/cup-facts';
-import {
-  AwardFactFamily,
-  isAwardFactFamily,
-} from './football/award-facts';
+import { AwardFactFamily, isAwardFactFamily } from './football/award-facts';
 import {
   TournamentFactFamily,
   isTournamentFactFamily,
@@ -56,6 +50,27 @@ export type ComposedFamily =
   | AwardFactFamily
   | TournamentFactFamily
   | Top5FactFamily;
+
+/**
+ * Composed *and* draws a picture.
+ *
+ * The fact families are composed from a recorded fact and draw nothing — the
+ * comment on `isComposedFamily` has said so since it was written. The screen
+ * read that list as "has a picture" and blocked every fact card as
+ * COMPOSED_VISUAL_MISSING, so three of the owner's first five
+ * read-your-opponent cards for the Champions League were refused on
+ * 2026-11-30 for lacking a picture none of them was ever meant to have.
+ *
+ * A separate predicate, because "the engine made this" and "the engine drew
+ * this" are different questions and one list cannot answer both.
+ */
+export const composedFamilyDraws = (
+  familyKey: string | null | undefined,
+): boolean =>
+  isComposedVisualFamily(familyKey) ||
+  isComposedPuzzleFamily(familyKey) ||
+  isComposedClosestFamily(familyKey) ||
+  isComposedBombFamily(familyKey);
 
 export const isComposedFamily = (
   familyKey: string | null | undefined,
