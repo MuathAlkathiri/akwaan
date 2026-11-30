@@ -1,6 +1,7 @@
 import { PUZZLE_FONT_FAMILY, W, H, INK, PAPER, GOLD } from './composed-kit';
 import { flagCircleSvg } from './country-flags';
 import { drawableClubLineups } from './football/club-lineups';
+import { CUP_RECORDS } from './football/cup-finals';
 
 /**
  * The pictures the engine draws for football (roadmap: "مركّب الصور").
@@ -449,11 +450,51 @@ export interface ComposedLineupFlagsItem {
   variantKey: LineupFlagsVariant;
   variant: string;
   prompt: string;
+  /** For القنبلة, which takes a typed or spoken club name. */
   acceptedAnswers: string[];
+  /**
+   * For اقرأ خصمك, which resolves a chosen option and cannot read a typed
+   * answer. Absent when the Scope has too few real clubs to offer a choice:
+   * the card then suits القنبلة only, and a slot asking for options gets
+   * nothing rather than a card its mechanic will refuse.
+   */
+  options?: { id: string; label: string }[];
+  correctOptionId?: string;
   altText: string;
   concept: string;
   factualClaim: string;
   svg: string;
+}
+
+/**
+ * Three other clubs that really contested a final in this Scope.
+ *
+ * Distractors are never invented. A club that never reached a final is a
+ * wrong answer a knowledgeable player can dismiss without looking at the
+ * picture, which costs the question its whole point.
+ */
+function rivalClubs(
+  scopeKey: string | undefined,
+  answer: string,
+  seed: string,
+): string[] {
+  const record = CUP_RECORDS.find((entry) => entry.scopeKey === scopeKey);
+  const names = new Set<string>();
+  for (const final of record?.finals ?? []) {
+    if (final.winner !== answer) names.add(final.winner);
+    if (final.opponent !== answer) names.add(final.opponent);
+  }
+  const pool = [...names].sort();
+  const chosen: string[] = [];
+  for (let index = 0; index < 3 && pool.length; index += 1) {
+    const at =
+      createHash('sha256')
+        .update(`${seed}:rival:${index}`)
+        .digest()
+        .readUInt32BE(0) % pool.length;
+    chosen.push(pool.splice(at, 1)[0]);
+  }
+  return chosen;
 }
 
 /**
@@ -479,12 +520,35 @@ export function composeLineupFlags(
       ? (variantKey as LineupFlagsVariant)
       : 'by-nationalities';
 
+  const rivals = rivalClubs(scopeKey, lineup.club, `${seed}:${lineup.club}`);
+  const options =
+    rivals.length === 3
+      ? [lineup.club, ...rivals]
+          .map((label, index) => ({
+            label,
+            order: createHash('sha256')
+              .update(`${seed}:order:${index}`)
+              .digest()
+              .readUInt32BE(0),
+          }))
+          .sort((left, right) => left.order - right.order)
+          .map((entry, index) => ({ id: `o${index + 1}`, label: entry.label }))
+      : undefined;
+
   return {
     familyKey: 'lineup-flags',
     variantKey: variant,
     variant: 'من الجنسيات',
     prompt: 'جنسيات هذي التشكيلة — أي نادٍ؟',
     acceptedAnswers: [lineup.club],
+    ...(options
+      ? {
+          options,
+          correctOptionId: options.find(
+            (option) => option.label === lineup.club,
+          )!.id,
+        }
+      : {}),
     altText: `أحد عشر علمًا على ملعب، تشكيلة نادٍ في ${lineup.occasion}`,
     concept: `club-lineup-flags:${lineup.club}:${lineup.occasion}`,
     factualClaim: `جنسيات تشكيلة ${lineup.club} في ${lineup.occasion} كانت ${lineup.countries.join('، ')} بترتيب المراكز من الحارس إلى الهجوم.`,

@@ -1,4 +1,5 @@
 import { composeBomb, isComposedBombFamily } from '../domain/composed-bomb';
+import { BOMB_SLUG } from '../../world-content/domain/world-content.constants';
 import type { FaceLookup } from '../domain/composed-football';
 import { MediaLibraryService, libraryKey } from './media-library.service';
 import {
@@ -439,14 +440,47 @@ export class ComposedVisualService {
     }
 
     if (bomb) {
+      // Only a family that offers options can serve a choosing mechanic. One
+      // that cannot stays a typed answer, and a slot that wanted options gets
+      // nothing rather than a card its mechanic will refuse.
+      const offered = bomb as unknown as {
+        options?: { id: string; label: string }[];
+        correctOptionId?: string;
+      };
+      const wantsChoice = target?.mechanicKey !== BOMB_SLUG;
+      if (wantsChoice && offered.options && !offered.correctOptionId) {
+        throw new Error(`${familyKey} offered options with no correct one`);
+      }
+      const choice =
+        wantsChoice && offered.options?.length && offered.correctOptionId
+          ? {
+              options: offered.options,
+              correctOptionId: offered.correctOptionId,
+            }
+          : null;
       return {
         factualClaims: [bomb.factualClaim],
         draft: {
           prompt: { ar: bomb.prompt },
-          answerPayload: {
-            mode: 'match',
-            acceptedAnswers: bomb.acceptedAnswers,
-          },
+          // القنبلة takes a typed or spoken answer; اقرأ خصمك resolves a
+          // chosen option and cannot read one. A composed family both
+          // mechanics claim has to answer in the shape the mechanic it was
+          // drawn for can consume — `lineup-flags` was drawn for اقرأ خصمك
+          // on 2026-12-01 and refused three times over for handing it a
+          // match payload.
+          answerPayload: choice
+            ? {
+                mode: 'multiple_choice',
+                options: choice.options.map((option) => ({
+                  id: option.id,
+                  label: { ar: option.label },
+                })),
+                correctOptionId: choice.correctOptionId,
+              }
+            : {
+                mode: 'match',
+                acceptedAnswers: bomb.acceptedAnswers,
+              },
           ...(media ? { media } : {}),
           metadata: { notes: COMPOSED_NOTE, entityId },
         },
