@@ -1,5 +1,6 @@
 import { PUZZLE_FONT_FAMILY, W, H, INK, PAPER, GOLD } from './composed-kit';
 import { flagCircleSvg } from './country-flags';
+import { drawableClubLineups } from './football/club-lineups';
 
 /**
  * The pictures the engine draws for football (roadmap: "مركّب الصور").
@@ -374,6 +375,66 @@ export function composeGroupMissing(
 /* ------------------------------------------------------------------ */
 /* 4. The composed item: eleven of a squad, and which edition it is    */
 /* ------------------------------------------------------------------ */
+
+/** The one variant: eleven flags, and the club is the answer. */
+export const LINEUP_FLAGS_VARIANTS = ['by-nationalities'] as const;
+
+export type LineupFlagsVariant = (typeof LINEUP_FLAGS_VARIANTS)[number];
+
+export interface ComposedLineupFlagsItem {
+  familyKey: 'lineup-flags';
+  variantKey: LineupFlagsVariant;
+  variant: string;
+  prompt: string;
+  acceptedAnswers: string[];
+  altText: string;
+  concept: string;
+  factualClaim: string;
+  svg: string;
+}
+
+/**
+ * Eleven flags on a pitch, and the club that fielded them.
+ *
+ * Declines when the Scope holds no eleven that can be read from its flags —
+ * see `clubLineupProblems`. The occasion is printed because it narrows
+ * nothing on its own: dozens of clubs have played a Champions League final,
+ * and the flags are what pick one.
+ */
+export function composeLineupFlags(
+  seed: string,
+  scopeKey?: string,
+  variantKey?: string,
+): ComposedLineupFlagsItem | null {
+  const pool = drawableClubLineups(scopeKey);
+  if (!pool.length) return null;
+
+  const lineup = pick(pool, `${seed}:club-lineup`);
+  const variant: LineupFlagsVariant =
+    variantKey &&
+    (LINEUP_FLAGS_VARIANTS as readonly string[]).includes(variantKey)
+      ? (variantKey as LineupFlagsVariant)
+      : 'by-nationalities';
+
+  return {
+    familyKey: 'lineup-flags',
+    variantKey: variant,
+    variant: 'من الجنسيات',
+    prompt: 'جنسيات هذي التشكيلة — أي نادٍ؟',
+    acceptedAnswers: [lineup.club],
+    altText: `أحد عشر علمًا على ملعب، تشكيلة نادٍ في ${lineup.occasion}`,
+    concept: `club-lineup-flags:${lineup.club}:${lineup.occasion}`,
+    factualClaim: `جنسيات تشكيلة ${lineup.club} في ${lineup.occasion} كانت ${lineup.countries.join('، ')} بترتيب المراكز من الحارس إلى الهجوم.`,
+    svg: lineupSvg({
+      // Never the club, and never the two sides: either would be the answer
+      // printed on the picture.
+      title: lineup.occasion,
+      shape: lineup.bands,
+      kind: 'flags',
+      labels: lineup.countries,
+    }),
+  };
+}
 
 export const SQUAD_EDITION_VARIANTS = ['edition-year', 'host-country'] as const;
 

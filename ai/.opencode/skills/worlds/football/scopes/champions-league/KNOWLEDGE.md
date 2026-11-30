@@ -1189,8 +1189,7 @@ and numeric claims. Prefer UEFA sources and official club archives.
         }
       ],
       "capacity": 200,
-      "status": "paused",
-      "pausedReason": "The composer exists — `lineupSvg` draws the pitch with real circular flags, built 2026-11-29 — so the reason recorded here until 2026-11-30 was wrong and would have had someone unpause a family that still cannot be built. What is missing is the data: a club XI for a named season has no single authoritative source, and any eleven chosen without one is a judgement call dressed as a fact. Owner, 2026-11-30: it stays paused until someone supplies the lineups. Unpause when the data exists, not when the composer does."
+      "status": "active"
     },
     {
       "familyKey": "final-opponent",

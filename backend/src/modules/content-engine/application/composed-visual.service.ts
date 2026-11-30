@@ -297,7 +297,10 @@ export class ComposedVisualService {
       : undefined;
     const bomb =
       !puzzle && isComposedBombFamily(familyKey)
-        ? composeBomb(familyKey, seed, variantKey, await this.faceLookup())
+        ? composeBomb(familyKey, seed, variantKey, {
+            faceFor: await this.faceLookup(),
+            scopeKey: target?.scopeKey,
+          })
         : undefined;
     const reading =
       !puzzle && !bomb && isComposedClosestFamily(familyKey)
