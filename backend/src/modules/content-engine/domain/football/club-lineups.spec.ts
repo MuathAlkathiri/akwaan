@@ -5,6 +5,7 @@ import {
   drawableClubLineups,
 } from './club-lineups';
 import { composeLineupFlags } from '../composed-football';
+import { CUP_RECORDS } from './cup-finals';
 import { findFlagDirectory } from '../country-flags';
 import { existsSync } from 'fs';
 import { join } from 'path';
@@ -193,5 +194,55 @@ describe('the card it draws', () => {
     const second = composeLineupFlags('seed:same', 'champions-league')!;
     expect(second.svg).toBe(first.svg);
     expect(second.acceptedAnswers).toEqual(first.acceptedAnswers);
+  });
+});
+
+/**
+ * The family is EXCELLENT for both القنبلة and اقرأ خصمك, and the two take
+ * different answers: one a typed club name, the other a chosen option. Drawn
+ * for اقرأ خصمك on 2026-12-01 it handed over a match payload and was refused
+ * three times over — ANSWER_PAYLOAD_INCOMPATIBLE_WITH_CHALLENGE among them.
+ */
+describe('the answer takes the shape the mechanic can read', () => {
+  it('offers four real clubs, one of them the answer', () => {
+    const item = composeLineupFlags('seed:choice', 'champions-league')!;
+    expect(item.options).toHaveLength(4);
+    expect(new Set(item.options!.map((o) => o.label)).size).toBe(4);
+    const correct = item.options!.find((o) => o.id === item.correctOptionId);
+    expect(correct!.label).toBe(item.acceptedAnswers[0]);
+  });
+
+  /**
+   * A club that never reached a final is a wrong answer a knowledgeable
+   * player dismisses without looking at the picture, which costs the
+   * question its point.
+   */
+  it('draws every distractor from clubs that really contested a final', () => {
+    const record = CUP_RECORDS.find((r) => r.scopeKey === 'champions-league')!;
+    const real = new Set<string>();
+    for (const final of record.finals) {
+      real.add(final.winner);
+      real.add(final.opponent);
+    }
+    for (const seed of seeds) {
+      const item = composeLineupFlags(seed, 'champions-league')!;
+      for (const option of item.options ?? []) {
+        expect(real.has(option.label)).toBe(true);
+      }
+    }
+  });
+
+  it('keeps the typed answer too, for القنبلة', () => {
+    const item = composeLineupFlags('seed:choice', 'champions-league')!;
+    expect(item.acceptedAnswers).toEqual(['ميلان']);
+  });
+
+  it('puts the answer in a different place for different seeds', () => {
+    const places = new Set(
+      seeds.map(
+        (seed) => composeLineupFlags(seed, 'champions-league')!.correctOptionId,
+      ),
+    );
+    expect(places.size).toBeGreaterThan(1);
   });
 });
