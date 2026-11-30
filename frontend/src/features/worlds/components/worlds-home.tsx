@@ -580,7 +580,7 @@ function WorldSelectCard({
                 STICKER.small,
               )}
             >
-              <span className="text-[18px] font-extrabold tabular-nums">
+              <span className="text-[18px] font-extrabold akwaan-numeral">
                 {remaining}
               </span>
               سؤال
@@ -745,7 +745,7 @@ function WorldSelectionSidebar({
               than two spaces. */}
           <span
             dir="ltr"
-            className="font-body text-base font-bold tabular-nums text-brand-slate"
+            className="font-body text-base font-bold akwaan-numeral text-brand-slate"
           >
             {selectedCount}/{OCCURRENCE_COUNT}
           </span>

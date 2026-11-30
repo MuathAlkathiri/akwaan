@@ -70,7 +70,7 @@ export function TokenChip() {
           عندك{" "}
           {countsWithNumeral ? (
             <>
-              <span className="text-[18px] font-extrabold tabular-nums">
+              <span className="text-[18px] font-extrabold akwaan-numeral">
                 {balance}
               </span>{" "}
               {arabicNoun(balance, ARABIC_NOUNS.match)}

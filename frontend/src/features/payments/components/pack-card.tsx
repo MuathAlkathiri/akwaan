@@ -31,13 +31,13 @@ export function PackCard({
         {pack.label}
       </h2>
       <div className="flex items-baseline gap-2">
-        <span className="text-[3.5rem] font-bold leading-none tabular-nums">
+        <span className="text-[3.5rem] font-bold leading-none akwaan-numeral">
           {pack.priceRiyals}
         </span>
         <span className="text-xl font-semibold">ريال</span>
       </div>
       <span className="text-[15px] font-semibold text-[hsl(var(--brand-navy)/.65)]">
-        <b className="text-[hsl(var(--brand-navy))] tabular-nums">{perMatch}</b>{" "}
+        <b className="text-[hsl(var(--brand-navy))] akwaan-numeral">{perMatch}</b>{" "}
         ريال للمباراة
       </span>
       <button
