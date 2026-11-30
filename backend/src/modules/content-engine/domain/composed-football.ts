@@ -403,9 +403,20 @@ export interface ComposedSquadItem {
  * The card shows the round and nothing else. The year is the answer; the two
  * sides would hand it over.
  */
+/**
+ * A lookup for one player's face, or null.
+ *
+ * Injected rather than imported: the composer is a pure function and the
+ * faces live in the library, behind the database. The composer still owns the
+ * all-eleven-or-none decision, because it is the only place that knows which
+ * lineup the seed picked.
+ */
+export type FaceLookup = (name: string) => string | null;
+
 export function composeSquadEdition(
   seed: string,
   variantKey?: string,
+  faceFor?: FaceLookup,
 ): ComposedSquadItem | null {
   const variant: SquadEditionVariant =
     variantKey &&
@@ -425,6 +436,14 @@ export function composeSquadEdition(
   const lineup = pick(pool, `${seed}:lineup`);
   const answer = variant === 'edition-year' ? String(lineup.year) : lineup.host;
 
+  const names = lineupNames(lineup);
+  const looked = faceFor ? names.map((name) => faceFor(name)) : [];
+  const faces =
+    looked.length === names.length &&
+    looked.every((url): url is string => !!url)
+      ? looked
+      : undefined;
+
   return {
     familyKey: 'squad-edition',
     variantKey: variant,
@@ -443,7 +462,10 @@ export function composeSquadEdition(
       title: lineup.round,
       shape: lineupShape(lineup),
       kind: 'names',
-      labels: lineupNames(lineup),
+      labels: names,
+      // All eleven or none. Ten faces and a blank reads as a broken board, so
+      // a single missing face drops the whole set and the badge shows names.
+      ...(faces ? { faces } : {}),
     }),
   };
 }

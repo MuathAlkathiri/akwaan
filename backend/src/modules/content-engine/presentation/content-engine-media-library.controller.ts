@@ -37,6 +37,12 @@ export class ContentEngineMediaLibraryController {
     return envelope(await this.library.list());
   }
 
+  /** Which players a drawing needs a face for, and which we already hold. */
+  @Get('player-faces')
+  async playerFaces() {
+    return envelope(await this.library.playerFaces());
+  }
+
   @Post()
   @UseInterceptors(worldContentAssetInterceptor)
   @ApiConsumes('multipart/form-data')

@@ -11,6 +11,7 @@ import { Model, isValidObjectId } from 'mongoose';
 import { AuthenticatedUser } from '../../auth/auth.types';
 import { BOMB_IMAGE_KINDS } from '../domain/candidate-media-intent';
 import { subjectTokens } from '../domain/media-discovery';
+import { FACE_SUBJECTS } from '../domain/football/player-faces';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
 import { EngineMediaLibraryDocument } from '../schemas/engine-media-library.schema';
 
@@ -61,6 +62,86 @@ export class MediaLibraryService {
       .lean()
       .exec();
     return rows.map((row) => this.view(row));
+  }
+
+  /**
+   * Every face the library holds, by library key.
+   *
+   * One read for a whole badge. The composer asks eleven times and the map
+   * answers from memory, instead of eleven queries for one picture.
+   */
+  async heldFaceUrls(): Promise<ReadonlyMap<string, string>> {
+    const rows = await this.entries
+      .find({ kind: 'person' })
+      .select({ keys: 1, asset: 1 })
+      .lean()
+      .exec();
+    const held = new Map<string, string>();
+    for (const row of rows) {
+      const url = row.asset?.url;
+      if (!url) continue;
+      for (const key of row.keys ?? []) {
+        if (!held.has(key)) held.set(key, url);
+      }
+    }
+    return held;
+  }
+
+  /**
+   * The faces a drawing may need, and which of them the library holds.
+   *
+   * A lineup badge is all eleven or none, so the useful answer is not "how
+   * many pictures do we have" but "which eleven are complete". `onALineup`
+   * subjects come first for that reason: one gap blocks a whole badge, and
+   * thirty-three faces finish every lineup we hold.
+   *
+   * Faces live under kind `person`, the same row «مين هذا اللاعب؟» reads — a
+   * face is not a second kind of picture.
+   */
+  async playerFaces(): Promise<{
+    total: number;
+    withFace: number;
+    players: {
+      latin: string;
+      ar: string;
+      teams: readonly string[];
+      neededFor: readonly string[];
+      onALineup: boolean;
+      hasFace: boolean;
+      assetUrl: string | null;
+    }[];
+  }> {
+    const rows = await this.entries
+      .find({ kind: 'person' })
+      .select({ keys: 1, asset: 1 })
+      .lean()
+      .exec();
+    const held = new Map<string, string>();
+    for (const row of rows) {
+      for (const key of row.keys ?? []) {
+        if (!held.has(key)) held.set(key, row.asset?.url ?? '');
+      }
+    }
+    const players = FACE_SUBJECTS.map((subject) => {
+      const assetUrl = held.get(subject.key) ?? null;
+      return {
+        // The Arabic name is the record here: it is what the picture says and
+        // what the key is built from. `latin` carries it too so the caller has
+        // one stable field to post back under `name`.
+        latin: subject.name,
+        ar: subject.name,
+        teams: subject.teams,
+        neededFor: subject.neededFor,
+        onALineup: subject.onALineup,
+        hasFace: Boolean(assetUrl),
+        assetUrl: assetUrl || null,
+      };
+    });
+    return {
+      total: players.length,
+      withFace: players.filter((player) => player.hasFace).length,
+      players,
+    };
   }
 
   async add(

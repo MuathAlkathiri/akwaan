@@ -53,6 +53,7 @@ import {
   GROUP_MISSING_VARIANTS,
   composeGroupMissing,
   composeSquadEdition,
+  FaceLookup,
   SQUAD_EDITION_VARIANTS,
 } from './composed-football';
 
@@ -563,6 +564,7 @@ export function composeBomb(
   familyKey: BombFamily,
   seed: string,
   variantKey?: string,
+  faceFor?: FaceLookup,
 ): ComposedBombItem {
   const variants = BOMB_VARIANTS[familyKey] as readonly string[];
   const chosen =
@@ -573,7 +575,7 @@ export function composeBomb(
             seededRandom(`${familyKey}:variant:${seed}`)() * variants.length,
           )
         ];
-  const item = drawBomb(familyKey, seed, chosen);
+  const item = drawBomb(familyKey, seed, chosen, faceFor);
   const named = namedThings().find(
     (thing) => bombNames().get(thing.key)?.[0] === item.acceptedAnswers[0],
   );
@@ -594,6 +596,7 @@ function drawBomb(
   familyKey: BombFamily,
   seed: string,
   chosen: string,
+  faceFor?: FaceLookup,
 ): ComposedBombItem {
   switch (familyKey) {
     case 'group-missing-side':
@@ -601,7 +604,7 @@ function drawBomb(
     case 'squad-edition': {
       // Declines when the eleven it drew would fit a second edition: a
       // question with two right answers is worse than an undrawn slot.
-      const squad = composeSquadEdition(seed, chosen);
+      const squad = composeSquadEdition(seed, chosen, faceFor);
       if (!squad) {
         throw new Error(
           'squad-edition could not draw eleven that name one edition only',
