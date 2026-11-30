@@ -102,7 +102,9 @@ export class MediaLibraryService {
     total: number;
     withFace: number;
     players: {
-      latin: string;
+      /** Display only, and null when unknown. The key is built from `ar`. */
+      latin: string | null;
+      /** The Arabic name: shown to the reviewer, and posted back as `name`. */
       ar: string;
       teams: readonly string[];
       neededFor: readonly string[];
@@ -125,10 +127,11 @@ export class MediaLibraryService {
     const players = FACE_SUBJECTS.map((subject) => {
       const assetUrl = held.get(subject.key) ?? null;
       return {
-        // The Arabic name is the record here: it is what the picture says and
-        // what the key is built from. `latin` carries it too so the caller has
-        // one stable field to post back under `name`.
-        latin: subject.name,
+        // Two different things, and they were one field until a reviewer's
+        // Latin line turned out to be unreachable: `ar` is the name the
+        // picture draws and the key is built from — post this back — and
+        // `latin` is the squad record's spelling, for reading down the list.
+        latin: subject.latin,
         ar: subject.name,
         teams: subject.teams,
         neededFor: subject.neededFor,

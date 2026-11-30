@@ -55,6 +55,25 @@ describe('the faces a drawing needs', () => {
     );
   });
 
+  /**
+   * `latin` is for reading down a list; `name` is what the key is built from.
+   * They were one field, which made a reviewer's Latin line unreachable: the
+   * condition comparing them could never be true.
+   */
+  it('carries the squad spelling for display, and never as the key', () => {
+    const withLatin = FACE_SUBJECTS.filter((s) => s.latin);
+    expect(withLatin.length).toBeGreaterThan(FACE_SUBJECTS.length / 2);
+    for (const subject of withLatin) {
+      expect(subject.latin).not.toBe(subject.name);
+      expect(subject.key).toBe(libraryKey(subject.name));
+      expect(subject.key).not.toBe(libraryKey(subject.latin!));
+    }
+    // A lineup player no squad edition names has none, and that is not a gap
+    // to fill with the Arabic name.
+    const without = FACE_SUBJECTS.filter((s) => !s.latin);
+    expect(without.every((s) => s.latin === null)).toBe(true);
+  });
+
   it('finds a subject by the key the library stores', () => {
     const subject = FACE_SUBJECTS[0];
     expect(faceSubjectForKey(subject.key)?.name).toBe(subject.name);

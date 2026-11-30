@@ -24,6 +24,13 @@ import { WORLD_CUP_SQUADS, drawablePlayers } from './world-cup-squads';
 export interface FaceSubject {
   /** The Arabic name, as the picture says it — and what the key is built from. */
   name: string;
+  /**
+   * The squad record's Latin spelling, for a reviewer reading down the list.
+   * Null when no squad names this player: the lineups store Arabic only, so a
+   * man who started a final but is in no squad edition we hold has none.
+   * Never post this back — the key is built from the Arabic name.
+   */
+  latin: string | null;
   /** `libraryKey(name)`, so a caller need not recompute it. */
   key: string;
   /** The teams this player is drawn for, Arabic, deduplicated. */
@@ -53,17 +60,38 @@ const slug = (lineup: (typeof MATCH_LINEUPS)[number]) =>
 export const FACE_SUBJECTS: readonly FaceSubject[] = (() => {
   const byName = new Map<
     string,
-    { teams: Set<string>; neededFor: Set<string>; onALineup: boolean }
+    {
+      teams: Set<string>;
+      neededFor: Set<string>;
+      onALineup: boolean;
+      latin: string | null;
+    }
   >();
 
   const touch = (name: string) => {
     let entry = byName.get(name);
     if (!entry) {
-      entry = { teams: new Set(), neededFor: new Set(), onALineup: false };
+      entry = {
+        teams: new Set<string>(),
+        neededFor: new Set<string>(),
+        onALineup: false,
+        latin: null as string | null,
+      };
       byName.set(name, entry);
     }
     return entry;
   };
+
+  // The Latin spelling lives on the squad record, keyed by the Arabic name the
+  // picture draws.
+  const latinOf = new Map<string, string>();
+  for (const squad of WORLD_CUP_SQUADS) {
+    for (const player of squad.players) {
+      if (player.ar && !latinOf.has(player.ar)) {
+        latinOf.set(player.ar, player.latin);
+      }
+    }
+  }
 
   for (const lineup of MATCH_LINEUPS) {
     for (const name of lineupNames(lineup)) {
@@ -85,6 +113,7 @@ export const FACE_SUBJECTS: readonly FaceSubject[] = (() => {
   return [...byName.entries()]
     .map(([name, entry]) => ({
       name,
+      latin: latinOf.get(name) ?? null,
       key: libraryKey(name),
       teams: [...entry.teams].sort(),
       neededFor: [...entry.neededFor].sort(),
