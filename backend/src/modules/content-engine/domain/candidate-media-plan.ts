@@ -46,6 +46,13 @@ export interface CandidateMediaProvenance {
   /** Ledger reservation that paid for it, when it cost anything. */
   reservationId?: string;
   derivedFromSlot?: string;
+  /**
+   * The proposed image these bytes were cut out of — a crest cropped away
+   * from the club name printed beside it. Distinct from `sourceUrl`, which
+   * says where bytes were fetched from: a crop is fetched from nowhere, and
+   * without this its origin is lost at the moment the rights record needs it.
+   */
+  derivedFromUrl?: string;
   /** Retrieval evidence (Phase 2): what was asked for and what answered. */
   requestedUrl?: string;
   finalUrl?: string;
@@ -485,9 +492,7 @@ function rightsFindings(
   const acknowledged = Boolean(
     ack && ack.assetUrl?.trim() === url && ack.rightsStatus === status,
   );
-  const carried = includedInDraft
-    ? ' The canonical draft will carry it.'
-    : '';
+  const carried = includedInDraft ? ' The canonical draft will carry it.' : '';
   return [
     {
       code: 'MEDIA_RIGHTS_NOT_CLEARED',

@@ -790,6 +790,74 @@ describe('CandidateMediaReviewService', () => {
       });
     });
 
+    /**
+     * The crop tool's whole point: a crest cut away from the club name
+     * printed beside it. The bytes are new, so nothing but the client can say
+     * where they came from — and a record that cannot say is the one a rights
+     * review needs most.
+     */
+    it('keeps the origin of a crop taken from a proposed image', async () => {
+      const { service, candidates } = build(bomb());
+      await service.attachUpload(
+        'cand-1',
+        'item-image',
+        {
+          expectedMediaReviewRevision: 1,
+          derivedFromUrl: 'https://img.example/two.jpg',
+        },
+        file,
+        actor,
+      );
+      const [, update] = writeOf(candidates);
+      expect(
+        (update.$set.mediaPlan as Array<{ provenance: unknown }>)[0].provenance,
+      ).toMatchObject({
+        provider: 'admin-upload',
+        derivedFromUrl: 'https://img.example/two.jpg',
+      });
+    });
+
+    it('refuses an origin this slot never proposed, and stores nothing', async () => {
+      const { service, candidates, ingestion } = build(bomb());
+      await expect(
+        service.attachUpload(
+          'cand-1',
+          'item-image',
+          {
+            expectedMediaReviewRevision: 1,
+            derivedFromUrl: 'https://attacker.example/x.jpg',
+          },
+          file,
+          actor,
+        ),
+      ).rejects.toMatchObject({
+        response: { code: 'MEDIA_DERIVED_SOURCE_UNKNOWN' },
+      });
+      expect(
+        (ingestion as unknown as { ingestBytes: jest.Mock }).ingestBytes,
+      ).not.toHaveBeenCalled();
+      expect(candidates.updateOne).not.toHaveBeenCalled();
+    });
+
+    it('still takes a plain upload with no origin named', async () => {
+      const { service, candidates } = build(bomb());
+      await service.attachUpload(
+        'cand-1',
+        'item-image',
+        { expectedMediaReviewRevision: 1 },
+        file,
+        actor,
+      );
+      const [, update] = writeOf(candidates);
+      expect(
+        (
+          update.$set.mediaPlan as Array<{
+            provenance: Record<string, unknown>;
+          }>
+        )[0].provenance,
+      ).not.toHaveProperty('derivedFromUrl');
+    });
+
     it('refuses a URL that is not one of the stored suggestions, fetching nothing', async () => {
       const { service, candidates, ingestion } = build(bomb());
       await expect(
