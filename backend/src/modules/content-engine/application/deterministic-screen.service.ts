@@ -143,7 +143,24 @@ const foldForNowWords = (text: string): string =>
     .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')
     .replace(/\u0649/g, '\u064A');
 
-const FOLDED_NOW_WORDS: readonly string[] = NOW_WORDS.map(foldForNowWords);
+/**
+ * Each now-word as a pattern that will not match inside another word.
+ *
+ * Plain `includes` found «الان» inside «الانجليزي» — the fold turns إ into ا —
+ * and warned that «أكثر الهدافين في تاريخ الدوري الإنجليزي» had a moving
+ * answer. A word list that matches halves of words is a list that cries at
+ * nothing, which is how a reviewer learns to ignore it.
+ */
+const NOW_WORD_PATTERNS: readonly { word: string; pattern: RegExp }[] =
+  NOW_WORDS.map((word) => ({
+    word,
+    pattern: new RegExp(
+      `(^|[^\\u0621-\\u064A])${foldForNowWords(word)}($|[^\\u0621-\\u064A])`,
+    ),
+  }));
+
+const findNowWord = (folded: string): string | undefined =>
+  NOW_WORD_PATTERNS.find((entry) => entry.pattern.test(folded))?.word;
 
 /**
  * A Bomb picture of a person is taken in that person's working clothes, so the
@@ -1046,6 +1063,14 @@ export class DeterministicScreenService {
     findings.push(...this.screenFixedPrompt(prompt, authoring));
 
     // --- answer payload integrity (mirrors the backend policy's rules) ---
+    if (payload.mode === 'top_5') {
+      findings.push(...this.screenTop5(draft, prompt));
+      findings.push(...this.deferredNotes());
+      return {
+        passed: !findings.some((finding) => finding.severity === 'blocking'),
+        findings,
+      };
+    }
     if (payload.mode === 'closest') {
       findings.push(
         ...this.screenClosest(draft, prompt, authoring, screenOptions),
@@ -1471,7 +1496,7 @@ export class DeterministicScreenService {
     // invention, credited to a decision never made; it refused most of two
     // batches before the owner caught it on 2026-11-30.
     const folded = foldForNowWords(prompt);
-    const unpinned = FOLDED_NOW_WORDS.find((word) => folded.includes(word));
+    const unpinned = findNowWord(folded);
     if (unpinned) {
       findings.push(
         blocking(
@@ -1526,6 +1551,79 @@ export class DeterministicScreenService {
         `this slot's template fixes its question as «${fixed.trim()}», and the item asks «${prompt.trim()}» instead; the wording is not the author's to choose here, only the subject of the picture is`,
       ),
     ];
+  }
+
+  /**
+   * توب ٥: ten entries, five of them ranked, and no options at all.
+   *
+   * Without this the card fell through to the multiple-choice branch and was
+   * blocked three times over for having no options — every card, always. The
+   * full contract is the compatibility policy's (`validateTop5Payload`), which
+   * gates publication; what is checked here is the shape a reviewer would
+   * otherwise have to open the card to see.
+   */
+  private screenTop5(
+    draft: Record<string, unknown>,
+    prompt: string,
+  ): ScreenFinding[] {
+    const findings: ScreenFinding[] = [];
+    const payload = draft.mechanicPayload as
+      | {
+          variant?: unknown;
+          entries?: Array<{ rank?: unknown; label?: unknown }>;
+          sourceUrl?: unknown;
+          asOfDate?: unknown;
+        }
+      | undefined;
+
+    if (!payload || payload.variant !== 'keep-or-give') {
+      findings.push(
+        blocking(
+          'TOP5_PAYLOAD_REQUIRED',
+          'a Top 5 item carries its ten entries in mechanicPayload, declaring the keep-or-give variant',
+        ),
+      );
+      return [...findings, ...this.screenPromptHygiene(prompt)];
+    }
+
+    const entries = Array.isArray(payload.entries) ? payload.entries : [];
+    if (entries.length !== 10) {
+      findings.push(
+        blocking(
+          'TOP5_ENTRY_COUNT_INVALID',
+          `a Top 5 item holds exactly ten entries; this one holds ${entries.length}`,
+        ),
+      );
+    }
+    const ranks = entries
+      .map((entry) => entry.rank)
+      .filter((rank): rank is number => typeof rank === 'number')
+      .sort((a, b) => a - b);
+    if (ranks.join(',') !== '1,2,3,4,5') {
+      findings.push(
+        blocking(
+          'TOP5_RANKS_INVALID',
+          `five entries must hold the ranks 1 to 5, once each; these hold [${ranks.join(', ')}]`,
+        ),
+      );
+    }
+    // A ranking with no source and no date is an opinion. The mechanic's
+    // contract asks for both, and a card composed from a table has both.
+    if (typeof payload.sourceUrl !== 'string' || !payload.sourceUrl.trim()) {
+      findings.push(
+        blocking('TOP5_SOURCE_URL_REQUIRED', 'a ranking must cite its source'),
+      );
+    }
+    if (typeof payload.asOfDate !== 'string' || !payload.asOfDate.trim()) {
+      findings.push(
+        blocking(
+          'TOP5_AS_OF_DATE_REQUIRED',
+          'a ranking must say when it was read, or it cannot be known to be stale',
+        ),
+      );
+    }
+
+    return [...findings, ...this.screenPromptHygiene(prompt)];
   }
 
   /** What every text-matched answer list is held to, whatever the mechanic. */
@@ -2347,7 +2445,7 @@ export class DeterministicScreenService {
    */
   private timeStability(prompt: string): ScreenFinding[] {
     const folded = foldForNowWords(prompt);
-    const hit = FOLDED_NOW_WORDS.find((marker) => folded.includes(marker));
+    const hit = findNowWord(folded);
     return hit
       ? [
           warning(

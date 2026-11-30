@@ -37,6 +37,11 @@ export const MECHANIC_ANSWER_MODES = {
   // and nothing else. Same answer mode as اقرأ خصمك, a different contract:
   // there is no bet here, so none of the Steal/Trust authoring applies.
   'moving-xo': 'multiple_choice',
+  // توب ٥: ten entries handed out one at a time, five of them ranked. Every
+  // family of it is composed from a ranked table the engine holds, so the
+  // model writes nothing — but the mechanic still has to be generatable for a
+  // job to exist at all.
+  'top-5': 'top_5',
 } as const;
 
 export type GeneratorMechanicKey = keyof typeof MECHANIC_ANSWER_MODES;
@@ -58,6 +63,7 @@ export const PROMPT_VERSIONS: Record<GeneratorAnswerMode, string> = {
   multiple_choice: 'mc-v2',
   closest: 'closest-v3',
   match: 'combo-v1',
+  top_5: 'top5-v1',
 };
 
 /**

@@ -31,6 +31,7 @@ import {
   resolveReasoningEffort,
   resolveRequestedDifficulty,
   resolveRyoMixedDifficultyTargets,
+  GeneratorAnswerMode,
   generatorAnswerModeFor,
   promptVersionFor,
   validateTargetCount,
@@ -1068,7 +1069,10 @@ export function composeGenerationPrompt(
       >
     >,
   count: number,
-  answerMode: 'multiple_choice' | 'closest' | 'match' = 'multiple_choice',
+  // `top_5` reaches here only to keep the request hash honest: every family of
+  // it is composed, so the batch is fullyComposed and the model is never
+  // called. The prompt it builds is never sent.
+  answerMode: GeneratorAnswerMode = 'multiple_choice',
   options?: BuildPromptOptions,
   fallbackTargetsResolver?: () => RyoDifficultyTargets,
 ): string {
@@ -1307,7 +1311,7 @@ export class CandidateGeneratorService {
   buildPrompt(
     context: ResolvedAuthoringContext,
     count: number,
-    answerMode: 'multiple_choice' | 'closest' | 'match' = 'multiple_choice',
+    answerMode: GeneratorAnswerMode = 'multiple_choice',
     options?: BuildPromptOptions,
   ): string {
     return composeGenerationPrompt(context, count, answerMode, options, () =>
@@ -2017,7 +2021,7 @@ export class CandidateGeneratorService {
   public parse(
     raw: string,
     count: number,
-    answerMode: 'multiple_choice' | 'closest' | 'match' = 'multiple_choice',
+    answerMode: GeneratorAnswerMode = 'multiple_choice',
     options?: {
       requireSlotIdentity?: boolean;
       /**
@@ -2165,6 +2169,17 @@ export class CandidateGeneratorService {
       return options?.mechanicKey === BOMB_SLUG
         ? orderedCandidates.map((item) => this.parseBomb(item))
         : orderedCandidates.map((item) => this.parseCombo(item));
+    }
+    // توب ٥ has no authored shape: every family of it is composed from a
+    // ranked table, so a batch of it never reaches the model and never
+    // reaches here. Reaching here means a top-5 slot was planned for a family
+    // the engine does not compose — and the fall-through below would read it
+    // as multiple choice and quietly produce a card of the wrong mechanic.
+    if (answerMode === 'top_5') {
+      throw new CandidateParseError(
+        'MECHANIC_NOT_AUTHORED_BY_MODEL',
+        'توب ٥ is composed from a ranked table, never written by the model; a slot reached the parser, so its family is not one the engine composes',
+      );
     }
     return orderedCandidates.map((item) => {
       const value = item as {
