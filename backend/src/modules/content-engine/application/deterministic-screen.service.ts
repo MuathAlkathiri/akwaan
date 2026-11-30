@@ -18,7 +18,10 @@ import {
   BOMB_SLUG,
   MOVING_XO_SLUG,
 } from '../../world-content/domain/world-content.constants';
-import { isComposedFamily } from '../domain/composed-visuals';
+import {
+  composedFamilyDraws,
+  isComposedFamily,
+} from '../domain/composed-visuals';
 import { mediaIntentOf } from '../domain/candidate-media-intent';
 import { BOMB_IMAGE_SLOT } from '../domain/media-requirements';
 import {
@@ -2603,13 +2606,17 @@ export class DeterministicScreenService {
       authoring?.assignedSlot as { familyKey?: unknown } | undefined
     )?.familyKey;
     const composed = authoring?.composedVisual as
-      { failureReason?: unknown } | undefined;
-    if (
-      !composed &&
-      !isComposedFamily(
-        typeof assignedFamily === 'string' ? assignedFamily : undefined,
-      )
-    ) {
+      { failureReason?: unknown; recordedFact?: unknown } | undefined;
+    const family =
+      typeof assignedFamily === 'string' ? assignedFamily : undefined;
+    // A fact family is composed from a recorded final and draws nothing, so
+    // «في أي ملعب صار نهائي 2012؟» has no picture and was never meant to.
+    // Demanding one refused three of the owner's first five Champions League
+    // cards on 2026-11-30. The composer already marks these `recordedFact`,
+    // so the evidence was here and unread.
+    if (composed?.recordedFact === true) return [];
+    if (family && !composedFamilyDraws(family)) return [];
+    if (!composed && !isComposedFamily(family)) {
       return [];
     }
     const assets = (draft.media as { type?: unknown; assets?: unknown })
