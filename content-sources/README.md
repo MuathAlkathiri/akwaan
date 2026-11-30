@@ -18,6 +18,16 @@ python3 pl_gen.py ../premier-league-situations.csv
 
 كأس العالم خطوتان: `wc_gen.py` يولّد كل شيء، و`wc_cut.py` يفصل المُبقى عن المشطوب بقواعد تحريرية مكتوبة فيه.
 
+وتوب ٥ يشذّ عن النمط في أمرين: مصدره `top5_seasons_data.json` لا ملف بايثون، لأنه وصل جاهزًا مدقَّقًا من خارج المستودع؛ وناتجه **تايب سكربت لا CSV** — `backend/.../football/season-tables.ts` — لأن المحرك يركّب البطاقة من الجدول بنفسه ولا يقرأ سؤالًا جاهزًا:
+
+```
+cd content-sources
+python3 top5_seasons_gen.py ../backend/src/modules/content-engine/domain/football/season-tables.ts
+cd ../backend && npx prettier --write src/modules/content-engine/domain/football/season-tables.ts
+```
+
+البرِتيَر ليس تزيينًا: الملف يُفحص بـeslint مثل غيره، والمولّد وحده يخرج 71 مخالفة تنسيق.
+
 ## الاختيار الذي لم يُتخذ بعد
 
 مجموعات كأس العالم تسلك طريقًا آخر: بياناتها في `backend/src/modules/content-engine/domain/football-groups.ts`، والمحرك **يرسم** منها بنفسه بلا حد. جدول المجموعة يحتمل ذلك لأنه أربعة صفوف مغلقة، والرسمة وجوابها يخرجان من الصفوف نفسها.

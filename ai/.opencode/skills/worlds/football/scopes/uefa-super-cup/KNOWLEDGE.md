@@ -57,7 +57,7 @@ A single annual fixture that opens the European season. Content must prioritize 
 | 2 | `final-venue` | ملعب النهائي | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 venues) |
 | 3 | `career-path` | مسار اللاعب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
 | 4 | `crest-recognition` | شعار النادي | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 clubs) · Bomb: Match (typed or spoken) |
-| 5 | `iconic-moment` | اللحظة المشهورة | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
+| 5 | `iconic-moment` | مين في اللحظة المشهورة؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
 | 6 | `manager-titles` | المدرب والتتويج | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 7 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 8 | `before-after` | أيهما قبل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
@@ -231,33 +231,49 @@ A single annual fixture that opens the European season. Content must prioritize 
       ],
       "variants": [
         {
-          "key": "full-crest",
-          "name": "الشعار كامل",
-          "brief": "الشعار كما هو"
+          "key": "club-full",
+          "name": "النادي (الشعار كامل)",
+          "brief": "الشعار كامل وواضح",
+          "prompt": "لأي نادي هذا الشعار؟"
         },
         {
-          "key": "crop",
-          "name": "جزء من الشعار",
-          "brief": "قصاصة من الشعار"
+          "key": "club-crop",
+          "name": "النادي (جزء من الشعار)",
+          "brief": "جزء مقرَّب من الشعار",
+          "prompt": "لأي نادي هذا الشعار؟"
         },
         {
-          "key": "silhouette",
-          "name": "ظل الشعار",
-          "brief": "الشعار بلون واحد"
+          "key": "club-silhouette",
+          "name": "النادي (ظل الشعار)",
+          "brief": "ظل الشعار بلون واحد",
+          "prompt": "لأي نادي هذا الشعار؟"
         },
         {
-          "key": "old-crest",
-          "name": "شعار قديم",
-          "brief": "شعار سابق"
+          "key": "club-old",
+          "name": "النادي (شعار قديم)",
+          "brief": "شعار قديم للنادي قبل تحديثه",
+          "prompt": "لأي نادي هذا الشعار؟"
+        },
+        {
+          "key": "country",
+          "name": "بلد النادي",
+          "brief": "الشعار كامل، والمطلوب بلد النادي",
+          "prompt": "من أي بلد هذا النادي؟"
+        },
+        {
+          "key": "city",
+          "name": "مدينة النادي",
+          "brief": "الشعار كامل، والمطلوب مدينة النادي",
+          "prompt": "من أي مدينة هذا النادي؟"
         }
       ],
       "capacity": 200
     },
     {
       "familyKey": "iconic-moment",
-      "name": "اللحظة المشهورة",
-      "description": "لحظة من البطولة يعرفها كل متابع.",
-      "playerSolve": "استرجعها بالاحتفال أو بصوت المعلّق.",
+      "name": "مين في اللحظة المشهورة؟",
+      "description": "صورة من لحظة يعرفها كل متابع لهذا السكوب، والسؤال عن صاحب الصورة لا عن اللحظة. اللحظة هي مصدر الصورة، وهي اللي تخلي الوجه مألوفًا.",
+      "playerSolve": "الوجه أو القميص يكفي؛ اللحظة تساعدك تتذكر، بس الجواب هو الاسم أو النادي.",
       "modality": "image",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -272,24 +288,28 @@ A single annual fixture that opens the European season. Content must prioritize 
       ],
       "variants": [
         {
-          "key": "final-goal",
-          "name": "هدف نهائي",
-          "brief": "هدف حسم نهائيًا"
+          "key": "player-final",
+          "name": "مين اللاعب (لحظة نهائي)",
+          "brief": "صورة من نهائي أو مباراة حاسمة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "comeback",
-          "name": "قلب النتيجة",
-          "brief": "ريمونتادا مشهورة"
+          "key": "player-comeback",
+          "name": "مين اللاعب (ريمونتادا)",
+          "brief": "صورة من ريمونتادا أو قلب نتيجة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "penalty",
-          "name": "ركلات الترجيح",
-          "brief": "لحظة من الترجيح"
+          "key": "player-red-card",
+          "name": "مين اللاعب (طرد مشهور)",
+          "brief": "صورة من طرد غيّر مباراة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "red-card",
-          "name": "طرد",
-          "brief": "طرد غيّر مباراة"
+          "key": "kit-moment",
+          "name": "النادي من القميص في اللحظة",
+          "brief": "صورة من لحظة مشهورة، والمطلوب النادي من القميص",
+          "prompt": "أي نادي هذا قميصه؟"
         }
       ],
       "capacity": 200
@@ -814,7 +834,9 @@ A single annual fixture that opens the European season. Content must prioritize 
           "brief": "الأكثر تتويجًا من قارة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول الألقاب في هذا السكوب. وعدّ الألقاب صالح للميكانيكا: التعادل داخل الخمسة لم يعد مانعًا، والمانع الوحيد أن يتعادل الخامس مع السادس. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-scorers",
@@ -854,7 +876,9 @@ A single annual fixture that opens the European season. Content must prioritize 
           "brief": "هدافو دولة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول هدافي هذا السكوب التاريخيين بأرقام مرتبة وحدٍّ حاسم بين الخامس والسادس. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-biggest-wins",
@@ -894,7 +918,9 @@ A single annual fixture that opens the European season. Content must prioritize 
           "brief": "أكبر عودة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول أكبر الانتصارات بفارق الأهداف. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-host-cities",
@@ -934,7 +960,9 @@ A single annual fixture that opens the European season. Content must prioritize 
           "brief": "الاستضافة بالقارة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول المدن المستضيفة بمقياس مرتب. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "player-photo",
@@ -955,24 +983,40 @@ A single annual fixture that opens the European season. Content must prioritize 
       ],
       "variants": [
         {
-          "key": "current",
-          "name": "لاعب اليوم",
-          "brief": "لاعب من الجيل الحالي"
+          "key": "name-current",
+          "name": "مين اللاعب (لاعب اليوم)",
+          "brief": "لاعب من الجيل الحالي",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "legend",
-          "name": "أسطورة",
-          "brief": "لاعب من التاريخ"
+          "key": "name-legend",
+          "name": "مين اللاعب (أسطورة)",
+          "brief": "لاعب من تاريخ هذا السكوب",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "young",
-          "name": "في بدايته",
-          "brief": "صورة قديمة للاعب"
+          "key": "name-young",
+          "name": "مين اللاعب (في بدايته)",
+          "brief": "صورة قديمة للاعب في أول مسيرته",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "celebration",
-          "name": "لحظة احتفال",
-          "brief": "صورة من احتفال"
+          "key": "name-celebration",
+          "name": "مين اللاعب (لحظة احتفال)",
+          "brief": "صورة من احتفال باللقب أو بهدف",
+          "prompt": "مين هذا اللاعب؟"
+        },
+        {
+          "key": "country-current",
+          "name": "بلد اللاعب (لاعب اليوم)",
+          "brief": "لاعب حالي بقميص نادٍ؛ القميص لا يذكر بلده",
+          "prompt": "من أي بلد هذا اللاعب؟"
+        },
+        {
+          "key": "country-legend",
+          "name": "بلد اللاعب (أسطورة)",
+          "brief": "أسطورة بقميص نادٍ؛ القميص لا يذكر بلده",
+          "prompt": "من أي بلد هذا اللاعب؟"
         }
       ],
       "capacity": 200
@@ -996,24 +1040,28 @@ A single annual fixture that opens the European season. Content must prioritize 
       ],
       "variants": [
         {
-          "key": "current",
-          "name": "مدرب اليوم",
-          "brief": "مدرب حالي"
+          "key": "name-current",
+          "name": "مين المدرب (مدرب اليوم)",
+          "brief": "مدرب من الحقبة الحالية",
+          "prompt": "مين هذا المدرب؟"
         },
         {
-          "key": "historic",
-          "name": "مدرب تاريخي",
-          "brief": "مدرب من حقبة سابقة"
+          "key": "name-historic",
+          "name": "مين المدرب (مدرب تاريخي)",
+          "brief": "مدرب من حقبة سابقة",
+          "prompt": "مين هذا المدرب؟"
         },
         {
-          "key": "foreign",
-          "name": "أجنبي",
-          "brief": "مدرب أجنبي"
+          "key": "name-touchline",
+          "name": "مين المدرب (على الخط)",
+          "brief": "صورة من جانب الملعب",
+          "prompt": "مين هذا المدرب؟"
         },
         {
-          "key": "touchline",
-          "name": "على الخط",
-          "brief": "صورة من جانب الملعب"
+          "key": "country",
+          "name": "بلد المدرب",
+          "brief": "مدرب أجنبي عن هذا السكوب؛ الصورة لا تذكر بلده",
+          "prompt": "من أي بلد هذا المدرب؟"
         }
       ],
       "capacity": 200
@@ -1069,7 +1117,7 @@ A single annual fixture that opens the European season. Content must prioritize 
       ],
       "capacity": 200,
       "status": "paused",
-      "pausedReason": "No composer draws the pitch of flags yet; without one the engine searches the web for a team photo, which shows the answer. Unpause when the composer exists."
+      "pausedReason": "The composer exists — `lineupSvg` draws the pitch with real circular flags, built 2026-11-29 — so the reason recorded here until 2026-11-30 was wrong and would have had someone unpause a family that still cannot be built. What is missing is the data: a club XI for a named season has no single authoritative source, and any eleven chosen without one is a judgement call dressed as a fact. Owner, 2026-11-30: it stays paused until someone supplies the lineups. Unpause when the data exists, not when the composer does."
     },
     {
       "familyKey": "final-opponent",

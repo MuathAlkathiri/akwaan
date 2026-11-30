@@ -3060,6 +3060,87 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
     );
   }
 
+  // توب ٥ keeps its answer in mechanicPayload, not in options: the ranks are
+  // the answer. Without this branch the card showed its title and nothing
+  // else, so there was no way to review one at all.
+  if (mode === "top_5") {
+    const payload = candidate.draft?.mechanicPayload as
+      | {
+          title?: string;
+          rankingBasis?: string;
+          sourceLabel?: string;
+          sourceUrl?: string;
+          asOfDate?: string;
+          entries?: Array<{ id?: string; label?: string; rank?: number | null }>;
+        }
+      | undefined;
+    const entries = payload?.entries ?? [];
+    const ranked = entries
+      .filter((entry) => typeof entry.rank === "number")
+      .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0));
+    const traps = entries.filter((entry) => entry.rank === null);
+
+    return (
+      <div className="space-y-2.5" data-testid="top5-answer-summary">
+        <p className="text-xs font-semibold text-muted-foreground">
+          عشر بطاقات — {ranked.length} مرتّبة و{traps.length} فخ
+        </p>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {ranked.map((entry) => (
+            <div
+              key={entry.id}
+              className="flex items-center gap-2 rounded-lg border border-emerald-500/60 bg-emerald-500/10 px-3 py-2 text-sm font-semibold"
+            >
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/25 font-mono text-xs">
+                {entry.rank}
+              </span>
+              <span>{entry.label ?? "—"}</span>
+            </div>
+          ))}
+          {traps.map((entry) => (
+            <div
+              key={entry.id}
+              className="flex items-center gap-2 rounded-lg border bg-background px-3 py-2 text-sm"
+            >
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-[11px] text-muted-foreground">
+                فخ
+              </span>
+              <span>{entry.label ?? "—"}</span>
+            </div>
+          ))}
+        </div>
+        {/* A ranking with no source and no date is an opinion. A reviewer who
+            cannot see both cannot judge the card. */}
+        <div className="space-y-1 rounded-lg border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+          {payload?.rankingBasis && (
+            <p>
+              <span className="font-semibold">أساس الترتيب:</span>{" "}
+              {payload.rankingBasis}
+            </p>
+          )}
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="font-semibold">المصدر:</span>
+            {payload?.sourceUrl ? (
+              <a
+                href={payload.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-2"
+              >
+                {payload.sourceLabel ?? payload.sourceUrl}
+              </a>
+            ) : (
+              <span className="text-destructive">بلا مصدر</span>
+            )}
+            {payload?.asOfDate && (
+              <span className="font-mono">— قُرئ في {payload.asOfDate}</span>
+            )}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   if (mode === "match") {
     const accepted = answerPayload?.acceptedAnswers ?? [];
     return (

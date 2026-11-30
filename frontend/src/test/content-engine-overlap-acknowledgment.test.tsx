@@ -216,6 +216,7 @@ describe("Content Engine Review — overlap acknowledgment (R4-B)", () => {
     expect(payloadOf(spy)).toEqual({
       expectedRevision: 2,
       explanation: "راجعت التقاطع؛ زاوية اللعب مختلفة",
+      readyPublicationAuthorized: true,
     });
   });
 

@@ -170,7 +170,15 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       );
       expect(BOMB_TASK_GUIDANCE).toContain('two or three seconds of thought');
       expect(BOMB_TASK_GUIDANCE).toContain(
-        'ANSWERS THAT CAN CHANGE MUST BE PINNED TO A DATE',
+        'ANSWERS THAT CAN CHANGE MUST BE PINNED TO A MOMENT IN THE PROMPT',
+      );
+      // The moment belongs in the prompt and is not the clue the bare-prompt
+      // rule forbids: it says which fact is asked, not who is pictured.
+      expect(BOMB_TASK_GUIDANCE).toContain(
+        'The moment is not a clue about the subject',
+      );
+      expect(BOMB_TASK_GUIDANCE).toContain(
+        'NEVER ASK A PICTURED PERSON WHICH CLUB OR NATIONAL TEAM',
       );
       // The old instruction that there were only two shapes is gone.
       expect(BOMB_TASK_GUIDANCE).not.toContain('only two');
@@ -485,7 +493,19 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       );
     });
 
-    it.each(['حاليًا', 'الحين', 'هذا الموسم'])(
+    // One vocabulary of now-words for every mechanic (see NOW_WORDS): the two
+    // lists written a month apart each missed what the other had, so «حتى
+    // اليوم» only warned in a Bomb prompt and «الحين» was unnoticed elsewhere.
+    it.each([
+      'حاليًا',
+      'حالياً',
+      'الحين',
+      'الآن',
+      'هذا الموسم',
+      'هذا العام',
+      'حتى اليوم',
+      'في الوقت الحالي',
+    ])(
       'blocks a question about the present moment (%s), whose answer will change',
       (word) => {
         expect(
@@ -496,29 +516,42 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       },
     );
 
-    // Owner, 2026-11-28: the picture is the question and the prompt is a bare
-    // instruction. Pinning the moment in the prompt used to be the way out of
-    // a changeable answer; it is now the clue the rule forbids, so the way out
-    // is to ask for something the picture names and that keeps its name.
-    it('refuses a prompt that pins a moment, because the date is a clue beside the picture', () => {
+    /**
+     * A moment named in the prompt is allowed, and asked for.
+     *
+     * A screen rule blocking every four-digit number was added on 2026-11-28
+     * and credited to an owner decision never made; the owner caught it on
+     * 2026-11-30. What the bare-prompt rule forbids is a clue that would
+     * answer the question with the picture removed, and a season is not one:
+     * it says which fact is asked, not who is pictured.
+     */
+    it('lets a prompt name the season its answer belongs to', () => {
       const [candidate] = parse({
         angle: 'affiliation',
+        imageKind: 'club-or-brand-mark',
+        imageSubject: 'Arsenal FC crest',
         timeAnchor: 'موسم 2003-04',
+        prompt: 'مين درّب هذا النادي موسم 2003-04؟',
+        acceptedAnswers: ['أرسين فينغر'],
       });
-      const authoring = candidate.authoring as Record<string, unknown>;
-      const dated = {
-        prompt: { ar: 'وش النادي اللي درّبه هذا المدرب موسم 2003-04؟' },
-        answerPayload: { mode: 'match', acceptedAnswers: ['أرسنال'] },
-      };
-      expect(findings(dated, { authoring })).toContain(
-        'BOMB_PROMPT_CARRIES_ITS_OWN_CLUE',
-      );
+      expect(
+        findings(
+          { prompt: { ar: 'مين درّب هذا النادي موسم 2003-04؟' } },
+          { authoring: candidate.authoring as Record<string, unknown> },
+        ),
+      ).toEqual([]);
+    });
 
-      const named = {
-        prompt: { ar: 'مين هذا المدرب؟' },
-        answerPayload: { mode: 'match', acceptedAnswers: ['أرسين فينغر'] },
-      };
-      expect(findings(named)).toEqual([]);
+    // The bare-prompt rule itself — a prompt that would still be answerable
+    // with the picture removed — has no deterministic check, and an epithet
+    // like «صاحب الموسم بلا خسارة» passes this screen. Blocking every date was
+    // a proxy for it and a bad one: it refused the pinning the owner asked
+    // for. Whether that rule can be checked at all, or belongs to review, is
+    // the owner's call.
+    it('does not pretend to catch an epithet that names the subject', () => {
+      expect(
+        findings({ prompt: { ar: 'مين هذا المدرب صاحب الموسم بلا خسارة؟' } }),
+      ).toEqual([]);
     });
 
     it('warns when the item names a moment its prompt never mentions', () => {
@@ -551,13 +584,91 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       // "من أي بلد هذا المدرب؟" was the one card in that batch that kept its
       // picture, and a crest answers for itself rather than for someone beside
       // it.
-      expect(findings({ prompt: { ar: 'من أي بلد هذا المدرب؟' } })).not.toContain(
-        'BOMB_ANSWER_WORN_IN_THE_PICTURE',
-      );
-      expect(findings({ prompt: { ar: 'لأي نادي هذا الشعار؟' } })).not.toContain(
-        'BOMB_ANSWER_WORN_IN_THE_PICTURE',
-      );
+      expect(
+        findings({ prompt: { ar: 'من أي بلد هذا المدرب؟' } }),
+      ).not.toContain('BOMB_ANSWER_WORN_IN_THE_PICTURE');
+      expect(
+        findings({ prompt: { ar: 'لأي نادي هذا الشعار؟' } }),
+      ).not.toContain('BOMB_ANSWER_WORN_IN_THE_PICTURE');
     });
+
+    // The wording rule reads Arabic, so it only catches the shapes it knows.
+    // The angle is declared beside the candidate, so a person asked for a club
+    // is caught whatever words were chosen for it.
+    it.each(['affiliation', 'moved'])(
+      'blocks the "%s" angle on a picture of a person, whatever the wording',
+      (angle) => {
+        const [candidate] = parse({
+          angle,
+          prompt: { ar: 'وين كان قبل؟' } as unknown as string,
+        });
+        expect(
+          findings(
+            { prompt: { ar: 'وين كان قبل؟' } },
+            { authoring: candidate.authoring as Record<string, unknown> },
+          ),
+        ).toContain('BOMB_ANGLE_NOT_FOR_A_PICTURED_PERSON');
+      },
+    );
+
+    it('leaves those angles alone when the picture is not a person', () => {
+      const [candidate] = parse({
+        angle: 'affiliation',
+        imageKind: 'club-or-brand-mark',
+        imageSubject: 'Real Madrid CF crest',
+        prompt: 'لأي نادي هذا الشعار؟',
+        acceptedAnswers: ['ريال مدريد'],
+      });
+      expect(
+        findings(
+          { prompt: { ar: 'لأي نادي هذا الشعار؟' } },
+          { authoring: candidate.authoring as Record<string, unknown> },
+        ),
+      ).not.toContain('BOMB_ANGLE_NOT_FOR_A_PICTURED_PERSON');
+    });
+
+    it('leaves the angles a pictured person can carry alone', () => {
+      const [candidate] = parse({ angle: 'origin' });
+      expect(
+        findings(
+          { prompt: { ar: 'من أي بلد هذا اللاعب؟' } },
+          { authoring: candidate.authoring as Record<string, unknown> },
+        ),
+      ).toEqual([]);
+    });
+
+    // A template that fixes its question leaves the generator only the
+    // subject. A prompt that came back different is a question nobody asked
+    // for, and its answer may not even be about the picture that was found.
+    it('holds a slot to the question its template fixed', () => {
+      const [candidate] = parse();
+      const authoring = {
+        ...(candidate.authoring as Record<string, unknown>),
+        assignedSlot: { variantPrompt: 'مين هذا اللاعب؟' },
+      };
+      expect(
+        findings({ prompt: { ar: 'من أي بلد هذا اللاعب؟' } }, { authoring }),
+      ).toContain('FIXED_PROMPT_NOT_USED');
+      expect(
+        findings({ prompt: { ar: 'مين هذا اللاعب؟' } }, { authoring }),
+      ).not.toContain('FIXED_PROMPT_NOT_USED');
+    });
+
+    it('does not mind the spacing and letter forms grading already folds', () => {
+      const [candidate] = parse();
+      const authoring = {
+        ...(candidate.authoring as Record<string, unknown>),
+        assignedSlot: { variantPrompt: 'مين هذا اللاعب؟' },
+      };
+      expect(
+        findings({ prompt: { ar: '  مين هذا اللاعب ؟ ' } }, { authoring }),
+      ).not.toContain('FIXED_PROMPT_NOT_USED');
+    });
+
+    // The instructions and the catalogue templates are read through this same
+    // screen, for every mechanic and every Scope, in
+    // engine-rules-consistency.spec.ts — the drift of 2026-11-28/29 is guarded
+    // there rather than here.
 
     it('blocks a prompt too long to read at a glance', () => {
       const long = 'من هذا المدرب الذي '.repeat(5);

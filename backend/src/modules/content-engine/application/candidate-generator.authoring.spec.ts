@@ -808,6 +808,11 @@ describe('buildPrompt', () => {
       multiple_choice: 'mc-v2',
       closest: 'closest-v3',
       match: 'combo-v1',
+      // توب ٥ has a version and no schema, which is the point of it: every
+      // family of it is composed from a ranked table, the batch is fully
+      // composed, and the model is never called. The version exists only so
+      // the request hash changes when the composition does.
+      top_5: 'top5-v1',
     });
     expect(RYO_CANDIDATE_SCHEMA).toBeDefined();
     expect(CLOSEST_CANDIDATE_SCHEMA).toBeDefined();
@@ -889,7 +894,10 @@ describe('generator capability guard', () => {
         jobId: 'job-unsupported',
         leaseEpoch: 1,
         attempt: 1,
-        context: context({ mechanicKey: 'top-5' }),
+        // Any mechanic absent from MECHANIC_ANSWER_MODES. توب ٥ stood here
+        // until 2026-11-30, when it became generatable: every family of it is
+        // composed from a ranked table the engine holds.
+        context: context({ mechanicKey: 'guess-your-teammate' }),
         count: 1,
       }),
     ).rejects.toMatchObject({ code: 'MECHANIC_NOT_GENERATABLE' });

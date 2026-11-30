@@ -113,7 +113,7 @@ function Balance({ balance }: { balance?: number }) {
           ) : balance >= 3 ? (
             <>
               عندك{" "}
-              <span className="font-body font-bold tabular-nums">{balance}</span>{" "}
+              <span className="font-body font-bold akwaan-numeral">{balance}</span>{" "}
               {arabicNoun(balance, ARABIC_NOUNS.match)}
             </>
           ) : (

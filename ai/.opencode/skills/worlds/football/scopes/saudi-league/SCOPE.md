@@ -22,7 +22,7 @@
 | 8 | `derby-pairing` | الديربي | Text Layout | `multiple_choice` |
 | 9 | `odd-club-out` | النادي الشاذ | Text Layout | `multiple_choice` |
 | 10 | `before-after` | أيهما قبل | Text Layout | `multiple_choice` |
-| 11 | `iconic-moment` | اللحظة المشهورة | Image | `multiple_choice, match` |
+| 11 | `iconic-moment` | مين في اللحظة المشهورة؟ | Image | `multiple_choice, match` |
 | 12 | `kit-colours` | ألوان القميص | Image | `multiple_choice, match` |
 | 13 | `title-count-choice` | كم بطولة | Text Layout | `multiple_choice, closest` |
 | 14 | `season-goals-choice` | كم هدف في موسم | Text Layout | `multiple_choice, closest` |
@@ -44,3 +44,8 @@
 | 30 | `season-runner-up` | وصيف الموسم | Text Layout | `multiple_choice` |
 | 31 | `season-top-scorer` | هداف الموسم | Text Layout | `multiple_choice` |
 | 32 | `top-scorer-club` | نادي الهداف | Text Layout | `multiple_choice` |
+| 33 | `top5-season-points` | أكثر 5 نقاطًا في موسم | Text Layout | `ranking` |
+| 34 | `top5-season-wins` | أكثر 5 انتصارًا في موسم | Text Layout | `ranking` |
+| 35 | `top5-season-goals-for` | أكثر 5 تسجيلًا في موسم | Text Layout | `ranking` |
+| 36 | `top5-season-goals-against` | أقل 5 استقبالًا في موسم | Text Layout | `ranking` |
+| 37 | `top5-season-goal-difference` | أفضل 5 فارق أهداف في موسم | Text Layout | `ranking` |

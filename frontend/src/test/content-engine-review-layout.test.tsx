@@ -777,6 +777,82 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     });
   });
 
+  /**
+   * توب ٥ keeps its answer in `mechanicPayload`, so until 2026-11-30 the
+   * review body fell past every branch and returned null: a reviewer saw the
+   * title and nothing else, and could not judge a single card.
+   */
+  it("shows a Top 5 card's ranks, traps and source", async () => {
+    const payload = {
+      variant: "keep-or-give",
+      title: "أكثر الهدافين في تاريخ الدوري الإنجليزي الممتاز",
+      rankingBasis: "أهداف الدوري الإنجليزي الممتاز وحده منذ موسم 1992-1993",
+      sourceLabel: "ويكيبيديا — قائمة هدافي الدوري الإنجليزي الممتاز",
+      sourceUrl: "https://en.wikipedia.org/wiki/List_of_Premier_League_top_scorers",
+      asOfDate: "2026-09-23",
+      entries: [
+        { id: "t1", label: "تييري هنري", rank: null },
+        { id: "r2", label: "هاري كين", rank: 2 },
+        { id: "r1", label: "آلان شيرر", rank: 1 },
+        { id: "t2", label: "سيرجيو أغويرو", rank: null },
+        { id: "r3", label: "واين روني", rank: 3 },
+        { id: "t3", label: "فرانك لامبارد", rank: null },
+        { id: "r4", label: "محمد صلاح", rank: 4 },
+        { id: "t4", label: "روبي فاولر", rank: null },
+        { id: "r5", label: "آندي كول", rank: 5 },
+        { id: "t5", label: "جيرمين ديفو", rank: null },
+      ],
+    };
+    renderWorkspace([
+      mockCandidate("cid-1", payload.title, {
+        draft: {
+          prompt: { ar: payload.title },
+          answerPayload: { mode: "top_5" },
+          mechanicPayload: payload,
+        } as never,
+      }),
+    ]);
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const body = await screen.findByTestId("top5-answer-summary");
+
+    // Every one of the ten is on screen, whatever order they were handed out
+    // in: a reviewer judges the whole card, not the five that count.
+    for (const entry of payload.entries) {
+      expect(body.textContent).toContain(entry.label);
+    }
+    expect(body.textContent).toContain("5 مرتّبة");
+    expect(body.textContent).toContain("5 فخ");
+
+    // A ranking with no source is an opinion, so both the source and the day
+    // it was read have to be visible without opening anything.
+    const link = body.querySelector("a");
+    expect(link?.getAttribute("href")).toBe(payload.sourceUrl);
+    expect(body.textContent).toContain(payload.asOfDate);
+    expect(body.textContent).toContain(payload.rankingBasis);
+  });
+
+  it("says so when a Top 5 card carries no source", async () => {
+    renderWorkspace([
+      mockCandidate("cid-1", "ترتيب بلا مصدر", {
+        draft: {
+          prompt: { ar: "ترتيب بلا مصدر" },
+          answerPayload: { mode: "top_5" },
+          mechanicPayload: {
+            variant: "keep-or-give",
+            title: "ترتيب بلا مصدر",
+            entries: [{ id: "r1", label: "أول", rank: 1 }],
+          },
+        } as never,
+      }),
+    ]);
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const body = await screen.findByTestId("top5-answer-summary");
+    expect(body.textContent).toContain("بلا مصدر");
+    expect(body.querySelector("a")).toBeNull();
+  });
+
   it("blocks approval when duplicate screening is blocking", async () => {
     renderWorkspace([mockCandidate("cid-1", "السؤال الأول", { findings: [{ code: "PROVEN_DUPLICATE_IN_SCOPE", severity: "blocking", message: "duplicate" }] })]);
     await openReview(); fireEvent.click(screen.getByTestId("candidate-row-cid-1"));

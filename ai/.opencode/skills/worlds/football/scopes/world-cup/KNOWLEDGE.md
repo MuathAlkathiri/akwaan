@@ -49,7 +49,7 @@ FIFA sources and authoritative match records; label the exact edition.
 | 2 | `final-venue` | ملعب النهائي | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 venues) |
 | 3 | `career-path` | مسار اللاعب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
 | 4 | `flag-recognition` | العلم أو القميص | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 teams) · Bomb: Match (typed or spoken) |
-| 5 | `iconic-moment` | اللحظة المشهورة | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
+| 5 | `iconic-moment` | مين في اللحظة المشهورة؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
 | 6 | `manager-titles` | المدرب والتتويج | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 7 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 8 | `before-after` | أيهما قبل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
@@ -77,6 +77,7 @@ FIFA sources and authoritative match records; label the exact edition.
 | 30 | `edition-winner` | بطل المونديال | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 31 | `group-qualifiers` | المتأهل من المجموعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 32 | `group-missing-side` | الناقص من الجدول | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
+| 33 | `squad-edition` | هذي التشكيلة في أي مونديال؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
 
 ---
 
@@ -248,13 +249,15 @@ FIFA sources and authoritative match records; label the exact edition.
           "brief": "شعار الاتحاد"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "A flag or a national kit asked \"whose is this?\" is a geography question wearing football clothes, and it belongs to the geography World. The owner asked for this on 2026-11-27 and it was replaced then by the knockout-path, group-qualifier and lineup-edition families; pausing the family itself was missed until the rules audit of 2026-11-30."
     },
     {
       "familyKey": "iconic-moment",
-      "name": "اللحظة المشهورة",
-      "description": "لحظة من البطولة يعرفها كل متابع.",
-      "playerSolve": "استرجعها بالاحتفال أو بصوت المعلّق.",
+      "name": "مين في اللحظة المشهورة؟",
+      "description": "صورة من لحظة يعرفها كل متابع لهذا السكوب، والسؤال عن صاحب الصورة لا عن اللحظة. اللحظة هي مصدر الصورة، وهي اللي تخلي الوجه مألوفًا.",
+      "playerSolve": "الوجه أو القميص يكفي؛ اللحظة تساعدك تتذكر، بس الجواب هو الاسم أو النادي.",
       "modality": "image",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -269,24 +272,28 @@ FIFA sources and authoritative match records; label the exact edition.
       ],
       "variants": [
         {
-          "key": "final-goal",
-          "name": "هدف نهائي",
-          "brief": "هدف حسم نهائيًا"
+          "key": "player-final",
+          "name": "مين اللاعب (لحظة نهائي)",
+          "brief": "صورة من نهائي أو مباراة حاسمة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "comeback",
-          "name": "قلب النتيجة",
-          "brief": "ريمونتادا مشهورة"
+          "key": "player-comeback",
+          "name": "مين اللاعب (ريمونتادا)",
+          "brief": "صورة من ريمونتادا أو قلب نتيجة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "penalty",
-          "name": "ركلات الترجيح",
-          "brief": "لحظة من الترجيح"
+          "key": "player-red-card",
+          "name": "مين اللاعب (طرد مشهور)",
+          "brief": "صورة من طرد غيّر مباراة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "red-card",
-          "name": "طرد",
-          "brief": "طرد غيّر مباراة"
+          "key": "kit-moment",
+          "name": "النادي من القميص في اللحظة",
+          "brief": "صورة من لحظة مشهورة، والمطلوب النادي من القميص",
+          "prompt": "أي نادي هذا قميصه؟"
         }
       ],
       "capacity": 200
@@ -851,7 +858,9 @@ FIFA sources and authoritative match records; label the exact edition.
           "brief": "الأكثر تتويجًا من قارة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول الألقاب في هذا السكوب. وعدّ الألقاب صالح للميكانيكا: التعادل داخل الخمسة لم يعد مانعًا، والمانع الوحيد أن يتعادل الخامس مع السادس. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-scorers",
@@ -891,7 +900,9 @@ FIFA sources and authoritative match records; label the exact edition.
           "brief": "هدافو دولة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول هدافي هذا السكوب التاريخيين بأرقام مرتبة وحدٍّ حاسم بين الخامس والسادس. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-appearances",
@@ -931,7 +942,9 @@ FIFA sources and authoritative match records; label the exact edition.
           "brief": "أكثر الحراس مشاركة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول أكثر اللاعبين مباريات في هذا السكوب. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-biggest-wins",
@@ -971,7 +984,9 @@ FIFA sources and authoritative match records; label the exact edition.
           "brief": "أكبر عودة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول أكبر الانتصارات بفارق الأهداف. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-host-cities",
@@ -1011,7 +1026,9 @@ FIFA sources and authoritative match records; label the exact edition.
           "brief": "الاستضافة بالقارة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول المدن المستضيفة بمقياس مرتب. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "player-photo",
@@ -1032,24 +1049,28 @@ FIFA sources and authoritative match records; label the exact edition.
       ],
       "variants": [
         {
-          "key": "current",
-          "name": "لاعب اليوم",
-          "brief": "لاعب من الجيل الحالي"
+          "key": "name-current",
+          "name": "مين اللاعب (لاعب اليوم)",
+          "brief": "لاعب من الجيل الحالي",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "legend",
-          "name": "أسطورة",
-          "brief": "لاعب من التاريخ"
+          "key": "name-legend",
+          "name": "مين اللاعب (أسطورة)",
+          "brief": "لاعب من تاريخ هذا السكوب",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "young",
-          "name": "في بدايته",
-          "brief": "صورة قديمة للاعب"
+          "key": "name-young",
+          "name": "مين اللاعب (في بدايته)",
+          "brief": "صورة قديمة للاعب في أول مسيرته",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "celebration",
-          "name": "لحظة احتفال",
-          "brief": "صورة من احتفال"
+          "key": "name-celebration",
+          "name": "مين اللاعب (لحظة احتفال)",
+          "brief": "صورة من احتفال باللقب أو بهدف",
+          "prompt": "مين هذا اللاعب؟"
         }
       ],
       "capacity": 200
@@ -1073,24 +1094,22 @@ FIFA sources and authoritative match records; label the exact edition.
       ],
       "variants": [
         {
-          "key": "current",
-          "name": "مدرب اليوم",
-          "brief": "مدرب حالي"
+          "key": "name-current",
+          "name": "مين المدرب (مدرب اليوم)",
+          "brief": "مدرب من الحقبة الحالية",
+          "prompt": "مين هذا المدرب؟"
         },
         {
-          "key": "historic",
-          "name": "مدرب تاريخي",
-          "brief": "مدرب من حقبة سابقة"
+          "key": "name-historic",
+          "name": "مين المدرب (مدرب تاريخي)",
+          "brief": "مدرب من حقبة سابقة",
+          "prompt": "مين هذا المدرب؟"
         },
         {
-          "key": "foreign",
-          "name": "أجنبي",
-          "brief": "مدرب أجنبي"
-        },
-        {
-          "key": "touchline",
-          "name": "على الخط",
-          "brief": "صورة من جانب الملعب"
+          "key": "name-touchline",
+          "name": "مين المدرب (على الخط)",
+          "brief": "صورة من جانب الملعب",
+          "prompt": "مين هذا المدرب؟"
         }
       ],
       "capacity": 200
@@ -1375,6 +1394,39 @@ FIFA sources and authoritative match records; label the exact edition.
         }
       ],
       "capacity": 39
+    },
+    {
+      "familyKey": "squad-edition",
+      "name": "هذي التشكيلة في أي مونديال؟",
+      "description": "تشكيلة منتخب كما بدأت مباراة فعلية في المونديال، مرسومة على الملعب بمراكزها، والبطاقة تظهر الدور فقط — لا السنة ولا الخصم ولا اسم المنتخب. واللاعب يحدد النسخة. أي مباراة موثّقة تصلح: نهائي أو نصف نهائي أو دور مجموعات.",
+      "playerSolve": "اقرأ الوجوه المألوفة وحدّد الحقبة، ثم ضيّقها باللاعب اللي ما لعب إلا نسخة وحدة.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "edition-year",
+          "name": "سنة المونديال",
+          "brief": "المطلوب سنة النسخة",
+          "prompt": "هذي التشكيلة في أي مونديال؟"
+        },
+        {
+          "key": "host-country",
+          "name": "بلد المونديال",
+          "brief": "المطلوب البلد المستضيف؛ تتخطى النسخ المشتركة الاستضافة والنسخة اللي استضافها نفس المنتخب",
+          "prompt": "هذي التشكيلة في مونديال أي بلد؟"
+        }
+      ],
+      "capacity": 60
     }
   ]
 }

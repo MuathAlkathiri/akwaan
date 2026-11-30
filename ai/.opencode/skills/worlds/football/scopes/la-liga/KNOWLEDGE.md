@@ -57,7 +57,7 @@ The premier men's football league in Spain. Content must prioritize league ident
 | 8 | `derby-pairing` | الديربي | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 clubs) |
 | 9 | `odd-club-out` | النادي الشاذ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 clubs) |
 | 10 | `before-after` | أيهما قبل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
-| 11 | `iconic-moment` | اللحظة المشهورة | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
+| 11 | `iconic-moment` | مين في اللحظة المشهورة؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
 | 12 | `kit-colours` | ألوان القميص | DO_NOT_FORCE | **GOOD** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 clubs) · Bomb: Match (typed or spoken) |
 | 13 | `title-count-choice` | كم بطولة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | Text Layout | Multiple Choice (4 numbers) |
 | 14 | `season-goals-choice` | كم هدف في موسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | Text Layout | Multiple Choice (4 numbers) |
@@ -78,6 +78,11 @@ The premier men's football league in Spain. Content must prioritize league ident
 | 29 | `season-champion` | بطل الموسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 30 | `season-top-scorer` | هداف الموسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 31 | `top-scorer-club` | نادي الهداف | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 32 | `top5-season-points` | أكثر 5 نقاطًا في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 33 | `top5-season-wins` | أكثر 5 انتصارًا في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 34 | `top5-season-goals-for` | أكثر 5 تسجيلًا في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 35 | `top5-season-goals-against` | أقل 5 استقبالًا في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
+| 36 | `top5-season-goal-difference` | أفضل 5 فارق أهداف في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 
 ---
 
@@ -189,24 +194,34 @@ The premier men's football league in Spain. Content must prioritize league ident
       ],
       "variants": [
         {
-          "key": "full-crest",
-          "name": "الشعار كامل",
-          "brief": "الشعار كما هو"
+          "key": "club-full",
+          "name": "النادي (الشعار كامل)",
+          "brief": "الشعار كامل وواضح",
+          "prompt": "لأي نادي هذا الشعار؟"
         },
         {
-          "key": "crop",
-          "name": "جزء من الشعار",
-          "brief": "قصاصة من الشعار"
+          "key": "club-crop",
+          "name": "النادي (جزء من الشعار)",
+          "brief": "جزء مقرَّب من الشعار",
+          "prompt": "لأي نادي هذا الشعار؟"
         },
         {
-          "key": "silhouette",
-          "name": "ظل الشعار",
-          "brief": "الشعار بلون واحد"
+          "key": "club-silhouette",
+          "name": "النادي (ظل الشعار)",
+          "brief": "ظل الشعار بلون واحد",
+          "prompt": "لأي نادي هذا الشعار؟"
         },
         {
-          "key": "old-crest",
-          "name": "شعار قديم",
-          "brief": "شعار سابق للنادي"
+          "key": "club-old",
+          "name": "النادي (شعار قديم)",
+          "brief": "شعار قديم للنادي قبل تحديثه",
+          "prompt": "لأي نادي هذا الشعار؟"
+        },
+        {
+          "key": "city",
+          "name": "مدينة النادي",
+          "brief": "الشعار كامل، والمطلوب مدينة النادي",
+          "prompt": "من أي مدينة هذا النادي؟"
         }
       ],
       "capacity": 200
@@ -230,24 +245,34 @@ The premier men's football league in Spain. Content must prioritize league ident
       ],
       "variants": [
         {
-          "key": "exterior",
-          "name": "من الخارج",
-          "brief": "واجهة الملعب"
+          "key": "name-exterior",
+          "name": "اسم الملعب (واجهة)",
+          "brief": "واجهة الملعب من الخارج؛ لا لافتة تحمل الاسم",
+          "prompt": "وش اسم هذا الملعب؟"
         },
         {
-          "key": "stand",
-          "name": "مدرج مميز",
-          "brief": "مدرج يعرفه المشجع"
+          "key": "name-aerial",
+          "name": "اسم الملعب (لقطة علوية)",
+          "brief": "لقطة علوية تُظهر الشكل المميّز",
+          "prompt": "وش اسم هذا الملعب؟"
         },
         {
-          "key": "aerial",
-          "name": "من فوق",
-          "brief": "لقطة علوية"
+          "key": "club-stand",
+          "name": "نادي الملعب (مدرج)",
+          "brief": "مدرج يعرفه المشجع؛ لا شعار ولا اسم مقروء",
+          "prompt": "وش النادي صاحب هذا الملعب؟"
         },
         {
-          "key": "night",
-          "name": "تحت الأضواء",
-          "brief": "مباراة ليلية"
+          "key": "club-night",
+          "name": "نادي الملعب (مباراة ليلية)",
+          "brief": "الملعب تحت الأضواء؛ لا شعار ولا اسم مقروء",
+          "prompt": "وش النادي صاحب هذا الملعب؟"
+        },
+        {
+          "key": "city",
+          "name": "مدينة الملعب",
+          "brief": "واجهة أو لقطة علوية، والمطلوب المدينة",
+          "prompt": "في أي مدينة هذا الملعب؟"
         }
       ],
       "capacity": 200
@@ -494,9 +519,9 @@ The premier men's football league in Spain. Content must prioritize league ident
     },
     {
       "familyKey": "iconic-moment",
-      "name": "اللحظة المشهورة",
-      "description": "لحظة يعرفها كل متابع، واللاعب يحدد صاحبها أو موسمها.",
-      "playerSolve": "اللحظات الكبيرة قليلة؛ استرجعها بالاحتفال أو المعلّق.",
+      "name": "مين في اللحظة المشهورة؟",
+      "description": "صورة من لحظة يعرفها كل متابع لهذا السكوب، والسؤال عن صاحب الصورة لا عن اللحظة. اللحظة هي مصدر الصورة، وهي اللي تخلي الوجه مألوفًا.",
+      "playerSolve": "الوجه أو القميص يكفي؛ اللحظة تساعدك تتذكر، بس الجواب هو الاسم أو النادي.",
       "modality": "image",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -511,24 +536,28 @@ The premier men's football league in Spain. Content must prioritize league ident
       ],
       "variants": [
         {
-          "key": "celebration",
-          "name": "الاحتفال",
-          "brief": "احتفال ارتبط بلاعب"
+          "key": "player-final",
+          "name": "مين اللاعب (لحظة نهائي)",
+          "brief": "صورة من نهائي أو مباراة حاسمة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "last-minute",
-          "name": "هدف قاتل",
-          "brief": "هدف في الوقت الأخير"
+          "key": "player-comeback",
+          "name": "مين اللاعب (ريمونتادا)",
+          "brief": "صورة من ريمونتادا أو قلب نتيجة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "comeback",
-          "name": "ريمونتادا",
-          "brief": "قلب النتيجة"
+          "key": "player-red-card",
+          "name": "مين اللاعب (طرد مشهور)",
+          "brief": "صورة من طرد غيّر مباراة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "farewell",
-          "name": "وداع",
-          "brief": "مباراة وداع لاعب"
+          "key": "kit-moment",
+          "name": "النادي من القميص في اللحظة",
+          "brief": "صورة من لحظة مشهورة، والمطلوب النادي من القميص",
+          "prompt": "أي نادي هذا قميصه؟"
         }
       ],
       "capacity": 200
@@ -552,24 +581,22 @@ The premier men's football league in Spain. Content must prioritize league ident
       ],
       "variants": [
         {
-          "key": "home",
-          "name": "القميص الأساسي",
-          "brief": "ألوان الأرض"
+          "key": "club-home",
+          "name": "النادي من قميص الأرض",
+          "brief": "قميص الأرض؛ لا اسم نادٍ مقروء ولا شعار واضح",
+          "prompt": "أي نادي هذا قميصه؟"
         },
         {
-          "key": "away",
-          "name": "القميص الاحتياطي",
-          "brief": "ألوان الخارج"
+          "key": "club-away",
+          "name": "النادي من قميص الخارج",
+          "brief": "قميص الخارج، وهو أقل شهرة فأصعب",
+          "prompt": "أي نادي هذا قميصه؟"
         },
         {
-          "key": "stripes",
-          "name": "المقلّم",
-          "brief": "قميص بخطوط"
-        },
-        {
-          "key": "classic",
-          "name": "قميص كلاسيكي",
-          "brief": "قميص من حقبة سابقة"
+          "key": "club-classic",
+          "name": "النادي من قميص قديم",
+          "brief": "قميص من حقبة سابقة يعرفه المتابع القديم",
+          "prompt": "أي نادي هذا قميصه؟"
         }
       ],
       "capacity": 200
@@ -934,7 +961,9 @@ The premier men's football league in Spain. Content must prioritize league ident
           "brief": "الأكثر حلولًا ثانيًا"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول ألقاب أندية هذا السكوب. وعدّ الألقاب صالح للميكانيكا: التعادل داخل الخمسة لم يعد مانعًا، والمانع الوحيد أن يتعادل الخامس مع السادس. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-scorers",
@@ -974,7 +1003,8 @@ The premier men's football league in Spain. Content must prioritize league ident
           "brief": "أكثر الأجانب تسجيلًا"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "active"
     },
     {
       "familyKey": "top5-appearances",
@@ -1014,7 +1044,9 @@ The premier men's football league in Spain. Content must prioritize league ident
           "brief": "أكثر المدربين مباريات"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول أكثر اللاعبين مباريات في هذا السكوب. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-transfer-fees",
@@ -1054,7 +1086,9 @@ The premier men's football league in Spain. Content must prioritize league ident
           "brief": "أغلى الصفقات الخارجة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول أغلى صفقات هذا السكوب. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-stadium-size",
@@ -1094,7 +1128,9 @@ The premier men's football league in Spain. Content must prioritize league ident
           "brief": "أعلى معدل حضور"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول سعات ملاعب أندية هذا السكوب. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "player-photo",
@@ -1115,24 +1151,40 @@ The premier men's football league in Spain. Content must prioritize league ident
       ],
       "variants": [
         {
-          "key": "current",
-          "name": "لاعب اليوم",
-          "brief": "لاعب من الجيل الحالي"
+          "key": "name-current",
+          "name": "مين اللاعب (لاعب اليوم)",
+          "brief": "لاعب من الجيل الحالي",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "legend",
-          "name": "أسطورة",
-          "brief": "لاعب من التاريخ"
+          "key": "name-legend",
+          "name": "مين اللاعب (أسطورة)",
+          "brief": "لاعب من تاريخ هذا السكوب",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "young",
-          "name": "في بدايته",
-          "brief": "صورة قديمة للاعب"
+          "key": "name-young",
+          "name": "مين اللاعب (في بدايته)",
+          "brief": "صورة قديمة للاعب في أول مسيرته",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "celebration",
-          "name": "لحظة احتفال",
-          "brief": "صورة من احتفال"
+          "key": "name-celebration",
+          "name": "مين اللاعب (لحظة احتفال)",
+          "brief": "صورة من احتفال باللقب أو بهدف",
+          "prompt": "مين هذا اللاعب؟"
+        },
+        {
+          "key": "country-current",
+          "name": "بلد اللاعب (لاعب اليوم)",
+          "brief": "لاعب حالي بقميص نادٍ؛ القميص لا يذكر بلده",
+          "prompt": "من أي بلد هذا اللاعب؟"
+        },
+        {
+          "key": "country-legend",
+          "name": "بلد اللاعب (أسطورة)",
+          "brief": "أسطورة بقميص نادٍ؛ القميص لا يذكر بلده",
+          "prompt": "من أي بلد هذا اللاعب؟"
         }
       ],
       "capacity": 200
@@ -1156,24 +1208,28 @@ The premier men's football league in Spain. Content must prioritize league ident
       ],
       "variants": [
         {
-          "key": "current",
-          "name": "مدرب اليوم",
-          "brief": "مدرب حالي"
+          "key": "name-current",
+          "name": "مين المدرب (مدرب اليوم)",
+          "brief": "مدرب من الحقبة الحالية",
+          "prompt": "مين هذا المدرب؟"
         },
         {
-          "key": "historic",
-          "name": "مدرب تاريخي",
-          "brief": "مدرب من حقبة سابقة"
+          "key": "name-historic",
+          "name": "مين المدرب (مدرب تاريخي)",
+          "brief": "مدرب من حقبة سابقة",
+          "prompt": "مين هذا المدرب؟"
         },
         {
-          "key": "foreign",
-          "name": "أجنبي",
-          "brief": "مدرب أجنبي"
+          "key": "name-touchline",
+          "name": "مين المدرب (على الخط)",
+          "brief": "صورة من جانب الملعب",
+          "prompt": "مين هذا المدرب؟"
         },
         {
-          "key": "touchline",
-          "name": "على الخط",
-          "brief": "صورة من جانب الملعب"
+          "key": "country",
+          "name": "بلد المدرب",
+          "brief": "مدرب أجنبي عن هذا السكوب؛ الصورة لا تذكر بلده",
+          "prompt": "من أي بلد هذا المدرب؟"
         }
       ],
       "capacity": 200
@@ -1229,7 +1285,7 @@ The premier men's football league in Spain. Content must prioritize league ident
       ],
       "capacity": 200,
       "status": "paused",
-      "pausedReason": "No composer draws the pitch of flags yet; without one the engine searches the web for a team photo, which shows the answer. Unpause when the composer exists."
+      "pausedReason": "The composer exists — `lineupSvg` draws the pitch with real circular flags, built 2026-11-29 — so the reason recorded here until 2026-11-30 was wrong and would have had someone unpause a family that still cannot be built. What is missing is the data: a club XI for a named season has no single authoritative source, and any eleven chosen without one is a judgement call dressed as a fact. Owner, 2026-11-30: it stays paused until someone supplies the lineups. Unpause when the data exists, not when the composer does."
     },
     {
       "familyKey": "season-champion",
@@ -1350,6 +1406,126 @@ The premier men's football league in Spain. Content must prioritize league ident
         }
       ],
       "capacity": 36
+    },
+    {
+      "familyKey": "top5-season-points",
+      "name": "أكثر 5 نقاطًا في موسم",
+      "description": "قائمة أكثر خمسة أندية جمعًا للنقاط في موسم واحد.",
+      "playerSolve": "ابدأ بالبطل ووصيفه، ثم نازع على المركزين الأخيرين.",
+      "modality": "text",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "one-season",
+          "name": "موسم واحد",
+          "brief": "جدول موسم مكتمل"
+        }
+      ]
+    },
+    {
+      "familyKey": "top5-season-wins",
+      "name": "أكثر 5 انتصارًا في موسم",
+      "description": "قائمة أكثر خمسة أندية تحقيقًا للانتصارات في موسم واحد.",
+      "playerSolve": "قريب من ترتيب النقاط لكن التعادلات تخلخله.",
+      "modality": "text",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "one-season",
+          "name": "موسم واحد",
+          "brief": "جدول موسم مكتمل"
+        }
+      ]
+    },
+    {
+      "familyKey": "top5-season-goals-for",
+      "name": "أكثر 5 تسجيلًا في موسم",
+      "description": "قائمة أكثر خمسة أندية تسجيلًا للأهداف في موسم واحد.",
+      "playerSolve": "الهجوم لا يتبع الترتيب دائمًا؛ فكّر في الأندية الهجومية.",
+      "modality": "text",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "one-season",
+          "name": "موسم واحد",
+          "brief": "جدول موسم مكتمل"
+        }
+      ]
+    },
+    {
+      "familyKey": "top5-season-goals-against",
+      "name": "أقل 5 استقبالًا في موسم",
+      "description": "قائمة أقل خمسة أندية استقبالًا للأهداف في موسم واحد.",
+      "playerSolve": "ادفاعًا لا هجومًا: نادٍ متوسط الترتيب قد يسبق بطلًا.",
+      "modality": "text",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "one-season",
+          "name": "موسم واحد",
+          "brief": "جدول موسم مكتمل"
+        }
+      ]
+    },
+    {
+      "familyKey": "top5-season-goal-difference",
+      "name": "أفضل 5 فارق أهداف في موسم",
+      "description": "قائمة أفضل خمسة أندية من حيث فارق الأهداف في موسم واحد.",
+      "playerSolve": "يجمع الهجوم والدفاع، فيقارب القمة ويفترق عند الذيل.",
+      "modality": "text",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "top-5": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "ranking"
+      ],
+      "variants": [
+        {
+          "key": "one-season",
+          "name": "موسم واحد",
+          "brief": "جدول موسم مكتمل"
+        }
+      ]
     }
   ]
 }

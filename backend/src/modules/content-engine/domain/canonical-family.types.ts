@@ -79,6 +79,18 @@ export interface FamilyVariant {
   name: string;
   /** What this template is, in a sentence the generator can act on. */
   brief: string;
+  /**
+   * The question, written out, when this template's wording is not the
+   * generator's to choose.
+   *
+   * Some templates have exactly one legal question — a photograph of a player
+   * can be asked for his name or his country and nothing else — and a
+   * generator asked to invent the wording there will sooner or later write the
+   * one question the screen rejects, and the item is lost. A template that
+   * carries its prompt hands the generator the sentence and leaves it only the
+   * subject to choose, so the rejected question has nowhere to be written.
+   */
+  prompt?: string;
 }
 
 export const FAMILY_GENERATION_STATUSES = ['active', 'paused'] as const;

@@ -16,6 +16,7 @@ const socket = {
   connect: vi.fn(),
   disconnect: vi.fn(),
   requestSnapshot: vi.fn(),
+  checkConnection: vi.fn(),
   command: vi.fn(),
 };
 
@@ -65,6 +66,7 @@ describe("a resumed session revalidates itself", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     socket.requestSnapshot.mockReset();
+    socket.checkConnection.mockReset();
   });
 
   afterEach(() => {
@@ -81,6 +83,7 @@ describe("a resumed session revalidates itself", () => {
     });
 
     expect(socket.requestSnapshot).toHaveBeenCalledTimes(1);
+    expect(socket.checkConnection).toHaveBeenCalledTimes(1);
     view.unmount();
   });
 
@@ -93,6 +96,7 @@ describe("a resumed session revalidates itself", () => {
     });
 
     expect(socket.requestSnapshot).not.toHaveBeenCalled();
+    expect(socket.checkConnection).not.toHaveBeenCalled();
     view.unmount();
   });
 
@@ -106,6 +110,7 @@ describe("a resumed session revalidates itself", () => {
     });
 
     expect(socket.requestSnapshot).toHaveBeenCalledTimes(1);
+    expect(socket.checkConnection).toHaveBeenCalledTimes(1);
     view.unmount();
   });
 
@@ -122,5 +127,6 @@ describe("a resumed session revalidates itself", () => {
     });
 
     expect(socket.requestSnapshot).not.toHaveBeenCalled();
+    expect(socket.checkConnection).not.toHaveBeenCalled();
   });
 });

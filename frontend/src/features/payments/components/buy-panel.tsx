@@ -144,7 +144,7 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
                 }
               >
                 <span>{pack.label}</span>
-                <span className="tabular-nums">{pack.priceRiyals} ريال</span>
+                <span className="akwaan-numeral">{pack.priceRiyals} ريال</span>
               </button>
             );
           })}
@@ -179,7 +179,7 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
             </p>
           ) : saved ? (
             <p role="status" className="text-xs font-bold text-[hsl(var(--brand-navy))]">
-              تم — وفّرت <span className="tabular-nums">{saved}</span> ريال
+              تم — وفّرت <span className="akwaan-numeral">{saved}</span> ريال
             </p>
           ) : null}
 
@@ -193,7 +193,7 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
             {checkout.isPending ? (
               <Loader2 className="size-5 animate-spin" aria-hidden />
             ) : (
-              <span className="tabular-nums">{total ?? "…"} ريال</span>
+              <span className="akwaan-numeral">{total ?? "…"} ريال</span>
             )}
           </button>
 

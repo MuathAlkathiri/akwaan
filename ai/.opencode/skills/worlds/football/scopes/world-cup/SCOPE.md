@@ -16,7 +16,7 @@
 | 2 | `final-venue` | ملعب النهائي | Text Layout | `multiple_choice` |
 | 3 | `career-path` | مسار اللاعب | Text Layout | `multiple_choice` |
 | 4 | `flag-recognition` | العلم أو القميص | Image | `multiple_choice, match` |
-| 5 | `iconic-moment` | اللحظة المشهورة | Image | `multiple_choice, match` |
+| 5 | `iconic-moment` | مين في اللحظة المشهورة؟ | Image | `multiple_choice, match` |
 | 6 | `manager-titles` | المدرب والتتويج | Text Layout | `multiple_choice` |
 | 7 | `odd-one-out` | الشاذ من أربعة | Text Layout | `multiple_choice` |
 | 8 | `before-after` | أيهما قبل | Text Layout | `multiple_choice` |
@@ -44,3 +44,4 @@
 | 30 | `edition-winner` | بطل المونديال | Text Layout | `multiple_choice` |
 | 31 | `group-qualifiers` | المتأهل من المجموعة | Text Layout | `multiple_choice` |
 | 32 | `group-missing-side` | الناقص من الجدول | Composed picture | `multiple_choice, match` |
+| 33 | `squad-edition` | هذي التشكيلة في أي مونديال؟ | Composed picture | `multiple_choice, match` |

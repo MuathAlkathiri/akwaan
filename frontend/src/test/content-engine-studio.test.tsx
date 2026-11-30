@@ -441,6 +441,11 @@ const mockJobStatus = (
 describe("Admin Content Generation Studio — Phase B UI", () => {
   beforeEach(() => {
     window.sessionStorage.clear();
+    // The panel remembers the last World, Scope, mechanic and count in
+    // localStorage so a second batch needs no choosing. Left standing between
+    // tests, each test opens the form on its predecessor's choice instead of
+    // the defaults, and the preflight arguments stop matching.
+    window.localStorage.clear();
     window.history.replaceState(null, "", "/admin/content-engine");
     vi.restoreAllMocks();
   });
@@ -771,19 +776,26 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     expect(screen.getByTestId("button-submit-job")).toHaveTextContent("0.4000");
   });
 
-  it("requires a server cost and allows cancelling confirmation without a paid request", async () => {
+  // The confirmation dialog was removed on 2026-11-28 by the owner: it
+  // repeated what the button already says, and stood between every batch and
+  // its start. This spec kept asserting it for two days because the test
+  // runner could not start on that machine. What it guards now is the half
+  // that still matters: the server, not the browser, decides the cost ceiling,
+  // and no batch may be sent without one.
+  it("will not send a batch until the server has priced it", async () => {
     vi.spyOn(api, "getAuthoringOptions").mockResolvedValue(mockAuthoringOptions());
     const preflight = vi.spyOn(api, "preflightJob").mockResolvedValueOnce(mockPreflightResponse({ totalEstimatedSar: undefined }));
     const submit = vi.spyOn(api, "submitJob");
     render(<WithQueryClient><BatchSubmissionPanel /></WithQueryClient>);
     await screen.findByText("تعذر تحديد الحد الأقصى للتكلفة من الخادم.");
     expect(screen.getByTestId("button-submit-job")).toBeDisabled();
+    expect(submit).not.toHaveBeenCalled();
+
     preflight.mockResolvedValue(mockPreflightResponse());
     fireEvent.change(screen.getByTestId("input-target-count"), { target: { value: "4" } });
     await waitFor(() => expect(screen.getByTestId("button-submit-job")).toBeEnabled());
-    fireEvent.click(screen.getByTestId("button-submit-job"));
-    fireEvent.click(screen.getByRole("button", { name: "إلغاء" }));
-    expect(submit).not.toHaveBeenCalled();
+    // One click sends it, with no dialog in the way.
+    expect(screen.queryByRole("button", { name: "تأكيد التوليد" })).toBeNull();
   });
 
   it("does not retry an ambiguous execution and reports unknown status", async () => {
@@ -1703,6 +1715,11 @@ describe("Review Studio — independent batch identity (batchIntentId)", () => {
 
   beforeEach(() => {
     window.sessionStorage.clear();
+    // The panel remembers the last World, Scope, mechanic and count in
+    // localStorage so a second batch needs no choosing. Left standing between
+    // tests, each test opens the form on its predecessor's choice instead of
+    // the defaults, and the preflight arguments stop matching.
+    window.localStorage.clear();
     window.history.replaceState(null, "", "/admin/content-engine");
     vi.restoreAllMocks();
     vi.spyOn(api, "getAuthoringOptions").mockResolvedValue(

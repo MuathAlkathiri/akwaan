@@ -105,15 +105,62 @@ export interface ScreenOptions {
 }
 
 /** Words that ask about the present moment, which no stored item can answer for long. */
-const BOMB_UNPINNED_NOW = [
-  'حاليًا',
-  'حالياً',
+/**
+ * Words that say "now", which an answer may not depend on.
+ *
+ * Written twice for the same idea, a month apart: `TIME_UNSTABLE_MARKERS`
+ * (2026-10-21, a warning for every mechanic) held «حتى اليوم» and «هذا العام»,
+ * `BOMB_UNPINNED_NOW` (2026-11-23, blocking for Bomb) held «الحين» and «الآن»,
+ * and each missed what the other had — so a Bomb prompt saying «حتى اليوم» was
+ * only warned about, and «الحين» anywhere else was not noticed at all. One
+ * list now, matched against the folded prompt so a spelling of «حاليًا» does
+ * not have to be listed three times. What differs between mechanics is the
+ * severity, not the vocabulary.
+ */
+const NOW_WORDS = [
   'حاليا',
   'الحين',
-  'الآن',
+  'الان',
   'هذا الموسم',
   'الموسم الحالي',
+  'هذا العام',
+  'هذه السنة',
+  'حتى الان',
+  'حتى اليوم',
+  'في الوقت الحالي',
 ] as const;
+
+/**
+ * A prompt, or a now-word, with the forms grading folds removed.
+ *
+ * Both sides are folded. Folding only the prompt silently broke «حتى اليوم»,
+ * whose ى became ي while the list still held ى — the kind of miss a word list
+ * never announces.
+ */
+const foldForNowWords = (text: string): string =>
+  text
+    .replace(/[\u064B-\u0652\u0670]/g, '')
+    .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')
+    .replace(/\u0649/g, '\u064A');
+
+/**
+ * Each now-word as a pattern that will not match inside another word.
+ *
+ * Plain `includes` found «الان» inside «الانجليزي» — the fold turns إ into ا —
+ * and warned that «أكثر الهدافين في تاريخ الدوري الإنجليزي» had a moving
+ * answer. A word list that matches halves of words is a list that cries at
+ * nothing, which is how a reviewer learns to ignore it.
+ */
+const NOW_WORD_PATTERNS: readonly { word: string; pattern: RegExp }[] =
+  NOW_WORDS.map((word) => ({
+    word,
+    pattern: new RegExp(
+      `(^|[^\\u0621-\\u064A])${foldForNowWords(word)}($|[^\\u0621-\\u064A])`,
+    ),
+  }));
+
+const findNowWord = (folded: string): string | undefined =>
+  NOW_WORD_PATTERNS.find((entry) => entry.pattern.test(folded))?.word;
 
 /**
  * A Bomb picture of a person is taken in that person's working clothes, so the
@@ -139,6 +186,17 @@ const BOMB_PICTURED_PERSON = [
   'النجم',
   'الشخصية',
 ] as const;
+
+/**
+ * Angles a photograph of a person cannot carry.
+ *
+ * Any photograph of a player or a manager shows a kit and a badge. Asked which
+ * club or national team they belong to, the picture either spells the answer
+ * out or shows a different one and makes a correct item look wrong. The angle
+ * is declared beside the candidate, so this is caught without reading the
+ * Arabic: `imageKind` of "person" and one of these angles cannot be an item.
+ */
+const BOMB_ANGLES_NOT_FOR_A_PERSON = ['affiliation', 'moved'] as const;
 
 const BOMB_WORN_AFFILIATION = [
   'نادي',
@@ -207,15 +265,6 @@ const OPTION_REFERENCES = [
 const MIN_SLIDER_POSITIONS = 10;
 
 /** Written without diacritics and with alef folded; see `timeStability`. */
-const TIME_UNSTABLE_MARKERS = [
-  'حتى الان',
-  'حتى اليوم',
-  'حاليا',
-  'هذا العام',
-  'هذا الموسم',
-  'في الوقت الحالي',
-];
-
 /**
  * Roadmap §6.1: a multiple-choice prompt carries 2-4 options. Four is a phone
  * screen's comfortable limit, and the ceiling is a gameplay rule rather than a
@@ -1001,7 +1050,27 @@ export class DeterministicScreenService {
     // Whatever it is answered with, a composed item needs its picture.
     findings.push(...this.composedPictureFindings(draft, authoring));
 
+    // An answer that moves is the wrong answer in every mechanic, but this
+    // rule (2026-10-21) was only ever called from inside the Closest screen,
+    // so a الكومبو or اقرأ خصمك prompt saying «حاليًا» passed clean. It is a
+    // warning here and nothing more: القنبلة blocks the same words outright,
+    // and would otherwise say it twice.
+    if (screenOptions?.mechanicKey !== BOMB_SLUG) {
+      findings.push(...this.timeStability(prompt));
+    }
+
+    // A slot whose template fixed the question was not asked for a wording.
+    findings.push(...this.screenFixedPrompt(prompt, authoring));
+
     // --- answer payload integrity (mirrors the backend policy's rules) ---
+    if (payload.mode === 'top_5') {
+      findings.push(...this.screenTop5(draft, prompt));
+      findings.push(...this.deferredNotes());
+      return {
+        passed: !findings.some((finding) => finding.severity === 'blocking'),
+        findings,
+      };
+    }
     if (payload.mode === 'closest') {
       findings.push(
         ...this.screenClosest(draft, prompt, authoring, screenOptions),
@@ -1369,7 +1438,8 @@ export class DeterministicScreenService {
         ),
       );
     }
-    if (!mediaIntentOf(authoring, BOMB_IMAGE_SLOT)) {
+    const intent = mediaIntentOf(authoring, BOMB_IMAGE_SLOT);
+    if (!intent) {
       findings.push(
         warning(
           'BOMB_IMAGE_SUBJECT_MISSING',
@@ -1378,23 +1448,29 @@ export class DeterministicScreenService {
       );
     }
 
-    // The picture is the question and the prompt is a bare instruction (owner,
-    // 2026-11-28), so a date in the prompt is a clue standing beside the
-    // picture rather than in it — and a Bomb answer the picture cannot carry
-    // on its own is the wrong question, not a question needing a date.
-    const dated = prompt.match(/[0-9٠-٩]{4}/);
-    if (dated) {
+    // What the item set out to ask, checked before how it was worded: the
+    // angle and the picture's kind are both declared, so a person asked for a
+    // club is caught whatever words were used for it.
+    const declaredAngle = (authoring as { angle?: unknown } | null)?.angle;
+    const forbiddenAngle =
+      intent?.kind === 'person' && typeof declaredAngle === 'string'
+        ? BOMB_ANGLES_NOT_FOR_A_PERSON.find((angle) => angle === declaredAngle)
+        : undefined;
+    if (forbiddenAngle) {
       findings.push(
         blocking(
-          'BOMB_PROMPT_CARRIES_ITS_OWN_CLUE',
-          `the prompt pins a moment ("${dated[0]}"), which is a clue beside the picture; ask for what the picture names outright`,
+          'BOMB_ANGLE_NOT_FOR_A_PICTURED_PERSON',
+          `the picture is a person and the angle is "${forbiddenAngle}", so the answer is a club or a national team that the kit and badge in any photograph of them either spell out or contradict; ask for their name, a part of their name, or the country they come from`,
         ),
       );
     }
 
-    const picturedPerson = BOMB_PICTURED_PERSON.find((word) =>
-      prompt.includes(`هذا ${word}`) || prompt.includes(`هذي ${word}`) ||
-      prompt.includes(`هذه ${word}`) || prompt.includes(`هالـ${word}`),
+    const picturedPerson = BOMB_PICTURED_PERSON.find(
+      (word) =>
+        prompt.includes(`هذا ${word}`) ||
+        prompt.includes(`هذي ${word}`) ||
+        prompt.includes(`هذه ${word}`) ||
+        prompt.includes(`هالـ${word}`),
     );
     const wornAnswer = picturedPerson
       ? BOMB_WORN_AFFILIATION.find((word) => prompt.includes(word))
@@ -1408,14 +1484,24 @@ export class DeterministicScreenService {
       );
     }
 
-    // A changeable answer is the wrong answer for Bomb: the picture shows a
-    // person, a crest, a stadium, and those keep their names.
-    const unpinned = BOMB_UNPINNED_NOW.find((word) => prompt.includes(word));
+    // A changeable answer has to be pinned to a moment, in the prompt itself:
+    // "who does he play for" is right today and wrong after a transfer.
+    //
+    // The owner's bare-prompt rule (2026-11-28) forbids a clue that would
+    // answer the question with the picture removed — an epithet, a nickname, a
+    // hint of the era. A season or a year is not that clue: it does not say
+    // who is pictured, it says which fact about them is being asked, and the
+    // owner asked for it outright («كم كم انتهت نتيجة الكلاسيكو عام 2018-2019»).
+    // Reading a date as a clue and blocking it was this screen's own
+    // invention, credited to a decision never made; it refused most of two
+    // batches before the owner caught it on 2026-11-30.
+    const folded = foldForNowWords(prompt);
+    const unpinned = findNowWord(folded);
     if (unpinned) {
       findings.push(
         blocking(
           'BOMB_ANSWER_NOT_PINNED_IN_TIME',
-          `the prompt asks about "${unpinned}", so its answer will change; ask instead for something the picture names and that keeps its name`,
+          `the prompt asks about "${unpinned}", so its answer will change; name the season, year or event instead`,
         ),
       );
     }
@@ -1431,13 +1517,113 @@ export class DeterministicScreenService {
       findings.push(
         warning(
           'BOMB_TIME_ANCHOR_NOT_IN_PROMPT',
-          `the item says its answer is only true for "${anchor.trim()}"; an answer that depends on a moment is not a Bomb answer, because the prompt may not carry the moment — ask for something the picture names outright`,
+          `the item says its answer is true for "${anchor.trim()}", but the prompt does not say so; a player cannot know which moment is meant`,
         ),
       );
     }
 
     findings.push(...this.screenPromptHygiene(prompt));
     return findings;
+  }
+
+  /**
+   * A template that fixed its question, held to it.
+   *
+   * Where the catalogue writes the sentence, the generator's only work is the
+   * subject, and a prompt that came back different is a question nobody asked
+   * for: its answer may not even be about the picture that was found. Compared
+   * after folding the spacing and the Arabic forms grading already folds, so a
+   * stray space or a different أ is not an incident.
+   */
+  private screenFixedPrompt(
+    prompt: string,
+    authoring?: Record<string, unknown> | null,
+  ): ScreenFinding[] {
+    const fixed = (
+      (authoring as { assignedSlot?: { variantPrompt?: unknown } } | null)
+        ?.assignedSlot as { variantPrompt?: unknown } | undefined
+    )?.variantPrompt;
+    if (typeof fixed !== 'string' || !fixed.trim()) return [];
+    if (normalizeAnswer(prompt) === normalizeAnswer(fixed)) return [];
+    return [
+      blocking(
+        'FIXED_PROMPT_NOT_USED',
+        `this slot's template fixes its question as «${fixed.trim()}», and the item asks «${prompt.trim()}» instead; the wording is not the author's to choose here, only the subject of the picture is`,
+      ),
+    ];
+  }
+
+  /**
+   * توب ٥: ten entries, five of them ranked, and no options at all.
+   *
+   * Without this the card fell through to the multiple-choice branch and was
+   * blocked three times over for having no options — every card, always. The
+   * full contract is the compatibility policy's (`validateTop5Payload`), which
+   * gates publication; what is checked here is the shape a reviewer would
+   * otherwise have to open the card to see.
+   */
+  private screenTop5(
+    draft: Record<string, unknown>,
+    prompt: string,
+  ): ScreenFinding[] {
+    const findings: ScreenFinding[] = [];
+    const payload = draft.mechanicPayload as
+      | {
+          variant?: unknown;
+          entries?: Array<{ rank?: unknown; label?: unknown }>;
+          sourceUrl?: unknown;
+          asOfDate?: unknown;
+        }
+      | undefined;
+
+    if (!payload || payload.variant !== 'keep-or-give') {
+      findings.push(
+        blocking(
+          'TOP5_PAYLOAD_REQUIRED',
+          'a Top 5 item carries its ten entries in mechanicPayload, declaring the keep-or-give variant',
+        ),
+      );
+      return [...findings, ...this.screenPromptHygiene(prompt)];
+    }
+
+    const entries = Array.isArray(payload.entries) ? payload.entries : [];
+    if (entries.length !== 10) {
+      findings.push(
+        blocking(
+          'TOP5_ENTRY_COUNT_INVALID',
+          `a Top 5 item holds exactly ten entries; this one holds ${entries.length}`,
+        ),
+      );
+    }
+    const ranks = entries
+      .map((entry) => entry.rank)
+      .filter((rank): rank is number => typeof rank === 'number')
+      .sort((a, b) => a - b);
+    if (ranks.join(',') !== '1,2,3,4,5') {
+      findings.push(
+        blocking(
+          'TOP5_RANKS_INVALID',
+          `five entries must hold the ranks 1 to 5, once each; these hold [${ranks.join(', ')}]`,
+        ),
+      );
+    }
+    // A ranking with no source and no date is an opinion. The mechanic's
+    // contract asks for both, and a card composed from a table has both.
+    if (typeof payload.sourceUrl !== 'string' || !payload.sourceUrl.trim()) {
+      findings.push(
+        blocking('TOP5_SOURCE_URL_REQUIRED', 'a ranking must cite its source'),
+      );
+    }
+    if (typeof payload.asOfDate !== 'string' || !payload.asOfDate.trim()) {
+      findings.push(
+        blocking(
+          'TOP5_AS_OF_DATE_REQUIRED',
+          'a ranking must say when it was read, or it cannot be known to be stale',
+        ),
+      );
+    }
+
+    return [...findings, ...this.screenPromptHygiene(prompt)];
   }
 
   /** What every text-matched answer list is held to, whatever the mechanic. */
@@ -1488,14 +1674,6 @@ export class DeterministicScreenService {
         );
       }
       seen.add(key);
-      if (/\p{Nd}/u.test(answer)) {
-        findings.push(
-          warning(
-            'ACCEPTED_ANSWER_CONTAINS_DIGITS',
-            `"${answer}" contains digits, which grading does not normalize across Arabic and Latin numerals`,
-          ),
-        );
-      }
       if (this.detectAnswerLeakage(prompt, answer)) {
         findings.push(
           blocking(
@@ -1866,7 +2044,6 @@ export class DeterministicScreenService {
       }
     }
 
-    findings.push(...this.timeStability(prompt));
     findings.push(...this.batchDuplicate(prompt, options));
     findings.push(...this.screenHistoricalOnly(draft, authoring, options));
     findings.push(
@@ -2267,10 +2444,8 @@ export class DeterministicScreenService {
    * Phrases that mark an answer as a moving target.
    */
   private timeStability(prompt: string): ScreenFinding[] {
-    const folded = prompt
-      .replace(/[\u064B-\u0652\u0670]/g, '')
-      .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627');
-    const hit = TIME_UNSTABLE_MARKERS.find((marker) => folded.includes(marker));
+    const folded = foldForNowWords(prompt);
+    const hit = findNowWord(folded);
     return hit
       ? [
           warning(

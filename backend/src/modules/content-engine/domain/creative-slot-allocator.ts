@@ -642,11 +642,16 @@ export function allocateCreativeSlots(
     const creativeAngle = isComposedFamily(selectedWf.family.familyKey)
       ? 'DRAWN BY THE ENGINE — return the shortest valid placeholder for this slot; it is discarded.'
       : variant
-        ? `${selectedWf.family.modality === 'position-estimation' ? 'SLIDER: between-anchors. ' : ''}TEMPLATE «${variant.name}» [${variant.key}] — ${variant.brief}${
-            mode === 'exploration'
-              ? ' Stretch it: a framing this template has not had yet.'
-              : ''
-          }`
+        ? variant.prompt
+          ? // A template that carries its question leaves no wording to invent:
+            // the sentence is given, the subject is the only choice, and the
+            // exploration nudge is withheld because there is nothing to stretch.
+            `TEMPLATE «${variant.name}» [${variant.key}] — ${variant.brief} THE QUESTION IS FIXED. Write \`prompt\` as exactly «${variant.prompt}», word for word, with nothing added or removed. Your choice is the SUBJECT of the picture and the answer about it, never the wording.`
+          : `${selectedWf.family.modality === 'position-estimation' ? 'SLIDER: between-anchors. ' : ''}TEMPLATE «${variant.name}» [${variant.key}] — ${variant.brief}${
+              mode === 'exploration'
+                ? ' Stretch it: a framing this template has not had yet.'
+                : ''
+            }`
         : mode === 'exploitation'
           ? `Core execution: Standard ${input.mechanicKey} interaction pattern emphasizing ${selectedWf.family.name} mechanics.`
           : `Exploratory variation: Cognitive stretch within ${selectedWf.family.name}; introduce novel lateral framing or nuanced challenge.`;
@@ -667,6 +672,7 @@ export function allocateCreativeSlots(
       mechanicFit: selectedWf.fitRating,
       selectionReason,
       ...(variant ? { variantKey: variant.key } : {}),
+      ...(variant?.prompt ? { variantPrompt: variant.prompt } : {}),
     });
   }
 

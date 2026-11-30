@@ -50,7 +50,7 @@ A global celebration of the greatest figures in football history across eras, em
 | 3 | `position-recall` | المركز | DO_NOT_FORCE | **GOOD** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 positions) |
 | 4 | `national-team` | المنتخب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 teams) |
 | 5 | `ballon-dor` | الكرة الذهبية | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
-| 6 | `iconic-moment` | اللحظة المشهورة | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
+| 6 | `iconic-moment` | مين في اللحظة المشهورة؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Image | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
 | 7 | `name-fragment` | جزء من الاسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 names) |
 | 8 | `odd-player-out` | اللاعب الشاذ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 players) |
 | 9 | `before-after` | أيهما قبل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
@@ -287,9 +287,9 @@ A global celebration of the greatest figures in football history across eras, em
     },
     {
       "familyKey": "iconic-moment",
-      "name": "اللحظة المشهورة",
-      "description": "لحظة ارتبطت بلاعب بعينه.",
-      "playerSolve": "استرجعها بالاحتفال أو بالمباراة.",
+      "name": "مين في اللحظة المشهورة؟",
+      "description": "صورة من لحظة يعرفها كل متابع لهذا السكوب، والسؤال عن صاحب الصورة لا عن اللحظة. اللحظة هي مصدر الصورة، وهي اللي تخلي الوجه مألوفًا.",
+      "playerSolve": "الوجه أو القميص يكفي؛ اللحظة تساعدك تتذكر، بس الجواب هو الاسم أو النادي.",
       "modality": "image",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -304,24 +304,28 @@ A global celebration of the greatest figures in football history across eras, em
       ],
       "variants": [
         {
-          "key": "goal",
-          "name": "هدف",
-          "brief": "هدف ارتبط باسمه"
+          "key": "player-final",
+          "name": "مين اللاعب (لحظة نهائي)",
+          "brief": "صورة من نهائي أو مباراة حاسمة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "celebration",
-          "name": "احتفال",
-          "brief": "احتفال يعرفه الجميع"
+          "key": "player-comeback",
+          "name": "مين اللاعب (ريمونتادا)",
+          "brief": "صورة من ريمونتادا أو قلب نتيجة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "farewell",
-          "name": "وداع",
-          "brief": "مباراة الاعتزال"
+          "key": "player-red-card",
+          "name": "مين اللاعب (طرد مشهور)",
+          "brief": "صورة من طرد غيّر مباراة",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "debut",
-          "name": "أول ظهور",
-          "brief": "أول مباراة"
+          "key": "kit-moment",
+          "name": "النادي من القميص في اللحظة",
+          "brief": "صورة من لحظة مشهورة، والمطلوب النادي من القميص",
+          "prompt": "أي نادي هذا قميصه؟"
         }
       ],
       "capacity": 200
@@ -886,7 +890,9 @@ A global celebration of the greatest figures in football history across eras, em
           "brief": "هدافو حقبة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول هدافي هذا السكوب التاريخيين بأرقام مرتبة وحدٍّ حاسم بين الخامس والسادس. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-ballon-dor",
@@ -926,7 +932,9 @@ A global celebration of the greatest figures in football history across eras, em
           "brief": "الأكثر في حقبة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول الجوائز. والتعادل عند المركز الثالث لم يعد مانعًا؛ المانع أن يتعادل الخامس مع السادس. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-appearances",
@@ -966,7 +974,9 @@ A global celebration of the greatest figures in football history across eras, em
           "brief": "أكثر الحراس مشاركة"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول أكثر اللاعبين مباريات في هذا السكوب. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-transfer-fees",
@@ -1006,7 +1016,9 @@ A global celebration of the greatest figures in football history across eras, em
           "brief": "أغلى صفقات اللاعبين الصغار"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول أغلى صفقات هذا السكوب. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "top5-trophies",
@@ -1046,7 +1058,9 @@ A global celebration of the greatest figures in football history across eras, em
           "brief": "ألقاب المنتخبات"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "توب ٥ يحتاج خمسة مرتَّبة بحدٍّ حاسم بين الخامس والسادس، ومصدرًا وتاريخ قراءة (التعادل داخل الخمسة مسموح بقرار المالك 2026-11-30). المحرك يركّبها من جدول كميات مقيسة يملكه (`ranked-tables.ts`) ولا يدع النموذج يخترع ترتيبًا ولا مصدرًا. وهذا السكوب ما عنده الجدول بعد: يحتاج جدول ألقاب اللاعبين مجموعةً. موقوفة بقرار المالك 2026-11-30 حتى تصل بياناته — لا لعيب في الميكانيكا."
     },
     {
       "familyKey": "player-photo",
@@ -1067,24 +1081,40 @@ A global celebration of the greatest figures in football history across eras, em
       ],
       "variants": [
         {
-          "key": "current",
-          "name": "لاعب اليوم",
-          "brief": "لاعب من الجيل الحالي"
+          "key": "name-current",
+          "name": "مين اللاعب (لاعب اليوم)",
+          "brief": "لاعب من الجيل الحالي",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "legend",
-          "name": "أسطورة",
-          "brief": "لاعب من التاريخ"
+          "key": "name-legend",
+          "name": "مين اللاعب (أسطورة)",
+          "brief": "لاعب من تاريخ هذا السكوب",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "young",
-          "name": "في بدايته",
-          "brief": "صورة قديمة للاعب"
+          "key": "name-young",
+          "name": "مين اللاعب (في بدايته)",
+          "brief": "صورة قديمة للاعب في أول مسيرته",
+          "prompt": "مين هذا اللاعب؟"
         },
         {
-          "key": "celebration",
-          "name": "لحظة احتفال",
-          "brief": "صورة من احتفال"
+          "key": "name-celebration",
+          "name": "مين اللاعب (لحظة احتفال)",
+          "brief": "صورة من احتفال باللقب أو بهدف",
+          "prompt": "مين هذا اللاعب؟"
+        },
+        {
+          "key": "country-current",
+          "name": "بلد اللاعب (لاعب اليوم)",
+          "brief": "لاعب حالي بقميص نادٍ؛ القميص لا يذكر بلده",
+          "prompt": "من أي بلد هذا اللاعب؟"
+        },
+        {
+          "key": "country-legend",
+          "name": "بلد اللاعب (أسطورة)",
+          "brief": "أسطورة بقميص نادٍ؛ القميص لا يذكر بلده",
+          "prompt": "من أي بلد هذا اللاعب؟"
         }
       ],
       "capacity": 200
@@ -1108,24 +1138,28 @@ A global celebration of the greatest figures in football history across eras, em
       ],
       "variants": [
         {
-          "key": "current",
-          "name": "مدرب اليوم",
-          "brief": "مدرب حالي"
+          "key": "name-current",
+          "name": "مين المدرب (مدرب اليوم)",
+          "brief": "مدرب من الحقبة الحالية",
+          "prompt": "مين هذا المدرب؟"
         },
         {
-          "key": "historic",
-          "name": "مدرب تاريخي",
-          "brief": "مدرب من حقبة سابقة"
+          "key": "name-historic",
+          "name": "مين المدرب (مدرب تاريخي)",
+          "brief": "مدرب من حقبة سابقة",
+          "prompt": "مين هذا المدرب؟"
         },
         {
-          "key": "foreign",
-          "name": "أجنبي",
-          "brief": "مدرب أجنبي"
+          "key": "name-touchline",
+          "name": "مين المدرب (على الخط)",
+          "brief": "صورة من جانب الملعب",
+          "prompt": "مين هذا المدرب؟"
         },
         {
-          "key": "touchline",
-          "name": "على الخط",
-          "brief": "صورة من جانب الملعب"
+          "key": "country",
+          "name": "بلد المدرب",
+          "brief": "مدرب أجنبي عن هذا السكوب؛ الصورة لا تذكر بلده",
+          "prompt": "من أي بلد هذا المدرب؟"
         }
       ],
       "capacity": 200
@@ -1169,7 +1203,9 @@ A global celebration of the greatest figures in football history across eras, em
           "brief": "ميدالية أو درع"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Every trophy looks like every other trophy in a photograph, so the player guesses rather than knows — and the Bomb guidance forbids making the picture a cup and asking which competition it stands for. Paused by the owner, 2026-11-30; the competition may still be the ANSWER about a person or a club, never the thing shown."
     },
     {
       "familyKey": "ballon-dor-club",

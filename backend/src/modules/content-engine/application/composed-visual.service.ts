@@ -1,12 +1,11 @@
 import { composeBomb, isComposedBombFamily } from '../domain/composed-bomb';
+import type { FaceLookup } from '../domain/composed-football';
+import { MediaLibraryService, libraryKey } from './media-library.service';
 import {
   composeLeagueFact,
   isLeagueFactFamily,
 } from '../domain/football/league-facts';
-import {
-  composeCupFact,
-  isCupFactFamily,
-} from '../domain/football/cup-facts';
+import { composeCupFact, isCupFactFamily } from '../domain/football/cup-facts';
 import {
   composeAwardFact,
   isAwardFactFamily,
@@ -15,6 +14,11 @@ import {
   composeTournamentFact,
   isTournamentFactFamily,
 } from '../domain/football/tournament-facts';
+import {
+  composeTop5Fact,
+  isTop5FactFamily,
+  ComposedTop5Item,
+} from '../domain/football/top5-facts';
 import {
   composeClosest,
   isComposedClosestFamily,
@@ -86,6 +90,9 @@ export class ComposedVisualService {
     @Optional() private readonly rasterizer?: SvgRasterizer,
     @Optional() private readonly ingestion?: EngineImageIngestionService,
     @Optional() private readonly differences?: DifferenceSceneService,
+    // Optional like the rest: a unit test composing a drawing need not stand
+    // up the library, and a badge with no faces is a valid badge.
+    @Optional() private readonly library?: MediaLibraryService,
   ) {}
 
   /**
@@ -122,6 +129,38 @@ export class ComposedVisualService {
    * about the same season of the same family are the same question however
    * the options fell.
    */
+  /**
+   * A Top 5 card: ten entries, five of them ranked, and no picture.
+   *
+   * The answer is the ranks themselves, so there is no `correctOptionId` and
+   * no value — `answerPayload` carries the mode and nothing else, exactly as
+   * the mechanic's contract has it.
+   */
+  private top5Candidate(item: ComposedTop5Item): ComposedCandidate {
+    return {
+      factualClaims: [item.factualClaim],
+      draft: {
+        prompt: { ar: item.payload.title },
+        answerPayload: { mode: 'top_5' },
+        mechanicPayload: item.payload,
+        metadata: {
+          notes: COMPOSED_NOTE,
+          entityId: `${COMPOSED_ENTITY_PREFIX}${item.concept}`,
+          source: item.source,
+        },
+      },
+      authoring: {
+        concept: item.concept,
+        composedVisual: {
+          familyKey: item.familyKey,
+          variant: item.variant,
+          variantKey: item.variantKey,
+          recordedFact: true,
+        },
+      },
+    };
+  }
+
   private factCandidate(fact: RecordedFactItem): ComposedCandidate {
     const composedVisual = {
       familyKey: fact.familyKey,
@@ -144,7 +183,9 @@ export class ComposedVisualService {
                 })),
                 correctOptionId: fact.correctOptionId,
               },
-        ...(fact.slider ? { mechanicPayload: { closestSlider: fact.slider } } : {}),
+        ...(fact.slider
+          ? { mechanicPayload: { closestSlider: fact.slider } }
+          : {}),
         metadata: {
           notes: COMPOSED_NOTE,
           entityId: `${COMPOSED_ENTITY_PREFIX}${fact.concept}`,
@@ -153,6 +194,20 @@ export class ComposedVisualService {
       },
       authoring: { concept: fact.concept, composedVisual },
     };
+  }
+
+  /**
+   * The faces the library holds, as a lookup the composer can call.
+   *
+   * Read once per card rather than once per player: eleven round trips to
+   * answer one badge, and the badge is drawn or not drawn as a whole. The
+   * all-or-nothing choice stays in the composer, which is the only place that
+   * knows which eleven the seed picked.
+   */
+  private async faceLookup(): Promise<FaceLookup> {
+    if (!this.library) return () => null;
+    const held = await this.library.heldFaceUrls();
+    return (name: string) => held.get(libraryKey(name)) ?? null;
   }
 
   async compose(
@@ -164,6 +219,19 @@ export class ComposedVisualService {
   ): Promise<ComposedCandidate> {
     // Composed from recorded fact, and the only kind that draws nothing: it
     // returns before the picture machinery below is reached at all.
+    // توب ٥ is composed like the fact families, and draws nothing either —
+    // but its answer lives in `mechanicPayload` rather than in options, so it
+    // cannot share their candidate shape.
+    if (isTop5FactFamily(familyKey)) {
+      const item = composeTop5Fact(familyKey, seed, target?.scopeKey);
+      if (!item) {
+        throw new Error(
+          `no ranked table to build ${familyKey} from in ${target?.scopeKey ?? 'this Scope'}`,
+        );
+      }
+      return this.top5Candidate(item);
+    }
+
     if (isLeagueFactFamily(familyKey)) {
       const fact = composeLeagueFact(
         familyKey,
@@ -195,7 +263,12 @@ export class ComposedVisualService {
     }
 
     if (isAwardFactFamily(familyKey)) {
-      const fact = composeAwardFact(familyKey, seed, target?.scopeKey, variantKey);
+      const fact = composeAwardFact(
+        familyKey,
+        seed,
+        target?.scopeKey,
+        variantKey,
+      );
       if (!fact) {
         throw new Error(
           `no recorded year to ask ${familyKey} about in ${target?.scopeKey ?? 'this Scope'}`,
@@ -205,7 +278,12 @@ export class ComposedVisualService {
     }
 
     if (isCupFactFamily(familyKey)) {
-      const fact = composeCupFact(familyKey, seed, target?.scopeKey, variantKey);
+      const fact = composeCupFact(
+        familyKey,
+        seed,
+        target?.scopeKey,
+        variantKey,
+      );
       if (!fact) {
         throw new Error(
           `no recorded final to ask ${familyKey} about in ${target?.scopeKey ?? 'this Scope'}`,
@@ -219,7 +297,7 @@ export class ComposedVisualService {
       : undefined;
     const bomb =
       !puzzle && isComposedBombFamily(familyKey)
-        ? composeBomb(familyKey, seed, variantKey)
+        ? composeBomb(familyKey, seed, variantKey, await this.faceLookup())
         : undefined;
     const reading =
       !puzzle && !bomb && isComposedClosestFamily(familyKey)

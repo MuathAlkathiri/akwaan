@@ -319,7 +319,10 @@ export function parseFamilyBlock(
               typeof (entry as FamilyVariant).name === 'string' &&
               Boolean((entry as FamilyVariant).name.trim()) &&
               typeof (entry as FamilyVariant).brief === 'string' &&
-              Boolean((entry as FamilyVariant).brief.trim()),
+              Boolean((entry as FamilyVariant).brief.trim()) &&
+              ((entry as FamilyVariant).prompt === undefined ||
+                (typeof (entry as FamilyVariant).prompt === 'string' &&
+                  Boolean((entry as FamilyVariant).prompt?.trim()))),
           );
         const keys = valid
           ? (raw as FamilyVariant[]).map((entry) => entry.key)
@@ -328,13 +331,14 @@ export function parseFamilyBlock(
           throw new FamilyResolutionError(
             'INVALID_FAMILY_VARIANTS',
             source,
-            `variants on family "${familyKey}" must be a list of { key, name, brief } with unique kebab-case keys`,
+            `variants on family "${familyKey}" must be a list of { key, name, brief, prompt? } with unique kebab-case keys`,
           );
         }
         variants = (raw as FamilyVariant[]).map((entry) => ({
           key: entry.key,
           name: entry.name.trim(),
           brief: entry.brief.trim(),
+          ...(entry.prompt?.trim() ? { prompt: entry.prompt.trim() } : {}),
         }));
       }
 

@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -149,7 +148,6 @@ export function BatchSubmissionPanel({
   const [preflightKey, setPreflightKey] = useState<string | null>(null);
   const [preflightPending, setPreflightPending] = useState(false);
   const [preflightAttempt, setPreflightAttempt] = useState(0);
-  const [confirmOpen, setConfirmOpen] = useState(false);
   const preflightSequence = useRef(0);
   const [planDriftMessage, setPlanDriftMessage] = useState<string | null>(null);
   const [activeJobId, setActiveJobId] = useState<string | null>(initialJobId);
@@ -1773,14 +1771,6 @@ export function BatchSubmissionPanel({
           <button type="button" data-testid="button-cancel-job" onClick={handleCancelJob} disabled={busy !== null} className="rounded-xl border px-4 py-2 text-sm">إلغاء الدفعة</button>
         )}
       </div>
-      <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader><AlertDialogTitle>تأكيد توليد الأسئلة</AlertDialogTitle>
-            <AlertDialogDescription>العالم: {selectedWorld?.name ?? worldKey} · النطاق: {selectedScope?.name ?? scopeKey} · الآلية: {selectedMechanicCatalog?.name ?? mechanicKey} · العدد: {parsedTargetCount} · الحد الأقصى: {validCost ? maximumCost.toFixed(4) : "—"} ر.س</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter><AlertDialogCancel>إلغاء</AlertDialogCancel><AlertDialogAction disabled={!canSubmitJob} onClick={() => void handleSubmitJob()}>تأكيد التوليد</AlertDialogAction></AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
 
       {/* Active Job Status & Handoff Card */}
       {job && (
