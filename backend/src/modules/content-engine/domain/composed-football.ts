@@ -376,6 +376,69 @@ export function composeGroupMissing(
 /* 4. The composed item: eleven of a squad, and which edition it is    */
 /* ------------------------------------------------------------------ */
 
+/** One crest, or null when the library holds none for that club. */
+export type CrestLookup = (club: string) => string | null;
+
+const PATH_BOX = 116;
+const PATH_GAP = 66;
+
+/**
+ * A career path drawn as crests: club, arrow, club, arrow, club, «؟».
+ *
+ * All the crests or none. Two badges and a written name reads as a picture
+ * that failed to load, and the card is better off as the text question it
+ * has always been — so this returns null and the slot keeps its words.
+ *
+ * No frame and no circle behind a crest. A crest is not a face: it has its
+ * own outline, and a round mask cuts the top off a shield. Each sits inside
+ * the same invisible box and is fitted whole, so a tall shield and a wide
+ * oval take the same room and the row stays even. Owner, 2026-12-01.
+ */
+export function careerPathSvg(
+  stops: readonly string[],
+  crestFor: CrestLookup,
+): string | null {
+  if (stops.length < 2 || stops.length > 5) return null;
+  const crests = stops.map((club) => crestFor(club));
+  if (crests.some((url) => !url)) return null;
+
+  const cells = stops.length + 1; // the stops, then the question mark
+  const width = cells * PATH_BOX + (cells - 1) * PATH_GAP + 72;
+  const height = 236;
+  const mid = 136;
+  const first = width - 36 - PATH_BOX / 2; // right to left
+
+  const parts: string[] = [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" direction="rtl">`,
+    `<rect width="${width}" height="${height}" fill="#ffffff"/>`,
+    `<text x="${width / 2}" y="48" text-anchor="middle" font-size="25" font-weight="bold" fill="${INK}" font-family="${PUZZLE_FONT_FAMILY}">من اللاعب؟</text>`,
+  ];
+
+  const centre = (index: number) => first - index * (PATH_BOX + PATH_GAP);
+
+  crests.forEach((url, index) => {
+    const x = centre(index);
+    parts.push(
+      `<image href="${esc(url as string)}" x="${x - PATH_BOX / 2}" y="${mid - PATH_BOX / 2}" width="${PATH_BOX}" height="${PATH_BOX}" preserveAspectRatio="xMidYMid meet"/>`,
+    );
+  });
+
+  for (let index = 0; index < cells - 1; index += 1) {
+    const x = centre(index) - (PATH_BOX + PATH_GAP) / 2;
+    parts.push(
+      `<path d="M${x + 22},${mid} L${x - 22},${mid}" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>`,
+      `<path d="M${x - 22},${mid} l12,-8 M${x - 22},${mid} l12,8" stroke="#64748b" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+    );
+  }
+
+  const last = centre(cells - 1);
+  parts.push(
+    `<text x="${last}" y="${mid + 20}" text-anchor="middle" font-size="54" font-weight="bold" fill="${GOLD}" font-family="${PUZZLE_FONT_FAMILY}">؟</text>`,
+    '</svg>',
+  );
+  return parts.join('');
+}
+
 /** The one variant: eleven flags, and the club is the answer. */
 export const LINEUP_FLAGS_VARIANTS = ['by-nationalities'] as const;
 
