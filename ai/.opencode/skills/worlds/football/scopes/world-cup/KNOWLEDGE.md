@@ -91,6 +91,8 @@ FIFA sources and authoritative match records; label the exact edition.
   "families": [
     {
       "familyKey": "winner-by-edition",
+      "status": "paused",
+      "pausedReason": "سجل النهائيات (`cup-finals.ts`) ما يغطي إلا دوري أبطال أوروبا والسوبر الأوروبي، وما فيه نهائي كأس عالم واحد، فالعائلة تطيح من أول بذرة. موقوفة حتى يُسجَّل سجل نهائيات كأس العالم بمصدره وتاريخ قراءته — لا لعيب في الميكانيكا.",
       "name": "بطل النسخة",
       "description": "نسخة من البطولة، واللاعب يحدد من توّج بها.",
       "playerSolve": "اربط النسخة بحقبتها ثم بالفريق الذي كان يسيطر فيها.",
@@ -131,6 +133,8 @@ FIFA sources and authoritative match records; label the exact edition.
     },
     {
       "familyKey": "final-venue",
+      "status": "paused",
+      "pausedReason": "تشترط ملعب النهائي ومدينته معًا، وسجل النهائيات ما يغطي كأس العالم أصلًا. موقوفة حتى يُسجَّل سجل نهائيات كأس العالم بحقلي الملعب والمدينة — لا لعيب في الميكانيكا.",
       "name": "ملعب النهائي",
       "description": "نهائي معروف، واللاعب يحدد ملعبه أو مدينته.",
       "playerSolve": "النهائيات الكبيرة ارتبطت بملاعب يعرفها المتابع.",
