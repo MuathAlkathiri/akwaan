@@ -1673,6 +1673,19 @@ export class CandidateGeneratorService {
       : this.parse(raw, count, answerMode, {
           requireSlotIdentity: hasCreativeSlots,
           mechanicKey: input.context.mechanicKey,
+          // The slots the engine draws. Their model output is discarded a few
+          // lines below, so holding it to the mechanic's contract can only
+          // throw away the rest of a paid batch.
+          composedOrdinals: new Set(
+            plannedSlots
+              .slice(0, count)
+              .map((slot, ordinal) =>
+                this.composedVisuals && isComposedFamily(slot?.familyKey)
+                  ? ordinal
+                  : -1,
+              )
+              .filter((ordinal) => ordinal >= 0),
+          ),
         });
     const saved: GeneratedCandidate[] = [];
     const effectiveContextHash = spec?.contextHash ?? input.context.contextHash;
@@ -2174,6 +2187,19 @@ export class CandidateGeneratorService {
        * first of them, so a caller that predates القنبلة keeps its behaviour.
        */
       mechanicKey?: string;
+      /**
+       * Slots the engine draws itself, whose model output is discarded.
+       *
+       * They are still asked for — the prompt asks for N and the reply must
+       * line up with the plan — but holding them to their mechanic's contract
+       * fails the whole batch over a candidate nobody will ever see. A
+       * القنبلة batch of six died on `BOMB_IMAGE_SUBJECT_REQUIRED` for the
+       * one composed slot in it: the model was never told that slot's
+       * question is a board the engine draws, so it named no picture, and
+       * five good candidates and the money spent on them went with it
+       * (owner, 2026-12-01).
+       */
+      composedOrdinals?: ReadonlySet<number>;
     },
   ): ParsedCandidate[] {
     let payload: unknown;
@@ -2307,13 +2333,29 @@ export class CandidateGeneratorService {
         orderedCandidates[explicitIndices[i] as number] = candidates[i];
       }
     }
+    const composedOrdinals = options?.composedOrdinals;
+    /**
+     * A slot the engine draws: everything here is replaced by the composed
+     * item before it is stored, so nothing in it has to be valid.
+     */
+    const discarded = (): ParsedCandidate => ({
+      factualClaims: [],
+      draft: {},
+    });
+
     if (answerMode === 'closest') {
-      return orderedCandidates.map((item) => this.parseClosest(item));
+      return orderedCandidates.map((item, ordinal) =>
+        composedOrdinals?.has(ordinal) ? discarded() : this.parseClosest(item),
+      );
     }
     if (answerMode === 'match') {
-      return options?.mechanicKey === BOMB_SLUG
-        ? orderedCandidates.map((item) => this.parseBomb(item))
-        : orderedCandidates.map((item) => this.parseCombo(item));
+      const parseOne =
+        options?.mechanicKey === BOMB_SLUG
+          ? (item: unknown) => this.parseBomb(item)
+          : (item: unknown) => this.parseCombo(item);
+      return orderedCandidates.map((item, ordinal) =>
+        composedOrdinals?.has(ordinal) ? discarded() : parseOne(item),
+      );
     }
     // توب ٥ has no authored shape: every family of it is composed from a
     // ranked table, so a batch of it never reaches the model and never
@@ -2326,7 +2368,8 @@ export class CandidateGeneratorService {
         'توب ٥ is composed from a ranked table, never written by the model; a slot reached the parser, so its family is not one the engine composes',
       );
     }
-    return orderedCandidates.map((item) => {
+    return orderedCandidates.map((item, ordinal) => {
+      if (composedOrdinals?.has(ordinal)) return discarded();
       const value = item as AuthoredImageFields & {
         concept?: unknown;
         prompt?: unknown;
