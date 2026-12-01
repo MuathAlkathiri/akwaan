@@ -454,7 +454,12 @@ export class CandidateMediaReviewService {
       scopeKey: job.scopeKey,
       // Without this the reviewer's own upload is refused as
       // MEDIA_SLOT_NOT_REGISTERED on the very slot the gate demands.
-      familyModality: familyModalityOf(candidate.authoring),
+      familyModality: familyModalityOf(
+        candidate.authoring,
+        this.review.modalityLookup(
+          job as { worldKey?: string | null; scopeKey?: string | null },
+        ),
+      ),
     }).find((slot) => slot.slotKey === slotKey);
     if (!requirement) {
       throw new BadRequestException({
