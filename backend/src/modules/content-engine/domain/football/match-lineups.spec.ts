@@ -1,5 +1,6 @@
 import { MATCH_LINEUPS, lineupNames, lineupShape } from './match-lineups';
 import { WORLD_CUP_SQUADS, drawablePlayers } from './world-cup-squads';
+import { FACE_SUBJECTS } from './player-faces';
 import {
   SQUAD_EDITION_VARIANTS,
   composeSquadEdition,
@@ -70,6 +71,23 @@ describe('the World Cup match lineups record', () => {
     }
     expect(broken).toEqual([]);
   });
+});
+
+/**
+ * A face is searched for by its Latin name, so an eleven that has none can
+ * never be drawn with faces — the badge falls back to names for good. Six of
+ * France's 2006 eleven were in that state: only the winner's squad is on
+ * record, and France lost that final (owner, 2026-12-01).
+ */
+it('knows a Latin spelling for every player on every lineup', () => {
+  const missing: string[] = [];
+  for (const lineup of MATCH_LINEUPS) {
+    for (const name of lineupNames(lineup)) {
+      const subject = FACE_SUBJECTS.find((entry) => entry.name === name);
+      if (!subject?.latin) missing.push(`${lineup.year} ${lineup.team}: ${name}`);
+    }
+  }
+  expect(missing).toEqual([]);
 });
 
 describe('the composed lineup card', () => {

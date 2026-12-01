@@ -28,6 +28,17 @@ export interface MatchLineup {
   opponent: string;
   /** Players by band, goalkeeper first. Arabic, because the font draws Arabic. */
   bands: readonly (readonly string[])[];
+  /**
+   * The Latin spelling of each name in `bands`, keyed by the Arabic.
+   *
+   * Only the winner's squad is recorded in `world-cup-squads.ts`, so a side
+   * that lost the final has no Latin spelling anywhere — six of France's 2006
+   * eleven had none, and a face cannot be searched for by its Arabic name
+   * alone. This fills that gap and nothing else: the Arabic in `bands` stays
+   * the key everything is matched by, and a name the squad record already
+   * carries need not be repeated here.
+   */
+  latin?: Readonly<Record<string, string>>;
   /** Where the eleven and their positions come from. */
   source: string;
 }
@@ -83,6 +94,16 @@ export const MATCH_LINEUPS: readonly MatchLineup[] = [
       ],
       ['تييري هنري'],
     ],
+    // France lost this final, so no squad record carries these spellings.
+    // The five who also played in 1998 are on the winner's record already.
+    latin: {
+      'ويليام غالاس': 'William Gallas',
+      'إريك أبيدال': 'Éric Abidal',
+      'ويلي ساغنول': 'Willy Sagnol',
+      'كلود ماكيليلي': 'Claude Makélélé',
+      'فرانك ريبيري': 'Franck Ribéry',
+      'فلوران مالودا': 'Florent Malouda',
+    },
     source: 'https://www.11v11.com/matches/italy-v-france-09-july-2006-274149/',
   },
 ];
