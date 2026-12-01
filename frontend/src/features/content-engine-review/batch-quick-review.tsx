@@ -225,7 +225,12 @@ export function BatchQuickReview({
                   alt=""
                   className="h-44 w-full rounded-md bg-muted object-contain"
                 />
-              ) : (
+              ) : slot ? (
+                // Only a candidate whose media contract actually registers a
+                // required gameplay picture is asked for one. Without this a
+                // text family — «مسار اللاعب», a top-scorer recall — was told
+                // in red to go upload a picture it does not want and cannot
+                // use, which reads as a blocker on a card that is ready.
                 <div className="space-y-2">
                   <p className="text-xs text-muted-foreground">ما فيه صورة. اختر وحدة:</p>
                   <div className="grid grid-cols-3 gap-1">
@@ -251,7 +256,7 @@ export function BatchQuickReview({
                     <p className="text-xs text-destructive">ما فيه مقترحات نظيفة؛ افتح التفاصيل وارفع صورة.</p>
                   )}
                 </div>
-              )}
+              ) : null}
               {isRepeat(candidate) && (
                 <p className="rounded bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-900">
                   مكرر: هذا السؤال جا في دفعة سابقة وما اعتمدته
