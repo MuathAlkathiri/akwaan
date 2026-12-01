@@ -43,4 +43,4 @@
 | 29 | `edition-winner` | بطل المونديال | Text Layout | `multiple_choice` |
 | 30 | `group-qualifiers` | المتأهل من المجموعة | Text Layout | `multiple_choice` |
 | 31 | `group-missing-side` | الناقص من الجدول | Composed picture | `multiple_choice, match` |
-| 32 | `squad-edition` | هذي التشكيلة في أي مونديال؟ | Composed picture | `multiple_choice, match` |
+| 32 | `squad-edition` | هذي التشكيلة من أي مونديال؟ | Composed picture | `multiple_choice, match` |

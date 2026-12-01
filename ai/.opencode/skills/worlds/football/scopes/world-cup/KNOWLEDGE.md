@@ -76,7 +76,7 @@ FIFA sources and authoritative match records; label the exact edition.
 | 29 | `edition-winner` | بطل المونديال | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 30 | `group-qualifiers` | المتأهل من المجموعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 31 | `group-missing-side` | الناقص من الجدول | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
-| 32 | `squad-edition` | هذي التشكيلة في أي مونديال؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
+| 32 | `squad-edition` | هذي التشكيلة من أي مونديال؟ | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) · Bomb: Match (typed or spoken) |
 
 ---
 
@@ -1353,8 +1353,8 @@ FIFA sources and authoritative match records; label the exact edition.
     },
     {
       "familyKey": "squad-edition",
-      "name": "هذي التشكيلة في أي مونديال؟",
-      "description": "تشكيلة منتخب كما بدأت مباراة فعلية في المونديال، مرسومة على الملعب بمراكزها، والبطاقة تظهر الدور فقط — لا السنة ولا الخصم ولا اسم المنتخب. واللاعب يحدد النسخة. أي مباراة موثّقة تصلح: نهائي أو نصف نهائي أو دور مجموعات.",
+      "name": "هذي التشكيلة من أي مونديال؟",
+      "description": "تشكيلة منتخب كما بدأت مباراة فعلية في المونديال، مرسومة على الملعب بمراكزها، والبطاقة تظهر الدور فقط — لا السنة ولا الخصم ولا اسم المنتخب. واللاعب يحدد النسخة، ويقولها بالسنة أو بالبلد المستضيف — الاثنان جواب واحد. أي مباراة موثّقة تصلح: نهائي أو نصف نهائي أو دور مجموعات.",
       "playerSolve": "اقرأ الوجوه المألوفة وحدّد الحقبة، ثم ضيّقها باللاعب اللي ما لعب إلا نسخة وحدة.",
       "modality": "composed-visual",
       "scalability": "MEDIUM",
@@ -1370,19 +1370,13 @@ FIFA sources and authoritative match records; label the exact edition.
       ],
       "variants": [
         {
-          "key": "edition-year",
-          "name": "سنة المونديال",
-          "brief": "المطلوب سنة النسخة",
-          "prompt": "هذي التشكيلة في أي مونديال؟"
-        },
-        {
-          "key": "host-country",
-          "name": "بلد المونديال",
-          "brief": "المطلوب البلد المستضيف؛ تتخطى النسخ المشتركة الاستضافة والنسخة اللي استضافها نفس المنتخب",
-          "prompt": "هذي التشكيلة في مونديال أي بلد؟"
+          "key": "edition",
+          "name": "المونديال",
+          "brief": "المطلوب النسخة، وتُقبل بالسنة أو بالبلد المستضيف. ويُقصر الجواب على السنة وحدها في النسخة المشتركة الاستضافة وفي النسخة اللي استضافها نفس المنتخب — هناك البلد يُعرف من الأسماء لا من معرفة النسخة.",
+          "prompt": "هذي التشكيلة من أي مونديال؟"
         }
       ],
-      "capacity": 60
+      "capacity": 28
     }
   ]
 }
