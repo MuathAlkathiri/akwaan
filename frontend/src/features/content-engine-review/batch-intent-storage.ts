@@ -40,6 +40,10 @@ export const batchFormKey = (request: BatchFormRequest): string =>
     request.targetCount,
     request.difficulty ?? null,
     request.batchGuidance ?? null,
+    // Part of the specification the plan is seeded from, so two forms that
+    // differ only here are two different batches — and an intent bound to one
+    // must not be reused for the other.
+    request.familyKeys?.length ? [...request.familyKeys].sort() : null,
   ]);
 
 const isFormRequest = (value: unknown): value is BatchFormRequest => {

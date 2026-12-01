@@ -5,6 +5,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -2223,5 +2224,252 @@ describe("Review Studio — independent batch identity (batchIntentId)", () => {
         expect(submit).toHaveBeenCalledTimes(1);
       });
     });
+  });
+});
+
+/**
+ * Holding a batch to the families the owner chose.
+ *
+ * `allowedFamilyKeys` existed in the allocator from the start and nothing
+ * passed it, so a batch could not be held to one family — and twenty composed
+ * questions, which cost nothing to make, could not be asked for at all
+ * (owner, 2026-12-01).
+ */
+describe("the family picker", () => {
+  const families = {
+    worldKey: "video-games",
+    scopeKey: "overwatch",
+    mechanicKey: "read-your-opponent",
+    families: [
+      {
+        familyKey: "lineup-flags",
+        name: "تشكيلة بالأعلام",
+        fit: "EXCELLENT",
+        modality: "composed-visual",
+        free: true,
+      },
+      {
+        familyKey: "kit-season",
+        name: "قميص أي موسم",
+        fit: "EXCELLENT",
+        modality: "image",
+        free: false,
+      },
+    ],
+  };
+
+  const openStudio = async () => {
+    vi.spyOn(api, "getAuthoringOptions").mockResolvedValue(
+      mockAuthoringOptions(),
+    );
+    vi.spyOn(api, "listScopeFamilies").mockResolvedValue(families as never);
+    render(
+      <WithQueryClient>
+        <BatchSubmissionPanel onBatchReady={vi.fn()} />
+      </WithQueryClient>,
+    );
+    const world = (await screen.findByTestId("select-world")) as HTMLSelectElement;
+    fireEvent.change(world, { target: { value: "video-games" } });
+    fireEvent.change(screen.getByTestId("select-scope"), {
+      target: { value: "overwatch" },
+    });
+    fireEvent.change(screen.getByTestId("select-mechanic"), {
+      target: { value: "read-your-opponent" },
+    });
+    const picker = await screen.findByTestId("family-picker");
+    await waitFor(() =>
+      expect(within(picker).getByText("تشكيلة بالأعلام")).toBeInTheDocument(),
+    );
+    return picker;
+  };
+
+  beforeEach(() => {
+    window.sessionStorage.clear();
+    window.localStorage.clear();
+    window.history.replaceState(null, "", "/admin/content-engine");
+    vi.restoreAllMocks();
+  });
+
+  it("marks the families the engine draws itself, and only those", async () => {
+    const picker = await openStudio();
+    expect(
+      within(
+        within(picker).getByRole("button", { name: /تشكيلة بالأعلام/ }),
+      ).getByText("مجانية"),
+    ).toBeInTheDocument();
+    expect(
+      within(
+        within(picker).getByRole("button", { name: /قميص أي موسم/ }),
+      ).queryByText("مجانية"),
+    ).toBeNull();
+  });
+
+  it("says the batch costs nothing only while every chosen family is free", async () => {
+    const picker = await openStudio();
+    fireEvent.click(
+      within(picker).getByRole("button", { name: /تشكيلة بالأعلام/ }),
+    );
+    expect(await screen.findByTestId("family-picker-summary")).toHaveTextContent(
+      "كلها مجانية",
+    );
+
+    // One a model writes, and the claim has to go.
+    fireEvent.click(
+      within(picker).getByRole("button", { name: /قميص أي موسم/ }),
+    );
+    expect(screen.getByTestId("family-picker-summary")).not.toHaveTextContent(
+      "كلها مجانية",
+    );
+  });
+
+  it("sends the choice sorted, so Preflight and Submit seed one plan", async () => {
+    const preflight = vi
+      .spyOn(api, "preflightJob")
+      .mockResolvedValue(mockPreflightResponse());
+    const picker = await openStudio();
+    // Chosen in the reverse of their sorted order on purpose.
+    fireEvent.click(
+      within(picker).getByRole("button", { name: /قميص أي موسم/ }),
+    );
+    fireEvent.click(
+      within(picker).getByRole("button", { name: /تشكيلة بالأعلام/ }),
+    );
+
+    // Preflight runs itself when the form settles; nothing to click.
+    await waitFor(
+      () =>
+        expect(preflight).toHaveBeenCalledWith(
+          expect.objectContaining({
+            familyKeys: ["kit-season", "lineup-flags"],
+          }),
+        ),
+      { timeout: 4000 },
+    );
+  });
+
+  it("drops the choice when the target changes, since families are per Scope", async () => {
+    const picker = await openStudio();
+    fireEvent.click(
+      within(picker).getByRole("button", { name: /تشكيلة بالأعلام/ }),
+    );
+    expect(await screen.findByTestId("family-picker-summary")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByTestId("select-mechanic"), {
+      target: { value: "" },
+    });
+    await waitFor(() =>
+      expect(screen.queryByTestId("family-picker-summary")).toBeNull(),
+    );
+  });
+});
+
+/**
+ * Where a World is thinnest.
+ *
+ * The unit is a (Scope, family) pair, not a Scope: the Saudi league is not
+ * short of questions, it is short of «قميص أي موسم» (owner, 2026-12-01).
+ */
+describe("the coverage gaps list", () => {
+  const gaps = {
+    worldKey: "video-games",
+    scopesRead: 2,
+    gaps: [
+      {
+        scopeKey: "overwatch",
+        familyKey: "kit-season",
+        familyName: "قميص أي موسم",
+        mechanicKey: "read-your-opponent",
+        fit: "EXCELLENT",
+        approved: 0,
+        free: false,
+      },
+      {
+        scopeKey: "soulsborne",
+        familyKey: "lineup-flags",
+        familyName: "تشكيلة بالأعلام",
+        mechanicKey: "read-your-opponent",
+        fit: "EXCELLENT",
+        approved: 4,
+        free: true,
+      },
+    ],
+    unreadable: [{ scopeKey: "retro", reason: "db down" }],
+  };
+
+  beforeEach(() => {
+    window.sessionStorage.clear();
+    window.localStorage.clear();
+    window.history.replaceState(null, "", "/admin/content-engine");
+    vi.restoreAllMocks();
+  });
+
+  const openGaps = async () => {
+    vi.spyOn(api, "getAuthoringOptions").mockResolvedValue(
+      mockAuthoringOptions(),
+    );
+    vi.spyOn(api, "listScopeFamilies").mockResolvedValue({
+      worldKey: "video-games",
+      scopeKey: "overwatch",
+      mechanicKey: "read-your-opponent",
+      families: [
+        {
+          familyKey: "kit-season",
+          name: "قميص أي موسم",
+          fit: "EXCELLENT",
+          modality: "image",
+          free: false,
+        },
+      ],
+    } as never);
+    vi.spyOn(api, "listCoverageGaps").mockResolvedValue(gaps as never);
+    render(
+      <WithQueryClient>
+        <BatchSubmissionPanel onBatchReady={vi.fn()} />
+      </WithQueryClient>,
+    );
+    const world = (await screen.findByTestId("select-world")) as HTMLSelectElement;
+    fireEvent.change(world, { target: { value: "video-games" } });
+    fireEvent.click(screen.getByTestId("button-toggle-gaps"));
+    return screen.findByTestId("coverage-gaps");
+  };
+
+  it("lists the leanest first, and marks what costs nothing to fill", async () => {
+    const panel = await openGaps();
+    await waitFor(() =>
+      expect(within(panel).getByText("قميص أي موسم")).toBeInTheDocument(),
+    );
+    // The list's own rows, not the show/hide control above them.
+    const rows = within(within(panel).getByRole("list")).getAllByRole("button");
+    // The zero row first; the free family carries its badge.
+    expect(rows[0]).toHaveTextContent("قميص أي موسم");
+    expect(
+      within(
+        within(panel).getByRole("button", { name: /تشكيلة بالأعلام/ }),
+      ).getByText("مجانية"),
+    ).toBeInTheDocument();
+  });
+
+  it("names a Scope it could not count instead of showing it as empty", async () => {
+    const panel = await openGaps();
+    await waitFor(() =>
+      expect(within(panel).getByText(/ما قدرنا نعدّها/)).toBeInTheDocument(),
+    );
+    expect(within(panel).getByText(/retro/)).toBeInTheDocument();
+  });
+
+  it("opens the form on the row that was picked", async () => {
+    const panel = await openGaps();
+    await waitFor(() =>
+      expect(within(panel).getByText("قميص أي موسم")).toBeInTheDocument(),
+    );
+
+    fireEvent.click(within(panel).getByRole("button", { name: /قميص أي موسم/ }));
+
+    const scope = screen.getByTestId("select-scope") as HTMLSelectElement;
+    const mechanic = screen.getByTestId("select-mechanic") as HTMLSelectElement;
+    await waitFor(() => expect(scope.value).toBe("overwatch"));
+    expect(mechanic.value).toBe("read-your-opponent");
+    // And the family it was short of is the one the batch is held to.
+    expect(await screen.findByTestId("family-picker-summary")).toBeInTheDocument();
   });
 });

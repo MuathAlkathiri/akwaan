@@ -136,6 +136,29 @@ export interface EngineJobRequest {
    * value makes an otherwise identical request an independent batch.
    */
   batchIntentId?: string;
+  /**
+   * The families this batch may draw from. Sent unchanged to Preflight and
+   * Submit: it is part of the specification the plan is seeded from, so a
+   * value that differs between the two makes the plan drift.
+   */
+  familyKeys?: string[];
+}
+
+/** One family a batch could draw from, as the engine offers it for choosing. */
+export interface EngineScopeFamily {
+  familyKey: string;
+  name: string;
+  fit: string;
+  modality: string | null;
+  /** The engine draws this one itself: no model call, no judge, no cost. */
+  free: boolean;
+}
+
+export interface EngineScopeFamilies {
+  worldKey: string;
+  scopeKey: string;
+  mechanicKey: string;
+  families: EngineScopeFamily[];
 }
 
 export interface EngineSubmitJobRequest extends EngineJobRequest {
@@ -460,6 +483,40 @@ export const getAuthoringOptions = () =>
   );
 
 /** Read-only: what it would cost and whether it is even authorable. */
+/** One (Scope, family) pair and how little of it the library holds. */
+export interface EngineCoverageGap {
+  scopeKey: string;
+  familyKey: string;
+  familyName: string;
+  mechanicKey: string;
+  fit: string;
+  /** Questions with real evidence of human approval — what a player is served. */
+  approved: number;
+  free: boolean;
+}
+
+export interface EngineCoverageGaps {
+  worldKey: string;
+  scopesRead: number;
+  gaps: EngineCoverageGap[];
+  /** Scopes whose inventory could not be counted; never reported as empty. */
+  unreadable: { scopeKey: string; reason: string }[];
+}
+
+export const listCoverageGaps = (query: { worldKey: string; limit?: number }) =>
+  unwrap<EngineCoverageGaps>(
+    apiClient.get("/admin/content-engine/coverage-gaps", { params: query }),
+  );
+
+export const listScopeFamilies = (query: {
+  worldKey: string;
+  scopeKey: string;
+  mechanicKey: string;
+}) =>
+  unwrap<EngineScopeFamilies>(
+    apiClient.get("/admin/content-engine/families", { params: query }),
+  );
+
 export const preflightJob = (data: EngineJobRequest) =>
   unwrap<EnginePreflight>(
     apiClient.post("/admin/content-engine/jobs/preflight", data),
