@@ -1,6 +1,14 @@
-import { MATCH_LINEUPS, lineupNames, lineupShape } from './match-lineups';
+import {
+  MATCH_LINEUPS,
+  TEAM_FLAG_CODES,
+  lineupNames,
+  lineupShape,
+} from './match-lineups';
 import { WORLD_CUP_SQUADS } from './world-cup-squads';
 import { FACE_SUBJECTS } from './player-faces';
+import { findFlagDirectory } from '../country-flags';
+import { existsSync } from 'fs';
+import { join } from 'path';
 import {
   SQUAD_EDITION_VARIANTS,
   composeSquadEdition,
@@ -17,8 +25,10 @@ describe('the World Cup match lineups record', () => {
     }
   });
 
-  it('names no two lineups for the same year and team', () => {
-    const keys = MATCH_LINEUPS.map((lineup) => `${lineup.year}:${lineup.team}`);
+  it('names no two lineups for the same year, team and round', () => {
+    const keys = MATCH_LINEUPS.map(
+      (lineup) => `${lineup.year}:${lineup.team}:${lineup.round}`,
+    );
     expect(new Set(keys).size).toBe(keys.length);
   });
 
@@ -28,11 +38,20 @@ describe('the World Cup match lineups record', () => {
     }
   });
 
-  it('records both finalists in every edition from 1970 through 2022', () => {
+  it('retains both finalists except the two one-edition final sides', () => {
     const editions = Array.from({ length: 14 }, (_, i) => 1970 + i * 4);
-    expect(MATCH_LINEUPS).toHaveLength(28);
+    const finals = MATCH_LINEUPS.filter((lineup) => lineup.round === 'النهائي');
+    expect(finals).toHaveLength(26);
     for (const year of editions) {
-      const finalists = MATCH_LINEUPS.filter((lineup) => lineup.year === year);
+      const finalists = finals.filter((lineup) => lineup.year === year);
+      if (year === 2010) {
+        expect(finalists.map((lineup) => lineup.team)).toEqual(['هولندا']);
+        continue;
+      }
+      if (year === 2018) {
+        expect(finalists.map((lineup) => lineup.team)).toEqual(['فرنسا']);
+        continue;
+      }
       expect(finalists).toHaveLength(2);
       for (const lineup of finalists) {
         expect(
@@ -42,6 +61,55 @@ describe('the World Cup match lineups record', () => {
           ),
         ).toBe(true);
       }
+    }
+  });
+
+  it('never identifies an edition from the team flag and round alone', () => {
+    const yearsByTeamAndRound = new Map<string, Set<number>>();
+    for (const lineup of MATCH_LINEUPS) {
+      const key = `${lineup.team}:${lineup.round}`;
+      const years = yearsByTeamAndRound.get(key) ?? new Set<number>();
+      years.add(lineup.year);
+      yearsByTeamAndRound.set(key, years);
+    }
+    for (const years of yearsByTeamAndRound.values()) {
+      expect(years.size).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('uses only the short approved round labels', () => {
+    const rounds = new Set([
+      'النهائي',
+      'نصف النهائي',
+      'ربع النهائي',
+      'دور الستة عشر',
+      'دور المجموعات',
+    ]);
+    for (const lineup of MATCH_LINEUPS) {
+      expect(rounds.has(lineup.round)).toBe(true);
+    }
+  });
+
+  it('has at least two non-final editions for every team', () => {
+    expect(MATCH_LINEUPS.length).toBeGreaterThanOrEqual(60);
+    const teams = new Set(MATCH_LINEUPS.map((lineup) => lineup.team));
+    for (const team of teams) {
+      const years = new Set(
+        MATCH_LINEUPS.filter(
+          (lineup) => lineup.team === team && lineup.round !== 'النهائي',
+        ).map((lineup) => lineup.year),
+      );
+      expect(years.size).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('has a vendored flag for every team in the record', () => {
+    const directory = findFlagDirectory();
+    expect(directory).not.toBeNull();
+    for (const team of new Set(MATCH_LINEUPS.map((lineup) => lineup.team))) {
+      const code = TEAM_FLAG_CODES[team];
+      expect(code).toBeDefined();
+      expect(existsSync(join(directory!, `${code}.svg`))).toBe(true);
     }
   });
 
@@ -219,11 +287,14 @@ describe('the composed lineup card', () => {
         ordinal,
       });
       if (!item) continue;
-      const [, year, team] = item.concept.split(':');
+      const [, year, team, , round] = item.concept.split(':');
       const lineup = MATCH_LINEUPS.find(
-        (entry) => String(entry.year) === year && entry.team === team,
+        (entry) =>
+          String(entry.year) === year &&
+          entry.team === team &&
+          entry.round === round,
       )!;
-      seen.add(`${year}:${team}`);
+      seen.add(`${year}:${team}:${round}`);
       if (lineup.singleHost && lineup.host !== lineup.team) {
         // «أمريكا» and «1994» are one answer said two ways; marking the first
         // wrong is what sent the owner looking.
