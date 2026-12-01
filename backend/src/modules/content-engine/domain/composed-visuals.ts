@@ -72,6 +72,36 @@ export const composedFamilyDraws = (
   isComposedClosestFamily(familyKey) ||
   isComposedBombFamily(familyKey);
 
+/**
+ * Whether every slot of a batch is one the engine draws itself.
+ *
+ * Such a batch asks no model and is charged nothing: the generator never
+ * calls a provider (`fullyComposed`), and a composed candidate is never sent
+ * to the quality judge (`mayJudge`). The price estimate has to agree, or the
+ * batch cap refuses a batch that would have cost zero.
+ *
+ * Only the first `count` slots matter: a plan may carry more.
+ */
+export const isFullyComposedPlan = (
+  slots: ReadonlyArray<{ familyKey?: string | null }> | null | undefined,
+  count: number,
+): boolean =>
+  Boolean(slots) &&
+  (slots as ReadonlyArray<{ familyKey?: string | null }>).length >= count &&
+  count > 0 &&
+  (slots as ReadonlyArray<{ familyKey?: string | null }>)
+    .slice(0, count)
+    .every((slot) => isComposedFamily(slot.familyKey));
+
+/** How many of the first `count` slots the engine draws itself. */
+export const composedSlotCount = (
+  slots: ReadonlyArray<{ familyKey?: string | null }> | null | undefined,
+  count: number,
+): number =>
+  (slots ?? [])
+    .slice(0, Math.max(0, count))
+    .filter((slot) => isComposedFamily(slot.familyKey)).length;
+
 export const isComposedFamily = (
   familyKey: string | null | undefined,
 ): familyKey is ComposedFamily =>

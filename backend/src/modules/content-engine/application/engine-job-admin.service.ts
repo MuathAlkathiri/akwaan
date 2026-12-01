@@ -88,6 +88,11 @@ import { ContentEngineOrchestratorService } from './content-engine-orchestrator.
 import { EngineBudgetService } from './engine-budget.service';
 import { GenerationJobService } from './generation-job.service';
 import { DeterministicScreenService } from './deterministic-screen.service';
+import { ComposedVisualService } from './composed-visual.service';
+import {
+  composedSlotCount,
+  isFullyComposedPlan,
+} from '../domain/composed-visuals';
 import {
   QUALITY_JUDGE_MAX_OUTPUT_TOKENS,
   estimateQualityJudgePromptTokens,
@@ -172,6 +177,12 @@ export class EngineJobAdminService {
     private readonly planner?: GenerationPlannerService,
     @Optional()
     private readonly historicalScreen?: DeterministicScreenService,
+    /**
+     * Presence only: the estimate quotes a composed slot at zero exactly when
+     * the generator would skip the model for it, and that needs the composer
+     * to be registered. Without it the estimate stays conservative.
+     */
+    @Optional() private readonly composedVisuals?: ComposedVisualService,
   ) {}
 
   /**
@@ -285,15 +296,35 @@ export class EngineJobAdminService {
     const generationPromptTokens =
       estimateGenerationPromptTokens(generationPrompt);
     const generationMaxOutputTokens = generationSpec.maxOutputTokens;
-    const generationEstimatedMicros = this.budget.estimate({
-      provider: generationSpec.provider,
-      model: generationSpec.generationModel,
-      callsExpected: 1,
-      expected: {
-        promptTokens: generationPromptTokens,
-        maxOutputTokens: generationMaxOutputTokens,
-      },
-    });
+    // What the engine draws itself costs nothing, and the estimate has to say
+    // so. A batch whose every slot is composed asks no model at all, and a
+    // composed candidate never reaches the quality judge — so quoting it like
+    // an authored batch is how the batch cap came to refuse twenty questions
+    // that would have cost zero (owner, 2026-12-01).
+    //
+    // The same predicate the generator uses, and the service presence it also
+    // requires: without the composer those slots WOULD be written by a model,
+    // and an estimate of zero would under-quote the one direction that
+    // matters.
+    const plannedSlots = generationPlan?.slots ?? [];
+    const composerReady = Boolean(this.composedVisuals);
+    const fullyComposed =
+      composerReady &&
+      isFullyComposedPlan(plannedSlots, generationSpec.targetCount);
+    const composedCount = composerReady
+      ? composedSlotCount(plannedSlots, generationSpec.targetCount)
+      : 0;
+    const generationEstimatedMicros = fullyComposed
+      ? 0
+      : this.budget.estimate({
+          provider: generationSpec.provider,
+          model: generationSpec.generationModel,
+          callsExpected: 1,
+          expected: {
+            promptTokens: generationPromptTokens,
+            maxOutputTokens: generationMaxOutputTokens,
+          },
+        });
 
     const qualityModel =
       generationSpec.qualityModel ?? generationSpec.generationModel;
@@ -303,10 +334,17 @@ export class EngineJobAdminService {
       qualityJudgeDraftAllowanceTokens(generationSpec.outputTokensPerCandidate),
     );
     const judgeMaxOutputTokensPerCall = QUALITY_JUDGE_MAX_OUTPUT_TOKENS;
+    // `mayJudge` refuses a composed candidate outright: the answer is right
+    // by construction and a judge reading only the words would be paid to
+    // assess a drawing it cannot see. Only authored slots are quoted.
+    const authoredCount = Math.max(
+      0,
+      generationSpec.targetCount - composedCount,
+    );
     const maxJudgeEstimatedMicros = this.budget.estimate({
       provider: generationSpec.provider,
       model: qualityModel,
-      callsExpected: generationSpec.targetCount,
+      callsExpected: authoredCount,
       expected: {
         promptTokens: judgePromptTokensPerCall,
         maxOutputTokens: judgeMaxOutputTokensPerCall,
@@ -318,8 +356,8 @@ export class EngineJobAdminService {
     // whatever the retrieval config says. A retrieval that *fails* skips the
     // judge, which only makes this a conservative upper bound — never an
     // understatement of the bill.
-    const judgeEligible = true;
-    const judgeCallsExpected = generationSpec.targetCount;
+    const judgeEligible = authoredCount > 0;
+    const judgeCallsExpected = authoredCount;
     const conditionalJudgeEstimatedMicros = maxJudgeEstimatedMicros;
     const estimatedMicros =
       generationEstimatedMicros + conditionalJudgeEstimatedMicros;
