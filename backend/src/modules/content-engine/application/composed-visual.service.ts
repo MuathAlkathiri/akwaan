@@ -393,15 +393,25 @@ export class ComposedVisualService {
             type: 'image',
             assets: [{ url: stored.asset.url, altText: drawing.altText }],
           };
-          // Where the target's media contract asks for this picture (إكس أو
-          // in a visual Scope), the same asset is entered in the plan — as
-          // ours, so it waits only for a person to look at it.
+          // Where the target's media contract asks for a gameplay picture,
+          // THIS is that picture, and the same asset is entered in the plan —
+          // as ours, so it waits only for a person to look at it.
+          //
+          // The slot's `acquisition` is deliberately not consulted. القنبلة's
+          // slot forbids `generate`, and rightly: its subject is a real person
+          // or place and a drawn likeness is not one. But a composed family
+          // under القنبلة — «خمّن النادي من جنسيات لاعبيه», «أي ضلع ناقص» —
+          // draws its own board on purpose, and that board IS the question.
+          // Filtering on acquisition left every one of them with its drawing
+          // in the draft and its slot forever unresolved: sixty cards that
+          // showed their picture and could not be approved for want of one
+          // (owner, 2026-12-01).
           const requirement = target
             ? resolveMediaRequirements(target).find(
                 (slot) =>
                   slot.targetPath === 'media' &&
                   slot.mediaType === 'image' &&
-                  slot.acquisition.includes('generate'),
+                  slot.purpose === 'gameplay',
               )
             : undefined;
           if (requirement) {
