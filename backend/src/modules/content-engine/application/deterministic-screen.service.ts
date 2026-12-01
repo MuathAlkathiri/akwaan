@@ -23,7 +23,11 @@ import {
   isComposedFamily,
 } from '../domain/composed-visuals';
 import { mediaIntentOf } from '../domain/candidate-media-intent';
-import { BOMB_IMAGE_SLOT } from '../domain/media-requirements';
+import {
+  BOMB_IMAGE_SLOT,
+  expectsGameplayPicture,
+  familyModalityOf,
+} from '../domain/media-requirements';
 import {
   ScreenFinding,
   EngineCandidateDocument,
@@ -1233,7 +1237,18 @@ export class DeterministicScreenService {
     const mediaAttached = Boolean(
       (draft.media as { assets?: unknown[] } | undefined)?.assets?.length,
     );
-    if (!mediaAttached) {
+    // A picture is found and written into the draft by `planMedia`, which runs
+    // after screening and after the quality judge. So at this moment an image
+    // family's draft NEVER carries media, and «وش اسم هذا الملعب؟» — a question
+    // whose whole point is the picture — was warned about on every batch. What
+    // settles it is the contract, not the draft: a required gameplay picture
+    // means the demonstrative has a referent on its way.
+    const pictureComing = expectsGameplayPicture({
+      mechanicKey: screenOptions?.mechanicKey,
+      scopeKey: screenOptions?.scopeKey,
+      familyModality: familyModalityOf(authoring),
+    });
+    if (!mediaAttached && !pictureComing) {
       const refersToOptions = OPTION_REFERENCES.some((phrase) =>
         prompt.includes(phrase),
       );

@@ -42,8 +42,30 @@ describe('club elevens, by nationality', () => {
   });
 
   it('never prints the answer on the card', () => {
+    const clubs = new Set(CLUB_LINEUPS.map((lineup) => lineup.club));
     for (const lineup of CLUB_LINEUPS) {
-      expect(lineup.occasion).not.toContain(lineup.club);
+      for (const club of clubs) {
+        expect(lineup.occasion).not.toContain(club);
+      }
+    }
+  });
+
+  it('covers all six Scopes with different clubs in each', () => {
+    const expectedCounts = new Map([
+      ['champions-league', 6],
+      ['serie-a', 6],
+      ['la-liga', 6],
+      ['premier-league', 6],
+      ['saudi-league', 6],
+      ['uefa-super-cup', 4],
+    ]);
+    expect(CLUB_LINEUPS).toHaveLength(34);
+    for (const [scopeKey, expectedCount] of expectedCounts) {
+      const clubs = CLUB_LINEUPS.filter(
+        (lineup) => lineup.scopeKey === scopeKey,
+      ).map((lineup) => lineup.club);
+      expect(clubs).toHaveLength(expectedCount);
+      expect(new Set(clubs).size).toBe(clubs.length);
     }
   });
 });
@@ -176,7 +198,7 @@ describe('the card it draws', () => {
   });
 
   it('declines a Scope it holds no eleven for', () => {
-    expect(composeLineupFlags('seed', 'premier-league')).toBeNull();
+    expect(composeLineupFlags('seed', 'football-legends')).toBeNull();
     expect(composeLineupFlags('seed', undefined)).toBeNull();
   });
 
@@ -234,7 +256,14 @@ describe('the answer takes the shape the mechanic can read', () => {
 
   it('keeps the typed answer too, for القنبلة', () => {
     const item = composeLineupFlags('seed:choice', 'champions-league')!;
-    expect(item.acceptedAnswers).toEqual(['ميلان']);
+    expect(item.acceptedAnswers).toHaveLength(1);
+    expect(
+      CLUB_LINEUPS.some(
+        (lineup) =>
+          lineup.scopeKey === 'champions-league' &&
+          lineup.club === item.acceptedAnswers[0],
+      ),
+    ).toBe(true);
   });
 
   it('puts the answer in a different place for different seeds', () => {

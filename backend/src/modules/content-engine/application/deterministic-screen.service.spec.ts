@@ -973,6 +973,35 @@ describe('DeterministicScreenService', () => {
         'DANGLING_DEMONSTRATIVE',
       );
     });
+
+    it('does not warn when the contract has a picture coming for this slot', () => {
+      // «وش اسم هذا الملعب؟» is an image family under اقرأ خصمك. Its picture
+      // is attached by `planMedia`, which runs AFTER screening — so the draft
+      // here never carries media, and judging the demonstrative by the draft
+      // warned on every such question in every batch. The contract is what
+      // knows, and it says a required gameplay picture is on its way.
+      const result = service.screen(
+        draft({ prompt: { ar: 'وش اسم هذا الملعب؟' } }),
+        { assignedSlot: { familyKey: 'stadium-recognition', familyModality: 'image' } },
+        { mechanicKey: 'read-your-opponent', worldKey: 'football', scopeKey: 'serie-a' },
+      );
+      expect(result.findings.map((f) => f.code)).not.toContain(
+        'DANGLING_DEMONSTRATIVE',
+      );
+    });
+
+    it('still warns for a text family on the same mechanic', () => {
+      // The fix must not switch the rule off wholesale: a text family carries
+      // no picture, so a demonstrative there still points at nothing.
+      const result = service.screen(
+        draft({ prompt: { ar: 'وش اسم هذا الملعب؟' } }),
+        { assignedSlot: { familyKey: 'top-scorer-club', familyModality: 'text' } },
+        { mechanicKey: 'read-your-opponent', worldKey: 'football', scopeKey: 'serie-a' },
+      );
+      expect(result.findings.map((f) => f.code)).toContain(
+        'DANGLING_DEMONSTRATIVE',
+      );
+    });
   });
 
   it('warns rather than blocks on cosmetic text issues', () => {

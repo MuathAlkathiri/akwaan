@@ -1,6 +1,7 @@
 import { composeBomb, isComposedBombFamily } from '../domain/composed-bomb';
 import { BOMB_SLUG } from '../../world-content/domain/world-content.constants';
 import type { FaceLookup } from '../domain/composed-football';
+import { LocalImageStorageService } from '../../../common/uploads/local-image-storage.service';
 import { MediaLibraryService, libraryKey } from './media-library.service';
 import {
   composeLeagueFact,
@@ -94,7 +95,21 @@ export class ComposedVisualService {
     // Optional like the rest: a unit test composing a drawing need not stand
     // up the library, and a badge with no faces is a valid badge.
     @Optional() private readonly library?: MediaLibraryService,
+    /**
+     * Reads a stored picture's bytes back. Optional like the rest: without it
+     * a board simply draws no faces, which is a valid board.
+     */
+    @Optional() private readonly storage?: LocalImageStorageService,
   ) {}
+
+  /**
+   * Stored pictures already read, as data URIs, by their asset URL.
+   *
+   * One read per picture per process rather than one per candidate: a batch
+   * of ten lineups would otherwise read the same eleven files ten times.
+   * Bounded by the library, which holds one picture per subject.
+   */
+  private readonly inlined = new Map<string, string | null>();
 
   /**
    * The picture's bytes: rasterised from the composer's drawing, or — for
@@ -208,7 +223,28 @@ export class ComposedVisualService {
   private async faceLookup(): Promise<FaceLookup> {
     if (!this.library) return () => null;
     const held = await this.library.heldFaceUrls();
-    return (name: string) => held.get(libraryKey(name)) ?? null;
+    // Inlined, never referenced. A rasteriser resolves no network and no
+    // relative path: `<image href="https://…">` and `<image href="/uploads/…">`
+    // both rasterise to nothing at all, with no error raised — so a board
+    // built from addresses comes out with eleven empty circles and says
+    // nothing about why. Only bytes inside the drawing are drawn.
+    const urls = [...new Set(held.values())].filter(Boolean);
+    await Promise.all(urls.map((url) => this.inline(url)));
+    return (name: string) => {
+      const url = held.get(libraryKey(name));
+      return (url && this.inlined.get(url)) || null;
+    };
+  }
+
+  /** One stored picture as a `data:` URI, or null when it cannot be read. */
+  private async inline(url: string): Promise<string | null> {
+    if (this.inlined.has(url)) return this.inlined.get(url) ?? null;
+    const stored = this.storage ? await this.storage.readByUrl(url) : null;
+    const value = stored
+      ? `data:${stored.mimetype};base64,${stored.bytes.toString('base64')}`
+      : null;
+    this.inlined.set(url, value);
+    return value;
   }
 
   async compose(

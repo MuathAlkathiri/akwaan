@@ -229,6 +229,53 @@ const FAMILY_IMAGE_SLOT: MediaSlotRequirement = {
   aspectPolicy: 'native',
 };
 
+/**
+ * The assigned family's modality: stamped by the generator, or read from the
+ * catalogue for a candidate generated before the stamp existed.
+ *
+ * The fallback is what makes the media gate retroactive. Without it every
+ * candidate already in review keeps passing with no picture, and the only
+ * remedy is regenerating batches the owner has already paid for.
+ *
+ * It lives in the domain, beside the rule it feeds, because three layers ask
+ * the same question — the readiness gate, the upload path and the screen —
+ * and a copy in any one of them is a copy that drifts.
+ */
+export function familyModalityOf(
+  authoring: unknown,
+  lookup?: (familyKey: string) => string | undefined,
+): string | undefined {
+  const slot = (authoring as { assignedSlot?: unknown } | null | undefined)
+    ?.assignedSlot as
+    | { familyModality?: unknown; familyKey?: unknown }
+    | undefined;
+  if (typeof slot?.familyModality === 'string') return slot.familyModality;
+  return typeof slot?.familyKey === 'string' && lookup
+    ? lookup(slot.familyKey)
+    : undefined;
+}
+
+/**
+ * Whether this question is going to carry a picture a player looks at.
+ *
+ * Asked by anything that runs BEFORE the picture is attached. Media is found
+ * and written in `planMedia`, after screening and after the quality judge, so
+ * "the draft has no media" at those stages says nothing about whether the
+ * finished card will have one — only the contract does.
+ */
+export function expectsGameplayPicture(target: {
+  mechanicKey?: string | null;
+  scopeKey?: string | null;
+  familyModality?: string | null;
+}): boolean {
+  return resolveMediaRequirements(target).some(
+    (slot) =>
+      slot.purpose === 'gameplay' &&
+      slot.mediaType === 'image' &&
+      slot.required,
+  );
+}
+
 export function resolveMediaRequirements(
   target: {
     mechanicKey?: string | null;
