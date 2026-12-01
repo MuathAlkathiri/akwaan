@@ -93,6 +93,15 @@ export const FACE_SUBJECTS: readonly FaceSubject[] = (() => {
     }
   }
 
+  // A side that lost the final is in no squad record, so its eleven carry
+  // their own spellings. The squad record wins where both have one: it is the
+  // source's, not a transcription beside it.
+  for (const lineup of MATCH_LINEUPS) {
+    for (const [name, latin] of Object.entries(lineup.latin ?? {})) {
+      if (!latinOf.has(name)) latinOf.set(name, latin);
+    }
+  }
+
   for (const lineup of MATCH_LINEUPS) {
     for (const name of lineupNames(lineup)) {
       const entry = touch(name);
