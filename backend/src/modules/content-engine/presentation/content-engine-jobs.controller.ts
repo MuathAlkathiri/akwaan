@@ -83,6 +83,42 @@ export class ContentEngineJobsController {
   }
 
   /**
+   * Where this World is thinnest, by Scope and family. Read-only: it counts
+   * what exists and generates nothing.
+   */
+  @Get('coverage-gaps')
+  async coverageGaps(
+    @Query('worldKey') worldKey: string,
+    @Query('limit') limit?: string,
+  ) {
+    if (!worldKey?.trim()) {
+      throw new BadRequestException({
+        code: 'WORLD_KEY_REQUIRED',
+        message: 'worldKey is required',
+      });
+    }
+    const parsed = Number(limit);
+    try {
+      return envelope(
+        await this.jobs.coverageGaps({
+          worldKey: worldKey.trim(),
+          ...(Number.isFinite(parsed) && parsed > 0
+            ? { limit: Math.floor(parsed) }
+            : {}),
+        }),
+      );
+    } catch (error) {
+      if (error instanceof AuthoringContextUnavailableError) {
+        throw new ServiceUnavailableException({
+          code: error.code,
+          message: error.message,
+        });
+      }
+      throw error;
+    }
+  }
+
+  /**
    * The families this mechanic could draw from in this Scope, for choosing
    * which ones a batch is held to. `free` marks a family the engine draws
    * itself: a batch of those costs nothing.

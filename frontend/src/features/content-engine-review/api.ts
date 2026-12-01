@@ -483,6 +483,31 @@ export const getAuthoringOptions = () =>
   );
 
 /** Read-only: what it would cost and whether it is even authorable. */
+/** One (Scope, family) pair and how little of it the library holds. */
+export interface EngineCoverageGap {
+  scopeKey: string;
+  familyKey: string;
+  familyName: string;
+  mechanicKey: string;
+  fit: string;
+  /** Questions with real evidence of human approval — what a player is served. */
+  approved: number;
+  free: boolean;
+}
+
+export interface EngineCoverageGaps {
+  worldKey: string;
+  scopesRead: number;
+  gaps: EngineCoverageGap[];
+  /** Scopes whose inventory could not be counted; never reported as empty. */
+  unreadable: { scopeKey: string; reason: string }[];
+}
+
+export const listCoverageGaps = (query: { worldKey: string; limit?: number }) =>
+  unwrap<EngineCoverageGaps>(
+    apiClient.get("/admin/content-engine/coverage-gaps", { params: query }),
+  );
+
 export const listScopeFamilies = (query: {
   worldKey: string;
   scopeKey: string;

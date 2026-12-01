@@ -2362,3 +2362,114 @@ describe("the family picker", () => {
     );
   });
 });
+
+/**
+ * Where a World is thinnest.
+ *
+ * The unit is a (Scope, family) pair, not a Scope: the Saudi league is not
+ * short of questions, it is short of «قميص أي موسم» (owner, 2026-12-01).
+ */
+describe("the coverage gaps list", () => {
+  const gaps = {
+    worldKey: "video-games",
+    scopesRead: 2,
+    gaps: [
+      {
+        scopeKey: "overwatch",
+        familyKey: "kit-season",
+        familyName: "قميص أي موسم",
+        mechanicKey: "read-your-opponent",
+        fit: "EXCELLENT",
+        approved: 0,
+        free: false,
+      },
+      {
+        scopeKey: "soulsborne",
+        familyKey: "lineup-flags",
+        familyName: "تشكيلة بالأعلام",
+        mechanicKey: "read-your-opponent",
+        fit: "EXCELLENT",
+        approved: 4,
+        free: true,
+      },
+    ],
+    unreadable: [{ scopeKey: "retro", reason: "db down" }],
+  };
+
+  beforeEach(() => {
+    window.sessionStorage.clear();
+    window.localStorage.clear();
+    window.history.replaceState(null, "", "/admin/content-engine");
+    vi.restoreAllMocks();
+  });
+
+  const openGaps = async () => {
+    vi.spyOn(api, "getAuthoringOptions").mockResolvedValue(
+      mockAuthoringOptions(),
+    );
+    vi.spyOn(api, "listScopeFamilies").mockResolvedValue({
+      worldKey: "video-games",
+      scopeKey: "overwatch",
+      mechanicKey: "read-your-opponent",
+      families: [
+        {
+          familyKey: "kit-season",
+          name: "قميص أي موسم",
+          fit: "EXCELLENT",
+          modality: "image",
+          free: false,
+        },
+      ],
+    } as never);
+    vi.spyOn(api, "listCoverageGaps").mockResolvedValue(gaps as never);
+    render(
+      <WithQueryClient>
+        <BatchSubmissionPanel onBatchReady={vi.fn()} />
+      </WithQueryClient>,
+    );
+    const world = (await screen.findByTestId("select-world")) as HTMLSelectElement;
+    fireEvent.change(world, { target: { value: "video-games" } });
+    fireEvent.click(screen.getByTestId("button-toggle-gaps"));
+    return screen.findByTestId("coverage-gaps");
+  };
+
+  it("lists the leanest first, and marks what costs nothing to fill", async () => {
+    const panel = await openGaps();
+    await waitFor(() =>
+      expect(within(panel).getByText("قميص أي موسم")).toBeInTheDocument(),
+    );
+    // The list's own rows, not the show/hide control above them.
+    const rows = within(within(panel).getByRole("list")).getAllByRole("button");
+    // The zero row first; the free family carries its badge.
+    expect(rows[0]).toHaveTextContent("قميص أي موسم");
+    expect(
+      within(
+        within(panel).getByRole("button", { name: /تشكيلة بالأعلام/ }),
+      ).getByText("مجانية"),
+    ).toBeInTheDocument();
+  });
+
+  it("names a Scope it could not count instead of showing it as empty", async () => {
+    const panel = await openGaps();
+    await waitFor(() =>
+      expect(within(panel).getByText(/ما قدرنا نعدّها/)).toBeInTheDocument(),
+    );
+    expect(within(panel).getByText(/retro/)).toBeInTheDocument();
+  });
+
+  it("opens the form on the row that was picked", async () => {
+    const panel = await openGaps();
+    await waitFor(() =>
+      expect(within(panel).getByText("قميص أي موسم")).toBeInTheDocument(),
+    );
+
+    fireEvent.click(within(panel).getByRole("button", { name: /قميص أي موسم/ }));
+
+    const scope = screen.getByTestId("select-scope") as HTMLSelectElement;
+    const mechanic = screen.getByTestId("select-mechanic") as HTMLSelectElement;
+    await waitFor(() => expect(scope.value).toBe("overwatch"));
+    expect(mechanic.value).toBe("read-your-opponent");
+    // And the family it was short of is the one the batch is held to.
+    expect(await screen.findByTestId("family-picker-summary")).toBeInTheDocument();
+  });
+});

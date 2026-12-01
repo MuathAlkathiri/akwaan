@@ -26,7 +26,12 @@ import {
   runJob,
   submitJob,
 } from "./api";
-import { listScopeFamilies, type EngineScopeFamily } from "./api";
+import {
+  listCoverageGaps,
+  listScopeFamilies,
+  type EngineCoverageGap,
+  type EngineScopeFamily,
+} from "./api";
 import {
   type BatchFormRequest,
   type BatchIntentRecord,
@@ -520,6 +525,24 @@ export function BatchSubmissionPanel({
           (family: EngineScopeFamily) => family.familyKey === key,
         )?.free,
     );
+
+  // Where this World is thinnest, by Scope and family. Read-only; picking a
+  // row opens the form on it rather than generating anything.
+  const [gapsOpen, setGapsOpen] = useState(false);
+  const coverageGaps = useQuery({
+    queryKey: ["content-engine-coverage-gaps", worldKey],
+    queryFn: () => listCoverageGaps({ worldKey, limit: 30 }),
+    enabled: Boolean(worldKey) && gapsOpen,
+    staleTime: 60 * 1000,
+  });
+  const openOnGap = (gap: EngineCoverageGap) => {
+    setScopeKey(gap.scopeKey);
+    setMechanicKey(gap.mechanicKey);
+    // After the target, because changing it clears the choice.
+    setTimeout(() => setFamilyKeys([gap.familyKey]), 0);
+    setPlanDriftMessage(null);
+    invalidatePreflight();
+  };
 
   const formRequest = buildFormRequest();
   const requestKey = JSON.stringify({ ...formRequest, batchIntentId } satisfies EngineJobRequest);
@@ -1203,6 +1226,84 @@ export function BatchSubmissionPanel({
                   : "border-input"
               }`}
             />
+            <div className="mt-4 border-t border-slate-200 pt-3" data-testid="coverage-gaps">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-slate-800">
+                  وش ناقص هذا العالم؟
+                </span>
+                <button
+                  type="button"
+                  className="text-[11px] underline text-slate-600 disabled:opacity-40"
+                  disabled={!worldKey}
+                  onClick={() => setGapsOpen((open) => !open)}
+                  data-testid="button-toggle-gaps"
+                >
+                  {gapsOpen ? "إخفاء" : "اعرض النواقص"}
+                </button>
+              </div>
+              {gapsOpen && (
+                <div className="mt-2">
+                  {coverageGaps.isPending ? (
+                    <p className="text-[11px] text-slate-500">جارٍ العدّ…</p>
+                  ) : coverageGaps.isError ? (
+                    <p role="alert" className="text-[11px] text-rose-600">
+                      {extractApiError(coverageGaps.error, "ما قدرنا نعدّ النواقص.").message}
+                    </p>
+                  ) : (
+                    <>
+                      <p className="text-[11px] leading-relaxed text-slate-500">
+                        أقلّ الأزواج (نطاق + عائلة) رصيدًا، بعدد الأسئلة المعتمدة
+                        بشريًا. اضغط صفًا ليفتح النموذج عليه.
+                      </p>
+                      <ul className="mt-2 divide-y rounded-lg border bg-white">
+                        {(coverageGaps.data?.gaps ?? []).map((gap) => (
+                          <li key={`${gap.scopeKey}/${gap.familyKey}`}>
+                            <button
+                              type="button"
+                              onClick={() => openOnGap(gap)}
+                              className="flex w-full items-center gap-2 px-2 py-1.5 text-start text-[11px] hover:bg-slate-50"
+                            >
+                              <span
+                                className={`min-w-7 rounded px-1 text-center font-bold akwaan-numeral ${
+                                  gap.approved === 0
+                                    ? "bg-rose-100 text-rose-700"
+                                    : "bg-slate-100 text-slate-700"
+                                }`}
+                              >
+                                {gap.approved}
+                              </span>
+                              <span className="font-medium text-slate-800">
+                                {gap.familyName}
+                              </span>
+                              {gap.free && (
+                                <span className="rounded bg-emerald-100 px-1 text-[10px] font-bold text-emerald-700">
+                                  مجانية
+                                </span>
+                              )}
+                              <span className="ms-auto font-mono text-[10px] text-slate-400">
+                                {gap.scopeKey}
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                      {(coverageGaps.data?.unreadable ?? []).length > 0 && (
+                        // Never shown as empty: an uncountable Scope would sit
+                        // at the top of the list forever, sending the owner to
+                        // generate for something already full.
+                        <p className="mt-2 text-[11px] text-amber-700">
+                          نطاقات ما قدرنا نعدّها:{" "}
+                          {(coverageGaps.data?.unreadable ?? [])
+                            .map((entry) => entry.scopeKey)
+                            .join("، ")}
+                        </p>
+                      )}
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+
             <div className="mt-4 border-t border-slate-200 pt-3" data-testid="family-picker">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold text-slate-800">

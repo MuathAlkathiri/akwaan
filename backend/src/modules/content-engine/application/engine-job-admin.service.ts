@@ -744,6 +744,132 @@ export class EngineJobAdminService {
    * eligibility, generator capability, and runtime ContentItem compatibility.
    */
   /**
+   * Where a World is thinnest, by Scope and family.
+   *
+   * The unit is a (Scope, family) pair, not a Scope (owner, 2026-12-01): the
+   * Saudi league is not "short of questions", it is short of «قميص أي موسم».
+   * A Scope with two hundred questions and nothing of one family has a hole
+   * a Scope-level count cannot see.
+   *
+   * Counted by `humanApprovedCount` — content with real evidence of human
+   * approval — because that is what a player will actually be served.
+   * Operational inventory includes things nobody has signed off.
+   *
+   * Read-only and generates nothing. The owner picks a row and the studio
+   * opens on it.
+   */
+  async coverageGaps(input: {
+    worldKey: string;
+    limit?: number;
+  }): Promise<{
+    worldKey: string;
+    scopesRead: number;
+    gaps: {
+      scopeKey: string;
+      familyKey: string;
+      familyName: string;
+      mechanicKey: string;
+      fit: string;
+      approved: number;
+      free: boolean;
+    }[];
+    unreadable: { scopeKey: string; reason: string }[];
+  }> {
+    const limit = Math.min(Math.max(input.limit ?? 40, 1), 200);
+    const catalog = this.contexts.catalog();
+    const world = catalog.worlds.find(
+      (entry) => entry.worldKey === input.worldKey,
+    );
+    if (!world) {
+      throw new BadRequestException({
+        code: 'UNKNOWN_WORLD',
+        message: `no authoring World "${input.worldKey}"`,
+      });
+    }
+
+    const gaps: Awaited<ReturnType<typeof this.coverageGaps>>['gaps'] = [];
+    const unreadable: { scopeKey: string; reason: string }[] = [];
+    let scopesRead = 0;
+
+    for (const scopeKey of world.scopeKeys) {
+      let families;
+      try {
+        families = this.contexts.resolveCanonicalFamiliesForScope({
+          worldKey: input.worldKey,
+          scopeKey,
+        }).families;
+      } catch (error) {
+        unreadable.push({
+          scopeKey,
+          reason: error instanceof Error ? error.message : String(error),
+        });
+        continue;
+      }
+      // Coverage needs the database; without it the catalogue still says what
+      // families exist, and every one of them reads as empty — which is the
+      // honest answer for a Scope whose inventory cannot be counted.
+      let counts: Record<string, { humanApprovedCount?: number }> = {};
+      try {
+        const report = await this.historicalCoverage?.getCoverage({
+          worldKey: input.worldKey,
+          scopeKey,
+        });
+        counts = (report?.families ?? {}) as typeof counts;
+      } catch (error) {
+        unreadable.push({
+          scopeKey,
+          reason: error instanceof Error ? error.message : String(error),
+        });
+        continue;
+      }
+      scopesRead += 1;
+
+      for (const family of families ?? []) {
+        const fits = Object.entries(
+          (family.mechanicFit ?? {}) as Record<string, string>,
+        ).filter(([, fit]) => fit && fit !== 'DO_NOT_FORCE');
+        if (!fits.length) continue;
+        // A family is as empty as its own count, whichever mechanic would
+        // carry it; the best-fitting mechanic is the one offered.
+        const [mechanicKey, fit] =
+          fits.find(([, value]) => value === 'EXCELLENT') ?? fits[0];
+        gaps.push({
+          scopeKey,
+          familyKey: family.familyKey,
+          familyName: family.name ?? family.familyKey,
+          mechanicKey,
+          fit,
+          approved: counts[family.familyKey]?.humanApprovedCount ?? 0,
+          free: isComposedFamily(family.familyKey),
+        });
+      }
+    }
+
+    // Leanest first. Beyond that the order is arbitrary and says so: ties are
+    // broken by a hash of the pair, which spreads them without pretending one
+    // is more urgent than another, and keeps the list stable between reads.
+    gaps.sort(
+      (a, b) =>
+        a.approved - b.approved ||
+        createHash('sha256')
+          .update(`${a.scopeKey}/${a.familyKey}`)
+          .digest('hex')
+          .localeCompare(
+            createHash('sha256')
+              .update(`${b.scopeKey}/${b.familyKey}`)
+              .digest('hex'),
+          ),
+    );
+
+    return {
+      worldKey: input.worldKey,
+      scopesRead,
+      gaps: gaps.slice(0, limit),
+      unreadable,
+    };
+  }
+
+  /**
    * The families a batch of this mechanic could draw from, for choosing.
    *
    * `free` is the part that matters when the owner is deciding: a composed
