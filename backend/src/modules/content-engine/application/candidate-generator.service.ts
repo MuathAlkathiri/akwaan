@@ -1699,6 +1699,10 @@ export class CandidateGeneratorService {
             scopeKey: input.context.scopeKey,
           },
           assignedSlot.variantKey,
+          // The pool is walked from one place per job, so fourteen slots
+          // drawn from six lineups are fourteen different boards until the
+          // six run out — not five distinct ones and nine repeats.
+          { seed: input.jobId, ordinal },
         );
         draft = composed.draft;
         factualClaims = composed.factualClaims;

@@ -52,6 +52,7 @@ import {
 import {
   GROUP_MISSING_VARIANTS,
   composeGroupMissing,
+  BatchPlace,
   composeLineupFlags,
   composeSquadEdition,
   FaceLookup,
@@ -569,6 +570,12 @@ export interface BombDrawContext {
   faceFor?: FaceLookup;
   /** Which Scope is being drawn for: some families hold data per Scope. */
   scopeKey?: string;
+  /**
+   * Where this item sits in its batch, so a family drawn from a pool walks it
+   * instead of re-drawing: fourteen candidates from six lineups otherwise
+   * repeat one another.
+   */
+  place?: BatchPlace;
 }
 
 export function composeBomb(
@@ -615,7 +622,12 @@ function drawBomb(
     case 'squad-edition': {
       // Declines when the eleven it drew would fit a second edition: a
       // question with two right answers is worse than an undrawn slot.
-      const squad = composeSquadEdition(seed, chosen, context.faceFor);
+      const squad = composeSquadEdition(
+        seed,
+        chosen,
+        context.faceFor,
+        context.place,
+      );
       if (!squad) {
         throw new Error(
           'squad-edition could not draw eleven that name one edition only',
@@ -626,7 +638,12 @@ function drawBomb(
     case 'lineup-flags': {
       // Declines when this Scope holds no eleven readable from its flags.
       // An unanswerable board is worse than an undrawn slot.
-      const flags = composeLineupFlags(seed, context.scopeKey, chosen);
+      const flags = composeLineupFlags(
+        seed,
+        context.scopeKey,
+        chosen,
+        context.place,
+      );
       if (!flags) {
         throw new Error(
           'lineup-flags has no club eleven for this Scope that its flags can identify',
