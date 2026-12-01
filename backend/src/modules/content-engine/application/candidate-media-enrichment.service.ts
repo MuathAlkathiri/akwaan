@@ -16,6 +16,7 @@ import {
   licenceNoteOf,
   titleNamesSubject,
 } from '../domain/media-discovery';
+import { familyModalityOf } from './content-engine-review.service';
 import { resolveMediaRequirements } from '../domain/media-requirements';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
 import { MediaDiscoveryService } from './media-discovery.service';
@@ -99,6 +100,9 @@ export class CandidateMediaEnrichmentService {
     const requirements = resolveMediaRequirements({
       mechanicKey: input.mechanicKey,
       scopeKey: input.scopeKey,
+      // Without this an image family under اقرأ خصمك resolves no slot, and
+      // discovery never looks for the picture its question is about.
+      familyModality: familyModalityOf(input.authoring),
     });
     let plan: CandidateMediaSlot[] = input.mediaPlan.map((slot) => ({
       ...slot,

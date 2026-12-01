@@ -17,6 +17,16 @@ export interface GenerationSlot {
   familyKey: string;
   /** Human-readable Arabic name from catalog. */
   familyNameAr: string;
+  /**
+   * The family's modality, as the catalogue states it.
+   *
+   * Carried so the media contract can tell a question *about a picture* from
+   * one that merely mentions things. Media slots are declared per mechanic,
+   * and اقرأ خصمك declares none — so an image family drawn through it used to
+   * produce a text card that nothing asked a picture of, and the card passed
+   * review with its question unanswerable.
+   */
+  familyModality?: string;
   /** Strategic generation mode. */
   mode: SlotGenerationMode;
   /** Pinned difficulty for this slot. */
