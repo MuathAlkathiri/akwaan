@@ -34,6 +34,12 @@ import {
   findDuplicates,
 } from './content-audit/duplicate-questions';
 
+/** As each schema declares it, never as Mongoose would pluralise it. */
+const WORLDS = 'worlds';
+const SCOPES = 'scopes';
+const CHALLENGE_TYPES = 'challenge_types';
+const CONTENT_ITEMS = 'content_items';
+
 interface Row {
   _id: unknown;
   prompt?: { ar?: string };
@@ -95,28 +101,64 @@ async function main(): Promise<void> {
   const db = mongoose.connection.db;
   if (!db) throw new Error('no database handle');
 
+  // Collection names come from each schema's own `@Schema({ collection })`,
+  // not from Mongoose's pluralisation: `ContentItem` is stored in
+  // `content_items`, and guessing `contentitems` read nothing at all and
+  // reported an empty database as an empty library (owner, 2026-12-01).
   const worlds = new Map<string, string>();
-  for (const world of await db.collection('worlds').find({}).toArray()) {
+  for (const world of await db.collection(WORLDS).find({}).toArray()) {
     worlds.set(String(world._id), String(world.slug ?? world._id));
   }
   const scopes = new Map<string, string>();
-  for (const scope of await db.collection('scopes').find({}).toArray()) {
+  for (const scope of await db.collection(SCOPES).find({}).toArray()) {
     scopes.set(String(scope._id), String(scope.slug ?? scope._id));
   }
   const mechanics = new Map<string, string>();
-  for (const type of await db.collection('challengetypes').find({}).toArray()) {
+  for (const type of await db.collection(CHALLENGE_TYPES).find({}).toArray()) {
     mechanics.set(String(type._id), String(type.slug ?? type._id));
   }
 
   const query: Record<string, unknown> = { status: { $in: statuses } };
   const items = (await db
-    .collection('contentitems')
+    .collection(CONTENT_ITEMS)
     .find(query)
     .toArray()) as unknown as Row[];
 
   const screen = new DeterministicScreenService(
     { get: () => undefined } as unknown as ConfigService,
   );
+
+  if (!items.length) {
+    // "Zero questions" and "I looked in the wrong place" are different facts,
+    // and reporting the second as the first is how a library gets wiped.
+    const present = (await db.listCollections().toArray()).map(
+      (entry) => entry.name,
+    );
+    const byStatus = await db
+      .collection(CONTENT_ITEMS)
+      .aggregate([{ $group: { _id: '$status', n: { $sum: 1 } } }])
+      .toArray();
+    process.stdout.write(
+      [
+        '',
+        `read NOTHING from "${db.databaseName}".${CONTENT_ITEMS}`,
+        `  statuses present there: ${
+          byStatus.length
+            ? byStatus.map((row) => `${String(row._id)}=${row.n}`).join(', ')
+            : '(the collection is empty or absent)'
+        }`,
+        `  asked for: ${statuses.join(', ')}`,
+        `  collections in this database: ${present.join(', ') || '(none)'}`,
+        '',
+        'If the database name above is not the one you meant, the URI is',
+        'pointing somewhere else — a connection string with no database path',
+        'lands in "test".',
+        '',
+      ].join('\n'),
+    );
+    await mongoose.disconnect();
+    return;
+  }
 
   const judged: Judged[] = [];
   const forDuplicates: AuditedQuestion[] = [];
