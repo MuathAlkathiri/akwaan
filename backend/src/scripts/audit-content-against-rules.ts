@@ -105,17 +105,28 @@ async function main(): Promise<void> {
   // not from Mongoose's pluralisation: `ContentItem` is stored in
   // `content_items`, and guessing `contentitems` read nothing at all and
   // reported an empty database as an empty library (owner, 2026-12-01).
+  // Named, not slugged. Early Worlds and Scopes were created with generated
+  // slugs — `world-1785784447249`, `scope-1785881026837` — which say nothing
+  // about what is in them: one of those holds Overwatch, God of War and
+  // Minecraft. A report the owner cannot read is a report that gets acted on
+  // by guesswork (owner, 2026-12-01).
+  const label = (row: { name?: unknown; slug?: unknown; _id: unknown }) => {
+    const name = typeof row.name === 'string' ? row.name.trim() : '';
+    const slug = typeof row.slug === 'string' ? row.slug.trim() : '';
+    if (name && slug) return `${name} (${slug})`;
+    return name || slug || String(row._id);
+  };
   const worlds = new Map<string, string>();
   for (const world of await db.collection(WORLDS).find({}).toArray()) {
-    worlds.set(String(world._id), String(world.slug ?? world._id));
+    worlds.set(String(world._id), label(world as never));
   }
   const scopes = new Map<string, string>();
   for (const scope of await db.collection(SCOPES).find({}).toArray()) {
-    scopes.set(String(scope._id), String(scope.slug ?? scope._id));
+    scopes.set(String(scope._id), label(scope as never));
   }
   const mechanics = new Map<string, string>();
   for (const type of await db.collection(CHALLENGE_TYPES).find({}).toArray()) {
-    mechanics.set(String(type._id), String(type.slug ?? type._id));
+    mechanics.set(String(type._id), label(type as never));
   }
 
   const query: Record<string, unknown> = { status: { $in: statuses } };
