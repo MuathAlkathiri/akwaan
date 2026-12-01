@@ -20,7 +20,11 @@ import { RolesGuard } from '../../../common/guards/roles.guard';
 import { UserRole } from '../../users/schemas/user.schema';
 import { worldContentAssetInterceptor } from '../../world-content/presentation/world-content.http';
 import { MediaLibraryService } from '../application/media-library.service';
-import { MediaLibraryEntryDto } from './content-engine-media-library.dto';
+import {
+  MediaLibraryAdoptDto,
+  MediaLibraryEntryDto,
+  MediaLibrarySuggestionsDto,
+} from './content-engine-media-library.dto';
 
 const envelope = <T>(data: T) => ({ data });
 
@@ -41,6 +45,26 @@ export class ContentEngineMediaLibraryController {
   @Get('player-faces')
   async playerFaces() {
     return envelope(await this.library.playerFaces());
+  }
+
+  /**
+   * What the licensed providers hold for one subject.
+   *
+   * POST rather than GET: the subject is an Arabic name, and a name in a path
+   * segment is a name that survives one proxy and not the next.
+   */
+  @Post('suggestions')
+  async suggestions(@Body() dto: MediaLibrarySuggestionsDto) {
+    return envelope(await this.library.suggestions(dto.name, dto.kind));
+  }
+
+  /** Stores the picture a reviewer chose, with its licence on the record. */
+  @Post('adopt')
+  async adopt(
+    @Body() dto: MediaLibraryAdoptDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return envelope(await this.library.adoptSuggestion(dto, user));
   }
 
   @Post()

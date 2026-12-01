@@ -383,3 +383,24 @@ export interface PlayerFacesCatalog {
   withFace: number;
   players: PlayerFaceRow[];
 }
+
+/** One picture a licensed provider offers for a subject, before it is stored. */
+export interface MediaLibrarySuggestion {
+  provider: string;
+  title: string;
+  downloadUrl: string;
+  pageUrl: string;
+  width: number;
+  height: number;
+  /** The licence as the provider stated it. Shown before anything is adopted. */
+  licenceNote: string;
+  previewUrl?: string;
+}
+
+export interface MediaLibrarySuggestions {
+  /** The phrase actually searched — the Latin spelling where we hold one. */
+  phrase: string;
+  /** False when no discovery provider is switched on; not "nothing exists". */
+  available: boolean;
+  suggestions: MediaLibrarySuggestion[];
+}

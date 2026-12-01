@@ -4,6 +4,7 @@ import {
   NotFoundException,
   UnprocessableEntityException,
 } from '@nestjs/common';
+import { FACE_SUBJECTS } from '../domain/football/player-faces';
 import { MediaLibraryService, libraryKey } from './media-library.service';
 
 const actor = { id: 'admin-1', email: 'admin@example.test' } as never;
@@ -32,6 +33,8 @@ const build = (
     ingest?: Record<string, unknown>;
     findThrows?: boolean;
     deleted?: number;
+    /** Undefined means no provider is switched on. */
+    discovery?: Record<string, unknown>[];
   } = {},
 ) => {
   const entries = {
@@ -49,9 +52,23 @@ const build = (
     ingestBytes: jest.fn(
       async () => options.ingest ?? { status: 'resolved', asset: ASSET },
     ),
+    ingestRemote: jest.fn(
+      async () => options.ingest ?? { status: 'resolved', asset: ASSET },
+    ),
   };
-  const service = new MediaLibraryService(entries as never, ingestion as never);
-  return { service, entries, ingestion };
+  const discovery = {
+    isAvailable: jest.fn(() => options.discovery !== undefined),
+    discover: jest.fn(async () => ({
+      candidates: options.discovery ?? [],
+      reports: [],
+    })),
+  };
+  const service = new MediaLibraryService(
+    entries as never,
+    ingestion as never,
+    discovery as never,
+  );
+  return { service, entries, ingestion, discovery };
 };
 
 describe('libraryKey', () => {
@@ -185,5 +202,154 @@ describe('MediaLibraryService', () => {
     await expect(build().service.remove('nope')).rejects.toBeInstanceOf(
       NotFoundException,
     );
+  });
+});
+
+/**
+ * Suggestions: the licensed providers' pictures, offered for a choice.
+ *
+ * Thirty-three faces finish every lineup we hold, and before this they were
+ * thirty-three hunts with no licence written down anywhere. The engine already
+ * had the search — it filled القنبلة slots with it — and the library simply
+ * did not ask.
+ */
+describe('offering the library a picture to adopt', () => {
+  const found = (over: Record<string, unknown> = {}) => ({
+    provider: 'wikimedia-commons',
+    rank: 0,
+    matchedPhrase: 'Kaká',
+    title: 'Kaká in 2009',
+    downloadUrl: 'https://upload.example.test/kaka-800.jpg',
+    originalUrl: 'https://upload.example.test/kaka.jpg',
+    pageUrl: 'https://commons.example.test/File:Kaka.jpg',
+    width: 800,
+    height: 1000,
+    originalMimetype: 'image/jpeg',
+    licence: { name: 'CC BY-SA 4.0', url: null, attributionRequired: true },
+    author: 'A Photographer',
+    ...over,
+  });
+
+  /** A player the recorded lineups actually name, read from the data. */
+  const player = FACE_SUBJECTS.find((subject) => subject.latin)!;
+
+  it('searches the Latin spelling, because Commons files the name that way', async () => {
+    const { service, discovery } = build({ discovery: [found()] });
+    const result = await service.suggestions(player.name);
+
+    expect(result.phrase).toBe(player.latin);
+    expect(discovery.discover).toHaveBeenCalledWith(
+      expect.objectContaining({
+        subject: player.latin,
+        // The Arabic name is still worth one phrase: some files carry it.
+        alternatives: [player.name],
+        kind: 'person',
+      }),
+    );
+  });
+
+  it('states the licence the provider stated, and where to read it', async () => {
+    const { service } = build({ discovery: [found()] });
+    const [suggestion] = (await service.suggestions(player.name)).suggestions;
+
+    expect(suggestion.licenceNote).toContain('CC BY-SA 4.0');
+    expect(suggestion.licenceNote).toContain('A Photographer');
+    expect(suggestion.pageUrl).toBe(
+      'https://commons.example.test/File:Kaka.jpg',
+    );
+  });
+
+  it('says plainly that nothing is switched on, rather than "no pictures exist"', async () => {
+    const { service, discovery } = build();
+    const result = await service.suggestions(player.name);
+
+    expect(result.available).toBe(false);
+    expect(result.suggestions).toEqual([]);
+    expect(discovery.discover).not.toHaveBeenCalled();
+  });
+
+  it('searches the name it was given for a subject no lineup names', async () => {
+    const { service, discovery } = build({ discovery: [] });
+    const result = await service.suggestions('شعار نادي الهلال', 'club-or-brand-mark');
+
+    expect(result.phrase).toBe('شعار نادي الهلال');
+    expect(discovery.discover).toHaveBeenCalledWith(
+      expect.objectContaining({ alternatives: [], kind: 'club-or-brand-mark' }),
+    );
+  });
+
+  it('refuses a kind the media contract does not know', async () => {
+    const { service } = build({ discovery: [] });
+    await expect(service.suggestions('Kaká', 'mascot')).rejects.toThrow(
+      BadRequestException,
+    );
+  });
+});
+
+describe('adopting a suggested picture', () => {
+  const adopt = (over: Record<string, unknown> = {}) => ({
+    name: 'كاكا',
+    nameAr: 'كاكا',
+    kind: 'person',
+    url: 'https://upload.example.test/kaka-800.jpg',
+    provider: 'wikimedia-commons',
+    licenceNote: 'CC BY-SA 4.0 — by A Photographer — via wikimedia-commons',
+    ...over,
+  });
+
+  it('downloads it through the guarded path and keeps its licence', async () => {
+    const { service, ingestion, entries } = build();
+    const entry = await service.adoptSuggestion(adopt(), actor);
+
+    expect(ingestion.ingestRemote).toHaveBeenCalledWith({
+      url: 'https://upload.example.test/kaka-800.jpg',
+      provenance: {
+        provider: 'wikimedia-commons',
+        licenceNote:
+          'CC BY-SA 4.0 — by A Photographer — via wikimedia-commons',
+      },
+    });
+    // Never the upload path: a retrieved picture that records as an upload
+    // loses the one thing adopting it was for.
+    expect(ingestion.ingestBytes).not.toHaveBeenCalled();
+    expect(entries.create).toHaveBeenCalledWith(
+      expect.objectContaining({ kind: 'person', keys: [libraryKey('كاكا')] }),
+    );
+    expect(entry.asset).toEqual(ASSET);
+  });
+
+  it('refuses anything but an https address', async () => {
+    const { service, ingestion } = build();
+    for (const url of ['http://upload.example.test/x.jpg', 'file:///etc/passwd', '']) {
+      await expect(
+        service.adoptSuggestion(adopt({ url }), actor),
+      ).rejects.toThrow(BadRequestException);
+    }
+    expect(ingestion.ingestRemote).not.toHaveBeenCalled();
+  });
+
+  it('holds to one picture per subject, as an upload does', async () => {
+    const { service, ingestion } = build({
+      existing: { name: 'كاكا', keys: [libraryKey('كاكا')] },
+    });
+    await expect(service.adoptSuggestion(adopt(), actor)).rejects.toThrow(
+      ConflictException,
+    );
+    // Refused before the download: the clash is knowable without it.
+    expect(ingestion.ingestRemote).not.toHaveBeenCalled();
+  });
+
+  it('reports a download that failed instead of writing a half entry', async () => {
+    const { service, entries } = build({
+      ingest: {
+        status: 'failed',
+        failureReason: 'MEDIA_RETRIEVAL_FAILED',
+        detail: 'the provider returned HTTP 404',
+      },
+    });
+    await expect(service.adoptSuggestion(adopt(), actor)).rejects.toThrow(
+      UnprocessableEntityException,
+    );
+    expect(entries.create).not.toHaveBeenCalled();
   });
 });

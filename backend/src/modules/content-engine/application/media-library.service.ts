@@ -3,6 +3,7 @@ import {
   ConflictException,
   Injectable,
   NotFoundException,
+  Optional,
   ServiceUnavailableException,
   UnprocessableEntityException,
 } from '@nestjs/common';
@@ -10,9 +11,14 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model, isValidObjectId } from 'mongoose';
 import { AuthenticatedUser } from '../../auth/auth.types';
 import { BOMB_IMAGE_KINDS } from '../domain/candidate-media-intent';
-import { subjectTokens } from '../domain/media-discovery';
+import {
+  DiscoveredMedia,
+  licenceNoteOf,
+  subjectTokens,
+} from '../domain/media-discovery';
 import { FACE_SUBJECTS } from '../domain/football/player-faces';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
+import { MediaDiscoveryService } from './media-discovery.service';
 import { EngineMediaLibraryDocument } from '../schemas/engine-media-library.schema';
 
 export const MEDIA_LIBRARY_PROVIDER = 'media-library';
@@ -27,6 +33,24 @@ export interface MediaLibraryEntryView {
   createdByEmail: string;
   createdAt: string | null;
 }
+
+/** One picture a provider offers for a subject, for a person to choose from. */
+export interface MediaLibrarySuggestion {
+  provider: string;
+  title: string;
+  /** What `adoptSuggestion` is given back. */
+  downloadUrl: string;
+  /** The provider's own page, for a reviewer to open before choosing. */
+  pageUrl: string;
+  width: number;
+  height: number;
+  /** The licence as the provider states it, never normalised. */
+  licenceNote: string;
+  previewUrl?: string;
+}
+
+/** How many pictures a reviewer is offered for one subject. */
+export const LIBRARY_SUGGESTION_LIMIT = 6;
 
 /** A subject's name as a set of comparable words, order ignored. */
 export function libraryKey(name: string): string {
@@ -52,6 +76,11 @@ export class MediaLibraryService {
     @InjectModel(EngineMediaLibraryDocument.name)
     private readonly entries: Model<EngineMediaLibraryDocument>,
     private readonly ingestion: EngineImageIngestionService,
+    /**
+     * Optional on purpose: with no provider switched on the library still
+     * takes uploads, which is what it did before suggestions existed.
+     */
+    @Optional() private readonly discovery?: MediaDiscoveryService,
   ) {}
 
   async list(): Promise<MediaLibraryEntryView[]> {
@@ -147,11 +176,151 @@ export class MediaLibraryService {
     };
   }
 
-  async add(
-    input: { name?: string; nameAr?: string; aliases?: string; kind?: string },
-    file: { buffer?: Buffer } | undefined,
+  /**
+   * The licensed providers' pictures of one subject, for a person to choose.
+   *
+   * The same Commons and Wikidata search that fills a القنبلة slot, pointed at
+   * the library instead — so thirty-three faces need thirty-three choices
+   * rather than thirty-three hunts, and each arrives with its licence written
+   * down. Nothing is downloaded or stored here: a suggestion is a list entry
+   * until `adoptSuggestion` is called with it.
+   *
+   * The name posted is the Arabic one, because that is what the panel holds
+   * and what the key is built from. The phrase searched is the squad record's
+   * Latin spelling where we know it: Commons files «Luka Modrić», not
+   * «لوكا مودريتش», and an Arabic phrase there returns nothing at all.
+   */
+  async suggestions(
+    name: string,
+    kind = 'person',
+  ): Promise<{
+    phrase: string;
+    available: boolean;
+    suggestions: MediaLibrarySuggestion[];
+  }> {
+    const asked = name.trim();
+    if (!asked || !libraryKey(asked)) {
+      throw new BadRequestException({
+        code: 'MEDIA_LIBRARY_NAME_REQUIRED',
+        message: 'A subject name is required',
+      });
+    }
+    if (!(BOMB_IMAGE_KINDS as readonly string[]).includes(kind)) {
+      throw new BadRequestException({
+        code: 'MEDIA_LIBRARY_KIND_INVALID',
+        message: `kind must be one of ${BOMB_IMAGE_KINDS.join(', ')}`,
+      });
+    }
+    const known = FACE_SUBJECTS.find(
+      (subject) => subject.key === libraryKey(asked),
+    );
+    const phrase = known?.latin ?? asked;
+    if (!this.discovery?.isAvailable()) {
+      return { phrase, available: false, suggestions: [] };
+    }
+    const result = await this.discovery.discover({
+      subject: phrase,
+      // The Arabic name is worth a phrase of its own only when it is not the
+      // one already searched: Commons holds some Arabic-titled files.
+      alternatives: phrase === asked ? [] : [asked],
+      kind,
+      limit: LIBRARY_SUGGESTION_LIMIT,
+    });
+    return {
+      phrase,
+      available: true,
+      suggestions: result.candidates.map((media) => this.suggestion(media)),
+    };
+  }
+
+  private suggestion(media: DiscoveredMedia): MediaLibrarySuggestion {
+    return {
+      provider: media.provider,
+      title: media.title,
+      downloadUrl: media.downloadUrl,
+      pageUrl: media.pageUrl,
+      width: media.width,
+      height: media.height,
+      licenceNote: licenceNoteOf(media),
+      ...(media.previewUrl ? { previewUrl: media.previewUrl } : {}),
+    };
+  }
+
+  /**
+   * Stores a picture a reviewer chose from `suggestions`.
+   *
+   * The bytes travel the same guarded, content-addressed path as a found
+   * candidate image — a provider URL cannot reach a private or loopback
+   * address, every redirect is re-validated, and the stored asset keeps the
+   * acquisition and the licence the provider stated. So a library entry made
+   * this way is indistinguishable from one made by hand except in one respect
+   * that matters: where it came from is on the record.
+   */
+  async adoptSuggestion(
+    input: {
+      name?: string;
+      nameAr?: string;
+      aliases?: string;
+      kind?: string;
+      url?: string;
+      provider?: string;
+      licenceNote?: string;
+    },
     actor: AuthenticatedUser,
   ): Promise<MediaLibraryEntryView> {
+    const url = input.url?.trim() ?? '';
+    if (!/^https:\/\//i.test(url)) {
+      throw new BadRequestException({
+        code: 'MEDIA_LIBRARY_URL_REQUIRED',
+        message: 'An https image URL is required',
+      });
+    }
+    const { name, nameAr, aliases, keys, kind } = this.names(input);
+    await this.refuseClash(kind, keys);
+
+    const ingested = await this.ingestion.ingestRemote({
+      url,
+      provenance: {
+        provider: input.provider?.trim() || MEDIA_LIBRARY_PROVIDER,
+        ...(input.licenceNote?.trim()
+          ? { licenceNote: input.licenceNote.trim() }
+          : {}),
+      },
+    });
+    if (ingested.status !== 'resolved') {
+      const body = { code: ingested.failureReason, message: ingested.detail };
+      if (STORAGE_FAILURES.has(ingested.failureReason)) {
+        throw new ServiceUnavailableException(body);
+      }
+      throw new UnprocessableEntityException(body);
+    }
+
+    const created = await this.entries.create({
+      name,
+      nameAr,
+      aliases,
+      kind,
+      keys,
+      asset: ingested.asset,
+      createdBy: actor.id,
+      createdByEmail: actor.email,
+    });
+    return this.view(created.toObject());
+  }
+
+  /** The names an entry answers to, validated once for both ways in. */
+  private names(input: {
+    name?: string;
+    nameAr?: string;
+    aliases?: string;
+    kind?: string;
+  }): {
+    name: string;
+    nameAr: string | null;
+    aliases: string[];
+    keys: string[];
+    kind: string;
+  } {
     const name = input.name?.trim() ?? '';
     const kind = input.kind?.trim() || 'club-or-brand-mark';
     if (!name || !libraryKey(name)) {
@@ -166,26 +335,32 @@ export class MediaLibraryService {
         message: `kind must be one of ${BOMB_IMAGE_KINDS.join(', ')}`,
       });
     }
-    if (!file?.buffer?.length) {
-      throw new BadRequestException({
-        code: 'MEDIA_ASSET_REQUIRED',
-        message: 'An image file is required',
-      });
-    }
     const nameAr = input.nameAr?.trim() || null;
     const aliases = (input.aliases ?? '')
       .split(/[,\n،]/)
       .map((alias) => alias.trim())
       .filter(Boolean)
       .slice(0, 20);
-    const keys = [
-      ...new Set(
-        [name, nameAr ?? '', ...aliases].map(libraryKey).filter(Boolean),
-      ),
-    ];
+    return {
+      name,
+      nameAr,
+      aliases,
+      keys: [
+        ...new Set(
+          [name, nameAr ?? '', ...aliases].map(libraryKey).filter(Boolean),
+        ),
+      ],
+      kind,
+    };
+  }
 
-    // One subject, one picture per kind: a second upload under a name another
-    // entry already answers to would make which one is used a matter of luck.
+  /**
+   * One subject, one picture per kind.
+   *
+   * A second entry under a name another already answers to would make which
+   * of them is used a matter of luck.
+   */
+  private async refuseClash(kind: string, keys: string[]): Promise<void> {
     const clash = await this.entries
       .findOne({ kind, keys: { $in: keys } })
       .lean()
@@ -196,6 +371,21 @@ export class MediaLibraryService {
         message: `"${clash.name}" is already in the library for this kind; delete it first to replace its picture`,
       });
     }
+  }
+
+  async add(
+    input: { name?: string; nameAr?: string; aliases?: string; kind?: string },
+    file: { buffer?: Buffer } | undefined,
+    actor: AuthenticatedUser,
+  ): Promise<MediaLibraryEntryView> {
+    const { name, nameAr, aliases, keys, kind } = this.names(input);
+    if (!file?.buffer?.length) {
+      throw new BadRequestException({
+        code: 'MEDIA_ASSET_REQUIRED',
+        message: 'An image file is required',
+      });
+    }
+    await this.refuseClash(kind, keys);
 
     const ingested = await this.ingestion.ingestBytes({
       bytes: file.buffer,
