@@ -573,6 +573,8 @@ A global celebration of the greatest figures in football history across eras, em
     },
     {
       "familyKey": "season-goals-choice",
+      "status": "paused",
+      "pausedReason": "تحتاج مواسم مسجّلة بعدد أهداف الهداف، وهذا السكوب ما عنده سجل مواسم. موقوفة حتى تصل بياناته — لا لعيب في الميكانيكا.",
       "name": "كم هدف في موسم",
       "description": "حصيلة لاعب في موسم محدد، بأربعة خيارات.",
       "playerSolve": "اربطها بموسم تتذكره: هل كان موسمه الكبير؟",

@@ -134,6 +134,8 @@ A single annual fixture that opens the European season. Content must prioritize 
     },
     {
       "familyKey": "final-venue",
+      "status": "paused",
+      "pausedReason": "نهائيات السوبر الأوروبي مسجّلة بلا حقلي الملعب والمدينة، والعائلة تشترطهما معًا فتسقط كل نهائياتها. موقوفة حتى يُكمَّل الحقلان في `cup-finals.ts` — لا لعيب في الميكانيكا.",
       "name": "ملعب النهائي",
       "description": "نهائي معروف، واللاعب يحدد ملعبه أو مدينته.",
       "playerSolve": "النهائيات الكبيرة ارتبطت بملاعب يعرفها المتابع.",
