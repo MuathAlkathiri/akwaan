@@ -84,7 +84,10 @@ import {
   invalidateMediaReviews,
   withLiveRights,
 } from '../domain/candidate-media-plan';
-import { resolveMediaRequirements } from '../domain/media-requirements';
+import {
+  familyModalityOf,
+  resolveMediaRequirements,
+} from '../domain/media-requirements';
 import { MediaRightsService } from '../../media-rights/application/media-rights.service';
 
 class ApprovalCasMiss extends Error {}
@@ -224,26 +227,10 @@ const compatibleDraftAnswerModesForChallengeAnswerMode = (
   }
 };
 
-/**
- * The assigned family's modality: stamped by the generator, or read from the
- * catalogue for a candidate generated before the stamp existed.
- *
- * The fallback is what makes the media gate retroactive. Without it every
- * candidate already in review keeps passing with no picture, and the only
- * remedy is regenerating batches the owner has already paid for.
- */
-export function familyModalityOf(
-  authoring: unknown,
-  lookup?: (familyKey: string) => string | undefined,
-): string | undefined {
-  const slot = (authoring as { assignedSlot?: unknown } | null | undefined)
-    ?.assignedSlot as
-    { familyModality?: unknown; familyKey?: unknown } | undefined;
-  if (typeof slot?.familyModality === 'string') return slot.familyModality;
-  return typeof slot?.familyKey === 'string' && lookup
-    ? lookup(slot.familyKey)
-    : undefined;
-}
+// Lives in the domain, beside the contract rule it feeds; re-exported here
+// because the screen must ask the same question and importing this service
+// from it would close an import cycle.
+export { familyModalityOf } from '../domain/media-requirements';
 
 @Injectable()
 export class ContentEngineReviewService {
