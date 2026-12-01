@@ -3433,7 +3433,7 @@ export class ContentEngineReviewService {
    * Never throws and never blocks: a catalogue that cannot be read leaves the
    * candidate exactly as it was before the gate existed.
    */
-  private modalityLookup(
+  modalityLookup(
     job: {
       worldKey?: string | null;
       scopeKey?: string | null;

@@ -101,7 +101,15 @@ const build = (
         rights: { status: 'UNKNOWN', source: 'unrecorded' },
       },
   );
-  const review = { detail: jest.fn(async () => ({ id: 'presented' })) };
+  const review = {
+    detail: jest.fn(async () => ({ id: 'presented' })),
+    // The upload path asks this for a candidate whose assigned slot carries
+    // no modality, which is every candidate generated before the stamp.
+    modalityLookup: jest.fn(
+      () => (familyKey: string) =>
+        familyKey === 'kit-season' ? 'image' : undefined,
+    ),
+  };
   const status = (url: string) => ({
     assetUrl: url,
     assetRights: options.liveRights ?? 'UNKNOWN',
@@ -815,6 +823,32 @@ describe('CandidateMediaReviewService', () => {
         provider: 'admin-upload',
         derivedFromUrl: 'https://img.example/two.jpg',
       });
+    });
+
+    /**
+     * Owner, 2026-12-01: «في أي موسم لبس برشلونة هذا القميص الأساسي؟» under مين
+     * أقرب. The gate opened a slot and demanded a picture; the upload that
+     * would satisfy it came back "Slot item-image is not part of the media
+     * contract for closest/la-liga". The gate and the upload were asking the
+     * same question and answering it differently, because only one of them
+     * fell back to the catalogue for a candidate with no stamped modality.
+     */
+    it('takes the upload for an image family its mechanic declares no slot for', async () => {
+      const { service, candidates } = build({
+        mechanicKey: 'closest',
+        current: candidate({
+          authoring: { assignedSlot: { familyKey: 'kit-season' } },
+          mediaPlan: [],
+        }),
+      });
+      await service.attachUpload(
+        'cand-1',
+        'item-image',
+        { expectedMediaReviewRevision: 1 },
+        file,
+        actor,
+      );
+      expect(candidates.updateOne).toHaveBeenCalled();
     });
 
     it('refuses an origin this slot never proposed, and stores nothing', async () => {
