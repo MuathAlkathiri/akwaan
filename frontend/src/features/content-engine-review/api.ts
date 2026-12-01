@@ -1,6 +1,7 @@
 import apiClient from "@/lib/api/client";
 import type {
   MediaLibraryEntry,
+  MediaLibrarySuggestions,
   PlayerFacesCatalog,
   QualityRubric,
   ReviewCandidate,
@@ -580,6 +581,22 @@ export const addMediaLibraryEntry = (
   form.append("asset", file);
   return unwrap<MediaLibraryEntry>(apiClient.post(LIBRARY_PATH, form));
 };
+
+/** What the licensed providers hold for one subject. Stores nothing. */
+export const suggestMediaLibraryPictures = (name: string, kind: string) =>
+  unwrap<MediaLibrarySuggestions>(
+    apiClient.post(`${LIBRARY_PATH}/suggestions`, { name, kind }),
+  );
+
+/** Stores the picture a reviewer chose, with its licence on the record. */
+export const adoptMediaLibraryPicture = (input: {
+  name: string;
+  nameAr?: string;
+  kind: string;
+  url: string;
+  provider: string;
+  licenceNote: string;
+}) => unwrap<MediaLibraryEntry>(apiClient.post(`${LIBRARY_PATH}/adopt`, input));
 
 export const removeMediaLibraryEntry = (id: string) =>
   unwrap<{ id: string }>(apiClient.delete(`${LIBRARY_PATH}/${encodeURIComponent(id)}`));

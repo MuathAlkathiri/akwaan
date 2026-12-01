@@ -403,7 +403,13 @@ export class GenerationPlannerService {
 
     const slotLines = (plan.slots ?? []).map(
       (s) =>
-        `  - [Slot #${s.slotIndex + 1}] (${s.mode.toUpperCase()}) ${s.familyNameAr} [${s.familyKey}] | Tier: ${s.difficulty} | Task: ${s.cognitiveTask} | Direction: ${s.creativeAngle}`,
+        `  - [Slot #${s.slotIndex + 1}] (${s.mode.toUpperCase()}) ${s.familyNameAr} [${s.familyKey}] | Tier: ${s.difficulty} | Task: ${s.cognitiveTask} | Direction: ${s.creativeAngle}${
+          // The one thing the family directive cannot say in its own name: that
+          // this slot's question is ABOUT a picture. Marked here because the
+          // image fields are filled per slot, and a batch mixes picture slots
+          // with text ones.
+          s.familyModality === 'image' ? ' | Picture: REQUIRED' : ''
+        }`,
     );
 
     const sections = [
@@ -441,6 +447,11 @@ export class GenerationPlannerService {
         '### 7. PER-QUESTION CREATIVE SLOTS (SLOT ALLOCATOR SPECIFICATION)',
         'Each candidate in the batch MUST correspond strictly to its assigned slot index and canonical family directive:',
         ...slotLines,
+        ...((plan.slots ?? []).some((slot) => slot.familyModality === 'image')
+          ? [
+              'A slot marked `Picture: REQUIRED` asks about a real photograph. For that slot, and ONLY that slot, fill `imageSubject` with the exact encyclopedia name of the one thing the picture shows, in Latin script, plus `imageSubjectAr`, `imageKind`, `imageMustNotShow` and `imageAltText`. The picture is found for you from that name, so it must be a real, specific, photographed subject — never a scene to draw, never two subjects in one picture. Write the question so it CANNOT be answered without seeing the picture, and never name the subject in the prompt: "هذا القميص من أي موسم؟", not "قميص برشلونة من أي موسم؟". Every other slot leaves `imageSubject` and `imageAltText` as empty strings, `imageKind` as an empty string, and `imageMustNotShow` as an empty array.',
+            ]
+          : []),
         ...((plan.slots ?? []).some((slot) => slot.variantKey)
           ? [
               "A Direction that begins with TEMPLATE names the scenario that slot MUST be written in. It is not a suggestion: do not swap it for the family's usual example, and do not write two slots of one family in the same scenario. Two items of one family must differ in KIND, not only in their numbers or words.",

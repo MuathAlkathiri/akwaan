@@ -52,7 +52,7 @@ export function ScopeCard({ scope, onEdit, onDelete }: ScopeCardProps) {
                   }
                 >
                   <span>{entry.displayName}</span>
-                  <span className="font-bold tabular-nums text-foreground">
+                  <span className="akwaan-numeral font-bold text-foreground">
                     {entry.ready}
                   </span>
                 </span>

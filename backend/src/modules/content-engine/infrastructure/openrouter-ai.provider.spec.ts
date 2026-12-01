@@ -611,9 +611,16 @@ describe('provider-specific schema adaptation', () => {
     expect(item.properties.options.minItems).toBeUndefined();
     expect(item.properties.options.maxItems).toBeUndefined();
     expect(item.properties.factualClaims.minItems).toBeUndefined();
-    // Kept: everything that defines the shape.
+    // Kept: everything that defines the shape, the picture fields included —
+    // every property a strict schema declares has to be in `required`, so the
+    // transform may not quietly drop one.
     expect(item.required).toEqual([
       'concept',
+      'imageSubject',
+      'imageSubjectAr',
+      'imageKind',
+      'imageMustNotShow',
+      'imageAltText',
       'prompt',
       'options',
       'correctOptionId',
