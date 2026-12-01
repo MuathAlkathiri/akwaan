@@ -125,33 +125,48 @@ export function tableSvg(drawing: TableDrawing): string {
   const tableW = 880;
   const left = (W - tableW) / 2;
   const right = left + tableW;
-  const rowH = Math.min(68, Math.floor(420 / rows));
-  const top = Math.max(150, (H - rows * rowH) / 2 + 30);
+  const rowH = Math.min(66, Math.floor(400 / rows));
   const nameW = tableW - colCount * 120;
 
+  // The same card the lineup board is, so the two families read as one set:
+  // a navy outline over a hard, unblurred shadow, on the warm room.
+  const cardW = tableW + 56;
+  const cardX = (W - cardW) / 2;
+  const cardH = rows * rowH + 76;
+  const cardY = Math.max(140, (H - cardH) / 2 + 26);
+  const top = cardY + 62;
+
   const parts: string[] = [];
-  parts.push(text(drawing.title, W / 2, 96, 42, INK, 700));
+  // The title carries the edition, which this family may say: the answer is
+  // a side in the group, not the edition the group belongs to.
+  parts.push(text(drawing.title, W / 2, cardY - 34, 36, INK, 700));
+  parts.push(sticker(cardX, cardY, cardW, cardH, PAPER));
 
   // Headings run right to left: the name column is rightmost in Arabic.
-  parts.push(text('الفريق', right - nameW / 2, top - 18, 26, '#6B6F85', 700));
+  parts.push(text('الفريق', right - nameW / 2, cardY + 36, 23, '#6B6F85', 700));
   drawing.headings.forEach((heading, index) => {
     const x = right - nameW - index * 120 - 60;
-    parts.push(text(heading, x, top - 18, 26, '#6B6F85', 700));
+    parts.push(text(heading, x, cardY + 36, 23, '#6B6F85', 700));
   });
 
   drawing.rows.forEach((row, index) => {
     const y = top + index * rowH;
     const unknown = row.team === null;
+    // The withheld row is the gold pill the round sits on elsewhere, filled
+    // rather than outlined: on a card this busy an outline reads as a border
+    // and not as the thing being asked about.
     parts.push(
-      `<rect x="${left}" y="${y}" width="${tableW}" height="${rowH - 6}" rx="10" fill="${unknown ? '#FFFFFF' : SHIRT}" stroke="${unknown ? GOLD : '#DCD5C6'}" stroke-width="${unknown ? 4 : 2}"/>`,
+      unknown
+        ? `<rect x="${left}" y="${y}" width="${tableW}" height="${rowH - 8}" rx="${(rowH - 8) / 2}" fill="${BRAND_GOLD}" stroke="${INK}" stroke-width="3"/>`
+        : `<rect x="${left}" y="${y}" width="${tableW}" height="${rowH - 8}" rx="10" fill="#FFFFFF" stroke="${INK}" stroke-width="1.5" opacity="0.92"/>`,
     );
     parts.push(
       text(
         row.team ?? '؟',
         right - nameW / 2,
-        y + rowH / 2 + 10,
-        unknown ? 40 : 30,
-        unknown ? GOLD : INK,
+        y + rowH / 2 + 7,
+        unknown ? 34 : 28,
+        INK,
         700,
       ),
     );
@@ -160,12 +175,21 @@ export function tableSvg(drawing: TableDrawing): string {
       // A signed goal difference reads "+3", not "3+": numbers are drawn
       // left-to-right whatever the surrounding text does.
       parts.push(
-        text(String(cell), x, y + rowH / 2 + 8, 28, INK, 400, 'middle', 'ltr'),
+        text(
+          String(cell),
+          x,
+          y + rowH / 2 + 6,
+          26,
+          INK,
+          unknown ? 700 : 400,
+          'middle',
+          'ltr',
+        ),
       );
     });
   });
 
-  return frame(parts.join(''));
+  return frame(parts.join(''), ROOM);
 }
 
 /* ------------------------------------------------------------------ */
@@ -330,7 +354,14 @@ export function lineupSvg(drawing: LineupDrawing): string {
         const plate = Math.max(88, value.length * 11.5 + 26);
         parts.push(
           `<rect x="${x - plate / 2}" y="${cy + 25}" width="${plate}" height="26" rx="13" fill="${INK}" opacity="0.9"/>`,
-          text(value, x, cy + 43, value.length > 12 ? 13 : 14.5, PITCH_LINE, 700),
+          text(
+            value,
+            x,
+            cy + 43,
+            value.length > 12 ? 13 : 14.5,
+            PITCH_LINE,
+            700,
+          ),
         );
       }
       label += 1;
