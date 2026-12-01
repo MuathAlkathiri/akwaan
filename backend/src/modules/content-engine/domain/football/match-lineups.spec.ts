@@ -162,7 +162,7 @@ describe('the composed lineup card', () => {
     const item = composeSquadEdition('spec:count', 'edition');
     expect(item).not.toBeNull();
     // The pitch green: this card is a real lineup, so the pitch is honest.
-    expect(item!.svg).toContain('#1F6B3A');
+    expect(item!.svg).toContain('#2F7D4F');
     expect(item!.svg.split('<circle').length - 1).toBeGreaterThanOrEqual(11);
   });
 

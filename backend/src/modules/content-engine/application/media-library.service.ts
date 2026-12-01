@@ -220,6 +220,16 @@ export class MediaLibraryService {
     }
     const result = await this.discovery.discover({
       subject: phrase,
+      // A nickname is not a person to a picture archive. «Piazza» returns six
+      // Italian squares and «Félix» returns a Portuguese forward, a map of
+      // where the name is common, and a nineteenth-century photographer — and
+      // phrases are searched in order until the limit fills, so the bare name
+      // alone never reaches a second phrase (owner, 2026-12-01). The word that
+      // makes the name a player goes first; the bare name still runs after it,
+      // and fills what is left for a name that needed no help.
+      ...(known?.latin && kind === 'person'
+        ? { leadPhrases: [`${known.latin} footballer`] }
+        : {}),
       // The Arabic name is worth a phrase of its own only when it is not the
       // one already searched: Commons holds some Arabic-titled files.
       alternatives: phrase === asked ? [] : [asked],
