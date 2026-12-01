@@ -76,14 +76,14 @@ describe('the composed lineup card', () => {
   const seeds = Array.from({ length: 30 }, (_, i) => `spec:${i}`);
 
   it('draws the same card for the same seed', () => {
-    const a = composeSquadEdition('spec:stable', 'edition-year');
-    const b = composeSquadEdition('spec:stable', 'edition-year');
+    const a = composeSquadEdition('spec:stable', 'edition');
+    const b = composeSquadEdition('spec:stable', 'edition');
     expect(a?.svg).toBe(b?.svg);
     expect(a?.acceptedAnswers).toEqual(b?.acceptedAnswers);
   });
 
   it('draws a pitch with eleven players on it', () => {
-    const item = composeSquadEdition('spec:count', 'edition-year');
+    const item = composeSquadEdition('spec:count', 'edition');
     expect(item).not.toBeNull();
     // The pitch green: this card is a real lineup, so the pitch is honest.
     expect(item!.svg).toContain('#1F6B3A');
@@ -113,29 +113,50 @@ describe('the composed lineup card', () => {
     }
   });
 
+  it('asks one question, however the seed falls', () => {
+    const prompts = new Set<string>();
+    for (const seed of seeds) {
+      for (const variant of SQUAD_EDITION_VARIANTS) {
+        const item = composeSquadEdition(seed, variant);
+        if (item) prompts.add(item.prompt);
+      }
+    }
+    // Two wordings of it put the same eleven on the screen twice, once asking
+    // for the year and once for the host (owner, 2026-12-01).
+    expect([...prompts]).toEqual(['هذي التشكيلة من أي مونديال؟']);
+  });
+
   it('answers with the edition the eleven really played in', () => {
     for (const seed of seeds) {
-      const item = composeSquadEdition(seed, 'edition-year');
+      const item = composeSquadEdition(seed, 'edition');
       if (!item) continue;
       const [, year] = item.concept.split(':');
-      expect(item.acceptedAnswers).toEqual([year]);
+      expect(item.acceptedAnswers[0]).toBe(year);
     }
   });
 
-  it('keeps the host question off the matches it cannot ask it of', () => {
+  it("takes the host's name for the edition, where it is not a giveaway", () => {
+    const seen = new Set<string>();
     for (const seed of seeds) {
-      const item = composeSquadEdition(seed, 'host-country');
+      const item = composeSquadEdition(seed, 'edition');
       if (!item) continue;
       const [, year, team] = item.concept.split(':');
       const lineup = MATCH_LINEUPS.find(
         (entry) => String(entry.year) === year && entry.team === team,
       )!;
-      // A co-hosted edition has no single country; a side that hosted is
-      // answerable from the names alone.
-      expect(lineup.singleHost).toBe(true);
-      expect(lineup.host).not.toBe(lineup.team);
-      expect(item.acceptedAnswers).toEqual([lineup.host]);
+      seen.add(`${year}:${team}`);
+      if (lineup.singleHost && lineup.host !== lineup.team) {
+        // «أمريكا» and «1994» are one answer said two ways; marking the first
+        // wrong is what sent the owner looking.
+        expect(item.acceptedAnswers).toEqual([year, lineup.host]);
+      } else {
+        // A co-hosted edition has no single country to name; a side that
+        // played at home is named by its own eleven.
+        expect(item.acceptedAnswers).toEqual([year]);
+      }
     }
+    // The host reading no longer narrows which matches can be asked about.
+    expect(seen.size).toBe(MATCH_LINEUPS.length);
   });
 
   /**

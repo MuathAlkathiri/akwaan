@@ -15,11 +15,11 @@
  * graphic's idea of the shape. Order inside a band is presentational.
  */
 export interface MatchLineup {
-  /** The answer to the year variant. */
+  /** The answer. */
   year: number;
-  /** The answer to the host variant, in Arabic. */
+  /** The same answer said the other way, in Arabic. */
   host: string;
-  /** False for a co-hosted edition, which the host variant then skips. */
+  /** False for a co-hosted edition, whose host is then not an answer. */
   singleHost: boolean;
   /** Shown on the card: it narrows nothing on its own. */
   round: string;

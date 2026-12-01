@@ -604,7 +604,17 @@ export function composeLineupFlags(
   };
 }
 
-export const SQUAD_EDITION_VARIANTS = ['edition-year', 'host-country'] as const;
+/**
+ * One question, one template.
+ *
+ * There were two — one answered by the year, one by the host country — and a
+ * batch showed the same eleven twice under «في أي مونديال؟» and «في مونديال
+ * أي بلد؟» (owner, 2026-12-01). They are the same fact said two ways: a
+ * player who answers «أمريكا» to the year question is right, and was being
+ * marked wrong. The two readings are now two accepted answers to one
+ * question, not two questions.
+ */
+export const SQUAD_EDITION_VARIANTS = ['edition'] as const;
 
 export type SquadEditionVariant = (typeof SQUAD_EDITION_VARIANTS)[number];
 
@@ -629,8 +639,13 @@ export interface ComposedSquadItem {
  * and eleven squad members in a formation claim a shape nobody played
  * (2026-11-30).
  *
- * The card shows the round and nothing else. The year is the answer; the two
- * sides would hand it over.
+ * The card shows the round and nothing else: the year, the two sides or the
+ * side's own name would each hand the answer over.
+ *
+ * The answer is the edition, and an edition has two names. Both are accepted
+ * — except where the host would be guessable without knowing the edition at
+ * all: a co-hosted one has no single country to name, and when a side played
+ * at home its own names say which country it is. There the year stands alone.
  */
 /**
  * A lookup for one player's face, or null.
@@ -654,17 +669,15 @@ export function composeSquadEdition(
       ? (variantKey as SquadEditionVariant)
       : pick(SQUAD_EDITION_VARIANTS, `${seed}:variant`);
 
-  // A co-hosted edition has no single country to name, and an edition the
-  // side itself hosted is answerable from the names alone.
-  const pool = MATCH_LINEUPS.filter(
-    (lineup) =>
-      variant === 'edition-year' ||
-      (lineup.singleHost && lineup.host !== lineup.team),
-  );
-  if (!pool.length) return null;
+  if (!MATCH_LINEUPS.length) return null;
 
-  const lineup = walk(pool, place, `${seed}:lineup`);
-  const answer = variant === 'edition-year' ? String(lineup.year) : lineup.host;
+  const lineup = walk(MATCH_LINEUPS, place, `${seed}:lineup`);
+  // Naming the host is naming the edition — unless the host is no secret.
+  const hostIsAnAnswer = lineup.singleHost && lineup.host !== lineup.team;
+  const answers = [
+    String(lineup.year),
+    ...(hostIsAnAnswer ? [lineup.host] : []),
+  ];
 
   const names = lineupNames(lineup);
   const looked = faceFor ? names.map((name) => faceFor(name)) : [];
@@ -677,12 +690,9 @@ export function composeSquadEdition(
   return {
     familyKey: 'squad-edition',
     variantKey: variant,
-    variant: variant === 'edition-year' ? 'سنة المونديال' : 'بلد المونديال',
-    prompt:
-      variant === 'edition-year'
-        ? 'هذي التشكيلة في أي مونديال؟'
-        : 'هذي التشكيلة في مونديال أي بلد؟',
-    acceptedAnswers: [answer],
+    variant: 'المونديال',
+    prompt: 'هذي التشكيلة من أي مونديال؟',
+    acceptedAnswers: answers,
     altText: `تشكيلة منتخب على الملعب بمراكزها، من ${lineup.round} في مونديال`,
     concept: `world-cup-lineup:${lineup.year}:${lineup.team}:${lineup.opponent}:${lineup.round}`,
     factualClaim: `${lineupNames(lineup).join('، ')} بدأوا مباراة ${lineup.team} ضد ${lineup.opponent} في ${lineup.round} بمونديال ${lineup.host} ${lineup.year}.`,
