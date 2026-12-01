@@ -32,6 +32,14 @@ describe('the World Cup match lineups record', () => {
     expect(new Set(keys).size).toBe(keys.length);
   });
 
+  it('never draws the same eleven twice for one team in one edition', () => {
+    const keys = MATCH_LINEUPS.map(
+      (lineup) =>
+        `${lineup.team}:${lineup.year}:${[...lineupNames(lineup)].sort().join('|')}`,
+    );
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
   it('cites an HTTPS match report for every lineup', () => {
     for (const lineup of MATCH_LINEUPS) {
       expect(lineup.source).toMatch(/^https:\/\//);

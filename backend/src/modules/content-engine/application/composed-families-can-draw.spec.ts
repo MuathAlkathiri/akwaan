@@ -7,6 +7,7 @@ import {
   isComposedFamily,
   type ComposedFamily,
 } from '../domain/composed-visuals';
+import { isFamilyPausedFor } from '../domain/canonical-family.types';
 
 /**
  * A family the catalogue offers must be a family the engine can draw.
@@ -95,6 +96,60 @@ describe('every composed family a Scope offers', () => {
           `${failures[0] ?? 'it declined on every seed'}. ` +
           `Either record the data it needs, or pause it with a pausedReason.`,
       );
+    },
+  );
+
+  /**
+   * A family offered to a mechanic must answer in a mode that mechanic can
+   * resolve.
+   *
+   * «اقرأ خصمك» resolves ryo, multiple-choice and closest answers. Most
+   * composed families come out as multiple choice and serve it perfectly —
+   * sixty-one of them do. A few come out as `match`, a typed answer, which is
+   * القنبلة's mode: the screen then reads them as الكومبو items, asks for the
+   * stage number no composer writes, and rejects every one of them before a
+   * human sees it. The owner met it as three dead cards in a batch of ten
+   * (2026-12-02), and the first reading of it — that no composed family can
+   * serve the mechanic — was wrong by fifty-three families.
+   *
+   * So the rule is not about being composed. It is about the mode the family
+   * actually answers in, which this test reads from the item itself rather
+   * than from anyone's belief about it.
+   */
+  const RYO_RESOLVES = ['ryo', 'multiple_choice', 'closest'];
+
+  it.each(offered)(
+    'answers $familyKey in $worldKey/$scopeKey in a mode اقرأ خصمك can resolve, or is paused for it',
+    async ({ worldKey, scopeKey, familyKey }) => {
+      const family = authoring
+        .resolveCanonicalFamiliesForScope({ worldKey, scopeKey })
+        .families.find((entry) => entry.familyKey === familyKey)!;
+      const fit = family.mechanicFit?.['read-your-opponent'];
+      if (!fit || fit === 'DO_NOT_FORCE') return;
+      if (isFamilyPausedFor(family, 'read-your-opponent')) return;
+
+      for (let i = 0; i < 6; i += 1) {
+        let item;
+        try {
+          item = await composer.compose(familyKey, `mode:${i}`, {
+            mechanicKey: 'bomb',
+            scopeKey,
+          });
+        } catch {
+          continue;
+        }
+        const mode = (
+          item as unknown as { draft?: { answerPayload?: { mode?: string } } }
+        )?.draft?.answerPayload?.mode;
+        expect({ familyKey, scopeKey, mode }).toEqual({
+          familyKey,
+          scopeKey,
+          mode: RYO_RESOLVES.includes(mode ?? '')
+            ? mode
+            : 'a mode اقرأ خصمك resolves',
+        });
+        return;
+      }
     },
   );
 });
