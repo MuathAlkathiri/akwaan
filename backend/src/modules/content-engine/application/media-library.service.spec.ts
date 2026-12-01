@@ -87,6 +87,36 @@ describe('libraryKey', () => {
   });
 });
 
+describe('asking the archive for a player', () => {
+  /**
+   * A nickname is not a person to a picture archive. «Piazza» came back as six
+   * Italian squares and a cart wheel; «Félix» as a Portuguese forward, a map
+   * of where the name is common, and a photographer who died in 1910 (owner,
+   * 2026-12-01). Phrases are searched in order until the limit fills, so the
+   * bare name never reached a second phrase to be rescued by.
+   */
+  it('says the man is a footballer before it says his name', async () => {
+    const { service, discovery } = build({ discovery: [] });
+    await service.suggestions('بياتسا', 'person');
+    const [query] = discovery.discover.mock.calls[0] as unknown as [
+      { leadPhrases?: string[]; subject: string },
+    ];
+    expect(query.leadPhrases).toEqual(['Piazza footballer']);
+    // The bare name still runs, after it: a name that needed no help fills
+    // the rest of the page from it.
+    expect(query.subject).toBe('Piazza');
+  });
+
+  it('leaves a subject that is not a person alone', async () => {
+    const { service, discovery } = build({ discovery: [] });
+    await service.suggestions('Leicester City F.C.', 'club-or-brand-mark');
+    const [query] = discovery.discover.mock.calls[0] as unknown as [
+      { leadPhrases?: string[] },
+    ];
+    expect(query.leadPhrases).toBeUndefined();
+  });
+});
+
 describe('MediaLibraryService', () => {
   it('stores the verified bytes and files the entry under every name it goes by', async () => {
     const { service, entries, ingestion } = build();
