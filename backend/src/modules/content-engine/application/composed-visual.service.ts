@@ -253,6 +253,16 @@ export class ComposedVisualService {
     target?: { mechanicKey: string; scopeKey: string },
     /** The template the slot was given; the seed chooses when there is none. */
     variantKey?: string,
+    /**
+     * The batch this item belongs to, and its place in it.
+     *
+     * A family drawn from a pool picks by hashing its own seed, which is
+     * different for every candidate — so fourteen candidates drawn from six
+     * lineups repeat, and a batch came back with five distinct boards out of
+     * fourteen (owner, 2026-12-01). With the batch known, the pool is WALKED
+     * from one place: every item is different until the pool runs out.
+     */
+    batch?: { seed: string; ordinal: number },
   ): Promise<ComposedCandidate> {
     // Composed from recorded fact, and the only kind that draws nothing: it
     // returns before the picture machinery below is reached at all.
@@ -337,6 +347,7 @@ export class ComposedVisualService {
         ? composeBomb(familyKey, seed, variantKey, {
             faceFor: await this.faceLookup(),
             scopeKey: target?.scopeKey,
+            ...(batch ? { place: batch } : {}),
           })
         : undefined;
     const reading =

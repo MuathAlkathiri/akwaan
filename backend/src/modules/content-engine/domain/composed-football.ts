@@ -210,7 +210,14 @@ export function lineupSvg(drawing: LineupDrawing): string {
   drawing.shape.forEach((count, band) => {
     const y = py + pitchH - 72 - (band * (pitchH - 150)) / (bands - 1 || 1);
     for (let index = 0; index < count; index += 1) {
-      const x = px + (pitchW * (index + 1)) / (count + 1);
+      // Right to left across the band: the first player of a line is its
+      // RIGHT back, right midfielder, right winger — the order a match report
+      // lists them in, and the order the data is recorded in.
+      //
+      // Drawn left to right it came out mirrored, and a mirrored board is
+      // worse than a plain one: a reader who knows Real Madrid sees Carvajal
+      // at left back and concludes it is not Real Madrid (owner, 2026-12-01).
+      const x = px + (pitchW * (count - index)) / (count + 1);
       const value = drawing.labels[label];
       if (drawing.kind === 'flags') {
         const flag = flagCircleSvg(value, x, y, 32, `${band}${index}`);
@@ -302,6 +309,35 @@ const pick = <T>(items: readonly T[], seed: string): T =>
   items[
     createHash('sha256').update(seed).digest().readUInt32BE(0) % items.length
   ];
+
+/** Where in a batch an item sits, so a pool is walked rather than re-drawn. */
+export interface BatchPlace {
+  /** Stable across the batch — the job, not the candidate. */
+  seed: string;
+  /** This item's place in it, from 0. */
+  ordinal: number;
+}
+
+/**
+ * The next item of a pool for this place in the batch.
+ *
+ * `pick` hashes a seed that differs for every candidate, so two candidates
+ * land on the same entry as often as chance allows: fourteen drawn from six
+ * lineups came back with five distinct boards (owner, 2026-12-01). Walking
+ * from one starting point gives every item a different entry until the pool
+ * runs out, and gives the same job the same items when it is recovered.
+ */
+const walk = <T>(
+  items: readonly T[],
+  place: BatchPlace | undefined,
+  fallbackSeed: string,
+): T => {
+  if (!place) return pick(items, fallbackSeed);
+  const start =
+    createHash('sha256').update(place.seed).digest().readUInt32BE(0) %
+    items.length;
+  return items[(start + place.ordinal) % items.length];
+};
 
 /**
  * Draws a finished group with one row withheld and asks which side is missing.
@@ -509,11 +545,12 @@ export function composeLineupFlags(
   seed: string,
   scopeKey?: string,
   variantKey?: string,
+  place?: BatchPlace,
 ): ComposedLineupFlagsItem | null {
   const pool = drawableClubLineups(scopeKey);
   if (!pool.length) return null;
 
-  const lineup = pick(pool, `${seed}:club-lineup`);
+  const lineup = walk(pool, place, `${seed}:club-lineup`);
   const variant: LineupFlagsVariant =
     variantKey &&
     (LINEUP_FLAGS_VARIANTS as readonly string[]).includes(variantKey)
@@ -605,6 +642,7 @@ export function composeSquadEdition(
   seed: string,
   variantKey?: string,
   faceFor?: FaceLookup,
+  place?: BatchPlace,
 ): ComposedSquadItem | null {
   const variant: SquadEditionVariant =
     variantKey &&
@@ -621,7 +659,7 @@ export function composeSquadEdition(
   );
   if (!pool.length) return null;
 
-  const lineup = pick(pool, `${seed}:lineup`);
+  const lineup = walk(pool, place, `${seed}:lineup`);
   const answer = variant === 'edition-year' ? String(lineup.year) : lineup.host;
 
   const names = lineupNames(lineup);

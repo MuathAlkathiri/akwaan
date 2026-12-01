@@ -1016,13 +1016,15 @@ describe('Slice 3C — Generator Integration, Pinned Plans & Family Compliance',
       });
 
       // Only the composed slot is composed, seeded by job and ordinal, in
-      // the template the slot was given.
+      // the template the slot was given — and told its place in the batch, so
+      // a family drawn from a pool walks it instead of re-drawing.
       expect(compose).toHaveBeenCalledTimes(1);
       expect(compose).toHaveBeenCalledWith(
         'battery-level',
         'job-composed-1:1',
         { mechanicKey: 'closest', scopeKey: 'numbers-estimation' },
         'some-template',
+        { seed: 'job-composed-1', ordinal: 1 },
       );
       const saved = (
         updateOne.mock.calls as unknown as Array<
