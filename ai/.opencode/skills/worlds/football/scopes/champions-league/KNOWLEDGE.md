@@ -1158,34 +1158,9 @@ and numeric claims. Prefer UEFA sources and official club archives.
       ],
       "variants": [
         {
-          "key": "starting-eleven",
-          "name": "التشكيلة الأساسية",
-          "brief": "أحد عشر علمًا على الملعب"
-        },
-        {
-          "key": "title-season",
-          "name": "موسم التتويج",
-          "brief": "تشكيلة موسم فاز فيه الفريق"
-        },
-        {
-          "key": "attack-line",
-          "name": "الخط الأمامي",
-          "brief": "أعلام المهاجمين وحدهم"
-        },
-        {
-          "key": "defence-line",
-          "name": "الخط الخلفي",
-          "brief": "أعلام المدافعين والحارس"
-        },
-        {
-          "key": "one-match",
-          "name": "مباراة واحدة",
-          "brief": "تشكيلة مباراة بعينها"
-        },
-        {
-          "key": "current",
-          "name": "تشكيلة اليوم",
-          "brief": "أعلام الجيل الحالي"
+          "key": "by-nationalities",
+          "name": "الجنسيات",
+          "brief": "أحد عشر علمًا على الملعب بمراكزها، واللاعب يقرأ الأعلام ويخمّن النادي"
         }
       ],
       "capacity": 200,
