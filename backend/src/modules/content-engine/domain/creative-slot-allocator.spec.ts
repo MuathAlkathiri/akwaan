@@ -4,6 +4,7 @@ import {
   calculateContinuousSaturationWeight,
   computeExplorationCount,
   familyCapacity,
+  RECALL_ONLY_FAMILY_SHARE,
 } from './creative-slot-allocator';
 import {
   CreativePlannerError,
@@ -794,5 +795,81 @@ describe('CreativeSlotAllocator (Slice 3A)', () => {
       ).toBe(9);
       expect(familyCapacity({}, config)).toBe(Number.POSITIVE_INFINITY);
     });
+  });
+});
+
+/**
+ * Families a batch may only spend a little of itself on.
+ *
+ * From a live مين أقرب batch of five for the Saudi league (owner,
+ * 2026-12-01): two of the five asked for a year. مين أقرب is the mechanic
+ * built for estimating, and a year is the one answer nobody estimates — it
+ * is known or it is a shot in the dark. One such slot in five is a fair
+ * share; two is a third of the batch spent on recall.
+ */
+describe('holding a recall-only family to a small share of the batch', () => {
+  const catalog = (keys: string[]): CanonicalFamilyCatalog => ({
+    version: 1,
+    worldKey: 'football',
+    scopeKey: 'saudi-league',
+    digest: 'catalog-recall-share',
+    structuredSources: ['profiles/football/saudi-league.md'],
+    families: keys.map((familyKey) => ({
+      familyKey,
+      name: familyKey,
+      description: familyKey,
+      playerSolve: 'يقدّر الرقم',
+      scopeKey: 'saudi-league',
+      worldKey: 'football',
+      modality: 'text',
+      source: 'profiles/football/saudi-league.md',
+      mechanicFit: { closest: 'EXCELLENT' as const },
+    })),
+  });
+
+  const allocate = (count: number, seed: string) =>
+    allocateCreativeSlots({
+      worldKey: 'football',
+      scopeKey: 'saudi-league',
+      mechanicKey: 'closest',
+      count,
+      difficultyQuotas: { medium: count },
+      catalog: catalog([
+        'event-year',
+        'career-total',
+        'season-goals-choice',
+        'stadium-capacity',
+        'title-count-choice',
+      ]),
+      seed,
+    });
+
+  it('is declared as a share, so it holds at any batch size', () => {
+    expect(RECALL_ONLY_FAMILY_SHARE['event-year']).toBe(0.2);
+  });
+
+  it('gives a batch of five at most one year question, whatever the seed', () => {
+    for (const seed of ['a', 'b', 'c', 'saudi-league-1', 'saudi-league-2']) {
+      const years = allocate(5, seed).slots.filter(
+        (slot) => slot.familyKey === 'event-year',
+      );
+      expect(years.length).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('scales with the batch rather than capping at one forever', () => {
+    const years = allocate(20, 'bigger-batch').slots.filter(
+      (slot) => slot.familyKey === 'event-year',
+    );
+    expect(years.length).toBeLessThanOrEqual(4);
+  });
+
+  it('leaves every other family on the ordinary diversity cap', () => {
+    // The point is one family, not a tighter batch: nothing else moves.
+    const slots = allocate(5, 'other-families').slots;
+    expect(slots).toHaveLength(5);
+    expect(new Set(slots.map((slot) => slot.familyKey)).size).toBeGreaterThan(
+      1,
+    );
   });
 });
