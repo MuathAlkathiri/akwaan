@@ -19,7 +19,14 @@ describe('the flags board', () => {
       ordinal: 0,
     });
     expect(item).not.toBeNull();
-    const xs = [...item!.svg.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="32"/g)].map(
+    // The badge's ring, told apart by its weight: the pitch markings are
+    // drawn thinner, the drop shadow sits beside its badge rather than on
+    // it, and the flag carries its own clip circle.
+    const xs = [
+      ...item!.svg.matchAll(
+        /<circle cx="([\d.]+)" cy="([\d.]+)" r="[\d.]+" fill="none" stroke="[^"]*" stroke-width="3"/g,
+      ),
+    ].map(
       (match) => ({ x: Number(match[1]), y: Number(match[2]) }),
     );
     // Every band holds its players at one height; within a band the drawing

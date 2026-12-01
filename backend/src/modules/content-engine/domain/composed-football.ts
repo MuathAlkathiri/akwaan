@@ -19,9 +19,35 @@ import { CUP_RECORDS } from './football/cup-finals';
  * reviewed dataset exists these drawings have nothing truthful to show.
  */
 
-const PITCH = '#1F6B3A';
 const PITCH_LINE = '#FFFFFF';
 const SHIRT = '#F6F1E7';
+
+/**
+ * Akwaan's own identity, as `frontend/src/app/globals.css` sets it: a warm
+ * room, a navy card with a hard unblurred shadow, and gold used sparingly.
+ * The board is that card — the same sticker every game surface is, so a
+ * lineup is recognisably ours and not a broadcaster's graphic.
+ *
+ * INK and PAPER already carry the navy and the card, so only the room, the
+ * grass and the restrained gold are named here. The grass is mown in bands
+ * because a flat green rectangle reads as a diagram, and this is a pitch.
+ */
+const ROOM = '#F3EFE7';
+const BRAND_GOLD = '#D6B36B';
+const GRASS = '#2F7D4F';
+const GRASS_STRIPE = '#2A7149';
+
+/** The card: a navy outline over a hard, unblurred navy shadow. */
+const sticker = (
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  fill: string,
+  radius = 22,
+): string =>
+  `<rect x="${x + 5}" y="${y + 6}" width="${w}" height="${h}" rx="${radius}" fill="${INK}"/>` +
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radius}" fill="${fill}" stroke="${INK}" stroke-width="3"/>`;
 
 const esc = (text: string): string =>
   text.replace(/[&<>"']/g, (ch) =>
@@ -170,6 +196,16 @@ export interface LineupDrawing {
    */
   labels: readonly string[];
   /**
+   * A country code per player for a board that also shows names.
+   *
+   * A national side's eleven all carry one flag, which says nothing a reader
+   * could not read off the names — but it says at a glance *whose* lineup
+   * this is, and it costs nothing: the flags are already on disk, where a
+   * face is a picture somebody has to find and check (owner, 2026-12-01).
+   * A face still wins where one is on hand.
+   */
+  flags?: readonly string[];
+  /**
    * A picture for each badge, in the order of `labels`, when every player has
    * one. Partly filled is not drawn: the caller passes all eleven or none.
    */
@@ -186,29 +222,58 @@ export function lineupSvg(drawing: LineupDrawing): string {
   if (drawing.shape[0] !== 1) {
     throw new Error('a lineup starts with one goalkeeper');
   }
+  if (drawing.flags && drawing.flags.length !== drawing.labels.length) {
+    throw new Error('a flag per player, or none at all');
+  }
 
-  const pitchW = drawing.kind === 'names' ? 760 : 520;
-  const pitchH = 600;
+  const named = drawing.kind === 'names';
+  const pitchW = named ? 900 : 620;
+  const pitchH = drawing.title ? 500 : 560;
   const px = (W - pitchW) / 2;
-  const py = drawing.title ? 62 : 38;
+  const py = drawing.title ? 136 : 62;
+  const radius = named ? 26 : 34;
 
   const parts: string[] = [];
-  if (drawing.title) parts.push(text(drawing.title, W / 2, 44, 34, INK, 700));
 
+  if (drawing.title) {
+    // The round, on the gold pill. It is the only word on the board, and it
+    // never names the year or either side.
+    const pillW = Math.max(190, drawing.title.length * 19 + 72);
+    parts.push(
+      sticker(W / 2 - pillW / 2, 46, pillW, 52, BRAND_GOLD, 26),
+      text(drawing.title, W / 2, 81, 25, INK, 700),
+    );
+  }
+
+  // Mown bands as a pattern rather than stripes clipped to the card: the
+  // fill follows the rounded corners on its own, and the drawing keeps one
+  // clip path per badge and none of its own.
+  const bandH = pitchH / 8;
   parts.push(
-    `<rect x="${px}" y="${py}" width="${pitchW}" height="${pitchH}" rx="8" fill="${PITCH}"/>`,
-    `<rect x="${px + 8}" y="${py + 8}" width="${pitchW - 16}" height="${pitchH - 16}" fill="none" stroke="${PITCH_LINE}" stroke-width="3" opacity="0.7"/>`,
-    `<line x1="${px + 8}" y1="${py + pitchH / 2}" x2="${px + pitchW - 8}" y2="${py + pitchH / 2}" stroke="${PITCH_LINE}" stroke-width="3" opacity="0.7"/>`,
-    `<circle cx="${px + pitchW / 2}" cy="${py + pitchH / 2}" r="62" fill="none" stroke="${PITCH_LINE}" stroke-width="3" opacity="0.7"/>`,
-    `<rect x="${px + pitchW / 2 - 110}" y="${py + 8}" width="220" height="86" fill="none" stroke="${PITCH_LINE}" stroke-width="3" opacity="0.7"/>`,
-    `<rect x="${px + pitchW / 2 - 110}" y="${py + pitchH - 94}" width="220" height="86" fill="none" stroke="${PITCH_LINE}" stroke-width="3" opacity="0.7"/>`,
+    `<pattern id="grass" x="${px}" y="${py}" width="${pitchW}" height="${bandH * 2}" patternUnits="userSpaceOnUse">` +
+      `<rect width="${pitchW}" height="${bandH}" fill="${GRASS}"/>` +
+      `<rect y="${bandH}" width="${pitchW}" height="${bandH}" fill="${GRASS_STRIPE}"/>` +
+      `</pattern>`,
+    sticker(px, py, pitchW, pitchH, 'url(#grass)'),
+  );
+
+  const mark = `fill="none" stroke="${PITCH_LINE}" stroke-width="2.5" opacity="0.55"`;
+  const cx = px + pitchW / 2;
+  parts.push(
+    `<rect x="${px + 22}" y="${py + 22}" width="${pitchW - 44}" height="${pitchH - 44}" rx="8" ${mark}/>`,
+    `<line x1="${px + 22}" y1="${py + pitchH / 2}" x2="${px + pitchW - 22}" y2="${py + pitchH / 2}" ${mark}/>`,
+    `<circle cx="${cx}" cy="${py + pitchH / 2}" r="64" ${mark}/>`,
+    `<rect x="${cx - 115}" y="${py + 22}" width="230" height="64" ${mark}/>`,
+    `<rect x="${cx - 115}" y="${py + pitchH - 86}" width="230" height="64" ${mark}/>`,
   );
 
   // The goalkeeper stands at the bottom and the attack runs upward.
   const bands = drawing.shape.length;
+  const top = py + pitchH * 0.07;
+  const usable = pitchH * 0.86;
   let label = 0;
   drawing.shape.forEach((count, band) => {
-    const y = py + pitchH - 72 - (band * (pitchH - 150)) / (bands - 1 || 1);
+    const y = top + (usable * (bands - band)) / (bands + 1);
     for (let index = 0; index < count; index += 1) {
       // Right to left across the band: the first player of a line is its
       // RIGHT back, right midfielder, right winger — the order a match report
@@ -218,53 +283,61 @@ export function lineupSvg(drawing: LineupDrawing): string {
       // worse than a plain one: a reader who knows Real Madrid sees Carvajal
       // at left back and concludes it is not Real Madrid (owner, 2026-12-01).
       const x = px + (pitchW * (count - index)) / (count + 1);
+      const cy = named ? y - 8 : y;
       const value = drawing.labels[label];
-      if (drawing.kind === 'flags') {
-        const flag = flagCircleSvg(value, x, y, 32, `${band}${index}`);
+      const id = `${band}${index}`;
+
+      // What goes in the badge, in order of what it is worth: a face, then
+      // the flag, then an empty shirt. The ring and the shadow are the same
+      // whichever it is, so the eleven read as one set.
+      const code = named ? drawing.flags?.[label] : value;
+      const face = named ? drawing.faces?.[label] : undefined;
+      parts.push(
+        `<circle cx="${x + 2}" cy="${cy + 3}" r="${radius}" fill="${INK}" opacity="0.45"/>`,
+      );
+      if (face) {
+        // The clip and the picture sit on different elements, as they must —
+        // a clip path resolves in the coordinate system of the element
+        // referencing it, and a circle written beside the scale would shrink
+        // with the picture and land off the badge, which is how every flag
+        // first rendered empty.
+        parts.push(
+          `<clipPath id="p${id}-clip"><circle cx="${x}" cy="${cy}" r="${radius}"/></clipPath>`,
+          `<image href="${esc(face)}" x="${x - radius}" y="${cy - radius}" width="${radius * 2}" height="${radius * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#p${id}-clip)"/>`,
+        );
+      } else {
+        const flag = code ? flagCircleSvg(code, x, cy, radius, id) : null;
         if (flag) {
           parts.push(flag);
         } else {
+          parts.push(
+            `<circle cx="${x}" cy="${cy}" r="${radius}" fill="${SHIRT}"/>`,
+          );
           // A flag this host does not carry still has to show something, or
           // the eleven would be a ten.
-          parts.push(
-            `<circle cx="${x}" cy="${y}" r="32" fill="${SHIRT}" stroke="${INK}" stroke-width="3"/>`,
-          );
-          parts.push(text(value.toUpperCase(), x, y + 8, 20, INK, 700));
+          if (!named && value) {
+            parts.push(text(value.toUpperCase(), x, cy + 8, 20, INK, 700));
+          }
         }
-      } else {
-        // The same circular badge the flags use, with the name beneath it:
-        // a circle cannot hold «ليزارازو», and the two lineups have to look
-        // like one family (owner, 2026-11-29).
-        //
-        // A face goes inside that badge when one is on hand. All eleven or
-        // none: a board with eight faces and three blanks reads as broken,
-        // so the caller passes faces only when it has the full set. The clip
-        // and the transform sit on different elements, as they must — a clip
-        // path resolves in the coordinate system of the element referencing
-        // it, and a circle written beside the scale would shrink with the
-        // picture and land off the badge, which is how every flag first
-        // rendered empty.
-        const face = drawing.faces?.[label];
-        if (face) {
-          const prefix = `p${band}${index}`;
-          parts.push(
-            `<clipPath id="${prefix}-clip"><circle cx="${x}" cy="${y}" r="32"/></clipPath>`,
-            `<image href="${esc(face)}" x="${x - 32}" y="${y - 32}" width="64" height="64" preserveAspectRatio="xMidYMid slice" clip-path="url(#${prefix}-clip)"/>`,
-            `<circle cx="${x}" cy="${y}" r="32" fill="none" stroke="${INK}" stroke-width="3"/>`,
-          );
-        } else {
-          parts.push(
-            `<circle cx="${x}" cy="${y}" r="32" fill="${SHIRT}" stroke="${INK}" stroke-width="3"/>`,
-          );
-        }
-        const size = value.length > 10 ? 17 : 19;
-        parts.push(text(value, x, y + 56, size, PITCH_LINE, 700));
+      }
+      parts.push(
+        `<circle cx="${x}" cy="${cy}" r="${radius}" fill="none" stroke="${INK}" stroke-width="3"/>`,
+      );
+
+      if (named) {
+        // A circle cannot hold «ليزارازو», so the name sits on a plate under
+        // the badge — dark enough to read over any part of the grass.
+        const plate = Math.max(88, value.length * 11.5 + 26);
+        parts.push(
+          `<rect x="${x - plate / 2}" y="${cy + 25}" width="${plate}" height="26" rx="13" fill="${INK}" opacity="0.9"/>`,
+          text(value, x, cy + 43, value.length > 12 ? 13 : 14.5, PITCH_LINE, 700),
+        );
       }
       label += 1;
     }
   });
 
-  return frame(parts.join(''));
+  return frame(parts.join(''), ROOM);
 }
 
 /* ------------------------------------------------------------------ */
@@ -280,6 +353,7 @@ import {
 } from './football-groups';
 import {
   MATCH_LINEUPS,
+  TEAM_FLAG_CODES,
   lineupNames,
   lineupShape,
 } from './football/match-lineups';
@@ -703,8 +777,14 @@ export function composeSquadEdition(
       shape: lineupShape(lineup),
       kind: 'names',
       labels: names,
+      // One flag, eleven times: it names the side at a glance and costs
+      // nothing, where a face is a picture somebody has to find and check.
+      ...(TEAM_FLAG_CODES[lineup.team]
+        ? { flags: names.map(() => TEAM_FLAG_CODES[lineup.team]) }
+        : {}),
       // All eleven or none. Ten faces and a blank reads as a broken board, so
-      // a single missing face drops the whole set and the badge shows names.
+      // a single missing face drops the whole set and the badge shows the
+      // flag instead.
       ...(faces ? { faces } : {}),
     }),
   };

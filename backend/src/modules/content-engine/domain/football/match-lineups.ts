@@ -898,6 +898,30 @@ export const MATCH_LINEUPS: readonly MatchLineup[] = [
   },
 ];
 
+/**
+ * The flag each side's badges carry, by the Arabic name the record uses.
+ *
+ * A national side's eleven all wear one flag, so it tells a reader nothing
+ * the names do not — but it says at a glance whose lineup this is, and the
+ * flags are already on disk, where a face is a picture somebody has to find
+ * and check one at a time (owner, 2026-12-01).
+ *
+ * Kept here rather than on each lineup so a side is spelled once. A test
+ * holds every side in the record to having one.
+ */
+export const TEAM_FLAG_CODES: Readonly<Record<string, string>> = {
+  البرازيل: 'br',
+  الأرجنتين: 'ar',
+  إيطاليا: 'it',
+  فرنسا: 'fr',
+  هولندا: 'nl',
+  إسبانيا: 'es',
+  كرواتيا: 'hr',
+  ألمانيا: 'de',
+  // The federal flag, which West Germany flew unchanged.
+  'ألمانيا الغربية': 'de',
+};
+
 /** Every player on the card, goalkeeper first. */
 export const lineupNames = (lineup: MatchLineup): readonly string[] =>
   lineup.bands.flat();
