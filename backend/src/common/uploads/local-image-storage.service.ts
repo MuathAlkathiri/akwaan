@@ -2,7 +2,7 @@ import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createHash, randomBytes } from 'crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'fs/promises';
-import { extname, join } from 'path';
+import { extname, join, resolve } from 'path';
 import {
   DisabledMediaObjectStorage,
   MEDIA_OBJECT_STORAGE,
@@ -91,6 +91,19 @@ const CONTENT_ADDRESSED_FILENAME = new RegExp(
 
 export const isContentAddressedImagePath = (path: string): boolean =>
   CONTENT_ADDRESSED_FILENAME.test(path);
+
+/** The content type of a stored asset, by the extension it was saved under. */
+const STORED_MIMETYPES: Record<string, string> = {
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+};
+
+const mimetypeOf = (relativePath: string): string =>
+  STORED_MIMETYPES[extname(relativePath).toLowerCase()] ??
+  'application/octet-stream';
 
 @Injectable()
 export class LocalImageStorageService {
@@ -293,6 +306,44 @@ export class LocalImageStorageService {
     if (file.size > LocalImageStorageService.MAX_FILE_SIZE_BYTES) {
       throw new BadRequestException('Banner image must be 5MB or smaller');
     }
+  }
+
+  /**
+   * The bytes of an asset this service stored, found by its public `url`.
+   *
+   * Needed because a drawing cannot reference a picture by address. A
+   * rasteriser resolves no network and no relative path: an
+   * `<image href="https://…">` or `<image href="/uploads/…">` rasterises to
+   * nothing at all, silently, with no error raised — so a composed board
+   * built from URLs renders blank where its pictures should be. Only bytes
+   * inlined into the drawing come out visible.
+   *
+   * Local only, and null when the file is not on this instance. Object
+   * storage is write-only through `MediaObjectStorage`, and a picture that
+   * cannot be read here must leave the drawing in its no-picture form rather
+   * than fail the composition.
+   */
+  async readByUrl(
+    url: string,
+  ): Promise<{ bytes: Buffer; mimetype: string } | null> {
+    const trimmed = (url ?? '').trim();
+    if (!trimmed.startsWith('/uploads/')) return null;
+    const relative = trimmed.slice('/uploads/'.length);
+    // No traversal, no absolute escape: every segment is a plain name.
+    if (
+      !relative ||
+      relative.split('/').some((segment) => !/^[A-Za-z0-9._-]+$/.test(segment))
+    ) {
+      return null;
+    }
+    const root = this.getUploadsRoot();
+    const absolute = join(root, ...relative.split('/'));
+    // Belt and braces: the segment test already forbids "..", and this
+    // confirms the resolved path never leaves the uploads root.
+    if (!resolve(absolute).startsWith(resolve(root))) return null;
+    const bytes = await readFile(absolute).catch(() => null);
+    if (!bytes?.length) return null;
+    return { bytes, mimetype: mimetypeOf(relative) };
   }
 
   private getUploadsRoot(): string {

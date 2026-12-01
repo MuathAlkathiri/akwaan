@@ -24,7 +24,10 @@ temp/
 test-storage/
 test-uploads/
 test-media/
-uploads/
+# The runtime folder the backend writes to, not every folder of that name:
+# unanchored, this also swallowed `backend/src/common/uploads`, the storage
+# service's own source directory, so a new file there was silently untracked.
+backend/uploads/
 .cache/
 
 
