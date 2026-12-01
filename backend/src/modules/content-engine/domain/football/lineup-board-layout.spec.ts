@@ -61,6 +61,16 @@ describe('the flags board', () => {
     expect(twice?.acceptedAnswers).toEqual(once?.acceptedAnswers);
   });
 
+  it('asks in the house phrasing, and explains nothing the picture shows', () => {
+    const item = composeLineupFlags('seed', scopeKey, undefined, {
+      seed: 'batch',
+      ordinal: 0,
+    });
+    expect(item?.prompt).toBe('وش النادي صاحب هذي التشكيلة؟');
+    // The club is the answer, so it is never on the card.
+    expect(item?.prompt).not.toContain(item!.acceptedAnswers[0]);
+  });
+
   it('still draws when nothing says where in a batch it sits', () => {
     expect(composeLineupFlags('lonely', scopeKey)).not.toBeNull();
   });

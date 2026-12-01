@@ -576,7 +576,11 @@ export function composeLineupFlags(
     familyKey: 'lineup-flags',
     variantKey: variant,
     variant: 'من الجنسيات',
-    prompt: 'جنسيات هذي التشكيلة — أي نادٍ؟',
+    // The house phrasing, which the Bomb guidance already uses for a place:
+    // «وش النادي صاحب هذا الملعب؟» (owner, 2026-12-01). The earlier wording
+    // broke on a dash the ear does not hear, and spent a word explaining the
+    // picture to someone who is looking at it.
+    prompt: 'وش النادي صاحب هذي التشكيلة؟',
     acceptedAnswers: [lineup.club],
     ...(options
       ? {
