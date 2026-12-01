@@ -134,6 +134,59 @@ interface RyoDifficultyTargets {
  * `scopeId` and `compatibleChallengeTypeIds` itself. A model has no business
  * inventing database identifiers.
  */
+/**
+ * The picture a question is about, asked of the model on any mechanic.
+ *
+ * An image family is a property of the FAMILY, not of the mechanic: «قميص أي
+ * موسم» is a picture under القنبلة, under اقرأ خصمك and under مين أقرب alike.
+ * القنبلة declares these fields itself, because every Bomb item is about a
+ * picture and an empty subject there is a parse error. Everywhere else the
+ * batch is mixed — some slots are image families and most are not — so the
+ * fields are declared once here and shared.
+ *
+ * They are `required` with empty values allowed, not optional: OpenAI's strict
+ * structured-output mode rejects a schema whose `properties` holds a key that
+ * `required` omits, with HTTP 400 before any inference runs. An empty
+ * `imageSubject` is how a text slot says "no picture", exactly as an empty
+ * `unit` says "no unit" in the Closest schema.
+ *
+ * Without these fields the discovery that fills a Bomb slot never runs for an
+ * image family on another mechanic: it has nothing to search for, and the
+ * reviewer uploads every picture by hand.
+ */
+export const IMAGE_INTENT_SCHEMA_PROPERTIES: Record<string, unknown> = {
+  imageSubject: {
+    type: 'string',
+    description:
+      'ONLY when this slot\'s assigned family is an image family (its directive says Picture: REQUIRED): the one real thing the picture shows, as the exact name an encyclopedia files it under, in Latin script — "FC Barcelona", "Santiago Bernabéu Stadium", "Luka Modrić". A name to search for, never a description, a scene, or two subjects; a real photographed subject, because an existing photograph is found for it and nothing is drawn. EMPTY STRING for every other slot.',
+  },
+  imageSubjectAr: {
+    type: 'string',
+    description:
+      'The same subject by its common Arabic name. Empty string when `imageSubject` is empty.',
+  },
+  imageKind: {
+    type: 'string',
+    enum: ['', ...BOMB_IMAGE_KINDS],
+    description:
+      'What kind of thing the subject is. Empty string when `imageSubject` is empty; "other" when a subject is named and no kind fits.',
+  },
+  imageMustNotShow: {
+    type: 'array',
+    items: { type: 'string' },
+    description:
+      'Anything that would give the answer away if it were readable in the picture: a name printed on a shirt, a caption, a scoreboard, a badge with the club name spelled out. Empty array when nothing would, and when `imageSubject` is empty.',
+  },
+  imageAltText: {
+    type: 'string',
+    description:
+      'One short Arabic sentence describing the picture for a player who cannot see it, WITHOUT stating the answer. Empty string when `imageSubject` is empty.',
+  },
+};
+/** The field names above, in authoring order, for a schema\'s `required`. */
+export const IMAGE_INTENT_SCHEMA_FIELDS = Object.keys(
+  IMAGE_INTENT_SCHEMA_PROPERTIES,
+);
 export const RYO_CANDIDATE_SCHEMA: Record<string, unknown> = {
   type: 'object',
   // `strict: true` enforcement varies by provider, and several reject a schema
@@ -152,6 +205,7 @@ export const RYO_CANDIDATE_SCHEMA: Record<string, unknown> = {
         // after the options they describe.
         required: [
           'concept',
+          ...IMAGE_INTENT_SCHEMA_FIELDS,
           'prompt',
           'options',
           'correctOptionId',
@@ -165,6 +219,7 @@ export const RYO_CANDIDATE_SCHEMA: Record<string, unknown> = {
             description:
               'The knowledge or misconception the question turns on, and why that makes it worth betting on. One line, before any wording exists.',
           },
+          ...IMAGE_INTENT_SCHEMA_PROPERTIES,
           prompt: { type: 'string' },
           options: {
             type: 'array',
@@ -263,6 +318,7 @@ export const CLOSEST_CANDIDATE_SCHEMA: Record<string, unknown> = {
           'concept',
           'answerBasis',
           'playerReasoningStrategy',
+          ...IMAGE_INTENT_SCHEMA_FIELDS,
           'prompt',
           'domainDescription',
           'sliderMode',
@@ -300,6 +356,7 @@ export const CLOSEST_CANDIDATE_SCHEMA: Record<string, unknown> = {
             description:
               'How a player who does NOT know the exact answer still gets close. For "reasoning", the derivation from what the prompt supplies. For "knowledge-anchored", the familiar reference points a player estimates from — do NOT pretend the fact is derivable from the prompt. If the honest answer is "they would have no way in at all", the question is a lottery and must be replaced.',
           },
+          ...IMAGE_INTENT_SCHEMA_PROPERTIES,
           prompt: { type: 'string', description: 'Arabic question text.' },
           domainDescription: {
             type: 'string',
@@ -382,6 +439,7 @@ export const COMBO_CANDIDATE_SCHEMA: Record<string, unknown> = {
           'concept',
           'comboStage',
           'stageJustification',
+          ...IMAGE_INTENT_SCHEMA_FIELDS,
           'prompt',
           'acceptedAnswers',
           'factualClaims',
@@ -403,6 +461,7 @@ export const COMBO_CANDIDATE_SCHEMA: Record<string, unknown> = {
             description:
               'Why this item sits at that rung rather than the one below or above it. Depth of knowledge only — never trick wording or an obscure spelling.',
           },
+          ...IMAGE_INTENT_SCHEMA_PROPERTIES,
           prompt: {
             type: 'string',
             description:
@@ -1199,7 +1258,13 @@ export interface CandidateAuthoring {
   estimatedConfidence?: { band: string; why: string };
   /** الكومبو: why the item sits on the stage it claims. */
   stageJustification?: string;
-  /** القنبلة: the real picture this item needs, for discovery and review. */
+  /**
+   * The real picture this item needs, for discovery and review.
+   *
+   * Every القنبلة item has one. On the other mechanics it is there only for a
+   * slot whose assigned family is an image family — «قميص أي موسم» under مين
+   * أقرب needs the shirt as much as under القنبلة.
+   */
   mediaIntent?: CandidateMediaIntent;
   /** Which Closest direction this item takes. Absent on pre-2g candidates. */
   answerBasis?: 'reasoning' | 'knowledge-anchored';
@@ -1221,6 +1286,67 @@ export interface CandidateAuthoring {
 /** Trimmed string, or undefined for anything empty or non-string. */
 const text = (raw: unknown): string | undefined =>
   typeof raw === 'string' && raw.trim() ? raw.trim() : undefined;
+/**
+ * The picture intent a candidate carries, or nothing.
+ *
+ * Nothing is the ordinary answer: most slots in a batch are text families and
+ * answer the image fields with empty values. A missing or empty subject is
+ * therefore not an error here — it says "this question is not about a
+ * picture", and the candidate stands. Only القنبلة treats an empty subject as
+ * a parse failure, because there every item is about a picture; see
+ * `parseBomb`, which builds its intent itself for that reason.
+ *
+ * The slot is `item-image` because that is the one gameplay image slot
+ * `MEDIA_REQUIREMENTS` registers, and `mediaIntentOf` matches an intent to a
+ * slot by key: an intent filed under any other name is read as absent and the
+ * picture is never searched for.
+ */
+export interface AuthoredImageFields {
+  imageSubject?: unknown;
+  imageSubjectAr?: unknown;
+  imageKind?: unknown;
+  imageMustNotShow?: unknown;
+  imageAltText?: unknown;
+}
+
+export function imageIntentFrom(
+  value: AuthoredImageFields,
+): CandidateMediaIntent | undefined {
+  const subject = text(value.imageSubject);
+  if (!subject) return undefined;
+  const kind = text(value.imageKind);
+  return {
+    slotKey: 'item-image',
+    subject,
+    ...(text(value.imageSubjectAr)
+      ? { subjectAr: text(value.imageSubjectAr) }
+      : {}),
+    // An unknown kind is not worth losing the item over; it only tunes search.
+    kind: (BOMB_IMAGE_KINDS as readonly string[]).includes(kind ?? '')
+      ? (kind as BombImageKind)
+      : 'other',
+    mustNotShow: (
+      Array.isArray(value.imageMustNotShow) ? value.imageMustNotShow : []
+    )
+      .map((entry) => text(entry))
+      .filter((entry): entry is string => Boolean(entry)),
+    ...(text(value.imageAltText)
+      ? { altText: text(value.imageAltText) }
+      : {}),
+  };
+}
+/**
+ * `{ mediaIntent }` when the candidate named a picture, `{}` when it did not.
+ *
+ * A spread rather than a call at each site, so an authoring block reads as one
+ * list of fields and the intent is built exactly once.
+ */
+export const imageIntentFields = (
+  value: AuthoredImageFields,
+): { mediaIntent?: CandidateMediaIntent } => {
+  const mediaIntent = imageIntentFrom(value);
+  return mediaIntent ? { mediaIntent } : {};
+};
 interface ParsedCandidate {
   draft: Record<string, unknown>;
   factualClaims: string[];
@@ -1679,7 +1805,7 @@ export class CandidateGeneratorService {
    * answered correctly.
    */
   private parseCombo(item: unknown): ParsedCandidate {
-    const value = item as {
+    const value = item as AuthoredImageFields & {
       concept?: unknown;
       comboStage?: unknown;
       stageJustification?: unknown;
@@ -1749,6 +1875,10 @@ export class CandidateGeneratorService {
         ...(text(value.stageJustification)
           ? { stageJustification: text(value.stageJustification) }
           : {}),
+        // An image family under this mechanic: the picture the question is
+        // about, so discovery has a subject to search for instead of waiting
+        // on a hand upload. Absent on a text slot, which is most of them.
+        ...imageIntentFields(value),
       },
     };
   }
@@ -1860,7 +1990,7 @@ export class CandidateGeneratorService {
     };
   }
   private parseClosest(item: unknown): ParsedCandidate {
-    const value = item as {
+    const value = item as AuthoredImageFields & {
       concept?: unknown;
       answerBasis?: unknown;
       playerReasoningStrategy?: unknown;
@@ -2022,6 +2152,10 @@ export class CandidateGeneratorService {
         // What the model stated before the grid was settled, kept so a
         // reviewer can see the slider's step is ours and not the model's.
         ...(gridRepair ? { gridRepair } : {}),
+        // An image family under this mechanic: the picture the question is
+        // about, so discovery has a subject to search for instead of waiting
+        // on a hand upload. Absent on a text slot, which is most of them.
+        ...imageIntentFields(value),
       },
     };
   }
@@ -2189,7 +2323,7 @@ export class CandidateGeneratorService {
       );
     }
     return orderedCandidates.map((item) => {
-      const value = item as {
+      const value = item as AuthoredImageFields & {
         concept?: unknown;
         prompt?: unknown;
         options?: { id?: unknown; label?: unknown }[];
@@ -2260,6 +2394,10 @@ export class CandidateGeneratorService {
                 },
               }
             : {}),
+          // An image family under this mechanic: the picture the question is
+          // about, so discovery has a subject to search for instead of waiting
+          // on a hand upload. Absent on a text slot, which is most of them.
+          ...imageIntentFields(value),
         },
       };
     });
