@@ -69,9 +69,12 @@ describe("ScopeCard — questions per challenge", () => {
   });
 
   /** Counts must not reflow between renders. */
-  it("sets the numbers in tabular figures", () => {
+  it("sets the numbers in the one shared numeral utility", () => {
     show(scope());
-    expect(screen.getByText("31").className).toContain("tabular-nums");
+    // `.akwaan-numeral` is tabular *and* LTR-isolated. `tabular-nums` on its
+    // own gets the figures right and the direction wrong beside Arabic text,
+    // and `copy-standards` refuses it for exactly that reason.
+    expect(screen.getByText("31").className).toContain("akwaan-numeral");
   });
 
   it("shows nothing at all when the backend sends no breakdown", () => {
