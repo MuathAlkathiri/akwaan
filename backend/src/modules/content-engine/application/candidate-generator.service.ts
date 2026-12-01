@@ -1211,6 +1211,8 @@ export interface CandidateAuthoring {
     slotIndex: number;
     familyKey: string;
     familyNameAr?: string;
+    /** What the catalogue calls this family's modality; 'image' needs one. */
+    familyModality?: string;
     mode?: string;
     difficulty?: string;
     cognitiveTask?: string;
@@ -1590,6 +1592,11 @@ export class CandidateGeneratorService {
                 slotIndex: assignedSlot.slotIndex,
                 familyKey: assignedSlot.familyKey,
                 familyNameAr: assignedSlot.familyNameAr,
+                // Read downstream by the media contract: a family whose
+                // modality is a picture must be asked for one.
+                ...(assignedSlot.familyModality
+                  ? { familyModality: assignedSlot.familyModality }
+                  : {}),
                 mode: assignedSlot.mode,
                 difficulty: assignedSlot.difficulty,
                 cognitiveTask: assignedSlot.cognitiveTask,

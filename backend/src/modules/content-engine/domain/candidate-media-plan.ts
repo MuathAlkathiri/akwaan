@@ -207,6 +207,13 @@ export interface CandidateMediaReadiness {
 }
 
 export interface CandidateMediaInput {
+  /**
+   * The assigned family's modality, from `authoring.assignedSlot`. A family
+   * whose modality is a picture is asked for one even when its mechanic
+   * declares no slot. Absent on an older candidate, which then behaves
+   * exactly as it did.
+   */
+  familyModality?: string | null;
   mechanicKey?: string | null;
   scopeKey?: string | null;
   draft?: Record<string, unknown> | null;
@@ -253,7 +260,11 @@ export function evaluateCandidateMedia(
   registry?: readonly MediaRequirementEntry[],
 ): CandidateMediaReadiness {
   const requirements = resolveMediaRequirements(
-    { mechanicKey: input.mechanicKey, scopeKey: input.scopeKey },
+    {
+      mechanicKey: input.mechanicKey,
+      scopeKey: input.scopeKey,
+      familyModality: input.familyModality,
+    },
     registry,
   );
   const plan = Array.isArray(input.mediaPlan) ? input.mediaPlan : [];

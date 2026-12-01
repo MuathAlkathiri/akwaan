@@ -14,6 +14,7 @@ import {
   assertNoRuleConflicts,
 } from '../domain/effective-rules';
 import { planCandidateMedia } from '../domain/candidate-media-planning';
+import { familyModalityOf } from './content-engine-review.service';
 import { CandidateMediaEnrichmentService } from './candidate-media-enrichment.service';
 import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import type { CandidateMediaSlot } from '../domain/candidate-media-plan';
@@ -753,6 +754,9 @@ export class ContentEngineOrchestratorService {
       const outcome = planCandidateMedia({
         mechanicKey: job.mechanicKey,
         scopeKey: job.scopeKey,
+        // An image family is asked for a picture even where its mechanic
+        // declares no slot — اقرأ خصمك and مين أقرب declare none.
+        familyModality: familyModalityOf(row.authoring),
         // Stored as Mixed, so Mongoose hands back an index signature. The
         // planner reads it defensively and rewrites only what the registry
         // declares, which is what makes this cast safe rather than hopeful.

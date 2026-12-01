@@ -665,6 +665,9 @@ export function allocateCreativeSlots(
       slotIndex,
       familyKey: selectedWf.family.familyKey,
       familyNameAr: selectedWf.family.name,
+      ...(selectedWf.family.modality
+        ? { familyModality: selectedWf.family.modality }
+        : {}),
       mode,
       difficulty,
       cognitiveTask,

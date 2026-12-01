@@ -1,3 +1,4 @@
+import { familyModalityOf } from './content-engine-review.service';
 import {
   BadRequestException,
   ConflictException,
@@ -451,6 +452,9 @@ export class CandidateMediaReviewService {
     const requirement = resolveMediaRequirements({
       mechanicKey: job.mechanicKey,
       scopeKey: job.scopeKey,
+      // Without this the reviewer's own upload is refused as
+      // MEDIA_SLOT_NOT_REGISTERED on the very slot the gate demands.
+      familyModality: familyModalityOf(candidate.authoring),
     }).find((slot) => slot.slotKey === slotKey);
     if (!requirement) {
       throw new BadRequestException({

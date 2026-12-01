@@ -204,8 +204,41 @@ export const MEDIA_REQUIREMENTS: readonly MediaRequirementEntry[] = [
  * mechanic-wide entries both apply; a slot key declared twice is a registry
  * error and fails loudly rather than letting one silently shadow the other.
  */
+/**
+ * The slot an image family needs when its mechanic declares none.
+ *
+ * Slots are declared per mechanic. القنبلة and اكشفني declare one, so every
+ * card of theirs is asked for a picture. اقرأ خصمك and مين أقرب declare none
+ * — and an image family drawn through them produced a text card that nothing
+ * asked a picture of, and that passed review. «مين في اللحظة المشهورة؟» with
+ * no moment to look at is not a hard question; it is an unanswerable one.
+ *
+ * Only `image`. A `composed-visual` family draws its own picture and is
+ * already answerable to COMPOSED_VISUAL_MISSING; asking it for an upload
+ * would be asking a reviewer to supply what the engine makes.
+ */
+const FAMILY_IMAGE_SLOT: MediaSlotRequirement = {
+  slotKey: 'item-image',
+  purpose: 'gameplay',
+  required: true,
+  mediaType: 'image',
+  targetPath: 'media',
+  // A real photograph, found or supplied — the same acquisition القنبلة uses
+  // for the same reason: the subject is a real person, club or place.
+  acquisition: ['retrieve', 'upload'],
+  aspectPolicy: 'native',
+};
+
 export function resolveMediaRequirements(
-  target: { mechanicKey?: string | null; scopeKey?: string | null },
+  target: {
+    mechanicKey?: string | null;
+    scopeKey?: string | null;
+    /**
+     * The assigned family's modality. Absent for a candidate generated before
+     * families carried one, which then behaves exactly as it did.
+     */
+    familyModality?: string | null;
+  },
   registry: readonly MediaRequirementEntry[] = MEDIA_REQUIREMENTS,
 ): MediaSlotRequirement[] {
   if (!target.mechanicKey) return [];
@@ -235,6 +268,15 @@ export function resolveMediaRequirements(
       seen.add(slot.slotKey);
       slots.push(slot);
     }
+  }
+  // The mechanic gets the first word. It declared a gameplay picture already,
+  // so the family needs nothing added — and a second slot would ask a
+  // reviewer for two images of one question.
+  const hasGameplayImage = slots.some(
+    (slot) => slot.purpose === 'gameplay' && slot.mediaType === 'image',
+  );
+  if (target.familyModality === 'image' && !hasGameplayImage) {
+    slots.push(FAMILY_IMAGE_SLOT);
   }
   return slots;
 }
