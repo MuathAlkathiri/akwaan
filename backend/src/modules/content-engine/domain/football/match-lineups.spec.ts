@@ -1,5 +1,5 @@
 import { MATCH_LINEUPS, lineupNames, lineupShape } from './match-lineups';
-import { WORLD_CUP_SQUADS, drawablePlayers } from './world-cup-squads';
+import { WORLD_CUP_SQUADS } from './world-cup-squads';
 import { FACE_SUBJECTS } from './player-faces';
 import {
   SQUAD_EDITION_VARIANTS,
@@ -12,20 +12,36 @@ describe('the World Cup match lineups record', () => {
     for (const lineup of MATCH_LINEUPS) {
       expect(lineupNames(lineup)).toHaveLength(11);
       expect(lineupShape(lineup)[0]).toBe(1);
+      expect(lineupShape(lineup).every((size) => size > 0)).toBe(true);
       expect(new Set(lineupNames(lineup)).size).toBe(11);
     }
   });
 
-  it('names no two matches the same', () => {
-    const keys = MATCH_LINEUPS.map(
-      (lineup) => `${lineup.year}:${lineup.team}:${lineup.round}`,
-    );
+  it('names no two lineups for the same year and team', () => {
+    const keys = MATCH_LINEUPS.map((lineup) => `${lineup.year}:${lineup.team}`);
     expect(new Set(keys).size).toBe(keys.length);
   });
 
-  it('cites a source for every match', () => {
+  it('cites an HTTPS match report for every lineup', () => {
     for (const lineup of MATCH_LINEUPS) {
-      expect(lineup.source).toMatch(/^https?:\/\//);
+      expect(lineup.source).toMatch(/^https:\/\//);
+    }
+  });
+
+  it('records both finalists in every edition from 1970 through 2022', () => {
+    const editions = Array.from({ length: 14 }, (_, i) => 1970 + i * 4);
+    expect(MATCH_LINEUPS).toHaveLength(28);
+    for (const year of editions) {
+      const finalists = MATCH_LINEUPS.filter((lineup) => lineup.year === year);
+      expect(finalists).toHaveLength(2);
+      for (const lineup of finalists) {
+        expect(
+          finalists.some(
+            (other) =>
+              other.team === lineup.opponent && other.opponent === lineup.team,
+          ),
+        ).toBe(true);
+      }
     }
   });
 
@@ -44,14 +60,55 @@ describe('the World Cup match lineups record', () => {
         (entry) => entry.year === lineup.year && entry.champion === lineup.team,
       );
       if (!squad) continue;
-      const named = new Set(drawablePlayers(squad));
       for (const player of lineupNames(lineup)) {
-        if (!named.has(player)) {
+        const recorded = squad.players.some(
+          (entry) =>
+            entry.ar === player ||
+            (!entry.ar && entry.latin === lineup.latin?.[player]),
+        );
+        if (!recorded) {
           missing.push(`${lineup.year} ${lineup.team}: «${player}»`);
         }
       }
     }
     expect(missing).toEqual([]);
+  });
+
+  it('copies the Arabic spelling of every player shared with a squad record', () => {
+    const squadArabicByLatin = new Map(
+      WORLD_CUP_SQUADS.flatMap((squad) =>
+        squad.players
+          .filter((player) => player.ar)
+          .map((player) => [player.latin, player.ar!] as const),
+      ),
+    );
+    const mismatched: string[] = [];
+    for (const lineup of MATCH_LINEUPS) {
+      for (const name of lineupNames(lineup)) {
+        const latin = lineup.latin?.[name];
+        if (!latin) continue;
+        const squadArabic = squadArabicByLatin.get(latin);
+        if (squadArabic && squadArabic !== name) {
+          mismatched.push(`${lineup.year} ${latin}: ${name} / ${squadArabic}`);
+        }
+      }
+    }
+    expect(mismatched).toEqual([]);
+  });
+
+  it('records a Latin spelling for all eleven starters in each new lineup', () => {
+    const originalLineups = new Set([
+      '2002:البرازيل',
+      '1994:البرازيل',
+      '2006:فرنسا',
+    ]);
+    for (const lineup of MATCH_LINEUPS) {
+      if (originalLineups.has(`${lineup.year}:${lineup.team}`)) continue;
+      expect(Object.keys(lineup.latin ?? {}).sort()).toEqual(
+        [...lineupNames(lineup)].sort(),
+      );
+      expect(Object.values(lineup.latin ?? {}).every(Boolean)).toBe(true);
+    }
   });
 
   /**
@@ -84,7 +141,8 @@ it('knows a Latin spelling for every player on every lineup', () => {
   for (const lineup of MATCH_LINEUPS) {
     for (const name of lineupNames(lineup)) {
       const subject = FACE_SUBJECTS.find((entry) => entry.name === name);
-      if (!subject?.latin) missing.push(`${lineup.year} ${lineup.team}: ${name}`);
+      if (!subject?.latin)
+        missing.push(`${lineup.year} ${lineup.team}: ${name}`);
     }
   }
   expect(missing).toEqual([]);
@@ -155,8 +213,11 @@ describe('the composed lineup card', () => {
 
   it("takes the host's name for the edition, where it is not a giveaway", () => {
     const seen = new Set<string>();
-    for (const seed of seeds) {
-      const item = composeSquadEdition(seed, 'edition');
+    for (let ordinal = 0; ordinal < MATCH_LINEUPS.length; ordinal++) {
+      const item = composeSquadEdition('spec:walk', 'edition', undefined, {
+        seed: 'spec:walk',
+        ordinal,
+      });
       if (!item) continue;
       const [, year, team] = item.concept.split(':');
       const lineup = MATCH_LINEUPS.find(
@@ -185,7 +246,10 @@ describe('the composed lineup card', () => {
    * first came out.
    */
   it('draws a face inside the badge, clipped to the circle', () => {
-    const faces = Array.from({ length: 11 }, (_, i) => `https://example.test/${i}.jpg`);
+    const faces = Array.from(
+      { length: 11 },
+      (_, i) => `https://example.test/${i}.jpg`,
+    );
     const svg = lineupSvg({
       shape: [1, 4, 4, 2],
       kind: 'names',
