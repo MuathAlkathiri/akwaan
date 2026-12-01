@@ -25,6 +25,16 @@ export interface AuditedQuestion {
   prompt: string;
   /** The answer as the player would give it, for a same-answer check. */
   answer: string;
+  /**
+   * Whether the question carries a picture.
+   *
+   * A picture question asks the same words every time on purpose — «من هذه
+   * الشخصية؟» fourteen times over fourteen different faces is fourteen
+   * questions, not one repeated. Counting those as duplicates reported 194
+   * droppable questions in a library that had almost none (owner,
+   * 2026-12-01). For them only a repeated ANSWER is a repeat.
+   */
+  hasMedia: boolean;
 }
 
 export interface DuplicateGroup {
@@ -68,7 +78,11 @@ export function findDuplicates(
     }
   };
 
-  collect('prompt', (question) => question.prompt);
+  // Only for questions whose words are the whole question. Where a picture
+  // carries it, the words are a frame and repeating them is the design.
+  collect('prompt', (question) =>
+    question.hasMedia ? '' : question.prompt,
+  );
   collect('answer', (question) => question.answer);
 
   // A group that repeats the prompt already explains itself; reporting the

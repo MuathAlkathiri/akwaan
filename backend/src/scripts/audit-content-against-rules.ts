@@ -220,6 +220,9 @@ async function main(): Promise<void> {
       mechanic,
       prompt: item.prompt?.ar ?? '',
       answer: answerTextOf(item.answerPayload),
+      hasMedia: Boolean(
+        (item.media as { assets?: unknown[] } | undefined)?.assets?.length,
+      ),
     });
 
     for (const finding of findings) {
@@ -264,6 +267,17 @@ async function main(): Promise<void> {
   )) {
     line(`  ${String(seen.count).padStart(4)}  [${seen.severity}] ${code}`);
     for (const example of seen.examples) line(`          e.g. ${example}`);
+  }
+  line('');
+  line('by world — totals, for deciding what is an experiment:');
+  const perWorld = new Map<string, number>();
+  for (const entry of judged) {
+    perWorld.set(entry.world, (perWorld.get(entry.world) ?? 0) + 1);
+  }
+  for (const [world, total] of [...perWorld.entries()].sort(
+    (a, b) => b[1] - a[1],
+  )) {
+    line(`  ${String(total).padStart(4)}  ${world}`);
   }
   line('');
   line('by scope:');

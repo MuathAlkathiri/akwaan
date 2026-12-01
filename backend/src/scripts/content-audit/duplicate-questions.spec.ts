@@ -7,6 +7,7 @@ const q = (over: Partial<AuditedQuestion>): AuditedQuestion => ({
   mechanic: 'bomb',
   prompt: 'سؤال',
   answer: 'جواب',
+  hasMedia: false,
   ...over,
 });
 
@@ -78,5 +79,39 @@ describe('finding what a Scope holds twice', () => {
       q({ id: '5', prompt: 'مكرر مرة', answer: 'ب' }),
     ]);
     expect(groups[0].ids).toHaveLength(3);
+  });
+});
+
+describe('a question whose picture is the question', () => {
+  it('does not call a repeated frame a repeat', () => {
+    // «من هذه الشخصية؟» over fourteen different faces is fourteen questions.
+    // Counted by their words they looked like one asked fourteen times, and
+    // the audit reported a library as mostly droppable when it was not.
+    expect(
+      findDuplicates([
+        q({ id: '1', prompt: 'من هذه الشخصية؟', answer: 'غوكو', hasMedia: true }),
+        q({ id: '2', prompt: 'من هذه الشخصية؟', answer: 'فيجيتا', hasMedia: true }),
+      ]),
+    ).toEqual([]);
+  });
+
+  it('still catches two pictures of one answer', () => {
+    // Here the words say nothing and the answer says everything: the same
+    // character asked twice is a repeat whatever the two pictures look like.
+    const groups = findDuplicates([
+      q({ id: '1', prompt: 'من هذه الشخصية؟', answer: 'غوكو', hasMedia: true }),
+      q({ id: '2', prompt: 'من هذه الشخصية؟', answer: 'غوكو', hasMedia: true }),
+    ]);
+    expect(groups).toHaveLength(1);
+    expect(groups[0].kind).toBe('answer');
+  });
+
+  it('keeps counting a text question by its words', () => {
+    expect(
+      findDuplicates([
+        q({ id: '1', prompt: 'في أي سنة تأسس النادي؟', answer: '1957' }),
+        q({ id: '2', prompt: 'في أي سنة تأسس النادي؟', answer: '1957' }),
+      ]),
+    ).toHaveLength(1);
   });
 });
