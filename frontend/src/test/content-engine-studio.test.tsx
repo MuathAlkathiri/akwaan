@@ -5,6 +5,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -2223,5 +2224,141 @@ describe("Review Studio — independent batch identity (batchIntentId)", () => {
         expect(submit).toHaveBeenCalledTimes(1);
       });
     });
+  });
+});
+
+/**
+ * Holding a batch to the families the owner chose.
+ *
+ * `allowedFamilyKeys` existed in the allocator from the start and nothing
+ * passed it, so a batch could not be held to one family — and twenty composed
+ * questions, which cost nothing to make, could not be asked for at all
+ * (owner, 2026-12-01).
+ */
+describe("the family picker", () => {
+  const families = {
+    worldKey: "video-games",
+    scopeKey: "overwatch",
+    mechanicKey: "read-your-opponent",
+    families: [
+      {
+        familyKey: "lineup-flags",
+        name: "تشكيلة بالأعلام",
+        fit: "EXCELLENT",
+        modality: "composed-visual",
+        free: true,
+      },
+      {
+        familyKey: "kit-season",
+        name: "قميص أي موسم",
+        fit: "EXCELLENT",
+        modality: "image",
+        free: false,
+      },
+    ],
+  };
+
+  const openStudio = async () => {
+    vi.spyOn(api, "getAuthoringOptions").mockResolvedValue(
+      mockAuthoringOptions(),
+    );
+    vi.spyOn(api, "listScopeFamilies").mockResolvedValue(families as never);
+    render(
+      <WithQueryClient>
+        <BatchSubmissionPanel onBatchReady={vi.fn()} />
+      </WithQueryClient>,
+    );
+    const world = (await screen.findByTestId("select-world")) as HTMLSelectElement;
+    fireEvent.change(world, { target: { value: "video-games" } });
+    fireEvent.change(screen.getByTestId("select-scope"), {
+      target: { value: "overwatch" },
+    });
+    fireEvent.change(screen.getByTestId("select-mechanic"), {
+      target: { value: "read-your-opponent" },
+    });
+    const picker = await screen.findByTestId("family-picker");
+    await waitFor(() =>
+      expect(within(picker).getByText("تشكيلة بالأعلام")).toBeInTheDocument(),
+    );
+    return picker;
+  };
+
+  beforeEach(() => {
+    window.sessionStorage.clear();
+    window.localStorage.clear();
+    window.history.replaceState(null, "", "/admin/content-engine");
+    vi.restoreAllMocks();
+  });
+
+  it("marks the families the engine draws itself, and only those", async () => {
+    const picker = await openStudio();
+    expect(
+      within(
+        within(picker).getByRole("button", { name: /تشكيلة بالأعلام/ }),
+      ).getByText("مجانية"),
+    ).toBeInTheDocument();
+    expect(
+      within(
+        within(picker).getByRole("button", { name: /قميص أي موسم/ }),
+      ).queryByText("مجانية"),
+    ).toBeNull();
+  });
+
+  it("says the batch costs nothing only while every chosen family is free", async () => {
+    const picker = await openStudio();
+    fireEvent.click(
+      within(picker).getByRole("button", { name: /تشكيلة بالأعلام/ }),
+    );
+    expect(await screen.findByTestId("family-picker-summary")).toHaveTextContent(
+      "كلها مجانية",
+    );
+
+    // One a model writes, and the claim has to go.
+    fireEvent.click(
+      within(picker).getByRole("button", { name: /قميص أي موسم/ }),
+    );
+    expect(screen.getByTestId("family-picker-summary")).not.toHaveTextContent(
+      "كلها مجانية",
+    );
+  });
+
+  it("sends the choice sorted, so Preflight and Submit seed one plan", async () => {
+    const preflight = vi
+      .spyOn(api, "preflightJob")
+      .mockResolvedValue(mockPreflightResponse());
+    const picker = await openStudio();
+    // Chosen in the reverse of their sorted order on purpose.
+    fireEvent.click(
+      within(picker).getByRole("button", { name: /قميص أي موسم/ }),
+    );
+    fireEvent.click(
+      within(picker).getByRole("button", { name: /تشكيلة بالأعلام/ }),
+    );
+
+    // Preflight runs itself when the form settles; nothing to click.
+    await waitFor(
+      () =>
+        expect(preflight).toHaveBeenCalledWith(
+          expect.objectContaining({
+            familyKeys: ["kit-season", "lineup-flags"],
+          }),
+        ),
+      { timeout: 4000 },
+    );
+  });
+
+  it("drops the choice when the target changes, since families are per Scope", async () => {
+    const picker = await openStudio();
+    fireEvent.click(
+      within(picker).getByRole("button", { name: /تشكيلة بالأعلام/ }),
+    );
+    expect(await screen.findByTestId("family-picker-summary")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByTestId("select-mechanic"), {
+      target: { value: "" },
+    });
+    await waitFor(() =>
+      expect(screen.queryByTestId("family-picker-summary")).toBeNull(),
+    );
   });
 });

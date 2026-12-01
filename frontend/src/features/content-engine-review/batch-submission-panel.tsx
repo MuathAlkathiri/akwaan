@@ -26,6 +26,7 @@ import {
   runJob,
   submitJob,
 } from "./api";
+import { listScopeFamilies, type EngineScopeFamily } from "./api";
 import {
   type BatchFormRequest,
   type BatchIntentRecord,
@@ -111,6 +112,8 @@ export function BatchSubmissionPanel({
   const [scopeKey, setScopeKey] = useState("");
   const [mechanicKey, setMechanicKey] = useState("");
   const [targetCountInput, setTargetCountInput] = useState("5");
+  /** Families the batch is held to. Empty means the allocator chooses. */
+  const [familyKeys, setFamilyKeys] = useState<string[]>([]);
   const [difficulty, setDifficulty] = useState<RyoRequestedDifficulty | "">(
     "mixed",
   );
@@ -142,6 +145,7 @@ export function BatchSubmissionPanel({
     setTargetCountInput(String(request.targetCount));
     setDifficulty((request.difficulty ?? "") as RyoRequestedDifficulty | "");
     setBatchGuidance(request.batchGuidance ?? "");
+    setFamilyKeys(request.familyKeys ? [...request.familyKeys] : []);
   }, []);
 
   const [preflight, setPreflight] = useState<EnginePreflight | null>(null);
@@ -476,8 +480,46 @@ export function BatchSubmissionPanel({
     if (normalizedGuidance !== undefined) {
       payload.batchGuidance = normalizedGuidance;
     }
+    if (familyKeys.length) {
+      // Sorted: the server hashes the specification, and the same two families
+      // in the other order are the same batch. Sending them sorted keeps the
+      // request key here in step with the plan seed there.
+      payload.familyKeys = [...familyKeys].sort();
+    }
     return payload;
   };
+
+  // What this mechanic could draw from in this Scope, so the owner can hold
+  // the batch to some of it. `free` marks a family the engine draws itself.
+  const scopeFamilies = useQuery({
+    queryKey: ["content-engine-scope-families", worldKey, scopeKey, mechanicKey],
+    queryFn: () => listScopeFamilies({ worldKey, scopeKey, mechanicKey }),
+    enabled: Boolean(worldKey && scopeKey && mechanicKey),
+    staleTime: 5 * 60 * 1000,
+  });
+  const offeredFamilies: EngineScopeFamily[] = scopeFamilies.data?.families ?? [];
+  // A family chosen for another Scope means nothing here, so the choice is
+  // dropped the moment the target changes rather than travelling with it.
+  useEffect(() => {
+    setFamilyKeys([]);
+  }, [worldKey, scopeKey, mechanicKey]);
+  const toggleFamily = (familyKey: string) => {
+    setFamilyKeys((current) =>
+      current.includes(familyKey)
+        ? current.filter((key) => key !== familyKey)
+        : [...current, familyKey],
+    );
+    setPlanDriftMessage(null);
+    invalidatePreflight();
+  };
+  const chosenAreAllFree =
+    familyKeys.length > 0 &&
+    familyKeys.every(
+      (key) =>
+        offeredFamilies.find(
+          (family: EngineScopeFamily) => family.familyKey === key,
+        )?.free,
+    );
 
   const formRequest = buildFormRequest();
   const requestKey = JSON.stringify({ ...formRequest, batchIntentId } satisfies EngineJobRequest);
@@ -1161,6 +1203,77 @@ export function BatchSubmissionPanel({
                   : "border-input"
               }`}
             />
+            <div className="mt-4 border-t border-slate-200 pt-3" data-testid="family-picker">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-slate-800">
+                  عوائل الأسئلة (اختياري)
+                </span>
+                {familyKeys.length > 0 && (
+                  <button
+                    type="button"
+                    className="text-[11px] underline text-slate-500"
+                    onClick={() => {
+                      setFamilyKeys([]);
+                      setPlanDriftMessage(null);
+                      invalidatePreflight();
+                    }}
+                  >
+                    امسح الاختيار
+                  </button>
+                )}
+              </div>
+              <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
+                بلا اختيار، المحرك يوزّع الخانات بنفسه. واختيار عائلة أو أكثر
+                يحصر الدفعة فيها — وعائلة بعلامة «مجانية» يرسمها المحرك بنفسه،
+                فدفعة من المجاني وحده ما تنادي موديلًا ولا تُكلّف شيئًا.
+              </p>
+              {scopeFamilies.isPending && worldKey && scopeKey && mechanicKey ? (
+                <p className="mt-2 text-[11px] text-slate-500">جارٍ تحميل العوائل…</p>
+              ) : offeredFamilies.length === 0 ? (
+                <p className="mt-2 text-[11px] text-slate-500">
+                  اختر العالم والنطاق والتحدي أولًا.
+                </p>
+              ) : (
+                <>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {offeredFamilies.map((family) => {
+                      const chosen = familyKeys.includes(family.familyKey);
+                      return (
+                        <button
+                          key={family.familyKey}
+                          type="button"
+                          onClick={() => toggleFamily(family.familyKey)}
+                          title={`${family.familyKey} · ${family.fit}`}
+                          className={`rounded-lg border px-2 py-1 text-[11px] font-medium transition ${
+                            chosen
+                              ? "border-amber-500 bg-amber-50 text-amber-900"
+                              : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                          }`}
+                        >
+                          {family.name || family.familyKey}
+                          {family.free && (
+                            <span className="ms-1 rounded bg-emerald-100 px-1 text-[10px] font-bold text-emerald-700">
+                              مجانية
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {familyKeys.length > 0 && (
+                    <p
+                      className="mt-2 text-[11px] font-medium text-slate-600"
+                      data-testid="family-picker-summary"
+                    >
+                      الدفعة محصورة في{" "}
+                      <span className="akwaan-numeral">{familyKeys.length}</span>{" "}
+                      عائلة
+                      {chosenAreAllFree && " — كلها مجانية، فالتكلفة المتوقعة صفر"}
+                    </p>
+                  )}
+                </>
+              )}
+            </div>
             <p
               className="mt-1 text-[11px] text-slate-500 leading-relaxed"
               data-testid="batch-guidance-subordinate-note"

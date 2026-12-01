@@ -92,6 +92,7 @@ import { ComposedVisualService } from './composed-visual.service';
 import { CreativePlannerError } from '../domain/creative-plan.types';
 import {
   composedSlotCount,
+  isComposedFamily,
   isFullyComposedPlan,
 } from '../domain/composed-visuals';
 import {
@@ -742,6 +743,54 @@ export class EngineJobAdminService {
    * Server-derived authoring options based on canonical World/Scope
    * eligibility, generator capability, and runtime ContentItem compatibility.
    */
+  /**
+   * The families a batch of this mechanic could draw from, for choosing.
+   *
+   * `free` is the part that matters when the owner is deciding: a composed
+   * family is drawn by the engine, so a batch made entirely of composed
+   * families asks no model, is judged by none, and costs nothing — which is
+   * what makes twenty of them a reasonable thing to ask for.
+   */
+  familiesFor(input: {
+    worldKey: string;
+    scopeKey: string;
+    mechanicKey: string;
+  }): {
+    worldKey: string;
+    scopeKey: string;
+    mechanicKey: string;
+    families: {
+      familyKey: string;
+      name: string;
+      fit: string;
+      modality: string | null;
+      free: boolean;
+    }[];
+  } {
+    const catalog = this.contexts.resolveCanonicalFamiliesForScope({
+      worldKey: input.worldKey,
+      scopeKey: input.scopeKey,
+    });
+    const families = (catalog.families ?? [])
+      .map((family) => ({
+        familyKey: family.familyKey,
+        name: family.name,
+        fit:
+          (family.mechanicFit as Record<string, string> | undefined)?.[
+            input.mechanicKey
+          ] ?? 'DO_NOT_FORCE',
+        modality: family.modality ?? null,
+        free: isComposedFamily(family.familyKey),
+      }))
+      .filter((family) => family.fit !== 'DO_NOT_FORCE')
+      .sort(
+        (a, b) =>
+          Number(b.free) - Number(a.free) ||
+          a.familyKey.localeCompare(b.familyKey),
+      );
+    return { ...input, families };
+  }
+
   async options() {
     const catalog = this.contexts.catalog();
     const [

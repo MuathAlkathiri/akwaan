@@ -136,6 +136,29 @@ export interface EngineJobRequest {
    * value makes an otherwise identical request an independent batch.
    */
   batchIntentId?: string;
+  /**
+   * The families this batch may draw from. Sent unchanged to Preflight and
+   * Submit: it is part of the specification the plan is seeded from, so a
+   * value that differs between the two makes the plan drift.
+   */
+  familyKeys?: string[];
+}
+
+/** One family a batch could draw from, as the engine offers it for choosing. */
+export interface EngineScopeFamily {
+  familyKey: string;
+  name: string;
+  fit: string;
+  modality: string | null;
+  /** The engine draws this one itself: no model call, no judge, no cost. */
+  free: boolean;
+}
+
+export interface EngineScopeFamilies {
+  worldKey: string;
+  scopeKey: string;
+  mechanicKey: string;
+  families: EngineScopeFamily[];
 }
 
 export interface EngineSubmitJobRequest extends EngineJobRequest {
@@ -460,6 +483,15 @@ export const getAuthoringOptions = () =>
   );
 
 /** Read-only: what it would cost and whether it is even authorable. */
+export const listScopeFamilies = (query: {
+  worldKey: string;
+  scopeKey: string;
+  mechanicKey: string;
+}) =>
+  unwrap<EngineScopeFamilies>(
+    apiClient.get("/admin/content-engine/families", { params: query }),
+  );
+
 export const preflightJob = (data: EngineJobRequest) =>
   unwrap<EnginePreflight>(
     apiClient.post("/admin/content-engine/jobs/preflight", data),
