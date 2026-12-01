@@ -873,3 +873,75 @@ describe('holding a recall-only family to a small share of the batch', () => {
     );
   });
 });
+
+/**
+ * Holding a batch to the families the owner named.
+ *
+ * `allowedFamilyKeys` has been in the allocator since it was written, and
+ * nothing ever passed it. Without it a batch cannot be all of one family —
+ * and so a batch of twenty composed questions, which costs nothing to make,
+ * was impossible to ask for (owner, 2026-12-01).
+ */
+describe('a batch held to the families the owner chose', () => {
+  const catalog = (keys: string[]): CanonicalFamilyCatalog => ({
+    version: 1,
+    worldKey: 'football',
+    scopeKey: 'serie-a',
+    digest: 'catalog-allowed-families',
+    structuredSources: ['profiles/football/serie-a.md'],
+    families: keys.map((familyKey) => ({
+      familyKey,
+      name: familyKey,
+      description: familyKey,
+      playerSolve: 'x',
+      scopeKey: 'serie-a',
+      worldKey: 'football',
+      modality: 'text',
+      source: 'profiles/football/serie-a.md',
+      mechanicFit: { 'read-your-opponent': 'EXCELLENT' as const },
+    })),
+  });
+
+  const allocate = (allowedFamilyKeys?: string[]) =>
+    allocateCreativeSlots({
+      worldKey: 'football',
+      scopeKey: 'serie-a',
+      mechanicKey: 'read-your-opponent',
+      count: 4,
+      difficultyQuotas: { medium: 4 },
+      catalog: catalog(['lineup-flags', 'player-photo', 'kit-season']),
+      seed: 'allowed-families-seed',
+      ...(allowedFamilyKeys ? { scopeConstraints: { allowedFamilyKeys } } : {}),
+    });
+
+  it('spends the whole batch on one family when only one is allowed', () => {
+    const slots = allocate(['lineup-flags']).slots;
+    expect(slots).toHaveLength(4);
+    expect(slots.every((slot) => slot.familyKey === 'lineup-flags')).toBe(true);
+  });
+
+  it('draws only from the allowed set when several are named', () => {
+    const slots = allocate(['lineup-flags', 'kit-season']).slots;
+    expect(slots).toHaveLength(4);
+    expect(
+      slots.every((slot) =>
+        ['lineup-flags', 'kit-season'].includes(slot.familyKey),
+      ),
+    ).toBe(true);
+  });
+
+  it('leaves the allocator alone when nothing is named', () => {
+    expect(
+      new Set(allocate().slots.map((slot) => slot.familyKey)).size,
+    ).toBeGreaterThan(1);
+  });
+
+  it('refuses rather than quietly widening when no named family fits', () => {
+    // The caller turns this into "none of the chosen families are available
+    // in this Scope", which names the mistake instead of returning a batch
+    // the owner did not ask for.
+    expect(() => allocate(['no-such-family'])).toThrow(
+      /NO_COMPATIBLE_FAMILIES_FOR_MECHANIC/,
+    );
+  });
+});

@@ -368,6 +368,15 @@ export class ContentEngineOrchestratorService {
           difficulty: provenance.spec?.difficulty,
           batchGuidance: provenance.spec?.batchGuidance,
           seed: expectedSeed,
+          // Same constraint the approved plan was built under, so a job
+          // planned here cannot quietly widen to families the owner excluded.
+          ...(provenance.spec?.familyKeys?.length
+            ? {
+                scopeDiversityConstraints: {
+                  allowedFamilyKeys: [...provenance.spec.familyKeys],
+                },
+              }
+            : {}),
         });
       }
 

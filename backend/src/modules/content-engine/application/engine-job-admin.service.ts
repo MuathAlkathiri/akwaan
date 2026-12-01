@@ -89,6 +89,7 @@ import { EngineBudgetService } from './engine-budget.service';
 import { GenerationJobService } from './generation-job.service';
 import { DeterministicScreenService } from './deterministic-screen.service';
 import { ComposedVisualService } from './composed-visual.service';
+import { CreativePlannerError } from '../domain/creative-plan.types';
 import {
   composedSlotCount,
   isFullyComposedPlan,
@@ -117,6 +118,12 @@ export interface PreflightRequest {
    * request identity, the creative-slot seed and the plan digest.
    */
   batchIntentId?: string | null;
+  /**
+   * The families this batch may draw from. Part of the specification, so it
+   * shapes the request identity, the slot seed and the plan digest — send the
+   * same value to Preflight and Submit or the plan drifts between them.
+   */
+  familyKeys?: string[] | null;
 }
 
 export interface SubmitJobRequest extends PreflightRequest {
@@ -245,14 +252,49 @@ export class EngineJobAdminService {
       difficulty: generationSpec.difficulty,
       batchGuidance: generationSpec.batchGuidance,
       seed: computeGenerationPlanSeed(generationSpec),
+      // The owner's own choice of families, when they made one. The allocator
+      // has always accepted it; nothing ever passed it.
+      ...(generationSpec.familyKeys?.length
+        ? {
+            scopeDiversityConstraints: {
+              allowedFamilyKeys: [...generationSpec.familyKeys],
+            },
+          }
+        : {}),
     };
     try {
       return {
         plan: await planner.planWithResolvedContext(input),
         resolved: true,
       };
-    } catch {
-      return { plan: planner.plan(input), resolved: false };
+    } catch (error) {
+      // A named family the Scope does not carry is a mistake worth naming.
+      // Left to the fallback it becomes an empty plan or a 500, and the owner
+      // is told nothing about which of their choices was wrong.
+      if (
+        generationSpec.familyKeys?.length &&
+        error instanceof CreativePlannerError &&
+        error.code === 'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC'
+      ) {
+        throw new BadRequestException({
+          code: 'FAMILY_KEYS_NOT_IN_SCOPE',
+          message: `none of the chosen families are available for ${generationSpec.mechanicKey} in ${generationSpec.scopeKey}: ${generationSpec.familyKeys.join(', ')}`,
+        });
+      }
+      try {
+        return { plan: planner.plan(input), resolved: false };
+      } catch (fallbackError) {
+        if (
+          generationSpec.familyKeys?.length &&
+          fallbackError instanceof CreativePlannerError
+        ) {
+          throw new BadRequestException({
+            code: 'FAMILY_KEYS_NOT_IN_SCOPE',
+            message: `none of the chosen families are available for ${generationSpec.mechanicKey} in ${generationSpec.scopeKey}: ${generationSpec.familyKeys.join(', ')}`,
+          });
+        }
+        throw fallbackError;
+      }
     }
   }
 
@@ -1251,6 +1293,7 @@ export class EngineJobAdminService {
         difficulty: input.difficulty,
         batchGuidance: input.batchGuidance,
         batchIntentId: input.batchIntentId,
+        familyKeys: input.familyKeys,
       });
     } catch (error) {
       if (error instanceof GenerationSpecValidationError) {
@@ -1494,6 +1537,7 @@ export class EngineJobAdminService {
         difficulty: input.difficulty,
         batchGuidance: input.batchGuidance,
         batchIntentId: input.batchIntentId,
+        familyKeys: input.familyKeys,
       });
     } catch (error) {
       if (error instanceof GenerationSpecValidationError) {
