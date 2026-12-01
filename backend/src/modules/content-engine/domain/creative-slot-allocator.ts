@@ -44,6 +44,27 @@ export function createDeterministicRng(seedStr: string): () => number {
 }
 
 /**
+ * Families held to a smaller share of a batch than the ordinary cap allows.
+ *
+ * مين أقرب rewards a player who does NOT know: «كم هدفًا سجّل هدّاف الموسم؟»
+ * is answerable from ordinary familiarity — a league top scorer is somewhere
+ * between ten and twenty — and a team that reasons lands near it. A YEAR has
+ * no such ladder. «في أي سنة فاز المنتخب على الأرجنتين؟» is known or it is a
+ * shot in the dark; there is nothing between.
+ *
+ * So `event-year` is not removed — a well-chosen year is a fine question —
+ * but a batch of five that spends two slots on it has spent two on recall in
+ * the one mechanic built for estimation (owner, 2026-12-01).
+ *
+ * A share, not a count, so it holds at any batch size. Add a family here only
+ * when it shows the same shape: an answer with no route for someone who does
+ * not already hold it.
+ */
+export const RECALL_ONLY_FAMILY_SHARE: Record<string, number> = {
+  'event-year': 0.2,
+};
+
+/**
  * Computes the number of exploration slots for a batch.
  *
  * Implements the approved deterministic small-batch table for default configuration:
@@ -500,6 +521,12 @@ export function allocateCreativeSlots(
       input.scopeConstraints?.maxSlotsPerFamily?.[fam.familyKey] !== undefined
     ) {
       maxAllowedSlots = input.scopeConstraints.maxSlotsPerFamily[fam.familyKey];
+    } else if (RECALL_ONLY_FAMILY_SHARE[fam.familyKey] !== undefined) {
+      // Held below the ordinary diversity cap: see RECALL_ONLY_FAMILY_SHARE.
+      maxAllowedSlots = Math.max(
+        1,
+        Math.floor(input.count * RECALL_ONLY_FAMILY_SHARE[fam.familyKey]),
+      );
     } else if (eligibleFamilies.length >= 3) {
       // Soft diversity cap applies when catalog has >= 3 eligible families
       maxAllowedSlots = Math.max(

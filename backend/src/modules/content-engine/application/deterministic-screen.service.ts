@@ -96,6 +96,52 @@ export interface HistoricalContentRecord {
   contentHash?: string;
 }
 
+/**
+ * Years a prompt states as separate facts, ignoring a season written as a
+ * span.
+ *
+ * «موسم 2006-2007» is one season, not two dates, and the gap between its two
+ * numbers means nothing — so the span is removed before the years are read.
+ * «بين 2018 و2019» is two stated dates, and their gap is arithmetic the
+ * player can do on the screen.
+ */
+export function statedYears(prompt: string): number[] {
+  const withoutSpans = prompt.replace(
+    /\d{4}\s*[-–—/]\s*\d{2,4}/g,
+    ' ',
+  );
+  const years = withoutSpans.match(/\b(1[89]\d{2}|20\d{2})\b/g) ?? [];
+  return [...new Set(years.map(Number))];
+}
+
+/**
+ * The answer worked out by subtracting two years the prompt itself states.
+ *
+ * «كم سنة قضى المدرب مع النادي بين 2018 و2019؟» has its answer printed in it:
+ * the player subtracts and is exactly right without knowing anything. The
+ * leak screen cannot see it, because it looks for the answer as *text* and
+ * the number 1 is nowhere on the line.
+ *
+ * Returns the pair that gives the target, or null. A warning rather than a
+ * block: two dates can appear in a prompt whose answer happens to equal their
+ * gap by coincidence, and a reviewer tells that apart in a glance.
+ */
+export function yearGapAnswer(
+  prompt: string,
+  target: number,
+): [number, number] | null {
+  if (!Number.isInteger(target) || target <= 0) return null;
+  const years = statedYears(prompt);
+  for (let i = 0; i < years.length; i += 1) {
+    for (let j = i + 1; j < years.length; j += 1) {
+      if (Math.abs(years[i] - years[j]) === target) {
+        return [years[i], years[j]];
+      }
+    }
+  }
+  return null;
+}
+
 export interface ScreenOptions {
   candidateId?: string;
   scopeKey?: string;
@@ -1748,6 +1794,22 @@ export class DeterministicScreenService {
           'a closest item needs a finite numeric target',
         ),
       );
+    }
+
+    // The answer the prompt does its own arithmetic for. «كم سنة قضى المدرب
+    // مع النادي بين 2018 و2019؟» is subtraction on the screen: the player is
+    // exactly right knowing nothing. The leak screen above cannot see it —
+    // it looks for the answer as text, and the number is nowhere on the line.
+    if (finite(target)) {
+      const gap = yearGapAnswer(prompt, target);
+      if (gap) {
+        findings.push(
+          warning(
+            'ANSWER_IS_A_STATED_YEAR_GAP',
+            `the prompt states ${gap[0]} and ${gap[1]}, and their difference is the answer — a player subtracts instead of estimating`,
+          ),
+        );
+      }
     }
 
     if (payload.acceptedTolerance !== undefined) {
