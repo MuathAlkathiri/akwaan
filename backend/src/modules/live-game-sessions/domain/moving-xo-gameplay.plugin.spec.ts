@@ -798,7 +798,7 @@ describe('Moving XO plugin — content depletion', () => {
         }),
       ),
     ) as unknown as GameplayModeState;
-    expect(movingXoResult(done)).toEqual({
+    expect(movingXoResult(done)).toMatchObject({
       winnerTeamId: null,
       endedBy: 'content-exhausted',
       successfulMoveCount: 0,

@@ -52,6 +52,8 @@ interface ClosestResult {
   distances: Record<string, number | null>;
   winnerTeamId: string | null;
   tie: boolean;
+  /** Equal distance, and the point went to the team that answered first. */
+  decidedBy?: "first-answer";
 }
 
 /**
@@ -669,7 +671,9 @@ export function ClosestGameplayPanel({
             <p className="text-base font-black text-foreground">
               {result.tie
                 ? "تعادل"
-                : `${teamName(result.winnerTeamId!)} كان الأقرب`}
+                : result.decidedBy === "first-answer"
+                  ? `نفس المسافة، و${teamName(result.winnerTeamId!)} جاوب أسرع`
+                  : `${teamName(result.winnerTeamId!)} كان الأقرب`}
             </p>
             <p className="text-sm font-bold text-muted-foreground">
               التفاصيل على الشاشة.
@@ -713,8 +717,10 @@ export function ClosestGameplayPanel({
               data-testid="closest-round-outcome"
             >
               {result.tie
-                ? "نفس المسافة! الجولة تعادل"
-                : `${teamName(result.winnerTeamId!)} كان الأقرب!`}
+                ? "الجولة تعادل"
+                : result.decidedBy === "first-answer"
+                  ? `نفس المسافة! بس ${teamName(result.winnerTeamId!)} جاوب أسرع`
+                  : `${teamName(result.winnerTeamId!)} كان الأقرب!`}
             </p>
             {item?.slider && (
               <div

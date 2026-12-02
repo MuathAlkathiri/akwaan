@@ -298,6 +298,9 @@ export function BombGameplayPanel({
   const pendingRef = useRef<PendingCommand>();
   const [acknowledged, setAcknowledged] = useState(0);
   const [notice, setNotice] = useState<AnswerNotice>();
+  // What the server judged wrong, in the player's own words. With the mic on,
+  // "غلط" alone cannot tell a wrong answer from a misheard one.
+  const [missed, setMissed] = useState<string>();
   const round = runtime.activeRound;
   const activeTeamId = runtime.activeTeamId ?? round?.activeTeamId;
   const clock = useTeamClockDisplay(activeTeamId ?? "");
@@ -370,6 +373,7 @@ export function BombGameplayPanel({
     sendingRef.current = false;
     setSending(false);
     setNotice(outcome);
+    setMissed(outcome === "incorrect" ? pending?.text : undefined);
     // An answer that was refused, never left, or went unanswered is handed
     // back rather than lost with the keyboard.
     if (
@@ -697,7 +701,16 @@ export function BombGameplayPanel({
                   tone={rejected ? "rejected" : "info"}
                   data-testid="bomb-phone-answer-notice"
                 >
-                  {ANSWER_NOTICES[notice]}
+                  {notice === "incorrect" && missed ? (
+                    <>
+                      <span data-testid="bomb-phone-missed-answer">
+                        «{missed}»
+                      </span>{" "}
+                      · {ANSWER_NOTICES[notice]}
+                    </>
+                  ) : (
+                    ANSWER_NOTICES[notice]
+                  )}
                 </AnswerNote>
               )}
               {(voice.muted ||

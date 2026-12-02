@@ -257,7 +257,6 @@ describe("Moving XO phone placement", () => {
 
     fireEvent.click(screen.getByTestId("moving-xo-cell-5"));
 
-    fireEvent.click(screen.getByTestId("moving-xo-confirm-place"));
     expect(gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
       roundId: "round-1",
       commandType: "place-moving-xo-mark",
@@ -278,7 +277,6 @@ describe("Moving XO phone placement", () => {
       tree(runtime(placementState(), ["mode:place-moving-xo-mark"]), command),
     );
     fireEvent.click(screen.getByTestId("moving-xo-cell-5"));
-    fireEvent.click(screen.getByTestId("moving-xo-confirm-place"));
     expect(
       screen.getByTestId("moving-xo-placement-pending"),
     ).toBeInTheDocument();
@@ -407,7 +405,6 @@ describe("the turn holder", () => {
       [PLACE],
     );
     fireEvent.click(screen.getByTestId("moving-xo-cell-5"));
-    fireEvent.click(screen.getByTestId("moving-xo-confirm-place"));
     expect(gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
       roundId: "round-1",
       commandType: "place-moving-xo-mark",
@@ -441,7 +438,6 @@ describe("the turn holder", () => {
   it("keeps the whole-team rule when the server says nothing", () => {
     const { gameplayCommand } = renderPhone(placementState(), [PLACE]);
     fireEvent.click(screen.getByTestId("moving-xo-cell-5"));
-    fireEvent.click(screen.getByTestId("moving-xo-confirm-place"));
     expect(gameplayCommand).toHaveBeenCalledWith(
       "gameplay-command",
       expect.objectContaining({ payload: { cell: 5 } }),

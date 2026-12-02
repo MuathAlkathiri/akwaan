@@ -64,7 +64,7 @@ export const MOVING_XO_TURN_ACTION = 'moving-xo.turn';
  * remain separate operational milestones.
  */
 
-export const MOVING_XO_QUESTION_SECONDS = 15;
+export const MOVING_XO_QUESTION_SECONDS = 60;
 export const MOVING_XO_PLACEMENT_SECONDS = 10;
 
 export const MOVING_XO_COMMANDS = {
@@ -123,6 +123,8 @@ export interface MovingXoResult {
   successfulMoveCount: number;
   questionsPresented: number;
   decisivePhase: boolean;
+  /** The board as it finished, so the result screen can show the line. */
+  board: MovingXoBoard;
 }
 
 interface MovingXoRuntime {
@@ -769,6 +771,7 @@ export function movingXoResult(
     successfulMoveCount: runtime.successfulMoveCount ?? 0,
     questionsPresented: runtime.presentedContentItemIds?.length ?? 0,
     decisivePhase: Boolean(runtime.decisivePhase),
+    board: runtime.board,
   };
 }
 

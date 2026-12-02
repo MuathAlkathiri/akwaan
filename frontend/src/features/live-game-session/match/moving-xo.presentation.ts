@@ -80,7 +80,7 @@ const finiteCell = (value: unknown): value is number =>
   value >= 0 &&
   value < 9;
 
-function boardOf(value: unknown): MovingXoBoardView {
+export function boardOf(value: unknown): MovingXoBoardView {
   if (!isRecord(value) || !Array.isArray(value.cells)) return EMPTY_BOARD;
   const cells = value.cells
     .slice(0, 9)

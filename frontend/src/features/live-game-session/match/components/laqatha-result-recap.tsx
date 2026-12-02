@@ -3,6 +3,7 @@ import { BidiText } from "@/components/akwaan/bidi-text";
 import { teamIdentityOf } from "@/lib/team-identity";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
+import { ChallengeWinnerBanner } from "./challenge-result-banner";
 import { teamName } from "../presentation";
 
 interface LaqathaDetails {
@@ -24,11 +25,7 @@ export function LaqathaResultRecap({
   const details = result.details as LaqathaDetails;
   return (
     <div className="space-y-5" data-testid="laqatha-challenge-result">
-      <p className="text-center text-2xl font-black">
-        {result.tie
-          ? "تعادل في نقاط الأفلام"
-          : `فوز ${teamName(snapshot, result.winnerTeamId!)}`}
-      </p>
+      <ChallengeWinnerBanner result={result} snapshot={snapshot} />
       <div className="grid gap-3 sm:grid-cols-2">
         {snapshot.teams.map((team) => {
           const identity = teamIdentityOf(team.id, snapshot.teams);

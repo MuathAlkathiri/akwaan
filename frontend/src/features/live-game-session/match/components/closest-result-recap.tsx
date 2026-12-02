@@ -17,6 +17,7 @@ interface ClosestRecapItem {
   distances: Record<string, number | null>;
   winnerTeamId: string | null;
   tie: boolean;
+  decidedBy?: "first-answer";
 }
 
 function isColour(item: ClosestRecapItem) {
@@ -88,13 +89,22 @@ export function ClosestResultRecap({
                 ),
               },
             ]}
-            // Closest to the number takes the round; a tie gives it to nobody.
+            // Closest to the number takes the round; an equal distance goes to the
+            // team that answered first, so only an unanswered round is a tie.
             points={
               item.winnerTeamId
                 ? [{ teamId: item.winnerTeamId, points: 1 }]
                 : []
             }
           >
+            {item.decidedBy === "first-answer" && (
+              <p
+                data-testid={`closest-recap-first-answer-${item.itemIndex}`}
+                className="rounded-full border-2 border-dashed border-brand-dash bg-white px-3 py-1.5 text-center text-[15px] font-bold text-brand-plum"
+              >
+                نفس المسافة، والنقطة للأسرع
+              </p>
+            )}
             {item.tie && (
               <p className="rounded-full border-2 border-dashed border-brand-dash bg-white px-3 py-1.5 text-center text-[15px] font-bold text-brand-plum">
                 تعادل في هالجولة
