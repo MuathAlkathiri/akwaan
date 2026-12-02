@@ -77,7 +77,7 @@ export const PRODUCTION_MECHANICS: readonly ProductionMechanicDefinition[] = [
       description: 'إجابة عمياء مع قرار ثقة أو سرقة من الفريق المنافس.',
       defaultPresentation: {
         inputType: 'phone-choice',
-        timerSeconds: 25,
+        timerSeconds: 60,
         soundPack: null,
         revealStyle: null,
       },
@@ -176,7 +176,7 @@ export const PRODUCTION_MECHANICS: readonly ProductionMechanicDefinition[] = [
         // phone for cell placement. This is the existing discrete phone-input
         // presentation value; phone readiness itself belongs to the launcher.
         inputType: 'phone-choice',
-        timerSeconds: 15,
+        timerSeconds: 60,
         soundPack: null,
         revealStyle: null,
       },

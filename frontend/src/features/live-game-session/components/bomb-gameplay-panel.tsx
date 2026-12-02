@@ -38,6 +38,11 @@ import {
 import { CountdownSoundToggle } from "../match/components/challenge-countdown";
 import { ChallengeFrame } from "../match/components/challenge-frame";
 import {
+  ScopeTab,
+  runtimeScopeName,
+  scopeHostClass,
+} from "../match/components/scope-tab";
+import {
   AnswerEntry,
   AnswerListeningPill,
   AnswerNote,
@@ -275,6 +280,7 @@ export function BombGameplayPanel({
 }: {
   runtime: GameplayRuntimeSnapshot;
 }) {
+  const scopeName = runtimeScopeName(runtime);
   const { snapshot, gameplayCommand, connection } = useLiveSession();
   // Which surface is rendering this, from the shell that mounted it. The shared
   // screen reads `false` and keeps its existing room presentation untouched.
@@ -292,6 +298,9 @@ export function BombGameplayPanel({
   const pendingRef = useRef<PendingCommand>();
   const [acknowledged, setAcknowledged] = useState(0);
   const [notice, setNotice] = useState<AnswerNotice>();
+  // What the server judged wrong, in the player's own words. With the mic on,
+  // "غلط" alone cannot tell a wrong answer from a misheard one.
+  const [missed, setMissed] = useState<string>();
   const round = runtime.activeRound;
   const activeTeamId = runtime.activeTeamId ?? round?.activeTeamId;
   const clock = useTeamClockDisplay(activeTeamId ?? "");
@@ -364,6 +373,7 @@ export function BombGameplayPanel({
     sendingRef.current = false;
     setSending(false);
     setNotice(outcome);
+    setMissed(outcome === "incorrect" ? pending?.text : undefined);
     // An answer that was refused, never left, or went unanswered is handed
     // back rather than lost with the keyboard.
     if (
@@ -616,6 +626,7 @@ export function BombGameplayPanel({
       <ChallengeFrame
         compact
         title="القنبلة عندك!"
+        scope={runtimeScopeName(runtime)}
         aside={
           // The one authoritative clock, from the session's own TeamClock,
           // worn on the bomb. Neither surface counts locally.
@@ -690,7 +701,16 @@ export function BombGameplayPanel({
                   tone={rejected ? "rejected" : "info"}
                   data-testid="bomb-phone-answer-notice"
                 >
-                  {ANSWER_NOTICES[notice]}
+                  {notice === "incorrect" && missed ? (
+                    <>
+                      <span data-testid="bomb-phone-missed-answer">
+                        «{missed}»
+                      </span>{" "}
+                      · {ANSWER_NOTICES[notice]}
+                    </>
+                  ) : (
+                    ANSWER_NOTICES[notice]
+                  )}
                 </AnswerNote>
               )}
               {(voice.muted ||
@@ -822,7 +842,13 @@ export function BombGameplayPanel({
           />
         ))}
 
-        <main className="flex min-h-[360px] flex-col items-center gap-6 rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper px-7 py-[22px] lg:order-2 lg:flex-row">
+        <main
+          className={cn(
+            "flex min-h-[360px] flex-col items-center gap-6 rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper px-7 py-[22px] lg:order-2 lg:flex-row",
+            scopeHostClass(phase === "presenting" ? scopeName : undefined),
+          )}
+        >
+          <ScopeTab name={phase === "presenting" ? scopeName : undefined} />
           {phase === "presenting" && question && (
             <div className="w-full shrink-0 lg:w-[300px]">{question}</div>
           )}

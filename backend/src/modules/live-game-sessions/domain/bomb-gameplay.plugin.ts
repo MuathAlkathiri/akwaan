@@ -1,5 +1,5 @@
 import { nestedContentIdsIn } from './gameplay-content-ids';
-import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { matchSpokenAnswer } from '../../../common/utils/spoken-answer-matching.util';
 import {
   GameplayCommandPayload,
   GameplayModePlugin,
@@ -604,18 +604,16 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         ],
       };
     }
-    const accepted = (JSON.parse(String(round.answersJson)) as string[]).map(
-      normalizeAnswer,
-    );
+    const accepted = JSON.parse(String(round.answersJson)) as string[];
     // What the player said, the engine's best guess first. A typed answer is a
-    // list of one, so both paths run the same comparison.
+    // list of one, so both paths run the same comparison — the spoken one,
+    // because القنبلة is mostly answered out loud and a recogniser spells
+    // names and numbers its own way.
     const heard = [
       String(command.payload.answer),
       ...parseVoiceAlternatives(command.payload.alternativesJson),
     ];
-    const matched = heard.find((candidate) =>
-      accepted.includes(normalizeAnswer(candidate)),
-    );
+    const matched = matchSpokenAnswer(heard, accepted)?.heard;
     const correct = matched !== undefined;
     // The bomb's first arrival at a team goes to that team's initial holder;
     // every later handoff follows Bomb's existing ownership rule.
@@ -644,7 +642,15 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         : command.runtimeState,
       roundState: correct ? next.roundState : command.roundState,
       eventType: correct ? 'bomb-answer-correct' : 'bomb-answer-incorrect',
-      eventPayload: { correct, itemIndex: round.itemIndex },
+      // What was heard travels with a miss, so a playtest that says "it said
+      // wrong" can be read back: the player's own words, never the answer.
+      eventPayload: correct
+        ? { correct, itemIndex: round.itemIndex }
+        : {
+            correct,
+            itemIndex: round.itemIndex,
+            heard: String(command.payload.answer).slice(0, 120),
+          },
       ...(arrival?.participantId && arrival.setup
         ? {
             assignment: {

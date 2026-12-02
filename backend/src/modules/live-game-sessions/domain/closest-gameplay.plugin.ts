@@ -85,6 +85,12 @@ export interface ClosestItemResult {
   assignedParticipantIds: Record<string, string>;
   winnerTeamId: string | null;
   tie: boolean;
+  /**
+   * Set when both teams were equally close and the point went to the team that
+   * locked its estimate in first. An equal distance is not a draw: answering
+   * faster is part of the game.
+   */
+  decidedBy?: 'first-answer';
   resolutionReason: 'both-submitted' | 'deadline';
   resolvedAt: string;
 }
@@ -219,6 +225,8 @@ export function gradeClosestItem(input: {
   itemIndex: number;
   resolutionReason: 'both-submitted' | 'deadline';
   resolvedAt: string;
+  /** The team whose estimate arrived first, when both answered. Breaks a tie. */
+  firstTeamId?: string;
 }): ClosestItemResult {
   const distances = Object.fromEntries(
     input.teamIds.map((teamId) => [
@@ -236,6 +244,13 @@ export function gradeClosestItem(input: {
   else if (b !== null && a === null) winnerTeamId = teamB;
   else if (a !== null && b !== null && a !== b)
     winnerTeamId = a < b ? teamA : teamB;
+  const decidedByFirstAnswer =
+    a !== null &&
+    b !== null &&
+    a === b &&
+    input.firstTeamId !== undefined &&
+    input.teamIds.includes(input.firstTeamId);
+  if (decidedByFirstAnswer) winnerTeamId = input.firstTeamId!;
   return {
     itemIndex: input.itemIndex,
     contentItemId: input.item.id,
@@ -251,6 +266,7 @@ export function gradeClosestItem(input: {
     assignedParticipantIds: input.assignedParticipantIds,
     winnerTeamId,
     tie: winnerTeamId === null,
+    ...(decidedByFirstAnswer ? { decidedBy: 'first-answer' as const } : {}),
     resolutionReason: input.resolutionReason,
     resolvedAt: input.resolvedAt,
   };
@@ -297,6 +313,10 @@ function resolve(
   const teams = teamsOf(runtime);
   const assignments = parseTeamActionAssignments(runtime.teamActionJson);
   const submittedBy = submittedByOf(runtime);
+  // `answersJson` is written one estimate at a time, so its key order is the
+  // order the teams locked in. Team ids are never array-index keys, which is
+  // what keeps JSON from reordering them.
+  const firstTeamId = Object.keys(answersOf(runtime))[0];
   const result = gradeClosestItem({
     item: itemsOf(runtime)[Number(runtime.currentItemIndex)],
     teamIds: teams,
@@ -306,6 +326,7 @@ function resolve(
       ...submittedBy,
     },
     itemIndex: Number(runtime.currentItemIndex),
+    ...(firstTeamId ? { firstTeamId } : {}),
     resolutionReason: reason,
     resolvedAt: (
       context.now ?? fail('Server command time is missing')

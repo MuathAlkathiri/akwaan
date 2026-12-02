@@ -1,5 +1,6 @@
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
+import { ChallengeWinnerBanner } from "./challenge-result-banner";
 import { teamName } from "../presentation";
 import { getMediaUrl } from "@/lib/api/media-url";
 import {
@@ -62,11 +63,7 @@ export function RakkibhaResultRecap({
     : [];
   return (
     <div className="space-y-4" data-testid="rakkibha-terminal-summary">
-      <p className="text-center text-2xl font-black">
-        {result.winnerTeamId
-          ? `فوز ${teamName(snapshot, result.winnerTeamId)}`
-          : "انتهى التحدي بالتعادل"}
-      </p>
+      <ChallengeWinnerBanner result={result} snapshot={snapshot} />
       {puzzles.map((puzzle) => (
         <ResolutionReveal
           key={`${puzzle.teamId}:${puzzle.contentItemId}`}

@@ -55,6 +55,7 @@ const BANNER_RECAP_KEYS = new Set([
   "ekshifni",
   "la-tahriqha",
   "first-note",
+  "moving-xo",
 ]);
 
 /** Mechanics whose recap lays out its own cards without an outer surface wrapper. */
