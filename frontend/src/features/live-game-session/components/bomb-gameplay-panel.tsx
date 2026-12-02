@@ -811,6 +811,10 @@ export function BombGameplayPanel({
       ?.displayName;
   };
   const stageTeams = (snapshot?.teams ?? []).filter((team) => team.active);
+  // With a picture the card stacks: the bomb and the question on one line,
+  // the picture under them at full width. Side by side, the picture and the
+  // bomb left the question a column one word wide.
+  const withPicture = phase === "presenting" && Boolean(question);
   const activePlayer = activeTeamId ? playerOf(activeTeamId) : undefined;
 
   return (
@@ -844,22 +848,34 @@ export function BombGameplayPanel({
 
         <main
           className={cn(
-            "flex min-h-[360px] flex-col items-center gap-6 rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper px-7 py-[22px] lg:order-2 lg:flex-row",
+            "flex min-h-[360px] flex-col items-center gap-6 rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper px-7 py-[22px] order-first lg:order-2",
+            withPicture ? "gap-5" : "lg:flex-row",
             scopeHostClass(phase === "presenting" ? scopeName : undefined),
           )}
         >
           <ScopeTab name={phase === "presenting" ? scopeName : undefined} />
-          {phase === "presenting" && question && (
-            <div className="w-full shrink-0 lg:w-[300px]">{question}</div>
+          {withPicture && (
+            <div className="order-2 flex w-full min-h-0 flex-1 items-center">
+              {question}
+            </div>
           )}
-          <div className="flex min-w-0 flex-1 flex-col items-center gap-[18px] text-center">
-            <div className="relative inline-flex items-center gap-2">
+          <div
+            className={cn(
+              "flex min-w-0 flex-1 flex-col items-center gap-[18px] text-center",
+              withPicture &&
+                "order-1 w-full flex-none flex-row justify-center gap-6 text-start",
+            )}
+          >
+            <div className="relative inline-flex shrink-0 items-center gap-2">
               <output
                 data-testid="bomb-stage-clock"
                 data-urgency={clockUrgency}
                 aria-label={`الوقت المتبقي لـ${activeTeam?.name ?? "الفريق"}`}
                 aria-live="off"
-                className="relative block size-[180px] shrink-0 lg:size-[220px]"
+                className={cn(
+                  "relative block shrink-0",
+                  withPicture ? "size-[150px]" : "size-[180px] lg:size-[220px]",
+                )}
               >
                 <BombGraphic
                   urgency={clockUrgency}
@@ -867,7 +883,8 @@ export function BombGameplayPanel({
                 />
                 <span
                   className={cn(
-                    "akwaan-numeral absolute inset-x-0 top-[36%] text-center text-5xl font-bold leading-none text-white lg:text-[66px]",
+                    "akwaan-numeral absolute inset-x-0 top-[36%] text-center font-bold leading-none text-white",
+                    withPicture ? "text-[44px]" : "text-5xl lg:text-[66px]",
                     clockUrgency === "critical" && "akwaan-countdown-beat",
                   )}
                 >
@@ -880,33 +897,43 @@ export function BombGameplayPanel({
                   lives here too. */}
               {countdownSurface === "stage" && <CountdownSoundToggle />}
             </div>
-            {phase === "presenting" ? (
-              <h1
-                data-testid="bomb-stage-prompt"
-                className="font-display text-3xl font-extrabold leading-normal lg:text-4xl lg:leading-normal"
-              >
-                <BidiText>{prompt}</BidiText>
-              </h1>
-            ) : (
-              <p className="rounded-[18px] border-[3px] border-dashed border-brand-dash bg-white px-6 py-4 text-xl font-bold text-brand-plum">
-                خلص هذا السؤال. نجهّز اللي بعده…
+            <div
+              className={cn(
+                "flex flex-col items-center gap-[18px]",
+                withPicture && "min-w-0 items-start gap-2",
+              )}
+            >
+              {phase === "presenting" ? (
+                <h1
+                  data-testid="bomb-stage-prompt"
+                  className={cn(
+                    "font-display text-3xl font-extrabold leading-normal",
+                    !withPicture && "lg:text-4xl lg:leading-normal",
+                  )}
+                >
+                  <BidiText>{prompt}</BidiText>
+                </h1>
+              ) : (
+                <p className="rounded-[18px] border-[3px] border-dashed border-brand-dash bg-white px-6 py-4 text-xl font-bold text-brand-plum">
+                  خلص هذا السؤال. نجهّز اللي بعده…
+                </p>
+              )}
+              {resolvingExpiration && (
+                <p
+                  role="status"
+                  className="rounded-[18px] border-[3px] border-dashed border-brand-dash bg-white px-6 py-3 text-xl font-bold text-brand-plum"
+                >
+                  انتهى الوقت. نحسب النتيجة…
+                </p>
+              )}
+              <p className="text-base font-semibold text-brand-slate">
+                السؤال{" "}
+                <span className="akwaan-numeral">
+                  {Math.min(itemIndex + 1, itemCount)}
+                </span>{" "}
+                من <span className="akwaan-numeral">{itemCount}</span>
               </p>
-            )}
-            {resolvingExpiration && (
-              <p
-                role="status"
-                className="rounded-[18px] border-[3px] border-dashed border-brand-dash bg-white px-6 py-3 text-xl font-bold text-brand-plum"
-              >
-                انتهى الوقت. نحسب النتيجة…
-              </p>
-            )}
-            <p className="text-base font-semibold text-brand-slate">
-              السؤال{" "}
-              <span className="akwaan-numeral">
-                {Math.min(itemIndex + 1, itemCount)}
-              </span>{" "}
-              من <span className="akwaan-numeral">{itemCount}</span>
-            </p>
+            </div>
           </div>
         </main>
       </div>
