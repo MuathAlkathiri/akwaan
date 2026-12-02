@@ -779,6 +779,14 @@ export const MOVING_XO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: MOVING_XO_MODE_KEY,
   version: 1,
   stateSchemaVersion: 1,
+  contentItemIds: (runtimeState) => {
+    const question: unknown = runtimeState.question;
+    const id =
+      question && typeof question === 'object' && !Array.isArray(question)
+        ? (question as { contentItemId?: unknown }).contentItemId
+        : undefined;
+    return typeof id === 'string' && id ? [id] : [];
+  },
   currentContentItemId: (runtimeState, roundState) => {
     try {
       const question: unknown = runtimeState.question;

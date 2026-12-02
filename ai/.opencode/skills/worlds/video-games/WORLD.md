@@ -34,7 +34,15 @@ Avoid breaking the core experience of video-games.
 - Safety: distinguish editions, platforms, modes, and live-service versions.
 - Presentation: controller-inspired input framing, game-specific sound profile,
   and fast reveal motion.
-- Signature mechanic: unassigned; the World is not launch-ready.
+- Signature mechanic: `marhala` (المرحلة) — exclusive to this World and never on another
+  World's board.
+  Mechanic built: plugin, launcher, on-demand supplier, content policy and
+  ChallengeType. Bound in the local/dev runtime; its content is 19 dev fixtures,
+  not authored. Not deployed.
+- Board composition (roadmap §3.1, authoritative): four slots — this World's
+  Signature plus the Shared Core, `read-your-opponent` (اقرأ خصمك),
+  `closest` (مين أقرب) and `bomb` (القنبلة). The composition is the invariant,
+  not the slot numbers; nothing may key on a slot number.
 
 This World supplies presentation context only.
 

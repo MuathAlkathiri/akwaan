@@ -21,12 +21,32 @@ import { WorldContentReferenceRegistry } from './world-content-reference.registr
 import { WorldReadinessService } from './world-readiness.service';
 import { toScopeView } from './world-content.mapper';
 
+/** How many ready questions one challenge has inside one Scope. */
+export interface ScopeChallengeReadyCount {
+  challengeTypeId: string;
+  challengeTypeSlug: string;
+  /** As the board names it, so the admin reads what the player will play. */
+  displayName: string;
+  ready: number;
+}
+
 export interface ScopeSummary extends ScopeView {
   description?: string;
   image?: ContentAssetRef;
   sortOrder: number;
   contentItemCount: number;
   readyContentItemCount: number;
+  /**
+   * Per challenge, not just per Scope.
+   *
+   * `readyContentItemCount` answers "can this Scope be played at all", which
+   * is not the question an admin asks. A Scope with forty ready items may
+   * hold none for one of its mechanics, and the board offers that position
+   * anyway — so the count that matters is the one against each challenge.
+   * Every usable slot appears, zero included: a challenge with no questions
+   * is exactly what this is for.
+   */
+  readyByChallenge: ScopeChallengeReadyCount[];
   compatibility: ScopeCompatibility;
 }
 
@@ -51,6 +71,8 @@ export class ScopeService {
       this.contentItems.readyCountsByScope(worldId),
       this.readiness.evaluateWorld(worldId),
     ]);
+    const readyByScopeAndChallenge =
+      await this.contentItems.readyCountsByScopeAndChallenge(worldId);
     const compatibilityByScope = new Map(
       worldReadiness.scopeCompatibility.map((entry) => [entry.scopeId, entry]),
     );
@@ -64,6 +86,17 @@ export class ScopeService {
           sortOrder: scope.sortOrder ?? 0,
           contentItemCount: await this.contentItems.countByScope(view.id),
           readyContentItemCount: readyByScope.get(view.id) ?? 0,
+          readyByChallenge: (
+            compatibilityByScope.get(view.id)?.usableSlots ?? []
+          ).map((slot) => ({
+            challengeTypeId: slot.challengeTypeId,
+            challengeTypeSlug: slot.challengeTypeSlug,
+            displayName: slot.displayName,
+            ready:
+              readyByScopeAndChallenge.get(
+                `${view.id}:${slot.challengeTypeId}`,
+              ) ?? 0,
+          })),
           compatibility:
             compatibilityByScope.get(view.id) ??
             (await this.readiness.evaluateScope(view.id)),
@@ -174,11 +207,13 @@ export class ScopeService {
 
   private async summarize(scope: Scope): Promise<ScopeSummary> {
     const view = toScopeView(scope);
-    const [contentItemCount, readyByScope, compatibility] = await Promise.all([
-      this.contentItems.countByScope(view.id),
-      this.contentItems.readyCountsByScope(view.worldId),
-      this.readiness.evaluateScope(view.id),
-    ]);
+    const [contentItemCount, readyByScope, compatibility, readyByPair] =
+      await Promise.all([
+        this.contentItems.countByScope(view.id),
+        this.contentItems.readyCountsByScope(view.worldId),
+        this.readiness.evaluateScope(view.id),
+        this.contentItems.readyCountsByScopeAndChallenge(view.worldId),
+      ]);
     return {
       ...view,
       description: scope.description,
@@ -186,6 +221,12 @@ export class ScopeService {
       sortOrder: scope.sortOrder ?? 0,
       contentItemCount,
       readyContentItemCount: readyByScope.get(view.id) ?? 0,
+      readyByChallenge: compatibility.usableSlots.map((slot) => ({
+        challengeTypeId: slot.challengeTypeId,
+        challengeTypeSlug: slot.challengeTypeSlug,
+        displayName: slot.displayName,
+        ready: readyByPair.get(`${view.id}:${slot.challengeTypeId}`) ?? 0,
+      })),
       compatibility,
     };
   }

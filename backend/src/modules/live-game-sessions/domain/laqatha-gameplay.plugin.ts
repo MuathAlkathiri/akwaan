@@ -1,3 +1,4 @@
+import { idsFrom } from './gameplay-content-ids';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
   ContentMediaType,
@@ -449,6 +450,7 @@ export const LAQATHA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: LAQATHA_MODE_KEY,
   version: 1,
   stateSchemaVersion: 1,
+  contentItemIds: idsFrom('questionsJson', 'contentItemId'),
   currentContentItemId: (runtimeState, roundState) => {
     try {
       if (typeof runtimeState.questionsJson !== 'string') return undefined;

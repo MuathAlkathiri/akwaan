@@ -42,6 +42,10 @@ Avoid breaking the core experience of puzzles.
   independent mechanic with its own runtime, validators and content. Neither
   replaces the other, and Moving XO is **not** a renamed ركّبها. Neither is
   intended to run across Anime, Football, or Video Games.
+- Board composition (roadmap §3.1, authoritative): four slots — this World's
+  Signature plus the Shared Core, `read-your-opponent` (اقرأ خصمك),
+  `closest` (مين أقرب) and `bomb` (القنبلة). The composition is the invariant,
+  not the slot numbers; nothing may key on a slot number.
 - Current product direction (approved 2026-10-21): **`moving-xo` is the active
   authoring target for this World; `rakkibha` is retired from current product
   usage and is not authored against today.**
@@ -97,8 +101,17 @@ Avoid breaking the core experience of puzzles.
   - **All four mechanics run here** — Moving XO, اقرأ خصمك, مين أقرب and
     القنبلة. القنبلة waits for the image composer: every Bomb item must carry
     a picture, so it is paused per family (`pausedFor: ["bomb"]`).
-  - **No pictures yet.** Families that need a drawn or templated picture are
-    paused until the image composer exists.
+  - **Pictures are drawn by the engine, not written by a model (2026-11-26).**
+    The composer draws a growing list of families itself — battery level,
+    copy the mark, colour recall, thread tracing, the folded cube, fold and
+    punch, and — from its library of drawn everyday things — the shadow or
+    fragment of a thing, the difference between two boards, and the scan of
+    one board, and since then most of the three visual Scopes' libraries
+    (gears, mazes, turned and mirrored shapes, stacks of cubes, reflections,
+    sizes the eye misjudges) — with the answer fixed by the drawing. Each
+    Scope's KNOWLEDGE.md lists what is drawn. A family that needs a
+    picture the composer cannot draw yet stays paused. A model still writes
+    text-only items and must never refer to a picture.
   - **اقرأ خصمك is the exception to the first two rules (2026-11-25).** Its
     difficulty is reading the other team, not the question: direct
     know-it-or-not items, medium leaning easy, never a trap. Riddles, proverbs

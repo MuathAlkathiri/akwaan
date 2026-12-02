@@ -46,6 +46,13 @@ export type MediaPlanningReason =
   | 'MEDIA_ACQUISITION_UNSUPPORTED';
 
 export interface MediaPlanningInput {
+  /**
+   * The assigned family's modality, from `authoring.assignedSlot`. A family
+   * whose modality is a picture is asked for one even when its mechanic
+   * declares no slot. Absent on an older candidate, which then behaves
+   * exactly as it did.
+   */
+  familyModality?: string | null;
   mechanicKey?: string | null;
   scopeKey?: string | null;
   mediaPlan?: readonly CandidateMediaSlot[] | null;
@@ -107,7 +114,11 @@ export function planCandidateMedia(
   registry: readonly MediaRequirementEntry[] = MEDIA_REQUIREMENTS,
 ): MediaPlanningOutcome {
   const requirements = resolveMediaRequirements(
-    { mechanicKey: input.mechanicKey, scopeKey: input.scopeKey },
+    {
+      mechanicKey: input.mechanicKey,
+      scopeKey: input.scopeKey,
+      familyModality: input.familyModality,
+    },
     registry,
   );
   const stored = Array.isArray(input.mediaPlan) ? input.mediaPlan : [];

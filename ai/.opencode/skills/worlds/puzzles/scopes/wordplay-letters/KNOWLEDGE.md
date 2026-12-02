@@ -455,13 +455,19 @@
 | 13 | `word-inside-word` | كلمة في بطن كلمة | **EXCELLENT** | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | Text Layout | Multiple Choice (4 words) |
 | 14 | `arabic-cipher-dhad` | شفرات الحروف والرموز | **EXCELLENT** | **GOOD** | **LIMITED** | DO_NOT_FORCE | Typographic Vector | Multiple Choice (4 words) |
 | 15 | `word-ladder-mini` | سلالم الكلمات المصغرة | **EXCELLENT** | **GOOD** | **LIMITED** | DO_NOT_FORCE | Text Layout | Multiple Choice (4 words) |
-| 16 | `wordle-single-guess` | ووردل بتخمينة واحدة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Emoji in text | Multiple Choice (3 words) |
+| 16 | `wordle-single-guess` | ووردل بتخمينة واحدة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed tiles | Multiple Choice (4 words) |
 | 17 | `alphabet-counts` | من لغتنا | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 18 | `alphabet-position` | وين في الترتيب؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 19 | `classic-riddle` | فوازير | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 | 20 | `proverb-completion` | كمّل المثل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 | 21 | `word-completion` | كمّل الكلمة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 | 22 | `antonym` | وش عكسها؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
+| 23 | `picture-initials` | أول حرف | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Image (drawn) | Match (typed word) |
+| 24 | `bomb-first-letters` | ألعاب الحروف | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 25 | `odd-word-place` | وين الكلمة الغريبة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
+| 26 | `survivor-words` | كم كلمة نجت؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (0—45) |
+| 27 | `word-paths` | كم طريق للكلمة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (0—40) |
+| 28 | `column-words` | الأعمدة المتحركة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (0—24) |
 
 ---
 
@@ -535,7 +541,8 @@ When generating or reviewing an authored batch for `wordplay-letters`:
 The owner reviewed this World's question types on 2026-11-24 and narrowed what
 the engine generates to the families he chose. Rows 16–18 of the matrix in §5
 were **approved by him that day** and are canonical. Of rows 1–15, two are
-active — `anagram-rearrange` and `dotless-disambiguation` — and the other
+active — `anagram-rearrange` and `dotless-disambiguation` (paused again on
+2026-11-27: a famous phrase without its dots reads itself) — and the other
 thirteen stay in the library with their ratings, **paused**: nothing is deleted,
 and a family returns to generation by changing its `status` in the catalog.
 
@@ -543,15 +550,15 @@ The same two tests as the rest of this World: the item is **solved, not
 recalled**, and local colour is decoration, never a fact the player must know.
 One level of difficulty: **medium**.
 
-القنبلة is paused for every family here (`pausedFor: ["bomb"]`): a Bomb item
-must carry a picture, and a word puzzle has none until the image composer
-exists.
+القنبلة was paused for every written family here (`pausedFor: ["bomb"]`): a
+Bomb item must carry a picture. Since 2026-11-27 it draws one family of its
+own, `bomb-first-letters`, which the engine composes.
 
 | Key | What it asks | Example | Answer |
 |---|---|---|---|
 | `anagram-rearrange` | Rearrange the letters, **with a hint that fixes the answer** | رتّبها وتطلع فاكهة: ز، م، و | موز |
 | `dotless-disambiguation` | Read a familiar phrase written without its dots | «الصٮر مڡٮاح الڡرح» | الصبر مفتاح الفرج |
-| `wordle-single-guess` | One coloured guess, three options, one fits | ق⬜ م🟨 ر🟩 — مطر، نمر، قصر؟ | مطر |
+| `wordle-single-guess` | One or two guesses drawn as coloured tiles, four options, one fits | drawn: ح(grey) ب(green) ل(yellow) — لبن، خبز، كبد، كلب؟ | لبن |
 | `alphabet-counts` | A count over the alphabet nobody has memorised (slider) | كم نقطة في حروف الأبجدية العربية كلها؟ | 22 |
 | `alphabet-position` | Where a letter sits in an order everyone knows (between-anchors: a bare line, two labelled ends, no numbers; the target is never in the middle fifth) | بين «أ» و«ي»، وين حرف القاف؟ | letter 21 of 28 |
 
@@ -565,11 +572,12 @@ Per-family rules added by this decision:
   only well-known proverbs and set phrases, where the meaning settles the
   reading. Answer by choosing between readings, or ask for one word of the
   phrase; never ask the player to type the whole sentence.
-- `wordle-single-guess` — 🟩 right letter in the right place, 🟨 in the word but
-  elsewhere, ⬜ not in the word. Bright yellow is the owner's choice. Always
-  options, never typed: several words can fit one set of colours. Each wrong
-  option must break **exactly one stated colour**, and the reviewer must be able
-  to say which. Three or four letters; common words only.
+- `wordle-single-guess` — drawn by the engine, never written by the model:
+  green in its place, bright yellow (the owner's choice) in the word but
+  elsewhere, grey not in the word, with the key under the tiles. Always
+  options, never typed: several words can fit one set of colours. The engine
+  proves one option fits and that each wrong option breaks a stated tile.
+  Three or four different letters; common words only.
 - `alphabet-counts` — the count must be checkable by listing the letters.
   Answered on the slider, so it follows the Closest rule of this World: exact
   and computable by us, not reachable exactly in the time.
@@ -604,7 +612,38 @@ really say. The choosing families above are switched off for اقرأ خصمك
 Rejected the same day: «اقراها بالعكس» (what a word becomes read backwards) —
 the answer is one of the options on the phone, so it is simply read off.
 
+### Templates and capacity — owner decision 2026-11-26
+
+The owner saw that every item of a family was the family's one example with
+the numbers changed, and that a player who buys many games would feel the
+questions repeat. So each active family now names several **templates**
+(`variants` in the catalog below): different scenarios that share its solve.
+
+- The planner gives every slot one template and tells the generator to write
+  in it. Two items of one family differ in kind, not only in their numbers.
+- **A batch differs from the one before it.** Families the previous batch for
+  the same Scope and mechanic used get at most one slot in the next; where
+  there are too few other families for that, the templates rotate instead.
+- **A family fills up.** Once it holds 6 approved items per template (or its
+  own `capacity`), the planner stops drawing it. A family that names neither
+  templates nor a capacity is not capped. When every family is full the
+  planner refuses the batch and says so: the answer is more templates or more
+  families, not more of the same.
+
+Adding a template is one entry in `variants`: a kebab-case `key`, a short
+Arabic `name`, and a `brief` the generator can act on.
+
 ---
+
+## Every challenge, drawn — owner decision 2026-11-27
+
+The owner asked that every Puzzles Scope serve all four challenges. The engine
+draws these families itself and proves each answer from its own drawing; none
+is shared between إكس أو and اقرأ خصمك: `bomb-first-letters` (القنبلة).
+
+القنبلة asks a drawing by name only when the drawing is listed in
+`backend/assets/drawn-things/bomb-names.txt` with every name a player may type
+for it. Numbers are accepted in Western digits, Arabic digits and words.
 
 ## 11. Machine-Readable Family Catalog
 
@@ -653,7 +692,40 @@ The block below is the structured form of the 15 canonical families approved for
       "pausedFor": [
         "bomb",
         "read-your-opponent"
-      ]
+      ],
+      "variants": [
+        {
+          "key": "food-and-fruit",
+          "name": "أكل وفاكهة",
+          "brief": "The hint is a food, a fruit or a drink. Name the kind in ONE word and stop («فاكهة», «حيوان», «مهنة»): never describe the answer — no colour, size, taste, use or place. Wording: «رتّبها وتطلع <الكلمة>: ح، ر، و، ف»."
+        },
+        {
+          "key": "animals",
+          "name": "حيوانات",
+          "brief": "The hint is an animal or a bird. Name the kind in ONE word and stop («فاكهة», «حيوان», «مهنة»): never describe the answer — no colour, size, taste, use or place. Wording: «رتّبها وتطلع <الكلمة>: ح، ر، و، ف»."
+        },
+        {
+          "key": "around-the-house",
+          "name": "في البيت",
+          "brief": "The hint is something found at home. Name the kind in ONE word and stop («فاكهة», «حيوان», «مهنة»): never describe the answer — no colour, size, taste, use or place. Wording: «رتّبها وتطلع <الكلمة>: ح، ر، و، ف»."
+        },
+        {
+          "key": "sports-and-play",
+          "name": "رياضة ولعب",
+          "brief": "The hint is a sport, a game or something used in one. Name the kind in ONE word and stop («فاكهة», «حيوان», «مهنة»): never describe the answer — no colour, size, taste, use or place. Wording: «رتّبها وتطلع <الكلمة>: ح، ر، و، ف»."
+        },
+        {
+          "key": "jobs",
+          "name": "مهن",
+          "brief": "The hint is a job. Name the kind in ONE word and stop («فاكهة», «حيوان», «مهنة»): never describe the answer — no colour, size, taste, use or place. Wording: «رتّبها وتطلع <الكلمة>: ح، ر، و، ف»."
+        },
+        {
+          "key": "on-the-road",
+          "name": "في الشارع",
+          "brief": "The hint is something seen on the road or a way of getting around. Name the kind in ONE word and stop («فاكهة», «حيوان», «مهنة»): never describe the answer — no colour, size, taste, use or place. Wording: «رتّبها وتطلع <الكلمة>: ح، ر، و، ف»."
+        }
+      ],
+      "capacity": 60
     },
     {
       "familyKey": "add-letter",
@@ -804,10 +876,8 @@ The block below is the structured form of the 15 canonical families approved for
       "answerModes": [
         "multiple_choice"
       ],
-      "pausedFor": [
-        "bomb",
-        "read-your-opponent"
-      ]
+      "status": "paused",
+      "pausedReason": "Owner 2026-11-27: a famous phrase without its dots reads itself — trivial. Paused until a harder form is approved."
     },
     {
       "familyKey": "dot-shift",
@@ -907,9 +977,9 @@ The block below is the structured form of the 15 canonical families approved for
     {
       "familyKey": "wordle-single-guess",
       "name": "ووردل بتخمينة واحدة",
-      "description": "كلمة مخمَّنة واحدة تُعرض وكل حرف فيها بلون (🟩 الحرف في مكانه، 🟨 موجود في مكان آخر، ⬜ غير موجود)، وثلاثة اختيارات واحد منها فقط يطابق الألوان.",
+      "description": "تخمينة لكلمة مخفية تُرسم مربعات ملونة (أخضر: الحرف في مكانه، أصفر: موجود ومكانه غلط، رمادي: مو موجود) ومفتاح الألوان تحتها، وأربع كلمات واحدة منها فقط توافق كل الألوان. المحرك يختار الكلمة ويلوّن التخمينة ويرسمها. (قرار المالك 2026-11-27: الصياغة النصية بالإيموجي كانت مبهمة.)",
       "playerSolve": "استبعاد كل اختيار يخالف لوناً واحداً على الأقل حتى تبقى كلمة واحدة.",
-      "modality": "letter-deduction",
+      "modality": "composed-visual",
       "scalability": "HIGH",
       "mechanicFit": {
         "moving-xo": "EXCELLENT",
@@ -922,7 +992,25 @@ The block below is the structured form of the 15 canonical families approved for
       ],
       "pausedFor": [
         "read-your-opponent"
-      ]
+      ],
+      "variants": [
+        {
+          "key": "three-letters",
+          "name": "ثلاث حروف",
+          "brief": "One drawn guess of three letters."
+        },
+        {
+          "key": "four-letters",
+          "name": "أربع حروف",
+          "brief": "One drawn guess of four letters."
+        },
+        {
+          "key": "two-guesses",
+          "name": "تخمينتين",
+          "brief": "Two drawn guesses of four letters; the answer agrees with both."
+        }
+      ],
+      "capacity": 400
     },
     {
       "familyKey": "alphabet-counts",
@@ -939,6 +1027,33 @@ The block below is the structured form of the 15 canonical families approved for
       },
       "answerModes": [
         "closest"
+      ],
+      "variants": [
+        {
+          "key": "dotless-letters",
+          "name": "حروف بدون نقط",
+          "brief": "How many letters of the alphabet have no dot."
+        },
+        {
+          "key": "total-dots",
+          "name": "مجموع النقط",
+          "brief": "How many dots there are across a stated set of letters — the whole alphabet, or the letters with dots above."
+        },
+        {
+          "key": "non-connecting",
+          "name": "حروف ما تتصل",
+          "brief": "How many letters do not join to the letter after them."
+        },
+        {
+          "key": "letters-in-names",
+          "name": "حروف أسماء معروفة",
+          "brief": "How many letters it takes to write a familiar closed set of names: the days of the week, the months of one calendar."
+        },
+        {
+          "key": "dots-above-or-below",
+          "name": "نقط فوق وتحت",
+          "brief": "How many letters carry their dots above, or below."
+        }
       ]
     },
     {
@@ -956,6 +1071,23 @@ The block below is the structured form of the 15 canonical families approved for
       },
       "answerModes": [
         "closest"
+      ],
+      "variants": [
+        {
+          "key": "alphabet-order",
+          "name": "ترتيب الأبجدية",
+          "brief": "A letter in the standard 28-letter order, between «أ» and «ي»."
+        },
+        {
+          "key": "gregorian-months",
+          "name": "الشهور الميلادية",
+          "brief": "A Gregorian month in the order of the twelve, between «يناير» and «ديسمبر»."
+        },
+        {
+          "key": "hijri-months",
+          "name": "الشهور الهجرية",
+          "brief": "A Hijri month in the order of the twelve, between «محرم» and «ذو الحجة»."
+        }
       ]
     },
     {
@@ -973,7 +1105,40 @@ The block below is the structured form of the 15 canonical families approved for
       },
       "answerModes": [
         "multiple_choice"
-      ]
+      ],
+      "variants": [
+        {
+          "key": "around-the-house",
+          "name": "أشياء في البيت",
+          "brief": "A riddle whose answer is a household thing."
+        },
+        {
+          "key": "body",
+          "name": "الجسم",
+          "brief": "A riddle whose answer is a part of the body."
+        },
+        {
+          "key": "nature",
+          "name": "الطبيعة",
+          "brief": "A riddle whose answer is in nature: sun, shadow, water, wind, fire."
+        },
+        {
+          "key": "time-and-days",
+          "name": "الوقت",
+          "brief": "A riddle whose answer is about time: a clock, a day, a year."
+        },
+        {
+          "key": "food-and-drink",
+          "name": "أكل وشرب",
+          "brief": "A riddle whose answer is a food or a drink."
+        },
+        {
+          "key": "on-the-road",
+          "name": "في الطريق",
+          "brief": "A riddle whose answer is something met on the road."
+        }
+      ],
+      "capacity": 60
     },
     {
       "familyKey": "proverb-completion",
@@ -990,7 +1155,35 @@ The block below is the structured form of the 15 canonical families approved for
       },
       "answerModes": [
         "multiple_choice"
-      ]
+      ],
+      "variants": [
+        {
+          "key": "gulf-sayings",
+          "name": "أمثال خليجية",
+          "brief": "A saying used in Saudi Arabia and the Gulf today."
+        },
+        {
+          "key": "classical",
+          "name": "أمثال فصيحة",
+          "brief": "A classical Arabic proverb every schoolchild has heard."
+        },
+        {
+          "key": "patience-and-work",
+          "name": "الصبر والشغل",
+          "brief": "A common proverb about patience, effort or haste."
+        },
+        {
+          "key": "animals-in-proverbs",
+          "name": "أمثال فيها حيوان",
+          "brief": "A common proverb that names an animal."
+        },
+        {
+          "key": "people-and-neighbours",
+          "name": "الناس والجيران",
+          "brief": "A common proverb about friends, neighbours or family."
+        }
+      ],
+      "capacity": 50
     },
     {
       "familyKey": "word-completion",
@@ -1007,7 +1200,40 @@ The block below is the structured form of the 15 canonical families approved for
       },
       "answerModes": [
         "multiple_choice"
-      ]
+      ],
+      "variants": [
+        {
+          "key": "places",
+          "name": "أماكن",
+          "brief": "A place people go: a building or a kind of place, not a named city."
+        },
+        {
+          "key": "food",
+          "name": "أكل",
+          "brief": "A dish or an ingredient."
+        },
+        {
+          "key": "animals",
+          "name": "حيوانات",
+          "brief": "An animal or a bird."
+        },
+        {
+          "key": "jobs",
+          "name": "مهن",
+          "brief": "A job."
+        },
+        {
+          "key": "household",
+          "name": "أشياء البيت",
+          "brief": "Something found at home."
+        },
+        {
+          "key": "school-and-office",
+          "name": "مدرسة ومكتب",
+          "brief": "Something found in a school or an office."
+        }
+      ],
+      "capacity": 60
     },
     {
       "familyKey": "antonym",
@@ -1024,7 +1250,310 @@ The block below is the structured form of the 15 canonical families approved for
       },
       "answerModes": [
         "multiple_choice"
-      ]
+      ],
+      "variants": [
+        {
+          "key": "describing-words",
+          "name": "صفات",
+          "brief": "The opposite of an everyday describing word."
+        },
+        {
+          "key": "doing-words",
+          "name": "أفعال",
+          "brief": "The opposite of an everyday verb."
+        },
+        {
+          "key": "feelings",
+          "name": "مشاعر",
+          "brief": "The opposite of a feeling."
+        },
+        {
+          "key": "place-and-time",
+          "name": "مكان ووقت",
+          "brief": "The opposite of a word of place or time."
+        }
+      ],
+      "capacity": 50
+    },
+    {
+      "familyKey": "picture-initials",
+      "name": "أول حرف",
+      "description": "صف من رسمات لأشياء معروفة، وكل رسمة تعطي حرفًا من اسمها، والحروف تكوّن كلمة يكتبها اللاعب. المحرك يختار الكلمة والرسمات من مكتبته ويرسم الصف. (اعتماد المالك 2026-11-27: ثلاثة أشكال، الجواب مكتوب بلا اختيارات، وبدون الشكل السهل «أول حرف بالترتيب».)",
+      "playerSolve": "تسمية الرسمات وأخذ حرف من كل اسم.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "scrambled",
+          "name": "ملخبطة",
+          "brief": "First letters of four pictures, out of order; arrange them into the word."
+        },
+        {
+          "key": "last-letter",
+          "name": "آخر حرف",
+          "brief": "The last letter of each name, read right to left."
+        },
+        {
+          "key": "cipher",
+          "name": "الشفرة",
+          "brief": "A number under each picture says which letter of its name to take."
+        }
+      ],
+      "capacity": 300
+    },
+    {
+      "familyKey": "bomb-first-letters",
+      "name": "ألعاب الحروف",
+      "description": "أشكال جوابها مكتوب: أول حرف من ثلاث رسمات، الرسمة اللي ما تبدأ أو ما تنتهي بنفس حرف الباقي، وجملة يومية بدون نقاط والمطلوب الكلمة اللي تحتها خط (من قائمة جمل يراجعها المالك).",
+      "playerSolve": "تسمية الرسمات واللعب بحروفها، أو قراءة الكلمة بدون نقاط من سياق الجملة.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "in-order",
+          "name": "أول حرف بالترتيب",
+          "brief": "First letters of three drawings, read from the right."
+        },
+        {
+          "key": "scrambled",
+          "name": "أول حرف ملخبط",
+          "brief": "First letters of three drawings, to be arranged."
+        },
+        {
+          "key": "same-first",
+          "name": "نفس أول حرف",
+          "brief": "Three names begin with one letter; name the fourth."
+        },
+        {
+          "key": "same-last",
+          "name": "نفس آخر حرف",
+          "brief": "Three names end with one letter; name the fourth."
+        },
+        {
+          "key": "dotless-sentence",
+          "name": "جملة بدون نقاط",
+          "brief": "A reviewed everyday sentence without its dots; the marked word."
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "odd-word-place",
+      "name": "وين الكلمة الغريبة؟",
+      "description": "صف 10 كلمات كلها تتبع قاعدة وحدة إلا كلمة. اللاعب يعلّم على المسطرة وين هي، والقاعدة مكتوبة تحت السؤال.",
+      "playerSolve": "استنتج القاعدة من أول الكلمات وامشِ لين تلقى اللي خالفتها.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "same-last",
+          "name": "نفس آخر حرف",
+          "brief": "All but one end with the same letter."
+        },
+        {
+          "key": "same-first",
+          "name": "نفس أول حرف",
+          "brief": "All but one start with the same letter."
+        },
+        {
+          "key": "same-length",
+          "name": "نفس عدد الحروف",
+          "brief": "All but one are the same length."
+        },
+        {
+          "key": "has-letter",
+          "name": "فيها نفس الحرف",
+          "brief": "All but one hold the same letter."
+        },
+        {
+          "key": "dotless",
+          "name": "بدون نقط",
+          "brief": "All but one have no dots."
+        },
+        {
+          "key": "dotted",
+          "name": "فيها نقط",
+          "brief": "All but one carry dots."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "survivor-words",
+      "name": "كم كلمة نجت؟",
+      "description": "حيطة فيها 45 بطاقة كلمة، وفوقها شرط. اللاعب يخمّن كم بطاقة تنجو من الشرط بدون ما يعدّها كلها.",
+      "playerSolve": "اقرأ شوية بطاقات، قدّر كم نسبتها اللي تحقق الشرط، واضرب في 45.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "has-not",
+          "name": "حرف موجود وحرف ممنوع",
+          "brief": "Cards holding one letter and free of another."
+        },
+        {
+          "key": "has-either",
+          "name": "أحد حرفين",
+          "brief": "Cards holding either of two letters."
+        },
+        {
+          "key": "length-has",
+          "name": "طول وحرف",
+          "brief": "Cards of one length that hold a letter."
+        },
+        {
+          "key": "length-not",
+          "name": "طول بدون حرف",
+          "brief": "Cards of one length free of a letter."
+        },
+        {
+          "key": "starts-group",
+          "name": "تبدأ بأحد حروف",
+          "brief": "Cards starting with one of three letters."
+        },
+        {
+          "key": "ends-group",
+          "name": "تنتهي بأحد حروف",
+          "brief": "Cards ending with one of three letters."
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "word-paths",
+      "name": "كم طريق للكلمة؟",
+      "description": "شبكة كلها من حروف الكلمة الثلاثة، واللاعب يخمّن كم طريق يقدر يكوّن فيه الكلمة بالتنقل بين خانتين متلاصقتين بدون ما يعيد خانة.",
+      "playerSolve": "عدّ الخانات اللي تبدأ منها الكلمة، قدّر كم طريق يطلع من كل وحدة، واضرب.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "grid-small",
+          "name": "شبكة 5×5",
+          "brief": "The smallest board, twenty-five cells."
+        },
+        {
+          "key": "grid-five",
+          "name": "شبكة 5×6",
+          "brief": "Thirty cells."
+        },
+        {
+          "key": "grid-six",
+          "name": "شبكة 6×6",
+          "brief": "Thirty-six cells."
+        },
+        {
+          "key": "grid-wide",
+          "name": "شبكة 6×7",
+          "brief": "A wider board, forty-two cells."
+        },
+        {
+          "key": "grid-tall",
+          "name": "شبكة 8×5",
+          "brief": "A tall board, forty cells."
+        },
+        {
+          "key": "grid-big",
+          "name": "شبكة 7×7",
+          "brief": "The widest board; walks reach the twenties."
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "column-words",
+      "name": "الأعمدة المتحركة",
+      "description": "أعمدة حروف وقائمة كلمات، واللاعب يخمّن كم كلمة من القائمة تتكوّن بأخذ حرف من كل عمود بالترتيب.",
+      "playerSolve": "امشِ على أول حرف من كل كلمة وقارنه بالعمود الأول، واترك اللي ما يطابق من أول.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "three-columns",
+          "name": "ثلاثة أعمدة",
+          "brief": "Three columns of six letters, a list of 18."
+        },
+        {
+          "key": "wide-columns",
+          "name": "أعمدة واسعة",
+          "brief": "Three columns of seven letters."
+        },
+        {
+          "key": "four-columns",
+          "name": "أربعة أعمدة",
+          "brief": "Four columns for four-letter words."
+        },
+        {
+          "key": "short-columns",
+          "name": "أعمدة قصيرة",
+          "brief": "Three columns of five letters."
+        },
+        {
+          "key": "long-list",
+          "name": "قائمة طويلة",
+          "brief": "A list of 24 words."
+        },
+        {
+          "key": "tight-list",
+          "name": "قائمة قصيرة",
+          "brief": "A list of 12 words."
+        }
+      ],
+      "capacity": 200
     }
   ]
 }

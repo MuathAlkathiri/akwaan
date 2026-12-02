@@ -83,6 +83,17 @@ function renderPage() {
   );
 }
 
+function renderHeader() {
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  return render(
+    <QueryClientProvider client={client}>
+      <Header />
+    </QueryClientProvider>,
+  );
+}
+
 describe("the how to play walkthrough", () => {
   it("opens on the hero the navigation promises", () => {
     renderPage();
@@ -229,7 +240,7 @@ describe("scrolling to a section", () => {
 
 describe("site chrome", () => {
   it("offers the how-to-play link from the header", () => {
-    render(<Header />);
+    renderHeader();
 
     expect(
       screen.getByRole("link", { name: "كيف تلعب" }),
@@ -254,11 +265,10 @@ describe("site chrome", () => {
       "href",
       "/matches",
     );
-    // Worlds is a section of the home page, so the footer must reuse the
-    // header's destination rather than inventing a /worlds route.
+    // The footer points to the dedicated Worlds explainer page.
     expect(screen.getByRole("link", { name: "العوالم" })).toHaveAttribute(
       "href",
-      "/#worlds",
+      "/worlds",
     );
     expect(screen.getByRole("link", { name: "كيف تلعب" })).toHaveAttribute(
       "href",

@@ -28,8 +28,10 @@ import type { ContentItem } from "@/features/world-management/types";
 import * as api from "./api";
 import { DeduplicationPanel } from "./deduplication-panel";
 import { CreativeSlotInspector } from "./creative-slot-inspector";
+import { getMediaUrl } from "@/lib/api/media-url";
 import { CandidateMediaPanel } from "./candidate-media-panel";
 import { MediaLibraryPanel } from "./media-library-panel";
+import { BatchQuickReview } from "./batch-quick-review";
 
 /** Recorded with a rights acknowledgment made as part of a one-click approval. */
 const QUICK_RIGHTS_NOTE =
@@ -680,6 +682,12 @@ export function ContentEngineReviewWorkspace() {
     [clearSelectionAndUrlParam],
   );
 
+  // A new surface starts at its top; the browser otherwise keeps the old
+  // scroll offset and lands the reviewer on the footer.
+  useEffect(() => {
+    window.scrollTo?.({ top: 0 });
+  }, [activeSurface]);
+
   const activeFilterJobId = filters.jobId.trim();
   const activeFilterJobIdRef = useRef(activeFilterJobId);
   activeFilterJobIdRef.current = activeFilterJobId;
@@ -1316,6 +1324,14 @@ export function ContentEngineReviewWorkspace() {
           selectedJobId={activeJobId}
           onSelectJobId={setActiveJobId}
           onHandoffToReview={handleCandidateHandoff}
+        />
+      )}
+
+      {activeSurface === "review" && (
+        <BatchQuickReview
+          candidates={list.data ?? []}
+          onChanged={() => client.invalidateQueries({ queryKey: ["content-engine-review"] })}
+          onOpenDetail={(candidateId) => setSelectedId(candidateId)}
         />
       )}
 
@@ -2868,7 +2884,53 @@ export function ContentEngineReviewWorkspace() {
   );
 }
 
+/**
+ * The answer, and — when the engine drew the picture and no media contract
+ * shows it — the picture above it. Every answer mode can carry one: a typed
+ * «أول حرف» item is nothing without its row of drawings.
+ */
 function MechanicAnswerSummary({ candidate }: { candidate: ReviewCandidate }) {
+  const mode = (candidate.draft?.answerPayload as { mode?: string } | undefined)
+    ?.mode;
+  const draftMedia = candidate.draft?.media as
+    | { type?: string; assets?: Array<{ url?: string }> }
+    | undefined;
+  const pictureUrl =
+    draftMedia?.type === "image"
+      ? draftMedia.assets?.find((asset) => asset?.url?.trim())?.url
+      : undefined;
+  // مين أقرب shows its picture inside its own summary, and a governed picture
+  // is shown by the media panel: neither is drawn a second time here.
+  if (
+    !pictureUrl ||
+    mode === "closest" ||
+    candidate.reviewEligibility?.mediaReadiness?.governed
+  ) {
+    return <MechanicAnswerBody candidate={candidate} />;
+  }
+  return (
+    <div className="space-y-3">
+      <figure
+        className="overflow-hidden rounded-lg border bg-muted/20"
+        data-testid="draft-picture"
+      >
+        {/* Backend-hosted upload; next/image cannot optimize arbitrary origins. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={getMediaUrl(pictureUrl)}
+          alt="صورة السؤال كما سيراها اللاعبون"
+          className="mx-auto max-h-72 w-full object-contain"
+        />
+        <figcaption className="border-t px-3 py-1.5 text-xs text-muted-foreground">
+          صورة السؤال — يراها اللاعبون على الشاشة المشتركة.
+        </figcaption>
+      </figure>
+      <MechanicAnswerBody candidate={candidate} />
+    </div>
+  );
+}
+
+function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
   const answerPayload = candidate.draft?.answerPayload as
     | {
         mode?: string;
@@ -2958,7 +3020,7 @@ function MechanicAnswerSummary({ candidate }: { candidate: ReviewCandidate }) {
             {/* Backend-hosted upload; next/image cannot optimize arbitrary origins. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={pictureUrl}
+              src={getMediaUrl(pictureUrl)}
               alt="صورة السؤال كما سيراها اللاعبون"
               className="mx-auto max-h-72 w-full object-contain"
             />
@@ -2993,6 +3055,87 @@ function MechanicAnswerSummary({ candidate }: { candidate: ReviewCandidate }) {
                 : ""}
             </span>
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  // توب ٥ keeps its answer in mechanicPayload, not in options: the ranks are
+  // the answer. Without this branch the card showed its title and nothing
+  // else, so there was no way to review one at all.
+  if (mode === "top_5") {
+    const payload = candidate.draft?.mechanicPayload as
+      | {
+          title?: string;
+          rankingBasis?: string;
+          sourceLabel?: string;
+          sourceUrl?: string;
+          asOfDate?: string;
+          entries?: Array<{ id?: string; label?: string; rank?: number | null }>;
+        }
+      | undefined;
+    const entries = payload?.entries ?? [];
+    const ranked = entries
+      .filter((entry) => typeof entry.rank === "number")
+      .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0));
+    const traps = entries.filter((entry) => entry.rank === null);
+
+    return (
+      <div className="space-y-2.5" data-testid="top5-answer-summary">
+        <p className="text-xs font-semibold text-muted-foreground">
+          عشر بطاقات — {ranked.length} مرتّبة و{traps.length} فخ
+        </p>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {ranked.map((entry) => (
+            <div
+              key={entry.id}
+              className="flex items-center gap-2 rounded-lg border border-emerald-500/60 bg-emerald-500/10 px-3 py-2 text-sm font-semibold"
+            >
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/25 font-mono text-xs">
+                {entry.rank}
+              </span>
+              <span>{entry.label ?? "—"}</span>
+            </div>
+          ))}
+          {traps.map((entry) => (
+            <div
+              key={entry.id}
+              className="flex items-center gap-2 rounded-lg border bg-background px-3 py-2 text-sm"
+            >
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-[11px] text-muted-foreground">
+                فخ
+              </span>
+              <span>{entry.label ?? "—"}</span>
+            </div>
+          ))}
+        </div>
+        {/* A ranking with no source and no date is an opinion. A reviewer who
+            cannot see both cannot judge the card. */}
+        <div className="space-y-1 rounded-lg border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+          {payload?.rankingBasis && (
+            <p>
+              <span className="font-semibold">أساس الترتيب:</span>{" "}
+              {payload.rankingBasis}
+            </p>
+          )}
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="font-semibold">المصدر:</span>
+            {payload?.sourceUrl ? (
+              <a
+                href={payload.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-2"
+              >
+                {payload.sourceLabel ?? payload.sourceUrl}
+              </a>
+            ) : (
+              <span className="text-destructive">بلا مصدر</span>
+            )}
+            {payload?.asOfDate && (
+              <span className="font-mono">— قُرئ في {payload.asOfDate}</span>
+            )}
+          </p>
         </div>
       </div>
     );

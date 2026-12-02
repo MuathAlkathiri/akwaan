@@ -291,7 +291,10 @@ describe('الكومبو generation (combo → match)', () => {
       ).toContain('ACCEPTED_ANSWER_DUPLICATE');
     });
 
-    it('warns on digits, which grading does not fold', () => {
+    // Grading folds ٧ and 7 to one numeral since 2026-11-30, so a numeric
+    // answer is just an answer: the warning that used to stand here existed
+    // only because the two scripts graded apart.
+    it('leaves a numeric answer alone, and treats the two scripts as one', () => {
       expect(
         codes(
           {
@@ -300,7 +303,19 @@ describe('الكومبو generation (combo → match)', () => {
           },
           'warning',
         ),
-      ).toContain('ACCEPTED_ANSWER_CONTAINS_DIGITS');
+      ).toEqual([]);
+      expect(
+        codes(
+          {
+            prompt: { ar: 'ما اسم الفريق الفائز؟' },
+            answerPayload: {
+              mode: 'match',
+              acceptedAnswers: ['فريق ٧', 'فريق 7'],
+            },
+          },
+          'warning',
+        ),
+      ).toContain('ACCEPTED_ANSWER_DUPLICATE');
     });
   });
 

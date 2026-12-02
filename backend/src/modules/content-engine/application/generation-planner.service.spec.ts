@@ -158,6 +158,89 @@ describe('GenerationPlannerService', () => {
     expect(formatted).toContain('[Slot #4]');
   });
 
+  /**
+   * A batch mixes picture slots with text ones, and the family's own name does
+   * not say which is which. Unmarked, the model answers the picture fields
+   * emptily for an image family too — and discovery, with nothing to search
+   * for, leaves every such question to a hand upload.
+   */
+  it('marks the slots whose family is a picture, and says what to fill for them', () => {
+    const catalog = {
+      version: 1 as const,
+      worldKey: 'football',
+      scopeKey: 'la-liga',
+      digest: 'catalog-hash-picture',
+      structuredSources: ['profiles/football/la-liga.md'],
+      families: [
+        {
+          familyKey: 'kit-season',
+          name: 'قميص أي موسم',
+          description: 'صورة قميص نادٍ، واللاعب يحدد الموسم',
+          playerSolve: 'التصميم والراعي يتغيّران كل موسم',
+          scopeKey: 'la-liga',
+          worldKey: 'football',
+          modality: 'image',
+          source: 'profiles/football/la-liga.md',
+          mechanicFit: { 'read-your-opponent': 'EXCELLENT' as const },
+        },
+        {
+          familyKey: 'top-scorer-club',
+          name: 'نادي الهداف',
+          description: 'نادي هداف الموسم',
+          playerSolve: 'تذكّر الهداف وناديه',
+          scopeKey: 'la-liga',
+          worldKey: 'football',
+          modality: 'morphology-lexical',
+          source: 'profiles/football/la-liga.md',
+          mechanicFit: { 'read-your-opponent': 'GOOD' as const },
+        },
+      ],
+    };
+
+    const plan = planner.plan({
+      worldKey: 'football',
+      scopeKey: 'la-liga',
+      mechanicKey: 'read-your-opponent',
+      count: 2,
+      catalog,
+      seed: 'picture-slot-seed',
+    });
+    const formatted = planner.formatPlanForPrompt(plan);
+
+    const slotLines = formatted
+      .split('\n')
+      .filter((line) => line.includes('[Slot #'));
+    expect(slotLines).toHaveLength(2);
+    // The catalogue's modality reaches the plan, slot by slot: it is what the
+    // candidate's media contract is later resolved from.
+    const picture = (plan.slots ?? []).filter(
+      (slot) => slot.familyModality === 'image',
+    );
+    expect(picture.length).toBeGreaterThan(0);
+    (plan.slots ?? []).forEach((slot, index) => {
+      expect(slotLines[index]?.includes('| Picture: REQUIRED')).toBe(
+        slot.familyModality === 'image',
+      );
+    });
+    expect(formatted).toContain('`Picture: REQUIRED`');
+    expect(formatted).toContain('imageSubject');
+
+    // And a batch with no image family is told nothing about pictures: the
+    // instruction costs prompt the model would spend on the mechanic.
+    const textOnly = planner.formatPlanForPrompt({
+      ...plan,
+      slots: (plan.slots ?? []).map(({ familyModality: _m, ...slot }) => {
+        void _m;
+        return slot;
+      }),
+    } as never);
+    expect(textOnly).not.toContain('Picture: REQUIRED');
+    expect(textOnly).not.toContain('imageSubject');
+    // And the wording rule that makes such a question worth asking at all:
+    // name the subject in the prompt and the picture is decoration.
+    expect(formatted).toContain('هذا القميص من أي موسم؟');
+  });
+
   describe('Slice 3B: Canonical Catalog & Historical Coverage Integration (planWithResolvedContext)', () => {
     const createMockCoverage = (
       humanCounts: Record<string, number>,

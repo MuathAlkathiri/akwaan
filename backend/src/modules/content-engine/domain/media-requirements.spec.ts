@@ -39,8 +39,25 @@ describe('media requirements registry', () => {
     ).toEqual([]);
   });
 
-  it('requires one real picture on every Bomb item, in every Scope', () => {
-    for (const scopeKey of scopes) {
+  it('draws the Bomb picture in عالم الألغاز, and finds it everywhere else', () => {
+    for (const scopeKey of [
+      'observation-illusions',
+      'wordplay-letters',
+      'numbers-estimation',
+      'assembly-rotation',
+      'paths-motion',
+      'spot-the-error',
+    ]) {
+      expect(
+        resolveMediaRequirements({ mechanicKey: 'bomb', scopeKey }).map(
+          (slot) => [slot.slotKey, slot.acquisition],
+        ),
+      ).toEqual([['item-image', ['upload', 'generate']]]);
+    }
+  });
+
+  it('requires one real picture on every Bomb item outside عالم الألغاز', () => {
+    for (const scopeKey of ['any-scope', 'football-clubs']) {
       expect(
         resolveMediaRequirements({ mechanicKey: 'bomb', scopeKey }),
       ).toEqual([
@@ -66,7 +83,9 @@ describe('media requirements registry', () => {
     expect(promptVersionFor('combo')).toBe('combo-v1');
     expect(promptVersionFor('read-your-opponent')).toBe('mc-v2');
     expect(promptVersionFor('closest')).toBe('closest-v3');
-    expect(promptVersionFor('top-5')).toBeUndefined();
+    // Generatable since 2026-11-30, and composed rather than authored: the
+    // version is what makes the request hash move when the composition does.
+    expect(promptVersionFor('top-5')).toBe('top5-v1');
   });
 
   it('leaves generator prompt versions untouched (queued jobs keep their provenance)', () => {

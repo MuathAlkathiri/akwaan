@@ -372,6 +372,18 @@
 | 10 | `wrong-code-translation` | الخطأ في تطبيق الشفرة والرموز | **EXCELLENT** | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | 2D Cipher Layout | Multiple Choice (4 options) |
 | 11 | `broken-balance-rule` | الخلل في توازن المعادلة المصورة | **EXCELLENT** | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | 2D Balance Scales | Multiple Choice (4 scales) |
 | 12 | `broken-tessellation-tile` | الخلل في نمط التبليط الهندسي | **EXCELLENT** | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | 2D Tessellation Vector | Multiple Choice (Tile label) |
+| 13 | `wrong-clock-minutes` | الساعة الغلط | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | 1D Slider (minutes) |
+| 14 | `lying-guard` | الشاهد الكذاب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 doors) |
+| 15 | `false-scale` | الميزان الكذاب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 scales) |
+| 16 | `broken-rule-step` | أي خطوة كسرت القانون؟ | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 steps) |
+| 17 | `broken-grid-pattern` | وين الخلل في النمط؟ | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 squares) |
+| 18 | `bomb-odd-one-out` | وين الغلط؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 19 | `bomb-spot-difference` | وش الفرق؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Generated picture (image model) | Match (typed) |
+| 20 | `mirrored-count` | كم شكل مقلوب؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (شكل) |
+| 21 | `total-off-by` | الحساب غلطان بكم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (ريال) |
+| 22 | `balance-missing` | كم ناقص عشان يتعادل؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (كيلو) |
+| 23 | `pattern-break` | وين انكسر النمط؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
+| 24 | `shadow-break` | وين الظل الغلط؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 
 ---
 
@@ -437,3 +449,751 @@ When generating or reviewing an authored batch for `spot-the-error`:
 4. **Mechanic Feasibility:** Must have at least 2 mechanics rated `GOOD` or `EXCELLENT`.
 5. **Human Product Sign-Off:** Canonical promotion requires formal Human Product Review approval.
 6. **Generator Write Protection:** Content generation scripts must strictly read from the registered library and **NEVER** write or declare new canonical Families during batch authoring.
+
+---
+
+## Every challenge, drawn — owner decision 2026-11-27
+
+The owner asked that every Puzzles Scope serve all four challenges. The engine
+draws these families itself and proves each answer from its own drawing; none
+is shared between إكس أو and اقرأ خصمك: `broken-rule-step` and `broken-grid-pattern` (إكس أو), `lying-guard` and `false-scale` (اقرأ خصمك), `wrong-clock-minutes` (مين أقرب), `bomb-odd-one-out` (القنبلة).
+
+القنبلة asks a drawing by name only when the drawing is listed in
+`backend/assets/drawn-things/bomb-names.txt` with every name a player may type
+for it. Numbers are accepted in Western digits, Arabic digits and words.
+
+`bomb-spot-difference` (وش الفرق؟, owner decision 2026-11-27) is the one
+القنبلة family here whose picture is not composed: an image model
+(`ENGINE_IMAGE_MODEL`) draws a scene from
+`backend/assets/drawn-things/difference-scenes.txt` and takes one listed thing
+out; the engine keeps that single change and nothing else, a vision model
+checks the thing is gone, and a person approves the picture. The answer is
+always a listed thing with its reviewed names. It has no إكس أو or اقرأ خصمك
+form: with four choices it is too easy.
+
+## Machine-Readable Family Catalog
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "puzzles.spot-the-error",
+  "families": [
+    {
+      "familyKey": "intruder-element",
+      "name": "العنصر الدخيل على المجموعة",
+      "description": "العنصر الدخيل على المجموعة",
+      "playerSolve": "العنصر الدخيل على المجموعة",
+      "modality": "visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Not drawn by the engine yet; the Scope opens with the composed families added on 2026-11-27."
+    },
+    {
+      "familyKey": "order-violation",
+      "name": "خلل الترتيب والتسلسل المنطقي",
+      "description": "خلل الترتيب والتسلسل المنطقي",
+      "playerSolve": "خلل الترتيب والتسلسل المنطقي",
+      "modality": "visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Not drawn by the engine yet; the Scope opens with the composed families added on 2026-11-27."
+    },
+    {
+      "familyKey": "broken-visual-pattern",
+      "name": "الخلل في النمط والمصفوفة",
+      "description": "الخلل في النمط والمصفوفة",
+      "playerSolve": "الخلل في النمط والمصفوفة",
+      "modality": "visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Not drawn by the engine yet; the Scope opens with the composed families added on 2026-11-27."
+    },
+    {
+      "familyKey": "invalid-transformation-step",
+      "name": "الخطوة غير الصحيحة في التحول",
+      "description": "الخطوة غير الصحيحة في التحول",
+      "playerSolve": "الخطوة غير الصحيحة في التحول",
+      "modality": "visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Not drawn by the engine yet; the Scope opens with the composed families added on 2026-11-27."
+    },
+    {
+      "familyKey": "impossible-shadow-violation",
+      "name": "خطأ الظلال ومصدر الضوء",
+      "description": "خطأ الظلال ومصدر الضوء",
+      "playerSolve": "خطأ الظلال ومصدر الضوء",
+      "modality": "visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "GOOD"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "Not drawn by the engine yet; the Scope opens with the composed families added on 2026-11-27."
+    },
+    {
+      "familyKey": "wrong-number-mapping",
+      "name": "الخطأ في معادلة الربط العددي",
+      "description": "الخطأ في معادلة الربط العددي",
+      "playerSolve": "الخطأ في معادلة الربط العددي",
+      "modality": "visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Not drawn by the engine yet; the Scope opens with the composed families added on 2026-11-27."
+    },
+    {
+      "familyKey": "invalid-reflection-rule",
+      "name": "خلل قاعدة التناظر والانعكاس",
+      "description": "خلل قاعدة التناظر والانعكاس",
+      "playerSolve": "خلل قاعدة التناظر والانعكاس",
+      "modality": "visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Not drawn by the engine yet; the Scope opens with the composed families added on 2026-11-27."
+    },
+    {
+      "familyKey": "broken-chain-link",
+      "name": "الحلقة المكسورة في السلسلة",
+      "description": "الحلقة المكسورة في السلسلة",
+      "playerSolve": "الحلقة المكسورة في السلسلة",
+      "modality": "visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Not drawn by the engine yet; the Scope opens with the composed families added on 2026-11-27."
+    },
+    {
+      "familyKey": "false-classification-member",
+      "name": "الخطأ في تصنيف الفئات والخواص",
+      "description": "الخطأ في تصنيف الفئات والخواص",
+      "playerSolve": "الخطأ في تصنيف الفئات والخواص",
+      "modality": "visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Not drawn by the engine yet; the Scope opens with the composed families added on 2026-11-27."
+    },
+    {
+      "familyKey": "wrong-code-translation",
+      "name": "الخطأ في تطبيق الشفرة والرموز",
+      "description": "الخطأ في تطبيق الشفرة والرموز",
+      "playerSolve": "الخطأ في تطبيق الشفرة والرموز",
+      "modality": "visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Not drawn by the engine yet; the Scope opens with the composed families added on 2026-11-27."
+    },
+    {
+      "familyKey": "broken-balance-rule",
+      "name": "الخلل في توازن المعادلة المصورة",
+      "description": "الخلل في توازن المعادلة المصورة",
+      "playerSolve": "الخلل في توازن المعادلة المصورة",
+      "modality": "visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Not drawn by the engine yet; the Scope opens with the composed families added on 2026-11-27."
+    },
+    {
+      "familyKey": "broken-tessellation-tile",
+      "name": "الخلل في نمط التبليط الهندسي",
+      "description": "الخلل في نمط التبليط الهندسي",
+      "playerSolve": "الخلل في نمط التبليط الهندسي",
+      "modality": "visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Not drawn by the engine yet; the Scope opens with the composed families added on 2026-11-27."
+    },
+    {
+      "familyKey": "wrong-clock-minutes",
+      "name": "الساعة الغلط",
+      "description": "ساعتين، اليمين مضبوطة واليسار متقدمة أو متأخرة. المطلوب بكم دقيقة. المحرك يحدد الوقتين ويرسمهم.",
+      "playerSolve": "قراءة الساعتين وطرح الفرق.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "ahead",
+          "name": "متقدمة",
+          "brief": "The wrong clock is ahead."
+        },
+        {
+          "key": "behind",
+          "name": "متأخرة",
+          "brief": "The wrong clock is behind."
+        },
+        {
+          "key": "digital",
+          "name": "رقمية",
+          "brief": "The right time is shown on a digital clock."
+        }
+      ],
+      "capacity": 300
+    },
+    {
+      "familyKey": "lying-guard",
+      "name": "الشاهد الكذاب",
+      "description": "حراس كل واحد يقول جملة عن باب الكنز، وواحد بس يكذب (أو واحد بس صادق). المحرك يجرب كل باب ويتأكد إن واحد بس يناسب.",
+      "playerSolve": "تجربة كل باب وعد اللي يكذبون.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "one-liar",
+          "name": "كذاب واحد",
+          "brief": "Three guards, one lies."
+        },
+        {
+          "key": "four-guards",
+          "name": "أربع حراس",
+          "brief": "Four guards, one lies."
+        },
+        {
+          "key": "one-honest",
+          "name": "صادق واحد",
+          "brief": "Three guards, only one tells the truth."
+        }
+      ],
+      "capacity": 300
+    },
+    {
+      "familyKey": "false-scale",
+      "name": "الميزان الكذاب",
+      "description": "أربع موازين عليها أشكال، وكل شكل له نفس الوزن في كلها، وميزان واحد مرسوم مايل غلط. المحرك يجرب كل الأوزان ويتأكد إن ميزان واحد بس ممكن يكون الكذاب.",
+      "playerSolve": "مقارنة الموازين ببعض وإيجاد اللي يناقض الباقي.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "three-shapes",
+          "name": "ثلاث أشكال",
+          "brief": "Four scales, three shapes."
+        },
+        {
+          "key": "level-trap",
+          "name": "الميزان المستوي",
+          "brief": "At least one scale is level, and the false one may be drawn level."
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "broken-rule-step",
+      "name": "أي خطوة كسرت القانون؟",
+      "description": "خمس أشكال في صف تمشي على قانون مركب (أضلاع تزيد، لون يدور، شكل يلف)، وخطوة وحدة كسرته. المحرك يتأكد إن القانون ينقرأ من الباقي وإن خطوة وحدة بس ممكن تكون الغلط.",
+      "playerSolve": "قراءة القانون من الخطوات السليمة وإيجاد اللي خالفته.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "two-rules",
+          "name": "قانونين",
+          "brief": "Two of sides, colour and turn change at once."
+        },
+        {
+          "key": "three-rules",
+          "name": "ثلاث قوانين",
+          "brief": "Sides, colour and turn all change."
+        }
+      ],
+      "capacity": 300
+    },
+    {
+      "familyKey": "broken-grid-pattern",
+      "name": "وين الخلل في النمط؟",
+      "description": "لوحة ٤×٤ من أشكال ملونة ماشية على نمط (صفوف وأعمدة، قطري، أو مراية)، ومربع واحد كاسره، وأربع مربعات عليها حروف. المحرك يتأكد إن مربع واحد بس ممكن يكون الغلط.",
+      "playerSolve": "قراءة النمط من المربعات السليمة وإيجاد اللي خالفه.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "rows-and-columns",
+          "name": "صفوف وأعمدة",
+          "brief": "Shape by column, colour by row."
+        },
+        {
+          "key": "diagonal",
+          "name": "قطري",
+          "brief": "Shape and colour repeat along the diagonals."
+        },
+        {
+          "key": "mirror",
+          "name": "مراية",
+          "brief": "The right half mirrors the left."
+        }
+      ],
+      "capacity": 300
+    },
+    {
+      "familyKey": "bomb-odd-one-out",
+      "name": "وين الغلط؟",
+      "description": "أربع أشكال جوابها مكتوب: اللي ما ينتمي، الاسم الغلط تحت رسمة (والجواب اسمها الصحيح)، الظل الغلط، والعملية الغلط (والجواب ناتجها الصحيح). المحرك يحدد الغلط بنفسه.",
+      "playerSolve": "إيجاد اللي خالف الباقي وتصحيحه.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "odd-one-out",
+          "name": "اللي ما ينتمي",
+          "brief": "Five or six drawings of one kind and one of another."
+        },
+        {
+          "key": "mislabeled",
+          "name": "الاسم الغلط",
+          "brief": "Four drawings named under them, one name wrong; give the right one."
+        },
+        {
+          "key": "wrong-shadow",
+          "name": "الظل الغلط",
+          "brief": "Four drawings over their shadows, one shadow another thing's."
+        },
+        {
+          "key": "wrong-sum",
+          "name": "العملية الغلط",
+          "brief": "Four sums, one wrong; give its right result."
+        }
+      ],
+      "capacity": 300
+    },
+    {
+      "familyKey": "bomb-spot-difference",
+      "name": "وش الفرق؟",
+      "description": "صورتين متطابقتين لمشهد مرسوم (حديقة، بحر، صالة…) بينهم فرق واحد: شي اختفى من وحدة. موديل صور يرسم المشهد ويشيل الشي، والمحرك يخلي باقي الصورة متطابقة بكسل بكسل، وموديل قراءة يتأكد. الجواب اسم الشي مكتوب.",
+      "playerSolve": "مقارنة الصورتين وكتابة اسم الشي اللي موجود في وحدة بس.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "went-missing",
+          "name": "وش اللي اختفى",
+          "brief": "The thing is in the first picture and gone from the second."
+        },
+        {
+          "key": "showed-up",
+          "name": "وش اللي انضاف",
+          "brief": "The thing is missing from the first picture and shows in the second."
+        }
+      ],
+      "capacity": 96,
+      "status": "paused",
+      "pausedReason": "Owner decision 2026-11-27: waits for image-model credit and ENGINE_IMAGE_MODEL on staging; reopen on 2026-11-28."
+    },
+    {
+      "familyKey": "mirrored-count",
+      "name": "كم شكل مقلوب؟",
+      "description": "شبكة من نفس الشكل، وبعضها مرسوم معكوس. الجواب عدد المعكوسة، والمحرك يعرف كم عكس.",
+      "playerSolve": "ثبّت الاتجاه الصحيح في بالك وامسح صف صف.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "few",
+          "name": "قليلة",
+          "brief": "Three to six mirrored."
+        },
+        {
+          "key": "some",
+          "name": "متوسطة",
+          "brief": "Six to nine."
+        },
+        {
+          "key": "many",
+          "name": "كثيرة",
+          "brief": "Ten and up."
+        },
+        {
+          "key": "wide-grid",
+          "name": "شبكة عريضة",
+          "brief": "Eight across, three down."
+        },
+        {
+          "key": "tall-grid",
+          "name": "شبكة مربعة",
+          "brief": "Five by five."
+        },
+        {
+          "key": "dense",
+          "name": "شبكة مزدحمة",
+          "brief": "Eight by four."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "total-off-by",
+      "name": "الحساب غلطان بكم؟",
+      "description": "فاتورة فيها أصناف وأسعار ومجموع مكتوب غلط. الجواب مقدار الغلط، مو المجموع الصحيح.",
+      "playerSolve": "اجمع الأسعار بنفسك وقارن بالمكتوب.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "three-items",
+          "name": "ثلاثة أصناف",
+          "brief": "Three prices."
+        },
+        {
+          "key": "four-items",
+          "name": "أربعة أصناف",
+          "brief": "Four prices."
+        },
+        {
+          "key": "five-items",
+          "name": "خمسة أصناف",
+          "brief": "Five prices."
+        },
+        {
+          "key": "over",
+          "name": "المكتوب أكبر",
+          "brief": "The slip overstates the total."
+        },
+        {
+          "key": "under",
+          "name": "المكتوب أصغر",
+          "brief": "The slip understates it."
+        },
+        {
+          "key": "big-prices",
+          "name": "أسعار كبيرة",
+          "brief": "Larger prices, larger error."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "balance-missing",
+      "name": "كم ناقص عشان يتعادل؟",
+      "description": "ميزان بكفتين مايل، والأوزان مكتوبة على الصناديق. الجواب كم كيلو ناقص على الكفة الخفيفة.",
+      "playerSolve": "اجمع كل كفة واطرح الأصغر من الأكبر.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "one-each",
+          "name": "صندوق لكل كفة",
+          "brief": "One box each side."
+        },
+        {
+          "key": "two-left",
+          "name": "صندوقين يسار",
+          "brief": "Two boxes on the left."
+        },
+        {
+          "key": "two-right",
+          "name": "صندوقين يمين",
+          "brief": "Two boxes on the right."
+        },
+        {
+          "key": "three-blocks",
+          "name": "صناديق أكثر",
+          "brief": "Two boxes each side."
+        },
+        {
+          "key": "small-gap",
+          "name": "فرق بسيط",
+          "brief": "A small difference."
+        },
+        {
+          "key": "big-gap",
+          "name": "فرق كبير",
+          "brief": "A large difference."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "pattern-break",
+      "name": "وين انكسر النمط؟",
+      "description": "صف أرقام ماشي على نمط ثابت، ورقم واحد كسره. اللاعب يعلّم على المسطرة وين هو.",
+      "playerSolve": "استنتج الخطوة من أول الأرقام وامشِ لين تلقى اللي خالفها.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "step-two",
+          "name": "يزيد اثنين",
+          "brief": "Step of two."
+        },
+        {
+          "key": "step-three",
+          "name": "يزيد ثلاثة",
+          "brief": "Step of three."
+        },
+        {
+          "key": "step-four",
+          "name": "يزيد أربعة",
+          "brief": "Step of four."
+        },
+        {
+          "key": "step-five",
+          "name": "يزيد خمسة",
+          "brief": "Step of five."
+        },
+        {
+          "key": "step-six",
+          "name": "يزيد ستة",
+          "brief": "Step of six."
+        },
+        {
+          "key": "countdown",
+          "name": "تنازلي",
+          "brief": "The run counts down."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "shadow-break",
+      "name": "وين الظل الغلط؟",
+      "description": "صف أشياء وظلالها، والشمس مرسومة على طرف. ظل واحد يميل عكس البقية. اللاعب يعلّم وين هو.",
+      "playerSolve": "الشمس ترمي كل ظل بعيد عنها، فدوّر على اللي يميل ناحيتها.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "sun-left",
+          "name": "الشمس يسار",
+          "brief": "The sun sits on the left."
+        },
+        {
+          "key": "sun-right",
+          "name": "الشمس يمين",
+          "brief": "The sun sits on the right."
+        },
+        {
+          "key": "short-row",
+          "name": "صف قصير",
+          "brief": "Fewer objects."
+        },
+        {
+          "key": "long-row",
+          "name": "صف طويل",
+          "brief": "More objects."
+        },
+        {
+          "key": "near-start",
+          "name": "الغلط في أول الصف",
+          "brief": "The wrong shadow falls early."
+        },
+        {
+          "key": "near-end",
+          "name": "الغلط في آخر الصف",
+          "brief": "The wrong shadow falls late."
+        }
+      ],
+      "capacity": 120
+    }
+  ]
+}
+```

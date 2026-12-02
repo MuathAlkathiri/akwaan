@@ -370,6 +370,17 @@ All puzzles in this Scope must be self-contained in the visible diagram. The pla
 | 10 | `cam-linkage-motion` | حركة الكامات والأذرع | **EXCELLENT** | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | 2D Linkage Vector | Multiple Choice (Direction) |
 | 11 | `shortest-path-grid` | أقصر مسار حركي في الشبكة | **EXCELLENT** | **EXCELLENT** | **GOOD** | **EXCELLENT** | 2D Grid Vector | 1D Discrete Slider / MC |
 | 12 | `wire-trace-terminal` | تتبع الأسلاك المتشابكة | **EXCELLENT** | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | 2D Cable Vector | Multiple Choice (4 sockets) |
+| 13 | `key-door-route` | الطريق الوحيد | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | 1D Slider (steps) |
+| 14 | `mirror-beam` | الشعاع وين يوصل؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 targets) |
+| 15 | `bomb-thread-end` | وين توصل؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 16 | `ball-bounce-count` | كم مرة ترتد؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (ارتدادة) |
+| 17 | `travel-seconds` | كم ثانية يوصل؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (ثانية) |
+| 18 | `gear-turns` | كم لفة يلف؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (لفة) |
+| 19 | `pipe-flow-litres` | كم لتر يوصل؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (لتر) |
+| 20 | `thread-length` | كم طول الخيط؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (مربع) |
+| 21 | `meeting-point` | وين يلتقون؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
+| 22 | `robot-stop` | وين يوقف الروبوت؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
+| 23 | `ball-drop-floor` | وين تطيح الكورة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 
 ---
 
@@ -439,3 +450,917 @@ When generating or reviewing an authored batch for `paths-motion`:
 4. **Mechanic Feasibility:** Must have at least 2 mechanics rated `GOOD` or `EXCELLENT`.
 5. **Human Product Sign-Off:** Canonical promotion requires formal Human Product Review approval.
 6. **Generator Write Protection:** Content generation scripts must strictly read from the registered library and **NEVER** write or declare new canonical Families during batch authoring.
+
+---
+
+## Composed families — مركّب الصور (owner decision 2026-11-26)
+
+The families of this Scope need a picture, and until now nothing could make
+one. The engine now **draws** the ones listed here itself (`gear-train-direction`, `electrical-switch-circuit`, `maze-exit-route`, `domino-cascade-chain`, `one-way-traffic-flow`, `shortest-path-grid`, `wire-trace-terminal`): the
+picture, the question, the options and the right answer are all made
+from one seed, so the answer is correct by construction. No model writes them
+and no model is paid for them.
+
+Each drawn family asks its drawing in more than one way — its **templates**
+(`variants` below): a different question of the same kind of picture, on a
+different arrangement of it. The allocator rotates them like any family's
+templates, and the composer draws the one a slot was given. The keys below
+must match the composer's own list (`COMPOSED_PUZZLE_VARIANTS`); a test holds
+the two together.
+
+The same pictures are also **dressed**: instead of plain circles, shapes or
+written names, the composer may place drawn everyday things from its library
+(`backend/assets/drawn-things` — an animal, a fruit, a tool, each with its
+Arabic name) at the ends of a thread or on the faces of a cube. The puzzle
+and its answer are unchanged; only what the player is looking at differs.
+
+They are generated for إكس أو المتحرك only. Every other family of the library
+stays in it with its ratings and is **paused** until the composer can draw it:
+nothing is deleted, and a family returns by removing its `status` below.
+
+## Every challenge, drawn — owner decision 2026-11-27
+
+The owner asked that every Puzzles Scope serve all four challenges. The engine
+draws these families itself and proves each answer from its own drawing; none
+is shared between إكس أو and اقرأ خصمك: `key-door-route` (مين أقرب), `mirror-beam` (اقرأ خصمك), `bomb-thread-end` (القنبلة).
+
+القنبلة asks a drawing by name only when the drawing is listed in
+`backend/assets/drawn-things/bomb-names.txt` with every name a player may type
+for it. Numbers are accepted in Western digits, Arabic digits and words.
+
+## Machine-Readable Family Catalog
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "puzzles.paths-motion",
+  "families": [
+    {
+      "familyKey": "gear-train-direction",
+      "name": "اتجاه دوران التروس المتشابكة",
+      "description": "صف من التروس المتشابكة بألوان مختلفة، وسهم يبيّن اتجاه دوران الأول. المحرك يرسم التروس ويعرف اتجاه كل واحد.",
+      "playerSolve": "كل ترس يعكس اتجاه اللي قبله.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "last-direction",
+          "name": "الترس الأخير",
+          "brief": "The first gear's turn is given; which way the last gear turns."
+        },
+        {
+          "key": "same-as-first",
+          "name": "يدور مثل الأول",
+          "brief": "Which of three coloured gears turns the same way as the first."
+        },
+        {
+          "key": "count-direction",
+          "name": "كم ترس بنفس الاتجاه",
+          "brief": "How many gears in the row turn the way the first does."
+        }
+      ],
+      "capacity": 200,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "pulley-rope-system",
+      "name": "حركة البكرات والأحمال",
+      "description": "حركة البكرات والأحمال",
+      "playerSolve": "حركة البكرات والأحمال",
+      "modality": "visual-spatial",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Library V1; needs a picture the composer cannot draw yet."
+    },
+    {
+      "familyKey": "pipe-valve-flow",
+      "name": "تدفق السوائل والصمامات",
+      "description": "تدفق السوائل والصمامات",
+      "playerSolve": "تدفق السوائل والصمامات",
+      "modality": "visual-spatial",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "GOOD"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "Library V1; needs a picture the composer cannot draw yet."
+    },
+    {
+      "familyKey": "electrical-switch-circuit",
+      "name": "مسارات الدوائر الكهربائية",
+      "description": "بطارية وثلاث لمبات بحروف، كل لمبة على سلك فيه مفتاح أو مفتاحين مفتوحة أو مقفلة. المحرك يعرف أي لمبة يوصلها التيار.",
+      "playerSolve": "اللمبة تشتغل إذا كل مفاتيح سلكها مقفلة.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "which-lights",
+          "name": "أي لمبة تشتغل",
+          "brief": "Exactly one lamp has every switch closed; which."
+        },
+        {
+          "key": "which-stays-off",
+          "name": "أي لمبة ما تشتغل",
+          "brief": "Exactly one lamp has an open switch; which."
+        }
+      ],
+      "capacity": 150,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "maze-exit-route",
+      "name": "مسار الخروج من المتاهة",
+      "description": "متاهة فيها أربعة أشياء مرسومة: واحد لحاله وثلاثة غيره، وواحد فقط من الثلاثة له طريق مفتوح إلى الأول. المحرك يبني المتاهة ويعرف أي طريق مفتوح.",
+      "playerSolve": "تتبّع الطريق المفتوح بالعين.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "to-which",
+          "name": "يوصل لأي واحد",
+          "brief": "Starting from the thing on its own, which of the three can be reached."
+        },
+        {
+          "key": "from-which",
+          "name": "مين يوصل له",
+          "brief": "Which of the three has an open way to the thing on its own."
+        }
+      ],
+      "capacity": 400,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "domino-cascade-chain",
+      "name": "تساقط الدومينو وسلاسل الأثر",
+      "description": "صف من قطع الدومينو المرقّمة، قصيرة وطويلة وبمسافات مختلفة، وسهم يدفع الأولى. المحرك يحسب وين تتوقف السلسلة.",
+      "playerSolve": "القطعة توصل لمسافة بطولها.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "last-to-fall",
+          "name": "آخر قطعة تطيح",
+          "brief": "Which numbered piece is the last to fall."
+        },
+        {
+          "key": "count-standing",
+          "name": "كم تبقى واقفة",
+          "brief": "How many pieces are left standing."
+        }
+      ],
+      "capacity": 200,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "ball-marble-track",
+      "name": "مسار دحرجة الكرة والمنحدرات",
+      "description": "مسار دحرجة الكرة والمنحدرات",
+      "playerSolve": "مسار دحرجة الكرة والمنحدرات",
+      "modality": "visual-spatial",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Library V1; needs a picture the composer cannot draw yet."
+    },
+    {
+      "familyKey": "conveyor-sorter-route",
+      "name": "سيور النقل ومسارات الفرز",
+      "description": "سيور النقل ومسارات الفرز",
+      "playerSolve": "سيور النقل ومسارات الفرز",
+      "modality": "visual-spatial",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Library V1; needs a picture the composer cannot draw yet."
+    },
+    {
+      "familyKey": "one-way-traffic-flow",
+      "name": "مسارات الاتجاه الواحد",
+      "description": "شبكة طرق صغيرة كل طريق فيها باتجاه واحد، سيارة داخلة من اليسار وثلاثة مواقف بحروف على اليمين. المحرك يعرف وين توصل السيارة.",
+      "playerSolve": "تتبّع الأسهم من السيارة إلى الموقف.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "reachable",
+          "name": "توصل لأي موقف",
+          "brief": "Exactly one lot can be reached following the arrows; which."
+        },
+        {
+          "key": "unreachable",
+          "name": "أي موقف ما توصله",
+          "brief": "Exactly one lot cannot be reached; which."
+        }
+      ],
+      "capacity": 300,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "cam-linkage-motion",
+      "name": "حركة الكامات والأذرع",
+      "description": "حركة الكامات والأذرع",
+      "playerSolve": "حركة الكامات والأذرع",
+      "modality": "visual-spatial",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Library V1; needs a picture the composer cannot draw yet."
+    },
+    {
+      "familyKey": "shortest-path-grid",
+      "name": "أقصر مسار حركي في الشبكة",
+      "description": "ثلاثة حبال ملوّنة متعرّجة جنب بعض بنفس الارتفاع، وأطوالها الحقيقية مختلفة. المحرك يرسمها ويعرف طول كل واحد.",
+      "playerSolve": "تقدير الطول الحقيقي من عدد اللفات وعرضها.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "longest",
+          "name": "الأطول",
+          "brief": "Which of the three ropes is longest when pulled straight."
+        },
+        {
+          "key": "shortest",
+          "name": "الأقصر",
+          "brief": "Which of the three ropes is shortest when pulled straight."
+        }
+      ],
+      "capacity": 200,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent",
+        "closest"
+      ]
+    },
+    {
+      "familyKey": "wire-trace-terminal",
+      "name": "تتبع الأسلاك المتشابكة",
+      "description": "دوائر ملوّنة تخرج منها خيوط متشابكة إلى أشكال — ثلاثة أو أربعة، من اليمين أو من اليسار. المحرك يرسم الخيوط ويعرف مسار كل واحد، ويسأل عنها بأكثر من طريقة.",
+      "playerSolve": "تتبّع خيط واحد بالعين عبر التقاطعات.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "which-start",
+          "name": "من يوصل للشكل",
+          "brief": "Asked from the end: which coloured start owns the thread that reaches a named shape."
+        },
+        {
+          "key": "which-end",
+          "name": "الخيط يوصل لوين",
+          "brief": "Asked from the start: which shape one named thread reaches."
+        },
+        {
+          "key": "count-crossings",
+          "name": "عدّ التقاطعات",
+          "brief": "How many times one named thread crosses the others; three threads only."
+        },
+        {
+          "key": "broken-thread",
+          "name": "الخيط المقطوع",
+          "brief": "One thread is cut before it arrives; which start owns it."
+        }
+      ],
+      "capacity": 400,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "key-door-route",
+      "name": "الطريق الوحيد",
+      "description": "شبكة مربعات فيها جدران وبداية ونهاية، وقاعدة واحدة: المفتاح قبل الباب أو المرور على النجمة. المطلوب أقل عدد خطوات. المحرك يرسم الشبكة ويحسب الجواب بالبحث.",
+      "playerSolve": "تخطيط أقصر طريق تحت القاعدة وعدّ خطواته.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "key-door",
+          "name": "المفتاح والباب",
+          "brief": "A wall with one door; the key is on the start side."
+        },
+        {
+          "key": "star-first",
+          "name": "النجمة أول",
+          "brief": "The walk must pass the star."
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "mirror-beam",
+      "name": "الشعاع وين يوصل؟",
+      "description": "شبكة فيها مرايا مايلة وليزر يدخل من اليمين، وأربعة أهداف بحروف حول الشبكة. المحرك يتتبع الشعاع ويحدد الهدف.",
+      "playerSolve": "تتبع الشعاع وتغيير اتجاهه عند كل مراية.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "three-mirrors",
+          "name": "ثلاث مرايا",
+          "brief": "Three mirrors, at least two touched."
+        },
+        {
+          "key": "five-mirrors",
+          "name": "خمس مرايا",
+          "brief": "Five mirrors, at least three touched."
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "bomb-thread-end",
+      "name": "وين توصل؟",
+      "description": "طريق من بداية إلى رسمة من بين عدة رسمات، والجواب اسم الرسمة مكتوب: خيط متشابك، أسهم على شبكة، كورة تحولها ألواح، طريق أحمر، سهم يلف، مصعد، وروبوت ينفذ أوامر. المحرك يمشي الطريق بنفسه. الروبوت أبطأ، فيكون قليل في الدفعة (قرار المالك 2026-11-27).",
+      "playerSolve": "تتبع الطريق بالعين إلى آخره.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "threads",
+          "name": "الخيط",
+          "brief": "Three or four tangled threads from coloured dots to drawings."
+        },
+        {
+          "key": "arrows",
+          "name": "امشِ على الأسهم",
+          "brief": "A grid of drawings, a green start and six arrows read from the right."
+        },
+        {
+          "key": "ball-drop",
+          "name": "الكورة وين تطيح",
+          "brief": "A ball falls past slanted boards into boxes of drawings; a board always sends it into an empty space."
+        },
+        {
+          "key": "red-path",
+          "name": "امشِ على الأحمر",
+          "brief": "One red way, never forking, across a board of coloured squares."
+        },
+        {
+          "key": "spinner",
+          "name": "السهم الدوار",
+          "brief": "Eight drawings round a dial; turn the arrow by a stated share of a turn."
+        },
+        {
+          "key": "elevator",
+          "name": "المصعد",
+          "brief": "A building of drawings, a lift and three moves up and down."
+        },
+        {
+          "key": "robot",
+          "name": "الروبوت",
+          "brief": "Moves and turns relative to where the robot faces. Slow: one template in seven."
+        }
+      ],
+      "capacity": 300
+    },
+    {
+      "familyKey": "ball-bounce-count",
+      "name": "كم مرة ترتد؟",
+      "description": "كورة تنطلق بزاوية وترتد في جدران صندوق لين تدخل الحفرة، ومسارها مرسوم. الجواب عدد الارتدادات، والمحرك يحسبه بمحاكاة المسار.",
+      "playerSolve": "عدّ ملامسات الجدار على المسار المرسوم.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "small",
+          "name": "صندوق صغير",
+          "brief": "A small box: six or seven bounces."
+        },
+        {
+          "key": "wide",
+          "name": "صندوق عريض",
+          "brief": "A wide box."
+        },
+        {
+          "key": "tall",
+          "name": "صندوق طويل",
+          "brief": "A box taller than it is wide."
+        },
+        {
+          "key": "long",
+          "name": "صندوق ممدود",
+          "brief": "A long box: more bounces."
+        },
+        {
+          "key": "square",
+          "name": "قريب من المربع",
+          "brief": "Nearly square."
+        },
+        {
+          "key": "odd",
+          "name": "أبعاد غير متجانسة",
+          "brief": "Sides with no common factor: the longest path."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "travel-seconds",
+      "name": "كم ثانية يوصل؟",
+      "description": "مسار مربعات من المركبة لين العلم، وسرعتها مكتوبة بالمربعات في الثانية. الجواب عدد الثواني.",
+      "playerSolve": "عدّ مربعات المسار وقسّمها على سرعة الثانية.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "car",
+          "name": "سيارة",
+          "brief": "3 squares a second."
+        },
+        {
+          "key": "bus",
+          "name": "باص",
+          "brief": "2 squares a second."
+        },
+        {
+          "key": "bicycle",
+          "name": "سيكل",
+          "brief": "4 squares a second."
+        },
+        {
+          "key": "train",
+          "name": "قطار",
+          "brief": "3 squares a second."
+        },
+        {
+          "key": "scooter",
+          "name": "سكوتر",
+          "brief": "2 squares a second."
+        },
+        {
+          "key": "truck",
+          "name": "شاحنة",
+          "brief": "4 squares a second."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "gear-turns",
+      "name": "كم لفة يلف؟",
+      "description": "ترسان متعاشقان بأحجام مختلفة، ولفات الأول مكتوبة. الجواب لفات الثاني، والمحرك يحسبه من نسبة السنون.",
+      "playerSolve": "قارن حجم الترسين: الأصغر يلف أكثر بنفس النسبة.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "half",
+          "name": "النص",
+          "brief": "Driver twice the driven."
+        },
+        {
+          "key": "third",
+          "name": "الثلث",
+          "brief": "Driver three times the driven."
+        },
+        {
+          "key": "quarter",
+          "name": "الربع",
+          "brief": "Driver four times the driven."
+        },
+        {
+          "key": "slow-half",
+          "name": "الضعف",
+          "brief": "The small gear drives the big one."
+        },
+        {
+          "key": "slow-third",
+          "name": "ثلاث أضعاف",
+          "brief": "A small driver, a much bigger driven gear."
+        },
+        {
+          "key": "three-to-two",
+          "name": "ثلاثة لاثنين",
+          "brief": "A ratio that is not a whole number of turns either way."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "pipe-flow-litres",
+      "name": "كم لتر يوصل؟",
+      "description": "خزان موية ينقسم بالتساوي على فروع، وبعض الفروع مقفولة. الجواب كم لتر يوصل للدلو.",
+      "playerSolve": "احسب نصيب الفرع الواحد، واجمع الفروع المفتوحة.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "one-closed",
+          "name": "فرع مقفول",
+          "brief": "One of four branches shut."
+        },
+        {
+          "key": "two-closed",
+          "name": "فرعين مقفولين",
+          "brief": "Two of four shut."
+        },
+        {
+          "key": "three-closed",
+          "name": "ثلاثة مقفولة",
+          "brief": "Three of four shut."
+        },
+        {
+          "key": "half-closed",
+          "name": "نص مقفول",
+          "brief": "A shut valve higher up kills two branches at once."
+        },
+        {
+          "key": "mixed",
+          "name": "مقفول فوق وتحت",
+          "brief": "A half and a leaf both shut."
+        },
+        {
+          "key": "three-branches",
+          "name": "ثلاثة فروع",
+          "brief": "The tank splits three ways."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "thread-length",
+      "name": "كم طول الخيط؟",
+      "description": "خيط متعرّج فوق شبكة مربعات. الجواب طوله بالمربعات لو انمدّ، والمحرك يحسبه قطعة قطعة.",
+      "playerSolve": "خذ الخيط قطعة قطعة وقدّر طول كل وحدة بالمربعات.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "gentle",
+          "name": "خيط مرتخي",
+          "brief": "Few long segments."
+        },
+        {
+          "key": "zigzag",
+          "name": "متعرّج",
+          "brief": "Sharp turns."
+        },
+        {
+          "key": "coiled",
+          "name": "ملفوف",
+          "brief": "Many short segments: the longest thread."
+        },
+        {
+          "key": "wave",
+          "name": "موجة",
+          "brief": "A gentle wave."
+        },
+        {
+          "key": "steep",
+          "name": "صعود ونزول",
+          "brief": "Tall rises over short runs."
+        },
+        {
+          "key": "long",
+          "name": "ممدود",
+          "brief": "Many medium segments."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "meeting-point",
+      "name": "وين يلتقون؟",
+      "description": "سيارة وشاحنة ينطلقون من طرفي الطريق بسرعتين مختلفتين. اللاعب يعلّم على المسطرة وين يلتقون، والمسطرة خط بين البيتين بلا أرقام.",
+      "playerSolve": "وزّع الطريق بنسبة السرعتين: الأسرع يقطع أكثر.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "quick-left",
+          "name": "أسرع من اليسار",
+          "brief": "Left mover twice the right."
+        },
+        {
+          "key": "quick-right",
+          "name": "أسرع من اليمين",
+          "brief": "Right mover twice the left."
+        },
+        {
+          "key": "faster-left",
+          "name": "أسرع بثلاث",
+          "brief": "Three to one from the left."
+        },
+        {
+          "key": "faster-right",
+          "name": "أسرع بثلاث من اليمين",
+          "brief": "Three to one from the right."
+        },
+        {
+          "key": "steady-left",
+          "name": "أسرع بأربع",
+          "brief": "Four to one from the left."
+        },
+        {
+          "key": "steady-right",
+          "name": "أسرع بأربع من اليمين",
+          "brief": "Four to one from the right."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "robot-stop",
+      "name": "وين يوقف الروبوت؟",
+      "description": "روبوت على ممر مربعات ينفّذ أوامر حركة بالترتيب، والأوامر مرسومة بأسهم وأرقام. اللاعب يعلّم وين يوقف.",
+      "playerSolve": "ابدأ من الروبوت ونفّذ الأوامر وحدة وحدة.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "two-moves",
+          "name": "أمرين",
+          "brief": "Two orders."
+        },
+        {
+          "key": "three-moves",
+          "name": "ثلاثة أوامر",
+          "brief": "Three orders."
+        },
+        {
+          "key": "four-moves",
+          "name": "أربعة أوامر",
+          "brief": "Four orders."
+        },
+        {
+          "key": "back-heavy",
+          "name": "رجعة طويلة",
+          "brief": "A long step backwards in the middle."
+        },
+        {
+          "key": "forward-run",
+          "name": "تقدّم متصل",
+          "brief": "Mostly forward."
+        },
+        {
+          "key": "long-way",
+          "name": "طريق طويل",
+          "brief": "Four orders that double back."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "ball-drop-floor",
+      "name": "وين تطيح الكورة؟",
+      "description": "كورة تنزل على ألواح مايلة، وكل لوح يمرّرها لطرفه الأوطى وتسقط على اللي تحته. اللاعب يعلّم وين تطيح على الأرض.",
+      "playerSolve": "على كل لوح الكورة تتدحرج للطرف الأوطى وتنزل عمودي على اللي بعده.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "two-boards",
+          "name": "لوحين",
+          "brief": "Two boards."
+        },
+        {
+          "key": "three-boards",
+          "name": "ثلاثة ألواح",
+          "brief": "Three boards."
+        },
+        {
+          "key": "four-boards",
+          "name": "أربعة ألواح",
+          "brief": "Four boards."
+        },
+        {
+          "key": "zigzag",
+          "name": "ذهاب ورجوع",
+          "brief": "Boards that send the ball back and forth."
+        },
+        {
+          "key": "long-boards",
+          "name": "ألواح طويلة",
+          "brief": "Wide boards: long travel."
+        },
+        {
+          "key": "short-boards",
+          "name": "ألواح قصيرة",
+          "brief": "Narrow boards: short hops."
+        }
+      ],
+      "capacity": 120
+    }
+  ]
+}
+```

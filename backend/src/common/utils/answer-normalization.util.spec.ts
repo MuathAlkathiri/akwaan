@@ -100,8 +100,8 @@ describe('normalizeAnswer — golden behaviour', () => {
   describe('numbers', () => {
     it.each([
       ['Western digits', '2018', '2018'],
-      ['Arabic-Indic digits are not folded', '٢٠١٨', '٢٠١٨'],
-      ['Persian digits are not folded', '۲۰۱۸', '۲۰۱۸'],
+      ['Arabic-Indic digits fold to Latin', '٢٠١٨', '2018'],
+      ['Persian digits fold to Latin', '۲۰۱۸', '2018'],
       ['a decimal point splits', '3.14', '3 14'],
       ['a thousands separator splits', '1,000', '1 000'],
       ['digits inside a name', 'iPhone 15', 'iphone 15'],
@@ -110,8 +110,16 @@ describe('normalizeAnswer — golden behaviour', () => {
       expect(normalizeAnswer(input)).toBe(expected);
     });
 
-    it('keeps the same year in two digit systems different', () => {
-      expect(normalizeAnswer('٢٠١٨')).not.toBe(normalizeAnswer('2018'));
+    // Flipped deliberately on 2026-11-30, as this file's header requires: the
+    // owner allowed numeric answers, and a player typing the numeral his
+    // keyboard gives him was being marked wrong. The identity impact is that
+    // two items whose answers differ only in digit script are now seen as the
+    // duplicates they are. Nothing stored depends on this function:
+    // `contentVersionHash` hashes the raw draft fields, and content identity
+    // is recomputed on both sides at screen time.
+    it('reads the same year in either digit system as one answer', () => {
+      expect(normalizeAnswer('٢٠١٨')).toBe(normalizeAnswer('2018'));
+      expect(normalizeAnswer('۲۰۱۸')).toBe(normalizeAnswer('2018'));
     });
   });
 

@@ -21,6 +21,15 @@
  */
 export const ENGINE_AI_PROVIDER = Symbol('ENGINE_AI_PROVIDER');
 
+
+/**
+ * The provider that *draws*. Separate from ENGINE_AI_PROVIDER because the two
+ * are no longer the same supplier: text and vision go to Claude, which does
+ * not generate images, while scene drawing stays with a model that does
+ * (owner, 2026-11-29). A service that needs a picture must inject this slot,
+ * not the text one, or it breaks the day the text provider changes.
+ */
+export const ENGINE_IMAGE_PROVIDER = Symbol('ENGINE_IMAGE_PROVIDER');
 /**
  * Live-provider flag, separate from `CONTENT_ENGINE_ENABLED` on purpose.
  *

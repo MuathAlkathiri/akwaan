@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { getMediaUrl } from "@/lib/api/media-url";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -736,6 +737,120 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
       expect(screen.getByTestId("closest-answer-summary")).toBeTruthy();
       expect(screen.queryByTestId("closest-draft-picture")).toBeNull();
     });
+  });
+
+  it("loads a stored picture from the backend, where relative upload paths live", async () => {
+    renderWorkspace([
+      mockCandidate("cid-1", "كم نسبة شحن هذا الجوال؟", {
+        draft: {
+          prompt: { ar: "كم نسبة شحن هذا الجوال؟" },
+          answerPayload: { mode: "closest", correctValue: 71 },
+          mechanicPayload: { closestSlider: { mode: "between-anchors", min: 0, max: 100, step: 1, leftAnchor: "فاضية", rightAnchor: "مليانة" } },
+          media: { type: "image", assets: [{ url: "/uploads/world-content/content-items/engine-abc.png" }] },
+        } as never,
+      }),
+    ]);
+    await openReview(); fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const src = (await screen.findByTestId("closest-draft-picture")).querySelector("img")?.getAttribute("src") ?? "";
+    expect(src).toMatch(/^https?:\/\/[^/]+\/uploads\/world-content\/content-items\/engine-abc\.png$/);
+    expect(src).toBe(getMediaUrl("/uploads/world-content/content-items/engine-abc.png"));
+  });
+
+  it("shows the drawn picture of a typed or chosen item that no media contract governs", async () => {
+    const picture = { type: "image", assets: [{ url: "https://cdn.example/engine-letters.png" }] };
+    renderWorkspace([
+      mockCandidate("cid-1", "خذ آخر حرف من اسم كل رسمة، بالترتيب من اليمين. وش الكلمة؟", {
+        draft: { prompt: { ar: "خذ آخر حرف" }, answerPayload: { mode: "match", acceptedAnswers: ["ذهب"] }, media: picture } as never,
+      }),
+      mockCandidate("cid-2", "وش عكس الكرم؟", {
+        draft: { prompt: { ar: "وش عكس الكرم؟" }, answerPayload: { mode: "match", acceptedAnswers: ["البخل"] } } as never,
+      }),
+    ]);
+    await openReview(); fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const figure = await screen.findByTestId("draft-picture");
+    expect(figure.querySelector("img")?.getAttribute("src")).toBe("https://cdn.example/engine-letters.png");
+    expect(screen.getByTestId("match-answer-summary")).toBeTruthy();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-2"));
+    await waitFor(() => {
+      expect(screen.getByTestId("match-answer-summary")).toBeTruthy();
+      expect(screen.queryByTestId("draft-picture")).toBeNull();
+    });
+  });
+
+  /**
+   * توب ٥ keeps its answer in `mechanicPayload`, so until 2026-11-30 the
+   * review body fell past every branch and returned null: a reviewer saw the
+   * title and nothing else, and could not judge a single card.
+   */
+  it("shows a Top 5 card's ranks, traps and source", async () => {
+    const payload = {
+      variant: "keep-or-give",
+      title: "أكثر الهدافين في تاريخ الدوري الإنجليزي الممتاز",
+      rankingBasis: "أهداف الدوري الإنجليزي الممتاز وحده منذ موسم 1992-1993",
+      sourceLabel: "ويكيبيديا — قائمة هدافي الدوري الإنجليزي الممتاز",
+      sourceUrl: "https://en.wikipedia.org/wiki/List_of_Premier_League_top_scorers",
+      asOfDate: "2026-09-23",
+      entries: [
+        { id: "t1", label: "تييري هنري", rank: null },
+        { id: "r2", label: "هاري كين", rank: 2 },
+        { id: "r1", label: "آلان شيرر", rank: 1 },
+        { id: "t2", label: "سيرجيو أغويرو", rank: null },
+        { id: "r3", label: "واين روني", rank: 3 },
+        { id: "t3", label: "فرانك لامبارد", rank: null },
+        { id: "r4", label: "محمد صلاح", rank: 4 },
+        { id: "t4", label: "روبي فاولر", rank: null },
+        { id: "r5", label: "آندي كول", rank: 5 },
+        { id: "t5", label: "جيرمين ديفو", rank: null },
+      ],
+    };
+    renderWorkspace([
+      mockCandidate("cid-1", payload.title, {
+        draft: {
+          prompt: { ar: payload.title },
+          answerPayload: { mode: "top_5" },
+          mechanicPayload: payload,
+        } as never,
+      }),
+    ]);
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const body = await screen.findByTestId("top5-answer-summary");
+
+    // Every one of the ten is on screen, whatever order they were handed out
+    // in: a reviewer judges the whole card, not the five that count.
+    for (const entry of payload.entries) {
+      expect(body.textContent).toContain(entry.label);
+    }
+    expect(body.textContent).toContain("5 مرتّبة");
+    expect(body.textContent).toContain("5 فخ");
+
+    // A ranking with no source is an opinion, so both the source and the day
+    // it was read have to be visible without opening anything.
+    const link = body.querySelector("a");
+    expect(link?.getAttribute("href")).toBe(payload.sourceUrl);
+    expect(body.textContent).toContain(payload.asOfDate);
+    expect(body.textContent).toContain(payload.rankingBasis);
+  });
+
+  it("says so when a Top 5 card carries no source", async () => {
+    renderWorkspace([
+      mockCandidate("cid-1", "ترتيب بلا مصدر", {
+        draft: {
+          prompt: { ar: "ترتيب بلا مصدر" },
+          answerPayload: { mode: "top_5" },
+          mechanicPayload: {
+            variant: "keep-or-give",
+            title: "ترتيب بلا مصدر",
+            entries: [{ id: "r1", label: "أول", rank: 1 }],
+          },
+        } as never,
+      }),
+    ]);
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const body = await screen.findByTestId("top5-answer-summary");
+    expect(body.textContent).toContain("بلا مصدر");
+    expect(body.querySelector("a")).toBeNull();
   });
 
   it("blocks approval when duplicate screening is blocking", async () => {

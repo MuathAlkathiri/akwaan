@@ -912,6 +912,16 @@ export const MARHALA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: MARHALA_MODE_KEY,
   version: 1,
   stateSchemaVersion: 1,
+  contentItemIds: (runtimeState) => {
+    try {
+      if (typeof runtimeState.questionJson !== 'string') return [];
+      const question = JSON.parse(runtimeState.questionJson);
+      const id = question?.contentItemId;
+      return typeof id === 'string' && id ? [id] : [];
+    } catch {
+      return [];
+    }
+  },
   currentContentItemId: (runtimeState, roundState) => {
     try {
       if (typeof runtimeState.questionJson !== 'string') return undefined;

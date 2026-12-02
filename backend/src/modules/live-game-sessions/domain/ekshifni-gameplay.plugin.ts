@@ -1,3 +1,4 @@
+import { idsFrom } from './gameplay-content-ids';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
   EKSHIFNI_IMAGE_SAFETY_SECONDS,
@@ -833,6 +834,7 @@ export const EKSHIFNI_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: EKSHIFNI_MODE_KEY,
   version: 1,
   stateSchemaVersion: 1,
+  contentItemIds: idsFrom('imagesJson', 'contentItemId'),
   currentContentItemId: (runtimeState, roundState) => {
     try {
       if (typeof runtimeState.imagesJson !== 'string') return undefined;

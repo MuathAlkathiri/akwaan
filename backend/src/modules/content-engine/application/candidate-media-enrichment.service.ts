@@ -11,10 +11,12 @@ import {
   replaceMediaSlotAsset,
 } from '../domain/candidate-media-plan';
 import {
+  markPhrasesWithoutText,
   DiscoveredMedia,
   licenceNoteOf,
   titleNamesSubject,
 } from '../domain/media-discovery';
+import { familyModalityOf } from './content-engine-review.service';
 import { resolveMediaRequirements } from '../domain/media-requirements';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
 import { MediaDiscoveryService } from './media-discovery.service';
@@ -98,6 +100,9 @@ export class CandidateMediaEnrichmentService {
     const requirements = resolveMediaRequirements({
       mechanicKey: input.mechanicKey,
       scopeKey: input.scopeKey,
+      // Without this an image family under اقرأ خصمك resolves no slot, and
+      // discovery never looks for the picture its question is about.
+      familyModality: familyModalityOf(input.authoring),
     });
     let plan: CandidateMediaSlot[] = input.mediaPlan.map((slot) => ({
       ...slot,
@@ -247,31 +252,40 @@ export class CandidateMediaEnrichmentService {
       }
 
       let found: DiscoveredMedia[];
+      let webAsked = false;
       try {
         const result = await this.discovery.discover({
           subject: intent.subject,
           alternatives: intent.subjectAr ? [intent.subjectAr] : [],
+          // A crest with the club's name written on it is refused by the leak
+          // screen, so searching the plain club name first spends the whole
+          // limit on pictures that cannot be used. Leading with phrasings
+          // that favour the mark alone costs nothing extra — the same limit,
+          // the same vision checks — and changes what is offered first.
+          ...(intent.kind === 'club-or-brand-mark' && intent.mustNotShow.length
+            ? { leadPhrases: markPhrasesWithoutText(intent.subject) }
+            : {}),
           kind: intent.kind,
           limit: ENRICHMENT_DISCOVERY_LIMIT,
         });
         found = result.candidates;
         if (found.length === 0) {
           const fromWeb = await this.webSearch(intent);
-          if (fromWeb.length > 0) {
-            await offer('MEDIA_DISCOVERY_NO_CONFIDENT_MATCH', fromWeb);
-            continue;
-          }
+          webAsked = true;
+          found = fromWeb;
           // "Nobody could be asked" and "nothing exists" need different
           // actions from a reviewer, so they are different reasons.
-          const everyProviderFailed =
-            result.reports.length > 0 &&
-            result.reports.every((report) => report.status === 'failed');
-          wait(
-            everyProviderFailed
-              ? 'MEDIA_DISCOVERY_UNAVAILABLE'
-              : 'MEDIA_DISCOVERY_NO_RESULT',
-          );
-          continue;
+          if (found.length === 0) {
+            const everyProviderFailed =
+              result.reports.length > 0 &&
+              result.reports.every((report) => report.status === 'failed');
+            wait(
+              everyProviderFailed
+                ? 'MEDIA_DISCOVERY_UNAVAILABLE'
+                : 'MEDIA_DISCOVERY_NO_RESULT',
+            );
+            continue;
+          }
         }
       } catch {
         wait('MEDIA_DISCOVERY_UNAVAILABLE');
@@ -290,23 +304,33 @@ export class CandidateMediaEnrichmentService {
           (nameIsEnough &&
             titleNamesSubject(media.title, [intent.subject, intent.subjectAr])),
       );
-      if (confident.length === 0) {
-        await offer('MEDIA_DISCOVERY_NO_CONFIDENT_MATCH', [
-          ...found,
-          ...(await this.webSearch(intent)),
-        ]);
-        continue;
-      }
-      const others = found.filter((media) => !confident.includes(media));
+      // Owner, 2026-11-28: with nothing tied to the subject, the engine takes
+      // its best guess rather than leaving the slot empty — the first picture
+      // a model has looked at and found clear of the answer. The reviewer sees
+      // picture, question and answer side by side before approving, and the
+      // other pictures stay on the slot to swap in. A guess nobody looked at
+      // is never attached.
+      const guessed = confident.length === 0;
+      const pool = guessed
+        ? [...found, ...(webAsked ? [] : await this.webSearch(intent))]
+        : confident;
+      const others = guessed
+        ? []
+        : found.filter((media) => !confident.includes(media));
 
       let attached: DiscoveredMedia | null = null;
       let lastFailure = 'MEDIA_RETRIEVAL_FAILED';
       let downloads = 0;
-      for (const media of confident) {
+      for (const media of pool) {
         // The right subject with its name written across it is a spoiled
         // question; it stays a suggestion, flagged, and the next one is tried.
-        if ((await look(media))?.status === 'leaks') {
+        const seenFirst = await look(media);
+        if (seenFirst?.status === 'leaks') {
           lastFailure = 'MEDIA_ANSWER_VISIBLE';
+          continue;
+        }
+        if (guessed && seenFirst?.status !== 'clear') {
+          lastFailure = 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH';
           continue;
         }
         if (downloads > 0) await this.pause(DEFAULT_PAUSE_MS);
@@ -341,7 +365,7 @@ export class CandidateMediaEnrichmentService {
           },
         );
         const suggestions = await suggest([
-          ...confident.filter((other) => other !== media),
+          ...pool.filter((other) => other !== media),
           ...others,
         ]);
         const seen = looks.get(shown(media));
@@ -370,7 +394,14 @@ export class CandidateMediaEnrichmentService {
         break;
       }
       if (attached === null) {
-        if (lastFailure === 'MEDIA_ANSWER_VISIBLE') {
+        if (guessed) {
+          await offer(
+            lastFailure === 'MEDIA_ANSWER_VISIBLE'
+              ? 'MEDIA_ANSWER_VISIBLE_IN_ALL'
+              : 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH',
+            pool,
+          );
+        } else if (lastFailure === 'MEDIA_ANSWER_VISIBLE') {
           await offer('MEDIA_ANSWER_VISIBLE_IN_ALL', [
             ...found,
             ...(await this.webSearch(intent)),
@@ -394,8 +425,9 @@ export class CandidateMediaEnrichmentService {
   }
 
   /**
-   * Last resort, for the reviewer's eyes only: whatever a general web search
-   * shows. Never attached from here, and a failure is simply no suggestions.
+   * Last resort: whatever a general web search shows. A failure is simply no
+   * suggestions. Since 2026-11-28 a result a model found clear of the answer
+   * may be attached as the engine's best guess.
    */
   private async webSearch(
     intent: CandidateMediaIntent,

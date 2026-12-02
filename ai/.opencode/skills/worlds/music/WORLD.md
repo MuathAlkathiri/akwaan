@@ -41,6 +41,12 @@ Avoid breaking the core experience of music.
   YouTube or downloads audio directly.
 - Signature mechanic: `first_note` (من أول نغمة)
   - **Pre-Auction Clue Rule**: The clue exists to help players decide "How many seconds do I need?". Therefore, **Artist Identity is the DEFAULT anchor** (e.g., `الفنان: [artist]`, `الفنانة: [artist]`, `الفرقة: [group]`). Generic AI-style descriptive filler is strictly forbidden. Year/Album exceptions allowed only when Product-justified.
+  - Exclusive to this World and never on another World's board. Design approved;
+    the mechanic is not built.
+- Board composition (roadmap §3.1, authoritative): four slots — this World's
+  Signature plus the Shared Core, `read-your-opponent` (اقرأ خصمك),
+  `closest` (مين أقرب) and `bomb` (القنبلة). The composition is the invariant,
+  not the slot numbers; nothing may key on a slot number.
 
 This World supplies presentation context only.
 

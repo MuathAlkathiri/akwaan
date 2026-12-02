@@ -39,9 +39,11 @@ import type { AiProvider } from '../ai-agent/domain/ai-provider.interface';
 import {
   CONTENT_ENGINE_ENABLED,
   ENGINE_AI_PROVIDER,
+  ENGINE_IMAGE_PROVIDER,
   ENGINE_EVIDENCE_RETRIEVAL_ENABLED,
   ENGINE_LIVE_PROVIDER_ENABLED,
 } from './domain/content-engine.constants';
+import { AnthropicAiProvider } from './infrastructure/anthropic-ai.provider';
 import { OpenRouterAiProvider } from './infrastructure/openrouter-ai.provider';
 import { WigoloClient } from '../ai-agent/infrastructure/wigolo/wigolo-client';
 import {
@@ -52,6 +54,12 @@ import { WigoloFactEvidenceRetriever } from './infrastructure/wigolo-fact-eviden
 import { EngineImageIngestionService } from './infrastructure/engine-image-ingestion.service';
 import { SvgRasterizer } from './infrastructure/svg-rasterizer';
 import { ComposedVisualService } from './application/composed-visual.service';
+import { DifferenceSceneService } from './application/difference-scene.service';
+import { DifferenceSceneStore } from './infrastructure/difference-scene.store';
+import {
+  EngineDifferenceSceneDocument,
+  EngineDifferenceSceneSchema,
+} from './schemas/engine-difference-scene.schema';
 import { MediaStorageModule } from '../../common/uploads/media-storage.module';
 import { LocalImageStorageService } from '../../common/uploads/local-image-storage.service';
 import { ImageDownloadService } from '../ai-agent/infrastructure/assets/image-download.service';
@@ -145,6 +153,10 @@ import {
         name: EngineMediaLibraryDocument.name,
         schema: EngineMediaLibrarySchema,
       },
+      {
+        name: EngineDifferenceSceneDocument.name,
+        schema: EngineDifferenceSceneSchema,
+      },
     ]),
     // Explicit, though global in the app: the engine's media ingestion needs
     // the R2 mirror token even where the module is compiled on its own.
@@ -180,7 +192,31 @@ import {
           .get<string>('ENGINE_PROVIDER_NAME')
           ?.trim()
           .toLowerCase();
+        // Two suppliers, chosen by configuration so staging and production
+        // can differ by one line: OpenRouter for rehearsal, Claude for the
+        // questions that will actually be approved (owner, 2026-11-29).
+        if (name === 'anthropic') {
+          if (!config.get<string>('ANTHROPIC_API_KEY')?.trim()) return null;
+          return new AnthropicAiProvider(config);
+        }
         if (name !== 'openrouter') return null;
+        if (!config.get<string>('OPENROUTER_API_KEY')?.trim()) return null;
+        return new OpenRouterAiProvider(config);
+      },
+    },
+    {
+      // The drawing slot, always OpenRouter. Claude does not draw, so this
+      // one does not follow ENGINE_PROVIDER_NAME: a deployment that moves
+      // text to Claude keeps its scenes.
+      provide: ENGINE_IMAGE_PROVIDER,
+      inject: [ConfigService],
+      useFactory: (config: ConfigService): AiProvider | null => {
+        const truthy = (key: string) =>
+          ['true', '1', 'yes', 'on'].includes(
+            config.get<string>(key)?.trim().toLowerCase() ?? '',
+          );
+        if (!truthy(CONTENT_ENGINE_ENABLED)) return null;
+        if (!truthy(ENGINE_LIVE_PROVIDER_ENABLED)) return null;
         if (!config.get<string>('OPENROUTER_API_KEY')?.trim()) return null;
         return new OpenRouterAiProvider(config);
       },
@@ -236,6 +272,8 @@ import {
     // مركّب الصور: pictures the engine draws itself.
     SvgRasterizer,
     ComposedVisualService,
+    DifferenceSceneStore,
+    DifferenceSceneService,
     CandidateMediaReviewService,
     {
       // Image discovery is fail-closed like the provider slots above: with the

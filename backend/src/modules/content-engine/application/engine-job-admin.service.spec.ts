@@ -1,4 +1,5 @@
 import { ConfigService } from '@nestjs/config';
+import { TOP5_SLUG } from '../../world-content/domain/world-content.constants';
 import {
   ChallengeAnswerMode,
   WorldChallengeSlotKey,
@@ -177,7 +178,11 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
     },
   );
 
-  it.each(['top-5'])(
+  // توب ٥ stood here until 2026-11-30, when it became generatable: every
+  // family of it is composed from a ranked table the engine holds, so the
+  // mechanic needed an answer mode even though the model never authors one.
+  // A mechanic with no authored answer mode at all takes its place.
+  it.each(['odd-piece'])(
     'keeps %s authoring-resolvable but blocks generation capability',
     async (mechanicKey) => {
       const { service, budget } = build(mechanicKey);
@@ -196,6 +201,24 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
       expect(budget.estimate).not.toHaveBeenCalled();
     },
   );
+
+  /**
+   * توب ٥ became generatable on 2026-11-30, and this is the assertion that
+   * says so. It had been the example of a mechanic the engine could not
+   * author, which was true while nothing could produce its payload: five
+   * ranks with no repeat, five traps, an objective basis, a source and an
+   * as-of date. A model asked for that invents the ranking and invents a URL
+   * under it. The engine composes it from a table it holds instead.
+   */
+  it('authors توب ٥, because the engine composes it rather than writing it', async () => {
+    const { service } = build(TOP5_SLUG);
+
+    const result = await service.preflight(request(TOP5_SLUG));
+
+    expect(result.resolvable).toBe(true);
+    expect(result.generatorSupported).toBe(true);
+    expect(result.diagnostic?.code).not.toBe('MECHANIC_NOT_GENERATABLE');
+  });
 
   it('returns the resolver blocker for retained-inactive Rakkibha', async () => {
     const budget = {
@@ -239,7 +262,7 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
     expect(result.diagnostic).toBeUndefined();
   });
 
-  it.each(['top-5'])(
+  it.each(['odd-piece'])(
     'rejects unsupported %s before job persistence when preflight is skipped',
     async (mechanicKey) => {
       const jobs = {
@@ -424,7 +447,7 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
       expect(options.specVersion).toBe(GENERATION_SPEC_VERSION);
       expect(options.limits).toMatchObject({
         minTargetCount: 1,
-        maxTargetCount: 10,
+        maxTargetCount: 40,
         maxBatchGuidanceLength: 1000,
       });
 

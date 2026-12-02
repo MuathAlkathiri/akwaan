@@ -75,7 +75,7 @@ export function DiscountCodesScreen() {
                   <TableCell className="font-mono font-bold">
                     {code.code}
                   </TableCell>
-                  <TableCell className="tabular-nums">
+                  <TableCell className="akwaan-numeral">
                     {discountLabel(code)}
                   </TableCell>
                   <TableCell>
@@ -89,10 +89,10 @@ export function DiscountCodesScreen() {
                       {STATUS_LABEL[status]}
                     </span>
                   </TableCell>
-                  <TableCell className="tabular-nums">
+                  <TableCell className="akwaan-numeral">
                     {usageLabel(code)}
                   </TableCell>
-                  <TableCell className="tabular-nums">
+                  <TableCell className="akwaan-numeral">
                     {code.expiresAt
                       ? new Intl.DateTimeFormat("ar-SA-u-nu-latn", {
                           dateStyle: "medium",

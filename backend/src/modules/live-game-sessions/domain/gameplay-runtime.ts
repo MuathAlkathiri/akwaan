@@ -102,6 +102,20 @@ export interface GameplayRuntimeState {
    */
   presentationActivatedAt?: string | null;
   /**
+   * The public Scope name of each content item this runtime plays, by item id.
+   *
+   * Written once when the runtime is created and never again. The snapshot is
+   * synchronous and reaches no database, and the Scope badge on the question
+   * card has to change from question to question inside one challenge — so
+   * the names are resolved at launch, when a lookup is free, rather than
+   * while a match is running.
+   *
+   * Absent for a runtime created before this existed, and for a mechanic
+   * whose rounds are not authored items. The card then shows no badge, which
+   * is what the frontend already does with no name.
+   */
+  scopeNameByItemId?: Record<string, string>;
+  /**
    * Surfaces that have acknowledged they can present the gameplay since launch.
    *
    * Kept as identity-keyed provenance so a specific acknowledged connection can
@@ -193,6 +207,7 @@ export class GameplayRuntime {
     now: Date;
     expiresAt: Date;
     initialState?: GameplayModeState;
+    scopeNameByItemId?: Record<string, string>;
   }): GameplayRuntime {
     const id = input.id ?? randomUUID();
     const context = {
@@ -219,6 +234,10 @@ export class GameplayRuntime {
         events: [],
         createdAt: input.now,
         expiresAt: input.expiresAt,
+        ...(input.scopeNameByItemId &&
+        Object.keys(input.scopeNameByItemId).length
+          ? { scopeNameByItemId: input.scopeNameByItemId }
+          : {}),
       },
       input.plugin,
     );
@@ -229,6 +248,19 @@ export class GameplayRuntime {
       input.now,
     );
     return runtime;
+  }
+
+  /**
+   * Names the Scope of every item this runtime plays, once, at creation.
+   *
+   * Called before the runtime is persisted and never after: these names are a
+   * snapshot of what the Scopes were called when the challenge launched, and
+   * a later rename must not rewrite a match in progress — the same rule the
+   * Match projection already follows for World names.
+   */
+  attachScopeNames(scopeNameByItemId: Record<string, string>): void {
+    if (!Object.keys(scopeNameByItemId).length) return;
+    this.state.scopeNameByItemId = { ...scopeNameByItemId };
   }
 
   static restore(

@@ -22,6 +22,8 @@ import {
   CandidateGeneratorService,
   OUTPUT_TOKENS_PER_CANDIDATE,
   estimateGenerationPromptTokens,
+  IMAGE_INTENT_SCHEMA_FIELDS,
+  imageIntentFrom,
 } from './candidate-generator.service';
 import { ResolvedAuthoringContext } from './authoring-context.service';
 import { promptVersionFor } from '../domain/generation-specification';
@@ -223,7 +225,7 @@ describe('settling the grid of a derived مين أقرب answer', () => {
 
     it('tells the model when to use it and to stay off the centre', () => {
       expect(CLOSEST_TASK_GUIDANCE).toMatch(/TWO SLIDERS/);
-      expect(CLOSEST_TASK_GUIDANCE).toMatch(/position-estimation/);
+      expect(CLOSEST_TASK_GUIDANCE).toMatch(/SLIDER: between-anchors/);
       expect(CLOSEST_TASK_GUIDANCE).toMatch(/middle fifth/);
     });
   });
@@ -666,7 +668,7 @@ describe('originality guidance reaches every mechanic', () => {
       expect(prompt.endsWith(ORIGINALITY_GUIDANCE)).toBe(true);
     });
 
-    it('asks for three options and no Steal/Trust estimate', () => {
+    it('asks for four options and no Steal/Trust estimate', () => {
       const item = (
         (MOVING_XO_CANDIDATE_SCHEMA.properties as Record<string, unknown>)
           .candidates as {
@@ -681,6 +683,9 @@ describe('originality guidance reaches every mechanic', () => {
       ).items;
       expect(item.required).toEqual([
         'concept',
+        // The picture fields, shared by every mechanic: إكس أو الحسم carries
+        // image families too, and inherits them from اقرأ خصمك's schema.
+        ...IMAGE_INTENT_SCHEMA_FIELDS,
         'prompt',
         'options',
         'correctOptionId',
@@ -689,8 +694,8 @@ describe('originality guidance reaches every mechanic', () => {
       ]);
       expect(item.properties).not.toHaveProperty('estimatedConfidence');
       expect(item.properties.options).toMatchObject({
-        minItems: 3,
-        maxItems: 3,
+        minItems: 4,
+        maxItems: 4,
       });
       // The اقرأ خصمك schema it is built from is left as it was.
       expect(JSON.stringify(RYO_CANDIDATE_SCHEMA)).toContain(
@@ -808,6 +813,11 @@ describe('buildPrompt', () => {
       multiple_choice: 'mc-v2',
       closest: 'closest-v3',
       match: 'combo-v1',
+      // توب ٥ has a version and no schema, which is the point of it: every
+      // family of it is composed from a ranked table, the batch is fully
+      // composed, and the model is never called. The version exists only so
+      // the request hash changes when the composition does.
+      top_5: 'top5-v1',
     });
     expect(RYO_CANDIDATE_SCHEMA).toBeDefined();
     expect(CLOSEST_CANDIDATE_SCHEMA).toBeDefined();
@@ -889,7 +899,10 @@ describe('generator capability guard', () => {
         jobId: 'job-unsupported',
         leaseEpoch: 1,
         attempt: 1,
-        context: context({ mechanicKey: 'top-5' }),
+        // Any mechanic absent from MECHANIC_ANSWER_MODES. توب ٥ stood here
+        // until 2026-11-30, when it became generatable: every family of it is
+        // composed from a ranked table the engine holds.
+        context: context({ mechanicKey: 'guess-your-teammate' }),
         count: 1,
       }),
     ).rejects.toMatchObject({ code: 'MECHANIC_NOT_GENERATABLE' });
@@ -1438,6 +1451,170 @@ describe('Phase A generation contract in CandidateGeneratorService', () => {
       expect(estimateGenerationPromptTokens('')).toBe(0);
       expect(estimateGenerationPromptTokens('   ')).toBe(0);
       expect(estimateGenerationPromptTokens('سحاب')).toBe(2);
+    });
+  });
+});
+
+/**
+ * The picture a question is about, on a mechanic that is not القنبلة.
+ *
+ * An image family is a property of the family, so «قميص أي موسم» needs its
+ * shirt under مين أقرب exactly as under القنبلة. Before these fields existed
+ * the model was never asked what the picture showed on those mechanics, and
+ * discovery had nothing to search for: sixty-one image-family slots across
+ * اقرأ خصمك, الكومبو and مين أقرب could only ever be finished by a hand upload.
+ */
+describe('the image a non-Bomb candidate is about', () => {
+  const schemaItem = (schema: Record<string, unknown>) =>
+    (
+      schema.properties as {
+        candidates: {
+          items: { required: string[]; properties: Record<string, unknown> };
+        };
+      }
+    ).candidates.items;
+
+  it.each([
+    ['اقرأ خصمك', RYO_CANDIDATE_SCHEMA],
+    ['مين أقرب', CLOSEST_CANDIDATE_SCHEMA],
+    ['الكومبو', COMBO_CANDIDATE_SCHEMA],
+    ['إكس أو الحسم', MOVING_XO_CANDIDATE_SCHEMA],
+  ])('asks %s for the picture, every field of it required', (_name, schema) => {
+    const item = schemaItem(schema);
+    for (const field of IMAGE_INTENT_SCHEMA_FIELDS) {
+      expect(item.properties).toHaveProperty(field);
+      // OpenAI's strict mode rejects a schema whose properties hold a key its
+      // `required` omits — with HTTP 400, before any inference runs. So the
+      // fields are required and emptiness is the way to say "no picture".
+      expect(item.required).toContain(field);
+    }
+  });
+
+  it('lets the empty subject stand for "this question is not about a picture"', () => {
+    expect(
+      imageIntentFrom({
+        imageSubject: '',
+        imageKind: '',
+        imageMustNotShow: [],
+        imageAltText: '',
+      }),
+    ).toBeUndefined();
+    expect(imageIntentFrom({})).toBeUndefined();
+  });
+
+  it('files the intent under the one slot the media contract registers', () => {
+    const intent = imageIntentFrom({
+      imageSubject: 'FC Barcelona',
+      imageSubjectAr: 'برشلونة',
+      imageKind: 'club-or-brand-mark',
+      imageMustNotShow: ['the club name printed on the shirt', '  '],
+      imageAltText: 'قميص نادٍ بخطوط رأسية',
+    });
+    // `mediaIntentOf` matches an intent to a slot by key: filed under any
+    // other name it reads as absent and the picture is never searched for.
+    expect(intent).toEqual({
+      slotKey: 'item-image',
+      subject: 'FC Barcelona',
+      subjectAr: 'برشلونة',
+      kind: 'club-or-brand-mark',
+      mustNotShow: ['the club name printed on the shirt'],
+      altText: 'قميص نادٍ بخطوط رأسية',
+    });
+  });
+
+  it('keeps an item whose kind is unrecognised, as "other"', () => {
+    // A kind only tunes the search. Losing a good question over it would be a
+    // worse trade than searching a little less well.
+    expect(imageIntentFrom({ imageSubject: 'Ajax', imageKind: 'crest' })?.kind).toBe(
+      'other',
+    );
+  });
+
+  const parseAs = (mode: string, items: unknown[], mechanicKey?: string) =>
+    (
+      service() as unknown as {
+        parse: (
+          raw: string,
+          count: number,
+          mode: string,
+          options?: { mechanicKey?: string },
+        ) => { authoring?: Record<string, unknown> }[];
+      }
+    ).parse(
+      JSON.stringify({ candidates: items }),
+      items.length,
+      mode,
+      mechanicKey ? { mechanicKey } : undefined,
+    );
+
+  const picture = {
+    imageSubject: 'FC Barcelona',
+    imageSubjectAr: 'برشلونة',
+    imageKind: 'club-or-brand-mark',
+    imageMustNotShow: ['the season printed on the shirt'],
+    imageAltText: 'قميص نادٍ',
+  };
+  const noPicture = {
+    imageSubject: '',
+    imageSubjectAr: '',
+    imageKind: '',
+    imageMustNotShow: [],
+    imageAltText: '',
+  };
+
+  /** The shortest item اقرأ خصمك parses: the picture fields are what is under test. */
+  const mcItem = () => ({
+    concept: 'People misremember which season this shirt belongs to.',
+    prompt: 'هذا القميص من أي موسم؟',
+    options: [
+      { id: 'a', label: '2008-09' },
+      { id: 'b', label: '2010-11' },
+    ],
+    correctOptionId: 'a',
+    distractorRationale: [{ optionId: 'b', why: 'The treble season is louder in memory.' }],
+    estimatedConfidence: { band: 'even', why: 'Two shirts look alike.' },
+    factualClaims: ['Barcelona wore this shirt in 2008-09.'],
+  });
+
+  it('carries the intent through اقرأ خصمك, and leaves a text item without one', () => {
+    const [shirt, text] = parseAs('multiple_choice', [
+      { ...mcItem(), ...picture },
+      { ...mcItem(), ...noPicture },
+    ]);
+    expect(shirt.authoring?.mediaIntent).toMatchObject({
+      slotKey: 'item-image',
+      subject: 'FC Barcelona',
+    });
+    expect(text.authoring).not.toHaveProperty('mediaIntent');
+  });
+
+  it('carries the intent through مين أقرب', () => {
+    const [item] = parseAs('closest', [{ ...closestItem(), ...picture }]);
+    expect(item.authoring?.mediaIntent).toMatchObject({
+      slotKey: 'item-image',
+      subjectAr: 'برشلونة',
+    });
+  });
+
+  it('carries the intent through الكومبو', () => {
+    const [item] = parseAs(
+      'match',
+      [
+        {
+          concept: 'The shirt of a season people remember',
+          comboStage: 2,
+          stageJustification: 'A follower of the Scope places the season.',
+          prompt: 'هذا القميص من أي موسم؟',
+          acceptedAnswers: ['2008-09'],
+          factualClaims: ['Barcelona wore this shirt in 2008-09.'],
+          ...picture,
+        },
+      ],
+      'combo',
+    );
+    expect(item.authoring?.mediaIntent).toMatchObject({
+      slotKey: 'item-image',
+      kind: 'club-or-brand-mark',
     });
   });
 });

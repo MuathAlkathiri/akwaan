@@ -1,3 +1,4 @@
+import { nestedContentIdsIn } from './gameplay-content-ids';
 import { matchSpokenAnswer } from '../../../common/utils/spoken-answer-matching.util';
 import {
   GameplayCommandPayload,
@@ -346,6 +347,8 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: BOMB_MODE_KEY,
   version: 1,
   stateSchemaVersion: 1,
+  contentItemIds: (runtimeState) =>
+    nestedContentIdsIn(runtimeState.questionsJson, 'items', 'id'),
   currentContentItemId: (runtimeState, roundState) => {
     try {
       const questions = JSON.parse(String(runtimeState.questionsJson));

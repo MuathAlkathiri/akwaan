@@ -1,6 +1,8 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  ArrayMaxSize,
+  IsArray,
   IsIn,
   IsInt,
   IsOptional,
@@ -17,6 +19,7 @@ import {
 } from '../domain/content-engine.constants';
 import {
   BATCH_INTENT_ID_PATTERN,
+  MAX_SELECTED_FAMILY_KEYS,
   MAX_BATCH_GUIDANCE_LENGTH,
   RYO_REQUESTED_DIFFICULTIES,
 } from '../domain/generation-specification';
@@ -73,6 +76,19 @@ export class EnginePreflightRequestDto {
   @IsString()
   @Matches(BATCH_INTENT_ID_PATTERN)
   batchIntentId?: string;
+
+  @ApiPropertyOptional({
+    type: [String],
+    example: ['lineup-flags', 'squad-edition'],
+    description:
+      'The canonical families this batch may draw from. Omitted, the allocator chooses as usual. Send the same value to Preflight and Submit: it is part of the specification the plan is seeded from.',
+  })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(MAX_SELECTED_FAMILY_KEYS)
+  @IsString({ each: true })
+  @MaxLength(120, { each: true })
+  familyKeys?: string[];
 }
 
 export class EngineJobRequestDto extends EnginePreflightRequestDto {

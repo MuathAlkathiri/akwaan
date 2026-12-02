@@ -175,6 +175,9 @@ describe('a live session plays challenges in sequence', () => {
         } as never,
       ),
       publisher as never,
+      // The Scope badge reads this; this suite plays no authored items, so
+      // it answers empty and no name is attached.
+      { nameByItemId: async () => ({}) } as never,
     );
   });
 

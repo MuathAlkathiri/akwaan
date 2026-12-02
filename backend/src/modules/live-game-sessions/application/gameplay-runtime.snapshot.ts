@@ -93,6 +93,22 @@ export interface GameplayRuntimeSnapshot {
   sessionId: string;
   status: string;
   revision: number;
+  /**
+   * The Scope the question on screen came from — not the challenge's Scope,
+   * which does not exist: one challenge draws from several, and the badge
+   * changes from question to question.
+   *
+   * «مين فاز بنهائي 2014؟» has three right answers depending on the Scope,
+   * and a player reading one sentence on a shared screen has nothing else to
+   * tell them which was meant.
+   *
+   * Public name only, by design: this snapshot is read by every surface
+   * including a player's phone, and a Scope's description and image are not
+   * the phone's business. Absent when no question is showing, when the
+   * mechanic's round is not an authored item, or for a runtime created
+   * before names were attached — the card then shows no badge.
+   */
+  scope?: { name: string } | null;
   mode: { key: string; version: number; stateSchemaVersion: number };
   modeState: Record<string, string | number | boolean | null>;
   /**
@@ -364,6 +380,11 @@ export class GameplayRuntimeSnapshotMapper {
       state.runtimeState,
       projectedRound ?? {},
     );
+    // Named at launch and read here, because the snapshot is synchronous and
+    // the badge has to follow the question rather than the challenge.
+    const scopeName = currentContentItemId
+      ? state.scopeNameByItemId?.[currentContentItemId]
+      : undefined;
     const currentItem =
       state.modeKey === 'bomb' && projectedRound?.phase === 'presenting'
         ? {
@@ -496,6 +517,7 @@ export class GameplayRuntimeSnapshotMapper {
         : undefined,
       currentItem,
       ...(currentContentItemId ? { currentContentItemId } : {}),
+      ...(scopeName ? { scope: { name: scopeName } } : {}),
       prompt:
         typeof projectedRound?.prompt === 'string'
           ? projectedRound.prompt

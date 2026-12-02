@@ -915,6 +915,14 @@ Islamic geometric patterns, Persian tilework, butterfly wings, snowflake crystal
 | 12 | `overlapping-boundary-trace` | تداخل الأشكال والمسارات المغلقة | EXCELLENT | GOOD | GOOD | EXCELLENT | Image (Vector) | MC, Closest (count/area) |
 | 13 | `visual-closure-fragment` | التعرف عبر الاكتمال البصري | EXCELLENT | EXCELLENT | EXCELLENT | DO_NOT_FORCE | Image (Macro) | MC, Match |
 | 14 | `visual-asymmetry-detection` | ملاحظة كسر التناظر | EXCELLENT | EXCELLENT | GOOD | GOOD | Image | MC, Closest (angle) |
+| 15 | `length-illusion-ratio` | كم طوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | 1D Slider (share of 100) |
+| 16 | `count-changes` | كم شي تغيّر؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (1–4) |
+| 17 | `bomb-what-is-it` | وش هذا؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 18 | `clutter-count` | كم شكل منها؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (شكل) |
+| 19 | `grid-squares` | كم مربع في الشبكة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (مربع) |
+| 20 | `dots-estimate` | كم نقطة حمراء؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (نقطة) |
+| 21 | `odd-one-place` | وين الشكل المختلف؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
+| 22 | `lines-meet` | وين يتقاطعون؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 
 ---
 
@@ -997,3 +1005,822 @@ The Puzzle Family Library is an authoring contract. It evolves through deliberat
 4. **Mechanic Feasibility:** Must have at least 2 mechanics rated `GOOD` or `EXCELLENT`.
 5. **Human Product Sign-Off:** Canonical promotion requires formal Human Product Review approval.
 6. **Generator Write Protection:** Content generation scripts must strictly read from the registered library and **NEVER** write or declare new canonical Families during batch authoring.
+
+---
+
+## Composed families — مركّب الصور (owner decision 2026-11-26)
+
+The families of this Scope need a picture. The engine **draws** the ones
+listed here itself (`size-distortion-illusion`, `spot-the-difference`, `visual-match-scan`, `reflection-fidelity`, `overlapping-boundary-trace`, `visual-closure-fragment`, `visual-asymmetry-detection`): the picture, the question, the three options and the
+right answer are all made from one seed, so the answer is correct by
+construction. No model writes them and no model is paid for them.
+
+All three are built on the library of drawn everyday things
+(`backend/assets/drawn-things` — an animal, a fruit, a tool, each with its
+Arabic name). «ظل مين» — the owner's approved angle — is the `shadow` template
+of `visual-closure-fragment`. A drawing whose shadow is nearly the same as
+several others' (a ball, a biscuit) is never asked by its shadow, and no two
+options of a shadow question cast one shadow.
+
+Each drawn family asks its picture in more than one way — its **templates**
+(`variants` below). The keys must match the composer's own list
+(`COMPOSED_PUZZLE_VARIANTS`); a test holds the two together.
+
+They are generated for إكس أو المتحرك only. Every other family of the library
+stays in it with its ratings and is **paused** until the composer can draw it:
+nothing is deleted, and a family returns by removing its `status` below.
+
+## Every challenge, drawn — owner decision 2026-11-27
+
+The owner asked that every Puzzles Scope serve all four challenges. The engine
+draws these families itself and proves each answer from its own drawing; none
+is shared between إكس أو and اقرأ خصمك: `length-illusion-ratio` (مين أقرب), `count-changes` (اقرأ خصمك), `bomb-what-is-it` (القنبلة).
+
+القنبلة asks a drawing by name only when the drawing is listed in
+`backend/assets/drawn-things/bomb-names.txt` with every name a player may type
+for it. Numbers are accepted in Western digits, Arabic digits and words.
+
+## Machine-Readable Family Catalog
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "puzzles.observation-illusions",
+  "families": [
+    {
+      "familyKey": "hidden-detail",
+      "name": "التفصيلة المخفية والتمويه",
+      "description": "التفصيلة المخفية والتمويه",
+      "playerSolve": "التفصيلة المخفية والتمويه",
+      "modality": "visual-perceptual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "GOOD",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "LIMITED",
+        "closest": "LIMITED"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "Library V1; needs a picture the composer cannot draw yet."
+    },
+    {
+      "familyKey": "figure-ground-reversal",
+      "name": "انعكاس الشكل والأرضية والفضاء السلبي",
+      "description": "انعكاس الشكل والأرضية والفضاء السلبي",
+      "playerSolve": "انعكاس الشكل والأرضية والفضاء السلبي",
+      "modality": "visual-perceptual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "Library V1; needs a picture the composer cannot draw yet."
+    },
+    {
+      "familyKey": "illusory-contour",
+      "name": "الحدود والأشكال الوهمية",
+      "description": "الحدود والأشكال الوهمية",
+      "playerSolve": "الحدود والأشكال الوهمية",
+      "modality": "visual-perceptual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "GOOD",
+        "bomb": "EXCELLENT",
+        "closest": "LIMITED"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "Library V1; needs a picture the composer cannot draw yet."
+    },
+    {
+      "familyKey": "size-distortion-illusion",
+      "name": "خداع الحجم والأبعاد",
+      "description": "خطان أو دائرتان يخدع العين حجمهم بسبب اللي حولهم: إما متساويين فعلًا، أو اللي يبان أصغر هو الأكبر. المحرك يرسم بقياسات يعرفها.",
+      "playerSolve": "الحكم على الحجم نفسه مو على شكله.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "arrow-lines",
+          "name": "خطين بأسهم",
+          "brief": "Two lines with fins pointing in and out; which is longer, or equal."
+        },
+        {
+          "key": "surrounded-circles",
+          "name": "دائرتين وحولهم دوائر",
+          "brief": "Two circles among big and small neighbours; which is bigger, or equal."
+        },
+        {
+          "key": "tall-or-wide",
+          "name": "واقف ونايم",
+          "brief": "An upright line on a flat one; which is longer, or equal."
+        }
+      ],
+      "capacity": 60,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent",
+        "closest"
+      ]
+    },
+    {
+      "familyKey": "color-contrast-illusion",
+      "name": "خداع اللون والسطوع",
+      "description": "خداع اللون والسطوع",
+      "playerSolve": "خداع اللون والسطوع",
+      "modality": "visual-perceptual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "Library V1; needs a picture the composer cannot draw yet."
+    },
+    {
+      "familyKey": "perspective-depth-trap",
+      "name": "فخ المنظور والعمق",
+      "description": "فخ المنظور والعمق",
+      "playerSolve": "فخ المنظور والعمق",
+      "modality": "visual-perceptual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "GOOD"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "Library V1; needs a picture the composer cannot draw yet."
+    },
+    {
+      "familyKey": "impossible-object-perception",
+      "name": "المجسمات والتراكيب المستحيلة",
+      "description": "المجسمات والتراكيب المستحيلة",
+      "playerSolve": "المجسمات والتراكيب المستحيلة",
+      "modality": "visual-perceptual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Library V1; needs a picture the composer cannot draw yet."
+    },
+    {
+      "familyKey": "count-in-clutter",
+      "name": "العدّ البصري في الزحام",
+      "description": "العدّ البصري في الزحام",
+      "playerSolve": "العدّ البصري في الزحام",
+      "modality": "visual-perceptual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "LIMITED",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "Library V1; needs a picture the composer cannot draw yet."
+    },
+    {
+      "familyKey": "spot-the-difference",
+      "name": "الفروقات بين المشهدين",
+      "description": "صورتان مرقّمتان في كل واحدة مجموعة أشياء مرسومة، وبينهما فرق واحد: شي اختفى، أو انضاف، أو انبدل. المحرك يرسم الصورتين ويعرف الفرق.",
+      "playerSolve": "مقارنة صورتين وتسمية الشيء المختلف.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "LIMITED"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "vanished",
+          "name": "وش اللي اختفى",
+          "brief": "Nine things, then eight of them moved around; name the one that is gone."
+        },
+        {
+          "key": "appeared",
+          "name": "وش الجديد",
+          "brief": "Eight things, then the same eight moved around with a ninth; name the newcomer."
+        },
+        {
+          "key": "replaced",
+          "name": "وش اللي انبدل",
+          "brief": "Nothing moves; one thing gives its place to another; name the one that left."
+        }
+      ],
+      "capacity": 300,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent",
+        "closest"
+      ]
+    },
+    {
+      "familyKey": "visual-match-scan",
+      "name": "المطابقة البصرية الدقيقة",
+      "description": "لوحة فيها خمس عشرة رسمة لأشياء معروفة، والمطلوب مسحها بالعين: أي رسمة تكررت، أو أي وحدة ما لها توأم، أو أي شي مو موجود. المحرك يرتّب اللوحة ويعرف الجواب.",
+      "playerSolve": "مسح اللوحة بالعين والمطابقة بين الرسمات.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "duplicate",
+          "name": "تكررت مرتين",
+          "brief": "Fourteen different things and one of them a second time; name it."
+        },
+        {
+          "key": "absent",
+          "name": "مو موجود",
+          "brief": "Fifteen things; of three named, one is not on the board."
+        },
+        {
+          "key": "no-twin",
+          "name": "ما لها توأم",
+          "brief": "Seven pairs and one thing on its own; name it."
+        }
+      ],
+      "capacity": 300,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "reflection-fidelity",
+      "name": "انعكاس المرآة والمسطحات",
+      "description": "شي معكوس في المراية: ساعة عقارب بدون أرقام، أو صف أشياء مرسومة وتحته ثلاثة صفوف. المحرك يحسب الانعكاس الصحيح.",
+      "playerSolve": "عكس المراية في الذهن.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "GOOD"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match",
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "mirror-clock",
+          "name": "ساعة في المراية",
+          "brief": "A clock as a mirror shows it; what the true time is."
+        },
+        {
+          "key": "true-mirror",
+          "name": "أي صف في المراية",
+          "brief": "Which of three rows is what a mirror beside the row would show."
+        }
+      ],
+      "capacity": 200,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent",
+        "closest"
+      ]
+    },
+    {
+      "familyKey": "overlapping-boundary-trace",
+      "name": "تداخل الأشكال والمسارات المغلقة",
+      "description": "أربعة أشياء مرسومة فوق بعض في كومة وحدة، كل واحد يغطي جزء من غيره. المحرك يعرف ترتيبها.",
+      "playerSolve": "قراءة مين يغطي مين.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "GOOD",
+        "bomb": "GOOD",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "on-top",
+          "name": "فوق الكل",
+          "brief": "Which thing nothing covers."
+        },
+        {
+          "key": "at-bottom",
+          "name": "تحت الكل",
+          "brief": "Which thing covers nothing."
+        }
+      ],
+      "capacity": 300,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent",
+        "closest"
+      ]
+    },
+    {
+      "familyKey": "visual-closure-fragment",
+      "name": "التعرف عبر الاكتمال البصري",
+      "description": "رسمة لشيء معروف من حياتنا يظهر منها ما يكفي بالكاد: ظلها الأسود، أو لقطة مقرّبة منها، أو نصفها والنصف الثاني مغطّى. المحرك يأخذ الرسمة من مكتبته ويعرف اسمها.",
+      "playerSolve": "التعرّف على الشيء من جزء منه.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "shadow",
+          "name": "ظل مين",
+          "brief": "The thing's black shadow only; which thing is it."
+        },
+        {
+          "key": "close-up",
+          "name": "صورة مقرّبة",
+          "brief": "A close-up window on the middle of the thing; which thing is it."
+        },
+        {
+          "key": "half-hidden",
+          "name": "نصّه مغطّى",
+          "brief": "Half of the thing behind a wall; which thing is it."
+        },
+        {
+          "key": "upside-down",
+          "name": "مقلوب",
+          "brief": "The thing drawn upside down; which thing is it."
+        },
+        {
+          "key": "shattered",
+          "name": "متكسّر",
+          "brief": "The drawing cut into tiles and dealt back with every tile out of place; which thing is it."
+        }
+      ],
+      "capacity": 500,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "visual-asymmetry-detection",
+      "name": "ملاحظة كسر التناظر",
+      "description": "لوحة يقسمها خط: نصفها الأيمن صورة مراية لنصفها الأيسر إلا في مكان واحد. المحرك يبني اللوحة ويعرف وين الكسر.",
+      "playerSolve": "مقارنة نصفين متناظرين.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "GOOD"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "intruder",
+          "name": "الدخيل",
+          "brief": "One thing on the right has no mirror partner on the left; name it."
+        },
+        {
+          "key": "missing",
+          "name": "الناقص",
+          "brief": "One place on the right is empty; name what should be there."
+        }
+      ],
+      "capacity": 300,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent",
+        "closest"
+      ]
+    },
+    {
+      "familyKey": "length-illusion-ratio",
+      "name": "كم طوله؟",
+      "description": "خطين أو دائرتين، الأحمر طوله 100، وحولهم رسم يخدع العين (أسهم، قضبان، دوائر). المطلوب طول الأزرق. المحرك يحدد النسبة قبل الرسم.",
+      "playerSolve": "تجاهل الخدعة ومقارنة الطولين وحدهم.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "arrows",
+          "name": "الأسهم",
+          "brief": "Two lines with fins that stretch the shorter and shrink the longer."
+        },
+        {
+          "key": "rails",
+          "name": "القضبان",
+          "brief": "Two bars between converging rails; the longer sits low."
+        },
+        {
+          "key": "circles",
+          "name": "الدوائر",
+          "brief": "Two discs ringed by big or small circles."
+        }
+      ],
+      "capacity": 150
+    },
+    {
+      "familyKey": "count-changes",
+      "name": "كم شي تغيّر؟",
+      "description": "صورتين لنفس اللوحة وما تحرك شي، وبين واحد وأربع مربعات تغيرت (شي اختفى أو انضاف أو تبدل). المطلوب العدد. المحرك يغير ويعد.",
+      "playerSolve": "مقارنة المربعات واحد واحد وعد المختلف.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "mixed",
+          "name": "منوعة",
+          "brief": "Things gone, come and replaced."
+        },
+        {
+          "key": "same-kind",
+          "name": "من نفس النوع",
+          "brief": "A thing replaced by another of its kind."
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "bomb-what-is-it",
+      "name": "وش هذا؟",
+      "description": "رسمة لشي معروف، يظهر ظلها أو جزء مكبر منها أو نصها أو مقلوبة. المطلوب اسمها مكتوب، والمحرك يقبل كل الأسماء اللي في قائمة الأسماء المعتمدة.",
+      "playerSolve": "التعرف على الشي من جزء منه.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "shadow",
+          "name": "الظل",
+          "brief": "Its shadow only."
+        },
+        {
+          "key": "close-up",
+          "name": "مكبّر",
+          "brief": "A window on part of it."
+        },
+        {
+          "key": "half-hidden",
+          "name": "نصه مغطى",
+          "brief": "Half behind a wall."
+        },
+        {
+          "key": "upside-down",
+          "name": "مقلوب",
+          "brief": "Upside down."
+        }
+      ],
+      "capacity": 400
+    },
+    {
+      "familyKey": "clutter-count",
+      "name": "كم شكل منها؟",
+      "description": "أشكال كثيرة متداخلة من أنواع مختلفة، والسؤال عن نوع واحد منها. الجواب عددها، والمحرك يرسمها ويعرف كم رسم. نسخة مركّبة من فكرة العدّ في الزحام، ترسم بالأشكال بدل الصور.",
+      "playerSolve": "امسح الصورة باتجاه واحد عشان ما تعد شكل مرتين.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "stars",
+          "name": "نجوم",
+          "brief": "Stars among other shapes."
+        },
+        {
+          "key": "circles",
+          "name": "دوائر",
+          "brief": "Circles among other shapes."
+        },
+        {
+          "key": "triangles",
+          "name": "مثلثات",
+          "brief": "Triangles among other shapes."
+        },
+        {
+          "key": "squares",
+          "name": "مربعات",
+          "brief": "Squares among other shapes."
+        },
+        {
+          "key": "mixed",
+          "name": "زحمة مختلطة",
+          "brief": "The asked kind changes with the seed."
+        },
+        {
+          "key": "dense",
+          "name": "زحمة كثيفة",
+          "brief": "More shapes, more overlap."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "grid-squares",
+      "name": "كم مربع في الشبكة؟",
+      "description": "شبكة خطوط، والجواب كم مربع فيها بكل الأحجام مو الصغار بس.",
+      "playerSolve": "عد الصغار، بعدين اللي حجمه اثنين في اثنين، وهكذا.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "small",
+          "name": "شبكة صغيرة",
+          "brief": "Two or three rows."
+        },
+        {
+          "key": "three",
+          "name": "ثلاثة في ثلاثة",
+          "brief": "Around a three by three."
+        },
+        {
+          "key": "wide",
+          "name": "شبكة عريضة",
+          "brief": "Wider than it is tall."
+        },
+        {
+          "key": "four",
+          "name": "أربعة في أربعة",
+          "brief": "Around a four by four."
+        },
+        {
+          "key": "tall",
+          "name": "شبكة طويلة",
+          "brief": "Taller than it is wide."
+        },
+        {
+          "key": "big",
+          "name": "شبكة كبيرة",
+          "brief": "The most squares."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "dots-estimate",
+      "name": "كم نقطة حمراء؟",
+      "description": "نقاط حمراء وزرقاء منثورة، والجواب عدد الحمراء. عدّها وحدة وحدة ما يكفي في الوقت، فاللاعب يقدّر.",
+      "playerSolve": "عدّ رقعة صغيرة وقدّر كم رقعة مثلها في الصورة.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "few",
+          "name": "حمراء قليلة",
+          "brief": "Few red dots."
+        },
+        {
+          "key": "many",
+          "name": "حمراء كثيرة",
+          "brief": "Many red dots."
+        },
+        {
+          "key": "clustered",
+          "name": "متجمّعة",
+          "brief": "The red dots gather in patches."
+        },
+        {
+          "key": "spread",
+          "name": "منثورة",
+          "brief": "Evenly scattered."
+        },
+        {
+          "key": "mostly-red",
+          "name": "أغلبها حمراء",
+          "brief": "Red outnumbers blue."
+        },
+        {
+          "key": "mostly-blue",
+          "name": "أغلبها زرقاء",
+          "brief": "Blue outnumbers red."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "odd-one-place",
+      "name": "وين الشكل المختلف؟",
+      "description": "صف طويل من أشكال متشابهة وفيه واحد مختلف. اللاعب يعلّم على المسطرة وين هو، والمسطرة خط بين طرفي الصف.",
+      "playerSolve": "امسح الصف مرة وحدة ووقف عند اللي يكسر الإيقاع.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "colour",
+          "name": "لونه مختلف",
+          "brief": "One shape in another colour."
+        },
+        {
+          "key": "size",
+          "name": "حجمه مختلف",
+          "brief": "One shape bigger."
+        },
+        {
+          "key": "turned",
+          "name": "مايل",
+          "brief": "One shape turned."
+        },
+        {
+          "key": "gap",
+          "name": "ناقص",
+          "brief": "One place left empty."
+        },
+        {
+          "key": "shade",
+          "name": "درجة لونه",
+          "brief": "A near shade, harder to see."
+        },
+        {
+          "key": "shape",
+          "name": "شكله مختلف",
+          "brief": "One circle among squares."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "lines-meet",
+      "name": "وين يتقاطعون؟",
+      "description": "خطين مايلين مرسومين جزئيًا، واللاعب يعلّم وين بيتقاطعون لو كمّلناهم.",
+      "playerSolve": "تابع ميل كل خط بعد ما يوقف وشوف وين يلتقي الثاني.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "shallow",
+          "name": "ميل خفيف",
+          "brief": "Shallow slopes."
+        },
+        {
+          "key": "steep",
+          "name": "ميل حاد",
+          "brief": "Steep slopes."
+        },
+        {
+          "key": "narrow",
+          "name": "بدايتهم قريبة",
+          "brief": "The two lines start close together."
+        },
+        {
+          "key": "wide",
+          "name": "بدايتهم بعيدة",
+          "brief": "The two lines start far apart."
+        },
+        {
+          "key": "left",
+          "name": "التقاطع يسار",
+          "brief": "They cross left of centre."
+        },
+        {
+          "key": "right",
+          "name": "التقاطع يمين",
+          "brief": "They cross right of centre."
+        }
+      ],
+      "capacity": 120
+    }
+  ]
+}
+```

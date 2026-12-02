@@ -1,3 +1,4 @@
+import { nestedArrayContentIdsIn } from './gameplay-content-ids';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
   GameplayCommandPayload,
@@ -996,6 +997,8 @@ export const COMBO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: COMBO_MODE_KEY,
   version: 1,
   stateSchemaVersion: 1,
+  contentItemIds: (runtimeState) =>
+    nestedArrayContentIdsIn(runtimeState.questionPlanJson, 'contentItemId'),
   currentContentItemId: (runtimeState, roundState) => {
     try {
       const plan = JSON.parse(String(runtimeState.questionPlanJson));
