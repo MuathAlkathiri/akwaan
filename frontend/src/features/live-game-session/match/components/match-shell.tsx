@@ -16,6 +16,7 @@ import {
 import { useLiveSession } from "../../hooks/live-session-context";
 import type { MatchActor } from "../types";
 import { MatchScoreHud, type HudTeam } from "./match-score-hud";
+import { FitStage } from "./fit-stage";
 
 /** The Match frame: a compact header HUD (brand + live score) and the turn row. */
 export function MatchShell({
@@ -81,10 +82,10 @@ export function MatchShell({
   // Worlds side by side: it fits the viewport and never scrolls. The lobby is
   // the same kind of screen — the room is looking at it from the sofa, and the
   // button that starts the match must never be below the fold.
-  const fixedScreen =
-    match?.stage.key === "board" ||
-    snapshot?.status === "waiting" ||
-    snapshot?.status === "ready";
+  // Every stage of the Match owns the viewport. A shared screen that scrolls is
+  // a screen half the room cannot see, so a stage that does not fit is zoomed
+  // to fit (`FitStage`) rather than pushed below the fold.
+  const fixedScreen = true;
 
   // The visible score/turn change is the confirmation of a control; only a
   // failure needs a message. So this reports errors and stays silent on success.
@@ -205,7 +206,9 @@ export function MatchShell({
           )}
         >
           <TurnSlotContext.Provider value={turnSlot}>
-            {children}
+            <FitStage className="flex min-h-0 flex-1 flex-col">
+              {children}
+            </FitStage>
           </TurnSlotContext.Provider>
         </div>
       </CaptainControlContext.Provider>

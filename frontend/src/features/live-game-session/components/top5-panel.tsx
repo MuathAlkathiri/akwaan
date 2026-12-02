@@ -336,7 +336,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
 
         <main
           className={cn(
-            "flex min-h-[420px] flex-col items-center justify-center gap-[18px] rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender p-6 text-center shadow-[7px_8px_0_hsl(var(--brand-navy))] lg:order-2",
+            "flex min-h-[420px] flex-col items-center justify-center gap-[18px] rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender p-6 text-center shadow-[7px_8px_0_hsl(var(--brand-navy))] order-first lg:order-2",
             scopeHostClass(completed ? undefined : scopeName),
           )}
         >
