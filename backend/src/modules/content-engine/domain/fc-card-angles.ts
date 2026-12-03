@@ -528,6 +528,7 @@ export function planFcCardItem(
     // ambiguous and the composer hides the slot whole.
     const pool = deck.filter(
       (card) =>
+        isRecognisable(card) &&
         plusStyles(card).length === 1 &&
         Boolean(FC_PLAYSTYLES[plusStyles(card)[0].key]),
     );
