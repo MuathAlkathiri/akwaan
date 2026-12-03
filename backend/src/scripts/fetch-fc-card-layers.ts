@@ -91,6 +91,7 @@ export function planFcCardLayers(cards: FcCardRecord[]): PlannedLayer[] {
 export function parseLayerArgs(args: string[]): {
   limit?: number;
   dryRun: boolean;
+  edition?: string;
 } {
   const raw = args.find((arg) => arg.startsWith('--limit='))?.slice(8);
   if (raw !== undefined && (!/^\d+$/.test(raw) || Number(raw) < 1))
@@ -98,6 +99,9 @@ export function parseLayerArgs(args: string[]): {
   return {
     limit: raw ? Number(raw) : undefined,
     dryRun: !args.includes('--apply') || args.includes('--dry-run'),
+    // D-117: the approved set is one edition, so the frame stays constant and
+    // an edition difference can never masquerade as a difference in the player.
+    edition: args.find((arg) => arg.startsWith('--edition='))?.slice(10),
   };
 }
 
@@ -310,7 +314,13 @@ async function composeSamples(
 
 async function main(): Promise<void> {
   const options = parseLayerArgs(process.argv.slice(2));
-  const cards = readFcCardDataset();
+  const all = readFcCardDataset();
+  const cards = options.edition
+    ? all.filter((card) => card.edition === options.edition)
+    : all;
+  if (options.edition && !cards.length) {
+    throw new Error(`FC_CARD_EDITION_EMPTY: ${options.edition}`);
+  }
   const plan = planFcCardLayers(cards);
   if (options.dryRun) {
     console.log(
