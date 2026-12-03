@@ -1,7 +1,7 @@
 # STATUS — video-games / fifa (EA SPORTS FC · Ultimate Team)
 
 - **الفرع:** `scope/video-games-fifa` في `/Users/muath/akwaan-engine` — من `origin/staging` (a518f90b) + دمج `feat/engine-bomb-errors-letters` (عشر commits للـFC لم تكن في staging). لا commit جديد بعد الدمج.
-- **PR:** لا يوجد بعد.
+- **PR:** [#200](https://github.com/MuathAlkathiri/akwaan/pull/200) → `staging` (مفتوح، CI جارٍ). بعد دمج `main` و`staging` في الفرع: tsc نظيف، 130 suites / 3714 tests ✅.
 - **آخر تحديث:** 2026-12-04 · المنسّق.
 - **المرحلة الحالية:** Engine ⇄ Review (الزوايا 1 و3–7 الآن؛ الزاوية 2 بعد بيانات Reconcile).
 
@@ -68,7 +68,7 @@
 - مفتوح، غير مؤثر الآن: fut.gg وحده لـ16 بطاقة IGS (لا زاوية معتمدة تحتاج IGS).
 - مفتوح: الحذف النهائي لـ`igs-total` و`same-player-two-cards` من الكتالوج — حاليًا تبقى `paused` بلا توليد.
 
-**الدفعة التجريبية (تحتاج قرار):** staging يشغّل `origin/staging` بدون هذا الفرع؛ لا دخول admin لـstaging هنا؛ staging بلا `OPENROUTER_API_KEY` عمدًا؛ البطاقات وطبقاتها موجودة محليًا فقط. الخياران: (أ) بروفة محلية الآن بمفتاح OpenRouter الموجود في `backend/.env` (حد 5 SAR للدفعة) — صرف حقيقي؛ (ب) PR → staging ثم استيراد البطاقات على staging ومفتاح OpenRouter هناك — يحتاج صلاحيات معاذ.
+**الدفعة التجريبية (تحتاج قرار):** staging يشغّل `origin/staging` بدون هذا الفرع؛ لا دخول admin لـstaging هنا؛ staging بلا `OPENROUTER_API_KEY` عمدًا؛ البطاقات وطبقاتها موجودة محليًا فقط. معاذ اختار (2026-12-04) **عبر staging**. تم: PR #200. يبقى من معاذ بعد الدمج وبناء Render: (1) `OPENROUTER_API_KEY` على `akwaan-api-staging` والتأكد من `CONTENT_ENGINE_ENABLED`؛ (2) استيراد بطاقات FC27 وطبقاتها إلى `akwaan_staging` وتخزينه (`import-fc-cards --edition fc27 --apply` يحتاج Mongo URI وصلاحيات تخزين staging مع تشغيل image enrichment)؛ (3) دخول admin لـstaging أو من يشغّل الدفعة.
 
 **قواعد اختارها Engine بلا قرار معاذ:** الزاوية 6 تتجاوز الأرقام <50 و>95 و59–60؛ «معروف» = أيقونة أو تقييم ≥85؛ بطاقات اللاعبات في المستوى الصعب فقط لأسئلة الهوية.
 
