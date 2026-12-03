@@ -23,7 +23,21 @@ export interface ImportOptions {
   dryRun: boolean;
   file?: string;
   output?: string;
+  /**
+   * Where the file's cards were read. Absent: futwiz, and every card is
+   * re-read from its futwiz page before import (auditFcCards) — which needs
+   * a browser futwiz will serve. `futgg`: the cards were read from fut.gg by
+   * plain HTTP (DATA.md); each must name its fut.gg page as its source, and
+   * is checked against the card contract instead of re-read. `recorded`:
+   * the committed, already-audited FC set (docs/content/fc-cards).
+   */
+  source?: ImportSource;
 }
+
+export const IMPORT_SOURCES = ['futwiz', 'futgg', 'recorded'] as const;
+export type ImportSource = (typeof IMPORT_SOURCES)[number];
+export const RECORDED_FC_DATASET = 'docs/content/fc-cards/fc_cards.json';
+const FUTGG_PAGE = /^https:\/\/www\.fut\.gg\/players\/\d+[^\s]*\/27-\d+\/?$/;
 
 export function parseImportOptions(args: string[]): ImportOptions {
   const value = (name: string) =>
@@ -34,7 +48,18 @@ export function parseImportOptions(args: string[]): ImportOptions {
   const limit = value('limit');
   if (limit && (!/^\d+$/.test(limit) || Number(limit) < 1))
     throw new Error('limit must be positive');
+  const source = value('source');
+  if (source && !IMPORT_SOURCES.includes(source as ImportSource))
+    throw new Error(`invalid source: ${source}`);
+  if (source && source !== 'futwiz' && !value('file'))
+    throw new Error(`--source=${source} needs --file`);
+  if (
+    source === 'recorded' &&
+    !resolve(value('file')!).endsWith(RECORDED_FC_DATASET)
+  )
+    throw new Error(`--source=recorded reads ${RECORDED_FC_DATASET} only`);
   return {
+    ...(source ? { source: source as ImportSource } : {}),
     editions: edition ? [edition as FcEdition] : [...FC_EDITIONS],
     goldLimit: limit ? Number(limit) : 40,
     dryRun: !args.includes('--apply') || args.includes('--dry-run'),
@@ -131,6 +156,58 @@ export async function collectFcCards(
   return { cards: [...chooseGold(gold, goldLimit), ...icons], blocked };
 }
 
+/** A file is an array of cards, or an object holding them under `cards`. */
+export function readCardFile(text: string): unknown[] {
+  const parsed = JSON.parse(text) as unknown;
+  const cards = Array.isArray(parsed)
+    ? parsed
+    : (parsed as { cards?: unknown })?.cards;
+  if (!Array.isArray(cards))
+    throw new Error('input file must contain an array of cards');
+  return cards;
+}
+
+/**
+ * Cards read from fut.gg or from the recorded set, checked without re-reading
+ * a futwiz page: the card contract (fcCardProblems), the edition asked for,
+ * and — for fut.gg — the card's own fut.gg page as its source. A card that
+ * fails is withheld and named, never repaired. Data's working fields
+ * (`layerPaths`) are dropped: the layers are resolved from the card itself.
+ */
+export function validateFileCards(
+  cards: unknown[],
+  source: Exclude<ImportSource, 'futwiz'>,
+  editions: FcEdition[],
+): { cards: FcCardRecord[]; withheld: string[] } {
+  const accepted: FcCardRecord[] = [];
+  const withheld: string[] = [];
+  const seen = new Set<string>();
+  for (const raw of cards) {
+    const card = raw as FcCardRecord & { layerPaths?: unknown };
+    const id = String(card?.cardId ?? '?');
+    const problems: string[] = [...fcCardProblems(card)];
+    if (!problems.length && !editions.includes(card.edition))
+      problems.push('EDITION_NOT_REQUESTED');
+    if (
+      !problems.length &&
+      source === 'futgg' &&
+      (!FUTGG_PAGE.test(card.source) ||
+        !card.source.includes(`/${card.playerId}`))
+    )
+      problems.push('SOURCE_NOT_ITS_FUTGG_PAGE');
+    if (!problems.length && seen.has(id)) problems.push('DUPLICATE_CARD');
+    if (problems.length) {
+      withheld.push(`${id}: ${problems.join(', ')}`);
+      continue;
+    }
+    seen.add(id);
+    const { layerPaths: _paths, ...record } = card;
+    void _paths;
+    accepted.push(record);
+  }
+  return { cards: accepted, withheld };
+}
+
 export function compareStored(
   card: FcCardRecord,
   stored?: Partial<FcCardRecord>,
@@ -156,22 +233,34 @@ export function compareStored(
 async function main(): Promise<void> {
   const options = parseImportOptions(process.argv.slice(2));
   const reader = new FutwizCardReader();
-  const found = options.file
-    ? {
-        cards: JSON.parse(readFileSync(options.file, 'utf8')) as FcCardRecord[],
-        blocked: [] as string[],
-      }
-    : await collectFcCards(reader, options.editions, options.goldLimit);
-  if (!Array.isArray(found.cards))
-    throw new Error('input file must contain an array');
-  const invalid = found.cards.flatMap((card) =>
-    fcCardProblems(card).map((problem) => `${card.cardId}: ${problem}`),
-  );
-  if (invalid.length)
-    throw new Error(`FC_CARD_BATCH_INVALID:\n${invalid.join('\n')}`);
-  const audit = await auditFcCards(found.cards, reader);
-  if (audit.length)
-    throw new Error(`FC_CARD_AUDIT_FAILED:\n${audit.join('\n')}`);
+  const fileSource =
+    options.source && options.source !== 'futwiz' ? options.source : undefined;
+  let found: { cards: FcCardRecord[]; blocked: string[] };
+  if (fileSource) {
+    const checked = validateFileCards(
+      readCardFile(readFileSync(options.file!, 'utf8')),
+      fileSource,
+      options.editions,
+    );
+    found = { cards: checked.cards, blocked: checked.withheld };
+  } else {
+    found = options.file
+      ? {
+          cards: readCardFile(
+            readFileSync(options.file, 'utf8'),
+          ) as FcCardRecord[],
+          blocked: [] as string[],
+        }
+      : await collectFcCards(reader, options.editions, options.goldLimit);
+    const invalid = found.cards.flatMap((card) =>
+      fcCardProblems(card).map((problem) => `${card.cardId}: ${problem}`),
+    );
+    if (invalid.length)
+      throw new Error(`FC_CARD_BATCH_INVALID:\n${invalid.join('\n')}`);
+    const audit = await auditFcCards(found.cards, reader);
+    if (audit.length)
+      throw new Error(`FC_CARD_AUDIT_FAILED:\n${audit.join('\n')}`);
+  }
   if (options.output) {
     const path = resolve(options.output);
     if (!path.includes('/ai/workbench/artifacts/'))
@@ -224,7 +313,11 @@ async function main(): Promise<void> {
         throw new Error(`FC_CARD_STORED_CHANGED: ${card.cardId}`);
       const cached = await layers.cacheCard(card);
       if (cached.status === 'blocked') {
-        console.error(`${card.cardId}: ${cached.layer} ${cached.reason}`);
+        // D-113: a card missing a layer is withheld, never drawn with a
+        // stand-in.
+        console.error(
+          `LAYER_WITHHELD ${card.cardId}: ${cached.layer} ${cached.reason}`,
+        );
         continue;
       }
       await collection.insertOne({ ...card, layers: cached.layers });
