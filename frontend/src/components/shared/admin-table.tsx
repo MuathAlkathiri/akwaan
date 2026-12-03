@@ -34,7 +34,10 @@ export function AdminTable<Row>({
   className,
 }: AdminTableProps<Row>) {
   return (
-    <div className={cn("w-full overflow-x-auto", className)}>
+    // `relative` keeps absolutely positioned content (a visually hidden column
+    // label, say) inside the scroller; without it that content escapes the
+    // clip and widens the whole page on a phone.
+    <div className={cn("relative w-full overflow-x-auto", className)}>
       <table className="w-full border-collapse text-brand-navy">
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>
@@ -44,7 +47,7 @@ export function AdminTable<Row>({
                 key={column.key}
                 scope="col"
                 className={cn(
-                  "whitespace-nowrap px-3.5 py-3 text-start text-[13px] font-semibold text-brand-slate",
+                  "whitespace-nowrap px-2.5 py-3 text-start text-[13px] font-semibold text-brand-slate xl:px-3.5",
                   column.className,
                 )}
               >
@@ -70,7 +73,7 @@ export function AdminTable<Row>({
                   <td
                     key={column.key}
                     className={cn(
-                      "border-t border-brand-mist px-3.5 py-3 align-middle text-[15px]",
+                      "border-t border-brand-mist px-2.5 py-3 align-middle text-[15px] xl:px-3.5",
                       column.className,
                     )}
                   >
