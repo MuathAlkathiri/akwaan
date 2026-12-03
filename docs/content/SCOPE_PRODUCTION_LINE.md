@@ -88,6 +88,14 @@ with a reason, the PR is merged into `staging`, and `STATUS.md` ends with a
 closing request for Muath listing: the code to deploy, the data production
 needs, and the batch sizes to generate there.
 
+## Muath's screen is his
+
+No role opens a visible browser window or takes the screen. Muath works while
+the line runs; a Chrome window that jumps to the front interrupts him. Browser
+work is headless (`chromium.launch({ headless: true })` in a script run with
+`node`), or it is not done: a page that truly cannot be read headless is
+reported to him, not forced onto his screen.
+
 ## Helpers
 
 Any role may call Codex or Gemini from the terminal for bulk work (searching,
