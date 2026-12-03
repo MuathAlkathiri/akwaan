@@ -18,6 +18,7 @@ const QUICK_LINKS = [
   // real page is what a search engine can index and rank.
   { label: "العوالم", href: "/worlds" },
   { label: "كيف تلعب", href: "/how-to-play" },
+  { label: "الأسعار", href: "/shop" },
   { label: "الأسئلة الشائعة", href: "/faq" },
   { label: "مبارياتي", href: "/matches" },
 ];

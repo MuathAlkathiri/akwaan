@@ -82,10 +82,22 @@ describe("the launch month on the home page", () => {
       isAuthenticated: false,
       user: null as never,
     };
+    state.catalogue = { packs: [], selling: false };
     render(<LaunchAllowance />);
     expect(screen.getByTestId("launch-allowance")).toHaveTextContent(
       "أول شهر ببلاش: 3 مباريات كل أسبوع",
     );
+  });
+
+  it("says nothing to a visitor until the catalogue answers (the server render)", () => {
+    state.auth = {
+      isAdmin: false,
+      isAuthenticated: false,
+      user: null as never,
+    };
+    state.catalogue = undefined;
+    const { container } = render(<LaunchAllowance />);
+    expect(container).toBeEmptyDOMElement();
   });
 
   it("disappears once the campaign is over, and for an admin", () => {

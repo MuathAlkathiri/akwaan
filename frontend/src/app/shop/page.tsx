@@ -5,7 +5,10 @@ import { Shop } from "@/features/payments/components/shop";
 export const metadata: Metadata = {
   title: "المتجر",
   description:
-    "اشترِ رصيد مباريات في أكوان. مباراة وحدة 15 ريال، 5 مباريات 60 ريال، 15 مباراة 150 ريال. بلا اشتراك ولا تجديد تلقائي.",
+    // No figures here: the prices live in one place (the backend catalogue),
+    // and a copy in the page description is how Google kept showing
+    // 15 / 60 / 150 after they changed.
+    "أسعار باقات مباريات أكوان: مباراة وحدة، أو 3، أو 6 مباريات. تدفع مرة وحدة، بلا اشتراك ولا تجديد تلقائي.",
 };
 
 export default function ShopPage() {
