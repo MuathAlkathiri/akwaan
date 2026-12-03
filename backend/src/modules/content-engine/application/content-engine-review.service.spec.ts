@@ -186,49 +186,190 @@ const build = (
 
 describe('ContentEngineReviewService enforcement characterization', () => {
   it('allows direct human review without automated factual verification', async () => {
-    const { service } = build({ current: candidate({
-      humanAssessment: null, factVerification: null, qualityEvaluation: null,
-    }) });
+    const { service } = build({
+      current: candidate({
+        humanAssessment: null,
+        factVerification: null,
+        qualityEvaluation: null,
+      }),
+    });
     const detail = await service.detail('candidate-1');
-    expect(detail.reviewEligibility.quickReview).toEqual({ eligible: true, reasons: [], eligibleWithMediaSteps: false, mediaSteps: [] });
+    expect(detail.reviewEligibility.quickReview).toEqual({
+      eligible: true,
+      reasons: [],
+      eligibleWithMediaSteps: false,
+      mediaSteps: [],
+    });
   });
 
   describe('quick review of a typed إكس أو item', () => {
-    const xoJob = { _id: 'job-1', mechanicKey: 'moving-xo', worldKey: 'puzzles', scopeKey: 'wordplay-letters', status: 'awaiting_review' };
-    const typed = (acceptedAnswers: unknown) => candidate({
-      humanAssessment: null, factVerification: { state: 'UNRESOLVED' },
-      draft: { prompt: { ar: 'خذ آخر حرف من اسم كل رسمة، بالترتيب من اليمين. وش الكلمة؟' }, answerPayload: { mode: 'match', acceptedAnswers } },
-    });
+    const xoJob = {
+      _id: 'job-1',
+      mechanicKey: 'moving-xo',
+      worldKey: 'puzzles',
+      scopeKey: 'wordplay-letters',
+      status: 'awaiting_review',
+    };
+    const typed = (acceptedAnswers: unknown) =>
+      candidate({
+        humanAssessment: null,
+        factVerification: { state: 'UNRESOLVED' },
+        draft: {
+          prompt: {
+            ar: 'خذ آخر حرف من اسم كل رسمة، بالترتيب من اليمين. وش الكلمة؟',
+          },
+          answerPayload: { mode: 'match', acceptedAnswers },
+        },
+      });
     const reasons = async (current: Record<string, unknown>) =>
-      (await build({ current, jobOverride: xoJob }).service.detail('candidate-1')).reviewEligibility.quickReview.reasons;
+      (
+        await build({ current, jobOverride: xoJob }).service.detail(
+          'candidate-1',
+        )
+      ).reviewEligibility.quickReview.reasons;
 
     it('takes accepted answers in place of options', async () => {
-      expect(await reasons(typed(['ذهب']))).not.toContain('خيارات الإجابة أو الإجابة الصحيحة غير مكتملة.');
-      expect(await reasons(typed(['ذهب']))).not.toContain('الإجابات المقبولة غير مكتملة.');
+      expect(await reasons(typed(['ذهب']))).not.toContain(
+        'خيارات الإجابة أو الإجابة الصحيحة غير مكتملة.',
+      );
+      expect(await reasons(typed(['ذهب']))).not.toContain(
+        'الإجابات المقبولة غير مكتملة.',
+      );
     });
 
     it('still refuses one with nothing to accept', async () => {
-      expect(await reasons(typed([]))).toContain('الإجابات المقبولة غير مكتملة.');
-      expect(await reasons(typed(['  ']))).toContain('الإجابات المقبولة غير مكتملة.');
+      expect(await reasons(typed([]))).toContain(
+        'الإجابات المقبولة غير مكتملة.',
+      );
+      expect(await reasons(typed(['  ']))).toContain(
+        'الإجابات المقبولة غير مكتملة.',
+      );
+    });
+  });
+
+  describe('quick review of a المرحلة item', () => {
+    const marhalaJob = {
+      _id: 'job-1',
+      mechanicKey: 'marhala',
+      worldKey: 'video-games',
+      scopeKey: 'gta',
+      status: 'awaiting_review',
+    };
+    const item = (marhalaDifficulty: unknown) =>
+      candidate({
+        draft: {
+          prompt: { ar: 'من بطل قصة سان أندرياس؟' },
+          answerPayload: { mode: 'match', acceptedAnswers: ['سي جي'] },
+          mechanicPayload: { marhalaDifficulty },
+        },
+      });
+    const eligibility = async (marhalaDifficulty: unknown) =>
+      (
+        await build({
+          current: item(marhalaDifficulty),
+          jobOverride: marhalaJob,
+        }).service.detail('candidate-1')
+      ).reviewEligibility;
+
+    it('allows a valid band and refuses missing or invalid bands', async () => {
+      expect((await eligibility('easy')).quickReview.reasons).not.toContain(
+        'بند الصعوبة ناقص أو غير صالح.',
+      );
+      expect((await eligibility(undefined)).quickReview.reasons).toContain(
+        'بند الصعوبة ناقص أو غير صالح.',
+      );
+      expect((await eligibility('سهل')).quickReview.reasons).toContain(
+        'بند الصعوبة ناقص أو غير صالح.',
+      );
+      expect((await eligibility('سهل')).approvalBlockers).toContain(
+        'بند الصعوبة ناقص أو غير صالح.',
+      );
+    });
+
+    it('persists human approval for a valid band and refuses an invalid one', async () => {
+      const valid = build({
+        current: item('medium'),
+        jobOverride: marhalaJob,
+      });
+      jest
+        .spyOn(valid.service as never, 'canonicalDto' as never)
+        .mockResolvedValue({} as never);
+      await valid.service.approve(
+        'candidate-1',
+        { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW' },
+        actor,
+      );
+      expect(valid.candidates.findOneAndUpdate).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.objectContaining({
+          $set: expect.objectContaining({
+            reviewDecision: expect.objectContaining({
+              assessmentBasis: 'HUMAN_DIRECT_REVIEW',
+            }),
+          }),
+        }),
+        expect.anything(),
+      );
+
+      const invalid = build({
+        current: item('سهل'),
+        jobOverride: marhalaJob,
+      });
+      await expect(
+        invalid.service.approve(
+          'candidate-1',
+          { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW' },
+          actor,
+        ),
+      ).rejects.toThrow();
+      expect(invalid.candidates.findOneAndUpdate).not.toHaveBeenCalled();
     });
   });
 
   describe('quick review of a القنبلة item', () => {
-    const bombJob = { _id: 'job-1', mechanicKey: 'bomb', worldKey: 'football', scopeKey: 'premier-league', status: 'awaiting_review' };
+    const bombJob = {
+      _id: 'job-1',
+      mechanicKey: 'bomb',
+      worldKey: 'football',
+      scopeKey: 'premier-league',
+      status: 'awaiting_review',
+    };
     const URL = `/uploads/world-content/content-items/engine-${'a'.repeat(64)}.jpg`;
     const slot = (over: Record<string, unknown> = {}) => ({
-      slotKey: 'item-image', purpose: 'gameplay', required: true, status: 'resolved',
-      asset: { url: URL }, provenance: { acquisition: 'retrieve', provider: 'wikidata' },
-      rights: { status: 'UNKNOWN', source: 'unrecorded' }, review: null, rightsAcknowledgement: null,
-      visualCheck: { status: 'clear' }, ...over,
+      slotKey: 'item-image',
+      purpose: 'gameplay',
+      required: true,
+      status: 'resolved',
+      asset: { url: URL },
+      provenance: { acquisition: 'retrieve', provider: 'wikidata' },
+      rights: { status: 'UNKNOWN', source: 'unrecorded' },
+      review: null,
+      rightsAcknowledgement: null,
+      visualCheck: { status: 'clear' },
+      ...over,
     });
-    const bomb = (over: Record<string, unknown> = {}, slotOver: Record<string, unknown> = {}) => candidate({
-      humanAssessment: null, factVerification: { state: 'UNRESOLVED' },
-      draft: { prompt: { ar: 'من هذا اللاعب؟' }, answerPayload: { mode: 'match', acceptedAnswers: ['تييري هنري'] }, media: { type: 'image', assets: [{ url: URL }] } },
-      mediaPlan: [slot(slotOver)], mediaReviewRevision: 1, ...over,
-    });
+    const bomb = (
+      over: Record<string, unknown> = {},
+      slotOver: Record<string, unknown> = {},
+    ) =>
+      candidate({
+        humanAssessment: null,
+        factVerification: { state: 'UNRESOLVED' },
+        draft: {
+          prompt: { ar: 'من هذا اللاعب؟' },
+          answerPayload: { mode: 'match', acceptedAnswers: ['تييري هنري'] },
+          media: { type: 'image', assets: [{ url: URL }] },
+        },
+        mediaPlan: [slot(slotOver)],
+        mediaReviewRevision: 1,
+        ...over,
+      });
     const quick = async (current: Record<string, unknown>) =>
-      (await build({ current, jobOverride: bombJob }).service.detail('candidate-1')).reviewEligibility.quickReview;
+      (
+        await build({ current, jobOverride: bombJob }).service.detail(
+          'candidate-1',
+        )
+      ).reviewEligibility.quickReview;
 
     // Owner, 2026-11-28: uncleared rights warn rather than block, so the one
     // click no longer has an acknowledgment to make and a web-search image is
@@ -237,56 +378,139 @@ describe('ContentEngineReviewService enforcement characterization', () => {
       expect(await quick(bomb())).toMatchObject({
         eligible: false,
         eligibleWithMediaSteps: true,
-        mediaSteps: [{ slotKey: 'item-image', review: true, acknowledgeRights: false }],
+        mediaSteps: [
+          { slotKey: 'item-image', review: true, acknowledgeRights: false },
+        ],
       });
     });
 
     it('asks only for what is still missing', async () => {
-      const reviewed = { status: 'approved', assetUrl: URL, mediaReviewRevision: 1, actorId: 'a', actorEmail: 'a', at: 'x' };
-      expect((await quick(bomb({}, { review: reviewed }))).mediaSteps).toEqual([]);
+      const reviewed = {
+        status: 'approved',
+        assetUrl: URL,
+        mediaReviewRevision: 1,
+        actorId: 'a',
+        actorEmail: 'a',
+        at: 'x',
+      };
+      expect((await quick(bomb({}, { review: reviewed }))).mediaSteps).toEqual(
+        [],
+      );
     });
 
     it('takes a web-search image in one click like any other', async () => {
-      expect(await quick(bomb({}, { provenance: { acquisition: 'retrieve', provider: 'brave-search' } }))).toMatchObject({
+      expect(
+        await quick(
+          bomb(
+            {},
+            {
+              provenance: { acquisition: 'retrieve', provider: 'brave-search' },
+            },
+          ),
+        ),
+      ).toMatchObject({
         eligibleWithMediaSteps: true,
       });
     });
 
     it.each([
-      ['an image a model saw the answer written in', { visualCheck: { status: 'leaks', evidence: 'HENRY 14' } }],
-      ['blocked rights', { rights: { status: 'BLOCKED', source: 'media-rights' } }],
+      [
+        'an image a model saw the answer written in',
+        { visualCheck: { status: 'leaks', evidence: 'HENRY 14' } },
+      ],
+      [
+        'blocked rights',
+        { rights: { status: 'BLOCKED', source: 'media-rights' } },
+      ],
       ['no image at all', { status: 'planned', asset: null }],
     ])('sends %s to detailed review', async (_name, slotOver) => {
-      expect(await quick(bomb({}, slotOver))).toMatchObject({ eligible: false, eligibleWithMediaSteps: false });
+      expect(await quick(bomb({}, slotOver))).toMatchObject({
+        eligible: false,
+        eligibleWithMediaSteps: false,
+      });
     });
 
     it('requires accepted answers', async () => {
-      const result = await quick(bomb({ draft: { prompt: { ar: 'من هذا؟' }, answerPayload: { mode: 'match', acceptedAnswers: [] } } }));
+      const result = await quick(
+        bomb({
+          draft: {
+            prompt: { ar: 'من هذا؟' },
+            answerPayload: { mode: 'match', acceptedAnswers: [] },
+          },
+        }),
+      );
       expect(result.reasons).toContain('الإجابات المقبولة غير مكتملة.');
       expect(result.eligibleWithMediaSteps).toBe(false);
     });
   });
 
   it('records direct human judgment without fabricating an assessment', async () => {
-    const { service, candidates } = build({ current: candidate({ humanAssessment: null, factVerification: null, qualityEvaluation: null }) });
-    jest.spyOn(service as never, 'canonicalDto' as never).mockResolvedValue({} as never);
-    await service.approve('candidate-1', { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW' }, actor);
+    const { service, candidates } = build({
+      current: candidate({
+        humanAssessment: null,
+        factVerification: null,
+        qualityEvaluation: null,
+      }),
+    });
+    jest
+      .spyOn(service as never, 'canonicalDto' as never)
+      .mockResolvedValue({} as never);
+    await service.approve(
+      'candidate-1',
+      { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW' },
+      actor,
+    );
     expect(candidates.findOneAndUpdate).toHaveBeenCalledWith(
       expect.objectContaining({ reviewRevision: 1, reviewStatus: 'pending' }),
-      expect.objectContaining({ $set: expect.objectContaining({ reviewDecision: expect.objectContaining({ assessmentBasis: 'HUMAN_DIRECT_REVIEW', factualStateAtApproval: null, reviewerId: 'reviewer-1' }) }) }),
+      expect.objectContaining({
+        $set: expect.objectContaining({
+          reviewDecision: expect.objectContaining({
+            assessmentBasis: 'HUMAN_DIRECT_REVIEW',
+            factualStateAtApproval: null,
+            reviewerId: 'reviewer-1',
+          }),
+        }),
+      }),
       expect.anything(),
     );
-    const update = (candidates.findOneAndUpdate.mock.calls as unknown as Array<[unknown, { $set: Record<string, unknown> }]>)[0][1];
+    const update = (
+      candidates.findOneAndUpdate.mock.calls as unknown as Array<
+        [unknown, { $set: Record<string, unknown> }]
+      >
+    )[0][1];
     expect(update.$set.humanAssessment).toBeUndefined();
   });
 
   it('records explicit publication intent separately from legacy approvals', async () => {
-    const { service, candidates } = build({ current: candidate({ humanAssessment: null, factVerification: null, qualityEvaluation: null }) });
-    jest.spyOn(service as never, 'canonicalDto' as never).mockResolvedValue({} as never);
-    await service.approve('candidate-1', { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW', readyPublicationAuthorized: true }, actor);
+    const { service, candidates } = build({
+      current: candidate({
+        humanAssessment: null,
+        factVerification: null,
+        qualityEvaluation: null,
+      }),
+    });
+    jest
+      .spyOn(service as never, 'canonicalDto' as never)
+      .mockResolvedValue({} as never);
+    await service.approve(
+      'candidate-1',
+      {
+        expectedRevision: 1,
+        assessmentBasis: 'HUMAN_DIRECT_REVIEW',
+        readyPublicationAuthorized: true,
+      },
+      actor,
+    );
     expect(candidates.findOneAndUpdate).toHaveBeenCalledWith(
       expect.anything(),
-      expect.objectContaining({ $set: expect.objectContaining({ reviewDecision: expect.objectContaining({ readyPublicationAuthorized: true, reviewerId: 'reviewer-1' }) }) }),
+      expect.objectContaining({
+        $set: expect.objectContaining({
+          reviewDecision: expect.objectContaining({
+            readyPublicationAuthorized: true,
+            reviewerId: 'reviewer-1',
+          }),
+        }),
+      }),
       expect.anything(),
     );
   });
@@ -294,23 +518,75 @@ describe('ContentEngineReviewService enforcement characterization', () => {
   it('routes contradictions and overlaps to detailed review', async () => {
     for (const overrides of [
       { factVerification: { state: 'CONTRADICTED' } },
-      { findings: [{ code: 'POTENTIAL_OVERLAP_IN_BATCH', severity: 'warning', message: 'overlap' }] },
+      {
+        findings: [
+          {
+            code: 'POTENTIAL_OVERLAP_IN_BATCH',
+            severity: 'warning',
+            message: 'overlap',
+          },
+        ],
+      },
     ]) {
       const { service } = build({ current: candidate(overrides) });
-      expect((await service.detail('candidate-1')).reviewEligibility.quickReview.eligible).toBe(false);
-      await expect(service.approve('candidate-1', { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW' }, actor)).rejects.toThrow('Detailed review is required');
+      expect(
+        (await service.detail('candidate-1')).reviewEligibility.quickReview
+          .eligible,
+      ).toBe(false);
+      await expect(
+        service.approve(
+          'candidate-1',
+          { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW' },
+          actor,
+        ),
+      ).rejects.toThrow('Detailed review is required');
     }
   });
 
   it.each([
-    { findings: [{ code: 'DUPLICATE_IN_BATCH', severity: 'blocking', message: 'duplicate' }] },
-    { findings: [{ code: 'FAMILY_COMPLIANCE_MISMATCH', severity: 'warning', message: 'family' }] },
-    { factVerification: { state: 'UNSUPPORTED', claims: [{ state: 'UNSUPPORTED', evidence: [{ relation: 'contradicts' }] }] } },
-  ])('blocks direct review for unresolved hard or exceptional findings %#', async (overrides) => {
-    const { service } = build({ current: candidate(overrides) });
-    expect((await service.detail('candidate-1')).reviewEligibility.quickReview.eligible).toBe(false);
-    await expect(service.approve('candidate-1', { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW' }, actor)).rejects.toThrow();
-  });
+    {
+      findings: [
+        {
+          code: 'DUPLICATE_IN_BATCH',
+          severity: 'blocking',
+          message: 'duplicate',
+        },
+      ],
+    },
+    {
+      findings: [
+        {
+          code: 'FAMILY_COMPLIANCE_MISMATCH',
+          severity: 'warning',
+          message: 'family',
+        },
+      ],
+    },
+    {
+      factVerification: {
+        state: 'UNSUPPORTED',
+        claims: [
+          { state: 'UNSUPPORTED', evidence: [{ relation: 'contradicts' }] },
+        ],
+      },
+    },
+  ])(
+    'blocks direct review for unresolved hard or exceptional findings %#',
+    async (overrides) => {
+      const { service } = build({ current: candidate(overrides) });
+      expect(
+        (await service.detail('candidate-1')).reviewEligibility.quickReview
+          .eligible,
+      ).toBe(false);
+      await expect(
+        service.approve(
+          'candidate-1',
+          { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW' },
+          actor,
+        ),
+      ).rejects.toThrow();
+    },
+  );
 
   it('keeps direct review open when a family simply has no automatic rule', async () => {
     // Most families have none, so "unverified" is the ordinary state of a
@@ -318,43 +594,109 @@ describe('ContentEngineReviewService enforcement characterization', () => {
     // check. A detected mismatch (above) still takes the full form.
     const { service } = build({
       current: candidate({
-        findings: [{ code: 'FAMILY_COMPLIANCE_UNVERIFIED', severity: 'warning', message: 'family' }],
+        findings: [
+          {
+            code: 'FAMILY_COMPLIANCE_UNVERIFIED',
+            severity: 'warning',
+            message: 'family',
+          },
+        ],
       }),
     });
-    const { quickReview } = (await service.detail('candidate-1')).reviewEligibility;
-    expect(quickReview.reasons).not.toContain('تتطلب ملاءمة العائلة مراجعة تفصيلية.');
+    const { quickReview } = (await service.detail('candidate-1'))
+      .reviewEligibility;
+    expect(quickReview.reasons).not.toContain(
+      'تتطلب ملاءمة العائلة مراجعة تفصيلية.',
+    );
   });
 
   it('blocks direct review when live canonical compatibility fails', async () => {
-    const { service } = build({ compatibilityBlockers: [{ code: 'BAD', message: 'bad' }] });
-    expect((await service.detail('candidate-1')).reviewEligibility.quickReview.eligible).toBe(false);
-    await expect(service.approve('candidate-1', { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW' }, actor)).rejects.toThrow();
+    const { service } = build({
+      compatibilityBlockers: [{ code: 'BAD', message: 'bad' }],
+    });
+    expect(
+      (await service.detail('candidate-1')).reviewEligibility.quickReview
+        .eligible,
+    ).toBe(false);
+    await expect(
+      service.approve(
+        'candidate-1',
+        { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW' },
+        actor,
+      ),
+    ).rejects.toThrow();
   });
 
   it('rechecks direct-review eligibility inside the transaction', async () => {
-    const current = candidate({ humanAssessment: null, factVerification: null, qualityEvaluation: null });
+    const current = candidate({
+      humanAssessment: null,
+      factVerification: null,
+      qualityEvaluation: null,
+    });
     const { service, candidates } = build({ current });
-    jest.spyOn(service as never, 'canonicalDto' as never).mockResolvedValue({} as never);
-    candidates.findOne.mockImplementationOnce(() => chain(current)).mockImplementationOnce(() => chain(candidate({ factVerification: { state: 'CONTRADICTED' } })));
-    await expect(service.approve('candidate-1', { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW' }, actor)).rejects.toThrow('Detailed review is required');
+    jest
+      .spyOn(service as never, 'canonicalDto' as never)
+      .mockResolvedValue({} as never);
+    candidates.findOne
+      .mockImplementationOnce(() => chain(current))
+      .mockImplementationOnce(() =>
+        chain(candidate({ factVerification: { state: 'CONTRADICTED' } })),
+      );
+    await expect(
+      service.approve(
+        'candidate-1',
+        { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW' },
+        actor,
+      ),
+    ).rejects.toThrow('Detailed review is required');
     expect(candidates.findOneAndUpdate).not.toHaveBeenCalled();
   });
   it('records a standard rejection without an explanation and preserves attribution', async () => {
     const { service, candidates } = build();
-    await service.reject('candidate-1', { expectedRevision: 1, reasonCode: 'DUPLICATE' }, actor);
+    await service.reject(
+      'candidate-1',
+      { expectedRevision: 1, reasonCode: 'DUPLICATE' },
+      actor,
+    );
     expect(candidates.findOneAndUpdate).toHaveBeenCalledWith(
-      expect.objectContaining({ reviewRevision: 1, reviewStatus: { $in: ['pending', 'approved', null] } }),
-      expect.objectContaining({ $set: expect.objectContaining({ reviewDecision: expect.objectContaining({ reasonCode: 'DUPLICATE', explanation: '', reviewerId: 'reviewer-1', revision: 2 }) }) }),
+      expect.objectContaining({
+        reviewRevision: 1,
+        reviewStatus: { $in: ['pending', 'approved', null] },
+      }),
+      expect.objectContaining({
+        $set: expect.objectContaining({
+          reviewDecision: expect.objectContaining({
+            reasonCode: 'DUPLICATE',
+            explanation: '',
+            reviewerId: 'reviewer-1',
+            revision: 2,
+          }),
+        }),
+      }),
       expect.anything(),
     );
   });
 
   it('requires an explanation for OTHER and rejects repeated decisions', async () => {
     const { service, candidates } = build();
-    await expect(service.reject('candidate-1', { expectedRevision: 1, reasonCode: 'OTHER' }, actor)).rejects.toThrow('non-empty explanation');
+    await expect(
+      service.reject(
+        'candidate-1',
+        { expectedRevision: 1, reasonCode: 'OTHER' },
+        actor,
+      ),
+    ).rejects.toThrow('non-empty explanation');
     expect(candidates.findOneAndUpdate).not.toHaveBeenCalled();
-    const rejected = build({ current: candidate({ reviewStatus: 'rejected' }) });
-    await expect(rejected.service.reject('candidate-1', { expectedRevision: 1, reasonCode: 'DUPLICATE' }, actor)).rejects.toThrow('already rejected');
+    const rejected = build({
+      current: candidate({ reviewStatus: 'rejected' }),
+    });
+    await expect(
+      rejected.service.reject(
+        'candidate-1',
+        { expectedRevision: 1, reasonCode: 'DUPLICATE' },
+        actor,
+      ),
+    ).rejects.toThrow('already rejected');
   });
 
   it('fails closed on a saved in-batch overlap with no stable reference', async () => {

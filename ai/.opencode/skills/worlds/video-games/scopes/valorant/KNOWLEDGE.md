@@ -1,0 +1,174 @@
+# Scope Knowledge Profile: valorant
+
+## Identity / Boundaries
+تُستخدم حدود السكوب المحددة في `SCOPE.md`.
+
+## Source and Version Discipline
+الأسئلة من اللعبة المنشورة فقط؛ تُثبّت النسخة أو التحديث عند تغير الحقيقة، وتُراجع الوسائط وحقوقها قبل التوليد.
+
+
+## Machine-Readable Family Catalog
+
+هذه العوائل والزوايا من تصميم عوائل فيديو قيمز المعتمد بتاريخ 2026-12-02. كل عائلة هنا ملك لهذا السكوب؛ المشتركة مكررة في سكوباتها المقصودة. `status: paused` يعني أن زاوية الوسائط معتمدة تصميميًا وتنتظر أصلًا مرخّصًا ومسار عرض صالحًا، ولا تُعرض للمولد حاليًا. عوائل الأرقام غير المعلّقة مؤهلة لمين أقرب بعد تثبيت الجزء/الإصدار والتوثيق. لا توجد عوائل اقرأ خصمك معتمدة في هذا التصميم.
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "video-games.valorant",
+  "families": [
+    {
+      "familyKey": "place-and-map",
+      "name": "اعرف المكان والخريطة",
+      "description": "لقطة من ممر أو موقع أو Callout؛ تحديد اسم الموقع/الخريطة",
+      "playerSolve": "لقطة من ممر أو موقع أو Callout؛ تحديد اسم الموقع/الخريطة",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "recognize-sound",
+      "name": "اعرف الصوت",
+      "description": "صوت عميل أو ألتمت أو سلاح معروف؛ تمييز فوري دون مقطع طويل",
+      "playerSolve": "صوت عميل أو ألتمت أو سلاح معروف؛ تمييز فوري دون مقطع طويل",
+      "modality": "audio",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. القنبلة الحالية تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
+      "pausedFor": [
+        "bomb"
+      ],
+      "evidenceType": "audio"
+    },
+    {
+      "familyKey": "visual-recognition",
+      "name": "التعرف البصري على الشخصية والقدرة والعنصر",
+      "description": "أيقونة قدرة أو صورة عميل أو سلاح؛ السؤال على الشيء الظاهر",
+      "playerSolve": "أيقونة قدرة أو صورة عميل أو سلاح؛ السؤال على الشيء الظاهر",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "gameplay-numbers",
+      "name": "أرقام اللعب وخصائصه",
+      "description": "ضرر أسلحة وقدرات، مدى، مدة، تكلفة وأرقام موثقة للباتش",
+      "playerSolve": "ضرر أسلحة وقدرات، مدى، مدة، تكلفة وأرقام موثقة للباتش",
+      "modality": "numeric",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "closestSliderMode": "numeric-range",
+      "variants": [
+        {
+          "key": "economy-cost",
+          "name": "تكلفة من الاقتصاد",
+          "brief": "قدّر تكلفة سلاح أو درع أو قدرة في باتش مثبت؛ اذكر الشيء والعملة داخل اللعبة."
+        },
+        {
+          "key": "weapon-damage",
+          "name": "ضرر السلاح",
+          "brief": "قدّر ضرر سلاح محدد في باتش مثبت؛ اذكر مسافة الإصابة وموضعها وحالة الدرع إذا أثرت في الرقم."
+        },
+        {
+          "key": "ability-duration",
+          "name": "مدة القدرة",
+          "brief": "قدّر مدة قدرة محددة في باتش مثبت، بالثواني، مع تعريف بداية المؤقت ونهايته."
+        }
+      ]
+    },
+    {
+      "familyKey": "economy-balance",
+      "name": "ميزان الإيكو",
+      "description": "تكلفة سلاح/درع/قدرة بين سعرين مرجعيين من اقتصاد فالورانت تعرض في مين أقرب كموضع بين مرجعين من الإصدار نفسه، بمقياس رقمي بين مرجعين.",
+      "playerSolve": "تكلفة سلاح/درع/قدرة بين سعرين مرجعيين من اقتصاد فالورانت",
+      "modality": "numeric-comparison",
+      "closestSliderMode": "numeric-references",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج حقائق مرجعية موثقة لقيم الحدين والهدف ضمن الإصدار نفسه قبل توليدها ومراجعتها."
+    },
+    {
+      "familyKey": "round-clock",
+      "name": "ساعة الروند",
+      "description": "أزمنة وقدرات وSpike ونوافذ اللعب بين مرجعين زمنيين تعرض في مين أقرب كموضع بين مرجعين من الإصدار نفسه، بمقياس رقمي بين مرجعين.",
+      "playerSolve": "أزمنة وقدرات وSpike ونوافذ اللعب بين مرجعين زمنيين",
+      "modality": "numeric-comparison",
+      "closestSliderMode": "numeric-references",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج حقائق مرجعية موثقة لقيم الحدين والهدف ضمن الإصدار نفسه قبل توليدها ومراجعتها."
+    },
+    {
+      "familyKey": "between-weapons",
+      "name": "بين سلاحين",
+      "description": "قيمة ضرر/سعر/معدل إطلاق لسلاح ثالث بين مرجعي سلاحين تعرض في مين أقرب كموضع بين مرجعين من الإصدار نفسه، بمقياس رقمي بين مرجعين.",
+      "playerSolve": "قيمة ضرر/سعر/معدل إطلاق لسلاح ثالث بين مرجعي سلاحين",
+      "modality": "numeric-comparison",
+      "closestSliderMode": "numeric-references",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج حقائق مرجعية موثقة لقيم الحدين والهدف ضمن الإصدار نفسه قبل توليدها ومراجعتها."
+    }
+  ]
+}
+```

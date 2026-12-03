@@ -54,7 +54,10 @@ import type {
   QualityRubric,
   ReviewCandidate,
 } from "./types";
-import { candidateStatusPresentation } from "./job-status-helpers";
+import {
+  candidateStatusPresentation,
+  DIFFICULTY_LABELS,
+} from "./job-status-helpers";
 import {
   CANDIDATE_URL_PARAM,
   adjacentCandidates,
@@ -2042,6 +2045,25 @@ export function ContentEngineReviewWorkspace() {
             </div>
 
             {/* Factual Claims List */}
+            {(() => {
+              const band = (
+                candidate.draft?.mechanicPayload as
+                  | { marhalaDifficulty?: string }
+                  | undefined
+              )?.marhalaDifficulty;
+              if (!band) return null;
+              return (
+                <div
+                  className="space-y-1 rounded-xl border p-3 text-sm"
+                  data-testid="candidate-marhala-difficulty"
+                >
+                  <p>بند الصعوبة: {DIFFICULTY_LABELS[band] ?? band}</p>
+                  {candidate.authoring?.difficultyJustification && (
+                    <p>التبرير: {candidate.authoring.difficultyJustification}</p>
+                  )}
+                </div>
+              );
+            })()}
             <div
               data-testid="candidate-factual-claims"
               className="space-y-1.5 rounded-xl border p-3"

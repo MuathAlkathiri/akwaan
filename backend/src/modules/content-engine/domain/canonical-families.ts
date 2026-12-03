@@ -11,6 +11,10 @@ import {
   MECHANIC_FIT_RATINGS,
   MechanicFitRating,
   FamilyVariant,
+  FAMILY_EVIDENCE_TYPES,
+  FamilyEvidenceType,
+  FAMILY_IMAGE_ACQUISITIONS,
+  FamilyImageAcquisition,
 } from './canonical-family.types';
 
 export * from './canonical-family.types';
@@ -42,7 +46,7 @@ const MECHANIC_HEADER_MAP: Record<string, string> = {
   'read your opponent': 'read-your-opponent',
   'اقرأ خصمك': 'read-your-opponent',
   bomb: 'bomb',
-  'القنبلة': 'bomb',
+  القنبلة: 'bomb',
   closest: 'closest',
   'مين أقرب': 'closest',
   // Signatures — one World each
@@ -53,16 +57,16 @@ const MECHANIC_HEADER_MAP: Record<string, string> = {
   'top-5': 'top-5',
   'أفضل 5': 'top-5',
   combo: 'combo',
-  'الكومبو': 'combo',
+  الكومبو: 'combo',
   marhala: 'marhala',
-  'المرحلة': 'marhala',
+  المرحلة: 'marhala',
   'odd piece': 'odd-piece',
   'odd-piece': 'odd-piece',
   'القطعة الدخيلة': 'odd-piece',
   laqatha: 'laqatha',
-  'القطها': 'laqatha',
+  القطها: 'laqatha',
   ekshifni: 'ekshifni',
-  'اكشفني': 'ekshifni',
+  اكشفني: 'ekshifni',
   'first note': 'first-note',
   'first-note': 'first-note',
   'من أول نغمة': 'first-note',
@@ -74,7 +78,7 @@ const MECHANIC_HEADER_MAP: Record<string, string> = {
   'one-clue': 'one-clue',
   'بدليل واحد': 'one-clue',
   rakkibha: 'rakkibha',
-  'ركّبها': 'rakkibha',
+  ركّبها: 'rakkibha',
 };
 
 const cleanCell = (cell: string): string => cell.replace(/[`*]/g, '').trim();
@@ -219,6 +223,55 @@ export function parseFamilyBlock(
       const modality = (
         typeof item.modality === 'string' ? item.modality : ''
       ).trim();
+      if (
+        item.evidenceType !== undefined &&
+        !FAMILY_EVIDENCE_TYPES.includes(item.evidenceType as FamilyEvidenceType)
+      ) {
+        throw new FamilyResolutionError(
+          'INVALID_FAMILY_EVIDENCE_TYPE',
+          source,
+          `evidenceType on family "${familyKey}" must be none, image or audio`,
+        );
+      }
+      if (
+        item.imageAcquisition !== undefined &&
+        !FAMILY_IMAGE_ACQUISITIONS.includes(
+          item.imageAcquisition as FamilyImageAcquisition,
+        )
+      ) {
+        throw new FamilyResolutionError(
+          'INVALID_FAMILY_IMAGE_ACQUISITION',
+          source,
+          `imageAcquisition on family "${familyKey}" must be retrieve or upload`,
+        );
+      }
+      if (
+        item.closestSliderMode !== undefined &&
+        !['numeric-range', 'between-anchors', 'numeric-references'].includes(
+          String(item.closestSliderMode),
+        )
+      ) {
+        throw new FamilyResolutionError(
+          'INVALID_FAMILY_SLIDER_MODE',
+          source,
+          `closestSliderMode on family "${familyKey}" must be numeric-range, between-anchors or numeric-references`,
+        );
+      }
+      if (
+        item.imagePartCount !== undefined &&
+        (typeof item.imagePartCount !== 'number' ||
+          !Number.isInteger(item.imagePartCount) ||
+          item.imagePartCount < 2 ||
+          item.imagePartCount > 9 ||
+          item.evidenceType !== 'image' ||
+          item.imageAcquisition !== 'upload')
+      ) {
+        throw new FamilyResolutionError(
+          'INVALID_FAMILY_IMAGE_PART_COUNT',
+          source,
+          `imagePartCount on family "${familyKey}" must be 2..9 and requires image evidence with imageAcquisition upload`,
+        );
+      }
 
       const scalability = (
         typeof item.scalability === 'string' ? item.scalability : ''
@@ -322,7 +375,44 @@ export function parseFamilyBlock(
               Boolean((entry as FamilyVariant).brief.trim()) &&
               ((entry as FamilyVariant).prompt === undefined ||
                 (typeof (entry as FamilyVariant).prompt === 'string' &&
-                  Boolean((entry as FamilyVariant).prompt?.trim()))),
+                  Boolean((entry as FamilyVariant).prompt?.trim()))) &&
+              ((entry as FamilyVariant).evidenceType === undefined ||
+                FAMILY_EVIDENCE_TYPES.includes(
+                  (entry as FamilyVariant).evidenceType as FamilyEvidenceType,
+                )) &&
+              ((entry as FamilyVariant).imageAcquisition === undefined ||
+                FAMILY_IMAGE_ACQUISITIONS.includes(
+                  (entry as FamilyVariant)
+                    .imageAcquisition as FamilyImageAcquisition,
+                )) &&
+              ((entry as FamilyVariant).imagePartCount === undefined ||
+                (Number.isInteger((entry as FamilyVariant).imagePartCount) &&
+                  (entry as FamilyVariant).imagePartCount! >= 2 &&
+                  (entry as FamilyVariant).imagePartCount! <= 9 &&
+                  ((entry as FamilyVariant).evidenceType ??
+                    item.evidenceType) === 'image' &&
+                  ((entry as FamilyVariant).imageAcquisition ??
+                    item.imageAcquisition) === 'upload')) &&
+              ((entry as FamilyVariant).closestSliderMode === undefined ||
+                [
+                  'numeric-range',
+                  'between-anchors',
+                  'numeric-references',
+                ].includes(
+                  String((entry as FamilyVariant).closestSliderMode),
+                )) &&
+              ((entry as FamilyVariant).status === undefined ||
+                FAMILY_GENERATION_STATUSES.includes(
+                  (entry as FamilyVariant).status as FamilyGenerationStatus,
+                )) &&
+              ((entry as FamilyVariant).pausedReason === undefined ||
+                typeof (entry as FamilyVariant).pausedReason === 'string') &&
+              ((entry as FamilyVariant).pausedFor === undefined ||
+                (Array.isArray((entry as FamilyVariant).pausedFor) &&
+                  (entry as FamilyVariant).pausedFor?.every(
+                    (mechanic) =>
+                      typeof mechanic === 'string' && Boolean(mechanic.trim()),
+                  ))),
           );
         const keys = valid
           ? (raw as FamilyVariant[]).map((entry) => entry.key)
@@ -331,7 +421,7 @@ export function parseFamilyBlock(
           throw new FamilyResolutionError(
             'INVALID_FAMILY_VARIANTS',
             source,
-            `variants on family "${familyKey}" must be a list of { key, name, brief, prompt? } with unique kebab-case keys`,
+            `variants on family "${familyKey}" must have unique kebab-case keys and valid evidence, slider and pause fields`,
           );
         }
         variants = (raw as FamilyVariant[]).map((entry) => ({
@@ -339,6 +429,25 @@ export function parseFamilyBlock(
           name: entry.name.trim(),
           brief: entry.brief.trim(),
           ...(entry.prompt?.trim() ? { prompt: entry.prompt.trim() } : {}),
+          ...(entry.evidenceType ? { evidenceType: entry.evidenceType } : {}),
+          ...(entry.imageAcquisition
+            ? { imageAcquisition: entry.imageAcquisition }
+            : {}),
+          ...(entry.imagePartCount
+            ? { imagePartCount: entry.imagePartCount }
+            : {}),
+          ...(entry.closestSliderMode
+            ? { closestSliderMode: entry.closestSliderMode }
+            : {}),
+          ...(entry.status ? { status: entry.status } : {}),
+          ...(entry.pausedReason?.trim()
+            ? { pausedReason: entry.pausedReason.trim() }
+            : {}),
+          ...(entry.pausedFor?.length
+            ? {
+                pausedFor: [...entry.pausedFor].map((key) => key.trim()).sort(),
+              }
+            : {}),
         }));
       }
 
@@ -366,6 +475,23 @@ export function parseFamilyBlock(
         scopeKey: context.scopeKey,
         worldKey: context.worldKey,
         ...(modality ? { modality } : {}),
+        ...(item.evidenceType
+          ? { evidenceType: item.evidenceType as FamilyEvidenceType }
+          : {}),
+        ...(item.imageAcquisition
+          ? {
+              imageAcquisition: item.imageAcquisition as FamilyImageAcquisition,
+            }
+          : {}),
+        ...(item.imagePartCount
+          ? { imagePartCount: item.imagePartCount as number }
+          : {}),
+        ...(item.closestSliderMode
+          ? {
+              closestSliderMode: item.closestSliderMode as
+                'numeric-range' | 'between-anchors' | 'numeric-references',
+            }
+          : {}),
         ...(scalability ? { scalability } : {}),
         ...(mechanicFit ? { mechanicFit } : {}),
         ...(answerModes ? { answerModes } : {}),
@@ -396,6 +522,10 @@ export function computeFamilyCatalogDigest(
     scopeKey: f.scopeKey,
     worldKey: f.worldKey,
     modality: f.modality ?? null,
+    ...(f.evidenceType ? { evidenceType: f.evidenceType } : {}),
+    ...(f.imageAcquisition ? { imageAcquisition: f.imageAcquisition } : {}),
+    ...(f.imagePartCount ? { imagePartCount: f.imagePartCount } : {}),
+    ...(f.closestSliderMode ? { closestSliderMode: f.closestSliderMode } : {}),
     scalability: f.scalability ?? null,
     mechanicFit: f.mechanicFit ?? null,
     answerModes: f.answerModes ?? null,

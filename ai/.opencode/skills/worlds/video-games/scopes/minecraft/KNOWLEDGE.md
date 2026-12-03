@@ -53,3 +53,261 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
 - The strongest material: Netherite (نيثرايت / نيزيرايت) replaced Diamond in Update 1.16.
 - Nether Star is dropped by The Wither (الويذر) and used to craft a Beacon (منارة / بيكون).
 - Elytra (اليترا / أجنحة الإليترا) found in End Ships.
+
+## Machine-Readable Family Catalog
+
+هذه العوائل والزوايا من تصميم عوائل فيديو قيمز المعتمد بتاريخ 2026-12-02. كل عائلة هنا ملك لهذا السكوب؛ المشتركة مكررة في سكوباتها المقصودة. `status: paused` يعني أن زاوية الوسائط معتمدة تصميميًا وتنتظر أصلًا مرخّصًا ومسار عرض صالحًا، ولا تُعرض للمولد حاليًا. عوائل الأرقام غير المعلّقة مؤهلة لمين أقرب بعد تثبيت الجزء/الإصدار والتوثيق. لا توجد عوائل اقرأ خصمك معتمدة في هذا التصميم.
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "video-games.minecraft",
+  "families": [
+    {
+      "familyKey": "place-and-map",
+      "name": "اعرف المكان والخريطة",
+      "description": "صورة Biome أو Dimension أو بنية معروفة؛ تحديد الاسم",
+      "playerSolve": "صورة Biome أو Dimension أو بنية معروفة؛ تحديد الاسم",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "recognize-sound",
+      "name": "اعرف الصوت",
+      "description": "صوت Mob أو Block أو حدث مسموع مميز",
+      "playerSolve": "صوت Mob أو Block أو حدث مسموع مميز",
+      "modality": "audio",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. القنبلة الحالية تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
+      "pausedFor": [
+        "bomb"
+      ],
+      "evidenceType": "audio"
+    },
+    {
+      "familyKey": "visual-recognition",
+      "name": "التعرف البصري على الشخصية والقدرة والعنصر",
+      "description": "لقطة Block أو Item أو Mob؛ تحديد الاسم",
+      "playerSolve": "لقطة Block أو Item أو Mob؛ تحديد الاسم",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "gameplay-numbers",
+      "name": "أرقام اللعب وخصائصه",
+      "description": "أرقام قلوب وضرر ومدد وارتفاعات ومسافات؛ تثبيت شروط Java",
+      "playerSolve": "أرقام قلوب وضرر ومدد وارتفاعات ومسافات؛ تثبيت شروط Java",
+      "modality": "numeric",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "closestSliderMode": "numeric-range",
+      "variants": [
+        {
+          "key": "health-or-damage",
+          "name": "قلوب وضرر",
+          "brief": "قدّر صحة أو ضرر Mob أو عنصر واحد في Minecraft Java Edition، مع النسخة والصعوبة والحالة المؤثرة."
+        },
+        {
+          "key": "distance-or-height",
+          "name": "مسافة وارتفاع",
+          "brief": "قدّر مسافة أو ارتفاعًا في Minecraft Java Edition؛ عرّف نقطة البداية والنهاية والوحدة والنسخة."
+        },
+        {
+          "key": "duration",
+          "name": "مدة لعب",
+          "brief": "قدّر مدة حدث أو أثر ثابت في Minecraft Java Edition؛ اذكر شروطه والنسخة ووحدة الزمن."
+        }
+      ]
+    },
+    {
+      "familyKey": "crafting-grid",
+      "name": "طاولة التصنيع",
+      "description": "مكونات ظاهرة على شبكة Crafting؛ تحديد الناتج",
+      "playerSolve": "مكونات ظاهرة على شبكة Crafting؛ تحديد الناتج",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "transformation-lab",
+      "name": "مختبر التحويل",
+      "description": "المادة الداخلة إلى الصهر أو التحويل؛ تحديد المادة الناتجة",
+      "playerSolve": "المادة الداخلة إلى الصهر أو التحويل؛ تحديد المادة الناتجة",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "deceptive-block",
+      "name": "البلوك المخادع",
+      "description": "صور Block textures متشابهة؛ التعرف على البلوك الصحيح من تفصيل صغير",
+      "playerSolve": "صور Block textures متشابهة؛ التعرف على البلوك الصحيح من تفصيل صغير",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "world-interactions",
+      "name": "تفاعلات العالم",
+      "description": "صورتا عنصرين أو حالة بيئية؛ تحديد الناتج المعروف للتفاعل",
+      "playerSolve": "صورتا عنصرين أو حالة بيئية؛ تحديد الناتج المعروف للتفاعل",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload",
+      "imagePartCount": 2
+    },
+    {
+      "familyKey": "mob-drops",
+      "name": "غنائم الموبات",
+      "description": "صورة Mob وDrop مميز؛ تحديد العنصر أو الموب",
+      "playerSolve": "صورة Mob وDrop مميز؛ تحديد العنصر أو الموب",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "resource-anchors",
+      "name": "مراجع الموارد",
+      "description": "تقدير كمية مواد أو موارد أو نتائج Crafting بين مرجعين معروفين تعرض في مين أقرب كموضع بين مرجعين من الإصدار نفسه، بمقياس رقمي بين مرجعين.",
+      "playerSolve": "تقدير كمية مواد أو موارد أو نتائج Crafting بين مرجعين معروفين",
+      "modality": "numeric-comparison",
+      "closestSliderMode": "numeric-references",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج حقائق مرجعية موثقة لقيم الحدين والهدف ضمن الإصدار نفسه قبل توليدها ومراجعتها."
+    },
+    {
+      "familyKey": "enchantment-effects",
+      "name": "التطويرات والإنشانتمنت",
+      "description": "حساب القلوب/الضرر/المدة/الارتفاع مع Enchantment محدد مثل Feather Falling IV",
+      "playerSolve": "حساب القلوب/الضرر/المدة/الارتفاع مع Enchantment محدد مثل Feather Falling IV",
+      "modality": "numeric",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "closestSliderMode": "numeric-range",
+      "variants": [
+        {
+          "key": "fall-protection",
+          "name": "حماية السقوط",
+          "brief": "قدّر ضرر سقوط أو ارتفاع نجاة مع Feather Falling بمستوى محدد في Minecraft Java Edition؛ ثبّت مستوى التعويذة والدرع والحالة والنسخة."
+        },
+        {
+          "key": "combat-enchantment",
+          "name": "تطوير القتال",
+          "brief": "قدّر ضرر ضربة مع تعويذة قتال ومستوى محددين في Minecraft Java Edition؛ ثبّت السلاح والهدف والصعوبة والنسخة."
+        }
+      ]
+    }
+  ]
+}
+```

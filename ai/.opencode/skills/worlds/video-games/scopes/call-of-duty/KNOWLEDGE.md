@@ -56,3 +56,202 @@ that state the intended result.
 Remakes, reused names, mode variants, seasonal changes, and platform differences
 require title, edition, mode, and date labels. Prefer official game data and
 publisher material, supported by reliable gameplay evidence when needed.
+
+## Machine-Readable Family Catalog
+
+هذه العوائل والزوايا من تصميم عوائل فيديو قيمز المعتمد بتاريخ 2026-12-02. كل عائلة هنا ملك لهذا السكوب؛ المشتركة مكررة في سكوباتها المقصودة. `status: paused` يعني أن زاوية الوسائط معتمدة تصميميًا وتنتظر أصلًا مرخّصًا ومسار عرض صالحًا، ولا تُعرض للمولد حاليًا. عوائل الأرقام غير المعلّقة مؤهلة لمين أقرب بعد تثبيت الجزء/الإصدار والتوثيق. لا توجد عوائل اقرأ خصمك معتمدة في هذا التصميم.
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "video-games.call-of-duty",
+  "families": [
+    {
+      "familyKey": "place-and-map",
+      "name": "اعرف المكان والخريطة",
+      "description": "لقطة واضحة من خريطة Multiplayer أو Warzone؛ تحديد اسم الخريطة/المنطقة",
+      "playerSolve": "لقطة واضحة من خريطة Multiplayer أو Warzone؛ تحديد اسم الخريطة/المنطقة",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "recognize-sound",
+      "name": "اعرف الصوت",
+      "description": "صوت سلاح أو شخصية أو Killstreak معروف من مقطع قصير",
+      "playerSolve": "صوت سلاح أو شخصية أو Killstreak معروف من مقطع قصير",
+      "modality": "audio",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. القنبلة الحالية تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
+      "pausedFor": [
+        "bomb"
+      ],
+      "evidenceType": "audio"
+    },
+    {
+      "familyKey": "visual-recognition",
+      "name": "التعرف البصري على الشخصية والقدرة والعنصر",
+      "description": "أيقونات معدات أو Perks أو عناصر معروفة؛ تعرف فوري",
+      "playerSolve": "أيقونات معدات أو Perks أو عناصر معروفة؛ تعرف فوري",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "gameplay-numbers",
+      "name": "أرقام اللعب وخصائصه",
+      "description": "ضرر ومدى وسعة مخزن وأرقام Warzone/Zombies؛ يشمل مراجع `between-two-anchors`",
+      "playerSolve": "ضرر ومدى وسعة مخزن وأرقام Warzone/Zombies؛ يشمل مراجع `between-two-anchors`",
+      "modality": "numeric",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "ordinary-number",
+          "name": "ضرر السلاح",
+          "brief": "قدّر ضرر سلاح واحد في جزء وإصدار وطور لعب محددين؛ عرّف مسافة الإصابة وموضعها إن أثّرا في القيمة.",
+          "closestSliderMode": "numeric-range"
+        },
+        {
+          "key": "weapon-range",
+          "name": "مدى السلاح",
+          "brief": "قدّر مدى سلاح واحد في جزء وإصدار وطور لعب محددين؛ عرّف وحدة القياس وحدّ المدى الذي تسأل عنه.",
+          "closestSliderMode": "numeric-range"
+        },
+        {
+          "key": "magazine-capacity",
+          "name": "سعة المخزن",
+          "brief": "قدّر سعة مخزن سلاح واحد في جزء وإصدار وطور لعب محددين؛ عرّف الملحقات والحالة الافتراضية قبل الرقم.",
+          "closestSliderMode": "numeric-range"
+        },
+        {
+          "key": "reference-comparison",
+          "name": "بين مرجعين",
+          "brief": "تقدير قيمة بين مرجعين معلومين من الإصدار نفسه.",
+          "closestSliderMode": "numeric-references",
+          "status": "paused",
+          "pausedReason": "تحتاج ثلاث قيم موثقة للمرجعين والهدف من الإصدار نفسه قبل توليدها."
+        }
+      ]
+    },
+    {
+      "familyKey": "weapon-from-image",
+      "name": "اعرف السلاح من الصورة",
+      "description": "صورة حقيقية لسلاح داخل اللعبة، دون اسمه؛ تحديد اسم السلاح",
+      "playerSolve": "صورة حقيقية لسلاح داخل اللعبة، دون اسمه؛ تحديد اسم السلاح",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "killstreak-recognition",
+      "name": "Killstreaks",
+      "description": "صورة أو أيقونة أو لقطة تشغيل Killstreak؛ تحديد اسمه",
+      "playerSolve": "صورة أو أيقونة أو لقطة تشغيل Killstreak؛ تحديد اسمه",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "warzone-buy-station",
+      "name": "متجر Warzone",
+      "description": "صورة عنصر من Buy Station؛ تحديد العنصر أو سعره بحسب النسخة",
+      "playerSolve": "صورة عنصر من Buy Station؛ تحديد العنصر أو سعره بحسب النسخة",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "zombies-lab",
+      "name": "مختبر الزومبي",
+      "description": "صورة Perk أو Power-Up أو أداة/آلة معروفة في Zombies؛ تحديد الاسم",
+      "playerSolve": "صورة Perk أو Power-Up أو أداة/آلة معروفة في Zombies؛ تحديد الاسم",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    }
+  ]
+}
+```

@@ -621,6 +621,8 @@ describe('provider-specific schema adaptation', () => {
       'imageKind',
       'imageMustNotShow',
       'imageAltText',
+      'imageParts',
+      'imageAssemblyInstruction',
       'prompt',
       'options',
       'correctOptionId',

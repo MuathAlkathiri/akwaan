@@ -8,7 +8,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { teamIdentityOf } from "@/lib/team-identity";
-import { TeamStatusCard, TeamStatusRow } from "../match/components/team-status-card";
+import {
+  TeamStatusCard,
+  TeamStatusRow,
+} from "../match/components/team-status-card";
 import { ChallengeFrame } from "../match/components/challenge-frame";
 import { runtimeScopeName } from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
@@ -249,7 +252,7 @@ export function ClosestGameplayPanel({
       ? formatValue(Number(estimate))
       : colourQuestion
         ? "لونكم"
-      : "موضع تقديركم";
+        : "موضع تقديركم";
   /** A slider item is answerable only once the player has moved it. */
   const hasEstimate = item?.slider
     ? chosen && estimate.trim() !== "" && Number.isFinite(Number(estimate))
@@ -389,16 +392,16 @@ export function ClosestGameplayPanel({
                             : "text-2xl",
                         )}
                       >
-                          {colourQuestion && (
-                            <span
-                              aria-hidden
-                              data-testid="closest-colour-swatch"
-                              className="me-2 inline-block size-5 rounded-full border-2 border-[hsl(var(--brand-navy))] align-middle"
-                              style={{
-                                background: hueColour(Number(estimate)),
-                              }}
-                            />
-                          )}
+                        {colourQuestion && (
+                          <span
+                            aria-hidden
+                            data-testid="closest-colour-swatch"
+                            className="me-2 inline-block size-5 rounded-full border-2 border-[hsl(var(--brand-navy))] align-middle"
+                            style={{
+                              background: hueColour(Number(estimate)),
+                            }}
+                          />
+                        )}
                         {bubbleText}
                       </output>
                     ) : (
@@ -408,10 +411,7 @@ export function ClosestGameplayPanel({
                           : "حرّكوا المؤشر"}
                       </p>
                     )}
-                    <div
-                      dir="ltr"
-                      className="flex w-full items-center gap-2.5"
-                    >
+                    <div dir="ltr" className="flex w-full items-center gap-2.5">
                       <button
                         type="button"
                         aria-label="نقّص"
@@ -494,14 +494,32 @@ export function ClosestGameplayPanel({
                           )}
                         >
                           <span className="max-w-[45%] text-start">
-                            {item.slider.mode === "numeric-range"
-                              ? formatValue(item.slider.min)
-                              : item.slider.leftAnchor}
+                            {item.slider.mode === "numeric-range" ? (
+                              <>
+                                {item.slider.leftAnchor && (
+                                  <span className="block">
+                                    {item.slider.leftAnchor}
+                                  </span>
+                                )}
+                                {formatValue(item.slider.min)}
+                              </>
+                            ) : (
+                              item.slider.leftAnchor
+                            )}
                           </span>
                           <span className="max-w-[45%] text-end">
-                            {item.slider.mode === "numeric-range"
-                              ? formatValue(item.slider.max)
-                              : item.slider.rightAnchor}
+                            {item.slider.mode === "numeric-range" ? (
+                              <>
+                                {item.slider.rightAnchor && (
+                                  <span className="block">
+                                    {item.slider.rightAnchor}
+                                  </span>
+                                )}
+                                {formatValue(item.slider.max)}
+                              </>
+                            ) : (
+                              item.slider.rightAnchor
+                            )}
                           </span>
                         </div>
                       </div>
@@ -648,8 +666,8 @@ export function ClosestGameplayPanel({
               {colourQuestion
                 ? "اللون الصحيح"
                 : item?.slider?.mode === "between-anchors"
-                ? "الموضع المرجعي"
-                : "الإجابة الصحيحة"}
+                  ? "الموضع المرجعي"
+                  : "الإجابة الصحيحة"}
             </p>
             {colourQuestion ? (
               <span
@@ -660,13 +678,13 @@ export function ClosestGameplayPanel({
                 style={{ background: hueColour(result.correctValue) }}
               />
             ) : (
-            <p className="akwaan-numeral text-5xl font-black text-foreground">
-              {item?.slider?.mode === "between-anchors"
-                ? "على المقياس"
-                : item?.slider
-                  ? formatValue(result.correctValue)
-                  : result.correctValue}
-            </p>
+              <p className="akwaan-numeral text-5xl font-black text-foreground">
+                {item?.slider?.mode === "between-anchors"
+                  ? "على المقياس"
+                  : item?.slider
+                    ? formatValue(result.correctValue)
+                    : result.correctValue}
+              </p>
             )}
             <p className="text-base font-black text-foreground">
               {result.tie
@@ -691,8 +709,8 @@ export function ClosestGameplayPanel({
                 {colourQuestion
                   ? "اللون الصحيح"
                   : item?.slider?.mode === "between-anchors"
-                  ? "الموضع المرجعي"
-                  : "الإجابة الصحيحة"}
+                    ? "الموضع المرجعي"
+                    : "الإجابة الصحيحة"}
               </p>
               {colourQuestion ? (
                 <span
@@ -703,13 +721,13 @@ export function ClosestGameplayPanel({
                   style={{ background: hueColour(result.correctValue) }}
                 />
               ) : (
-              <p className="akwaan-numeral text-4xl font-black">
-                {item?.slider?.mode === "between-anchors"
-                  ? "على المقياس"
-                  : item?.slider
-                    ? formatValue(result.correctValue)
-                    : result.correctValue}
-              </p>
+                <p className="akwaan-numeral text-4xl font-black">
+                  {item?.slider?.mode === "between-anchors"
+                    ? "على المقياس"
+                    : item?.slider
+                      ? formatValue(result.correctValue)
+                      : result.correctValue}
+                </p>
               )}
             </div>
             <p
@@ -855,7 +873,7 @@ export function ClosestGameplayPanel({
                           ? "لم تُرسل إجابة"
                           : colourQuestion
                             ? `بفارق ${Math.round(result.distances[teamId]!)} درجة لون`
-                          : `بفارق ${item?.slider ? formatValue(result.distances[teamId]!) : result.distances[teamId]}`}
+                            : `بفارق ${item?.slider ? formatValue(result.distances[teamId]!) : result.distances[teamId]}`}
                     </p>
                   </div>
                 );

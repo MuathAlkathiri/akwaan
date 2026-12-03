@@ -442,12 +442,17 @@ export function toEkshifniFormState(
 /** The modes new Closest content may choose between. */
 export const CLOSEST_SLIDER_MODES = [
   "numeric-range",
+  "numeric-references",
   "between-anchors",
   "colour-hue",
 ] as const;
 
 /** «تذكّر اللون»: the wheel is the range, so the author never sets these. */
-export const CLOSEST_COLOUR_BOUNDS = { min: "0", max: "360", step: "1" } as const;
+export const CLOSEST_COLOUR_BOUNDS = {
+  min: "0",
+  max: "360",
+  step: "1",
+} as const;
 export const CLOSEST_COLOUR_REVEAL_MAX_SECONDS = 10;
 
 /**
@@ -788,6 +793,7 @@ export interface AnswerFormState {
     | ""
     | "legacy"
     | "numeric-range"
+    | "numeric-references"
     | "between-anchors"
     | "colour-hue";
   /** `colour-hue` only: seconds the picture stays in colour; blank = default. */
@@ -960,7 +966,12 @@ export function toContentItemForm(item: ContentItem): ContentItemFormValues {
         seat: fragment.seat,
         clue: fragment.clue.ar,
       })),
-      closestInteraction: closestSlider?.mode ?? "legacy",
+      closestInteraction:
+        closestSlider?.mode === "numeric-range" &&
+        closestSlider.leftAnchor &&
+        closestSlider.rightAnchor
+          ? "numeric-references"
+          : (closestSlider?.mode ?? "legacy"),
       closestRevealSeconds:
         closestSlider?.revealSeconds === undefined
           ? ""
@@ -1370,13 +1381,17 @@ export function buildContentItemPayload(values: ContentItemFormValues) {
           hasClosestSliderMode(values.answer.closestInteraction)
             ? {
                 closestSlider: {
-                  mode: values.answer.closestInteraction,
+                  mode:
+                    values.answer.closestInteraction === "numeric-references"
+                      ? "numeric-range"
+                      : values.answer.closestInteraction,
                   min: toNumber(values.answer.closestMin),
                   max: toNumber(values.answer.closestMax),
                   ...(toNumber(values.answer.closestStep) === undefined
                     ? {}
                     : { step: toNumber(values.answer.closestStep) }),
-                  ...(values.answer.closestInteraction === "numeric-range"
+                  ...(values.answer.closestInteraction === "numeric-range" ||
+                  values.answer.closestInteraction === "numeric-references"
                     ? values.answer.closestDisplayFormat === "calendar-year"
                       ? { displayFormat: "calendar-year" as const }
                       : values.answer.closestUnit.trim()
@@ -1392,9 +1407,15 @@ export function buildContentItemPayload(values: ContentItemFormValues) {
                             ),
                           }
                       : {
+                          leftAnchor: values.answer.closestLeftAnchor.trim(),
+                          rightAnchor: values.answer.closestRightAnchor.trim(),
+                        }),
+                  ...(values.answer.closestInteraction === "numeric-references"
+                    ? {
                         leftAnchor: values.answer.closestLeftAnchor.trim(),
                         rightAnchor: values.answer.closestRightAnchor.trim(),
-                      }),
+                      }
+                    : {}),
                 },
               }
             : {}),
@@ -1721,7 +1742,8 @@ export function findLocalFormProblems(
       if (values.answer.closestStep.trim() && (step === undefined || step <= 0))
         problems.push("الخطوة يجب أن تكون رقمًا موجبًا.");
       if (
-        interaction === "numeric-range" &&
+        (interaction === "numeric-range" ||
+          interaction === "numeric-references") &&
         values.answer.closestDisplayFormat === "calendar-year" &&
         values.answer.closestUnit.trim()
       )
@@ -1745,11 +1767,22 @@ export function findLocalFormProblems(
         if (values.mediaType !== "image")
           problems.push("سؤال اللون يحتاج صورة: اللون موجود فيها.");
       }
-      if (interaction === "between-anchors") {
+      if (
+        interaction === "between-anchors" ||
+        interaction === "numeric-references"
+      ) {
         const left = values.answer.closestLeftAnchor.trim();
         const right = values.answer.closestRightAnchor.trim();
         if (!left || !right || left === right)
           problems.push("نقطتا الارتكاز مطلوبتان ويجب أن تكونا مختلفتين.");
+        if (
+          interaction === "numeric-references" &&
+          min !== undefined &&
+          max !== undefined &&
+          target !== undefined &&
+          !(min < target && target < max)
+        )
+          problems.push("القيمة المطلوبة يجب أن تقع بين المرجعين الرقميين.");
       }
     }
   }

@@ -91,7 +91,7 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
 
   it('is a mechanic the engine can author, in the match answer mode', () => {
     expect(generatorAnswerModeFor(BOMB_SLUG)).toBe('match');
-    expect(promptVersionFor(BOMB_SLUG)).toBe('bomb-v3');
+    expect(promptVersionFor(BOMB_SLUG)).toBe('bomb-v5');
   });
 
   describe('prompt and schema', () => {
@@ -186,7 +186,7 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
 
     it('tells the model the image is found, never drawn', () => {
       expect(BOMB_TASK_GUIDANCE).toMatch(/real photograph of already exists/);
-      expect(BOMB_TASK_GUIDANCE).toMatch(/Never describe an illustration/);
+      expect(BOMB_TASK_GUIDANCE).toMatch(/Never invent a scene/);
       expect(BOMB_TASK_GUIDANCE).toContain(
         `under ${BOMB_MAX_PROMPT_LENGTH} characters`,
       );
@@ -738,7 +738,7 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
         targetCount: 10,
       });
       expect(spec.answerMode).toBe('match');
-      expect(spec.promptVersion).toBe('bomb-v3');
+      expect(spec.promptVersion).toBe('bomb-v5');
       expect(spec.difficulty).toBeNull();
       expect(isGenerationSpecificationComplete(spec)).toBe(true);
     });

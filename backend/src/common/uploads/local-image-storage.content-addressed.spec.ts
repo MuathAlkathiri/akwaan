@@ -74,6 +74,23 @@ describe('LocalImageStorageService.saveContentAddressed', () => {
     ).toBe(true);
   });
 
+  it('stores MP3 bytes with an audio MIME and protects the shared object', async () => {
+    const bytes = Buffer.from('verified MP3 bytes from the audio inspector');
+    const stored = await storage.saveContentAddressed(bytes, {
+      ...options,
+      extension: '.mp3',
+      mimetype: 'audio/mpeg',
+    });
+    expect(stored.filename).toBe(`engine-${sha(bytes)}.mp3`);
+    expect(isContentAddressedImagePath(stored.path)).toBe(true);
+    expect(await storage.readByUrl(stored.url)).toMatchObject({
+      mimetype: 'audio/mpeg',
+      bytes,
+    });
+    await storage.delete({ path: stored.path });
+    expect(await readdir(directory())).toEqual([stored.filename]);
+  });
+
   it('deduplicates identical bytes and re-puts idempotently', async () => {
     const first = await storage.saveContentAddressed(PNG_3X2, options);
     const second = await storage.saveContentAddressed(

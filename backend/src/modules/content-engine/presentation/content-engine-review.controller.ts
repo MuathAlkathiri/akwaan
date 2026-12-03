@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -10,6 +11,7 @@ import {
   UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBearerAuth, ApiConsumes, ApiTags } from '@nestjs/swagger';
 import {
   AuthenticatedUser,
@@ -24,7 +26,6 @@ import {
   CandidateMediaReviewService,
   UploadedCandidateMediaFile,
 } from '../application/candidate-media-review.service';
-import { worldContentAssetInterceptor } from '../../world-content/presentation/world-content.http';
 import {
   CandidateApprovalDto,
   CandidateAssessmentDto,
@@ -39,6 +40,21 @@ import {
 } from './content-engine-review.dto';
 
 const envelope = <T>(data: T) => ({ data });
+
+/** Candidate slots may request an image or an MP3; bytes are checked again on ingestion. */
+export const candidateMediaAssetInterceptor = FileInterceptor('asset', {
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (_request, file, callback) => {
+    if (!/^(image\/(jpe?g|png|webp)|audio\/mpeg)$/.test(file.mimetype)) {
+      callback(
+        new BadRequestException('Asset must be a jpg, png, webp, or MP3 file'),
+        false,
+      );
+      return;
+    }
+    callback(null, true);
+  },
+});
 
 @ApiTags('Content Engine Review')
 @ApiBearerAuth()
@@ -140,12 +156,11 @@ export class ContentEngineReviewController {
   }
 
   /**
-   * Attach or replace a slot's asset. The upload goes through the same 5 MB,
-   * jpeg/png/webp interceptor as every World Content asset, and the bytes are
-   * then verified and stored by the canonical ingestion service.
+   * Attach or replace a slot's image or MP3. The 5 MB interceptor checks the
+   * declared type; ingestion verifies bytes and stores them durably.
    */
   @Post('candidates/:candidateId/media/:slotKey/asset')
-  @UseInterceptors(worldContentAssetInterceptor)
+  @UseInterceptors(candidateMediaAssetInterceptor)
   @ApiConsumes('multipart/form-data')
   async attachMedia(
     @Param('candidateId') candidateId: string,

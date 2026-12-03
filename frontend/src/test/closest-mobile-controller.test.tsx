@@ -160,6 +160,29 @@ describe("the phone is a controller", () => {
     expect(screen.getByText("خفيف")).toBeInTheDocument();
     expect(screen.getByText("ثقيل")).toBeInTheDocument();
   });
+  it("shows the names and values of two numeric references", () => {
+    renderPhone(
+      runtimeWith({
+        currentItemJson: JSON.stringify({
+          id: "references",
+          prompt: { ar: "قدّر ضرر السلاح الثالث" },
+          slider: {
+            mode: "numeric-range",
+            min: 20,
+            max: 80,
+            step: 1,
+            unit: "ضرر",
+            leftAnchor: "السلاح الأول",
+            rightAnchor: "السلاح الثاني",
+          },
+        }),
+      }),
+    );
+    expect(screen.getByText("السلاح الأول")).toBeInTheDocument();
+    expect(screen.getByText("السلاح الثاني")).toBeInTheDocument();
+    expect(screen.getByText("20 ضرر")).toBeInTheDocument();
+    expect(screen.getByText("80 ضرر")).toBeInTheDocument();
+  });
   it("makes the numeric answer the one dominant control", () => {
     renderPhone();
     const input = screen.getByTestId("closest-estimate-input");

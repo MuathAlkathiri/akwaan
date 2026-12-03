@@ -190,8 +190,7 @@ export function AnswerPayloadFields({
                     onChange={(event) => {
                       const hue = hexToHue(event.target.value);
                       setColourUnusable(hue === undefined);
-                      if (hue !== undefined)
-                        set({ correctValue: String(hue) });
+                      if (hue !== undefined) set({ correctValue: String(hue) });
                     }}
                   />
                   <span className="text-xs font-medium text-muted-foreground">
@@ -205,8 +204,8 @@ export function AnswerPayloadFields({
                     className="text-xs font-medium text-foreground"
                     data-testid="closest-colour-unusable"
                   >
-                    الأبيض والأسود والرمادي ما لهم مكان على دائرة الألوان.
-                    اختر لونًا واضحًا.
+                    الأبيض والأسود والرمادي ما لهم مكان على دائرة الألوان. اختر
+                    لونًا واضحًا.
                   </p>
                 )}
               </div>
@@ -292,6 +291,9 @@ export function AnswerPayloadFields({
                   </SelectItem>
                 )}
                 <SelectItem value="numeric-range">نطاق رقمي</SelectItem>
+                <SelectItem value="numeric-references">
+                  نطاق رقمي بين مرجعين
+                </SelectItem>
                 <SelectItem value="between-anchors">
                   بين نقطتي ارتكاز
                 </SelectItem>
@@ -335,93 +337,123 @@ export function AnswerPayloadFields({
                 onChange={(e) => set({ closestRevealSeconds: e.target.value })}
               />
               <p className="text-xs font-medium text-muted-foreground">
-                بعدها تصير رمادي واللاعبون يختارون اللون من الذاكرة. ارفع
-                الصورة الملوّنة في خانة الصورة، واكتب في السؤال أي قطعة
-                تقصد («وش لون القميص؟»).
+                بعدها تصير رمادي واللاعبون يختارون اللون من الذاكرة. ارفع الصورة
+                الملوّنة في خانة الصورة، واكتب في السؤال أي قطعة تقصد («وش لون
+                القميص؟»).
               </p>
             </div>
           )}
-          {hasClosestSliderMode(value.closestInteraction) && !colourQuestion && (
-            <>
-              <div className="grid gap-3 sm:grid-cols-3">
-                <Input
-                  type="number"
-                  aria-label="الحد الأدنى"
-                  placeholder="الحد الأدنى"
-                  value={value.closestMin}
-                  onChange={(e) => set({ closestMin: e.target.value })}
-                />
-                <Input
-                  type="number"
-                  aria-label="الحد الأعلى"
-                  placeholder="الحد الأعلى"
-                  value={value.closestMax}
-                  onChange={(e) => set({ closestMax: e.target.value })}
-                />
-                <Input
-                  type="number"
-                  min={0}
-                  aria-label="الخطوة"
-                  placeholder="الخطوة (اختياري)"
-                  value={value.closestStep}
-                  onChange={(e) => set({ closestStep: e.target.value })}
-                />
-              </div>
-              {value.closestInteraction === "numeric-range" ? (
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <Select
-                    value={value.closestDisplayFormat}
-                    onValueChange={(next: string) =>
-                      set({
-                        closestDisplayFormat:
-                          next as AnswerFormState["closestDisplayFormat"],
-                        // A year takes no unit, so choosing it clears one the
-                        // author may already have typed.
-                        ...(next === "calendar-year" ? { closestUnit: "" } : {}),
-                      })
-                    }
-                  >
-                    <SelectTrigger aria-label="طريقة عرض الرقم">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="number">رقم عادي</SelectItem>
-                      <SelectItem value="calendar-year">سنة ميلادية</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  {/* A calendar year is a value, not an amount of anything. */}
-                  {value.closestDisplayFormat === "number" && (
+          {hasClosestSliderMode(value.closestInteraction) &&
+            !colourQuestion && (
+              <>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <Input
+                    type="number"
+                    aria-label="الحد الأدنى"
+                    placeholder="الحد الأدنى"
+                    value={value.closestMin}
+                    onChange={(e) => set({ closestMin: e.target.value })}
+                  />
+                  <Input
+                    type="number"
+                    aria-label="الحد الأعلى"
+                    placeholder="الحد الأعلى"
+                    value={value.closestMax}
+                    onChange={(e) => set({ closestMax: e.target.value })}
+                  />
+                  <Input
+                    type="number"
+                    min={0}
+                    aria-label="الخطوة"
+                    placeholder="الخطوة (اختياري)"
+                    value={value.closestStep}
+                    onChange={(e) => set({ closestStep: e.target.value })}
+                  />
+                </div>
+                {value.closestInteraction === "numeric-range" ||
+                value.closestInteraction === "numeric-references" ? (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Select
+                      value={value.closestDisplayFormat}
+                      onValueChange={(next: string) =>
+                        set({
+                          closestDisplayFormat:
+                            next as AnswerFormState["closestDisplayFormat"],
+                          // A year takes no unit, so choosing it clears one the
+                          // author may already have typed.
+                          ...(next === "calendar-year"
+                            ? { closestUnit: "" }
+                            : {}),
+                        })
+                      }
+                    >
+                      <SelectTrigger aria-label="طريقة عرض الرقم">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="number">رقم عادي</SelectItem>
+                        <SelectItem value="calendar-year">
+                          سنة ميلادية
+                        </SelectItem>
+                      </SelectContent>
+                    </Select>
+                    {/* A calendar year is a value, not an amount of anything. */}
+                    {value.closestDisplayFormat === "number" && (
+                      <Input
+                        aria-label="الوحدة"
+                        maxLength={40}
+                        placeholder="الوحدة (اختياري)"
+                        value={value.closestUnit}
+                        onChange={(e) => set({ closestUnit: e.target.value })}
+                      />
+                    )}
+                  </div>
+                ) : (
+                  <div className="grid gap-3 sm:grid-cols-2">
                     <Input
-                      aria-label="الوحدة"
-                      maxLength={40}
-                      placeholder="الوحدة (اختياري)"
-                      value={value.closestUnit}
-                      onChange={(e) => set({ closestUnit: e.target.value })}
+                      aria-label="نقطة الارتكاز اليسرى"
+                      maxLength={80}
+                      placeholder="نقطة الارتكاز اليسرى"
+                      value={value.closestLeftAnchor}
+                      onChange={(e) =>
+                        set({ closestLeftAnchor: e.target.value })
+                      }
                     />
-                  )}
-                </div>
-              ) : (
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <Input
-                    aria-label="نقطة الارتكاز اليسرى"
-                    maxLength={80}
-                    placeholder="نقطة الارتكاز اليسرى"
-                    value={value.closestLeftAnchor}
-                    onChange={(e) => set({ closestLeftAnchor: e.target.value })}
-                  />
-                  <Input
-                    aria-label="نقطة الارتكاز اليمنى"
-                    maxLength={80}
-                    placeholder="نقطة الارتكاز اليمنى"
-                    value={value.closestRightAnchor}
-                    onChange={(e) =>
-                      set({ closestRightAnchor: e.target.value })
-                    }
-                  />
-                </div>
-              )}
-            </>
-          )}
+                    <Input
+                      aria-label="نقطة الارتكاز اليمنى"
+                      maxLength={80}
+                      placeholder="نقطة الارتكاز اليمنى"
+                      value={value.closestRightAnchor}
+                      onChange={(e) =>
+                        set({ closestRightAnchor: e.target.value })
+                      }
+                    />
+                  </div>
+                )}
+                {value.closestInteraction === "numeric-references" && (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Input
+                      aria-label="المرجع الرقمي الأدنى"
+                      maxLength={80}
+                      placeholder="اسم المرجع عند الحد الأدنى"
+                      value={value.closestLeftAnchor}
+                      onChange={(e) =>
+                        set({ closestLeftAnchor: e.target.value })
+                      }
+                    />
+                    <Input
+                      aria-label="المرجع الرقمي الأعلى"
+                      maxLength={80}
+                      placeholder="اسم المرجع عند الحد الأعلى"
+                      value={value.closestRightAnchor}
+                      onChange={(e) =>
+                        set({ closestRightAnchor: e.target.value })
+                      }
+                    />
+                  </div>
+                )}
+              </>
+            )}
         </div>
       )}
 

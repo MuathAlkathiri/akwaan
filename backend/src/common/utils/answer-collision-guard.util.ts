@@ -52,12 +52,14 @@ export type BuildAnswerGuardResult =
   | {
       readonly status: 'ready';
       readonly guard: AnswerGuard;
+      readonly acceptedAnswers: readonly string[];
       readonly reviewPairs: readonly GuardReviewPair[];
     }
   | {
       /** The item plays exact-only. */
       readonly status: 'exact-only';
       readonly reason: 'no-answers' | 'guard-too-large';
+      readonly acceptedAnswers: readonly string[];
       readonly reviewPairs: readonly GuardReviewPair[];
     };
 
@@ -78,6 +80,8 @@ export function fingerprintCatalog(
 export function buildAnswerGuard(input: {
   readonly itemId: string;
   readonly acceptedAnswers: readonly string[];
+  /** Human-authored additions, kept separate for exact cross-item collision checks. */
+  readonly expandedAnswers?: readonly string[];
   /** The collision domain. May include the item itself; it is skipped. */
   readonly domain: readonly GuardCatalogEntry[];
   readonly reviewedEquivalences?: readonly ReviewedEquivalence[];
@@ -86,23 +90,65 @@ export function buildAnswerGuard(input: {
   readonly config: TolerantMatchConfig;
 }): BuildAnswerGuardResult {
   assertTolerantConfig(input.config);
+  const reviewPairs: GuardReviewPair[] = [];
+  const originalKeys = new Set(
+    input.acceptedAnswers.map(normalizeAnswer).filter(Boolean),
+  );
+  const originalFingerprint = fingerprintAnswers(input.acceptedAnswers);
+  const excluded = new Set<string>();
+  for (const form of input.expandedAnswers ?? []) {
+    const key = normalizeAnswer(form);
+    if (!key || originalKeys.has(key)) continue;
+    for (const other of input.domain) {
+      if (
+        other.id === input.itemId ||
+        isReviewedEquivalent(
+          input.itemId,
+          originalFingerprint,
+          other,
+          input.reviewedEquivalences ?? [],
+        )
+      )
+        continue;
+      if (
+        other.acceptedAnswers.some((answer) => normalizeAnswer(answer) === key)
+      ) {
+        excluded.add(key);
+        reviewPairs.push({
+          otherItemId: other.id,
+          answer: key,
+          otherAnswer: key,
+        });
+      }
+    }
+  }
+  const acceptedAnswers = [
+    ...input.acceptedAnswers,
+    ...(input.expandedAnswers ?? []).filter((form) => {
+      const key = normalizeAnswer(form);
+      return key && !originalKeys.has(key) && !excluded.has(key);
+    }),
+  ];
   const own = [
-    ...new Set(input.acceptedAnswers.map(normalizeAnswer).filter(Boolean)),
+    ...new Set(acceptedAnswers.map(normalizeAnswer).filter(Boolean)),
   ];
   if (!own.length) {
-    return { status: 'exact-only', reason: 'no-answers', reviewPairs: [] };
+    return {
+      status: 'exact-only',
+      reason: 'no-answers',
+      acceptedAnswers,
+      reviewPairs,
+    };
   }
-  const ownFingerprint = fingerprintAnswers(input.acceptedAnswers);
+  const ownFingerprint = fingerprintAnswers(acceptedAnswers);
   const ownSet = new Set(own);
-
   const blocked = new Set<string>();
-  const reviewPairs: GuardReviewPair[] = [];
   for (const other of input.domain) {
     if (other.id === input.itemId) continue;
     if (
       isReviewedEquivalent(
         input.itemId,
-        ownFingerprint,
+        originalFingerprint,
         other,
         input.reviewedEquivalences ?? [],
       )
@@ -112,8 +158,8 @@ export function buildAnswerGuard(input: {
     for (const otherAnswer of new Set(
       other.acceptedAnswers.map(normalizeAnswer).filter(Boolean),
     )) {
-      // The very same string is the same answer: a typo of it is no more
-      // ambiguous than the answer itself, which this item already accepts.
+      // Authored shared strings retain their old behavior. Expanded strings
+      // that matched another authored answer were removed above.
       if (ownSet.has(otherAnswer)) continue;
       const near = own.find((answer) =>
         withinGuardReach(answer, otherAnswer, input.config),
@@ -129,10 +175,16 @@ export function buildAnswerGuard(input: {
   }
 
   if (blocked.size > input.config.maxGuardEntries) {
-    return { status: 'exact-only', reason: 'guard-too-large', reviewPairs };
+    return {
+      status: 'exact-only',
+      reason: 'guard-too-large',
+      acceptedAnswers,
+      reviewPairs,
+    };
   }
   return {
     status: 'ready',
+    acceptedAnswers,
     guard: {
       policyId: input.config.id,
       answersFingerprint: ownFingerprint,

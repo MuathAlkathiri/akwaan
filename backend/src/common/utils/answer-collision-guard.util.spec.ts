@@ -43,6 +43,54 @@ const judge = (typed: string, item: GuardCatalogEntry, guard?: AnswerGuard) =>
   });
 
 describe('buildAnswerGuard', () => {
+  it('drops an expanded exact collision with another item and raises it for review', () => {
+    const hunter = { id: 'hunter', acceptedAnswers: ['hunter'] };
+    const other = { id: 'other', acceptedAnswers: ['صياد'] };
+    const result = build(hunter, [hunter, other], {
+      expandedAnswers: ['هنتر', 'صياد'],
+    });
+    expect(result.acceptedAnswers).toEqual(['hunter', 'هنتر']);
+    expect(result.reviewPairs).toContainEqual({
+      otherItemId: 'other',
+      answer: 'صياد',
+      otherAnswer: 'صياد',
+    });
+  });
+
+  it('keeps an expanded shared form when the item equivalence was reviewed', () => {
+    const hunter = { id: 'hunter', acceptedAnswers: ['hunter'] };
+    const other = { id: 'other', acceptedAnswers: ['صياد'] };
+    const decision = {
+      itemIds: ['hunter', 'other'] as const,
+      answersFingerprints: [
+        fingerprintAnswers(hunter.acceptedAnswers),
+        fingerprintAnswers(other.acceptedAnswers),
+      ] as const,
+    };
+    const result = build(hunter, [hunter, other], {
+      expandedAnswers: ['صياد'],
+      reviewedEquivalences: [decision],
+    });
+    expect(result.acceptedAnswers).toEqual(['hunter', 'صياد']);
+    expect(result.reviewPairs).toEqual([]);
+  });
+
+  it('keeps a reviewed equivalent out of the typo guard after expansion', () => {
+    const first = { id: 'first', acceptedAnswers: ['hunter'] };
+    const second = { id: 'second', acceptedAnswers: ['هنترا'] };
+    const decision = {
+      itemIds: ['first', 'second'] as const,
+      answersFingerprints: [
+        fingerprintAnswers(first.acceptedAnswers),
+        fingerprintAnswers(second.acceptedAnswers),
+      ] as const,
+    };
+    const result = build(first, [first, second], {
+      expandedAnswers: ['هنتر'],
+      reviewedEquivalences: [decision],
+    });
+    expect(guardOf(result).blockedAnswers).toEqual([]);
+  });
   it('guards against a different entity one edit away', () => {
     const guard = guardOf(build(VEGETA, [VEGETA, VEGETTO, GOKU]));
     expect(guard.blockedAnswers).toEqual(['vegito', 'فيجيتو']);

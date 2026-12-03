@@ -1,5 +1,7 @@
 import {
   CanonicalFamilyCatalog,
+  FamilyEvidenceType,
+  FamilyImageAcquisition,
   MechanicFitRating,
 } from './canonical-family.types';
 import { ScopeHistoricalCoverageReport } from './historical-coverage.types';
@@ -27,6 +29,14 @@ export interface GenerationSlot {
    * review with its question unanswerable.
    */
   familyModality?: string;
+  /** Gameplay evidence chosen for this template, independent of answer mode. */
+  evidenceType?: FamilyEvidenceType;
+  /** Image acquisition selected by the family or template. */
+  imageAcquisition?: FamilyImageAcquisition;
+  imagePartCount?: number;
+  /** Closest interaction chosen for this template, independent of evidence. */
+  closestSliderMode?:
+    'numeric-range' | 'between-anchors' | 'numeric-references';
   /** Strategic generation mode. */
   mode: SlotGenerationMode;
   /** Pinned difficulty for this slot. */

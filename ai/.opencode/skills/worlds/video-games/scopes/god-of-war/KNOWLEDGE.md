@@ -60,3 +60,193 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
 ## Ambiguity Traps & Transliteration
 - Kratos's title: شبح سبارتا (Ghost of Sparta).
 - Weapons: سيوف الفوضى (Blades of Chaos), فأس ليفياثان (Leviathan Axe), رمح دروبنير (Draupnir Spear).
+
+## Machine-Readable Family Catalog
+
+هذه العوائل والزوايا من تصميم عوائل فيديو قيمز المعتمد بتاريخ 2026-12-02. كل عائلة هنا ملك لهذا السكوب؛ المشتركة مكررة في سكوباتها المقصودة. `status: paused` يعني أن زاوية الوسائط معتمدة تصميميًا وتنتظر أصلًا مرخّصًا ومسار عرض صالحًا، ولا تُعرض للمولد حاليًا. عوائل الأرقام غير المعلّقة مؤهلة لمين أقرب بعد تثبيت الجزء/الإصدار والتوثيق. لا توجد عوائل اقرأ خصمك معتمدة في هذا التصميم.
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "video-games.god-of-war",
+  "families": [
+    {
+      "familyKey": "place-and-map",
+      "name": "اعرف المكان والخريطة",
+      "description": "صورة عالم أو منطقة من جزء محدد؛ تحديد الموقع",
+      "playerSolve": "صورة عالم أو منطقة من جزء محدد؛ تحديد الموقع",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "recognize-sound",
+      "name": "اعرف الصوت",
+      "description": "صوت شخصية أو زعيم مميز من مقطع قصير",
+      "playerSolve": "صوت شخصية أو زعيم مميز من مقطع قصير",
+      "modality": "audio",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. القنبلة الحالية تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
+      "pausedFor": [
+        "bomb"
+      ],
+      "evidenceType": "audio"
+    },
+    {
+      "familyKey": "visual-recognition",
+      "name": "التعرف البصري على الشخصية والقدرة والعنصر",
+      "description": "صورة سلاح أو أداة أو Relic؛ تحديد الاسم",
+      "playerSolve": "صورة سلاح أو أداة أو Relic؛ تحديد الاسم",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "gameplay-numbers",
+      "name": "أرقام اللعب وخصائصه",
+      "description": "عدد مقتنيات أو غربان/صناديق أو أرقام رحلة داخل جزء/منطقة محددة تعرض في مين أقرب كموضع بين مرجعين من الإصدار نفسه، بمقياس رقمي بين مرجعين.",
+      "playerSolve": "عدد مقتنيات أو غربان/صناديق أو أرقام رحلة داخل جزء/منطقة محددة",
+      "modality": "numeric-comparison",
+      "closestSliderMode": "numeric-references",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج حقائق مرجعية موثقة لقيم الحدين والهدف ضمن الإصدار نفسه قبل توليدها ومراجعتها."
+    },
+    {
+      "familyKey": "runic-attacks",
+      "name": "هجمات الرون والسحر",
+      "description": "فيديو قصير لهجمة حقيقية؛ تحديد اسم الهجمة؛ صورة أيقونة Rune/قدرة؛ تحديد اسمها",
+      "playerSolve": "فيديو قصير لهجمة حقيقية؛ تحديد اسم الهجمة",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "video",
+          "name": "فيديو الهجمة",
+          "brief": "فيديو قصير لهجمة حقيقية؛ تحديد اسم الهجمة"
+        },
+        {
+          "key": "icon",
+          "name": "أيقونة الهجمة",
+          "brief": "صورة أيقونة Rune/قدرة؛ تحديد اسمها"
+        }
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. زاوية الفيديو تحتاج مسار عرض متحققًا؛ يمكن استعمال زاوية الأيقونة بعد توفر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "hidden-boss",
+      "name": "الزعيم المخفي",
+      "description": "صورة زعيم مع حجب الاسم؛ تحديد الزعيم؛ صورة ساحة قتال مميزة خالية؛ تحديد الزعيم المرتبط بها",
+      "playerSolve": "صورة زعيم مع حجب الاسم؛ تحديد الزعيم",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "portrait",
+          "name": "صورة الزعيم",
+          "brief": "صورة زعيم مع حجب الاسم؛ تحديد الزعيم"
+        },
+        {
+          "key": "arena",
+          "name": "ساحة القتال",
+          "brief": "صورة ساحة قتال مميزة خالية؛ تحديد الزعيم المرتبط بها"
+        }
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "required-weapon",
+      "name": "وش السلاح المطلوب؟",
+      "description": "صورة عائق لا يُتجاوز إلا بسلاح/أداة معينة؛ تحديدها؛ صورة تفاعل بيئي يتطلب أداة معينة؛ تحديد الأداة",
+      "playerSolve": "صورة عائق لا يُتجاوز إلا بسلاح/أداة معينة؛ تحديدها",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "obstacle",
+          "name": "العائق",
+          "brief": "صورة عائق لا يُتجاوز إلا بسلاح/أداة معينة؛ تحديدها"
+        },
+        {
+          "key": "environment",
+          "name": "التفاعل البيئي",
+          "brief": "صورة تفاعل بيئي يتطلب أداة معينة؛ تحديد الأداة"
+        }
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    }
+  ]
+}
+```

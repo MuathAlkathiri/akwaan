@@ -1,0 +1,195 @@
+import { readFileSync } from 'fs';
+import { resolve } from 'path';
+import { parseFamilyBlock } from './canonical-families';
+import { allocateCreativeSlots } from './creative-slot-allocator';
+import { computeFamilyCatalogDigest } from './canonical-families';
+
+const ROOT = resolve(__dirname, '../../../../..');
+const BASE = 'ai/.opencode/skills/worlds/video-games/scopes';
+const COUNTS: Record<string, number> = {
+  'marvel-rivals': 7,
+  valorant: 7,
+  'call-of-duty': 8,
+  minecraft: 11,
+  gta: 11,
+  overwatch: 7,
+  fifa: 5,
+  'god-of-war': 7,
+  'resident-evil': 4,
+};
+const SHARED = [
+  'place-and-map',
+  'recognize-sound',
+  'visual-recognition',
+  'gameplay-numbers',
+];
+
+describe('approved Video Games family catalogs', () => {
+  const manifest = JSON.parse(
+    readFileSync(resolve(ROOT, 'ai/.opencode/authoring-manifest.json'), 'utf8'),
+  ) as {
+    worlds: Record<string, { scopes: string[] }>;
+    scopes: Record<string, unknown>;
+  };
+
+  it('registers exactly the nine approved scopes and 67 scoped families', () => {
+    expect(manifest.worlds['video-games'].scopes).toEqual(
+      Object.keys(COUNTS).sort(),
+    );
+
+    let total = 0;
+    let sharedUses = 0;
+    for (const [scope, count] of Object.entries(COUNTS)) {
+      expect(manifest.scopes[`video-games/${scope}`]).toBeDefined();
+      const source = `${BASE}/${scope}/KNOWLEDGE.md`;
+      const families = parseFamilyBlock(
+        readFileSync(resolve(ROOT, source), 'utf8'),
+        source,
+        { worldKey: 'video-games', scopeKey: scope },
+      );
+      expect(families).toHaveLength(count);
+      total += families.length;
+      const shared = families.filter((family) =>
+        SHARED.includes(family.familyKey),
+      );
+      expect(shared.map((family) => family.familyKey)).toEqual(
+        scope === 'fifa' || scope === 'resident-evil' ? [] : SHARED,
+      );
+      sharedUses += shared.length;
+      for (const family of families) {
+        expect(family.mechanicFit?.['read-your-opponent']).toBe('DO_NOT_FORCE');
+        if (family.modality === 'audio' || family.modality === 'image/audio') {
+          expect(family.mechanicFit?.bomb).toBe('DO_NOT_FORCE');
+        }
+        if (
+          family.modality?.includes('image') ||
+          family.modality?.includes('audio')
+        ) {
+          expect(family.status).toBe('paused');
+          expect(family.pausedReason).toBeTruthy();
+        }
+        if (family.evidenceType === 'image') {
+          expect(family.imageAcquisition).toBe('upload');
+        }
+        for (const variant of family.variants ?? []) {
+          if (variant.evidenceType === 'image') {
+            expect(variant.imageAcquisition).toBe('upload');
+          }
+        }
+        if (family.modality === 'numeric-comparison') {
+          expect(family.mechanicFit?.closest).toBe('EXCELLENT');
+          expect(family.closestSliderMode).toBe('numeric-references');
+          expect(family.status).toBe('paused');
+        }
+      }
+    }
+    expect(total).toBe(67);
+    expect(sharedUses).toBe(28);
+  });
+
+  it('replaces the old GTA catalog and keeps unsupported media paused', () => {
+    const source = `${BASE}/gta/KNOWLEDGE.md`;
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'gta' },
+    );
+    expect(families.map((family) => family.familyKey)).toContain(
+      'mission-memory',
+    );
+    expect(families.map((family) => family.familyKey)).not.toContain(
+      'protagonist-to-title',
+    );
+    for (const family of families) {
+      if (family.modality === 'image' || family.modality === 'audio') {
+        expect(family.status).toBe('paused');
+        expect(family.pausedReason).toBeTruthy();
+      }
+    }
+  });
+
+  it('keeps unsupported slider angles paused without hiding a supported angle', () => {
+    for (const [scope, familyKey] of [
+      ['call-of-duty', 'gameplay-numbers'],
+      ['fifa', 'igs-total'],
+    ]) {
+      const source = `${BASE}/${scope}/KNOWLEDGE.md`;
+      const families = parseFamilyBlock(
+        readFileSync(resolve(ROOT, source), 'utf8'),
+        source,
+        { worldKey: 'video-games', scopeKey: scope },
+      );
+      const family = families.find((row) => row.familyKey === familyKey);
+      if (scope === 'call-of-duty') {
+        expect(family?.status).toBeUndefined();
+        expect(
+          family?.variants?.find((variant) => variant.key === 'ordinary-number')
+            ?.status,
+        ).toBeUndefined();
+        expect(
+          family?.variants?.find(
+            (variant) => variant.key === 'reference-comparison',
+          )?.status,
+        ).toBe('paused');
+      } else {
+        expect(family?.status).toBe('paused');
+      }
+    }
+  });
+
+  it('allocates only the approved numeric angles with an explicit numeric slider', () => {
+    const expected: Record<string, string[]> = {
+      'call-of-duty': ['gameplay-numbers'],
+      gta: ['gameplay-numbers'],
+      'marvel-rivals': ['gameplay-numbers'],
+      valorant: ['gameplay-numbers'],
+      minecraft: ['gameplay-numbers', 'enchantment-effects'],
+    };
+
+    for (const [scope, familyKeys] of Object.entries(expected)) {
+      const source = `${BASE}/${scope}/KNOWLEDGE.md`;
+      const families = parseFamilyBlock(
+        readFileSync(resolve(ROOT, source), 'utf8'),
+        source,
+        { worldKey: 'video-games', scopeKey: scope },
+      );
+      const result = allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: scope,
+        mechanicKey: 'closest',
+        count: 12,
+        difficultyQuotas: { medium: 12 },
+        catalog: {
+          version: 1,
+          worldKey: 'video-games',
+          scopeKey: scope,
+          families,
+          digest: computeFamilyCatalogDigest(families),
+          structuredSources: [source],
+        },
+        seed: `approved-angles-${scope}`,
+      });
+
+      expect(new Set(result.slots.map((slot) => slot.familyKey))).toEqual(
+        new Set(familyKeys),
+      );
+      if (familyKeys.length === 1) {
+        expect(
+          new Set(result.slots.slice(0, 3).map((slot) => slot.variantKey)).size,
+        ).toBe(3);
+      }
+      for (const slot of result.slots) {
+        const family = families.find(
+          (item) => item.familyKey === slot.familyKey,
+        );
+        const variant = family?.variants?.find(
+          (item) => item.key === slot.variantKey,
+        );
+        expect(variant).toBeDefined();
+        expect(variant?.status).not.toBe('paused');
+        expect(slot.closestSliderMode).toBe('numeric-range');
+        expect(slot.creativeAngle).toContain('TEMPLATE');
+      }
+    }
+  });
+});

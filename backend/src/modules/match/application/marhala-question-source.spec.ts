@@ -1,7 +1,11 @@
-import { TOLERANT_MATCHING_ENV } from '../../../common/utils/answer-matching-activation';
+import {
+  ANSWER_ALIAS_EXPANSION_ENV,
+  TOLERANT_MATCHING_ENV,
+} from '../../../common/utils/answer-matching-activation';
 import {
   C4_GUARDED_V1,
   fingerprintAnswers,
+  isProtectedAnswer,
   matchAcceptedAnswer,
 } from '../../../common/utils/answer-matching.util';
 import type { GuardCatalogEntry } from '../../../common/utils/answer-collision-guard.util';
@@ -33,13 +37,15 @@ describe('MarhalaQuestionSourceProvider — answer guard at draw time', () => {
 
   const providerWith = (
     readyMatchAnswers: (worldId: string) => Promise<unknown>,
+    forWorld: (worldId: string) => Promise<unknown> = () => Promise.resolve([]),
   ) => {
     const reader = { readyMatchAnswers: jest.fn(readyMatchAnswers) };
+    const aliasReader = { forWorld: jest.fn(forWorld) };
     const provider = new (
       MarhalaQuestionSourceProvider as unknown as new (
         ...args: unknown[]
       ) => MarhalaQuestionSourceProvider
-    )(...new Array<unknown>(8).fill({}), reader);
+    )(...new Array<unknown>(8).fill({}), reader, aliasReader);
     const attach = (q: MarhalaRuntimeQuestion) =>
       (
         provider as unknown as {
@@ -49,29 +55,170 @@ describe('MarhalaQuestionSourceProvider — answer guard at draw time', () => {
           ) => Promise<MarhalaRuntimeQuestion>;
         }
       ).withAnswerGuard(q, 'world-anime');
-    return { attach, reader };
+    return { attach, reader, aliasReader };
   };
 
   let previous: string | undefined;
+  let previousAliases: string | undefined;
   const switchOn = () => {
     process.env[TOLERANT_MATCHING_ENV] = 'marhala';
   };
   beforeEach(() => {
     previous = process.env[TOLERANT_MATCHING_ENV];
+    previousAliases = process.env[ANSWER_ALIAS_EXPANSION_ENV];
     delete process.env[TOLERANT_MATCHING_ENV];
+    delete process.env[ANSWER_ALIAS_EXPANSION_ENV];
   });
   afterEach(() => {
     jest.useRealTimers();
     if (previous === undefined) delete process.env[TOLERANT_MATCHING_ENV];
     else process.env[TOLERANT_MATCHING_ENV] = previous;
+    if (previousAliases === undefined)
+      delete process.env[ANSWER_ALIAS_EXPANSION_ENV];
+    else process.env[ANSWER_ALIAS_EXPANSION_ENV] = previousAliases;
   });
 
   it('reads nothing and attaches nothing while tolerance is off', async () => {
-    const { attach, reader } = providerWith(() =>
+    const { attach, reader, aliasReader } = providerWith(() =>
       Promise.resolve([self(YUJI), TOJI]),
     );
     expect(await attach(YUJI)).toEqual(YUJI);
     expect(reader.readyMatchAnswers).not.toHaveBeenCalled();
+    expect(aliasReader.forWorld).not.toHaveBeenCalled();
+  });
+
+  it('expands explicit aliases with typo tolerance off, without accepting a sibling exact answer', async () => {
+    process.env[ANSWER_ALIAS_EXPANSION_ENV] = 'marhala';
+    const hunter: MarhalaRuntimeQuestion = {
+      ...YUJI,
+      contentItemId: 'hunter',
+      acceptedAnswers: ['hunter'],
+    };
+    const { attach, aliasReader } = providerWith(
+      () =>
+        Promise.resolve([
+          self(hunter),
+          { id: 'other', acceptedAnswers: ['صياد'] },
+        ]),
+      () =>
+        Promise.resolve([
+          { canonicalKey: 'hunter', forms: ['hunter', 'هنتر', 'صياد'] },
+        ]),
+    );
+    const drawn = await attach(hunter);
+    expect(aliasReader.forWorld).toHaveBeenCalledWith('world-anime');
+    expect(drawn.acceptedAnswers).toEqual(['hunter', 'هنتر']);
+    expect(drawn.answerGuard).toBeUndefined();
+    expect(
+      matchAcceptedAnswer('هنتر', drawn.acceptedAnswers, { kind: 'exact' })
+        .matched,
+    ).toBe(true);
+    expect(
+      matchAcceptedAnswer('صياد', drawn.acceptedAnswers, { kind: 'exact' })
+        .matched,
+    ).toBe(false);
+  });
+
+  it('builds typo protection from the expanded answer set', async () => {
+    switchOn();
+    process.env[ANSWER_ALIAS_EXPANSION_ENV] = 'marhala';
+    const hunter: MarhalaRuntimeQuestion = {
+      ...YUJI,
+      contentItemId: 'hunter',
+      acceptedAnswers: ['hunter'],
+    };
+    const { attach } = providerWith(
+      () =>
+        Promise.resolve([
+          self(hunter),
+          { id: 'other', acceptedAnswers: ['هنترا'] },
+        ]),
+      () =>
+        Promise.resolve([
+          { canonicalKey: 'hunter', forms: ['hunter', 'هنتر'] },
+        ]),
+    );
+    const drawn = await attach(hunter);
+    expect(drawn.acceptedAnswers).toContain('هنتر');
+    expect(drawn.answerGuard?.blockedAnswers).toContain('هنترا');
+    expect(drawn.answerGuard?.answersFingerprint).toBe(
+      fingerprintAnswers(drawn.acceptedAnswers),
+    );
+  });
+
+  it('keeps an exact shared alias after a fingerprint-bound human review', async () => {
+    process.env[ANSWER_ALIAS_EXPANSION_ENV] = 'marhala';
+    const hunter: MarhalaRuntimeQuestion = {
+      ...YUJI,
+      contentItemId: 'hunter',
+      acceptedAnswers: ['hunter'],
+    };
+    const other = { id: 'other', acceptedAnswers: ['صياد'] };
+    const { attach } = providerWith(
+      () => Promise.resolve([self(hunter), other]),
+      () =>
+        Promise.resolve([
+          {
+            canonicalKey: 'hunter',
+            forms: ['hunter', 'صياد'],
+            reviewedEquivalences: [
+              {
+                itemIds: ['hunter', 'other'],
+                answersFingerprints: [
+                  fingerprintAnswers(hunter.acceptedAnswers),
+                  fingerprintAnswers(other.acceptedAnswers),
+                ],
+              },
+            ],
+          },
+        ]),
+    );
+    expect((await attach(hunter)).acceptedAnswers).toEqual(['hunter', 'صياد']);
+  });
+
+  it('expands a protected numeric abbreviation without enabling typo tolerance', async () => {
+    process.env[ANSWER_ALIAS_EXPANSION_ENV] = 'marhala';
+    const fifa: MarhalaRuntimeQuestion = {
+      ...YUJI,
+      contentItemId: 'fifa',
+      acceptedAnswers: ['FIFA 23'],
+    };
+    const { attach } = providerWith(
+      () => Promise.resolve([self(fifa)]),
+      () =>
+        Promise.resolve([
+          { canonicalKey: 'fifa 23', forms: ['FIFA 23', 'فيفا ٢٣'] },
+        ]),
+    );
+    const drawn = await attach(fifa);
+    expect(isProtectedAnswer('FIFA 23')).toBe(true);
+    expect(drawn.acceptedAnswers).toEqual(['FIFA 23', 'فيفا ٢٣']);
+    expect(drawn.answerGuard).toBeUndefined();
+    expect(
+      matchAcceptedAnswer('فيفا 23', drawn.acceptedAnswers, { kind: 'exact' })
+        .matched,
+    ).toBe(true);
+  });
+
+  it('falls back to authored answers when alias reading times out', async () => {
+    process.env[ANSWER_ALIAS_EXPANSION_ENV] = 'marhala';
+    jest.useFakeTimers();
+    const { attach } = providerWith(
+      () => Promise.resolve([self(YUJI)]),
+      () => new Promise(() => undefined),
+    );
+    const drawing = attach(YUJI);
+    await jest.advanceTimersByTimeAsync(ANSWER_GUARD_BUILD_BUDGET_MS);
+    expect(await drawing).toEqual(YUJI);
+  });
+
+  it('does not read aliases when only typo tolerance is enabled', async () => {
+    switchOn();
+    const { attach, aliasReader } = providerWith(() =>
+      Promise.resolve([self(YUJI)]),
+    );
+    await attach(YUJI);
+    expect(aliasReader.forWorld).not.toHaveBeenCalled();
   });
 
   it('attaches a current guard built from the World catalog', async () => {

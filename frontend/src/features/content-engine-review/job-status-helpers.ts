@@ -73,6 +73,7 @@ export const DIFFICULTY_LABELS: Record<string, string> = {
   mixed: "مختلط (توزيع تجريبي متوازن)",
   easy: "سهل (Easy)",
   medium: "متوسط (Medium)",
+  hard: "صعب (Hard)",
   relatively_difficult: "صعب نسبياً (Relatively Difficult)",
 };
 

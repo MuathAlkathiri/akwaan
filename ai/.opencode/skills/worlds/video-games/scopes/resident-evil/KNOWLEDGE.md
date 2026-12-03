@@ -60,3 +60,143 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
 - Resident Evil in Arabic: ريزدنت إيفل / ريزيدنت إيفل.
 - Umbrella Corporation: شركة أمبريلا / منظمة أمبريلا.
 - Herbs: عشبة خضراء، عشبة حمراء.
+
+## Machine-Readable Family Catalog
+
+هذه العوائل والزوايا من تصميم عوائل فيديو قيمز المعتمد بتاريخ 2026-12-02. كل عائلة هنا ملك لهذا السكوب؛ المشتركة مكررة في سكوباتها المقصودة. `status: paused` يعني أن زاوية الوسائط معتمدة تصميميًا وتنتظر أصلًا مرخّصًا ومسار عرض صالحًا، ولا تُعرض للمولد حاليًا. عوائل الأرقام غير المعلّقة مؤهلة لمين أقرب بعد تثبيت الجزء/الإصدار والتوثيق. لا توجد عوائل اقرأ خصمك معتمدة في هذا التصميم.
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "video-games.resident-evil",
+  "families": [
+    {
+      "familyKey": "survival-recipes",
+      "name": "وصفات النجاة",
+      "description": "صور المكونات؛ ما الناتج من دمجها في الجزء المحدد؟؛ الناتج ظاهر ومكوّن واحد مخفي؛ تحديد المكوّن الناقص؛ تحديد كمية الموارد المطلوبة لصناعة ذخيرة/أداة بوصفة محددة؛ ثلاث وصفات مصورة؛ واحدة صحيحة فقط بحسب الجزء/الإصدار",
+      "playerSolve": "صور المكونات؛ ما الناتج من دمجها في الجزء المحدد؟",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "ingredients",
+          "name": "الناتج من المكونات",
+          "brief": "صور المكونات؛ ما الناتج من دمجها في الجزء المحدد؟"
+        },
+        {
+          "key": "missing-ingredient",
+          "name": "المكون الناقص",
+          "brief": "الناتج ظاهر ومكوّن واحد مخفي؛ تحديد المكوّن الناقص"
+        },
+        {
+          "key": "resource-amount",
+          "name": "كمية الموارد",
+          "brief": "تحديد كمية الموارد المطلوبة لصناعة ذخيرة/أداة بوصفة محددة"
+        },
+        {
+          "key": "correct-recipe",
+          "name": "الوصفة الصحيحة",
+          "brief": "ثلاث وصفات مصورة؛ واحدة صحيحة فقط بحسب الجزء/الإصدار",
+          "imagePartCount": 3,
+          "imageAcquisition": "upload"
+        }
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "umbrella-files",
+      "name": "ملفات أمبريلا",
+      "description": "ملف من ثلاث خانات قصيرة وصورة/اسم محجوب؛ تحديد الشخصية أو الـB.O.W.",
+      "playerSolve": "ملف من ثلاث خانات قصيرة وصورة/اسم محجوب؛ تحديد الشخصية أو الـB.O.W.",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    },
+    {
+      "familyKey": "unknown-monster",
+      "name": "الوحش المجهول",
+      "description": "Silhouette لوحش معروف؛ تحديد اسمه؛ قصّ بصري لتفصيل مميز في وحش؛ تحديد اسمه؛ صوت وحش مميز من ثانية أو ثانيتين؛ تحديده",
+      "playerSolve": "Silhouette لوحش معروف؛ تحديد اسمه",
+      "modality": "image/audio",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "silhouette",
+          "name": "ظل الوحش",
+          "brief": "Silhouette لوحش معروف؛ تحديد اسمه",
+          "evidenceType": "image",
+          "imageAcquisition": "upload"
+        },
+        {
+          "key": "detail",
+          "name": "تفصيل من الوحش",
+          "brief": "قصّ بصري لتفصيل مميز في وحش؛ تحديد اسمه",
+          "evidenceType": "image",
+          "imageAcquisition": "upload"
+        },
+        {
+          "key": "sound",
+          "name": "صوت الوحش",
+          "brief": "صوت وحش مميز من ثانية أو ثانيتين؛ تحديده",
+          "evidenceType": "audio"
+        }
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. القنبلة الحالية تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
+      "pausedFor": [
+        "bomb"
+      ]
+    },
+    {
+      "familyKey": "missing-symbol",
+      "name": "الرمز الناقص",
+      "description": "صورة لغز رموز/أحجار؛ اختيار الشكل أو الرمز الناقص وفق علاقة بصرية واحدة",
+      "playerSolve": "صورة لغز رموز/أحجار؛ اختيار الشكل أو الرمز الناقص وفق علاقة بصرية واحدة",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload"
+    }
+  ]
+}
+```

@@ -11,6 +11,7 @@ import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { ClientSession, Connection, FilterQuery, Model } from 'mongoose';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
 import { AuthenticatedUser } from '../../auth/auth.types';
 import { ContentItemService } from '../../world-content/application/content-item.service';
 import {
@@ -1031,6 +1032,20 @@ export class ContentEngineReviewService {
     const liveCompatibility =
       await this.assertCanonicalCompatibilityForApproval(current);
     const references = await this.references(current.jobId, current);
+    if (
+      references.job.mechanicKey === 'marhala' &&
+      !isMarhalaDifficulty(
+        (
+          current.draft?.mechanicPayload as
+            { marhalaDifficulty?: unknown } | undefined
+        )?.marhalaDifficulty,
+      )
+    ) {
+      throw new ConflictException({
+        code: 'MARHALA_DIFFICULTY_REQUIRED',
+        message: 'بند الصعوبة ناقص أو غير صالح.',
+      });
+    }
     const approvalMedia = await this.assertMediaReady(current, references.job);
     const corpus = this.screeningCorpus(references.job);
     const scopeId = references.scope._id;
@@ -4097,12 +4112,16 @@ export class ContentEngineReviewService {
       reasons.push('بيانات السؤال أو الإجابة غير مكتملة.');
     if (
       job &&
-      !['read-your-opponent', 'closest', 'bomb', 'moving-xo'].includes(
-        job.mechanicKey,
-      )
+      ![
+        'read-your-opponent',
+        'closest',
+        'bomb',
+        'moving-xo',
+        'marhala',
+      ].includes(job.mechanicKey)
     )
       reasons.push('تتطلب الميكانيكية مراجعة تفصيلية.');
-    if (job?.mechanicKey === 'bomb') {
+    if (job?.mechanicKey === 'bomb' || job?.mechanicKey === 'marhala') {
       const accepted = draft?.answerPayload as
         { mode?: string; acceptedAnswers?: unknown } | undefined;
       if (
@@ -4165,6 +4184,17 @@ export class ContentEngineReviewService {
         !Number.isFinite(slider.step)
       )
         reasons.push('الإجابة أو نطاق التقدير غير مكتمل.');
+    }
+    if (
+      job?.mechanicKey === 'marhala' &&
+      !isMarhalaDifficulty(
+        (
+          candidate.draft?.mechanicPayload as
+            { marhalaDifficulty?: unknown } | undefined
+        )?.marhalaDifficulty,
+      )
+    ) {
+      reasons.push('بند الصعوبة ناقص أو غير صالح.');
     }
     if (
       !REVIEWABLE_PIPELINE_STATUSES.includes(
@@ -4391,6 +4421,17 @@ export class ContentEngineReviewService {
     }
 
     const approvalBlockers: string[] = [];
+    if (
+      job?.mechanicKey === 'marhala' &&
+      !isMarhalaDifficulty(
+        (
+          candidate.draft?.mechanicPayload as
+            { marhalaDifficulty?: unknown } | undefined
+        )?.marhalaDifficulty,
+      )
+    ) {
+      approvalBlockers.push('بند الصعوبة ناقص أو غير صالح.');
+    }
     if (published) {
       approvalBlockers.push('تم إنشاء المسودة القانونية لهذا المرشح مسبقًا.');
     }
