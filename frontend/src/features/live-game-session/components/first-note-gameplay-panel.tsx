@@ -9,6 +9,11 @@ import {
   useChallengeContext,
 } from "../match/components/challenge-context-strip";
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import {
+  ScopeTab,
+  runtimeScopeName,
+  scopeHostClass,
+} from "../match/components/scope-tab";
 import { ChallengeCountdown } from "../match/components/challenge-countdown";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
@@ -80,6 +85,7 @@ export function FirstNoteGameplayPanel({
   runtime: GameplayRuntimeSnapshot;
   actor: MatchActor;
 }) {
+  const scopeName = runtimeScopeName(runtime);
   const { snapshot, gameplayCommand, connection } = useLiveSession();
   const context = useChallengeContext();
   const view = useMemo(
@@ -348,8 +354,10 @@ export function FirstNoteGameplayPanel({
               className={cn(
                 "flex min-h-[420px] flex-col items-center justify-center gap-4 rounded-[28px] bg-brand-paper px-[34px] py-7 text-center shadow-[7px_8px_0_hsl(var(--brand-navy))]",
                 NAVY,
+                scopeHostClass(scopeName),
               )}
             >
+              <ScopeTab name={scopeName} />
               {view.phase === "auction" && (
                 <section
                   className="flex flex-col items-center gap-3"
@@ -480,6 +488,7 @@ export function FirstNoteGameplayPanel({
   return (
     <ChallengeFrame
       compact
+      scope={view.phase === "completed" ? undefined : runtimeScopeName(runtime)}
       aside={
         remainingMs !== undefined ? (
           <ChallengeCountdown remainingMs={remainingMs} sound={false} />

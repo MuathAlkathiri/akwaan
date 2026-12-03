@@ -30,6 +30,11 @@ function pointsLabel(count: number) {
 /** The hotspot answer window is five seconds. */
 const ODD_PIECE_ANSWER_THRESHOLDS = countdownThresholdsForWindow(5);
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import {
+  ScopeTab,
+  runtimeScopeName,
+  scopeHostClass,
+} from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useTeamActionHold } from "../hooks/use-team-action-hold";
@@ -117,6 +122,7 @@ function OddPieceHotspotGameplayPanel({
       "ready" | "media-unavailable" | "autoplay-blocked" | "retry";
   }) => Promise<void>;
 }) {
+  const scopeName = runtimeScopeName(runtime);
   const phone = actor === "participant";
   const context = useChallengeContext();
   const dotOf = (teamId: string) =>
@@ -153,6 +159,7 @@ function OddPieceHotspotGameplayPanel({
     return (
       <OddPieceHotspotPhoneController
         view={view}
+        scope={scopeName}
         title={title}
         image={image}
         live={live}
@@ -225,7 +232,13 @@ function OddPieceHotspotGameplayPanel({
         />
       ) : (
         <div className="grid min-h-0 flex-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
-          <main className="flex items-center rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper p-4 shadow-[7px_8px_0_hsl(var(--brand-navy))]">
+          <main
+            className={cn(
+              "flex items-center rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper p-4 shadow-[7px_8px_0_hsl(var(--brand-navy))]",
+              scopeHostClass(scopeName),
+            )}
+          >
+            <ScopeTab name={scopeName} />
             {image ? (
               <div className="w-full">
                 <HotspotImageSurface image={image} onTap={() => undefined} />
@@ -379,6 +392,7 @@ function HotspotPresentationGate({
 
 function OddPieceHotspotPhoneController({
   view,
+  scope,
   title,
   image,
   live,
@@ -389,6 +403,8 @@ function OddPieceHotspotPhoneController({
   send,
 }: {
   view: HotspotView;
+  /** The Scope this puzzle came from, for the card's tab. */
+  scope?: string | undefined;
   title: string;
   image?: HotspotView["modifiedImage"];
   live: boolean;
@@ -428,6 +444,7 @@ function OddPieceHotspotPhoneController({
   return (
     <ChallengeFrame
       compact
+      scope={view.phase === "completed" ? undefined : scope}
       title={title}
       progressValue={
         view.phase === "completed"

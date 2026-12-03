@@ -307,3 +307,29 @@ describe("اقرأ خصمك phone controller", () => {
     expect(document.body).not.toHaveTextContent("steal");
   });
 });
+
+describe("اقرأ خصمك on the phone, with its Scope", () => {
+  it("stamps the question's Scope on the card", () => {
+    renderPhone({
+      ...runtimeWith(),
+      scope: { name: "دوري أبطال أوروبا" },
+    } as GameplayRuntimeSnapshot);
+
+    expect(
+      within(screen.getByTestId("challenge-frame")).getByTestId("scope-tab"),
+    ).toHaveTextContent("دوري أبطال أوروبا");
+  });
+
+  it("draws no tab on the closing card, nor for an older session", () => {
+    renderPhone({
+      ...runtimeWith({ item: null, phase: "completed", itemIndex: 2 }),
+      scope: { name: "دوري أبطال أوروبا" },
+    } as GameplayRuntimeSnapshot);
+    expect(screen.queryByTestId("scope-tab")).toBeNull();
+  });
+
+  it("draws no tab when the runtime names no Scope", () => {
+    renderPhone();
+    expect(screen.queryByTestId("scope-tab")).toBeNull();
+  });
+});

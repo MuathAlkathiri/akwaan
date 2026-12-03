@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const state = vi.hoisted(() => ({
   auth: { isAdmin: false, isAuthenticated: true, user: { email: "a@b.com" } },
   account: undefined as unknown,
+  catalogue: undefined as unknown,
 }));
 
 vi.mock("@/components/auth/auth-provider", () => ({
@@ -11,6 +12,9 @@ vi.mock("@/components/auth/auth-provider", () => ({
 }));
 vi.mock("../api/token-balance", () => ({
   useTokenAccount: () => ({ data: state.account }),
+}));
+vi.mock("@/features/payments/api/shop", () => ({
+  useShopCatalogue: () => ({ data: state.catalogue }),
 }));
 
 import { LaunchAllowance, spokenMatches } from "./launch-allowance";
@@ -30,6 +34,7 @@ describe("the launch month on the home page", () => {
       user: { email: "a@b.com" },
     };
     state.account = undefined;
+    state.catalogue = undefined;
   });
 
   it("tells a player how many they have left this week", () => {
@@ -72,7 +77,11 @@ describe("the launch month on the home page", () => {
   });
 
   it("tells a visitor the offer, without a number of their own", () => {
-    state.auth = { isAdmin: false, isAuthenticated: false, user: null as never };
+    state.auth = {
+      isAdmin: false,
+      isAuthenticated: false,
+      user: null as never,
+    };
     render(<LaunchAllowance />);
     expect(screen.getByTestId("launch-allowance")).toHaveTextContent(
       "أول شهر ببلاش: 3 مباريات كل أسبوع",
@@ -106,5 +115,49 @@ describe("the «كلمنا» link", () => {
     const link = moreMatchesMailto("a@b.com");
     expect(link.startsWith("mailto:support@playakwaan.com?")).toBe(true);
     expect(decodeURIComponent(link)).toContain("أبغى مباريات زيادة في أكوان");
+  });
+});
+
+describe("the closed beta on the home page", () => {
+  beforeEach(() => {
+    state.auth = {
+      isAdmin: false,
+      isAuthenticated: true,
+      user: { email: "a@b.com" },
+    };
+    state.account = undefined;
+    state.catalogue = undefined;
+  });
+
+  it("tells a visitor play is by invitation, not that it is free", () => {
+    state.auth = {
+      isAdmin: false,
+      isAuthenticated: false,
+      user: undefined,
+    } as never;
+    state.catalogue = { packs: [], selling: false, inviteOnly: true };
+    render(<LaunchAllowance />);
+    const strip = screen.getByTestId("launch-allowance");
+    expect(strip).toHaveTextContent("التجربة الحالية بالدعوة");
+    expect(strip).not.toHaveTextContent("3 مباريات");
+  });
+
+  it("shows a player the balance their code gave them", () => {
+    state.account = { balance: 2, campaign: { open: true, inviteOnly: true } };
+    render(<LaunchAllowance />);
+    expect(screen.getByTestId("launch-allowance")).toHaveTextContent(
+      "عندك مباراتين في رصيدك",
+    );
+  });
+
+  it("asks a player with no code to enter one, or to ask for one", () => {
+    state.account = { balance: 0, campaign: { open: true, inviteOnly: true } };
+    render(<LaunchAllowance />);
+    expect(screen.getByTestId("launch-allowance")).toHaveTextContent(
+      "حط كود الدعوة",
+    );
+    expect(screen.getByTestId("launch-allowance-contact")).toHaveTextContent(
+      "تبي كود؟ كلمنا",
+    );
   });
 });

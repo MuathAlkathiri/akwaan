@@ -161,7 +161,14 @@ describe("the phone shell wraps the Match", () => {
     renderPhone(snapshotWith("board"));
     const team = screen.getByTestId("mobile-shell-team");
     expect(team).toHaveAttribute("data-team-id", "team-alpha");
-    expect(team).toHaveTextContent("أسود الشمال");
+    expect(team).toHaveTextContent("أنت مع أسود الشمال");
+  });
+
+  it("keeps the team strip outside the header's small print", () => {
+    renderPhone(snapshotWith("board"));
+    expect(screen.getByTestId("mobile-shell-header")).not.toContainElement(
+      screen.getByTestId("mobile-shell-team"),
+    );
   });
 
   it("keeps a stable slot for a future shared timer, and shows no countdown of its own", () => {

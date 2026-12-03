@@ -98,7 +98,7 @@ export function HowToPlayHero() {
 
       <div
         aria-hidden
-        className="relative mx-auto flex min-h-[300px] max-w-[480px] flex-[1_1_340px] items-end justify-center gap-3.5"
+        className="relative mx-auto flex min-h-[300px] min-w-0 max-w-[480px] flex-[1_1_340px] items-end justify-center gap-3.5"
       >
         <ToyPhone tilt="-rotate-[8deg]" action="purple" />
         <span

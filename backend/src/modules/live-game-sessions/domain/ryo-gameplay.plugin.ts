@@ -19,7 +19,7 @@ import { toSafeQuestionMedia } from './safe-question-media';
 import { ContentItemMedia } from '../../world-content/domain/world-content.types';
 
 export const RYO_MODE_KEY = 'read-your-opponent';
-export const RYO_TIMER_SECONDS = 25;
+export const RYO_TIMER_SECONDS = 60;
 
 /**
  * Shortest gap between two accepted audio replays, in seconds.

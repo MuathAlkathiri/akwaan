@@ -6,6 +6,11 @@ import { Loader2, Pause, Play, RotateCcw, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { cn } from "@/lib/utils";
+import {
+  ScopeTab,
+  runtimeScopeName,
+  scopeHostClass,
+} from "../match/components/scope-tab";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { ChallengeCountdown } from "../match/components/challenge-countdown";
 import {
@@ -240,7 +245,7 @@ export function MarhalaScreen({
           ) : view.phase === "question-pending" ? (
             <PendingPanel view={view} />
           ) : view.phase === "question" ? (
-            <QuestionPanel view={view} />
+            <QuestionPanel view={view} scope={runtimeScopeName(runtime)} />
           ) : (
             <TerminalPanel view={view} teamName={teamName} />
           )}
@@ -848,7 +853,13 @@ export function MarhalaQuestionAudio({
   );
 }
 
-function QuestionPanel({ view }: { view: MarhalaView }) {
+function QuestionPanel({
+  view,
+  scope,
+}: {
+  view: MarhalaView;
+  scope: string | undefined;
+}) {
   const media = view.media;
 
   return (
@@ -856,9 +867,11 @@ function QuestionPanel({ view }: { view: MarhalaView }) {
       className={cn(
         "flex flex-col gap-3 rounded-2xl border-2 bg-white p-4",
         NAVY_BORDER,
+        scopeHostClass(scope, true),
       )}
       data-testid="marhala-question"
     >
+      <ScopeTab name={scope} compact />
       <BandChip view={view} />
 
       {media?.type === "image" && media.url && (

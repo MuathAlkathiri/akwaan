@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ChallengeCountdown } from "../match/components/challenge-countdown";
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import { runtimeScopeName } from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useLiveSessionClock } from "../hooks/live-session-clock-context";
 import { useLiveSession } from "../hooks/live-session-context";
@@ -101,6 +102,7 @@ export function RakkibhaPanel({
   return (
     <ChallengeFrame
       compact
+      scope={runtimeScopeName(runtime)}
       title={`اللغز ${Number(state.puzzlePosition ?? 1)} من ${puzzleCount}`}
       progressValue={((mine?.solved ?? 0) / puzzleCount) * 100}
       aside={<ChallengeCountdown remainingMs={raceSeconds * 1000} />}

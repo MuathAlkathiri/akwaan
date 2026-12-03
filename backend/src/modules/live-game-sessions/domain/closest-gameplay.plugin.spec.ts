@@ -39,6 +39,43 @@ describe('Closest gameplay', () => {
     },
   );
 
+  it.each([
+    ['b', 18, 22],
+    ['a', 20, 20],
+  ])(
+    'gives an equal distance to the team that answered first (%s)',
+    (firstTeamId, answerA, answerB) => {
+      const result = gradeClosestItem({
+        item,
+        teamIds: ['a', 'b'],
+        answers: { a: answerA, b: answerB },
+        assignedParticipantIds: { a: 'a1', b: 'b1' },
+        itemIndex: 0,
+        resolutionReason: 'both-submitted',
+        resolvedAt: '2026-01-01T00:00:00.000Z',
+        firstTeamId,
+      });
+      expect(result.winnerTeamId).toBe(firstTeamId);
+      expect(result.tie).toBe(false);
+      expect(result.decidedBy).toBe('first-answer');
+    },
+  );
+
+  it('never uses who answered first when one team is actually nearer', () => {
+    const result = gradeClosestItem({
+      item,
+      teamIds: ['a', 'b'],
+      answers: { a: 25, b: 21 },
+      assignedParticipantIds: { a: 'a1', b: 'b1' },
+      itemIndex: 0,
+      resolutionReason: 'both-submitted',
+      resolvedAt: '2026-01-01T00:00:00.000Z',
+      firstTeamId: 'a',
+    });
+    expect(result.winnerTeamId).toBe('b');
+    expect(result.decidedBy).toBeUndefined();
+  });
+
   describe('colour-hue («تذكّر اللون»)', () => {
     const hue = { mode: 'colour-hue' as const, min: 0, max: 360 };
     const colour = (correctValue: number, revealSeconds?: number) => ({
@@ -316,6 +353,65 @@ describe('Closest gameplay', () => {
     ).toMatchObject({
       assignedParticipantIds: { a: 'a1', b: 'b1' },
     });
+  });
+
+  it('breaks an equal-distance item for the team whose estimate arrived first', () => {
+    let assignments = createTeamActionAssignmentState([
+      { teamId: 'a', order: ['a1'], cursor: 0 },
+      { teamId: 'b', order: ['b1'], cursor: 0 },
+    ]);
+    for (const [teamId, participantId] of [
+      ['a', 'a1'],
+      ['b', 'b1'],
+    ] as const) {
+      assignments = assignNextTeamAction(assignments, {
+        teamId,
+        action: closestAnswerAction(teamId),
+        participants: [{ participantId, teamId, connected: true }],
+        now: new Date('2026-01-01T00:00:00.000Z'),
+      }).state;
+    }
+    const base = {
+      itemsJson: JSON.stringify([
+        item,
+        { ...item, id: 'item-2' },
+        { ...item, id: 'item-3' },
+      ]),
+      teamIdsJson: '["a","b"]',
+      currentItemIndex: 0,
+      phase: 'collecting',
+      answersJson: '{}',
+      resultsJson: '[]',
+      teamActionJson: serializeTeamActionAssignments(assignments),
+      deadlineAt: '2026-01-01T00:00:45.000Z',
+    };
+    const submit = (
+      runtimeState: Record<string, unknown>,
+      participantId: string,
+      value: number,
+      second: number,
+    ) =>
+      CLOSEST_GAMEPLAY_PLUGIN.handleCommand!(
+        {
+          now: new Date(`2026-01-01T00:00:${second}.000Z`),
+          submitterParticipantId: participantId,
+        } as never,
+        {
+          type: 'submit-estimate',
+          payload: { value },
+          runtimeState: runtimeState as never,
+          roundState: { phase: 'collecting', itemIndex: 0 },
+        },
+      );
+    const afterB = submit(base, 'b1', 22, 10).runtimeState;
+    const resolved = submit(afterB, 'a1', 18, 20);
+    expect(resolved.eventPayload).toMatchObject({
+      winnerTeamId: 'b',
+      tie: false,
+    });
+    expect(
+      JSON.parse(String(resolved.runtimeState.resultsJson))[0],
+    ).toMatchObject({ winnerTeamId: 'b', decidedBy: 'first-answer' });
   });
 
   describe('media projection', () => {

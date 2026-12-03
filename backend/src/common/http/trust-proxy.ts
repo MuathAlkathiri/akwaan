@@ -9,7 +9,9 @@
  * Accepted values:
  * - unset or empty: not configured; Express keeps its default (trust nothing).
  * - `true` / `false`.
- * - a hop count, e.g. `1` for exactly one proxy in front of the app.
+ * - a hop count, e.g. `1` for exactly one proxy in front of the app. The count
+ *   belongs to the host and has to be measured there: Render is `3`, not `1`
+ *   (see `ProxyDiagnosticsController`).
  * - an Express trust list, e.g. `loopback` or `10.0.0.0/8, 172.16.0.0/12`.
  *
  * Trusting more than the real proxies lets a client spoof its IP, so prefer a

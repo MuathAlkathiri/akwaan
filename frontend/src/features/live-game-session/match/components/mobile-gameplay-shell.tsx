@@ -147,45 +147,52 @@ export function MobileGameplayShell({
         >
           {/* Compact by design: one line of context, never a scoreboard. The room
           already has a screen showing the score to everyone. */}
-          <header
-            data-testid="mobile-shell-header"
-            className="flex shrink-0 items-center justify-between gap-2 border-b-[3px] border-[hsl(var(--brand-navy))] bg-white px-3 py-2.5"
-          >
-            <div className="min-w-0">
-              <p className="truncate text-[0.7rem] font-bold text-brand-slate">
-                {challengeName?.worldName ?? "أكوان"}
-              </p>
-              <p className="truncate font-display text-[15px] font-extrabold leading-tight text-[hsl(var(--brand-navy))]">
-                {challengeName?.challengeName ?? "المباراة"}
-              </p>
-            </div>
-            <div className="flex shrink-0 items-center gap-1.5">
-              {/* Reserved, stable slot for a future shared timer presentation. It
+          {/* Header and team strip stay pinned while a tall mechanic scrolls:
+          a player must never have to scroll up to find out which side they
+          are on. */}
+          <div className="sticky top-[env(safe-area-inset-top)] z-20 shrink-0">
+            <header
+              data-testid="mobile-shell-header"
+              className="flex shrink-0 items-center justify-between gap-2 border-b-[3px] border-[hsl(var(--brand-navy))] bg-white px-3 py-2.5"
+            >
+              <div className="min-w-0">
+                <p className="truncate text-[0.7rem] font-bold text-brand-slate">
+                  {challengeName?.worldName ?? "أكوان"}
+                </p>
+                <p className="truncate font-display text-[15px] font-extrabold leading-tight text-[hsl(var(--brand-navy))]">
+                  {challengeName?.challengeName ?? "المباراة"}
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                {/* Reserved, stable slot for a future shared timer presentation. It
               stays empty in this phase: mechanics keep their own authoritative
               countdowns, and a second one here would be a duplicate. */}
-              <span data-testid="mobile-shell-timer-slot" aria-hidden />
-              <MobileStatus phase={phase} />
-              {team && identity && (
+                <span data-testid="mobile-shell-timer-slot" aria-hidden />
+                <MobileStatus phase={phase} />
+              </div>
+            </header>
+
+            {/* Who you are playing for, on every screen of the Match. Playtests
+          found players forgetting their side mid-game; a chip in the corner
+          was not enough. The team is a dot and a name — the strip itself is
+          neutral, so it never reads as a turn or a score. */}
+            {team && identity && (
+              <div
+                data-testid="mobile-shell-team"
+                data-team-id={team.id}
+                className="flex items-center justify-center gap-2.5 border-b-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 py-2 font-display text-[17px] font-extrabold text-[hsl(var(--brand-navy))]"
+              >
                 <span
-                  data-testid="mobile-shell-team"
-                  data-team-id={team.id}
+                  aria-hidden
                   className={cn(
-                    // The team is a dot and a name. Never a tinted chip.
-                    "inline-flex max-w-[8.5rem] items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2.5 py-1 text-[0.7rem] font-bold text-[hsl(var(--brand-navy))]",
+                    "size-4 shrink-0 rounded-full border-2 border-[hsl(var(--brand-navy))]",
+                    identity.dot,
                   )}
-                >
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "size-2.5 shrink-0 rounded-full border border-[hsl(var(--brand-navy))]",
-                      identity.dot,
-                    )}
-                  />
-                  <span className="truncate">{team.name}</span>
-                </span>
-              )}
-            </div>
-          </header>
+                />
+                <span className="min-w-0 truncate">أنت مع {team.name}</span>
+              </div>
+            )}
+          </div>
 
           {/* One fixed position for the Match router. `min-h-0` lets a tall mechanic
           scroll inside this region instead of growing the page, and the region

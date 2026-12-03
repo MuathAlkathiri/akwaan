@@ -12,6 +12,11 @@ import {
   useChallengeContext,
 } from "../match/components/challenge-context-strip";
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import {
+  ScopeTab,
+  runtimeScopeName,
+  scopeHostClass,
+} from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { ComboAnswerReveal } from "../match/components/combo-answer-reveal";
 import { useResolutionReveal } from "../match/use-resolution-reveal";
@@ -79,6 +84,7 @@ export function ComboGameplayPanel({
 }: {
   runtime: GameplayRuntimeSnapshot;
 }) {
+  const scopeName = runtimeScopeName(runtime);
   const { snapshot, gameplayCommand, connection } = useLiveSession();
   const context = useChallengeContext();
   const [answer, setAnswer] = useState("");
@@ -171,6 +177,7 @@ export function ComboGameplayPanel({
     return (
       <PhoneComboController
         view={view}
+        scope={runtimeScopeName(runtime)}
         answer={answer}
         setAnswer={setAnswer}
         sending={sending}
@@ -232,8 +239,10 @@ export function ComboGameplayPanel({
             className={cn(
               "flex min-h-[420px] flex-col gap-5 rounded-[28px] bg-brand-paper px-[34px] py-7 shadow-[7px_8px_0_hsl(var(--brand-navy))]",
               NAVY_BORDER,
+              scopeHostClass(scopeName),
             )}
           >
+            <ScopeTab name={scopeName} />
             <div className="flex flex-wrap items-center justify-between gap-4">
               {view.forcedQuestion ? (
                 <p
@@ -602,6 +611,7 @@ function ComboLadder({
 
 function PhoneComboController({
   view,
+  scope,
   answer,
   setAnswer,
   sending,
@@ -615,6 +625,8 @@ function PhoneComboController({
   holderName,
   reveal,
 }: {
+  /** The Scope this question came from, for the card's tab. */
+  scope?: string | undefined;
   view: ComboView;
   answer: string;
   setAnswer: (value: string) => void;
@@ -643,6 +655,7 @@ function PhoneComboController({
   return (
     <ChallengeFrame
       compact
+      scope={view.phase === "completed" ? undefined : scope}
       title={
         view.phase === "completed"
           ? "انتهى التحدي"

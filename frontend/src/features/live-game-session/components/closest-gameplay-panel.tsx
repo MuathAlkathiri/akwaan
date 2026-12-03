@@ -13,6 +13,7 @@ import {
   TeamStatusRow,
 } from "../match/components/team-status-card";
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import { runtimeScopeName } from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useMobileSurface } from "../match/components/mobile-gameplay-shell";
 import { authoredText, type AuthoredText } from "../authored-text";
@@ -54,6 +55,8 @@ interface ClosestResult {
   distances: Record<string, number | null>;
   winnerTeamId: string | null;
   tie: boolean;
+  /** Equal distance, and the point went to the team that answered first. */
+  decidedBy?: "first-answer";
 }
 
 /**
@@ -280,6 +283,7 @@ export function ClosestGameplayPanel({
 
   return (
     <ChallengeFrame
+      scope={runtimeScopeName(runtime)}
       // The phone's shell header already names the world and the challenge, so
       // repeating it here is the duplication that made a controller feel like a
       // small television. The progress ("السؤال 2 من 3") is not duplicated and stays.
@@ -685,7 +689,9 @@ export function ClosestGameplayPanel({
             <p className="text-base font-black text-foreground">
               {result.tie
                 ? "تعادل"
-                : `${teamName(result.winnerTeamId!)} كان الأقرب`}
+                : result.decidedBy === "first-answer"
+                  ? `نفس المسافة، و${teamName(result.winnerTeamId!)} جاوب أسرع`
+                  : `${teamName(result.winnerTeamId!)} كان الأقرب`}
             </p>
             <p className="text-sm font-bold text-muted-foreground">
               التفاصيل على الشاشة.
@@ -729,8 +735,10 @@ export function ClosestGameplayPanel({
               data-testid="closest-round-outcome"
             >
               {result.tie
-                ? "نفس المسافة! الجولة تعادل"
-                : `${teamName(result.winnerTeamId!)} كان الأقرب!`}
+                ? "الجولة تعادل"
+                : result.decidedBy === "first-answer"
+                  ? `نفس المسافة! بس ${teamName(result.winnerTeamId!)} جاوب أسرع`
+                  : `${teamName(result.winnerTeamId!)} كان الأقرب!`}
             </p>
             {item?.slider && (
               <div

@@ -66,7 +66,7 @@ export function ChallengeWinnerBanner({
     >
       <div className="flex min-w-0 flex-col gap-0.5">
         <p className="text-base font-semibold">نتيجة التحدي</p>
-        <p className="inline-flex min-w-0 items-center gap-3 font-display text-3xl font-black lg:text-[40px]">
+        <p className="inline-flex min-w-0 items-center gap-3 font-display text-3xl font-black leading-[1.4] lg:text-[40px]">
           {winnerId && (
             <span
               aria-hidden

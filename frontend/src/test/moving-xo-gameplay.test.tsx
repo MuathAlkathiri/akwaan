@@ -340,3 +340,36 @@ describe("Moving XO shared screen", () => {
     );
   });
 });
+
+describe("Moving XO scope tab", () => {
+  const withScope = (modeState: Record<string, unknown>) =>
+    ({
+      ...runtime(modeState),
+      scope: { name: "عواصم العالم" },
+    }) as GameplayRuntimeSnapshot;
+
+  it("stamps the scope on the question card while a question is on it", () => {
+    render(<MovingXoScreen runtime={withScope(baseState())} />);
+    expect(screen.getByTestId("scope-tab")).toHaveTextContent("عواصم العالم");
+  });
+
+  it("drops the tab when no question is showing", () => {
+    render(
+      <MovingXoScreen
+        runtime={withScope(
+          baseState({
+            phase: "question-pending",
+            deadlineAt: null,
+            question: undefined,
+          }),
+        )}
+      />,
+    );
+    expect(screen.queryByTestId("scope-tab")).toBeNull();
+  });
+
+  it("draws nothing until the server sends a scope", () => {
+    render(<MovingXoScreen runtime={runtime(baseState())} />);
+    expect(screen.queryByTestId("scope-tab")).toBeNull();
+  });
+});

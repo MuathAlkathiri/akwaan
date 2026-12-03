@@ -45,7 +45,11 @@ export function MovingXoQuestion({
           "font-display font-extrabold text-[hsl(var(--brand-navy))] [text-wrap:pretty]",
           compact
             ? "text-center text-xl leading-relaxed"
-            : "text-3xl leading-relaxed lg:text-[42px] lg:leading-[1.6]",
+            : asset
+              ? // With a picture the picture is the question; the sentence
+                // only explains it and must leave it the room.
+                "text-2xl leading-relaxed lg:text-[30px] lg:leading-[1.55]"
+              : "text-3xl leading-relaxed lg:text-[42px] lg:leading-[1.6]",
         )}
         data-testid="moving-xo-prompt"
       >

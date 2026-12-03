@@ -6,6 +6,11 @@ import {
   ChallengeProgress,
 } from "../match/components/challenge-frame";
 import {
+  ScopeTab,
+  runtimeScopeName,
+  scopeHostClass,
+} from "../match/components/scope-tab";
+import {
   ChallengeContextStrip,
   TeamDot,
   useChallengeContext,
@@ -56,6 +61,7 @@ function parse<T>(value: unknown, fallback: T): T {
  * everyone is looking at, and only the controls differ.
  */
 export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
+  const scopeName = runtimeScopeName(runtime);
   const { snapshot, gameplayCommand, connection } = useLiveSession();
   // Which surface is rendering this, from the shell that mounted it. The shared
   // screen reads `false` and keeps exactly the presentation it had.
@@ -150,6 +156,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
       <ChallengeFrame
         compact
         progressLabel={counter}
+        scope={runtimeScopeName(runtime)}
         className="flex min-h-0 flex-1 flex-col"
       >
         <div
@@ -327,7 +334,13 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
           );
         })}
 
-        <main className="flex min-h-[420px] flex-col items-center justify-center gap-[18px] rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender p-6 text-center shadow-[7px_8px_0_hsl(var(--brand-navy))] lg:order-2">
+        <main
+          className={cn(
+            "flex min-h-[420px] flex-col items-center justify-center gap-[18px] rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender p-6 text-center shadow-[7px_8px_0_hsl(var(--brand-navy))] order-first lg:order-2",
+            scopeHostClass(completed ? undefined : scopeName),
+          )}
+        >
+          <ScopeTab name={completed ? undefined : scopeName} />
           {completed ? (
             <p
               className="font-display text-3xl font-extrabold"

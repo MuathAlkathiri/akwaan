@@ -5,6 +5,11 @@ import { Check, Loader2 } from "lucide-react";
 
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { cn } from "@/lib/utils";
+import {
+  ScopeTab,
+  runtimeScopeName,
+  scopeHostClass,
+} from "../match/components/scope-tab";
 import { authoredText } from "../authored-text";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
@@ -39,7 +44,7 @@ export function MovingXoPhonePanel({
   const { snapshot, gameplayCommand, connection } = useLiveSession();
   const [answer, setAnswer] = useState("");
   const [sending, setSending] = useState<"answer" | "placement">();
-  // The cell a thumb has landed on. Nothing is sent until «ثبّت الحركة».
+  // The cell a thumb has landed on; the tap that sets it also sends it.
   const [picked, setPicked] = useState<number>();
   const answerInput = useRef<HTMLInputElement>(null);
   const view = useMemo(
@@ -149,13 +154,21 @@ export function MovingXoPhonePanel({
     ) : null;
   const otherTeam = activeTeam?.name ?? "الفريق الآخر";
 
+  const scopeName =
+    phase === "answering" && view.question
+      ? runtimeScopeName(runtime)
+      : undefined;
   return (
     <section
       dir="rtl"
       data-testid="moving-xo-phone"
       data-moving-xo-phase={phase}
-      className="flex min-h-0 w-full flex-1 flex-col gap-3.5 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper p-4 shadow-[5px_6px_0_hsl(var(--brand-navy))]"
+      className={cn(
+        "flex min-h-0 w-full flex-1 flex-col gap-3.5 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper p-4 shadow-[5px_6px_0_hsl(var(--brand-navy))]",
+        scopeHostClass(scopeName, true),
+      )}
     >
+      <ScopeTab name={scopeName} compact />
       {phase === "question-pending" && <PendingPhone />}
 
       {phase === "answering" && view.question && mayAnswer && (
@@ -261,7 +274,12 @@ export function MovingXoPhonePanel({
             {...(movingCell !== undefined ? { expiringCell: movingCell } : {})}
             {...(chosen !== undefined ? { selectedCell: chosen } : {})}
             {...(ownSymbol ? { selectedSymbol: ownSymbol } : {})}
-            onPlace={setPicked}
+            // One tap is the move. A confirm step cost a placement window that
+            // is only seconds long, and playtests found nobody wanted it.
+            onPlace={(cell) => {
+              setPicked(cell);
+              place(cell);
+            }}
             disabled={!live || Boolean(sending)}
           />
           <p className="text-center text-sm leading-relaxed text-brand-plum">
@@ -269,27 +287,17 @@ export function MovingXoPhonePanel({
               ? "الحسم: كل علامة تحطونها تبقى في مكانها."
               : movingCell !== undefined
               ? "معكم 3 علامات، فالباهتة بتنتقل للخانة اللي تختارونها."
-              : "اختاروا خانة من الخانات الذهبية."}
+              : "اضغطوا على خانة من الخانات الذهبية."}
           </p>
-          {sending === "placement" ? (
+          {sending === "placement" && (
             <p
               role="status"
               data-testid="moving-xo-placement-pending"
               className="mt-auto flex min-h-[62px] items-center justify-center gap-2 text-sm font-bold text-brand-slate"
             >
               <Loader2 className="size-4 animate-spin" aria-hidden />
-              نثبّت الحركة…
+              نحط علامتكم…
             </p>
-          ) : (
-            <button
-              type="button"
-              disabled={chosen === undefined || !live}
-              onClick={() => chosen !== undefined && place(chosen)}
-              data-testid="moving-xo-confirm-place"
-              className={cn(GOLD_ACTION, "mt-auto self-stretch")}
-            >
-              ثبّت الحركة
-            </button>
           )}
         </div>
       )}
@@ -298,7 +306,7 @@ export function MovingXoPhonePanel({
         <WaitingPhone
           testId={coaching ? "moving-xo-phone-coaching" : undefined}
           title={coaching ? "اختاروا خانتكم" : `${otherTeam} يختار خانته`}
-          body={coaching ? undefined : "اللوحة تتحدث أول ما يثبّتون الحركة."}
+          body={coaching ? undefined : "اللوحة تتحدث أول ما يختارون خانتهم."}
           {...(coaching ? { decides: holderName } : {})}
         >
           <MovingXoBoard
