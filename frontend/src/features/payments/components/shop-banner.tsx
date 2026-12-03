@@ -15,15 +15,35 @@ export function ShopBanner({
   state,
   tokensAdded,
   freeUntil,
+  inviteOnly,
 }: {
   state: ShopState;
   tokensAdded?: number;
   freeUntil?: string;
+  /** The closed beta: nothing is free, playing needs an invitation code. */
+  inviteOnly?: boolean;
 }) {
   if (state === "normal") return null;
 
   const sticker =
     "rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] p-5 sm:px-7 shadow-[6px_7px_0_hsl(var(--brand-navy))]";
+
+  if (state === "free" && inviteOnly) {
+    return (
+      <div
+        role="status"
+        className={`${sticker} flex flex-wrap items-center gap-4 bg-[hsl(var(--brand-gold))]`}
+      >
+        <span className="font-display text-2xl font-extrabold">
+          التجربة الحالية بالدعوة
+        </span>
+        <span className="flex-1 basis-[26rem] text-[17px] leading-8">
+          اللعب الحين بكود دعوة. الشراء ما انفتح للحين، والأسعار تحت عشان
+          تعرفها من الحين.
+        </span>
+      </div>
+    );
+  }
 
   if (state === "free") {
     return (

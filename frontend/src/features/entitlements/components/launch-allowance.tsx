@@ -46,6 +46,10 @@ export function LaunchAllowance({ className }: { className?: string }) {
       />
     );
   }
+  // A guest before the catalogue has answered: say nothing. The server render
+  // (which is what a search engine reads) always lands here, and guessing
+  // "the free month" there told Google the wrong offer during the closed beta.
+  if (!isAuthenticated && !catalogue) return null;
   // The campaign is over (or the server does not report one): no strip.
   if (isAuthenticated && !account?.weekly) return null;
 

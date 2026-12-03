@@ -22,6 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     { path: "/worlds", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/faq", changeFrequency: "monthly" as const, priority: 0.6 },
+    // The public price list: what a visitor and a payment provider look for.
+    { path: "/shop", changeFrequency: "monthly" as const, priority: 0.6 },
     // Linked from every page's footer and checked by payment providers, so they
     // belong in the map — but nobody searches for them.
     { path: "/terms", changeFrequency: "yearly" as const, priority: 0.3 },

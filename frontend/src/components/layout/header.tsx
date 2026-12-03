@@ -20,6 +20,9 @@ const userNavItems = [
   { label: "الرئيسية", href: "/" },
   { label: "كيف تلعب", href: "/how-to-play" },
   { label: "العوالم", href: "/#worlds" },
+  // Public on purpose: a visitor deciding whether to play, and the payment
+  // gateway's reviewers, must see what it costs without an account.
+  { label: "الأسعار", href: "/shop" },
 ];
 
 /**
