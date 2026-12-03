@@ -251,14 +251,17 @@ export class GenerationPlannerService {
     // because the difficulty is in reading the other team, not in the item.
     const puzzlesRyo =
       worldKey === PUZZLES_WORLD_KEY && mechanicKey === 'read-your-opponent';
-    const difficultyQuotas = this.computeDifficultyQuotas(
-      count,
-      difficulty,
-      // Only an unstated difficulty takes the World's own default; an
-      // operator who asks for a mix by name still gets one — except for
-      // اقرأ خصمك here, whose "mixed" is the form's default, not a request.
-      rawDifficulty && !puzzlesRyo ? '' : worldKey,
-    );
+    const difficultyQuotas =
+      mechanicKey === 'marhala'
+        ? this.computeMarhalaDifficultyQuotas(count, difficulty)
+        : this.computeDifficultyQuotas(
+            count,
+            difficulty,
+            // Only an unstated difficulty takes the World's own default; an
+            // operator who asks for a mix by name still gets one — except for
+            // اقرأ خصمك here, whose "mixed" is the form's default.
+            rawDifficulty && !puzzlesRyo ? '' : worldKey,
+          );
     const archetypes = puzzlesRyo
       ? [
           'Know It Or Not: one direct question with one plain answer; a team either has it at once or is guessing, and knows which.',
@@ -408,7 +411,13 @@ export class GenerationPlannerService {
           // this slot's question is ABOUT a picture. Marked here because the
           // image fields are filled per slot, and a batch mixes picture slots
           // with text ones.
-          s.familyModality === 'image' ? ' | Picture: REQUIRED' : ''
+          (s.evidenceType ?? s.familyModality) === 'image'
+            ? s.imageAcquisition === 'upload'
+              ? ` | Picture: UPLOAD REQUIRED${s.imagePartCount ? ` (${s.imagePartCount} AUTHENTIC PARTS)` : ''}`
+              : ' | Picture: REQUIRED'
+            : (s.evidenceType ?? s.familyModality) === 'audio'
+              ? ' | Audio: REQUIRED'
+              : ''
         }`,
     );
 
@@ -447,9 +456,23 @@ export class GenerationPlannerService {
         '### 7. PER-QUESTION CREATIVE SLOTS (SLOT ALLOCATOR SPECIFICATION)',
         'Each candidate in the batch MUST correspond strictly to its assigned slot index and canonical family directive:',
         ...slotLines,
-        ...((plan.slots ?? []).some((slot) => slot.familyModality === 'image')
+        ...((plan.slots ?? []).some(
+          (slot) =>
+            (slot.evidenceType ?? slot.familyModality) === 'image' &&
+            slot.imageAcquisition !== 'upload',
+        )
           ? [
               'A slot marked `Picture: REQUIRED` asks about a real photograph. For that slot, and ONLY that slot, fill `imageSubject` with the exact encyclopedia name of the one thing the picture shows, in Latin script, plus `imageSubjectAr`, `imageKind`, `imageMustNotShow` and `imageAltText`. The picture is found for you from that name, so it must be a real, specific, photographed subject — never a scene to draw, never two subjects in one picture. Write the question so it CANNOT be answered without seeing the picture, and never name the subject in the prompt: "هذا القميص من أي موسم؟", not "قميص برشلونة من أي موسم؟". Every other slot leaves `imageSubject` and `imageAltText` as empty strings, `imageKind` as an empty string, and `imageMustNotShow` as an empty array.',
+            ]
+          : []),
+        ...((plan.slots ?? []).some(
+          (slot) =>
+            (slot.evidenceType ?? slot.familyModality) === 'image' &&
+            slot.imageAcquisition === 'upload',
+        )
+          ? [
+              'A slot marked `Picture: UPLOAD REQUIRED` needs an authentic image supplied and reviewed by a human. Fill `imageSubject` with the precise identity of the pictured game asset or scene, `imageSubjectAr`, `imageKind`, `imageMustNotShow`, and `imageAltText`. Do not ask the engine to find a photograph or invent an image. The question must require seeing the supplied picture and must not reveal its answer in text. The candidate remains blocked until the correct image is uploaded and reviewed.',
+              'If that slot also states N AUTHENTIC PARTS, name exactly N original source pictures in `imageParts`, in display order, and explain their placement/crop/masking in `imageAssemblyInstruction`. The reviewer uploads ONE flattened final image. Leave both fields empty on all other slots. Source pictures must be from the named game/edition and independently reviewable; do not claim they have been acquired or licensed.',
             ]
           : []),
         ...((plan.slots ?? []).some((slot) => slot.variantKey)
@@ -519,6 +542,19 @@ export class GenerationPlannerService {
     const hard = Math.max(1, Math.floor(count * 0.2));
     const medium = count - (easy + hard);
     return { medium, easy, hard };
+  }
+
+  private computeMarhalaDifficultyQuotas(
+    count: number,
+    difficulty: string,
+  ): Record<string, number> {
+    if (difficulty !== 'mixed') return { [difficulty]: count };
+    const bands = ['easy', 'medium', 'hard'] as const;
+    const base = Math.floor(count / bands.length);
+    const remainder = count % bands.length;
+    return Object.fromEntries(
+      bands.map((band, index) => [band, base + (index < remainder ? 1 : 0)]),
+    );
   }
 
   private resolveArchetypes(mechanicKey: string, scopeKey: string): string[] {

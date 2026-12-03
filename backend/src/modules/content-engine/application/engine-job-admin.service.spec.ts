@@ -24,10 +24,7 @@ import { EngineJobAdminService } from './engine-job-admin.service';
 // Other admin contract tests isolate authoring and budget behavior from MongoDB.
 beforeEach(() => {
   jest
-    .spyOn(
-      EngineJobAdminService.prototype as any,
-      'historicalInventoryGap',
-    )
+    .spyOn(EngineJobAdminService.prototype as any, 'historicalInventoryGap')
     .mockResolvedValue(null);
 });
 afterEach(() => jest.restoreAllMocks());
@@ -369,6 +366,12 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
           name: 'السيارات',
           status: WorldContentStatus.ARCHIVED,
         },
+        {
+          _id: 'w-video-games',
+          slug: 'video-games',
+          name: 'فيديو قيمز',
+          status: WorldContentStatus.ACTIVE,
+        },
       ];
       const runtimeChallengeTypes = [
         {
@@ -392,6 +395,13 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
           status: WorldContentStatus.ACTIVE,
           answerMode: ChallengeAnswerMode.MOVING_XO,
         },
+        {
+          _id: 'ct-marhala',
+          slug: 'marhala',
+          name: 'المرحلة',
+          status: WorldContentStatus.ACTIVE,
+          answerMode: ChallengeAnswerMode.MATCH,
+        },
       ];
       const runtimeScopes = [
         {
@@ -414,6 +424,16 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
           createdAt: new Date(),
           updatedAt: new Date(),
         },
+        {
+          _id: 's-gta',
+          worldId: 'w-video-games',
+          slug: 'gta',
+          name: 'جي تي إيه',
+          status: WorldContentStatus.ACTIVE,
+          excludedChallengeTypeIds: [],
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        },
       ];
       const runtimeBoardConfigs = [
         {
@@ -421,6 +441,12 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
           worldId: 'w-puzzles',
           slotKey: WorldChallengeSlotKey.SLOT_2,
           challengeTypeId: 'ct-ryo',
+        },
+        {
+          _id: 'bc-marhala',
+          worldId: 'w-video-games',
+          slotKey: WorldChallengeSlotKey.SLOT_4,
+          challengeTypeId: 'ct-marhala',
         },
       ];
 
@@ -464,6 +490,24 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
           'medium',
           'relatively_difficult',
         ],
+        defaultDifficulty: 'mixed',
+      });
+      expect(
+        options.mechanics.find((m) => m.mechanicKey === 'marhala'),
+      ).toMatchObject({
+        experimentalDifficultyDistribution: null,
+      });
+      expect(
+        options.worlds
+          .find((w) => w.worldKey === 'video-games')
+          ?.scopes.find((s) => s.scopeKey === 'gta')
+          ?.mechanics.find((m) => m.mechanicKey === 'marhala'),
+      ).toMatchObject({
+        eligible: true,
+        onBoard: true,
+        generatorSupported: true,
+        supportsDifficultySelection: true,
+        supportedDifficulties: ['mixed', 'easy', 'medium', 'hard'],
         defaultDifficulty: 'mixed',
       });
 

@@ -157,6 +157,25 @@ const input = (over: Record<string, unknown> = {}) => ({
 });
 
 describe('CandidateMediaEnrichmentService', () => {
+  it('leaves an upload-only family image for the reviewer without searching', async () => {
+    const { service, discover, ingestRemote, find } = build({});
+    const outcome = await service.enrich(
+      input({
+        authoring: {
+          ...authoring,
+          assignedSlot: {
+            familyModality: 'image',
+            imageAcquisition: 'upload',
+          },
+        },
+      }),
+    );
+    expect(outcome.resolved).toEqual([]);
+    expect(discover).not.toHaveBeenCalled();
+    expect(ingestRemote).not.toHaveBeenCalled();
+    expect(find).not.toHaveBeenCalled();
+  });
+
   it('searches for the subject the candidate named, Arabic name as the fallback', async () => {
     const { service, discover } = build({});
     await service.enrich(input());

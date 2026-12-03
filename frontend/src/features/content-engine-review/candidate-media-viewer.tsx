@@ -28,11 +28,23 @@ const NOT_RECORDED = "غير مسجّل";
  * the viewport; "actual size" shows it pixel for pixel in a scrollable frame.
  * Both keep the native aspect ratio — nothing is cropped or stretched.
  */
-export function MediaPreview({ url }: { url: string }) {
+export function MediaPreview({ url, mediaType = "image" }: { url: string; mediaType?: "image" | "audio" }) {
   const [open, setOpen] = useState(false);
   const [actualSize, setActualSize] = useState(false);
   const [natural, setNatural] = useState<{ width: number; height: number } | null>(null);
   const src = getMediaUrl(url);
+
+  if (mediaType === "audio") {
+    return (
+      <audio
+        controls
+        preload="none"
+        src={src}
+        aria-label="معاينة صوت المرشح"
+        data-testid="media-slot-audio-preview"
+      />
+    );
+  }
 
   return (
     <>

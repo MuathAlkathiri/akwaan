@@ -280,11 +280,9 @@ export function evaluateCandidateMedia(
     (requirement) => {
       const unsupported =
         requirement.uploadUnsupportedReason ??
-        (requirement.mediaType !== 'image'
-          ? 'AUDIO_UPLOAD_NOT_SUPPORTED'
-          : !requirement.acquisition.includes('upload')
-            ? 'UPLOAD_NOT_ACCEPTED'
-            : null);
+        (!requirement.acquisition.includes('upload')
+          ? 'UPLOAD_NOT_ACCEPTED'
+          : null);
       return {
         slotKey: requirement.slotKey,
         purpose: requirement.purpose,

@@ -28,6 +28,11 @@ import { ClosestChallengeLauncher } from './application/closest-challenge.launch
 import { MarhalaChallengeLauncher } from './application/marhala-challenge.launcher';
 import { MarhalaQuestionSourceProvider } from './application/marhala-question-source';
 import { AnswerGuardCatalogReader } from './persistence/answer-guard-catalog.reader';
+import { AnswerAliasCatalogReader } from './persistence/answer-alias-catalog.reader';
+import {
+  AnswerAlias,
+  AnswerAliasSchema,
+} from '../world-content/schemas/answer-alias.schema';
 import {
   ContentItem,
   ContentItemSchema,
@@ -103,6 +108,7 @@ import { EntitlementsModule } from '../entitlements/entitlements.module';
       // Read-only: the answer-guard catalog reader projects a World's READY
       // match answers. Writes stay with world-content's own repository.
       { name: ContentItem.name, schema: ContentItemSchema },
+      { name: AnswerAlias.name, schema: AnswerAliasSchema },
       // Read-only: the remaining-questions summary needs a challenge's slug to
       // decide whether an item has been seen in every challenge it can appear
       // in. Writes stay with world-content.
@@ -156,6 +162,7 @@ import { EntitlementsModule } from '../entitlements/entitlements.module';
     MarhalaChallengeLauncher,
     MarhalaQuestionSourceProvider,
     AnswerGuardCatalogReader,
+    AnswerAliasCatalogReader,
     MovingXoChallengeLauncher,
     MovingXoQuestionSourceProvider,
     OneClueChallengeLauncher,

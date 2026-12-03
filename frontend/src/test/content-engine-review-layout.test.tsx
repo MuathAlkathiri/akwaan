@@ -123,6 +123,29 @@ async function openReview() {
 }
 
 describe("Content Engine Review — Phase 1 workspace layout", () => {
+  it("shows the Marhala risk band and its authoring justification", async () => {
+    const candidate = mockCandidate("cid-1", "من بطل قصة سان أندرياس؟", {
+      draft: {
+        prompt: { ar: "من بطل قصة سان أندرياس؟" },
+        answerPayload: { mode: "match", acceptedAnswers: ["سي جي"] },
+        mechanicPayload: { marhalaDifficulty: "hard" },
+      },
+      authoring: {
+        concept: "بطل اللعبة",
+        difficultyJustification: "يتطلب معرفة تفاصيل القصة.",
+      },
+    });
+    renderWorkspace([candidate]);
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    expect(await screen.findByTestId("candidate-marhala-difficulty")).toHaveTextContent(
+      "صعب (Hard)",
+    );
+    expect(screen.getByTestId("candidate-marhala-difficulty")).toHaveTextContent(
+      "يتطلب معرفة تفاصيل القصة.",
+    );
+  });
+
   it("with one click also approves the image and acknowledges its rights, in order, before approving", async () => {
     const candidate = mockCandidate("cid-1", "من هذا اللاعب؟", {
       humanAssessment: null, factVerification: null, mediaReviewRevision: 4,

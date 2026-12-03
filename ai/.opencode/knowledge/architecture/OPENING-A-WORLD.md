@@ -85,6 +85,50 @@ Each family declares a `familyKey`, a `name` the planner shows, a
 `description`, the `mechanicFit` per mechanic, `answerModes`, optional
 `variants`, and an optional `capacity`.
 
+Execution metadata is independent of the family's cognitive `modality`:
+`evidenceType` (`none`, `image`, `audio`) says what the player must receive,
+and a variant may override it. A family or variant may set `closestSliderMode`
+(`numeric-range`, `numeric-references` or `between-anchors`) and may be `paused` or `pausedFor` a
+mechanic without pausing its siblings. The allocator ignores paused variants
+and skips audio variants outside Marhala until those mechanics can author an
+exact upload intent.
+For old catalogues, `modality: image` retains its existing image requirement.
+For an image family whose authentic asset must come from a reviewer, declare
+`imageAcquisition: upload` on the family or variant. The media plan then asks
+for one required upload and discovery does not search for a substitute photo.
+Absent means the established photograph retrieval route. An upload-only
+candidate remains blocked until its actual image and media review are present;
+this field does not supply an asset or clear its rights.
+Declare an evidence type only when the finished item can satisfy its media
+contract; a playable runtime presentation alone does not make the authoring
+pipeline capable of acquiring that evidence.
+The review pipeline accepts a verified MP3 upload into an audio slot, with the
+same rights and human review gate as images. Marhala can now author an exact
+audio clip intent (identity, audible cue and game context) and show it at the
+upload control. Other mechanics remain gated until they have the same authoring
+contract. Video Games audio families stay paused until their original clips
+and rights can be reviewed; a description alone supplies no sound.
+
+For numeric comparisons between two named factual examples, set
+`closestSliderMode: numeric-references` on the family or variant. This authors
+a numeric-range slider whose endpoints show the reference names and measured
+values. The two anchors and the target must use the same measurement context
+(including edition or patch where relevant) and have reviewable factual
+claims. The older `between-anchors` mode remains a numberless position line
+for fixed orders such as dates. Keep a comparison family paused until its
+reference data and question quality are reviewed; a renderable slider alone
+does not validate the facts.
+
+For a fixed multi-source picture, set `imagePartCount` (2–9) on the family or
+variant together with `imageAcquisition: upload`. The generator names that many
+authentic source pictures in display order and gives one assembly instruction.
+The reviewer checks the sources, assembles and uploads one final image, and
+reviews its visual truth and rights. The candidate screen blocks a missing
+part or instruction. This is an authoring and review contract, not automatic
+source acquisition or a claim that the composite has already been made. A
+variable-source or specialized mask remains paused until it has a specific
+composition contract and approved originals.
+
 - **`name` and a variant's `prompt` are contracts.** A variant that fixes a
   prompt means the item must ask exactly that. Change it in one place only and
   every card is auto-rejected.

@@ -5,6 +5,7 @@ import {
   resolveMediaRequirements,
 } from './media-requirements';
 import type { CandidateMediaSlot } from './candidate-media-plan';
+import type { FamilyImageAcquisition } from './canonical-family.types';
 import type { EngineMediaFlags } from './engine-media-flags';
 
 /**
@@ -36,6 +37,8 @@ import type { EngineMediaFlags } from './engine-media-flags';
 
 /** Why a slot is still unfilled after the stage ran. */
 export type MediaPlanningReason =
+  /** The family needs a human-supplied original, not an automated search. */
+  | 'MEDIA_UPLOAD_REQUIRED'
   /** The enrichment switch is off, so nothing was attempted. */
   | 'MEDIA_ENRICHMENT_DISABLED'
   /** Retrieval is wanted and enabled, but no provider is wired yet. */
@@ -53,6 +56,7 @@ export interface MediaPlanningInput {
    * exactly as it did.
    */
   familyModality?: string | null;
+  imageAcquisition?: FamilyImageAcquisition | null;
   mechanicKey?: string | null;
   scopeKey?: string | null;
   mediaPlan?: readonly CandidateMediaSlot[] | null;
@@ -99,6 +103,9 @@ const reasonFor = (
   requirement: MediaSlotRequirement,
   flags: EngineMediaFlags,
 ): MediaPlanningReason => {
+  if (requirement.acquisition.every((route) => route === 'upload')) {
+    return 'MEDIA_UPLOAD_REQUIRED';
+  }
   if (!flags.enrichment) return 'MEDIA_ENRICHMENT_DISABLED';
   if (requirement.acquisition.includes('retrieve')) {
     return 'MEDIA_RETRIEVAL_NOT_CONFIGURED';
@@ -118,6 +125,7 @@ export function planCandidateMedia(
       mechanicKey: input.mechanicKey,
       scopeKey: input.scopeKey,
       familyModality: input.familyModality,
+      imageAcquisition: input.imageAcquisition,
     },
     registry,
   );

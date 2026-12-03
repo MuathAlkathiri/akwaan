@@ -1,9 +1,24 @@
 import { readFileSync, readdirSync, statSync } from 'fs';
 import { join } from 'path';
 import {
+  ANSWER_ALIAS_EXPANSION_ENV,
+  isAliasExpansionEnabled,
   isTolerantAnswerMatchingEnabled,
   TOLERANT_MATCHING_ENV,
 } from './answer-matching-activation';
+
+describe('isAliasExpansionEnabled', () => {
+  it('is independent of typo tolerance and off by default', () => {
+    expect(isAliasExpansionEnabled('marhala', {})).toBe(false);
+    const env = { [ANSWER_ALIAS_EXPANSION_ENV]: ' marhala, bomb ' };
+    expect(isAliasExpansionEnabled('marhala', env)).toBe(true);
+    expect(isTolerantAnswerMatchingEnabled('marhala', env)).toBe(false);
+    expect(isAliasExpansionEnabled('combo', env)).toBe(false);
+    expect(
+      isAliasExpansionEnabled('marhala', { [ANSWER_ALIAS_EXPANSION_ENV]: '*' }),
+    ).toBe(false);
+  });
+});
 
 describe('isTolerantAnswerMatchingEnabled', () => {
   it('is off unless the environment names the mechanic', () => {

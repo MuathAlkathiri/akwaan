@@ -1,8 +1,13 @@
 import { createHash } from 'crypto';
 import {
+  FamilyEvidenceType,
+  FamilyImageAcquisition,
+} from './canonical-family.types';
+import {
   BOMB_SLUG,
   EKSHIFNI_SLUG,
   FIRST_NOTE_SLUG,
+  MARHALA_SLUG,
   MOVING_XO_SLUG,
   ODD_PIECE_SLUG,
   FORWARD_PUZZLE_SCOPE_SLUGS,
@@ -38,6 +43,14 @@ export const MEDIA_CONTRACT_VERSION = 'media-contract-v1' as const;
 export type MediaPurpose = 'gameplay' | 'decorative';
 export type MediaSlotMediaType = 'image' | 'audio';
 export type MediaAcquisition = 'retrieve' | 'generate' | 'edit' | 'upload';
+
+/** The audio-intent schema currently belongs to Marhala; other mechanics stay gated. */
+export function canAuthorFamilyEvidence(
+  evidenceType: FamilyEvidenceType | undefined,
+  mechanicKey?: string,
+): boolean {
+  return evidenceType !== 'audio' || mechanicKey === MARHALA_SLUG;
+}
 
 export interface MediaSlotRequirement {
   /** Stable identity within one mechanic/scope contract. */
@@ -143,10 +156,8 @@ export const MEDIA_REQUIREMENTS: readonly MediaRequirementEntry[] = [
         required: true,
         mediaType: 'audio',
         targetPath: 'media',
-        acquisition: ['retrieve', 'upload'],
+        acquisition: ['upload'],
         aspectPolicy: 'native',
-        // Ingestion and storage handle images only.
-        uploadUnsupportedReason: 'AUDIO_UPLOAD_NOT_SUPPORTED',
       },
     ],
   },
@@ -229,6 +240,17 @@ const FAMILY_IMAGE_SLOT: MediaSlotRequirement = {
   aspectPolicy: 'native',
 };
 
+/** Audio evidence requires a reviewed human upload; generation stays gated separately. */
+const FAMILY_AUDIO_SLOT: MediaSlotRequirement = {
+  slotKey: 'item-audio',
+  purpose: 'gameplay',
+  required: true,
+  mediaType: 'audio',
+  targetPath: 'media',
+  acquisition: ['upload'],
+  aspectPolicy: 'native',
+};
+
 /**
  * The assigned family's modality: stamped by the generator, or read from the
  * catalogue for a candidate generated before the stamp existed.
@@ -247,11 +269,30 @@ export function familyModalityOf(
 ): string | undefined {
   const slot = (authoring as { assignedSlot?: unknown } | null | undefined)
     ?.assignedSlot as
-    | { familyModality?: unknown; familyKey?: unknown }
+    | { evidenceType?: unknown; familyModality?: unknown; familyKey?: unknown }
     | undefined;
+  if (
+    slot?.evidenceType === 'none' ||
+    slot?.evidenceType === 'image' ||
+    slot?.evidenceType === 'audio'
+  ) {
+    return slot.evidenceType;
+  }
   if (typeof slot?.familyModality === 'string') return slot.familyModality;
   return typeof slot?.familyKey === 'string' && lookup
     ? lookup(slot.familyKey)
+    : undefined;
+}
+
+/** Explicit image route on the assigned family; absent keeps legacy retrieval. */
+export function familyImageAcquisitionOf(
+  authoring: unknown,
+): FamilyImageAcquisition | undefined {
+  const slot = (authoring as { assignedSlot?: unknown } | null | undefined)
+    ?.assignedSlot as { imageAcquisition?: unknown } | undefined;
+  return slot?.imageAcquisition === 'retrieve' ||
+    slot?.imageAcquisition === 'upload'
+    ? slot.imageAcquisition
     : undefined;
 }
 
@@ -285,6 +326,7 @@ export function resolveMediaRequirements(
      * families carried one, which then behaves exactly as it did.
      */
     familyModality?: string | null;
+    imageAcquisition?: FamilyImageAcquisition | null;
   },
   registry: readonly MediaRequirementEntry[] = MEDIA_REQUIREMENTS,
 ): MediaSlotRequirement[] {
@@ -322,8 +364,34 @@ export function resolveMediaRequirements(
   const hasGameplayImage = slots.some(
     (slot) => slot.purpose === 'gameplay' && slot.mediaType === 'image',
   );
+  const hasGameplayAudio = slots.some(
+    (slot) => slot.purpose === 'gameplay' && slot.mediaType === 'audio',
+  );
   if (target.familyModality === 'image' && !hasGameplayImage) {
+    if (hasGameplayAudio) {
+      throw new Error(
+        `MEDIA_REQUIREMENTS_CONFLICT: ${target.mechanicKey} already declares audio gameplay media`,
+      );
+    }
     slots.push(FAMILY_IMAGE_SLOT);
+  }
+  if (target.familyModality === 'audio' && !hasGameplayAudio) {
+    if (hasGameplayImage) {
+      throw new Error(
+        `MEDIA_REQUIREMENTS_CONFLICT: ${target.mechanicKey} already declares image gameplay media`,
+      );
+    }
+    slots.push(FAMILY_AUDIO_SLOT);
+  }
+  if (
+    target.familyModality === 'image' &&
+    target.imageAcquisition === 'upload'
+  ) {
+    return slots.map((slot) =>
+      slot.purpose === 'gameplay' && slot.mediaType === 'image'
+        ? { ...slot, acquisition: ['upload'] }
+        : slot,
+    );
   }
   return slots;
 }
@@ -341,6 +409,9 @@ export function mediaRequirementsDigest(
       slot.mediaType,
       slot.targetPath,
       slot.derivedFromSlot ?? null,
+      ...(slot.acquisition.length === 1 && slot.acquisition[0] === 'upload'
+        ? ['upload-only']
+        : []),
     ]);
   return createHash('sha256')
     .update(JSON.stringify([MEDIA_CONTRACT_VERSION, canonical]))

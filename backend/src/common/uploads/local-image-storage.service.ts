@@ -36,8 +36,8 @@ export interface SaveContentAddressedImageOptions {
    * the delete guard protects, so a stored shared file can never be deleted.
    */
   filenamePrefix: ContentAddressedPrefix;
-  extension: '.jpg' | '.png' | '.webp';
-  mimetype: 'image/jpeg' | 'image/png' | 'image/webp';
+  extension: '.jpg' | '.png' | '.webp' | '.mp3';
+  mimetype: 'image/jpeg' | 'image/png' | 'image/webp' | 'audio/mpeg';
   /**
    * Refuse to store when the object-storage mirror is off. A host with an
    * ephemeral disk would otherwise hand back a URL that dies on restart.
@@ -86,11 +86,14 @@ export type ContentAddressedPrefix =
  * extension — so no legacy timestamped or UUID name can satisfy it.
  */
 const CONTENT_ADDRESSED_FILENAME = new RegExp(
-  `(^|[\\\\/])(${CONTENT_ADDRESSED_PREFIXES.join('|')})-[0-9a-f]{64}\\.(jpg|png|webp)$`,
+  `(^|[\\\\/])(${CONTENT_ADDRESSED_PREFIXES.join('|')})-[0-9a-f]{64}\\.(jpg|png|webp|mp3)$`,
 );
 
-export const isContentAddressedImagePath = (path: string): boolean =>
+export const isContentAddressedMediaPath = (path: string): boolean =>
   CONTENT_ADDRESSED_FILENAME.test(path);
+
+/** Kept for callers compiled against the former image-only helper. */
+export const isContentAddressedImagePath = isContentAddressedMediaPath;
 
 /** The content type of a stored asset, by the extension it was saved under. */
 const STORED_MIMETYPES: Record<string, string> = {
@@ -99,6 +102,7 @@ const STORED_MIMETYPES: Record<string, string> = {
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
+  '.mp3': 'audio/mpeg',
 };
 
 const mimetypeOf = (relativePath: string): string =>
@@ -280,7 +284,7 @@ export class LocalImageStorageService {
   async delete(file?: Pick<StoredLocalImage, 'path'>): Promise<void> {
     if (!file?.path) return;
     // Shared, content-addressed files outlive any one record that uses them.
-    if (isContentAddressedImagePath(file.path)) return;
+    if (isContentAddressedMediaPath(file.path)) return;
 
     const uploadsRoot = this.getUploadsRoot();
     const relativePath = file.path.replace(/^\/?uploads[\\/]/, '');

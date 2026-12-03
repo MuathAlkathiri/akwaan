@@ -46,6 +46,7 @@ import {
   GenerationSpecification,
   GeneratorAnswerMode,
   MAX_BATCH_GUIDANCE_LENGTH,
+  MARHALA_REQUESTED_DIFFICULTIES,
   RYO_REQUESTED_DIFFICULTIES,
   RyoDifficultyTargets,
   RyoRequestedDifficulty,
@@ -758,10 +759,7 @@ export class EngineJobAdminService {
    * Read-only and generates nothing. The owner picks a row and the studio
    * opens on it.
    */
-  async coverageGaps(input: {
-    worldKey: string;
-    limit?: number;
-  }): Promise<{
+  async coverageGaps(input: { worldKey: string; limit?: number }): Promise<{
     worldKey: string;
     scopesRead: number;
     gaps: {
@@ -1006,6 +1004,7 @@ export class EngineJobAdminService {
       }
 
       const isRyo = mechanic.mechanicKey === 'read-your-opponent';
+      const isMarhala = mechanic.mechanicKey === 'marhala';
       const isClosest = mechanic.mechanicKey === 'closest';
 
       return {
@@ -1024,9 +1023,13 @@ export class EngineJobAdminService {
         runtimeStatus,
         runtimeTargetResolved: Boolean(runtimeCt),
         eligible: blockedCode === null,
-        supportsDifficultySelection: isRyo,
-        supportedDifficulties: isRyo ? [...RYO_REQUESTED_DIFFICULTIES] : [],
-        defaultDifficulty: isRyo ? ('mixed' as const) : null,
+        supportsDifficultySelection: isRyo || isMarhala,
+        supportedDifficulties: isRyo
+          ? [...RYO_REQUESTED_DIFFICULTIES]
+          : isMarhala
+            ? [...MARHALA_REQUESTED_DIFFICULTIES]
+            : [],
+        defaultDifficulty: isRyo || isMarhala ? ('mixed' as const) : null,
         difficultyDeferredReason: isClosest
           ? 'CLOSEST_DIFFICULTY_DEFERRED'
           : null,

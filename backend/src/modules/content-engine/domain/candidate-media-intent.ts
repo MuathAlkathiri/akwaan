@@ -31,6 +31,43 @@ export interface CandidateMediaIntent {
   mustNotShow: string[];
   /** A description that does not state the answer. */
   altText?: string;
+  /** Authentic source pictures, in display order, for a flattened composite. */
+  parts?: string[];
+  assemblyInstruction?: string;
+}
+
+/** Exact original clip requested for a human-supplied audio evidence slot. */
+export interface CandidateAudioIntent {
+  slotKey: string;
+  subject: string;
+  subjectAr?: string;
+  cue: string;
+  sourceContext: string;
+}
+
+export function audioIntentOf(
+  authoring: unknown,
+  slotKey: string,
+): CandidateAudioIntent | null {
+  const intent = (authoring as { audioIntent?: unknown } | null | undefined)
+    ?.audioIntent as Partial<CandidateAudioIntent> | undefined;
+  if (!intent || typeof intent !== 'object' || intent.slotKey !== slotKey)
+    return null;
+  const subject =
+    typeof intent.subject === 'string' ? intent.subject.trim() : '';
+  const cue = typeof intent.cue === 'string' ? intent.cue.trim() : '';
+  const sourceContext =
+    typeof intent.sourceContext === 'string' ? intent.sourceContext.trim() : '';
+  if (!subject || !cue || !sourceContext) return null;
+  return {
+    slotKey,
+    subject,
+    cue,
+    sourceContext,
+    ...(typeof intent.subjectAr === 'string' && intent.subjectAr.trim()
+      ? { subjectAr: intent.subjectAr.trim() }
+      : {}),
+  };
 }
 
 /** The intent recorded for a slot, if the authoring metadata carries one. */
@@ -60,6 +97,20 @@ export function mediaIntentOf(
       : [],
     ...(typeof intent.altText === 'string' && intent.altText.trim()
       ? { altText: intent.altText.trim() }
+      : {}),
+    ...(Array.isArray(intent.parts)
+      ? {
+          parts: intent.parts
+            .filter(
+              (part): part is string =>
+                typeof part === 'string' && Boolean(part.trim()),
+            )
+            .map((part) => part.trim()),
+        }
+      : {}),
+    ...(typeof intent.assemblyInstruction === 'string' &&
+    intent.assemblyInstruction.trim()
+      ? { assemblyInstruction: intent.assemblyInstruction.trim() }
       : {}),
   };
 }

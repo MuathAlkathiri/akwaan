@@ -39,6 +39,35 @@ describe('DeterministicScreenService', () => {
     service = new DeterministicScreenService(config);
     service.beginBatch();
   });
+  it('blocks a multi-source picture until its exact parts and assembly are named', () => {
+    const assignedSlot = { imagePartCount: 2, imageAcquisition: 'upload' };
+    const mediaIntent = {
+      slotKey: 'item-image',
+      subject: 'Two authentic game icons',
+      kind: 'other',
+      mustNotShow: [],
+      parts: ['ability A'],
+      assemblyInstruction: 'Place side by side.',
+    };
+    const check = (intent: typeof mediaIntent) =>
+      service
+        .screen(draft(), { assignedSlot, mediaIntent: intent })
+        .findings.map((finding) => finding.code);
+    expect(check(mediaIntent)).toContain('IMAGE_ASSEMBLY_INTENT_INVALID');
+    expect(
+      check({ ...mediaIntent, parts: ['ability A', 'ability B'] }),
+    ).not.toContain('IMAGE_ASSEMBLY_INTENT_INVALID');
+    expect(
+      check({ ...mediaIntent, parts: ['ability A', 'ability A'] }),
+    ).toContain('IMAGE_ASSEMBLY_INTENT_INVALID');
+    expect(
+      service
+        .screen(draft(), {
+          mediaIntent: { ...mediaIntent, parts: ['ability A', 'ability B'] },
+        })
+        .findings.map((finding) => finding.code),
+    ).toContain('IMAGE_ASSEMBLY_UNASSIGNED');
+  });
 
   it('does not require overlap acknowledgment for an unrelated historical vote', () => {
     const result = service.screen(
@@ -986,8 +1015,17 @@ describe('DeterministicScreenService', () => {
       // knows, and it says a required gameplay picture is on its way.
       const result = service.screen(
         draft({ prompt: { ar: 'وش اسم هذا الملعب؟' } }),
-        { assignedSlot: { familyKey: 'stadium-recognition', familyModality: 'image' } },
-        { mechanicKey: 'read-your-opponent', worldKey: 'football', scopeKey: 'serie-a' },
+        {
+          assignedSlot: {
+            familyKey: 'stadium-recognition',
+            familyModality: 'image',
+          },
+        },
+        {
+          mechanicKey: 'read-your-opponent',
+          worldKey: 'football',
+          scopeKey: 'serie-a',
+        },
       );
       expect(result.findings.map((f) => f.code)).not.toContain(
         'DANGLING_DEMONSTRATIVE',
@@ -999,8 +1037,17 @@ describe('DeterministicScreenService', () => {
       // no picture, so a demonstrative there still points at nothing.
       const result = service.screen(
         draft({ prompt: { ar: 'وش اسم هذا الملعب؟' } }),
-        { assignedSlot: { familyKey: 'top-scorer-club', familyModality: 'text' } },
-        { mechanicKey: 'read-your-opponent', worldKey: 'football', scopeKey: 'serie-a' },
+        {
+          assignedSlot: {
+            familyKey: 'top-scorer-club',
+            familyModality: 'text',
+          },
+        },
+        {
+          mechanicKey: 'read-your-opponent',
+          worldKey: 'football',
+          scopeKey: 'serie-a',
+        },
       );
       expect(result.findings.map((f) => f.code)).toContain(
         'DANGLING_DEMONSTRATIVE',
@@ -1442,6 +1489,70 @@ describe('DeterministicScreenService — closest', () => {
     expect(
       codes(closest({ answerPayload: { mode: 'closest', correctValue: 252 } })),
     ).toContain('CLOSEST_SLIDER_TARGET_STEP_INVALID');
+  });
+
+  it('holds a closest candidate to the slider mode assigned by its template', () => {
+    const authoring = {
+      assignedSlot: { closestSliderMode: 'between-anchors' },
+    };
+    expect(blockers(closest(), authoring)).toContain(
+      'CLOSEST_ASSIGNED_SLIDER_MODE_MISMATCH',
+    );
+    expect(
+      blockers(
+        closest({
+          slider: {
+            mode: 'between-anchors',
+            min: 1,
+            max: 365,
+            step: 1,
+            leftAnchor: '1 يناير',
+            rightAnchor: '31 ديسمبر',
+          },
+          answerPayload: { correctValue: 53 },
+          rest: {
+            prompt: { ar: 'بين أول السنة وآخرها، وين يجي يوم التأسيس؟' },
+          },
+        }),
+        authoring,
+      ),
+    ).not.toContain('CLOSEST_ASSIGNED_SLIDER_MODE_MISMATCH');
+  });
+
+  it('requires two named numeric references when assigned by a template', () => {
+    const authoring = {
+      assignedSlot: { closestSliderMode: 'numeric-references' },
+    };
+    expect(blockers(closest(), authoring)).toContain(
+      'CLOSEST_ASSIGNED_SLIDER_MODE_MISMATCH',
+    );
+    const withReferences = closest({
+      slider: {
+        mode: 'numeric-range',
+        min: 0,
+        max: 500,
+        step: 5,
+        leftAnchor: 'مرجع منخفض',
+        rightAnchor: 'مرجع مرتفع',
+      },
+    });
+    expect(blockers(withReferences, authoring)).not.toContain(
+      'CLOSEST_ASSIGNED_SLIDER_MODE_MISMATCH',
+    );
+    expect(
+      codes(
+        closest({
+          slider: {
+            mode: 'numeric-range',
+            min: 0,
+            max: 500,
+            step: 5,
+            leftAnchor: 'مرجع',
+            rightAnchor: 'مرجع',
+          },
+        }),
+      ),
+    ).toContain('CLOSEST_SLIDER_ANCHORS_INVALID');
   });
 
   describe('between-anchors', () => {
@@ -3136,9 +3247,9 @@ describe('DeterministicScreenService — Content Engine V2 Slice 2C Deduplicatio
  * see it: it looks for the answer as *text*, and «1» appears nowhere.
  */
 describe('a Closest answer that is a gap between two stated years', () => {
-  const service = new DeterministicScreenService(
-    { get: () => undefined } as never,
-  );
+  const service = new DeterministicScreenService({
+    get: () => undefined,
+  } as never);
 
   const item = (ar: string, correctValue: number) => ({
     prompt: { ar },

@@ -241,6 +241,41 @@ describe('GenerationPlannerService', () => {
     expect(formatted).toContain('هذا القميص من أي موسم؟');
   });
 
+  it('asks for a supplied original without photographic search instructions', () => {
+    const plan = planner.plan({
+      worldKey: 'test-world',
+      scopeKey: 'test-scope',
+      mechanicKey: 'marhala',
+      count: 1,
+      catalog: {
+        version: 1,
+        worldKey: 'test-world',
+        scopeKey: 'test-scope',
+        digest: 'upload-only-family',
+        structuredSources: ['test/KNOWLEDGE.md'],
+        families: [
+          {
+            familyKey: 'original-image',
+            name: 'الصورة الأصلية',
+            description: 'Identify an original supplied visual.',
+            scopeKey: 'test-scope',
+            worldKey: 'test-world',
+            evidenceType: 'image',
+            imageAcquisition: 'upload',
+            mechanicFit: { marhala: 'EXCELLENT' },
+            source: 'test/KNOWLEDGE.md',
+          },
+        ],
+      },
+      seed: 'upload-only-family',
+    });
+    const formatted = planner.formatPlanForPrompt(plan);
+    expect(plan.slots?.[0].imageAcquisition).toBe('upload');
+    expect(formatted).toContain('Picture: UPLOAD REQUIRED');
+    expect(formatted).toContain('authentic image supplied and reviewed');
+    expect(formatted).not.toContain('asks about a real photograph');
+  });
+
   describe('Slice 3B: Canonical Catalog & Historical Coverage Integration (planWithResolvedContext)', () => {
     const createMockCoverage = (
       humanCounts: Record<string, number>,

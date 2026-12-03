@@ -9,6 +9,7 @@ import { CandidateMediaReviewService } from './candidate-media-review.service';
 const actor = { id: 'admin-1', email: 'admin@example.test' } as never;
 const URL_A = `/uploads/world-content/content-items/engine-${'a'.repeat(64)}.png`;
 const URL_B = `/uploads/world-content/content-items/engine-${'b'.repeat(64)}.png`;
+const URL_MP3 = `/uploads/world-content/content-items/engine-${'c'.repeat(64)}.mp3`;
 
 const chain = <T>(value: T) => {
   const query = { lean: () => query, exec: async () => value };
@@ -121,14 +122,32 @@ const build = (
     statusFor: jest.fn(async (url: string) => status(url)),
     statusForMany: jest.fn(async (urls: string[]) => urls.map(status)),
   };
+  const audio = {
+    ingestBytes: jest.fn(async () => ({
+      status: 'resolved',
+      asset: {
+        url: URL_MP3,
+        mimetype: 'audio/mpeg',
+        sha256: 'c'.repeat(64),
+      },
+      provenance: { acquisition: 'upload', provider: 'admin-upload' },
+      rights: { status: 'UNKNOWN', source: 'unrecorded' },
+      storage: {
+        objectKey: URL_MP3.slice(9),
+        mirrored: true,
+        reusedLocalFile: false,
+      },
+    })),
+  };
   const service = new CandidateMediaReviewService(
     candidates as never,
     jobs as never,
     ingestion as never,
     review as never,
     mediaRights as never,
+    audio as never,
   );
-  return { service, candidates, ingestion, review, mediaRights };
+  return { service, candidates, ingestion, review, mediaRights, audio };
 };
 
 const file = {
@@ -640,7 +659,7 @@ describe('CandidateMediaReviewService', () => {
       ).rejects.toMatchObject({ response: { code: 'MEDIA_ASSET_REQUIRED' } });
     });
 
-    it('refuses an audio slot, since only image ingestion exists', async () => {
+    it('refuses an image file in an audio slot', async () => {
       const { service, ingestion } = build({
         mechanicKey: 'first-note',
         scopeKey: 'any',
@@ -654,9 +673,44 @@ describe('CandidateMediaReviewService', () => {
           actor,
         ),
       ).rejects.toMatchObject({
-        response: { code: 'MEDIA_SLOT_UPLOAD_UNSUPPORTED' },
+        response: { code: 'MEDIA_TYPE_MISMATCH' },
       });
       expect(ingestion.ingestBytes).not.toHaveBeenCalled();
+    });
+
+    it('stores an MP3 in an audio slot and writes canonical audio media', async () => {
+      const { service, candidates, audio, ingestion } = build({
+        mechanicKey: 'first-note',
+        scopeKey: 'any',
+        current: candidate({
+          mediaPlan: [
+            {
+              slotKey: 'song-audio',
+              purpose: 'gameplay',
+              required: true,
+              status: 'planned',
+            },
+          ],
+        }),
+      });
+      await service.attachUpload(
+        'cand-1',
+        'song-audio',
+        { expectedMediaReviewRevision: 1 },
+        {
+          originalname: 'cue.mp3',
+          mimetype: 'audio/mpeg',
+          size: 1024,
+          buffer: Buffer.from('audio fixture'),
+        },
+        actor,
+      );
+      expect(audio.ingestBytes).toHaveBeenCalledTimes(1);
+      expect(ingestion.ingestBytes).not.toHaveBeenCalled();
+      expect(writeOf(candidates)[1].$set['draft.media']).toEqual({
+        type: 'audio',
+        assets: [{ url: URL_MP3 }],
+      });
     });
 
     it('refuses an Odd Piece V2 slot, whose draft needs fields an upload cannot set', async () => {

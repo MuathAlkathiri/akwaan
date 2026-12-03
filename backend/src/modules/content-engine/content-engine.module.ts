@@ -23,6 +23,12 @@ import {
   WorldChallengeConfigurationSchema,
 } from '../world-content/schemas/world-challenge-configuration.schema';
 import { World, WorldSchema } from '../world-content/schemas/world.schema';
+import {
+  AnswerAlias,
+  AnswerAliasSchema,
+} from '../world-content/schemas/answer-alias.schema';
+import { AnswerAliasAdminService } from './application/answer-alias-admin.service';
+import { ContentEngineAnswerAliasController } from './presentation/content-engine-answer-alias.controller';
 import { AuthoringContextService } from './application/authoring-context.service';
 import { CandidateGeneratorService } from './application/candidate-generator.service';
 import { DeterministicScreenService } from './application/deterministic-screen.service';
@@ -52,6 +58,7 @@ import {
 } from './domain/fact-verification.types';
 import { WigoloFactEvidenceRetriever } from './infrastructure/wigolo-fact-evidence.retriever';
 import { EngineImageIngestionService } from './infrastructure/engine-image-ingestion.service';
+import { EngineAudioIngestionService } from './infrastructure/engine-audio-ingestion.service';
 import { SvgRasterizer } from './infrastructure/svg-rasterizer';
 import { ComposedVisualService } from './application/composed-visual.service';
 import { DifferenceSceneService } from './application/difference-scene.service';
@@ -133,6 +140,7 @@ import {
   imports: [
     MongooseModule.forFeature([
       { name: World.name, schema: WorldSchema },
+      { name: AnswerAlias.name, schema: AnswerAliasSchema },
       { name: Scope.name, schema: ScopeSchema },
       { name: ChallengeType.name, schema: ChallengeTypeSchema },
       {
@@ -168,6 +176,7 @@ import {
     ContentEngineReviewController,
     ContentEngineJobsController,
     ContentEngineMediaLibraryController,
+    ContentEngineAnswerAliasController,
   ],
   providers: [
     ContentEngineDeletionParticipant,
@@ -254,6 +263,7 @@ import {
     ContentItemRepository,
     ContentItemCompatibilityPolicy,
     ContentItemService,
+    AnswerAliasAdminService,
     EngineJobAdminService,
     AuthoringContextService,
     CandidateGeneratorService,
@@ -269,6 +279,7 @@ import {
     ImageDownloadService,
     LocalImageStorageService,
     EngineImageIngestionService,
+    EngineAudioIngestionService,
     // مركّب الصور: pictures the engine draws itself.
     SvgRasterizer,
     ComposedVisualService,
