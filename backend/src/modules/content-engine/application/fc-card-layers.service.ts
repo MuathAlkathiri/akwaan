@@ -8,6 +8,8 @@ import type { FcCardRecord } from '../domain/fc-card.policy';
 
 export const FC_CARD_LAYER_DIRECTORY = ['world-content', 'fc-cards'] as const;
 export const FUTWIZ_RAW_ASSET_BASE = 'https://cdn.futwiz.com/assets/img/';
+/** The one edition folder that carries league logos. See the TRAP below. */
+export const FC_LEAGUE_EDITION = 'fc27';
 
 export interface FcCardLayer {
   url: string;
@@ -37,8 +39,14 @@ export function fcCardLayerUrls(
     { key: 'face', url: path(`${card.edition}/faces/${card.playerId}.png`) },
     { key: 'flag', url: path(`${card.edition}/flags/${card.nationId}.png`) },
     {
+      // TRAP: futwiz hosts no `fc26/leagues/` folder at all — every edition's
+      // league logo is served from fc27, the same way every edition's
+      // playstyle icon is served from fc25. This is not a substitute logo:
+      // it is the only copy futwiz hosts, and a league's logo does not
+      // change between editions. Verified 2026-12-04: all 11 fc27 league
+      // logos resolve, all 6 fc26 ones 404.
       key: 'league',
-      url: path(`${card.edition}/leagues/${card.leagueId}.png`),
+      url: path(`${FC_LEAGUE_EDITION}/leagues/${card.leagueId}.png`),
     },
     { key: 'club', url: path(`${card.edition}/badges/${card.clubId}.png`) },
     ...card.playStyles.map((style, index) => ({

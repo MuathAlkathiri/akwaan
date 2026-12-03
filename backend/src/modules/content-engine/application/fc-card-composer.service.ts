@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import {
   FC_BADGE_ROW,
   FC_CARD_BOX,
+  FC_CARD_BLEED,
   FC_FACE,
   FC_FRAME_NATURAL,
   FC_INK,
@@ -69,6 +70,8 @@ export class FcCardComposer {
     const scale = input.scale ?? 1;
     const W = FC_CARD_BOX.w * scale;
     const H = FC_CARD_BOX.h * scale;
+    const bleed = Math.round(FC_CARD_BLEED * W); // whole pixels: this raster
+    const canvasW = W + bleed * 2;
     const px = (fraction: number) => fraction * W;
     const py = (fraction: number) => fraction * H;
 
@@ -164,9 +167,13 @@ export class FcCardComposer {
     }
 
     return (
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${canvasW}" height="${H}"` +
+      ` viewBox="0 0 ${canvasW} ${H}">` +
+      // The card is drawn in its own coordinates and shifted right by the
+      // bleed, so the pills that hang off its edges stay inside the canvas.
+      `<g transform="translate(${bleed},0)">` +
       parts.join('') +
-      `</svg>`
+      `</g></svg>`
     );
   }
 

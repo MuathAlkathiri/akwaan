@@ -128,17 +128,23 @@ export class EngineImageIngestionService {
     acquisition: 'upload' | 'generate' | 'edit';
     provenance: ProvenanceInput & { sourceUrl?: string };
     now?: Date;
+    storageDirectory?: readonly string[];
   }): Promise<EngineImageIngestionResult> {
     try {
       const image = inspectImageBytes(input.bytes, {
         maxBytes: ENGINE_IMAGE_MAX_BYTES,
       });
-      return await this.store(input.bytes, image, {
-        acquisition: input.acquisition,
-        ...input.provenance,
-        retrievedAt: (input.now ?? new Date()).toISOString(),
-        byteSize: input.bytes.length,
-      });
+      return await this.store(
+        input.bytes,
+        image,
+        {
+          acquisition: input.acquisition,
+          ...input.provenance,
+          retrievedAt: (input.now ?? new Date()).toISOString(),
+          byteSize: input.bytes.length,
+        },
+        input.storageDirectory,
+      );
     } catch (error) {
       return this.failure(error);
     }

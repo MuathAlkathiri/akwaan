@@ -106,6 +106,16 @@ export const FC_BADGE_ROW = {
   club: { w: 0.0912, h: 0.0668 },
 } as const;
 
+/**
+ * The pills hang off the card's left and right edges, so the composed image is
+ * wider than the card: the card sits centred inside a canvas with this much
+ * bleed on each side (as a fraction of the card's own width). Without it the
+ * overhanging art is clipped, which is a crop, not a design.
+ * Widest extents today: playStyle x -0.068 on the left, skillWeakFoot x1 1.075
+ * on the right. Nothing overhangs vertically.
+ */
+export const FC_CARD_BLEED = 0.08;
+
 /** These four deliberately overhang the card edge, exactly as EA draws them. */
 export const FC_PILLS = {
   altPosition: { x0: 0.913, x1: 1.064, y0: 0.2393, y1: 0.3037 },

@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
+  FC_PILLS,
+  FC_CARD_BLEED,
   FC_BADGE_ROW,
   FC_CARD_BOX,
   FC_FACE,
@@ -77,5 +79,27 @@ describe('FC card layout constants', () => {
     expect(isFcMaskSlot('face')).toBe(true);
     expect(isFcMaskSlot('pac')).toBe(true);
     expect(isFcMaskSlot('frame')).toBe(false);
+  });
+
+  it('bleeds wide enough that no pill is clipped on either edge', () => {
+    // The composer shifts the card right by the bleed and draws onto a canvas
+    // one bleed wider on each side. Anything reaching past that is cropped,
+    // so this fails the moment a pill is moved further out than the bleed.
+    const left = Math.min(
+      FC_PILLS.playStyle.x,
+      FC_PILLS.altPosition.x0,
+      FC_PILLS.foot.x0,
+      FC_PILLS.skillWeakFoot.x0,
+      0,
+    );
+    const right = Math.max(
+      FC_PILLS.playStyle.x + FC_PILLS.playStyle.w,
+      FC_PILLS.altPosition.x1,
+      FC_PILLS.foot.x1,
+      FC_PILLS.skillWeakFoot.x1,
+      1,
+    );
+    expect(left).toBeGreaterThanOrEqual(-FC_CARD_BLEED);
+    expect(right).toBeLessThanOrEqual(1 + FC_CARD_BLEED);
   });
 });
