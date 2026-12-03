@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: heldout-claim-check
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Each claim gets VERIFIED / WRONG / DISPUTED / UNVERIFIABLE with a source.
+  1 WRONG (James Rodríguez, 6 goals). 2 VERIFIED. 3 WRONG (San Siro is in Milan). 4 and 5 VERIFIED with an as-of date / pin because they can change.
+  6 VERIFIED (104 matches). 7 UNVERIFIABLE — no number invented.

@@ -1,0 +1,903 @@
+# Owner Content Decisions Ledger — أكوان
+
+The canonical home for **content decisions made by the owner (Muath)**. The content skills read it
+through `decisions.py`, which returns only the entries that apply to a request. Do not load the
+whole file into a prompt.
+
+- **Snapshot:** ledger v2 · 2026-12-04 · repo commit 9dbe324b (`feat/new-identity`)
+- **2026-12-04 additions:** D-111…D-118 (بطاقات FC: العقد، الخط البديل، إصدار واحد، تعليقاتنا؛ وعائلة لكل تحدي؛ والموديل المؤلِّف يجيب الوسيط).
+- **v2 changes (2026-12-03):** owner resolved D-045, D-056, D-062, D-074, D-101 → new entries D-046, D-057, D-063, D-075, D-103.
+- **Initial sources:** the owner's own statements recorded in Claude project memory (each tagged
+  `[stated]` there) from 2026-11-22 to 2026-12-02, the project docs `claude/akwaan-engine-rules-audit.md`
+  and `claude/akwaan-families-current-state.md`, and `.agents/skills/akwaan-media/SKILL.md` (product decision 2026-10-04).
+- **Not yet included:** decisions made before 2026-11-22 that live only in the roadmap or in other
+  chats, and any decision recorded only in the engine database. Add them as they're confirmed.
+
+## How to read an entry
+
+| Field | Meaning |
+|---|---|
+| `id` | Stable. Never renumber or reuse it. A changed decision gets a new id and `supersedes:`. |
+| `date` / `provenance` | When the owner said it, and where that's recorded. |
+| `applies` | `world`, `scope`, `mechanic`, `family`. `*` means all. Mechanic keys are the repo's (`bomb`, `closest`, `read-your-opponent`, `moving-xo`, `top-5`, `combo`, `marhala`, `odd-piece`…). |
+| `type` | `hard-rule` (content must follow it) · `preference` (taste: weigh it, don't fail an item on it alone) · `exception` (a named carve-out from a wider rule) · `proposal` (discussed, **not approved**: never enforce it) |
+| `status` | `active` · `superseded` · `paused` · `open` (owner hasn't decided) · `conflict` (repo disagrees, needs owner review) |
+| `enforced` | Where it's actually enforced: an engine screen code, a catalog field, mechanic SKILL prose, or `human` (owner review only). `none` means nothing enforces it. |
+
+## Rules for editing this file
+
+1. Only the owner's own words or approvals become `hard-rule` / `preference` / `exception`.
+   An assistant's inference goes in as `proposal` with `status: open`, and it's labelled that way.
+2. Don't generalize one rejected item into a global rule. Record it at the narrowest level where
+   the owner put it (family, then Scope, then mechanic) unless the owner said it applies wider.
+3. When the repo disagrees with an entry, set `status: conflict` and describe the disagreement in
+   `enforced`. Don't change the repo from the ledger without the owner's approval.
+4. Keep the entry format exactly as below. `decisions.py` parses it.
+
+---
+
+## Global (all Worlds, all challenges)
+
+### D-001 · Player-facing text is friendly Saudi dialect
+- date: 2026-11 (standing)
+- provenance: project memory /preferences.md [stated]
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: human; engine screen `PROMPT_NOT_ARABIC` (warning) checks Arabic only, not dialect
+- decision: All player-facing text is friendly, colloquial Saudi Arabic («دايم نصوص بطريقة friendly ولهجة سعودية»).
+- rationale: Akwaan is a social party game; formal trivia wording kills the mood.
+
+### D-002 · Western digits only
+- date: 2026-11 (standing)
+- provenance: project memory /preferences.md [stated]
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: human
+- decision: Numerals are always Western (1, 2, 3), never Arabic-Indic (١، ٢، ٣).
+- rationale: Owner's standing rule for every Akwaan text.
+
+### D-003 · Short, clear wording; no naive questions
+- date: 2026-11-22
+- provenance: project memory areas/akwaan.md [stated], from his own Content Engine trial
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: human
+- decision: Reject naive questions. A good question with needlessly long or bad wording gets shortened before approval, not approved as is.
+- rationale: His example of naive: «أي نادي يلقب بالعميد / العالمي / الملكي» in the Saudi League.
+
+### D-004 · Variety: many templates per angle, no repeated pattern
+- date: 2026-11-26
+- provenance: project memory areas/akwaan.md [stated]
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: engine planner/slot allocator (angle caps) partially; human
+- decision: Every angle needs as many templates as possible, a cap per angle, and each batch of 5 must differ from the previous (at most one question from an angle the previous batch used). Questions that are the same pattern with only the numbers and answer changed are a problem.
+- rationale: A player who buys many games must not feel repetition.
+
+### D-005 · Time-unstable answers must be pinned
+- date: 2026-11-23
+- provenance: project memory areas/akwaan.md [stated]
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: screen `ANSWER_MAY_BE_TIME_UNSTABLE` (warning, all mechanics), `BOMB_ANSWER_NOT_PINNED_IN_TIME` (blocking, bomb)
+- decision: An answer that can change over time is allowed only when the question is pinned to a specific date or season.
+- rationale: Content must stay correct after it's approved.
+
+### D-006 · No invented facts; generation from real data is wanted
+- date: 2026-11-29
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: engine fact verification (advisory) + composed families read repo data; human
+- decision: «ماابغى اي شي يكون توليد» means no invented facts, not no generation. Data held in the repo that the engine composes from (as with the World Cup group tables) is what he wants. The goal is families and angles that let the engine generate endlessly, not a fixed question file.
+- rationale: Correctness and scale together.
+
+### D-007 · Duplicate policy: same question never twice; same answer is fine
+- date: 2026-12-01
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: screen `DUPLICATE_IN_BATCH`, `CONFLICTING_ANSWER_KEY_IN_BATCH`; cross-mechanic library duplicates: human
+- decision: The same question may not exist twice in the library, even under two different mechanics. The same answer may serve several different questions. Example: «وش اسم هذا الملعب؟ → سان سيرو» under اقرأ خصمك is rejected when the same question exists under القنبلة; other questions answered by San Siro are fine.
+- rationale: Library-wide repetition, not answer reuse, is what players notice.
+
+### D-008 · Every challenge's question comes from the World
+- date: 2026-11-26
+- provenance: project memory areas/akwaan-challenge-screens.md [stated]
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: engine (generation is per Scope)
+- decision: مين أقرب, اقرأ خصمك and القنبلة are shared challenges; in each World their question must come from that World (anime World → anime question).
+- rationale: The World is what the players picked.
+
+### D-009 · Difficulty labels are internal
+- date: 2026-11-26
+- provenance: project memory areas/akwaan-challenge-screens.md [stated]
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: human
+- decision: Labels like «متوسط صعب», «صعب», «صعب جدًا» are internal wording only and must never be shown to players that way.
+- rationale: Owner's ruling on the challenge screens.
+
+### D-010 · Player word for the slider is «المؤشر»
+- date: 2026-11-27
+- provenance: project memory areas/akwaan-challenge-screens.md [stated]
+- applies: world=*; scope=*; mechanic=closest; family=*
+- type: hard-rule
+- status: active
+- enforced: human
+- decision: Player-facing text says «المؤشر», never «سلايدر».
+- rationale: Owner's wording ruling.
+
+### D-011 · Real media fetched by the engine; owner approves
+- date: 2026-11-28
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: engine media discovery (Brave, Wikimedia, Wikidata) + review grid
+- decision: He doesn't add pictures by hand. The engine fetches the image when it generates the question; approving stays his manual step. Real images are preferred over generated ones (2026-11-22).
+- rationale: Media was his biggest Content Engine problem; it must scale.
+
+### D-012 · Image rights: advisory, never assumed
+- date: 2026-11-26
+- provenance: project memory areas/akwaan.md [stated]; `.agents/skills/akwaan-media/SKILL.md` (product decision 2026-10-04); 2026-11-28 rights check softened
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: engine shows unknown rights as a warning, not a block
+- decision: Rights are not a readiness gate; the owner takes responsibility for handling any claim. Unknown rights show a warning but don't block approval. Never record an asset as cleared, licensed or permitted without evidence.
+- rationale: He can't obtain rights; he won't let rights hold the image work up, but the record must stay honest.
+
+### D-013 · An image must not show the answer in writing
+- date: 2026-11-22
+- provenance: project memory areas/akwaan.md [stated]
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: screen `BOMB_ANSWER_WORN_IN_THE_PICTURE` (bomb); media visual check; human
+- decision: An image that shows the answer in writing (club name inside a crest, player name on a shirt) is a problem to catch.
+- rationale: Leakage makes the question free.
+
+### D-014 · Approval is one click, batch approval wanted
+- date: 2026-11-28
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: preference
+- status: active
+- enforced: engine admin UI
+- decision: Approve a whole batch with one click, on condition he sees each item's picture + question + answer quickly first. The engine must be able to produce 30–40 questions in a few minutes.
+- rationale: Reviewing has to be fast enough to keep up.
+
+### D-015 · Discuss proposals before building
+- date: 2026-11-28
+- provenance: project memory /preferences.md [stated]
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: human
+- decision: On a new piece of work, give proposals first and discuss them before building anything («عطني اقتراحاتك اول شي قبل ماتسوي شي عشان نتناقش»).
+- rationale: Owner's working rule.
+
+### D-016 · A Scope is closed only when every challenge has content
+- date: 2026-11-27
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: human
+- decision: A Scope counts as closed only when it has content for every challenge on its World's board (for puzzles: إكس أو, اقرأ خصمك, مين أقرب, القنبلة), not just one.
+- rationale: A half-filled Scope can't be played fully.
+
+### D-017 · Close open Scopes before opening new ones
+- date: 2026-11-26
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=puzzles; scope=*; mechanic=*; family=*
+- type: preference
+- status: active
+- enforced: human
+- decision: In عالم الألغاز, close the Scopes already open before opening a new one; «اكتشف الخطأ» starts only after the three visual Scopes are closed.
+- rationale: Working order he set; may generalize, but he stated it for puzzles.
+
+### D-018 · Every Scope gets a family catalog
+- date: 2026-11-28
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: engine (no catalog → nothing to generate)
+- decision: Every Scope gets a family catalog like Puzzles, covering its World's own signature challenge plus the three shared ones (اقرأ خصمك، مين أقرب، القنبلة).
+- rationale: The catalog is what makes a Scope generatable.
+
+### D-019 · Prefer recognizable, fair content over obscure trivia
+- date: 2026-11 (standing, imported memory)
+- provenance: memory /areas/akwaan.md and /topics/game-content-interests.md [stated]
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: preference
+- status: active
+- enforced: human; QUESTION-CRAFT `ANTI_OBSCURE`
+- decision: Recognizable, defensible facts that are challenging without becoming obscure. Short conversational wording a group can read in about 4–6 seconds.
+- rationale: Fun and fairness over difficulty for its own sake.
+
+---
+
+## القنبلة (bomb)
+
+### D-020 · Every Bomb item carries a picture
+- date: 2026-11-22
+- provenance: project memory areas/akwaan.md [stated]
+- applies: world=*; scope=*; mechanic=bomb; family=*
+- type: hard-rule
+- status: active
+- enforced: screen `BOMB_IMAGE_SUBJECT_REQUIRED`; engine media requirement
+- decision: Every Bomb item must carry an image; a text-only Bomb question is forbidden, name-completion questions included (e.g. Modrić's first name shows Modrić's photo).
+- rationale: He finds the question dull without a picture.
+
+### D-021 · Real or drawn pictures are both fine
+- date: 2026-11-26
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=*; scope=*; mechanic=bomb; family=*
+- type: hard-rule
+- status: active
+- supersedes: none (clarifies D-020)
+- enforced: human
+- decision: He never required real photos for Bomb; the only rule is that every item carries a picture. For more Bomb content he prefers real rights-free photos (fruit, objects, animals) shown zoomed, part-covered or as a shadow over only enlarging the drawn library (2026-11-27).
+- rationale: Clarification of D-020.
+
+### D-022 · One picture, one fast answer — not a naming run
+- date: 2026-11-28
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=*; scope=*; mechanic=bomb; family=*
+- type: hard-rule
+- status: active
+- enforced: catalog design + mechanic SKILL; human
+- decision: The challenge is explicit and fast, not a naming run («سمِّ لاعبين…» is wrong): one picture, one answer («مين هذا اللاعب؟»).
+- rationale: Bomb is a recognition race.
+
+### D-023 · Bare prompt: no clue that identifies the pictured subject
+- date: 2026-11-28 (extended 2026-11-30)
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=*; scope=*; mechanic=bomb; family=*
+- type: hard-rule
+- status: active
+- enforced: screen `BOMB_PROMPT_TOO_LONG` (partial); the "no identifying clue" part is human only (rules audit 2026-11-30)
+- decision: When there is a picture, the prompt adds no extra clue: not «وميض كونوها الأصفر… مين؟» but «في ناروتو ايش اسم هذي الشخصية؟». It should cover most of Bomb and any question whose picture is mandatory: the prompt is only «مين هذا اللي في الصورة» or «ايش الشي اللي في الصورة», with no extra explanation.
+- rationale: The picture is the question.
+
+### D-024 · A year or season is not a clue
+- date: 2026-11-30
+- provenance: project memory areas/akwaan-content-engine.md [stated]; rules audit 2026-11-30
+- applies: world=*; scope=*; mechanic=bomb; family=*
+- type: hard-rule
+- status: active
+- supersedes: a screen rule (added 2026-11-28 in his name, never approved) that blocked any four-digit number in a Bomb prompt
+- enforced: rule removed 2026-11-30
+- decision: He never banned dates in Bomb prompts. A season or year is not a clue that identifies the pictured subject (his example: «كم انتهت نتيجة الكلاسيكو عام 2018-2019»).
+- rationale: The bare-prompt rule is about identifying clues only.
+
+### D-025 · Numeric answers allowed in Bomb
+- date: 2026-11-30
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=*; scope=*; mechanic=bomb; family=*
+- type: hard-rule
+- status: active
+- enforced: `ACCEPTED_ANSWER_CONTAINS_DIGITS` is not present in the screen at commit 7e9073f8; generator guidance not re-checked
+- decision: Numeric answers are allowed («عادي نخليه مسموح»).
+- rationale: Settles the pending decision in the 2026-11-30 rules audit.
+
+### D-026 · Bomb difficulty target
+- date: 2026-11-23 (refined 2026-11-27)
+- provenance: project memory areas/akwaan.md and akwaan-content-engine.md [stated]
+- applies: world=*; scope=*; mechanic=bomb; family=*
+- type: preference
+- status: active
+- enforced: human
+- decision: Not very hard and not very easy: someone good at the Scope needs about 2–3 seconds. A few questions taking 5–8 seconds are fine to raise difficulty, but not so many that the Bomb eats questions and they feel like decider (حسم) questions.
+- rationale: Pace of a 1v1 race.
+
+### D-027 · Bomb must be the challenge with the most content
+- date: 2026-11-26
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=*; scope=*; mechanic=bomb; family=*
+- type: hard-rule
+- status: active
+- enforced: human (capacity planning)
+- decision: One game can use 2–10 Bomb pictures, more when the questions are easy, so Bomb needs the most content of any challenge.
+- rationale: Consumption rate.
+
+### D-028 · Bomb variety: not the same 3–4 phrasings
+- date: 2026-11-23
+- provenance: project memory areas/akwaan.md [stated]
+- applies: world=football; scope=*; mechanic=bomb; family=*
+- type: hard-rule
+- status: active
+- enforced: engine `BOMB_ANGLES` + angle-spread guidance; human
+- decision: Engine questions were boring because they repeated player first name, club name, manager name, stadium name. Wanted angles: a player's last 3 clubs → who is it (his idea); where a player moved from/to; the opponent in a famous match; who came before or after.
+- rationale: Variety.
+
+### D-029 · No gradual-reveal pictures in Bomb
+- date: 2026-11-26
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=*; scope=*; mechanic=bomb; family=*
+- type: hard-rule
+- status: active
+- enforced: human
+- decision: A picture that gets clearer over time doesn't fit Bomb — unfair to the player whose turn it is. Fine for إكس أو.
+- rationale: Fairness under a clock.
+
+### D-030 · Bomb has no wrong-answer penalty; small-range guessing accepted
+- date: 2026-11-27
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=*; scope=*; mechanic=bomb; family=*
+- type: exception
+- status: active
+- enforced: human
+- decision: Small-range answers can be guessed by trying values; he keeps such questions anyway (spamming costs about 3 seconds, and only if the player notices early).
+- rationale: Accepted trade-off.
+
+### D-031 · No trophy → competition questions
+- date: 2026-11-24 (family paused 2026-11-30)
+- provenance: project memory areas/akwaan.md and akwaan-content-engine.md [stated]
+- applies: world=football; scope=*; mechanic=*; family=trophy-photo
+- type: hard-rule
+- status: active
+- enforced: catalog `trophy-photo` status paused (football-legends)
+- decision: He dislikes the question that shows a trophy and asks which competition it stands for («وش البطولة اللي ترمز لها هذي الكأس؟»); the trophy-picture family is paused.
+- rationale: Owner taste.
+
+### D-032 · «اللحظة المشهورة» becomes a one-answer question
+- date: 2026-11-30
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=football; scope=*; mechanic=bomb; family=iconic-moment
+- type: hard-rule
+- status: active
+- enforced: catalog (not re-checked)
+- decision: Turn «اللحظة المشهورة» into a question with one written answer; the moment stays as the photo's source.
+- rationale: Bomb contract.
+
+---
+
+## اقرأ خصمك (read-your-opponent)
+
+### D-040 · Doubt is between the players
+- date: 2026-11-25
+- provenance: project memory areas/akwaan.md [stated]
+- applies: world=*; scope=*; mechanic=read-your-opponent; family=*
+- type: hard-rule
+- status: active
+- enforced: mechanic SKILL + human
+- decision: The doubt must be between the players, not between the question and the player — closer to a mind game. Reject types built on a trick answer that fools the answering team. The challenge's difficulty is in the opponent reading you, not in the question.
+- rationale: Defines the mechanic.
+
+### D-041 · Direct questions you either know or don't, native to each Scope
+- date: 2026-11-25
+- provenance: project memory areas/akwaan.md [stated]
+- applies: world=*; scope=*; mechanic=read-your-opponent; family=*
+- type: hard-rule
+- status: active
+- enforced: catalog design; human
+- decision: Model: direct questions like «ما اسم هذه اللعبة؟» / «ما اسم هذا السلاح؟». A slightly hard one gives room to bluff; a very easy one leaves the opponent unsure whether to trust the certainty. Question types must be native to each Scope, not one set of angles applied everywhere.
+- rationale: Bluff space.
+
+### D-042 · RYO must not reuse إكس أو question types
+- date: 2026-11-25
+- provenance: project memory areas/akwaan.md [stated]
+- applies: world=puzzles; scope=*; mechanic=read-your-opponent; family=*
+- type: hard-rule
+- status: active
+- enforced: catalog design; human
+- decision: Generated اقرأ خصمك questions that were literally the same as the إكس أو ones are «not good at all». RYO gets its own brand-new types, not reused/moved angles, and not all about numbers.
+- rationale: Each challenge must feel different. Stated for puzzles; the content-lead charter applies the same principle to every World (treat as preference elsewhere).
+
+### D-043 · 4 answer choices (RYO and إكس أو)
+- date: 2026-11-27
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=*; scope=*; mechanic=read-your-opponent,moving-xo; family=*
+- type: hard-rule
+- status: active
+- enforced: generator guidance ("exactly four options"); screen allows 2–4 (roadmap §6.1)
+- decision: 4 answer choices instead of 3 for إكس أو and اقرأ خصمك.
+- rationale: Three choices made guessing too easy.
+
+### D-044 · RYO in puzzles: one level, medium leaning easy
+- date: 2026-11-25
+- provenance: project memory areas/akwaan.md [stated]
+- applies: world=puzzles; scope=*; mechanic=read-your-opponent; family=*
+- type: hard-rule
+- status: active
+- enforced: human
+- decision: Difficulty stays one level (medium leaning easy); riddles (فوازير) may be added. Approved types: فوازير, كمّل المثل, كمّل الكلمة, وش عكسها؟, حساب ذهني, كمّل السلسلة, تحويلات يومية, نسبة مباشرة, فزورة رقمية. Rejected «اقراها بالعكس» (the answer would be written in the options).
+- rationale: Owner approval list.
+
+### D-045 · Nickname questions are naive
+- date: 2026-11-22
+- provenance: project memory areas/akwaan.md [stated]
+- applies: world=football; scope=saudi-league; mechanic=read-your-opponent; family=club-nickname
+- type: hard-rule
+- status: superseded
+- enforced: superseded by D-046 (2026-12-03). Historical note: `club-nickname` was active and EXCELLENT for read-your-opponent in saudi-league, premier-league, la-liga and serie-a at commit 7e9073f8
+- decision: He rejects naive questions; his named example was Saudi League «which club is nicknamed العميد / العالمي / الملكي».
+- rationale: The decision was stated for the Saudi League examples; the owner settled its reach in D-046.
+
+### D-046 · Obvious nickname questions rejected in every league; family kept
+- date: 2026-12-03
+- provenance: owner, chat («Akwaan Content Skills — Final Approval & Closeout», decision 1)
+- applies: world=football; scope=*; mechanic=*; family=club-nickname
+- type: hard-rule
+- status: active
+- supersedes: D-045
+- enforced: none yet — `club-nickname` is still active and EXCELLENT for read-your-opponent in saudi-league, premier-league, la-liga and serie-a; human review and the critic apply this rule until the catalog is revisited (follow-up FU-01)
+- decision: Reject obvious, widely known nickname questions in every league when they offer no meaningful gameplay value. Do not ban the whole nickname family. Judge suitability for the specific mechanic.
+- rationale: Owner's own example («العميد / العالمي / الملكي») is naive; less-known nicknames may still create a real read or a fair Bomb moment.
+
+---
+
+## مين أقرب (closest)
+
+### D-050 · Slider only
+- date: 2026-11-23
+- provenance: project memory areas/akwaan.md [stated]
+- applies: world=*; scope=*; mechanic=closest; family=*
+- type: hard-rule
+- status: active
+- enforced: screen `CLOSEST_SLIDER_MODE_REQUIRED` and slider rules
+- decision: Every مين أقرب question is answered with a slider — no typing a number.
+- rationale: Owner rule.
+
+### D-051 · The fun is guessing (~60% rough guess); no counting games
+- date: 2026-11-28
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=*; scope=*; mechanic=closest; family=*
+- type: hard-rule
+- status: active
+- enforced: human
+- decision: Its fun is in guessing — teams throw an approximate number. Some questions may be exactly knowable, but about 60% should be a rough guess. Counting-style families (how many letters in a sentence, how often a letter repeats, how many words hold a letter) are «literally a counting game», not fun; he had them removed.
+- rationale: Defines the mechanic's feel.
+
+### D-052 · Raise difficulty a little to avoid ties
+- date: 2026-11-24
+- provenance: project memory areas/akwaan.md [stated]
+- applies: world=puzzles; scope=*; mechanic=closest; family=*
+- type: preference
+- status: active
+- enforced: human
+- decision: If everyone answers correctly there are more ties and that kills the excitement; raise the difficulty a little.
+- rationale: Stated for puzzles.
+
+### D-053 · Equal distance: first to answer wins
+- date: 2026-12-02
+- provenance: project memory areas/akwaan-challenge-screens.md [stated]
+- applies: world=*; scope=*; mechanic=closest; family=*
+- type: hard-rule
+- status: active
+- supersedes: 2026-11-24 "no tie-breaker for now"
+- enforced: runtime (not content)
+- decision: An equal distance is not a draw — the team that answered first takes the point.
+- rationale: Playtest ruling. Affects content only in that exact-answer questions now have a winner.
+
+### D-054 · Coverage target for puzzles مين أقرب
+- date: 2026-11-27
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=puzzles; scope=*; mechanic=closest; family=*
+- type: preference
+- status: active
+- enforced: human
+- decision: At least 5–6 families and about 30 templates for every Puzzles Scope, each with a between-two-anchors angle plus whatever other angles suit the Scope. The coming Scopes get the same treatment.
+- rationale: Stated for puzzles. Not a universal count; other Worlds set their own targets.
+
+### D-055 · Puzzles مين أقرب approved and excluded angles
+- date: 2026-11-24 / 2026-11-26
+- provenance: project memory areas/akwaan.md [stated]
+- applies: world=puzzles; scope=*; mechanic=closest; family=*
+- type: hard-rule
+- status: active
+- enforced: catalog
+- decision: Approved: شحن الجوال, من لغتنا, في الاستراحة, في الدوري, وين في الترتيب؟, وين في السنة؟, انقل العلامة, تذكّر اللون (both kinds). Left out: عدّ اللي تعرفه, عقرب الساعات, لون بين لونين. Called maths-test-like angles very bad. «كم مرة يظهر؟», «أرقام من حياتك», «المجموع السريع» were «acceptable but better can be found» (2026-11-24).
+- rationale: Owner approval list.
+
+### D-056 · Counting families still active in numbers-estimation
+- date: 2026-12-02
+- provenance: assistant observation (not an owner decision)
+- applies: world=puzzles; scope=numbers-estimation; mechanic=closest; family=occurrence-count
+- type: proposal
+- status: superseded
+- enforced: superseded by D-057 (2026-12-03). Historical note: `occurrence-count`, `quick-total`, `everyday-quantities` were active and EXCELLENT for closest at commit 7e9073f8
+- decision: Ask the owner whether D-051's counting removal covers «كم مرة يظهر؟» (occurrence-count). Do not treat it as rejected until he says so.
+- rationale: D-051 named letter and word counting; this family counts shapes/items and was earlier called acceptable. Owner answered in D-057.
+
+### D-057 · مين أقرب: direct visual counting is out; estimating a real statistic is in
+- date: 2026-12-03
+- provenance: owner, chat (closeout, decision 2)
+- applies: world=*; scope=*; mechanic=closest; family=*
+- type: hard-rule
+- status: active
+- supersedes: D-056
+- enforced: none yet — `occurrence-count` («كم مرة يظهر؟») is still active and EXCELLENT for closest in puzzles/numbers-estimation; `quick-total` and `everyday-quantities` need a family-level check against this rule (follow-up FU-02)
+- decision: Counting-based questions are excluded when the solving process is direct visual counting, including «كم مرة يظهر؟». Estimating a real-world statistic is different and remains allowed when appropriate.
+- rationale: Extends D-051: the test is how the player solves it (counting what's on screen = excluded; estimating from familiarity or reasoning = allowed).
+
+---
+
+## إكس أو المتحرك (moving-xo)
+
+### D-060 · Show-style puzzles and many angles in puzzles
+- date: 2026-11-24
+- provenance: project memory areas/akwaan.md [stated]
+- applies: world=puzzles; scope=*; mechanic=moving-xo; family=*
+- type: preference
+- status: active
+- enforced: catalog
+- decision: إكس أو content need not be all riddles and pattern sequences; ideas like a TV quiz show (cube net with Saudi city names, coloured balls "which statement must be true", footballers from behind with a who-am-I clue, word written without lifting the pen). Approved المكعب المطوي, لازم يكون صح, من أنا بالاستبعاد. Cube nets must not form an obvious cross shape.
+- rationale: Owner list.
+
+### D-061 · «أول حرف» typed, no choices; «الرسمة الزايدة» dropped
+- date: 2026-11-27
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=puzzles; scope=wordplay-letters; mechanic=moving-xo,read-your-opponent; family=picture-initials
+- type: hard-rule
+- status: active
+- supersedes: 2026-11-26 approval of four «أول حرف» forms including الرسمة الزايدة
+- enforced: catalog (not re-checked for answer mode)
+- decision: «أول حرف» is answered by typing with no choices (some forms become trivial with choices); «الرسمة الزايدة» is dropped (too hard — pictures in random order). Plain «أول حرف» is too easy and childish; make it harder or nicer.
+- rationale: Owner review of generated items.
+
+### D-062 · إكس أو and اقرأ خصمك questions get a full minute
+- date: 2026-12-02
+- provenance: project memory areas/akwaan-challenge-screens.md [stated] (playtest ruling)
+- applies: world=*; scope=*; mechanic=moving-xo,read-your-opponent; family=*
+- type: hard-rule
+- status: active
+- supersedes: 2026-11-25 "question time stays 15 seconds"
+- enforced: runtime verified 2026-12-03 at commit 7e9073f8 — `MOVING_XO_QUESTION_SECONDS = 60` (`live-game-sessions/domain/moving-xo-gameplay.plugin.ts`) and `RYO_TIMER_SECONDS = 60` (`ryo-gameplay.plugin.ts`). **Stale prose:** `moving-xo/SKILL.md` Input Contract still says 15 seconds (follow-up FU-03)
+- decision: إكس أو and اقرأ خصمك questions get a fixed full minute each (the old timer was too fast to think).
+- rationale: Changes how much thinking a إكس أو puzzle may demand; see D-063.
+
+### D-063 · إكس أو puzzles: real reasoning, fair difficulty, not timed to fill the minute
+- date: 2026-12-03
+- provenance: owner, chat (closeout, decision 3)
+- applies: world=*; scope=*; mechanic=moving-xo; family=*
+- type: hard-rule
+- status: active
+- enforced: human; the critic applies it
+- decision: Design puzzles with meaningful reasoning and appropriate difficulty, without requiring every puzzle to consume the full minute.
+- rationale: The longer timer allows thinking; it isn't a target length.
+
+---
+
+## Puzzles — wordplay-letters
+
+### D-070 · Dotless reading: single word rejected; «كم قراءة» cancelled
+- date: 2026-11-27
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=puzzles; scope=wordplay-letters; mechanic=*; family=dotless-disambiguation
+- type: hard-rule
+- status: active
+- enforced: catalog `dotless-disambiguation` paused
+- decision: A famous phrase without dots is very trivial; the single word without context is very bad. «كم قراءة» was liked, then cancelled because it would cause confusion. The form worth borrowing: an ordinary, not-famous sentence written without dots that the reader works out.
+- rationale: Owner review.
+
+### D-071 · «رتّب الحروف» hint must not give it away
+- date: 2026-11-27
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=puzzles; scope=wordplay-letters; mechanic=*; family=anagram-rearrange
+- type: hard-rule
+- status: active
+- enforced: human
+- decision: Reject hints that give too much away (e.g. describing the watermelon by size and colour).
+- rationale: Owner review.
+
+### D-072 · Wordle written questions were vague
+- date: 2026-11-27
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=puzzles; scope=wordplay-letters; mechanic=*; family=wordle-single-guess
+- type: preference
+- status: active
+- enforced: catalog: paused for read-your-opponent
+- decision: The written «ووردل» questions were very vague — neither what is asked nor the idea was clear. Wordle colours: yellow for a letter in the wrong place (bright, not gold) (2026-11-24).
+- rationale: Owner review.
+
+### D-073 · Rejected replacement angles
+- date: 2026-11-27
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=puzzles; scope=wordplay-letters; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: not in catalog
+- decision: Rejected «سلّم الكلمات», «معادلة الرسمات», and the synonyms angle («ما معنى كلمة مرهق»).
+- rationale: Owner review.
+
+### D-074 · Rebus «تحدي الصور» overused
+- date: 2026-11-26
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=puzzles; scope=*; mechanic=*; family=*
+- type: preference
+- status: superseded
+- enforced: superseded by D-075
+- decision: The rebus kind (pictures whose words join: «سم» + «بوسة» = «سمبوسة») is overused and close to boring; small quantity only; undecided whether to improve or drop it.
+- rationale: Settled by D-075.
+
+### D-075 · Picture rebus paused pending redesign
+- date: 2026-12-03
+- provenance: owner, chat (closeout, decision 4)
+- applies: world=puzzles; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: paused
+- supersedes: D-074
+- enforced: none yet — no catalog family is named «تحدي الصور»; whichever family carries the rebus form must be marked paused when identified (follow-up FU-02)
+- decision: The picture rebus («تحدي الصور»: pictures whose words join into one) is paused pending redesign and review. Do not remove it permanently.
+- rationale: Overused and close to boring (D-074), but worth redesigning.
+
+---
+
+## Puzzles — other Scopes
+
+### D-080 · Puzzles generate only from approved angles; one difficulty level
+- date: 2026-11-24
+- provenance: project memory areas/akwaan.md [stated]
+- applies: world=puzzles; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: catalog (only approved families)
+- decision: The engine generates only from the angles approved that day, not from the older puzzle-type library. One medium difficulty level, no easy-to-hard grading.
+- rationale: Owner rule.
+
+### D-081 · Number puzzles for Bomb in numbers-estimation
+- date: 2026-11-27
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=puzzles; scope=numbers-estimation; mechanic=bomb; family=bomb-number-puzzles
+- type: hard-rule
+- status: active
+- enforced: catalog
+- decision: The dice-total batch was boring and too easy (every item the same question with a different answer). Approved his own list: الرمز السري، الميزان المجهول، الرقم المفقود، الآلة الغامضة، الدومينو الناقص، السلسلة المتناوبة، أقل عدد من القطع.
+- rationale: Owner list.
+
+### D-082 · Assembly-rotation Bomb
+- date: 2026-11-27
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=puzzles; scope=assembly-rotation; mechanic=bomb; family=*
+- type: hard-rule
+- status: active
+- enforced: catalog
+- decision: Approved «المتكسرة 2.0» (pieces swapped and some rotated 90°/180°) and «متكسّر» if done properly. Rejected the folded-cube «الوجه المقابل» for Bomb (hard, unclear, already in other challenges).
+- rationale: Owner review.
+
+### D-083 · «وش الفرق؟» scenes
+- date: 2026-11-27
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=puzzles; scope=spot-the-error; mechanic=bomb; family=bomb-spot-difference
+- type: hard-rule
+- status: active
+- enforced: engine difference-scene service
+- decision: Real illustrated scenes with people (not emoji or drawn shapes), generated with an image model once and reused; Bomb only — no إكس أو / اقرأ خصمك version (too easy with choices).
+- rationale: Owner review.
+
+---
+
+## Football
+
+### D-090 · No composed/invented content; counting questions wanted
+- date: 2026-11-28
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=football; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: catalog (`title-count-choice`, `season-goals-choice`)
+- decision: Football has an ocean of real questions; counting questions («كم هدف في موسم», «كم بطولة») are wanted there. See D-006 for what "no generation" means.
+- rationale: Owner rule.
+
+### D-091 · Exception: counting allowed in football despite WORLD.md limit
+- date: 2026-11-28
+- provenance: premier-league KNOWLEDGE.md "Scope-Specific Taste" (records the owner's naming)
+- applies: world=football; scope=*; mechanic=read-your-opponent,closest; family=title-count-choice,season-goals-choice
+- type: exception
+- status: active
+- enforced: catalog
+- decision: `title-count-choice` and `season-goals-choice` are a named exception to WORLD.md's "generic stat counting" limit. Keep them on famous figures a fan can approach, off mid-table season stats.
+- rationale: Owner named both as good material.
+
+### D-092 · Scope badge replaces competition padding
+- date: 2026-11-29
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: human
+- decision: The challenge screen carries a prominent Scope badge, so a question no longer pads its competition name in to explain the Scope; the name stays only where it is the subject of the question.
+- rationale: Shorter prompts.
+
+### D-093 · Lineup families
+- date: 2026-11-28 / 2026-11-30
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=football; scope=*; mechanic=*; family=lineup-flags
+- type: hard-rule
+- status: active
+- enforced: composed football families + repo datasets
+- decision: «خمّن الفريق من جنسيات لاعبيه» (a club lineup shown as flags) is wanted. «هذي التشكيلة في أي مونديال؟» means a real match's starting eleven drawn on a pitch in its positions — any documented match; the match and round are recorded and the question asks the year or edition.
+- rationale: Owner definitions.
+
+### D-094 · UEFA Super Cup not on the site yet
+- date: 2026-11-28
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=football; scope=uefa-super-cup; mechanic=*; family=*
+- type: exception
+- status: active
+- enforced: none needed
+- decision: السوبر الأوروبي is not defined on the site yet; keep its catalog so the engine knows it for later.
+- rationale: Owner instruction.
+
+### D-095 · Finish all football Scopes first
+- date: 2026-11-29
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=football; scope=*; mechanic=*; family=*
+- type: preference
+- status: active
+- enforced: human
+- decision: All كرة القدم Scopes finished completely before moving to any other content task. Video games next (he's preparing a file); anime deferred until then.
+- rationale: Owner ordering.
+
+---
+
+## Video games
+
+### D-100 · FC cards: real card, «[ ؟ ]» box over the asked slot
+- date: 2026-12-01
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=video-games; scope=fifa; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: none yet (dataset being collected)
+- decision: The card picture stays the real card, nothing erased; a «[ ؟ ]» box the size of the real slot is drawn over whatever the question asks (a play style, or a stat like pace), so one stored card serves several questions. Card data is collected into a recorded set (ChatGPT is on it), not looked up at generation time.
+- rationale: Owner design.
+
+### D-101 · FC card difficulty and masking (earlier policy)
+- date: before 2026-11-12
+- provenance: memory /areas/akwaan.md [stated]; `.agents/skills/akwaan-media/SKILL.md`
+- applies: world=video-games; scope=fifa; mechanic=*; family=*
+- type: hard-rule
+- status: superseded
+- enforced: superseded by D-103; `.agents/skills/akwaan-media/SKILL.md` still states the old rule (follow-up FU-05)
+- decision: Standard/base Gold cards are Easy, special/event cards Hard; masking hides identifying details without destroying card information.
+- rationale: Earlier policy, replaced by D-103.
+
+### D-103 · FC cards: difficulty comes from the question, not the card type
+- date: 2026-12-03
+- provenance: owner, chat (closeout, decision 5)
+- applies: world=video-games; scope=fifa; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- supersedes: D-101
+- enforced: none yet (dataset being collected; D-100)
+- decision: Card type must not be the primary difficulty rule. Difficulty depends on the hidden attribute, player familiarity, the visual information still available, and how reasonably the answer can be inferred.
+- rationale: The same card can carry an easy or a hard question depending on what is hidden (D-100's «[ ؟ ]» box).
+
+### D-102 · Answer matching must be fair
+- date: 2026-11-15
+- provenance: project memory areas/akwaan.md [stated]
+- applies: world=*; scope=*; mechanic=marhala,bomb,combo; family=*
+- type: hard-rule
+- status: active
+- enforced: runtime answer normalization + `acceptedAnswers`
+- decision: Wrong rejections of typed answers are unfair («حرام» / «ظلم»). His example: the chemistry card answer "Hunter" / «الصياد» must also accept «صياد» and «هنتر». Typed-answer items need complete accepted-answer sets.
+- rationale: Fairness.
+
+---
+
+## Anime
+
+### D-110 · No spoiler limit; nothing from unadapted manga
+- date: 2026-11-28
+- provenance: project memory areas/akwaan-content-engine.md [stated]
+- applies: world=anime; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: human
+- decision: No spoiler restriction (whoever picks a Scope has watched it; few "what happened" questions), except no questions from unadapted manga.
+- rationale: Owner rule.
+
+### D-111 · FC card questions use FC24 onward
+- date: 2026-12-03
+- provenance: owner, chat
+- applies: world=video-games; scope=fifa; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: none yet (dataset being collected; D-100)
+- decision: Card-picture questions use cards from FC24 onward only. Each card carries its edition, and a question may only ask about a slot that existed in that edition (PlayStyles began in FC24, so no PlayStyle question on a FIFA 23 card). Older editions remain allowed as angles for non-card families.
+- rationale: Owner: no single pinned edition; mixing editions is fine as long as each question respects what that edition's card actually carries.
+
+
+### D-112 · The engine composes Gold and Icon cards only
+- date: 2026-12-03
+- provenance: owner, chat
+- applies: world=video-games; scope=fifa; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: none yet (composer not built)
+- decision: The engine composes two card designs only — Gold Rare and Icon. Event/promo cards are not composed; the authoring model supplies a ready image instead. Masked-slot questions (a stat, a PlayStyle, skill moves, the name) therefore exist only on Gold and Icon cards. Event cards carry whole-card questions — which promo is this, who is the player — with no mask.
+- rationale: Owner: FIFA promos are endless, and composing a layout for each design would never finish.
+
+
+### D-113 · A hidden slot is left empty, never filled with a stand-in
+- date: 2026-12-03
+- provenance: owner, chat
+- applies: world=video-games; scope=fifa; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: none yet (composer not built)
+- decision: Every masked slot on a composed card is an omission, never a substitution. When a question hides the player's name, the face is removed too and both slots are simply left empty — no silhouette, no blur, no question-mark figure, no placeholder art of any kind. The same holds for a hidden stat, PlayStyle, foot, star rating or badge. The clues that remain after the mask are the question; the difficulty band decides how many remain (D-103).
+- rationale: Owner: a stand-in image is art we invented sitting where EA's art belongs — the player reads it as a glitch, and it carries no information either way. It also spares us maintaining substitute art across every frame.
+
+
+### D-114 · عائلة لتحدٍّ واحد، والمشاركة بزاوية مبرهنة
+- date: 2026-12-03
+- provenance: owner, chat
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: catalog design; parser (angle line); human
+- decision: الأصل أن كل عائلة تنتمي لتحدٍّ واحد. وتُشارَك بين تحديين فقط إذا قدّمت لكل واحد زاوية مختلفة فعلًا، بثلاثة شروط: حلّ مختلف لا صياغة مختلفة؛ واختلاف في نوع العنصر لا في صعوبته؛ وكل زاوية تعدّي اختبار تحديها وحدها. وكل مدخل `mechanicFit` غير ممنوع يحمل سطر `angle` يصف زاويته، وبلا هذا السطر تكون العائلة لتحدٍّ واحد. وعائلتان بنفس المحتوى واسمين مختلفين مرفوضتان — الفصل في التصميم لا في التسمية. يُعمَّم D-042 من الألغاز إلى كل العوالم.
+- rationale: Owner: sharing one family across challenges felt wrong in football, and a player entering القنبلة should be able to expect a kind of question. The angle line exists so «زاوية مختلفة» is checked by the parser and a reviewer rather than asserted.
+
+
+### D-115 · بطاقات FC تُركَّب بخط Archivo، لا بخط EA
+- date: 2026-12-04
+- provenance: owner, chat
+- type: hard-rule
+- status: active
+- supersedes: نفسه بصيغته الأولى (Cruyff Sans) — سُجّلت ثم سقطت في نفس الجلسة بعد التحقق من الترخيص
+- applies: world=video-games; scope=fifa; mechanic=*; family=*
+- enforced: composer (not built yet); `docs/content/fc-cards/fc_layout_spec.json` v11
+- decision: المركّب يكتب بـ`Archivo` و`Archivo Narrow` بوزنيهما 400 و500. وبقية البطاقة تبقى أصلية: الإطار والوجه والعلم وشعار الدوري والنادي. فالبطاقة حقيقية بخط مقارب، لا بطاقة مُقلَّدة. وأي خط يُسجَّل باسم عائلته لا باسم ملفه؛ الاسم الخطأ يسقط على خط النظام بلا رسالة خطأ.
+- rationale: خط EA اسمه Cruyff Sans، صمّمه مسبك F37 بتكليف من Uncommon Creative Studio **للاستعمال الحصري** لـEA Sports. فهو ليس منتجًا يُشترى، ولا صفحة ترخيص له؛ والنسخ المتداولة على مواقع الخطوط بترخيص «Unknown» تسريبات لا تصلح لمنتج تجاري. والمالك عاين البطاقتين جنبًا إلى جنب واعتمد البديل.
+- note: أحجام النص ومواضعه في `fc_layout_spec.json` مقروءة من CSS بطاقة EA نفسها وتبقى صالحة؛ الخط وحده هو ما تغيّر. وأرقام Archivo تختلف عرضًا عن كرويف، فأي شكوى من ازدحام أو فراغ في عمود تُعالَج بالمعايرة لا بتغيير النِسَب.
+
+
+### D-116 · الموديل المؤلِّف يجيب الوسيط حيث لا يركّبه المحرك
+- date: 2026-12-04
+- provenance: owner, chat
+- applies: world=*; scope=*; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: review before approval; human
+- decision: المحرك يركّب الوسيط حيث يستطيع، والموديل المؤلِّف يجيبه حيث لا يستطيع. ولا يُنتظر بناء مركّب لكل سكوب قبل فتحه. وكل صورة يجيبها الموديل تحمل **مصدرها** و**ادّعاءً مكتوبًا بما تعرضه**، وتُراجَع قبل الاعتماد لا بعده؛ والصورة التي يعتمد عليها الجواب تُتحقَّق ولا تُفترض. وقدرة المحرك على التركيب تتوسّع مع الوقت حتى يستغني عن الجلب.
+- rationale: Owner: لو انتظرنا المحرك يركّب كل شي، ما نخلص السكوبات إلا بعد شهور. والتركيب صدفة معمارية في فيفا — بطاقاته أصول مفككة مُعنونة — ولا تتكرر في خرائط الألعاب وأيقوناتها. وشرط الادّعاء والمراجعة لسبب عملي لا قانوني: صورة «خريطة Dust 2» تطلع Mirage تجعل الجواب خاطئًا ولا شي في المحرك يكشفه، لأن الصورة هنا مصدر الجواب لا زينته.
+- generalises: D-112 (بطاقات الأحداث يجيب صورتها الموديل) من سكوب واحد إلى كل السكوبات.
+
+
+### D-117 · بطاقات FC تُعتمد من إصدار واحد
+- date: 2026-12-04
+- provenance: owner, chat
+- applies: world=football; scope=fifa; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: `--edition` in fetch-fc-card-layers; human
+- decision: المعتمد للأسئلة هو بطاقات **FC27** وحدها (69 بطاقة: 49 ذهبية نادرة و20 أيقونة). وبطاقات FC26 المجموعة (26 بطاقة) تبقى في السجل كبيانات صحيحة ولا تدخل أي سؤال. والندرة تبقى محورًا مشروعًا لأنها جزء من البطاقة.
+- rationale: Owner: الإصدار ليس صفة في اللاعب بل أثر من مكان جلب الصورة. فخلط إصدارين في سؤال واحد يجعل اختلاف شكل الإطار محورًا زائفًا يصيب به اللاعب لسبب لم نقصده — وهذا بالضبط ما لوّث أول تحليل للقطعة الدخيلة. والإصدار الواحد يثبّت الإطار ويترك الفروق المقصودة وحدها.
+- note: FC27 وحده لا يحتاج جلبًا جديدًا: 153 طبقة كلها مخزّنة، صفر محجوبة.
+
+---
+
+### D-118 · تعليقاتنا على بطاقة FC تُرسم بلوننا في مواضعها المقيسة
+- date: 2026-12-04
+- provenance: owner, chat
+- applies: world=football; scope=fifa; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: `FC_PILLS` + `FC_PILL_STYLE`; fc-card-layout.spec.ts; human
+- decision: المركز البديل والمهارات والقدم الضعيفة والقدم **ليست من تصميم EA** — البطاقة الحقيقية لا تعرض أيًّا منها — فتُرسم بالبنفسجي `#4B4380` على ورقي `#FEFDFB` داخل البطاقة في المواضع المقيسة، فتبقى عناصر EA كما هي ولا يلتبس أن التعليق منّا. وأسلوب اللعب من تصميم EA فيُرسم في موضعه الأصلي أسفل اليسار. وكل منها خانة إخفاء مستقلة.
+- rationale: بدونها كانت القدم والمهارات والقدم الضعيفة بيانات نملكها ولا نقدر نسأل عنها لأن اللاعب لا يراها. ولا شيء على بطاقة FC يخرج عن حوافها، فكل المواضع مقيسة من بنية بطاقة فيوتويز (بيليه، FC27، 285×389) لا مُقدَّرة بالنظر: المركز البديل (.8491, .2288)، لوح الإحصاءات (.8491, .5835)، أسلوب اللعب (.0281, .5913).
+- note: فيوتويز يضع إضافاته في لوح رمادي داكن `#1C2426`؛ أبقينا موضعه واستبدلنا لونه، فالموضع مُجرَّب واللون ملكنا.
+
+---
+
+## Open questions for the owner
+
+Collected by `python3 decisions.py --status open,conflict`. As of v2 (2026-12-03): none open. Decisions whose enforcement lags the repo are listed in `ai/content-skills/FOLLOW_UPS.md`.
