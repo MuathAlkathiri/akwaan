@@ -42,6 +42,12 @@ export interface WeeklyAllowance {
  *
  * `LAUNCH_CAMPAIGN_ENDS_AT` (ISO 8601) overrides the end. A date in the past
  * closes the campaign, which is how a test environment exercises paid play.
+ *
+ * `BETA_INVITE_ONLY=true` is the closed beta (Product decision 2026-12-03,
+ * HQ-67): the site stays open to everyone, but nothing is free — neither the
+ * week's Matches nor the first one — so only a balance plays, and in the beta
+ * a balance comes from an invitation code. It is a switch, not a date, and it
+ * is off unless somebody turns it on.
  */
 @Injectable()
 export class LaunchCampaignService {
@@ -53,12 +59,21 @@ export class LaunchCampaignService {
     private readonly campaign: CampaignRepository,
   ) {}
 
-  /** Whether the free month is running, and when it closes. */
-  status(now: Date): { open: boolean; endsAt?: string } {
+  /** Whether the free month is running, when it closes, and whether play is by invitation. */
+  status(now: Date): { open: boolean; endsAt?: string; inviteOnly?: true } {
     const endsAt = this.endsAt();
+    const invite = this.inviteOnly() ? { inviteOnly: true as const } : {};
     return now.getTime() < endsAt
-      ? { open: true, endsAt: new Date(endsAt).toISOString() }
-      : { open: false };
+      ? { open: true, endsAt: new Date(endsAt).toISOString(), ...invite }
+      : { open: false, ...invite };
+  }
+
+  /**
+   * Whether only an invitation plays: no free Match of any kind, so a new
+   * account needs a code before it can start one.
+   */
+  inviteOnly(): boolean {
+    return this.config.get<string>('BETA_INVITE_ONLY') === 'true';
   }
 
   /**
@@ -95,7 +110,7 @@ export class LaunchCampaignService {
     accountId: string,
     now: Date,
   ): Promise<WeeklyAllowance | undefined> {
-    if (!this.status(now).open) return undefined;
+    if (!this.status(now).open || this.inviteOnly()) return undefined;
     const window = campaignWindow(now, this.endsAt());
     const [limit, used] = await Promise.all([
       this.weeklyLimit(),
@@ -123,6 +138,8 @@ export class LaunchCampaignService {
     transaction?: ClientSession,
   ): Promise<boolean> {
     if (await this.campaign.claimOfMatch(matchId, transaction)) return true;
+    // A Match already free stays free (above); nothing new is given away.
+    if (this.inviteOnly()) return false;
 
     if (this.status(now).open) {
       const window = campaignWindow(now, this.endsAt());

@@ -146,3 +146,62 @@ describe('when the shop may sell', () => {
     ).toBe(false);
   });
 });
+
+describe('the closed beta: play by invitation only', () => {
+  const INVITE_ONLY = { BETA_INVITE_ONLY: 'true' };
+
+  it('is off unless somebody switches it on', () => {
+    expect(campaign().service.inviteOnly()).toBe(false);
+    expect(campaign({ BETA_INVITE_ONLY: 'yes' }).service.inviteOnly()).toBe(
+      false,
+    );
+    expect(campaign(INVITE_ONLY).service.inviteOnly()).toBe(true);
+  });
+
+  it('gives no free Match of the week while it is on', async () => {
+    const { service } = campaign(INVITE_ONLY);
+    await expect(service.claimFreeMatch('acc', 'm1', WEEK_1)).resolves.toBe(
+      false,
+    );
+    await expect(service.allowanceFor('acc', WEEK_1)).resolves.toBeUndefined();
+  });
+
+  it('gives no free first Match either, so a new account cannot play without a code', async () => {
+    const { service } = campaign(INVITE_ONLY);
+    await expect(service.claimFreeMatch('new', 'm1', AFTER)).resolves.toBe(
+      false,
+    );
+  });
+
+  it('still answers the same for a Match that was already free before it was switched on', async () => {
+    const store = fakeCampaignRepository();
+    const open = new LaunchCampaignService(
+      { history: async () => [] } as unknown as TokenLedgerService,
+      { get: () => undefined } as unknown as ConfigService,
+      store.repository,
+    );
+    await open.claimFreeMatch('acc', 'm1', WEEK_1);
+    const closed = new LaunchCampaignService(
+      { history: async () => [] } as unknown as TokenLedgerService,
+      {
+        get: (key: string) => (key === 'BETA_INVITE_ONLY' ? 'true' : undefined),
+      } as unknown as ConfigService,
+      store.repository,
+    );
+    await expect(closed.claimFreeMatch('acc', 'm1', WEEK_1)).resolves.toBe(
+      true,
+    );
+  });
+
+  it('says so in its status, and only when it is on', () => {
+    expect(campaign(INVITE_ONLY).service.status(WEEK_1)).toMatchObject({
+      open: true,
+      inviteOnly: true,
+    });
+    expect(campaign(INVITE_ONLY).service.status(AFTER)).toEqual({
+      open: false,
+      inviteOnly: true,
+    });
+    expect(campaign().service.status(WEEK_1)).not.toHaveProperty('inviteOnly');
+  });
+});

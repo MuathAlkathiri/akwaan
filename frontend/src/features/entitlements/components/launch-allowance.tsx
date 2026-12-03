@@ -2,6 +2,7 @@
 
 import { useAuth } from "@/components/auth/auth-provider";
 import { cn } from "@/lib/utils";
+import { useShopCatalogue } from "@/features/payments/api/shop";
 import { useTokenAccount } from "../api/token-balance";
 import { moreMatchesMailto } from "../contact";
 
@@ -29,10 +30,22 @@ export function spokenMatches(count: number): string {
 export function LaunchAllowance({ className }: { className?: string }) {
   const { isAdmin, isAuthenticated, user } = useAuth();
   const { data: account } = useTokenAccount(isAuthenticated && !isAdmin);
+  const { data: catalogue } = useShopCatalogue();
 
   if (isAdmin) return null;
   // Signed in but not known yet: say nothing rather than guess a number.
   if (isAuthenticated && !account) return null;
+  // The closed beta: no free Matches to promise, only a code to ask for.
+  if (account?.campaign?.inviteOnly ?? catalogue?.inviteOnly) {
+    return (
+      <InviteOnlyStrip
+        className={className}
+        signedIn={isAuthenticated}
+        balance={account?.balance ?? 0}
+        email={user?.email}
+      />
+    );
+  }
   // The campaign is over (or the server does not report one): no strip.
   if (isAuthenticated && !account?.weekly) return null;
 
@@ -90,6 +103,62 @@ export function LaunchAllowance({ className }: { className?: string }) {
           <b className="font-extrabold">{spokenMatches(weekly.remaining)}</b>{" "}
           هالأسبوع.
         </p>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The closed beta (HQ-67): the site is open, but a Match needs a balance, and
+ * in the beta a balance comes from an invitation code.
+ */
+function InviteOnlyStrip({
+  className,
+  signedIn,
+  balance,
+  email,
+}: {
+  className?: string;
+  signedIn: boolean;
+  balance: number;
+  email?: string;
+}) {
+  const state = !signedIn ? "guest" : balance > 0 ? "has" : "out";
+  return (
+    <div
+      data-testid="launch-allowance"
+      data-state={`invite-${state}`}
+      className={cn(
+        "flex flex-wrap items-center justify-center gap-x-4 gap-y-3 rounded-[20px] border-[3px] border-brand-navy px-5 py-3.5 text-brand-navy shadow-[5px_6px_0_hsl(var(--brand-navy))]",
+        state === "out" ? "bg-brand-lavender" : "bg-brand-gold",
+        className,
+      )}
+    >
+      <span className="inline-flex min-h-7 items-center rounded-full border-2 border-brand-navy bg-white px-3 text-xs font-bold">
+        إطلاق تجريبي
+      </span>
+      {state === "guest" ? (
+        <p className="text-base font-bold sm:text-lg">
+          التجربة الحالية بالدعوة: سجّل دخولك وحط كود الدعوة وابدأ.
+        </p>
+      ) : state === "has" ? (
+        <p className="text-base font-bold sm:text-lg">
+          عندك <b className="font-extrabold">{spokenMatches(balance)}</b> في
+          رصيدك.
+        </p>
+      ) : (
+        <>
+          <p className="text-base font-bold sm:text-lg">
+            التجربة الحالية بالدعوة: حط كود الدعوة من رصيد المباريات فوق.
+          </p>
+          <a
+            href={moreMatchesMailto(email)}
+            data-testid="launch-allowance-contact"
+            className="inline-flex min-h-11 items-center rounded-full border-[3px] border-brand-navy bg-white px-5 text-[15px] font-bold text-brand-navy no-underline transition-transform hover:-translate-y-0.5"
+          >
+            تبي كود؟ كلمنا
+          </a>
+        </>
       )}
     </div>
   );
