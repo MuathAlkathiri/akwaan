@@ -1,5 +1,5 @@
 import {
-  OTP_EMAIL_LAYOUT,
+  OTP_EMAIL_ASSETS,
   otpEmailHtml,
   otpEmailPreheader,
   otpEmailSubject,
@@ -11,126 +11,71 @@ const FIVE_MINUTES = 300;
 
 const html = () => otpEmailHtml(CODE, FIVE_MINUTES);
 
-describe('OTP email — code rendering', () => {
-  it('renders all six digits', () => {
+describe('OTP email — the code', () => {
+  it('is one gold box of real text, so it copies as plain digits', () => {
     const markup = html();
-    for (const digit of CODE.split('')) {
-      expect(markup).toContain(`>${digit}</td>`);
-    }
+    // The whole code, contiguous, exactly once: one cell, not six.
+    expect(markup.split(CODE)).toHaveLength(2);
+    const cell = markup.slice(
+      markup.lastIndexOf('<td', markup.indexOf(CODE)),
+      markup.indexOf(CODE),
+    );
+    expect(cell).toContain('bgcolor="#D6B36B"');
+    expect(cell).toContain('dir="ltr"');
+    expect(cell).toContain('white-space:nowrap');
+    expect(cell).toContain('letter-spacing');
   });
 
-  /**
-   * The production bug: on a phone the sixth digit wrapped to a second line.
-   * These assertions are about structure, because structure is what makes
-   * wrapping impossible — a `<tr>` does not reflow its cells at any width.
-   */
-  describe('the six digits cannot wrap', () => {
-    it('places every digit in one table row', () => {
-      const markup = html();
-      const codeTable = markup.slice(
-        markup.indexOf('dir="ltr" align="center"'),
-        markup.indexOf('استخدم هذا الرمز'),
-      );
-      // Six fixed-width cells, all inside the one row opened by the code table.
-      expect(codeTable.match(/width="40"/g)).toHaveLength(6);
-      const outerRowStart = codeTable.indexOf('<tr>');
-      const outerRowEnd = codeTable.indexOf(
-        '</tr>',
-        codeTable.lastIndexOf('width="40"'),
-      );
-      expect(outerRowStart).toBeGreaterThanOrEqual(0);
-      // Every digit cell falls between that row's open and close tags.
-      expect(outerRowEnd).toBeGreaterThan(codeTable.lastIndexOf('width="40"'));
-    });
+  it('is never an image', () => {
+    expect(html()).not.toMatch(/<img[^>]*alt="\d{6}"/);
+  });
 
-    it('marks the code container nowrap', () => {
-      expect(html()).toContain('white-space:nowrap');
-    });
-
-    it('uses no flexbox or grid for the code', () => {
-      // Both are unreliable across email clients and were never the mechanism.
-      const markup = html();
-      expect(markup).not.toContain('display:flex');
-      expect(markup).not.toContain('display:grid');
-    });
-
-    it.each([320, 375, 390, 430])('fits within a %spx viewport', (width) => {
-      // Six cells plus gaps, against the width left after 16px of outer
-      // padding and 8px around the code cell, on each side.
-      const usable = width - 48;
-      expect(OTP_EMAIL_LAYOUT.codeRowWidth).toBeLessThanOrEqual(usable);
-    });
-
-    it('keeps the whole row comfortably under the narrowest phone', () => {
-      expect(OTP_EMAIL_LAYOUT.codeRowWidth).toBe(264);
-      expect(OTP_EMAIL_LAYOUT.codeRowWidth).toBeLessThan(320 - 48);
-    });
+  it('uses no flexbox or grid', () => {
+    const markup = html();
+    expect(markup).not.toMatch(/display\s*:\s*(flex|grid)/);
   });
 });
 
-describe('OTP email — direction and structure', () => {
-  it('is an RTL Arabic document', () => {
+describe('OTP email — the approved identity (2026-11-23)', () => {
+  it('is an RTL Arabic document laid out in tables', () => {
     const markup = html();
-    expect(markup).toContain('<html lang="ar" dir="rtl"');
-    expect(markup).toContain('charset="utf-8"');
-  });
-
-  it('renders the code block left-to-right inside the RTL message', () => {
-    expect(html()).toContain('dir="ltr"');
-  });
-
-  it('uses table layout with inline styles only', () => {
-    const markup = html();
+    expect(markup).toContain('<html lang="ar" dir="rtl">');
     expect(markup).toContain('role="presentation"');
-    // A stripped <style> block would take the whole design with it.
-    expect(markup).not.toContain('<style');
-    expect(markup).not.toContain('</script>');
   });
 
-  it('needs no images or web fonts to look correct', () => {
+  it('sits a white card with a navy border on a lavender page', () => {
     const markup = html();
-    expect(markup).not.toContain('<img');
-    expect(markup).not.toContain('fonts.googleapis');
-    expect(markup).toContain('Arial');
+    expect(markup).toContain('bgcolor="#F6F3FC"');
+    expect(markup).toContain('border:3px solid #1B173B');
   });
 
-  it('uses the intended fixed dark palette', () => {
+  it('shows the header logo from playakwaan.com, with the brand as alt text', () => {
     const markup = html();
-    expect(markup).toContain('#15131c');
-    expect(markup).toContain('#20223a');
-    expect(markup).toContain('#242640');
-    expect(markup).toContain('#f5f1e8');
-    expect(markup).toContain('#bbb6ce');
-    expect(markup).toContain('#d8d1ee');
-    expect(markup).toContain('#777189');
+    expect(markup).toContain(`src="${OTP_EMAIL_ASSETS.logo}"`);
+    expect(markup).toContain('alt="أكوان"');
+    for (const url of Object.values(OTP_EMAIL_ASSETS))
+      expect(url.startsWith('https://playakwaan.com/brand/')).toBe(true);
   });
 
-  it('does not advertise client-selected light/dark variants', () => {
+  it('declares light and dark, and swaps to the dark card and logo in dark mode', () => {
     const markup = html();
-    expect(markup).not.toContain('color-scheme');
-    expect(markup).not.toContain('supported-color-schemes');
-    expect(markup).not.toContain('@media');
+    expect(markup).toContain('content="light dark"');
+    expect(markup).toContain('@media (prefers-color-scheme: dark)');
+    expect(markup).toContain(`src="${OTP_EMAIL_ASSETS.logoDark}"`);
+    expect(markup).toContain('#211C47');
   });
 
-  it('duplicates critical backgrounds as legacy HTML attributes', () => {
+  it('carries the live copy unchanged, with the expiry as a chip', () => {
     const markup = html();
-    expect(markup).toContain('<body bgcolor="#15131c"');
-    expect(markup).toContain('bgcolor="#20223a"');
-    expect(markup).toContain('bgcolor="#242640"');
-    expect(markup).toContain('background-color:#15131c');
-    expect(markup).toContain('background-color:#20223a');
-    expect(markup).toContain('background-color:#242640');
-  });
-
-  it('carries the required Arabic copy and a subtle footer', () => {
-    const markup = html();
-    expect(markup).toContain('أكوان');
     expect(markup).toContain('رمز الدخول الخاص بك');
-    expect(markup).toContain('ينتهي هذا الرمز خلال 5 دقائق.');
+    expect(markup).toContain('استخدم هذا الرمز لإكمال تسجيل الدخول إلى أكوان.');
+    expect(markup).toContain('ينتهي هذا الرمز خلال 5 دقائق');
     expect(markup).toContain(
       'إذا لم تطلب هذا الرمز، يمكنك تجاهل هذه الرسالة بأمان.',
     );
-    expect(markup).toContain('© أكوان');
+    expect(markup).toContain(
+      '© أكوان · playakwaan.com&rlm; · support@playakwaan.com',
+    );
   });
 
   it('never asks the recipient to reply', () => {
@@ -139,14 +84,14 @@ describe('OTP email — direction and structure', () => {
 });
 
 describe('OTP email — nothing to track', () => {
-  it('contains no links, pixels, or attachments', () => {
+  it('has no links for click tracking to rewrite, no scripts, no pixels', () => {
     const markup = html();
     expect(markup).not.toContain('<a ');
-    // No URLs at all: nothing for click tracking to rewrite.
-    expect(markup).not.toContain('http://');
-    expect(markup).not.toContain('https://');
-    expect(markup).not.toContain('<img');
     expect(markup).not.toContain('<script');
+    expect(markup).not.toContain('http://');
+    // The only addresses are the two hosted logos.
+    const urls = markup.match(/https:\/\/[^"'\s)]+/g) ?? [];
+    expect(new Set(urls)).toEqual(new Set(Object.values(OTP_EMAIL_ASSETS)));
   });
 
   it('adds no marketing or list headers to the body', () => {
