@@ -67,7 +67,9 @@ describe("the player's phone", () => {
     // so nobody has to care about it.
     await waitFor(() =>
       expect(
-        screen.getByRole("radio", { name: "رائد" }).getAttribute("aria-checked"),
+        screen
+          .getByRole("radio", { name: "رائد" })
+          .getAttribute("aria-checked"),
       ).toBe("true"),
     );
   });
@@ -100,6 +102,9 @@ describe("the player's phone", () => {
     expect(
       marked[0].closest("[data-team-option]")?.getAttribute("data-team-option"),
     ).toBe("team-red");
+    // In the name's own column, not a row sibling that squeezes the name.
+    expect(marked[0].parentElement?.textContent).toContain("الأحمر");
+    expect(marked[0].parentElement?.querySelector("button")).toBeNull();
     // Marked, not selected: the player still has to tap.
     expect(
       document

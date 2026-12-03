@@ -54,7 +54,8 @@ export const MOVING_XO_TURN_ACTION = 'moving-xo.turn';
  * already uses. A mechanic domain owns no repository and never prefetches.
  *
  * Four phases carry the loop. `question-pending` owes a puzzle and runs no clock;
- * `answering` is the 15-second question window, anchored at presentation
+ * `answering` is the question window (MOVING_XO_QUESTION_SECONDS: 60s, Muath
+ * 2026-12-03, up from 15 after play felt rushed), anchored at presentation
  * activation rather than at commit so a slow surface never burns a team's time;
  * `placement` is the 10-second window in which the active team spends exactly one
  * earned move; `completed` is terminal.
