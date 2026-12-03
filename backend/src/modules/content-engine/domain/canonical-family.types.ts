@@ -42,6 +42,13 @@ export interface CanonicalFamily {
   scalability?: string;
   /** Canonical ratings per mechanic key. */
   mechanicFit?: Record<string, MechanicFitRating>;
+  /**
+   * D-114 — what this family's angle is in each mechanic it is drawn for.
+   * A family drawn for more than one mechanic must carry an entry per
+   * mechanic: the angles must differ in the solve, not in the wording.
+   * Absent means the family belongs to a single challenge.
+   */
+  mechanicAngles?: Record<string, string>;
   /** Supported runtime answer modes (e.g. ['multiple_choice']). */
   answerModes?: string[];
   /**

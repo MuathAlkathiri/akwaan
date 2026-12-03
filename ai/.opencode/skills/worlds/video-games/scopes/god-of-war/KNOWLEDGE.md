@@ -78,7 +78,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -88,7 +88,11 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "recognize-sound",
@@ -98,7 +102,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "modality": "audio",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
         "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
@@ -108,7 +112,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. القنبلة الحالية تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
       "pausedFor": [
-        "bomb"
+        "read-your-opponent"
       ],
       "evidenceType": "audio"
     },
@@ -120,7 +124,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -130,7 +134,11 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "gameplay-numbers",
@@ -141,7 +149,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "closestSliderMode": "numeric-references",
       "mechanicFit": {
         "marhala": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
         "bomb": "DO_NOT_FORCE",
         "closest": "EXCELLENT"
       },
@@ -149,7 +157,10 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
         "closest"
       ],
       "status": "paused",
-      "pausedReason": "تحتاج حقائق مرجعية موثقة لقيم الحدين والهدف ضمن الإصدار نفسه قبل توليدها ومراجعتها."
+      "pausedReason": "تحتاج حقائق مرجعية موثقة لقيم الحدين والهدف ضمن الإصدار نفسه قبل توليدها ومراجعتها.",
+      "pausedFor": [
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "runic-attacks",
@@ -159,7 +170,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -181,7 +192,11 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. زاوية الفيديو تحتاج مسار عرض متحققًا؛ يمكن استعمال زاوية الأيقونة بعد توفر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "hidden-boss",
@@ -191,7 +206,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -213,7 +228,11 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "required-weapon",
@@ -223,7 +242,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -245,7 +264,11 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "bomb"
+      ]
     }
   ]
 }

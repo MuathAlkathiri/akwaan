@@ -79,7 +79,7 @@ reliable gameplay evidence when needed.
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -106,7 +106,14 @@ reliable gameplay evidence when needed.
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "bomb"
+      ],
+      "mechanicAngles": {
+        "read-your-opponent": "بلاي ستايل واحد مخفي — الجواب غير محسوم",
+        "marhala": "سلّم من بلاي ستايل شائع إلى نادر عبر ثلاث مراحل"
+      }
     },
     {
       "familyKey": "masked-player-card",
@@ -116,7 +123,7 @@ reliable gameplay evidence when needed.
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -138,7 +145,14 @@ reliable gameplay evidence when needed.
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala"
+      ],
+      "mechanicAngles": {
+        "read-your-opponent": "بطاقة مقنّعة — مين اللاعب؟ الجواب يُستنتج من الطاقات، والثقة جزئية",
+        "bomb": "بطاقة ظاهرة كاملة — أي دوري؟ شارة تُقرأ بنظرة واحدة"
+      }
     },
     {
       "familyKey": "card-ratings",
@@ -148,7 +162,7 @@ reliable gameplay evidence when needed.
       "modality": "numeric",
       "mechanicFit": {
         "marhala": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
         "bomb": "DO_NOT_FORCE",
         "closest": "EXCELLENT"
       },
@@ -158,7 +172,10 @@ reliable gameplay evidence when needed.
       "status": "paused",
       "pausedReason": "قيمة البطاقة يجب أن تظهر على بطاقة حقيقية مع إخفاء الخاصية المطلوبة؛ لا توجد بعد مجموعة بطاقات موثقة وقالب إخفاء معتمد.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "same-player-two-cards",
@@ -168,7 +185,7 @@ reliable gameplay evidence when needed.
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -179,7 +196,11 @@ reliable gameplay evidence when needed.
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. تحتاج هذه الزاوية تركيب صورة واحدة قبل دعمها في القنبلة.",
       "evidenceType": "image",
       "imageAcquisition": "upload",
-      "imagePartCount": 2
+      "imagePartCount": 2,
+      "pausedFor": [
+        "marhala",
+        "bomb"
+      ]
     },
     {
       "familyKey": "igs-total",
@@ -189,7 +210,7 @@ reliable gameplay evidence when needed.
       "modality": "numeric",
       "mechanicFit": {
         "marhala": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
         "bomb": "DO_NOT_FORCE",
         "closest": "EXCELLENT"
       },
@@ -218,7 +239,10 @@ reliable gameplay evidence when needed.
       "status": "paused",
       "pausedReason": "تحتاج بطاقات أصلية مرخّصة وقيم IGS موثقة للبطاقة المستهدفة والمرجعين قبل توليدها.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "read-your-opponent"
+      ]
     }
   ]
 }

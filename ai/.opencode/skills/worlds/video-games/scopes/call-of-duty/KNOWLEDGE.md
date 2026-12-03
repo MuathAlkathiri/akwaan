@@ -74,7 +74,7 @@ publisher material, supported by reliable gameplay evidence when needed.
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -84,7 +84,11 @@ publisher material, supported by reliable gameplay evidence when needed.
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "recognize-sound",
@@ -94,7 +98,7 @@ publisher material, supported by reliable gameplay evidence when needed.
       "modality": "audio",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
         "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
@@ -104,7 +108,7 @@ publisher material, supported by reliable gameplay evidence when needed.
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. القنبلة الحالية تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
       "pausedFor": [
-        "bomb"
+        "read-your-opponent"
       ],
       "evidenceType": "audio"
     },
@@ -116,7 +120,7 @@ publisher material, supported by reliable gameplay evidence when needed.
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -126,7 +130,11 @@ publisher material, supported by reliable gameplay evidence when needed.
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "gameplay-numbers",
@@ -136,7 +144,7 @@ publisher material, supported by reliable gameplay evidence when needed.
       "modality": "numeric",
       "mechanicFit": {
         "marhala": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
         "bomb": "DO_NOT_FORCE",
         "closest": "EXCELLENT"
       },
@@ -170,6 +178,9 @@ publisher material, supported by reliable gameplay evidence when needed.
           "status": "paused",
           "pausedReason": "تحتاج ثلاث قيم موثقة للمرجعين والهدف من الإصدار نفسه قبل توليدها."
         }
+      ],
+      "pausedFor": [
+        "read-your-opponent"
       ]
     },
     {
@@ -180,7 +191,7 @@ publisher material, supported by reliable gameplay evidence when needed.
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -190,7 +201,11 @@ publisher material, supported by reliable gameplay evidence when needed.
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "killstreak-recognition",
@@ -200,7 +215,7 @@ publisher material, supported by reliable gameplay evidence when needed.
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -210,7 +225,11 @@ publisher material, supported by reliable gameplay evidence when needed.
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "warzone-buy-station",
@@ -220,7 +239,7 @@ publisher material, supported by reliable gameplay evidence when needed.
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -230,7 +249,11 @@ publisher material, supported by reliable gameplay evidence when needed.
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "zombies-lab",
@@ -240,7 +263,7 @@ publisher material, supported by reliable gameplay evidence when needed.
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -250,7 +273,11 @@ publisher material, supported by reliable gameplay evidence when needed.
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     }
   ]
 }

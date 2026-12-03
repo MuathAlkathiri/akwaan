@@ -24,6 +24,8 @@ const SHARED = [
   'gameplay-numbers',
 ];
 
+const MECHANICS = ['marhala', 'read-your-opponent', 'bomb', 'closest'] as const;
+
 describe('approved Video Games family catalogs', () => {
   const manifest = JSON.parse(
     readFileSync(resolve(ROOT, 'ai/.opencode/authoring-manifest.json'), 'utf8'),
@@ -57,7 +59,25 @@ describe('approved Video Games family catalogs', () => {
       );
       sharedUses += shared.length;
       for (const family of families) {
-        expect(family.mechanicFit?.['read-your-opponent']).toBe('DO_NOT_FORCE');
+        // D-114: one family, one home challenge. A family drawn for more than
+        // one mechanic must say what its angle is in each. The rule is locked
+        // here; WHICH challenge owns a family is not, so a family can be moved
+        // by editing the catalog alone.
+        const drawable = MECHANICS.filter(
+          (mechanic) =>
+            family.mechanicFit?.[mechanic] !== undefined &&
+            family.mechanicFit[mechanic] !== 'DO_NOT_FORCE' &&
+            !(family.pausedFor ?? []).includes(mechanic),
+        );
+        expect(drawable.length).toBeGreaterThan(0);
+        if (drawable.length > 1) {
+          for (const mechanic of drawable) {
+            expect(
+              (family as { mechanicAngles?: Record<string, string> })
+                .mechanicAngles?.[mechanic],
+            ).toBeTruthy();
+          }
+        }
         if (family.modality === 'audio' || family.modality === 'image/audio') {
           expect(family.mechanicFit?.bomb).toBe('DO_NOT_FORCE');
         }

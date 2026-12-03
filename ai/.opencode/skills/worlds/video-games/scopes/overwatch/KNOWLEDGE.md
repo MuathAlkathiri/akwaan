@@ -78,7 +78,7 @@ needed.
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -88,7 +88,11 @@ needed.
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "recognize-sound",
@@ -98,7 +102,7 @@ needed.
       "modality": "audio",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
         "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
@@ -108,7 +112,7 @@ needed.
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. القنبلة الحالية تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
       "pausedFor": [
-        "bomb"
+        "read-your-opponent"
       ],
       "evidenceType": "audio"
     },
@@ -120,7 +124,7 @@ needed.
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -130,7 +134,11 @@ needed.
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "gameplay-numbers",
@@ -141,7 +149,7 @@ needed.
       "closestSliderMode": "numeric-references",
       "mechanicFit": {
         "marhala": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
         "bomb": "DO_NOT_FORCE",
         "closest": "EXCELLENT"
       },
@@ -149,7 +157,10 @@ needed.
         "closest"
       ],
       "status": "paused",
-      "pausedReason": "تحتاج حقائق مرجعية موثقة لقيم الحدين والهدف ضمن الإصدار نفسه قبل توليدها ومراجعتها."
+      "pausedReason": "تحتاج حقائق مرجعية موثقة لقيم الحدين والهدف ضمن الإصدار نفسه قبل توليدها ومراجعتها.",
+      "pausedFor": [
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "hero-perks",
@@ -159,7 +170,7 @@ needed.
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -169,7 +180,11 @@ needed.
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "stadium-mode",
@@ -179,7 +194,7 @@ needed.
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -189,7 +204,11 @@ needed.
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "odd-ability",
@@ -199,7 +218,7 @@ needed.
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -210,7 +229,11 @@ needed.
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. تحتاج هذه الزاوية تركيب صورة واحدة قبل دعمها في القنبلة.",
       "evidenceType": "image",
       "imageAcquisition": "upload",
-      "imagePartCount": 4
+      "imagePartCount": 4,
+      "pausedFor": [
+        "marhala",
+        "bomb"
+      ]
     }
   ]
 }
