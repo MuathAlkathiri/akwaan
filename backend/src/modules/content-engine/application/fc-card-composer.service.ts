@@ -2,7 +2,6 @@ import { Injectable } from '@nestjs/common';
 import {
   FC_BADGE_ROW,
   FC_CARD_BOX,
-  FC_CARD_BLEED,
   FC_PILL_STYLE,
   FC_FACE,
   FC_FRAME_NATURAL,
@@ -71,8 +70,6 @@ export class FcCardComposer {
     const scale = input.scale ?? 1;
     const W = FC_CARD_BOX.w * scale;
     const H = FC_CARD_BOX.h * scale;
-    const bleed = Math.round(FC_CARD_BLEED * W); // whole pixels: this raster
-    const canvasW = W + bleed * 2;
     const px = (fraction: number) => fraction * W;
     const py = (fraction: number) => fraction * H;
 
@@ -156,60 +153,73 @@ export class FcCardComposer {
     badge('leagueLogo', layers.league, FC_BADGE_ROW.league, 1);
     badge('clubBadge', layers.club, FC_BADGE_ROW.club, 2);
 
-    // Our three pills, in the bleed margin. See FC_PILL_STYLE.
-    const pill = (
-      slot: 'altPositions' | 'foot' | 'skillWeakFoot',
-      box: { x0: number; x1: number; y0: number; y1: number },
-      lines: string[],
-    ): void => {
-      if (hide.has(slot) || !lines.length) return;
-      const x = px(box.x0);
-      const y = py(box.y0);
-      const w = px(box.x1) - x;
-      const h = py(box.y1) - y;
-      const size = FC_PILL_STYLE.size * H;
-      parts.push(
-        `<rect x="${x}" y="${y}" width="${w}" height="${h}"` +
-          ` rx="${h * FC_PILL_STYLE.radiusOfHeight}"` +
-          ` fill="${FC_PILL_STYLE.fill}"/>`,
-      );
-      // Lines share the pill's height evenly and each is centred in its band.
+    // Our own annotations, in Akwaan's plum, inside the card where futwiz
+    // showed these belong. See FC_PILL_STYLE and FC_PILLS.
+    const panel = (box: { x: number; y: number; w: number; h: number }) =>
+      `<rect x="${px(box.x)}" y="${py(box.y)}" width="${px(box.w)}"` +
+      ` height="${py(box.h)}" rx="${py(box.h) * FC_PILL_STYLE.radiusOfHeight}"` +
+      ` fill="${FC_PILL_STYLE.fill}"/>`;
+    const pillText = (
+      box: { x: number; y: number; w: number; h: number },
+      line: string,
+      size: number,
+    ) =>
+      `<text x="${px(box.x + box.w / 2)}" y="${py(box.y + box.h / 2)}"` +
+      ` font-family="${FC_PILL_STYLE.family}" font-size="${size * H}"` +
+      ` fill="${FC_PILL_STYLE.ink}" text-anchor="middle"` +
+      ` dominant-baseline="central">${esc(line)}</text>`;
+
+    if (!hide.has('altPositions')) {
+      // Tags stack downward from the measured first one.
+      card.altPositions.slice(0, 2).forEach((position, index) => {
+        const tag = {
+          ...FC_PILLS.altPosition,
+          y: FC_PILLS.altPosition.y + index * FC_PILLS.altPosition.h,
+        };
+        parts.push(panel(tag), pillText(tag, position, FC_PILL_STYLE.tagSize));
+      });
+    }
+
+    // One panel carries both, so it is drawn when either is still showing,
+    // and each line answers to its own mask slot.
+    const showSkills = !hide.has('skillWeakFoot');
+    const showFoot = !hide.has('foot');
+    if (showSkills || showFoot) {
+      const box = FC_PILLS.statsPanel;
+      parts.push(panel(box));
+      const lines: Array<string | null> = [
+        showSkills ? `SM ${card.skillMoves}` : null,
+        showSkills ? `WF ${card.weakFoot}` : null,
+        showFoot ? (card.foot === 'R' ? 'Right' : 'Left') : null,
+      ];
       lines.forEach((line, index) => {
-        const band = h / lines.length;
+        if (!line) return;
+        const band = box.h / lines.length;
         parts.push(
-          `<text x="${x + w / 2}" y="${y + band * (index + 0.5)}"` +
-            ` font-family="${FC_PILL_STYLE.family}" font-size="${size}"` +
-            ` fill="${FC_PILL_STYLE.ink}" text-anchor="middle"` +
-            ` dominant-baseline="central">${esc(line)}</text>`,
+          pillText(
+            { ...box, y: box.y + band * index, h: band },
+            line,
+            FC_PILL_STYLE.statSize,
+          ),
         );
       });
-    };
-    pill('altPositions', FC_PILLS.altPosition, card.altPositions.slice(0, 2));
-    pill('foot', FC_PILLS.foot, [card.foot]);
-    pill('skillWeakFoot', FC_PILLS.skillWeakFoot, [
-      `SM ${card.skillMoves}`,
-      `WF ${card.weakFoot}`,
-    ]);
+    }
 
     if (!hide.has('playStyle') && layers.playStyles?.length) {
       const spec = FC_PILLS.playStyle;
       layers.playStyles.forEach((bytes, index) => {
         if (!bytes?.length) return;
         parts.push(
-          `<image x="${px(spec.x)}" y="${py(spec.y) + index * py(spec.h)}"` +
+          `<image x="${px(spec.x)}" y="${py(spec.y + index * spec.h)}"` +
             ` width="${px(spec.w)}" height="${py(spec.h)}" href="${href(bytes)}"/>`,
         );
       });
     }
 
     return (
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${canvasW}" height="${H}"` +
-      ` viewBox="0 0 ${canvasW} ${H}">` +
-      // The card is drawn in its own coordinates and shifted right by the
-      // bleed, so the pills that hang off its edges stay inside the canvas.
-      `<g transform="translate(${bleed},0)">` +
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
       parts.join('') +
-      `</g></svg>`
+      `</svg>`
     );
   }
 

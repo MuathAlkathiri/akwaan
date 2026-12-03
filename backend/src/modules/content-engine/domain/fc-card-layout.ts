@@ -107,21 +107,18 @@ export const FC_BADGE_ROW = {
 } as const;
 
 /**
- * The pills hang off the card's left and right edges, so the composed image is
- * wider than the card: the card sits centred inside a canvas with this much
- * bleed on each side (as a fraction of the card's own width). Without it the
- * overhanging art is clipped, which is a crop, not a design.
- * Widest extents today: playStyle x -0.068 on the left, skillWeakFoot x1 1.075
- * on the right. Nothing overhangs vertically.
+ * Measured from futwiz's own card DOM on 2026-12-04 (Pele, fc27, 285x389).
+ * Every one of these sits INSIDE the card: nothing on an FC card overhangs
+ * its edge. The alternate-position tag and the stats panel are futwiz's own
+ * additions rather than EA's design — a real FC card shows neither — so we
+ * draw them in Akwaan's colours, in the places futwiz proved sensible.
+ * The playstyle badge, by contrast, IS part of the card, and this is where
+ * it belongs: inside, lower left, between the face and the name.
  */
-export const FC_CARD_BLEED = 0.08;
-
-/** These four deliberately overhang the card edge, exactly as EA draws them. */
 export const FC_PILLS = {
-  altPosition: { x0: 0.913, x1: 1.064, y0: 0.2393, y1: 0.3037 },
-  foot: { x0: 0.913, x1: 1.064, y0: 0.5399, y1: 0.606 },
-  skillWeakFoot: { x0: 0.9, x1: 1.075, y0: 0.643, y1: 0.733 },
-  playStyle: { x: -0.068, y: 0.5123, w: 0.129, h: 0.0889 },
+  altPosition: { x: 0.8491, y: 0.2288, w: 0.1404, h: 0.054 },
+  statsPanel: { x: 0.8491, y: 0.5835, w: 0.1404, h: 0.0977 },
+  playStyle: { x: 0.0281, y: 0.5913, w: 0.1404, h: 0.0668 },
 } as const;
 
 /**
@@ -134,10 +131,11 @@ export const FC_PILLS = {
 export const FC_PILL_STYLE = {
   fill: '#4B4380',
   ink: '#FEFDFB',
-  radiusOfHeight: 0.28,
+  radiusOfHeight: 0.18,
   family: 'ArchivoCondensed',
-  /** Font size as a fraction of the card's height. */
-  size: 0.0334,
+  /** Font sizes as fractions of the card's height, from the measured CSS. */
+  tagSize: 0.036,
+  statSize: 0.0309,
 } as const;
 
 /** Every slot a question may hide. D-113: a hidden slot is left empty. */

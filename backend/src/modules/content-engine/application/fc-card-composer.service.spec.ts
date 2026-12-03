@@ -4,7 +4,6 @@ import {
   type FcCardLayers,
 } from './fc-card-composer.service';
 import {
-  FC_CARD_BLEED,
   FC_PILL_STYLE,
   FC_CARD_BOX,
   FC_STAT_ORDER,
@@ -66,11 +65,7 @@ describe('FcCardComposer', () => {
 
   it('sizes the box to EA’s own card and contains the frame rather than stretching it', () => {
     const out = svg();
-    const bleed1 = Math.round(FC_CARD_BLEED * FC_CARD_BOX.w);
-    expect(out).toContain(
-      `viewBox="0 0 ${FC_CARD_BOX.w + bleed1 * 2} ${FC_CARD_BOX.h}"`,
-    );
-    expect(out).toContain(`<g transform="translate(${bleed1},0)">`);
+    expect(out).toContain(`viewBox="0 0 ${FC_CARD_BOX.w} ${FC_CARD_BOX.h}"`);
     // contained art is narrower than the box, so it cannot start at x="0"
     expect(out).not.toMatch(/<image x="0" y="0"/);
   });
@@ -140,8 +135,7 @@ describe('FcCardComposer', () => {
     const one = composer.buildSvg({ card, layers, scale: 1 });
     const two = composer.buildSvg({ card, layers, scale: 2 });
     expect(two).toContain(
-      `viewBox="0 0 ${FC_CARD_BOX.w * 2 + Math.round(FC_CARD_BLEED * FC_CARD_BOX.w * 2) * 2}` +
-        ` ${FC_CARD_BOX.h * 2}"`,
+      `viewBox="0 0 ${FC_CARD_BOX.w * 2} ${FC_CARD_BOX.h * 2}"`,
     );
     const size = (s: string) => Number(/font-size="([\d.]+)"/.exec(s)![1]);
     expect(size(two) / size(one)).toBeCloseTo(2, 6);
@@ -151,7 +145,7 @@ describe('FcCardComposer', () => {
     const out = svg();
     expect(out).toContain(`fill="${FC_PILL_STYLE.fill}"`);
     expect(out).toContain('>LW<');
-    expect(out).toContain('>R<');
+    expect(out).toContain('>Right<');
     expect(out).toContain(`>SM ${card.skillMoves}<`);
     expect(out).toContain(`>WF ${card.weakFoot}<`);
 
@@ -159,6 +153,6 @@ describe('FcCardComposer', () => {
     const hidden = svg(['skillWeakFoot']);
     expect(hidden).not.toContain(`>SM ${card.skillMoves}<`);
     expect(hidden).not.toContain(`>WF ${card.weakFoot}<`);
-    expect(hidden).toContain('>R<'); // the other pills stay
+    expect(hidden).toContain('>Right<'); // the foot line stays
   });
 });
