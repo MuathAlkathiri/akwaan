@@ -18,6 +18,9 @@ import {
  *     npx ts-node -r tsconfig-paths/register src/scripts/promote-content.ts \
  *     --world puzzles                      # prints the plan, writes nothing
  *   ... --world puzzles --apply            # backs up, then inserts
+ *   ... --adopt-board                      # production's board slots of the
+ *                                          # named Worlds take staging's
+ *                                          # challenge (rollback restores them)
  *   ... --rollback <run folder>            # deletes exactly what a run inserted
  *   TARGET_MONGODB_URI=... ... --backup-only   # saves the target's content only
  *
@@ -71,7 +74,11 @@ async function backup(to: Db): Promise<string> {
 async function rollback(folder: string, uri: string): Promise<void> {
   const manifest = JSON.parse(
     readFileSync(join(folder, 'manifest.json'), 'utf8'),
-  ) as { target: string; inserted: Record<Collection, string[]> };
+  ) as {
+    target: string;
+    inserted: Record<Collection, string[]>;
+    boardBefore?: string[];
+  };
   const client = new MongoClient(uri);
   await client.connect();
   try {
@@ -80,6 +87,13 @@ async function rollback(folder: string, uri: string): Promise<void> {
       throw new Error(
         `This run wrote to ${manifest.target}, not ${where(uri, db)}.`,
       );
+    for (const raw of manifest.boardBefore ?? []) {
+      const before = BSON.EJSON.parse(raw) as Doc;
+      await db
+        .collection<Doc>('world_challenge_configurations')
+        .replaceOne({ _id: before._id } as never, before as never);
+      console.log(`  خانة ${String(before.slotKey)}: رجعت مثل ما كانت`);
+    }
     for (const name of [...PROMOTION_ORDER].reverse()) {
       const ids = (manifest.inserted[name] ?? []).map((raw) =>
         BSON.EJSON.parse(raw),
@@ -138,11 +152,28 @@ async function main(): Promise<void> {
     );
     console.log(`العوالم الكاملة: ${worlds.join('، ') || '(ولا عالم)'}\n`);
 
-    const plan = planPromotion(await load(from), await load(to), { worlds });
+    const adoptBoard = process.argv.includes('--adopt-board');
+    const fromDocs = await load(from);
+    const plan = planPromotion(fromDocs, await load(to), {
+      worlds,
+      adoptBoard,
+    });
 
     console.log('اللي بينضاف للإنتاج:');
     for (const name of PROMOTION_ORDER)
       console.log(`  ${name}: ${plan.insert[name].length}`);
+    const typeName = (typeId: unknown) => {
+      const type = fromDocs.challenge_types.find(
+        (t) => String(t._id) === String(typeId),
+      );
+      return String(type?.key ?? type?.name ?? typeId);
+    };
+    console.log('\nخانات اللوحة اللي بتتغير في الإنتاج:');
+    if (!plan.boardUpdates.length) console.log('  ولا خانة');
+    for (const update of plan.boardUpdates)
+      console.log(
+        `  ${String(update.before.slotKey)}: ${typeName(update.before.challengeTypeId)} ← ${typeName(update.set.challengeTypeId)}`,
+      );
     const reasons = new Map<string, number>();
     for (const s of plan.skipped)
       reasons.set(
@@ -166,11 +197,11 @@ async function main(): Promise<void> {
     const folder = await backup(to);
 
     const inserted = {} as Record<Collection, string[]>;
+    const boardBefore: string[] = [];
     try {
       for (const name of PROMOTION_ORDER) {
         inserted[name] = [];
         const docs = plan.insert[name];
-        if (!docs.length) continue;
         // One at a time, so the manifest names exactly what landed even if a
         // write fails half way.
         for (const doc of docs) {
@@ -179,7 +210,20 @@ async function main(): Promise<void> {
             BSON.EJSON.stringify(doc._id, { relaxed: false }),
           );
         }
-        console.log(`  ${name}: انضاف ${docs.length}`);
+        if (docs.length) console.log(`  ${name}: انضاف ${docs.length}`);
+        // A slot can only point at a challenge type that is already there.
+        if (name === 'challenge_types')
+          for (const update of plan.boardUpdates) {
+            await to
+              .collection<Doc>('world_challenge_configurations')
+              .updateOne({ _id: update.before._id } as never, {
+                $set: update.set,
+              });
+            boardBefore.push(
+              BSON.EJSON.stringify(update.before, { relaxed: false }),
+            );
+            console.log(`  خانة ${String(update.before.slotKey)}: اتغيرت`);
+          }
       }
     } finally {
       writeFileSync(
@@ -190,6 +234,7 @@ async function main(): Promise<void> {
             at: new Date().toISOString(),
             worlds,
             inserted,
+            boardBefore,
           },
           null,
           2,

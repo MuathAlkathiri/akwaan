@@ -148,4 +148,48 @@ describe('planPromotion (HQ-04 rules)', () => {
     });
     expect(ids(plan.insert.media_rights)).toEqual(['r1']);
   });
+
+  describe('adoptBoard', () => {
+    const prodSlot = {
+      _id: 'prod-c-1',
+      worldId: 'w-pz',
+      challengeTypeId: 't-rakkibha',
+      slotKey: 'a',
+      createdAt: 'old',
+    };
+    const withPuzzlesInProd = () => {
+      const { source, target } = setup();
+      target.worlds.push(puzzles);
+      target.scopes.push(pzScope);
+      target.world_challenge_configurations.push(prodSlot);
+      source.content_items.push(
+        item({ _id: 'q1', worldId: 'w-pz', scopeId: 's-pz' }),
+      );
+      return { source, target };
+    };
+
+    it('reports the slot as a conflict without it', () => {
+      const { source, target } = withPuzzlesInProd();
+      const plan = planPromotion(source, target, { worlds: ['puzzles'] });
+      expect(plan.boardUpdates).toEqual([]);
+      expect(plan.skipped[0].reason).toMatch(/conflict/);
+    });
+
+    it("rewrites production's slot to staging's challenge, keeping its _id", () => {
+      const { source, target } = withPuzzlesInProd();
+      const plan = planPromotion(source, target, {
+        worlds: ['puzzles'],
+        adoptBoard: true,
+      });
+      expect(plan.boardUpdates).toEqual([
+        {
+          before: prodSlot,
+          set: { worldId: 'w-pz', challengeTypeId: 't-xo', slotKey: 'a' },
+        },
+      ]);
+      expect(ids(plan.insert.challenge_types)).toEqual(['t-xo']);
+      expect(plan.insert.world_challenge_configurations).toEqual([]);
+      expect(plan.skipped).toEqual([]);
+    });
+  });
 });

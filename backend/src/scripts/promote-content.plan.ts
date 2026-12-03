@@ -32,6 +32,19 @@ export type PromotionTarget = PromotionSource;
 export interface PromotionOptions {
   /** Worlds whose every ready question goes up, by _id, slug or name. */
   worlds: string[];
+  /**
+   * When production's board slot for a named World holds a different
+   * challenge than staging's, make production's match staging's instead of
+   * reporting a conflict (Muath, 2026-12-03: Puzzles slot_1 becomes إكس أو).
+   */
+  adoptBoard?: boolean;
+}
+
+export interface BoardUpdate {
+  /** The production document that changes, as it is now. */
+  before: Doc;
+  /** The fields it takes from staging. */
+  set: Record<string, unknown>;
 }
 
 export type Collection = keyof PromotionSource;
@@ -48,6 +61,8 @@ export const PROMOTION_ORDER: Collection[] = [
 
 export interface PromotionPlan {
   insert: Record<Collection, Doc[]>;
+  /** world_challenge_configurations rewritten to match staging. */
+  boardUpdates: BoardUpdate[];
   skipped: { collection: Collection; id: string; reason: string }[];
   /** Where the promoted questions' pictures are served from, with counts. */
   mediaHosts: Record<string, number>;
@@ -94,6 +109,7 @@ export function planPromotion(
     PROMOTION_ORDER.map((name) => [name, [] as Doc[]]),
   ) as Record<Collection, Doc[]>;
   const skipped: PromotionPlan['skipped'] = [];
+  const boardUpdates: BoardUpdate[] = [];
   const has = (name: Collection, docId: unknown) =>
     target[name].some((doc) => id(doc._id) === id(docId));
   const queued = (name: Collection, docId: unknown) =>
@@ -155,13 +171,29 @@ export function planPromotion(
       (c) => id(c.worldId) === worldId,
     )) {
       if (
-        bring(
+        !bring(
           'challenge_types',
           byId('challenge_types', config.challengeTypeId),
           typeKey,
         )
       )
-        bring('world_challenge_configurations', config, configKey);
+        continue;
+      const holder = target.world_challenge_configurations.find(
+        (c) =>
+          configKey(c) === configKey(config) && id(c._id) !== id(config._id),
+      );
+      if (holder && options.adoptBoard) {
+        if (id(holder.challengeTypeId) !== id(config.challengeTypeId)) {
+          const set = Object.fromEntries(
+            Object.entries(config).filter(
+              ([key]) => !['_id', 'createdAt'].includes(key),
+            ),
+          );
+          boardUpdates.push({ before: holder, set });
+        }
+        continue;
+      }
+      bring('world_challenge_configurations', config, configKey);
     }
     for (const tutorial of source.scoped_mechanic_tutorials.filter(
       (t) => id(t.worldId) === worldId,
@@ -216,5 +248,5 @@ export function planPromotion(
     }
   }
 
-  return { insert, skipped, mediaHosts };
+  return { insert, boardUpdates, skipped, mediaHosts };
 }
