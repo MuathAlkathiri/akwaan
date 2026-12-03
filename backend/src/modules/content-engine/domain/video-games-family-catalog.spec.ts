@@ -3,6 +3,7 @@ import { resolve } from 'path';
 import { parseFamilyBlock } from './canonical-families';
 import { allocateCreativeSlots } from './creative-slot-allocator';
 import { computeFamilyCatalogDigest } from './canonical-families';
+import { isFcCardFamily } from './fc-card-angles';
 
 const ROOT = resolve(__dirname, '../../../../..');
 const BASE = 'ai/.opencode/skills/worlds/video-games/scopes';
@@ -81,14 +82,19 @@ describe('approved Video Games family catalogs', () => {
         if (family.modality === 'audio' || family.modality === 'image/audio') {
           expect(family.mechanicFit?.bomb).toBe('DO_NOT_FORCE');
         }
+        // FC card families are drawn by the engine's composer (D-112), so
+        // they wait for no upload and no rights path (rights are the
+        // owner's, never a blocker).
+        const engineDrawn = scope === 'fifa' && isFcCardFamily(family.familyKey);
         if (
-          family.modality?.includes('image') ||
-          family.modality?.includes('audio')
+          !engineDrawn &&
+          (family.modality?.includes('image') ||
+            family.modality?.includes('audio'))
         ) {
           expect(family.status).toBe('paused');
           expect(family.pausedReason).toBeTruthy();
         }
-        if (family.evidenceType === 'image') {
+        if (family.evidenceType === 'image' && !engineDrawn) {
           expect(family.imageAcquisition).toBe('upload');
         }
         for (const variant of family.variants ?? []) {
@@ -210,6 +216,75 @@ describe('approved Video Games family catalogs', () => {
         expect(slot.closestSliderMode).toBe('numeric-range');
         expect(slot.creativeAngle).toContain('TEMPLATE');
       }
+    }
+  });
+
+  it('opens the three FC families Gate 1 approved, one home each (D-114)', () => {
+    const source = `${BASE}/fifa/KNOWLEDGE.md`;
+    const text = readFileSync(resolve(ROOT, source), 'utf8');
+    const families = parseFamilyBlock(text, source, {
+      worldKey: 'video-games',
+      scopeKey: 'fifa',
+    });
+    const catalog = {
+      version: 1 as const,
+      worldKey: 'video-games',
+      scopeKey: 'fifa',
+      families,
+      digest: computeFamilyCatalogDigest(families),
+      structuredSources: [source],
+    };
+    const homes: Record<string, { family: string; variants: string[] }> = {
+      marhala: { family: 'masked-player-card', variants: ['card-profile'] },
+      'read-your-opponent': {
+        family: 'card-secrets',
+        variants: ['hidden-playstyle', 'hidden-stars', 'hidden-position'],
+      },
+      closest: {
+        family: 'card-ratings',
+        variants: ['hidden-stat', 'between-cards'],
+      },
+    };
+    for (const [mechanicKey, home] of Object.entries(homes)) {
+      const result = allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: 'fifa',
+        mechanicKey,
+        count: 8,
+        difficultyQuotas: { medium: 8 },
+        catalog,
+        seed: `fc-gate-1-${mechanicKey}`,
+      });
+      expect(new Set(result.slots.map((slot) => slot.familyKey))).toEqual(
+        new Set([home.family]),
+      );
+      expect(
+        new Set(result.slots.map((slot) => slot.variantKey)),
+      ).toEqual(new Set(home.variants));
+    }
+    // The approved Bomb share is configured, and waits for Data.
+    expect(() =>
+      allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: 'fifa',
+        mechanicKey: 'bomb',
+        count: 3,
+        difficultyQuotas: { medium: 3 },
+        catalog,
+        seed: 'fc-gate-1-bomb',
+      }),
+    ).toThrow(/paused/);
+    const masked = families.find((f) => f.familyKey === 'masked-player-card');
+    expect(masked?.mechanicAngles?.bomb).toBeTruthy();
+    expect(
+      masked?.variants?.find((variant) => variant.key === 'walkout')?.status,
+    ).toBe('paused');
+    // Not approved: kept, not generated, and never paused for rights.
+    for (const key of ['same-player-two-cards', 'igs-total']) {
+      expect(families.find((f) => f.familyKey === key)?.status).toBe('paused');
+    }
+    for (const family of families) {
+      expect(family.pausedReason ?? '').not.toMatch(/حقوق|مرخّص|licen/i);
     }
   });
 });
