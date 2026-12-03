@@ -116,7 +116,7 @@ async function main(): Promise<void> {
       .toArray();
 
     console.log(`\n«مين أقرب» — جرد المدى`);
-    console.log(`الخادم: ${host.split('/')[2] ?? '—'}`);
+    console.log(`الخادم: ${(host.split('/')[2] ?? '—').split('@').pop()}`);
     console.log(`القاعدة: ${db.databaseName}`);
     console.log(
       `كل الأسئلة في القاعدة: ${everything.reduce((sum, row) => sum + row.count, 0)}`,
