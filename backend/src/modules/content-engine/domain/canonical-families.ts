@@ -303,6 +303,29 @@ export function parseFamilyBlock(
         }
       }
 
+      let mechanicAngles: Record<string, string> | undefined;
+      if (item.mechanicAngles !== undefined) {
+        const angleRecord = asRecord(item.mechanicAngles);
+        if (!angleRecord) {
+          throw new FamilyResolutionError(
+            'INVALID_MECHANIC_ANGLES',
+            source,
+            `mechanicAngles on family "${familyKey}" must be an object`,
+          );
+        }
+        mechanicAngles = {};
+        for (const [mKey, angle] of Object.entries(angleRecord)) {
+          if (typeof angle !== 'string' || angle.trim().length === 0) {
+            throw new FamilyResolutionError(
+              'INVALID_MECHANIC_ANGLE',
+              source,
+              `mechanicAngles["${mKey}"] on family "${familyKey}" must be a non-empty string`,
+            );
+          }
+          mechanicAngles[mKey] = angle.trim();
+        }
+      }
+
       let answerModes: string[] | undefined;
       if (item.answerModes !== undefined) {
         if (
@@ -494,6 +517,7 @@ export function parseFamilyBlock(
           : {}),
         ...(scalability ? { scalability } : {}),
         ...(mechanicFit ? { mechanicFit } : {}),
+        ...(mechanicAngles ? { mechanicAngles } : {}),
         ...(answerModes ? { answerModes } : {}),
         ...(status ? { status } : {}),
         ...(pausedReason ? { pausedReason } : {}),

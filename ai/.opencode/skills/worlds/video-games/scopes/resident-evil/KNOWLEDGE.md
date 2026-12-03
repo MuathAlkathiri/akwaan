@@ -78,7 +78,7 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -112,7 +112,11 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "read-your-opponent",
+        "bomb"
+      ]
     },
     {
       "familyKey": "umbrella-files",
@@ -122,7 +126,7 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -132,7 +136,11 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "read-your-opponent",
+        "bomb"
+      ]
     },
     {
       "familyKey": "unknown-monster",
@@ -142,7 +150,7 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
       "modality": "image/audio",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
@@ -174,7 +182,7 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. القنبلة الحالية تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
       "pausedFor": [
-        "bomb"
+        "read-your-opponent"
       ]
     },
     {
@@ -185,7 +193,7 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -195,7 +203,11 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "bomb"
+      ]
     }
   ]
 }
