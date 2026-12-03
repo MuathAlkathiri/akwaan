@@ -116,6 +116,9 @@ export class PaymentsController {
       // live, never the campaign's end arriving on its own.
       selling: this.campaign.salesOpen(),
       freeUntil: campaign.endsAt,
+      // The closed beta: the screen must not promise free Matches to a
+      // visitor who can only play with an invitation code.
+      ...(campaign.inviteOnly ? { inviteOnly: true } : {}),
     };
   }
 

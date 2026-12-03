@@ -101,7 +101,7 @@ const ISSUES: Record<string, SetupIssue> = {
   },
   MATCH_TOKEN_REQUIRED: {
     message:
-      "خلصت مبارياتك. المجانية تتجدد يوم الخميس، وإذا تبي أكثر كلمنا من الرئيسية.",
+      "ما بقى لك مباريات. إذا عندك كود حطه من رصيد المباريات فوق، وإذا تبي أكثر كلمنا من الرئيسية.",
     scope: "match",
   },
   MATCH_REQUIRES_TWO_TEAMS: {

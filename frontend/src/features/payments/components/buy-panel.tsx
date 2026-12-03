@@ -102,8 +102,17 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
         // nothing here can take money, so nothing here pretends it can.
         <div className="space-y-3">
           <p className="rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold)/.2)] p-3 text-sm font-bold leading-6 text-[hsl(var(--brand-navy))]">
-            أول شهر ببلاش: 3 مباريات كل أسبوع لكل حساب
-            {closesOn ? `، لين ${closesOn}` : ""}. والشراء ما انفتح للحين.
+            {catalogue.inviteOnly ? (
+              <>
+                التجربة الحالية بالدعوة: حط كود الدعوة تحت عشان تلعب. والشراء ما
+                انفتح للحين.
+              </>
+            ) : (
+              <>
+                أول شهر ببلاش: 3 مباريات كل أسبوع لكل حساب
+                {closesOn ? `، لين ${closesOn}` : ""}. والشراء ما انفتح للحين.
+              </>
+            )}
           </p>
           <GiftCodeForm />
           <ul className="space-y-2">

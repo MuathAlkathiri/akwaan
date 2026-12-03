@@ -21,6 +21,11 @@ export interface ShopCatalogue {
   selling: boolean;
   /** When the free launch month closes, while it is still running. */
   freeUntil?: string;
+  /**
+   * The closed beta: nothing is free, and a player needs an invitation code
+   * to start a Match. Absent when the switch is off.
+   */
+  inviteOnly?: boolean;
 }
 
 export const shopCatalogueQueryKey = ["payments", "packs"] as const;

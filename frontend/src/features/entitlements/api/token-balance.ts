@@ -14,7 +14,7 @@ export interface WeeklyAllowance {
 export interface TokenAccount {
   /** Matches bought, gifted or added by hand. They never expire. */
   balance: number;
-  campaign?: { open: boolean; endsAt?: string };
+  campaign?: { open: boolean; endsAt?: string; inviteOnly?: boolean };
   /** Present only while the launch month is running. */
   weekly?: WeeklyAllowance;
 }
