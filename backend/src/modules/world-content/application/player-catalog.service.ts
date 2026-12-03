@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { Types } from 'mongoose';
 import { BoardSlot } from '../domain/board-definition.policy';
 import { WorldContentStatus } from '../domain/world-content.constants';
 import { ContentAssetRef } from '../domain/world-content.types';
@@ -104,6 +105,10 @@ export class PlayerCatalogService {
   }
 
   async getPlayableWorld(worldId: string): Promise<PlayableWorld> {
+    // A slug or any other non-id is a World that is not there: 404, not the
+    // cast error a lookup by a malformed id would surface as a 500.
+    if (!Types.ObjectId.isValid(worldId))
+      throw new NotFoundException('World not found');
     const world = await this.worlds.findOne(worldId);
     if (world.status !== WorldContentStatus.ACTIVE) {
       throw new NotFoundException('World not found');
@@ -124,6 +129,8 @@ export class PlayerCatalogService {
   }
 
   private async requireActiveWorld(worldId: string): Promise<void> {
+    if (!Types.ObjectId.isValid(worldId))
+      throw new NotFoundException('World not found');
     const world = await this.worldRecords.findById(worldId);
     if (!world || world.status !== WorldContentStatus.ACTIVE) {
       throw new NotFoundException('World not found');

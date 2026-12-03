@@ -421,15 +421,19 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
                                         : `${count} لاعبين`}
                                     </span>
                                   )}
+                                  {/* Under the name, not beside it: on a phone
+                                      the card is half the screen, and a badge
+                                      in the same row squeezed the team's name
+                                      into one letter per line. */}
+                                  {isSmaller && (
+                                    <span
+                                      data-smaller-team="true"
+                                      className="mt-1 inline-block rounded-full border-2 border-foreground bg-[hsl(var(--brand-gold))] px-2 py-0.5 text-[11px] font-black text-foreground"
+                                    >
+                                      ناقصهم
+                                    </span>
+                                  )}
                                 </span>
-                                {isSmaller && (
-                                  <span
-                                    data-smaller-team="true"
-                                    className="shrink-0 rounded-full border-2 border-foreground bg-[hsl(var(--brand-gold))] px-2 py-0.5 text-[11px] font-black text-foreground"
-                                  >
-                                    ناقصهم
-                                  </span>
-                                )}
                               </label>
                             );
                           })}
