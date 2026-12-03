@@ -63,10 +63,14 @@ export function TokenChip() {
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={`عندك ${arabicCount(balance, ARABIC_NOUNS.match)} — زد مبارياتك`}
-        className="inline-flex min-h-[2.875rem] items-center gap-2.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-[15px] font-bold text-[hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5"
+        className="inline-flex min-h-10 items-center gap-1.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-2.5 text-[15px] font-bold text-[hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5 sm:min-h-[2.875rem] sm:gap-2.5 sm:px-4"
       >
         <TokenCoins />
-        <span>
+        {/* Phones: the number alone, so the chip fits beside the burger. */}
+        <span className="text-[17px] font-extrabold akwaan-numeral sm:hidden">
+          {balance}
+        </span>
+        <span className="hidden sm:inline">
           عندك{" "}
           {countsWithNumeral ? (
             <>
@@ -81,7 +85,7 @@ export function TokenChip() {
         </span>
       </button>
       {open ? (
-        <div className="absolute left-0 top-[calc(100%+0.65rem)] z-30">
+        <div className="fixed inset-x-3 top-20 z-30 flex justify-center sm:absolute sm:inset-x-auto sm:left-0 sm:top-[calc(100%+0.65rem)] sm:block">
           <BuyPanel onClose={() => setOpen(false)} />
         </div>
       ) : null}
