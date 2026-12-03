@@ -42,6 +42,10 @@ Avoid breaking the core experience of puzzles.
   independent mechanic with its own runtime, validators and content. Neither
   replaces the other, and Moving XO is **not** a renamed ركّبها. Neither is
   intended to run across Anime, Football, or Video Games.
+- Board composition (roadmap §3.1, authoritative): four slots — this World's
+  Signature plus the Shared Core, `read-your-opponent` (اقرأ خصمك),
+  `closest` (مين أقرب) and `bomb` (القنبلة). The composition is the invariant,
+  not the slot numbers; nothing may key on a slot number.
 - Current product direction (approved 2026-10-21): **`moving-xo` is the active
   authoring target for this World; `rakkibha` is retired from current product
   usage and is not authored against today.**
@@ -81,6 +85,38 @@ Avoid breaking the core experience of puzzles.
   The earlier blanket rule — no Puzzles item `ready` until the Rakkibha contract
   exists — is **superseded**: that precondition is satisfied, and it never
   applied to a mechanic Rakkibha does not own.
+
+- Product selection (owner decision 2026-11-24): the engine generates only the
+  families the owner chose that day. Every other canonical family stays in its
+  Scope's library with its ratings and is marked `status: "paused"` in that
+  Scope's machine-readable catalog — paused, not removed, and switched back on
+  by changing that one field. The selection, its rules and its examples are
+  recorded in each Scope's KNOWLEDGE.md under «Product Selection — 2026-11-24».
+  - **Solved, not recalled.** Everything needed is in the prompt, or is
+    something every player knows. Local colour (cities, dishes, clubs, cars) is
+    decoration, never a fact to know.
+  - **Not a maths test.** No visible worksheet and no formula to recall.
+  - **One difficulty: medium.** Not graded easy to hard. مين أقرب alone is
+    pitched a little harder, because two exact answers are a tie.
+  - **All four mechanics run here** — Moving XO, اقرأ خصمك, مين أقرب and
+    القنبلة. القنبلة waits for the image composer: every Bomb item must carry
+    a picture, so it is paused per family (`pausedFor: ["bomb"]`).
+  - **Pictures are drawn by the engine, not written by a model (2026-11-26).**
+    The composer draws a growing list of families itself — battery level,
+    copy the mark, colour recall, thread tracing, the folded cube, fold and
+    punch, and — from its library of drawn everyday things — the shadow or
+    fragment of a thing, the difference between two boards, and the scan of
+    one board, and since then most of the three visual Scopes' libraries
+    (gears, mazes, turned and mirrored shapes, stacks of cubes, reflections,
+    sizes the eye misjudges) — with the answer fixed by the drawing. Each
+    Scope's KNOWLEDGE.md lists what is drawn. A family that needs a
+    picture the composer cannot draw yet stays paused. A model still writes
+    text-only items and must never refer to a picture.
+  - **اقرأ خصمك is the exception to the first two rules (2026-11-25).** Its
+    difficulty is reading the other team, not the question: direct
+    know-it-or-not items, medium leaning easy, never a trap. Riddles, proverbs
+    and everyday word knowledge are allowed for it. It has its own families
+    and shares none with Moving XO.
 
 This file supplies presentation context only. It does not own mechanic behavior
 or Content Patterns.

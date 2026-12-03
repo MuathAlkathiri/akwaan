@@ -2,7 +2,6 @@
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import {
-  AlarmClock,
   Bomb,
   Loader2,
   Mic,
@@ -11,7 +10,7 @@ import {
   RotateCcw,
   Send,
   SkipForward,
-  Square,
+  MicOff,
   Volume2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -38,6 +37,22 @@ import {
 } from "../match/components/countdown-presentation";
 import { CountdownSoundToggle } from "../match/components/challenge-countdown";
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import {
+  ScopeTab,
+  runtimeScopeName,
+  scopeHostClass,
+} from "../match/components/scope-tab";
+import {
+  AnswerEntry,
+  AnswerListeningPill,
+  AnswerNote,
+} from "../match/components/answer-entry";
+import {
+  ChallengeContextStrip,
+  useChallengeContext,
+} from "../match/components/challenge-context-strip";
+import { BidiText } from "@/components/akwaan/bidi-text";
+import { teamIdentityOf } from "@/lib/team-identity";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useMobileSurface } from "../match/components/mobile-gameplay-shell";
 import type { GameplayRuntimeSnapshot } from "../model";
@@ -54,7 +69,7 @@ function BombItemImage({ url, altText }: { url: string; altText: string }) {
           role="status"
           className="absolute inset-0 flex animate-pulse items-center justify-center text-sm text-muted-foreground"
         >
-          Loading image…
+          نحمّل الصورة…
         </div>
       )}
       {url && state !== "unavailable" && (
@@ -197,24 +212,18 @@ function BombItemAudio({ url }: { url: string }) {
           className={`size-5 ${isPlaying ? "animate-pulse text-primary" : ""}`}
           aria-hidden
         />
-        <span>{isPlaying ? "جارٍ تشغيل المقطع الصوتي…" : "اضغط للتشغيل أو الاستماع مجددًا"}</span>
+        <span>
+          {isPlaying
+            ? "جارٍ تشغيل المقطع الصوتي…"
+            : "اضغط للتشغيل أو الاستماع مجددًا"}
+        </span>
       </div>
 
       {hasError && (
-        <p role="alert" className="text-xs text-destructive">
+        <p role="alert" className="text-xs text-foreground">
           تعذر تشغيل المقطع الصوتي. يمكنك كتابة الإجابة أو تخطي السؤال.
         </p>
       )}
-    </div>
-  );
-}
-
-function BombItemText({ prompt }: { prompt: string }) {
-  return (
-    <div className="relative mx-auto flex min-h-[140px] w-full max-w-2xl items-center justify-center rounded-[var(--radius)] border border-muted bg-muted/40 p-6 text-center shadow-inner">
-      <p className="text-2xl font-black leading-snug tracking-tight text-foreground sm:text-3xl">
-        {prompt}
-      </p>
     </div>
   );
 }
@@ -225,7 +234,10 @@ const VOICE_MESSAGES: Partial<Record<BombVoiceState, string>> = {
   // Recognition only. Whether the answer reached the server, and what it said,
   // is the send button's and the answer notice's to tell — never this line's.
   recognized: "تعرّفت على إجابتك.",
-  "no-speech": "ما سمعت إجابة. اضغط المايك وجرّب مرة ثانية.",
+  // No tap to ask for: the mic comes back by itself while it is this player's
+  // turn. Saying "اضغط" here would send them looking for a button they do not
+  // need.
+  "no-speech": "ما سمعت شي… قول إجابتك وأنا أسمعك.",
   "permission-denied":
     "لم يتم السماح باستخدام الميكروفون. فعّل الإذن أو استخدم الكتابة.",
   unsupported: "التعرّف الصوتي غير مدعوم في هذا المتصفح. استخدم الكتابة.",
@@ -234,7 +246,8 @@ const VOICE_MESSAGES: Partial<Record<BombVoiceState, string>> = {
 };
 
 /** The voice line, which says "sending" only while a send is actually open. */
-function voiceMessage(state: BombVoiceState, sending: boolean) {
+function voiceMessage(state: BombVoiceState, sending: boolean, muted = false) {
+  if (muted) return "المايك مكتوم. اضغط المايك ترجّعه.";
   if (state === "recognized" && sending) {
     return "تعرّفت على إجابتك. جارٍ الإرسال…";
   }
@@ -267,10 +280,12 @@ export function BombGameplayPanel({
 }: {
   runtime: GameplayRuntimeSnapshot;
 }) {
+  const scopeName = runtimeScopeName(runtime);
   const { snapshot, gameplayCommand, connection } = useLiveSession();
   // Which surface is rendering this, from the shell that mounted it. The shared
   // screen reads `false` and keeps its existing room presentation untouched.
   const phone = useMobileSurface();
+  const context = useChallengeContext();
   const [answer, setAnswer] = useState("");
   // One guard for every answer path. Typing, Enter and a final voice transcript
   // all converge on `submitAnswer`, so closing the window there closes it for
@@ -283,6 +298,9 @@ export function BombGameplayPanel({
   const pendingRef = useRef<PendingCommand>();
   const [acknowledged, setAcknowledged] = useState(0);
   const [notice, setNotice] = useState<AnswerNotice>();
+  // What the server judged wrong, in the player's own words. With the mic on,
+  // "غلط" alone cannot tell a wrong answer from a misheard one.
+  const [missed, setMissed] = useState<string>();
   const round = runtime.activeRound;
   const activeTeamId = runtime.activeTeamId ?? round?.activeTeamId;
   const clock = useTeamClockDisplay(activeTeamId ?? "");
@@ -349,29 +367,27 @@ export function BombGameplayPanel({
     setAnswer("");
   }, [itemIndex, activeTeamId, roundId]);
 
-  const release = useCallback(
-    (outcome?: AnswerNotice) => {
-      const pending = pendingRef.current;
-      pendingRef.current = undefined;
-      sendingRef.current = false;
-      setSending(false);
-      setNotice(outcome);
-      // An answer that was refused, never left, or went unanswered is handed
-      // back rather than lost with the keyboard.
-      if (
-        (outcome === "rejected" ||
-          outcome === "not-sent" ||
-          outcome === "unknown") &&
-        pending?.text
-      ) {
-        setAnswer((current) => current || pending.text!);
-      }
-      // Disabling the field closed the phone keyboard; a player who has to
-      // try again should not have to tap the field to get it back.
-      if (outcome) window.setTimeout(() => answerInputRef.current?.focus(), 0);
-    },
-    [],
-  );
+  const release = useCallback((outcome?: AnswerNotice) => {
+    const pending = pendingRef.current;
+    pendingRef.current = undefined;
+    sendingRef.current = false;
+    setSending(false);
+    setNotice(outcome);
+    setMissed(outcome === "incorrect" ? pending?.text : undefined);
+    // An answer that was refused, never left, or went unanswered is handed
+    // back rather than lost with the keyboard.
+    if (
+      (outcome === "rejected" ||
+        outcome === "not-sent" ||
+        outcome === "unknown") &&
+      pending?.text
+    ) {
+      setAnswer((current) => current || pending.text!);
+    }
+    // Disabling the field closed the phone keyboard; a player who has to
+    // try again should not have to tap the field to get it back.
+    if (outcome) window.setTimeout(() => answerInputRef.current?.focus(), 0);
+  }, []);
 
   // The server processed the command and answered at `ackRevision`. A wrong
   // answer moves nothing the reset effect above watches — the item and the turn
@@ -399,10 +415,7 @@ export function BombGameplayPanel({
 
   /** Follows one send to the server's answer, and only that send. */
   const follow = useCallback(
-    (
-      kind: "answer" | "skip",
-      text?: string,
-    ): GameplayCommandDelivery => {
+    (kind: "answer" | "skip", text?: string): GameplayCommandDelivery => {
       const token = {};
       const sentRoundId = roundId;
       const sentItemIndex = itemIndex;
@@ -460,19 +473,30 @@ export function BombGameplayPanel({
   );
 
   const submitAnswer = useCallback(
-    (value: string) => {
+    (value: string, alternatives: string[] = []) => {
       const trimmed = value.trim();
       if (!trimmed || !answerEnabled || sendingRef.current) return;
       sendingRef.current = true;
       setSending(true);
       setNotice(undefined);
+      // The speech engine's runners-up travel with the answer, and the server
+      // judges them against the authored list — the phone never learns what is
+      // accepted. A typed answer carries none.
+      const heardToo = alternatives
+        .map((alternative) => alternative.trim())
+        .filter((alternative) => alternative && alternative !== trimmed);
       try {
         gameplayCommand(
           "gameplay-command",
           {
             roundId,
             commandType: "submit-answer",
-            payload: { answer: trimmed },
+            payload: {
+              answer: trimmed,
+              ...(heardToo.length
+                ? { alternativesJson: JSON.stringify(heardToo) }
+                : {}),
+            },
           },
           follow("answer", trimmed),
         );
@@ -594,61 +618,65 @@ export function BombGameplayPanel({
   }
 
   if (phone) {
+    const opponentTeamId = snapshot?.teams.find(
+      (team) => team.active && team.id !== activeTeamId,
+    )?.id;
+    const rejected = notice === "incorrect" || notice === "rejected";
     return (
       <ChallengeFrame
         compact
-        title={`السؤال ${Math.min(itemIndex + 1, itemCount)} من ${itemCount}`}
+        title="القنبلة عندك!"
+        scope={runtimeScopeName(runtime)}
         aside={
-          // The one authoritative clock, from the session's own TeamClock. It
-          // is compact here and dramatic on the wall; neither counts locally.
+          // The one authoritative clock, from the session's own TeamClock,
+          // worn on the bomb. Neither surface counts locally.
           <output
             data-testid="bomb-phone-clock"
-            aria-label="الوقت المتبقي لفريقكم"
-            className={cn(
-              // Bomb draws its own chip because its clock is a team's, not an
-              // interaction's — but it grows and beats at `critical` exactly
-              // like the shared countdown, so the last seconds read the same
-              // in every mechanic. Silent here too: the room's screen sounds.
-              "akwaan-numeral inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-sm font-black tabular-nums transition-all duration-base ease-akwaan",
-              clockUrgency === "critical" || clockUrgency === "expired"
-                ? "border-destructive/50 bg-destructive/10 text-destructive"
-                : clockUrgency === "warning"
-                  ? "border-warning bg-warning-subtle text-foreground"
-                  : "border-border bg-muted/60 text-foreground",
-              clockUrgency === "critical" &&
-                "scale-110 border-2 px-3.5 py-1.5 text-base shadow-[0_3px_0_hsl(var(--brand-navy))]",
-              clockUrgency === "expired" && "border-2",
-            )}
             data-urgency={clockUrgency}
-          >
-            {clockUrgency !== "calm" && (
-              <AlarmClock
-                className={cn(
-                  "shrink-0",
-                  clockUrgency === "critical" ? "size-5" : "size-3.5",
-                )}
-                aria-hidden
-              />
+            aria-label={`باقي ${clockSeconds} ثانية على القنبلة`}
+            className={cn(
+              "relative block size-24 shrink-0 transition-transform duration-base ease-akwaan",
+              clockUrgency === "critical" && "scale-110",
             )}
+          >
+            <BombGraphic
+              urgency={clockUrgency}
+              className="absolute inset-0 size-full"
+            />
             <span
               className={cn(
-                clockUrgency === "critical" &&
-                  "akwaan-countdown-beat text-xl leading-none",
+                "akwaan-numeral absolute inset-x-0 top-[36%] text-center text-[29px] font-bold leading-none text-white",
+                clockUrgency === "critical" && "akwaan-countdown-beat",
               )}
             >
-              {clock.formatted}
+              {clockSeconds}
             </span>
           </output>
         }
         className="flex min-h-0 flex-1 flex-col"
       >
         <div dir="rtl" className="flex min-h-0 flex-1 flex-col gap-3">
-          {/* The wording, near the keyboard — text only. The image is the
-              room's; duplicating it here would cost reading time and turn the
-              controller back into a small television. */}
+          <p className="-mt-2 text-[13px] text-brand-slate">
+            ساعتك تمشي
+            {opponentTeamId && (
+              <>
+                {" "}
+                · خصمك باقي له <OpponentSeconds teamId={opponentTeamId} /> ث
+              </>
+            )}
+          </p>
+          {mediaType === "image" && rawMediaUrl && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={getMediaUrl(rawMediaUrl)}
+              alt={altText}
+              data-testid="bomb-phone-image"
+              className="h-[170px] w-full shrink-0 rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-wash object-contain"
+            />
+          )}
           <p
             data-testid="bomb-phone-prompt"
-            className="shrink-0 text-center text-base font-black leading-snug text-foreground"
+            className="shrink-0 text-center font-display text-xl font-extrabold leading-relaxed"
           >
             {prompt}
           </p>
@@ -656,118 +684,103 @@ export function BombGameplayPanel({
           {resolvingExpiration ? (
             <p
               role="status"
-              className="flex flex-1 items-center justify-center font-black text-muted-foreground"
+              className="flex flex-1 items-center justify-center text-center text-lg font-bold text-brand-plum"
             >
-              انتهى وقتكم. جارٍ حساب النتيجة…
+              انتهى وقتكم. نحسب النتيجة…
             </p>
           ) : (
             <form
               onSubmit={submit}
-              className="flex min-h-0 flex-1 flex-col"
+              className="flex min-h-0 flex-1 flex-col gap-3"
               data-testid="bomb-phone-controls"
             >
-              <div className="flex flex-1 flex-col justify-center gap-3">
-                <Input
-                  ref={answerInputRef}
-                  value={answer}
-                  onChange={(event) => {
-                    setAnswer(event.target.value);
-                    setNotice(undefined);
-                  }}
-                  placeholder="اكتب إجابتك"
-                  aria-label="إجابة القنبلة"
-                  autoComplete="off"
-                  disabled={!answerEnabled || sending}
-                  data-testid="bomb-phone-answer"
-                  className="h-16 rounded-[var(--radius)] border-2 text-center text-xl font-black focus-visible:border-brand-gold"
-                />
-                {notice && (
-                  <p
-                    role="status"
-                    data-testid="bomb-phone-answer-notice"
-                    className="text-center text-sm font-black text-destructive"
-                  >
-                    {ANSWER_NOTICES[notice]}
-                  </p>
-                )}
-                {voice.transcript && (
-                  <p className="text-sm font-bold text-muted-foreground" dir="rtl">
-                    «{voice.transcript}»
-                  </p>
-                )}
-                {voice.state !== "idle" && (
-                  <p
-                    role="status"
-                    data-testid="bomb-phone-voice-state"
-                    className={cn(
-                      "text-xs font-bold",
-                      voice.state === "listening"
-                        ? "text-destructive"
-                        : "text-muted-foreground",
-                    )}
-                  >
-                    {voiceMessage(voice.state, sending)}
-                  </p>
-                )}
-              </div>
+              {/* Under the picture and small: listening never takes its place. */}
+              {voice.state === "listening" && <AnswerListeningPill />}
+              {notice && (
+                <AnswerNote
+                  tone={rejected ? "rejected" : "info"}
+                  data-testid="bomb-phone-answer-notice"
+                >
+                  {notice === "incorrect" && missed ? (
+                    <>
+                      <span data-testid="bomb-phone-missed-answer">
+                        «{missed}»
+                      </span>{" "}
+                      · {ANSWER_NOTICES[notice]}
+                    </>
+                  ) : (
+                    ANSWER_NOTICES[notice]
+                  )}
+                </AnswerNote>
+              )}
+              {(voice.muted ||
+                (voice.state !== "idle" && voice.state !== "listening")) && (
+                <AnswerNote tone="info" data-testid="bomb-phone-voice-state">
+                  {voice.transcript ? `«${voice.transcript}» · ` : ""}
+                  {voiceMessage(voice.state, sending, voice.muted)}
+                </AnswerNote>
+              )}
+              <div className="flex-1" />
 
               <MobileActionArea>
-                <div className="flex items-center gap-2">
-                  <Button
+                <AnswerEntry
+                  inputRef={answerInputRef}
+                  value={answer}
+                  onChange={(value) => {
+                    setAnswer(value);
+                    setNotice(undefined);
+                  }}
+                  disabled={!answerEnabled || sending}
+                  mic={
+                    voice.muted
+                      ? "muted"
+                      : voice.state === "listening"
+                        ? "listening"
+                        : voice.state === "processing"
+                          ? "processing"
+                          : voice.state === "unsupported"
+                            ? "unsupported"
+                            : "idle"
+                  }
+                  onMic={voice.toggleMute}
+                  micDisabled={!answerEnabled || sending}
+                  inputTestId="bomb-phone-answer"
+                  micTestId="bomb-phone-voice"
+                />
+                <div className="flex gap-2.5">
+                  <button
+                    type="button"
+                    disabled={!canSkip || sending || connection !== "connected"}
+                    onClick={skip}
+                    data-testid="bomb-phone-skip"
+                    className="min-h-[62px] shrink-0 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-[15px] font-bold disabled:opacity-60"
+                  >
+                    تخطي <bdi dir="ltr">−5</bdi> ث
+                  </button>
+                  <button
                     type="submit"
-                    size="lg"
                     disabled={
                       !canSubmit ||
                       sending ||
                       !answer.trim() ||
                       connection !== "connected"
                     }
+                    aria-busy={sending}
                     data-testid="bomb-phone-submit"
-                    className="h-14 flex-1 text-base font-black"
-                  >
-                    <Send className="size-4" aria-hidden />
-                    {sending ? "جارٍ الإرسال…" : "إرسال"}
-                  </Button>
-                  {/* Secondary on purpose: typing is the primary path, and the
-                      microphone sits beside it rather than dominating. */}
-                  <Button
-                    type="button"
-                    variant={voice.state === "listening" ? "destructive" : "outline"}
-                    disabled={
-                      !answerEnabled ||
-                      sending ||
-                      voice.state === "processing" ||
-                      voice.state === "unsupported"
-                    }
-                    onClick={() =>
-                      voice.state === "listening" ? voice.stop("idle") : voice.start()
-                    }
-                    aria-label={
-                      voice.state === "listening" ? "إيقاف الاستماع" : "الإجابة بالصوت"
-                    }
-                    data-testid="bomb-phone-voice"
-                    className="size-14 shrink-0 rounded-full"
-                  >
-                    {voice.state === "listening" ? (
-                      <Square className="size-5 fill-current" aria-hidden />
-                    ) : voice.state === "processing" ? (
-                      <Loader2 className="size-5 animate-spin" aria-hidden />
-                    ) : (
-                      <Mic className="size-5" aria-hidden />
+                    className={cn(
+                      "min-h-[62px] flex-1 rounded-full border-[3px] border-[hsl(var(--brand-navy))] font-display text-xl font-extrabold",
+                      // Gold once there is something to send; lavender until then.
+                      answer.trim()
+                        ? "bg-[hsl(var(--brand-gold))]"
+                        : "bg-brand-wash text-brand-plum",
+                      answer.trim() &&
+                        !sending &&
+                        "shadow-[4px_5px_0_hsl(var(--brand-navy))]",
                     )}
-                  </Button>
+                  >
+                    {sending ? "نرسلها…" : "إرسال"}
+                  </button>
                 </div>
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={!canSkip || sending || connection !== "connected"}
-                  onClick={skip}
-                  data-testid="bomb-phone-skip"
-                  className="h-12 w-full font-black"
-                >
-                  <SkipForward className="size-4" aria-hidden />
-                  تخطّي (-5 ثوانٍ)
-                </Button>
               </MobileActionArea>
             </form>
           )}
@@ -776,210 +789,450 @@ export function BombGameplayPanel({
     );
   }
 
+  const question =
+    mediaType === "image" && rawMediaUrl ? (
+      <BombItemImage
+        key={rawMediaUrl}
+        url={getMediaUrl(rawMediaUrl)}
+        altText={altText}
+      />
+    ) : mediaType === "audio" && rawMediaUrl ? (
+      <BombItemAudio key={rawMediaUrl} url={getMediaUrl(rawMediaUrl)} />
+    ) : null;
+
+  // Who plays for each side: the holder the team chose, when the server says.
+  const holders = readBombHolders(runtime.modeState);
+  const playerOf = (teamId: string) => {
+    const id =
+      teamId === activeTeamId && round?.activeParticipantId
+        ? round.activeParticipantId
+        : holders[teamId];
+    return snapshot?.participants.find((person) => person.id === id)
+      ?.displayName;
+  };
+  const stageTeams = (snapshot?.teams ?? []).filter((team) => team.active);
+  // With a picture the card stacks: the bomb and the question on one line,
+  // the picture under them at full width. Side by side, the picture and the
+  // bomb left the question a column one word wide.
+  const withPicture = phase === "presenting" && Boolean(question);
+  const activePlayer = activeTeamId ? playerOf(activeTeamId) : undefined;
+
   return (
-    <section className="space-y-5 rounded-[var(--radius)] border bg-card p-5">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="flex items-center gap-2 text-xl font-semibold">
-          <Bomb className="size-5 text-destructive" aria-hidden />
-          Bomb
-        </h3>
-        <output
-          data-testid="bomb-stage-clock"
-          data-urgency={clockUrgency}
+    <section
+      dir="rtl"
+      data-testid="bomb-stage"
+      className="flex min-h-0 flex-1 flex-col gap-[18px] text-[hsl(var(--brand-navy))]"
+    >
+      <ChallengeContextStrip
+        {...(context.eyebrow ? { eyebrow: context.eyebrow } : {})}
+        title={context.title ?? "القنبلة"}
+        aside={
+          <span className="text-base font-bold lg:text-lg">
+            اللي تخلص ساعته والقنبلة عنده يخسر
+          </span>
+        }
+      />
+
+      <div className="grid min-h-0 flex-1 gap-6 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)_minmax(0,300px)]">
+        {stageTeams.map((team, index) => (
+          <BombSide
+            key={team.id}
+            teamId={team.id}
+            teamName={team.name}
+            dotClass={teamIdentityOf(team.id, snapshot?.teams ?? []).dot}
+            {...(playerOf(team.id) ? { playerName: playerOf(team.id)! } : {})}
+            holding={team.id === activeTeamId}
+            className={index === 0 ? "lg:order-1" : "lg:order-3"}
+          />
+        ))}
+
+        <main
           className={cn(
-            // Same box rules as every room countdown, lower on a 720p screen.
-            "akwaan-numeral akwaan-stage-countdown akwaan-stage-countdown-digits inline-flex items-center gap-2.5 rounded-full border-2 px-6 font-black tabular-nums transition-colors duration-fast ease-akwaan",
-            BOMB_STAGE_TONE[clockUrgency],
+            "flex min-h-[360px] flex-col items-center gap-6 rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper px-7 py-[22px] order-first lg:order-2",
+            withPicture ? "gap-5" : "lg:flex-row",
+            scopeHostClass(phase === "presenting" ? scopeName : undefined),
           )}
-          aria-label={`${activeTeam?.name ?? "Active team"} remaining Bomb time`}
-          aria-live="off"
         >
-          <Bomb className="size-8 shrink-0" aria-hidden />
-          {clockUrgency === "warning" || clockUrgency === "critical" ? (
-            <AlarmClock className="size-7 shrink-0" aria-hidden />
-          ) : null}
-          <span
+          <ScopeTab name={phase === "presenting" ? scopeName : undefined} />
+          {withPicture && (
+            <div className="order-2 flex w-full min-h-0 flex-1 items-center">
+              {question}
+            </div>
+          )}
+          <div
             className={cn(
-              "inline-block min-w-[3.5ch] text-center",
-              clockUrgency === "critical" && "akwaan-countdown-beat",
+              "flex min-w-0 flex-1 flex-col items-center gap-[18px] text-center",
+              withPicture &&
+                "order-1 w-full flex-none flex-row justify-center gap-6 text-start",
             )}
           >
-            {clock.formatted}
-          </span>
-        </output>
-        {/* The room's only clock in Bomb, so the room's sound switch lives here
-            too — a Match that opens on Bomb would otherwise have none. */}
-        {countdownSurface === "stage" && <CountdownSoundToggle />}
-        <p className="text-sm text-muted-foreground">
-          Item {Math.min(itemIndex + 1, itemCount)} of {itemCount}
-        </p>
-      </header>
-
-      {phase === "presenting" ? (
-        mediaType === "image" && rawMediaUrl ? (
-          <div className="space-y-4">
-            <div className="space-y-1 text-center">
-              <p className="text-2xl font-bold">{prompt}</p>
-              <p className="text-sm text-muted-foreground">
-                Active team: {activeTeam?.name ?? "—"}
-              </p>
-            </div>
-            <BombItemImage
-              key={rawMediaUrl}
-              url={getMediaUrl(rawMediaUrl)}
-              altText={altText}
-            />
-          </div>
-        ) : mediaType === "audio" && rawMediaUrl ? (
-          <div className="space-y-4">
-            <div className="space-y-1 text-center">
-              <p className="text-2xl font-bold">{prompt}</p>
-              <p className="text-sm text-muted-foreground">
-                Active team: {activeTeam?.name ?? "—"}
-              </p>
-            </div>
-            <BombItemAudio
-              key={rawMediaUrl}
-              url={getMediaUrl(rawMediaUrl)}
-            />
-          </div>
-        ) : (
-          <div className="space-y-4">
-            <div className="text-center">
-              <p className="text-sm text-muted-foreground">
-                Active team: {activeTeam?.name ?? "—"}
-              </p>
-            </div>
-            <BombItemText
-              key={prompt}
-              prompt={prompt}
-            />
-          </div>
-        )
-      ) : (
-        <p className="rounded-lg bg-muted p-6 text-center font-medium">
-          This Bomb question is complete. The host can complete the round and
-          start the next question.
-        </p>
-      )}
-      {resolvingExpiration && (
-        <p
-          role="status"
-          className="rounded-lg bg-muted p-4 text-center font-medium"
-        >
-          Time is up. Resolving the Bomb result…
-        </p>
-      )}
-      {(canSubmit || canSkip) &&
-        phase === "presenting" &&
-        !resolvingExpiration &&
-        snapshot?.status === "active" && (
-          <div className="space-y-4">
-            <div className="flex flex-col items-center gap-3 rounded-[var(--radius)] bg-muted/60 p-4 text-center">
-              <Button
-                type="button"
-                size="lg"
-                className="size-20 rounded-full"
-                variant={
-                  voice.state === "listening" ? "destructive" : "default"
-                }
-                disabled={
-                  !answerEnabled ||
-                  voice.state === "processing" ||
-                  voice.state === "unsupported"
-                }
-                onClick={() =>
-                  voice.state === "listening"
-                    ? voice.stop("idle")
-                    : voice.start()
-                }
-                aria-label={
-                  voice.state === "listening"
-                    ? "إيقاف الاستماع"
-                    : "الإجابة بالصوت"
-                }
-              >
-                {voice.state === "listening" ? (
-                  <Square className="size-8 fill-current" aria-hidden />
-                ) : voice.state === "processing" ? (
-                  <Loader2 className="size-9 animate-spin" aria-hidden />
-                ) : (
-                  <Mic className="size-9" aria-hidden />
+            <div className="relative inline-flex shrink-0 items-center gap-2">
+              <output
+                data-testid="bomb-stage-clock"
+                data-urgency={clockUrgency}
+                aria-label={`الوقت المتبقي لـ${activeTeam?.name ?? "الفريق"}`}
+                aria-live="off"
+                className={cn(
+                  "relative block shrink-0",
+                  withPicture ? "size-[150px]" : "size-[180px] lg:size-[220px]",
                 )}
-              </Button>
-              {voice.state === "listening" && (
+              >
+                <BombGraphic
+                  urgency={clockUrgency}
+                  className="absolute inset-0 size-full"
+                />
                 <span
-                  className="inline-flex items-center gap-2 font-medium text-destructive"
-                  role="status"
+                  className={cn(
+                    "akwaan-numeral absolute inset-x-0 top-[36%] text-center font-bold leading-none text-white",
+                    withPicture ? "text-[44px]" : "text-5xl lg:text-[66px]",
+                    clockUrgency === "critical" && "akwaan-countdown-beat",
+                  )}
                 >
-                  <span className="size-3 animate-pulse rounded-full bg-destructive" />
-                  {VOICE_MESSAGES.listening}
+                  {clockSeconds}
                 </span>
-              )}
-              {voice.transcript && (
-                <p
-                  className="text-lg font-semibold"
-                  dir="rtl"
-                  aria-live="polite"
-                >
-                  «{voice.transcript}»
-                </p>
-              )}
-              {voice.state !== "idle" && voice.state !== "listening" && (
-                <p
-                  className={
-                    voice.state === "recognized"
-                      ? "text-sm text-primary"
-                      : "text-sm text-muted-foreground"
-                  }
-                  role="status"
-                >
-                  {voiceMessage(voice.state, sending)}
-                </p>
-              )}
+                {/* The exact minutes and seconds, for anybody reading it aloud. */}
+                <span className="sr-only">{clock.formatted}</span>
+              </output>
+              {/* The room's only clock in Bomb, so the room's sound switch
+                  lives here too. */}
+              {countdownSurface === "stage" && <CountdownSoundToggle />}
             </div>
-            <form onSubmit={submit} className="flex flex-col gap-3 sm:flex-row">
-              <Input
-                ref={answerInputRef}
-                value={answer}
-                onChange={(event) => setAnswer(event.target.value)}
-                placeholder="اكتب إجابتك"
-                aria-label="Bomb answer"
-                autoComplete="off"
-                disabled={!answerEnabled}
-              />
-              <Button
-                type="submit"
-                disabled={
-                  !canSubmit || !answer.trim() || connection !== "connected"
-                }
-              >
-                <Send className="size-4" aria-hidden />
-                Submit
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                disabled={!canSkip || connection !== "connected"}
-                onClick={skip}
-              >
-                <SkipForward className="size-4" aria-hidden />
-                Skip (-5s)
-              </Button>
-            </form>
+            <div
+              className={cn(
+                "flex flex-col items-center gap-[18px]",
+                withPicture && "min-w-0 items-start gap-2",
+              )}
+            >
+              {phase === "presenting" ? (
+                <h1
+                  data-testid="bomb-stage-prompt"
+                  className={cn(
+                    "font-display text-3xl font-extrabold leading-normal",
+                    !withPicture && "lg:text-4xl lg:leading-normal",
+                  )}
+                >
+                  <BidiText>{prompt}</BidiText>
+                </h1>
+              ) : (
+                <p className="rounded-[18px] border-[3px] border-dashed border-brand-dash bg-white px-6 py-4 text-xl font-bold text-brand-plum">
+                  خلص هذا السؤال. نجهّز اللي بعده…
+                </p>
+              )}
+              {resolvingExpiration && (
+                <p
+                  role="status"
+                  className="rounded-[18px] border-[3px] border-dashed border-brand-dash bg-white px-6 py-3 text-xl font-bold text-brand-plum"
+                >
+                  انتهى الوقت. نحسب النتيجة…
+                </p>
+              )}
+              <p className="text-base font-semibold text-brand-slate">
+                السؤال{" "}
+                <span className="akwaan-numeral">
+                  {Math.min(itemIndex + 1, itemCount)}
+                </span>{" "}
+                من <span className="akwaan-numeral">{itemCount}</span>
+              </p>
+            </div>
           </div>
-        )}
+        </main>
+      </div>
+
+      {activePlayer && phase === "presenting" && !resolvingExpiration && (
+        <p className="text-[17px] font-semibold text-brand-slate">
+          {activePlayer} يجاوب من جواله…
+        </p>
+      )}
+
+      <div className="flex flex-col gap-6">
+        {(canSubmit || canSkip) &&
+          phase === "presenting" &&
+          !resolvingExpiration &&
+          snapshot?.status === "active" && (
+            <div className="space-y-4">
+              <div className="flex flex-col items-center gap-3 rounded-[18px] bg-brand-lavender p-4 text-center">
+                <Button
+                  type="button"
+                  size="lg"
+                  className="size-20 rounded-full"
+                  variant={voice.muted ? "outline" : "default"}
+                  disabled={
+                    !answerEnabled ||
+                    voice.state === "processing" ||
+                    voice.state === "unsupported"
+                  }
+                  onClick={voice.toggleMute}
+                  aria-label={voice.muted ? "رجّع السماع" : "اكتم المايك"}
+                >
+                  {voice.muted ? (
+                    <MicOff className="size-9" aria-hidden />
+                  ) : voice.state === "processing" ? (
+                    <Loader2 className="size-9 animate-spin" aria-hidden />
+                  ) : (
+                    <Mic className="size-9" aria-hidden />
+                  )}
+                </Button>
+                {voice.state === "listening" && (
+                  <span
+                    className="inline-flex items-center gap-2 font-medium text-foreground"
+                    role="status"
+                  >
+                    <span className="size-3 animate-pulse rounded-full bg-destructive" />
+                    {VOICE_MESSAGES.listening}
+                  </span>
+                )}
+                {voice.transcript && (
+                  <p className="text-lg font-semibold" aria-live="polite">
+                    «{voice.transcript}»
+                  </p>
+                )}
+                {(voice.muted ||
+                  (voice.state !== "idle" && voice.state !== "listening")) && (
+                  <p
+                    className={
+                      voice.state === "recognized" && !voice.muted
+                        ? "text-sm text-primary"
+                        : "text-sm text-muted-foreground"
+                    }
+                    role="status"
+                  >
+                    {voiceMessage(voice.state, sending, voice.muted)}
+                  </p>
+                )}
+              </div>
+              <form
+                onSubmit={submit}
+                className="flex flex-col gap-3 sm:flex-row"
+              >
+                <Input
+                  ref={answerInputRef}
+                  value={answer}
+                  onChange={(event) => setAnswer(event.target.value)}
+                  placeholder="اكتب إجابتك"
+                  aria-label="إجابة القنبلة"
+                  autoComplete="off"
+                  disabled={!answerEnabled}
+                />
+                <Button
+                  type="submit"
+                  disabled={
+                    !canSubmit || !answer.trim() || connection !== "connected"
+                  }
+                >
+                  <Send className="size-4" aria-hidden />
+                  إرسال
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={!canSkip || connection !== "connected"}
+                  onClick={skip}
+                >
+                  <SkipForward className="size-4" aria-hidden />
+                  تخطّي (-5 ثوان)
+                </Button>
+              </form>
+            </div>
+          )}
+      </div>
     </section>
   );
 }
 
+/** The other side's remaining seconds, for the holder's own phone. */
+function OpponentSeconds({ teamId }: { teamId: string }) {
+  const clock = useTeamClockDisplay(teamId);
+  return (
+    <span className="akwaan-numeral">
+      {countdownSeconds(clock.remainingMs)}
+    </span>
+  );
+}
+
+function readBombHolders(modeState: unknown): Record<string, string> {
+  const raw = (modeState as { holderSetupJson?: unknown } | undefined)
+    ?.holderSetupJson;
+  if (typeof raw !== "string") return {};
+  try {
+    const parsed = JSON.parse(raw) as {
+      teams?: Array<{ teamId?: string; holderParticipantId?: string | null }>;
+    };
+    return Object.fromEntries(
+      (parsed.teams ?? [])
+        .filter((team) => team.teamId && team.holderParticipantId)
+        .map((team) => [team.teamId!, team.holderParticipantId!]),
+    );
+  } catch {
+    return {};
+  }
+}
+
 /**
- * The room's Bomb clock, in the same four states every countdown uses. It was
- * red from the first second, which left the last five nowhere to go.
+ * One side of the Bomb: the player, their team, and that team's own clock.
+ *
+ * Each team's clock runs only while it holds the bomb and never resets, so both
+ * are on the wall the whole time: the holder's in gold and moving, the other
+ * side's white and standing still.
  */
-const BOMB_STAGE_TONE = {
-  calm: "border-destructive/30 bg-destructive/10 text-destructive",
-  warning: "border-warning bg-warning-subtle text-foreground",
-  critical: "border-sem-error bg-sem-error text-white",
-  expired: "border-sem-error/50 bg-muted text-sem-error",
-} as const;
+function BombSide({
+  teamId,
+  teamName,
+  dotClass,
+  playerName,
+  holding,
+  className,
+}: {
+  teamId: string;
+  teamName: string;
+  dotClass: string;
+  playerName?: string;
+  holding: boolean;
+  className?: string;
+}) {
+  const clock = useTeamClockDisplay(teamId);
+  const seconds = countdownSeconds(clock.remainingMs);
+  return (
+    <div
+      data-testid={`bomb-side-${teamId}`}
+      data-holding={holding ? "true" : "false"}
+      className={cn(
+        "flex flex-col items-center justify-center gap-3 rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] px-[18px] py-[22px]",
+        holding
+          ? "bg-[#FFFBF0] shadow-[7px_8px_0_hsl(var(--brand-navy))]"
+          : "bg-brand-paper",
+        className,
+      )}
+    >
+      <svg aria-hidden viewBox="0 0 40 40" className="size-[84px] shrink-0">
+        <circle
+          cx="20"
+          cy="20"
+          r="16"
+          fill={holding ? "hsl(var(--brand-gold))" : "#F1DCEC"}
+          stroke="hsl(var(--brand-navy))"
+          strokeWidth="3.5"
+        />
+        <ellipse
+          cx="15"
+          cy="18.5"
+          rx="2.3"
+          ry="3.4"
+          fill="hsl(var(--brand-navy))"
+        />
+        <ellipse
+          cx="25"
+          cy="18.5"
+          rx="2.3"
+          ry="3.4"
+          fill="hsl(var(--brand-navy))"
+        />
+        <path
+          d="M16 25.5 Q20 28.5 24 25.5"
+          fill="none"
+          stroke="hsl(var(--brand-navy))"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+      </svg>
+      {playerName && (
+        <span className="font-display text-3xl font-black [overflow-wrap:anywhere]">
+          {playerName}
+        </span>
+      )}
+      <span
+        className={cn(
+          "inline-flex items-center gap-2 font-bold",
+          playerName ? "text-[17px]" : "font-display text-2xl font-extrabold",
+        )}
+      >
+        <span
+          aria-hidden
+          className={cn(
+            "size-3.5 flex-none rounded-full border-2 border-[hsl(var(--brand-navy))]",
+            dotClass,
+          )}
+        />
+        {teamName}
+      </span>
+      <div
+        role="timer"
+        data-testid={`bomb-team-clock-${teamId}`}
+        aria-label={`ساعة ${teamName}: ${seconds} ثانية`}
+        className={cn(
+          "flex flex-col items-center rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] px-[22px] py-2",
+          holding
+            ? "bg-[hsl(var(--brand-gold))] shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+            : "bg-white",
+        )}
+      >
+        <span
+          dir="ltr"
+          className="akwaan-numeral text-[54px] font-bold leading-[1.1]"
+        >
+          {seconds}
+        </span>
+        <span className="text-sm font-bold">
+          {holding ? "ساعته تمشي" : "ساعته واقفة"}
+        </span>
+      </div>
+      {holding ? (
+        <span className="inline-flex min-h-10 -rotate-3 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-[18px] text-lg font-extrabold">
+          القنبلة عنده
+        </span>
+      ) : (
+        <span className="inline-flex min-h-10 items-center rounded-full border-2 border-dashed border-brand-dash bg-white px-[18px] text-[17px] font-semibold text-brand-plum">
+          ينتظر دوره
+        </span>
+      )}
+    </div>
+  );
+}
+
+/** The bomb itself, with the holder's remaining time as a ring on its face. */
+function BombGraphic({
+  urgency,
+  className,
+}: {
+  urgency: "calm" | "warning" | "critical" | "expired";
+  className?: string;
+}) {
+  const hot = urgency === "critical" || urgency === "expired";
+  return (
+    <svg aria-hidden viewBox="0 0 120 120" className={className}>
+      <path
+        d="M74 26 Q84 10 98 14"
+        fill="none"
+        stroke="hsl(var(--brand-navy))"
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M0 -10 Q1.8 -1.8 10 0 Q1.8 1.8 0 10 Q-1.8 1.8 -10 0 Q-1.8 -1.8 0 -10Z"
+        transform="translate(102 13) scale(1.3)"
+        fill={hot ? "hsl(var(--sem-error))" : "hsl(var(--brand-gold))"}
+        stroke="hsl(var(--brand-navy))"
+        strokeWidth="2"
+      />
+      <rect
+        x="56"
+        y="20"
+        width="24"
+        height="16"
+        rx="5"
+        fill="hsl(var(--brand-navy))"
+      />
+      <circle cx="62" cy="72" r="44" fill="hsl(var(--brand-navy))" />
+      <circle
+        cx="62"
+        cy="72"
+        r="35"
+        fill="none"
+        stroke={hot ? "hsl(var(--sem-error))" : "hsl(var(--brand-gold))"}
+        strokeWidth="5"
+        strokeDasharray="150 220"
+        strokeLinecap="round"
+        transform="rotate(-90 62 72)"
+      />
+    </svg>
+  );
+}

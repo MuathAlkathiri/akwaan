@@ -99,6 +99,11 @@ const ISSUES: Record<string, SetupIssue> = {
     message: "فيه مباراة قائمة لهذه الجلسة أصلاً.",
     scope: "match",
   },
+  MATCH_TOKEN_REQUIRED: {
+    message:
+      "ما بقى لك مباريات. إذا عندك كود حطه من رصيد المباريات فوق، وإذا تبي أكثر كلمنا من الرئيسية.",
+    scope: "match",
+  },
   MATCH_REQUIRES_TWO_TEAMS: {
     message: "المباراة تحتاج فريقين نشطين بالضبط.",
     scope: "match",

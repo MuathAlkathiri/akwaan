@@ -19,7 +19,7 @@ import { toSafeQuestionMedia } from './safe-question-media';
 import { ContentItemMedia } from '../../world-content/domain/world-content.types';
 
 export const RYO_MODE_KEY = 'read-your-opponent';
-export const RYO_TIMER_SECONDS = 25;
+export const RYO_TIMER_SECONDS = 60;
 
 /**
  * Shortest gap between two accepted audio replays, in seconds.
@@ -372,6 +372,16 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
    * player gives lands on the question they actually saw rather than on
    * whatever the runtime has moved to since.
    */
+  contentItemIds: (runtimeState) => {
+    try {
+      const items = parse<{ id?: string }[]>(runtimeState.itemsJson, 'items');
+      return items
+        .map((item) => item?.id)
+        .filter((id): id is string => typeof id === 'string' && Boolean(id));
+    } catch {
+      return [];
+    }
+  },
   currentContentItemId: (runtimeState, roundState) => {
     try {
       const items = parse<{ id?: string }[]>(runtimeState.itemsJson, 'items');

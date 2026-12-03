@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { ChallengeCountdown } from "../match/components/challenge-countdown";
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import { runtimeScopeName } from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
@@ -125,6 +126,7 @@ export function LaqathaGameplayPanel({
 
   return (
     <ChallengeFrame
+      scope={view.phase === "completed" ? undefined : runtimeScopeName(runtime)}
       {...(phone ? {} : { eyebrow: LAQATHA_CHALLENGE_NAME })}
       compact={phone}
       title={

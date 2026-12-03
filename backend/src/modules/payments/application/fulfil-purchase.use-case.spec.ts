@@ -7,6 +7,7 @@ import {
   PurchaseIntent,
   PurchaseIntentRepository,
 } from '../persistence/purchase-intent.repository';
+import { DiscountCodeRepository } from '../persistence/discount-code.repository';
 
 /**
  * The line between a paid charge and a granted Match.
@@ -15,7 +16,7 @@ import {
  * provider's own word. The webhook body is a POST from the open internet; the
  * pack's listed price is the only authority on what a pack costs.
  */
-const FIVE = tokenPackById('five')!;
+const FIVE = tokenPackById('six')!;
 
 const payment = (over: Partial<VerifiedPayment> = {}): VerifiedPayment => ({
   providerPaymentId: 'pay_123',
@@ -48,6 +49,7 @@ const deliver = (
 ) => {
   const grant = jest.fn().mockResolvedValue({});
   const markFulfilled = jest.fn().mockResolvedValue(undefined);
+  const countRedemption = jest.fn().mockResolvedValue(undefined);
   const provider: PaymentProvider = {
     key: 'moyasar',
     start: jest.fn(),
@@ -62,10 +64,12 @@ const deliver = (
       markFulfilled,
       record: jest.fn(),
     } as unknown as PurchaseIntentRepository,
+    { countRedemption } as unknown as DiscountCodeRepository,
   );
   return {
     grant,
     markFulfilled,
+    countRedemption,
     run: () => useCase.fromWebhook({ rawBody: '{}', headers: {} }),
   };
 };
@@ -100,7 +104,7 @@ describe('turning a paid charge into tokens', () => {
     // The attack this exists for: start the cheapest charge, hand back a body
     // naming the largest pack.
     const { run, grant } = deliver(
-      payment({ amountHalalas: tokenPackById('single')!.priceHalalas }),
+      payment({ amountHalalas: tokenPackById('three')!.priceHalalas }),
     );
     await expect(run()).rejects.toBeInstanceOf(PaymentError);
     expect(grant).not.toHaveBeenCalled();
@@ -133,7 +137,7 @@ describe('turning a paid charge into tokens', () => {
     // The whole reason the intent exists: a forged body naming another account
     // and a larger pack must change neither.
     const { run, grant } = deliver(
-      payment({ metadata: { accountId: 'someone-else', packId: 'fifteen' } }),
+      payment({ metadata: { accountId: 'someone-else', packId: 'six' } }),
     );
     await run();
     expect(grant).toHaveBeenCalledWith(
@@ -183,6 +187,7 @@ describe('turning a paid charge into tokens', () => {
         markFulfilled: jest.fn(),
         record: jest.fn(),
       } as unknown as PurchaseIntentRepository,
+      { countRedemption: jest.fn() } as unknown as DiscountCodeRepository,
     );
     await expect(
       useCase.fromWebhook({ rawBody: '{}', headers: {} }),
@@ -243,6 +248,7 @@ describe('a delivery that is about the endpoint, not about money', () => {
         markFulfilled: jest.fn(),
         record: jest.fn(),
       } as unknown as PurchaseIntentRepository,
+      { countRedemption: jest.fn() } as unknown as DiscountCodeRepository,
     );
     return {
       grant,
@@ -304,6 +310,7 @@ describe('settling a charge the player came back with', () => {
         markFulfilled: jest.fn().mockResolvedValue(undefined),
         record: jest.fn(),
       } as unknown as PurchaseIntentRepository,
+      { countRedemption: jest.fn() } as unknown as DiscountCodeRepository,
     );
     return {
       grant,
@@ -371,7 +378,74 @@ describe('settling a charge the player came back with', () => {
   it('still refuses a charge that paid less than the pack costs', async () => {
     // The price check belongs to the shared core, so every route in gets it.
     const { run, grant } = returning(
-      payment({ amountHalalas: tokenPackById('single')!.priceHalalas }),
+      payment({ amountHalalas: tokenPackById('three')!.priceHalalas }),
+    );
+    await expect(run()).rejects.toBeInstanceOf(PaymentError);
+    expect(grant).not.toHaveBeenCalled();
+  });
+});
+
+describe('a charge that carried a discount code', () => {
+  const DISCOUNTED = FIVE.priceHalalas - 1000;
+
+  it('settles on the amount we opened it at, not the catalogue price', async () => {
+    // The whole point of the change: the intent is the authority on what this
+    // particular charge was supposed to cost.
+    const { run, grant } = deliver(
+      payment({ amountHalalas: DISCOUNTED }),
+      intentFor({ amountHalalas: DISCOUNTED, discountCode: 'AKWAAN20' }),
+    );
+    await run();
+    expect(grant).toHaveBeenCalledWith(
+      expect.objectContaining({ amount: FIVE.tokens }),
+    );
+  });
+
+  it('counts the redemption once the money is real', async () => {
+    const { run, countRedemption } = deliver(
+      payment({ amountHalalas: DISCOUNTED }),
+      intentFor({ amountHalalas: DISCOUNTED, discountCode: 'AKWAAN20' }),
+    );
+    await run();
+    expect(countRedemption).toHaveBeenCalledWith('AKWAAN20');
+  });
+
+  it('does not count it again for a charge already settled', async () => {
+    // Every provider delivers a webhook twice eventually. The second one must
+    // not spend another of a creator's allocation.
+    const { run, countRedemption } = deliver(
+      payment({ amountHalalas: DISCOUNTED }),
+      intentFor({
+        amountHalalas: DISCOUNTED,
+        discountCode: 'AKWAAN20',
+        fulfilledAt: new Date(),
+      }),
+    );
+    await run();
+    expect(countRedemption).not.toHaveBeenCalled();
+  });
+
+  it('counts nothing when no code was used', async () => {
+    const { run, countRedemption } = deliver(payment(), intentFor());
+    await run();
+    expect(countRedemption).not.toHaveBeenCalled();
+  });
+
+  it('still refuses a charge captured for a different amount than we opened', async () => {
+    const { run, grant } = deliver(
+      payment({ amountHalalas: 100 }),
+      intentFor({ amountHalalas: DISCOUNTED, discountCode: 'AKWAAN20' }),
+    );
+    await expect(run()).rejects.toMatchObject({
+      code: PAYMENT_ERRORS.AMOUNT_MISMATCH,
+    });
+    expect(grant).not.toHaveBeenCalled();
+  });
+
+  it('refuses a full-price charge redirected at a discounted intent', async () => {
+    const { run, grant } = deliver(
+      payment({ amountHalalas: FIVE.priceHalalas }),
+      intentFor({ amountHalalas: DISCOUNTED, discountCode: 'AKWAAN20' }),
     );
     await expect(run()).rejects.toBeInstanceOf(PaymentError);
     expect(grant).not.toHaveBeenCalled();

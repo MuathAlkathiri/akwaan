@@ -193,6 +193,26 @@ describe('ContentEngineReviewService enforcement characterization', () => {
     expect(detail.reviewEligibility.quickReview).toEqual({ eligible: true, reasons: [], eligibleWithMediaSteps: false, mediaSteps: [] });
   });
 
+  describe('quick review of a typed إكس أو item', () => {
+    const xoJob = { _id: 'job-1', mechanicKey: 'moving-xo', worldKey: 'puzzles', scopeKey: 'wordplay-letters', status: 'awaiting_review' };
+    const typed = (acceptedAnswers: unknown) => candidate({
+      humanAssessment: null, factVerification: { state: 'UNRESOLVED' },
+      draft: { prompt: { ar: 'خذ آخر حرف من اسم كل رسمة، بالترتيب من اليمين. وش الكلمة؟' }, answerPayload: { mode: 'match', acceptedAnswers } },
+    });
+    const reasons = async (current: Record<string, unknown>) =>
+      (await build({ current, jobOverride: xoJob }).service.detail('candidate-1')).reviewEligibility.quickReview.reasons;
+
+    it('takes accepted answers in place of options', async () => {
+      expect(await reasons(typed(['ذهب']))).not.toContain('خيارات الإجابة أو الإجابة الصحيحة غير مكتملة.');
+      expect(await reasons(typed(['ذهب']))).not.toContain('الإجابات المقبولة غير مكتملة.');
+    });
+
+    it('still refuses one with nothing to accept', async () => {
+      expect(await reasons(typed([]))).toContain('الإجابات المقبولة غير مكتملة.');
+      expect(await reasons(typed(['  ']))).toContain('الإجابات المقبولة غير مكتملة.');
+    });
+  });
+
   describe('quick review of a القنبلة item', () => {
     const bombJob = { _id: 'job-1', mechanicKey: 'bomb', worldKey: 'football', scopeKey: 'premier-league', status: 'awaiting_review' };
     const URL = `/uploads/world-content/content-items/engine-${'a'.repeat(64)}.jpg`;
@@ -210,24 +230,30 @@ describe('ContentEngineReviewService enforcement characterization', () => {
     const quick = async (current: Record<string, unknown>) =>
       (await build({ current, jobOverride: bombJob }).service.detail('candidate-1')).reviewEligibility.quickReview;
 
-    it('offers one click that also approves the image and acknowledges its unknown rights', async () => {
+    // Owner, 2026-11-28: uncleared rights warn rather than block, so the one
+    // click no longer has an acknowledgment to make and a web-search image is
+    // no longer sent to detailed review for its licence.
+    it('offers one click that also approves the image', async () => {
       expect(await quick(bomb())).toMatchObject({
         eligible: false,
         eligibleWithMediaSteps: true,
-        mediaSteps: [{ slotKey: 'item-image', review: true, acknowledgeRights: true }],
+        mediaSteps: [{ slotKey: 'item-image', review: true, acknowledgeRights: false }],
       });
     });
 
     it('asks only for what is still missing', async () => {
       const reviewed = { status: 'approved', assetUrl: URL, mediaReviewRevision: 1, actorId: 'a', actorEmail: 'a', at: 'x' };
-      expect((await quick(bomb({}, { review: reviewed }))).mediaSteps).toEqual([
-        { slotKey: 'item-image', review: false, acknowledgeRights: true },
-      ]);
+      expect((await quick(bomb({}, { review: reviewed }))).mediaSteps).toEqual([]);
+    });
+
+    it('takes a web-search image in one click like any other', async () => {
+      expect(await quick(bomb({}, { provenance: { acquisition: 'retrieve', provider: 'brave-search' } }))).toMatchObject({
+        eligibleWithMediaSteps: true,
+      });
     });
 
     it.each([
       ['an image a model saw the answer written in', { visualCheck: { status: 'leaks', evidence: 'HENRY 14' } }],
-      ['an image from a web search that states no licence', { provenance: { acquisition: 'retrieve', provider: 'brave-search' } }],
       ['blocked rights', { rights: { status: 'BLOCKED', source: 'media-rights' } }],
       ['no image at all', { status: 'planned', asset: null }],
     ])('sends %s to detailed review', async (_name, slotOver) => {
@@ -278,12 +304,25 @@ describe('ContentEngineReviewService enforcement characterization', () => {
 
   it.each([
     { findings: [{ code: 'DUPLICATE_IN_BATCH', severity: 'blocking', message: 'duplicate' }] },
-    { findings: [{ code: 'FAMILY_COMPLIANCE_UNVERIFIED', severity: 'warning', message: 'family' }] },
+    { findings: [{ code: 'FAMILY_COMPLIANCE_MISMATCH', severity: 'warning', message: 'family' }] },
     { factVerification: { state: 'UNSUPPORTED', claims: [{ state: 'UNSUPPORTED', evidence: [{ relation: 'contradicts' }] }] } },
   ])('blocks direct review for unresolved hard or exceptional findings %#', async (overrides) => {
     const { service } = build({ current: candidate(overrides) });
     expect((await service.detail('candidate-1')).reviewEligibility.quickReview.eligible).toBe(false);
     await expect(service.approve('candidate-1', { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW' }, actor)).rejects.toThrow();
+  });
+
+  it('keeps direct review open when a family simply has no automatic rule', async () => {
+    // Most families have none, so "unverified" is the ordinary state of a
+    // candidate, not an exception: the reviewer approving it is the manual
+    // check. A detected mismatch (above) still takes the full form.
+    const { service } = build({
+      current: candidate({
+        findings: [{ code: 'FAMILY_COMPLIANCE_UNVERIFIED', severity: 'warning', message: 'family' }],
+      }),
+    });
+    const { quickReview } = (await service.detail('candidate-1')).reviewEligibility;
+    expect(quickReview.reasons).not.toContain('تتطلب ملاءمة العائلة مراجعة تفصيلية.');
   });
 
   it('blocks direct review when live canonical compatibility fails', async () => {

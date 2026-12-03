@@ -6,6 +6,50 @@ Rapid-fire, high-pressure recognition. The clock is continuous; hesitation is pu
 ## Gameplay / Authoring Contract
 No extra reading. No complex inference. The prompt must be $<70$ chars. The image MUST be instantly clear.
 
+**The picture is the question; the prompt is a bare instruction** (owner, 2026-11-28).
+It never repeats what the picture shows and never adds a clue beside it — no
+epithet, no nickname, no hint of the era, the club or the arc. «في ناروتو، إيش
+اسم هذي الشخصية؟» is the whole prompt; «وميض كونوها الأصفر… مين؟» is not a Bomb
+prompt at all, because the clue belongs in the image or nowhere. A prompt that
+would still be answerable with the image removed is the wrong prompt.
+
+A season or a year in the prompt is **not** one of those clues, and it is
+asked for: it does not say who is pictured, it says which fact about them is
+being asked, and the owner's own example is «كم كم انتهت نتيجة الكلاسيكو عام
+2018-2019؟». An answer that can change — who someone plays for, who manages a
+club, who holds a record — must name its moment in the prompt, and repeat it
+in `timeAnchor`. «حاليًا» and «هذا الموسم» are still refused, because they pin
+nothing.
+
+A screen rule that blocked every four-digit number in a Bomb prompt was added
+on 2026-11-28 and credited to an owner decision that was never made. It
+refused most of two batches before the owner caught it on 2026-11-30. It is
+gone.
+
+**Never ask a pictured person which club, team or national side they belong
+to.** A photograph of a footballer or a coach is taken in their working clothes,
+so the badge is on the chest and the sponsor on the sleeve: the answer is
+printed inside the picture, and the visual check refuses every photograph of
+them in turn. On 2026-11-28 a whole champions-league batch came back with no
+pictures at all for this one reason — every suggestion refused with «the badge
+on the jacket displays Bayern München». Ask instead for what the person carries
+invisibly: their name, or their nationality («من أي بلد هذا المدرب؟» cleared on
+that same batch). A crest, a trophy or a stadium may still be asked which club
+it belongs to, because there the answer names the pictured thing itself rather
+than a second thing standing beside it.
+
+The ban held and the batches still came back empty, because a ban is not an
+instruction: on 2026-11-29 the champions-league batch produced two usable
+cards out of a full grid, and every lost one asked a photographed player or
+manager about a club. The generator was being asked to invent the wording
+while three of the example questions it is shown are exactly this shape. So
+where a family's picture is a person, the question
+is no longer the author's to write: the template in the Scope's catalogue
+carries the sentence («مين هذا اللاعب؟», «من أي بلد هذا اللاعب؟»), the author
+chooses only who is in the picture, and a prompt that comes back different is
+refused as `FIXED_PROMPT_NOT_USED`. Write the sentence the template gives,
+word for word.
+
 ## Item Structure
 1 Prompt (Text). Exactly 1 image.
 

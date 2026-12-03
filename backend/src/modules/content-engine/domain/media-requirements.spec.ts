@@ -19,21 +19,45 @@ describe('media requirements registry', () => {
     'any-scope',
   ];
 
-  it('governs exactly one mechanic the engine can generate — القنبلة — so no other candidate is retroactively gated', () => {
-    // The other generatable mechanics are text-only. One of them drifting into
-    // this registry would gate approval on an asset nobody is required to
-    // supply; this list changing is therefore a decision, not a side effect.
+  it('governs the two generatable mechanics that need a picture, so no other candidate is retroactively gated', () => {
+    // القنبلة needs one everywhere; إكس أو المتحرك only in the three Scopes
+    // that are visual by definition. The rest are text-only. One of them
+    // drifting into this registry would gate approval on an asset nobody is
+    // required to supply; this list changing is a decision, not a side effect.
     const governed = Object.keys(MECHANIC_ANSWER_MODES).filter((mechanicKey) =>
       scopes.some(
         (scopeKey) =>
           resolveMediaRequirements({ mechanicKey, scopeKey }).length > 0,
       ),
     );
-    expect(governed).toEqual(['bomb']);
+    expect(governed).toEqual(['bomb', 'moving-xo']);
+    expect(
+      resolveMediaRequirements({
+        mechanicKey: 'moving-xo',
+        scopeKey: 'numbers-estimation',
+      }),
+    ).toEqual([]);
   });
 
-  it('requires one real picture on every Bomb item, in every Scope', () => {
-    for (const scopeKey of scopes) {
+  it('draws the Bomb picture in عالم الألغاز, and finds it everywhere else', () => {
+    for (const scopeKey of [
+      'observation-illusions',
+      'wordplay-letters',
+      'numbers-estimation',
+      'assembly-rotation',
+      'paths-motion',
+      'spot-the-error',
+    ]) {
+      expect(
+        resolveMediaRequirements({ mechanicKey: 'bomb', scopeKey }).map(
+          (slot) => [slot.slotKey, slot.acquisition],
+        ),
+      ).toEqual([['item-image', ['upload', 'generate']]]);
+    }
+  });
+
+  it('requires one real picture on every Bomb item outside عالم الألغاز', () => {
+    for (const scopeKey of ['any-scope', 'football-clubs']) {
       expect(
         resolveMediaRequirements({ mechanicKey: 'bomb', scopeKey }),
       ).toEqual([
@@ -54,12 +78,14 @@ describe('media requirements registry', () => {
   it('versions the Bomb prompt apart from the other match mechanic', () => {
     // Two mechanics on one revision string would make a change to either look
     // like a change to both in every request hash and pinned plan.
-    expect(promptVersionFor('bomb')).toBe('bomb-v1');
+    expect(promptVersionFor('bomb')).toBe('bomb-v3');
     expect(promptVersionFor('combo')).toBe(PROMPT_VERSIONS.match);
     expect(promptVersionFor('combo')).toBe('combo-v1');
     expect(promptVersionFor('read-your-opponent')).toBe('mc-v2');
-    expect(promptVersionFor('closest')).toBe('closest-v2');
-    expect(promptVersionFor('top-5')).toBeUndefined();
+    expect(promptVersionFor('closest')).toBe('closest-v3');
+    // Generatable since 2026-11-30, and composed rather than authored: the
+    // version is what makes the request hash move when the composition does.
+    expect(promptVersionFor('top-5')).toBe('top5-v1');
   });
 
   it('leaves generator prompt versions untouched (queued jobs keep their provenance)', () => {
@@ -67,7 +93,7 @@ describe('media requirements registry', () => {
     // either of these two silently invalidates its provenance. Authoring a new
     // mechanic adds a key; it must never rewrite one of these.
     expect(PROMPT_VERSIONS.multiple_choice).toBe('mc-v2');
-    expect(PROMPT_VERSIONS.closest).toBe('closest-v2');
+    expect(PROMPT_VERSIONS.closest).toBe('closest-v3');
   });
 
   it('gives every authorable mechanic a prompt version', () => {

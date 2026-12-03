@@ -34,7 +34,14 @@ Avoid breaking the core experience of football.
 - Safety: distinguish men's, women's, youth, club, and national competitions;
   date all roster and record claims.
 - Presentation: broadcast-inspired frame, crowd sound profile, and match-clock pacing.
-- Signature mechanic: unassigned; the World is not launch-ready.
+- Signature mechanic: `top-5` (أفضل 5) — exclusive to this World and never on another
+  World's board.
+  Mechanic built: plugin, launcher and ChallengeType. Football-exclusive in the
+  local/dev runtime, 40 items, seven active Scopes; not deployed.
+- Board composition (roadmap §3.1, authoritative): four slots — this World's
+  Signature plus the Shared Core, `read-your-opponent` (اقرأ خصمك),
+  `closest` (مين أقرب) and `bomb` (القنبلة). The composition is the invariant,
+  not the slot numbers; nothing may key on a slot number.
 
 This World supplies presentation context only.
 

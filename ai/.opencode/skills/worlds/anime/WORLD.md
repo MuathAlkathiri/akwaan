@@ -34,8 +34,14 @@ Avoid breaking the core experience of anime.
 - Safety: enforce declared adaptation and spoiler boundaries.
 - Presentation: distinctive animation-inspired frame, energetic sound profile,
   and concise Arabic fandom vocabulary.
-- Signature mechanic: unassigned; this World is not launch-ready until one
-  exclusive auto-resolvable mechanic is approved.
+- Signature mechanic: `combo` (الكومبو) — exclusive to this World and never on another
+  World's board.
+  Mechanic built: plugin, launcher, content policy and ChallengeType.
+  84 authored items across all seven Scopes in the local/dev runtime; not deployed.
+- Board composition (roadmap §3.1, authoritative): four slots — this World's
+  Signature plus the Shared Core, `read-your-opponent` (اقرأ خصمك),
+  `closest` (مين أقرب) and `bomb` (القنبلة). The composition is the invariant,
+  not the slot numbers; nothing may key on a slot number.
 
 This file supplies presentation context only. It does not own mechanic behavior
 or Content Patterns.

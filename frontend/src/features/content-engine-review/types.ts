@@ -355,3 +355,52 @@ export interface SpendingSummary {
     unknownUsage: number;
   }>;
 }
+
+/** A picture the Admin chose, once, to stand for a named subject. */
+export interface MediaLibraryEntry {
+  id: string;
+  name: string;
+  nameAr: string | null;
+  aliases: string[];
+  kind: string;
+  asset: { url: string; mimetype: string; width: number; height: number; sha256: string };
+  createdByEmail: string;
+  createdAt: string | null;
+}
+
+/** Players known to authored lineups, with their library coverage. */
+export interface PlayerFaceRow {
+  latin: string | null;
+  ar: string;
+  teams: string[];
+  neededFor: string[];
+  hasFace: boolean;
+  assetUrl: string | null;
+}
+
+export interface PlayerFacesCatalog {
+  total: number;
+  withFace: number;
+  players: PlayerFaceRow[];
+}
+
+/** One picture a licensed provider offers for a subject, before it is stored. */
+export interface MediaLibrarySuggestion {
+  provider: string;
+  title: string;
+  downloadUrl: string;
+  pageUrl: string;
+  width: number;
+  height: number;
+  /** The licence as the provider stated it. Shown before anything is adopted. */
+  licenceNote: string;
+  previewUrl?: string;
+}
+
+export interface MediaLibrarySuggestions {
+  /** The phrase actually searched — the Latin spelling where we hold one. */
+  phrase: string;
+  /** False when no discovery provider is switched on; not "nothing exists". */
+  available: boolean;
+  suggestions: MediaLibrarySuggestion[];
+}

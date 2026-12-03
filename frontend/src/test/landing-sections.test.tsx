@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -83,6 +83,17 @@ function renderPage() {
   );
 }
 
+function renderHeader() {
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  return render(
+    <QueryClientProvider client={client}>
+      <Header />
+    </QueryClientProvider>,
+  );
+}
+
 describe("the how to play walkthrough", () => {
   it("opens on the hero the navigation promises", () => {
     renderPage();
@@ -98,7 +109,10 @@ describe("the how to play walkthrough", () => {
   it("tells the four steps in the order a group lives them", () => {
     renderPage();
 
-    const steps = screen.getAllByRole("listitem");
+    // Scoped to the steps list: the sections below it are lists too.
+    const steps = within(
+      screen.getByRole("list", { name: "خطوات اللعب" }),
+    ).getAllByRole("listitem").filter((item) => item.querySelector("h3"));
     expect(
       steps.map((step) => step.querySelector("h3")?.textContent),
     ).toEqual([
@@ -226,7 +240,7 @@ describe("scrolling to a section", () => {
 
 describe("site chrome", () => {
   it("offers the how-to-play link from the header", () => {
-    render(<Header />);
+    renderHeader();
 
     expect(
       screen.getByRole("link", { name: "كيف تلعب" }),
@@ -251,11 +265,10 @@ describe("site chrome", () => {
       "href",
       "/matches",
     );
-    // Worlds is a section of the home page, so the footer must reuse the
-    // header's destination rather than inventing a /worlds route.
+    // The footer points to the dedicated Worlds explainer page.
     expect(screen.getByRole("link", { name: "العوالم" })).toHaveAttribute(
       "href",
-      "/#worlds",
+      "/worlds",
     );
     expect(screen.getByRole("link", { name: "كيف تلعب" })).toHaveAttribute(
       "href",

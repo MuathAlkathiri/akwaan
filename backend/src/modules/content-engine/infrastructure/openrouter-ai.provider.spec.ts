@@ -60,6 +60,48 @@ const request = {
 };
 
 describe('OpenRouterAiProvider request shape', () => {
+  it('asks a drawing model for its picture, and returns the picture with no text', async () => {
+    const seen: { body?: Record<string, unknown> } = {};
+    const fetchImpl = (async (_url: string, init: { body: string }) => {
+      seen.body = JSON.parse(init.body) as Record<string, unknown>;
+      return {
+        ok: true,
+        json: async () => ({
+          choices: [
+            {
+              message: {
+                content: null,
+                images: [{ image_url: { url: 'data:image/png;base64,AAAA' } }],
+              },
+            },
+          ],
+          model: 'google/gemini-3.1-flash-image',
+          usage: { prompt_tokens: 20, completion_tokens: 1290 },
+        }),
+      } as unknown as Response;
+    }) as unknown as typeof fetch;
+    const result = await new OpenRouterAiProvider(
+      config(),
+      fetchImpl,
+    ).generateText({
+      model: 'google/gemini-3.1-flash-image',
+      prompt: 'draw a park',
+      outputImage: { aspectRatio: '1:1' },
+    });
+    expect(seen.body?.modalities).toEqual(['image', 'text']);
+    expect(seen.body?.image_config).toEqual({ aspect_ratio: '1:1' });
+    expect(result.images).toEqual(['data:image/png;base64,AAAA']);
+    expect(result.text).toBe('');
+    expect(result.usage?.completionTokens).toBe(1290);
+  });
+
+  it('asks for no picture unless told to', async () => {
+    const { seen, fetchImpl } = capture();
+    await new OpenRouterAiProvider(config(), fetchImpl).generateText(request);
+    expect(seen.body).not.toHaveProperty('modalities');
+    expect(seen.body).not.toHaveProperty('image_config');
+  });
+
   it('sends pictures as image parts beside the prompt, at low detail unless told otherwise', async () => {
     const { seen, fetchImpl } = capture();
     await new OpenRouterAiProvider(config(), fetchImpl).generateText({
@@ -102,6 +144,61 @@ describe('OpenRouterAiProvider request shape', () => {
       fetchImpl,
     ).generateText(request);
     expect(seen.body).not.toHaveProperty('temperature');
+  });
+
+  describe('routing around an upstream (ENGINE_OPENROUTER_IGNORE_PROVIDERS)', () => {
+    const bodyWith = async (
+      value: string | undefined,
+      overrides: Partial<typeof request> = {},
+    ) => {
+      const { seen, fetchImpl } = capture();
+      await new OpenRouterAiProvider(
+        config(
+          value === undefined
+            ? {}
+            : { ENGINE_OPENROUTER_IGNORE_PROVIDERS: value },
+        ),
+        fetchImpl,
+      ).generateText({ ...request, ...overrides });
+      return seen.body!;
+    };
+
+    it('names the upstream to skip, beside the parameter-aware routing', async () => {
+      expect((await bodyWith('azure')).provider).toEqual({
+        require_parameters: true,
+        ignore: ['azure'],
+      });
+    });
+
+    it('takes a list, tidied and without repeats', async () => {
+      expect(
+        (await bodyWith(' Azure, deepinfra/turbo ,azure,, ')).provider,
+      ).toEqual({
+        require_parameters: true,
+        ignore: ['azure', 'deepinfra/turbo'],
+      });
+    });
+
+    it('drops anything that is not a slug instead of sending it', async () => {
+      expect((await bodyWith('azure; drop, "openai"')).provider).toEqual({
+        require_parameters: true,
+      });
+    });
+
+    it('changes nothing when unset or empty', async () => {
+      expect((await bodyWith(undefined)).provider).toEqual({
+        require_parameters: true,
+      });
+      expect((await bodyWith('')).provider).toEqual({
+        require_parameters: true,
+      });
+    });
+
+    it('still skips the upstream for a request with no schema', async () => {
+      const body = await bodyWith('azure', { responseSchema: undefined });
+      expect(body.provider).toEqual({ ignore: ['azure'] });
+      expect(body).not.toHaveProperty('response_format');
+    });
   });
 
   it('still demands a strict schema and parameter-aware routing', async () => {
@@ -364,7 +461,7 @@ describe('the serialized request body OpenAI will validate', () => {
     expect(validateStrict(RYO_CANDIDATE_SCHEMA).length).toBe(3);
   });
 
-  it('keeps unit and displayFormat required and nullable on the wire', async () => {
+  it('keeps unit and displayFormat required, as plain strings, on the wire', async () => {
     const wire = await serializedSchema(CLOSEST_CANDIDATE_SCHEMA);
     const item = (
       wire.properties as {
@@ -378,9 +475,12 @@ describe('the serialized request body OpenAI will validate', () => {
     ).candidates.items;
     expect(item.required).toContain('unit');
     expect(item.required).toContain('displayFormat');
-    expect(item.properties.unit.type).toEqual(['string', 'null']);
-    expect(item.properties.displayFormat.type).toEqual(['string', 'null']);
-    expect(item.properties.displayFormat.enum).toContain(null);
+    expect(item.properties.unit.type).toBe('string');
+    expect(item.properties.displayFormat.type).toBe('string');
+    expect(item.properties.displayFormat.enum).toEqual([
+      'number',
+      'calendar-year',
+    ]);
   });
 
   it('sends strict mode, parameter-aware routing, and no temperature', async () => {
@@ -511,9 +611,16 @@ describe('provider-specific schema adaptation', () => {
     expect(item.properties.options.minItems).toBeUndefined();
     expect(item.properties.options.maxItems).toBeUndefined();
     expect(item.properties.factualClaims.minItems).toBeUndefined();
-    // Kept: everything that defines the shape.
+    // Kept: everything that defines the shape, the picture fields included —
+    // every property a strict schema declares has to be in `required`, so the
+    // transform may not quietly drop one.
     expect(item.required).toEqual([
       'concept',
+      'imageSubject',
+      'imageSubjectAr',
+      'imageKind',
+      'imageMustNotShow',
+      'imageAltText',
       'prompt',
       'options',
       'correctOptionId',

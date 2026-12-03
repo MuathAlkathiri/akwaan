@@ -102,7 +102,8 @@ describe("the waiting room", () => {
   it("shows the code so the room can join", async () => {
     mount([]);
     await waitFor(() =>
-      expect(screen.getByTestId("waiting-room-code").textContent).toBe(
+      expect(screen.getByTestId("waiting-room-qr")).toHaveAttribute(
+        "data-join-code",
         "YQ6WBTN",
       ),
     );
@@ -116,7 +117,8 @@ describe("the waiting room", () => {
     api.getJoinAccess.mockResolvedValue(null);
     mount([]);
     await waitFor(() =>
-      expect(screen.getByTestId("waiting-room-code").textContent).toBe(
+      expect(screen.getByTestId("waiting-room-qr")).toHaveAttribute(
+        "data-join-code",
         "NEWCODE",
       ),
     );
@@ -126,7 +128,8 @@ describe("the waiting room", () => {
   it("never issues a second code for a session that already has one", async () => {
     mount([]);
     await waitFor(() =>
-      expect(screen.getByTestId("waiting-room-code").textContent).toBe(
+      expect(screen.getByTestId("waiting-room-qr")).toHaveAttribute(
+        "data-join-code",
         "YQ6WBTN",
       ),
     );
@@ -164,34 +167,35 @@ describe("the waiting room", () => {
     expect(command).toHaveBeenCalledWith("begin", {});
   });
 
+  const BOTH_SIDES = [
+    { id: "p1", displayName: "ريم", teamId: "team-blue" },
+    { id: "p2", displayName: "سعد", teamId: "team-red" },
+  ];
+
+  it("begins once both sides have somebody", async () => {
+    mount(BOTH_SIDES);
+    const start = screen.getByTestId("waiting-room-start");
+    expect(start).not.toBeDisabled();
+    expect(start.textContent).toContain("نبدأ واللي يتأخر يلحقنا");
+    await userEvent.click(start);
+    expect(command).toHaveBeenCalledWith("begin", {});
+  });
+
   it("falls back to start for a session the older flow already made ready", async () => {
-    mount([{ id: "p1", displayName: "ريم", teamId: "team-blue" }], [
-      "start",
-      "cancel",
-    ]);
+    mount(BOTH_SIDES, ["start", "cancel"]);
     await userEvent.click(screen.getByTestId("waiting-room-start"));
     expect(command).toHaveBeenCalledWith("start", {});
   });
 
   it("has nothing to press when the session offers no way to start", () => {
-    mount([{ id: "p1", displayName: "ريم", teamId: "team-blue" }], ["cancel"]);
+    mount(BOTH_SIDES, ["cancel"]);
     expect(screen.getByTestId("waiting-room-start")).toBeDisabled();
-  });
-
-  it("reads as a plain go once both sides have somebody", () => {
-    mount([
-      { id: "p1", displayName: "ريم", teamId: "team-blue" },
-      { id: "p2", displayName: "سعد", teamId: "team-red" },
-    ]);
-    expect(screen.getByTestId("waiting-room-start").textContent).toContain(
-      "يلا نبدأ",
-    );
   });
 
   it("names an empty side instead of hiding it", () => {
     mount([{ id: "p1", displayName: "ريم", teamId: "team-blue" }]);
     expect(screen.getByText("الأحمر")).toBeInTheDocument();
-    expect(screen.getByText("ما فيه أحد")).toBeInTheDocument();
+    expect(screen.getByText("ننتظر اللاعبين…")).toBeInTheDocument();
   });
 
   it("leaves the host out of the teams", () => {

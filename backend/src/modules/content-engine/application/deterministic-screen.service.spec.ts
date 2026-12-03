@@ -1,7 +1,11 @@
 import { ConfigService } from '@nestjs/config';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
-import { DeterministicScreenService } from './deterministic-screen.service';
+import {
+  DeterministicScreenService,
+  statedYears,
+  yearGapAnswer,
+} from './deterministic-screen.service';
 import * as historicalApprovals from './historical-approved-inventory';
 import pilot from './__fixtures__/phase-2m-exemplar-pilot.json';
 
@@ -773,6 +777,32 @@ describe('DeterministicScreenService', () => {
 
     const STEM = 'ما العنصر الدخيل؟';
 
+    it('blocks a leaked answer outside Puzzles, and only flags the overlap inside it', () => {
+      // The first real إكس أو batch: the right option is the trap itself.
+      const item = mc(
+        '5 مكائن تصنع 5 ألعاب في 5 دقائق. كم دقيقة تحتاج 100 مكينة عشان تصنع 100 لعبة؟',
+        ['100 دقيقة', '5 دقائق', '20 دقيقة'],
+        1,
+      );
+      expect(codes(item)).toContain('ANSWER_LEAKAGE');
+
+      const inPuzzles = service.screen(item, undefined, {
+        worldKey: 'puzzles',
+        mechanicKey: 'moving-xo',
+      }).findings;
+      expect(
+        inPuzzles.filter((f) => f.severity === 'blocking').map((f) => f.code),
+      ).not.toContain('ANSWER_LEAKAGE');
+      expect(inPuzzles).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            code: 'ANSWER_WORDING_IN_PROMPT',
+            severity: 'warning',
+          }),
+        ]),
+      );
+    });
+
     it('1. accepts two different puzzles sharing a generic stem', () => {
       // Phase 2p P5 and P6: the stem is identical, the puzzles are not. The
       // old prompt-only identity blocked the second one.
@@ -944,6 +974,35 @@ describe('DeterministicScreenService', () => {
 
     it('leaves an ordinary prompt alone', () => {
       expect(service.screen(draft()).findings.map((f) => f.code)).not.toContain(
+        'DANGLING_DEMONSTRATIVE',
+      );
+    });
+
+    it('does not warn when the contract has a picture coming for this slot', () => {
+      // «وش اسم هذا الملعب؟» is an image family under اقرأ خصمك. Its picture
+      // is attached by `planMedia`, which runs AFTER screening — so the draft
+      // here never carries media, and judging the demonstrative by the draft
+      // warned on every such question in every batch. The contract is what
+      // knows, and it says a required gameplay picture is on its way.
+      const result = service.screen(
+        draft({ prompt: { ar: 'وش اسم هذا الملعب؟' } }),
+        { assignedSlot: { familyKey: 'stadium-recognition', familyModality: 'image' } },
+        { mechanicKey: 'read-your-opponent', worldKey: 'football', scopeKey: 'serie-a' },
+      );
+      expect(result.findings.map((f) => f.code)).not.toContain(
+        'DANGLING_DEMONSTRATIVE',
+      );
+    });
+
+    it('still warns for a text family on the same mechanic', () => {
+      // The fix must not switch the rule off wholesale: a text family carries
+      // no picture, so a demonstrative there still points at nothing.
+      const result = service.screen(
+        draft({ prompt: { ar: 'وش اسم هذا الملعب؟' } }),
+        { assignedSlot: { familyKey: 'top-scorer-club', familyModality: 'text' } },
+        { mechanicKey: 'read-your-opponent', worldKey: 'football', scopeKey: 'serie-a' },
+      );
+      expect(result.findings.map((f) => f.code)).toContain(
         'DANGLING_DEMONSTRATIVE',
       );
     });
@@ -1383,6 +1442,55 @@ describe('DeterministicScreenService — closest', () => {
     expect(
       codes(closest({ answerPayload: { mode: 'closest', correctValue: 252 } })),
     ).toContain('CLOSEST_SLIDER_TARGET_STEP_INVALID');
+  });
+
+  describe('between-anchors', () => {
+    const line = (correctValue: number, slider: Record<string, unknown> = {}) =>
+      closest({
+        answerPayload: { mode: 'closest', correctValue },
+        slider: {
+          mode: 'between-anchors',
+          min: 1,
+          max: 365,
+          step: 1,
+          leftAnchor: '1 يناير',
+          rightAnchor: '31 ديسمبر',
+          ...slider,
+        },
+        rest: { prompt: { ar: 'بين أول السنة وآخرها، وين يجي يوم التأسيس؟' } },
+      });
+
+    it('accepts a labelled line with the target off the centre', () => {
+      const found = codes(line(53));
+      expect(found).not.toContain('CLOSEST_ANCHOR_TARGET_CENTRED');
+      expect(found).not.toContain('CLOSEST_SLIDER_ANCHORS_INVALID');
+      expect(found).not.toContain('CLOSEST_SLIDER_MODE_REQUIRED');
+    });
+
+    it('rejects a target in the middle fifth of the line', () => {
+      // The line is 1–365: the band is 183 ± 36.4.
+      expect(codes(line(183))).toContain('CLOSEST_ANCHOR_TARGET_CENTRED');
+      expect(codes(line(150))).toContain('CLOSEST_ANCHOR_TARGET_CENTRED');
+      expect(codes(line(219))).toContain('CLOSEST_ANCHOR_TARGET_CENTRED');
+      expect(codes(line(146))).not.toContain('CLOSEST_ANCHOR_TARGET_CENTRED');
+      expect(codes(line(266))).not.toContain('CLOSEST_ANCHOR_TARGET_CENTRED');
+    });
+
+    it('does not apply the centre rule to a numeric slider', () => {
+      expect(codes(closest())).not.toContain('CLOSEST_ANCHOR_TARGET_CENTRED');
+    });
+
+    it('rejects missing or equal labels, and a unit nobody would see', () => {
+      expect(codes(line(53, { rightAnchor: ' ' }))).toContain(
+        'CLOSEST_SLIDER_ANCHORS_INVALID',
+      );
+      expect(codes(line(53, { rightAnchor: '1 يناير' }))).toContain(
+        'CLOSEST_SLIDER_ANCHORS_INVALID',
+      );
+      expect(codes(line(53, { unit: 'يوم' }))).toContain(
+        'CLOSEST_ANCHOR_SLIDER_SHOWS_NO_NUMBER',
+      );
+    });
   });
 
   it('rejects a non-positive step', () => {
@@ -3015,5 +3123,84 @@ describe('DeterministicScreenService — Content Engine V2 Slice 2C Deduplicatio
         screen2.findings.some((f) => f.code === 'DUPLICATE_HISTORICAL_CONTENT'),
       ).toBe(true);
     });
+  });
+});
+
+/**
+ * The answer the prompt works out for itself.
+ *
+ * From a live مين أقرب batch (owner, 2026-12-01): «كم سنة قضى المدرب
+ * البرتغالي خورخي جيسوس مع نادي الهلال في فترته الأولى بين 2018 و2019؟» with
+ * the answer 1. The player subtracts two numbers printed on the line and is
+ * exactly right knowing nothing about Jorge Jesus. The leak screen could not
+ * see it: it looks for the answer as *text*, and «1» appears nowhere.
+ */
+describe('a Closest answer that is a gap between two stated years', () => {
+  const service = new DeterministicScreenService(
+    { get: () => undefined } as never,
+  );
+
+  const item = (ar: string, correctValue: number) => ({
+    prompt: { ar },
+    answerPayload: { mode: 'closest', correctValue },
+    mechanicPayload: {
+      closestSlider: { mode: 'numeric-range', min: 0, max: 20, step: 1 },
+    },
+  });
+
+  const codes = (ar: string, correctValue: number) =>
+    service.screen(item(ar, correctValue)).findings.map((f) => f.code);
+
+  it('warns on the owner’s own example', () => {
+    expect(
+      codes(
+        'كم سنة قضى المدرب البرتغالي خورخي جيسوس مع نادي الهلال في فترته الأولى بين 2018 و2019؟',
+        1,
+      ),
+    ).toContain('ANSWER_IS_A_STATED_YEAR_GAP');
+  });
+
+  it('leaves the same family alone when the prompt names events, not dates', () => {
+    // This is what «الفارق بين حدثين» is for: the player has to know when each
+    // happened. Nothing on the line to subtract.
+    expect(
+      codes('كم سنة بين أول لقب آسيوي للهلال وآخر لقب له؟', 21),
+    ).not.toContain('ANSWER_IS_A_STATED_YEAR_GAP');
+  });
+
+  it('does not read a season span as two dates', () => {
+    // «موسم 2006-2007» is one season. Its two numbers differ by one, and an
+    // answer of 1 is ordinary — a span must never be counted as two facts.
+    for (const ar of [
+      'كم بطولة فاز بها الهلال في موسم 2019-2020؟',
+      'كم لقبًا حققه الفريق في موسم 2006/2007؟',
+    ]) {
+      expect(codes(ar, 1)).not.toContain('ANSWER_IS_A_STATED_YEAR_GAP');
+    }
+  });
+
+  it('is a warning, never a block — two dates can line up by chance', () => {
+    const result = service.screen(
+      item('كم هدفًا سجّل اللاعب بين 2005 و2018؟', 13),
+    );
+    expect(result.findings.map((f) => f.code)).toContain(
+      'ANSWER_IS_A_STATED_YEAR_GAP',
+    );
+    expect(
+      result.findings
+        .filter((f) => f.severity === 'blocking')
+        .map((f) => f.code),
+    ).not.toContain('ANSWER_IS_A_STATED_YEAR_GAP');
+  });
+
+  it('reads the years a prompt states, and skips the spans', () => {
+    expect(statedYears('بين 2018 و2019')).toEqual([2018, 2019]);
+    expect(statedYears('موسم 2006-2007')).toEqual([]);
+    expect(statedYears('في موسم 2019-20 وقبلها في 2014')).toEqual([2014]);
+    expect(yearGapAnswer('بين 2018 و2019', 1)).toEqual([2018, 2019]);
+    expect(yearGapAnswer('بين 2018 و2019', 7)).toBeNull();
+    // A target that is not a positive whole number is not a year gap.
+    expect(yearGapAnswer('بين 2018 و2019', 0)).toBeNull();
+    expect(yearGapAnswer('بين 2018 و2019', 1.5)).toBeNull();
   });
 });

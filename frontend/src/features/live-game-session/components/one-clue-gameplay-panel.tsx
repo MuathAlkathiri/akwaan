@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import { runtimeScopeName } from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useMobileSurface } from "../match/components/mobile-gameplay-shell";
 import { authoredText, type AuthoredText } from "../authored-text";
@@ -123,6 +124,7 @@ export function OneClueGameplayPanel({
 
   return (
     <ChallengeFrame
+      scope={runtimeScopeName(runtime)}
       {...(phone ? {} : { eyebrow: "بدليل واحد" })}
       title={`السؤال ${itemIndex + 1} من 3`}
       progressValue={(itemIndex / 3) * 100}

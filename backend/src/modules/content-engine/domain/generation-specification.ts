@@ -4,7 +4,8 @@ import type { ResolvedAuthoringContext } from '../application/authoring-context.
 
 export const GENERATION_SPEC_VERSION = 'generation-spec-v1' as const;
 
-export const DEFAULT_BATCH_SIZE = 10;
+// 40 since 2026-11-28 (owner): one request should fill a review grid.
+export const DEFAULT_BATCH_SIZE = 40;
 export const MAX_SUPPORTED_BATCH_SIZE = 50;
 export const MAX_BATCH_GUIDANCE_LENGTH = 1000;
 export const OUTPUT_TOKENS_PER_CANDIDATE = 800;
@@ -31,6 +32,16 @@ export const MECHANIC_ANSWER_MODES = {
   // answer mode as الكومبو and a different authoring contract — the mechanic
   // key, not the answer mode, is what selects its prompt, schema and screen.
   bomb: 'match',
+  // إكس أو المتحرك: a puzzle answered by tapping one of a few options. A
+  // correct answer earns a move on the board, so it needs a binary verdict
+  // and nothing else. Same answer mode as اقرأ خصمك, a different contract:
+  // there is no bet here, so none of the Steal/Trust authoring applies.
+  'moving-xo': 'multiple_choice',
+  // توب ٥: ten entries handed out one at a time, five of them ranked. Every
+  // family of it is composed from a ranked table the engine holds, so the
+  // model writes nothing — but the mechanic still has to be generatable for a
+  // job to exist at all.
+  'top-5': 'top_5',
 } as const;
 
 export type GeneratorMechanicKey = keyof typeof MECHANIC_ANSWER_MODES;
@@ -50,8 +61,9 @@ export const generatorAnswerModeFor = (
  */
 export const PROMPT_VERSIONS: Record<GeneratorAnswerMode, string> = {
   multiple_choice: 'mc-v2',
-  closest: 'closest-v2',
+  closest: 'closest-v3',
   match: 'combo-v1',
+  top_5: 'top5-v1',
 };
 
 /**
@@ -61,7 +73,8 @@ export const PROMPT_VERSIONS: Record<GeneratorAnswerMode, string> = {
  */
 const MECHANIC_PROMPT_VERSIONS: Partial<Record<GeneratorMechanicKey, string>> =
   {
-    bomb: 'bomb-v1',
+    bomb: 'bomb-v3',
+    'moving-xo': 'moving-xo-v1',
   };
 
 /** The prompt/schema revision a mechanic is generated with, if it can be. */
@@ -146,7 +159,56 @@ export interface GenerationSpecification {
    * not send one) — those keep their historical request identity.
    */
   readonly batchIntentId?: string;
+  /**
+   * The families this batch may draw from, when the owner chose them.
+   *
+   * Absent means the allocator picks as it always has. Present, it draws only
+   * from these — which is what makes a batch of twenty composed questions
+   * possible: left to itself the allocator mixes in authored families, and a
+   * mixed batch is neither free nor all of one kind.
+   *
+   * Part of the specification, not a side argument, because the plan seed is
+   * a hash of the specification. A choice outside it would let Preflight
+   * price one plan and Submit run another.
+   */
+  readonly familyKeys?: readonly string[];
 }
+
+/** At most this many families may be named for one batch. */
+export const MAX_SELECTED_FAMILY_KEYS = 40;
+
+/**
+ * The families named for a batch, normalized: trimmed, de-duplicated, sorted.
+ *
+ * Sorted because the specification is hashed: naming the same two families in
+ * the other order is the same batch and must seed the same plan.
+ */
+export const normalizeFamilyKeys = (
+  raw: unknown,
+): readonly string[] | undefined => {
+  if (raw === undefined || raw === null) return undefined;
+  if (!Array.isArray(raw)) {
+    throw new GenerationSpecValidationError(
+      'FAMILY_KEYS_INVALID',
+      'familyKeys must be an array of family keys',
+    );
+  }
+  const keys = [
+    ...new Set(
+      raw
+        .map((entry) => (typeof entry === 'string' ? entry.trim() : ''))
+        .filter(Boolean),
+    ),
+  ].sort();
+  if (!keys.length) return undefined;
+  if (keys.length > MAX_SELECTED_FAMILY_KEYS) {
+    throw new GenerationSpecValidationError(
+      'FAMILY_KEYS_INVALID',
+      `at most ${MAX_SELECTED_FAMILY_KEYS} families may be named for one batch`,
+    );
+  }
+  return Object.freeze(keys);
+};
 
 /** Client-minted batch intent: a UUID or any comparable opaque token. */
 export const BATCH_INTENT_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{7,63}$/;
@@ -386,6 +448,9 @@ export const freezeGenerationSpecification = (
     outputTokensPerCandidate: spec.outputTokensPerCandidate,
     maxOutputTokens: spec.maxOutputTokens,
     ...(spec.batchIntentId ? { batchIntentId: spec.batchIntentId } : {}),
+    ...(spec.familyKeys?.length
+      ? { familyKeys: Object.freeze([...spec.familyKeys].sort()) }
+      : {}),
   });
 };
 
@@ -418,9 +483,11 @@ export const buildGenerationSpecification = (input: {
   providerOverride?: string;
   generationModelOverride?: string;
   qualityModelOverride?: string | null;
+  familyKeys?: unknown;
 }): GenerationSpecification => {
   const maxBatchSize = resolveMaxBatchSize(input.config);
   const targetCount = validateTargetCount(input.targetCount, maxBatchSize);
+  const familyKeys = normalizeFamilyKeys(input.familyKeys);
   const answerMode = generatorAnswerModeFor(input.context.mechanicKey);
   if (!answerMode) {
     throw new GenerationSpecValidationError(
@@ -482,6 +549,7 @@ export const buildGenerationSpecification = (input: {
     outputTokensPerCandidate,
     maxOutputTokens: targetCount * outputTokensPerCandidate,
     ...(batchIntentId ? { batchIntentId } : {}),
+    ...(familyKeys ? { familyKeys } : {}),
   });
 };
 
@@ -630,6 +698,14 @@ const canonicalSpecPayload = (spec: GenerationSpecification) => ({
   // Conditional so every specification without an intent — every job created
   // before batch intents — keeps its exact requestHash, seed and planDigest.
   ...(spec.batchIntentId ? { batchIntentId: spec.batchIntentId } : {}),
+  // Likewise conditional: a batch that named no families hashes exactly as it
+  // did before families could be named. Sorted HERE rather than trusting the
+  // builder, because this is the hash: a specification rehydrated from storage
+  // or built by hand must seed the same plan as the request that made it, and
+  // the same two families named in the other order are the same batch.
+  ...(spec.familyKeys?.length
+    ? { familyKeys: [...spec.familyKeys].sort() }
+    : {}),
 });
 
 export const computeGenerationRequestHash = (

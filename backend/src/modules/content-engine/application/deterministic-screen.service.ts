@@ -14,9 +14,20 @@ import {
   BOMB_MAX_PROMPT_LENGTH,
   COMBO_MAX_ACCEPTED_ANSWERS,
 } from './candidate-generator.service';
-import { BOMB_SLUG } from '../../world-content/domain/world-content.constants';
+import {
+  BOMB_SLUG,
+  MOVING_XO_SLUG,
+} from '../../world-content/domain/world-content.constants';
+import {
+  composedFamilyDraws,
+  isComposedFamily,
+} from '../domain/composed-visuals';
 import { mediaIntentOf } from '../domain/candidate-media-intent';
-import { BOMB_IMAGE_SLOT } from '../domain/media-requirements';
+import {
+  BOMB_IMAGE_SLOT,
+  expectsGameplayPicture,
+  familyModalityOf,
+} from '../domain/media-requirements';
 import {
   ScreenFinding,
   EngineCandidateDocument,
@@ -72,13 +83,63 @@ export interface HistoricalScopeLoadResult {
 
 export interface HistoricalContentRecord {
   id: string;
-  sourceType: 'CANONICAL_READY' | 'CANONICAL_DRAFT' | 'APPROVED_CANDIDATE';
+  sourceType:
+    | 'CANONICAL_READY'
+    | 'CANONICAL_DRAFT'
+    | 'APPROVED_CANDIDATE'
+    | 'SETTLED_CANDIDATE';
   scopeKey?: string;
   worldKey?: string;
   draft: Record<string, unknown>;
   identity?: ContentIdentity;
   /** R4-A: content version of the record, bound into overlap fingerprints. */
   contentHash?: string;
+}
+
+/**
+ * Years a prompt states as separate facts, ignoring a season written as a
+ * span.
+ *
+ * «موسم 2006-2007» is one season, not two dates, and the gap between its two
+ * numbers means nothing — so the span is removed before the years are read.
+ * «بين 2018 و2019» is two stated dates, and their gap is arithmetic the
+ * player can do on the screen.
+ */
+export function statedYears(prompt: string): number[] {
+  const withoutSpans = prompt.replace(
+    /\d{4}\s*[-–—/]\s*\d{2,4}/g,
+    ' ',
+  );
+  const years = withoutSpans.match(/\b(1[89]\d{2}|20\d{2})\b/g) ?? [];
+  return [...new Set(years.map(Number))];
+}
+
+/**
+ * The answer worked out by subtracting two years the prompt itself states.
+ *
+ * «كم سنة قضى المدرب مع النادي بين 2018 و2019؟» has its answer printed in it:
+ * the player subtracts and is exactly right without knowing anything. The
+ * leak screen cannot see it, because it looks for the answer as *text* and
+ * the number 1 is nowhere on the line.
+ *
+ * Returns the pair that gives the target, or null. A warning rather than a
+ * block: two dates can appear in a prompt whose answer happens to equal their
+ * gap by coincidence, and a reviewer tells that apart in a glance.
+ */
+export function yearGapAnswer(
+  prompt: string,
+  target: number,
+): [number, number] | null {
+  if (!Number.isInteger(target) || target <= 0) return null;
+  const years = statedYears(prompt);
+  for (let i = 0; i < years.length; i += 1) {
+    for (let j = i + 1; j < years.length; j += 1) {
+      if (Math.abs(years[i] - years[j]) === target) {
+        return [years[i], years[j]];
+      }
+    }
+  }
+  return null;
 }
 
 export interface ScreenOptions {
@@ -95,6 +156,109 @@ export interface ScreenOptions {
   session?: DeterministicScreenSession;
   historicalRecords?: HistoricalContentRecord[];
 }
+
+/** Words that ask about the present moment, which no stored item can answer for long. */
+/**
+ * Words that say "now", which an answer may not depend on.
+ *
+ * Written twice for the same idea, a month apart: `TIME_UNSTABLE_MARKERS`
+ * (2026-10-21, a warning for every mechanic) held «حتى اليوم» and «هذا العام»,
+ * `BOMB_UNPINNED_NOW` (2026-11-23, blocking for Bomb) held «الحين» and «الآن»,
+ * and each missed what the other had — so a Bomb prompt saying «حتى اليوم» was
+ * only warned about, and «الحين» anywhere else was not noticed at all. One
+ * list now, matched against the folded prompt so a spelling of «حاليًا» does
+ * not have to be listed three times. What differs between mechanics is the
+ * severity, not the vocabulary.
+ */
+const NOW_WORDS = [
+  'حاليا',
+  'الحين',
+  'الان',
+  'هذا الموسم',
+  'الموسم الحالي',
+  'هذا العام',
+  'هذه السنة',
+  'حتى الان',
+  'حتى اليوم',
+  'في الوقت الحالي',
+] as const;
+
+/**
+ * A prompt, or a now-word, with the forms grading folds removed.
+ *
+ * Both sides are folded. Folding only the prompt silently broke «حتى اليوم»,
+ * whose ى became ي while the list still held ى — the kind of miss a word list
+ * never announces.
+ */
+const foldForNowWords = (text: string): string =>
+  text
+    .replace(/[\u064B-\u0652\u0670]/g, '')
+    .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')
+    .replace(/\u0649/g, '\u064A');
+
+/**
+ * Each now-word as a pattern that will not match inside another word.
+ *
+ * Plain `includes` found «الان» inside «الانجليزي» — the fold turns إ into ا —
+ * and warned that «أكثر الهدافين في تاريخ الدوري الإنجليزي» had a moving
+ * answer. A word list that matches halves of words is a list that cries at
+ * nothing, which is how a reviewer learns to ignore it.
+ */
+const NOW_WORD_PATTERNS: readonly { word: string; pattern: RegExp }[] =
+  NOW_WORDS.map((word) => ({
+    word,
+    pattern: new RegExp(
+      `(^|[^\\u0621-\\u064A])${foldForNowWords(word)}($|[^\\u0621-\\u064A])`,
+    ),
+  }));
+
+const findNowWord = (folded: string): string | undefined =>
+  NOW_WORD_PATTERNS.find((entry) => entry.pattern.test(folded))?.word;
+
+/**
+ * A Bomb picture of a person is taken in that person's working clothes, so the
+ * club, the team and the national side are printed on the shirt, the badge and
+ * the training jacket. Asking which club a pictured person belongs to therefore
+ * asks for an answer the picture itself spells out, and the visual check
+ * rejects every photograph of them in turn: the batch of 2026-11-28 came back
+ * with no pictures at all for exactly this reason, every suggestion refused
+ * with "the badge on the jacket displays Bayern München".
+ *
+ * Nationality is safe and stays allowed ("من أي بلد هذا المدرب؟" cleared on the
+ * same batch), because nobody wears their passport. A crest, a trophy or a
+ * stadium may still be asked which club it belongs to — the answer names the
+ * pictured thing itself rather than a second entity beside it.
+ */
+const BOMB_PICTURED_PERSON = [
+  'المدرب',
+  'اللاعب',
+  'الحارس',
+  'المهاجم',
+  'المدافع',
+  'الحكم',
+  'النجم',
+  'الشخصية',
+] as const;
+
+/**
+ * Angles a photograph of a person cannot carry.
+ *
+ * Any photograph of a player or a manager shows a kit and a badge. Asked which
+ * club or national team they belong to, the picture either spells the answer
+ * out or shows a different one and makes a correct item look wrong. The angle
+ * is declared beside the candidate, so this is caught without reading the
+ * Arabic: `imageKind` of "person" and one of these angles cannot be an item.
+ */
+const BOMB_ANGLES_NOT_FOR_A_PERSON = ['affiliation', 'moved'] as const;
+
+const BOMB_WORN_AFFILIATION = [
+  'نادي',
+  'النادي',
+  'فريق',
+  'الفريق',
+  'منتخب',
+  'المنتخب',
+] as const;
 
 export interface DeterministicScreenSession {
   worldKey?: string;
@@ -154,15 +318,6 @@ const OPTION_REFERENCES = [
 const MIN_SLIDER_POSITIONS = 10;
 
 /** Written without diacritics and with alef folded; see `timeStability`. */
-const TIME_UNSTABLE_MARKERS = [
-  'حتى الان',
-  'حتى اليوم',
-  'حاليا',
-  'هذا العام',
-  'هذا الموسم',
-  'في الوقت الحالي',
-];
-
 /**
  * Roadmap §6.1: a multiple-choice prompt carries 2-4 options. Four is a phone
  * screen's comfortable limit, and the ceiling is a gameplay rule rather than a
@@ -249,6 +404,15 @@ const mechanicRetiredPhrases = (profile?: string): string[][] => {
   }
   return phrases;
 };
+
+/**
+ * Half-width of the centre band a between-anchors target may not fall in, as
+ * a share of the line: 0.1 either side of the midpoint is the middle fifth.
+ */
+export const CLOSEST_ANCHOR_CENTRE_BAND = 0.1;
+
+/** The World whose items are solved from the prompt rather than recalled. */
+const PUZZLES_WORLD_KEY = 'puzzles';
 
 const blocking = (code: string, message: string): ScreenFinding => ({
   code,
@@ -756,6 +920,70 @@ export class DeterministicScreenService {
         }
       }
 
+      // 4. Fetch candidates already put in front of the owner and not approved:
+      //    the ones rejected, and the ones left undecided in an earlier batch.
+      //    Until 2026-11-28 the comparison corpus held approved work only, so a
+      //    question the owner had rejected, or had simply not reached yet, was
+      //    invisible to the screen and came back in the next batch — which is
+      //    how the same Jürgen Klopp question was generated twice. These are
+      //    reported as warnings, not blockers: a question rejected over its
+      //    picture is a fair thing to generate again, and the owner decides.
+      if (this.candidates && this.jobs) {
+        // A candidate carries its job, not its Scope, so the Scope's jobs come
+        // first and the candidates are read against those.
+        const scopeJobs = await useMongoSession(
+          this.jobs.find({ worldKey, scopeKey }),
+          mongoSession,
+        )
+          .select('_id')
+          .sort({ createdAt: -1, _id: -1 })
+          .limit(200)
+          .lean()
+          .exec();
+        const scopeJobIds = scopeJobs.map((job) => String(job._id));
+
+        const settledRaw = scopeJobIds.length
+          ? await useMongoSession(
+              this.candidates.find({
+                jobId: { $in: scopeJobIds },
+                reviewStatus: { $in: ['rejected', 'pending'] },
+              }),
+              mongoSession,
+            )
+              .sort({ createdAt: -1, _id: -1 })
+              .limit(boundedLimit)
+              .lean()
+              .exec()
+          : [];
+
+        for (const cand of settledRaw) {
+          if (cand.publishedContentItemId) continue;
+          const candDraft = (cand.draft ?? {}) as Record<string, unknown>;
+          const candMetadata = candidateIdentityMetadata(
+            candDraft,
+            cand.authoring,
+          );
+          records.push({
+            id: cand.candidateId,
+            sourceType: 'SETTLED_CANDIDATE',
+            scopeKey,
+            worldKey,
+            draft: candDraft,
+            identity: extractContentIdentity({
+              scopeKey,
+              worldKey,
+              prompt: candDraft.prompt as any,
+              answerPayload: (candDraft.answerPayload ?? {}) as any,
+              mechanicPayload: candDraft.mechanicPayload as any,
+              media: candDraft.media as any,
+              revealMedia: candDraft.revealMedia as any,
+              metadata: candMetadata as any,
+            }),
+            contentHash: contentVersionHash(candDraft, candMetadata),
+          });
+        }
+      }
+
       this.registerHistoricalRecords(records, targetSession);
 
       const isTruncated = isCanonicalTruncated || isCandidateTruncated;
@@ -872,7 +1100,30 @@ export class DeterministicScreenService {
       return { passed: false, findings };
     }
 
+    // Whatever it is answered with, a composed item needs its picture.
+    findings.push(...this.composedPictureFindings(draft, authoring));
+
+    // An answer that moves is the wrong answer in every mechanic, but this
+    // rule (2026-10-21) was only ever called from inside the Closest screen,
+    // so a الكومبو or اقرأ خصمك prompt saying «حاليًا» passed clean. It is a
+    // warning here and nothing more: القنبلة blocks the same words outright,
+    // and would otherwise say it twice.
+    if (screenOptions?.mechanicKey !== BOMB_SLUG) {
+      findings.push(...this.timeStability(prompt));
+    }
+
+    // A slot whose template fixed the question was not asked for a wording.
+    findings.push(...this.screenFixedPrompt(prompt, authoring));
+
     // --- answer payload integrity (mirrors the backend policy's rules) ---
+    if (payload.mode === 'top_5') {
+      findings.push(...this.screenTop5(draft, prompt));
+      findings.push(...this.deferredNotes());
+      return {
+        passed: !findings.some((finding) => finding.severity === 'blocking'),
+        findings,
+      };
+    }
     if (payload.mode === 'closest') {
       findings.push(
         ...this.screenClosest(draft, prompt, authoring, screenOptions),
@@ -888,7 +1139,15 @@ export class DeterministicScreenService {
       findings.push(
         ...(screenOptions?.mechanicKey === BOMB_SLUG
           ? this.screenBomb(prompt, payload.acceptedAnswers, authoring)
-          : this.screenCombo(draft, prompt, payload.acceptedAnswers)),
+          : screenOptions?.mechanicKey === MOVING_XO_SLUG
+            ? // إكس أو takes a typed answer as it is: one text input on the
+              // phone, graded against the accepted answers. Nothing of
+              // الكومبو's stages applies.
+              [
+                ...this.screenMatchAnswers(prompt, payload.acceptedAnswers),
+                ...this.screenPromptHygiene(prompt),
+              ]
+            : this.screenCombo(draft, prompt, payload.acceptedAnswers)),
       );
       findings.push(...this.screenFamilyCompliance(draft, authoring));
       findings.push(...this.deferredNotes());
@@ -977,10 +1236,20 @@ export class DeterministicScreenService {
     const normalizedPrompt = normalizeAnswer(prompt);
     if (correctLabel && this.detectAnswerLeakage(prompt, correctLabel)) {
       findings.push(
-        blocking(
-          'ANSWER_LEAKAGE',
-          'the correct answer appears in the prompt text',
-        ),
+        // A Puzzles item is solved from what the prompt states, so the right
+        // option is routinely built from the prompt's own words — «5 مكائن
+        // تصنع 5 ألعاب في 5 دقائق» is answered «5 دقائق», and a ووردل prompt
+        // lists every option. There the overlap is the trap, not a giveaway,
+        // and only a reader can tell the two apart.
+        screenOptions?.worldKey === PUZZLES_WORLD_KEY
+          ? warning(
+              'ANSWER_WORDING_IN_PROMPT',
+              'the correct option also appears in the prompt text; check the prompt does not give it away',
+            )
+          : blocking(
+              'ANSWER_LEAKAGE',
+              'the correct answer appears in the prompt text',
+            ),
       );
     }
 
@@ -1014,7 +1283,18 @@ export class DeterministicScreenService {
     const mediaAttached = Boolean(
       (draft.media as { assets?: unknown[] } | undefined)?.assets?.length,
     );
-    if (!mediaAttached) {
+    // A picture is found and written into the draft by `planMedia`, which runs
+    // after screening and after the quality judge. So at this moment an image
+    // family's draft NEVER carries media, and «وش اسم هذا الملعب؟» — a question
+    // whose whole point is the picture — was warned about on every batch. What
+    // settles it is the contract, not the draft: a required gameplay picture
+    // means the demonstrative has a referent on its way.
+    const pictureComing = expectsGameplayPicture({
+      mechanicKey: screenOptions?.mechanicKey,
+      scopeKey: screenOptions?.scopeKey,
+      familyModality: familyModalityOf(authoring),
+    });
+    if (!mediaAttached && !pictureComing) {
       const refersToOptions = OPTION_REFERENCES.some((phrase) =>
         prompt.includes(phrase),
       );
@@ -1222,7 +1502,8 @@ export class DeterministicScreenService {
         ),
       );
     }
-    if (!mediaIntentOf(authoring, BOMB_IMAGE_SLOT)) {
+    const intent = mediaIntentOf(authoring, BOMB_IMAGE_SLOT);
+    if (!intent) {
       findings.push(
         warning(
           'BOMB_IMAGE_SUBJECT_MISSING',
@@ -1231,8 +1512,182 @@ export class DeterministicScreenService {
       );
     }
 
+    // What the item set out to ask, checked before how it was worded: the
+    // angle and the picture's kind are both declared, so a person asked for a
+    // club is caught whatever words were used for it.
+    const declaredAngle = (authoring as { angle?: unknown } | null)?.angle;
+    const forbiddenAngle =
+      intent?.kind === 'person' && typeof declaredAngle === 'string'
+        ? BOMB_ANGLES_NOT_FOR_A_PERSON.find((angle) => angle === declaredAngle)
+        : undefined;
+    if (forbiddenAngle) {
+      findings.push(
+        blocking(
+          'BOMB_ANGLE_NOT_FOR_A_PICTURED_PERSON',
+          `the picture is a person and the angle is "${forbiddenAngle}", so the answer is a club or a national team that the kit and badge in any photograph of them either spell out or contradict; ask for their name, a part of their name, or the country they come from`,
+        ),
+      );
+    }
+
+    const picturedPerson = BOMB_PICTURED_PERSON.find(
+      (word) =>
+        prompt.includes(`هذا ${word}`) ||
+        prompt.includes(`هذي ${word}`) ||
+        prompt.includes(`هذه ${word}`) ||
+        prompt.includes(`هالـ${word}`),
+    );
+    const wornAnswer = picturedPerson
+      ? BOMB_WORN_AFFILIATION.find((word) => prompt.includes(word))
+      : undefined;
+    if (picturedPerson && wornAnswer) {
+      findings.push(
+        blocking(
+          'BOMB_ANSWER_WORN_IN_THE_PICTURE',
+          `the picture shows ${picturedPerson} and the answer is their ${wornAnswer}, which the shirt or badge in any photograph of them spells out; ask what the picture names about them instead (their name, their nationality)`,
+        ),
+      );
+    }
+
+    // A changeable answer has to be pinned to a moment, in the prompt itself:
+    // "who does he play for" is right today and wrong after a transfer.
+    //
+    // The owner's bare-prompt rule (2026-11-28) forbids a clue that would
+    // answer the question with the picture removed — an epithet, a nickname, a
+    // hint of the era. A season or a year is not that clue: it does not say
+    // who is pictured, it says which fact about them is being asked, and the
+    // owner asked for it outright («كم كم انتهت نتيجة الكلاسيكو عام 2018-2019»).
+    // Reading a date as a clue and blocking it was this screen's own
+    // invention, credited to a decision never made; it refused most of two
+    // batches before the owner caught it on 2026-11-30.
+    const folded = foldForNowWords(prompt);
+    const unpinned = findNowWord(folded);
+    if (unpinned) {
+      findings.push(
+        blocking(
+          'BOMB_ANSWER_NOT_PINNED_IN_TIME',
+          `the prompt asks about "${unpinned}", so its answer will change; name the season, year or event instead`,
+        ),
+      );
+    }
+    const anchor = (authoring as { timeAnchor?: unknown } | null | undefined)
+      ?.timeAnchor;
+    if (
+      typeof anchor === 'string' &&
+      anchor.trim() &&
+      !(anchor.match(/[0-9٠-٩]{4}/g) ?? [anchor.trim()]).every((part) =>
+        prompt.includes(part),
+      )
+    ) {
+      findings.push(
+        warning(
+          'BOMB_TIME_ANCHOR_NOT_IN_PROMPT',
+          `the item says its answer is true for "${anchor.trim()}", but the prompt does not say so; a player cannot know which moment is meant`,
+        ),
+      );
+    }
+
     findings.push(...this.screenPromptHygiene(prompt));
     return findings;
+  }
+
+  /**
+   * A template that fixed its question, held to it.
+   *
+   * Where the catalogue writes the sentence, the generator's only work is the
+   * subject, and a prompt that came back different is a question nobody asked
+   * for: its answer may not even be about the picture that was found. Compared
+   * after folding the spacing and the Arabic forms grading already folds, so a
+   * stray space or a different أ is not an incident.
+   */
+  private screenFixedPrompt(
+    prompt: string,
+    authoring?: Record<string, unknown> | null,
+  ): ScreenFinding[] {
+    const fixed = (
+      (authoring as { assignedSlot?: { variantPrompt?: unknown } } | null)
+        ?.assignedSlot as { variantPrompt?: unknown } | undefined
+    )?.variantPrompt;
+    if (typeof fixed !== 'string' || !fixed.trim()) return [];
+    if (normalizeAnswer(prompt) === normalizeAnswer(fixed)) return [];
+    return [
+      blocking(
+        'FIXED_PROMPT_NOT_USED',
+        `this slot's template fixes its question as «${fixed.trim()}», and the item asks «${prompt.trim()}» instead; the wording is not the author's to choose here, only the subject of the picture is`,
+      ),
+    ];
+  }
+
+  /**
+   * توب ٥: ten entries, five of them ranked, and no options at all.
+   *
+   * Without this the card fell through to the multiple-choice branch and was
+   * blocked three times over for having no options — every card, always. The
+   * full contract is the compatibility policy's (`validateTop5Payload`), which
+   * gates publication; what is checked here is the shape a reviewer would
+   * otherwise have to open the card to see.
+   */
+  private screenTop5(
+    draft: Record<string, unknown>,
+    prompt: string,
+  ): ScreenFinding[] {
+    const findings: ScreenFinding[] = [];
+    const payload = draft.mechanicPayload as
+      | {
+          variant?: unknown;
+          entries?: Array<{ rank?: unknown; label?: unknown }>;
+          sourceUrl?: unknown;
+          asOfDate?: unknown;
+        }
+      | undefined;
+
+    if (!payload || payload.variant !== 'keep-or-give') {
+      findings.push(
+        blocking(
+          'TOP5_PAYLOAD_REQUIRED',
+          'a Top 5 item carries its ten entries in mechanicPayload, declaring the keep-or-give variant',
+        ),
+      );
+      return [...findings, ...this.screenPromptHygiene(prompt)];
+    }
+
+    const entries = Array.isArray(payload.entries) ? payload.entries : [];
+    if (entries.length !== 10) {
+      findings.push(
+        blocking(
+          'TOP5_ENTRY_COUNT_INVALID',
+          `a Top 5 item holds exactly ten entries; this one holds ${entries.length}`,
+        ),
+      );
+    }
+    const ranks = entries
+      .map((entry) => entry.rank)
+      .filter((rank): rank is number => typeof rank === 'number')
+      .sort((a, b) => a - b);
+    if (ranks.join(',') !== '1,2,3,4,5') {
+      findings.push(
+        blocking(
+          'TOP5_RANKS_INVALID',
+          `five entries must hold the ranks 1 to 5, once each; these hold [${ranks.join(', ')}]`,
+        ),
+      );
+    }
+    // A ranking with no source and no date is an opinion. The mechanic's
+    // contract asks for both, and a card composed from a table has both.
+    if (typeof payload.sourceUrl !== 'string' || !payload.sourceUrl.trim()) {
+      findings.push(
+        blocking('TOP5_SOURCE_URL_REQUIRED', 'a ranking must cite its source'),
+      );
+    }
+    if (typeof payload.asOfDate !== 'string' || !payload.asOfDate.trim()) {
+      findings.push(
+        blocking(
+          'TOP5_AS_OF_DATE_REQUIRED',
+          'a ranking must say when it was read, or it cannot be known to be stale',
+        ),
+      );
+    }
+
+    return [...findings, ...this.screenPromptHygiene(prompt)];
   }
 
   /** What every text-matched answer list is held to, whatever the mechanic. */
@@ -1283,14 +1738,6 @@ export class DeterministicScreenService {
         );
       }
       seen.add(key);
-      if (/\p{Nd}/u.test(answer)) {
-        findings.push(
-          warning(
-            'ACCEPTED_ANSWER_CONTAINS_DIGITS',
-            `"${answer}" contains digits, which grading does not normalize across Arabic and Latin numerals`,
-          ),
-        );
-      }
       if (this.detectAnswerLeakage(prompt, answer)) {
         findings.push(
           blocking(
@@ -1349,6 +1796,22 @@ export class DeterministicScreenService {
       );
     }
 
+    // The answer the prompt does its own arithmetic for. «كم سنة قضى المدرب
+    // مع النادي بين 2018 و2019؟» is subtraction on the screen: the player is
+    // exactly right knowing nothing. The leak screen above cannot see it —
+    // it looks for the answer as text, and the number is nowhere on the line.
+    if (finite(target)) {
+      const gap = yearGapAnswer(prompt, target);
+      if (gap) {
+        findings.push(
+          warning(
+            'ANSWER_IS_A_STATED_YEAR_GAP',
+            `the prompt states ${gap[0]} and ${gap[1]}, and their difference is the answer — a player subtracts instead of estimating`,
+          ),
+        );
+      }
+    }
+
     if (payload.acceptedTolerance !== undefined) {
       const tolerance = payload.acceptedTolerance;
       if (!finite(tolerance) || tolerance < 0) {
@@ -1389,11 +1852,33 @@ export class DeterministicScreenService {
     const unit = slider.unit;
     const displayFormat = slider.displayFormat;
 
-    if (mode !== 'numeric-range' && mode !== 'between-anchors') {
+    // A colour question needs a picture whose colour is known exactly, so
+    // the only author of one is the composer. A model that writes one has
+    // named a colour nothing was drawn in.
+    const composedColour =
+      mode === 'colour-hue' &&
+      (authoring?.composedVisual as { familyKey?: unknown } | undefined)
+        ?.familyKey === 'colour-recall';
+    if (
+      mode !== 'numeric-range' &&
+      mode !== 'between-anchors' &&
+      !composedColour
+    ) {
       findings.push(
         blocking(
           'CLOSEST_SLIDER_MODE_REQUIRED',
           `slider mode "${String(mode)}" is not authorable`,
+        ),
+      );
+    }
+    if (
+      composedColour &&
+      (min !== 0 || max !== 360 || !finite(target) || target >= 360)
+    ) {
+      findings.push(
+        blocking(
+          'CLOSEST_COLOUR_RANGE_INVALID',
+          'a colour question spans the whole wheel: min 0, max 360, and a hue below 360',
         ),
       );
     }
@@ -1467,6 +1952,54 @@ export class DeterministicScreenService {
           'unit must be at most 40 characters',
         ),
       );
+    }
+
+    // --- a position line: two labelled ends, and a target off the centre --
+    if (mode === 'between-anchors') {
+      const left =
+        typeof slider.leftAnchor === 'string' ? slider.leftAnchor.trim() : '';
+      const right =
+        typeof slider.rightAnchor === 'string' ? slider.rightAnchor.trim() : '';
+      if (
+        !left ||
+        !right ||
+        left === right ||
+        left.length > 80 ||
+        right.length > 80
+      ) {
+        findings.push(
+          blocking(
+            'CLOSEST_SLIDER_ANCHORS_INVALID',
+            'a between-anchors slider needs two distinct labels of at most 80 characters',
+          ),
+        );
+      }
+      if (unit !== undefined || displayFormat !== undefined) {
+        findings.push(
+          blocking(
+            'CLOSEST_ANCHOR_SLIDER_SHOWS_NO_NUMBER',
+            'a between-anchors slider shows no number, so it takes no unit or display format',
+          ),
+        );
+      }
+      // The players see a bare line. A target in the middle of it is the
+      // guess a team makes without thinking, so both teams land on it and the
+      // round ties. Product rule 2026-11-24.
+      if (
+        finite(min) &&
+        finite(max) &&
+        min < max &&
+        finite(target) &&
+        Math.abs(target - (min + max) / 2) <=
+          (max - min) * CLOSEST_ANCHOR_CENTRE_BAND
+      ) {
+        findings.push(
+          blocking(
+            'CLOSEST_ANCHOR_TARGET_CENTRED',
+            `target ${target} sits in the middle of the line [${min}, ${max}]; a mark left in the centre would win`,
+          ),
+        );
+      }
     }
 
     // --- leakage: the number itself must not sit in the question ----------
@@ -1591,7 +2124,6 @@ export class DeterministicScreenService {
       }
     }
 
-    findings.push(...this.timeStability(prompt));
     findings.push(...this.batchDuplicate(prompt, options));
     findings.push(...this.screenHistoricalOnly(draft, authoring, options));
     findings.push(
@@ -1740,6 +2272,18 @@ export class DeterministicScreenService {
       }
 
       if (comparison.result === 'DUPLICATE') {
+        // A question the owner rejected, or left undecided, is a repeat worth
+        // seeing — not a blocker. Rejections carry no reason the screen can
+        // read, so a question rejected over its picture must stay regenerable.
+        if (record.sourceType === 'SETTLED_CANDIDATE') {
+          findings.push(
+            warning(
+              'REPEAT_OF_UNAPPROVED_CANDIDATE',
+              `Same question as candidate ${record.id}, which was generated for this Scope before and not approved: ${comparison.explanation}`,
+            ),
+          );
+          continue;
+        }
         const code =
           record.sourceType === 'CANONICAL_READY'
             ? 'DUPLICATE_HISTORICAL_CONTENT'
@@ -1753,6 +2297,15 @@ export class DeterministicScreenService {
           ),
         );
       } else if (comparison.result === 'POTENTIAL_OVERLAP') {
+        if (record.sourceType === 'SETTLED_CANDIDATE') {
+          findings.push(
+            warning(
+              'REPEAT_OF_UNAPPROVED_CANDIDATE',
+              `Close to candidate ${record.id}, generated for this Scope before and not approved: ${comparison.explanation}`,
+            ),
+          );
+          continue;
+        }
         const code =
           record.sourceType === 'CANONICAL_READY'
             ? 'POTENTIAL_OVERLAP_HISTORICAL_CONTENT'
@@ -1971,10 +2524,8 @@ export class DeterministicScreenService {
    * Phrases that mark an answer as a moving target.
    */
   private timeStability(prompt: string): ScreenFinding[] {
-    const folded = prompt
-      .replace(/[\u064B-\u0652\u0670]/g, '')
-      .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627');
-    const hit = TIME_UNSTABLE_MARKERS.find((marker) => folded.includes(marker));
+    const folded = foldForNowWords(prompt);
+    const hit = findNowWord(folded);
     return hit
       ? [
           warning(
@@ -2117,6 +2668,53 @@ export class DeterministicScreenService {
     }
 
     return findings;
+  }
+
+  /**
+   * A composed family is drawn by the engine, or it is not playable: the
+   * question is about the picture, so an item of one without its picture —
+   * or one a model wrote into a composed slot — is blocked.
+   */
+  private composedPictureFindings(
+    draft: Record<string, unknown>,
+    authoring?: Record<string, unknown> | null,
+  ): ScreenFinding[] {
+    const assignedFamily = (
+      authoring?.assignedSlot as { familyKey?: unknown } | undefined
+    )?.familyKey;
+    const composed = authoring?.composedVisual as
+      { failureReason?: unknown; recordedFact?: unknown } | undefined;
+    const family =
+      typeof assignedFamily === 'string' ? assignedFamily : undefined;
+    // A fact family is composed from a recorded final and draws nothing, so
+    // «في أي ملعب صار نهائي 2012؟» has no picture and was never meant to.
+    // Demanding one refused three of the owner's first five Champions League
+    // cards on 2026-11-30. The composer already marks these `recordedFact`,
+    // so the evidence was here and unread.
+    if (composed?.recordedFact === true) return [];
+    if (family && !composedFamilyDraws(family)) return [];
+    if (!composed && !isComposedFamily(family)) {
+      return [];
+    }
+    const assets = (draft.media as { type?: unknown; assets?: unknown })
+      ?.assets;
+    const hasPicture =
+      (draft.media as { type?: unknown } | undefined)?.type === 'image' &&
+      Array.isArray(assets) &&
+      assets.some(
+        (asset) =>
+          typeof (asset as { url?: unknown })?.url === 'string' &&
+          Boolean((asset as { url: string }).url.trim()),
+      );
+    if (composed && !composed.failureReason && hasPicture) return [];
+    return [
+      blocking(
+        'COMPOSED_VISUAL_MISSING',
+        `this item is a picture the engine draws, and it has none${
+          composed?.failureReason ? ` (${String(composed.failureReason)})` : ''
+        }`,
+      ),
+    ];
   }
 
   /** The checks no screen can perform yet, named rather than skipped. */

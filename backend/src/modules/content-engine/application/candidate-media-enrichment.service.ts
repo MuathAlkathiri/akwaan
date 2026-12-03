@@ -11,13 +11,19 @@ import {
   replaceMediaSlotAsset,
 } from '../domain/candidate-media-plan';
 import {
+  markPhrasesWithoutText,
   DiscoveredMedia,
   licenceNoteOf,
   titleNamesSubject,
 } from '../domain/media-discovery';
+import { familyModalityOf } from './content-engine-review.service';
 import { resolveMediaRequirements } from '../domain/media-requirements';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
 import { MediaDiscoveryService } from './media-discovery.service';
+import {
+  MEDIA_LIBRARY_PROVIDER,
+  MediaLibraryService,
+} from './media-library.service';
 import { MediaVisualCheckService } from './media-visual-check.service';
 
 /** One image attached and up to three more to choose from. */
@@ -82,6 +88,7 @@ export class CandidateMediaEnrichmentService {
     private readonly discovery: MediaDiscoveryService,
     private readonly ingestion: EngineImageIngestionService,
     @Optional() private readonly visual?: MediaVisualCheckService,
+    @Optional() private readonly library?: MediaLibraryService,
   ) {}
 
   /** False when no discovery provider is switched on. */
@@ -93,6 +100,9 @@ export class CandidateMediaEnrichmentService {
     const requirements = resolveMediaRequirements({
       mechanicKey: input.mechanicKey,
       scopeKey: input.scopeKey,
+      // Without this an image family under اقرأ خصمك resolves no slot, and
+      // discovery never looks for the picture its question is about.
+      familyModality: familyModalityOf(input.authoring),
     });
     let plan: CandidateMediaSlot[] = input.mediaPlan.map((slot) => ({
       ...slot,
@@ -137,14 +147,13 @@ export class CandidateMediaEnrichmentService {
 
       // What a model saw written in each image it was shown. Empty when the
       // check is off; a missing entry always means "nobody looked".
-      const looks = new Map<DiscoveredMedia, MediaVisualCheck>();
-      const look = async (
-        media: DiscoveredMedia,
+      const looks = new Map<string, MediaVisualCheck>();
+      const lookAt = async (
+        imageUrl: string,
       ): Promise<MediaVisualCheck | undefined> => {
         if (!input.check || !this.visual?.isAvailable()) return undefined;
-        const known = looks.get(media);
+        const known = looks.get(imageUrl);
         if (known) return known;
-        const imageUrl = media.previewUrl ?? media.downloadUrl;
         const verdict = await this.visual.check({
           jobId: input.check.jobId,
           reservationKey: `${input.check.candidateId}:${requirement.slotKey}:${createHash(
@@ -158,9 +167,12 @@ export class CandidateMediaEnrichmentService {
           acceptedAnswers: input.check.acceptedAnswers,
           mustNotShow: intent.mustNotShow,
         });
-        looks.set(media, verdict);
+        looks.set(imageUrl, verdict);
         return verdict;
       };
+      const shown = (media: DiscoveredMedia) =>
+        media.previewUrl ?? media.downloadUrl;
+      const look = (media: DiscoveredMedia) => lookAt(shown(media));
       const suggest = async (
         offered: DiscoveredMedia[],
       ): Promise<CandidateMediaSuggestion[]> => {
@@ -168,7 +180,7 @@ export class CandidateMediaEnrichmentService {
         // and concurrent reservations contend for the same ledger row.
         for (const media of offered) await look(media);
         return offered.map((media) => {
-          const seen = looks.get(media);
+          const seen = looks.get(shown(media));
           return {
             ...toSuggestion(media),
             ...(seen ? { visualCheck: seen } : {}),
@@ -189,32 +201,91 @@ export class CandidateMediaEnrichmentService {
         unresolved.push(requirement.slotKey);
       };
 
+      // The Admin's own picture for this subject, if they have uploaded one:
+      // already chosen, already stored, so nothing is searched for or fetched.
+      const owned = await this.library?.find(
+        [intent.subject, intent.subjectAr],
+        intent.kind,
+      );
+      if (owned) {
+        // Only a public address can be shown to a model; a local one is used
+        // unlooked-at, which records as "nobody looked", never as clear.
+        const seen = /^https:\/\//i.test(owned.asset.url)
+          ? await lookAt(owned.asset.url)
+          : undefined;
+        if (seen?.status !== 'leaks') {
+          const next = replaceMediaSlotAsset(
+            { mediaPlan: plan, mediaReviewRevision: revision },
+            {
+              requirement,
+              expectedMediaReviewRevision: revision,
+              asset: owned.asset,
+              provenance: {
+                acquisition: 'upload',
+                provider: MEDIA_LIBRARY_PROVIDER,
+              },
+              rights: { status: 'UNKNOWN', source: 'unrecorded' },
+            },
+          );
+          plan = next.mediaPlan.map((entry) =>
+            entry.slotKey === requirement.slotKey && seen
+              ? { ...entry, visualCheck: seen }
+              : entry,
+          );
+          revision = next.mediaReviewRevision;
+          set[`draft.${requirement.targetPath}`] = {
+            type: requirement.mediaType,
+            assets: [
+              {
+                url: owned.asset.url,
+                ...(intent.altText
+                  ? { altText: intent.altText.slice(0, 200) }
+                  : {}),
+              },
+            ],
+          };
+          touched = true;
+          resolved.push(requirement.slotKey);
+          continue;
+        }
+        // It shows the answer for this particular question: search instead.
+      }
+
       let found: DiscoveredMedia[];
+      let webAsked = false;
       try {
         const result = await this.discovery.discover({
           subject: intent.subject,
           alternatives: intent.subjectAr ? [intent.subjectAr] : [],
+          // A crest with the club's name written on it is refused by the leak
+          // screen, so searching the plain club name first spends the whole
+          // limit on pictures that cannot be used. Leading with phrasings
+          // that favour the mark alone costs nothing extra — the same limit,
+          // the same vision checks — and changes what is offered first.
+          ...(intent.kind === 'club-or-brand-mark' && intent.mustNotShow.length
+            ? { leadPhrases: markPhrasesWithoutText(intent.subject) }
+            : {}),
           kind: intent.kind,
           limit: ENRICHMENT_DISCOVERY_LIMIT,
         });
         found = result.candidates;
         if (found.length === 0) {
           const fromWeb = await this.webSearch(intent);
-          if (fromWeb.length > 0) {
-            await offer('MEDIA_DISCOVERY_NO_CONFIDENT_MATCH', fromWeb);
-            continue;
-          }
+          webAsked = true;
+          found = fromWeb;
           // "Nobody could be asked" and "nothing exists" need different
           // actions from a reviewer, so they are different reasons.
-          const everyProviderFailed =
-            result.reports.length > 0 &&
-            result.reports.every((report) => report.status === 'failed');
-          wait(
-            everyProviderFailed
-              ? 'MEDIA_DISCOVERY_UNAVAILABLE'
-              : 'MEDIA_DISCOVERY_NO_RESULT',
-          );
-          continue;
+          if (found.length === 0) {
+            const everyProviderFailed =
+              result.reports.length > 0 &&
+              result.reports.every((report) => report.status === 'failed');
+            wait(
+              everyProviderFailed
+                ? 'MEDIA_DISCOVERY_UNAVAILABLE'
+                : 'MEDIA_DISCOVERY_NO_RESULT',
+            );
+            continue;
+          }
         }
       } catch {
         wait('MEDIA_DISCOVERY_UNAVAILABLE');
@@ -233,23 +304,33 @@ export class CandidateMediaEnrichmentService {
           (nameIsEnough &&
             titleNamesSubject(media.title, [intent.subject, intent.subjectAr])),
       );
-      if (confident.length === 0) {
-        await offer('MEDIA_DISCOVERY_NO_CONFIDENT_MATCH', [
-          ...found,
-          ...(await this.webSearch(intent)),
-        ]);
-        continue;
-      }
-      const others = found.filter((media) => !confident.includes(media));
+      // Owner, 2026-11-28: with nothing tied to the subject, the engine takes
+      // its best guess rather than leaving the slot empty — the first picture
+      // a model has looked at and found clear of the answer. The reviewer sees
+      // picture, question and answer side by side before approving, and the
+      // other pictures stay on the slot to swap in. A guess nobody looked at
+      // is never attached.
+      const guessed = confident.length === 0;
+      const pool = guessed
+        ? [...found, ...(webAsked ? [] : await this.webSearch(intent))]
+        : confident;
+      const others = guessed
+        ? []
+        : found.filter((media) => !confident.includes(media));
 
       let attached: DiscoveredMedia | null = null;
       let lastFailure = 'MEDIA_RETRIEVAL_FAILED';
       let downloads = 0;
-      for (const media of confident) {
+      for (const media of pool) {
         // The right subject with its name written across it is a spoiled
         // question; it stays a suggestion, flagged, and the next one is tried.
-        if ((await look(media))?.status === 'leaks') {
+        const seenFirst = await look(media);
+        if (seenFirst?.status === 'leaks') {
           lastFailure = 'MEDIA_ANSWER_VISIBLE';
+          continue;
+        }
+        if (guessed && seenFirst?.status !== 'clear') {
+          lastFailure = 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH';
           continue;
         }
         if (downloads > 0) await this.pause(DEFAULT_PAUSE_MS);
@@ -284,10 +365,10 @@ export class CandidateMediaEnrichmentService {
           },
         );
         const suggestions = await suggest([
-          ...confident.filter((other) => other !== media),
+          ...pool.filter((other) => other !== media),
           ...others,
         ]);
-        const seen = looks.get(media);
+        const seen = looks.get(shown(media));
         plan = next.mediaPlan.map((entry) =>
           entry.slotKey === requirement.slotKey
             ? { ...entry, suggestions, ...(seen ? { visualCheck: seen } : {}) }
@@ -313,7 +394,14 @@ export class CandidateMediaEnrichmentService {
         break;
       }
       if (attached === null) {
-        if (lastFailure === 'MEDIA_ANSWER_VISIBLE') {
+        if (guessed) {
+          await offer(
+            lastFailure === 'MEDIA_ANSWER_VISIBLE'
+              ? 'MEDIA_ANSWER_VISIBLE_IN_ALL'
+              : 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH',
+            pool,
+          );
+        } else if (lastFailure === 'MEDIA_ANSWER_VISIBLE') {
           await offer('MEDIA_ANSWER_VISIBLE_IN_ALL', [
             ...found,
             ...(await this.webSearch(intent)),
@@ -337,8 +425,9 @@ export class CandidateMediaEnrichmentService {
   }
 
   /**
-   * Last resort, for the reviewer's eyes only: whatever a general web search
-   * shows. Never attached from here, and a failure is simply no suggestions.
+   * Last resort: whatever a general web search shows. A failure is simply no
+   * suggestions. Since 2026-11-28 a result a model found clear of the answer
+   * may be attached as the engine's best guess.
    */
   private async webSearch(
     intent: CandidateMediaIntent,

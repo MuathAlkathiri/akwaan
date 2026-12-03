@@ -35,7 +35,13 @@ Avoid breaking the core experience of series.
   twists, deaths, or identity reveals through prompts, clues, or metadata.
 - Presentation: cinematic input framing, show-specific sound profile, and
   episode-reveal motion.
-- Signature mechanic: unassigned; the World is not launch-ready.
+- Signature mechanic: وش صار بعدها؟ — exclusive to this World and never on another
+  World's board.
+  Design approved. Not built.
+- Board composition (roadmap §3.1, authoritative): four slots — this World's
+  Signature plus the Shared Core, `read-your-opponent` (اقرأ خصمك),
+  `closest` (مين أقرب) and `bomb` (القنبلة). The composition is the invariant,
+  not the slot numbers; nothing may key on a slot number.
 
 This World supplies presentation context only.
 

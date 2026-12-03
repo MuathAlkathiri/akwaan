@@ -1,3 +1,4 @@
+import { ScopeNamingService } from './application/scope-naming.service';
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from '../auth/auth.module';
@@ -187,6 +188,7 @@ const applicationProviders = [
   ParticipantCredentialService,
   GameplayRuntimeExecutor,
   CreateGameplayRuntime,
+  ScopeNamingService,
   GetGameplayRuntime,
   StartGameplayRuntime,
   CreateGameplayRound,

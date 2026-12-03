@@ -40,6 +40,30 @@ function letterFrequencyMap(letters: string[]): Record<string, number> {
 }
 
 /**
+ * The families `detectStructuralFamily` can recognise or be confused between:
+ * the letter-and-word families of `puzzles/wordplay-letters`. An item assigned
+ * to any other family is outside what the detector can say anything about.
+ */
+const STRUCTURALLY_DETECTABLE_FAMILIES: ReadonlySet<string> = new Set([
+  'plural-form',
+  'anagram-rearrange',
+  'add-letter',
+  'remove-letter',
+  'substitute-letter',
+  'hidden-word',
+  'shared-letter-completion',
+  'palindrome-symmetry',
+  'letter-subtraction-math',
+  'dotless-disambiguation',
+  'dot-shift',
+  'letter-pattern-progression',
+  'word-inside-word',
+  'arabic-cipher-dhad',
+  'word-ladder-mini',
+  'wordle-single-guess',
+]);
+
+/**
  * Deterministically validates candidate content against its assigned canonical family.
  *
  * Distinguishes:
@@ -122,11 +146,20 @@ export function evaluateFamilyCompliance(
 
   // 2. Structural family detection based on candidate prompt, answer, and concept
   // A declared family label alone is never trusted as proof of compliance.
-  const detectedFamily = detectStructuralFamily({
-    prompt: promptText,
-    correctLabel,
-    concept,
-  });
+  //
+  // The detector knows the letter-and-word families and nothing else. Run on
+  // an item from another Scope it still finds them: «كم مجموع الأرقام» matched
+  // the plural pattern on "جموع", and a concept that wrote "22 × (22 − 1)"
+  // matched letter arithmetic — so a correct numbers item was reported as
+  // conflicting with its own family and lost one-click approval. It is only
+  // asked about families it can tell apart.
+  const detectedFamily = STRUCTURALLY_DETECTABLE_FAMILIES.has(assignedFamilyKey)
+    ? detectStructuralFamily({
+        prompt: promptText,
+        correctLabel,
+        concept,
+      })
+    : undefined;
 
   // If structural pattern was detected:
   if (detectedFamily) {
@@ -265,7 +298,9 @@ function detectStructuralFamily(input: {
   correctLabel: string;
   concept: string;
 }): string | undefined {
-  const { prompt, correctLabel, concept } = input;
+  const { correctLabel, concept } = input;
+  // Read without the marks over the letters: «رتّبها» is «رتبها».
+  const prompt = input.prompt.replace(/[\u064B-\u0652\u0640]/g, '');
   const combined = `${prompt} ${concept}`;
 
   // Letter arithmetic / subtraction & addition math
@@ -286,7 +321,11 @@ function detectStructuralFamily(input: {
     /(?:كون|تكوين|رتب|ترتيب|أعد ترتيب|اعد ترتيب|تجميع)\s+(?:كلمة|الحروف|حروف)/i.test(
       combined,
     ) ||
-    /(?:الحروف التالية|من الحروف)/i.test(combined)
+    /(?:الحروف التالية|من الحروف)/i.test(combined) ||
+    // The approved wording: «رتّبها وتطلع فاكهة: ز، م، و» — the verb with its
+    // pronoun, and the letters laid out one by one.
+    /(?:^|\s)رتب(?:ها|وها|وا)?(?=\s|$)/.test(prompt) ||
+    scatteredLetters(prompt).length >= 3
   ) {
     return 'anagram-rearrange';
   }
@@ -372,6 +411,23 @@ function isFamilyMatchOrEquivalent(
   return false;
 }
 
+/** The single letters a prompt lays out after its colon, or anywhere in it. */
+function scatteredLetters(prompt: string): string[] {
+  const region = /[:：]\s*([^\n.?؟!]+)/.exec(prompt)?.[1] ?? prompt;
+  return region
+    .split(/[^\p{L}]+/gu)
+    .filter((token) => token.length === 1 && /[\u0621-\u064A]/.test(token));
+}
+
+/**
+ * The hint of an anagram names the kind of thing and stops: «فاكهة», «حيوان».
+ * A hint that describes the answer — its colour, its size, where it lives —
+ * lets the table say the word without touching the letters (owner, 2026-11-27).
+ * Seven words hold the longest plain instruction («رتب الحروف التالية لتكوين
+ * اسم أداة كتابة»); a description runs past that.
+ */
+export const ANAGRAM_MAX_HINT_WORDS = 7;
+
 /**
  * Validates anagram letter multiset consistency between prompt clue letters and answer.
  */
@@ -383,6 +439,20 @@ function verifyAnagramRule(
     return {
       passed: false,
       reason: 'Missing prompt or answer text for anagram validation',
+    };
+  }
+
+  const hintWords = (prompt.split(/[:：]/)[0] ?? prompt)
+    .replace(/[\u064B-\u0652\u0640]/g, '')
+    .split(/[^\p{L}]+/gu)
+    .filter((token) => token.length > 1);
+  if (
+    scatteredLetters(prompt).length >= 2 &&
+    hintWords.length > ANAGRAM_MAX_HINT_WORDS
+  ) {
+    return {
+      passed: false,
+      reason: `Anagram hint describes the answer: ${hintWords.length} words before the letters, at most ${ANAGRAM_MAX_HINT_WORDS} allowed (the instruction and the kind of thing)`,
     };
   }
 

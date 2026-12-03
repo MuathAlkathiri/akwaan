@@ -217,10 +217,6 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   'refresh-marhala-availability',
   'exhaust-marhala-content',
   // القطعة الدخيلة.
-  'claim-odd-piece',
-  'submit-odd-piece',
-  'advance-odd-piece',
-  'expire-odd-piece',
   'claim-odd-piece-hotspot',
   'submit-odd-piece-hotspot',
   'advance-odd-piece-hotspot',
@@ -404,6 +400,18 @@ export interface GameplayModePlugin {
     runtimeState: GameplayModeState,
     roundState: GameplayModeState,
   ): string | undefined;
+  /**
+   * Every content item this runtime will play, however its state holds them.
+   *
+   * Asked once at creation, so the Scope each question came from can be named
+   * on the snapshot without a lookup while a match is running — the snapshot
+   * is synchronous and reaches no database, and the badge on the question
+   * card has to change from question to question inside one challenge.
+   *
+   * A mechanic that omits this names no Scope, and the card shows none. That
+   * is the right answer for a round that is not an authored item at all.
+   */
+  contentItemIds?(runtimeState: GameplayModeState): string[];
   projectRuntimeStateForActor?(
     state: GameplayModeState,
     actor: InteractionActorProjection,

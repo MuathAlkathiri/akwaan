@@ -1,4 +1,11 @@
-import { LayoutDashboard, ScanSearch, Users, Network } from "lucide-react";
+import {
+  LayoutDashboard,
+  ScanSearch,
+  Ticket,
+  Users,
+  Network,
+  Gift,
+} from "lucide-react";
 import { LucideIcon } from "lucide-react";
 
 export interface AdminNavigationItem {
@@ -36,6 +43,23 @@ export const adminNavigation: AdminNavigationItem[] = [
     showOnDashboard: true,
     dashboardTitle: "Users",
     dashboardDescription: "إدارة اشتراكات وصلاحيات المستخدمين.",
+  },
+  {
+    label: "المباريات والحملة",
+    href: "/admin/matches",
+    icon: Gift,
+    showOnDashboard: true,
+    dashboardTitle: "Matches & Campaign",
+    dashboardDescription:
+      "أضف مباريات لحساب، غيّر العدد المجاني الأسبوعي، وسوِّ أكواد هدايا.",
+  },
+  {
+    label: "أكواد الخصم",
+    href: "/admin/discount-codes",
+    icon: Ticket,
+    showOnDashboard: true,
+    dashboardTitle: "Discount Codes",
+    dashboardDescription: "سوِّ أكواد خصم وأوقفها، وشوف كم استُخدم كل واحد.",
   },
 ];
 

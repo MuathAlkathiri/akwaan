@@ -14,6 +14,7 @@ import {
   assertNoRuleConflicts,
 } from '../domain/effective-rules';
 import { planCandidateMedia } from '../domain/candidate-media-planning';
+import { familyModalityOf } from './content-engine-review.service';
 import { CandidateMediaEnrichmentService } from './candidate-media-enrichment.service';
 import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import type { CandidateMediaSlot } from '../domain/candidate-media-plan';
@@ -238,6 +239,9 @@ export class ContentEngineOrchestratorService {
 
       // Inventory may have changed after the job was submitted. Recheck before
       // a queued or retried job can make its first paid generation call.
+      // What the Scope already holds, read from the same inventory load, so
+      // the generator is shown the library it must not repeat.
+      let existingPrompts: string[] = [];
       {
         let complete = false;
         try {
@@ -252,6 +256,19 @@ export class ContentEngineOrchestratorService {
                 session,
               )
             ).status === 'COMPLETE';
+          // Best effort: a library that cannot be read costs the generator
+          // a hint, never the batch.
+          try {
+            existingPrompts = (session?.historicalRecords ?? [])
+              .map((record) => {
+                const prompt = (record.draft as { prompt?: { ar?: unknown } })
+                  ?.prompt?.ar;
+                return typeof prompt === 'string' ? prompt : '';
+              })
+              .filter(Boolean);
+          } catch {
+            existingPrompts = [];
+          }
         } catch {
           complete = false;
         }
@@ -351,6 +368,15 @@ export class ContentEngineOrchestratorService {
           difficulty: provenance.spec?.difficulty,
           batchGuidance: provenance.spec?.batchGuidance,
           seed: expectedSeed,
+          // Same constraint the approved plan was built under, so a job
+          // planned here cannot quietly widen to families the owner excluded.
+          ...(provenance.spec?.familyKeys?.length
+            ? {
+                scopeDiversityConstraints: {
+                  allowedFamilyKeys: [...provenance.spec.familyKeys],
+                },
+              }
+            : {}),
         });
       }
 
@@ -397,6 +423,7 @@ export class ContentEngineOrchestratorService {
           context,
           count: provenance.spec?.targetCount ?? job.targetCount,
           generationPlan: pinnedPlan ?? undefined,
+          existingPrompts,
           ...(provenance.spec
             ? {
                 generationSpec: provenance.spec,
@@ -688,6 +715,14 @@ export class ContentEngineOrchestratorService {
     const compatibility = row.compatibilityEvaluation as {
       preDraft?: { blockers?: unknown[] };
     } | null;
+    // An item the engine drew is its picture: a judge that reads only the
+    // words would be paid to assess a puzzle it cannot see. The answer is
+    // right by construction, and a person looks at the drawing.
+    if (
+      (row.authoring as { composedVisual?: unknown } | null)?.composedVisual
+    ) {
+      return false;
+    }
     const factState = facts?.state;
     // UNRESOLVED is judge-eligible because retrieval may be switched off
     // (roadmap §30: quality judging decoupled from *disabled* retrieval). A
@@ -728,6 +763,9 @@ export class ContentEngineOrchestratorService {
       const outcome = planCandidateMedia({
         mechanicKey: job.mechanicKey,
         scopeKey: job.scopeKey,
+        // An image family is asked for a picture even where its mechanic
+        // declares no slot — اقرأ خصمك and مين أقرب declare none.
+        familyModality: familyModalityOf(row.authoring),
         // Stored as Mixed, so Mongoose hands back an index signature. The
         // planner reads it defensively and rewrites only what the registry
         // declares, which is what makes this cast safe rather than hopeful.

@@ -8,6 +8,7 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/components/auth/auth-provider";
+import { TokenChip } from "@/components/layout/token-chip";
 import {
   adminNavigation,
   isAdminNavigationActive,
@@ -121,25 +122,34 @@ export function Header({
   merged = false,
   variant = "default",
   hud,
+  end,
 }: {
   merged?: boolean;
   variant?: "default" | "match";
+  /** Match bar only: a control at the far end, opposite the logo. */
+  end?: React.ReactNode;
   /** The Match HUD (scoreboard) placed opposite the logo in Match mode. */
   hud?: React.ReactNode;
 }) {
   if (variant === "match") {
-    return <MatchHeaderBar merged={merged} hud={hud} />;
+    return <MatchHeaderBar merged={merged} hud={hud} end={end} />;
   }
   return <SiteHeader merged={merged} />;
 }
 
-/** Full-width Match bar: logo + Team 1 right, VS centred, Team 2 left. */
+/**
+ * Full-width Match bar: logo at one end, the two teams around `VS` in the
+ * middle, one control at the other end. The two ends are the same width, so
+ * the scoreboard sits in the true centre of the screen.
+ */
 function MatchHeaderBar({
   merged,
   hud,
+  end,
 }: {
   merged: boolean;
   hud?: React.ReactNode;
+  end?: React.ReactNode;
 }) {
   return (
     <header
@@ -150,14 +160,14 @@ function MatchHeaderBar({
           : "border-b border-border/60",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-[92rem] items-center gap-8 px-3 sm:h-[4.5rem] sm:px-5 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[92rem] items-center gap-3 px-3 sm:h-[4.5rem] sm:px-5 lg:px-8">
         <Link
           href="/"
           className="relative block h-10 w-20 shrink-0 overflow-hidden sm:h-12 sm:w-28"
           aria-label="أكوان - العودة للرئيسية"
         >
           <Image
-            src="/brand/akwaan-logo.png"
+            src="/brand/logo-header.svg"
             alt=""
             fill
             priority
@@ -166,8 +176,13 @@ function MatchHeaderBar({
           />
         </Link>
         {hud ? (
-           <div className="min-w-0 flex-1" data-testid="match-hud-safe-area">{hud}</div>
-        ) : null}
+          <div className="min-w-0 flex-1" data-testid="match-hud-safe-area">
+            {hud}
+          </div>
+        ) : (
+          <div className="flex-1" />
+        )}
+        <div className="flex w-20 shrink-0 justify-end sm:w-28">{end}</div>
       </div>
     </header>
   );
@@ -246,7 +261,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
             aria-label="أكوان - الرئيسية"
           >
             <Image
-              src="/brand/akwaan-logo.png"
+              src="/brand/logo-header.svg"
               alt="أكوان"
               fill
               priority
@@ -263,6 +278,12 @@ function SiteHeader({ merged }: { merged: boolean }) {
         )}
 
         <div className="flex min-w-28 shrink-0 items-center justify-end gap-1.5 sm:min-w-36 sm:gap-3">
+          {/* Matches left, and the door to buying more. Hidden on the narrowest
+              screens, where the burger and the sign-in action already fill the
+              row and a third chip would push the logo off. */}
+          <div className="hidden sm:block">
+            <TokenChip />
+          </div>
           {showNav && (
             <button
               type="button"
@@ -306,6 +327,18 @@ function SiteHeader({ merged }: { merged: boolean }) {
             className="absolute inset-x-3 top-[calc(100%_-_2px)] grid gap-1 rounded-2xl border border-[hsl(var(--brand-navy)/.08)] bg-white p-3 text-right shadow-[0_18px_42px_-24px_rgba(24,16,54,.32)] md:hidden"
           >
             {navItems(true)}
+            {isAuthenticated && !isAdmin ? (
+              // The chip is hidden on this width, so the menu carries the way
+              // to buy. It goes to the shop page rather than opening the panel:
+              // a panel inside a dropdown on a phone is a box inside a box.
+              <Link
+                href="/shop"
+                onClick={() => setMobileOpen(false)}
+                className="relative whitespace-nowrap px-1 py-2 text-[15px] font-bold text-[hsl(var(--brand-navy))]"
+              >
+                زد مبارياتك
+              </Link>
+            ) : null}
           </nav>
         )}
       </div>

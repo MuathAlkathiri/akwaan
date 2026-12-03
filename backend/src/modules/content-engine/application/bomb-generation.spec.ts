@@ -1,6 +1,7 @@
 import { ConfigService } from '@nestjs/config';
 import { DeterministicScreenService } from './deterministic-screen.service';
 import {
+  BOMB_ANGLES,
   BOMB_CANDIDATE_SCHEMA,
   BOMB_MAX_PROMPT_LENGTH,
   BOMB_TASK_GUIDANCE,
@@ -90,7 +91,7 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
 
   it('is a mechanic the engine can author, in the match answer mode', () => {
     expect(generatorAnswerModeFor(BOMB_SLUG)).toBe('match');
-    expect(promptVersionFor(BOMB_SLUG)).toBe('bomb-v1');
+    expect(promptVersionFor(BOMB_SLUG)).toBe('bomb-v3');
   });
 
   describe('prompt and schema', () => {
@@ -132,6 +133,55 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
           'factualClaims',
         ]),
       );
+    });
+
+    it('makes the model commit to an angle and to the moment its answer is true for', () => {
+      const item = (
+        BOMB_CANDIDATE_SCHEMA.properties as {
+          candidates: {
+            items: {
+              required: string[];
+              properties: Record<string, { enum?: string[] }>;
+            };
+          };
+        }
+      ).candidates.items;
+      expect(item.required).toEqual(
+        expect.arrayContaining(['angle', 'timeAnchor']),
+      );
+      // Chosen before the wording, like the picture.
+      expect(item.required.indexOf('angle')).toBeLessThan(
+        item.required.indexOf('prompt'),
+      );
+      expect(item.properties.angle.enum).toEqual([...BOMB_ANGLES]);
+    });
+
+    it('tells the model to spread the angles and to pin changeable answers to a date', () => {
+      expect(BOMB_TASK_GUIDANCE).toContain('SPREAD THE ANGLES');
+      expect(BOMB_TASK_GUIDANCE).toContain('NO TROPHY QUIZZES');
+      expect(BOMB_TASK_GUIDANCE).not.toContain('ترمز');
+      expect(BOMB_TASK_GUIDANCE).toContain(
+        'at least min(N, 4) different angles',
+      );
+      expect(BOMB_TASK_GUIDANCE).toContain('at most one item per batch');
+      // Recall angles are the slow ones and are rationed.
+      expect(BOMB_TASK_GUIDANCE).toContain(
+        'Use at most ceil(N / 3) of them in a batch of N',
+      );
+      expect(BOMB_TASK_GUIDANCE).toContain('two or three seconds of thought');
+      expect(BOMB_TASK_GUIDANCE).toContain(
+        'ANSWERS THAT CAN CHANGE MUST BE PINNED TO A MOMENT IN THE PROMPT',
+      );
+      // The moment belongs in the prompt and is not the clue the bare-prompt
+      // rule forbids: it says which fact is asked, not who is pictured.
+      expect(BOMB_TASK_GUIDANCE).toContain(
+        'The moment is not a clue about the subject',
+      );
+      expect(BOMB_TASK_GUIDANCE).toContain(
+        'NEVER ASK A PICTURED PERSON WHICH CLUB OR NATIONAL TEAM',
+      );
+      // The old instruction that there were only two shapes is gone.
+      expect(BOMB_TASK_GUIDANCE).not.toContain('only two');
     });
 
     it('tells the model the image is found, never drawn', () => {
@@ -202,9 +252,39 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       });
     });
 
+    it('keeps the angle and the time anchor beside the draft, and drops an angle it does not know', () => {
+      const [pinned] = parse({
+        angle: 'affiliation',
+        timeAnchor: 'موسم 2003-04',
+        prompt: 'وش النادي اللي درّبه هذا المدرب موسم 2003-04؟',
+        acceptedAnswers: ['أرسنال'],
+      });
+      expect(pinned.authoring).toMatchObject({
+        angle: 'affiliation',
+        timeAnchor: 'موسم 2003-04',
+      });
+      const [plain] = parse({ angle: 'something-else', timeAnchor: '' });
+      expect(plain.authoring).not.toHaveProperty('angle');
+      expect(plain.authoring).not.toHaveProperty('timeAnchor');
+    });
+
     it('keeps an item whose kind it does not recognise', () => {
       const [candidate] = parse({ imageKind: 'hologram' });
       expect(candidate.authoring?.mediaIntent?.kind).toBe('other');
+    });
+
+    // Owner, 2026-11-28: an item died in review for repeating its own answer,
+    // because «إشبيلية» and «اشبيلية» differ only by a hamza. The grader folds
+    // them; the parser did not, so it kept both and the screen called the item
+    // a duplicate of itself.
+    it('folds two spellings the grader cannot tell apart', () => {
+      const [candidate] = parse({
+        acceptedAnswers: ['إشبيلية', 'اشبيلية', 'الهلال', 'هلال'],
+      });
+      expect(
+        (candidate.draft.answerPayload as { acceptedAnswers: string[] })
+          .acceptedAnswers,
+      ).toEqual(['إشبيلية', 'الهلال']);
     });
 
     it('drops a repeated answer instead of grading it twice', () => {
@@ -413,6 +493,183 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       );
     });
 
+    // One vocabulary of now-words for every mechanic (see NOW_WORDS): the two
+    // lists written a month apart each missed what the other had, so «حتى
+    // اليوم» only warned in a Bomb prompt and «الحين» was unnoticed elsewhere.
+    it.each([
+      'حاليًا',
+      'حالياً',
+      'الحين',
+      'الآن',
+      'هذا الموسم',
+      'هذا العام',
+      'حتى اليوم',
+      'في الوقت الحالي',
+    ])(
+      'blocks a question about the present moment (%s), whose answer will change',
+      (word) => {
+        expect(
+          findings({
+            prompt: { ar: `وش النادي اللي يدربه هذا المدرب ${word}؟` },
+          }),
+        ).toContain('BOMB_ANSWER_NOT_PINNED_IN_TIME');
+      },
+    );
+
+    /**
+     * A moment named in the prompt is allowed, and asked for.
+     *
+     * A screen rule blocking every four-digit number was added on 2026-11-28
+     * and credited to an owner decision never made; the owner caught it on
+     * 2026-11-30. What the bare-prompt rule forbids is a clue that would
+     * answer the question with the picture removed, and a season is not one:
+     * it says which fact is asked, not who is pictured.
+     */
+    it('lets a prompt name the season its answer belongs to', () => {
+      const [candidate] = parse({
+        angle: 'affiliation',
+        imageKind: 'club-or-brand-mark',
+        imageSubject: 'Arsenal FC crest',
+        timeAnchor: 'موسم 2003-04',
+        prompt: 'مين درّب هذا النادي موسم 2003-04؟',
+        acceptedAnswers: ['أرسين فينغر'],
+      });
+      expect(
+        findings(
+          { prompt: { ar: 'مين درّب هذا النادي موسم 2003-04؟' } },
+          { authoring: candidate.authoring as Record<string, unknown> },
+        ),
+      ).toEqual([]);
+    });
+
+    // The bare-prompt rule itself — a prompt that would still be answerable
+    // with the picture removed — has no deterministic check, and an epithet
+    // like «صاحب الموسم بلا خسارة» passes this screen. Blocking every date was
+    // a proxy for it and a bad one: it refused the pinning the owner asked
+    // for. Whether that rule can be checked at all, or belongs to review, is
+    // the owner's call.
+    it('does not pretend to catch an epithet that names the subject', () => {
+      expect(
+        findings({ prompt: { ar: 'مين هذا المدرب صاحب الموسم بلا خسارة؟' } }),
+      ).toEqual([]);
+    });
+
+    it('warns when the item names a moment its prompt never mentions', () => {
+      const [candidate] = parse({ timeAnchor: 'موسم 2003-04' });
+      expect(
+        findings(
+          {},
+          {
+            authoring: candidate.authoring as Record<string, unknown>,
+            severity: 'warning',
+          },
+        ),
+      ).toContain('BOMB_TIME_ANCHOR_NOT_IN_PROMPT');
+    });
+
+    it('blocks asking a pictured person for an answer their shirt spells out', () => {
+      // The batch of 2026-11-28 came back with no pictures at all because of
+      // this shape: every photograph of the coach wore the answer.
+      expect(
+        findings({
+          prompt: { ar: 'من أي نادي جاء هذا المدرب إلى مانشستر سيتي؟' },
+        }),
+      ).toContain('BOMB_ANSWER_WORN_IN_THE_PICTURE');
+      expect(
+        findings({ prompt: { ar: 'مع أي منتخب لعب هذا اللاعب؟' } }),
+      ).toContain('BOMB_ANSWER_WORN_IN_THE_PICTURE');
+    });
+
+    it('leaves nationality and the crest itself alone', () => {
+      // "من أي بلد هذا المدرب؟" was the one card in that batch that kept its
+      // picture, and a crest answers for itself rather than for someone beside
+      // it.
+      expect(
+        findings({ prompt: { ar: 'من أي بلد هذا المدرب؟' } }),
+      ).not.toContain('BOMB_ANSWER_WORN_IN_THE_PICTURE');
+      expect(
+        findings({ prompt: { ar: 'لأي نادي هذا الشعار؟' } }),
+      ).not.toContain('BOMB_ANSWER_WORN_IN_THE_PICTURE');
+    });
+
+    // The wording rule reads Arabic, so it only catches the shapes it knows.
+    // The angle is declared beside the candidate, so a person asked for a club
+    // is caught whatever words were chosen for it.
+    it.each(['affiliation', 'moved'])(
+      'blocks the "%s" angle on a picture of a person, whatever the wording',
+      (angle) => {
+        const [candidate] = parse({
+          angle,
+          prompt: { ar: 'وين كان قبل؟' } as unknown as string,
+        });
+        expect(
+          findings(
+            { prompt: { ar: 'وين كان قبل؟' } },
+            { authoring: candidate.authoring as Record<string, unknown> },
+          ),
+        ).toContain('BOMB_ANGLE_NOT_FOR_A_PICTURED_PERSON');
+      },
+    );
+
+    it('leaves those angles alone when the picture is not a person', () => {
+      const [candidate] = parse({
+        angle: 'affiliation',
+        imageKind: 'club-or-brand-mark',
+        imageSubject: 'Real Madrid CF crest',
+        prompt: 'لأي نادي هذا الشعار؟',
+        acceptedAnswers: ['ريال مدريد'],
+      });
+      expect(
+        findings(
+          { prompt: { ar: 'لأي نادي هذا الشعار؟' } },
+          { authoring: candidate.authoring as Record<string, unknown> },
+        ),
+      ).not.toContain('BOMB_ANGLE_NOT_FOR_A_PICTURED_PERSON');
+    });
+
+    it('leaves the angles a pictured person can carry alone', () => {
+      const [candidate] = parse({ angle: 'origin' });
+      expect(
+        findings(
+          { prompt: { ar: 'من أي بلد هذا اللاعب؟' } },
+          { authoring: candidate.authoring as Record<string, unknown> },
+        ),
+      ).toEqual([]);
+    });
+
+    // A template that fixes its question leaves the generator only the
+    // subject. A prompt that came back different is a question nobody asked
+    // for, and its answer may not even be about the picture that was found.
+    it('holds a slot to the question its template fixed', () => {
+      const [candidate] = parse();
+      const authoring = {
+        ...(candidate.authoring as Record<string, unknown>),
+        assignedSlot: { variantPrompt: 'مين هذا اللاعب؟' },
+      };
+      expect(
+        findings({ prompt: { ar: 'من أي بلد هذا اللاعب؟' } }, { authoring }),
+      ).toContain('FIXED_PROMPT_NOT_USED');
+      expect(
+        findings({ prompt: { ar: 'مين هذا اللاعب؟' } }, { authoring }),
+      ).not.toContain('FIXED_PROMPT_NOT_USED');
+    });
+
+    it('does not mind the spacing and letter forms grading already folds', () => {
+      const [candidate] = parse();
+      const authoring = {
+        ...(candidate.authoring as Record<string, unknown>),
+        assignedSlot: { variantPrompt: 'مين هذا اللاعب؟' },
+      };
+      expect(
+        findings({ prompt: { ar: '  مين هذا اللاعب ؟ ' } }, { authoring }),
+      ).not.toContain('FIXED_PROMPT_NOT_USED');
+    });
+
+    // The instructions and the catalogue templates are read through this same
+    // screen, for every mechanic and every Scope, in
+    // engine-rules-consistency.spec.ts — the drift of 2026-11-28/29 is guarded
+    // there rather than here.
+
     it('blocks a prompt too long to read at a glance', () => {
       const long = 'من هذا المدرب الذي '.repeat(5);
       expect([...long.trim()].length).toBeGreaterThanOrEqual(
@@ -481,7 +738,7 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
         targetCount: 10,
       });
       expect(spec.answerMode).toBe('match');
-      expect(spec.promptVersion).toBe('bomb-v1');
+      expect(spec.promptVersion).toBe('bomb-v3');
       expect(spec.difficulty).toBeNull();
       expect(isGenerationSpecificationComplete(spec)).toBe(true);
     });

@@ -3,6 +3,8 @@ import {
   allocateCreativeSlots,
   calculateContinuousSaturationWeight,
   computeExplorationCount,
+  familyCapacity,
+  RECALL_ONLY_FAMILY_SHARE,
 } from './creative-slot-allocator';
 import {
   CreativePlannerError,
@@ -328,6 +330,79 @@ describe('CreativeSlotAllocator (Slice 3A)', () => {
     });
   });
 
+  describe('6b. Families paused by product decision', () => {
+    const request = (
+      catalog: ReturnType<typeof createMockCatalog>,
+      mechanicKey = 'read-your-opponent',
+    ): SlotAllocationInput => ({
+      worldKey: 'puzzles',
+      scopeKey: 'wordplay-letters',
+      mechanicKey,
+      count: 6,
+      difficultyQuotas: { medium: 6 },
+      catalog,
+      seed: 'paused-seed',
+    });
+
+    it('never draws a paused family, and says which it skipped', () => {
+      const catalog = createMockCatalog(3);
+      catalog.families[0].status = 'paused';
+      catalog.families[0].pausedReason = 'not in the current selection';
+
+      const result = allocateCreativeSlots(request(catalog));
+      const used = new Set(result.slots.map((s) => s.familyKey));
+      expect(used.has('family-1')).toBe(false);
+      expect(used.size).toBe(2);
+      expect(result.diagnostics.join('\n')).toContain(
+        'FAMILIES_PAUSED: 1 fitting family(ies)',
+      );
+      expect(result.diagnostics.join('\n')).toContain('family-1');
+    });
+
+    it('treats an explicit active status as no status at all', () => {
+      const catalog = createMockCatalog(2);
+      catalog.families[0].status = 'active';
+      const used = new Set(
+        allocateCreativeSlots(request(catalog)).slots.map((s) => s.familyKey),
+      );
+      expect(used).toEqual(new Set(['family-1', 'family-2']));
+    });
+
+    it('pauses a family for one mechanic and leaves it drawable for another', () => {
+      const catalog = createMockCatalog(2);
+      catalog.families[0].pausedFor = ['bomb'];
+      for (const family of catalog.families)
+        family.mechanicFit = { bomb: 'GOOD', 'read-your-opponent': 'GOOD' };
+
+      const forBomb = new Set(
+        allocateCreativeSlots(request(catalog, 'bomb')).slots.map(
+          (s) => s.familyKey,
+        ),
+      );
+      expect(forBomb).toEqual(new Set(['family-2']));
+
+      const forRyo = new Set(
+        allocateCreativeSlots(request(catalog)).slots.map((s) => s.familyKey),
+      );
+      expect(forRyo).toEqual(new Set(['family-1', 'family-2']));
+    });
+
+    it('fails closed, naming the paused families, when nothing else fits', () => {
+      const catalog = createMockCatalog(2);
+      for (const family of catalog.families) family.status = 'paused';
+      try {
+        allocateCreativeSlots(request(catalog));
+        throw new Error('expected the allocator to refuse');
+      } catch (err: unknown) {
+        expect((err as CreativePlannerError).code).toBe(
+          'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC',
+        );
+        expect((err as Error).message).toContain('is paused');
+        expect((err as Error).message).toContain('family-1, family-2');
+      }
+    });
+  });
+
   describe('6. Mechanic Fit & DO_NOT_FORCE Filtering', () => {
     it('strictly excludes families marked DO_NOT_FORCE for the requested mechanic', () => {
       const catalog = createMockCatalog(3);
@@ -568,5 +643,305 @@ describe('CreativeSlotAllocator (Slice 3A)', () => {
         expect(slot.selectionReason.length).toBeGreaterThan(0);
       }
     });
+  });
+  describe('Templates, capacity and the previous batch (2026-11-26)', () => {
+    const variantsOf = (familyIndex: number, count: number) =>
+      Array.from({ length: count }, (_, v) => ({
+        key: `template-${v + 1}`,
+        name: `قالب ${familyIndex}-${v + 1}`,
+        brief: `Scenario ${v + 1} of family ${familyIndex}.`,
+      }));
+    const excellent = (count: number, variants = 0): CanonicalFamilyCatalog => {
+      const catalog = createMockCatalog(count);
+      return {
+        ...catalog,
+        families: catalog.families.map((family, index) => ({
+          ...family,
+          mechanicFit: { 'read-your-opponent': 'EXCELLENT' },
+          ...(variants ? { variants: variantsOf(index + 1, variants) } : {}),
+        })),
+      };
+    };
+    const base = (over: Partial<SlotAllocationInput>): SlotAllocationInput => ({
+      worldKey: 'puzzles',
+      scopeKey: 'wordplay-letters',
+      mechanicKey: 'read-your-opponent',
+      count: 5,
+      difficultyQuotas: { medium: 5 },
+      seed: 'seed-1',
+      ...over,
+    });
+
+    it('writes every slot in a named template, and never one twice while another is left', () => {
+      const result = allocateCreativeSlots(
+        base({
+          catalog: excellent(2, 6),
+          count: 6,
+          difficultyQuotas: { medium: 6 },
+        }),
+      );
+      for (const slot of result.slots) {
+        expect(slot.variantKey).toMatch(/^template-\d$/);
+        expect(slot.creativeAngle).toContain(`[${slot.variantKey}]`);
+        expect(slot.creativeAngle.startsWith('TEMPLATE «')).toBe(true);
+      }
+      for (const familyKey of ['family-1', 'family-2']) {
+        const used = result.slots
+          .filter((slot) => slot.familyKey === familyKey)
+          .map((slot) => slot.variantKey);
+        expect(new Set(used).size).toBe(used.length);
+      }
+    });
+
+    it('leaves a family without templates exactly as it was', () => {
+      const result = allocateCreativeSlots(base({ catalog: excellent(3) }));
+      for (const slot of result.slots) {
+        expect(slot).not.toHaveProperty('variantKey');
+        expect(slot.creativeAngle).not.toContain('TEMPLATE');
+      }
+    });
+
+    it("gives the previous batch's families at most one slot when others can fill the rest", () => {
+      for (const seed of ['a', 'b', 'c', 'd', 'e', 'f']) {
+        const result = allocateCreativeSlots(
+          base({
+            catalog: excellent(6, 4),
+            seed,
+            recent: {
+              familyKeys: ['family-1', 'family-2', 'family-3'],
+              variantKeys: {},
+            },
+          }),
+        );
+        const repeated = result.slots.filter((slot) =>
+          ['family-1', 'family-2', 'family-3'].includes(slot.familyKey),
+        );
+        expect(repeated.length).toBeLessThanOrEqual(1);
+        expect(
+          result.diagnostics.some((line) =>
+            line.startsWith('RECENT_FAMILIES_REUSED'),
+          ),
+        ).toBe(false);
+      }
+    });
+
+    it('rotates templates, and says so, when there are too few other families', () => {
+      const result = allocateCreativeSlots(
+        base({
+          catalog: excellent(2, 6),
+          count: 4,
+          difficultyQuotas: { medium: 4 },
+          recent: {
+            familyKeys: ['family-1', 'family-2'],
+            variantKeys: {
+              'family-1': ['template-1', 'template-2'],
+              'family-2': ['template-1', 'template-2'],
+            },
+          },
+        }),
+      );
+      expect(result.slots).toHaveLength(4);
+      for (const slot of result.slots) {
+        expect(['template-1', 'template-2']).not.toContain(slot.variantKey);
+      }
+      expect(
+        result.diagnostics.some((line) =>
+          line.startsWith('RECENT_FAMILIES_REUSED'),
+        ),
+      ).toBe(true);
+    });
+
+    it('stops drawing a family that is full, and refuses when all are', () => {
+      const catalog = excellent(3, 2); // 2 templates × 6 = 12 each
+      const partlyFull = allocateCreativeSlots(
+        base({
+          catalog,
+          coverage: createMockCoverage({
+            'family-1': { human: 12 },
+            'family-2': { human: 3 },
+            'family-3': { human: 0 },
+          }),
+        }),
+      );
+      expect(
+        partlyFull.slots.some((slot) => slot.familyKey === 'family-1'),
+      ).toBe(false);
+      expect(
+        partlyFull.diagnostics.some((line) =>
+          line.startsWith('FAMILIES_FULL: 1'),
+        ),
+      ).toBe(true);
+
+      expect(() =>
+        allocateCreativeSlots(
+          base({
+            catalog,
+            coverage: createMockCoverage({
+              'family-1': { human: 12 },
+              'family-2': { human: 12 },
+              'family-3': { human: 40 },
+            }),
+          }),
+        ),
+      ).toThrow(/is full \(family-1, family-2, family-3\)/);
+    });
+
+    it('sizes capacity from templates or an explicit number, and caps nothing else', () => {
+      const config = { familyCapacityPerVariant: 6 };
+      expect(familyCapacity({ variants: variantsOf(1, 5) }, config)).toBe(30);
+      expect(familyCapacity({ capacity: 150 }, config)).toBe(150);
+      expect(
+        familyCapacity({ capacity: 9, variants: variantsOf(1, 5) }, config),
+      ).toBe(9);
+      expect(familyCapacity({}, config)).toBe(Number.POSITIVE_INFINITY);
+    });
+  });
+});
+
+/**
+ * Families a batch may only spend a little of itself on.
+ *
+ * From a live مين أقرب batch of five for the Saudi league (owner,
+ * 2026-12-01): two of the five asked for a year. مين أقرب is the mechanic
+ * built for estimating, and a year is the one answer nobody estimates — it
+ * is known or it is a shot in the dark. One such slot in five is a fair
+ * share; two is a third of the batch spent on recall.
+ */
+describe('holding a recall-only family to a small share of the batch', () => {
+  const catalog = (keys: string[]): CanonicalFamilyCatalog => ({
+    version: 1,
+    worldKey: 'football',
+    scopeKey: 'saudi-league',
+    digest: 'catalog-recall-share',
+    structuredSources: ['profiles/football/saudi-league.md'],
+    families: keys.map((familyKey) => ({
+      familyKey,
+      name: familyKey,
+      description: familyKey,
+      playerSolve: 'يقدّر الرقم',
+      scopeKey: 'saudi-league',
+      worldKey: 'football',
+      modality: 'text',
+      source: 'profiles/football/saudi-league.md',
+      mechanicFit: { closest: 'EXCELLENT' as const },
+    })),
+  });
+
+  const allocate = (count: number, seed: string) =>
+    allocateCreativeSlots({
+      worldKey: 'football',
+      scopeKey: 'saudi-league',
+      mechanicKey: 'closest',
+      count,
+      difficultyQuotas: { medium: count },
+      catalog: catalog([
+        'event-year',
+        'career-total',
+        'season-goals-choice',
+        'stadium-capacity',
+        'title-count-choice',
+      ]),
+      seed,
+    });
+
+  it('is declared as a share, so it holds at any batch size', () => {
+    expect(RECALL_ONLY_FAMILY_SHARE['event-year']).toBe(0.2);
+  });
+
+  it('gives a batch of five at most one year question, whatever the seed', () => {
+    for (const seed of ['a', 'b', 'c', 'saudi-league-1', 'saudi-league-2']) {
+      const years = allocate(5, seed).slots.filter(
+        (slot) => slot.familyKey === 'event-year',
+      );
+      expect(years.length).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('scales with the batch rather than capping at one forever', () => {
+    const years = allocate(20, 'bigger-batch').slots.filter(
+      (slot) => slot.familyKey === 'event-year',
+    );
+    expect(years.length).toBeLessThanOrEqual(4);
+  });
+
+  it('leaves every other family on the ordinary diversity cap', () => {
+    // The point is one family, not a tighter batch: nothing else moves.
+    const slots = allocate(5, 'other-families').slots;
+    expect(slots).toHaveLength(5);
+    expect(new Set(slots.map((slot) => slot.familyKey)).size).toBeGreaterThan(
+      1,
+    );
+  });
+});
+
+/**
+ * Holding a batch to the families the owner named.
+ *
+ * `allowedFamilyKeys` has been in the allocator since it was written, and
+ * nothing ever passed it. Without it a batch cannot be all of one family —
+ * and so a batch of twenty composed questions, which costs nothing to make,
+ * was impossible to ask for (owner, 2026-12-01).
+ */
+describe('a batch held to the families the owner chose', () => {
+  const catalog = (keys: string[]): CanonicalFamilyCatalog => ({
+    version: 1,
+    worldKey: 'football',
+    scopeKey: 'serie-a',
+    digest: 'catalog-allowed-families',
+    structuredSources: ['profiles/football/serie-a.md'],
+    families: keys.map((familyKey) => ({
+      familyKey,
+      name: familyKey,
+      description: familyKey,
+      playerSolve: 'x',
+      scopeKey: 'serie-a',
+      worldKey: 'football',
+      modality: 'text',
+      source: 'profiles/football/serie-a.md',
+      mechanicFit: { 'read-your-opponent': 'EXCELLENT' as const },
+    })),
+  });
+
+  const allocate = (allowedFamilyKeys?: string[]) =>
+    allocateCreativeSlots({
+      worldKey: 'football',
+      scopeKey: 'serie-a',
+      mechanicKey: 'read-your-opponent',
+      count: 4,
+      difficultyQuotas: { medium: 4 },
+      catalog: catalog(['lineup-flags', 'player-photo', 'kit-season']),
+      seed: 'allowed-families-seed',
+      ...(allowedFamilyKeys ? { scopeConstraints: { allowedFamilyKeys } } : {}),
+    });
+
+  it('spends the whole batch on one family when only one is allowed', () => {
+    const slots = allocate(['lineup-flags']).slots;
+    expect(slots).toHaveLength(4);
+    expect(slots.every((slot) => slot.familyKey === 'lineup-flags')).toBe(true);
+  });
+
+  it('draws only from the allowed set when several are named', () => {
+    const slots = allocate(['lineup-flags', 'kit-season']).slots;
+    expect(slots).toHaveLength(4);
+    expect(
+      slots.every((slot) =>
+        ['lineup-flags', 'kit-season'].includes(slot.familyKey),
+      ),
+    ).toBe(true);
+  });
+
+  it('leaves the allocator alone when nothing is named', () => {
+    expect(
+      new Set(allocate().slots.map((slot) => slot.familyKey)).size,
+    ).toBeGreaterThan(1);
+  });
+
+  it('refuses rather than quietly widening when no named family fits', () => {
+    // The caller turns this into "none of the chosen families are available
+    // in this Scope", which names the mistake instead of returning a batch
+    // the owner did not ask for.
+    expect(() => allocate(['no-such-family'])).toThrow(
+      /NO_COMPATIBLE_FAMILIES_FOR_MECHANIC/,
+    );
   });
 });

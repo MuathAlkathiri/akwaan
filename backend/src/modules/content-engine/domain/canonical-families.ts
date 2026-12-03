@@ -2,12 +2,15 @@ import { createHash } from 'crypto';
 import {
   CanonicalFamily,
   CanonicalFamilyCatalog,
+  FAMILY_GENERATION_STATUSES,
+  FamilyGenerationStatus,
   ExtractedTableFamily,
   FamilyParityDrift,
   FamilyParityReport,
   FamilyResolutionError,
   MECHANIC_FIT_RATINGS,
   MechanicFitRating,
+  FamilyVariant,
 } from './canonical-family.types';
 
 export * from './canonical-family.types';
@@ -22,14 +25,56 @@ const FAMILY_BLOCK = /```akwaan-families\s*\n([\s\S]*?)\n```/g;
 
 const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
+/**
+ * Column headers a Scope's mechanic matrix may use, mapped to runtime keys.
+ *
+ * A board is the World's own Signature plus the Shared Core (roadmap §3.1), so
+ * the fourth column differs from World to World: عالم الألغاز heads it «Moving
+ * XO», كرة القدم heads it «أفضل 5», الأنمي «الكومبو». A header this map does not
+ * know is silently dropped, which would leave the family looking as though it
+ * fits no Signature at all — so every Signature in §16.2, §16.5 and §16.7 is
+ * listed here, in English and in Arabic, whether or not its mechanic is built.
+ */
 const MECHANIC_HEADER_MAP: Record<string, string> = {
-  'moving xo': 'moving-xo',
-  'moving-xo': 'moving-xo',
+  // Shared Core — on every World's board
   ryo: 'read-your-opponent',
   'read-your-opponent': 'read-your-opponent',
   'read your opponent': 'read-your-opponent',
+  'اقرأ خصمك': 'read-your-opponent',
   bomb: 'bomb',
+  'القنبلة': 'bomb',
   closest: 'closest',
+  'مين أقرب': 'closest',
+  // Signatures — one World each
+  'moving xo': 'moving-xo',
+  'moving-xo': 'moving-xo',
+  'إكس أو المتحركة': 'moving-xo',
+  'top 5': 'top-5',
+  'top-5': 'top-5',
+  'أفضل 5': 'top-5',
+  combo: 'combo',
+  'الكومبو': 'combo',
+  marhala: 'marhala',
+  'المرحلة': 'marhala',
+  'odd piece': 'odd-piece',
+  'odd-piece': 'odd-piece',
+  'القطعة الدخيلة': 'odd-piece',
+  laqatha: 'laqatha',
+  'القطها': 'laqatha',
+  ekshifni: 'ekshifni',
+  'اكشفني': 'ekshifni',
+  'first note': 'first-note',
+  'first-note': 'first-note',
+  'من أول نغمة': 'first-note',
+  'la tahriqha': 'la-tahriqha',
+  'la-tahriqha': 'la-tahriqha',
+  'لا تحرقها': 'la-tahriqha',
+  // Still in the runtime, no longer a forward Signature (§16.5)
+  'one clue': 'one-clue',
+  'one-clue': 'one-clue',
+  'بدليل واحد': 'one-clue',
+  rakkibha: 'rakkibha',
+  'ركّبها': 'rakkibha',
 };
 
 const cleanCell = (cell: string): string => cell.replace(/[`*]/g, '').trim();
@@ -222,6 +267,97 @@ export function parseFamilyBlock(
         answerModes = item.answerModes.map((m) => m.trim());
       }
 
+      let status: FamilyGenerationStatus | undefined;
+      if (item.status !== undefined) {
+        if (
+          typeof item.status !== 'string' ||
+          !FAMILY_GENERATION_STATUSES.includes(
+            item.status as FamilyGenerationStatus,
+          )
+        ) {
+          throw new FamilyResolutionError(
+            'INVALID_FAMILY_STATUS',
+            source,
+            `status "${String(item.status)}" on family "${familyKey}" must be one of: ${FAMILY_GENERATION_STATUSES.join(', ')}`,
+          );
+        }
+        status = item.status as FamilyGenerationStatus;
+      }
+
+      const pausedReason = (
+        typeof item.pausedReason === 'string' ? item.pausedReason : ''
+      ).trim();
+
+      let pausedFor: string[] | undefined;
+      if (item.pausedFor !== undefined) {
+        if (
+          !Array.isArray(item.pausedFor) ||
+          item.pausedFor.some(
+            (mechanic) => typeof mechanic !== 'string' || !mechanic.trim(),
+          )
+        ) {
+          throw new FamilyResolutionError(
+            'INVALID_PAUSED_FOR',
+            source,
+            `pausedFor on family "${familyKey}" must be an array of mechanic keys`,
+          );
+        }
+        pausedFor = (item.pausedFor as string[]).map((m) => m.trim()).sort();
+      }
+
+      let variants: FamilyVariant[] | undefined;
+      if (item.variants !== undefined) {
+        const raw = item.variants as unknown;
+        const valid =
+          Array.isArray(raw) &&
+          raw.every(
+            (entry) =>
+              entry &&
+              typeof entry === 'object' &&
+              typeof (entry as FamilyVariant).key === 'string' &&
+              /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test((entry as FamilyVariant).key) &&
+              typeof (entry as FamilyVariant).name === 'string' &&
+              Boolean((entry as FamilyVariant).name.trim()) &&
+              typeof (entry as FamilyVariant).brief === 'string' &&
+              Boolean((entry as FamilyVariant).brief.trim()) &&
+              ((entry as FamilyVariant).prompt === undefined ||
+                (typeof (entry as FamilyVariant).prompt === 'string' &&
+                  Boolean((entry as FamilyVariant).prompt?.trim()))),
+          );
+        const keys = valid
+          ? (raw as FamilyVariant[]).map((entry) => entry.key)
+          : [];
+        if (!valid || new Set(keys).size !== keys.length) {
+          throw new FamilyResolutionError(
+            'INVALID_FAMILY_VARIANTS',
+            source,
+            `variants on family "${familyKey}" must be a list of { key, name, brief, prompt? } with unique kebab-case keys`,
+          );
+        }
+        variants = (raw as FamilyVariant[]).map((entry) => ({
+          key: entry.key,
+          name: entry.name.trim(),
+          brief: entry.brief.trim(),
+          ...(entry.prompt?.trim() ? { prompt: entry.prompt.trim() } : {}),
+        }));
+      }
+
+      let capacity: number | undefined;
+      if (item.capacity !== undefined) {
+        if (
+          typeof item.capacity !== 'number' ||
+          !Number.isInteger(item.capacity) ||
+          item.capacity < 1
+        ) {
+          throw new FamilyResolutionError(
+            'INVALID_FAMILY_CAPACITY',
+            source,
+            `capacity on family "${familyKey}" must be a positive whole number`,
+          );
+        }
+        capacity = item.capacity;
+      }
+
       families.push({
         familyKey,
         name,
@@ -233,6 +369,11 @@ export function parseFamilyBlock(
         ...(scalability ? { scalability } : {}),
         ...(mechanicFit ? { mechanicFit } : {}),
         ...(answerModes ? { answerModes } : {}),
+        ...(status ? { status } : {}),
+        ...(pausedReason ? { pausedReason } : {}),
+        ...(pausedFor?.length ? { pausedFor } : {}),
+        ...(variants?.length ? { variants } : {}),
+        ...(capacity !== undefined ? { capacity } : {}),
         source,
       });
     }
@@ -259,6 +400,15 @@ export function computeFamilyCatalogDigest(
     mechanicFit: f.mechanicFit ?? null,
     answerModes: f.answerModes ?? null,
     source: f.source,
+    // Pausing a family changes what a plan may draw, so it changes the plan.
+    // Added only when set, so a catalog that pauses nothing keeps the digest
+    // it had before this field existed.
+    ...(f.status === 'paused' ? { status: f.status } : {}),
+    ...(f.pausedFor?.length ? { pausedFor: f.pausedFor } : {}),
+    // Templates and capacity shape a plan the same way, and are added the
+    // same way: only when set.
+    ...(f.variants?.length ? { variants: f.variants } : {}),
+    ...(f.capacity !== undefined ? { capacity: f.capacity } : {}),
   }));
 
   return createHash('sha256')

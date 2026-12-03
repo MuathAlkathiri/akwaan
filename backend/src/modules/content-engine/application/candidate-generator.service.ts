@@ -1,3 +1,4 @@
+import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
@@ -30,11 +31,15 @@ import {
   resolveReasoningEffort,
   resolveRequestedDifficulty,
   resolveRyoMixedDifficultyTargets,
+  GeneratorAnswerMode,
   generatorAnswerModeFor,
   promptVersionFor,
   validateTargetCount,
 } from '../domain/generation-specification';
-import { BOMB_SLUG } from '../../world-content/domain/world-content.constants';
+import {
+  BOMB_SLUG,
+  MOVING_XO_SLUG,
+} from '../../world-content/domain/world-content.constants';
 import {
   BOMB_IMAGE_KINDS,
   BombImageKind,
@@ -42,9 +47,10 @@ import {
 } from '../domain/candidate-media-intent';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import { ResolvedAuthoringContext } from './authoring-context.service';
+import { ComposedVisualService } from './composed-visual.service';
+import { isComposedFamily } from '../domain/composed-visuals';
 import { EngineBudgetService } from './engine-budget.service';
 import { GenerationJobService } from './generation-job.service';
-
 /**
  * Output tokens allowed per requested candidate.
  *
@@ -58,10 +64,8 @@ import { GenerationJobService } from './generation-job.service';
  * the entire paid call, and that is the worse failure.
  */
 export const OUTPUT_TOKENS_PER_CANDIDATE = 800;
-
 /** الكومبو grading contract: at most ten accepted spellings of one answer. */
 export const COMBO_MAX_ACCEPTED_ANSWERS = 10;
-
 /**
  * Re-exported, never redeclared: the mechanic map, its prompt versions and the
  * capability lookup live in the domain module, which is what job creation and
@@ -69,10 +73,8 @@ export const COMBO_MAX_ACCEPTED_ANSWERS = 10;
  * the rest of the pipeline refuses.
  */
 export { MECHANIC_ANSWER_MODES, PROMPT_VERSIONS, generatorAnswerModeFor };
-
 /** Back-compat for callers and stored candidates written before per-mechanic versions. */
 export const PROMPT_VERSION = PROMPT_VERSIONS['multiple_choice'];
-
 /**
  * Which item answer mode a mechanic's content is authored in.
  *
@@ -96,13 +98,11 @@ export const RYO_CONFIDENCE_BANDS = [
   'near-impossible',
 ] as const;
 export type RyoConfidenceBand = (typeof RYO_CONFIDENCE_BANDS)[number];
-
 /** The bands that leave the opponent's decision genuinely open. */
 export const RYO_TARGET_CONFIDENCE_BANDS: readonly RyoConfidenceBand[] = [
   'likely',
   'even',
 ];
-
 /**
  * Experimental batch guidance, not measured player performance or balance.
  *
@@ -115,19 +115,16 @@ export const DEFAULT_RYO_DIFFICULTY_TARGETS = {
   medium: 50,
   relativelyDifficult: 25,
 } as const;
-
 export const RYO_DIFFICULTY_CONFIG_KEYS = {
   easy: 'ENGINE_RYO_DIFFICULTY_EASY_PERCENT',
   medium: 'ENGINE_RYO_DIFFICULTY_MEDIUM_PERCENT',
   relativelyDifficult: 'ENGINE_RYO_DIFFICULTY_RELATIVELY_DIFFICULT_PERCENT',
 } as const;
-
 interface RyoDifficultyTargets {
   easy: number;
   medium: number;
   relativelyDifficult: number;
 }
-
 /**
  * What the model must return. Passed to the provider as `responseSchema`, so a
  * provider that supports structured output cannot drift from the shape, and
@@ -137,6 +134,59 @@ interface RyoDifficultyTargets {
  * `scopeId` and `compatibleChallengeTypeIds` itself. A model has no business
  * inventing database identifiers.
  */
+/**
+ * The picture a question is about, asked of the model on any mechanic.
+ *
+ * An image family is a property of the FAMILY, not of the mechanic: «قميص أي
+ * موسم» is a picture under القنبلة, under اقرأ خصمك and under مين أقرب alike.
+ * القنبلة declares these fields itself, because every Bomb item is about a
+ * picture and an empty subject there is a parse error. Everywhere else the
+ * batch is mixed — some slots are image families and most are not — so the
+ * fields are declared once here and shared.
+ *
+ * They are `required` with empty values allowed, not optional: OpenAI's strict
+ * structured-output mode rejects a schema whose `properties` holds a key that
+ * `required` omits, with HTTP 400 before any inference runs. An empty
+ * `imageSubject` is how a text slot says "no picture", exactly as an empty
+ * `unit` says "no unit" in the Closest schema.
+ *
+ * Without these fields the discovery that fills a Bomb slot never runs for an
+ * image family on another mechanic: it has nothing to search for, and the
+ * reviewer uploads every picture by hand.
+ */
+export const IMAGE_INTENT_SCHEMA_PROPERTIES: Record<string, unknown> = {
+  imageSubject: {
+    type: 'string',
+    description:
+      'ONLY when this slot\'s assigned family is an image family (its directive says Picture: REQUIRED): the one real thing the picture shows, as the exact name an encyclopedia files it under, in Latin script — "FC Barcelona", "Santiago Bernabéu Stadium", "Luka Modrić". A name to search for, never a description, a scene, or two subjects; a real photographed subject, because an existing photograph is found for it and nothing is drawn. EMPTY STRING for every other slot.',
+  },
+  imageSubjectAr: {
+    type: 'string',
+    description:
+      'The same subject by its common Arabic name. Empty string when `imageSubject` is empty.',
+  },
+  imageKind: {
+    type: 'string',
+    enum: ['', ...BOMB_IMAGE_KINDS],
+    description:
+      'What kind of thing the subject is. Empty string when `imageSubject` is empty; "other" when a subject is named and no kind fits.',
+  },
+  imageMustNotShow: {
+    type: 'array',
+    items: { type: 'string' },
+    description:
+      'Anything that would give the answer away if it were readable in the picture: a name printed on a shirt, a caption, a scoreboard, a badge with the club name spelled out. Empty array when nothing would, and when `imageSubject` is empty.',
+  },
+  imageAltText: {
+    type: 'string',
+    description:
+      'One short Arabic sentence describing the picture for a player who cannot see it, WITHOUT stating the answer. Empty string when `imageSubject` is empty.',
+  },
+};
+/** The field names above, in authoring order, for a schema\'s `required`. */
+export const IMAGE_INTENT_SCHEMA_FIELDS = Object.keys(
+  IMAGE_INTENT_SCHEMA_PROPERTIES,
+);
 export const RYO_CANDIDATE_SCHEMA: Record<string, unknown> = {
   type: 'object',
   // `strict: true` enforcement varies by provider, and several reject a schema
@@ -155,6 +205,7 @@ export const RYO_CANDIDATE_SCHEMA: Record<string, unknown> = {
         // after the options they describe.
         required: [
           'concept',
+          ...IMAGE_INTENT_SCHEMA_FIELDS,
           'prompt',
           'options',
           'correctOptionId',
@@ -168,6 +219,7 @@ export const RYO_CANDIDATE_SCHEMA: Record<string, unknown> = {
             description:
               'The knowledge or misconception the question turns on, and why that makes it worth betting on. One line, before any wording exists.',
           },
+          ...IMAGE_INTENT_SCHEMA_PROPERTIES,
           prompt: { type: 'string' },
           options: {
             type: 'array',
@@ -235,16 +287,18 @@ export const RYO_CANDIDATE_SCHEMA: Record<string, unknown> = {
     },
   },
 };
-
 /**
  * Closest candidates.
  *
  * The slider is authored **before** the answer is looked at (the Skill's
  * domain-first rule), so the schema asks for the domain span and the target as
- * separate facts rather than letting one be derived from the other. Only
- * `numeric-range` is offered: `between-anchors` needs two authored anchor
- * labels whose quality is a judgement call, and the first pilot has no way to
- * assess them.
+ * separate facts rather than letting one be derived from the other.
+ *
+ * Two sliders are authored. `numeric-range` shows the player numbers.
+ * `between-anchors` shows a bare line between two labelled ends and no number
+ * at all — the player places a mark — so it is offered only for a quantity
+ * that is naturally a *position* (a date on the year, a letter in the
+ * alphabet). `colour-hue` needs a picture and is authored by hand.
  */
 export const CLOSEST_CANDIDATE_SCHEMA: Record<string, unknown> = {
   type: 'object',
@@ -264,8 +318,12 @@ export const CLOSEST_CANDIDATE_SCHEMA: Record<string, unknown> = {
           'concept',
           'answerBasis',
           'playerReasoningStrategy',
+          ...IMAGE_INTENT_SCHEMA_FIELDS,
           'prompt',
           'domainDescription',
+          'sliderMode',
+          'leftAnchor',
+          'rightAnchor',
           'min',
           'max',
           'step',
@@ -275,7 +333,8 @@ export const CLOSEST_CANDIDATE_SCHEMA: Record<string, unknown> = {
           // strict structured-output mode requires every declared property to
           // appear in `required` — a schema with optional keys is rejected
           // with HTTP 400 before any inference runs. Optionality is expressed
-          // through a nullable type instead, which Gemini also accepts.
+          // through a value instead: an empty unit, and "number" for the
+          // ordinary display format.
           'unit',
           'displayFormat',
           'factualClaims',
@@ -297,11 +356,28 @@ export const CLOSEST_CANDIDATE_SCHEMA: Record<string, unknown> = {
             description:
               'How a player who does NOT know the exact answer still gets close. For "reasoning", the derivation from what the prompt supplies. For "knowledge-anchored", the familiar reference points a player estimates from — do NOT pretend the fact is derivable from the prompt. If the honest answer is "they would have no way in at all", the question is a lottery and must be replaced.',
           },
+          ...IMAGE_INTENT_SCHEMA_PROPERTIES,
           prompt: { type: 'string', description: 'Arabic question text.' },
           domainDescription: {
             type: 'string',
             description:
               'The natural quantitative span this question lives in, decided before looking at the answer.',
+          },
+          sliderMode: {
+            type: 'string',
+            enum: ['numeric-range', 'between-anchors'],
+            description:
+              '"numeric-range": the player reads numbers on the slider. "between-anchors": the player sees only a line between two labelled ends and places a mark — use it ONLY when the slot asks for a position (its Task says position-estimation).',
+          },
+          leftAnchor: {
+            type: 'string',
+            description:
+              'between-anchors only: the Arabic label of the end where the scale starts (the thing at min). An empty string for numeric-range.',
+          },
+          rightAnchor: {
+            type: 'string',
+            description:
+              'between-anchors only: the Arabic label of the end where the scale finishes (the thing at max). An empty string for numeric-range.',
           },
           min: { type: 'number' },
           max: { type: 'number' },
@@ -316,16 +392,23 @@ export const CLOSEST_CANDIDATE_SCHEMA: Record<string, unknown> = {
             description:
               'Whole number of steps from min to correctValue: correctValue must equal min + stepsFromMin * step exactly. Compute it; do not guess. If it is not a whole number, change the step to another the domain justifies — never move an endpoint and never round the answer.',
           },
+          // Plain strings, not `['string', 'null']`. A nullable type written
+          // as a type list is valid JSON Schema and OpenAI accepts it, but
+          // Anthropic and Google reject the request outright when such a
+          // field also carries an `enum` ("Enum value 'number' does not match
+          // declared type") — so the same model fails or works depending on
+          // which upstream OpenRouter happens to pick. "Nothing" is spelled as
+          // a value every provider can express instead.
           unit: {
-            type: ['string', 'null'],
+            type: 'string',
             description:
-              'Unit of the quantity, or null when the value takes none (a calendar year never takes one).',
+              'Unit of the quantity, or an empty string when the value takes none (a calendar year never takes one).',
           },
           displayFormat: {
-            type: ['string', 'null'],
-            enum: ['number', 'calendar-year', null],
+            type: 'string',
+            enum: ['number', 'calendar-year'],
             description:
-              'Omit by returning null; null means an ordinary number.',
+              '"number" for an ordinary quantity; "calendar-year" only when the value is a year.',
           },
           factualClaims: {
             type: 'array',
@@ -338,7 +421,6 @@ export const CLOSEST_CANDIDATE_SCHEMA: Record<string, unknown> = {
     },
   },
 };
-
 export const COMBO_CANDIDATE_SCHEMA: Record<string, unknown> = {
   type: 'object',
   additionalProperties: false,
@@ -357,6 +439,7 @@ export const COMBO_CANDIDATE_SCHEMA: Record<string, unknown> = {
           'concept',
           'comboStage',
           'stageJustification',
+          ...IMAGE_INTENT_SCHEMA_FIELDS,
           'prompt',
           'acceptedAnswers',
           'factualClaims',
@@ -378,6 +461,7 @@ export const COMBO_CANDIDATE_SCHEMA: Record<string, unknown> = {
             description:
               'Why this item sits at that rung rather than the one below or above it. Depth of knowledge only — never trick wording or an obscure spelling.',
           },
+          ...IMAGE_INTENT_SCHEMA_PROPERTIES,
           prompt: {
             type: 'string',
             description:
@@ -402,7 +486,6 @@ export const COMBO_CANDIDATE_SCHEMA: Record<string, unknown> = {
     },
   },
 };
-
 export const COMBO_TASK_GUIDANCE = [
   '## COMBO TASK',
   'الكومبو is a ladder inside one Scope: four stages, each strictly harder than the one below it. The stage is the difficulty, never the topic.',
@@ -411,13 +494,28 @@ export const COMBO_TASK_GUIDANCE = [
   'The answer is typed and graded by text match, so it must be ONE short canonical name or phrase — not a sentence, not a list, not a spelled-out number.',
   'If two correct players would plausibly type genuinely different words, the question has no stable written answer and belongs to another mechanic. Replace it.',
   'Grading folds أ/إ/آ, ة/ه, ى/ي, diacritics, punctuation, case and a leading ال, so never spend an accepted answer on those. List only forms that differ as words.',
-  'Digits are NOT folded: ٧ and 7 grade as different answers, so an answer that is a number belongs to another mechanic.',
+  'A number is a fine answer (owner, 2026-11-30): grading folds ٧ and 7 to one numeral, so the player may type either script. Write it once, in whichever script reads naturally, and do not spend a second accepted answer on the other one.',
   'Spread the batch across the four stages rather than clustering on one rung.',
 ].join('\n');
-
 /** The Bomb Skill's own bound: a prompt a player reads in one glance. */
 export const BOMB_MAX_PROMPT_LENGTH = 70;
-
+/**
+ * What a Bomb question asks about the thing in its picture. Named so a batch
+ * can be told to spread across them: left alone, a generator settles on "who
+ * is this?" and "what is his first name?" and a round of it is a drill.
+ */
+export const BOMB_ANGLES = [
+  'identify',
+  'name-part',
+  'affiliation',
+  'origin',
+  'home',
+  'known-for',
+  'moved',
+  'opponent',
+  'succession',
+] as const;
+export type BombAngle = (typeof BOMB_ANGLES)[number];
 export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
   type: 'object',
   additionalProperties: false,
@@ -433,6 +531,8 @@ export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
         // decoration, which is the thing the mechanic exists to avoid.
         required: [
           'concept',
+          'angle',
+          'timeAnchor',
           'imageSubject',
           'imageSubjectAr',
           'imageKind',
@@ -447,6 +547,17 @@ export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
             type: 'string',
             description:
               'The idea in one line, before any wording exists: what the player recognises or recalls, and why it belongs to this Scope.',
+          },
+          angle: {
+            type: 'string',
+            enum: [...BOMB_ANGLES],
+            description:
+              'What the question asks about the pictured subject, and only angles this picture can legally carry. identify — its name. name-part — a part of its name, the rest given in the prompt. origin — the country or city it comes from (for a person, the COUNTRY, never the national team). home — for a place: what is based there or which city holds it. known-for — the title, role, work or event it is famous for. opponent — who it faced or beat at a named event. succession — who or what came immediately before or after it in the same role or series. NOT FOR A PICTURED PERSON, because a photograph of a person shows a shirt and a badge that either spell the answer out or contradict it: affiliation — the team, club, maker, series or organisation it belongs to; moved — where it came from or went next. Those two are for a crest, a product, a stadium or a vehicle, never for `imageKind` of "person". Choosing an angle this picture cannot carry wastes the item: it is rejected before review.',
+          },
+          timeAnchor: {
+            type: 'string',
+            description:
+              'The season, year or named event the answer is true for, exactly as it appears in the prompt — "موسم 2015-16", "نهائي 2005". Empty string ONLY when the answer can never change (a name, a birthplace, a nationality, the city a stadium stands in).',
           },
           imageSubject: {
             type: 'string',
@@ -497,23 +608,77 @@ export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
     },
   },
 };
-
 export const BOMB_TASK_GUIDANCE = [
   '## BOMB TASK',
   'القنبلة is a recognition race against a running clock. A player glances, knows, types. Anything that needs working out belongs to another mechanic.',
   'EVERY item is about ONE real picture. Decide the picture first, then write the question for it.',
-  'There are two shapes, and only two. Recognition: the picture is the clue and the answer names what it shows ("من هذا؟", "وش اسم هذا الملعب؟"). Completion: the prompt names the subject and asks for a part of its name, and the picture shows that subject ("وش الاسم الأول لمودريتش؟" beside a photograph of Modrić).',
+  'The picture always shows the subject; what changes is what you ask about it. Choose the `angle` before the wording, and only an angle this picture can carry. identify — name what the picture shows ("مين هذا اللاعب؟", "وش اسم هذا الملعب؟"). name-part — the prompt gives part of the name and asks for the rest ("وش الاسم الأول لمودريتش؟"). origin — where it is from; for a person this is the COUNTRY ("من أي بلد هذا اللاعب؟"), for a crest the country or city of the club ("من أي بلد هذا النادي؟"). home — for a place only, what is based there or where it stands ("وش النادي صاحب هذا الملعب؟", "في أي مدينة هذا الملعب؟"). known-for — the title, award, role or event it is famous for, with the moment named ("وش الجائزة اللي فاز فيها هذا اللاعب سنة 2018؟"). opponent — who it faced at a named event ("ضد مين سجل هذا اللاعب في نهائي 2014؟"). succession — who came right before or after it in the same role ("مين المدرب اللي جا بعده في مانشستر يونايتد؟"). affiliation and moved — what it belongs to, or where it came from and went next ("وش الشركة اللي تصنع هذي السيارة؟") — ONLY when the picture is NOT a person.',
+  'NEVER ASK A PICTURED PERSON WHICH CLUB OR NATIONAL TEAM. A photograph of a player or a manager shows a kit and a badge: either it spells the answer out, or it shows a different club and makes the item look wrong. So for `imageKind` of "person" the only questions are their NAME, a PART of their name, and the COUNTRY they come from. Not their club, not their former club, not their next club, not their national team. This is not a preference: such an item is rejected before a human sees it.',
+  'known-for, opponent, succession and moved ask the player to recall rather than recognise, so they are the slow ones (and moved is only for a picture that is not a person). Use at most ceil(N / 3) of them in a batch of N, and only where the fact is one a follower of this Scope actually remembers: a famous transfer, a final everyone watched, a succession people argued about.',
+  'SPREAD THE ANGLES, WHERE THE ANGLE IS YOURS TO CHOOSE. A batch that asks the same thing five times is a drill, not a game. Counting only the slots whose wording you write — not the ones whose TEMPLATE fixes the question, where the angle comes with the sentence — use at least min(N, 4) different angles across N such slots, use no angle more than ceil(N / 3) times, and never give two of them the same prompt wording. `name-part` is one angle among nine, not the default: at most one item per batch. A slot with a fixed question is varied by its subject instead: do not return two of them about the same person, club or place.',
+  'Spread the pictures too: players, managers, stadiums, kits, crests, and whatever else this Scope has that people know on sight. Not five photographs of five players.',
+  'NO TROPHY QUIZZES. Never make the picture a trophy, cup, medal, ball or other object and ask which competition or award it stands for. The picture is a person, a club or a place; a competition or an award may be the ANSWER about them, never the thing shown.',
+  'ANSWERS THAT CAN CHANGE MUST BE PINNED TO A MOMENT IN THE PROMPT. Who someone plays for, who manages a club, who is captain, who holds a record — all of these change, and an item that was right when written becomes wrong in play. Either ask for something that cannot change (a name, a nationality, a birthplace, the city a stadium stands in, a finished event) or name the season, the year or the event inside the prompt itself: "مين درّب هذا النادي موسم 2015-16؟", "من درّب هذا الفريق في نهائي 2005؟". Put that same anchor in `timeAnchor`. Never write "currently", "now", "this season", "الحين", "حاليًا" or "هذا الموسم": an unpinned changeable answer is not allowed at all.',
+  'The moment is not a clue about the subject: it says which fact is being asked, not who is pictured. What the prompt may never carry is anything that would answer it with the picture removed — an epithet, a nickname, a hint of the era or the club. Pin to seasons and events people remember, not to an arbitrary year.',
   'The subject must be something a real photograph of already exists: a named person, club, stadium, vehicle, place, object or work. Give its exact encyclopedia name in `imageSubject`. Never describe an illustration to be drawn, never invent a scene, never ask for two subjects in one picture.',
   'The picture must not answer the question in writing. List in `imageMustNotShow` whatever would: for a completion item that is the answer itself appearing as readable text; for a recognition item it is the name on a shirt, a caption, a scoreboard, a spelled-out badge.',
   `The prompt is under ${BOMB_MAX_PROMPT_LENGTH} characters and is one plain spoken question. No scene-setting, no clauses, no "which of the following".`,
   'The answer is typed and graded by text match, so it must be ONE short canonical name — the shortest name people actually use for it. Not a sentence, not a list.',
   'If two correct players would plausibly type genuinely different words, the item has no stable written answer. Replace it.',
   'Grading folds أ/إ/آ, ة/ه, ى/ي, diacritics, punctuation, case and a leading ال, so never spend an accepted answer on those. List only forms that differ as words.',
-  'Digits are NOT folded: ٧ and 7 grade as different answers, so an answer that is a number belongs to another mechanic.',
-  'A question the whole table answers before looking at the picture is wasted. A question nobody at the table could answer is wasted too. Aim between them.',
+  'A number is a fine answer (owner, 2026-11-30): grading folds ٧ and 7 to one numeral, so the player may type either script. Write it once, in whichever script reads naturally, and do not spend a second accepted answer on the other one.',
+  'DIFFICULTY HAS ONE TARGET: someone who follows this Scope well — not an expert, not a casual — should need two or three seconds of thought and then know it. If that person answers before the picture has finished loading, it is too easy: drop it or change the angle. If they would have to guess, look it up, or be a specialist, it is too hard: drop it. A world-famous face asked "who is this?" is too easy; the same face asked where he moved from is about right. An obscure squad player is too hard from any angle.',
   'Vary the subjects across the batch: do not return several items about the same person, club or place.',
+  'An answer is still ONE short name whatever the angle: a club, a country, a city, a person. If the honest answer is a number, a date or a sentence, pick another angle.',
 ].join('\n');
-
+/** Steps a slider may fall back to, roundest first. */
+const CLOSEST_ROUND_STEPS = [
+  1000, 500, 250, 200, 100, 50, 25, 20, 10, 5, 2, 1,
+] as const;
+/**
+ * The step a derived مين أقرب answer can actually be reached on.
+ *
+ * When the answer is computed from the prompt — 22 teams home and away is 462
+ * matches — the answer is fixed and only the step is a choice. A model that
+ * picks a tidy step of 10 for a range starting at 50 has authored a slider
+ * that cannot land on its own answer, and the screen rightly blocks it; the
+ * first real عالم الألغاز batch lost four of five candidates that way. The
+ * Skill's rule for this case is "change the step, never move an endpoint,
+ * never round the answer", and that rule is arithmetic, so it is applied here
+ * rather than asked of the model: the roundest step, no coarser than the one
+ * stated, that reaches both the answer and the far end of the range.
+ *
+ * Returns nothing for values that are not whole numbers or a range that is
+ * not a range — those are left exactly as stated for the screen to judge.
+ */
+export function settleClosestGrid(input: {
+  min: number;
+  max: number;
+  step: number;
+  correctValue: number;
+}): { step: number; stepsFromMin: number } | undefined {
+  const { min, max, step, correctValue } = input;
+  if (
+    ![min, max, correctValue].every(Number.isInteger) ||
+    !(step > 0) ||
+    max <= min ||
+    correctValue < min ||
+    correctValue > max
+  )
+    return undefined;
+  const reaches = (candidate: number) =>
+    (correctValue - min) % candidate === 0 && (max - min) % candidate === 0;
+  const settled =
+    Number.isInteger(step) && reaches(step)
+      ? step
+      : CLOSEST_ROUND_STEPS.find(
+          (candidate) => candidate <= step && reaches(candidate),
+        );
+  // A stated step below 1 (0.5) has no rounder step under it; whole numbers
+  // are always reachable in ones.
+  const resolved = settled ?? 1;
+  return { step: resolved, stepsFromMin: (correctValue - min) / resolved };
+}
 /**
  * Extends a candidate generation schema with an explicit `slotIndex` property
  * for jobs with pinned creative slots. Preserves strict-mode requirements by
@@ -535,7 +700,6 @@ export function schemaWithCreativeSlots(
       };
     }
   ).candidates;
-
   const baseItems = candidatesProp.items;
   return {
     ...baseSchema,
@@ -559,7 +723,6 @@ export function schemaWithCreativeSlots(
     },
   };
 }
-
 /**
  * What the Skills cannot say generically, said once for Closest.
  *
@@ -605,13 +768,156 @@ export const ORIGINALITY_GUIDANCE = [
   'If a concept you are considering is one of the examples, discard it and think',
   'of another. That is the work.',
 ].join('\n');
-
 /**
  * What the Skills cannot say generically, said once for RYO.
  *
  * The multiple-choice path previously appended nothing, so its prompt ended on
  * generic formatting instructions while Closest ended on mechanic rules.
  */
+/**
+ * إكس أو المتحرك candidates: the اقرأ خصمك shape without its bet.
+ *
+ * `estimatedConfidence` is the Steal/Trust hypothesis, and the screen reads it
+ * as one. A Moving XO item carries no such bet, so the field is not asked for
+ * rather than asked for and ignored.
+ */
+export const MOVING_XO_CANDIDATE_SCHEMA: Record<string, unknown> = (() => {
+  const ryoItem = (
+    (RYO_CANDIDATE_SCHEMA.properties as Record<string, unknown>).candidates as {
+      items: Record<string, unknown>;
+    }
+  ).items;
+  const { estimatedConfidence: _bet, ...properties } =
+    ryoItem.properties as Record<string, unknown>;
+  void _bet;
+  return {
+    ...RYO_CANDIDATE_SCHEMA,
+    properties: {
+      candidates: {
+        type: 'array',
+        items: {
+          ...ryoItem,
+          required: (ryoItem.required as string[]).filter(
+            (field) => field !== 'estimatedConfidence',
+          ),
+          properties: {
+            ...properties,
+            concept: {
+              type: 'string',
+              description:
+                'The puzzle in one line, before any wording exists: what the team works out, and the natural mistake a rushed team makes.',
+            },
+            options: {
+              type: 'array',
+              minItems: 4,
+              maxItems: 4,
+              items: {
+                type: 'object',
+                additionalProperties: false,
+                required: ['id', 'label'],
+                properties: {
+                  id: { type: 'string' },
+                  label: { type: 'string' },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  };
+})();
+export const MOVING_XO_TASK_GUIDANCE = [
+  'GAMEPLAY-FIRST INTENT. This is a turn of X-O. One team is on turn, sees the',
+  'puzzle on the shared screen and taps one of three text buttons on a phone.',
+  'Right: they play a move on the board. Wrong: the turn passes and they play',
+  'nothing. There is no bet and no opponent prediction — only: can this team',
+  'work it out, together, before the clock runs out?',
+  '',
+  'THE CLOCK. A team has about fifteen seconds. Everything is read aloud once',
+  'and solved in the head:',
+  '  - the prompt is at most two short sentences, in plain Arabic;',
+  '  - at most three numbers or three named things to hold in mind;',
+  '  - one step of insight, or two short steps — never a chain;',
+  '  - each option is a few words at most, readable at a glance on a phone.',
+  'If the fair way to solve it needs a pen, it is the wrong puzzle for this mechanic.',
+  '',
+  'Author each item in this order, and fill the schema fields in this order:',
+  '  1. concept — the puzzle and the natural mistake, before any wording exists.',
+  '  2. prompt, then exactly four options and correctOptionId.',
+  '  3. distractorRationale — one entry per INCORRECT option: the specific mistake that produces it.',
+  '  4. factualClaims — the derivation that proves the correct option, step by step, and why each other option fails.',
+  '',
+  'SOLVED, NOT RECALLED. Everything needed is in the prompt or is something',
+  'every player knows. A team that has never heard of the subject must still be',
+  'able to answer. No trivia, no dates, no records.',
+  '',
+  'EXACTLY ONE OPTION IS RIGHT. Solve the puzzle yourself from the prompt alone',
+  'and check all four options against it. If a second option can be defended',
+  'by any reasonable reading, rewrite the prompt until it cannot.',
+  '',
+  'EACH WRONG OPTION IS A REAL MISTAKE. It is the answer a specific, natural',
+  'slip produces — the rushed reading, the off-by-one, the trap the puzzle',
+  'sets. An option nobody would pick turns four choices into three.',
+  '',
+  'FAIR TO GUESS, WORTH SOLVING. One in four is luck; the puzzle must reward',
+  'the team that thinks. Never make the correct option stand out by length,',
+  'by being the middle value, or by being the only "careful" wording, and vary',
+  'which position holds it across the batch.',
+  '',
+  'Text only. The prompt must not refer to a picture, a shape or a diagram:',
+  'you draw nothing. A pattern is written with words or emoji in the prompt itself.',
+  '',
+  'DRAWN BY THE ENGINE. A slot whose Direction begins DRAWN BY THE ENGINE is not',
+  'yours to author: the engine draws its picture, writes its question and sets',
+  'its answer, and discards whatever you return for it. For such a slot return',
+  'the shortest valid item you can and spend no thought on it.',
+].join('\n');
+/**
+ * اقرأ خصمك inside عالم الألغاز — owner decision 2026-11-25.
+ *
+ * Everywhere else the item itself is pitched to be hard to call. Here the
+ * owner wants the opposite: the same plain "you know it or you don't"
+ * question the knowledge Worlds ask («ما اسم هذه اللعبة؟»), so that all the
+ * doubt sits between the two teams. This replaces the general guidance and
+ * its difficulty mix rather than adding to them — the two contradict.
+ */
+export const PUZZLES_RYO_TASK_GUIDANCE = [
+  'GAMEPLAY-FIRST INTENT. One team answers on a phone; the other team does not',
+  'answer — it bets, blind, on whether they got it right: Steal or Trust. In this',
+  'World the bet is a read of PEOPLE, not of the question. The item is direct and',
+  'fair; what the other team must work out is whether this team really knew it',
+  'or is acting sure.',
+  '',
+  'So write the plain question, the kind asked across a table:',
+  '  - one direct question with one plain answer — a team either has it at once or is guessing, and knows which;',
+  '  - medium leaning EASY. An easy item is good here: it makes the other team hesitate ("surely they got that… did they?");',
+  '  - NEVER a trap. No trick wording, no catch, no "the obvious answer is wrong". A team fooled by the item has nothing to bluff;',
+  '  - NEVER a multi-step puzzle. One look, one recall, or one short sum in the head;',
+  '  - a short prompt — one sentence where possible.',
+  '',
+  'Riddles, proverbs and everyday word knowledge ARE allowed for this mechanic in',
+  'this World, although they are known rather than worked out. Use only the ones',
+  'people really say and really know; a rare one is a lottery, not a read.',
+  '',
+  'Author each item in this order, and fill the schema fields in this order:',
+  '  1. concept — the plain thing being asked, before any wording exists.',
+  '  2. prompt, then exactly four options and correctOptionId.',
+  '  3. distractorRationale — one entry per INCORRECT option: why a guessing team might pick it.',
+  '  4. estimatedConfidence — aim for "likely". "even" is fine. Never "unlikely" or "near-impossible".',
+  '  5. factualClaims — the fact, the sum or the accepted wording that proves the correct option.',
+  '',
+  'EXACTLY ONE OPTION IS RIGHT, and nobody could argue for another: no riddle',
+  'with two accepted answers, no proverb with two common endings, no word with',
+  'two fair opposites among the options.',
+  '',
+  'THE WRONG OPTIONS ARE WHAT A GUESSER PICKS. Same kind of thing as the answer,',
+  'same length, same register. A team that does not know must have a real one-',
+  'in-four hope — that hope is what lets it act confident. Never put the answer',
+  'inside the prompt, and vary which position holds it across the batch.',
+  '',
+  'Text only. Nothing is drawn yet.',
+].join('\n');
 export const RYO_TASK_GUIDANCE = [
   'GAMEPLAY-FIRST INTENT. Design the Steal/Trust decision before choosing the',
   'question. The subject must come from the resolved World and Scope, but the',
@@ -660,7 +966,6 @@ export const RYO_TASK_GUIDANCE = [
   '  - NEVER write unsolvable anagrams (FAIL: Clue letters "ن م ب ج" but answer is "منجا" — missing "ا" and dropping "ب"). Clue letters must match answer letters with 100% multiset precision.',
   '  - NEVER leak the answer in the prompt text (FAIL: Clue asks "ما الحيوان في جملة طائر العصفور يغرد؟" with answer "العصفور"). The answer must never appear in the prompt.',
 ].join('\n');
-
 export const CLOSEST_TASK_GUIDANCE = [
   'GAMEPLAY-FIRST INTENT. Design the estimation conversation before choosing the',
   'fact or writing the prompt. The item should give ordinary players plausible',
@@ -701,13 +1006,24 @@ export const CLOSEST_TASK_GUIDANCE = [
   'If the answer does not land on the grid, change the STEP to another the domain justifies — never move an endpoint, never round the answer.',
   'Prefer one shared span across comparable questions over a bespoke range per item.',
   'Numbers should be reasonable to reach on a phone slider: aim for a span the step divides into at least a few dozen positions, not three or four.',
+  '',
+  'TWO SLIDERS. Set sliderMode for every item:',
+  '  - numeric-range — the default. leftAnchor and rightAnchor are empty strings.',
+  '  - between-anchors — ONLY for a slot whose Direction begins SLIDER: between-anchors. Use numeric-range for every other slot.',
+  'A between-anchors item is a POSITION question. The player sees a bare line with a label at each end and NO numbers, and places a mark where the thing falls:',
+  '  - the line is a complete order everybody knows (the days of the year, the letters of the alphabet), and min..max counts its positions in order (1..365, 1..28);',
+  '  - leftAnchor is the thing at min and rightAnchor the thing at max, each a short Arabic label («1 يناير», «31 ديسمبر»). The prompt names both ends in the same words;',
+  '  - correctValue is the position of the asked thing in that order, step is 1, unit is empty;',
+  '  - the prompt never states a position, a count or a fraction — the player has no number to read, so a number in the prompt is either the answer or noise;',
+  '  - NEVER pick a thing that falls in the middle fifth of the line, and avoid the two ends: a mark left in the centre must not win. Good targets sit clearly off-centre and still take thought to place;',
+  '  - the asked thing must have ONE fixed position everyone would accept (a date that does not move from year to year, a letter in the standard order). A lunar-calendar date moves — never use one.',
+  '',
+  'DRAWN BY THE ENGINE. A slot whose Direction begins DRAWN BY THE ENGINE is not yours to author: the engine draws its picture and sets its answer itself, and discards whatever you return for it. For such a slot return the shortest valid item you can (a one-line prompt, numeric-range, min 0, max 100, step 1, correctValue 1) and spend no thought on it.',
 ].join('\n');
-
 import {
   GenerationPlannerService,
   GenerationPlan,
 } from './generation-planner.service';
-
 export interface GenerateInput {
   jobId: string;
   leaseEpoch: number;
@@ -718,15 +1034,60 @@ export interface GenerateInput {
   difficulty?: RyoRequestedDifficulty | string | null;
   batchGuidance?: string | null;
   generationPlan?: GenerationPlan | null;
+  /** Prompts already in this Scope's library; see `formatExistingContent`. */
+  existingPrompts?: readonly string[];
 }
-
+export const EXISTING_CONTENT_MAX_ITEMS = 80;
+export const EXISTING_CONTENT_MAX_CHARS = 160;
+/**
+ * The questions this Scope already holds, as a list the generator must not
+ * repeat.
+ *
+ * The screen has always rejected a repeat — but only after it was paid for.
+ * A generator that is never shown the library walks straight back to the
+ * same handful of natural examples (the first Puzzles re-run re-authored
+ * «الرقم 7 من 1 إلى 300» and «30 واحد في قروب» number for number), and each
+ * one costs a candidate. Showing it the list is what makes the second batch
+ * different from the first.
+ *
+ * Newest last and capped: the most recent items are the ones a model is most
+ * likely to produce again.
+ */
+export function formatExistingContent(
+  prompts: readonly string[] | undefined,
+): string | undefined {
+  const seen = new Set<string>();
+  const lines: string[] = [];
+  for (const raw of prompts ?? []) {
+    const line = String(raw ?? '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!line || seen.has(line)) continue;
+    seen.add(line);
+    lines.push(
+      line.length > EXISTING_CONTENT_MAX_CHARS
+        ? `${line.slice(0, EXISTING_CONTENT_MAX_CHARS)}…`
+        : line,
+    );
+  }
+  if (!lines.length) return undefined;
+  return [
+    '## ALREADY IN THE LIBRARY — DO NOT REPEAT',
+    'These questions already exist in this Scope. A candidate that asks any of',
+    'them again is rejected automatically and wasted — and so is the same',
+    'question with the wording changed, and the same scenario with the same',
+    'numbers. Author NEW items: a different scenario, different numbers and a',
+    'different answer from every line below.',
+    ...lines.slice(-EXISTING_CONTENT_MAX_ITEMS).map((line) => `  - ${line}`),
+  ].join('\n');
+}
 export interface BuildPromptOptions {
+  existingPrompts?: readonly string[];
   difficulty?: RyoRequestedDifficulty | string | null;
   ryoDifficultyTargets?: Readonly<RyoDifficultyTargets> | null;
   batchGuidance?: string | null;
   generationPlan?: GenerationPlan | null;
 }
-
 export function buildRyoDifficultyGuidance(
   difficulty: RyoRequestedDifficulty = 'mixed',
   targetsOverride?: Readonly<RyoDifficultyTargets> | null,
@@ -750,7 +1111,6 @@ export function buildRyoDifficultyGuidance(
     'performance and do not override the certainty, clarity or fairness rules.',
   ].join('\n');
 }
-
 /**
  * Shared canonical prompt composer used by both `CandidateGeneratorService`
  * and `EngineJobAdminService` preflight/submit cost estimation so token
@@ -768,7 +1128,10 @@ export function composeGenerationPrompt(
       >
     >,
   count: number,
-  answerMode: 'multiple_choice' | 'closest' | 'match' = 'multiple_choice',
+  // `top_5` reaches here only to keep the request hash honest: every family of
+  // it is composed, so the batch is fullyComposed and the model is never
+  // called. The prompt it builds is never sent.
+  answerMode: GeneratorAnswerMode = 'multiple_choice',
   options?: BuildPromptOptions,
   fallbackTargetsResolver?: () => RyoDifficultyTargets,
 ): string {
@@ -783,9 +1146,15 @@ export function composeGenerationPrompt(
             context.mechanicKey === BOMB_SLUG ? BOMB_SLUG : 'combo',
             options?.difficulty,
           )
-        : resolveRequestedDifficulty('read-your-opponent', options?.difficulty);
+        : // Two mechanics author in options. Only اقرأ خصمك takes a
+          // difficulty mix; إكس أو المتحرك has one level.
+          resolveRequestedDifficulty(
+            context.mechanicKey === MOVING_XO_SLUG
+              ? MOVING_XO_SLUG
+              : 'read-your-opponent',
+            options?.difficulty,
+          );
   const normalizedGuidance = normalizeBatchGuidance(options?.batchGuidance);
-
   const planner = new GenerationPlannerService();
   const generationPlan =
     options?.generationPlan ??
@@ -798,7 +1167,6 @@ export function composeGenerationPrompt(
       batchGuidance: normalizedGuidance,
     });
   const formattedPlan = planner.formatPlanForPrompt(generationPlan);
-
   return [
     '# AKWAAN AUTHORING CONTEXT',
     '## 1. GLOBAL GOVERNANCE',
@@ -823,14 +1191,18 @@ export function composeGenerationPrompt(
         ? context.mechanicKey === BOMB_SLUG
           ? BOMB_TASK_GUIDANCE
           : COMBO_TASK_GUIDANCE
-        : [
-            RYO_TASK_GUIDANCE,
-            buildRyoDifficultyGuidance(
-              resolvedDifficulty ?? 'mixed',
-              options?.ryoDifficultyTargets,
-              fallbackTargetsResolver,
-            ),
-          ].join('\n\n'),
+        : context.mechanicKey === MOVING_XO_SLUG
+          ? MOVING_XO_TASK_GUIDANCE
+          : context.worldKey === 'puzzles'
+            ? PUZZLES_RYO_TASK_GUIDANCE
+            : [
+                RYO_TASK_GUIDANCE,
+                buildRyoDifficultyGuidance(
+                  resolvedDifficulty ?? 'mixed',
+                  options?.ryoDifficultyTargets,
+                  fallbackTargetsResolver,
+                ),
+              ].join('\n\n'),
     ...(normalizedGuidance
       ? [
           [
@@ -842,12 +1214,14 @@ export function composeGenerationPrompt(
           ].join('\n'),
         ]
       : []),
+    ...(formatExistingContent(options?.existingPrompts)
+      ? [formatExistingContent(options?.existingPrompts) as string]
+      : []),
     // Last, deliberately: the instruction a generator is most likely to act
     // on is the one it read most recently.
     ORIGINALITY_GUIDANCE,
   ].join('\n\n');
 }
-
 /**
  * Estimates generation prompt tokens from prompt character length for preflight reservations.
  *
@@ -864,20 +1238,17 @@ export function estimateGenerationPromptTokens(prompt: string): number {
   if (!trimmed) return 0;
   return Math.ceil(trimmed.length / 2.0);
 }
-
 export {
   MAX_BATCH_GUIDANCE_LENGTH,
   RYO_REQUESTED_DIFFICULTIES,
   type RyoRequestedDifficulty,
 };
-
 export interface GeneratedCandidate {
   candidateId: string;
   ordinal: number;
   draft: Record<string, unknown>;
   factualClaims: string[];
 }
-
 /** Authoring rationale. Not a ContentItem field and never published. */
 export interface CandidateAuthoring {
   concept?: string;
@@ -887,7 +1258,13 @@ export interface CandidateAuthoring {
   estimatedConfidence?: { band: string; why: string };
   /** الكومبو: why the item sits on the stage it claims. */
   stageJustification?: string;
-  /** القنبلة: the real picture this item needs, for discovery and review. */
+  /**
+   * The real picture this item needs, for discovery and review.
+   *
+   * Every القنبلة item has one. On the other mechanics it is there only for a
+   * slot whose assigned family is an image family — «قميص أي موسم» under مين
+   * أقرب needs the shirt as much as under القنبلة.
+   */
   mediaIntent?: CandidateMediaIntent;
   /** Which Closest direction this item takes. Absent on pre-2g candidates. */
   answerBasis?: 'reasoning' | 'knowledge-anchored';
@@ -899,22 +1276,82 @@ export interface CandidateAuthoring {
     slotIndex: number;
     familyKey: string;
     familyNameAr?: string;
+    /** What the catalogue calls this family's modality; 'image' needs one. */
+    familyModality?: string;
     mode?: string;
     difficulty?: string;
     cognitiveTask?: string;
   };
 }
-
 /** Trimmed string, or undefined for anything empty or non-string. */
 const text = (raw: unknown): string | undefined =>
   typeof raw === 'string' && raw.trim() ? raw.trim() : undefined;
+/**
+ * The picture intent a candidate carries, or nothing.
+ *
+ * Nothing is the ordinary answer: most slots in a batch are text families and
+ * answer the image fields with empty values. A missing or empty subject is
+ * therefore not an error here — it says "this question is not about a
+ * picture", and the candidate stands. Only القنبلة treats an empty subject as
+ * a parse failure, because there every item is about a picture; see
+ * `parseBomb`, which builds its intent itself for that reason.
+ *
+ * The slot is `item-image` because that is the one gameplay image slot
+ * `MEDIA_REQUIREMENTS` registers, and `mediaIntentOf` matches an intent to a
+ * slot by key: an intent filed under any other name is read as absent and the
+ * picture is never searched for.
+ */
+export interface AuthoredImageFields {
+  imageSubject?: unknown;
+  imageSubjectAr?: unknown;
+  imageKind?: unknown;
+  imageMustNotShow?: unknown;
+  imageAltText?: unknown;
+}
 
+export function imageIntentFrom(
+  value: AuthoredImageFields,
+): CandidateMediaIntent | undefined {
+  const subject = text(value.imageSubject);
+  if (!subject) return undefined;
+  const kind = text(value.imageKind);
+  return {
+    slotKey: 'item-image',
+    subject,
+    ...(text(value.imageSubjectAr)
+      ? { subjectAr: text(value.imageSubjectAr) }
+      : {}),
+    // An unknown kind is not worth losing the item over; it only tunes search.
+    kind: (BOMB_IMAGE_KINDS as readonly string[]).includes(kind ?? '')
+      ? (kind as BombImageKind)
+      : 'other',
+    mustNotShow: (
+      Array.isArray(value.imageMustNotShow) ? value.imageMustNotShow : []
+    )
+      .map((entry) => text(entry))
+      .filter((entry): entry is string => Boolean(entry)),
+    ...(text(value.imageAltText)
+      ? { altText: text(value.imageAltText) }
+      : {}),
+  };
+}
+/**
+ * `{ mediaIntent }` when the candidate named a picture, `{}` when it did not.
+ *
+ * A spread rather than a call at each site, so an authoring block reads as one
+ * list of fields and the intent is built exactly once.
+ */
+export const imageIntentFields = (
+  value: AuthoredImageFields,
+): { mediaIntent?: CandidateMediaIntent } => {
+  const mediaIntent = imageIntentFrom(value);
+  return mediaIntent ? { mediaIntent } : {};
+};
 interface ParsedCandidate {
   draft: Record<string, unknown>;
   factualClaims: string[];
   authoring?: CandidateAuthoring;
 }
-
 /**
  * Turns an authoring context into structured candidates.
  *
@@ -927,7 +1364,6 @@ interface ParsedCandidate {
 @Injectable()
 export class CandidateGeneratorService {
   private readonly logger = new Logger(CandidateGeneratorService.name);
-
   constructor(
     @InjectModel(EngineCandidateDocument.name)
     private readonly candidates: Model<EngineCandidateDocument>,
@@ -937,16 +1373,14 @@ export class CandidateGeneratorService {
     @Optional()
     @Inject(ENGINE_AI_PROVIDER)
     private readonly provider?: AiProvider,
+    @Optional() private readonly composedVisuals?: ComposedVisualService,
   ) {}
-
   maxBatchSize(): number {
     return resolveMaxBatchSize(this.config);
   }
-
   private batchSize(requested: number): number {
     return validateTargetCount(requested, this.maxBatchSize());
   }
-
   resolveSpecification(input: {
     context: ResolvedAuthoringContext;
     targetCount: number;
@@ -961,7 +1395,6 @@ export class CandidateGeneratorService {
       batchGuidance: input.batchGuidance,
     });
   }
-
   /** Stable across regeneration: same job, same slot, same context → same id. */
   private candidateId(
     jobId: string,
@@ -973,7 +1406,6 @@ export class CandidateGeneratorService {
       .digest('hex')
       .slice(0, 32);
   }
-
   /**
    * Output tokens allowed per candidate, overridable per deployment.
    *
@@ -987,7 +1419,6 @@ export class CandidateGeneratorService {
   private outputTokensPerCandidate(): number {
     return resolveOutputTokensPerCandidate(this.config);
   }
-
   private ryoDifficultyTargets(): RyoDifficultyTargets {
     try {
       return resolveRyoMixedDifficultyTargets(this.config);
@@ -1005,18 +1436,16 @@ export class CandidateGeneratorService {
       throw error;
     }
   }
-
   buildPrompt(
     context: ResolvedAuthoringContext,
     count: number,
-    answerMode: 'multiple_choice' | 'closest' | 'match' = 'multiple_choice',
+    answerMode: GeneratorAnswerMode = 'multiple_choice',
     options?: BuildPromptOptions,
   ): string {
     return composeGenerationPrompt(context, count, answerMode, options, () =>
       this.ryoDifficultyTargets(),
     );
   }
-
   /**
    * Generate and persist a batch.
    *
@@ -1028,7 +1457,6 @@ export class CandidateGeneratorService {
     if (!(await this.jobs.holdsLease(input.jobId, input.leaseEpoch))) {
       throw new LeaseLostError(input.jobId, input.leaseEpoch);
     }
-
     const spec = input.generationSpec;
     const count = spec
       ? validateTargetCount(
@@ -1080,11 +1508,22 @@ export class CandidateGeneratorService {
         `pinned generation plan declares ${input.generationPlan.slots.length} slots but requested count is ${count}`,
       );
     }
+    // A batch whose every slot is drawn by the engine has nothing for a
+    // model to write: what it returned would be discarded slot by slot. So
+    // nobody is asked, nothing is reserved, and the batch costs nothing.
+    const plannedSlots = input.generationPlan?.slots ?? [];
+    const fullyComposed =
+      Boolean(this.composedVisuals) &&
+      plannedSlots.length >= count &&
+      plannedSlots
+        .slice(0, count)
+        .every((slot) => isComposedFamily(slot.familyKey));
     const prompt = this.buildPrompt(input.context, count, answerMode, {
       difficulty: resolvedDifficulty,
       ryoDifficultyTargets: spec?.ryoDifficultyTargets,
       batchGuidance: normalizedGuidance,
       generationPlan: input.generationPlan,
+      existingPrompts: input.existingPrompts,
     });
     // Reserved *and* sent, so actual output cost cannot exceed what the cap
     // approved. Sized with headroom: a bound tight enough to truncate the JSON
@@ -1115,21 +1554,21 @@ export class CandidateGeneratorService {
       spec !== undefined
         ? spec.reasoningEffort
         : resolveReasoningEffort(this.config);
-
-    await this.budget.reserve({
-      reservationId,
-      jobId: input.jobId,
-      stage: 'generation',
-      provider: providerName,
-      model,
-      // A token estimate from characters. Crude, and deliberately generous:
-      // under-reserving is what lets a bill land above the cap.
-      expected: {
-        promptTokens: estimateGenerationPromptTokens(prompt),
-        maxOutputTokens: outputTokenBudget,
-      },
-    });
-
+    if (!fullyComposed) {
+      await this.budget.reserve({
+        reservationId,
+        jobId: input.jobId,
+        stage: 'generation',
+        provider: providerName,
+        model,
+        // A token estimate from characters. Crude, and deliberately generous:
+        // under-reserving is what lets a bill land above the cap.
+        expected: {
+          promptTokens: estimateGenerationPromptTokens(prompt),
+          maxOutputTokens: outputTokenBudget,
+        },
+      });
+    }
     const hasCreativeSlots = Boolean(input.generationPlan?.slots?.length);
     const baseSchema =
       answerMode === 'closest'
@@ -1138,108 +1577,156 @@ export class CandidateGeneratorService {
           ? input.context.mechanicKey === BOMB_SLUG
             ? BOMB_CANDIDATE_SCHEMA
             : COMBO_CANDIDATE_SCHEMA
-          : RYO_CANDIDATE_SCHEMA;
+          : input.context.mechanicKey === MOVING_XO_SLUG
+            ? MOVING_XO_CANDIDATE_SCHEMA
+            : RYO_CANDIDATE_SCHEMA;
     const responseSchema = hasCreativeSlots
       ? schemaWithCreativeSlots(baseSchema)
       : baseSchema;
-
-    let raw: string;
-    try {
-      const result = await provider.generateText({
-        model,
-        promptVersion,
-        prompt,
-        responseSchema,
-        omitTemperature,
-        ...(temperature !== undefined ? { temperature } : {}),
-        ...(reasoningEffort ? { reasoningEffort } : {}),
-        // The same number that was reserved. Sending it makes the reservation
-        // an actual ceiling rather than a guess: without `max_tokens` the
-        // provider may bill for more output than the budget committed, and the
-        // cap is checked when money is reserved, not when it is settled.
-        maxOutputTokens: outputTokenBudget,
-      });
-      raw = result.text;
-      await this.budget.settle({
-        reservationId,
-        usage: result.usage,
-        // Measured, not inferred: reasoning-token splits and the provider's
-        // own cost figure. Recorded beside the settlement so a reasoning
-        // model's spend is auditable without re-deriving it from totals.
-        ...((result as { diagnostics?: Record<string, unknown> }).diagnostics
-          ? {
-              diagnostics: (result as { diagnostics: Record<string, unknown> })
-                .diagnostics,
-            }
-          : {}),
-      });
-    } catch (error) {
-      // An ambiguous failure is charged, not retried blindly: the provider may
-      // have billed us. The job's bounded attempts decide whether anything is
-      // tried again, and that retry carries a different reservation id.
-      //
-      // The exception is a provider that answered and declined — an HTTP error
-      // carrying an error body. No inference ran, so nothing was billed, and
-      // charging the reservation would overstate spend by its full amount.
-      // The flag is set by the adapter and read structurally rather than by
-      // matching on error types, so no infrastructure class leaks in here; an
-      // unexplained failure has no flag and stays billable.
-      //
-      // A completed request that ran out of output tokens before producing any
-      // visible content is neither: the provider reported the finish and the
-      // usage, so the cost is a fact. It settles at that usage and fails
-      // deterministically — the identical call would exhaust the identical
-      // ceiling, so retrying could only spend the same money again.
-      const exhausted = outputTokensExhaustion(error);
-      if (exhausted) {
+    let raw = '';
+    if (!fullyComposed) {
+      try {
+        const result = await provider.generateText({
+          model,
+          promptVersion,
+          prompt,
+          responseSchema,
+          omitTemperature,
+          ...(temperature !== undefined ? { temperature } : {}),
+          ...(reasoningEffort ? { reasoningEffort } : {}),
+          // The same number that was reserved. Sending it makes the reservation
+          // an actual ceiling rather than a guess: without `max_tokens` the
+          // provider may bill for more output than the budget committed, and the
+          // cap is checked when money is reserved, not when it is settled.
+          maxOutputTokens: outputTokenBudget,
+        });
+        raw = result.text;
         await this.budget.settle({
           reservationId,
-          usage: exhausted.usage,
-          diagnostics: { ...exhausted.evidence },
+          usage: result.usage,
+          // Measured, not inferred: reasoning-token splits and the provider's
+          // own cost figure. Recorded beside the settlement so a reasoning
+          // model's spend is auditable without re-deriving it from totals.
+          ...((result as { diagnostics?: Record<string, unknown> }).diagnostics
+            ? {
+                diagnostics: (
+                  result as { diagnostics: Record<string, unknown> }
+                ).diagnostics,
+              }
+            : {}),
         });
-        throw new ProviderOutputTokensExhaustedError(
+      } catch (error) {
+        // An ambiguous failure is charged, not retried blindly: the provider may
+        // have billed us. The job's bounded attempts decide whether anything is
+        // tried again, and that retry carries a different reservation id.
+        //
+        // The exception is a provider that answered and declined — an HTTP error
+        // carrying an error body. No inference ran, so nothing was billed, and
+        // charging the reservation would overstate spend by its full amount.
+        // The flag is set by the adapter and read structurally rather than by
+        // matching on error types, so no infrastructure class leaks in here; an
+        // unexplained failure has no flag and stays billable.
+        //
+        // A completed request that ran out of output tokens before producing any
+        // visible content is neither: the provider reported the finish and the
+        // usage, so the cost is a fact. It settles at that usage and fails
+        // deterministically — the identical call would exhaust the identical
+        // ceiling, so retrying could only spend the same money again.
+        const exhausted = outputTokensExhaustion(error);
+        if (exhausted) {
+          await this.budget.settle({
+            reservationId,
+            usage: exhausted.usage,
+            diagnostics: { ...exhausted.evidence },
+          });
+          throw new ProviderOutputTokensExhaustedError(
+            'generation',
+            exhausted.evidence,
+          );
+        }
+        const providerRejected =
+          (error as { definitelyNotBilled?: unknown })?.definitelyNotBilled ===
+          true;
+        const evidence = providerEvidenceOf(error);
+        await this.budget.settle({
+          reservationId,
+          ...(providerRejected
+            ? { providerRejected: true }
+            : { timedOut: true }),
+          // Recorded beside the conservative settlement; never changes the charge.
+          ...(evidence ? { diagnostics: { ...evidence } } : {}),
+        });
+        throw new AmbiguousProviderOutcomeError(
           'generation',
-          exhausted.evidence,
+          error instanceof Error ? error.message : String(error),
         );
       }
-      const providerRejected =
-        (error as { definitelyNotBilled?: unknown })?.definitelyNotBilled ===
-        true;
-      const evidence = providerEvidenceOf(error);
-      await this.budget.settle({
-        reservationId,
-        ...(providerRejected ? { providerRejected: true } : { timedOut: true }),
-        // Recorded beside the conservative settlement; never changes the charge.
-        ...(evidence ? { diagnostics: { ...evidence } } : {}),
-      });
-      throw new AmbiguousProviderOutcomeError(
-        'generation',
-        error instanceof Error ? error.message : String(error),
-      );
     }
-
     // Re-check the lease *after* the call: a slow call may have outlived it,
     // and persisting candidates under a lost lease is how two workers write
     // conflicting batches for one job.
     if (!(await this.jobs.holdsLease(input.jobId, input.leaseEpoch))) {
       throw new LeaseLostError(input.jobId, input.leaseEpoch);
     }
-
-    const parsed = this.parse(raw, count, answerMode, {
-      requireSlotIdentity: hasCreativeSlots,
-      mechanicKey: input.context.mechanicKey,
-    });
+    const parsed: ParsedCandidate[] = fullyComposed
+      ? Array.from({ length: count }, () => ({ draft: {}, factualClaims: [] }))
+      : this.parse(raw, count, answerMode, {
+          requireSlotIdentity: hasCreativeSlots,
+          mechanicKey: input.context.mechanicKey,
+          // The slots the engine draws. Their model output is discarded a few
+          // lines below, so holding it to the mechanic's contract can only
+          // throw away the rest of a paid batch.
+          composedOrdinals: new Set(
+            plannedSlots
+              .slice(0, count)
+              .map((slot, ordinal) =>
+                this.composedVisuals && isComposedFamily(slot?.familyKey)
+                  ? ordinal
+                  : -1,
+              )
+              .filter((ordinal) => ordinal >= 0),
+          ),
+        });
     const saved: GeneratedCandidate[] = [];
     const effectiveContextHash = spec?.contextHash ?? input.context.contextHash;
-
     for (let ordinal = 0; ordinal < parsed.length; ordinal += 1) {
-      const { draft, factualClaims, authoring } = parsed[ordinal];
+      let { draft, factualClaims, authoring } = parsed[ordinal];
       const candidateId = this.candidateId(
         input.jobId,
         ordinal,
         effectiveContextHash,
       );
       const assignedSlot = input.generationPlan?.slots?.[ordinal];
+      // A composed family has no author: the engine draws the picture and
+      // the answer from one value, and what the model wrote for this slot is
+      // discarded. Seeded by job and ordinal, so a recovered job redraws the
+      // same items.
+      let composedMedia:
+        { mediaPlan: unknown[]; mediaReviewRevision: number } | undefined;
+      if (this.composedVisuals && isComposedFamily(assignedSlot?.familyKey)) {
+        const composed = await this.composedVisuals.compose(
+          assignedSlot.familyKey,
+          `${input.jobId}:${ordinal}`,
+          {
+            mechanicKey: input.context.mechanicKey,
+            scopeKey: input.context.scopeKey,
+          },
+          assignedSlot.variantKey,
+          // The pool is walked from one place per job, so fourteen slots
+          // drawn from six lineups are fourteen different boards until the
+          // six run out — not five distinct ones and nine repeats.
+          { seed: input.jobId, ordinal },
+        );
+        draft = composed.draft;
+        factualClaims = composed.factualClaims;
+        authoring = composed.authoring;
+        if (composed.mediaPlan) {
+          composedMedia = {
+            mediaPlan: composed.mediaPlan,
+            mediaReviewRevision: composed.mediaReviewRevision ?? 1,
+          };
+        }
+      }
       const mergedAuthoring = {
         ...(authoring ?? {}),
         ...(assignedSlot
@@ -1248,16 +1735,30 @@ export class CandidateGeneratorService {
                 slotIndex: assignedSlot.slotIndex,
                 familyKey: assignedSlot.familyKey,
                 familyNameAr: assignedSlot.familyNameAr,
+                // Read downstream by the media contract: a family whose
+                // modality is a picture must be asked for one.
+                ...(assignedSlot.familyModality
+                  ? { familyModality: assignedSlot.familyModality }
+                  : {}),
                 mode: assignedSlot.mode,
                 difficulty: assignedSlot.difficulty,
                 cognitiveTask: assignedSlot.cognitiveTask,
+                // The template the slot was written in: what the next
+                // batch reads to choose a different one.
+                ...(assignedSlot.variantKey
+                  ? { variantKey: assignedSlot.variantKey }
+                  : {}),
+                // The sentence the template fixed, so the screen can tell a
+                // written question from the one it was asked for.
+                ...(assignedSlot.variantPrompt
+                  ? { variantPrompt: assignedSlot.variantPrompt }
+                  : {}),
               },
             }
           : {}),
       };
       const candidateAuthoring =
         Object.keys(mergedAuthoring).length > 0 ? mergedAuthoring : null;
-
       // Upsert on (jobId, ordinal): a recovered job refills the same slots
       // instead of growing a second batch.
       await this.candidates
@@ -1287,6 +1788,7 @@ export class CandidateGeneratorService {
               reviewEvents: [],
               publishedContentItemId: null,
               writeEpoch: input.leaseEpoch,
+              ...(composedMedia ?? {}),
             },
           },
           { upsert: true },
@@ -1296,7 +1798,6 @@ export class CandidateGeneratorService {
     }
     return saved;
   }
-
   /**
    * Parse the structured response, strictly.
    *
@@ -1321,7 +1822,7 @@ export class CandidateGeneratorService {
    * answered correctly.
    */
   private parseCombo(item: unknown): ParsedCandidate {
-    const value = item as {
+    const value = item as AuthoredImageFields & {
       concept?: unknown;
       comboStage?: unknown;
       stageJustification?: unknown;
@@ -1329,7 +1830,6 @@ export class CandidateGeneratorService {
       acceptedAnswers?: unknown;
       factualClaims?: unknown;
     };
-
     const factualClaims = Array.isArray(value.factualClaims)
       ? value.factualClaims.filter(
           (claim): claim is string =>
@@ -1342,7 +1842,6 @@ export class CandidateGeneratorService {
         'every candidate must state its answer-critical claim',
       );
     }
-
     const stage = value.comboStage;
     if (
       typeof stage !== 'number' ||
@@ -1355,9 +1854,11 @@ export class CandidateGeneratorService {
         'comboStage must be an integer from 1 to 4',
       );
     }
-
-    // Case and surrounding space are not a different answer; the duplicate
-    // check uses a folded key but the authored spelling is what is kept.
+    // Two spellings the grader cannot tell apart are one answer, so the
+    // duplicate check folds them the way grading does — إشبيلية and اشبيلية
+    // differ by a hamza and nothing else. A lowercase key kept both, and the
+    // screen then killed the item for repeating its own answer (owner,
+    // 2026-11-28). The authored spelling of the first is what is kept.
     const seen = new Set<string>();
     const acceptedAnswers: string[] = [];
     for (const raw of Array.isArray(value.acceptedAnswers)
@@ -1365,8 +1866,8 @@ export class CandidateGeneratorService {
       : []) {
       const answer = text(raw);
       if (!answer) continue;
-      const key = answer.toLocaleLowerCase();
-      if (seen.has(key)) continue;
+      const key = normalizeAnswer(answer);
+      if (!key || seen.has(key)) continue;
       seen.add(key);
       acceptedAnswers.push(answer);
     }
@@ -1379,7 +1880,6 @@ export class CandidateGeneratorService {
         `acceptedAnswers must hold 1 to ${COMBO_MAX_ACCEPTED_ANSWERS} distinct non-empty answers`,
       );
     }
-
     return {
       factualClaims,
       draft: {
@@ -1392,10 +1892,13 @@ export class CandidateGeneratorService {
         ...(text(value.stageJustification)
           ? { stageJustification: text(value.stageJustification) }
           : {}),
+        // An image family under this mechanic: the picture the question is
+        // about, so discovery has a subject to search for instead of waiting
+        // on a hand upload. Absent on a text slot, which is most of them.
+        ...imageIntentFields(value),
       },
     };
   }
-
   /**
    * One القنبلة candidate, parsed strictly.
    *
@@ -1418,8 +1921,9 @@ export class CandidateGeneratorService {
       prompt?: unknown;
       acceptedAnswers?: unknown;
       factualClaims?: unknown;
+      angle?: unknown;
+      timeAnchor?: unknown;
     };
-
     const factualClaims = Array.isArray(value.factualClaims)
       ? value.factualClaims.filter(
           (claim): claim is string =>
@@ -1432,7 +1936,6 @@ export class CandidateGeneratorService {
         'every candidate must state its answer-critical claim',
       );
     }
-
     const subject = text(value.imageSubject);
     if (!subject) {
       throw new CandidateParseError(
@@ -1440,7 +1943,6 @@ export class CandidateGeneratorService {
         'every Bomb candidate must name the real subject its picture shows',
       );
     }
-
     const seen = new Set<string>();
     const acceptedAnswers: string[] = [];
     for (const raw of Array.isArray(value.acceptedAnswers)
@@ -1448,8 +1950,8 @@ export class CandidateGeneratorService {
       : []) {
       const answer = text(raw);
       if (!answer) continue;
-      const key = answer.toLocaleLowerCase();
-      if (seen.has(key)) continue;
+      const key = normalizeAnswer(answer);
+      if (!key || seen.has(key)) continue;
       seen.add(key);
       acceptedAnswers.push(answer);
     }
@@ -1462,7 +1964,7 @@ export class CandidateGeneratorService {
         `acceptedAnswers must hold 1 to ${COMBO_MAX_ACCEPTED_ANSWERS} distinct non-empty answers`,
       );
     }
-
+    const angle = text(value.angle);
     const kind = text(value.imageKind);
     const mustNotShow = (
       Array.isArray(value.imageMustNotShow) ? value.imageMustNotShow : []
@@ -1484,7 +1986,6 @@ export class CandidateGeneratorService {
         ? { altText: text(value.imageAltText) }
         : {}),
     };
-
     return {
       factualClaims,
       draft: {
@@ -1493,18 +1994,28 @@ export class CandidateGeneratorService {
       },
       authoring: {
         ...(text(value.concept) ? { concept: text(value.concept) } : {}),
+        // Kept so a reviewer, and the screen, can see what the item set out to
+        // ask and which moment its answer is true for.
+        ...((BOMB_ANGLES as readonly string[]).includes(angle ?? '')
+          ? { angle }
+          : {}),
+        ...(text(value.timeAnchor)
+          ? { timeAnchor: text(value.timeAnchor) }
+          : {}),
         mediaIntent,
       },
     };
   }
-
   private parseClosest(item: unknown): ParsedCandidate {
-    const value = item as {
+    const value = item as AuthoredImageFields & {
       concept?: unknown;
       answerBasis?: unknown;
       playerReasoningStrategy?: unknown;
       prompt?: unknown;
       domainDescription?: unknown;
+      sliderMode?: unknown;
+      leftAnchor?: unknown;
+      rightAnchor?: unknown;
       min?: unknown;
       max?: unknown;
       step?: unknown;
@@ -1514,7 +2025,6 @@ export class CandidateGeneratorService {
       displayFormat?: unknown;
       factualClaims?: unknown;
     };
-
     const num = (raw: unknown, field: string): number => {
       if (typeof raw !== 'number' || !Number.isFinite(raw)) {
         throw new CandidateParseError(
@@ -1524,7 +2034,6 @@ export class CandidateGeneratorService {
       }
       return raw;
     };
-
     const factualClaims = Array.isArray(value.factualClaims)
       ? (value.factualClaims as unknown[]).filter(
           (claim): claim is string =>
@@ -1537,36 +2046,102 @@ export class CandidateGeneratorService {
         'every candidate must state its answer-critical claim',
       );
     }
-
     const displayFormat =
       value.displayFormat === 'calendar-year' ? 'calendar-year' : 'number';
     const unit =
       typeof value.unit === 'string' && value.unit.trim()
         ? value.unit.trim()
         : undefined;
-
+    // Absent on replies shaped before the second slider existed: those are
+    // ordinary numeric sliders.
+    const betweenAnchors = value.sliderMode === 'between-anchors';
+    const leftAnchor = text(value.leftAnchor) ?? '';
+    const rightAnchor = text(value.rightAnchor) ?? '';
+    if (
+      betweenAnchors &&
+      (!leftAnchor ||
+        !rightAnchor ||
+        leftAnchor === rightAnchor ||
+        leftAnchor.length > 80 ||
+        rightAnchor.length > 80)
+    ) {
+      throw new CandidateParseError(
+        'CLOSEST_SLIDER_ANCHORS_INVALID',
+        'a between-anchors slider needs two distinct labels of at most 80 characters',
+      );
+    }
+    const correctValue = num(value.correctValue, 'correctValue');
+    const min = num(value.min, 'min');
+    const max = num(value.max, 'max');
+    const statedStep = num(value.step, 'step');
+    const statedStepsFromMin =
+      typeof value.stepsFromMin === 'number' &&
+      Number.isFinite(value.stepsFromMin)
+        ? value.stepsFromMin
+        : undefined;
+    // A derived answer is whatever the derivation says it is; only the step
+    // is a choice. So for a reasoning item the grid is settled here instead
+    // of being left to the model's arithmetic. See `settleClosestGrid`.
+    // A position line shows the player no numbers at all and counts whole
+    // positions, so its step is never a product choice either: it is settled
+    // the same way, from the finest step.
+    const settled = betweenAnchors
+      ? settleClosestGrid({ min, max, step: 1, correctValue })
+      : value.answerBasis === 'reasoning'
+        ? settleClosestGrid({ min, max, step: statedStep, correctValue })
+        : undefined;
+    const step = settled?.step ?? statedStep;
+    // A reply that stated no stepsFromMin on a grid that was already right
+    // keeps none: there is nothing to correct, and nothing was claimed.
+    const stepsFromMin =
+      settled &&
+      (settled.step !== statedStep || statedStepsFromMin !== undefined)
+        ? settled.stepsFromMin
+        : statedStepsFromMin;
+    const gridRepair =
+      settled &&
+      (settled.step !== statedStep ||
+        (statedStepsFromMin !== undefined &&
+          settled.stepsFromMin !== statedStepsFromMin))
+        ? {
+            statedStep,
+            ...(statedStepsFromMin !== undefined ? { statedStepsFromMin } : {}),
+          }
+        : undefined;
     return {
       factualClaims,
       draft: {
         prompt: { ar: typeof value.prompt === 'string' ? value.prompt : '' },
         answerPayload: {
           mode: 'closest',
-          correctValue: num(value.correctValue, 'correctValue'),
+          correctValue,
           // No tolerance is authored. The Closest runtime never reads it —
           // grading is nearest-wins — so inventing one would add a field that
           // changes nothing and misleads a reviewer.
         },
         mechanicPayload: {
-          closestSlider: {
-            mode: 'numeric-range',
-            min: num(value.min, 'min'),
-            max: num(value.max, 'max'),
-            step: num(value.step, 'step'),
-            // A calendar year is a value, not an amount: the policy forbids a
-            // unit on one, so it is dropped rather than passed through.
-            ...(unit && displayFormat !== 'calendar-year' ? { unit } : {}),
-            ...(displayFormat === 'calendar-year' ? { displayFormat } : {}),
-          },
+          closestSlider: betweenAnchors
+            ? {
+                // No unit and no display format: nothing on this slider is
+                // ever shown as a number.
+                mode: 'between-anchors',
+                min,
+                max,
+                step,
+                leftAnchor,
+                rightAnchor,
+              }
+            : {
+                mode: 'numeric-range',
+                min,
+                max,
+                step,
+                // A calendar year is a value, not an amount: the policy
+                // forbids a unit on one, so it is dropped rather than passed
+                // through.
+                ...(unit && displayFormat !== 'calendar-year' ? { unit } : {}),
+                ...(displayFormat === 'calendar-year' ? { displayFormat } : {}),
+              },
         },
         metadata: {
           notes: text(value.domainDescription)
@@ -1590,18 +2165,21 @@ export class CandidateGeneratorService {
           : {}),
         playerReasoningStrategy: text(value.playerReasoningStrategy),
         domainDescription: text(value.domainDescription),
-        ...(typeof value.stepsFromMin === 'number' &&
-        Number.isFinite(value.stepsFromMin)
-          ? { stepsFromMin: value.stepsFromMin }
-          : {}),
+        ...(stepsFromMin !== undefined ? { stepsFromMin } : {}),
+        // What the model stated before the grid was settled, kept so a
+        // reviewer can see the slider's step is ours and not the model's.
+        ...(gridRepair ? { gridRepair } : {}),
+        // An image family under this mechanic: the picture the question is
+        // about, so discovery has a subject to search for instead of waiting
+        // on a hand upload. Absent on a text slot, which is most of them.
+        ...imageIntentFields(value),
       },
     };
   }
-
   public parse(
     raw: string,
     count: number,
-    answerMode: 'multiple_choice' | 'closest' | 'match' = 'multiple_choice',
+    answerMode: GeneratorAnswerMode = 'multiple_choice',
     options?: {
       requireSlotIdentity?: boolean;
       /**
@@ -1609,6 +2187,19 @@ export class CandidateGeneratorService {
        * first of them, so a caller that predates القنبلة keeps its behaviour.
        */
       mechanicKey?: string;
+      /**
+       * Slots the engine draws itself, whose model output is discarded.
+       *
+       * They are still asked for — the prompt asks for N and the reply must
+       * line up with the plan — but holding them to their mechanic's contract
+       * fails the whole batch over a candidate nobody will ever see. A
+       * القنبلة batch of six died on `BOMB_IMAGE_SUBJECT_REQUIRED` for the
+       * one composed slot in it: the model was never told that slot's
+       * question is a board the engine draws, so it named no picture, and
+       * five good candidates and the money spent on them went with it
+       * (owner, 2026-12-01).
+       */
+      composedOrdinals?: ReadonlySet<number>;
     },
   ): ParsedCandidate[] {
     let payload: unknown;
@@ -1639,7 +2230,6 @@ export class CandidateGeneratorService {
         `expected exactly ${count} candidate(s), received ${candidates.length}`,
       );
     }
-
     // Inspect for explicit slot indexing (slotIndex or slotNumber)
     let orderedCandidates = candidates;
     const explicitIndices: Array<number | null> = candidates.map(
@@ -1652,7 +2242,6 @@ export class CandidateGeneratorService {
           itemObj.slotIndex !== undefined && itemObj.slotIndex !== null;
         const hasSlotNumber =
           itemObj.slotNumber !== undefined && itemObj.slotNumber !== null;
-
         if (!hasSlotIndex && !hasSlotNumber) {
           if (options?.requireSlotIdentity) {
             throw new CandidateParseError(
@@ -1662,7 +2251,6 @@ export class CandidateGeneratorService {
           }
           return null;
         }
-
         let parsedSlotIndex: number | null = null;
         if (hasSlotIndex) {
           if (
@@ -1676,7 +2264,6 @@ export class CandidateGeneratorService {
           }
           parsedSlotIndex = itemObj.slotIndex;
         }
-
         let parsedSlotNumber: number | null = null;
         if (hasSlotNumber) {
           if (
@@ -1690,7 +2277,6 @@ export class CandidateGeneratorService {
           }
           parsedSlotNumber = itemObj.slotNumber;
         }
-
         if (parsedSlotIndex !== null && parsedSlotNumber !== null) {
           const normNumber =
             parsedSlotNumber >= 1 && parsedSlotNumber <= count
@@ -1703,7 +2289,6 @@ export class CandidateGeneratorService {
             );
           }
         }
-
         if (parsedSlotIndex !== null) {
           if (parsedSlotIndex >= 0 && parsedSlotIndex < count) {
             return parsedSlotIndex;
@@ -1713,7 +2298,6 @@ export class CandidateGeneratorService {
             `slotIndex ${parsedSlotIndex} is out of bounds for batch size ${count}`,
           );
         }
-
         if (parsedSlotNumber !== null) {
           if (parsedSlotNumber >= 1 && parsedSlotNumber <= count) {
             return parsedSlotNumber - 1;
@@ -1726,11 +2310,9 @@ export class CandidateGeneratorService {
             `slotNumber ${parsedSlotNumber} is out of bounds for batch size ${count}`,
           );
         }
-
         return null;
       },
     );
-
     const hasExplicitIndices = explicitIndices.some((idx) => idx !== null);
     if (hasExplicitIndices) {
       if (explicitIndices.some((idx) => idx === null)) {
@@ -1751,17 +2333,44 @@ export class CandidateGeneratorService {
         orderedCandidates[explicitIndices[i] as number] = candidates[i];
       }
     }
+    const composedOrdinals = options?.composedOrdinals;
+    /**
+     * A slot the engine draws: everything here is replaced by the composed
+     * item before it is stored, so nothing in it has to be valid.
+     */
+    const discarded = (): ParsedCandidate => ({
+      factualClaims: [],
+      draft: {},
+    });
 
     if (answerMode === 'closest') {
-      return orderedCandidates.map((item) => this.parseClosest(item));
+      return orderedCandidates.map((item, ordinal) =>
+        composedOrdinals?.has(ordinal) ? discarded() : this.parseClosest(item),
+      );
     }
     if (answerMode === 'match') {
-      return options?.mechanicKey === BOMB_SLUG
-        ? orderedCandidates.map((item) => this.parseBomb(item))
-        : orderedCandidates.map((item) => this.parseCombo(item));
+      const parseOne =
+        options?.mechanicKey === BOMB_SLUG
+          ? (item: unknown) => this.parseBomb(item)
+          : (item: unknown) => this.parseCombo(item);
+      return orderedCandidates.map((item, ordinal) =>
+        composedOrdinals?.has(ordinal) ? discarded() : parseOne(item),
+      );
     }
-    return orderedCandidates.map((item) => {
-      const value = item as {
+    // توب ٥ has no authored shape: every family of it is composed from a
+    // ranked table, so a batch of it never reaches the model and never
+    // reaches here. Reaching here means a top-5 slot was planned for a family
+    // the engine does not compose — and the fall-through below would read it
+    // as multiple choice and quietly produce a card of the wrong mechanic.
+    if (answerMode === 'top_5') {
+      throw new CandidateParseError(
+        'MECHANIC_NOT_AUTHORED_BY_MODEL',
+        'توب ٥ is composed from a ranked table, never written by the model; a slot reached the parser, so its family is not one the engine composes',
+      );
+    }
+    return orderedCandidates.map((item, ordinal) => {
+      if (composedOrdinals?.has(ordinal)) return discarded();
+      const value = item as AuthoredImageFields & {
         concept?: unknown;
         prompt?: unknown;
         options?: { id?: unknown; label?: unknown }[];
@@ -1832,12 +2441,15 @@ export class CandidateGeneratorService {
                 },
               }
             : {}),
+          // An image family under this mechanic: the picture the question is
+          // about, so discovery has a subject to search for instead of waiting
+          // on a hand upload. Absent on a text slot, which is most of them.
+          ...imageIntentFields(value),
         },
       };
     });
   }
 }
-
 export class CandidateParseError extends Error {
   constructor(
     readonly code: string,

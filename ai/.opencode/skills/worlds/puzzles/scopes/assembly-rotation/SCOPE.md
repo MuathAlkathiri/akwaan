@@ -36,7 +36,7 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 2 | `cube-net-fold` | طي مخطط المكعب | 2D Net + 3D Render | `multiple_choice` |
 | 3 | `opposite-cube-faces` | الأوجه المتقابلة في المكعب | 2D Vector Net | `multiple_choice` |
 | 4 | `orthographic-projection` | المساقط الهندسية للمجسم | 3D Render + 2D Silhouettes | `multiple_choice` |
-| 5 | `spatial-cube-count` | عد المكعبات المخفية في المجسم | 3D Isometric Render | `multiple_choice \| closest` |
+| 5 | `spatial-cube-count` | عد المكعبات المخفية في المجسم | 3D Isometric Render | `multiple_choice, closest` |
 | 6 | `missing-puzzle-piece` | القطعة المفقودة لإكمال الشكل | 2D Geometry Vector | `multiple_choice` |
 | 7 | `cross-section-slice` | المقطع العرضي للشكل المقطوع | 3D Solid + Slicing Plane | `multiple_choice` |
 | 8 | `fold-and-punch` | طي الورق وتخريم الثقوب | 2D Step Flow Vector | `multiple_choice` |
@@ -45,6 +45,14 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 11 | `mirror-vs-rotation-discrim` | التمييز بين التدوير والانعكاس | 2D Vector Geometry | `multiple_choice` |
 | 12 | `unfolded-surface-net` | مخطط المجسمات غير المكعبة | 2D Net + 3D Solids | `multiple_choice` |
 | 13 | `spatial-reconstruction` | إعادة بناء النمط المنقسم | 2D Vector Pieces | `multiple_choice` |
+| 14 | `cube-pile-count` | كم مكعب في الكومة؟ | Composed picture | `closest` |
+| 15 | `last-pipe-piece` | القطعة الأخيرة | Composed picture | `multiple_choice` |
+| 16 | `bomb-put-together` | ركّبها وسمّها | Composed picture | `match` |
+| 17 | `tiles-to-cover` | كم قطعة تغطي الشكل؟ | Composed picture | `closest` |
+| 18 | `rotation-degrees` | كم درجة دارت؟ | Composed picture | `closest` |
+| 19 | `cut-pieces` | كم قطعة تطلع؟ | Composed picture | `closest` |
+| 20 | `fold-line` | وين الطية؟ | Composed picture | `closest` |
+| 21 | `balance-point` | وين يتزن؟ | Composed picture | `closest` |
 
 ---
 

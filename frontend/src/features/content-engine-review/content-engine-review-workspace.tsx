@@ -28,7 +28,10 @@ import type { ContentItem } from "@/features/world-management/types";
 import * as api from "./api";
 import { DeduplicationPanel } from "./deduplication-panel";
 import { CreativeSlotInspector } from "./creative-slot-inspector";
+import { getMediaUrl } from "@/lib/api/media-url";
 import { CandidateMediaPanel } from "./candidate-media-panel";
+import { MediaLibraryPanel } from "./media-library-panel";
+import { BatchQuickReview } from "./batch-quick-review";
 
 /** Recorded with a rights acknowledgment made as part of a one-click approval. */
 const QUICK_RIGHTS_NOTE =
@@ -58,7 +61,7 @@ import {
   isShortcutBlockedTarget,
 } from "./review-navigation";
 
-export type StudioSurface = "generate" | "jobs" | "review";
+export type StudioSurface = "generate" | "jobs" | "review" | "library";
 
 export const STUDIO_STORAGE_KEY = "akwaan.contentEngineStudio.state.v1";
 const DEDUPLICATION_FINDING_CODES = new Set<string>([
@@ -100,7 +103,8 @@ const readInitialStudioState = (): PersistedStudioState => {
       if (
         parsed.surface === "generate" ||
         parsed.surface === "jobs" ||
-        parsed.surface === "review"
+        parsed.surface === "review" ||
+        parsed.surface === "library"
       ) {
         fallback.surface = parsed.surface;
       }
@@ -615,7 +619,7 @@ export function ContentEngineReviewWorkspace() {
       try {
         const params = new URLSearchParams(window.location.search);
         const surface = params.get("surface");
-        if (surface === "generate" || surface === "jobs" || surface === "review") {
+        if (surface === "generate" || surface === "jobs" || surface === "review" || surface === "library") {
           setActiveSurface(surface);
         }
         setSelectedId(params.get(CANDIDATE_URL_PARAM) ?? undefined);
@@ -677,6 +681,12 @@ export function ContentEngineReviewWorkspace() {
     },
     [clearSelectionAndUrlParam],
   );
+
+  // A new surface starts at its top; the browser otherwise keeps the old
+  // scroll offset and lands the reviewer on the footer.
+  useEffect(() => {
+    window.scrollTo?.({ top: 0 });
+  }, [activeSurface]);
 
   const activeFilterJobId = filters.jobId.trim();
   const activeFilterJobIdRef = useRef(activeFilterJobId);
@@ -1255,6 +1265,18 @@ export function ContentEngineReviewWorkspace() {
           >
             3. مراجعة المرشحين (Candidate Review)
           </button>
+          <button
+            type="button"
+            data-testid="surface-tab-library"
+            onClick={() => setActiveSurface("library")}
+            className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+              activeSurface === "library"
+                ? "bg-amber-500 text-white shadow-sm"
+                : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+            }`}
+          >
+            4. مكتبة الصور
+          </button>
         </div>
 
         {(activeJobId || filters.jobId) && (
@@ -1275,6 +1297,8 @@ export function ContentEngineReviewWorkspace() {
           </div>
         )}
       </nav>
+
+      {activeSurface === "library" && <MediaLibraryPanel />}
 
       {activeSurface === "generate" && (
         <BatchSubmissionPanel
@@ -1300,6 +1324,14 @@ export function ContentEngineReviewWorkspace() {
           selectedJobId={activeJobId}
           onSelectJobId={setActiveJobId}
           onHandoffToReview={handleCandidateHandoff}
+        />
+      )}
+
+      {activeSurface === "review" && (
+        <BatchQuickReview
+          candidates={list.data ?? []}
+          onChanged={() => client.invalidateQueries({ queryKey: ["content-engine-review"] })}
+          onOpenDetail={(candidateId) => setSelectedId(candidateId)}
         />
       )}
 
@@ -1570,7 +1602,7 @@ export function ContentEngineReviewWorkspace() {
               );
             })}
             {list.isLoading && <p role="status">جارٍ تحميل المرشحين…</p>}
-            {list.isError && <div role="alert" className="space-y-2 text-sm text-destructive"><p>تعذر تحميل المرشحين. تحقق من الاتصال وأعد المحاولة.</p><Button type="button" variant="outline" onClick={() => void list.refetch()}>إعادة المحاولة</Button></div>}
+            {list.isError && <div role="alert" className="space-y-2 text-sm text-foreground"><p>تعذر تحميل المرشحين. تحقق من الاتصال وأعد المحاولة.</p><Button type="button" variant="outline" onClick={() => void list.refetch()}>إعادة المحاولة</Button></div>}
             {!list.isLoading && !list.isError && !list.data?.length && (
               <p className="text-sm text-muted-foreground">
                 لا توجد مرشحات مطابقة.
@@ -1703,7 +1735,7 @@ export function ContentEngineReviewWorkspace() {
             <div
               role="alert"
               data-testid="candidate-detail-error"
-              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-destructive/50 bg-destructive/10 p-4 text-sm text-destructive"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-navy bg-destructive-subtle p-4 text-sm text-foreground"
             >
               <span>تعذّر تحميل هذا المرشح.</span>
               <Button
@@ -1914,7 +1946,7 @@ export function ContentEngineReviewWorkspace() {
               <div
                 role="alert"
                 data-testid="candidate-target-error"
-                className="flex items-start gap-2 rounded-xl border border-destructive/50 bg-destructive/10 p-3 text-xs text-destructive"
+                className="flex items-start gap-2 rounded-xl border border-brand-navy bg-destructive-subtle p-3 text-xs text-foreground"
               >
                 <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                 <div>
@@ -2144,7 +2176,7 @@ export function ContentEngineReviewWorkspace() {
                   className="flex gap-2 rounded-lg border p-3 text-sm"
                 >
                   {finding.severity === "blocking" && (
-                    <AlertTriangle className="size-4 shrink-0 text-destructive" />
+                    <AlertTriangle className="size-4 shrink-0 text-foreground" />
                   )}
                   <span className="min-w-0 [overflow-wrap:anywhere]">
                     <strong>{finding.code}</strong> — {finding.message}
@@ -2344,7 +2376,7 @@ export function ContentEngineReviewWorkspace() {
               <div
                 role="alert"
                 data-testid="review-action-error"
-                className="rounded-xl border border-destructive/50 bg-destructive/10 p-3 text-xs text-destructive"
+                className="rounded-xl border border-brand-navy bg-destructive-subtle p-3 text-xs text-foreground"
               >
                 {actionError}
               </div>
@@ -2791,7 +2823,7 @@ export function ContentEngineReviewWorkspace() {
                     <p
                       role="alert"
                       data-testid="edit-modal-error"
-                      className="text-xs font-medium text-destructive"
+                      className="text-xs font-medium text-foreground"
                     >
                       {editModalError}
                     </p>
@@ -2852,7 +2884,53 @@ export function ContentEngineReviewWorkspace() {
   );
 }
 
+/**
+ * The answer, and — when the engine drew the picture and no media contract
+ * shows it — the picture above it. Every answer mode can carry one: a typed
+ * «أول حرف» item is nothing without its row of drawings.
+ */
 function MechanicAnswerSummary({ candidate }: { candidate: ReviewCandidate }) {
+  const mode = (candidate.draft?.answerPayload as { mode?: string } | undefined)
+    ?.mode;
+  const draftMedia = candidate.draft?.media as
+    | { type?: string; assets?: Array<{ url?: string }> }
+    | undefined;
+  const pictureUrl =
+    draftMedia?.type === "image"
+      ? draftMedia.assets?.find((asset) => asset?.url?.trim())?.url
+      : undefined;
+  // مين أقرب shows its picture inside its own summary, and a governed picture
+  // is shown by the media panel: neither is drawn a second time here.
+  if (
+    !pictureUrl ||
+    mode === "closest" ||
+    candidate.reviewEligibility?.mediaReadiness?.governed
+  ) {
+    return <MechanicAnswerBody candidate={candidate} />;
+  }
+  return (
+    <div className="space-y-3">
+      <figure
+        className="overflow-hidden rounded-lg border bg-muted/20"
+        data-testid="draft-picture"
+      >
+        {/* Backend-hosted upload; next/image cannot optimize arbitrary origins. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={getMediaUrl(pictureUrl)}
+          alt="صورة السؤال كما سيراها اللاعبون"
+          className="mx-auto max-h-72 w-full object-contain"
+        />
+        <figcaption className="border-t px-3 py-1.5 text-xs text-muted-foreground">
+          صورة السؤال — يراها اللاعبون على الشاشة المشتركة.
+        </figcaption>
+      </figure>
+      <MechanicAnswerBody candidate={candidate} />
+    </div>
+  );
+}
+
+function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
   const answerPayload = candidate.draft?.answerPayload as
     | {
         mode?: string;
@@ -2922,32 +3000,142 @@ function MechanicAnswerSummary({ candidate }: { candidate: ReviewCandidate }) {
           }
         | undefined
     )?.closestSlider;
+    // A picture the engine drew itself sits on the draft, outside the media
+    // contract, so the media panel above shows nothing for it. The reviewer
+    // still has to see what the players will see.
+    const draftMedia = candidate.draft?.media as
+      | { type?: string; assets?: Array<{ url?: string }> }
+      | undefined;
+    const pictureUrl =
+      draftMedia?.type === "image"
+        ? draftMedia.assets?.find((asset) => asset?.url?.trim())?.url
+        : undefined;
     return (
-      <div
-        className="grid gap-2 rounded-lg border bg-muted/20 p-3 text-sm sm:grid-cols-3"
-        data-testid="closest-answer-summary"
-      >
-        <div>
-          <span className="text-xs text-muted-foreground">القيمة الصحيحة: </span>
-          <strong className="font-mono">
-            {answerPayload?.correctValue ?? "—"}
-            {slider?.unit ? ` ${slider.unit}` : ""}
-          </strong>
+      <div className="space-y-3">
+        {pictureUrl ? (
+          <figure
+            className="overflow-hidden rounded-lg border bg-muted/20"
+            data-testid="closest-draft-picture"
+          >
+            {/* Backend-hosted upload; next/image cannot optimize arbitrary origins. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={getMediaUrl(pictureUrl)}
+              alt="صورة السؤال كما سيراها اللاعبون"
+              className="mx-auto max-h-72 w-full object-contain"
+            />
+            <figcaption className="border-t px-3 py-1.5 text-xs text-muted-foreground">
+              صورة السؤال — يراها اللاعبون على الشاشة المشتركة.
+            </figcaption>
+          </figure>
+        ) : null}
+        <div
+          className="grid gap-2 rounded-lg border bg-muted/20 p-3 text-sm sm:grid-cols-3"
+          data-testid="closest-answer-summary"
+        >
+          <div>
+            <span className="text-xs text-muted-foreground">القيمة الصحيحة: </span>
+            <strong className="font-mono">
+              {answerPayload?.correctValue ?? "—"}
+              {slider?.unit ? ` ${slider.unit}` : ""}
+            </strong>
+          </div>
+          <div>
+            <span className="text-xs text-muted-foreground">نطاق المؤشر: </span>
+            <span className="font-mono">
+              {slider ? `${slider.min} .. ${slider.max} (step ${slider.step})` : "—"}
+            </span>
+          </div>
+          <div>
+            <span className="text-xs text-muted-foreground">نمط المؤشر: </span>
+            <span>
+              {slider?.mode ?? "—"}
+              {slider?.leftAnchor && slider?.rightAnchor
+                ? ` (${slider.leftAnchor} ↔ ${slider.rightAnchor})`
+                : ""}
+            </span>
+          </div>
         </div>
-        <div>
-          <span className="text-xs text-muted-foreground">نطاق المؤشر: </span>
-          <span className="font-mono">
-            {slider ? `${slider.min} .. ${slider.max} (step ${slider.step})` : "—"}
-          </span>
+      </div>
+    );
+  }
+
+  // توب ٥ keeps its answer in mechanicPayload, not in options: the ranks are
+  // the answer. Without this branch the card showed its title and nothing
+  // else, so there was no way to review one at all.
+  if (mode === "top_5") {
+    const payload = candidate.draft?.mechanicPayload as
+      | {
+          title?: string;
+          rankingBasis?: string;
+          sourceLabel?: string;
+          sourceUrl?: string;
+          asOfDate?: string;
+          entries?: Array<{ id?: string; label?: string; rank?: number | null }>;
+        }
+      | undefined;
+    const entries = payload?.entries ?? [];
+    const ranked = entries
+      .filter((entry) => typeof entry.rank === "number")
+      .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0));
+    const traps = entries.filter((entry) => entry.rank === null);
+
+    return (
+      <div className="space-y-2.5" data-testid="top5-answer-summary">
+        <p className="text-xs font-semibold text-muted-foreground">
+          عشر بطاقات — {ranked.length} مرتّبة و{traps.length} فخ
+        </p>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {ranked.map((entry) => (
+            <div
+              key={entry.id}
+              className="flex items-center gap-2 rounded-lg border border-emerald-500/60 bg-emerald-500/10 px-3 py-2 text-sm font-semibold"
+            >
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/25 font-mono text-xs">
+                {entry.rank}
+              </span>
+              <span>{entry.label ?? "—"}</span>
+            </div>
+          ))}
+          {traps.map((entry) => (
+            <div
+              key={entry.id}
+              className="flex items-center gap-2 rounded-lg border bg-background px-3 py-2 text-sm"
+            >
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-[11px] text-muted-foreground">
+                فخ
+              </span>
+              <span>{entry.label ?? "—"}</span>
+            </div>
+          ))}
         </div>
-        <div>
-          <span className="text-xs text-muted-foreground">نمط المؤشر: </span>
-          <span>
-            {slider?.mode ?? "—"}
-            {slider?.leftAnchor && slider?.rightAnchor
-              ? ` (${slider.leftAnchor} ↔ ${slider.rightAnchor})`
-              : ""}
-          </span>
+        {/* A ranking with no source and no date is an opinion. A reviewer who
+            cannot see both cannot judge the card. */}
+        <div className="space-y-1 rounded-lg border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+          {payload?.rankingBasis && (
+            <p>
+              <span className="font-semibold">أساس الترتيب:</span>{" "}
+              {payload.rankingBasis}
+            </p>
+          )}
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="font-semibold">المصدر:</span>
+            {payload?.sourceUrl ? (
+              <a
+                href={payload.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-2"
+              >
+                {payload.sourceLabel ?? payload.sourceUrl}
+              </a>
+            ) : (
+              <span className="text-destructive">بلا مصدر</span>
+            )}
+            {payload?.asOfDate && (
+              <span className="font-mono">— قُرئ في {payload.asOfDate}</span>
+            )}
+          </p>
         </div>
       </div>
     );

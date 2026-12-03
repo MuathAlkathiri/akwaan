@@ -227,6 +227,21 @@ export class CandidateMediaAttachDto {
   @IsInt()
   @Min(0)
   expectedMediaReviewRevision!: number;
+
+  /**
+   * For bytes cut out of an image the slot already proposed — a crest cropped
+   * away from the club name written beside it.
+   *
+   * Without it a crop arrives as an anonymous admin upload and its origin is
+   * lost, which is exactly what a rights record needs. The URL only *names* a
+   * stored suggestion, as in `CandidateMediaSuggestionDto`: one that is not on
+   * this slot is refused, so a client can never write an origin of its own
+   * invention into the record.
+   */
+  @IsOptional()
+  @IsString()
+  @MaxLength(2000)
+  derivedFromUrl?: string;
 }
 
 /**

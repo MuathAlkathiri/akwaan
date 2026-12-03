@@ -103,7 +103,7 @@ describe("Moving XO shared screen", () => {
 
     expect(screen.getByTestId("moving-xo-board")).toBeInTheDocument();
     expect(screen.getByTestId("moving-xo-question-pending")).toHaveTextContent(
-      "نجهّز اللغز التالي",
+      "نجهّز اللغز الجاي",
     );
     expect(screen.queryByTestId("challenge-countdown")).toBeNull();
     expect(document.body).not.toHaveTextContent(PROMPT);
@@ -125,8 +125,8 @@ describe("Moving XO shared screen", () => {
       "team-beta",
     );
     expect(screen.getByTestId("challenge-countdown")).toHaveTextContent("12");
-    expect(screen.getByTestId("challenge-frame")).toHaveTextContent(
-      "2 حركة ناجحة",
+    expect(screen.getByTestId("moving-xo-status-line")).toHaveTextContent(
+      "أسود الشمال يجاوبون من جوالهم",
     );
     expect(document.body).not.toHaveTextContent("سر لا يجب عرضه");
     expect(document.body).not.toHaveTextContent("answer-secret");
@@ -157,7 +157,7 @@ describe("Moving XO shared screen", () => {
     expect(options).toHaveTextContent("الخيار الثاني");
   });
 
-  it("keeps the expiring mark visible, then renders a same-cell refresh only from the next snapshot", () => {
+  it("keeps the expiring mark visible, then moves it only from the next snapshot", () => {
     const placement = baseState({
       phase: "placement",
       deadlineAt: "2026-10-07T00:00:20.000Z",
@@ -180,7 +180,7 @@ describe("Moving XO shared screen", () => {
     const view = render(<MovingXoScreen runtime={runtime(placement)} />);
 
     expect(screen.getByTestId("moving-xo-placement-message")).toHaveTextContent(
-      "اختاروا مكان الحركة",
+      "يختار خانته",
     );
     expect(screen.getByTestId("moving-xo-cell-0")).toHaveAttribute(
       "data-owner",
@@ -198,30 +198,30 @@ describe("Moving XO shared screen", () => {
             ...placement,
             board: board(
               [
-                "team-alpha",
-                "team-beta",
-                "team-alpha",
-                "team-beta",
-                "team-alpha",
                 null,
+                "team-beta",
+                "team-alpha",
+                "team-beta",
+                "team-alpha",
+                "team-alpha",
                 null,
                 null,
                 null,
               ],
-              { "team-alpha": [2, 4, 0], "team-beta": [1, 3] },
+              { "team-alpha": [2, 4, 5], "team-beta": [1, 3] },
             ),
           },
           5,
         )}
       />,
     );
-    expect(screen.getByTestId("moving-xo-cell-0")).toHaveAttribute(
+    expect(screen.getByTestId("moving-xo-cell-0")).not.toHaveAttribute(
       "data-owner",
       "team-alpha",
     );
-    expect(screen.getByTestId("moving-xo-cell-0")).toHaveAttribute(
-      "data-expiring",
-      "false",
+    expect(screen.getByTestId("moving-xo-cell-5")).toHaveAttribute(
+      "data-owner",
+      "team-alpha",
     );
     expect(screen.getByTestId("moving-xo-cell-2")).toHaveAttribute(
       "data-expiring",
@@ -282,7 +282,7 @@ describe("Moving XO shared screen", () => {
     });
     const view = render(<MovingXoScreen runtime={runtime(winState)} />);
     expect(screen.getByTestId("moving-xo-win")).toHaveTextContent(
-      "فاز أسود الشمال",
+      "فوز أسود الشمال",
     );
     expect(screen.getAllByTestId(/^moving-xo-cell-[0-2]$/)).toHaveLength(3);
     for (const cell of [0, 1, 2]) {
@@ -338,5 +338,38 @@ describe("Moving XO shared screen", () => {
     ).toHaveTextContent(
       "انتهت الألغاز المتاحة لهذا التحدي، وتنتهي الجولة بدون فائز.",
     );
+  });
+});
+
+describe("Moving XO scope tab", () => {
+  const withScope = (modeState: Record<string, unknown>) =>
+    ({
+      ...runtime(modeState),
+      scope: { name: "عواصم العالم" },
+    }) as GameplayRuntimeSnapshot;
+
+  it("stamps the scope on the question card while a question is on it", () => {
+    render(<MovingXoScreen runtime={withScope(baseState())} />);
+    expect(screen.getByTestId("scope-tab")).toHaveTextContent("عواصم العالم");
+  });
+
+  it("drops the tab when no question is showing", () => {
+    render(
+      <MovingXoScreen
+        runtime={withScope(
+          baseState({
+            phase: "question-pending",
+            deadlineAt: null,
+            question: undefined,
+          }),
+        )}
+      />,
+    );
+    expect(screen.queryByTestId("scope-tab")).toBeNull();
+  });
+
+  it("draws nothing until the server sends a scope", () => {
+    render(<MovingXoScreen runtime={runtime(baseState())} />);
+    expect(screen.queryByTestId("scope-tab")).toBeNull();
   });
 });

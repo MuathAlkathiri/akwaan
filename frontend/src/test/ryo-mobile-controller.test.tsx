@@ -123,7 +123,10 @@ describe("اقرأ خصمك phone controller", () => {
   it("uses the compact controller without shared-screen lock spectacle", () => {
     renderPhone();
     expect(screen.getByTestId("ryo-phone-controller")).toBeInTheDocument();
-    expect(screen.getByTestId("challenge-frame").innerHTML).toContain("px-4");
+    expect(screen.getByTestId("challenge-frame")).toHaveAttribute(
+      "data-frame-surface",
+      "phone",
+    );
     expect(screen.getByText(ITEM.prompt.ar)).toBeInTheDocument();
     expect(screen.queryByTestId("ryo-lock-indicators")).toBeNull();
     expect(screen.queryByText("اقرأ خصمك")).toBeNull();
@@ -302,5 +305,31 @@ describe("اقرأ خصمك phone controller", () => {
     expect(screen.getByTestId("ryo-phone-between-items")).toBeInTheDocument();
     expect(screen.queryByTestId("ryo-phone-answer-controls")).toBeNull();
     expect(document.body).not.toHaveTextContent("steal");
+  });
+});
+
+describe("اقرأ خصمك on the phone, with its Scope", () => {
+  it("stamps the question's Scope on the card", () => {
+    renderPhone({
+      ...runtimeWith(),
+      scope: { name: "دوري أبطال أوروبا" },
+    } as GameplayRuntimeSnapshot);
+
+    expect(
+      within(screen.getByTestId("challenge-frame")).getByTestId("scope-tab"),
+    ).toHaveTextContent("دوري أبطال أوروبا");
+  });
+
+  it("draws no tab on the closing card, nor for an older session", () => {
+    renderPhone({
+      ...runtimeWith({ item: null, phase: "completed", itemIndex: 2 }),
+      scope: { name: "دوري أبطال أوروبا" },
+    } as GameplayRuntimeSnapshot);
+    expect(screen.queryByTestId("scope-tab")).toBeNull();
+  });
+
+  it("draws no tab when the runtime names no Scope", () => {
+    renderPhone();
+    expect(screen.queryByTestId("scope-tab")).toBeNull();
   });
 });

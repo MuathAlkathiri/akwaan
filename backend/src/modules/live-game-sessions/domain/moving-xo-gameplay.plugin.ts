@@ -64,7 +64,7 @@ export const MOVING_XO_TURN_ACTION = 'moving-xo.turn';
  * remain separate operational milestones.
  */
 
-export const MOVING_XO_QUESTION_SECONDS = 15;
+export const MOVING_XO_QUESTION_SECONDS = 60;
 export const MOVING_XO_PLACEMENT_SECONDS = 10;
 
 export const MOVING_XO_COMMANDS = {
@@ -123,6 +123,8 @@ export interface MovingXoResult {
   successfulMoveCount: number;
   questionsPresented: number;
   decisivePhase: boolean;
+  /** The board as it finished, so the result screen can show the line. */
+  board: MovingXoBoard;
 }
 
 interface MovingXoRuntime {
@@ -626,12 +628,7 @@ function handle(
     }
 
     const cell = Number(command.payload.cell);
-    const issue = placementIssue(
-      runtime.board,
-      runtime.activeTeamId,
-      cell,
-      runtime.decisivePhase,
-    );
+    const issue = placementIssue(runtime.board, runtime.activeTeamId, cell);
     if (issue) {
       fail('MOVING_XO_ILLEGAL_PLACEMENT', `Illegal placement: ${issue}`);
     }
@@ -774,6 +771,7 @@ export function movingXoResult(
     successfulMoveCount: runtime.successfulMoveCount ?? 0,
     questionsPresented: runtime.presentedContentItemIds?.length ?? 0,
     decisivePhase: Boolean(runtime.decisivePhase),
+    board: runtime.board,
   };
 }
 
@@ -781,6 +779,14 @@ export const MOVING_XO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: MOVING_XO_MODE_KEY,
   version: 1,
   stateSchemaVersion: 1,
+  contentItemIds: (runtimeState) => {
+    const question: unknown = runtimeState.question;
+    const id =
+      question && typeof question === 'object' && !Array.isArray(question)
+        ? (question as { contentItemId?: unknown }).contentItemId
+        : undefined;
+    return typeof id === 'string' && id ? [id] : [];
+  },
   currentContentItemId: (runtimeState, roundState) => {
     try {
       const question: unknown = runtimeState.question;
@@ -955,11 +961,7 @@ export const MOVING_XO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         runtime.activeTeamId,
         runtime.decisivePhase,
       ),
-      legalCells: legalTargetsFor(
-        runtime.board,
-        runtime.activeTeamId,
-        runtime.decisivePhase,
-      ),
+      legalCells: legalTargetsFor(runtime.board, runtime.activeTeamId),
     } as unknown as GameplayModeState;
   },
 };

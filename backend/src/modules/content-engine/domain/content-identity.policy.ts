@@ -631,20 +631,26 @@ export function extractMechanicPayloadIdentity(
   }
 
   if (mode === ChallengeAnswerMode.ODD_PIECE) {
+    // One photograph of a real vehicle with one part swapped in from another.
+    // Two puzzles are the same puzzle when the same part of the same vehicle
+    // was replaced from the same donor.
     const mech = input.mechanicPayload as
       | {
-          pieces?: Array<{ vehicleIdentity?: string; vehicleLabel?: string }>;
+          targetVehicleIdentity?: string;
+          intruderVehicleIdentity?: string;
+          intruderPartIdentity?: string;
         }
       | undefined;
-    const pieces = (mech?.pieces ?? [])
-      .map((p) => normalizeAnswer(p.vehicleIdentity || p.vehicleLabel || ''))
-      .filter(Boolean)
-      .sort();
+    const pieces = [
+      mech?.targetVehicleIdentity,
+      mech?.intruderVehicleIdentity,
+      mech?.intruderPartIdentity,
+    ].map((value) => normalizeAnswer(value ?? ''));
 
     return {
       answerMode: mode,
       structureKey: `odd_piece:${pieces.join('~')}`,
-      pieces,
+      pieces: pieces.filter(Boolean),
       mediaSubjectKeys:
         mediaSubjectKeys.length > 0 ? mediaSubjectKeys : undefined,
     };
@@ -725,6 +731,9 @@ export function extractContentIdentity(
  * 2. Cognitive Task
  * 3. Mechanic Payload
  */
+/** How the composer marks an item's `metadata.entityId`. */
+export const COMPOSED_ENTITY_PREFIX = 'composed:';
+
 export function compareContentIdentities(
   a: ContentIdentity,
   b: ContentIdentity,
@@ -968,6 +977,30 @@ export function compareContentIdentities(
   };
 
   // 4. Decision Synthesis
+
+  // 4.0 Two different drawings by the engine are two different puzzles.
+  // A composed item is identified by its drawing: «أي دائرة خيطها يوصل
+  // للنجمة؟ — الحمراء» is asked of every thread picture whose red thread
+  // ends at the star, and each of them is traced afresh. Only the composer
+  // writes this prefix, so nothing else is exempted from the checks below.
+  const composedA = a.metadata?.entityId;
+  const composedB = b.metadata?.entityId;
+  if (
+    typeof composedA === 'string' &&
+    typeof composedB === 'string' &&
+    composedA.startsWith(COMPOSED_ENTITY_PREFIX) &&
+    composedB.startsWith(COMPOSED_ENTITY_PREFIX) &&
+    composedA !== composedB
+  ) {
+    return {
+      result: 'DISTINCT',
+      reasonCode: 'DISTINCT_COMPOSED_DRAWING',
+      explanation:
+        'Both items are drawn by the engine and their drawings differ; the same words over a different picture is a different puzzle.',
+      dimensions,
+      isCrossScope,
+    };
+  }
 
   // 4.1 Distinct Cognitive Tasks / Different Factual Relationships
   if (taskMatch === 'MISMATCH') {
