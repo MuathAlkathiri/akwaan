@@ -5,7 +5,18 @@ import { moreMatchesMailto } from "@/features/entitlements/contact";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/auth-provider";
 import { Loader2, X } from "lucide-react";
-import { useShopCatalogue, useQuote, useStartCheckout } from "../api/shop";
+import { useQueryClient } from "@tanstack/react-query";
+import { useRedeemGiftCode } from "@/features/entitlements/api/token-balance";
+import { spokenMatches } from "@/features/entitlements/components/launch-allowance";
+import apiClient from "@/lib/api/client";
+import { getApiErrorMessage } from "@/lib/utils";
+import {
+  quoteQueryKey,
+  useShopCatalogue,
+  useQuote,
+  useStartCheckout,
+  type Quote,
+} from "../api/shop";
 import { freeUntilLabel } from "./shop-state";
 import { refusalMessage, riyals, savingLabel } from "./discount-copy";
 
@@ -28,6 +39,9 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
   const [typed, setTyped] = useState("");
   const [applied, setApplied] = useState<string>();
   const checkout = useStartCheckout();
+  const redeem = useRedeemGiftCode();
+  const client = useQueryClient();
+  const [checking, setChecking] = useState(false);
   const { user } = useAuth();
   const panel = useRef<HTMLDivElement>(null);
 
@@ -160,29 +174,80 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
 
           <form
             className="flex gap-2 pt-1"
-            onSubmit={(event) => {
+            onSubmit={async (event) => {
               event.preventDefault();
-              setApplied(typed.trim() || undefined);
+              const code = typed.trim();
+              if (!code || !packId || checking) return;
+              redeem.reset();
+              // One field for every code. A discount code prices the pack; a
+              // code the shop has never heard of may be a gift or campaign
+              // code, so it is offered to the balance before it is refused.
+              setChecking(true);
+              try {
+                const priced = await client.fetchQuery({
+                  queryKey: quoteQueryKey(packId, code),
+                  queryFn: async (): Promise<Quote> =>
+                    (
+                      await apiClient.post<Quote>("/payments/quote", {
+                        packId,
+                        code,
+                      })
+                    ).data,
+                  staleTime: 60_000,
+                });
+                if (priced.refused !== "unknown") {
+                  setApplied(code);
+                  return;
+                }
+                await redeem.mutateAsync(code).then(
+                  () => {
+                    setTyped("");
+                    setApplied(undefined);
+                  },
+                  (error: unknown) => {
+                    // Not a gift code either: the discount's own «ما لقينا
+                    // الكود» is the right sentence. Any other refusal (used,
+                    // run out) came from a real gift code and is shown as is.
+                    if (giftCodeUnknown(error)) {
+                      redeem.reset();
+                      setApplied(code);
+                    }
+                  },
+                );
+              } finally {
+                setChecking(false);
+              }
             }}
           >
             <input
               value={typed}
-              onChange={(event) => setTyped(event.target.value)}
-              placeholder="كود خصم"
-              aria-label="كود خصم"
+              onChange={(event) => {
+                setTyped(event.target.value);
+                if (redeem.isError || redeem.isSuccess) redeem.reset();
+              }}
+              placeholder="عندك كود؟"
+              aria-label="كود خصم أو هدية"
               maxLength={32}
               className="min-w-0 flex-1 rounded-2xl border-2 border-[hsl(var(--brand-navy)/.2)] px-4 py-2.5 text-sm font-bold text-[hsl(var(--brand-navy))] placeholder:font-normal placeholder:text-[hsl(var(--brand-navy)/.4)] focus:border-[hsl(var(--brand-navy))] focus:outline-none"
             />
             <button
               type="submit"
-              disabled={!typed.trim() || quote.isFetching}
+              disabled={!typed.trim() || quote.isFetching || checking}
               className="shrink-0 rounded-2xl border-2 border-[hsl(var(--brand-navy))] px-4 py-2.5 text-sm font-bold text-[hsl(var(--brand-navy))] transition-colors hover:bg-[hsl(var(--brand-navy)/.06)] disabled:opacity-40"
             >
               تطبيق
             </button>
           </form>
 
-          {refusal ? (
+          {redeem.isSuccess ? (
+            <p role="status" className="text-xs font-bold text-[hsl(var(--brand-navy))]">
+              انضافت {spokenMatches(redeem.data.tokens)} لرصيدك.
+            </p>
+          ) : redeem.isError ? (
+            <p role="alert" className="text-xs font-bold text-[hsl(var(--brand-navy)/.7)]">
+              {getApiErrorMessage(redeem.error, "ما قدرنا نفعّل الكود. جرّب مرة ثانية.")}
+            </p>
+          ) : refusal ? (
             <p role="status" className="text-xs font-bold text-[hsl(var(--brand-navy)/.7)]">
               {refusal}
             </p>
@@ -216,4 +281,11 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
       )}
     </div>
   );
+}
+
+/** The server's way of saying «no such gift code» (404, GIFT_CODE_UNKNOWN). */
+function giftCodeUnknown(error: unknown): boolean {
+  const data = (error as { response?: { data?: { code?: string } } })?.response
+    ?.data;
+  return data?.code === "GIFT_CODE_UNKNOWN";
 }
