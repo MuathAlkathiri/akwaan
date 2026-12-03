@@ -213,13 +213,17 @@ export class FcCardQuestionService {
       draft = {
         prompt: { ar: settled.prompt },
         answerPayload: { mode: 'match', acceptedAnswers },
-        mechanicPayload: { marhalaDifficulty: plan.band },
+        // القنبلة has no band; only المرحلة carries one.
+        ...(plan.mechanicKey === 'marhala'
+          ? { mechanicPayload: { marhalaDifficulty: plan.band } }
+          : {}),
       };
-      authoring.difficultyJustification =
-        typeof raw.difficultyJustification === 'string' &&
-        raw.difficultyJustification.trim()
-          ? raw.difficultyJustification.trim()
-          : `Engine band ${plan.band}: hidden ${plan.hide.join(', ')}.`;
+      if (plan.mechanicKey === 'marhala')
+        authoring.difficultyJustification =
+          typeof raw.difficultyJustification === 'string' &&
+          raw.difficultyJustification.trim()
+            ? raw.difficultyJustification.trim()
+            : `Engine band ${plan.band}: hidden ${plan.hide.join(', ')}.`;
     } else if (answer.kind === 'choice') {
       const settledOptions = settleFcOptions(plan, raw.options, seed);
       fcCard.optionsSource = settledOptions.source;

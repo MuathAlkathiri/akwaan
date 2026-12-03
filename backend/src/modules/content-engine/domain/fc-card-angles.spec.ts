@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   FC_IDENTITY_HARD_ONLY,
+  walkoutIsUnique,
   FC_PLAYSTYLES,
   enrichFcCards,
   FC_STAT_REFERENCES,
@@ -76,13 +77,13 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
     ).toBeNull();
   });
 
-  it('keeps the walkout angle configured but not generated', () => {
-    expect(plan('masked-player-card', 'bomb', 'walkout')).toBeNull();
+  it('draws the walkout from a mask that leaves only badges, rating and position', () => {
     expect(FC_MASK_SETS.walkout).toEqual(
       expect.arrayContaining(['face', 'name', 'pac', 'playStyle']),
     );
     expect(FC_MASK_SETS.walkout).not.toContain('nationFlag');
     expect(FC_MASK_SETS.walkout).not.toContain('clubBadge');
+    expect(plan('masked-player-card', 'marhala', 'walkout')).toBeNull();
   });
 
   describe('card-profile (marhala)', () => {
@@ -471,6 +472,57 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
               `${FC_PLAYSTYLES[style.key].name}+`,
             );
           expect(p.answer.distractorPool.length).toBeGreaterThanOrEqual(3);
+        }
+      },
+    );
+  });
+
+  describe('walkout (bomb) over the D-119 Golds', () => {
+    const file = resolve(
+      __dirname,
+      '../../../../../content-sources/video-games/fifa/fc27-gold-rare-import.json',
+    );
+    const golds = existsSync(file)
+      ? (JSON.parse(readFileSync(file, 'utf8')) as { cards: unknown[] }).cards
+      : [];
+    const wide = fcQuestionDeck([...all, ...golds]);
+    const name = (n: string) =>
+      wide.find((card) => (card.fullName ?? card.name).includes(n))!;
+
+    (golds.length ? it : it.skip)('adds the Golds, and no goalkeeper', () => {
+      expect(wide).toHaveLength(69 + 157);
+      expect(wide.some((card) => card.position === 'GK')).toBe(false);
+    });
+
+    (golds.length ? it : it.skip)(
+      'never asks a card whose flag, club, position and rating another card shares',
+      () => {
+        for (const [a, b] of [
+          ['Bonmatí', 'Pedri'],
+          ['Bogle', 'Justin'],
+        ]) {
+          expect(walkoutIsUnique(name(a), wide)).toBe(false);
+          expect(walkoutIsUnique(name(b), wide)).toBe(false);
+        }
+        const plans = Array.from({ length: 80 }, (_, i) =>
+          plan('masked-player-card', 'bomb', 'walkout', {
+            seed: `w${i}`,
+            cards: wide,
+          }),
+        ).filter((p): p is FcCardItemPlan => Boolean(p));
+        expect(new Set(plans.map((p) => p.cardId)).size).toBeGreaterThan(30);
+        for (const p of plans) {
+          expect(p.card.rarity).toBe('gold-rare');
+          expect(isRecognisable(p.card)).toBe(true);
+          expect(walkoutIsUnique(p.card, wide)).toBe(true);
+          expect(p.hide).toEqual([...FC_MASK_SETS.walkout]);
+          expect(
+            (p.card as { extra?: { gender?: string } }).extra?.gender,
+          ).not.toBe('female');
+          expect(settleFcPrompt(p, 'مين هالنجم؟', 'x')).toMatchObject({
+            prompt: 'مين هذا اللاعب؟',
+            source: 'template',
+          });
         }
       },
     );

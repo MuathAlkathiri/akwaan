@@ -12,7 +12,7 @@
  *
  * Angles (docs/content/scopes/video-games/fifa/ANGLES.md):
  *   1 masked-player-card · marhala · card-profile
- *   2 masked-player-card · bomb    · walkout          (config only; data blocked)
+ *   2 masked-player-card · bomb    · walkout          (D-119 Golds)
  *   3 card-secrets · read-your-opponent · hidden-playstyle
  *   4 card-secrets · read-your-opponent · hidden-stars
  *   5 card-secrets · read-your-opponent · hidden-position
@@ -238,6 +238,34 @@ export const FC_IDENTITY_HARD_ONLY: readonly string[] = [
   'fc27:227203',
 ];
 
+/**
+ * A women's card: by the list above, or by the gender Data recorded beside
+ * a fut.gg card (D-119 Golds carry `extra.gender`).
+ */
+export const isHardOnlyIdentity = (card: FcCardRecord): boolean =>
+  FC_IDENTITY_HARD_ONLY.includes(card.cardId) ||
+  (card as { extra?: { gender?: unknown } }).extra?.gender === 'female';
+
+/**
+ * Angle 2: the badges, the rating and the position must name one card only
+ * among every card we hold — Prinz/Muller, Cafu/Carlos Alberto, Bogle/
+ * Justin and Bonmatí/Pedri share theirs, and a walkout that two players fit
+ * has no answer.
+ */
+export const walkoutSignature = (card: FcCardRecord): string =>
+  [card.nationId, card.clubId, card.position, card.rating].join('|');
+
+export function walkoutIsUnique(
+  card: FcCardRecord,
+  deck: readonly FcCardRecord[],
+): boolean {
+  const signature = walkoutSignature(card);
+  return !deck.some(
+    (other) =>
+      other.cardId !== card.cardId && walkoutSignature(other) === signature,
+  );
+}
+
 /** Angle 6 slider (ANGLES.md): one continuum for all six stats. */
 export const FC_STAT_SLIDER = { min: 20, max: 99, step: 1 } as const;
 
@@ -394,8 +422,6 @@ export function planFcCardItem(
   );
   if (!angle || FC_ANGLE_HOME[angle].mechanicKey !== input.mechanicKey)
     return null;
-  // Angle 2 waits for Data (DATA.md: blocked). The mask exists as config.
-  if (angle === 'walkout') return null;
   const deck = input.deck;
   const fresh = (pool: FcCardRecord[]) => {
     const unused = pool.filter(
@@ -425,8 +451,7 @@ export function planFcCardItem(
           other.nationId === card.nationId &&
           other.position === card.position,
       );
-    const hardOnly = (card: FcCardRecord) =>
-      FC_IDENTITY_HARD_ONLY.includes(card.cardId);
+    const hardOnly = isHardOnlyIdentity;
     const sets = FC_MASK_SETS['who-is-the-player'];
     let pool: FcCardRecord[];
     let hide: readonly FcMaskSlot[];
@@ -465,6 +490,35 @@ export function planFcCardItem(
           : twin(card)
             ? 'twin'
             : 'open',
+      },
+    };
+  }
+
+  if (angle === 'walkout') {
+    // Gold only (ANGLES.md): an Icon's club and league are the same for all
+    // twenty and identify nobody. Women's cards stay in the hard band of
+    // angle 1 until the owner answers otherwise; القنبلة has no hard band.
+    const pool = deck.filter(
+      (card) =>
+        card.rarity === 'gold-rare' &&
+        isRecognisable(card) &&
+        !isHardOnlyIdentity(card) &&
+        walkoutIsUnique(card, deck),
+    );
+    const card = choose(pool);
+    if (!card) return null;
+    return {
+      ...base,
+      cardId: card.cardId,
+      card,
+      hide: [...FC_MASK_SETS.walkout],
+      answer: { kind: 'name', ...nameForms(card, deck) },
+      factualClaims: [
+        `${card.cardId} is the FC27 Gold Rare card of ${card.fullName ?? card.name}: ${card.position} ${card.rating}, nation ${card.nationId}, club ${card.clubId}, league ${card.leagueId} — ${source(card)}`,
+      ],
+      notes: {
+        fullNameRecorded: Boolean(card.fullName),
+        walkoutSignature: walkoutSignature(card),
       },
     };
   }
@@ -704,6 +758,10 @@ export function fcCardBrief(plan: FcCardItemPlan): string {
     lines.push(
       `QUESTION: who is the player. marhalaDifficulty MUST be "${plan.band}". The prompt must not name, hint or spell the player. acceptedAnswers: the player's name as our players would type it — Arabic first (common Saudi spelling), then the Latin surname, the full name, and a well-known nickname if any. The engine adds ${answer.required.map((form) => `«${form}»`).join(', ')} itself.${answer.ambiguous.length ? ` Do NOT list the bare short name «${card.name}» on its own: another FC27 card shares it.` : ''}`,
     );
+  } else if (plan.angle === 'walkout' && answer.kind === 'name') {
+    lines.push(
+      `QUESTION: القنبلة walkout — the prompt is fixed as «${FC_ANGLE_TEMPLATES.walkout[0]}», word for word. acceptedAnswers: the player's name as our players would type it at speed — Arabic first (common Saudi spelling), then the Latin surname and the full name. The engine adds ${answer.required.map((form) => `«${form}»`).join(', ')} itself.${answer.ambiguous.length ? ` Do NOT list the bare short name «${card.name}» on its own: another FC27 card shares it.` : ''}`,
+    );
   } else if (answer.kind === 'choice') {
     const what =
       plan.angle === 'hidden-stars'
@@ -756,6 +814,15 @@ export function settleFcPrompt(
     source: 'template' as const,
     reason,
   });
+  // القنبلة on a person: one bare, fixed question (D-023), never reworded.
+  if (plan.angle === 'walkout')
+    return {
+      prompt: FC_ANGLE_TEMPLATES.walkout[0],
+      source: 'template',
+      ...(text(written) && text(written) !== FC_ANGLE_TEMPLATES.walkout[0]
+        ? { reason: 'PROMPT_FIXED' }
+        : {}),
+    };
   const prompt = text(written);
   if (!prompt) return fallback('PROMPT_EMPTY');
   if (prompt.length > 140) return fallback('PROMPT_TOO_LONG');

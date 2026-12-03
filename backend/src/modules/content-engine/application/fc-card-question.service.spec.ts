@@ -94,7 +94,21 @@ describe('FcCardQuestionService', () => {
       scopeKey: 'fifa',
       slots: [{ familyKey: 'masked-player-card', variantKey: 'walkout' }],
     });
-    expect(bomb.unplanned).toEqual([0]);
+    expect(bomb.unplanned).toEqual([]);
+    const walkout = bomb.plans.get(0)!;
+    expect(walkout.card.rarity).toBe('gold-rare');
+    const built = await fc.build({
+      plan: walkout,
+      raw: { prompt: 'مين هالنجم اللي طلع؟', acceptedAnswers: ['اسم'] },
+      seed: 'job:0',
+      target: target('bomb'),
+    });
+    // D-023: the bare fixed question, and no band on القنبلة.
+    expect(built.draft.prompt).toEqual({ ar: 'مين هذا اللاعب؟' });
+    expect(built.draft.mechanicPayload).toBeUndefined();
+    expect(built.draft.answerPayload).toMatchObject({ mode: 'match' });
+    const slot = (built.mediaPlan as Array<Record<string, unknown>>)[0];
+    expect(slot.status).toBe('resolved');
   });
 
   it('only uses FC27 cards whose layers are stored', async () => {

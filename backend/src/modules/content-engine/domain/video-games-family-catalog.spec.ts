@@ -262,23 +262,29 @@ describe('approved Video Games family catalogs', () => {
         new Set(result.slots.map((slot) => slot.variantKey)),
       ).toEqual(new Set(home.variants));
     }
-    // The approved Bomb share is configured, and waits for Data.
-    expect(() =>
-      allocateCreativeSlots({
-        worldKey: 'video-games',
-        scopeKey: 'fifa',
-        mechanicKey: 'bomb',
-        count: 3,
-        difficultyQuotas: { medium: 3 },
-        catalog,
-        seed: 'fc-gate-1-bomb',
-      }),
-    ).toThrow(/paused/);
+    // The approved Bomb share (D-114), open since the FC27 Golds (D-119).
+    const bomb = allocateCreativeSlots({
+      worldKey: 'video-games',
+      scopeKey: 'fifa',
+      mechanicKey: 'bomb',
+      count: 3,
+      difficultyQuotas: { medium: 3 },
+      catalog,
+      seed: 'fc-gate-1-bomb',
+    });
+    expect(new Set(bomb.slots.map((slot) => slot.familyKey))).toEqual(
+      new Set(['masked-player-card']),
+    );
+    for (const slot of bomb.slots) {
+      expect(slot.variantKey).toBe('walkout');
+      expect(slot.variantPrompt).toBe('مين هذا اللاعب؟');
+    }
     const masked = families.find((f) => f.familyKey === 'masked-player-card');
     expect(masked?.mechanicAngles?.bomb).toBeTruthy();
     expect(
-      masked?.variants?.find((variant) => variant.key === 'walkout')?.status,
-    ).toBe('paused');
+      masked?.variants?.find((variant) => variant.key === 'walkout')
+        ?.pausedFor,
+    ).toEqual(['marhala']);
     // Not approved: kept, not generated, and never paused for rights.
     for (const key of ['same-player-two-cards', 'igs-total']) {
       expect(families.find((f) => f.familyKey === key)?.status).toBe('paused');
