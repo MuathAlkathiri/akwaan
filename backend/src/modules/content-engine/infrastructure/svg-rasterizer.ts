@@ -76,6 +76,33 @@ type SharpFactory = (input: Buffer) => {
 export class SvgRasterizer {
   private sharp?: SharpFactory;
 
+  /**
+   * Re-encodes a raster layer as PNG. An `<image>` inside the SVG is decoded
+   * by the SVG renderer, which draws a WebP as nothing at all and raises no
+   * error — the FC27 Gold frame is stored as WebP, and Gold cards came out
+   * with no frame (2026-12-04). PNG bytes pass through untouched.
+   */
+  async rasterToPng(bytes: Buffer): Promise<Buffer> {
+    if (isPng(bytes)) return bytes;
+    try {
+      await this.load();
+      return await this.sharp!(bytes).png().toBuffer();
+    } catch {
+      // Not an image this library reads: left as it came, for the SVG
+      // renderer to draw or drop exactly as before.
+      return bytes;
+    }
+  }
+
+  private async load(): Promise<void> {
+    if (this.sharp) return;
+    prepareComposerFonts();
+    const loaded = (await import('sharp')) as unknown as {
+      default?: SharpFactory;
+    } & SharpFactory;
+    this.sharp = loaded.default ?? loaded;
+  }
+
   async toPng(svg: string): Promise<Buffer> {
     try {
       if (!this.sharp) {
@@ -97,3 +124,7 @@ export class SvgRasterizer {
     }
   }
 }
+
+const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+export const isPng = (bytes: Buffer): boolean =>
+  bytes.length >= 8 && bytes.subarray(0, 8).equals(PNG_MAGIC);

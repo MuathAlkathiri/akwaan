@@ -61,6 +61,9 @@ import { EngineImageIngestionService } from './infrastructure/engine-image-inges
 import { EngineAudioIngestionService } from './infrastructure/engine-audio-ingestion.service';
 import { SvgRasterizer } from './infrastructure/svg-rasterizer';
 import { ComposedVisualService } from './application/composed-visual.service';
+import { FcCardComposer } from './application/fc-card-composer.service';
+import { FcCardQuestionService } from './application/fc-card-question.service';
+import { FcCard, FcCardSchema } from '../world-content/schemas/fc-card.schema';
 import { DifferenceSceneService } from './application/difference-scene.service';
 import { DifferenceSceneStore } from './infrastructure/difference-scene.store';
 import {
@@ -165,6 +168,8 @@ import {
         name: EngineDifferenceSceneDocument.name,
         schema: EngineDifferenceSceneSchema,
       },
+      // FC27 cards and their stored layers, read for FC card questions.
+      { name: FcCard.name, schema: FcCardSchema },
     ]),
     // Explicit, though global in the app: the engine's media ingestion needs
     // the R2 mirror token even where the module is compiled on its own.
@@ -283,6 +288,8 @@ import {
     // مركّب الصور: pictures the engine draws itself.
     SvgRasterizer,
     ComposedVisualService,
+    FcCardComposer,
+    FcCardQuestionService,
     DifferenceSceneStore,
     DifferenceSceneService,
     CandidateMediaReviewService,

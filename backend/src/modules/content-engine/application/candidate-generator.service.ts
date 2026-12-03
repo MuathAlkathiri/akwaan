@@ -51,6 +51,8 @@ import {
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import { ResolvedAuthoringContext } from './authoring-context.service';
 import { ComposedVisualService } from './composed-visual.service';
+import { FcCardQuestionService } from './fc-card-question.service';
+import { isFcCardFamily } from '../domain/fc-card-angles';
 import { isComposedFamily } from '../domain/composed-visuals';
 import { EngineBudgetService } from './engine-budget.service';
 import { GenerationJobService } from './generation-job.service';
@@ -1473,6 +1475,11 @@ interface ParsedCandidate {
   draft: Record<string, unknown>;
   factualClaims: string[];
   authoring?: CandidateAuthoring;
+  /**
+   * The model's item as it came, for a slot whose draft the engine builds
+   * from the model's words and its own facts (an FC card question).
+   */
+  raw?: unknown;
 }
 /**
  * Turns an authoring context into structured candidates.
@@ -1496,6 +1503,7 @@ export class CandidateGeneratorService {
     @Inject(ENGINE_AI_PROVIDER)
     private readonly provider?: AiProvider,
     @Optional() private readonly composedVisuals?: ComposedVisualService,
+    @Optional() private readonly fcCards?: FcCardQuestionService,
   ) {}
   maxBatchSize(): number {
     return resolveMaxBatchSize(this.config);
@@ -1640,11 +1648,57 @@ export class CandidateGeneratorService {
       plannedSlots
         .slice(0, count)
         .every((slot) => isComposedFamily(slot.familyKey));
+    // FC card questions (video-games/fifa): the engine picks each slot's
+    // card and answer BEFORE the model is asked, so the model words a
+    // question about a card that exists, and nothing is spent on a batch
+    // whose cards cannot be found.
+    const fcSlots = plannedSlots.slice(0, count);
+    const hasFcSlots = fcSlots.some((slot) => isFcCardFamily(slot?.familyKey));
+    if (hasFcSlots && !this.fcCards) {
+      throw new CandidateParseError(
+        'FC_CARD_ENGINE_NOT_CONFIGURED',
+        'an FC card family was planned and no FC card service is bound',
+      );
+    }
+    const fc =
+      hasFcSlots && this.fcCards
+        ? await this.fcCards.planBatch({
+            jobId: input.jobId,
+            mechanicKey: input.context.mechanicKey,
+            scopeKey: input.context.scopeKey,
+            slots: fcSlots,
+          })
+        : { plans: new Map(), unplanned: [] as number[] };
+    if (fc.unplanned.length) {
+      throw new CandidateParseError(
+        'FC_CARD_PLAN_UNAVAILABLE',
+        `no FC27 card fits slot(s) ${fc.unplanned.join(', ')} — the deck is empty, its layers are not stored, or the angle is not approved to generate`,
+      );
+    }
+    const promptPlan =
+      fc.plans.size && input.generationPlan?.slots
+        ? {
+            ...input.generationPlan,
+            slots: input.generationPlan.slots.map((slot, ordinal) => {
+              const plan = fc.plans.get(ordinal);
+              if (!plan) return slot;
+              // The card is drawn by the engine: no picture to name, so the
+              // slot reads as a text slot to the model.
+              const { imageAcquisition: _ignored, ...rest } = slot;
+              void _ignored;
+              return {
+                ...rest,
+                evidenceType: 'none' as const,
+                creativeAngle: `${slot.creativeAngle}\n    ${this.fcCards!.brief(plan)}`,
+              };
+            }),
+          }
+        : input.generationPlan;
     const prompt = this.buildPrompt(input.context, count, answerMode, {
       difficulty: resolvedDifficulty,
       ryoDifficultyTargets: spec?.ryoDifficultyTargets,
       batchGuidance: normalizedGuidance,
-      generationPlan: input.generationPlan,
+      generationPlan: promptPlan,
       existingPrompts: input.existingPrompts,
     });
     // Reserved *and* sent, so actual output cost cannot exceed what the cap
@@ -1808,8 +1862,10 @@ export class CandidateGeneratorService {
                   ? ordinal
                   : -1,
               )
-              .filter((ordinal) => ordinal >= 0),
+              .filter((ordinal) => ordinal >= 0)
+              .concat([...fc.plans.keys()]),
           ),
+          rawOrdinals: new Set(fc.plans.keys()),
         });
     if (input.context.mechanicKey === MARHALA_SLUG) {
       const quotas =
@@ -1824,6 +1880,12 @@ export class CandidateGeneratorService {
           : null;
       const actual: Record<string, number> = { easy: 0, medium: 0, hard: 0 };
       parsed.forEach((candidate, ordinal) => {
+        // The engine set this band itself, from the slot's.
+        const fcPlan = fc.plans.get(ordinal);
+        if (fcPlan) {
+          actual[fcPlan.band] += 1;
+          return;
+        }
         if (
           fullyComposed ||
           (this.composedVisuals &&
@@ -1897,6 +1959,27 @@ export class CandidateGeneratorService {
           composedMedia = {
             mediaPlan: composed.mediaPlan,
             mediaReviewRevision: composed.mediaReviewRevision ?? 1,
+          };
+        }
+      }
+      const fcPlan = fc.plans.get(ordinal);
+      if (fcPlan && this.fcCards) {
+        const built = await this.fcCards.build({
+          plan: fcPlan,
+          raw: parsed[ordinal].raw,
+          seed: `${input.jobId}:${ordinal}`,
+          target: {
+            mechanicKey: input.context.mechanicKey,
+            scopeKey: input.context.scopeKey,
+          },
+        });
+        draft = built.draft;
+        factualClaims = built.factualClaims;
+        authoring = built.authoring as CandidateAuthoring;
+        if (built.mediaPlan) {
+          composedMedia = {
+            mediaPlan: built.mediaPlan,
+            mediaReviewRevision: built.mediaReviewRevision ?? 1,
           };
         }
       }
@@ -2508,6 +2591,8 @@ export class CandidateGeneratorService {
        * (owner, 2026-12-01).
        */
       composedOrdinals?: ReadonlySet<number>;
+      /** Of those, the slots whose raw model item is kept for the engine. */
+      rawOrdinals?: ReadonlySet<number>;
     },
   ): ParsedCandidate[] {
     let payload: unknown;
@@ -2646,14 +2731,19 @@ export class CandidateGeneratorService {
      * A slot the engine draws: everything here is replaced by the composed
      * item before it is stored, so nothing in it has to be valid.
      */
-    const discarded = (): ParsedCandidate => ({
+    const discarded = (item?: unknown, ordinal?: number): ParsedCandidate => ({
       factualClaims: [],
       draft: {},
+      ...(ordinal !== undefined && options?.rawOrdinals?.has(ordinal)
+        ? { raw: item }
+        : {}),
     });
 
     if (answerMode === 'closest') {
       return orderedCandidates.map((item, ordinal) =>
-        composedOrdinals?.has(ordinal) ? discarded() : this.parseClosest(item),
+        composedOrdinals?.has(ordinal)
+          ? discarded(item, ordinal)
+          : this.parseClosest(item),
       );
     }
     if (answerMode === 'match') {
@@ -2664,7 +2754,7 @@ export class CandidateGeneratorService {
             ? (item: unknown) => this.parseMarhala(item)
             : (item: unknown) => this.parseCombo(item);
       return orderedCandidates.map((item, ordinal) =>
-        composedOrdinals?.has(ordinal) ? discarded() : parseOne(item),
+        composedOrdinals?.has(ordinal) ? discarded(item, ordinal) : parseOne(item),
       );
     }
     // توب ٥ has no authored shape: every family of it is composed from a
@@ -2679,7 +2769,7 @@ export class CandidateGeneratorService {
       );
     }
     return orderedCandidates.map((item, ordinal) => {
-      if (composedOrdinals?.has(ordinal)) return discarded();
+      if (composedOrdinals?.has(ordinal)) return discarded(item, ordinal);
       const value = item as AuthoredImageFields & {
         concept?: unknown;
         prompt?: unknown;

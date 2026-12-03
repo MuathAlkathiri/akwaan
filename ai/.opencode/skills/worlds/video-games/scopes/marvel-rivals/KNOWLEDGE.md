@@ -24,7 +24,7 @@
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -34,7 +34,11 @@
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "recognize-sound",
@@ -44,7 +48,7 @@
       "modality": "audio",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
         "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
@@ -54,7 +58,7 @@
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. القنبلة الحالية تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
       "pausedFor": [
-        "bomb"
+        "read-your-opponent"
       ],
       "evidenceType": "audio"
     },
@@ -66,7 +70,7 @@
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -76,7 +80,11 @@
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "gameplay-numbers",
@@ -86,7 +94,7 @@
       "modality": "numeric",
       "mechanicFit": {
         "marhala": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
         "bomb": "DO_NOT_FORCE",
         "closest": "EXCELLENT"
       },
@@ -110,6 +118,9 @@
           "name": "مدى أو ضرر القدرة",
           "brief": "قدّر مدى أو ضرر قدرة واحدة في إصدار مثبت؛ عرّف الهدف والوحدة والحالة التي تنطبق عليها القيمة."
         }
+      ],
+      "pausedFor": [
+        "read-your-opponent"
       ]
     },
     {
@@ -120,7 +131,7 @@
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -130,7 +141,11 @@
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "hero-from-two-clues",
@@ -140,7 +155,7 @@
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -151,7 +166,11 @@
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. تحتاج هذه الزاوية تركيب صورة واحدة قبل دعمها في القنبلة.",
       "evidenceType": "image",
       "imageAcquisition": "upload",
-      "imagePartCount": 2
+      "imagePartCount": 2,
+      "pausedFor": [
+        "marhala",
+        "bomb"
+      ]
     },
     {
       "familyKey": "battle-balance",
@@ -162,7 +181,7 @@
       "closestSliderMode": "numeric-references",
       "mechanicFit": {
         "marhala": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
         "bomb": "DO_NOT_FORCE",
         "closest": "EXCELLENT"
       },
@@ -170,7 +189,10 @@
         "closest"
       ],
       "status": "paused",
-      "pausedReason": "تحتاج حقائق مرجعية موثقة لقيم الحدين والهدف ضمن الإصدار نفسه قبل توليدها ومراجعتها."
+      "pausedReason": "تحتاج حقائق مرجعية موثقة لقيم الحدين والهدف ضمن الإصدار نفسه قبل توليدها ومراجعتها.",
+      "pausedFor": [
+        "read-your-opponent"
+      ]
     }
   ]
 }

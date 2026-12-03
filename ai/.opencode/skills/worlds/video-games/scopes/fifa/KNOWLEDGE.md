@@ -64,7 +64,9 @@ reliable gameplay evidence when needed.
 
 ## Machine-Readable Family Catalog
 
-هذه العوائل والزوايا من تصميم عوائل فيديو قيمز المعتمد بتاريخ 2026-12-02. كل عائلة هنا ملك لهذا السكوب؛ المشتركة مكررة في سكوباتها المقصودة. `status: paused` يعني أن زاوية الوسائط معتمدة تصميميًا وتنتظر أصلًا مرخّصًا ومسار عرض صالحًا، ولا تُعرض للمولد حاليًا. عوائل الأرقام غير المعلّقة مؤهلة لمين أقرب بعد تثبيت الجزء/الإصدار والتوثيق. لا توجد عوائل اقرأ خصمك معتمدة في هذا التصميم.
+العوائل والزوايا اعتمدها معاذ في البوابة 1 (2026-12-04)؛ التفصيل في `docs/content/scopes/video-games/fifa/ANGLES.md`. كل عائلة لتحدٍّ واحد (D-114): `masked-player-card` للمرحلة، `card-secrets` لاقرأ خصمك، `card-ratings` لمين أقرب. والمشاركة الوحيدة زاوية القنبلة «طلع لك في البكج» في `masked-player-card` بسطر `angle`، وتنتظر بيانات Data.
+
+البطاقات FC27 وحدها (D-117)، ذهبية نادرة وأيقونة فقط يركّبها المحرك (D-112)، والخانة المخفية تبقى فاضية (D-113). المحرك يختار البطاقة والخانة والجواب من `fc_cards`، والموديل يكتب السؤال، والمحرك يركّب الصورة (`fc-card-angles.ts`). الحقوق مسؤولية معاذ ولا توقف أي عائلة. `same-player-two-cards` و`igs-total` لم تُعتمدا وتبقيان `paused` بلا توليد.
 
 ```akwaan-families
 {
@@ -72,52 +74,15 @@ reliable gameplay evidence when needed.
   "scope": "video-games.fifa",
   "families": [
     {
-      "familyKey": "card-secrets",
-      "name": "أسرار البطاقة",
-      "description": "صورة بطاقة بلاي ستايل مخفي؛ تحديد PlayStyle / PlayStyle+؛ بطاقة لاعب؛ كم نجمة Skill Moves؟؛ بطاقة لاعب؛ كم نجمة Weak Foot؟",
-      "playerSolve": "صورة بطاقة بلاي ستايل مخفي؛ تحديد PlayStyle / PlayStyle+",
-      "modality": "image",
-      "mechanicFit": {
-        "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "variants": [
-        {
-          "key": "playstyle",
-          "name": "البلاي ستايل",
-          "brief": "صورة بطاقة بلاي ستايل مخفي؛ تحديد PlayStyle / PlayStyle+"
-        },
-        {
-          "key": "skill-moves",
-          "name": "نجوم المهارات",
-          "brief": "بطاقة لاعب؛ كم نجمة Skill Moves؟"
-        },
-        {
-          "key": "weak-foot",
-          "name": "نجوم القدم الضعيفة",
-          "brief": "بطاقة لاعب؛ كم نجمة Weak Foot؟"
-        }
-      ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
-      "evidenceType": "image",
-      "imageAcquisition": "upload"
-    },
-    {
       "familyKey": "masked-player-card",
       "name": "مين اللاعب؟",
-      "description": "بطاقة FUT حقيقية مخفية الاسم والوجه، مع الإبقاء على إحصاءات كافية؛ تحديد اللاعب؛ نسخة Gold / Icon / Hero / حدث؛ ضبط ظهور النادي والجنسية لتمييز مستوى الصعوبة",
-      "playerSolve": "بطاقة FUT حقيقية مخفية الاسم والوجه، مع الإبقاء على إحصاءات كافية؛ تحديد اللاعب",
+      "description": "بطاقة FC27 ذهبية أو أيقونة يركّبها المحرك وتُترك خاناتها المخفية فاضية (D-113)؛ الفريق يكتب اسم اللاعب. في المرحلة: الوجه والاسم والنادي والدوري مشالة وتبقى الأرقام، والعلم يحدد الدرجة. في القنبلة: لحظة الـwalkout، شارات الهوية بلا أرقام.",
+      "playerSolve": "استنتاج اللاعب من بطاقة FC27 مقنّعة، وكتابة اسمه",
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
         "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
@@ -125,40 +90,98 @@ reliable gameplay evidence when needed.
       ],
       "variants": [
         {
-          "key": "identity",
-          "name": "هوية اللاعب",
-          "brief": "بطاقة FUT حقيقية مخفية الاسم والوجه، مع الإبقاء على إحصاءات كافية؛ تحديد اللاعب"
+          "key": "card-profile",
+          "name": "بروفايل البطاقة",
+          "brief": "بطاقة بلا وجه ولا اسم ولا نادي ولا دوري، وتبقى أرقامها وحبوبها والـPlayStyle+؛ العلم ظاهر في السهل ومشال في المتوسط. الجواب اسم اللاعب كتابة.",
+          "pausedFor": [
+            "bomb"
+          ]
         },
         {
-          "key": "card-edition",
-          "name": "فئة البطاقة",
-          "brief": "نسخة Gold / Icon / Hero / حدث؛ ضبط ظهور النادي والجنسية لتمييز مستوى الصعوبة"
+          "key": "walkout",
+          "name": "طلع لك في البكج",
+          "brief": "بطاقة ذهبية تبيّن العلم والنادي والدوري والمركز والتقييم فقط؛ الاسم بنظرة.",
+          "status": "paused",
+          "pausedReason": "البيانات blocked في DATA.md: 3 ذهبيات FC27 مشهورة فقط، والقنبلة تحتاج 60 أو أكثر. القناع جاهز في FC_MASK_SETS.walkout.",
+          "pausedFor": [
+            "marhala"
+          ]
         }
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "pausedFor": [
+        "bomb"
+      ],
+      "mechanicAngles": {
+        "marhala": "استنتاج من أرقام اللعب بلا نادي ولا دوري؛ العلم يحدد الدرجة",
+        "bomb": "بطاقة walkout: شارات الهوية بلا أرقام، والجواب الاسم بنظرة"
+      }
+    },
+    {
+      "familyKey": "card-secrets",
+      "name": "أسرار البطاقة",
+      "description": "بطاقة FC27 كاملة بوجهها واسمها، وخانة واحدة من أسرارها فاضية: الـPlayStyle+، أو نجوم المهارات والقدم الضعيفة، أو المركز الأساسي. أربع خيارات يبنيها المحرك من البطاقة.",
+      "playerSolve": "قراءة البطاقة وتحديد السر المخفي منها",
+      "modality": "image",
+      "mechanicFit": {
+        "read-your-opponent": "EXCELLENT",
+        "marhala": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "hidden-playstyle",
+          "name": "البلاي ستايل+ المخفي",
+          "brief": "خانة الـPlayStyle+ أسفل اليسار فاضية؛ أربع أسماء PlayStyle+ والمشتّتات لا تكون بلاي ستايل يملكه اللاعب."
+        },
+        {
+          "key": "hidden-stars",
+          "name": "كم نجمة؟",
+          "brief": "حبّة المهارات والقدم الضعيفة فاضية والقدم ظاهرة؛ السؤال عن Skill Moves أو Weak Foot، والخيارات 2/3/4/5."
+        },
+        {
+          "key": "hidden-position",
+          "name": "مركزه الأساسي",
+          "brief": "المركز تحت التقييم وحبوب المراكز البديلة فاضية؛ المشتّتات لا تكون من المراكز البديلة للبطاقة."
+        }
+      ],
+      "evidenceType": "image"
     },
     {
       "familyKey": "card-ratings",
       "name": "أرقام البطاقة",
-      "description": "قيمة PAC أو SHO أو PAS أو DRI أو DEF أو PHY أو التقييم المخبأ",
-      "playerSolve": "قيمة PAC أو SHO أو PAS أو DRI أو DEF أو PHY أو التقييم المخبأ",
+      "description": "بطاقة FC27 كاملة وعمود واحد من الطاقات الست فاضي (الرقم وعنوانه)؛ الفريق يقدّر الرقم على المؤشر من باقي البطاقة.",
+      "playerSolve": "تقدير طاقة مخفية من التقييم والمركز والطاقات الخمس الباقية",
       "modality": "numeric",
       "mechanicFit": {
+        "closest": "EXCELLENT",
         "marhala": "DO_NOT_FORCE",
         "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "DO_NOT_FORCE",
-        "closest": "EXCELLENT"
+        "bomb": "DO_NOT_FORCE"
       },
       "answerModes": [
         "closest"
       ],
-      "status": "paused",
-      "pausedReason": "قيمة البطاقة يجب أن تظهر على بطاقة حقيقية مع إخفاء الخاصية المطلوبة؛ لا توجد بعد مجموعة بطاقات موثقة وقالب إخفاء معتمد.",
-      "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "closestSliderMode": "numeric-range",
+      "variants": [
+        {
+          "key": "hidden-stat",
+          "name": "الخانة الفاضية",
+          "brief": "طاقة واحدة مخفية؛ مؤشر رقمي من 20 إلى 99 بخطوة 1 لكل الطاقات.",
+          "closestSliderMode": "numeric-range"
+        },
+        {
+          "key": "between-cards",
+          "name": "بين بطاقتين",
+          "brief": "نفس السؤال، وطرفا المؤشر بطاقتان FC27 معروفتان برقمهما في نفس الطاقة؛ المرجعان ثابتان لكل طاقة.",
+          "closestSliderMode": "numeric-references"
+        }
+      ],
+      "evidenceType": "image"
     },
     {
       "familyKey": "same-player-two-cards",
@@ -168,7 +191,7 @@ reliable gameplay evidence when needed.
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -176,10 +199,14 @@ reliable gameplay evidence when needed.
         "match"
       ],
       "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. تحتاج هذه الزاوية تركيب صورة واحدة قبل دعمها في القنبلة.",
+      "pausedReason": "لم تُعتمد في البوابة 1 (معاذ، 2026-12-04): لا لاعب له بطاقتان في FC27 وتعارض D-112/D-117. باقية في الكتالوج بلا توليد حتى يقرر معاذ حذفها.",
       "evidenceType": "image",
       "imageAcquisition": "upload",
-      "imagePartCount": 2
+      "imagePartCount": 2,
+      "pausedFor": [
+        "marhala",
+        "bomb"
+      ]
     },
     {
       "familyKey": "igs-total",
@@ -189,7 +216,7 @@ reliable gameplay evidence when needed.
       "modality": "numeric",
       "mechanicFit": {
         "marhala": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
         "bomb": "DO_NOT_FORCE",
         "closest": "EXCELLENT"
       },
@@ -216,9 +243,12 @@ reliable gameplay evidence when needed.
         }
       ],
       "status": "paused",
-      "pausedReason": "تحتاج بطاقات أصلية مرخّصة وقيم IGS موثقة للبطاقة المستهدفة والمرجعين قبل توليدها.",
+      "pausedReason": "لم تُعتمد في البوابة 1 (معاذ، 2026-12-04): IGS ليس على البطاقة. فكرة «بين بطاقتين» انتقلت إلى card-ratings. باقية في الكتالوج بلا توليد.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "read-your-opponent"
+      ]
     }
   ]
 }

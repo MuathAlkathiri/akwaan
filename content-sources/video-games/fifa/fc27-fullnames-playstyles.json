@@ -1,0 +1,1058 @@
+{
+ "edition": "fc27",
+ "generated": "2026-12-04",
+ "source": "fut.gg (curl; HTML-embedded data). fullName = page title; PlayStyle ids resolved to names by matching the 42px icon list order against the id arrays on 69 pages, 0 conflicts; PS+ ids cross-checked against fc_cards.json (69/69 match).",
+ "playStyleDisplay": {
+  "acrobatic": "Acrobatic",
+  "aerialfortress": "Aerial Fortress",
+  "anticipate": "Anticipate",
+  "block": "Block",
+  "bruiser": "Bruiser",
+  "chipshot": "Chip Shot",
+  "deadball": "Dead Ball",
+  "enforcer": "Enforcer",
+  "finesseshot": "Finesse Shot",
+  "firsttouch": "First Touch",
+  "gamechanger": "Gamechanger",
+  "incisivepass": "Incisive Pass",
+  "intercept": "Intercept",
+  "inventive": "Inventive",
+  "jockey": "Jockey",
+  "longballpass": "Long Ball",
+  "longthrow": "Long Throw",
+  "lowdrivenshot": "Low Driven",
+  "pingedpass": "Pinged Pass",
+  "powershot": "Power Shot",
+  "precisionheader": "Precision Header",
+  "pressproven": "Press Proven",
+  "quickstep": "Quick Step",
+  "rapid": "Rapid",
+  "relentless": "Relentless",
+  "slidetackle": "Slide Tackle",
+  "technical": "Technical",
+  "tikitaka": "Tiki Taka",
+  "trickster": "Trickster",
+  "whippedpass": "Whipped Pass"
+ },
+ "note": "Display names are fut.gg titles; fut.gg abbreviates \"Low Driven Shot\" as \"Low Driven\" and \"Long Ball Pass\" as \"Long Ball\". The longer EA names follow the keys in fc_cards.json and are not read from a source here.",
+ "cards": [
+  {
+   "cardId": "fc27:54050",
+   "name": "Rooney",
+   "fullName": "Wayne Rooney",
+   "playStylesPlus": [
+    "lowdrivenshot"
+   ],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "powershot",
+    "acrobatic",
+    "gamechanger",
+    "longballpass",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/54050/27-54050/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:226359",
+   "name": "Sinclair",
+   "fullName": "Christine Sinclair",
+   "playStylesPlus": [
+    "finesseshot"
+   ],
+   "playStylesOrdinary": [
+    "deadball",
+    "precisionheader",
+    "gamechanger",
+    "incisivepass",
+    "firsttouch",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/226359/27-226359/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:275276",
+   "name": "Prinz",
+   "fullName": "Birgit Prinz",
+   "playStylesPlus": [
+    "enforcer"
+   ],
+   "playStylesOrdinary": [
+    "powershot",
+    "precisionheader",
+    "acrobatic",
+    "lowdrivenshot",
+    "firsttouch",
+    "pressproven"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/275276/27-275276/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:254642",
+   "name": "Puskas",
+   "fullName": "Ferenc Puskás",
+   "playStylesPlus": [
+    "powershot"
+   ],
+   "playStylesOrdinary": [
+    "lowdrivenshot",
+    "gamechanger",
+    "tikitaka",
+    "rapid",
+    "firsttouch",
+    "quickstep"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/254642/27-254642/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:190048",
+   "name": "Muller",
+   "fullName": "Gerd Müller",
+   "playStylesPlus": [
+    "finesseshot"
+   ],
+   "playStylesOrdinary": [
+    "precisionheader",
+    "lowdrivenshot",
+    "gamechanger",
+    "firsttouch",
+    "pressproven",
+    "quickstep"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/190048/27-190048/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:41",
+   "name": "Iniesta",
+   "fullName": "Iniesta",
+   "playStylesPlus": [
+    "incisivepass"
+   ],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "longballpass",
+    "tikitaka",
+    "inventive",
+    "technical",
+    "firsttouch"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/41/27-41/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:230025",
+   "name": "Charlton",
+   "fullName": "Bobby Charlton",
+   "playStylesPlus": [
+    "quickstep"
+   ],
+   "playStylesOrdinary": [
+    "powershot",
+    "incisivepass",
+    "longballpass",
+    "inventive",
+    "technical",
+    "firsttouch"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/230025/27-230025/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:192181",
+   "name": "van Basten",
+   "fullName": "Marco van Basten",
+   "playStylesPlus": [
+    "acrobatic"
+   ],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "powershot",
+    "lowdrivenshot",
+    "gamechanger",
+    "technical",
+    "firsttouch"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/192181/27-192181/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:167135",
+   "name": "Carlos Alberto",
+   "fullName": "Carlos Alberto",
+   "playStylesPlus": [
+    "intercept"
+   ],
+   "playStylesOrdinary": [
+    "powershot",
+    "pingedpass",
+    "longballpass",
+    "jockey",
+    "anticipate",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/167135/27-167135/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:1625",
+   "name": "Henry",
+   "fullName": "Thierry Henry",
+   "playStylesPlus": [
+    "finesseshot"
+   ],
+   "playStylesOrdinary": [
+    "lowdrivenshot",
+    "gamechanger",
+    "inventive",
+    "rapid",
+    "firsttouch",
+    "quickstep"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/1625/27-1625/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:166691",
+   "name": "Zico",
+   "fullName": "Zico",
+   "playStylesPlus": [
+    "incisivepass"
+   ],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "deadball",
+    "acrobatic",
+    "tikitaka",
+    "inventive",
+    "technical"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/166691/27-166691/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:227006",
+   "name": "Sawa",
+   "fullName": "Homare Sawa",
+   "playStylesPlus": [
+    "longballpass"
+   ],
+   "playStylesOrdinary": [
+    "incisivepass",
+    "intercept",
+    "firsttouch",
+    "pressproven",
+    "quickstep",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/227006/27-227006/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:41236",
+   "name": "Ibrahimovic",
+   "fullName": "Zlatan Ibrahimović",
+   "playStylesPlus": [
+    "powershot"
+   ],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "acrobatic",
+    "gamechanger",
+    "incisivepass",
+    "firsttouch",
+    "enforcer"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/41236/27-41236/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:214100",
+   "name": "Gullit",
+   "fullName": "Ruud Gullit",
+   "playStylesPlus": [
+    "quickstep"
+   ],
+   "playStylesOrdinary": [
+    "powershot",
+    "precisionheader",
+    "pingedpass",
+    "longballpass",
+    "rapid",
+    "enforcer"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/214100/27-214100/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:1114",
+   "name": "Baggio",
+   "fullName": "Roberto Baggio",
+   "playStylesPlus": [
+    "technical"
+   ],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "deadball",
+    "incisivepass",
+    "longballpass",
+    "inventive",
+    "firsttouch"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/1114/27-1114/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:166906",
+   "name": "Baresi",
+   "fullName": "Franco Baresi",
+   "playStylesPlus": [
+    "intercept"
+   ],
+   "playStylesOrdinary": [
+    "pingedpass",
+    "longballpass",
+    "jockey",
+    "anticipate",
+    "slidetackle",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/166906/27-166906/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:226301",
+   "name": "Morgan",
+   "fullName": "Alex Morgan",
+   "playStylesPlus": [
+    "finesseshot"
+   ],
+   "playStylesOrdinary": [
+    "chipshot",
+    "lowdrivenshot",
+    "tikitaka",
+    "rapid",
+    "firsttouch",
+    "quickstep"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/226301/27-226301/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:242519",
+   "name": "Eusebio",
+   "fullName": "Eusébio",
+   "playStylesPlus": [
+    "lowdrivenshot"
+   ],
+   "playStylesOrdinary": [
+    "powershot",
+    "gamechanger",
+    "pingedpass",
+    "rapid",
+    "firsttouch",
+    "quickstep"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/242519/27-242519/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:5003",
+   "name": "Cafu",
+   "fullName": "Cafu",
+   "playStylesPlus": [
+    "relentless"
+   ],
+   "playStylesOrdinary": [
+    "gamechanger",
+    "whippedpass",
+    "inventive",
+    "jockey",
+    "slidetackle",
+    "technical"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/5003/27-5003/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:10535",
+   "name": "Xavi",
+   "fullName": "Xavi",
+   "playStylesPlus": [
+    "tikitaka"
+   ],
+   "playStylesOrdinary": [
+    "gamechanger",
+    "incisivepass",
+    "pingedpass",
+    "longballpass",
+    "inventive",
+    "pressproven"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/10535/27-10535/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:227203",
+   "name": "Alexia Putellas",
+   "fullName": "Alexia Putellas",
+   "playStylesPlus": [
+    "incisivepass"
+   ],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "gamechanger",
+    "tikitaka",
+    "inventive",
+    "technical",
+    "firsttouch"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/227203/27-227203/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:231747",
+   "name": "Mbappe",
+   "fullName": "Kylian Mbappé",
+   "playStylesPlus": [
+    "quickstep"
+   ],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "acrobatic",
+    "lowdrivenshot",
+    "gamechanger",
+    "rapid",
+    "firsttouch"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/231747/27-231747/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:239085",
+   "name": "Haaland",
+   "fullName": "Erling Haaland",
+   "playStylesPlus": [
+    "lowdrivenshot"
+   ],
+   "playStylesOrdinary": [
+    "chipshot",
+    "powershot",
+    "precisionheader",
+    "acrobatic",
+    "gamechanger",
+    "enforcer"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/239085/27-239085/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:250789",
+   "name": "Bakwa",
+   "fullName": "Dilane Bakwa",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "gamechanger"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/250789-dilane-bakwa/27-50582437/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:247361",
+   "name": "Aaronson",
+   "fullName": "Brenden Aaronson",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "lowdrivenshot",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/247361/27-247361/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:246791",
+   "name": "Solomon",
+   "fullName": "Manor Solomon",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/246791/27-246791/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:244591",
+   "name": "Bogle",
+   "fullName": "Jayden Bogle",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/244591/27-244591/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:243669",
+   "name": "Anthony",
+   "fullName": "Jaidon Anthony",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "finesseshot"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/243669/27-243669/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:243282",
+   "name": "McNeil",
+   "fullName": "Dwight McNeil",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "incisivepass",
+    "whippedpass"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/243282/27-243282/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:243134",
+   "name": "Ramazani",
+   "fullName": "Largie Ramazani",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "acrobatic",
+    "quickstep"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/243134-largie-ramazani/27-50574782/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:242619",
+   "name": "Doucoure",
+   "fullName": "Cheick Doucouré",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "anticipate"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/242619/27-242619/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:242578",
+   "name": "Badiashile",
+   "fullName": "Benoît Badiashile",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/242578/27-242578/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:239360",
+   "name": "Struijk",
+   "fullName": "Pascal Struijk",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "precisionheader",
+    "aerialfortress"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/239360/27-239360/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:237522",
+   "name": "Jorge Cuenca",
+   "fullName": "Jorge Cuenca",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "precisionheader"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/237522/27-237522/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:237329",
+   "name": "Willock",
+   "fullName": "Joe Willock",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/237329/27-237329/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:237161",
+   "name": "Longstaff",
+   "fullName": "Sean Longstaff",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/237161/27-237161/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:236764",
+   "name": "Tanaka",
+   "fullName": "Ao Tanaka",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/236764/27-236764/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:232223",
+   "name": "Tsimikas",
+   "fullName": "Kostas Tsimikas",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/232223/27-232223/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:231554",
+   "name": "Justin",
+   "fullName": "James Justin",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "block",
+    "intercept"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/231554/27-231554/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:230084",
+   "name": "Nmecha",
+   "fullName": "Lukas Nmecha",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/230084/27-230084/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:224494",
+   "name": "Henry",
+   "fullName": "Rico Henry",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/224494/27-224494/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:220196",
+   "name": "Brooks",
+   "fullName": "David Brooks",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/220196/27-220196/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:213991",
+   "name": "Lerma",
+   "fullName": "Jefferson Lerma",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "intercept",
+    "longthrow"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/213991/27-213991/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:212118",
+   "name": "Grimes",
+   "fullName": "Matt Grimes",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "longballpass",
+    "anticipate",
+    "firsttouch",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/212118/27-212118/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:207599",
+   "name": "Keane",
+   "fullName": "Michael Keane",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "aerialfortress"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/207599/27-207599/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:196978",
+   "name": "Wilson",
+   "fullName": "Callum Wilson",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/196978/27-196978/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:76624",
+   "name": "Vitor Reis",
+   "fullName": "Vitor Reis",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "block"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/76624/27-76624/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:74133",
+   "name": "Canvot",
+   "fullName": "Jaydee Canvot",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "bruiser"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/74133/27-74133/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:70571",
+   "name": "Kevin",
+   "fullName": "Kevin",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "inventive",
+    "technical",
+    "trickster"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/70571/27-70571/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:271266",
+   "name": "Read",
+   "fullName": "Givairo Read",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "quickstep"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/271266/27-271266/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:270633",
+   "name": "Flamingo",
+   "fullName": "Ryan Flamingo",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "longballpass",
+    "anticipate",
+    "aerialfortress",
+    "bruiser"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/270633/27-270633/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:266237",
+   "name": "Wanner",
+   "fullName": "Paul Wanner",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "inventive",
+    "technical"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/266237/27-266237/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:263603",
+   "name": "Targhalline",
+   "fullName": "Oussama Targhalline",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "intercept",
+    "anticipate"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/263603/27-263603/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:262580",
+   "name": "Nejasmic",
+   "fullName": "Darko Nejašmić",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "jockey",
+    "intercept",
+    "bruiser"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/262580/27-262580/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:262311",
+   "name": "van Rooij",
+   "fullName": "Bart van Rooij",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "longballpass",
+    "whippedpass",
+    "block",
+    "longthrow"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/262311/27-262311/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:260521",
+   "name": "Bos",
+   "fullName": "Jordan Bos",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "rapid"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/260521/27-260521/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:256325",
+   "name": "Sutalo",
+   "fullName": "Josip Šutalo",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "intercept",
+    "aerialfortress"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/256325/27-256325/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:241854",
+   "name": "Schuurs",
+   "fullName": "Perr Schuurs",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/241854/27-241854/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:236593",
+   "name": "Stengs",
+   "fullName": "Calvin Stengs",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "technical"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/236593/27-236593/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:233152",
+   "name": "Itakura",
+   "fullName": "Ko Itakura",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "aerialfortress"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/233152/27-233152/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:203483",
+   "name": "Klaassen",
+   "fullName": "Davy Klaassen",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "precisionheader",
+    "firsttouch"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/203483/27-203483/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:200260",
+   "name": "Berghuis",
+   "fullName": "Steven Berghuis",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "incisivepass",
+    "pingedpass",
+    "longballpass",
+    "whippedpass",
+    "inventive",
+    "firsttouch"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/200260/27-200260/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:271032",
+   "name": "Smets",
+   "fullName": "Matte Smets",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "longballpass",
+    "jockey",
+    "intercept",
+    "slidetackle",
+    "aerialfortress"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/271032/27-271032/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:268611",
+   "name": "Ordonez",
+   "fullName": "Joel Ordoñez",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "jockey",
+    "aerialfortress"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/268611/27-268611/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:260570",
+   "name": "Steuckers",
+   "fullName": "Jarne Steuckers",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "deadball",
+    "longballpass",
+    "pressproven"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/260570-jarne-steuckers/27-50592218/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:235661",
+   "name": "Haspolat",
+   "fullName": "Doğucan Haspolat",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "deadball",
+    "longballpass",
+    "intercept"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/235661/27-235661/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:232905",
+   "name": "Ito",
+   "fullName": "Junya Ito",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "deadball",
+    "incisivepass",
+    "whippedpass",
+    "inventive",
+    "rapid",
+    "quickstep",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/232905/27-232905/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:224252",
+   "name": "Pflucke",
+   "fullName": "Patrick Pflücke",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "deadball",
+    "whippedpass",
+    "inventive",
+    "technical"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/224252/27-224252/",
+   "readAt": "2026-12-04"
+  },
+  {
+   "cardId": "fc27:205369",
+   "name": "Schoofs",
+   "fullName": "Rob Schoofs",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "longballpass",
+    "inventive",
+    "slidetackle",
+    "pressproven",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/205369/27-205369/",
+   "readAt": "2026-12-04"
+  }
+ ]
+}

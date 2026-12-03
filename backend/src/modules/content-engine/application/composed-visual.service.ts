@@ -247,6 +247,86 @@ export class ComposedVisualService {
     return value;
   }
 
+  /**
+   * Stores a picture the engine drew and returns it as the item's media.
+   *
+   * Where the target's media contract asks for a gameplay picture, THIS is
+   * that picture, and the same asset is entered in the plan — as ours, so it
+   * waits only for a person to look at it.
+   *
+   * The slot's `acquisition` is deliberately not consulted. القنبلة's slot
+   * forbids `generate`, and rightly: its subject is a real person or place
+   * and a drawn likeness is not one. But a composed family under القنبلة —
+   * «خمّن النادي من جنسيات لاعبيه», «أي ضلع ناقص» — draws its own board on
+   * purpose, and that board IS the question. Filtering on acquisition left
+   * every one of them with its drawing in the draft and its slot forever
+   * unresolved: sixty cards that showed their picture and could not be
+   * approved for want of one (owner, 2026-12-01).
+   *
+   * Public because an FC card question is written by the model and drawn by
+   * the engine: its picture is stored exactly as a composed one is.
+   */
+  async storePicture(
+    bytes: Buffer,
+    altText: string,
+    target?: {
+      mechanicKey: string;
+      scopeKey: string;
+      familyModality?: string;
+    },
+  ): Promise<{
+    media?: Record<string, unknown>;
+    governed?: { mediaPlan: CandidateMediaSlot[]; mediaReviewRevision: number };
+    failureReason?: string;
+  }> {
+    if (!this.ingestion) return { failureReason: 'COMPOSED_VISUAL_NOT_CONFIGURED' };
+    const stored = await this.ingestion.ingestBytes({
+      bytes,
+      acquisition: 'generate',
+      provenance: {
+        provider: COMPOSED_VISUAL_PROVIDER,
+        licenceNote: COMPOSED_LICENCE_NOTE,
+      },
+    });
+    if (stored.status !== 'resolved') {
+      return { failureReason: stored.failureReason };
+    }
+    const media = {
+      type: 'image',
+      assets: [{ url: stored.asset.url, altText }],
+    };
+    const requirement = target
+      ? resolveMediaRequirements(target).find(
+          (slot) =>
+            slot.targetPath === 'media' &&
+            slot.mediaType === 'image' &&
+            slot.purpose === 'gameplay',
+        )
+      : undefined;
+    if (!requirement) return { media };
+    const governed = replaceMediaSlotAsset(
+      { mediaPlan: [], mediaReviewRevision: 0 },
+      {
+        requirement,
+        expectedMediaReviewRevision: 0,
+        asset: stored.asset,
+        provenance: {
+          ...stored.provenance,
+          acquisition: 'generate',
+          provider: COMPOSED_VISUAL_PROVIDER,
+          licenceNote: COMPOSED_LICENCE_NOTE,
+        },
+        rights: {
+          status: 'CLEARED',
+          source: 'provider',
+          licence: 'Akwaan original',
+          rightsHolder: 'Akwaan',
+        },
+      },
+    );
+    return { media, governed };
+  }
+
   async compose(
     familyKey: ComposedFamily,
     seed: string,
@@ -380,65 +460,10 @@ export class ComposedVisualService {
           throw Object.assign(new Error(bytes.failureReason), {
             code: bytes.failureReason,
           });
-        const stored = await this.ingestion.ingestBytes({
-          bytes,
-          acquisition: 'generate',
-          provenance: {
-            provider: COMPOSED_VISUAL_PROVIDER,
-            licenceNote: COMPOSED_LICENCE_NOTE,
-          },
-        });
-        if (stored.status === 'resolved') {
-          media = {
-            type: 'image',
-            assets: [{ url: stored.asset.url, altText: drawing.altText }],
-          };
-          // Where the target's media contract asks for a gameplay picture,
-          // THIS is that picture, and the same asset is entered in the plan —
-          // as ours, so it waits only for a person to look at it.
-          //
-          // The slot's `acquisition` is deliberately not consulted. القنبلة's
-          // slot forbids `generate`, and rightly: its subject is a real person
-          // or place and a drawn likeness is not one. But a composed family
-          // under القنبلة — «خمّن النادي من جنسيات لاعبيه», «أي ضلع ناقص» —
-          // draws its own board on purpose, and that board IS the question.
-          // Filtering on acquisition left every one of them with its drawing
-          // in the draft and its slot forever unresolved: sixty cards that
-          // showed their picture and could not be approved for want of one
-          // (owner, 2026-12-01).
-          const requirement = target
-            ? resolveMediaRequirements(target).find(
-                (slot) =>
-                  slot.targetPath === 'media' &&
-                  slot.mediaType === 'image' &&
-                  slot.purpose === 'gameplay',
-              )
-            : undefined;
-          if (requirement) {
-            governed = replaceMediaSlotAsset(
-              { mediaPlan: [], mediaReviewRevision: 0 },
-              {
-                requirement,
-                expectedMediaReviewRevision: 0,
-                asset: stored.asset,
-                provenance: {
-                  ...stored.provenance,
-                  acquisition: 'generate',
-                  provider: COMPOSED_VISUAL_PROVIDER,
-                  licenceNote: COMPOSED_LICENCE_NOTE,
-                },
-                rights: {
-                  status: 'CLEARED',
-                  source: 'provider',
-                  licence: 'Akwaan original',
-                  rightsHolder: 'Akwaan',
-                },
-              },
-            );
-          }
-        } else {
-          failureReason = stored.failureReason;
-        }
+        const kept = await this.storePicture(bytes, drawing.altText, target);
+        media = kept.media;
+        governed = kept.governed;
+        failureReason = kept.failureReason;
       } catch (error) {
         failureReason =
           (error as { code?: string })?.code ??

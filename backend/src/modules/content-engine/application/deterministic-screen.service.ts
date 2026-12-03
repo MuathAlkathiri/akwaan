@@ -2844,7 +2844,11 @@ export class DeterministicScreenService {
     // cards on 2026-11-30. The composer already marks these `recordedFact`,
     // so the evidence was here and unread.
     if (composed?.recordedFact === true) return [];
-    if (family && !composedFamilyDraws(family)) return [];
+    // An FC card question is worded by the model and drawn by the engine:
+    // its family is not a composed one, but its picture is the engine's and
+    // the question is about it.
+    const fcDrawn = Boolean(authoring?.fcCard);
+    if (family && !composedFamilyDraws(family) && !fcDrawn) return [];
     if (!composed && !isComposedFamily(family)) {
       return [];
     }
