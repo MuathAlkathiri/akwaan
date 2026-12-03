@@ -3,6 +3,7 @@ import {
   FC_BADGE_ROW,
   FC_CARD_BOX,
   FC_CARD_BLEED,
+  FC_PILL_STYLE,
   FC_FACE,
   FC_FRAME_NATURAL,
   FC_INK,
@@ -154,6 +155,41 @@ export class FcCardComposer {
     badge('nationFlag', layers.flag, FC_BADGE_ROW.flag, 0);
     badge('leagueLogo', layers.league, FC_BADGE_ROW.league, 1);
     badge('clubBadge', layers.club, FC_BADGE_ROW.club, 2);
+
+    // Our three pills, in the bleed margin. See FC_PILL_STYLE.
+    const pill = (
+      slot: 'altPositions' | 'foot' | 'skillWeakFoot',
+      box: { x0: number; x1: number; y0: number; y1: number },
+      lines: string[],
+    ): void => {
+      if (hide.has(slot) || !lines.length) return;
+      const x = px(box.x0);
+      const y = py(box.y0);
+      const w = px(box.x1) - x;
+      const h = py(box.y1) - y;
+      const size = FC_PILL_STYLE.size * H;
+      parts.push(
+        `<rect x="${x}" y="${y}" width="${w}" height="${h}"` +
+          ` rx="${h * FC_PILL_STYLE.radiusOfHeight}"` +
+          ` fill="${FC_PILL_STYLE.fill}"/>`,
+      );
+      // Lines share the pill's height evenly and each is centred in its band.
+      lines.forEach((line, index) => {
+        const band = h / lines.length;
+        parts.push(
+          `<text x="${x + w / 2}" y="${y + band * (index + 0.5)}"` +
+            ` font-family="${FC_PILL_STYLE.family}" font-size="${size}"` +
+            ` fill="${FC_PILL_STYLE.ink}" text-anchor="middle"` +
+            ` dominant-baseline="central">${esc(line)}</text>`,
+        );
+      });
+    };
+    pill('altPositions', FC_PILLS.altPosition, card.altPositions.slice(0, 2));
+    pill('foot', FC_PILLS.foot, [card.foot]);
+    pill('skillWeakFoot', FC_PILLS.skillWeakFoot, [
+      `SM ${card.skillMoves}`,
+      `WF ${card.weakFoot}`,
+    ]);
 
     if (!hide.has('playStyle') && layers.playStyles?.length) {
       const spec = FC_PILLS.playStyle;

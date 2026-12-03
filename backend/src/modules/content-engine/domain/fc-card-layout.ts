@@ -120,8 +120,24 @@ export const FC_CARD_BLEED = 0.08;
 export const FC_PILLS = {
   altPosition: { x0: 0.913, x1: 1.064, y0: 0.2393, y1: 0.3037 },
   foot: { x0: 0.913, x1: 1.064, y0: 0.5399, y1: 0.606 },
-  skillWeakFoot: { x0: 0.9, x1: 1.075, y0: 0.655, y1: 0.721 },
+  skillWeakFoot: { x0: 0.9, x1: 1.075, y0: 0.643, y1: 0.733 },
   playStyle: { x: -0.068, y: 0.5123, w: 0.129, h: 0.0889 },
+} as const;
+
+/**
+ * The three right-hand pills are ours, not EA's: a real FC card shows no
+ * alternate positions, skill moves or weak foot anywhere on it. futwiz draws
+ * its own pills outside the card, and so do we — in Akwaan's plum on paper,
+ * in the bleed margin, so the card itself stays exactly as EA draws it and
+ * nobody mistakes our annotation for their design.
+ */
+export const FC_PILL_STYLE = {
+  fill: '#4B4380',
+  ink: '#FEFDFB',
+  radiusOfHeight: 0.28,
+  family: 'ArchivoCondensed',
+  /** Font size as a fraction of the card's height. */
+  size: 0.0334,
 } as const;
 
 /** Every slot a question may hide. D-113: a hidden slot is left empty. */

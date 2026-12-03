@@ -5,6 +5,7 @@ import {
 } from './fc-card-composer.service';
 import {
   FC_CARD_BLEED,
+  FC_PILL_STYLE,
   FC_CARD_BOX,
   FC_STAT_ORDER,
   FC_MASK_SETS,
@@ -144,5 +145,20 @@ describe('FcCardComposer', () => {
     );
     const size = (s: string) => Number(/font-size="([\d.]+)"/.exec(s)![1]);
     expect(size(two) / size(one)).toBeCloseTo(2, 6);
+  });
+
+  it('draws our three pills, and drops the one a question hides', () => {
+    const out = svg();
+    expect(out).toContain(`fill="${FC_PILL_STYLE.fill}"`);
+    expect(out).toContain('>LW<');
+    expect(out).toContain('>R<');
+    expect(out).toContain(`>SM ${card.skillMoves}<`);
+    expect(out).toContain(`>WF ${card.weakFoot}<`);
+
+    // D-113: a hidden slot is left empty, pill and all.
+    const hidden = svg(['skillWeakFoot']);
+    expect(hidden).not.toContain(`>SM ${card.skillMoves}<`);
+    expect(hidden).not.toContain(`>WF ${card.weakFoot}<`);
+    expect(hidden).toContain('>R<'); // the other pills stay
   });
 });
