@@ -278,12 +278,9 @@ function SiteHeader({ merged }: { merged: boolean }) {
         )}
 
         <div className="flex min-w-28 shrink-0 items-center justify-end gap-1.5 sm:min-w-36 sm:gap-3">
-          {/* Matches left, and the door to buying more. Hidden on the narrowest
-              screens, where the burger and the sign-in action already fill the
-              row and a third chip would push the logo off. */}
-          <div className="hidden sm:block">
-            <TokenChip />
-          </div>
+          {/* Matches left, and the door to more: the code field lives in the
+              panel it opens, so it shows on phones too, as a compact chip. */}
+          <TokenChip />
           {showNav && (
             <button
               type="button"
