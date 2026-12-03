@@ -225,6 +225,21 @@ export class FcCardComposer {
 
   async compose(input: FcComposeInput): Promise<Buffer> {
     prepareComposerFonts();
-    return this.rasterizer.toPng(this.buildSvg(input));
+    // Every layer is embedded as PNG: the SVG renderer draws a WebP layer
+    // (the stored FC27 Gold frame is one) as nothing, silently.
+    const png = (bytes?: Buffer) =>
+      bytes?.length ? this.rasterizer.rasterToPng(bytes) : Promise.resolve(bytes);
+    const { layers } = input;
+    const normalised: FcCardLayers = {
+      frame: (await png(layers.frame))!,
+      face: await png(layers.face),
+      flag: await png(layers.flag),
+      league: await png(layers.league),
+      club: await png(layers.club),
+      playStyles: layers.playStyles
+        ? ((await Promise.all(layers.playStyles.map(png))) as Buffer[])
+        : undefined,
+    };
+    return this.rasterizer.toPng(this.buildSvg({ ...input, layers: normalised }));
   }
 }

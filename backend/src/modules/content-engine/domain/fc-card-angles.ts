@@ -569,9 +569,8 @@ export function planFcCardItem(
         (stat) => ({ card, stat }),
       ),
     );
-    const pool = options.filter(
-      ({ card, stat }) => !input.taken.has(`${angle}:${card.cardId}:${stat}`),
-    );
+    // A card not yet used in this batch first; then a stat not yet asked.
+    const pool = freshOptions(options, input.taken, angle);
     const chosen = pick(pool.length ? pool : options, `${input.seed}:${angle}`);
     if (!chosen) return null;
     const { card, stat } = chosen;
@@ -613,9 +612,7 @@ export function planFcCardItem(
       return [{ card, stat, low, high }];
     }),
   );
-  const pool = options.filter(
-    ({ card, stat }) => !input.taken.has(`${angle}:${card.cardId}:${stat}`),
-  );
+  const pool = freshOptions(options, input.taken, angle);
   const chosen = pick(pool.length ? pool : options, `${input.seed}:${angle}`);
   if (!chosen) return null;
   const { card, stat, low, high } = chosen;
@@ -649,6 +646,20 @@ export function planFcCardItem(
     ],
     notes: { stat },
   };
+}
+
+function freshOptions<T extends { card: FcCardRecord; stat: FcStatSlot }>(
+  options: T[],
+  taken: Set<string>,
+  angle: FcAngle,
+): T[] {
+  const newCard = options.filter(
+    ({ card }) => !taken.has(`${angle}:${card.cardId}`),
+  );
+  if (newCard.length) return newCard;
+  return options.filter(
+    ({ card, stat }) => !taken.has(`${angle}:${card.cardId}:${stat}`),
+  );
 }
 
 const statLine = (card: FcCardRecord) =>

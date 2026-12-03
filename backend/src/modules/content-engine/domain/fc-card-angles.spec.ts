@@ -301,6 +301,26 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
     expect(new Set(ids).size).toBe(8);
   });
 
+  it('spreads a stat batch across cards before asking a card twice', () => {
+    for (const variantKey of ['hidden-stat', 'between-cards']) {
+      const taken = new Set<string>();
+      const ids = Array.from(
+        { length: 8 },
+        (_, i) =>
+          planFcCardItem({
+            familyKey: 'card-ratings',
+            mechanicKey: 'closest',
+            variantKey,
+            band: 'medium',
+            deck,
+            seed: `job:${i}`,
+            taken,
+          })!.cardId,
+      );
+      expect(new Set(ids).size).toBe(8);
+    }
+  });
+
   describe('settling what the model wrote', () => {
     const stat = plan('card-ratings', 'closest', 'hidden-stat', { seed: 'a' })!;
     const stars = plan('card-secrets', 'read-your-opponent', 'hidden-stars', {

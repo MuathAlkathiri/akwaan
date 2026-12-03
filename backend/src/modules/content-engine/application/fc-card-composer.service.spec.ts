@@ -171,4 +171,30 @@ describe('FcCardComposer', () => {
     expect(hidden).not.toContain(`>WF ${card.weakFoot}<`);
     expect(hidden).toContain('>Right<'); // the foot line stays
   });
+
+  it('embeds a WebP layer as PNG, so a Gold frame is drawn rather than dropped', async () => {
+    const sharp = (await import('sharp')).default;
+    const webp = await sharp({
+      create: { width: 4, height: 4, channels: 4, background: '#c9a227' },
+    })
+      .webp()
+      .toBuffer();
+    const rasterizer = new SvgRasterizer();
+    const png = await rasterizer.rasterToPng(webp);
+    expect(png.subarray(1, 4).toString('latin1')).toBe('PNG');
+    const seen: string[] = [];
+    const spy = {
+      rasterToPng: (bytes: Buffer) => rasterizer.rasterToPng(bytes),
+      toPng: async (svgText: string) => {
+        seen.push(svgText);
+        return Buffer.from('out');
+      },
+    };
+    await new FcCardComposer(spy as never).compose({
+      card,
+      layers: { ...layers, frame: webp },
+    });
+    expect(seen[0]).toContain(png.toString('base64'));
+    expect(seen[0]).not.toContain(webp.toString('base64'));
+  });
 });
