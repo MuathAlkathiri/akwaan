@@ -87,6 +87,7 @@ export class EngineImageIngestionService {
     url: string;
     provenance: ProvenanceInput;
     now?: Date;
+    storageDirectory?: readonly string[];
   }): Promise<EngineImageIngestionResult> {
     if (!resolveEngineMediaFlags(this.config).enrichment) {
       return {
@@ -100,17 +101,22 @@ export class EngineImageIngestionService {
       const fetched = await this.downloader.fetchImage(input.url, {
         maxBytes: ENGINE_IMAGE_MAX_BYTES,
       });
-      return await this.store(fetched.bytes, fetched.image, {
-        acquisition: 'retrieve',
-        ...input.provenance,
-        sourceUrl: input.url,
-        requestedUrl: fetched.requestedUrl,
-        finalUrl: fetched.finalUrl,
-        redirects: fetched.redirects,
-        responseContentType: fetched.contentType,
-        retrievedAt: (input.now ?? new Date()).toISOString(),
-        byteSize: fetched.bytes.length,
-      });
+      return await this.store(
+        fetched.bytes,
+        fetched.image,
+        {
+          acquisition: 'retrieve',
+          ...input.provenance,
+          sourceUrl: input.url,
+          requestedUrl: fetched.requestedUrl,
+          finalUrl: fetched.finalUrl,
+          redirects: fetched.redirects,
+          responseContentType: fetched.contentType,
+          retrievedAt: (input.now ?? new Date()).toISOString(),
+          byteSize: fetched.bytes.length,
+        },
+        input.storageDirectory,
+      );
     } catch (error) {
       return this.failure(error);
     }
@@ -147,9 +153,10 @@ export class EngineImageIngestionService {
       height: number;
     },
     provenance: CandidateMediaProvenance,
+    storageDirectory: readonly string[] = ENGINE_IMAGE_DIRECTORY,
   ): Promise<EngineImageIngestionResult> {
     const stored = await this.storage.saveContentAddressed(bytes, {
-      directory: ENGINE_IMAGE_DIRECTORY,
+      directory: [...storageDirectory],
       filenamePrefix: ENGINE_IMAGE_FILENAME_PREFIX,
       extension: image.extension,
       mimetype: image.mimetype,
