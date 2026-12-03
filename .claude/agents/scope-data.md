@@ -32,6 +32,15 @@ fact needs judgement you cannot settle — two sources that disagree, a figure
 that looks wrong — record it as `unverified` with both readings and say so in
 your report rather than deciding it yourself.
 
+**Never open a visible browser.** The Playwright MCP tools put a real Chrome
+window on Muath's screen and steal his focus while he is working, so do not
+use them. Fetch pages with `curl` or `node` instead; when a page only renders
+its data with JavaScript, write a short Playwright script and launch it
+headless (`chromium.launch({ headless: true })`), run it with `node`, and save
+what it returns. If a page genuinely cannot be read headless — a sign-in wall,
+a bot check — stop and tell Muath which page and why, rather than opening a
+window.
+
 You may call Codex or Gemini from the terminal for scraping and bulk lookups.
 Check what they return before recording it. Never invent a value to fill a gap.
 

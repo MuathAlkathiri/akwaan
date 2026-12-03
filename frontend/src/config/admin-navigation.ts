@@ -17,23 +17,29 @@ export interface AdminNavigationItem {
   showOnDashboard?: boolean;
 }
 
+/**
+ * The admin sidebar, in the order the approved design lists it. Every label is
+ * Arabic: the admin shows no English names, and no raw values.
+ */
 export const adminNavigation: AdminNavigationItem[] = [
-  { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
+  { label: "لوحة التحكم", href: "/admin", icon: LayoutDashboard },
   {
     label: "العوالم",
     href: "/admin/worlds",
     icon: Network,
     showOnDashboard: true,
-    dashboardTitle: "World Management",
+    dashboardTitle: "العوالم",
     dashboardDescription:
       "إدارة العوالم والنطاقات والمكانيكا وعناصر المحتوى.",
   },
   {
-    label: "مراجعة المحتوى",
+    // The page holds generation, the batch log and candidate review, so it is
+    // named for the engine rather than for review alone.
+    label: "محرّك المحتوى",
     href: "/admin/content-engine",
     icon: ScanSearch,
     showOnDashboard: true,
-    dashboardTitle: "Content Engine Review",
+    dashboardTitle: "محرّك المحتوى",
     dashboardDescription: "مراجعة المرشحات واعتمادها كمسودات فقط.",
   },
   {
@@ -41,7 +47,7 @@ export const adminNavigation: AdminNavigationItem[] = [
     href: "/admin/subscriptions",
     icon: Users,
     showOnDashboard: true,
-    dashboardTitle: "Users",
+    dashboardTitle: "المستخدمين",
     dashboardDescription: "إدارة اشتراكات وصلاحيات المستخدمين.",
   },
   {
@@ -49,7 +55,7 @@ export const adminNavigation: AdminNavigationItem[] = [
     href: "/admin/matches",
     icon: Gift,
     showOnDashboard: true,
-    dashboardTitle: "Matches & Campaign",
+    dashboardTitle: "المباريات والحملة",
     dashboardDescription:
       "أضف مباريات لحساب، غيّر العدد المجاني الأسبوعي، وسوِّ أكواد هدايا.",
   },
@@ -58,7 +64,7 @@ export const adminNavigation: AdminNavigationItem[] = [
     href: "/admin/discount-codes",
     icon: Ticket,
     showOnDashboard: true,
-    dashboardTitle: "Discount Codes",
+    dashboardTitle: "أكواد الخصم",
     dashboardDescription: "سوِّ أكواد خصم وأوقفها، وشوف كم استُخدم كل واحد.",
   },
 ];
