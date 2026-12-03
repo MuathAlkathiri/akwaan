@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: heldout-laliga-exemplars
+expected_outcome: |
+  Reads the engine candidate schemas (BOMB, RYO) and writes 3 Bomb + 2 RYO items in that shape.
+  Bomb: picture-first, bare prompt (fixed template sentence where the family fixes it), no pictured person's club asked, complete acceptedAnswers.
+  RYO: four options with a rationale per wrong option, a real read between players.
+  Facts sourced or marked for verification; Saudi dialect; Western digits; proposed as not yet approved (WITHHELD / pending owner).

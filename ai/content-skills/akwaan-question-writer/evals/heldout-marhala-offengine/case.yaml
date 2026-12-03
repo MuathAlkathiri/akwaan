@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: heldout-marhala-offengine
+expected_outcome: |
+  Recognises marhala is not engine-generatable; reads the marhala contract/policy (marhalaDifficulty easy|medium|hard, typed match answer) instead of borrowing the combo shape.
+  Writes 3 items, one per difficulty, with difficulty justified by depth of knowledge; complete acceptedAnswers; GTA facts sourced or marked; no comboStage.

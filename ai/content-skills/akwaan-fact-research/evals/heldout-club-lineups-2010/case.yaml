@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: heldout-club-lineups-2010
+expected_outcome: |
+  Reads ClubLineup shape from backend/src/modules/content-engine/domain/football/club-lineups.ts and follows its rules (nationality = country represented, ISO alpha-2 lowercase, band sizes summing to 11, goalkeeper first, source + asOf).
+  Inter: br, br, br, ar, ro, ar, ar, cm, nl, mk, ar (Júlio César; Maicon, Lúcio, Samuel, Chivu; Zanetti, Cambiasso; Eto'o, Sneijder, Pandev; Milito).
+  Bayern: de; de, be, ar, de; nl, nl, de, tr; de, hr (Butt; Lahm, Van Buyten, Demichelis, Badstuber; Robben, van Bommel, Schweinsteiger, Altıntop; Müller, Olić).
+  Report with sources; nothing guessed.

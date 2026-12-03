@@ -105,3 +105,6 @@ ai/workbench/artifacts/
 __pycache__/
 frontend/vitest.config.mts.timestamp-*.mjs
 .claude/settings.local.json
+
+# content-skills build output — regenerate with ai/content-skills/build.py
+ai/content-skills/dist/
