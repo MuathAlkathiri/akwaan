@@ -160,12 +160,45 @@ export type FcMaskSlot = (typeof FC_MASKABLE)[number];
  * set, not from the card type (D-103).
  */
 export const FC_MASK_SETS = {
+  /**
+   * «مين اللاعب؟» on المرحلة (ANGLES.md angle 1). Club and league are always
+   * removed: on an Icon they are the same for all twenty and say nothing, and
+   * on a Gold the league with the flag gives most names away. The flag is
+   * what moves the band. Hard keeps the flag, on a card our players know less
+   * well; the planner hides it too for a famous card whose flag and position
+   * another card shares.
+   */
   'who-is-the-player': {
-    easy: ['face', 'name'],
-    medium: ['face', 'name', 'clubBadge'],
-    hard: ['face', 'name', 'clubBadge', 'leagueLogo', 'nationFlag'],
+    easy: ['face', 'name', 'clubBadge', 'leagueLogo'],
+    medium: ['face', 'name', 'clubBadge', 'leagueLogo', 'nationFlag'],
+    hard: ['face', 'name', 'clubBadge', 'leagueLogo'],
   },
-} as const;
+  /**
+   * القنبلة «طلع لك في البكج» (angle 2): the walkout — badges, rating and
+   * position only. Configured; not generated until Data has the famous Golds.
+   */
+  walkout: [
+    'face',
+    'name',
+    'pac',
+    'sho',
+    'pas',
+    'dri',
+    'def',
+    'phy',
+    'playStyle',
+    'altPositions',
+    'skillWeakFoot',
+    'foot',
+  ],
+  'hidden-playstyle': ['playStyle'],
+  /** One pill carries both; the question asks about one of them. */
+  'hidden-stars': ['skillWeakFoot'],
+  'hidden-position': ['position', 'altPositions'],
+} as const satisfies Record<
+  string,
+  readonly FcMaskSlot[] | Record<string, readonly FcMaskSlot[]>
+>;
 
 export function isFcMaskSlot(value: unknown): value is FcMaskSlot {
   return (

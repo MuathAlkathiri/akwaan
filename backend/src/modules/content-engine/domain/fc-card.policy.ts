@@ -41,6 +41,12 @@ export interface FcCardRecord {
   leagueId: string;
   clubId: string;
   name: string;
+  /**
+   * The player's full name, read from the card page (DATA.md). Optional
+   * while Data collects it: `name` is the card's short label («Muller» is
+   * Gerd Müller, and «Henry» labels two different FC27 cards).
+   */
+  fullName?: string;
   rating: number;
   position: string;
   altPositions: string[];
@@ -108,6 +114,8 @@ export function fcCardProblems(value: unknown): FcCardProblem[] {
     card.weakFoot === undefined ||
     card.rating === undefined
   )
+    problems.add(FC_CARD_ERROR.FIELD_MISSING);
+  if (card.fullName !== undefined && !nonempty(card.fullName))
     problems.add(FC_CARD_ERROR.FIELD_MISSING);
   if (
     !integerBetween(card.rating, 1, 99) ||

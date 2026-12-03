@@ -96,12 +96,28 @@ describe('FcCardComposer', () => {
     ).toHaveLength(3);
   });
 
-  it('walks the who-is-the-player bands from fewer clues to more', () => {
+  it('keeps the flag as the only badge that moves a who-is-the-player band', () => {
+    // frame + PlayStyle+ always; the flag only where the band keeps it.
     const counts = (['easy', 'medium', 'hard'] as const).map(
       (band) =>
         svg(FC_MASK_SETS['who-is-the-player'][band]).match(/<image /g)!.length,
     );
-    expect(counts).toEqual([5, 4, 2]);
+    expect(counts).toEqual([3, 2, 3]);
+    for (const band of ['easy', 'medium', 'hard'] as const) {
+      const out = svg(FC_MASK_SETS['who-is-the-player'][band]);
+      expect(out).not.toContain('Mbappe');
+      expect(out).toContain('>PAC<');
+    }
+  });
+
+  it('draws the walkout with badges, rating and position only', () => {
+    const out = svg(FC_MASK_SETS.walkout);
+    expect(out.match(/<image /g)).toHaveLength(4); // frame, flag, league, club
+    expect(out).toContain('>91<');
+    expect(out).toContain('>ST<');
+    expect(out).not.toContain('>PAC<');
+    expect(out).not.toContain('SM 5');
+    expect(out).not.toContain('>LW<');
   });
 
   it('refuses to compose without a frame', () => {
