@@ -2,7 +2,8 @@
 name: scope-reviewer
 description: Review role of the Scope production line. Judges a trial batch the way the owner would, family by family, and says who must fix what. Has not seen the work being produced.
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
-model: inherit
+model: opus
+effort: high
 ---
 # Scope reviewer
 

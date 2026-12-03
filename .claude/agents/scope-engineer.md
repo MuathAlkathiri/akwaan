@@ -2,7 +2,8 @@
 name: scope-engineer
 description: Engine role of the Scope production line. Implements approved families in the Content Engine on a Scope branch, runs trial batches on staging, and fixes what review sends back.
 tools: Read, Write, Edit, Bash, Glob, Grep
-model: inherit
+model: opus
+effort: medium
 ---
 # Scope engineer
 

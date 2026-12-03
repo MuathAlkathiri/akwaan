@@ -21,6 +21,19 @@ because a composer was being built for every angle.
 
 The coordinator (`/scope`) owns `STATUS.md` in the same folder and nothing else.
 
+## Which model each role runs
+
+| Role | Model | Effort | Why |
+|---|---|---|---|
+| Data | Sonnet | medium | Fetching, scraping and recording with sources. Volume work, little judgement; a disputed fact is reported, not decided. |
+| Families | Opus | high | The creative core, and what Muath judges at Gate 1. Dull angles here cost a whole Scope. |
+| Engine | Opus | medium | Real engine code with tests. Bulk and repetitive code goes to Codex. |
+| Review | Opus | high | Taste, and catching what the builder missed. A weak reviewer passes weak questions. |
+
+Set in each agent's frontmatter. If a Scope is burning the plan's limits, the
+first thing to lower is the Engine role's effort, then Review's; never Families.
+The coordinator itself runs on whatever model Muath started the session with.
+
 ## Rules that prevent collisions
 
 1. **One writer per file.** A role writes only what the table gives it. It may

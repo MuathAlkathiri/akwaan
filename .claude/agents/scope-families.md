@@ -2,7 +2,8 @@
 name: scope-families
 description: Families role of the Scope production line. Designs a Scope's question families, angles and templates per challenge, each with a worked example.
 tools: Read, Write, Edit, Glob, Grep, Bash
-model: inherit
+model: opus
+effort: high
 ---
 # Scope families
 
