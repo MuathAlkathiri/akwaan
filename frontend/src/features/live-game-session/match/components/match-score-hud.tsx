@@ -83,7 +83,11 @@ export function MatchScoreHud({
                 )}
               />
               <span
-                className="max-w-[4.5rem] truncate font-display text-xs font-extrabold text-[hsl(var(--brand-navy))] sm:max-w-[10rem] sm:text-lg xl:text-[22px]"
+                // Whole, never cut: the names are short and fixed («الفريق
+                // الأول» / «الفريق الثاني»), and "الفريق الـ…" on the shared
+                // screen hid which side was which. The type steps down with
+                // the width instead.
+                className="shrink-0 whitespace-nowrap font-display text-[11px] font-extrabold text-[hsl(var(--brand-navy))] sm:text-base lg:text-lg xl:text-[22px]"
                 title={team.name}
               >
                 {team.name}
