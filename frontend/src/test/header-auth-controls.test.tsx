@@ -78,7 +78,7 @@ describe("authenticated header controls", () => {
     auth.isAdmin = true;
     renderHeader();
 
-    expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "لوحة التحكم" })).toHaveAttribute(
       "href",
       "/admin",
     );
