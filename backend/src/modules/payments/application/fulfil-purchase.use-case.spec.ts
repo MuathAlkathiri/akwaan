@@ -137,7 +137,7 @@ describe('turning a paid charge into tokens', () => {
     // The whole reason the intent exists: a forged body naming another account
     // and a larger pack must change neither.
     const { run, grant } = deliver(
-      payment({ metadata: { accountId: 'someone-else', packId: 'twelve' } }),
+      payment({ metadata: { accountId: 'someone-else', packId: 'six' } }),
     );
     await run();
     expect(grant).toHaveBeenCalledWith(

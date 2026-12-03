@@ -24,20 +24,20 @@ export interface TokenPack {
 export const HALALAS_PER_RIYAL = 100;
 
 /**
- * The catalogue.
+ * The catalogue, as approved on 2026-11-25: 12 / 25 / 45 SAR.
  *
- * No single Match is sold: the smallest thing to buy is three. A fixed fee of
- * about a riyal per transaction eats too much of a one-Match sale, and a
- * player who has decided to pay is deciding to play more than once.
+ * A single Match is sold again. The three-pack is the one expected to sell
+ * most: it saves 11 SAR against three single Matches. No pack larger than the
+ * content can carry is sold; a bigger one joins when there is more to play.
  *
  * One price for everybody from the first day. Any future offer adds Matches
  * to a pack; it never lowers a price, because a price that has been lowered
  * cannot be raised back.
  */
 export const TOKEN_PACKS: readonly TokenPack[] = [
-  { id: 'three', tokens: 3, priceHalalas: 3500, label: '3 مباريات' },
-  { id: 'six', tokens: 6, priceHalalas: 5900, label: '6 مباريات' },
-  { id: 'twelve', tokens: 12, priceHalalas: 9900, label: '12 مباراة' },
+  { id: 'one', tokens: 1, priceHalalas: 1200, label: 'مباراة وحدة' },
+  { id: 'three', tokens: 3, priceHalalas: 2500, label: '3 مباريات' },
+  { id: 'six', tokens: 6, priceHalalas: 4500, label: '6 مباريات' },
 ] as const;
 
 export function tokenPackById(id: string): TokenPack | undefined {
