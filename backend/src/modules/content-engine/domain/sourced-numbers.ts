@@ -134,7 +134,132 @@ export const SOURCED_NUMBER_FAMILIES: readonly SourcedNumberFamily[] = [
       },
     },
   },
+  {
+    scopeKey: 'god-of-war',
+    familyKey: 'gameplay-numbers',
+    datasetPath: 'content-sources/video-games/god-of-war/gameplay-numbers.json',
+    mechanicKey: 'closest',
+    defaultVariant: 'edition-total',
+    variants: {
+      // Collectible totals and trophy lists share one template: the planner
+      // has no per-template share, and as two templates it would alternate
+      // them and spend half a batch on five trophy records. In one pool the
+      // draw is by record, so trophies take about 5 slots in 25.
+      'edition-total': ['collectible_total', 'trophy_count'],
+      // Listed so they start once the catalog lifts their pause; see the
+      // catalog for why each is paused.
+      'collectible-in-region': ['collectible_in_region'],
+      'release-year': ['release_year'],
+    },
+    metrics: {
+      collectible_total: {
+        unit: '',
+        template: (r) =>
+          `كم عدد ${gowSubject(r)}${gowQualifier(r)} في ${gowGame(r.game)}؟`,
+        mustMention: (r) => [
+          [gowSubject(r)],
+          gowEdition(r.game),
+          ['كم', 'عدد'],
+          ...gowQualifierMention(r),
+        ],
+        brief: (r) =>
+          `the total number of ${r.subject_en} in ${r.game} (the base game, every region together). The prompt names "${gowSubject(r)}" in Latin script and the game exactly as "${gowGame(r.game)}" (not another God of War)`,
+      },
+      collectible_in_region: {
+        unit: '',
+        template: (r) =>
+          `كم ${gowSubject(r)} في منطقة ${gowRegion(r)} في ${gowGame(r.game)}؟`,
+        mustMention: (r) => [
+          [gowSubject(r)],
+          [gowRegion(r)],
+          gowEdition(r.game),
+        ],
+        brief: (r) =>
+          `how many ${gowSubject(r)} are in the region ${gowRegion(r)} of ${r.game}. The prompt names "${gowSubject(r)}" and "${gowRegion(r)}" in Latin script and the game exactly as "${gowGame(r.game)}"`,
+      },
+      release_year: {
+        unit: '',
+        template: (r) => `في أي سنة صدرت ${gowGame(r.game)} لأول مرة؟`,
+        mustMention: (r) => [gowEdition(r.game), ['سنة', 'عام']],
+        brief: (r) => `the year ${r.game} was first released`,
+      },
+      trophy_count: {
+        unit: 'تروفي',
+        template: (r) =>
+          isValhalla(r.game)
+            ? `كم عدد تروفيات توسعة Valhalla في ${gowGame(r.game)}؟`
+            : `كم عدد تروفيات ${gowGame(r.game)}${trophyEdition(r.game)} مع البلاتينية؟`,
+        mustMention: (r) => [
+          gowEdition(r.game),
+          ['تروفي', 'trophy', 'trophies'],
+          ...(isValhalla(r.game)
+            ? [['Valhalla', 'فالهالا']]
+            : [['بلاتين', 'Platinum'], ...trophyEditionMention(r.game)]),
+        ],
+        brief: (r) =>
+          isValhalla(r.game)
+            ? `how many trophies the free Valhalla DLC of God of War Ragnarök adds (its own list, not the base game's). The prompt says Valhalla and God of War Ragnarök`
+            : `how many trophies the base game ${r.game} has, the Platinum included${r.game === 'God of War III' ? ' (the original PS3 release, not God of War III Remastered)' : r.game === 'God of War Ragnarök' ? ' (without the Valhalla DLC)' : ''}. The prompt names the game exactly as "${gowGame(r.game)}" and says the Platinum is counted`,
+      },
+    },
+  },
 ];
+
+/** The game as a question names it: the edition is always explicit. */
+function gowGame(game: string): string {
+  return isValhalla(game) ? 'God of War Ragnarök' : game;
+}
+
+function isValhalla(game: string): boolean {
+  return /Valhalla/.test(game);
+}
+
+/**
+ * Accepted spellings of the edition. «God of War» alone is five games: the
+ * 2018 game must carry its year, Ragnarök its name, the Greek games their
+ * numeral or subtitle.
+ */
+function gowEdition(game: string): string[] {
+  if (/Ragnar/.test(game))
+    return ['Ragnarök', 'Ragnarok', 'راغناروك', 'راجناروك'];
+  return [game];
+}
+
+/** The collectible's name, without the dataset's own notes or region. */
+function gowSubject(r: SourcedNumberRecord): string {
+  return r.subject_en
+    .replace(/ in .*$/, '')
+    .replace(/\s*\([^)]*\)\s*$/, '')
+    .trim();
+}
+
+/** What a count depends on beyond the name (nine Valkyries with Sigrun). */
+function gowQualifier(r: SourcedNumberRecord): string {
+  return /Sigrun/.test(r.subject_en) ? ' مع ملكتهن Sigrun' : '';
+}
+
+function gowQualifierMention(r: SourcedNumberRecord): string[][] {
+  return /Sigrun/.test(r.subject_en) ? [['Sigrun', 'سيغرون', 'سيجرون']] : [];
+}
+
+/** The region, or the whole realm where the record counts all of it. */
+function gowRegion(r: SourcedNumberRecord): string {
+  return (r.store ?? '').replace(/\s*\(realm\)\s*$/, '').trim();
+}
+
+/** God of War III's 36 is the PS3 original; the remaster has 35. */
+function trophyEdition(game: string): string {
+  if (game === 'God of War III') return ' الأصلية (لا Remastered)';
+  if (game === 'God of War Ragnarök') return ' الأساسية (بدون Valhalla)';
+  return '';
+}
+
+function trophyEditionMention(game: string): string[][] {
+  if (game === 'God of War III') return [['الاصلي', 'Remastered']];
+  if (game === 'God of War Ragnarök')
+    return [['Valhalla', 'فالهالا', 'الاساسي']];
+  return [];
+}
 
 /** The distinctive words of a store name, so «Legendary» counts as naming it. */
 function storeWords(store: string): string[] {

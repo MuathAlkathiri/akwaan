@@ -1,0 +1,2881 @@
+{
+ "dataset": "gameplay-numbers",
+ "scope": "video-games/god-of-war",
+ "family": "مين أقرب (gameplay-numbers)",
+ "variants": [
+  "collectible-total",
+  "collectible-in-region",
+  "release-year",
+  "trophy-count"
+ ],
+ "generated": "2026-12-04",
+ "note": "verified = two independent sources agree on the value for the same game edition; single = one source; disputed = sources disagree. Only verified records are usable as answers. Totals are for the base game unless stated (Ragnarok excludes the Valhalla DLC; trophy counts are base-game). Counts are as read on 2026-12-04; no patch is known to change them. subject_ar is null (no Arabic name guessed).",
+ "counts": [
+  {
+   "game": "God of War (2005)",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "God of War (2005) / God of War II (PS3 collection and PS2)",
+   "metric": "collectible_total",
+   "confidence": "single",
+   "n": 1
+  },
+  {
+   "game": "God of War (2018)",
+   "metric": "collectible_in_region",
+   "confidence": "disputed",
+   "n": 1
+  },
+  {
+   "game": "God of War (2018)",
+   "metric": "collectible_in_region",
+   "confidence": "verified",
+   "n": 78
+  },
+  {
+   "game": "God of War (2018)",
+   "metric": "collectible_total",
+   "confidence": "single",
+   "n": 1
+  },
+  {
+   "game": "God of War (2018)",
+   "metric": "collectible_total",
+   "confidence": "verified",
+   "n": 11
+  },
+  {
+   "game": "God of War (2018)",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "God of War (2018)",
+   "metric": "trophy_count",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "God of War II",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "God of War II",
+   "metric": "trophy_count",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "God of War III",
+   "metric": "collectible_total",
+   "confidence": "disputed",
+   "n": 3
+  },
+  {
+   "game": "God of War III",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "God of War III",
+   "metric": "trophy_count",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "God of War Ragnarök",
+   "metric": "collectible_total",
+   "confidence": "single",
+   "n": 5
+  },
+  {
+   "game": "God of War Ragnarök",
+   "metric": "collectible_total",
+   "confidence": "verified",
+   "n": 9
+  },
+  {
+   "game": "God of War Ragnarök",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "God of War Ragnarök",
+   "metric": "trophy_count",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "God of War Ragnarök: Valhalla (DLC)",
+   "metric": "trophy_count",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "God of War: Ascension",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "God of War: Ascension",
+   "metric": "trophy_count",
+   "confidence": "disputed",
+   "n": 1
+  },
+  {
+   "game": "God of War: Chains of Olympus",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "God of War: Ghost of Sparta",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  }
+ ],
+ "records": [
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 51,
+   "unit": "count",
+   "store": null,
+   "note": "Fandom: '51 ravens can be found in God of War (2018)'; PowerPyx: 51 Odin's Ravens. Allfather Blinded trophy.",
+   "sources": [
+    {
+     "name": "God of War Wiki (Fandom) - The Eyes of Odin",
+     "url": "https://godofwar.fandom.com/wiki/The_Eyes_of_Odin"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Nornir Chests",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 21,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx 21; Game8 region summaries sum to 21 (Midgard 17 + Alfheim 4). Only 18 are needed to max health and rage (9 Idunn Apples + 9 Horns of Blood Mead).",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    },
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 34,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx 34; Shacknews 34 (26 in Midgard). Game8 shows 33 because it lists 4 for The River Pass instead of 5.",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    },
+    {
+     "name": "Shacknews - All Legendary Chest Locations in God of War",
+     "url": "https://www.shacknews.com/article/104614/all-legendary-chest-locations-in-god-of-war"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Artifacts",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 45,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx 45; Game8 sums to 45 (Midgard 34 + Alfheim 6 + Helheim 5).",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    },
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Lore Markers",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 39,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx 39; Game8 sums to 39 (Midgard 37 + Alfheim 2).",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    },
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Valkyries (including Valkyrie Queen Sigrun)",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 9,
+   "unit": "count",
+   "store": null,
+   "note": "Fandom: nine Valkyries including their Queen Sigrun; Game8 summaries sum to 9 (8 Valkyries + Queen). PowerPyx lists 8 + 1 Queen.",
+   "sources": [
+    {
+     "name": "God of War Wiki (Fandom) - God of War (2018)",
+     "url": "https://godofwar.fandom.com/wiki/God_of_War_(2018)"
+    },
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Idunn Apples (from Nornir Chests)",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 9,
+   "unit": "count",
+   "store": null,
+   "note": "Fandom: Nornir Chests hold nine Idunn Apples and nine Horns of Blood Mead; Gameranx: nine for health and nine for rage.",
+   "sources": [
+    {
+     "name": "God of War Wiki (Fandom) - Nornir Chests",
+     "url": "https://godofwar.fandom.com/wiki/Nornir_Chests"
+    },
+    {
+     "name": "Gameranx - God of War (2018) 100% trophy guide",
+     "url": "https://gameranx.com/features/id/285053/article/god-of-war-2018-100-achievement-trophy-guide-how-to-do-everything/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Horns of Blood Mead (from Nornir Chests)",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 9,
+   "unit": "count",
+   "store": null,
+   "note": "Same as Idunn Apples: nine health, nine rage.",
+   "sources": [
+    {
+     "name": "God of War Wiki (Fandom) - Nornir Chests",
+     "url": "https://godofwar.fandom.com/wiki/Nornir_Chests"
+    },
+    {
+     "name": "Gameranx - God of War (2018) 100% trophy guide",
+     "url": "https://gameranx.com/features/id/285053/article/god-of-war-2018-100-achievement-trophy-guide-how-to-do-everything/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Favors (side quests)",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 15,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx 15; Game8 sums to 15 (Midgard 12 + Niflheim 3).",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    },
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Mystic Gateways",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 38,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx 38; Game8 sums to 38 (Midgard 30 + Alfheim 1 + Helheim 1 + Muspelheim 6).",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    },
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Shops",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 16,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx 16; Game8 sums to 16 (Midgard 13 + Alfheim 2 + Niflheim 1).",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    },
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War Ragnarök",
+   "subject_en": "Odin's Ravens",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 48,
+   "unit": "count",
+   "store": null,
+   "note": "Fandom '48 ravens'; PowerPyx 48; IGN's reward table also tops out at 48 Ravens. Base game incl. Valhalla DLC unchanged.",
+   "sources": [
+    {
+     "name": "God of War Wiki (Fandom) - The Eyes of Odin",
+     "url": "https://godofwar.fandom.com/wiki/The_Eyes_of_Odin"
+    },
+    {
+     "name": "PowerPyx - God of War Ragnarok collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-ragnarok-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War Ragnarök",
+   "subject_en": "Nornir Chests",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 35,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx 35; IGN realm summaries sum to 35 (Svartalfheim 10, Niflheim 1, Alfheim 7, Vanaheim 11, Midgard 4, Muspelheim 2).",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War Ragnarok collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-ragnarok-collectibles-guide/"
+    },
+    {
+     "name": "IGN - God of War Ragnarok realms",
+     "url": "https://www.ign.com/wikis/god-of-war-ragnarok/Realms"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War Ragnarök",
+   "subject_en": "Artifacts",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 38,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx 38; IGN sums to 38 (Svartalfheim 11, Alfheim 11, Vanaheim 9, Midgard 7). Kvasir's Poems are counted separately.",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War Ragnarok collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-ragnarok-collectibles-guide/"
+    },
+    {
+     "name": "IGN - God of War Ragnarok realms",
+     "url": "https://www.ign.com/wikis/god-of-war-ragnarok/Realms"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War Ragnarök",
+   "subject_en": "Berserker Gravestones",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 10,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx 10 (containing 13 Berserkers); IGN sums to 10 (3+1+2+2+2).",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War Ragnarok collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-ragnarok-collectibles-guide/"
+    },
+    {
+     "name": "IGN - God of War Ragnarok realms",
+     "url": "https://www.ign.com/wikis/god-of-war-ragnarok/Realms"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War Ragnarök",
+   "subject_en": "Draugr Holes",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 6,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx 6; IGN sums to 6 (2+1+2+1).",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War Ragnarok collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-ragnarok-collectibles-guide/"
+    },
+    {
+     "name": "IGN - God of War Ragnarok realms",
+     "url": "https://www.ign.com/wikis/god-of-war-ragnarok/Realms"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War Ragnarök",
+   "subject_en": "Remnants of Asgard",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 10,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx 10; IGN sums to 10 (3+2+2+2+1).",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War Ragnarok collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-ragnarok-collectibles-guide/"
+    },
+    {
+     "name": "IGN - God of War Ragnarok realms",
+     "url": "https://www.ign.com/wikis/god-of-war-ragnarok/Realms"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War Ragnarök",
+   "subject_en": "Yggdrasil Rifts",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 15,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx 15; IGN sums to 15 (7+1+4+3).",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War Ragnarok collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-ragnarok-collectibles-guide/"
+    },
+    {
+     "name": "IGN - God of War Ragnarok realms",
+     "url": "https://www.ign.com/wikis/god-of-war-ragnarok/Realms"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War Ragnarök",
+   "subject_en": "Buried Treasures",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 10,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx 10 (Treasure Maps); IGN sums to 10 (3+2+3+2).",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War Ragnarok collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-ragnarok-collectibles-guide/"
+    },
+    {
+     "name": "IGN - God of War Ragnarok realms",
+     "url": "https://www.ign.com/wikis/god-of-war-ragnarok/Realms"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War Ragnarök",
+   "subject_en": "Legendary Chests",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 53,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx 53; GameClubz 53 (SegmentNext also reports 53, search snippet only). NOTE: IGN's per-realm headlines do not add up to 53 cleanly (they carry '0 + n' entries), so treat as less certain than other Ragnarok totals.",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War Ragnarok collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-ragnarok-collectibles-guide/"
+    },
+    {
+     "name": "GameClubz - God of War Ragnarok 53 Legendary Chests",
+     "url": "https://www.gameclubz.com/god-of-war-ragnarok-legendary-chests-locations-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War Ragnarök",
+   "subject_en": "Favors (side quests)",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 47,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx only.",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War Ragnarok collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-ragnarok-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "God of War Ragnarök",
+   "subject_en": "Lore (Lore Markers, Rune Reads, scrolls)",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 80,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx only; IGN realm headlines use '+' notation and do not give a clean second total.",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War Ragnarok collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-ragnarok-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "God of War Ragnarök",
+   "subject_en": "Berserkers (in the 10 gravestones)",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 13,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx only.",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War Ragnarok collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-ragnarok-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "God of War Ragnarök",
+   "subject_en": "Hel Tears",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 6,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx only; IGN omits some realms.",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War Ragnarok collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-ragnarok-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "God of War Ragnarök",
+   "subject_en": "Nine Realms in Bloom Flowers",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 9,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx only; IGN realm summaries give 8 across listed realms.",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War Ragnarok collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-ragnarok-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Jotnar Shrines",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 11,
+   "unit": "count",
+   "store": null,
+   "note": "PowerPyx only (untracked but needed for a trophy). Fandom lists 15 shrines across 2018 and Ragnarok, not split by game.",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "God of War (2005) / God of War II (PS3 collection and PS2)",
+   "subject_en": "Gorgon Eyes",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 18,
+   "unit": "count",
+   "store": null,
+   "note": "Fandom only: 18 Gorgon Eyes in God of War and God of War II (15 in Chains of Olympus and Ghost of Sparta). Phoenix Feathers also 18.",
+   "sources": [
+    {
+     "name": "God of War Wiki (Fandom) - Gorgon Eyes",
+     "url": "https://godofwar.fandom.com/wiki/Gorgon_Eyes"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "God of War III",
+   "subject_en": "Gorgon Eyes",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 12,
+   "unit": "count",
+   "store": null,
+   "note": "Fandom (Minotaur Horns page): 12 present in GoW III. PowerPyx: the trophy needs 12 of each, but 'there are more than 12 Gorgon Eyes / Phoenix Feathers / Minotaur Horns in total'; GamesRadar numbers 12-13; PlayStation LifeStyle numbers go to 15. Total unresolved.",
+   "sources": [
+    {
+     "name": "God of War Wiki (Fandom) - Minotaur Horns",
+     "url": "https://godofwar.fandom.com/wiki/Minotaur_Horns"
+    },
+    {
+     "name": "PowerPyx - God of War III trophy guide",
+     "url": "https://powerpyx.com/?p=1365"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "disputed"
+  },
+  {
+   "game": "God of War III",
+   "subject_en": "Phoenix Feathers",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 12,
+   "unit": "count",
+   "store": null,
+   "note": "Same reading as Gorgon Eyes: trophy needs 12, true total unresolved.",
+   "sources": [
+    {
+     "name": "PowerPyx - God of War III trophy guide",
+     "url": "https://powerpyx.com/?p=1365"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "disputed"
+  },
+  {
+   "game": "God of War III",
+   "subject_en": "Minotaur Horns",
+   "subject_ar": null,
+   "metric": "collectible_total",
+   "value": 12,
+   "unit": "count",
+   "store": null,
+   "note": "Same reading as Gorgon Eyes: trophy needs 12, true total unresolved.",
+   "sources": [
+    {
+     "name": "God of War Wiki (Fandom) - Minotaur Horns",
+     "url": "https://godofwar.fandom.com/wiki/Minotaur_Horns"
+    },
+    {
+     "name": "PowerPyx - God of War III trophy guide",
+     "url": "https://powerpyx.com/?p=1365"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "disputed"
+  },
+  {
+   "game": "God of War (2005)",
+   "subject_en": "God of War (2005)",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2005,
+   "unit": "year",
+   "store": null,
+   "note": "First release: North America March 22, 2005 (PlayStation 2). Wikipedia and Fandom agree.",
+   "sources": [
+    {
+     "name": "Wikipedia - God of War (2005 video game)",
+     "url": "https://en.wikipedia.org/wiki/God_of_War_(2005_video_game)"
+    },
+    {
+     "name": "God of War Wiki (Fandom) - God of War (2005)",
+     "url": "https://godofwar.fandom.com/wiki/God_of_War_(2005)"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War II",
+   "subject_en": "God of War II",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2007,
+   "unit": "year",
+   "store": null,
+   "note": "First release: North America March 13, 2007 (PlayStation 2). Wikipedia and Fandom agree.",
+   "sources": [
+    {
+     "name": "Wikipedia - God of War II",
+     "url": "https://en.wikipedia.org/wiki/God_of_War_II"
+    },
+    {
+     "name": "God of War Wiki (Fandom) - God of War II",
+     "url": "https://godofwar.fandom.com/wiki/God_of_War_II"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War: Chains of Olympus",
+   "subject_en": "God of War: Chains of Olympus",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2008,
+   "unit": "year",
+   "store": null,
+   "note": "First release: North America March 4, 2008 (PSP). Wikipedia and Fandom agree.",
+   "sources": [
+    {
+     "name": "Wikipedia - God of War: Chains of Olympus",
+     "url": "https://en.wikipedia.org/wiki/God_of_War:_Chains_of_Olympus"
+    },
+    {
+     "name": "God of War Wiki (Fandom) - God of War: Chains of Olympus",
+     "url": "https://godofwar.fandom.com/wiki/God_of_War:_Chains_of_Olympus"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War III",
+   "subject_en": "God of War III",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2010,
+   "unit": "year",
+   "store": null,
+   "note": "First release: North America March 16, 2010 (PlayStation 3). Wikipedia and Fandom agree.",
+   "sources": [
+    {
+     "name": "Wikipedia - God of War III",
+     "url": "https://en.wikipedia.org/wiki/God_of_War_III"
+    },
+    {
+     "name": "God of War Wiki (Fandom) - God of War III",
+     "url": "https://godofwar.fandom.com/wiki/God_of_War_III"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War: Ghost of Sparta",
+   "subject_en": "God of War: Ghost of Sparta",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2010,
+   "unit": "year",
+   "store": null,
+   "note": "First release: North America November 2, 2010 (PSP). Wikipedia and Fandom agree.",
+   "sources": [
+    {
+     "name": "Wikipedia - God of War: Ghost of Sparta",
+     "url": "https://en.wikipedia.org/wiki/God_of_War:_Ghost_of_Sparta"
+    },
+    {
+     "name": "God of War Wiki (Fandom) - God of War: Ghost of Sparta",
+     "url": "https://godofwar.fandom.com/wiki/God_of_War:_Ghost_of_Sparta"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War: Ascension",
+   "subject_en": "God of War: Ascension",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2013,
+   "unit": "year",
+   "store": null,
+   "note": "First release: North America March 12, 2013 (PlayStation 3). Wikipedia and Fandom agree.",
+   "sources": [
+    {
+     "name": "Wikipedia - God of War: Ascension",
+     "url": "https://en.wikipedia.org/wiki/God_of_War:_Ascension"
+    },
+    {
+     "name": "God of War Wiki (Fandom) - God of War: Ascension",
+     "url": "https://godofwar.fandom.com/wiki/God_of_War:_Ascension"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "God of War (2018)",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2018,
+   "unit": "year",
+   "store": null,
+   "note": "First release: April 20, 2018 (PlayStation 4); Windows port January 14, 2022. Wikipedia and Fandom agree.",
+   "sources": [
+    {
+     "name": "Wikipedia - God of War (2018 video game)",
+     "url": "https://en.wikipedia.org/wiki/God_of_War_(2018_video_game)"
+    },
+    {
+     "name": "God of War Wiki (Fandom) - God of War (2018)",
+     "url": "https://godofwar.fandom.com/wiki/God_of_War_(2018)"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War Ragnarök",
+   "subject_en": "God of War Ragnarök",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2022,
+   "unit": "year",
+   "store": null,
+   "note": "First release: November 9, 2022 (PS4/PS5); Windows port September 19, 2024. Wikipedia and Fandom agree.",
+   "sources": [
+    {
+     "name": "Wikipedia - God of War Ragnarök",
+     "url": "https://en.wikipedia.org/wiki/God_of_War_Ragnarök"
+    },
+    {
+     "name": "God of War Wiki (Fandom) - God of War Ragnarök",
+     "url": "https://godofwar.fandom.com/wiki/God_of_War_Ragnarök"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War III",
+   "subject_en": "God of War III",
+   "subject_ar": null,
+   "metric": "trophy_count",
+   "value": 36,
+   "unit": "trophies",
+   "store": null,
+   "note": "Original PS3 release: 1 Platinum, 5 Gold, 10 Silver, 20 Bronze. The PS4 remaster (God of War III Remastered) has 35.",
+   "sources": [
+    {
+     "name": "God of War Wiki (Fandom) - Trophies/God of War III",
+     "url": "https://godofwar.fandom.com/wiki/Trophies/God_of_War_III"
+    },
+    {
+     "name": "StrategyWiki - God of War III/Trophies",
+     "url": "https://strategywiki.org/wiki/God_of_War_III/Trophies"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War II",
+   "subject_en": "God of War II",
+   "subject_ar": null,
+   "metric": "trophy_count",
+   "value": 35,
+   "unit": "trophies",
+   "store": null,
+   "note": "PS3 (God of War Collection / HD) list: 1 Platinum, 5 Gold, 11 Silver, 18 Bronze. The PS2 original has no trophies.",
+   "sources": [
+    {
+     "name": "God of War Wiki (Fandom) - Trophies/God of War II",
+     "url": "https://godofwar.fandom.com/wiki/Trophies/God_of_War_II"
+    },
+    {
+     "name": "StrategyWiki - God of War II/Trophies",
+     "url": "https://strategywiki.org/wiki/God_of_War_II/Trophies"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "God of War (2018)",
+   "subject_ar": null,
+   "metric": "trophy_count",
+   "value": 37,
+   "unit": "trophies",
+   "store": null,
+   "note": "Base game: 1 Platinum, 5 Gold, 9 Silver, 22 Bronze. DLC is not required for the Platinum.",
+   "sources": [
+    {
+     "name": "God of War Wiki (Fandom) - Trophies/God of War (2018)",
+     "url": "https://godofwar.fandom.com/wiki/Trophies/God_of_War_(2018)"
+    },
+    {
+     "name": "PowerPyx - God of War 2018 trophy roadmap",
+     "url": "https://www.powerpyx.com/god-of-war-2018-trophy-guide-roadmap/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War Ragnarök",
+   "subject_en": "God of War Ragnarök",
+   "subject_ar": null,
+   "metric": "trophy_count",
+   "value": 36,
+   "unit": "trophies",
+   "store": null,
+   "note": "Base game: 1 Platinum, 4 Gold, 15 Silver, 16 Bronze. The free Valhalla DLC adds 12 more (not counted here).",
+   "sources": [
+    {
+     "name": "God of War Wiki (Fandom) - Trophies/God of War Ragnarök",
+     "url": "https://godofwar.fandom.com/wiki/Trophies/God_of_War_Ragnarök"
+    },
+    {
+     "name": "PowerPyx - God of War Ragnarok trophy roadmap",
+     "url": "https://www.powerpyx.com/god-of-war-ragnarok-trophy-guide-roadmap/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War Ragnarök: Valhalla (DLC)",
+   "subject_en": "God of War Ragnarök: Valhalla",
+   "subject_ar": null,
+   "metric": "trophy_count",
+   "value": 12,
+   "unit": "trophies",
+   "store": null,
+   "note": "Free DLC (December 12, 2023): 1 Silver + 11 Bronze, no Platinum.",
+   "sources": [
+    {
+     "name": "God of War Wiki (Fandom) - Trophies/God of War Ragnarök",
+     "url": "https://godofwar.fandom.com/wiki/Trophies/God_of_War_Ragnarök"
+    },
+    {
+     "name": "PowerPyx - Valhalla DLC trophy guide",
+     "url": "https://www.powerpyx.com/god-of-war-ragnarok-valhalla-dlc-trophy-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War: Ascension",
+   "subject_en": "God of War: Ascension",
+   "subject_ar": null,
+   "metric": "trophy_count",
+   "value": 36,
+   "unit": "trophies",
+   "store": null,
+   "note": "Fandom says 36 (1/5/10/20). PSU says 'most of the 35 trophies'. Single-player vs multiplayer lists may be mixed in different sources.",
+   "sources": [
+    {
+     "name": "God of War Wiki (Fandom) - Trophies/God of War: Ascension",
+     "url": "https://godofwar.fandom.com/wiki/Trophies/God_of_War:_Ascension"
+    },
+    {
+     "name": "PSU - Ascension trophy list",
+     "url": "https://www.psu.com/a018722/God-of-War--Ascension-trophy-list-brief-trophy-guide"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "disputed"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Wildwoods",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Wildwoods",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Nornir Chests in Wildwoods",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Wildwoods",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Artifacts in Wildwoods",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 4,
+   "unit": "count",
+   "store": "Wildwoods",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in The River Pass",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 6,
+   "unit": "count",
+   "store": "The River Pass",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests in The River Pass",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 5,
+   "unit": "count",
+   "store": "The River Pass",
+   "note": "Game8 says 4, PowerPyx says 5 (Shacknews's Midgard list also gives 5 for The River Pass). Not used.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    },
+    {
+     "name": "Shacknews - All Legendary Chest Locations in God of War",
+     "url": "https://www.shacknews.com/article/104614/all-legendary-chest-locations-in-god-of-war"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "disputed"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Nornir Chests in The River Pass",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 5,
+   "unit": "count",
+   "store": "The River Pass",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Lore Markers in The River Pass",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 6,
+   "unit": "count",
+   "store": "The River Pass",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Artifacts in The River Pass",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 9,
+   "unit": "count",
+   "store": "The River Pass",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Foothills",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 2,
+   "unit": "count",
+   "store": "Foothills",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests in Foothills",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 2,
+   "unit": "count",
+   "store": "Foothills",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Nornir Chests in Foothills",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Foothills",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in The Mountain",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 4,
+   "unit": "count",
+   "store": "The Mountain",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests in The Mountain",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 3,
+   "unit": "count",
+   "store": "The Mountain",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Nornir Chests in The Mountain",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 2,
+   "unit": "count",
+   "store": "The Mountain",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Lore Markers in The Mountain",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 7,
+   "unit": "count",
+   "store": "The Mountain",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Artifacts in The Mountain",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 6,
+   "unit": "count",
+   "store": "The Mountain",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Volunder Mines",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Volunder Mines",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests in Volunder Mines",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Volunder Mines",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Lore Markers in Volunder Mines",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 3,
+   "unit": "count",
+   "store": "Volunder Mines",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Landsuther Mines",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 2,
+   "unit": "count",
+   "store": "Landsuther Mines",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Fafnir's Storeroom",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 5,
+   "unit": "count",
+   "store": "Fafnir's Storeroom",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests in Fafnir's Storeroom",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Fafnir's Storeroom",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Nornir Chests in Fafnir's Storeroom",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Fafnir's Storeroom",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Northri Stronghold",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 2,
+   "unit": "count",
+   "store": "Northri Stronghold",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Lore Markers in Northri Stronghold",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 2,
+   "unit": "count",
+   "store": "Northri Stronghold",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Konunsgard",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 5,
+   "unit": "count",
+   "store": "Konunsgard",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests in Konunsgard",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Konunsgard",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Nornir Chests in Konunsgard",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Konunsgard",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Lore Markers in Konunsgard",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 2,
+   "unit": "count",
+   "store": "Konunsgard",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Cliffs of the Raven",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Cliffs of the Raven",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests in Cliffs of the Raven",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Cliffs of the Raven",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Nornir Chests in Cliffs of the Raven",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Cliffs of the Raven",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Artifacts in Cliffs of the Raven",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Cliffs of the Raven",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Lookout Tower",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Lookout Tower",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Nornir Chests in Lookout Tower",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Lookout Tower",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Artifacts in Lookout Tower",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Lookout Tower",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Isle of Death",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Isle of Death",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests in Isle of Death",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 2,
+   "unit": "count",
+   "store": "Isle of Death",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Artifacts in Isle of Death",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Isle of Death",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Iron Cove",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Iron Cove",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests in Iron Cove",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Iron Cove",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Forgotten Caverns",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 2,
+   "unit": "count",
+   "store": "Forgotten Caverns",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Nornir Chests in Forgotten Caverns",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Forgotten Caverns",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Artifacts in Forgotten Caverns",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Forgotten Caverns",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests in Light Elf Outpost",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Light Elf Outpost",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Nornir Chests in Light Elf Outpost",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Light Elf Outpost",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Buri's Storeroom",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Buri's Storeroom",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests in Buri's Storeroom",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 2,
+   "unit": "count",
+   "store": "Buri's Storeroom",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Stone Falls",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Stone Falls",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests in Stone Falls",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 2,
+   "unit": "count",
+   "store": "Stone Falls",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Artifacts in Stone Falls",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Stone Falls",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Veithurgard",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 3,
+   "unit": "count",
+   "store": "Veithurgard",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests in Veithurgard",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Veithurgard",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Nornir Chests in Veithurgard",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Veithurgard",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Lore Markers in Veithurgard",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 6,
+   "unit": "count",
+   "store": "Veithurgard",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Artifacts in Veithurgard",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 6,
+   "unit": "count",
+   "store": "Veithurgard",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests in Tyr's Temple",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 2,
+   "unit": "count",
+   "store": "Tyr's Temple",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Nornir Chests in Tyr's Temple",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Tyr's Temple",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Lore Markers in Tyr's Temple",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 3,
+   "unit": "count",
+   "store": "Tyr's Temple",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Thamur's Corpse",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 2,
+   "unit": "count",
+   "store": "Thamur's Corpse",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Shores of Nine",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Shores of Nine",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests in Shores of Nine",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Shores of Nine",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Lore Markers in Shores of Nine",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 7,
+   "unit": "count",
+   "store": "Shores of Nine",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Artifacts in Shores of Nine",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 4,
+   "unit": "count",
+   "store": "Shores of Nine",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Council of Valkyries",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Council of Valkyries",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Lore Markers in Council of Valkyries",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 1,
+   "unit": "count",
+   "store": "Council of Valkyries",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Helheim (realm)",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 6,
+   "unit": "count",
+   "store": "Helheim (realm)",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests in Helheim (realm)",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 3,
+   "unit": "count",
+   "store": "Helheim (realm)",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Artifacts in Helheim (realm)",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 5,
+   "unit": "count",
+   "store": "Helheim (realm)",
+   "note": "Game8 and PowerPyx region summaries agree. Counts include items reachable only later in the story.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Alfheim",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 2,
+   "unit": "count",
+   "store": "Alfheim",
+   "note": "Game8 (Lake of Light, the realm's only tracked region) and PowerPyx (Alfheim) agree.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests in Alfheim",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 5,
+   "unit": "count",
+   "store": "Alfheim",
+   "note": "Game8 (Lake of Light, the realm's only tracked region) and PowerPyx (Alfheim) agree.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Nornir Chests in Alfheim",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 4,
+   "unit": "count",
+   "store": "Alfheim",
+   "note": "Game8 (Lake of Light, the realm's only tracked region) and PowerPyx (Alfheim) agree.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Lore Markers in Alfheim",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 2,
+   "unit": "count",
+   "store": "Alfheim",
+   "note": "Game8 (Lake of Light, the realm's only tracked region) and PowerPyx (Alfheim) agree.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Artifacts in Alfheim",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 6,
+   "unit": "count",
+   "store": "Alfheim",
+   "note": "Game8 (Lake of Light, the realm's only tracked region) and PowerPyx (Alfheim) agree.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Odin's Ravens in Midgard (whole realm)",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 43,
+   "unit": "count",
+   "store": "Midgard (realm)",
+   "note": "Game8 realm headline equals the PowerPyx region sums. Midgard is the realm of the Lake of Nine, Wildwoods, Mountain, etc.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Nornir Chests in Midgard (whole realm)",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 17,
+   "unit": "count",
+   "store": "Midgard (realm)",
+   "note": "Game8 realm headline equals the PowerPyx region sums. Midgard is the realm of the Lake of Nine, Wildwoods, Mountain, etc.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Lore Markers in Midgard (whole realm)",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 37,
+   "unit": "count",
+   "store": "Midgard (realm)",
+   "note": "Game8 realm headline equals the PowerPyx region sums. Midgard is the realm of the Lake of Nine, Wildwoods, Mountain, etc.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Artifacts in Midgard (whole realm)",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 34,
+   "unit": "count",
+   "store": "Midgard (realm)",
+   "note": "Game8 realm headline equals the PowerPyx region sums. Midgard is the realm of the Lake of Nine, Wildwoods, Mountain, etc.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "God of War (2018)",
+   "subject_en": "Legendary Chests in Midgard (whole realm)",
+   "subject_ar": null,
+   "metric": "collectible_in_region",
+   "value": 26,
+   "unit": "count",
+   "store": "Midgard (realm)",
+   "note": "Shacknews 26 and PowerPyx region sum 26; Game8 headline says 25. Midgard is the realm of the Lake of Nine, Wildwoods, Mountain, etc.",
+   "sources": [
+    {
+     "name": "Game8 - God of War (2018) realm and region summaries",
+     "url": "https://game8.co/games/God-of-War-2018/archives/353547"
+    },
+    {
+     "name": "PowerPyx - God of War (2018) collectibles guide",
+     "url": "https://www.powerpyx.com/god-of-war-2018-collectibles-guide/"
+    },
+    {
+     "name": "Shacknews - All Legendary Chest Locations in God of War",
+     "url": "https://www.shacknews.com/article/104614/all-legendary-chest-locations-in-god-of-war"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  }
+ ],
+ "excluded": [
+  {
+   "subject": "God of War (2018) Jotnar Shrines total 11",
+   "reason": "PowerPyx only; Fandom counts 15 across both games. Kept as single."
+  },
+  {
+   "subject": "God of War: Ascension trophy count",
+   "reason": "36 (Fandom, PlatPursuit) vs 35 (PSU); single-player and online lists may be mixed. Disputed."
+  },
+  {
+   "subject": "God of War III Gorgon Eyes / Phoenix Feathers / Minotaur Horns totals",
+   "reason": "Trophy needs 12 of each but PowerPyx says more than 12 exist; GamesRadar and PlayStation LifeStyle numbering differ. Total unresolved."
+  },
+  {
+   "subject": "God of War 2005 and II Gorgon Eyes / Phoenix Feathers (18)",
+   "reason": "Fandom only; no second source found. Single."
+  },
+  {
+   "subject": "The River Pass Legendary Chests",
+   "reason": "Game8 4 vs PowerPyx 5 (Shacknews implies 5). Game8 appears wrong, but left as disputed."
+  },
+  {
+   "subject": "God of War Ragnarok per-realm and per-region counts",
+   "reason": "IGN realm headlines are the only complete source; Fandom region pages are incomplete (most have no Collectibles section). Not collected."
+  },
+  {
+   "subject": "God of War Ragnarok lore total 80, favors 47, Berserkers 13, Hel Tears 6, Flowers 9",
+   "reason": "PowerPyx only. Single."
+  },
+  {
+   "subject": "Cheat Code Central 328 / 332 collectible totals and Jotnar/Valkyrie breakdown",
+   "reason": "cheatcc.com is behind a bot check (403 / JavaScript challenge); read only through a search snippet. Not used."
+  },
+  {
+   "subject": "PSNProfiles, PlayStationTrophies, TrueTrophies, Exophase pages",
+   "reason": "403 from curl (bot protection). Blocked; trophy counts were verified through Fandom + PowerPyx/StrategyWiki instead."
+  },
+  {
+   "subject": "Realms visitable per game (6 in 2018, 9 in Ragnarok)",
+   "reason": "Not collected as a record: sources count 'Realm Between Realms', untracked areas, and realm access differently. Judgement call for the coordinator."
+  },
+  {
+   "subject": "Missions/chapters per game, number of Labours, boss counts",
+   "reason": "No clean second source in the time budget; not collected."
+  },
+  {
+   "subject": "Upgrade material counts and speedrun numbers",
+   "reason": "Weak territory per KNOWLEDGE.md; excluded by brief."
+  }
+ ]
+}

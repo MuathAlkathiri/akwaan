@@ -36,8 +36,9 @@ const MECHANICS = ['marhala', 'read-your-opponent', 'bomb', 'closest'] as const;
  * Every other image family stays paused, and the assertions below hold it
  * there: a sound family, a board assembled from several authentic parts
  * (one search finds one picture), a family paused for a reason other than
- * rights or media (runic-attacks' video angle, FC families Gate 1 refused),
- * and the FC cards the engine draws itself.
+ * rights or media (FC families Gate 1 refused), and the FC cards the engine
+ * draws itself. runic-attacks opens on its icon angle alone: the engine takes
+ * a game's icons as in-game pictures, and its video angle stays paused.
  */
 const RETRIEVE_OPENED = new Set([
   'call-of-duty/place-and-map',
@@ -50,6 +51,7 @@ const RETRIEVE_OPENED = new Set([
   'god-of-war/visual-recognition',
   'god-of-war/hidden-boss',
   'god-of-war/required-weapon',
+  'god-of-war/runic-attacks',
   'gta/place-and-map',
   'gta/visual-recognition',
   'gta/mission-memory',
@@ -259,6 +261,7 @@ describe('approved Video Games family catalogs', () => {
     const expected: Record<string, string[]> = {
       'call-of-duty': ['gameplay-numbers'],
       gta: ['gameplay-numbers'],
+      'god-of-war': ['gameplay-numbers'],
       'marvel-rivals': ['gameplay-numbers'],
       valorant: ['gameplay-numbers'],
       minecraft: ['gameplay-numbers', 'enchantment-effects'],
@@ -292,11 +295,11 @@ describe('approved Video Games family catalogs', () => {
         new Set(familyKeys),
       );
       if (familyKeys.length === 1) {
-        // GTA runs one template until Data verifies more (sourced numbers:
-        // vehicle-performance and world-measure are paused).
+        // GTA and God of War run one template until Data verifies more
+        // (sourced numbers: the other templates are paused).
         expect(
           new Set(result.slots.slice(0, 3).map((slot) => slot.variantKey)).size,
-        ).toBe(scope === 'gta' ? 1 : 3);
+        ).toBe(scope === 'gta' || scope === 'god-of-war' ? 1 : 3);
       }
       for (const slot of result.slots) {
         const family = families.find(
@@ -310,6 +313,39 @@ describe('approved Video Games family catalogs', () => {
         expect(slot.closestSliderMode).toBe('numeric-range');
         expect(slot.creativeAngle).toContain('TEMPLATE');
       }
+    }
+  });
+
+  it('draws runic-attacks for the bomb on its icon angle only', () => {
+    const source = `${BASE}/god-of-war/KNOWLEDGE.md`;
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'god-of-war' },
+    );
+    const runic = families.filter(
+      (family) => family.familyKey === 'runic-attacks',
+    );
+    const result = allocateCreativeSlots({
+      worldKey: 'video-games',
+      scopeKey: 'god-of-war',
+      mechanicKey: 'bomb',
+      count: 6,
+      difficultyQuotas: { medium: 6 },
+      catalog: {
+        version: 1,
+        worldKey: 'video-games',
+        scopeKey: 'god-of-war',
+        families: runic,
+        digest: computeFamilyCatalogDigest(runic),
+        structuredSources: [source],
+      },
+      seed: 'runic-icon',
+    });
+    expect(result.slots).toHaveLength(6);
+    for (const slot of result.slots) {
+      expect(slot.familyKey).toBe('runic-attacks');
+      expect(slot.variantKey).toBe('icon');
     }
   });
 
