@@ -14,6 +14,7 @@ import {
   isPlayerAvatarKey,
 } from './player-avatars';
 import { TeamClock, TeamClockState } from './team-clock';
+import { TEAM_NAME_MAX_LENGTH } from './team-names';
 
 export type LiveSessionStatus =
   | 'waiting'
@@ -614,6 +615,37 @@ export class LiveGameSession {
       );
     }
     team.captainParticipantId = participantId;
+    this.state.lastTransitionAt = now;
+  }
+
+  /**
+   * The host renaming a team. Every team starts as «الفريق الأول» / «الفريق
+   * الثاني»; the room may give it its own name at any point before the session
+   * ends. Names are read live from here by every screen, so a rename shows
+   * everywhere at once. Two teams may not share a name — the score would stop
+   * saying who is who.
+   */
+  renameTeam(teamId: string, name: string, now: Date): void {
+    this.assertNotTerminal();
+    const team = this.requireTeam(teamId);
+    const trimmed = name.trim().replace(/\s+/g, ' ');
+    if (trimmed.length === 0 || [...trimmed].length > TEAM_NAME_MAX_LENGTH) {
+      throw new LiveSessionDomainError(
+        'INVALID_TEAM_NAME',
+        `A team name must be 1–${TEAM_NAME_MAX_LENGTH} characters`,
+      );
+    }
+    const clash = this.state.teams.some(
+      (other) => other.id !== teamId && other.name.trim() === trimmed,
+    );
+    if (clash) {
+      throw new LiveSessionDomainError(
+        'TEAM_NAME_TAKEN',
+        'The other team already has this name',
+      );
+    }
+    if (team.name === trimmed) return;
+    team.name = trimmed;
     this.state.lastTransitionAt = now;
   }
 

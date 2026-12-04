@@ -18,6 +18,49 @@ describe('LiveGameSession', () => {
     });
   }
 
+  describe('renameTeam', () => {
+    const nameOf = (session: LiveGameSession, index: number) =>
+      session.serialize().teams[index].name;
+
+    it('renames a team, trimming and collapsing spaces', () => {
+      const session = create();
+      const [first] = session.serialize().teams;
+      session.renameTeam(first.id, '  النمور   الذهبية ', now);
+      expect(nameOf(session, 0)).toBe('النمور الذهبية');
+    });
+
+    it('refuses an empty, over-long or duplicate name, and an unknown team', () => {
+      const session = create();
+      const [first] = session.serialize().teams;
+      expect(() => session.renameTeam(first.id, '   ', now)).toThrow(
+        expect.objectContaining({ code: 'INVALID_TEAM_NAME' }),
+      );
+      expect(() => session.renameTeam(first.id, 'أ'.repeat(21), now)).toThrow(
+        expect.objectContaining({ code: 'INVALID_TEAM_NAME' }),
+      );
+      expect(() => session.renameTeam(first.id, ' Two ', now)).toThrow(
+        expect.objectContaining({ code: 'TEAM_NAME_TAKEN' }),
+      );
+      expect(() => session.renameTeam('nope', 'X', now)).toThrow(
+        expect.objectContaining({ code: 'UNKNOWN_TEAM' }),
+      );
+      expect(nameOf(session, 0)).toBe('One');
+    });
+
+    it('is allowed mid-session but not once it has ended', () => {
+      const session = create();
+      const [first] = session.serialize().teams;
+      session.markReady(now);
+      session.start(now);
+      session.renameTeam(first.id, 'Mid', now);
+      expect(nameOf(session, 0)).toBe('Mid');
+      session.finish('completed', undefined, undefined, now);
+      expect(() => session.renameTeam(first.id, 'Late', now)).toThrow(
+        LiveSessionDomainError,
+      );
+    });
+  });
+
   it('enforces lifecycle transitions', () => {
     const session = create();
     expect(() => session.start(now)).toThrow(LiveSessionDomainError);
