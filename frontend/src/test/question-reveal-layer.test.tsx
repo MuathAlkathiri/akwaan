@@ -50,6 +50,12 @@ vi.mock(
   },
 );
 
+// Bomb's own panel needs a full bomb runtime; the layer test only needs the
+// stage it sits on.
+vi.mock("@/features/live-game-session/components/bomb-gameplay-panel", () => ({
+  BombGameplayPanel: () => <p>القنبلة</p>,
+}));
+
 const RESOLVED_AT = "2026-01-01T00:00:10.000Z";
 const T0 = Date.parse(RESOLVED_AT);
 const STUB_KEY = "stub-reveal-mode";
@@ -166,6 +172,34 @@ describe("QuestionRevealLayer", () => {
     expect(container.querySelector("[data-watch-only]")).not.toBeNull();
     const card = screen.getByTestId("question-reveal");
     expect(card.closest("[data-watch-only]")).toBeNull();
+  });
+
+  it("bomb renders the flash banner, not the centred card, and hides after 1.2 s", () => {
+    // The real bomb adapter, reading what the plugin projects: the room's
+    // screen gets a banner over the live question, never the paused card.
+    const snap = snapshot("bomb", {
+      phase: "ready",
+      lastOutcomeJson: JSON.stringify({
+        itemIndex: 0,
+        teamId: "team-alpha",
+        outcome: "correct",
+        correctAnswer: "ميسي",
+        resolvedAt: RESOLVED_AT,
+      }),
+    });
+    clock.now = T0 + 1_000;
+    const { rerender } = render(tree(snap, "shared-screen"));
+    const flash = screen.getByTestId("question-reveal-flash");
+    expect(flash).toContainElement(screen.getByTestId("question-reveal"));
+    expect(screen.getByTestId("question-reveal-answer")).toHaveTextContent(
+      "ميسي",
+    );
+    expect(screen.getByText("القنبلة")).toBeTruthy();
+
+    clock.now = T0 + 1_300;
+    rerender(tree(snap, "shared-screen"));
+    expect(screen.queryByTestId("question-reveal")).toBeNull();
+    expect(screen.queryByTestId("question-reveal-flash")).toBeNull();
   });
 
   it("leaves the mechanic a direct child of the stage, with no box interposed", () => {

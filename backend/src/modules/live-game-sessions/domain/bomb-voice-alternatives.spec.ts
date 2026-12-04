@@ -85,7 +85,13 @@ describe('Bomb accepts what the player was heard saying', () => {
       alternativesJson: JSON.stringify(['نيمار', 'مبابي']),
     });
 
-    expect(result.runtimeState).toEqual(runtimeState);
+    // Only the public verdict moves; it is a miss, so it names no answer.
+    expect({ ...result.runtimeState, lastOutcomeJson: undefined }).toEqual(
+      runtimeState,
+    );
+    expect(
+      JSON.parse(String(result.runtimeState.lastOutcomeJson)),
+    ).toMatchObject({ outcome: 'wrong' });
   });
 
   it('still takes a typed answer with no alternatives at all', () => {

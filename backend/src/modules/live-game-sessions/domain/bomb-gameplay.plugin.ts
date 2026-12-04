@@ -131,6 +131,42 @@ function recordOutcome(
   };
 }
 
+/**
+ * The latest outcome, as the room may see it. Public, unlike the private log.
+ *
+ * `correctAnswer` travels only with a correct answer: the team has just said it
+ * aloud to the room, so nothing new leaks. A skip or a timeout never carries
+ * it, because Bomb questions come back — `questionIndex` wraps around the list
+ * (`advance`) — so an answer shown now could be read before it returns. A wrong
+ * attempt never carries it either: the question is still live.
+ */
+export interface BombLastOutcome {
+  itemIndex: number;
+  teamId: string | null;
+  outcome: 'correct' | 'wrong' | 'skipped' | 'timeout';
+  correctAnswer?: string;
+  resolvedAt: string;
+}
+
+function lastOutcomeJson(
+  round: GameplayModeState,
+  teamId: string | undefined,
+  outcome: BombLastOutcome['outcome'],
+  now: Date | undefined,
+): string {
+  const accepted = JSON.parse(String(round.answersJson)) as string[];
+  const value: BombLastOutcome = {
+    itemIndex: Number(round.itemIndex),
+    teamId: teamId ?? null,
+    outcome,
+    ...(outcome === 'correct' && typeof accepted[0] === 'string'
+      ? { correctAnswer: accepted[0] }
+      : {}),
+    resolvedAt: (now ?? new Date()).toISOString(),
+  };
+  return JSON.stringify(value);
+}
+
 export function bombTerminalSummary(
   state: GameplayModeState,
 ): BombItemOutcome[] {
@@ -181,6 +217,9 @@ function validateRuntime(state: GameplayModeState): GameplayModeState {
     // Each team's bomb holder, chosen before the first picture.
     ...(typeof state.holderSetupJson === 'string'
       ? { holderSetupJson: state.holderSetupJson }
+      : {}),
+    ...(typeof state.lastOutcomeJson === 'string'
+      ? { lastOutcomeJson: state.lastOutcomeJson }
       : {}),
   };
 }
@@ -565,12 +604,20 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       // The winning team is resolved at completion, where the session — and
       // therefore who was active when the clock ran out — is known.
       return {
-        runtimeState: recordOutcome(
-          command.runtimeState,
-          round,
-          _context.activeTeamId,
-          'timeout',
-        ),
+        runtimeState: {
+          ...recordOutcome(
+            command.runtimeState,
+            round,
+            _context.activeTeamId,
+            'timeout',
+          ),
+          lastOutcomeJson: lastOutcomeJson(
+            round,
+            _context.activeTeamId,
+            'timeout',
+            _context.now,
+          ),
+        },
         roundState: validateRound({
           ...round,
           phase: 'completed',
@@ -595,6 +642,12 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             _context.activeTeamId,
             'skipped',
           ).outcomeHistoryJson,
+          lastOutcomeJson: lastOutcomeJson(
+            round,
+            _context.activeTeamId,
+            'skipped',
+            _context.now,
+          ),
         },
         eventType: 'bomb-item-skipped',
         eventPayload: { itemIndex: next.roundState.itemIndex },
@@ -638,8 +691,24 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
               'correct',
               matched ?? String(command.payload.answer),
             ).outcomeHistoryJson,
+            lastOutcomeJson: lastOutcomeJson(
+              round,
+              _context.activeTeamId,
+              'correct',
+              _context.now,
+            ),
           }
-        : command.runtimeState,
+        : {
+            // Nothing else moves on a miss: the question stays live, and the
+            // private log records only completed items.
+            ...command.runtimeState,
+            lastOutcomeJson: lastOutcomeJson(
+              round,
+              _context.activeTeamId,
+              'wrong',
+              _context.now,
+            ),
+          },
       roundState: correct ? next.roundState : command.roundState,
       eventType: correct ? 'bomb-answer-correct' : 'bomb-answer-incorrect',
       // What was heard travels with a miss, so a playtest that says "it said
@@ -699,6 +768,12 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       ...(valid.resultJson
         ? { terminalSummaryJson: JSON.stringify(bombTerminalSummary(valid)) }
         : {}),
+      // The latest outcome, for the room's flash. See `BombLastOutcome` for
+      // why it carries an answer only when the team got it right.
+      lastOutcomeJson:
+        typeof valid.lastOutcomeJson === 'string'
+          ? valid.lastOutcomeJson
+          : null,
     };
   },
   projectRoundState(state) {

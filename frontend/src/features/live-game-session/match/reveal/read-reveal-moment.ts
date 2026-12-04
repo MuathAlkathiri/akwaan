@@ -1,3 +1,4 @@
+import { bombRevealAdapter } from "./adapters/bomb";
 import { closestRevealAdapter } from "./adapters/closest";
 import { comboRevealAdapter } from "./adapters/combo";
 import { ekshifniRevealAdapter } from "./adapters/ekshifni";
@@ -37,6 +38,7 @@ export const REVEAL_ADAPTERS: Partial<Record<string, RevealAdapter>> = {
   "la-tahriqha": laTahriqhaRevealAdapter,
   "first-note": firstNoteRevealAdapter,
   "moving-xo": movingXoRevealAdapter,
+  bomb: bombRevealAdapter,
 };
 
 /**
@@ -54,7 +56,7 @@ export const REVEAL_EXCEPTIONS: Record<string, string> = {
  * This is a to-do list, not a place to park mechanics: the coverage test keeps
  * it honest, and Tasks 4 to 7 must shrink it to empty as each adapter lands.
  */
-export const REVEAL_PENDING: readonly string[] = ["rakkibha", "bomb"];
+export const REVEAL_PENDING: readonly string[] = ["rakkibha"];
 
 export function readRevealMoment(
   modeKey: string,

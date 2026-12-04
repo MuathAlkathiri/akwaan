@@ -1,6 +1,6 @@
 # Per-question reveal — design
 
-Status: 🟡 DESIGN APPROVED — NOT IMPLEMENTED (owner approved 2026-12-04, including 6c Top 5 and 6d ركّبها as written).
+Status: 🟡 DESIGN APPROVED — NOT IMPLEMENTED (owner approved 2026-12-04, including 6c Top 5 and 6d ركّبها as written). Builder's confirmation for 6b (2026-12-05): Bomb questions can come back (`questionIndex` wraps as `(index + 1) % list.length`), so a skip and a timeout never show the answer; only a correct answer does.
 Date: 2026-12-04. Source: the owner's real playtest with friends.
 
 ## Why

@@ -4,6 +4,7 @@ import {
   REVEAL_ADAPTERS,
   REVEAL_PENDING,
 } from "@/features/live-game-session/match/reveal/read-reveal-moment";
+import { revealKey } from "@/features/live-game-session/match/reveal/reveal-moment";
 import { hueColour } from "@/features/live-game-session/closest-colour";
 
 /**
@@ -856,8 +857,87 @@ describe("moving-xo", () => {
   });
 });
 
+describe("bomb", () => {
+  // The public `lastOutcomeJson` the bomb plugin projects.
+  const outcome = (over: Record<string, unknown> = {}) => ({
+    phase: "ready",
+    lastOutcomeJson: JSON.stringify({
+      itemIndex: 2,
+      teamId: A,
+      outcome: "correct",
+      correctAnswer: "ميسي",
+      resolvedAt: AT,
+      ...over,
+    }),
+  });
+
+  it("bomb: a correct answer shows the answer the team said", () => {
+    expect(read("bomb", outcome())).toEqual({
+      key: revealKey("bomb", 2, AT),
+      resolvedAt: AT,
+      verdict: "correct",
+      correctAnswer: "ميسي",
+      teamId: A,
+    });
+  });
+
+  it("bomb: a wrong attempt is wrong with no answer", () => {
+    const moment = read(
+      "bomb",
+      outcome({ outcome: "wrong", correctAnswer: undefined }),
+    );
+    expect(moment?.verdict).toBe("wrong");
+    expect(moment?.correctAnswer).toBe("");
+    expect(moment?.teamId).toBe(A);
+  });
+
+  it("bomb: a skip is nobody, says تخطّي, and shows no answer", () => {
+    const moment = read(
+      "bomb",
+      outcome({ outcome: "skipped", correctAnswer: undefined }),
+    );
+    expect(moment?.verdict).toBe("nobody");
+    expect(moment?.correctAnswer).toBe("");
+    expect(moment?.detail).toBe("تخطّي");
+  });
+
+  it("bomb: a timeout is nobody, says انتهى الوقت, and shows no answer", () => {
+    const moment = read(
+      "bomb",
+      outcome({ outcome: "timeout", correctAnswer: undefined }),
+    );
+    expect(moment?.verdict).toBe("nobody");
+    expect(moment?.correctAnswer).toBe("");
+    expect(moment?.detail).toBe("انتهى الوقت");
+  });
+
+  it("bomb: only a correct outcome ever shows an answer", () => {
+    // Bomb questions come back, so a stray answer on any other outcome must
+    // not reach the room even if the server ever sent one.
+    for (const kind of ["wrong", "skipped", "timeout"]) {
+      expect(read("bomb", outcome({ outcome: kind }))?.correctAnswer).toBe("");
+    }
+  });
+
+  it("bomb: two misses on one item are two moments", () => {
+    const later = "2026-01-01T00:00:12.000Z";
+    expect(read("bomb", outcome({ outcome: "wrong" }))?.key).not.toBe(
+      read("bomb", outcome({ outcome: "wrong", resolvedAt: later }))?.key,
+    );
+  });
+
+  it("bomb: no outcome yet, an unknown outcome or garbage reads nothing", () => {
+    expect(read("bomb", { phase: "ready" })).toBeUndefined();
+    expect(read("bomb", { lastOutcomeJson: null })).toBeUndefined();
+    expect(read("bomb", { lastOutcomeJson: "not json" })).toBeUndefined();
+    expect(read("bomb", outcome({ resolvedAt: undefined }))).toBeUndefined();
+    expect(read("bomb", outcome({ outcome: "exploded" }))).toBeUndefined();
+    expect(read("bomb", outcome({ itemIndex: "2" }))).toBeUndefined();
+  });
+});
+
 describe("registry", () => {
-  it("every Task 4 mechanic is registered, and only the server-blocked ones remain pending", () => {
+  it("every registered mechanic has an adapter, and only rakkibha remains pending", () => {
     for (const key of [
       "combo",
       "marhala",
@@ -870,9 +950,10 @@ describe("registry", () => {
       "la-tahriqha",
       "read-your-opponent",
       "moving-xo",
+      "bomb",
     ]) {
       expect(REVEAL_ADAPTERS[key], key).toBeTypeOf("function");
     }
-    expect([...REVEAL_PENDING].sort()).toEqual(["bomb", "rakkibha"].sort());
+    expect([...REVEAL_PENDING]).toEqual(["rakkibha"]);
   });
 });
