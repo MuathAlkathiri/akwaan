@@ -1,0 +1,228 @@
+import request from 'supertest';
+import { INestApplication } from '@nestjs/common';
+import { Connection, Types } from 'mongoose';
+import { createIntegrationTestApp } from '../helpers/test-app';
+import {
+  connectTestDatabase,
+  isolatedTestDatabaseUri,
+  resetTestDatabase,
+} from '../helpers/test-database';
+import {
+  fixtureCredentials,
+  seedIntegrationFixtures,
+} from '../fixtures/integration.fixture';
+import { loginForToken } from '../helpers/auth-helper';
+
+const SUITE = 'admin_overview';
+const ADMIN = '700000000000000000000002';
+const USER = '700000000000000000000003';
+
+describe('Admin overview HTTP integration', () => {
+  let app: INestApplication;
+  let database: Connection;
+  // A second ago, so every "today" row is today unless the suite starts in
+  // the first second after midnight in Riyadh.
+  const now = Date.now();
+  const at = (msAgo: number) => new Date(now - msAgo);
+  const HOUR = 3_600_000;
+
+  beforeAll(async () => {
+    database = await connectTestDatabase(SUITE);
+    await resetTestDatabase(database);
+    await seedIntegrationFixtures(database);
+    const db = database.db!;
+    // The fixture accounts signed up a month ago; only one player joined today.
+    await db
+      .collection('users')
+      .updateMany({}, { $set: { createdAt: at(30 * 24 * HOUR) } });
+    await db.collection('users').insertOne({
+      _id: new Types.ObjectId(),
+      email: 'new-player@integration.invalid',
+      fullName: 'New Player',
+      role: 'user',
+      createdAt: at(1000),
+      updatedAt: at(1000),
+    });
+    await db.collection('purchase_intents').insertMany([
+      // A player's sale today, with a code.
+      {
+        providerPaymentId: 'p1',
+        provider: 'moyasar',
+        accountId: USER,
+        packId: 'three',
+        amountHalalas: 2500,
+        discountCode: 'EID',
+        fulfilledAt: at(1000),
+        createdAt: at(2000),
+      },
+      // An admin's test purchase: left out.
+      {
+        providerPaymentId: 'p2',
+        provider: 'moyasar',
+        accountId: ADMIN,
+        packId: 'one',
+        amountHalalas: 1200,
+        fulfilledAt: at(1000),
+        createdAt: at(2000),
+      },
+      // A checkout opened two hours ago and never paid.
+      {
+        providerPaymentId: 'p3',
+        provider: 'moyasar',
+        accountId: USER,
+        packId: 'one',
+        amountHalalas: 1200,
+        createdAt: at(2 * HOUR),
+      },
+      // Opened a minute ago: still within the grace period.
+      {
+        providerPaymentId: 'p4',
+        provider: 'moyasar',
+        accountId: USER,
+        packId: 'one',
+        amountHalalas: 1200,
+        createdAt: at(60_000),
+      },
+    ]);
+    await db.collection('live_game_sessions').insertMany([
+      {
+        sessionId: 's-user',
+        controllerActorId: USER,
+        status: 'active',
+        modeKey: 'm',
+        modeVersion: 1,
+        revision: 1,
+        expiresAt: at(-HOUR),
+        state: {},
+      },
+      {
+        sessionId: 's-admin',
+        controllerActorId: ADMIN,
+        status: 'active',
+        modeKey: 'm',
+        modeVersion: 1,
+        revision: 1,
+        expiresAt: at(-HOUR),
+        state: {},
+      },
+    ]);
+    const match = (matchId: string, liveSessionId: string, extra: object) => ({
+      matchId,
+      liveSessionId,
+      stage: 'board',
+      revision: 1,
+      teams: [],
+      createdAt: at(1000),
+      updatedAt: at(1000),
+      stageEnteredAt: at(1000),
+      ...extra,
+    });
+    await db.collection('matches').insertMany([
+      // Stalled: active, and its stage has not moved for three hours.
+      match('m1', 's-user', { status: 'active', stageEnteredAt: at(3 * HOUR) }),
+      match('m2', 's-user', { status: 'completed', completedAt: at(1000) }),
+      match('m3', 's-admin', {
+        status: 'active',
+        stageEnteredAt: at(5 * HOUR),
+      }),
+    ]);
+    await db.collection('token_ledger_entries').insertMany([
+      {
+        accountId: USER,
+        delta: 1,
+        reason: 'match.refund',
+        idempotencyKey: 'r1',
+        balanceAfter: 1,
+        createdAt: at(1000),
+      },
+      {
+        accountId: ADMIN,
+        delta: 1,
+        reason: 'match.refund',
+        idempotencyKey: 'r2',
+        balanceAfter: 1,
+        createdAt: at(1000),
+      },
+    ]);
+    await db.collection('content_signals').insertMany([
+      {
+        kind: 'defect',
+        contentItemId: 'q1',
+        participantId: 'a',
+        matchId: 'm2',
+        createdAt: at(1000),
+      },
+      {
+        kind: 'defect',
+        contentItemId: 'q1',
+        participantId: 'b',
+        matchId: 'm2',
+        createdAt: at(1000),
+      },
+      {
+        kind: 'liked',
+        contentItemId: 'q2',
+        participantId: 'a',
+        matchId: 'm2',
+        createdAt: at(1000),
+      },
+    ]);
+    app = await createIntegrationTestApp({
+      env: { MONGODB_URI: isolatedTestDatabaseUri(SUITE) },
+    });
+  });
+
+  afterAll(async () => {
+    await app?.close();
+    await resetTestDatabase(database);
+    await database?.close();
+  });
+
+  it('is for admins only', async () => {
+    await request(app.getHttpServer()).get('/admin/overview').expect(401);
+    const token = await loginForToken(app, fixtureCredentials.user);
+    await request(app.getHttpServer())
+      .get('/admin/overview')
+      .set('Authorization', `Bearer ${token}`)
+      .expect(403);
+  });
+
+  it('counts the day for players, leaving admin accounts out', async () => {
+    const token = await loginForToken(app, fixtureCredentials.admin);
+    const { body } = await request(app.getHttpServer())
+      .get('/admin/overview')
+      .set('Authorization', `Bearer ${token}`)
+      .expect(200);
+    const overview = body.data;
+    expect(overview.timezone).toBe('Asia/Riyadh');
+    expect(overview.sales.today).toEqual({
+      count: 1,
+      halalas: 2500,
+      discounted: 1,
+    });
+    expect(overview.sales.unfinished7).toBe(1);
+    expect(overview.matches).toMatchObject({
+      startedToday: 2,
+      completedToday: 1,
+      activeNow: 1,
+      stuck: 1,
+      refundedToday: 1,
+    });
+    expect(overview.matches.oldestStuckMinutes).toBeGreaterThanOrEqual(179);
+    expect(overview.players).toMatchObject({ newToday: 1, playedLast7: 1 });
+    expect(overview.players.total).toBe(3);
+    expect(overview.feedback).toEqual({
+      defectsToday: 2,
+      defects7: 2,
+      questionsReported7: 1,
+    });
+    expect(overview.trend).toHaveLength(14);
+    const today = overview.trend[13];
+    expect(today).toMatchObject({
+      salesHalalas: 2500,
+      salesCount: 1,
+      matchesStarted: 2,
+    });
+    expect(JSON.stringify(overview)).not.toContain(ADMIN);
+  });
+});

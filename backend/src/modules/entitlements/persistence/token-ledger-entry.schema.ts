@@ -24,7 +24,7 @@ export class TokenLedgerEntryDocument {
   @Prop({ required: true })
   delta!: number;
 
-  @Prop({ required: true, enum: TOKEN_LEDGER_REASONS })
+  @Prop({ type: String, required: true, enum: TOKEN_LEDGER_REASONS })
   reason!: TokenLedgerReason;
 
   /** The Match, payment or note this is about. Nothing branches on it. */

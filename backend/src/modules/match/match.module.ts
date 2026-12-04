@@ -82,6 +82,7 @@ import { EkshifniChallengeLauncher } from './application/ekshifni-challenge.laun
 import { LaTahriqhaChallengeLauncher } from './application/la-tahriqha-challenge.launcher';
 import { FirstNoteChallengeLauncher } from './application/first-note-challenge.launcher';
 import { EntitlementsModule } from '../entitlements/entitlements.module';
+import { MatchStatsReader } from './persistence/match-stats.reader';
 
 /**
  * Match orchestration.
@@ -127,6 +128,7 @@ import { EntitlementsModule } from '../entitlements/entitlements.module';
     MyMatchesController,
   ],
   providers: [
+    MatchStatsReader,
     MatchDeletionParticipant,
     MatchCreationFence,
     FirstNoteChallengeLauncher,
@@ -178,6 +180,7 @@ import { EntitlementsModule } from '../entitlements/entitlements.module';
   ],
   exports: [
     MatchUseCases,
+    MatchStatsReader,
     ChallengeLauncherRegistry,
     MatchPresentedContentLookup,
   ],
