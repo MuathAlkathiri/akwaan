@@ -322,10 +322,12 @@ export class LocalImageStorageService {
    * built from URLs renders blank where its pictures should be. Only bytes
    * inlined into the drawing come out visible.
    *
-   * Local only, and null when the file is not on this instance. Object
-   * storage is write-only through `MediaObjectStorage`, and a picture that
-   * cannot be read here must leave the drawing in its no-picture form rather
-   * than fail the composition.
+   * This instance's disk first, then the bucket. A picture ingested on one
+   * machine — an import run from a laptop, or a previous deploy of this
+   * service — is not on the disk serving the request, so the bucket is what
+   * makes the bytes reachable at all. Null when neither holds it; the caller
+   * decides whether a missing picture leaves the drawing in its no-picture
+   * form or fails the composition.
    */
   async readByUrl(
     url: string,
@@ -346,8 +348,11 @@ export class LocalImageStorageService {
     // confirms the resolved path never leaves the uploads root.
     if (!resolve(absolute).startsWith(resolve(root))) return null;
     const bytes = await readFile(absolute).catch(() => null);
-    if (!bytes?.length) return null;
-    return { bytes, mimetype: mimetypeOf(relative) };
+    if (bytes?.length) return { bytes, mimetype: mimetypeOf(relative) };
+    if (!this.objectStorage.enabled) return null;
+    const mirrored = await this.objectStorage.get(relative);
+    if (!mirrored?.bytes?.length) return null;
+    return { bytes: mirrored.bytes, mimetype: mimetypeOf(relative) };
   }
 
   private getUploadsRoot(): string {
