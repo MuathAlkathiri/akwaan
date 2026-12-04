@@ -80,8 +80,8 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
     {
       "familyKey": "place-and-map",
       "name": "اعرف المكان والخريطة",
-      "description": "صورة عالم أو منطقة من جزء محدد؛ تحديد الموقع",
-      "playerSolve": "صورة عالم أو منطقة من جزء محدد؛ تحديد الموقع",
+      "description": "لقطة من داخل اللعبة لمعلم محدد يُعرف به المكان (معبد Tyr، Lake of Nine مع Jörmungandr، شجرة Alfheim المضيئة، جسر Helheim، جبل Olympus) من جزء محدد؛ تحديد اسم المكان. موضوع الصورة هو المعلم نفسه لا اسم العالم، ولا لقطة خريطة أو قائمة أو نص يكتب الاسم على الشاشة.",
+      "playerSolve": "لقطة لمعلم محدد داخل اللعبة؛ تحديد اسم المكان أو العالم الذي فيه",
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
