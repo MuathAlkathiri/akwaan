@@ -281,12 +281,18 @@ describe("«عبّي كل الناقص» on the inventory", () => {
   it("says what a press will do and costs before anything is recorded", async () => {
     vi.spyOn(api, "getEngineBudget").mockResolvedValue({ periodKey: "2026-12", capMicros: 100e6, spentMicros: 36e6, reservedMicros: 0 });
     vi.spyOn(api, "preflightJob").mockResolvedValue(preflight(4.5));
+    vi.spyOn(api, "getAcceptance").mockResolvedValue({
+      days: 90, since: "2026-09-05T00:00:00Z", minDecisions: 10,
+      overall: {} as api.EngineAcceptanceStats,
+      worlds: [{ worldKey: "football", approvedPer20: 9 } as api.EngineAcceptance["worlds"][number]],
+      cells: [],
+    });
     const submit = vi.spyOn(api, "submitJob");
     renderControl();
 
     fireEvent.click(screen.getByTestId("fill-all-button"));
     const confirm = await screen.findByTestId("fill-all-confirm");
-    expect(within(confirm).getByText("بنعبّي خانتين في «كرة القدم»: 40 سؤال، حوالي 9 ر.س.")).toBeTruthy();
+    expect(within(confirm).getByText("بنعبّي خانتين في «كرة القدم»: 40 سؤال، حوالي 9 ر.س. تتوقع حوالي 18 معتمد.")).toBeTruthy();
     expect(within(confirm).getByText(/باقي لك هالشهر 64 ر.س/)).toBeTruthy();
     expect(submit).not.toHaveBeenCalled();
 

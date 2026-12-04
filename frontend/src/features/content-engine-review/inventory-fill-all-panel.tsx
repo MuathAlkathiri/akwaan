@@ -6,6 +6,7 @@ import { AdminButton } from "@/components/admin";
 import { sarFromMicros } from "@/features/dashboard/overview";
 
 import { getEngineBudget, type EngineInventoryRow } from "./api";
+import { expectedApproved, useAcceptance } from "./acceptance";
 import { MISSING_DISPLAY_NAME } from "./engine-names";
 import {
   FILL_ALL_LIMITS,
@@ -76,6 +77,7 @@ export function FillAllControl({
   onOpenReview: () => void;
 }) {
   const queryClient = useQueryClient();
+  const acceptance = useAcceptance();
   const [mode, setMode] = useState<Mode>({ kind: "idle" });
   const [run, setRun] = useState<FillAllRun | null>(readFillAllRun);
   // A press found on load waits for «كمّل»; one started here runs at once.
@@ -257,10 +259,14 @@ export function FillAllControl({
 
   if (mode.kind === "confirm") {
     const { plan } = mode;
+    const expected = expectedApproved(plan.cells, acceptance.data);
     const stop = planStopSentence(plan);
     return (
       <div className="space-y-3 rounded-xl border-2 border-brand-navy bg-white p-4 text-brand-navy" data-testid="fill-all-confirm">
-        <p className="text-body font-bold">{planSentence(plan, worldName)}</p>
+        <p className="text-body font-bold">
+          {planSentence(plan, worldName)}
+          {expected !== null && ` تتوقع حوالي ${expected} معتمد.`}
+        </p>
         <p className="text-small text-brand-slate">
           باقي لك هالشهر {sar(plan.availableSar)}.{stop ? ` ${stop}` : ""}
         </p>

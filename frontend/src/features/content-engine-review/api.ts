@@ -754,3 +754,35 @@ export const adoptMediaLibraryPicture = (input: {
 
 export const removeMediaLibraryEntry = (id: string) =>
   unwrap<{ id: string }>(apiClient.delete(`${LIBRARY_PATH}/${encodeURIComponent(id)}`));
+
+/** How a set of engine batches ended: what reached the owner, and what they kept. */
+export interface EngineAcceptanceStats {
+  jobs: number;
+  generated: number;
+  generationFailed: number;
+  screenedOut: number;
+  reachedReview: number;
+  approved: number;
+  rejected: number;
+  pending: number;
+  spentMicros: number;
+  /** approved ÷ (approved + rejected); null under `minDecisions`. */
+  acceptanceRate: number | null;
+  /** Settled batches only: approved for every 20 generated. */
+  approvedPer20: number | null;
+  /** Settled batches only: spend for each approved question. */
+  microsPerApproved: number | null;
+}
+
+export interface EngineAcceptance {
+  days: number;
+  since: string;
+  minDecisions: number;
+  overall: EngineAcceptanceStats;
+  worlds: Array<{ worldKey: string } & EngineAcceptanceStats>;
+  cells: Array<{ worldKey: string; scopeKey: string; mechanicKey: string } & EngineAcceptanceStats>;
+}
+
+/** Read-only: the last `days` days of batches, per World and per cell. */
+export const getAcceptance = (query: { worldKey?: string; days?: number } = {}) =>
+  unwrap<EngineAcceptance>(apiClient.get("/admin/content-engine/acceptance", { params: query }));
