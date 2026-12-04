@@ -119,7 +119,21 @@ describe('Admin overview HTTP integration', () => {
     });
     await db.collection('matches').insertMany([
       // Stalled: active, and its stage has not moved for three hours.
-      match('m1', 's-user', { status: 'active', stageEnteredAt: at(3 * HOUR) }),
+      match('m1', 's-user', {
+        status: 'active',
+        stageEnteredAt: at(3 * HOUR),
+        teams: [
+          { id: 't1', name: 'الصقور' },
+          { id: 't2', name: 'النمور' },
+        ],
+        occurrences: [{ occurrenceIndex: 0, worldId: 'w-football' }],
+        scoreEvents: [
+          { teamId: 't1', delta: 1 },
+          { teamId: 't1', delta: 1 },
+          { teamId: 't2', delta: 1 },
+        ],
+        challengeResults: [{}, {}, {}],
+      }),
       match('m2', 's-user', { status: 'completed', completedAt: at(1000) }),
       match('m3', 's-admin', {
         status: 'active',
@@ -224,5 +238,89 @@ describe('Admin overview HTTP integration', () => {
       matchesStarted: 2,
     });
     expect(JSON.stringify(overview)).not.toContain(ADMIN);
+  });
+
+  it('lists purchases newest first with the account named, admins left out', async () => {
+    const token = await loginForToken(app, fixtureCredentials.admin);
+    const get = (query: string) =>
+      request(app.getHttpServer())
+        .get(`/admin/purchases${query}`)
+        .set('Authorization', `Bearer ${token}`)
+        .expect(200)
+        .then((response) => response.body.data);
+
+    const all = await get('');
+    expect(
+      all.items.map((p: { providerPaymentId: string }) => p.providerPaymentId),
+    ).toEqual(['p1', 'p4', 'p3']);
+    expect(all.items.map((p: { state: string }) => p.state)).toEqual([
+      'paid',
+      'pending',
+      'unfinished',
+    ]);
+    expect(all.items[0].account).toMatchObject({
+      email: fixtureCredentials.user.email,
+      isAdmin: false,
+    });
+    expect(all.nextBefore).toBeNull();
+
+    expect((await get('?filter=paid')).items).toHaveLength(1);
+    expect(
+      (await get('?filter=unfinished')).items.map(
+        (p: { providerPaymentId: string }) => p.providerPaymentId,
+      ),
+    ).toEqual(['p3']);
+    const withAdmins = await get('?includeAdmins=true');
+    expect(
+      withAdmins.items.some(
+        (p: { account: { isAdmin: boolean } }) => p.account.isAdmin,
+      ),
+    ).toBe(true);
+
+    const first = await get('?limit=1');
+    expect(first.nextBefore).toEqual(expect.any(String));
+    const second = await get(
+      `?limit=1&before=${encodeURIComponent(first.nextBefore)}`,
+    );
+    expect(second.items[0].providerPaymentId).not.toBe(
+      first.items[0].providerPaymentId,
+    );
+  });
+
+  it('lists Matches with owner, teams, score and stalls', async () => {
+    const token = await loginForToken(app, fixtureCredentials.admin);
+    const get = (query: string) =>
+      request(app.getHttpServer())
+        .get(`/admin/matches${query}`)
+        .set('Authorization', `Bearer ${token}`)
+        .expect(200)
+        .then((response) => response.body.data);
+
+    const stuck = await get('?filter=stuck');
+    expect(stuck.items).toHaveLength(1);
+    expect(stuck.items[0]).toMatchObject({
+      matchId: 'm1',
+      stuck: true,
+      worldIds: ['w-football'],
+      challengesPlayed: 3,
+      teams: [
+        { id: 't1', name: 'الصقور', score: 2 },
+        { id: 't2', name: 'النمور', score: 1 },
+      ],
+      account: { email: fixtureCredentials.user.email },
+    });
+    expect(stuck.items[0].idleMinutes).toBeGreaterThanOrEqual(179);
+
+    expect(
+      (await get('')).items.map((m: { matchId: string }) => m.matchId).sort(),
+    ).toEqual(['m1', 'm2']);
+    expect((await get('?filter=completed')).items).toHaveLength(1);
+    expect((await get('?includeAdmins=true&filter=stuck')).items).toHaveLength(
+      2,
+    );
+    await request(app.getHttpServer())
+      .get('/admin/matches?filter=nonsense')
+      .set('Authorization', `Bearer ${token}`)
+      .expect(400);
   });
 });

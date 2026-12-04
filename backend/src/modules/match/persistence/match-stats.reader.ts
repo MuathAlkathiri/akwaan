@@ -7,6 +7,11 @@ import {
   STUCK_MATCH_MINUTES,
   type OverviewWindows,
 } from '../../admin-overview/domain/overview';
+import type {
+  MatchFilter,
+  MatchRow,
+  PageQuery,
+} from '../../admin-overview/domain/activity';
 import { MatchStatus } from '../domain/match.constants';
 import { MatchDocument } from './match.schema';
 
@@ -153,5 +158,114 @@ export class MatchStatsReader {
       playedLast7: count(facets.playedLast7),
       dailyStarted: Object.fromEntries(facets.daily.map((d) => [d._id, d.n])),
     };
+  }
+
+  /**
+   * One page of Matches, newest first, each with its owner joined in from the
+   * live session. `stuck` is an active Match whose stage has not moved since
+   * `stalledBefore`.
+   */
+  async list(
+    filter: MatchFilter,
+    page: PageQuery,
+    stalledBefore: Date,
+  ): Promise<MatchRow[]> {
+    const status: Record<MatchFilter, Record<string, unknown>> = {
+      all: {},
+      active: { status: MatchStatus.ACTIVE },
+      stuck: {
+        status: MatchStatus.ACTIVE,
+        stageEnteredAt: { $lt: stalledBefore },
+      },
+      completed: { status: MatchStatus.COMPLETED },
+      cancelled: { status: MatchStatus.CANCELLED },
+    };
+    const rows = await this.matches
+      .aggregate<
+        Omit<MatchRow, 'teams' | 'worldIds' | 'challengesPlayed'> & {
+          teams: Array<{ id: string; name: string }> | null;
+          occurrences: Array<{ worldId?: string }> | null;
+          scoreEvents: Array<{ teamId?: string; delta?: number }> | null;
+          challengeResults: unknown[] | null;
+        }
+      >([
+        {
+          $match: {
+            ...status[filter],
+            ...(page.before ? { createdAt: { $lt: page.before } } : {}),
+          },
+        },
+        { $sort: { createdAt: -1, _id: -1 } },
+        {
+          $lookup: {
+            from: LIVE_SESSIONS,
+            localField: 'liveSessionId',
+            foreignField: 'sessionId',
+            as: 'session',
+            pipeline: [{ $project: { _id: 0, controllerActorId: 1 } }],
+          },
+        },
+        {
+          $set: {
+            ownerAccountId: {
+              $ifNull: [{ $first: '$session.controllerActorId' }, null],
+            },
+          },
+        },
+        { $match: { ownerAccountId: { $nin: page.excludeAccountIds } } },
+        { $limit: page.limit },
+        {
+          $project: {
+            _id: 0,
+            matchId: 1,
+            liveSessionId: 1,
+            ownerAccountId: 1,
+            status: 1,
+            stage: 1,
+            stageEnteredAt: 1,
+            createdAt: 1,
+            startedAt: 1,
+            completedAt: 1,
+            teams: 1,
+            occurrences: 1,
+            scoreEvents: 1,
+            challengeResults: 1,
+          },
+        },
+      ])
+      .exec();
+    const iso = (value: unknown) =>
+      value ? new Date(value as string).toISOString() : null;
+    return rows.map((row) => {
+      const events = Array.isArray(row.scoreEvents) ? row.scoreEvents : [];
+      return {
+        matchId: row.matchId,
+        liveSessionId: row.liveSessionId,
+        ownerAccountId: row.ownerAccountId ?? null,
+        status: row.status,
+        stage: row.stage,
+        stageEnteredAt: iso(row.stageEnteredAt),
+        createdAt: iso(row.createdAt) ?? new Date(0).toISOString(),
+        startedAt: iso(row.startedAt),
+        completedAt: iso(row.completedAt),
+        worldIds: [
+          ...new Set(
+            (Array.isArray(row.occurrences) ? row.occurrences : [])
+              .map((occurrence) => occurrence?.worldId)
+              .filter((id): id is string => typeof id === 'string'),
+          ),
+        ],
+        teams: (Array.isArray(row.teams) ? row.teams : []).map((team) => ({
+          id: team.id,
+          name: team.name,
+          score: events
+            .filter((event) => event.teamId === team.id)
+            .reduce((total, event) => total + (event.delta ?? 0), 0),
+        })),
+        challengesPlayed: Array.isArray(row.challengeResults)
+          ? row.challengeResults.length
+          : 0,
+      };
+    });
   }
 }

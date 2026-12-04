@@ -40,13 +40,15 @@ const ALERT =
  * Matches on an account that asked for more, change how many are free each
  * week, and issue a code that gives Matches to whoever types it.
  */
-export function MatchesAdminScreen() {
+export function MatchesAdminScreen({ withHeader = true }: { withHeader?: boolean }) {
   return (
     <div className="flex flex-col gap-6">
-      <AdminPageHeader
-        title="المباريات والحملة"
-        subtitle="أضف مباريات لحساب، غيّر العدد المجاني الأسبوعي، وسوِّ أكواد هدايا."
-      />
+      {withHeader && (
+        <AdminPageHeader
+          title="المباريات والحملة"
+          subtitle="أضف مباريات لحساب، غيّر العدد المجاني الأسبوعي، وسوِّ أكواد هدايا."
+        />
+      )}
       <GrantCard />
       <WeeklyLimitCard />
       <GiftCodesCard />

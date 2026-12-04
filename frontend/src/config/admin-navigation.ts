@@ -7,6 +7,7 @@ import {
   Gift,
   MessageSquareIcon,
   SpellCheck,
+  Receipt,
 } from "lucide-react";
 import { LucideIcon } from "lucide-react";
 
@@ -69,13 +70,21 @@ export const adminNavigation: AdminNavigationItem[] = [
     dashboardDescription: "إدارة اشتراكات وصلاحيات المستخدمين.",
   },
   {
+    label: "المبيعات",
+    href: "/admin/sales",
+    icon: Receipt,
+    showOnDashboard: true,
+    dashboardTitle: "المبيعات",
+    dashboardDescription: "كل طلب شراء: مين اشترى، أي باقة، بكم، وهل اكتمل الدفع.",
+  },
+  {
     label: "المباريات والحملة",
     href: "/admin/matches",
     icon: Gift,
     showOnDashboard: true,
     dashboardTitle: "المباريات والحملة",
     dashboardDescription:
-      "أضف مباريات لحساب، غيّر العدد المجاني الأسبوعي، وسوِّ أكواد هدايا.",
+      "كل مباراة انلعبت ومين صاحبها، وأضف مباريات لحساب وأكواد هدايا.",
   },
   {
     label: "أكواد الخصم",
