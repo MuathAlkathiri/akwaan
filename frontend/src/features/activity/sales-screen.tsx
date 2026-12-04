@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import {
@@ -14,7 +15,7 @@ import {
 import { AdminTable } from "@/components/shared";
 import { useShopCatalogue } from "@/features/payments/api/shop";
 
-import { usePurchases, type AdminPurchase, type PurchaseFilter } from "./api";
+import { usePurchases, type ActivityAccount, type AdminPurchase, type PurchaseFilter } from "./api";
 import {
   accountContact,
   accountLabel,
@@ -30,9 +31,25 @@ import {
  * are these rows added up.
  */
 export function SalesScreen() {
+  return (
+    <>
+      <AdminPageHeader
+        title="المبيعات"
+        subtitle="كل طلب شراء، الأحدث أول. «ما اكتمل» يعني فتح صفحة الدفع قبل أكثر من 30 دقيقة وما دفع — غالبًا قفلها."
+      />
+      <PurchasesList />
+    </>
+  );
+}
+
+/**
+ * The purchases table. Given an account, it lists that account's purchases
+ * only, and drops the account column and the admins toggle.
+ */
+export function PurchasesList({ accountId }: { accountId?: string }) {
   const [filter, setFilter] = useState<PurchaseFilter>("all");
   const [includeAdmins, setIncludeAdmins] = useState(false);
-  const purchases = usePurchases(filter, includeAdmins);
+  const purchases = usePurchases(filter, includeAdmins, accountId);
   const { data: catalogue } = useShopCatalogue();
   const rows = useMemo(
     () => purchases.data?.pages.flatMap((page) => page.items) ?? [],
@@ -44,10 +61,6 @@ export function SalesScreen() {
 
   return (
     <>
-      <AdminPageHeader
-        title="المبيعات"
-        subtitle="كل طلب شراء، الأحدث أول. «ما اكتمل» يعني فتح صفحة الدفع قبل أكثر من 30 دقيقة وما دفع — غالبًا قفلها."
-      />
       {purchases.isError ? (
         <AdminErrorBanner message="ما قدرنا نجيب المبيعات." onRetry={() => void purchases.refetch()} />
       ) : (
@@ -56,7 +69,7 @@ export function SalesScreen() {
             filter={filter}
             onFilter={setFilter}
             includeAdmins={includeAdmins}
-            onIncludeAdmins={setIncludeAdmins}
+            onIncludeAdmins={accountId ? undefined : setIncludeAdmins}
           />
           {purchases.isPending ? (
             <p className="py-8 text-center text-brand-slate">جاري التحميل…</p>
@@ -71,12 +84,16 @@ export function SalesScreen() {
                 caption="المبيعات"
                 empty={filter === "all" ? "ما فيه طلبات شراء لين الحين." : "ما فيه طلبات بهالحالة."}
                 columns={[
-                  {
-                    key: "account",
-                    header: "الحساب",
-                    className: "min-w-[12rem]",
-                    cell: (row) => <AccountCell purchase={row} />,
-                  },
+                  ...(accountId
+                    ? []
+                    : [
+                        {
+                          key: "account",
+                          header: "الحساب",
+                          className: "min-w-[12rem]",
+                          cell: (row: AdminPurchase) => <AccountCell account={row.account} />,
+                        },
+                      ]),
                   {
                     key: "amount",
                     header: "المبلغ",
@@ -145,7 +162,8 @@ function Filters({
   filter: PurchaseFilter;
   onFilter: (filter: PurchaseFilter) => void;
   includeAdmins: boolean;
-  onIncludeAdmins: (value: boolean) => void;
+  /** Left out on one account's profile, where there is nothing to hide. */
+  onIncludeAdmins?: (value: boolean) => void;
 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -160,7 +178,7 @@ function Filters({
           { value: "unfinished", label: <span className="whitespace-nowrap">ما اكتمل</span> },
         ]}
       />
-      <AdminsToggle checked={includeAdmins} onChange={onIncludeAdmins} />
+      {onIncludeAdmins && <AdminsToggle checked={includeAdmins} onChange={onIncludeAdmins} />}
     </div>
   );
 }
@@ -180,12 +198,19 @@ export function AdminsToggle({ checked, onChange }: { checked: boolean; onChange
   );
 }
 
-function AccountCell({ purchase }: { purchase: AdminPurchase }) {
-  const contact = accountContact(purchase.account);
+/** The account on a row, linking to its profile. */
+export function AccountCell({ account }: { account: ActivityAccount | null }) {
+  if (!account) return <span className="font-semibold">{accountLabel(null)}</span>;
+  const contact = accountContact(account);
   return (
     <div>
-      <span className="font-semibold">{accountLabel(purchase.account)}</span>
-      {purchase.account.isAdmin && (
+      <Link
+        href={`/admin/accounts/${account.accountId}`}
+        className="font-semibold underline decoration-brand-dash underline-offset-4 hover:decoration-brand-navy"
+      >
+        {accountLabel(account)}
+      </Link>
+      {account.isAdmin && (
         <AdminStatusChip tone="neutral" className="ms-2">
           أدمن
         </AdminStatusChip>

@@ -170,6 +170,7 @@ export interface LedgerMovement {
   reason: string;
   reference?: string;
   balanceAfter: number;
+  at?: string;
 }
 
 /**
@@ -193,5 +194,5 @@ export function describeMovement(movement: LedgerMovement, viewerId?: string) {
   if (movement.reason !== "admin.grant" && movement.reason !== "gift-code") {
     note = undefined;
   }
-  return { delta, reason, by, note, balanceAfter: movement.balanceAfter };
+  return { delta, reason, by, note, balanceAfter: movement.balanceAfter, at: movement.at };
 }

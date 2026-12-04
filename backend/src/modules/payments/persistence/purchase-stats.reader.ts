@@ -10,6 +10,7 @@ import {
   type OverviewWindows,
 } from '../../admin-overview/domain/overview';
 import {
+  AccountPurchaseTotals,
   PageQuery,
   PurchaseFilter,
   PurchaseRow,
@@ -96,7 +97,7 @@ export class PurchaseStatsReader {
     if (filter === 'unfinished')
       createdAt.$lt = minDate(createdAt.$lt, unfinishedBefore);
     const query: Record<string, unknown> = {
-      accountId: { $nin: page.excludeAccountIds },
+      accountId: page.accountId ?? { $nin: page.excludeAccountIds },
       ...(Object.keys(createdAt).length ? { createdAt } : {}),
       ...(filter === 'paid' ? { fulfilledAt: { $exists: true } } : {}),
       ...(filter === 'unfinished' ? { fulfilledAt: { $exists: false } } : {}),
@@ -122,6 +123,30 @@ export class PurchaseStatsReader {
         ? new Date(row.fulfilledAt).toISOString()
         : null,
     }));
+  }
+
+  /** What one account has paid for, all time. */
+  async accountTotals(accountId: string): Promise<AccountPurchaseTotals> {
+    const [row] = await this.intents
+      .aggregate<{ paid: number; paidHalalas: number; lastPaidAt: Date }>([
+        { $match: { accountId, fulfilledAt: { $exists: true } } },
+        {
+          $group: {
+            _id: null,
+            paid: { $sum: 1 },
+            paidHalalas: { $sum: '$amountHalalas' },
+            lastPaidAt: { $max: '$fulfilledAt' },
+          },
+        },
+      ])
+      .exec();
+    return {
+      paid: row?.paid ?? 0,
+      paidHalalas: row?.paidHalalas ?? 0,
+      lastPaidAt: row?.lastPaidAt
+        ? new Date(row.lastPaidAt).toISOString()
+        : null,
+    };
   }
 
   private async figures(

@@ -52,6 +52,8 @@ export class TokenMovementDto {
   @ApiProperty({ example: '6730a1f2c9e4b81d3a5f2e10', required: false })
   reference?: string;
   @ApiProperty({ example: 4 }) balanceAfter!: number;
+  @ApiProperty({ example: '2026-12-04T09:00:00.000Z', required: false })
+  at?: string;
 }
 
 export class TokenBalanceDto {

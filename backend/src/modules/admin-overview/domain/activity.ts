@@ -26,6 +26,8 @@ export interface PageQuery {
   before?: Date;
   limit: number;
   excludeAccountIds: string[];
+  /** One account's rows only (its profile). Admins are not left out then. */
+  accountId?: string;
 }
 
 export interface ActivityAccount {
@@ -115,3 +117,28 @@ export const unknownAccount = (accountId: string): ActivityAccount => ({
   phone: null,
   isAdmin: false,
 });
+
+/** One account at a glance: who, since when, and what it has bought and played. */
+export interface AccountProfile {
+  account: ActivityAccount & { createdAt: string | null };
+  purchases: { paid: number; paidHalalas: number; lastPaidAt: string | null };
+  matches: {
+    total: number;
+    completed: number;
+    active: number;
+    lastStartedAt: string | null;
+  };
+}
+
+export interface AccountPurchaseTotals {
+  paid: number;
+  paidHalalas: number;
+  lastPaidAt: string | null;
+}
+
+export interface AccountMatchTotals {
+  total: number;
+  completed: number;
+  active: number;
+  lastStartedAt: string | null;
+}
