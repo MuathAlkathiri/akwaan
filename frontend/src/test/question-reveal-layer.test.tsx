@@ -1,0 +1,170 @@
+import { render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
+import { MatchGameplayRenderer } from "@/features/live-game-session/match/match-stage-router";
+import {
+  REVEAL_ADAPTERS,
+  type RevealAdapter,
+} from "@/features/live-game-session/match/reveal/read-reveal-moment";
+import { revealKey } from "@/features/live-game-session/match/reveal/reveal-moment";
+import type { LiveSessionSnapshot } from "@/features/live-game-session/model";
+
+/**
+ * The reveal layer decides one thing: is the beat still open by the session
+ * clock. A stub adapter stands in for a mechanic so the layer is tested without
+ * any mechanic's own state.
+ */
+
+const cue = vi.hoisted(() => ({ play: vi.fn() }));
+vi.mock(
+  "@/features/live-game-session/match/components/countdown-sound",
+  async (original) => ({
+    ...(await original<object>()),
+    playCountdownCue: cue.play,
+  }),
+);
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
+  usePathname: () => "/matches/session-1",
+}));
+
+const clock = vi.hoisted(() => ({ now: 0 }));
+vi.mock(
+  "@/features/live-game-session/hooks/live-session-clock-context",
+  () => ({ useLiveSessionClock: () => clock.now }),
+);
+
+vi.mock(
+  "@/features/live-game-session/components/closest-gameplay-panel",
+  async () => {
+    const { WatchOnly: Locked } =
+      await import("@/features/live-game-session/components/watch-only");
+    return {
+      ClosestGameplayPanel: () => (
+        <Locked holderName="سارة">
+          <p>اللوحة</p>
+        </Locked>
+      ),
+    };
+  },
+);
+
+const RESOLVED_AT = "2026-01-01T00:00:10.000Z";
+const T0 = Date.parse(RESOLVED_AT);
+const STUB_KEY = "stub-reveal-mode";
+
+const stub: RevealAdapter = (state) =>
+  state.resolvedAt
+    ? {
+        key: revealKey(STUB_KEY, 1, String(state.resolvedAt)),
+        resolvedAt: String(state.resolvedAt),
+        verdict: "correct",
+        correctAnswer: "الرياض",
+      }
+    : undefined;
+
+const snapshot = (
+  modeKey: string,
+  modeState: Record<string, unknown>,
+  status = "round-active",
+) =>
+  ({
+    sessionId: "session-1",
+    revision: 4,
+    serverTimestamp: RESOLVED_AT,
+    teams: [{ id: "team-alpha", name: "أسود الشمال", active: true }],
+    participants: [],
+    availableActions: [],
+    gameplay: {
+      runtimeId: "runtime-1",
+      sessionId: "session-1",
+      revision: 4,
+      mode: { key: modeKey, version: 1, stateSchemaVersion: 1 },
+      status,
+      availableActions: [],
+      // The moment sits on the live state; a completed snapshot also keeps it on
+      // the round, which is why the layer reads both.
+      activeRound:
+        status === "completed"
+          ? { id: "round-1", sequence: 1, status: "completed", modeState }
+          : undefined,
+      modeState: status === "completed" ? {} : modeState,
+      transitions: [],
+    },
+  }) as unknown as LiveSessionSnapshot;
+
+const tree = (
+  snap: LiveSessionSnapshot,
+  actor: "shared-screen" | "participant",
+) => (
+  <LiveSessionContext.Provider
+    value={
+      {
+        snapshot: snap,
+        connection: "connected",
+        connectionEpoch: 1,
+        presentationReady: vi.fn().mockResolvedValue(undefined),
+        presentationReadySocket: vi.fn().mockResolvedValue(undefined),
+        gameplayCommand: vi.fn().mockResolvedValue(undefined),
+        resync: vi.fn(),
+        sessionId: "session-1",
+      } as never
+    }
+  >
+    <MatchGameplayRenderer actor={actor} />
+  </LiveSessionContext.Provider>
+);
+
+describe("QuestionRevealLayer", () => {
+  beforeEach(() => {
+    REVEAL_ADAPTERS[STUB_KEY] = stub;
+    REVEAL_ADAPTERS.closest = stub;
+    cue.play.mockClear();
+  });
+  afterEach(() => {
+    delete REVEAL_ADAPTERS[STUB_KEY];
+    delete REVEAL_ADAPTERS.closest;
+  });
+
+  it("shows for the beat and hides after it", () => {
+    clock.now = T0 + 1_000;
+    const snap = snapshot(STUB_KEY, { resolvedAt: RESOLVED_AT });
+    const { rerender } = render(tree(snap, "shared-screen"));
+    expect(screen.getByTestId("question-reveal")).toBeTruthy();
+
+    clock.now = T0 + 3_100;
+    rerender(tree(snap, "shared-screen"));
+    expect(screen.queryByTestId("question-reveal")).toBeNull();
+  });
+
+  it("a mount at +2 s shows silently", () => {
+    clock.now = T0 + 2_000;
+    render(
+      tree(snapshot(STUB_KEY, { resolvedAt: RESOLVED_AT }), "shared-screen"),
+    );
+    expect(screen.getByTestId("question-reveal")).toBeTruthy();
+    expect(cue.play).not.toHaveBeenCalled();
+  });
+
+  it("a reveal still shows when the snapshot is already completed", () => {
+    clock.now = T0 + 1_000;
+    render(
+      tree(
+        snapshot(STUB_KEY, { resolvedAt: RESOLVED_AT }, "completed"),
+        "shared-screen",
+      ),
+    );
+    expect(screen.getByTestId("question-reveal")).toBeTruthy();
+  });
+
+  it("a teammate under WatchOnly sees the reveal", () => {
+    clock.now = T0 + 1_000;
+    const { container } = render(
+      tree(snapshot("closest", { resolvedAt: RESOLVED_AT }), "participant"),
+    );
+    expect(container.querySelector("[data-watch-only]")).not.toBeNull();
+    const card = screen.getByTestId("question-reveal");
+    expect(card.closest("[data-watch-only]")).toBeNull();
+  });
+});

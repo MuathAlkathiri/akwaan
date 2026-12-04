@@ -1,0 +1,60 @@
+import type { RevealMoment } from "./reveal-moment";
+
+/**
+ * Reads one resolved question out of one mechanic's own state.
+ *
+ * Each mechanic owns a small pure adapter, so the reveal layer never learns what
+ * a bomb or a clue is. An adapter returns `undefined` for a state that has not
+ * resolved anything yet, and must read only values the server already published
+ * for this viewer: the layer shows what it is given and grades nothing.
+ */
+export type RevealAdapter = (
+  modeState: Record<string, unknown>,
+  ctx: { ownTeamId?: string },
+) => RevealMoment | undefined;
+
+/** The adapters, by mode key. Tasks 4 to 7 register one per mechanic. */
+export const REVEAL_ADAPTERS: Partial<Record<string, RevealAdapter>> = {};
+
+/**
+ * Mechanics that deliberately have no per-question reveal, each with the reason.
+ * A mode key belongs here only by a recorded product decision, never to quiet the
+ * coverage test.
+ */
+export const REVEAL_EXCEPTIONS: Record<string, string> = {
+  "top-5": "truth stays for the end ownership reveal (spec 6c)",
+};
+
+/**
+ * Mechanics the router renders that have no adapter yet and no exception.
+ *
+ * This is a to-do list, not a place to park mechanics: the coverage test keeps
+ * it honest, and Tasks 4 to 7 must shrink it to empty as each adapter lands.
+ */
+export const REVEAL_PENDING: readonly string[] = [
+  "read-your-opponent",
+  "closest",
+  "one-clue",
+  "rakkibha",
+  "combo",
+  "bomb",
+  "marhala",
+  "odd-piece",
+  "laqatha",
+  "ekshifni",
+  "la-tahriqha",
+  "first-note",
+  "moving-xo",
+];
+
+export function readRevealMoment(
+  modeKey: string,
+  modeState: unknown,
+  ctx: { ownTeamId?: string },
+): RevealMoment | undefined {
+  const adapter = REVEAL_ADAPTERS[modeKey];
+  if (!adapter || typeof modeState !== "object" || modeState === null) {
+    return undefined;
+  }
+  return adapter(modeState as Record<string, unknown>, ctx);
+}

@@ -52,6 +52,7 @@ import { ParticipantWaiting } from "./components/participant-waiting";
 import { UnifiedPreflightStage } from "./components/unified-preflight-stage";
 import type { MatchActor } from "./types";
 import { CountdownSurfaceProvider } from "./components/countdown-presentation";
+import { QuestionRevealLayer } from "./components/question-reveal-layer";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { isMatchStageKey } from "./types";
 
@@ -517,7 +518,10 @@ export function MatchGameplayRenderer({ actor }: { actor: MatchActor }) {
       <CountdownSurfaceProvider
         surface={actor === "participant" ? "compact" : "stage"}
       >
-        {renderMechanic(runtime, actor)}
+        <div className="relative flex min-h-0 flex-1 flex-col">
+          {renderMechanic(runtime, actor)}
+          <QuestionRevealLayer runtime={runtime} />
+        </div>
       </CountdownSurfaceProvider>
     </WaitingForNextQuestionProvider>
   );
