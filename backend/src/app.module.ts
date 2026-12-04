@@ -18,6 +18,7 @@ import { ContentEngineModule } from './modules/content-engine/content-engine.mod
 import { ScoringModule } from './modules/scoring/scoring.module';
 import { MatchModule } from './modules/match/match.module';
 import { AdminOverviewModule } from './modules/admin-overview/admin-overview.module';
+import { AdminAuditModule } from './modules/admin-audit/admin-audit.module';
 
 @Module({
   imports: [
@@ -41,6 +42,7 @@ import { AdminOverviewModule } from './modules/admin-overview/admin-overview.mod
     LiveGameSessionsModule,
     MatchModule,
     AdminOverviewModule,
+    AdminAuditModule,
   ],
   controllers: [HealthController, ProxyDiagnosticsController],
 })
