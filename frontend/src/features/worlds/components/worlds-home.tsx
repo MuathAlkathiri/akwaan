@@ -291,7 +291,11 @@ export function WorldsHome() {
 
 function AkwaanHero() {
   return (
-    <section className="relative z-10 flex flex-wrap items-center justify-between gap-x-14 gap-y-12 px-4 pb-10 pt-10 sm:px-8 lg:pb-16 lg:pt-16">
+    // One block in the middle, not two columns pushed to opposite edges: with
+    // `justify-between` on a 1440px container the headline and the logo sat
+    // ~400px apart, and once the type scale shrank the headline the gap read
+    // as a hole in the page.
+    <section className="relative z-10 mx-auto flex w-full max-w-[68rem] flex-wrap items-center justify-center gap-x-16 gap-y-12 px-4 pb-2 pt-10 sm:px-8 lg:pb-4 lg:pt-16">
       {/* Right column. Its inline padding lines the headline up with the header
           logo's edge above it, which is the one alignment the eye checks on a
           page this sparse. */}
