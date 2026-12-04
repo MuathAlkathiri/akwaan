@@ -34,6 +34,7 @@ import {
   type SceneExample,
   type SceneWorldContext,
 } from "./scene-projection";
+import { useBoundedAudio } from "../live-game-session/hooks/use-bounded-audio";
 import { SceneTemplate } from "./scene-template";
 
 const captions = {
@@ -158,6 +159,46 @@ const deviceRoles = {
     ["يشوف النتيجة", "يشوف النتيجة"],
   ],
 } as const;
+
+function FirstNoteAudioDemo({
+  src,
+  attemptSeconds,
+  stealSeconds,
+}: {
+  src: string;
+  attemptSeconds: number;
+  stealSeconds: number;
+}) {
+  const [seconds, setSeconds] = useState<number>();
+  const player = useBoundedAudio({ src, seconds });
+  function play(duration: number) {
+    if (duration !== seconds || !player.current) {
+      setSeconds(duration);
+      return;
+    }
+    player.current.currentTime = 0;
+    void player.current.play().catch(() => {});
+  }
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-2 p-2">
+      <button
+        className="rounded-md border border-current px-3 py-1 text-sm font-bold"
+        type="button"
+        onClick={() => play(attemptSeconds)}
+      >
+        اسمع المحاولة ({attemptSeconds} ث)
+      </button>
+      <button
+        className="rounded-md border border-current px-3 py-1 text-sm font-bold"
+        type="button"
+        onClick={() => play(stealSeconds)}
+      >
+        اسمع السرقة ({stealSeconds} ث)
+      </button>
+      <audio ref={player} src={src} preload="auto" />
+    </div>
+  );
+}
 
 export function GameScene({
   example,
@@ -393,7 +434,20 @@ function Surface({
               {panel}
             </MobileGameplayShell>
           ) : (
-            panel
+            <>
+              {panel}
+              {step === 1 && example.kind === "first-note" && example.audioUrl && (
+                <FirstNoteAudioDemo
+                  src={example.audioUrl}
+                  attemptSeconds={example.outcome.finalBidSeconds}
+                  stealSeconds={
+                    example.bids
+                      .filter((bid) => bid.team === example.outcome.stealTeam)
+                      .at(-1)?.seconds ?? 15
+                  }
+                />
+              )}
+            </>
           )}
         </CountdownSurfaceProvider>
       </LiveSessionClockContext.Provider>

@@ -210,16 +210,16 @@ const PREVIEW_FIRST_NOTE_SCENARIO: FirstNoteTutorialScenario & {
   version: 1,
   prompt: "تعرّفوا على الأغنية من مزاد ثوانٍ قصير.",
   title: "على بالي",
-  clueLabel: "السياق",
-  contextualClue:
-    "أغنية عربية معاصرة بصوت نسائي، من ألبوم حقق انتشاراً واسعاً.",
+  audioUrl: "/tutorial-media/first-note/ala-baly-intro-15s.m4a",
+  clueLabel: "الفنانة",
+  contextualClue: "شيرين عبد الوهاب",
   bids: [
     { team: "team-a", seconds: 8 },
     { team: "team-b", seconds: 5 },
     { team: "team-a", seconds: 3 },
   ],
   acceptedAnswers: ["على بالي"],
-  firstSubmittedAnswer: "ليلة صيف",
+  firstSubmittedAnswer: "مشاعر",
   stealSubmittedAnswer: "على بالي",
   outcome: {
     songCount: 3,

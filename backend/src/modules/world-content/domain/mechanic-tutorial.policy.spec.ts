@@ -652,10 +652,24 @@ describe('generalized mechanic tutorial policy', () => {
       finalBidSeconds: 3,
       auctionWinner: 'team-a',
       stolen: true,
-      points: { 'team-a': 0, 'team-b': 1 },
+      firstCorrectReward: 13,
+      stealReward: 11,
+      points: { 'team-a': 0, 'team-b': 11 },
     });
     expect(validateMechanicTutorialScenario('first-note', firstNote())).toEqual(
       [],
+    );
+  });
+
+  it('accepts bundled tutorial audio and rejects external URLs', () => {
+    const input = firstNote();
+    input.audioUrl = '/tutorial-media/first-note/ala-baly-intro-15s.m4a';
+    expect(validateFirstNoteTutorialScenario(input)).toEqual([]);
+    input.audioUrl = 'https://example.com/song.m4a';
+    expect(validateFirstNoteTutorialScenario(input)).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ code: 'TUTORIAL_FIRST_NOTE_AUDIO_INVALID' }),
+      ]),
     );
   });
 

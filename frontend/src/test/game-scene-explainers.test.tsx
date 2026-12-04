@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   MechanicTutorialRenderer,
   SAMPLE_COMBO_TUTORIAL_SCENARIO,
@@ -209,6 +209,40 @@ describe("GameScene unified explainers", () => {
       expect(phone).toHaveAttribute("data-showing-result", "true");
     }
     expect(screen.queryByText(/فزتم بالمباراة/)).toBeNull();
+  });
+
+  it("bounds tutorial audio at the attempt and steal bids", () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+    const pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+    const audioUrl = "/tutorial-media/first-note/ala-baly-intro-15s.m4a";
+    const view = render(
+      <MechanicTutorialRenderer scenario={{ ...FIRST_NOTE_FIXTURE, audioUrl }} />,
+    );
+    try {
+      expect(view.container.querySelector("audio")).toBeNull();
+      fireEvent.click(screen.getByRole("button", { name: "التالي" }));
+      const audio = view.container.querySelector("audio");
+      if (!audio) throw new Error("Expected shared-screen tutorial audio");
+      expect(audio).toHaveAttribute("src", audioUrl);
+      for (const [label, seconds] of [["المحاولة", 3], ["السرقة", 5]] as const) {
+        fireEvent.click(screen.getByRole("button", { name: new RegExp(label) }));
+        expect(play).toHaveBeenCalled();
+        expect(audio.currentTime).toBe(0);
+        audio.currentTime = seconds + 0.2;
+        fireEvent.timeUpdate(audio);
+        expect(audio.currentTime).toBe(seconds);
+        expect(pause).toHaveBeenCalled();
+        play.mockClear();
+        pause.mockClear();
+      }
+      fireEvent.click(screen.getByRole("button", { name: "التالي" }));
+      expect(view.container.querySelector("audio")).toBeNull();
+      expect(pause).toHaveBeenCalled();
+    } finally {
+      view.unmount();
+      play.mockRestore();
+      pause.mockRestore();
+    }
   });
 
   it("renders first-note through GameScene with a bid slider and UnifiedChallengeResultStage on step 3", () => {
