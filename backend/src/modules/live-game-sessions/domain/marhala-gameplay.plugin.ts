@@ -15,6 +15,7 @@ import {
 } from './gameplay-mode.plugin';
 import { InteractionActorProjection } from './gameplay-interaction.plugin';
 import { LiveSessionDomainError } from './live-session.errors';
+import { clockStartAfterReveal } from './resolution-pacing';
 import {
   MARHALA_DIFFICULTIES,
   MARHALA_FINISH_POSITION,
@@ -1002,7 +1003,10 @@ export const MARHALA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     runtimeState.phase === 'question' ? [{ capability: 'shared' }] : undefined,
   activatePresentation: (state, now) => {
     if (state.phase !== 'question' || state.deadlineAt) return state;
-    return validateRuntime({ ...state, deadlineAt: deadlineFor(now) });
+    // The previous turn's reveal is still up on the room's screen for a beat,
+    // so the next clock starts when it comes down, never under it.
+    const start = clockStartAfterReveal(now, turnsOf(state).at(-1)?.resolvedAt);
+    return validateRuntime({ ...state, deadlineAt: deadlineFor(start) });
   },
   /**
    * Only the questions actually put in front of a team.

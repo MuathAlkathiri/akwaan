@@ -9,9 +9,11 @@ import {
 } from './marhala-gameplay.plugin';
 import {
   MARHALA_FINISH_POSITION,
+  MARHALA_QUESTION_SECONDS,
   MARHALA_START_POSITION,
   MarhalaDifficulty,
 } from './marhala-board';
+import { RESOLUTION_REVEAL_MS } from './resolution-pacing';
 import { GameplayModeState } from './gameplay-mode.plugin';
 import {
   assignNextTeamActionOrHold,
@@ -672,6 +674,42 @@ describe('المرحلة gameplay', () => {
         commandType: MARHALA_COMMANDS.expireQuestion,
         activePhases: ['question'],
       });
+    });
+
+    it("marhala: the next question's deadline starts after the reveal beat", () => {
+      // Team A misses at NOW; team B's question is presented one second later,
+      // while the reveal card is still up on the room's screen. The clock is
+      // the server's, so a phone that reconnects mid-beat cannot open it early.
+      const missed = send(
+        MARHALA_COMMANDS.submitAnswer,
+        opened('hard', at(5)),
+        {
+          answer: 'إجابة خاطئة',
+        },
+      ).runtimeState;
+      const open = opened('easy', missed);
+      const activate = (at: Date) =>
+        MARHALA_GAMEPLAY_PLUGIN.activatePresentation!(open, at, {
+          sessionId: 's1',
+          runtimeId: 'runtime-1',
+          now: at,
+        }) as GameplayModeState;
+      const presented = activate(new Date(NOW.getTime() + 1_000));
+      expect(presented.deadlineAt).toBe(
+        new Date(
+          NOW.getTime() +
+            RESOLUTION_REVEAL_MS +
+            MARHALA_QUESTION_SECONDS * 1000,
+        ).toISOString(),
+      );
+
+      // Presented after the beat is over, the clock starts when it opens.
+      const late = new Date(NOW.getTime() + 10_000);
+      expect(activate(late).deadlineAt).toBe(
+        new Date(
+          late.getTime() + MARHALA_QUESTION_SECONDS * 1000,
+        ).toISOString(),
+      );
     });
 
     it('leaves the difficulty decision unclocked', () => {
