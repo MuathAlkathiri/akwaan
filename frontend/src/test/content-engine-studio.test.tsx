@@ -777,9 +777,9 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     await waitFor(() => expect(preflight).toHaveBeenCalledTimes(2));
     await act(async () => pending[1](mockPreflightResponse({ totalEstimatedSar: 0.4, planDigest: "new-plan" })));
     expect(screen.getByTestId("button-submit-job")).toHaveTextContent("4 أسئلة");
-    expect(screen.getByTestId("button-submit-job")).toHaveTextContent("— ٠٫٤ ر.س");
+    expect(screen.getByTestId("button-submit-job")).toHaveTextContent("— 0.4 ر.س");
     await act(async () => pending[0](mockPreflightResponse({ totalEstimatedSar: 0.9, planDigest: "old-plan" })));
-    expect(screen.getByTestId("button-submit-job")).toHaveTextContent("— ٠٫٤ ر.س");
+    expect(screen.getByTestId("button-submit-job")).toHaveTextContent("— 0.4 ر.س");
   });
 
   // The confirmation dialog was removed on 2026-11-28 by the owner: it

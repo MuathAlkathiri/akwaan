@@ -31,7 +31,7 @@ import { InventoryMatrix, InventorySummary, buildInventoryMatrix } from "./inven
 import { playersLeftLabel, usePlayersLeft } from "@/features/dashboard/players-left";
 import { DIFFICULTY_LABELS, extractApiError } from "./job-status-helpers";
 
-const ar = (value: number) => value.toLocaleString("ar-SA");
+const ar = (value: number) => value.toLocaleString("en-US");
 
 const rowId = (row: { worldKey: string; scopeKey: string; mechanicKey: string }) =>
   `${row.worldKey}/${row.scopeKey}/${row.mechanicKey}`;
@@ -376,8 +376,7 @@ function InventoryRow({
           ) : (
             <>
               <p className="font-display text-h2 font-black leading-none text-brand-navy">
-                {/* Arabic zero is a dot; spelled out it cannot be misread. */}
-                {row.approved === 0 ? "صفر" : ar(row.approved)}
+                {ar(row.approved)}
               </p>
               <p className="mt-1 text-caption text-brand-slate">معتمد</p>
             </>

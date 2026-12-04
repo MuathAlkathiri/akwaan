@@ -2940,7 +2940,7 @@ export function ContentEngineReviewWorkspace() {
                     </span>
                     <span className="text-muted-foreground">
                       {event.actorEmail} ·{" "}
-                      {new Date(event.occurredAt).toLocaleString("ar-SA")}
+                      {new Date(event.occurredAt).toLocaleString("ar-SA-u-ca-gregory-nu-latn", { dateStyle: "medium", timeStyle: "short" })}
                     </span>
                   </div>
                   {(event.explanation || event.reasonCode) && (

@@ -116,7 +116,7 @@ describe("engine blockers", () => {
 
   it("adds the cost to the generate button only when there is a cost", async () => {
     const { costSuffix } = await import("@/features/content-engine-review/engine-blockers");
-    expect(costSuffix(0.8)).toBe(" — ٠٫٨ ر.س");
+    expect(costSuffix(0.8)).toBe(" — 0.8 ر.س");
     expect(costSuffix(0)).toBe("");
     expect(costSuffix(undefined)).toBe("");
     expect(costSuffix(Number.NaN)).toBe("");

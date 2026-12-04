@@ -124,11 +124,11 @@ export function EngineBlocker({
 
 /**
  * The generate button's cost, as a suffix only when there is one:
- * «— ٠٫٨ ر.س». A free batch carries no suffix at all.
+ * «— 0.8 ر.س». A free batch carries no suffix at all.
  */
 export function costSuffix(sar: number | null | undefined): string {
   if (typeof sar !== "number" || !Number.isFinite(sar) || sar <= 0) return "";
-  const amount = sar.toLocaleString("ar-SA", {
+  const amount = sar.toLocaleString("en-US", {
     minimumFractionDigits: 0,
     maximumFractionDigits: sar < 0.01 ? 3 : 2,
   });

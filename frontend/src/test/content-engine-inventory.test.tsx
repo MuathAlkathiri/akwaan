@@ -59,7 +59,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("«عبّي ٢٠»", () => {
+describe("«عبّي 20»", () => {
   it("prices the batch, submits the priced plan with one intent, runs it and spends the intent", async () => {
     const pre = vi.spyOn(api, "preflightJob").mockResolvedValue(preflight());
     const submit = vi.spyOn(api, "submitJob").mockResolvedValue({ jobId: "job-1", created: true, contextHash: "c" });
@@ -164,8 +164,8 @@ const row = (overrides: Partial<api.EngineInventoryRow> = {}): api.EngineInvento
 
 describe("inventory row progress", () => {
   it("speaks the row's state the way the owner reads it", () => {
-    expect(rowProgress(row({ latestJob: job() }))?.text).toBe("جارٍ التوليد… ٧ من ٢٠");
-    expect(rowProgress(row({ latestJob: job({ phase: "stalled", stalled: true }) }))?.text).toBe("توقف التوليد عند ٧ من ٢٠");
+    expect(rowProgress(row({ latestJob: job() }))?.text).toBe("جارٍ التوليد… 7 من 20");
+    expect(rowProgress(row({ latestJob: job({ phase: "stalled", stalled: true }) }))?.text).toBe("توقف التوليد عند 7 من 20");
     const failed = rowProgress(
       row({ latestJob: job({ phase: "failed", status: "failed", lastError: { code: "PROVIDER_TIMEOUT", message: "المزوّد ما رد في الوقت.", fix: null, raw: "timeout" } }) }),
     );
@@ -258,20 +258,20 @@ describe("inventory screen", () => {
     const first = await openCell();
     expect(first).toHaveTextContent("هجوم العمالقة · اقرأ خصمك");
     expect(first).toHaveTextContent("عالم الأنمي");
-    expect(within(first).getByTestId("inventory-approved")).toHaveTextContent("٣");
-    expect(within(first).getByTestId("inventory-fill")).toHaveTextContent("عبّي ٢٠");
+    expect(within(first).getByTestId("inventory-approved")).toHaveTextContent("3");
+    expect(within(first).getByTestId("inventory-fill")).toHaveTextContent("عبّي 20");
     expect(within(first).getByTestId("inventory-fill")).not.toHaveTextContent("ر.س");
 
     const unread = await openCell("anime/aot/closest");
     expect(unread).toHaveTextContent("⚠️ بلا اسم معروض · ⚠️ بلا اسم معروض");
     expect(within(unread).getByTestId("inventory-approved")).toHaveTextContent("تعذّر العد");
-    expect(within(unread).getByTestId("inventory-approved")).not.toHaveTextContent("صفر");
+    expect(within(unread).getByTestId("inventory-approved")).not.toHaveTextContent("0");
   });
 
-  it("spells out an empty row instead of the Arabic zero dot", async () => {
+  it("shows an empty row as 0, in Western digits like every count", async () => {
     renderPanel(inventory([row({ approved: 0 })]));
     const r = await openCell();
-    expect(within(r).getByTestId("inventory-approved")).toHaveTextContent("صفر");
+    expect(within(r).getByTestId("inventory-approved")).toHaveTextContent(/^0معتمد$/);
   });
 
   it("loads one World at a time: the first by name, then the one last chosen", async () => {
@@ -289,7 +289,7 @@ describe("inventory screen", () => {
   it("changes the row in place while a fill runs, and disables a second fill", async () => {
     renderPanel(inventory([row({ latestJob: job() })]));
     const r = await openCell();
-    expect(within(r).getByTestId("inventory-progress")).toHaveTextContent("جارٍ التوليد… ٧ من ٢٠");
+    expect(within(r).getByTestId("inventory-progress")).toHaveTextContent("جارٍ التوليد… 7 من 20");
     expect(within(r).getByTestId("inventory-fill")).toBeDisabled();
   });
 
@@ -317,7 +317,7 @@ describe("inventory screen", () => {
   it("opens review on what waits for a decision", async () => {
     const onOpenReview = renderPanel(inventory([row({ awaitingReview: 12 })]));
     const open = within(await openCell()).getByTestId("inventory-open-review");
-    expect(open).toHaveTextContent("١٢ ينتظرون قرارك");
+    expect(open).toHaveTextContent("12 ينتظرون قرارك");
     fireEvent.click(open);
     expect(onOpenReview).toHaveBeenCalledWith({ worldKey: "anime", scopeKey: "aot", jobId: "" });
   });
@@ -327,7 +327,7 @@ describe("inventory screen", () => {
     renderPanel(inventory([row()]));
     const fill = within(await openCell()).getByTestId("inventory-fill");
     fireEvent.focus(fill);
-    await waitFor(() => expect(fill).toHaveTextContent("عبّي ٢٠ — ٠٫٨ ر.س"));
+    await waitFor(() => expect(fill).toHaveTextContent("عبّي 20 — 0.8 ر.س"));
   });
 
   it("explains an engine that cannot generate, and blocks every fill", async () => {
@@ -385,21 +385,21 @@ describe("inventory table", () => {
       ]),
     );
     const empty = await screen.findByTestId("inventory-cell-anime/aot/ryo");
-    expect(empty).toHaveTextContent("صفر");
+    expect(empty).toHaveTextContent(/^0/);
     expect(empty).toHaveTextContent("فشل");
-    expect(screen.getByTestId("inventory-cell-anime/aot/closest")).toHaveTextContent("١٢");
-    expect(screen.getByTestId("inventory-cell-anime/aot/closest")).toHaveTextContent("٢٠ للمراجعة");
-    expect(screen.getByTestId("inventory-cell-anime/op/ryo")).toHaveTextContent("يولّد ٧/٢٠");
+    expect(screen.getByTestId("inventory-cell-anime/aot/closest")).toHaveTextContent("12");
+    expect(screen.getByTestId("inventory-cell-anime/aot/closest")).toHaveTextContent("20 للمراجعة");
+    expect(screen.getByTestId("inventory-cell-anime/op/ryo")).toHaveTextContent("يولّد 7/20");
     expect(screen.queryByTestId("inventory-cell-anime/op/closest")).toBeNull();
     expect(screen.getByTestId("inventory-matrix")).toHaveTextContent("—");
     expect(screen.queryByTestId("inventory-row-anime/aot/ryo")).toBeNull();
 
     const summary = screen.getByTestId("inventory-summary");
-    expect(summary).toHaveTextContent("١ خانة فاضية");
-    expect(summary).toHaveTextContent("١ يولّد الحين");
-    expect(summary).toHaveTextContent("١ فشل");
-    expect(summary).toHaveTextContent("٢ خانة تحت ٦٠");
-    expect(screen.getByTestId("inventory-cell-anime/aot/closest")).toHaveTextContent("ناقص · الهدف ٦٠");
+    expect(summary).toHaveTextContent("1 خانة فاضية");
+    expect(summary).toHaveTextContent("1 يولّد الحين");
+    expect(summary).toHaveTextContent("1 فشل");
+    expect(summary).toHaveTextContent("2 خانة تحت 60");
+    expect(screen.getByTestId("inventory-cell-anime/aot/closest")).toHaveTextContent("ناقص · الهدف 60");
     fireEvent.click(within(summary).getByTestId("inventory-summary-review"));
     expect(onOpenReview).toHaveBeenCalledWith({ worldKey: "anime", scopeKey: "", jobId: "" });
   });
