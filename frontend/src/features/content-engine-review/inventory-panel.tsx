@@ -44,7 +44,7 @@ const readRememberedWorld = (): string => {
 };
 
 const FIELD =
-  "w-full min-w-0 rounded-[10px] border-2 border-brand-navy bg-white px-3 py-2 text-sm text-brand-navy";
+  "w-full min-w-0 rounded-[10px] border-2 border-brand-navy bg-white px-3 py-2 text-small text-brand-navy";
 
 /** What the row says about its latest batch, in one line. */
 export function rowProgress(
@@ -124,15 +124,15 @@ export function InventoryPanel({
     <section className="space-y-4" data-testid="inventory-panel" aria-labelledby="inventory-heading">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 id="inventory-heading" className="font-display text-2xl font-black text-brand-navy">
+          <h2 id="inventory-heading" className="font-display text-h3 font-black text-brand-navy">
             المخزون
           </h2>
-          <p className="text-sm text-brand-slate">
+          <p className="text-small text-brand-slate">
             كم سؤال معتمد عندك لكل نطاق وتحدي. اضغط أي خانة عشان تعبّيها.
           </p>
         </div>
         <div className="flex items-end gap-2">
-          <label className="flex min-w-[12rem] flex-col gap-1 text-xs font-bold text-brand-navy">
+          <label className="flex min-w-[12rem] flex-col gap-1 text-caption font-bold text-brand-navy">
             العالم
             <select
               aria-label="العالم"
@@ -187,13 +187,13 @@ export function InventoryPanel({
       )}
 
       {options.isSuccess && !worlds.length && (
-        <p className="rounded-xl border-2 border-brand-navy bg-white p-6 text-center text-sm text-brand-slate" data-testid="inventory-no-worlds">
+        <p className="rounded-xl border-2 border-brand-navy bg-white p-6 text-center text-small text-brand-slate" data-testid="inventory-no-worlds">
           ما فيه عالم يقدر المحرك يولّد له الحين.
         </p>
       )}
 
       {data && data.rows.length === 0 && (
-        <p className="rounded-xl border-2 border-brand-navy bg-white p-6 text-center text-sm text-brand-slate" data-testid="inventory-empty">
+        <p className="rounded-xl border-2 border-brand-navy bg-white p-6 text-center text-small text-brand-slate" data-testid="inventory-empty">
           ما فيه نطاق ومكانيكا يقدر المحرك يولّد لهم في هذا العالم.
         </p>
       )}
@@ -223,11 +223,11 @@ export function InventoryPanel({
       )}
 
       {data && data.unreadable.length > 0 && (
-        <details className="rounded-xl border-2 border-brand-navy bg-white p-4 text-sm text-brand-navy" data-testid="inventory-unreadable">
+        <details className="rounded-xl border-2 border-brand-navy bg-white p-4 text-small text-brand-navy" data-testid="inventory-unreadable">
           <summary className="cursor-pointer font-bold">
             {ar(data.unreadable.length)} {data.unreadable.length === 1 ? "نطاق" : "نطاقات"} ما قدرنا نعدّ أسئلتها
           </summary>
-          <ul className="mt-2 space-y-1 text-xs">
+          <ul className="mt-2 space-y-1 text-caption">
             {data.unreadable.map((item) => (
               <li key={`${item.worldKey}/${item.scopeKey}`}>
                 <span className="font-bold">{names.scope(item.scopeKey, item.worldKey) ?? MISSING_DISPLAY_NAME}</span>{" "}
@@ -346,10 +346,10 @@ function InventoryRow({
     >
       <div className="flex flex-wrap items-start gap-4">
         <div className="min-w-[13rem] flex-1">
-          <p className="text-base font-bold text-brand-navy">
+          <p className="text-body font-bold text-brand-navy">
             {scopeName} · {mechanicName}
           </p>
-          <p className="text-xs text-brand-slate">{worldName ?? MISSING_DISPLAY_NAME}</p>
+          <p className="text-caption text-brand-slate">{worldName ?? MISSING_DISPLAY_NAME}</p>
         </div>
 
         <div className="text-center" data-testid="inventory-approved">
@@ -359,7 +359,7 @@ function InventoryRow({
             </AdminStatusChip>
           ) : (
             <>
-              <p className="font-display text-3xl font-black leading-none text-brand-navy">
+              <p className="font-display text-h2 font-black leading-none text-brand-navy">
                 {/* Arabic zero is a dot; spelled out it cannot be misread. */}
                 {row.approved === 0 ? "صفر" : ar(row.approved)}
               </p>
@@ -414,7 +414,7 @@ function InventoryRow({
             />
           ) : (
             <div className="space-y-1.5">
-              <p className={`text-sm font-semibold ${progress.tone === "stalled" ? "text-brand-bronze" : "text-brand-navy"}`} role="status">
+              <p className={`text-small font-semibold ${progress.tone === "stalled" ? "text-brand-bronze" : "text-brand-navy"}`} role="status">
                 {progress.text}
               </p>
               <div className="h-2 overflow-hidden rounded-full bg-brand-wash" aria-hidden>
@@ -435,13 +435,13 @@ function InventoryRow({
       )}
 
       <details
-        className="mt-3 text-sm text-brand-navy"
+        className="mt-3 text-small text-brand-navy"
         data-testid="inventory-choices"
         onToggle={(event) => setChoicesOpen((event.target as HTMLDetailsElement).open)}
       >
-        <summary className="cursor-pointer text-xs font-bold text-brand-slate">خيارات</summary>
+        <summary className="cursor-pointer text-caption font-bold text-brand-slate">خيارات</summary>
         <div className="mt-3 grid gap-3 md:grid-cols-2">
-          <label className="flex flex-col gap-1 text-xs font-bold md:col-span-2">
+          <label className="flex flex-col gap-1 text-caption font-bold md:col-span-2">
             توجيه للدفعة (اختياري)
             <textarea
               className={FIELD}
@@ -456,7 +456,7 @@ function InventoryRow({
             />
           </label>
           {scopeMechanic?.supportsDifficultySelection && (
-            <label className="flex flex-col gap-1 text-xs font-bold">
+            <label className="flex flex-col gap-1 text-caption font-bold">
               الصعوبة
               <select
                 className={`${FIELD} h-10 py-0`}
@@ -475,15 +475,15 @@ function InventoryRow({
             </label>
           )}
           <fieldset className="md:col-span-2">
-            <legend className="text-xs font-bold">العائلات (بلا اختيار: المحرك يوزّع بنفسه)</legend>
-            {families.isLoading && <p className="text-xs text-brand-slate">جارٍ التحميل…</p>}
+            <legend className="text-caption font-bold">العائلات (بلا اختيار: المحرك يوزّع بنفسه)</legend>
+            {families.isLoading && <p className="text-caption text-brand-slate">جارٍ التحميل…</p>}
             <div className="mt-1 flex flex-wrap gap-2">
               {families.data?.families.map((family) => {
                 const checked = choices.familyKeys?.includes(family.familyKey) ?? false;
                 return (
                   <label
                     key={family.familyKey}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-brand-navy px-3 py-1 text-xs ${checked ? "bg-brand-lavender" : "bg-white"}`}
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-brand-navy px-3 py-1 text-caption ${checked ? "bg-brand-lavender" : "bg-white"}`}
                   >
                     <input
                       type="checkbox"

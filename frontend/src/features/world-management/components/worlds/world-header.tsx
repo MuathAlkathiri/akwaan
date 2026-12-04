@@ -42,7 +42,7 @@ export function WorldHeader({
             <EntityStatusBadge status={world.status} />
             <ReadinessBadge readiness={world.readiness?.readiness} />
           </div>
-          <WorldStats world={world} variant="detailed" className="text-sm" />
+          <WorldStats world={world} variant="detailed" className="text-small" />
         </div>
         <div className="flex items-center gap-2">
           <AdminButton variant="primary" onClick={() => setEditOpen(true)}>

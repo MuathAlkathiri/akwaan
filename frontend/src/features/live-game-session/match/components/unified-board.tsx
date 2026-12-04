@@ -242,7 +242,7 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
                     slot's circle instead of mirroring it. */}
                 <h2
                   aria-hidden
-                  className="font-display mt-1 text-center text-xl font-extrabold text-[hsl(var(--brand-navy))] sm:text-2xl"
+                  className="font-display mt-1 text-center text-h3 font-extrabold text-[hsl(var(--brand-navy))]"
                 >
                   {occurrence.worldName ?? "عالم"}
                 </h2>
@@ -275,7 +275,7 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
           data-testid="board-progress-pill"
           className="mt-auto inline-flex min-h-10 shrink-0 items-center self-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-5 text-body font-bold text-[hsl(var(--brand-navy))]"
         >
-          <span className="me-1.5 text-xl font-extrabold">
+          <span className="me-1.5 text-h3 font-extrabold">
             {board.completedPositionCount}
           </span>
           من {board.totalPositionCount} مكتملة
@@ -283,7 +283,7 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
       )}
 
       {!isController && board.positions.length > 0 && (
-        <p className="surface-card p-4 text-center text-sm text-muted-foreground">
+        <p className="surface-card p-4 text-center text-small text-muted-foreground">
           بانتظار المتحكّم لاختيار التحدي التالي.
         </p>
       )}

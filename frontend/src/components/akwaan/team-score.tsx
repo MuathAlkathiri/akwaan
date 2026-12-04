@@ -53,9 +53,9 @@ export function TeamScore({
       <div className="min-w-0">
         <p
           className={cn(
-            "truncate font-black leading-tight",
+            "truncate font-black leading-heading",
             identity.text,
-            size === "sm" ? "text-xs" : "text-sm",
+            size === "sm" ? "text-small" : "text-small",
           )}
         >
           {name}
@@ -74,7 +74,7 @@ export function TeamScore({
       <span
         className={cn(
           "akwaan-numeral ms-auto font-black leading-none text-foreground",
-          size === "lg" ? "text-4xl" : size === "sm" ? "text-lg" : "text-2xl",
+          size === "lg" ? "text-h2" : size === "sm" ? "text-lead" : "text-h3",
         )}
       >
         {score}

@@ -87,7 +87,7 @@ export function AnswerAliasesScreen() {
         }
       />
 
-      <AdminCard className="mb-4 bg-brand-wash text-sm leading-relaxed" data-testid="aliases-scope-note">
+      <AdminCard className="mb-4 bg-brand-wash text-small leading-prose" data-testid="aliases-scope-note">
         تشتغل في الأسئلة اللي يكتب فيها اللاعب الإجابة بنفسه (تحدي «المرحلة»). الفروق البسيطة مثل
         الهمزات والتاء المربوطة و«ال» التعريف تنحسب لحالها، فما تحتاج تكتبها هنا — هنا للأسماء
         المختلفة فعلاً: «رونالدو» و«كريستيانو» و«CR7».
@@ -203,11 +203,11 @@ function Forms({ alias }: { alias: AnswerAlias }) {
   const rest = alias.forms.filter((form) => form !== main);
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      <span className="rounded-full border-2 border-brand-navy bg-brand-lavender px-2.5 py-0.5 text-sm font-bold">
+      <span className="rounded-full border-2 border-brand-navy bg-brand-lavender px-2.5 py-0.5 text-small font-bold">
         {main}
       </span>
       {rest.map((form) => (
-        <span key={form} className="rounded-full border border-brand-navy bg-white px-2.5 py-0.5 text-sm">
+        <span key={form} className="rounded-full border border-brand-navy bg-white px-2.5 py-0.5 text-small">
           {form}
         </span>
       ))}
@@ -285,7 +285,7 @@ function AliasDrawer({
           )}
         </AdminField>
         {touched && problems.length > 0 && (
-          <ul className="space-y-1 rounded-xl border border-brand-navy bg-brand-coral-tint p-3 text-sm font-semibold" role="alert">
+          <ul className="space-y-1 rounded-xl border border-brand-navy bg-brand-coral-tint p-3 text-small font-semibold" role="alert">
             {problems.map((problem) => (
               <li key={problem}>{problem}</li>
             ))}

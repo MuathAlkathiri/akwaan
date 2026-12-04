@@ -125,7 +125,7 @@ function parsed<T>(value: unknown, fallback: T): T {
 }
 
 const STEP_BUTTON =
-  "grid size-12 flex-none place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white text-2xl font-bold text-[hsl(var(--brand-navy))] active:bg-brand-lavender";
+  "grid size-12 flex-none place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white text-h3 font-bold text-[hsl(var(--brand-navy))] active:bg-brand-lavender";
 
 export function ClosestGameplayPanel({
   runtime,
@@ -332,7 +332,7 @@ export function ClosestGameplayPanel({
         <h2
           className={
             phone
-              ? "text-center font-display text-xl font-extrabold leading-relaxed text-[hsl(var(--brand-navy))]"
+              ? "text-center font-display text-h3 font-extrabold leading-prose text-[hsl(var(--brand-navy))]"
               : "font-display text-display font-extrabold leading-heading text-[hsl(var(--brand-navy))]"
           }
         >
@@ -368,7 +368,7 @@ export function ClosestGameplayPanel({
               <div className="flex flex-1 flex-col items-center justify-center gap-3.5">
                 <label
                   htmlFor="closest-estimate"
-                  className="text-sm font-semibold text-brand-slate"
+                  className="text-small font-semibold text-brand-slate"
                 >
                   تقدير فريقكم
                 </label>
@@ -385,11 +385,11 @@ export function ClosestGameplayPanel({
                         aria-live="polite"
                         data-testid="closest-value-bubble"
                         className={cn(
-                          "min-w-[150px] max-w-full rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 py-1.5 text-center font-bold leading-tight text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
+                          "min-w-[150px] max-w-full rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 py-1.5 text-center font-bold leading-heading text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
                           item.slider.mode === "numeric-range" &&
                             bubbleText.length <= 8
-                            ? "akwaan-numeral text-6xl"
-                            : "text-2xl",
+                            ? "akwaan-numeral text-display"
+                            : "text-h3",
                         )}
                       >
                         {colourQuestion && (
@@ -405,7 +405,7 @@ export function ClosestGameplayPanel({
                         {bubbleText}
                       </output>
                     ) : (
-                      <p className="min-w-[150px] rounded-[20px] border-[3px] border-dashed border-brand-dash bg-white px-6 py-4 text-center text-base font-bold text-brand-plum">
+                      <p className="min-w-[150px] rounded-[20px] border-[3px] border-dashed border-brand-dash bg-white px-6 py-4 text-center text-body font-bold text-brand-plum">
                         {colourQuestion
                           ? "اسحبوا للّون اللي تتذكرونه"
                           : "حرّكوا المؤشر"}
@@ -545,7 +545,7 @@ export function ClosestGameplayPanel({
                     onChange={(event) => setEstimate(event.target.value)}
                     placeholder="0"
                     data-testid="closest-estimate-input"
-                    className="akwaan-numeral h-20 rounded-[var(--radius)] border-2 text-center text-4xl font-black tracking-wide focus-visible:border-brand-gold"
+                    className="akwaan-numeral h-20 rounded-[var(--radius)] border-2 text-center text-h2 font-black tracking-wide focus-visible:border-brand-gold"
                   />
                 )}
               </div>
@@ -555,7 +555,7 @@ export function ClosestGameplayPanel({
                   disabled={sending || !hasEstimate}
                   onClick={submitEstimate}
                   data-testid="closest-submit"
-                  className="min-h-[62px] w-full rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 font-display text-xl font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform duration-fast active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_3px_0_hsl(var(--brand-navy))] disabled:cursor-not-allowed disabled:opacity-55 disabled:shadow-none"
+                  className="min-h-[62px] w-full rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform duration-fast active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_3px_0_hsl(var(--brand-navy))] disabled:cursor-not-allowed disabled:opacity-55 disabled:shadow-none"
                 >
                   {sending ? "نرسلها…" : "إرسال الإجابة"}
                 </button>
@@ -608,7 +608,7 @@ export function ClosestGameplayPanel({
             {phone && ownSubmittedValue !== undefined && item?.slider && (
               <div className="w-full max-w-sm space-y-2 rounded-[var(--radius)] bg-[#fff6df] p-4 text-[#10253f]">
                 {item.slider.mode === "numeric-range" && (
-                  <p className="akwaan-numeral text-center text-2xl font-black">
+                  <p className="akwaan-numeral text-center text-h3 font-black">
                     {formatValue(ownSubmittedValue)}
                   </p>
                 )}
@@ -634,7 +634,7 @@ export function ClosestGameplayPanel({
             <p
               className={
                 phone
-                  ? "text-base font-black text-foreground"
+                  ? "text-body font-black text-foreground"
                   : "rounded-[var(--radius)] bg-muted p-4 text-center font-bold text-muted-foreground"
               }
             >
@@ -647,7 +647,7 @@ export function ClosestGameplayPanel({
                 : `${nameOf(assigned[actorTeamId])} يرسل إجابة الفريق`}
             </p>
             {phone && ownSubmitted && (
-              <p className="text-sm font-bold text-muted-foreground">
+              <p className="text-small font-bold text-muted-foreground">
                 بانتظار الفريق الثاني…
               </p>
             )}
@@ -662,7 +662,7 @@ export function ClosestGameplayPanel({
             className="akwaan-rise flex flex-1 flex-col items-center justify-center gap-2 text-center"
             data-testid="closest-phone-reveal"
           >
-            <p className="text-xs font-black text-muted-foreground">
+            <p className="text-small font-black text-muted-foreground">
               {colourQuestion
                 ? "اللون الصحيح"
                 : item?.slider?.mode === "between-anchors"
@@ -678,7 +678,7 @@ export function ClosestGameplayPanel({
                 style={{ background: hueColour(result.correctValue) }}
               />
             ) : (
-              <p className="akwaan-numeral text-5xl font-black text-foreground">
+              <p className="akwaan-numeral text-display font-black text-foreground">
                 {item?.slider?.mode === "between-anchors"
                   ? "على المقياس"
                   : item?.slider
@@ -686,14 +686,14 @@ export function ClosestGameplayPanel({
                     : result.correctValue}
               </p>
             )}
-            <p className="text-base font-black text-foreground">
+            <p className="text-body font-black text-foreground">
               {result.tie
                 ? "تعادل"
                 : result.decidedBy === "first-answer"
                   ? `نفس المسافة، و${teamName(result.winnerTeamId!)} جاوب أسرع`
                   : `${teamName(result.winnerTeamId!)} كان الأقرب`}
             </p>
-            <p className="text-sm font-bold text-muted-foreground">
+            <p className="text-small font-bold text-muted-foreground">
               التفاصيل على الشاشة.
             </p>
           </section>
@@ -705,7 +705,7 @@ export function ClosestGameplayPanel({
             data-testid="closest-item-reveal"
           >
             <div className="rounded-[var(--radius)] bg-primary px-5 py-4 text-primary-foreground">
-              <p className="text-sm font-bold opacity-80">
+              <p className="text-small font-bold opacity-80">
                 {colourQuestion
                   ? "اللون الصحيح"
                   : item?.slider?.mode === "between-anchors"
@@ -721,7 +721,7 @@ export function ClosestGameplayPanel({
                   style={{ background: hueColour(result.correctValue) }}
                 />
               ) : (
-                <p className="akwaan-numeral text-4xl font-black">
+                <p className="akwaan-numeral text-h2 font-black">
                   {item?.slider?.mode === "between-anchors"
                     ? "على المقياس"
                     : item?.slider
@@ -731,7 +731,7 @@ export function ClosestGameplayPanel({
               )}
             </div>
             <p
-              className="text-xl font-black"
+              className="text-h3 font-black"
               data-testid="closest-round-outcome"
             >
               {result.tie
@@ -796,7 +796,7 @@ export function ClosestGameplayPanel({
                 <div
                   dir="ltr"
                   className={cn(
-                    "mt-5 flex justify-between gap-3 text-xs font-black",
+                    "mt-5 flex justify-between gap-3 text-small font-black",
                     colourQuestion && "hidden",
                   )}
                 >
@@ -845,7 +845,7 @@ export function ClosestGameplayPanel({
                       />
                       {teamName(teamId)}
                     </p>
-                    <p className="akwaan-numeral mt-1 text-3xl font-black">
+                    <p className="akwaan-numeral mt-1 text-h2 font-black">
                       {result.answers[teamId] === null ? (
                         "—"
                       ) : colourQuestion ? (
@@ -866,7 +866,7 @@ export function ClosestGameplayPanel({
                         result.answers[teamId]
                       )}
                     </p>
-                    <p className="text-sm font-bold text-brand-plum">
+                    <p className="text-small font-bold text-brand-plum">
                       {item?.slider?.mode === "between-anchors"
                         ? "على المقياس المشترك"
                         : result.distances[teamId] === null
@@ -900,7 +900,7 @@ export function ClosestGameplayPanel({
                 {itemIndex === 2 ? "عرض نتيجة التحدي" : "السؤال التالي"}
               </Button>
             ) : (
-              <p className="text-sm font-bold text-muted-foreground">
+              <p className="text-small font-bold text-muted-foreground">
                 بانتظار المضيف للمتابعة…
               </p>
             )}

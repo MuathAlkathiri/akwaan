@@ -115,7 +115,7 @@ export function WorldsVisual() {
               </span>
 
               {selected && (
-                <span className="absolute -top-1 right-2 z-10 grid size-8 place-items-center rounded-full border-2 border-[hsl(var(--brand-gold))] bg-[hsl(var(--brand-navy))] text-sm font-black text-white shadow-[0_7px_18px_rgba(24,16,54,.32)]">
+                <span className="absolute -top-1 right-2 z-10 grid size-8 place-items-center rounded-full border-2 border-[hsl(var(--brand-gold))] bg-[hsl(var(--brand-navy))] text-small font-black text-white shadow-[0_7px_18px_rgba(24,16,54,.32)]">
                   <span className="akwaan-numeral">{order}</span>
                 </span>
               )}
@@ -133,7 +133,7 @@ export function WorldsVisual() {
             <span className="flex flex-col items-center gap-0.5 text-center">
               <span
                 className={cn(
-                  "text-sm font-black",
+                  "text-small font-black",
                   selected
                     ? "text-[hsl(var(--brand-navy))]"
                     : "text-[hsl(var(--brand-navy)/.62)]",

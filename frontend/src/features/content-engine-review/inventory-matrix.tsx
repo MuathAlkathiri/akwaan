@@ -110,7 +110,7 @@ function CellFace({ row }: { row: EngineInventoryRow }) {
   const job = row.latestJob;
   return (
     <>
-      <span className="font-display text-2xl font-black leading-none">
+      <span className="font-display text-h3 font-black leading-none">
         {row.approved === null ? "؟" : row.approved === 0 ? "صفر" : ar(row.approved)}
       </span>
       {row.approved === null && <span className="text-caption font-bold text-brand-bronze">تعذّر العد</span>}
@@ -169,7 +169,7 @@ export function InventoryMatrix({
               aria-selected={activeTab === column.mechanicKey}
               data-testid={`inventory-tab-${column.mechanicKey}`}
               onClick={() => setTab(column.mechanicKey)}
-              className={`min-h-11 rounded-[10px] border-2 border-brand-navy px-3 text-sm font-bold text-brand-navy ${activeTab === column.mechanicKey ? "bg-brand-lavender" : "bg-white"}`}
+              className={`min-h-11 rounded-[10px] border-2 border-brand-navy px-3 text-small font-bold text-brand-navy ${activeTab === column.mechanicKey ? "bg-brand-lavender" : "bg-white"}`}
             >
               {column.name}
             </button>
@@ -190,11 +190,11 @@ export function InventoryMatrix({
       <table className="w-full min-w-[40rem] border-separate border-spacing-0 text-brand-navy">
         <thead>
           <tr>
-            <th scope="col" className="border-b-2 border-brand-navy p-3 text-start text-sm font-bold">
+            <th scope="col" className="border-b-2 border-brand-navy p-3 text-start text-small font-bold">
               النطاق
             </th>
             {model.columns.map((column) => (
-              <th key={column.mechanicKey} scope="col" className="border-b-2 border-brand-navy p-3 text-center text-sm font-bold">
+              <th key={column.mechanicKey} scope="col" className="border-b-2 border-brand-navy p-3 text-center text-small font-bold">
                 {column.name}
                 {column.signature && <span className="block text-caption font-semibold text-brand-slate">تحدي العالم</span>}
               </th>
@@ -207,7 +207,7 @@ export function InventoryMatrix({
             return (
               <Fragment key={scope.scopeKey}>
                 <tr>
-                  <th scope="row" className="border-b border-brand-mist p-3 text-start text-base font-bold">
+                  <th scope="row" className="border-b border-brand-mist p-3 text-start text-body font-bold">
                     {scope.name}
                   </th>
                   {model.columns.map((column) => {
@@ -260,7 +260,7 @@ export function InventorySummary({
   onOpenReview: () => void;
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-2 text-sm" data-testid="inventory-summary">
+    <div className="flex flex-wrap items-center gap-2 text-small" data-testid="inventory-summary">
       {summary.empty > 0 ? (
         <AdminStatusChip tone="failed">{ar(summary.empty)} خانة فاضية</AdminStatusChip>
       ) : (
@@ -274,7 +274,7 @@ export function InventorySummary({
           type="button"
           data-testid="inventory-summary-review"
           onClick={onOpenReview}
-          className="min-h-6 rounded-full border-2 border-brand-navy bg-brand-gold px-3 text-xs font-bold text-brand-navy hover:bg-brand-gold/85"
+          className="min-h-6 rounded-full border-2 border-brand-navy bg-brand-gold px-3 text-caption font-bold text-brand-navy hover:bg-brand-gold/85"
         >
           {ar(summary.awaitingReview)} ينتظرون قرارك ←
         </button>

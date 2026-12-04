@@ -32,7 +32,7 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
     return (
       <div
         data-testid="creative-slot-inspector"
-        className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs text-slate-700 shadow-sm transition-colors"
+        className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-caption text-slate-700 shadow-sm transition-colors"
       >
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
@@ -48,7 +48,7 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
             </span>
           </div>
         </div>
-        <p className="mt-1.5 text-slate-500 text-caption leading-relaxed">
+        <p className="mt-1.5 text-slate-500 text-caption leading-prose">
           تم توليد هذا المرشح وفق بنية الإصدار السابق (V1) قبل اعتماد مخطط العائلات الإبداعية؛ لا توجد خانة توجيه مخصصة لهذا السؤال.
         </p>
       </div>
@@ -171,13 +171,13 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
   return (
     <div
       data-testid="creative-slot-inspector"
-      className={`rounded-xl border p-4 text-xs shadow-sm transition-colors ${getContainerStyles()}`}
+      className={`rounded-xl border p-4 text-caption shadow-sm transition-colors ${getContainerStyles()}`}
     >
       {/* Top row: Slot title, slot index, mode chip, compliance badge */}
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <Layers className="size-4 text-slate-700 shrink-0" />
-          <span className="font-bold text-sm text-foreground">
+          <span className="font-bold text-small text-foreground">
             العائلة الإبداعية وتوجيه التوليد
           </span>
           <span
@@ -213,7 +213,7 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
           <div className="flex items-center gap-1.5 mt-0.5">
             <span
               data-testid="creative-slot-family-name"
-              className="font-bold text-foreground text-sm"
+              className="font-bold text-foreground text-small"
             >
               {assignedSlot.familyNameAr || assignedSlot.familyKey}
             </span>
@@ -229,7 +229,7 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
           </span>
           <p
             data-testid="creative-slot-cognitive-task"
-            className="font-medium text-foreground text-xs mt-0.5"
+            className="font-medium text-foreground text-caption mt-0.5"
           >
             {assignedSlot.cognitiveTask || "غير محددة"}
           </p>
@@ -245,10 +245,10 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
           <div className="flex items-start gap-2">
             <AlertCircle className="size-4 text-brand-navy shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <p className="font-bold text-xs text-brand-navy">
+              <p className="font-bold text-caption text-brand-navy">
                 تعارض مؤكد مع شروط العائلة:
               </p>
-              <p className="text-caption text-brand-navy leading-relaxed">
+              <p className="text-caption text-brand-navy leading-prose">
                 {familyCompliance?.mismatchReason ||
                   findings.find((f) => f.code === "FAMILY_COMPLIANCE_MISMATCH")
                     ?.message ||
@@ -270,10 +270,10 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
           <div className="flex items-start gap-2">
             <HelpCircle className="size-4 text-brand-bronze shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <p className="font-bold text-xs text-brand-bronze">
+              <p className="font-bold text-caption text-brand-bronze">
                 ما فيه فحص آلي لهذا النوع:
               </p>
-              <p className="text-caption text-brand-bronze leading-relaxed">
+              <p className="text-caption text-brand-bronze leading-prose">
                 المحرك ما يقدر يتأكد لحاله إن السؤال من هذا النوع، فالحكم لك: لو شايفه يطابق النوع، اعتماده هو المراجعة.
               </p>
             </div>
@@ -289,10 +289,10 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
           <div className="flex items-start gap-2">
             <CheckCircle2 className="size-4 text-brand-navy shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <p className="font-bold text-xs text-brand-navy">
+              <p className="font-bold text-caption text-brand-navy">
                 تم توثيق الامتثال بقرار بشري معتمد:
               </p>
-              <p className="text-caption text-brand-navy leading-relaxed">
+              <p className="text-caption text-brand-navy leading-prose">
                 شرح المراجع:{" "}
                 <span className="font-medium text-brand-navy">
                   {reviewDecision?.familyComplianceResolution

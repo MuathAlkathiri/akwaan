@@ -88,14 +88,14 @@ export function DeduplicationPanel({
   return (
     <div
       data-testid="deduplication-panel"
-      className={`rounded-xl border p-4 text-xs shadow-sm transition-colors ${getCardBorderClass()}`}
+      className={`rounded-xl border p-4 text-caption shadow-sm transition-colors ${getCardBorderClass()}`}
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-2.5">
           {getStatusIcon()}
           <div className="space-y-0.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm font-bold text-foreground">
+              <span className="text-small font-bold text-foreground">
                 فحص الهوية والتكرار
               </span>
               <span
@@ -107,7 +107,7 @@ export function DeduplicationPanel({
             </div>
             <p
               data-testid="deduplication-description"
-              className="text-muted-foreground leading-relaxed text-xs"
+              className="text-muted-foreground leading-prose text-caption"
             >
               {summary.statusDescriptionAr}
             </p>
@@ -124,7 +124,7 @@ export function DeduplicationPanel({
               isRescreening || Boolean(candidate.publishedContentItemId)
             }
             onClick={() => onRescreen()}
-            className="h-8 gap-1.5 px-3 text-xs bg-white/90 hover:bg-white"
+            className="h-8 gap-1.5 px-3 text-caption bg-white/90 hover:bg-white"
           >
             <RefreshCw
               className={`size-3.5 ${isRescreening ? "animate-spin text-brand-bronze" : ""}`}
@@ -140,7 +140,7 @@ export function DeduplicationPanel({
               size="sm"
               data-testid="button-toggle-match-evidence"
               onClick={() => setDetailsOpen(!detailsOpen)}
-              className="h-8 px-2 text-xs text-muted-foreground hover:text-foreground"
+              className="h-8 px-2 text-caption text-muted-foreground hover:text-foreground"
             >
               {detailsOpen ? (
                 <>
@@ -193,11 +193,11 @@ export function DeduplicationPanel({
             <div className="space-y-0.5">
               <h4
                 id="deduplication-inconclusive-heading"
-                className="text-xs font-semibold text-slate-800"
+                className="text-caption font-semibold text-slate-800"
               >
                 مقارنات غير حاسمة — للاطلاع فقط، لا تتطلب إقراراً
               </h4>
-              <p className="text-caption leading-relaxed text-slate-700">
+              <p className="text-caption leading-prose text-slate-700">
                 {INCONCLUSIVE_NOTE_AR}
               </p>
             </div>
@@ -219,7 +219,7 @@ export function DeduplicationPanel({
                 <div
                   key={finding.code}
                   data-testid={`incomplete-finding-${finding.code}`}
-                  className="text-brand-bronze text-caption leading-relaxed"
+                  className="text-brand-bronze text-caption leading-prose"
                 >
                   <span className="font-mono font-bold me-1.5">
                     [{finding.code}]
@@ -305,7 +305,7 @@ export function DeduplicationPanel({
                       </div>
                     )}
 
-                    <div className="text-xs text-foreground leading-relaxed">
+                    <div className="text-caption text-foreground leading-prose">
                       <span className="font-semibold text-slate-800 me-1">
                         السبب:
                       </span>
@@ -349,7 +349,7 @@ function OverlapAcknowledgmentList({
       <div className="flex flex-wrap items-baseline justify-between gap-1.5">
         <h4
           id="overlap-acknowledgment-heading"
-          className="text-xs font-bold text-brand-bronze"
+          className="text-caption font-bold text-brand-bronze"
         >
           إقرار المراجع بشبهات التقاطع
         </h4>
@@ -360,7 +360,7 @@ function OverlapAcknowledgmentList({
           {done} / {requirements.length} مُقَرّ
         </span>
       </div>
-      <p className="text-caption leading-relaxed text-brand-bronze">
+      <p className="text-caption leading-prose text-brand-bronze">
         راجع كل تقاطع أدناه وأقرّ به منفرداً. لا يُفعَّل الاعتماد إلا بعد
         الإقرار بجميع التحذيرات الحالية، وأي دليل جديد أو متغيّر يتطلب إقراراً
         جديداً.
@@ -393,7 +393,7 @@ function OverlapAcknowledgmentList({
                 candidate={candidate}
                 requirement={requirement}
               />
-              <details className="mt-3 text-xs text-muted-foreground">
+              <details className="mt-3 text-caption text-muted-foreground">
                 <summary className="cursor-pointer font-medium">
                   التفاصيل التقنية
                 </summary>
@@ -444,7 +444,7 @@ function OverlapAcknowledgmentList({
                 />
                 <label
                   htmlFor={inputId}
-                  className="cursor-pointer text-xs font-medium leading-relaxed text-foreground"
+                  className="cursor-pointer text-caption font-medium leading-prose text-foreground"
                 >
                   أقرّ بأنني راجعت هذا التقاطع وأن المرشح يقدّم تحدياً مختلفاً
                   بما يكفي

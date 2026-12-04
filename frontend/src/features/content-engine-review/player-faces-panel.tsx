@@ -133,12 +133,12 @@ export function PlayerFacesPanel() {
   return (
     <section className="space-y-5 rounded-2xl border bg-card p-4" data-testid="player-faces-panel">
       <header className="space-y-1">
-        <h2 className="text-lg font-bold">وجوه اللاعبين</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className="text-lead font-bold">وجوه اللاعبين</h2>
+        <p className="text-small text-muted-foreground">
           اقترح صورة من المصادر المرخّصة أو ارفع واحدة من جهازك. التشكيلة تعرض الوجوه لما تكتمل صور لاعبيها.
         </p>
         {catalog && (
-          <p className="text-sm font-bold" role="status" data-testid="player-faces-progress">
+          <p className="text-small font-bold" role="status" data-testid="player-faces-progress">
             اكتمل <span className="akwaan-numeral">{catalog.withFace}</span> من{" "}
             <span className="akwaan-numeral">{catalog.total}</span> لاعب
           </p>
@@ -146,7 +146,7 @@ export function PlayerFacesPanel() {
       </header>
 
       <div className="flex flex-wrap items-end gap-4">
-        <label className="min-w-[12rem] space-y-1 text-sm">
+        <label className="min-w-[12rem] space-y-1 text-small">
           <span className="block">المنتخب أو النادي</span>
           <select
             className="h-10 w-full rounded-md border bg-background px-3"
@@ -157,7 +157,7 @@ export function PlayerFacesPanel() {
             {teams.map((name) => <option key={name} value={name}>{name}</option>)}
           </select>
         </label>
-        <label className="flex h-10 items-center gap-2 text-sm">
+        <label className="flex h-10 items-center gap-2 text-small">
           <input
             type="checkbox"
             checked={missingOnly}
@@ -168,20 +168,20 @@ export function PlayerFacesPanel() {
       </div>
 
       {faces.isPending ? (
-        <p className="text-sm text-muted-foreground">جارٍ تحميل كشف اللاعبين…</p>
+        <p className="text-small text-muted-foreground">جارٍ تحميل كشف اللاعبين…</p>
       ) : faces.isError ? (
-        <p role="alert" className="text-sm text-brand-navy">
+        <p role="alert" className="text-small text-brand-navy">
           {extractApiError(faces.error, "ما قدرنا نحمّل كشف اللاعبين.").message}
         </p>
       ) : groups.length === 0 ? (
-        <p className="text-sm text-muted-foreground" data-testid="player-faces-empty">
+        <p className="text-small text-muted-foreground" data-testid="player-faces-empty">
           {missingOnly ? "ما فيه لاعبين ناقصتهم صورة هنا." : "ما فيه لاعبين في هذا الفريق."}
         </p>
       ) : (
         <div className="space-y-5">
           {groups.map(([groupName, players]) => (
             <section key={groupName} aria-label={groupName} className="space-y-2">
-              <h3 className="border-b pb-1 text-base font-bold">{groupName}</h3>
+              <h3 className="border-b pb-1 text-body font-bold">{groupName}</h3>
               <ul className="divide-y rounded-xl border bg-background">
                 {players.map((player) => (
                   <li key={player.ar} className="flex flex-wrap items-center gap-3 p-3" data-testid="player-face-row">
@@ -190,17 +190,17 @@ export function PlayerFacesPanel() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={getMediaUrl(player.assetUrl)} alt={`صورة ${player.ar}`} className="size-12 rounded-lg object-cover" />
                     ) : (
-                      <span className="flex size-12 items-center justify-center rounded-lg border text-xs text-muted-foreground">بلا صورة</span>
+                      <span className="flex size-12 items-center justify-center rounded-lg border text-caption text-muted-foreground">بلا صورة</span>
                     )}
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold">{player.ar}</p>
-                      {player.latin && <p className="truncate text-xs text-muted-foreground" dir="ltr">{player.latin}</p>}
+                      {player.latin && <p className="truncate text-caption text-muted-foreground" dir="ltr">{player.latin}</p>}
                     </div>
                     {!player.hasFace && (
                       <>
                         <button
                           type="button"
-                          className="h-10 shrink-0 rounded-md border px-3 text-sm font-semibold disabled:opacity-60"
+                          className="h-10 shrink-0 rounded-md border px-3 text-small font-semibold disabled:opacity-60"
                           disabled={suggest.isPending || adopt.isPending}
                           onClick={() => suggest.mutate(player)}
                         >
@@ -212,7 +212,7 @@ export function PlayerFacesPanel() {
                           type="file"
                           accept={ACCEPTED_IMAGE_TYPES}
                           aria-label={`ارفع صورة لـ ${player.ar}`}
-                          className="h-auto w-full max-w-60 text-xs"
+                          className="h-auto w-full max-w-60 text-caption"
                           disabled={upload.isPending}
                           onChange={(event) => {
                             const file = event.currentTarget.files?.[0];
@@ -226,23 +226,23 @@ export function PlayerFacesPanel() {
                       </>
                     )}
                     {uploadError?.ar === player.ar && (
-                      <p role="alert" className="w-full text-sm text-brand-navy">{uploadError.message}</p>
+                      <p role="alert" className="w-full text-small text-brand-navy">{uploadError.message}</p>
                     )}
                     {offered?.ar === player.ar && (
                       <div className="w-full space-y-2 rounded-lg border bg-muted/40 p-3" data-testid="face-suggestions">
                         {!offered.available ? (
                           // Not the same thing as "no pictures exist", and the
                           // reviewer must not read it as that.
-                          <p className="text-sm text-muted-foreground">
+                          <p className="text-small text-muted-foreground">
                             البحث عن الصور مو مفعّل على هذا السيرفر. ارفع الصورة يدويًا.
                           </p>
                         ) : offered.suggestions.length === 0 ? (
-                          <p className="text-sm text-muted-foreground">
+                          <p className="text-small text-muted-foreground">
                             ما لقينا صورة لـ <span dir="ltr">{offered.phrase}</span> عند المصادر المرخّصة.
                           </p>
                         ) : (
                           <>
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-caption text-muted-foreground">
                               نتائج البحث عن <span dir="ltr">{offered.phrase}</span> — اختر واحدة، ويُحفظ ترخيصها معها.
                             </p>
                             <ul className="flex flex-wrap gap-3">
@@ -255,14 +255,14 @@ export function PlayerFacesPanel() {
                                     alt={suggestion.title}
                                     className="h-28 w-full rounded-md border object-cover"
                                   />
-                                  <p className="truncate text-xs" title={suggestion.title}>{suggestion.title}</p>
-                                  <p className="text-caption leading-tight text-muted-foreground" title={suggestion.licenceNote}>
+                                  <p className="truncate text-caption" title={suggestion.title}>{suggestion.title}</p>
+                                  <p className="text-caption leading-heading text-muted-foreground" title={suggestion.licenceNote}>
                                     {suggestion.licenceNote}
                                   </p>
                                   <div className="flex items-center gap-2">
                                     <button
                                       type="button"
-                                      className="h-8 flex-1 rounded-md border bg-background px-2 text-xs font-semibold disabled:opacity-60"
+                                      className="h-8 flex-1 rounded-md border bg-background px-2 text-caption font-semibold disabled:opacity-60"
                                       disabled={adopt.isPending}
                                       onClick={() => adopt.mutate({ player, suggestion })}
                                     >
@@ -272,7 +272,7 @@ export function PlayerFacesPanel() {
                                       href={suggestion.pageUrl}
                                       target="_blank"
                                       rel="noreferrer"
-                                      className="text-xs underline"
+                                      className="text-caption underline"
                                     >
                                       المصدر
                                     </a>
@@ -284,7 +284,7 @@ export function PlayerFacesPanel() {
                         )}
                         <button
                           type="button"
-                          className="text-xs underline"
+                          className="text-caption underline"
                           onClick={() => setOffered(null)}
                         >
                           إخفاء الاقتراحات

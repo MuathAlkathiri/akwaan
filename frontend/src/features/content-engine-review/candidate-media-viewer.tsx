@@ -244,7 +244,7 @@ function eventDetail(event: CandidateMediaEvent): string {
 export function MediaEventHistory({ events }: { events: CandidateMediaEvent[] }) {
   if (!events.length) {
     return (
-      <p className="text-xs text-muted-foreground" data-testid="media-events-empty">
+      <p className="text-caption text-muted-foreground" data-testid="media-events-empty">
         لا يوجد سجل وسائط بعد.
       </p>
     );
@@ -253,7 +253,7 @@ export function MediaEventHistory({ events }: { events: CandidateMediaEvent[] })
     (a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt),
   );
   return (
-    <details className="rounded-md border p-2 text-sm" data-testid="media-events">
+    <details className="rounded-md border p-2 text-small" data-testid="media-events">
       <summary className="cursor-pointer font-medium">
         سجل الوسائط ({events.length})
       </summary>
@@ -261,7 +261,7 @@ export function MediaEventHistory({ events }: { events: CandidateMediaEvent[] })
         {ordered.map((event, index) => (
           <li
             key={`${event.occurredAt}-${index}`}
-            className="text-xs"
+            className="text-caption"
             data-testid="media-event"
           >
             <span className="font-medium">{EVENT_LABELS[event.action] ?? event.action}</span>

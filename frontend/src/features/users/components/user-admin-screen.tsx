@@ -152,7 +152,7 @@ export function UserAdminScreen() {
               ]}
             />
             {current.label && (
-              <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-brand-slate">
+              <div className="flex flex-wrap items-center justify-between gap-3 text-small text-brand-slate">
                 <span>{current.label}</span>
                 <div className="flex gap-2">
                   <AdminButton
@@ -245,7 +245,7 @@ function BalanceDrawer({ user, onClose }: { user?: User; onClose: () => void }) 
     >
       <div className="flex items-center justify-between py-4">
         <span className="text-body text-brand-slate">الرصيد الحالي</span>
-        <span className="text-3xl font-bold" data-testid="current-balance">
+        <span className="text-h2 font-bold" data-testid="current-balance">
           {ledger.isPending ? "…" : current === undefined ? "—" : matchesLabel(current)}
         </span>
       </div>
@@ -329,7 +329,7 @@ function BalanceDrawer({ user, onClose }: { user?: User; onClose: () => void }) 
             {movements.map((movement, index) => (
               <li
                 key={index}
-                className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-brand-mist py-2.5 text-sm first:border-t-0"
+                className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-brand-mist py-2.5 text-small first:border-t-0"
               >
                 <b dir="ltr" className="akwaan-numeral w-10 text-body">
                   {movement.delta}

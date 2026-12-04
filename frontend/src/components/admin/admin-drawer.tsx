@@ -79,7 +79,7 @@ export function AdminDrawer({
             {title}
           </Dialog.Title>
           {subject ? (
-            <Dialog.Description className="text-sm text-brand-slate">
+            <Dialog.Description className="text-small text-brand-slate">
               {subject}
             </Dialog.Description>
           ) : null}
@@ -154,7 +154,7 @@ export function AdminDrawer({
             dir="rtl"
             className="fixed left-1/2 top-1/2 z-[60] w-[calc(100%-32px)] max-w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-2xl border-2 border-brand-navy bg-white p-6 text-brand-navy"
           >
-            <AlertDialog.Title className="font-display text-lg font-extrabold">
+            <AlertDialog.Title className="font-display text-lead font-extrabold">
               تتجاهل التعديلات؟
             </AlertDialog.Title>
             <AlertDialog.Description className="mt-1.5 text-body text-brand-slate">
@@ -254,7 +254,7 @@ export function AdminField({
 
   return (
     <div className={cn("flex min-w-0 flex-col gap-1.5", className)}>
-      <label htmlFor={id} className="text-sm font-bold">
+      <label htmlFor={id} className="text-small font-bold">
         {label}
       </label>
       {children({ id, describedBy })}
@@ -292,7 +292,7 @@ export const AdminTextarea = forwardRef<
   return (
     <textarea
       ref={ref}
-      className={cn(adminInputClass, "min-h-24 py-2.5 leading-relaxed", className)}
+      className={cn(adminInputClass, "min-h-24 py-2.5 leading-prose", className)}
       {...props}
     />
   );
@@ -330,7 +330,7 @@ export function AdminReadonlyValue({
 }) {
   return (
     <div className={cn("flex min-w-0 flex-col gap-1.5", className)}>
-      <span className="text-sm font-bold">
+      <span className="text-small font-bold">
         {label}{" "}
         <span className="font-medium text-brand-slate">· ثابت</span>
       </span>

@@ -51,7 +51,7 @@ export function ExplainerClosed({
       {note && (
         <p
           role="status"
-          className="text-sm font-bold text-brand-slate"
+          className="text-small font-bold text-brand-slate"
           data-testid="explainer-closed-note"
         >
           {note}
@@ -62,7 +62,7 @@ export function ExplainerClosed({
           type="button"
           data-testid="explainer-replay"
           onClick={onReplay}
-          className="inline-flex min-h-[60px] items-center gap-2.5 rounded-full border-[3px] border-brand-navy bg-white px-7 font-display text-xl font-extrabold text-brand-navy shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5"
+          className="inline-flex min-h-[60px] items-center gap-2.5 rounded-full border-[3px] border-brand-navy bg-white px-7 font-display text-h3 font-extrabold text-brand-navy shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5"
         >
           <BookOpen className="size-5" aria-hidden />
           ذكّرني بالقواعد

@@ -126,7 +126,7 @@ describe("the phone is a decision controller", () => {
     renderPhone();
     const card = screen.getByTestId("top5-current-card");
     expect(card).toHaveTextContent("ألان شيرر");
-    expect(card.className).toContain("text-3xl");
+    expect(card.className).toContain("text-h2");
   });
 
   it("offers exactly two peer decisions in the thumb area", () => {

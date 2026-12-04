@@ -48,7 +48,7 @@ import {
 
 const NAVY = "border-[3px] border-[hsl(var(--brand-navy))]";
 const GOLD_ACTION =
-  "inline-flex min-h-[62px] items-center justify-center gap-2 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-7 font-display text-xl font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] disabled:shadow-none";
+  "inline-flex min-h-[62px] items-center justify-center gap-2 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-7 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] disabled:shadow-none";
 
 /** 3 right pays 3, 4 pays 4, and all 5 pays 7. */
 function dishPoints(count: number) {
@@ -106,7 +106,7 @@ function IngredientCard({
           )}
         </span>
       )}
-      <span className="min-w-0 flex-1 break-words text-center leading-tight">
+      <span className="min-w-0 flex-1 break-words text-center leading-heading">
         {card.label}
       </span>
       {pickedBy.length > 0 && (
@@ -122,10 +122,10 @@ function IngredientCard({
     "grid w-full place-items-center rounded-2xl px-3 font-display font-extrabold text-[hsl(var(--brand-navy))]",
     NAVY,
     dense
-      ? "min-h-[42px] text-sm"
+      ? "min-h-[42px] text-small"
       : compact
         ? "min-h-[52px] text-body"
-        : "min-h-[92px] text-xl",
+        : "min-h-[92px] text-h3",
     truth === "right" && "bg-brand-mint-tint",
     truth === "wrong" && "bg-brand-coral-tint",
     !truth &&
@@ -201,7 +201,7 @@ function TeamPressure({
             className={cn(
               "flex min-w-0 flex-1 justify-between rounded-[18px] bg-white",
               compact
-                ? "flex-col items-center gap-0.5 border-2 border-[hsl(var(--brand-navy))] px-2.5 py-1.5 text-xs"
+                ? "flex-col items-center gap-0.5 border-2 border-[hsl(var(--brand-navy))] px-2.5 py-1.5 text-small"
                 : cn(NAVY, "items-center gap-2 px-4 py-3"),
             )}
           >
@@ -209,14 +209,14 @@ function TeamPressure({
               <span
                 className={cn(
                   "inline-flex items-center gap-2 font-display font-extrabold",
-                  compact ? "text-xs" : "text-lead",
+                  compact ? "text-small" : "text-lead",
                 )}
               >
                 <TeamDot className={dotOf(teamId)} size={compact ? 10 : 16} />
                 <span className="truncate">{teamName(teamId)}</span>
               </span>
               {captain && !compact && (
-                <span className="text-sm text-brand-slate">
+                <span className="text-small text-brand-slate">
                   قائد الطبق: {playerName(captain)}
                 </span>
               )}
@@ -224,7 +224,7 @@ function TeamPressure({
             <span
               className={cn(
                 "shrink-0 font-bold",
-                compact ? "text-xs" : "text-sm",
+                compact ? "text-small" : "text-small",
                 status?.locked &&
                   "rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-2.5 py-0.5",
               )}
@@ -260,12 +260,12 @@ function RunningTotals({
       {view.teamIds.map((teamId) => (
         <li
           key={teamId}
-          className="inline-flex items-center gap-2 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 py-1 text-sm font-bold"
+          className="inline-flex items-center gap-2 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 py-1 text-small font-bold"
           data-testid={`la-tahriqha-total-${teamId}`}
         >
           <TeamDot className={dotOf(teamId)} size={12} />
           {teamName(teamId)}
-          <span className="akwaan-numeral text-lg font-bold">
+          <span className="akwaan-numeral text-lead font-bold">
             {view.totals[teamId] ?? 0}
           </span>
         </li>
@@ -313,13 +313,13 @@ function DishReveal({
         )}
         data-testid="la-tahriqha-correct-recipe"
       >
-        <p className="text-sm font-bold text-brand-slate">
+        <p className="text-small font-bold text-brand-slate">
           {reveal.dishName} · المكوّنات الصح
         </p>
         <p
           className={cn(
             "break-words font-display font-extrabold [overflow-wrap:anywhere]",
-            compact ? "text-body" : "text-lg",
+            compact ? "text-body" : "text-lead",
           )}
         >
           {reveal.correctIngredientIds.map(labelOf).join(" · ")}
@@ -349,33 +349,33 @@ function DishReveal({
               <span
                 className={cn(
                   "inline-flex items-center gap-2 font-display font-extrabold",
-                  compact ? "text-base" : "text-lead",
+                  compact ? "text-body" : "text-lead",
                 )}
               >
                 <TeamDot className={dotOf(team.teamId)} />
                 {teamName(team.teamId)}
               </span>
               {team.captainParticipantId && (
-                <span className="text-sm">
+                <span className="text-small">
                   قائد الطبق: {playerName(team.captainParticipantId)}
                 </span>
               )}
               {team.lockReason === "deadline" && (
-                <span className="text-sm">تثبّت مع نهاية الوقت</span>
+                <span className="text-small">تثبّت مع نهاية الوقت</span>
               )}
             </p>
             {team.understaffed ? (
-              <p className="text-base font-bold">
+              <p className="text-body font-bold">
                 ما وصلوا 3 مكوّنات، فالطبق ما انحسب.
               </p>
             ) : team.burned ? (
               <p
-                className="flex flex-wrap items-center gap-2 font-display text-xl font-black"
+                className="flex flex-wrap items-center gap-2 font-display text-h3 font-black"
                 data-testid={`la-tahriqha-burn-${team.teamId}`}
               >
                 <Flame className="size-5" aria-hidden />
                 انحرق الطبق · <span className="akwaan-numeral">0</span>
-                <span className="font-sans text-sm font-bold">
+                <span className="font-sans text-small font-bold">
                   بسبب {team.wrongIds.map(labelOf).join(" و")}
                 </span>
               </p>
@@ -383,7 +383,7 @@ function DishReveal({
               <p
                 className={cn(
                   "flex flex-wrap items-center gap-2 font-display font-black",
-                  compact ? "text-lg" : "text-xl",
+                  compact ? "text-lead" : "text-h3",
                 )}
               >
                 <span>
@@ -397,7 +397,7 @@ function DishReveal({
                 </span>
                 {team.perfect && (
                   <span
-                    className="inline-flex items-center gap-1 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2.5 py-0.5 font-sans text-sm font-bold"
+                    className="inline-flex items-center gap-1 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2.5 py-0.5 font-sans text-small font-bold"
                     data-testid={`la-tahriqha-perfect-${team.teamId}`}
                   >
                     <Star className="size-4" aria-hidden />
@@ -407,14 +407,14 @@ function DishReveal({
               </p>
             )}
             {!team.understaffed && !compact && (
-              <p className="break-words text-sm [overflow-wrap:anywhere]">
+              <p className="break-words text-small [overflow-wrap:anywhere]">
                 {team.selected.map(labelOf).join(" · ")}
               </p>
             )}
           </li>
         ))}
       </ul>
-      <p className="flex flex-wrap items-center justify-center gap-2 text-sm font-bold">
+      <p className="flex flex-wrap items-center justify-center gap-2 text-small font-bold">
         المجموع للحين
         {view.teamIds.map((teamId) => (
           <span
@@ -422,7 +422,7 @@ function DishReveal({
             className="inline-flex items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-3 py-0.5"
           >
             <TeamDot className={dotOf(teamId)} size={12} />
-            <span className="akwaan-numeral text-base">
+            <span className="akwaan-numeral text-body">
               {reveal.totalsAfter[teamId] ?? 0}
             </span>
           </span>
@@ -609,7 +609,7 @@ export function LaTahriqhaGameplayPanel({
           the winner out for itself. */}
       {view.result.winnerTeamId ? (
         <p
-          className="inline-flex items-center gap-2.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 py-2 font-display text-2xl font-black shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+          className="inline-flex items-center gap-2.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 py-2 font-display text-h3 font-black shadow-[4px_5px_0_hsl(var(--brand-navy))]"
           data-testid="la-tahriqha-recap-winner"
         >
           <TeamDot className={dotOf(view.result.winnerTeamId)} />
@@ -617,7 +617,7 @@ export function LaTahriqhaGameplayPanel({
         </p>
       ) : (
         <p
-          className="font-display text-2xl font-black"
+          className="font-display text-h3 font-black"
           data-testid="la-tahriqha-tie"
         >
           تعادل! الفريقين خلصوا بنفس المجموع.
@@ -636,7 +636,7 @@ export function LaTahriqhaGameplayPanel({
                 : "bg-white",
             )}
           >
-            <p className="inline-flex items-center gap-2.5 font-display text-xl font-extrabold">
+            <p className="inline-flex items-center gap-2.5 font-display text-h3 font-extrabold">
               <TeamDot className={dotOf(teamId)} />
               {teamName(teamId)}
             </p>
@@ -651,7 +651,7 @@ export function LaTahriqhaGameplayPanel({
 
   const preparing = view.phase === "preparing" && (
     <p
-      className="py-8 text-center text-lg font-bold text-brand-slate"
+      className="py-8 text-center text-lead font-bold text-brand-slate"
       data-testid="la-tahriqha-preparing"
     >
       نجهّز الطبق…
@@ -713,7 +713,7 @@ export function LaTahriqhaGameplayPanel({
                       {view.dish.dishName}
                     </h2>
                     {view.dish.dishNote && (
-                      <p className="text-lg text-brand-slate">
+                      <p className="text-lead text-brand-slate">
                         {view.dish.dishNote}
                       </p>
                     )}
@@ -725,7 +725,7 @@ export function LaTahriqhaGameplayPanel({
               )}
               {cards}
               {view.phase === "selecting" && (
-                <div className="flex flex-wrap items-center justify-center gap-2 text-sm font-bold">
+                <div className="flex flex-wrap items-center justify-center gap-2 text-small font-bold">
                   {[3, 4, 5].map((count) => (
                     <span
                       key={count}
@@ -753,7 +753,7 @@ export function LaTahriqhaGameplayPanel({
                     dotOf={dotOf}
                     compact={false}
                   />
-                  <p className="text-center text-sm leading-ui text-brand-slate">
+                  <p className="text-center text-small leading-ui text-brand-slate">
                     قائد الطبق يختار من {view.minSelection} إلى{" "}
                     {view.maxSelection} مكوّنات من جواله، والاختيار سرّي لين
                     الكشف.
@@ -822,13 +822,13 @@ export function LaTahriqhaGameplayPanel({
             {!revealed && (
               <div className="shrink-0 text-center">
                 <h2
-                  className="font-display text-xl font-black leading-snug"
+                  className="font-display text-h3 font-black leading-heading"
                   data-testid="la-tahriqha-dish-name"
                 >
                   {view.dish.dishName}
                 </h2>
                 {view.dish.dishNote && (
-                  <p className="text-xs text-brand-slate">
+                  <p className="text-small text-brand-slate">
                     {view.dish.dishNote}
                   </p>
                 )}
@@ -840,7 +840,7 @@ export function LaTahriqhaGameplayPanel({
                 why nothing happened. */}
             {view.phase === "selecting" && (
               <p
-                className="shrink-0 text-center text-sm font-bold"
+                className="shrink-0 text-center text-small font-bold"
                 data-testid="la-tahriqha-captain-line"
               >
                 {view.isDishCaptain ? (
@@ -863,7 +863,7 @@ export function LaTahriqhaGameplayPanel({
 
             {view.phase === "selecting" && view.actorTeamId && (
               <p
-                className="shrink-0 rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 py-2 text-center text-sm font-bold"
+                className="shrink-0 rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 py-2 text-center text-small font-bold"
                 data-testid="la-tahriqha-selection-count"
               >
                 اخترت <span className="akwaan-numeral">{ownCount}</span> من{" "}
@@ -888,7 +888,7 @@ export function LaTahriqhaGameplayPanel({
                 lost turn: the team did the thing the dish asked for. */}
             {view.phase === "selecting" && ownLocked && (
               <p
-                className="rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender p-3 text-center text-sm font-bold"
+                className="rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender p-3 text-center text-small font-bold"
                 data-testid="la-tahriqha-committed"
               >
                 ثبّتوا طبقكم. ننتظر الخصم…
@@ -905,7 +905,7 @@ export function LaTahriqhaGameplayPanel({
                   className={cn(
                     GOLD_ACTION,
                     "w-full",
-                    ownCount < view.minSelection && "bg-brand-lavender text-lg",
+                    ownCount < view.minSelection && "bg-brand-lavender text-lead",
                   )}
                 >
                   <Lock className="size-5" aria-hidden />

@@ -87,7 +87,7 @@ export function AdminDashboard() {
 
       <div className="grid items-start gap-5 xl:grid-cols-[1.3fr_1fr] [&>*]:min-w-0">
         <AdminCard>
-          <h2 className="mb-1 font-display text-xl font-extrabold">يحتاج انتباهك</h2>
+          <h2 className="mb-1 font-display text-h3 font-extrabold">يحتاج انتباهك</h2>
           {worlds.isPending ? (
             <p className="py-6 text-brand-slate">جاري التحميل…</p>
           ) : worlds.isError ? (
@@ -108,7 +108,7 @@ export function AdminDashboard() {
                   </div>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-11 items-center text-sm font-bold underline-offset-4 hover:text-brand-bronze hover:underline"
+                    className="inline-flex min-h-11 items-center text-small font-bold underline-offset-4 hover:text-brand-bronze hover:underline"
                   >
                     {item.action}
                   </Link>
@@ -120,10 +120,10 @@ export function AdminDashboard() {
 
         <AdminCard>
           <div className="mb-1 flex items-center justify-between">
-            <h2 className="font-display text-xl font-extrabold">العوالم</h2>
+            <h2 className="font-display text-h3 font-extrabold">العوالم</h2>
             <Link
               href="/admin/worlds"
-              className="inline-flex min-h-11 items-center text-sm font-bold hover:text-brand-bronze"
+              className="inline-flex min-h-11 items-center text-small font-bold hover:text-brand-bronze"
             >
               كل العوالم
             </Link>
@@ -165,7 +165,7 @@ function StatCard({
         highlight ? "bg-brand-gold-tint" : "bg-white",
       )}
     >
-      <span className="text-sm font-semibold text-brand-slate">{label}</span>
+      <span className="text-small font-semibold text-brand-slate">{label}</span>
       <span
         className={cn(
           "text-h2 font-bold",

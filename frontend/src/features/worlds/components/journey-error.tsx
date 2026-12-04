@@ -33,9 +33,9 @@ export function JourneyError({
         className="mx-auto h-8 w-8 text-foreground"
         aria-hidden="true"
       />
-      <p className="mt-4 text-lg font-black text-foreground">{title}</p>
+      <p className="mt-4 text-lead font-black text-foreground">{title}</p>
       {description && (
-        <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted-foreground">
+        <p className="mx-auto mt-2 max-w-md text-small leading-ui text-muted-foreground">
           {description}
         </p>
       )}

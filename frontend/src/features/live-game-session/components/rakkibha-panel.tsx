@@ -113,7 +113,7 @@ export function RakkibhaPanel({
         dir="rtl"
         data-testid="rakkibha-phone-controller"
       >
-        <p className="shrink-0 text-center text-sm font-bold text-muted-foreground">
+        <p className="shrink-0 text-center text-small font-bold text-muted-foreground">
           {String(state.instruction ?? "")}
         </p>
         {reference && (
@@ -135,7 +135,7 @@ export function RakkibhaPanel({
             data-testid="rakkibha-candidates"
             className="flex min-h-0 flex-1 flex-col gap-3"
           >
-            <p className="shrink-0 text-center text-sm font-black">
+            <p className="shrink-0 text-center text-small font-black">
               قطعك الخاصة — اختر المطابقة
             </p>
             {/* One column on a phone, and rows that actually fill the height.
@@ -164,7 +164,7 @@ export function RakkibhaPanel({
                 >
                   <MediaView media={candidate.media} />
                   {candidate.content && (
-                    <p className="mt-2 text-sm font-bold">
+                    <p className="mt-2 text-small font-bold">
                       {candidate.content}
                     </p>
                   )}

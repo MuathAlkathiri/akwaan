@@ -71,10 +71,10 @@ function RyoPresentationFailure({
       role="status"
       data-testid="ryo-presentation-failure"
     >
-      <p className="text-lg font-black text-foreground">
+      <p className="text-lead font-black text-foreground">
         {blocked ? "الصوت متوقف في المتصفح" : "تعذّر تحميل المقطع الصوتي"}
       </p>
-      <p className="text-sm font-bold text-muted-foreground">
+      <p className="text-small font-bold text-muted-foreground">
         {blocked
           ? "اضغط لتفعيل الصوت قبل بدء السؤال"
           : "لم يبدأ وقت السؤال — الفريقان لم يخسرا شيئاً"}
@@ -792,13 +792,13 @@ export function RyoGameplayPanel({
                     }}
                   >
                     <Icon className="size-6" aria-hidden />
-                    <span className="text-base font-black leading-tight">
+                    <span className="text-body font-black leading-heading">
                       {label}
                     </span>
                     {/* Static instructional copy: what this choice means, before
                         the tap. Secondary in weight, still readable on a phone, and
                         it says nothing about the other side's private choice. */}
-                    <span className="text-xs font-medium leading-snug text-muted-foreground">
+                    <span className="text-small font-medium leading-heading text-muted-foreground">
                       {description}
                     </span>
                   </Button>
@@ -850,17 +850,17 @@ export function RyoGameplayPanel({
                 scoreboard, which is the only authority on it. */}
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="min-w-0 rounded-[var(--radius)] border-2 border-border p-4">
-                <p className="text-xs font-black text-muted-foreground">
+                <p className="text-small font-black text-muted-foreground">
                   الإجابة
                 </p>
-                <p className="mt-1 break-words text-xl font-black text-foreground [overflow-wrap:anywhere]">
+                <p className="mt-1 break-words text-h3 font-black text-foreground [overflow-wrap:anywhere]">
                   {String(
                     interaction.outcome.payload.selectedAnswer ?? "",
                   ).trim() || "ما تم إرسال إجابة"}
                 </p>
                 <p
                   className={cn(
-                    "mt-3 rounded-[var(--radius)] border-2 px-3 py-2 text-base font-black",
+                    "mt-3 rounded-[var(--radius)] border-2 px-3 py-2 text-body font-black",
                     interaction.outcome.payload.correct
                       ? "border-brand-navy bg-sem-success text-sem-reveal-foreground"
                       : "border-brand-navy bg-sem-error text-sem-reveal-foreground",
@@ -871,17 +871,17 @@ export function RyoGameplayPanel({
                     : "إجابة غير صحيحة"}
                 </p>
                 {!interaction.outcome.payload.correct && (
-                  <p className="mt-2 break-words text-sm font-bold text-muted-foreground [overflow-wrap:anywhere]">
+                  <p className="mt-2 break-words text-small font-bold text-muted-foreground [overflow-wrap:anywhere]">
                     الصحيح:{" "}
                     {String(interaction.outcome.payload.correctAnswer ?? "")}
                   </p>
                 )}
               </div>
               <div className="min-w-0 rounded-[var(--radius)] border-2 border-border p-4">
-                <p className="text-xs font-black text-muted-foreground">
+                <p className="text-small font-black text-muted-foreground">
                   قراءة الخصم
                 </p>
-                <p className="mt-1 text-xl font-black text-foreground">
+                <p className="mt-1 text-h3 font-black text-foreground">
                   {ryoDecisionRevealLabel(
                     String(interaction.outcome.payload.decision),
                   )}
@@ -893,7 +893,7 @@ export function RyoGameplayPanel({
                   <p
                     data-testid="ryo-reveal-read-verdict"
                     className={cn(
-                      "mt-3 rounded-[var(--radius)] border-2 px-3 py-2 text-base font-black",
+                      "mt-3 rounded-[var(--radius)] border-2 px-3 py-2 text-body font-black",
                       interaction.outcome.payload.readMatchedOutcome
                         ? "border-brand-navy bg-sem-success text-sem-reveal-foreground"
                         : "border-brand-navy bg-sem-error text-sem-reveal-foreground",
@@ -1015,7 +1015,7 @@ function PhoneRyoController({
                 ? [readCard, answerCard]
                 : [answerCard, readCard];
             })()}
-            <p className="mt-auto text-sm font-bold text-muted-foreground">
+            <p className="mt-auto text-small font-bold text-muted-foreground">
               تابعوا النتيجة على الشاشة
             </p>
             {/* The verdict sits after the reveal, not beside the question:
@@ -1028,7 +1028,7 @@ function PhoneRyoController({
           </PhoneRyoWaiting>
         ) : item ? (
           <>
-            <h2 className="flex shrink-0 items-center justify-center text-base font-black leading-relaxed text-foreground">
+            <h2 className="flex shrink-0 items-center justify-center text-body font-black leading-prose text-foreground">
               <BidiText>{authoredText(item.prompt)}</BidiText>
             </h2>
 
@@ -1104,7 +1104,7 @@ function PhoneRyoController({
                         }
                       }}
                       placeholder="اكتب تقديرك الرقمي"
-                      className="h-20 text-center text-3xl font-black"
+                      className="h-20 text-center text-h2 font-black"
                       data-testid="ryo-phone-number"
                     />
                   </div>
@@ -1134,7 +1134,7 @@ function PhoneRyoController({
                 data-testid="ryo-phone-decision-controls"
               >
                 {sending ? (
-                  <p className="flex flex-1 items-center justify-center text-sm font-bold text-muted-foreground">
+                  <p className="flex flex-1 items-center justify-center text-small font-bold text-muted-foreground">
                     جارٍ تثبيت اختيارك…
                   </p>
                 ) : (
@@ -1156,16 +1156,16 @@ function PhoneRyoController({
                             size={44}
                           />
                         )}
-                        <span className="font-display text-2xl font-extrabold text-[hsl(var(--brand-navy))]">
+                        <span className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
                           {answererName}
                         </span>
                       </div>
                     ) : (
-                      <p className="text-lg font-black text-foreground">
+                      <p className="text-lead font-black text-foreground">
                         الفريق الثاني
                       </p>
                     )}
-                    <p className="text-sm leading-relaxed text-brand-slate">
+                    <p className="text-small leading-prose text-brand-slate">
                       تظنونه يعرف الجواب؟ قراءتكم صح تكسبكم نقطة، وغلط تكلفكم
                       وحدة.
                     </p>
@@ -1184,10 +1184,10 @@ function PhoneRyoController({
                         submit({ kind: "decision", decision });
                       }}
                     >
-                      <span className="font-display text-xl font-extrabold">
+                      <span className="font-display text-h3 font-extrabold">
                         {label}
                       </span>
-                      <span className="text-xs leading-relaxed">
+                      <span className="text-small leading-prose">
                         {description}
                       </span>
                     </button>
@@ -1207,22 +1207,22 @@ function PhoneRyoController({
               >
                 <div className="flex flex-col gap-2 rounded-[var(--radius)] border-2 border-border bg-card p-4">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-black text-muted-foreground">
+                    <span className="text-small font-black text-muted-foreground">
                       اختيارك
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-brand-navy bg-[hsl(var(--brand-gold))] px-2.5 py-1 text-xs font-black text-foreground">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-brand-navy bg-[hsl(var(--brand-gold))] px-2.5 py-1 text-small font-black text-foreground">
                       <Lock className="size-3.5" aria-hidden />
                       مقفول
                     </span>
                   </div>
-                  <p className="text-xl font-black text-foreground">
+                  <p className="text-h3 font-black text-foreground">
                     {ryoDecisionRevealLabel(myDecision)}
                   </p>
-                  <p className="text-xs font-bold text-muted-foreground">
+                  <p className="text-small font-bold text-muted-foreground">
                     ما عاد ينغيّر — ولا أحد يشوفه قبل الكشف.
                   </p>
                 </div>
-                <p className="text-sm font-bold text-muted-foreground">
+                <p className="text-small font-bold text-muted-foreground">
                   ننتظر الطرف الثاني…
                 </p>
               </section>
@@ -1277,8 +1277,8 @@ function PhoneRyoRevealCard({
         !tone && "bg-card",
       )}
     >
-      <p className="text-xs font-black text-brand-slate">{label}</p>
-      <p className="text-xl font-black">{headline}</p>
+      <p className="text-small font-black text-brand-slate">{label}</p>
+      <p className="text-h3 font-black">{headline}</p>
     </div>
   );
 }

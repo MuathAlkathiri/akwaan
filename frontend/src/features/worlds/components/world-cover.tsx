@@ -124,7 +124,7 @@ export function WorldIcon({
           className="h-full w-full object-contain p-1.5"
         />
       ) : (
-        <span aria-hidden="true" className="text-lg font-black text-primary">
+        <span aria-hidden="true" className="text-lead font-black text-primary">
           {world.name.trim().charAt(0)}
         </span>
       )}

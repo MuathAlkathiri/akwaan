@@ -381,13 +381,13 @@ export function JobsHistoryPanel({
       {/* Header & Controls */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-extrabold">سجل الدفعات</h2>
-          <p className="mt-1 text-sm text-brand-slate">
+          <h2 className="font-display text-h3 font-extrabold">سجل الدفعات</h2>
+          <p className="mt-1 text-small text-brand-slate">
             تابع كل دفعة، شغّلها أو ألغها، وافتح مرشحيها للمراجعة.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 text-xs">
+        <div className="flex flex-wrap items-center gap-3 text-caption">
           <div className="flex flex-col gap-0.5">
             <input
               type="text"
@@ -397,7 +397,7 @@ export function JobsHistoryPanel({
               placeholder="ابحث في الدفعات…"
               title="تصفية فورية للدفعات المحملة حالياً في القائمة (لا تشمل الدفعات السابقة غير المحملة من الخادم)"
               aria-label="تصفية فورية للدفعات المحملة حالياً"
-              className="h-10 w-52 rounded-[10px] border-2 border-brand-navy bg-white px-3 text-sm text-brand-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+              className="h-10 w-52 rounded-[10px] border-2 border-brand-navy bg-white px-3 text-small text-brand-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
             />
             <span className="text-caption text-slate-400">
               * تصفية النتائج المحملة فقط
@@ -410,7 +410,7 @@ export function JobsHistoryPanel({
               data-testid="jobs-filter-status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-10 max-w-full min-w-0 rounded-[10px] border-2 border-brand-navy bg-white px-3 text-sm text-brand-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+              className="h-10 max-w-full min-w-0 rounded-[10px] border-2 border-brand-navy bg-white px-3 text-small text-brand-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
             >
               <option value="">جميع الحالات</option>
               <option value="queued">في الانتظار</option>
@@ -433,7 +433,7 @@ export function JobsHistoryPanel({
                 void selectedJobDetailQuery.refetch();
               }
             }}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-[10px] border-2 border-brand-navy bg-white px-4 text-sm font-bold text-brand-navy hover:bg-brand-lavender transition"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-[10px] border-2 border-brand-navy bg-white px-4 text-small font-bold text-brand-navy hover:bg-brand-lavender transition"
           >
             <RefreshCw className="size-3.5" />
             تحديث
@@ -443,7 +443,7 @@ export function JobsHistoryPanel({
 
       {feedback && (
         <div
-          className={`rounded-xl border p-4 text-xs shadow-sm ${
+          className={`rounded-xl border p-4 text-caption shadow-sm ${
             feedback.type === "error"
               ? "border-brand-navy bg-brand-coral-tint text-brand-navy"
               : "border-brand-mist bg-brand-lavender text-brand-plum"
@@ -463,21 +463,21 @@ export function JobsHistoryPanel({
         {/* Left: Jobs List */}
         <div className="min-w-0 space-y-2 rounded-2xl border-2 border-brand-navy bg-white p-3">
           {jobsQuery.isLoading && (
-            <div className="rounded-xl border border-border/80 bg-slate-50/50 p-6 text-center text-xs text-slate-500 space-y-2">
+            <div className="rounded-xl border border-border/80 bg-slate-50/50 p-6 text-center text-caption text-slate-500 space-y-2">
               <div className="size-4 animate-spin rounded-full border-2 border-brand-gold border-t-transparent mx-auto" />
               <p>جاري تحميل سجل الدفعات...</p>
             </div>
           )}
 
           {jobsQuery.isError && (
-            <div role="alert" data-testid="jobs-load-error" className="rounded-xl border border-brand-navy p-4 text-sm">
+            <div role="alert" data-testid="jobs-load-error" className="rounded-xl border border-brand-navy p-4 text-small">
               <p>تعذر تحميل سجل الدفعات.</p>
               <button type="button" onClick={() => void jobsQuery.refetch()} className="mt-2 rounded-lg border px-3 py-2">إعادة المحاولة</button>
             </div>
           )}
           {!jobsQuery.isLoading && !jobsQuery.isError && allJobs.length === 0 && (
             <div
-              className="rounded-xl border border-dashed border-border/90 bg-slate-50/40 p-8 text-center text-xs text-slate-500"
+              className="rounded-xl border border-dashed border-border/90 bg-slate-50/40 p-8 text-center text-caption text-slate-500"
               data-testid="jobs-empty-state"
             >
               <Layers className="size-8 mx-auto mb-2 text-slate-400 stroke-1" />
@@ -518,7 +518,7 @@ export function JobsHistoryPanel({
                 key={item.jobId}
                 data-testid={`job-row-${item.jobId}`}
                 data-attempts={item.attempts}
-                className={`rounded-xl border-2 p-3.5 text-xs transition ${
+                className={`rounded-xl border-2 p-3.5 text-caption transition ${
                   isSelected
                     ? "border-brand-navy bg-brand-lavender"
                     : "border-transparent bg-white hover:bg-brand-lavender"
@@ -527,7 +527,7 @@ export function JobsHistoryPanel({
                 <button type="button" data-testid={`job-select-${item.jobId}`} aria-pressed={isSelected} aria-label={`عرض تفاصيل الدفعة ${itemScope} ${itemMechanic} ${item.jobId}`} onClick={() => onSelectJobId(item.jobId)} className="flex w-full flex-wrap items-center justify-between gap-2 rounded border-b border-border/40 pb-2.5 text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold">
                   <span className="text-body font-bold text-brand-navy">
                     {itemTitle ?? (
-                      <AdminMono className="text-xs">{batchKeys({ scopeKey: itemScope, mechanicKey: itemMechanic })}</AdminMono>
+                      <AdminMono className="text-caption">{batchKeys({ scopeKey: itemScope, mechanicKey: itemMechanic })}</AdminMono>
                     )}
                   </span>
                   <span
@@ -566,7 +566,7 @@ export function JobsHistoryPanel({
                       data-testid={`job-run-btn-${item.jobId}`}
                       onClick={() => void handleRunJob(item.jobId)}
                       disabled={busyJobId !== null}
-                      className="inline-flex items-center gap-1 rounded-lg bg-brand-mint px-3 py-1.5 text-xs font-semibold text-brand-navy border-2 border-brand-navy hover:bg-brand-mint transition disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded-lg bg-brand-mint px-3 py-1.5 text-caption font-semibold text-brand-navy border-2 border-brand-navy hover:bg-brand-mint transition disabled:opacity-40"
                     >
                       <Play className="size-3" />
                       <span>
@@ -584,7 +584,7 @@ export function JobsHistoryPanel({
                         data-testid={`job-cancel-btn-${item.jobId}`}
                         onClick={() => void handleCancelJob(item.jobId)}
                         disabled={busyJobId !== null}
-                        className="rounded-lg border border-brand-navy bg-brand-coral-tint px-2.5 py-1 text-xs font-semibold text-brand-navy hover:bg-brand-coral-tint transition disabled:opacity-40"
+                        className="rounded-lg border border-brand-navy bg-brand-coral-tint px-2.5 py-1 text-caption font-semibold text-brand-navy hover:bg-brand-coral-tint transition disabled:opacity-40"
                       >
                         إلغاء
                       </button>
@@ -603,7 +603,7 @@ export function JobsHistoryPanel({
                         mechanicKey: itemMechanic === "—" ? "" : itemMechanic,
                       });
                     }}
-                    className="inline-flex items-center gap-1 rounded-lg bg-brand-gold px-3 py-1.5 text-xs font-semibold text-brand-navy border-2 border-brand-navy hover:bg-brand-gold transition disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-lg bg-brand-gold px-3 py-1.5 text-caption font-semibold text-brand-navy border-2 border-brand-navy hover:bg-brand-gold transition disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <span>مراجعة المرشحين ({candCount})</span>
                   </button>
@@ -618,7 +618,7 @@ export function JobsHistoryPanel({
               data-testid="button-load-more-jobs"
               onClick={() => void handleLoadMore()}
               disabled={loadingMore}
-              className="w-full rounded-xl border border-slate-300 bg-white py-2.5 text-xs font-semibold text-slate-700 shadow-sm hover:border-slate-400 hover:bg-slate-50 transition disabled:opacity-40"
+              className="w-full rounded-xl border border-slate-300 bg-white py-2.5 text-caption font-semibold text-slate-700 shadow-sm hover:border-slate-400 hover:bg-slate-50 transition disabled:opacity-40"
             >
               {loadingMore
                 ? "جاري تحميل المزيد..."
@@ -631,13 +631,13 @@ export function JobsHistoryPanel({
         <div className="min-w-0">
           {selectedJobId && selectedJobDetailQuery.isLoading && <p role="status">جارٍ تحميل تفاصيل الدفعة…</p>}
           {selectedJobId && selectedJobDetailQuery.isError && (
-            <div role="alert" data-testid="job-detail-load-error" className="mb-3 rounded-xl border border-brand-navy p-4 text-sm">
+            <div role="alert" data-testid="job-detail-load-error" className="mb-3 rounded-xl border border-brand-navy p-4 text-small">
               <p>{extractApiError(selectedJobDetailQuery.error, "تعذر تحميل تفاصيل الدفعة").status === 404 ? "لم يُعثر على الدفعة." : "تعذر تحميل تفاصيل الدفعة."}</p>
               <button type="button" onClick={() => void selectedJobDetailQuery.refetch()} className="mt-2 rounded-lg border px-3 py-2">إعادة المحاولة</button>
             </div>
           )}
           {!inspectedJob ? (selectedJobDetailQuery.isLoading || selectedJobDetailQuery.isError ? null : (
-            <div className="rounded-2xl border border-border/80 bg-slate-50/50 p-8 text-center text-xs text-slate-500">
+            <div className="rounded-2xl border border-border/80 bg-slate-50/50 p-8 text-center text-caption text-slate-500">
               <Layers className="size-8 mx-auto mb-2 text-slate-400 stroke-1" />
               <p className="font-semibold text-slate-700">لم يتم اختيار دفعة</p>
               <p className="text-caption text-slate-400 mt-1">
@@ -646,12 +646,12 @@ export function JobsHistoryPanel({
             </div>
           )) : (
             <div
-              className="rounded-2xl border-2 border-brand-navy bg-white p-5 sm:p-6 text-xs text-brand-navy space-y-4"
+              className="rounded-2xl border-2 border-brand-navy bg-white p-5 sm:p-6 text-caption text-brand-navy space-y-4"
               data-testid="job-detail-inspector"
             >
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-3">
                 <div>
-                  <h3 className="font-display text-lg font-extrabold text-brand-navy">
+                  <h3 className="font-display text-lead font-extrabold text-brand-navy">
                     {batchTitle(names, {
                       worldKey: inspectedJob.worldKey ?? inspectedJob.generationSpec?.worldKey,
                       scopeKey: inspectedJob.scopeKey ?? inspectedJob.generationSpec?.scopeKey,
@@ -858,7 +858,7 @@ export function JobsHistoryPanel({
                     data-testid="inspector-run-job-btn"
                     onClick={() => void handleRunJob(inspectedJob.jobId)}
                     disabled={busyJobId !== null}
-                    className="inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-xl bg-brand-mint px-5 py-2 text-xs font-semibold text-brand-navy border-2 border-brand-navy hover:bg-brand-mint transition disabled:opacity-40"
+                    className="inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-xl bg-brand-mint px-5 py-2 text-caption font-semibold text-brand-navy border-2 border-brand-navy hover:bg-brand-mint transition disabled:opacity-40"
                   >
                     <Play className="size-3.5" />
                     <span className="min-w-0 break-all">
@@ -876,7 +876,7 @@ export function JobsHistoryPanel({
                       data-testid="inspector-cancel-job-btn"
                       onClick={() => void handleCancelJob(inspectedJob.jobId)}
                       disabled={busyJobId !== null}
-                      className="inline-flex items-center gap-1 rounded-xl border border-brand-navy bg-brand-coral-tint px-4 py-2 text-xs font-semibold text-brand-navy hover:bg-brand-coral-tint transition disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded-xl border border-brand-navy bg-brand-coral-tint px-4 py-2 text-caption font-semibold text-brand-navy hover:bg-brand-coral-tint transition disabled:opacity-40"
                     >
                       <XCircle className="size-3.5" />
                       <span>إلغاء الدفعة</span>
@@ -906,7 +906,7 @@ export function JobsHistoryPanel({
                         "",
                     });
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-brand-gold px-4 py-2 text-xs font-semibold text-brand-navy border-2 border-brand-navy hover:bg-brand-gold transition disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-brand-gold px-4 py-2 text-caption font-semibold text-brand-navy border-2 border-brand-navy hover:bg-brand-gold transition disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <span>
                     فتح مرشحي هذه الدفعة في مساحة المراجعة (

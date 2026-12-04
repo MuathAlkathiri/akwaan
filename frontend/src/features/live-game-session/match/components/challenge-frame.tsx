@@ -60,8 +60,8 @@ export function ChallengeProgress({
         className={cn(
           "whitespace-nowrap font-bold",
           compact
-            ? "font-display text-lg font-extrabold"
-            : "text-lg lg:text-xl",
+            ? "font-display text-lead font-extrabold"
+            : "text-lead lg:text-h3",
         )}
       >
         {label}
@@ -193,7 +193,7 @@ export function ChallengeFrame({
               />
             ) : (
               title && (
-                <h1 className="font-display text-lg font-extrabold leading-snug [text-wrap:pretty] line-clamp-3">
+                <h1 className="font-display text-lead font-extrabold leading-heading [text-wrap:pretty] line-clamp-3">
                   {title}
                 </h1>
               )
@@ -204,7 +204,7 @@ export function ChallengeFrame({
           )}
         </header>
         {progressLabel && title && (
-          <h1 className="text-center font-display text-lg font-extrabold leading-relaxed [text-wrap:pretty] line-clamp-3">
+          <h1 className="text-center font-display text-lead font-extrabold leading-prose [text-wrap:pretty] line-clamp-3">
             {title}
           </h1>
         )}

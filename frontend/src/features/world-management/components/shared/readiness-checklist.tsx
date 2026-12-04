@@ -55,7 +55,7 @@ export function ReadinessChecklist({
           <li
             key={check.code}
             data-check-state={check.state}
-            className="flex items-start gap-1.5 text-xs leading-5"
+            className="flex items-start gap-1.5 text-caption leading-ui"
           >
             <span
               role="img"

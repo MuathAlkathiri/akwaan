@@ -39,7 +39,7 @@ export function WorldReadinessGuide({
     <section className="space-y-4" aria-label="جاهزية العالم">
       <div>
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className="text-base font-bold">
+          <h3 className="text-body font-bold">
             جاهزية العالم{" "}
             <span className="font-normal text-brand-slate">
               {view.complete} من {view.total} متطلبات
@@ -66,7 +66,7 @@ export function WorldReadinessGuide({
               className="rounded-xl border border-brand-dash bg-brand-canvas px-3.5 py-3"
             >
               <p className="text-caption text-brand-slate">{item.label}</p>
-              <p className="akwaan-numeral text-xl font-bold">
+              <p className="akwaan-numeral text-h3 font-bold">
                 {item.value} / {item.total}
               </p>
             </div>
@@ -102,7 +102,7 @@ export function WorldReadinessGuide({
                       {item.complete ? "✓" : "!"}
                     </span>
                     <div>
-                      <p className="text-sm font-semibold">
+                      <p className="text-small font-semibold">
                         {item.complete ? `${item.title} — تم` : item.title}
                       </p>
                       <p className="mt-0.5 text-caption text-brand-slate">
@@ -130,7 +130,7 @@ export function WorldReadinessGuide({
       })}
 
       {view.unknownProblems > 0 && (
-        <div className="rounded-xl bg-brand-gold-tint p-3 text-sm text-brand-bronze">
+        <div className="rounded-xl bg-brand-gold-tint p-3 text-small text-brand-bronze">
           توجد ملاحظات إضافية تحتاج إلى مراجعة. افتح الأقسام أعلاه واتبع
           الإرشادات الظاهرة بجانب الحقول.
         </div>

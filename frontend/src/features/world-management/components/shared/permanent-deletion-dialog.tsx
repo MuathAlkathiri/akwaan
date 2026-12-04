@@ -201,7 +201,7 @@ function PermanentDeletionDialogBody({
 
         <div className="space-y-4">
           <div className="rounded-[var(--radius)] border p-3">
-            <p className="text-xs text-muted-foreground">{entityLabel}</p>
+            <p className="text-caption text-muted-foreground">{entityLabel}</p>
             <div className="mt-0.5 flex flex-wrap items-center gap-2">
               <p className="font-bold" data-testid="deletion-entity-name">
                 {entityName}
@@ -229,7 +229,7 @@ function PermanentDeletionDialogBody({
                 className="mt-0.5 size-4 shrink-0 text-muted-foreground"
                 aria-hidden
               />
-              <p className="text-sm font-bold">
+              <p className="text-small font-bold">
                 سيُزال ارتباط هذه الميكانيكا بهذا العالم فقط. تبقى الميكانيكا
                 وجميع أسئلتها محفوظة، ولن يُحذف أي محتوى.
               </p>
@@ -243,7 +243,7 @@ function PermanentDeletionDialogBody({
                 className="mt-0.5 size-4 shrink-0 text-foreground"
                 aria-hidden
               />
-              <p className="text-sm font-bold text-foreground">
+              <p className="text-small font-bold text-foreground">
                 سيُحذف هذا السجل وكل ما يتبعه أدناه نهائيًا. لا يمكن التراجع عن
                 هذا الإجراء.
               </p>
@@ -252,7 +252,7 @@ function PermanentDeletionDialogBody({
 
           {preview.isError ? (
             <div className="space-y-2" data-testid="deletion-preview-error">
-              <p className="text-sm font-bold text-foreground">
+              <p className="text-small font-bold text-foreground">
                 {getApiErrorMessage(preview.error, "تعذر حساب أثر العملية.")}
               </p>
               <Button
@@ -277,7 +277,7 @@ function PermanentDeletionDialogBody({
           {data && !preview.isError && data.actorMayExecute === false && (
             <p
               role="note"
-              className="rounded-[var(--radius)] border border-warning bg-warning-subtle p-3 text-sm text-foreground"
+              className="rounded-[var(--radius)] border border-warning bg-warning-subtle p-3 text-small text-foreground"
               data-testid="deletion-not-permitted"
             >
               يمكنك مراجعة أثر الحذف، لكن تنفيذ الحذف النهائي مقصور على
@@ -288,7 +288,7 @@ function PermanentDeletionDialogBody({
           {data && !preview.isError && offersHistoryPurge(data) && (
             <label
               htmlFor={purgeId}
-              className="flex items-start gap-2 rounded-[var(--radius)] border p-3 text-sm"
+              className="flex items-start gap-2 rounded-[var(--radius)] border p-3 text-small"
               data-testid="deletion-purge-option"
             >
               <Checkbox
@@ -323,7 +323,7 @@ function PermanentDeletionDialogBody({
           {!detach && data && !preview.isError && (
             <label
               htmlFor={acknowledgeId}
-              className="flex items-center gap-2 text-sm font-bold"
+              className="flex items-center gap-2 text-small font-bold"
               data-testid="deletion-acknowledge"
             >
               <Checkbox
@@ -342,7 +342,7 @@ function PermanentDeletionDialogBody({
           {failure && (
             <p
               role="alert"
-              className="rounded-[var(--radius)] border border-brand-navy bg-destructive-subtle p-3 text-sm font-bold text-foreground"
+              className="rounded-[var(--radius)] border border-brand-navy bg-destructive-subtle p-3 text-small font-bold text-foreground"
               data-testid="deletion-failure"
             >
               {failure}
@@ -391,7 +391,7 @@ function PreviewDetails({ preview }: { preview: DeletionPreview }) {
   return (
     <div className="space-y-4" data-testid="deletion-preview">
       <section className="space-y-2">
-        <p className="text-sm font-semibold">
+        <p className="text-small font-semibold">
           {preview.operation === "detach" ? "ما سيتغيّر" : "ما سيُحذف أيضًا"}
         </p>
         {rows.length ? (
@@ -402,12 +402,12 @@ function PreviewDetails({ preview }: { preview: DeletionPreview }) {
                 className="rounded-[var(--radius)] border p-2.5"
                 data-testid={`deletion-impact-${row.key}`}
               >
-                <dt className="text-xs text-muted-foreground">{row.label}</dt>
-                <dd className="akwaan-numeral text-xl font-black">
+                <dt className="text-caption text-muted-foreground">{row.label}</dt>
+                <dd className="akwaan-numeral text-h3 font-black">
                   {row.value}
                 </dd>
                 {row.detail && (
-                  <dd className="text-xs font-bold text-muted-foreground">
+                  <dd className="text-caption font-bold text-muted-foreground">
                     {row.detail}
                   </dd>
                 )}
@@ -415,13 +415,13 @@ function PreviewDetails({ preview }: { preview: DeletionPreview }) {
             ))}
           </dl>
         ) : (
-          <p className="text-sm text-muted-foreground">
+          <p className="text-small text-muted-foreground">
             لا توجد سجلات تابعة أخرى.
           </p>
         )}
         {shared > 0 && (
           <p
-            className="flex items-start gap-1.5 text-sm"
+            className="flex items-start gap-1.5 text-small"
             data-testid="deletion-shared-preserved"
           >
             <Info
@@ -439,8 +439,8 @@ function PreviewDetails({ preview }: { preview: DeletionPreview }) {
           className="space-y-1.5"
           data-testid={`deletion-external-${group.source}`}
         >
-          <p className="text-sm font-semibold">{group.title}</p>
-          <ul className="space-y-1 text-sm">
+          <p className="text-small font-semibold">{group.title}</p>
+          <ul className="space-y-1 text-small">
             {group.rows.map((row) => (
               <li key={row.key} className="flex justify-between gap-3">
                 <span className="text-muted-foreground">{row.label}</span>
@@ -457,7 +457,7 @@ function PreviewDetails({ preview }: { preview: DeletionPreview }) {
           data-testid="deletion-worlds-incomplete"
         >
           <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
-          <div className="text-sm">
+          <div className="text-small">
             <p className="font-bold">
               ستصبح لوحة هذه العوالم ناقصة، ولن تكون متاحة للاختيار في المباريات
               حتى تُستكمل:
@@ -469,12 +469,12 @@ function PreviewDetails({ preview }: { preview: DeletionPreview }) {
 
       {preview.blockers.length > 0 && (
         <section className="space-y-2" data-testid="deletion-blockers">
-          <p className="text-sm font-semibold">عوائق التنفيذ</p>
+          <p className="text-small font-semibold">عوائق التنفيذ</p>
           <ul className="space-y-2">
             {preview.blockers.map((blocker, index) => (
               <li
                 key={`${blocker.code}-${index}`}
-                className="rounded-[var(--radius)] border p-2.5 text-sm"
+                className="rounded-[var(--radius)] border p-2.5 text-small"
                 data-testid={`deletion-blocker-${blocker.code}`}
               >
                 <p
@@ -487,12 +487,12 @@ function PreviewDetails({ preview }: { preview: DeletionPreview }) {
                   {blockerMessage(blocker)}
                 </p>
                 {blocker.clearedByHistoryPurge && (
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-caption text-muted-foreground">
                     يزول هذا العائق بإزالة سجل اللعب التجريبي القديم.
                   </p>
                 )}
                 {blocker.sample?.length ? (
-                  <p className="mt-1 text-xs text-muted-foreground" dir="auto">
+                  <p className="mt-1 text-caption text-muted-foreground" dir="auto">
                     {`أمثلة: ${blocker.sample
                       .slice(0, 3)
                       .map((entry) => entry.label)
@@ -508,10 +508,10 @@ function PreviewDetails({ preview }: { preview: DeletionPreview }) {
       <p
         className={
           availability === "safe"
-            ? "w-fit rounded-md bg-brand-mint px-2 text-sm font-bold text-brand-navy shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]"
+            ? "w-fit rounded-md bg-brand-mint px-2 text-small font-bold text-brand-navy shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]"
             : availability === "requires_purge"
-              ? "text-sm font-bold text-brand-bronze"
-              : "text-sm font-bold text-foreground"
+              ? "text-small font-bold text-brand-bronze"
+              : "text-small font-bold text-foreground"
         }
         data-testid="deletion-availability"
       >

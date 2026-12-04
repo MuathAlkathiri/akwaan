@@ -18,14 +18,14 @@ export function AdvancedSlugField({ slugField, disabled = false }: AdvancedSlugF
     <div>
       <button
         type="button"
-        className="text-xs text-muted-foreground underline underline-offset-2"
+        className="text-caption text-muted-foreground underline underline-offset-2"
         onClick={() => setExpanded((value) => !value)}
       >
         {expanded ? "إخفاء الخيارات المتقدمة" : "خيارات متقدمة"}
       </button>
       {expanded && (
         <div className="mt-2">
-          <label className="mb-2 block text-sm font-medium">
+          <label className="mb-2 block text-small font-medium">
             الاسم المختصر (slug)
           </label>
           <Input

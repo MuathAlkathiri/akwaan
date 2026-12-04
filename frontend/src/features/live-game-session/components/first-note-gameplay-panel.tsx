@@ -32,11 +32,11 @@ import {
 
 const NAVY = "border-[3px] border-[hsl(var(--brand-navy))]";
 const GOLD_ACTION =
-  "inline-flex min-h-[62px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-7 font-display text-xl font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] disabled:shadow-none";
+  "inline-flex min-h-[62px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-7 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] disabled:shadow-none";
 const WHITE_ACTION =
-  "inline-flex min-h-[54px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-6 text-base font-bold text-[hsl(var(--brand-navy))]";
+  "inline-flex min-h-[54px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-6 text-body font-bold text-[hsl(var(--brand-navy))]";
 const STEP_BUTTON =
-  "grid size-12 flex-none place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white text-2xl font-bold text-[hsl(var(--brand-navy))] active:bg-brand-lavender disabled:opacity-50";
+  "grid size-12 flex-none place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white text-h3 font-bold text-[hsl(var(--brand-navy))] active:bg-brand-lavender disabled:opacity-50";
 const CHIP =
   "inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 text-body font-bold text-[hsl(var(--brand-navy))]";
 
@@ -192,13 +192,13 @@ export function FirstNoteGameplayPanel({
       )}
       data-testid="first-note-clue"
     >
-      <p className="text-sm font-bold text-brand-slate">
+      <p className="text-small font-bold text-brand-slate">
         {view.clueLabel?.ar ?? "التلميح"}
       </p>
       <p
         className={cn(
           "font-display font-extrabold",
-          phone ? "text-lg" : "text-2xl",
+          phone ? "text-lead" : "text-h3",
         )}
       >
         {view.clue.ar}
@@ -211,22 +211,22 @@ export function FirstNoteGameplayPanel({
       className="akwaan-rise flex flex-col items-center gap-3 text-center"
       data-testid="first-note-reveal"
     >
-      <p className="text-sm font-bold text-brand-slate">الأغنية</p>
+      <p className="text-small font-bold text-brand-slate">الأغنية</p>
       <h2
         className={cn(
           "font-display font-black",
-          phone ? "text-2xl" : "text-display",
+          phone ? "text-h3" : "text-display",
         )}
       >
         {view.reveal.title}
       </h2>
       <ResolutionSubmissions answers={view.reveal.answers} teamName={team} />
-      <p className="text-base text-brand-slate">
+      <p className="text-body text-brand-slate">
         آخر مزايدة: {secondsLabel(view.reveal.finalBidSeconds)}
       </p>
       <p
         className={cn(
-          "inline-flex items-center gap-2.5 rounded-2xl px-5 py-2.5 font-display text-xl font-extrabold",
+          "inline-flex items-center gap-2.5 rounded-2xl px-5 py-2.5 font-display text-h3 font-extrabold",
           NAVY,
           view.reveal.winnerTeamId
             ? "bg-[hsl(var(--brand-gold))] shadow-[4px_5px_0_hsl(var(--brand-navy))]"
@@ -269,7 +269,7 @@ export function FirstNoteGameplayPanel({
           the winner out for itself. */}
       {view.result.winnerTeamId ? (
         <p
-          className="inline-flex items-center gap-2.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 py-2 font-display text-2xl font-black shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+          className="inline-flex items-center gap-2.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 py-2 font-display text-h3 font-black shadow-[4px_5px_0_hsl(var(--brand-navy))]"
           data-testid="first-note-recap-winner"
         >
           <TeamDot className={dotOf(view.result.winnerTeamId)} />
@@ -277,7 +277,7 @@ export function FirstNoteGameplayPanel({
         </p>
       ) : (
         <p
-          className="font-display text-2xl font-black"
+          className="font-display text-h3 font-black"
           data-testid="first-note-tie"
         >
           تعادل! الفريقين خلصوا بنفس المجموع.
@@ -295,7 +295,7 @@ export function FirstNoteGameplayPanel({
                 : "bg-white",
             )}
           >
-            <p className="inline-flex items-center gap-2.5 font-display text-xl font-extrabold">
+            <p className="inline-flex items-center gap-2.5 font-display text-h3 font-extrabold">
               <TeamDot className={dotOf(id)} />
               {team(id)}
             </p>
@@ -329,7 +329,7 @@ export function FirstNoteGameplayPanel({
           title={context.title ?? FIRST_NOTE_NAME}
           aside={
             view.phase === "auction" && view.biddingTeamId ? (
-              <span className="inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap rounded-full border-2 border-white bg-[hsl(var(--brand-gold))] px-[18px] text-lg font-extrabold text-[hsl(var(--brand-navy))]">
+              <span className="inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap rounded-full border-2 border-white bg-[hsl(var(--brand-gold))] px-[18px] text-lead font-extrabold text-[hsl(var(--brand-navy))]">
                 <TeamDot className={dotOf(view.biddingTeamId)} />
                 الدور على {team(view.biddingTeamId)}
               </span>
@@ -342,7 +342,7 @@ export function FirstNoteGameplayPanel({
         />
 
         {view.phase === "preparing" && (
-          <p className="py-8 text-center text-lg font-bold text-brand-slate">
+          <p className="py-8 text-center text-lead font-bold text-brand-slate">
             نجهّز المقطع…
           </p>
         )}
@@ -371,7 +371,7 @@ export function FirstNoteGameplayPanel({
                       data-testid="first-note-audio-preload"
                     />
                   )}
-                  <p className="text-lg font-bold text-brand-slate">
+                  <p className="text-lead font-bold text-brand-slate">
                     أقل مزايدة
                   </p>
                   {view.currentBidSeconds ? (
@@ -379,13 +379,13 @@ export function FirstNoteGameplayPanel({
                       <p className="font-display text-numeral-xl font-black">
                         {secondsLabel(view.currentBidSeconds)}
                       </p>
-                      <p className="inline-flex items-center gap-2.5 font-display text-2xl font-extrabold">
+                      <p className="inline-flex items-center gap-2.5 font-display text-h3 font-extrabold">
                         <TeamDot
                           className={dotOf(view.currentBidTeamId ?? "")}
                         />
                         {team(view.currentBidTeamId)}
                       </p>
-                      <p className="inline-flex min-h-11 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-lg font-extrabold">
+                      <p className="inline-flex min-h-11 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-lead font-extrabold">
                         لو جاوبوا صح:{" "}
                         {pointsLabel(rewardFor(view.currentBidSeconds))}
                       </p>
@@ -395,7 +395,7 @@ export function FirstNoteGameplayPanel({
                       ما بدت المزايدة
                     </p>
                   )}
-                  <p className="text-base text-brand-slate">
+                  <p className="text-body text-brand-slate">
                     {team(view.biddingTeamId)} يزايدون من {min} إلى{" "}
                     {secondsLabel(max)}، أو ينسحبون.
                   </p>
@@ -418,7 +418,7 @@ export function FirstNoteGameplayPanel({
                   className="flex w-full flex-col items-center gap-4"
                   data-testid="first-note-answer-phase"
                 >
-                  <span className="inline-flex min-h-[52px] -rotate-2 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 font-display text-2xl font-black">
+                  <span className="inline-flex min-h-[52px] -rotate-2 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 font-display text-h3 font-black">
                     المقطع شغّال · مدة المقطع: {secondsLabel(clipSeconds ?? 0)}
                   </span>
                   <Waveform />
@@ -459,7 +459,7 @@ export function FirstNoteGameplayPanel({
                     <TeamDot className={dotOf(answering)} />
                     {team(answering)}
                   </span>
-                  <span className="text-sm font-bold">
+                  <span className="text-small font-bold">
                     {view.phase === "steal"
                       ? "يحاولون يسرقونها"
                       : "يجاوبون أول"}
@@ -469,7 +469,7 @@ export function FirstNoteGameplayPanel({
                   </span>
                 </div>
               )}
-              <p className="text-center text-sm leading-ui text-brand-slate">
+              <p className="text-center text-small leading-ui text-brand-slate">
                 {view.phase === "auction"
                   ? "كل ما قلّت الثواني زادت النقاط. صاحب أقل مزايدة يسمع المقطع ويجاوب أول."
                   : view.phase === "answering"
@@ -518,7 +518,7 @@ export function FirstNoteGameplayPanel({
             className="flex min-h-0 flex-1 flex-col gap-2.5 text-center"
             data-testid="first-note-auction"
           >
-            <p className="text-sm font-bold text-brand-slate">
+            <p className="text-small font-bold text-brand-slate">
               {view.currentBidSeconds ? (
                 <>
                   أقل مزايدة: {secondsLabel(view.currentBidSeconds)} ·{" "}
@@ -534,13 +534,13 @@ export function FirstNoteGameplayPanel({
                 data-testid="first-note-auction-teammate"
               >
                 <div className="flex flex-col gap-2 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-white p-4 text-center">
-                  <p className="text-sm font-bold text-brand-slate">
+                  <p className="text-small font-bold text-brand-slate">
                     المزايدة عند
                   </p>
-                  <p className="font-display text-2xl font-extrabold">
+                  <p className="font-display text-h3 font-extrabold">
                     <bdi>{holderName}</bdi>
                   </p>
-                  <p className="text-sm leading-relaxed text-brand-slate">
+                  <p className="text-small leading-prose text-brand-slate">
                     تشاوروا معه: في كم ثانية تعرفونها؟
                   </p>
                 </div>
@@ -548,14 +548,14 @@ export function FirstNoteGameplayPanel({
             ) : view.canBid && can("submit-first-note-bid") ? (
               <>
                 <div className="flex flex-1 flex-col items-center justify-center gap-1">
-                  <p className="text-sm font-bold text-brand-slate">مزايدتكم</p>
+                  <p className="text-small font-bold text-brand-slate">مزايدتكم</p>
                   <p
                     className="font-display text-numeral font-black"
                     data-testid="first-note-bid-value"
                   >
                     {secondsLabel(chosen)}
                   </p>
-                  <p className="inline-flex min-h-9 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-sm font-extrabold">
+                  <p className="inline-flex min-h-9 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-small font-extrabold">
                     لو جاوبتوا صح: {pointsLabel(rewardFor(chosen))}
                   </p>
                 </div>
@@ -596,7 +596,7 @@ export function FirstNoteGameplayPanel({
                         }
                         className="closest-slider h-11 w-full cursor-pointer"
                       />
-                      <div className="akwaan-numeral flex justify-between px-1 text-sm font-bold text-brand-slate">
+                      <div className="akwaan-numeral flex justify-between px-1 text-small font-bold text-brand-slate">
                         <span>{min}</span>
                         <span>{max}</span>
                       </div>
@@ -655,11 +655,11 @@ export function FirstNoteGameplayPanel({
                 data-testid="first-note-auction-waiting"
               >
                 <div className="flex flex-col gap-2 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-white p-4 text-center">
-                  <p className="text-sm font-bold text-brand-slate">ننتظر</p>
-                  <p className="font-display text-2xl font-extrabold">
+                  <p className="text-small font-bold text-brand-slate">ننتظر</p>
+                  <p className="font-display text-h3 font-extrabold">
                     {team(view.biddingTeamId)}
                   </p>
-                  <p className="text-sm leading-relaxed text-brand-slate">
+                  <p className="text-small leading-prose text-brand-slate">
                     يزايدون أو ينسحبون. لو انسحبوا، المقطع يروح لصاحب آخر
                     مزايدة.
                   </p>
@@ -673,14 +673,14 @@ export function FirstNoteGameplayPanel({
             className="flex min-h-0 flex-1 flex-col gap-2.5 text-center"
             data-testid="first-note-answer-phase"
           >
-            <p className="font-display text-lg font-extrabold">
+            <p className="font-display text-lead font-extrabold">
               {view.phase === "steal"
                 ? `فرصة سرقة وحدة بمزايدتكم: ${secondsLabel(clipSeconds ?? 0)}`
                 : `${team(view.answerOwnerTeamId)} قالوا يعرفونها من ${secondsLabel(view.finalBidSeconds ?? 0)}`}
             </p>
             {view.canAnswer && can("submit-first-note-answer") && !mayAct ? (
               <p
-                className="flex flex-1 items-center justify-center text-lg font-bold text-brand-slate"
+                className="flex flex-1 items-center justify-center text-lead font-bold text-brand-slate"
                 data-testid="first-note-answer-teammate"
               >
                 <span>
@@ -723,7 +723,7 @@ export function FirstNoteGameplayPanel({
               </form>
             ) : (
               <p
-                className="flex flex-1 items-center justify-center text-lg font-bold text-brand-slate"
+                className="flex flex-1 items-center justify-center text-lead font-bold text-brand-slate"
                 data-testid="first-note-answer-waiting"
               >
                 {view.phase === "steal"

@@ -123,7 +123,7 @@ export function UploadField({
 
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-medium">{label}</label>
+      <label className="block text-small font-medium">{label}</label>
       {isWide ? (
         <div className="space-y-3">
           {frame}
@@ -137,7 +137,7 @@ export function UploadField({
           {input}
         </div>
       )}
-      <p className="text-xs text-muted-foreground">
+      <p className="text-caption text-muted-foreground">
         الصيغ المدعومة: JPG، PNG، WEBP. الحد الأقصى 5 ميجابايت.
       </p>
     </div>

@@ -98,7 +98,7 @@ function AdminBrand({ compact = false }: { compact?: boolean }) {
           className="object-contain"
         />
       </Link>
-      <span className="self-start rounded-full bg-brand-purple px-2.5 py-0.5 text-xs font-bold text-white">
+      <span className="self-start rounded-full bg-brand-purple px-2.5 py-0.5 text-caption font-bold text-white">
         الإدارة
       </span>
     </div>
@@ -119,7 +119,7 @@ function AdminNavLinks({ onNavigate }: { onNavigate?: () => void }) {
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex min-h-12 items-center rounded-xl px-4 text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold",
+              "flex min-h-12 items-center rounded-xl px-4 text-body transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold",
               active
                 ? "bg-brand-gold font-bold text-brand-navy"
                 : "font-medium text-white hover:bg-white/10",

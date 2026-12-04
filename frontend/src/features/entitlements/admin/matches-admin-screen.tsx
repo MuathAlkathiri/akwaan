@@ -55,7 +55,7 @@ export function MatchesAdminScreen() {
 }
 
 function CardTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display text-xl font-extrabold">{children}</h2>;
+  return <h2 className="font-display text-h3 font-extrabold">{children}</h2>;
 }
 
 function GrantCard() {
@@ -193,10 +193,10 @@ function GrantCard() {
 
           {account.movements.length > 0 ? (
             <details>
-              <summary className="cursor-pointer text-sm font-bold">
+              <summary className="cursor-pointer text-small font-bold">
                 آخر الحركات على رصيده
               </summary>
-              <ul className="mt-2 flex flex-col gap-1 text-sm">
+              <ul className="mt-2 flex flex-col gap-1 text-small">
                 {account.movements.map((raw, index) => {
                   const movement = describeMovement(raw, viewerId);
                   return (

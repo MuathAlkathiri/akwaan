@@ -429,7 +429,7 @@ function NewCodeDrawer({
         </AdminFieldGrid>
 
         <div className="flex flex-col gap-2">
-          <span className="text-sm font-bold" id="packs-label">
+          <span className="text-small font-bold" id="packs-label">
             الباقات
           </span>
           <div
@@ -498,7 +498,7 @@ function PackChip({
       aria-pressed={selected}
       onClick={onClick}
       className={cn(
-        "min-h-11 rounded-full border-2 border-brand-navy px-4 text-sm font-bold text-brand-navy transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple",
+        "min-h-11 rounded-full border-2 border-brand-navy px-4 text-small font-bold text-brand-navy transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple",
         selected ? "bg-brand-gold" : "bg-white hover:bg-brand-lavender",
       )}
     >

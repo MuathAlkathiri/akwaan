@@ -100,7 +100,7 @@ export function BoardSection({ worldId }: { worldId: string }) {
               >
                 <span
                   aria-hidden
-                  className="inline-flex size-7 flex-none items-center justify-center rounded-full bg-brand-coral text-sm font-bold shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]"
+                  className="inline-flex size-7 flex-none items-center justify-center rounded-full bg-brand-coral text-small font-bold shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]"
                 >
                   !
                 </span>

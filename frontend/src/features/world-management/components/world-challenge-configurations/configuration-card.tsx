@@ -34,8 +34,8 @@ export function ConfigurationCard({
         aria-hidden
         className={
           configuration.isEnabled
-            ? "inline-flex size-7 flex-none items-center justify-center rounded-full bg-brand-mint text-sm font-bold shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]"
-            : "inline-flex size-7 flex-none items-center justify-center rounded-full bg-brand-wash text-sm font-bold text-brand-plum"
+            ? "inline-flex size-7 flex-none items-center justify-center rounded-full bg-brand-mint text-small font-bold shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]"
+            : "inline-flex size-7 flex-none items-center justify-center rounded-full bg-brand-wash text-small font-bold text-brand-plum"
         }
       >
         {configuration.isEnabled ? "✓" : "–"}

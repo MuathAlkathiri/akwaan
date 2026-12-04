@@ -70,11 +70,11 @@ export function MatchSetupWizard({ initialWorldId }: { initialWorldId?: string }
           data-step={draft.activeStep}
         >
           <header>
-            <p className="text-sm font-black text-foreground">إعداد المباراة</p>
-            <h1 className="mt-1 text-3xl font-black text-foreground sm:text-4xl">
+            <p className="text-small font-black text-foreground">إعداد المباراة</p>
+            <h1 className="mt-1 text-h2 font-black text-foreground">
               جهّز المباراة كاملة
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+            <p className="mt-2 max-w-2xl text-small leading-ui text-muted-foreground">
               اختر {OCCURRENCE_COUNT} عوالم و4 نطاقات لكل عالم. تُنشأ المباراة مرة
               واحدة في النهاية، وتفتح غرفة الانتظار ولوحتها كاملة بـ12 تحديًا.
             </p>
@@ -92,11 +92,11 @@ export function MatchSetupWizard({ initialWorldId }: { initialWorldId?: string }
               shown here rather than inside whichever occurrence is open. */}
           {draft.issue && draft.issue.occurrenceIndex === undefined && (
             <div className="space-y-1 text-center">
-              <p role="alert" className="text-sm font-bold text-foreground">
+              <p role="alert" className="text-small font-bold text-foreground">
                 {draft.issue.message}
               </p>
               {rolledBack && (
-                <p className="text-sm leading-6 text-muted-foreground">
+                <p className="text-small leading-ui text-muted-foreground">
                   ما انشأنا ولا مباراة، وألغينا الجلسة المؤقتة. إعدادك محفوظ زي ما هو.
                 </p>
               )}
@@ -124,7 +124,7 @@ export function MatchSetupWizard({ initialWorldId }: { initialWorldId?: string }
                 }
               />
               {occurrenceIssue && (
-                <p role="alert" className="text-sm font-bold text-foreground">
+                <p role="alert" className="text-small font-bold text-foreground">
                   {occurrenceIssue}
                 </p>
               )}
@@ -132,7 +132,7 @@ export function MatchSetupWizard({ initialWorldId }: { initialWorldId?: string }
                 onBack={() => act({ type: "back" })}
                 backDisabled={active.occurrenceIndex === 0}
               >
-                <p className="text-sm leading-6 text-muted-foreground">
+                <p className="text-small leading-ui text-muted-foreground">
                   اختر عالمًا {withLamPrefix(occurrenceLabel(active.occurrenceIndex))}.
                 </p>
               </StepFooter>

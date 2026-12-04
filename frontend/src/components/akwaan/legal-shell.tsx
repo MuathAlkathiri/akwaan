@@ -57,12 +57,12 @@ export function LegalShell({
           <h2 className="font-display text-lead font-extrabold text-brand-navy">
             في هذي الصفحة
           </h2>
-          <ol className="m-0 mt-3 flex list-none flex-col gap-2 p-0">
+          <ol className="m-0 mt-3 flex list-none flex-col gap-2 p-0 max-lg:gap-0">
             {sections.map((section, index) => (
               <li key={section}>
                 <a
                   href={`#${legalAnchor(index)}`}
-                  className="text-body font-semibold text-brand-navy underline-offset-4 hover:underline"
+                  className="text-body font-semibold text-brand-navy underline-offset-4 hover:underline max-lg:flex max-lg:min-h-11 max-lg:items-center"
                 >
                   {index + 1}. {section}
                 </a>
