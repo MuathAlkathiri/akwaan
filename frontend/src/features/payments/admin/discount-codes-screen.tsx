@@ -39,7 +39,7 @@ export function DiscountCodesScreen() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">أكواد الخصم</h1>
+      <h1 className="text-h2 font-bold">أكواد الخصم</h1>
 
       <CreateCodeForm />
 
@@ -192,11 +192,11 @@ function CreateCodeForm() {
         submit();
       }}
     >
-      <h2 className="text-lg font-bold">كود جديد</h2>
+      <h2 className="text-lead font-bold">كود جديد</h2>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <label className="space-y-1.5">
-          <span className="text-sm font-semibold">الكود</span>
+          <span className="text-small font-semibold">الكود</span>
           <Input
             value={code}
             onChange={(event) => setCode(event.target.value.toUpperCase())}
@@ -204,19 +204,19 @@ function CreateCodeForm() {
             maxLength={32}
             className="font-mono"
           />
-          <span className="block text-xs text-muted-foreground">
+          <span className="block text-caption text-muted-foreground">
             حروف وأرقام و - و _ فقط
           </span>
         </label>
 
         <label className="space-y-1.5">
-          <span className="text-sm font-semibold">نوع الخصم</span>
+          <span className="text-small font-semibold">نوع الخصم</span>
           <select
             value={kind}
             onChange={(event) =>
               setKind(event.target.value as "percent" | "amount")
             }
-            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-small"
           >
             <option value="percent">نسبة %</option>
             <option value="amount">مبلغ بالريال</option>
@@ -224,7 +224,7 @@ function CreateCodeForm() {
         </label>
 
         <label className="space-y-1.5">
-          <span className="text-sm font-semibold">
+          <span className="text-small font-semibold">
             {kind === "percent" ? "النسبة" : "المبلغ"}
           </span>
           <Input
@@ -236,7 +236,7 @@ function CreateCodeForm() {
         </label>
 
         <label className="space-y-1.5">
-          <span className="text-sm font-semibold">سقف الاستخدام</span>
+          <span className="text-small font-semibold">سقف الاستخدام</span>
           <Input
             value={maxRedemptions}
             onChange={(event) => setMaxRedemptions(event.target.value)}
@@ -246,7 +246,7 @@ function CreateCodeForm() {
         </label>
 
         <label className="space-y-1.5">
-          <span className="text-sm font-semibold">ينتهي في</span>
+          <span className="text-small font-semibold">ينتهي في</span>
           <Input
             type="date"
             value={expiresAt}
@@ -255,7 +255,7 @@ function CreateCodeForm() {
         </label>
 
         <label className="space-y-1.5 sm:col-span-2">
-          <span className="text-sm font-semibold">ملاحظة</span>
+          <span className="text-small font-semibold">ملاحظة</span>
           <Input
             value={note}
             onChange={(event) => setNote(event.target.value)}
@@ -266,7 +266,7 @@ function CreateCodeForm() {
       </div>
 
       <fieldset className="space-y-2">
-        <legend className="text-sm font-semibold">
+        <legend className="text-small font-semibold">
           الباقات — اتركها فاضية عشان يشتغل على الكل
         </legend>
         <div className="flex flex-wrap gap-2">
@@ -286,8 +286,8 @@ function CreateCodeForm() {
                 }
                 className={
                   chosen
-                    ? "rounded-full border-2 border-primary bg-primary px-4 py-1.5 text-sm font-bold text-primary-foreground"
-                    : "rounded-full border-2 border-input px-4 py-1.5 text-sm font-semibold text-muted-foreground hover:border-primary/50"
+                    ? "rounded-full border-2 border-primary bg-primary px-4 py-1.5 text-small font-bold text-primary-foreground"
+                    : "rounded-full border-2 border-input px-4 py-1.5 text-small font-semibold text-muted-foreground hover:border-primary/50"
                 }
               >
                 {pack.label}
@@ -302,11 +302,11 @@ function CreateCodeForm() {
           {create.isPending ? "جاري الحفظ…" : "سوِّ الكود"}
         </Button>
         {create.isError ? (
-          <span role="alert" className="text-sm text-foreground">
+          <span role="alert" className="text-small text-foreground">
             ما انحفظ — يمكن الكود موجود من قبل.
           </span>
         ) : create.isSuccess ? (
-          <span role="status" className="text-sm text-emerald-700">
+          <span role="status" className="text-small text-emerald-700">
             تم.
           </span>
         ) : null}

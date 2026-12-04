@@ -47,14 +47,14 @@ export function DashboardCard({
             <Icon className="h-6 w-6" aria-hidden="true" />
           </div>
           {badge && (
-            <span className="rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-black text-primary">
+            <span className="rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-caption font-black text-primary">
               {badge}
             </span>
           )}
         </div>
         <div className="mt-5 space-y-2">
-          <h3 className="text-xl font-black leading-tight">{title}</h3>
-          <p className="text-sm leading-6 text-muted-foreground">
+          <h3 className="text-h3 font-black leading-heading">{title}</h3>
+          <p className="text-small leading-ui text-muted-foreground">
             {description}
           </p>
         </div>

@@ -258,7 +258,7 @@ function DecisionBarSummary({
   return (
     <div
       data-testid="decision-bar-summary"
-      className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs"
+      className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-caption"
     >
       {settled ? (
         <span className="font-medium text-foreground">{settled}</span>
@@ -1233,7 +1233,7 @@ export function ContentEngineReviewWorkspace() {
             type="button"
             data-testid="surface-tab-generate"
             onClick={() => setActiveSurface("generate")}
-            className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+            className={`rounded-xl px-4 py-2 text-caption font-semibold transition ${
               activeSurface === "generate"
                 ? "bg-amber-500 text-white shadow-sm"
                 : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
@@ -1245,7 +1245,7 @@ export function ContentEngineReviewWorkspace() {
             type="button"
             data-testid="surface-tab-jobs"
             onClick={() => setActiveSurface("jobs")}
-            className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+            className={`rounded-xl px-4 py-2 text-caption font-semibold transition ${
               activeSurface === "jobs"
                 ? "bg-amber-500 text-white shadow-sm"
                 : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
@@ -1257,7 +1257,7 @@ export function ContentEngineReviewWorkspace() {
             type="button"
             data-testid="surface-tab-review"
             onClick={() => setActiveSurface("review")}
-            className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+            className={`rounded-xl px-4 py-2 text-caption font-semibold transition ${
               activeSurface === "review"
                 ? "bg-amber-500 text-white shadow-sm"
                 : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
@@ -1269,7 +1269,7 @@ export function ContentEngineReviewWorkspace() {
             type="button"
             data-testid="surface-tab-library"
             onClick={() => setActiveSurface("library")}
-            className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+            className={`rounded-xl px-4 py-2 text-caption font-semibold transition ${
               activeSurface === "library"
                 ? "bg-amber-500 text-white shadow-sm"
                 : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
@@ -1281,7 +1281,7 @@ export function ContentEngineReviewWorkspace() {
 
         {(activeJobId || filters.jobId) && (
           <div
-            className="flex min-w-0 max-w-full flex-wrap items-center gap-2 text-xs text-slate-600"
+            className="flex min-w-0 max-w-full flex-wrap items-center gap-2 text-caption text-slate-600"
             data-testid="studio-preserved-context"
           >
             <span className="text-slate-500">الدفعة المحددة:</span>
@@ -1354,7 +1354,7 @@ export function ContentEngineReviewWorkspace() {
             data-testid="review-progress"
             className="space-y-1.5 rounded-lg bg-muted/40 p-3"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-caption">
               <span className="font-semibold text-foreground">
                 تم البتّ في{" "}
                 <span className="akwaan-numeral">{reviewProgress.decided}</span>{" "}
@@ -1386,7 +1386,7 @@ export function ContentEngineReviewWorkspace() {
                 }}
               />
             </div>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-caption text-muted-foreground">
               للتنقل:{" "}
               <kbd className="rounded border bg-background px-1 font-sans">J</kbd>{" "}
               التالي ·{" "}
@@ -1432,7 +1432,7 @@ export function ContentEngineReviewWorkspace() {
             ))}
             <select
               aria-label="status"
-              className="h-10 w-full min-w-0 rounded-md border bg-background px-3 text-sm"
+              className="h-10 w-full min-w-0 rounded-md border bg-background px-3 text-small"
               value={filters.status}
               onChange={(event) =>
                 setFilters((current) => ({
@@ -1493,7 +1493,7 @@ export function ContentEngineReviewWorkspace() {
                     <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5">
                       <span
                         data-testid={`candidate-status-badge-${row.candidateId}`}
-                        className={`rounded-full border px-2 py-0.5 text-[11px] ${rowStatus.badgeClass}`}
+                        className={`rounded-full border px-2 py-0.5 text-caption ${rowStatus.badgeClass}`}
                       >
                         {rowStatus.label}
                       </span>
@@ -1501,7 +1501,7 @@ export function ContentEngineReviewWorkspace() {
                         <span
                           data-testid={`candidate-dedup-badge-${row.candidateId}`}
                           data-dedup-category={dedup.category}
-                          className={`rounded-full border px-2 py-0.5 text-[11px] ${dedup.listBadge.className}`}
+                          className={`rounded-full border px-2 py-0.5 text-caption ${dedup.listBadge.className}`}
                         >
                           {dedup.listBadge.labelAr}
                         </span>
@@ -1512,9 +1512,9 @@ export function ContentEngineReviewWorkspace() {
                   {row.authoring?.assignedSlot && (
                     <div
                       data-testid={`candidate-creative-slot-row-${row.candidateId}`}
-                      className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]"
+                      className="mt-2 flex flex-wrap items-center gap-1.5 text-caption"
                     >
-                      <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-700">
+                      <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-caption text-slate-700">
                         #{row.authoring.assignedSlot.slotIndex + 1}
                       </span>
                       <span
@@ -1526,7 +1526,7 @@ export function ContentEngineReviewWorkspace() {
                       </span>
                       <span
                         data-testid={`candidate-slot-mode-${row.candidateId}`}
-                        className={`rounded-full px-2 py-0.2 border text-[10px] font-semibold ${
+                        className={`rounded-full px-2 py-0.2 border text-caption font-semibold ${
                           row.authoring.assignedSlot.mode === "exploration"
                             ? "border-purple-200 bg-purple-50 text-purple-700"
                             : "border-blue-200 bg-blue-50 text-blue-700"
@@ -1541,7 +1541,7 @@ export function ContentEngineReviewWorkspace() {
                       ) ? (
                         <span
                           data-testid={`candidate-compliance-indicator-${row.candidateId}`}
-                          className="rounded-full border border-rose-300 bg-rose-50 px-2 py-0.2 text-[10px] font-bold text-rose-700"
+                          className="rounded-full border border-rose-300 bg-rose-50 px-2 py-0.2 text-caption font-bold text-rose-700"
                         >
                           تعارض مع العائلة
                         </span>
@@ -1550,7 +1550,7 @@ export function ContentEngineReviewWorkspace() {
                         ) ? (
                         <span
                           data-testid={`candidate-compliance-indicator-${row.candidateId}`}
-                          className={`rounded-full border px-2 py-0.2 text-[10px] font-semibold ${
+                          className={`rounded-full border px-2 py-0.2 text-caption font-semibold ${
                             row.reviewDecision?.familyComplianceResolution
                               ?.resolvedByReviewer ||
                             row.authoring.familyCompliance?.resolvedByReviewerId
@@ -1567,7 +1567,7 @@ export function ContentEngineReviewWorkspace() {
                       ) : (
                         <span
                           data-testid={`candidate-compliance-indicator-${row.candidateId}`}
-                          className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.2 text-[10px] font-medium text-emerald-700"
+                          className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.2 text-caption font-medium text-emerald-700"
                         >
                           عائلة مطابقة
                         </span>
@@ -1578,7 +1578,7 @@ export function ContentEngineReviewWorkspace() {
                   {isScreenedReject && (
                     <div
                       data-testid={`candidate-blocking-reason-${row.candidateId}`}
-                      className="mt-2.5 flex items-start gap-1.5 rounded-lg border border-rose-200 bg-rose-100/70 p-2 text-xs text-rose-900"
+                      className="mt-2.5 flex items-start gap-1.5 rounded-lg border border-rose-200 bg-rose-100/70 p-2 text-caption text-rose-900"
                     >
                       <AlertTriangle className="size-3.5 shrink-0 mt-0.5 text-rose-600" />
                       <div>
@@ -1594,7 +1594,7 @@ export function ContentEngineReviewWorkspace() {
                     </div>
                   )}
 
-                  <p className="mt-2 text-xs text-muted-foreground">
+                  <p className="mt-2 text-caption text-muted-foreground">
                     {row.job?.worldKey} / {row.job?.scopeKey} ·{" "}
                     {row.job?.mechanicKey} · rev {row.reviewRevision}
                   </p>
@@ -1602,9 +1602,9 @@ export function ContentEngineReviewWorkspace() {
               );
             })}
             {list.isLoading && <p role="status">جارٍ تحميل المرشحين…</p>}
-            {list.isError && <div role="alert" className="space-y-2 text-sm text-foreground"><p>تعذر تحميل المرشحين. تحقق من الاتصال وأعد المحاولة.</p><Button type="button" variant="outline" onClick={() => void list.refetch()}>إعادة المحاولة</Button></div>}
+            {list.isError && <div role="alert" className="space-y-2 text-small text-foreground"><p>تعذر تحميل المرشحين. تحقق من الاتصال وأعد المحاولة.</p><Button type="button" variant="outline" onClick={() => void list.refetch()}>إعادة المحاولة</Button></div>}
             {!list.isLoading && !list.isError && !list.data?.length && (
-              <p className="text-sm text-muted-foreground">
+              <p className="text-small text-muted-foreground">
                 لا توجد مرشحات مطابقة.
               </p>
             )}
@@ -1621,7 +1621,7 @@ export function ContentEngineReviewWorkspace() {
           {!selectedId && (
             <div
               data-testid="candidate-detail-empty"
-              className="hidden rounded-xl border border-dashed bg-card/60 p-8 text-center text-sm text-muted-foreground lg:block"
+              className="hidden rounded-xl border border-dashed bg-card/60 p-8 text-center text-small text-muted-foreground lg:block"
             >
               اختر مرشحاً من القائمة لعرض تفاصيله، أو اضغط{" "}
               <kbd className="rounded border bg-background px-1 font-sans">J</kbd>{" "}
@@ -1644,7 +1644,7 @@ export function ContentEngineReviewWorkspace() {
                   id="candidate-detail-heading"
                   ref={detailHeadingRef}
                   tabIndex={-1}
-                  className="scroll-mt-24 rounded-md text-lg font-bold leading-snug text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="scroll-mt-24 rounded-md text-lead font-bold leading-heading text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   {(candidate?.candidateId === selectedId
                     ? candidate?.draft?.prompt?.ar
@@ -1656,10 +1656,10 @@ export function ContentEngineReviewWorkspace() {
                   if (!source) return null;
                   const status = candidateStatusPresentation(source);
                   return (
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                    <div className="flex flex-wrap items-center gap-2 text-caption text-muted-foreground">
                       <span
                         data-testid="candidate-detail-status"
-                        className={`rounded-full border px-2.5 py-0.5 text-xs ${status.badgeClass}`}
+                        className={`rounded-full border px-2.5 py-0.5 text-caption ${status.badgeClass}`}
                       >
                         {status.label}
                       </span>
@@ -1691,7 +1691,7 @@ export function ContentEngineReviewWorkspace() {
                 </Button>
                 <span
                   data-testid="candidate-position"
-                  className="text-center text-xs text-muted-foreground sm:min-w-[5.5rem]"
+                  className="text-center text-caption text-muted-foreground sm:min-w-[5.5rem]"
                 >
                   {adjacent.index >= 0 ? (
                     <>
@@ -1725,7 +1725,7 @@ export function ContentEngineReviewWorkspace() {
             <p
               role="status"
               data-testid="candidate-detail-loading"
-              className="rounded-xl border bg-card p-6 text-sm text-muted-foreground"
+              className="rounded-xl border bg-card p-6 text-small text-muted-foreground"
             >
               جارٍ تحميل المرشح…
             </p>
@@ -1735,7 +1735,7 @@ export function ContentEngineReviewWorkspace() {
             <div
               role="alert"
               data-testid="candidate-detail-error"
-              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-navy bg-destructive-subtle p-4 text-sm text-foreground"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-navy bg-destructive-subtle p-4 text-small text-foreground"
             >
               <span>تعذّر تحميل هذا المرشح.</span>
               <Button
@@ -1752,7 +1752,7 @@ export function ContentEngineReviewWorkspace() {
       {candidate && (
         <>
           {isReviewLocked(candidate.candidateId) && (
-            <div role="alert" data-testid="approval-outcome-unknown" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
+            <div role="alert" data-testid="approval-outcome-unknown" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-small text-amber-950">
               <p>{unknownApprovals.has(candidate.candidateId) ? "تعذر التأكد من نتيجة العملية. قد يكون الاعتماد أو إنشاء المسودة قد اكتمل؛ تحقق من حالة المرشح قبل اتخاذ قرار آخر." : "تعذر حفظ حالة التحقق محلياً. يجب التحقق من أحدث حالة للمرشح قبل اتخاذ أي قرار."}</p>
               <Button type="button" variant="outline" className="mt-2 h-auto min-h-10 max-w-full whitespace-normal" disabled={verifyingCandidates.has(candidate.candidateId)} onClick={async () => {
                 const id = candidate.candidateId;
@@ -1775,7 +1775,7 @@ export function ContentEngineReviewWorkspace() {
             </div>
           )}
           {assessmentStale && (
-            <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950" data-testid="assessment-stale-conflict">
+            <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-small text-amber-950" data-testid="assessment-stale-conflict">
               <p>تغيّرت نسخة المرشح. لم تُحذف تعديلاتك، لكن يجب مراجعة النسخة الجديدة قبل الاعتماد.</p>
               <Button type="button" variant="outline" className="mt-2 h-auto min-h-10 max-w-full whitespace-normal break-words" onClick={() => { assessmentBaseRevision.current = null; ownAssessmentRevision.current = null; setRevisionConflict(null); setActionError(null); setAssessmentReload((v) => v + 1); requestAnimationFrame(() => detailHeadingRef.current?.focus()); }}>تحميل أحدث تقييم والتخلي عن التعديلات غير المحفوظة</Button>
             </div>
@@ -1784,13 +1784,13 @@ export function ContentEngineReviewWorkspace() {
             <div
               role="alert"
               data-testid="revision-conflict-banner"
-              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900 shadow-sm"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-small text-rose-900 shadow-sm"
             >
               <div className="space-y-1">
                 <p className="font-semibold">
                   تعارض في رقم مراجعة المرشح (Stale Revision Conflict)
                 </p>
-                <p className="text-xs opacity-90 text-rose-700">
+                <p className="text-caption opacity-90 text-rose-700">
                   {revisionConflict.message}
                   {typeof revisionConflict.currentRevision === "number"
                     ? ` (المراجعة الحالية على الخادم: ${revisionConflict.currentRevision}، المراجعة المعروضة: ${candidate.reviewRevision})`
@@ -1831,11 +1831,11 @@ export function ContentEngineReviewWorkspace() {
               <div
                 role="alert"
                 data-testid="screened-reject-banner"
-                className="flex items-start gap-3 rounded-xl border border-rose-300 bg-rose-50 p-4 text-xs text-rose-950 shadow-sm"
+                className="flex items-start gap-3 rounded-xl border border-rose-300 bg-rose-50 p-4 text-caption text-rose-950 shadow-sm"
               >
                 <AlertTriangle className="size-5 text-rose-600 shrink-0 mt-0.5" />
                 <div className="space-y-1.5 flex-1">
-                  <p className="font-bold text-sm text-rose-900">
+                  <p className="font-bold text-small text-rose-900">
                     هذا المرشح مرفوض في الفحص الحتمي الآلي (Screened Reject)
                   </p>
                   <p className="text-rose-800">
@@ -1859,7 +1859,7 @@ export function ContentEngineReviewWorkspace() {
             {/* Target Identity & Canonical Resolution Context */}
             <div
               data-testid="candidate-target-context"
-              className="grid gap-2 rounded-xl border bg-muted/30 p-3 text-xs sm:grid-cols-2"
+              className="grid gap-2 rounded-xl border bg-muted/30 p-3 text-caption sm:grid-cols-2"
             >
               <details className="sm:col-span-2">
                 <summary className="cursor-pointer text-muted-foreground">التفاصيل التقنية</summary>
@@ -1916,16 +1916,16 @@ export function ContentEngineReviewWorkspace() {
 
             {candidate.publishedContentItemId && (
               <div
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50/90 p-4 text-xs text-emerald-950 shadow-sm"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50/90 p-4 text-caption text-emerald-950 shadow-sm"
                 data-testid="draft-created-feedback"
               >
                 <div className="flex items-center gap-2.5">
                   <Check className="size-5 text-emerald-600 shrink-0" />
                   <div>
-                    <p className="font-bold text-emerald-900 text-sm">
+                    <p className="font-bold text-emerald-900 text-small">
                       {canonicalItem.data?.status === "ready" && !canonicalItem.data.readiness.blockers.length ? "تم نشر المحتوى وهو جاهز!" : "تم إنشاء مسودة ContentItem في قاعدة البيانات القانونية."}
                     </p>
-                    <p className="text-[11px] text-emerald-800 mt-0.5">
+                    <p className="text-caption text-emerald-800 mt-0.5">
                       معرّف المحتوى: <span className="font-mono font-bold text-emerald-950">{candidate.publishedContentItemId}</span> · الحالة: <span className="font-semibold">{canonicalItem.data?.status === "ready" ? canonicalItem.data.readiness.blockers.length ? "READY — توجد موانع جاهزية" : "READY" : canonicalItem.data?.status === "draft" ? "DRAFT" : "جارٍ التحقق"}</span>
                     </p>
                     {Boolean(canonicalItem.data?.readiness.blockers.length) && <ul className="mt-1 list-disc pe-4">{canonicalItem.data!.readiness.blockers.map((issue) => <li key={issue.code}>{issue.message}</li>)}</ul>}
@@ -1946,7 +1946,7 @@ export function ContentEngineReviewWorkspace() {
               <div
                 role="alert"
                 data-testid="candidate-target-error"
-                className="flex items-start gap-2 rounded-xl border border-brand-navy bg-destructive-subtle p-3 text-xs text-foreground"
+                className="flex items-start gap-2 rounded-xl border border-brand-navy bg-destructive-subtle p-3 text-caption text-foreground"
               >
                 <AlertTriangle className="mt-0.5 size-4 shrink-0" />
                 <div>
@@ -1963,7 +1963,7 @@ export function ContentEngineReviewWorkspace() {
               <div
                 role="alert"
                 data-testid="stale-assessment-warning"
-                className="space-y-1.5 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-900"
+                className="space-y-1.5 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-caption text-amber-900"
               >
                 <div className="flex items-center gap-2 font-semibold">
                   <ShieldAlert className="size-4 shrink-0 text-amber-600" />
@@ -1972,7 +1972,7 @@ export function ContentEngineReviewWorkspace() {
                   </span>
                 </div>
                 {candidate.lastInvalidatedAssessments && (
-                  <p className="text-[11px] opacity-90 text-amber-800">
+                  <p className="text-caption opacity-90 text-amber-800">
                     ملخص التقييم المؤرشف قبل التعديل (المراجعة{" "}
                     {candidate.lastInvalidatedAssessments.previousRevision}):{" "}
                     الحالة البشرية السابقة:{" "}
@@ -1994,7 +1994,7 @@ export function ContentEngineReviewWorkspace() {
             {eligibility?.assessmentCurrent && candidate.humanAssessment && (
               <div
                 data-testid="current-assessment-badge"
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-300 bg-emerald-50 p-3.5 text-xs text-emerald-900"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-300 bg-emerald-50 p-3.5 text-caption text-emerald-900"
               >
                 <div className="flex items-center gap-2 font-medium">
                   <ShieldCheck className="size-4 shrink-0 text-emerald-600" />
@@ -2006,7 +2006,7 @@ export function ContentEngineReviewWorkspace() {
                     <strong className="text-emerald-950 font-bold">{candidate.humanAssessment.factualState}</strong>
                   </span>
                 </div>
-                <span className="text-emerald-800 text-[11px]">
+                <span className="text-emerald-800 text-caption">
                   بواسطة {candidate.humanAssessment.reviewerEmail} · الأدلة المرفقة:{" "}
                   {candidate.humanAssessment.evidence?.length ?? 0}
                 </span>
@@ -2020,7 +2020,7 @@ export function ContentEngineReviewWorkspace() {
             >
               <div>
                 {candidate.draft?.prompt?.en && (
-                  <p className="mt-0.5 text-xs text-muted-foreground" dir="ltr">
+                  <p className="mt-0.5 text-caption text-muted-foreground" dir="ltr">
                     {candidate.draft.prompt.en}
                   </p>
                 )}
@@ -2028,12 +2028,12 @@ export function ContentEngineReviewWorkspace() {
 
               <MechanicAnswerSummary candidate={candidate} />
 
-              <details className="rounded-lg bg-muted/50 p-2 text-xs">
+              <details className="rounded-lg bg-muted/50 p-2 text-caption">
                 <summary className="cursor-pointer font-medium text-muted-foreground">
                   عرض حمولة الإجابة الخام (Raw answerPayload JSON)
                 </summary>
                 <pre
-                  className="mt-2 overflow-x-auto rounded-lg bg-muted p-3 text-xs"
+                  className="mt-2 overflow-x-auto rounded-lg bg-muted p-3 text-caption"
                   dir="ltr"
                 >
                   {JSON.stringify(candidate.draft?.answerPayload, null, 2)}
@@ -2046,17 +2046,17 @@ export function ContentEngineReviewWorkspace() {
               data-testid="candidate-factual-claims"
               className="space-y-1.5 rounded-xl border p-3"
             >
-              <p className="text-xs font-semibold text-muted-foreground">
+              <p className="text-caption font-semibold text-muted-foreground">
                 الادعاءات الواقعية المستخرجة للمراجعة (Factual Claims)
               </p>
               {candidate.factualClaims?.length ? (
-                <ul className="list-disc space-y-1 pe-5 text-sm">
+                <ul className="list-disc space-y-1 pe-5 text-small">
                   {candidate.factualClaims.map((claim, idx) => (
                     <li key={`${idx}-${claim}`}>{claim}</li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-xs text-muted-foreground">
+                <p className="text-caption text-muted-foreground">
                   لا توجد ادعاءات واقعية مسجلة لهذا المرشح.
                 </p>
               )}
@@ -2072,11 +2072,11 @@ export function ContentEngineReviewWorkspace() {
                 className="space-y-2 rounded-xl border border-dashed p-3"
                 data-testid="candidate-authoring-rationale"
               >
-                <p className="text-xs font-semibold text-muted-foreground">
+                <p className="text-caption font-semibold text-muted-foreground">
                   مبرّر التأليف — هل يملك الفريق مدخلًا للتخمين؟
                 </p>
                 {candidate.authoring?.answerBasis && (
-                  <p className="text-sm">
+                  <p className="text-small">
                     <span className="text-muted-foreground">نوع السؤال: </span>
                     {candidate.authoring.answerBasis === "knowledge-anchored"
                       ? "معلومة رقمية — يُقدَّر من المألوف"
@@ -2084,13 +2084,13 @@ export function ContentEngineReviewWorkspace() {
                   </p>
                 )}
                 {candidate.authoring?.concept && (
-                  <p className="text-sm">
+                  <p className="text-small">
                     <span className="text-muted-foreground">الفكرة: </span>
                     {candidate.authoring.concept}
                   </p>
                 )}
                 {candidate.authoring?.estimatedConfidence && (
-                  <p className="text-sm">
+                  <p className="text-small">
                     <span className="text-muted-foreground">
                       تقدير صعوبة السؤال (فرضية تأليف، لا قياس):{" "}
                     </span>
@@ -2107,10 +2107,10 @@ export function ContentEngineReviewWorkspace() {
                     className="space-y-1"
                     data-testid="candidate-distractor-rationale"
                   >
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-caption text-muted-foreground">
                       مبرّر الخيارات الخاطئة — هل كلٌّ منها مُقنع فعلًا؟
                     </p>
-                    <ul className="list-disc space-y-1 pe-5 text-sm">
+                    <ul className="list-disc space-y-1 pe-5 text-small">
                       {candidate.authoring!.distractorRationale!.map(
                         (entry) => (
                           <li key={entry.optionId}>
@@ -2125,7 +2125,7 @@ export function ContentEngineReviewWorkspace() {
                   </div>
                 )}
                 {candidate.authoring?.playerReasoningStrategy && (
-                  <p className="text-sm">
+                  <p className="text-small">
                     <span className="text-muted-foreground">
                       {candidate.authoring?.answerBasis === "knowledge-anchored"
                         ? "مرجع التقدير: "
@@ -2145,11 +2145,11 @@ export function ContentEngineReviewWorkspace() {
               )?.closestSlider,
             ) && (
               <div className="space-y-1">
-                <p className="text-xs font-semibold text-muted-foreground">
+                <p className="text-caption font-semibold text-muted-foreground">
                   شريط التقدير — تحقّق أن المدى من طبيعة السؤال وأن الهدف قابل للوصول
                 </p>
                 <pre
-                  className="overflow-x-auto rounded-xl bg-muted p-3 text-xs"
+                  className="overflow-x-auto rounded-xl bg-muted p-3 text-caption"
                   dir="ltr"
                   data-testid="candidate-closest-slider"
                 >
@@ -2166,14 +2166,14 @@ export function ContentEngineReviewWorkspace() {
               </div>
             )}
             {candidate.findings.filter((finding) => !DEDUPLICATION_FINDING_CODES.has(finding.code)).map((finding, index) => (
-              <p key={`${finding.code}-${index}`} className="rounded-lg border p-3 text-sm">{finding.message}</p>
+              <p key={`${finding.code}-${index}`} className="rounded-lg border p-3 text-small">{finding.message}</p>
             ))}
-            <details className="space-y-2 rounded-lg border p-3 text-sm">
+            <details className="space-y-2 rounded-lg border p-3 text-small">
               <summary className="cursor-pointer font-medium">تفاصيل الفحص التقنية</summary>
               {candidate.findings.map((finding) => (
                 <div
                   key={finding.code}
-                  className="flex gap-2 rounded-lg border p-3 text-sm"
+                  className="flex gap-2 rounded-lg border p-3 text-small"
                 >
                   {finding.severity === "blocking" && (
                     <AlertTriangle className="size-4 shrink-0 text-foreground" />
@@ -2198,7 +2198,7 @@ export function ContentEngineReviewWorkspace() {
               value={candidate.compatibilityEvaluation}
             />
             {spending.data && (
-              <p className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
+              <p className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-caption text-slate-700">
                 تكلفة الدفعة: {(spending.data.spentSar ?? 0).toFixed(4)} ر.س · محجوز:{" "}
                 {(spending.data.reservedSar ?? 0).toFixed(4)} ر.س
               </p>
@@ -2212,7 +2212,7 @@ export function ContentEngineReviewWorkspace() {
           >
             <select
               aria-label="factual state"
-              className="h-10 w-full rounded-md border bg-background px-3 text-sm"
+              className="h-10 w-full rounded-md border bg-background px-3 text-small"
               value={factualState}
               onChange={(event) =>
                 setFactualState(event.target.value as FactualState)
@@ -2263,7 +2263,7 @@ export function ContentEngineReviewWorkspace() {
                   "originality",
                 ] as const
               ).map((key) => (
-                <label key={key} className="text-xs">
+                <label key={key} className="text-caption">
                   {key}
                   <Input
                     type="number"
@@ -2302,12 +2302,12 @@ export function ContentEngineReviewWorkspace() {
                 <div
                   role="status"
                   data-testid="approval-carried-forward-banner"
-                  className="rounded-xl border border-sky-300 bg-sky-50 p-3 text-xs text-sky-950"
+                  className="rounded-xl border border-sky-300 bg-sky-50 p-3 text-caption text-sky-950"
                 >
                   <p className="font-semibold">
                     الاعتماد البشري محفوظ بعد إعادة التحقق (Approval preserved)
                   </p>
-                  <p className="mt-0.5 leading-relaxed">
+                  <p className="mt-0.5 leading-prose">
                     أعادت إعادة فحص التكرار التحقق من أن المحتوى والهدف وأدلة التقاطع لم تتغير، فبقي
                     الاعتماد الأصلي سارياً عند رقم المراجعة الحالي. تُعاد مطابقة الأدلة مرة أخرى عند إنشاء المسودة.
                   </p>
@@ -2318,12 +2318,12 @@ export function ContentEngineReviewWorkspace() {
               <div
                 role="status"
                 data-testid="approval-revoked-banner"
-                className="rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs text-rose-950"
+                className="rounded-xl border border-rose-300 bg-rose-50 p-3 text-caption text-rose-950"
               >
                 <p className="font-semibold">
                   سُحب الاعتماد السابق (Approval revoked) بعد إعادة فحص التكرار
                 </p>
-                <p className="mt-0.5 leading-relaxed">
+                <p className="mt-0.5 leading-prose">
                   ظهرت أدلة جديدة أو متغيّرة لم يشملها الاعتماد السابق
                   {latestRevocation.reasons?.length
                     ? ` (${latestRevocation.reasons.join("، ")})`
@@ -2346,7 +2346,7 @@ export function ContentEngineReviewWorkspace() {
                 id={DECISION_REQUIREMENTS_ID}
                 tabIndex={-1}
                 data-testid="approval-eligibility-panel"
-                className={`scroll-mt-24 rounded-xl border p-3 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                className={`scroll-mt-24 rounded-xl border p-3 text-caption outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   panelItems.length > 0
                     ? "border-amber-300 bg-amber-50 text-amber-900"
                     : "border-emerald-300 bg-emerald-50 text-emerald-900"
@@ -2376,7 +2376,7 @@ export function ContentEngineReviewWorkspace() {
               <div
                 role="alert"
                 data-testid="review-action-error"
-                className="rounded-xl border border-brand-navy bg-destructive-subtle p-3 text-xs text-foreground"
+                className="rounded-xl border border-brand-navy bg-destructive-subtle p-3 text-caption text-foreground"
               >
                 {actionError}
               </div>
@@ -2393,13 +2393,13 @@ export function ContentEngineReviewWorkspace() {
                   data-testid="factual-override-section"
                   className="space-y-2 rounded-xl border border-amber-300 bg-amber-50/60 p-3 text-slate-900"
                 >
-                  <p className="text-xs font-semibold text-amber-900">
+                  <p className="text-caption font-semibold text-amber-900">
                     قرار تجاوز استثنائي للحالة الواقعية ({factualState}) — لا يتم افتراض القبول بالدليل تلقائياً
                   </p>
                   <select
                     aria-label="factual override code"
                     data-testid="select-factual-override-code"
-                    className="h-10 w-full rounded-md border bg-background px-3 text-sm"
+                    className="h-10 w-full rounded-md border bg-background px-3 text-small"
                     value={factualOverrideCode}
                     onChange={(event) =>
                       setFactualOverrideCode(
@@ -2436,12 +2436,12 @@ export function ContentEngineReviewWorkspace() {
               !candidate.reviewDecision?.familyComplianceResolution?.resolvedByReviewer && (
                 <div
                   data-testid="family-unverified-approval-notice"
-                  className="rounded-lg border border-amber-300 bg-amber-50/80 p-3 text-xs text-amber-950"
+                  className="rounded-lg border border-amber-300 bg-amber-50/80 p-3 text-caption text-amber-950"
                 >
                   <p className="font-semibold text-amber-900">
                     ملاحظة توثيق العائلة (FAMILY_COMPLIANCE_UNVERIFIED):
                   </p>
-                  <p className="mt-0.5 text-amber-800 text-[11px] leading-relaxed">
+                  <p className="mt-0.5 text-amber-800 text-caption leading-prose">
                     هذا المرشح يتبع عائلة تتطلب تقييمًا بشريًا. سيتم توثيق شرح القرار المكتوب أعلاه كإقرار رسمي لتوافق المرشح مع العائلة المخصصة.
                   </p>
                 </div>
@@ -2450,12 +2450,12 @@ export function ContentEngineReviewWorkspace() {
             {candidate.findings?.some((f) => f.code === "FAMILY_COMPLIANCE_MISMATCH") && (
               <div
                 data-testid="family-mismatch-approval-blocker-notice"
-                className="rounded-lg border border-rose-300 bg-rose-50/80 p-3 text-xs text-rose-950"
+                className="rounded-lg border border-rose-300 bg-rose-50/80 p-3 text-caption text-rose-950"
               >
                 <p className="font-bold text-rose-900">
                   ⛔ زر الاعتماد معطّل بسبب تعارض العائلة (FAMILY_COMPLIANCE_MISMATCH)
                 </p>
-                <p className="mt-0.5 text-rose-800 text-[11px] leading-relaxed">
+                <p className="mt-0.5 text-rose-800 text-caption leading-prose">
                   لا يمكن اعتماد هذا المرشح حتى يتم تعديل السؤال بالمحرر ليتوافق مع العائلة القانونية المخصصة.
                 </p>
               </div>
@@ -2466,7 +2466,7 @@ export function ContentEngineReviewWorkspace() {
                 <div
                   role="status"
                   data-testid="draft-blockers-panel"
-                  className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950"
+                  className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-caption text-amber-950"
                 >
                   <p className="font-semibold">موانع إنشاء المسودة القانونية:</p>
                   <ul className="mt-1 list-disc space-y-0.5 pe-5">
@@ -2492,7 +2492,7 @@ export function ContentEngineReviewWorkspace() {
             className="z-10 space-y-2 rounded-xl border bg-card p-3 shadow-sm lg:sticky lg:bottom-4 lg:shadow-[0_-10px_24px_-14px_hsl(var(--foreground)/0.35)]"
           >
             {quickMode && (candidate.reviewEligibility?.quickReview?.mediaSteps?.length ?? 0) > 0 && (
-              <p className="text-xs text-muted-foreground" data-testid="quick-approve-media-note">
+              <p className="text-caption text-muted-foreground" data-testid="quick-approve-media-note">
                 الضغطة تعتمد السؤال والصورة مع بعض
                 {candidate.reviewEligibility?.quickReview?.mediaSteps?.some((step) => step.acknowledgeRights)
                   ? "، وتسجّل إقرارك باستخدام الصورة وحقوقها غير مؤكدة."
@@ -2500,7 +2500,7 @@ export function ContentEngineReviewWorkspace() {
               </p>
             )}
             {!quickEligible && candidate.reviewStatus !== "approved" && (candidate.reviewEligibility?.quickReview?.reasons?.length ?? 0) > 0 && (
-              <div className="rounded-md bg-muted p-2 text-xs" data-testid="quick-approve-unavailable">
+              <div className="rounded-md bg-muted p-2 text-caption" data-testid="quick-approve-unavailable">
                 <p className="font-semibold">ليش ما فيه اعتماد بضغطة لهذا السؤال؟</p>
                 <ul className="list-disc ps-4">
                   {candidate.reviewEligibility?.quickReview?.reasons.map((reason) => (
@@ -2715,7 +2715,7 @@ export function ContentEngineReviewWorkspace() {
 
           <SectionCard title="سجل التدقيق">
             {!candidate.reviewEvents.length && (
-              <p className="text-xs text-muted-foreground">
+              <p className="text-caption text-muted-foreground">
                 لا توجد أحداث مراجعة بشرية مسجلة بعد.
               </p>
             )}
@@ -2723,7 +2723,7 @@ export function ContentEngineReviewWorkspace() {
               {candidate.reviewEvents.map((event, index) => (
                 <div
                   key={`${event.revision}-${event.action}-${index}`}
-                  className="rounded-lg border bg-muted/20 p-2.5 text-xs"
+                  className="rounded-lg border bg-muted/20 p-2.5 text-caption"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-semibold">
@@ -2787,7 +2787,7 @@ export function ContentEngineReviewWorkspace() {
                   <div>
                     <label
                       htmlFor="candidate-edit-explanation"
-                      className="mb-1 block text-xs font-semibold"
+                      className="mb-1 block text-caption font-semibold"
                     >
                       سبب التعديل البشري (مطلوب للتدقيق)
                     </label>
@@ -2805,7 +2805,7 @@ export function ContentEngineReviewWorkspace() {
                   <div>
                     <label
                       htmlFor="candidate-edit-claims"
-                      className="mb-1 block text-xs font-semibold"
+                      className="mb-1 block text-caption font-semibold"
                     >
                       الادعاءات الواقعية (سطر لكل ادعاء — تعديلها يبطل التقييم السابق)
                     </label>
@@ -2823,7 +2823,7 @@ export function ContentEngineReviewWorkspace() {
                     <p
                       role="alert"
                       data-testid="edit-modal-error"
-                      className="text-xs font-medium text-foreground"
+                      className="text-caption font-medium text-foreground"
                     >
                       {editModalError}
                     </p>
@@ -2921,7 +2921,7 @@ function MechanicAnswerSummary({ candidate }: { candidate: ReviewCandidate }) {
           alt="صورة السؤال كما سيراها اللاعبون"
           className="mx-auto max-h-72 w-full object-contain"
         />
-        <figcaption className="border-t px-3 py-1.5 text-xs text-muted-foreground">
+        <figcaption className="border-t px-3 py-1.5 text-caption text-muted-foreground">
           صورة السؤال — يراها اللاعبون على الشاشة المشتركة.
         </figcaption>
       </figure>
@@ -2948,7 +2948,7 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
     const correctId = answerPayload?.correctOptionId;
     return (
       <div className="space-y-1.5" data-testid="mc-options-summary">
-        <p className="text-xs font-semibold text-muted-foreground">
+        <p className="text-caption font-semibold text-muted-foreground">
           خيارات الإجابة ({options.length}) — الإجابة الصحيحة:{" "}
           <span className="font-mono">{correctId ?? "—"}</span>
         </p>
@@ -2958,20 +2958,20 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
             return (
               <div
                 key={opt.id ?? idx}
-                className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm ${
+                className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-small ${
                   isCorrect
                     ? "border-emerald-500/60 bg-emerald-500/10 font-semibold"
                     : "bg-background"
                 }`}
               >
                 <span>
-                  <span className="me-1.5 font-mono text-xs text-muted-foreground">
+                  <span className="me-1.5 font-mono text-caption text-muted-foreground">
                     [{opt.id}]
                   </span>
                   {opt.label?.ar ?? "—"}
                 </span>
                 {isCorrect && (
-                  <span className="rounded bg-emerald-500/20 px-2 py-0.5 text-[11px] text-emerald-900">
+                  <span className="rounded bg-emerald-500/20 px-2 py-0.5 text-caption text-emerald-900">
                     الإجابة الصحيحة
                   </span>
                 )}
@@ -3024,30 +3024,30 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
               alt="صورة السؤال كما سيراها اللاعبون"
               className="mx-auto max-h-72 w-full object-contain"
             />
-            <figcaption className="border-t px-3 py-1.5 text-xs text-muted-foreground">
+            <figcaption className="border-t px-3 py-1.5 text-caption text-muted-foreground">
               صورة السؤال — يراها اللاعبون على الشاشة المشتركة.
             </figcaption>
           </figure>
         ) : null}
         <div
-          className="grid gap-2 rounded-lg border bg-muted/20 p-3 text-sm sm:grid-cols-3"
+          className="grid gap-2 rounded-lg border bg-muted/20 p-3 text-small sm:grid-cols-3"
           data-testid="closest-answer-summary"
         >
           <div>
-            <span className="text-xs text-muted-foreground">القيمة الصحيحة: </span>
+            <span className="text-caption text-muted-foreground">القيمة الصحيحة: </span>
             <strong className="font-mono">
               {answerPayload?.correctValue ?? "—"}
               {slider?.unit ? ` ${slider.unit}` : ""}
             </strong>
           </div>
           <div>
-            <span className="text-xs text-muted-foreground">نطاق المؤشر: </span>
+            <span className="text-caption text-muted-foreground">نطاق المؤشر: </span>
             <span className="font-mono">
               {slider ? `${slider.min} .. ${slider.max} (step ${slider.step})` : "—"}
             </span>
           </div>
           <div>
-            <span className="text-xs text-muted-foreground">نمط المؤشر: </span>
+            <span className="text-caption text-muted-foreground">نمط المؤشر: </span>
             <span>
               {slider?.mode ?? "—"}
               {slider?.leftAnchor && slider?.rightAnchor
@@ -3082,16 +3082,16 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
 
     return (
       <div className="space-y-2.5" data-testid="top5-answer-summary">
-        <p className="text-xs font-semibold text-muted-foreground">
+        <p className="text-caption font-semibold text-muted-foreground">
           عشر بطاقات — {ranked.length} مرتّبة و{traps.length} فخ
         </p>
         <div className="grid gap-2 sm:grid-cols-2">
           {ranked.map((entry) => (
             <div
               key={entry.id}
-              className="flex items-center gap-2 rounded-lg border border-emerald-500/60 bg-emerald-500/10 px-3 py-2 text-sm font-semibold"
+              className="flex items-center gap-2 rounded-lg border border-emerald-500/60 bg-emerald-500/10 px-3 py-2 text-small font-semibold"
             >
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/25 font-mono text-xs">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/25 font-mono text-caption">
                 {entry.rank}
               </span>
               <span>{entry.label ?? "—"}</span>
@@ -3100,9 +3100,9 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
           {traps.map((entry) => (
             <div
               key={entry.id}
-              className="flex items-center gap-2 rounded-lg border bg-background px-3 py-2 text-sm"
+              className="flex items-center gap-2 rounded-lg border bg-background px-3 py-2 text-small"
             >
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-[11px] text-muted-foreground">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-caption text-muted-foreground">
                 فخ
               </span>
               <span>{entry.label ?? "—"}</span>
@@ -3111,7 +3111,7 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
         </div>
         {/* A ranking with no source and no date is an opinion. A reviewer who
             cannot see both cannot judge the card. */}
-        <div className="space-y-1 rounded-lg border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+        <div className="space-y-1 rounded-lg border bg-muted/40 px-3 py-2 text-caption text-muted-foreground">
           {payload?.rankingBasis && (
             <p>
               <span className="font-semibold">أساس الترتيب:</span>{" "}
@@ -3145,14 +3145,14 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
     const accepted = answerPayload?.acceptedAnswers ?? [];
     return (
       <div className="space-y-1" data-testid="match-answer-summary">
-        <p className="text-xs font-semibold text-muted-foreground">
+        <p className="text-caption font-semibold text-muted-foreground">
           الإجابات المقبولة ({accepted.length})
         </p>
         <div className="flex flex-wrap gap-1.5">
           {accepted.map((ans, idx) => (
             <span
               key={`${idx}-${ans}`}
-              className="rounded-md border bg-muted px-2.5 py-1 text-xs font-medium"
+              className="rounded-md border bg-muted px-2.5 py-1 text-caption font-medium"
             >
               {ans}
             </span>
@@ -3325,10 +3325,10 @@ function deriveCandidateEligibility(candidate: ReviewCandidate) {
 function EvaluationBlock({ label, value }: { label: string; value: unknown }) {
   return (
     <details className="rounded-lg border p-3">
-      <summary className="cursor-pointer text-sm font-semibold">
+      <summary className="cursor-pointer text-small font-semibold">
         {label}
       </summary>
-      <pre className="mt-2 overflow-x-auto text-xs" dir="ltr">
+      <pre className="mt-2 overflow-x-auto text-caption" dir="ltr">
         {JSON.stringify(value, null, 2)}
       </pre>
     </details>
@@ -3355,10 +3355,10 @@ function AutomatedAssessmentSummary({ candidate }: { candidate: ReviewCandidate 
     recognizabilityAndFairness: "الإنصاف", teamInteraction: "تفاعل الفريق", difficultyFit: "ملاءمة الصعوبة",
     answerLeakageSafety: "سلامة الإجابة", overallPlayability: "قابلية اللعب",
   };
-  return <div data-testid="automated-assessment-summary" className="space-y-2 rounded-lg border p-3 text-sm">
+  return <div data-testid="automated-assessment-summary" className="space-y-2 rounded-lg border p-3 text-small">
     <p className="font-semibold">ملخص التقييم الآلي</p>
     <p>التحقق من المعلومات: {state}{claims.length > 0 ? ` — ${supported} من ${claims.length} معلومات مدعومة` : ""}</p>
-    <p className="text-xs text-muted-foreground">الحالة أعلاه نتيجة آلية مسجلة، ولا تثبت تحققًا مستقلاً؛ راجع المعلومات بحكمك البشري.</p>
+    <p className="text-caption text-muted-foreground">الحالة أعلاه نتيجة آلية مسجلة، ولا تثبت تحققًا مستقلاً؛ راجع المعلومات بحكمك البشري.</p>
     {claims.map((claim, index) => {
       if (!claim || typeof claim !== "object") return null;
       const item = claim as { claim?: unknown; evidence?: unknown };
@@ -3374,7 +3374,7 @@ function AutomatedAssessmentSummary({ candidate }: { candidate: ReviewCandidate 
       </div>;
     })}
     <p>توصية تقييم الجودة: {recommendation}</p>
-    {scores.length > 0 && <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs">{scores.map(([key, value]) => <li key={key}>{scoreLabels[key] ?? key}: {String(value)}/5</li>)}</ul>}
+    {scores.length > 0 && <ul className="flex flex-wrap gap-x-4 gap-y-1 text-caption">{scores.map(([key, value]) => <li key={key}>{scoreLabels[key] ?? key}: {String(value)}/5</li>)}</ul>}
     {candidate.reviewEligibility?.quickReview && !candidate.reviewEligibility.quickReview.eligible && <p className="text-muted-foreground">المراجعة التفصيلية مطلوبة: {candidate.reviewEligibility.quickReview.reasons.join(" ")}</p>}
   </div>;
 }

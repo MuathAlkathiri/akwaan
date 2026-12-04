@@ -627,6 +627,8 @@
   box-shadow: 6px 7px 0 hsl(var(--brand-navy));
 }
 .akwaan-stage-countdown-digits {
+  /* Outside the type scale on purpose: the digits are sized to the box above,
+     which steps by height as well as width. A fluid `numeral` would not fit it. */
   font-size: 3.5rem;
 }
 @media (min-width: 1024px) {

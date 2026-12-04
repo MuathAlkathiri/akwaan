@@ -11,9 +11,9 @@ export function FormIssueList({ error, issues = [] }: FormIssueListProps) {
   if (!error && !issues.length) return null;
   return (
     <div className="space-y-1 rounded-lg border border-brand-navy bg-destructive-subtle p-3">
-      {error && <p className="text-sm font-medium text-foreground">{error}</p>}
+      {error && <p className="text-small font-medium text-foreground">{error}</p>}
       {issues.length > 0 && (
-        <ul className="list-inside list-disc space-y-0.5 text-sm text-foreground">
+        <ul className="list-inside list-disc space-y-0.5 text-small text-foreground">
           {issues.map((issue) => (
             <li key={issue}>{issue}</li>
           ))}

@@ -363,15 +363,15 @@ export function JobsHistoryPanel({
       {/* Header & Controls */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/60 pb-5">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-slate-900">
+          <h2 className="text-h3 font-bold tracking-tight text-slate-900">
             سجل دفعات التوليد ومراقبة التشغيل
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-slate-500">
+          <p className="mt-1 text-caption sm:text-small text-slate-500">
             متابعة الدفعات، تشغيل الدفعة المحددة بالمعرّف، الإلغاء، والانتقال لمراجعة المرشحين.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 text-xs">
+        <div className="flex flex-wrap items-center gap-3 text-caption">
           <div className="flex flex-col gap-0.5">
             <input
               type="text"
@@ -381,9 +381,9 @@ export function JobsHistoryPanel({
               placeholder="بحث في الدفعات المحملة..."
               title="تصفية فورية للدفعات المحملة حالياً في القائمة (لا تشمل الدفعات السابقة غير المحملة من الخادم)"
               aria-label="تصفية فورية للدفعات المحملة حالياً"
-              className="h-9 w-48 rounded-xl border border-input bg-white px-3 text-xs text-slate-900 shadow-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+              className="h-9 w-48 rounded-xl border border-input bg-white px-3 text-caption text-slate-900 shadow-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
             />
-            <span className="text-[10px] text-slate-400">
+            <span className="text-caption text-slate-400">
               * تصفية النتائج المحملة فقط
             </span>
           </div>
@@ -394,7 +394,7 @@ export function JobsHistoryPanel({
               data-testid="jobs-filter-status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-9 max-w-full min-w-0 rounded-xl border border-input bg-white px-3 text-xs text-slate-900 shadow-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+              className="h-9 max-w-full min-w-0 rounded-xl border border-input bg-white px-3 text-caption text-slate-900 shadow-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
             >
               <option value="">جميع الحالات</option>
               <option value="queued">في الانتظار (queued)</option>
@@ -417,7 +417,7 @@ export function JobsHistoryPanel({
                 void selectedJobDetailQuery.refetch();
               }
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm hover:border-slate-300 hover:bg-slate-50 transition"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-caption font-semibold text-slate-700 shadow-sm hover:border-slate-300 hover:bg-slate-50 transition"
           >
             <RefreshCw className="size-3.5 text-slate-500" />
             تحديث السجل
@@ -427,7 +427,7 @@ export function JobsHistoryPanel({
 
       {feedback && (
         <div
-          className={`rounded-xl border p-4 text-xs shadow-sm ${
+          className={`rounded-xl border p-4 text-caption shadow-sm ${
             feedback.type === "error"
               ? "border-rose-200 bg-rose-50/70 text-rose-900"
               : "border-sky-200 bg-sky-50/70 text-sky-900"
@@ -435,7 +435,7 @@ export function JobsHistoryPanel({
           data-testid="jobs-feedback-banner"
         >
           {feedback.code && (
-            <span className="ml-2 rounded-md bg-white border px-2 py-0.5 font-mono text-[11px] font-semibold">
+            <span className="ml-2 rounded-md bg-white border px-2 py-0.5 font-mono text-caption font-semibold">
               {feedback.code}
             </span>
           )}
@@ -447,26 +447,26 @@ export function JobsHistoryPanel({
         {/* Left: Jobs List */}
         <div className="min-w-0 space-y-3 lg:col-span-6">
           {jobsQuery.isLoading && (
-            <div className="rounded-xl border border-border/80 bg-slate-50/50 p-6 text-center text-xs text-slate-500 space-y-2">
+            <div className="rounded-xl border border-border/80 bg-slate-50/50 p-6 text-center text-caption text-slate-500 space-y-2">
               <div className="size-4 animate-spin rounded-full border-2 border-amber-500 border-t-transparent mx-auto" />
               <p>جاري تحميل سجل الدفعات...</p>
             </div>
           )}
 
           {jobsQuery.isError && (
-            <div role="alert" data-testid="jobs-load-error" className="rounded-xl border border-brand-navy p-4 text-sm">
+            <div role="alert" data-testid="jobs-load-error" className="rounded-xl border border-brand-navy p-4 text-small">
               <p>تعذر تحميل سجل الدفعات.</p>
               <button type="button" onClick={() => void jobsQuery.refetch()} className="mt-2 rounded-lg border px-3 py-2">إعادة المحاولة</button>
             </div>
           )}
           {!jobsQuery.isLoading && !jobsQuery.isError && allJobs.length === 0 && (
             <div
-              className="rounded-xl border border-dashed border-border/90 bg-slate-50/40 p-8 text-center text-xs text-slate-500"
+              className="rounded-xl border border-dashed border-border/90 bg-slate-50/40 p-8 text-center text-caption text-slate-500"
               data-testid="jobs-empty-state"
             >
               <Layers className="size-8 mx-auto mb-2 text-slate-400 stroke-1" />
               <p className="font-semibold text-slate-700">لا توجد دفعات مطابقة</p>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-caption text-slate-400 mt-0.5">
                 لم يتم العثور على دفعات مطابقة للفلتر المحدد حالياً.
               </p>
             </div>
@@ -496,18 +496,18 @@ export function JobsHistoryPanel({
               <div
                 key={item.jobId}
                 data-testid={`job-row-${item.jobId}`}
-                className={`rounded-2xl border p-4 text-xs transition shadow-sm ${
+                className={`rounded-2xl border p-4 text-caption transition shadow-sm ${
                   isSelected
                     ? "border-amber-500 bg-amber-50/30 ring-1 ring-amber-500/20"
                     : "border-border/80 bg-white hover:border-amber-300 hover:bg-amber-50/20"
                 }`}
               >
                 <button type="button" data-testid={`job-select-${item.jobId}`} aria-pressed={isSelected} aria-label={`عرض تفاصيل الدفعة ${itemScope} ${itemMechanic} ${item.jobId}`} onClick={() => onSelectJobId(item.jobId)} className="flex w-full flex-wrap items-center justify-between gap-2 rounded border-b border-border/40 pb-2.5 text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600">
-                  <span className="font-bold text-amber-800 text-sm">
+                  <span className="font-bold text-amber-800 text-small">
                     {itemScope} · {itemMechanic}
                   </span>
                   <span
-                    className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${statusMeta.badgeClass}`}
+                    className={`rounded-full border px-2.5 py-0.5 text-caption font-semibold ${statusMeta.badgeClass}`}
                     data-testid={`job-status-${item.jobId}`}
                   >
                     {isRunningThis
@@ -520,13 +520,13 @@ export function JobsHistoryPanel({
                   <span className="font-mono text-slate-900">
                     {itemWorld} / {itemScope}
                   </span>
-                  <span className="text-slate-600 text-[11px]">
+                  <span className="text-slate-600 text-caption">
                     العدد: <strong className="text-slate-900">{itemCount}</strong> · المرشحون:{" "}
                     <strong className="text-slate-900">{candCount}</strong>
                   </span>
                 </div>
 
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-caption text-slate-500">
                   <span>
                     المرحلة:{" "}
                     <strong className="text-slate-700 font-mono">
@@ -550,7 +550,7 @@ export function JobsHistoryPanel({
                       data-testid={`job-run-btn-${item.jobId}`}
                       onClick={() => void handleRunJob(item.jobId)}
                       disabled={busyJobId !== null}
-                      className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700 transition disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-caption font-semibold text-white shadow-sm hover:bg-emerald-700 transition disabled:opacity-40"
                     >
                       <Play className="size-3" />
                       <span>
@@ -568,7 +568,7 @@ export function JobsHistoryPanel({
                         data-testid={`job-cancel-btn-${item.jobId}`}
                         onClick={() => void handleCancelJob(item.jobId)}
                         disabled={busyJobId !== null}
-                        className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition disabled:opacity-40"
+                        className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-caption font-semibold text-rose-700 hover:bg-rose-100 transition disabled:opacity-40"
                       >
                         إلغاء
                       </button>
@@ -587,7 +587,7 @@ export function JobsHistoryPanel({
                         mechanicKey: itemMechanic === "—" ? "" : itemMechanic,
                       });
                     }}
-                    className="inline-flex items-center gap-1 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-amber-600 transition disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-lg bg-amber-500 px-3 py-1.5 text-caption font-semibold text-white shadow-sm hover:bg-amber-600 transition disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <span>مراجعة المرشحين ({candCount})</span>
                   </button>
@@ -602,7 +602,7 @@ export function JobsHistoryPanel({
               data-testid="button-load-more-jobs"
               onClick={() => void handleLoadMore()}
               disabled={loadingMore}
-              className="w-full rounded-xl border border-slate-300 bg-white py-2.5 text-xs font-semibold text-slate-700 shadow-sm hover:border-slate-400 hover:bg-slate-50 transition disabled:opacity-40"
+              className="w-full rounded-xl border border-slate-300 bg-white py-2.5 text-caption font-semibold text-slate-700 shadow-sm hover:border-slate-400 hover:bg-slate-50 transition disabled:opacity-40"
             >
               {loadingMore
                 ? "جاري تحميل المزيد..."
@@ -615,30 +615,30 @@ export function JobsHistoryPanel({
         <div className="min-w-0 lg:col-span-6">
           {selectedJobId && selectedJobDetailQuery.isLoading && <p role="status">جارٍ تحميل تفاصيل الدفعة…</p>}
           {selectedJobId && selectedJobDetailQuery.isError && (
-            <div role="alert" data-testid="job-detail-load-error" className="mb-3 rounded-xl border border-brand-navy p-4 text-sm">
+            <div role="alert" data-testid="job-detail-load-error" className="mb-3 rounded-xl border border-brand-navy p-4 text-small">
               <p>{extractApiError(selectedJobDetailQuery.error, "تعذر تحميل تفاصيل الدفعة").status === 404 ? "لم يُعثر على الدفعة." : "تعذر تحميل تفاصيل الدفعة."}</p>
               <button type="button" onClick={() => void selectedJobDetailQuery.refetch()} className="mt-2 rounded-lg border px-3 py-2">إعادة المحاولة</button>
             </div>
           )}
           {!inspectedJob ? (selectedJobDetailQuery.isLoading || selectedJobDetailQuery.isError ? null : (
-            <div className="rounded-2xl border border-border/80 bg-slate-50/50 p-8 text-center text-xs text-slate-500">
+            <div className="rounded-2xl border border-border/80 bg-slate-50/50 p-8 text-center text-caption text-slate-500">
               <Layers className="size-8 mx-auto mb-2 text-slate-400 stroke-1" />
               <p className="font-semibold text-slate-700">لم يتم اختيار دفعة</p>
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-caption text-slate-400 mt-1">
                 اختر دفعة من القائمة لعرض تفاصيل مواصفتها وتكلفتها وحالتها التنفيذية.
               </p>
             </div>
           )) : (
             <div
-              className="rounded-2xl border border-border/80 bg-slate-50/60 p-5 sm:p-6 text-xs text-slate-800 shadow-sm space-y-4"
+              className="rounded-2xl border border-border/80 bg-slate-50/60 p-5 sm:p-6 text-caption text-slate-800 shadow-sm space-y-4"
               data-testid="job-detail-inspector"
             >
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-3">
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-body font-bold text-slate-900">
                     {inspectedJob.scopeKey ?? inspectedJob.generationSpec?.scopeKey ?? "الدفعة"} · {inspectedJob.mechanicKey ?? inspectedJob.generationSpec?.mechanicKey ?? "التوليد"}
                   </h3>
-                  <p className="mt-0.5 text-[11px] text-slate-500">
+                  <p className="mt-0.5 text-caption text-slate-500">
                     {JOB_STATUS_LABELS[inspectedJob.status]?.description ?? ""}
                   </p>
                 </div>
@@ -657,7 +657,7 @@ export function JobsHistoryPanel({
 
               {/* Execution & Lifecycle Metadata */}
               <div className="rounded-xl border border-border/80 bg-white p-4 shadow-sm">
-                <dl className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 text-[11px]">
+                <dl className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 text-caption">
                   <div>
                     <dt className="text-slate-500">الهدف (World / Scope / Mechanic):</dt>
                     <dd className="font-mono font-semibold text-slate-900">
@@ -712,7 +712,7 @@ export function JobsHistoryPanel({
               {/* Pinned Generation Specification */}
               {inspectedJob.generationSpec ? (
                 <details
-                  className="rounded-xl border border-border/80 bg-white p-4 shadow-sm text-[11px] space-y-2"
+                  className="rounded-xl border border-border/80 bg-white p-4 shadow-sm text-caption space-y-2"
                   data-testid="inspector-generation-spec"
                 >
                   <summary className="cursor-pointer font-bold text-slate-900">تفاصيل مواصفة التوليد المثبتة · {inspectedJob.jobId}</summary>
@@ -763,7 +763,7 @@ export function JobsHistoryPanel({
                 </details>
               ) : (
                 <div
-                  className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-[11px] text-rose-900"
+                  className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-caption text-rose-900"
                   data-testid="inspector-legacy-job-warning"
                 >
                   دفعة قديمة بدون مواصفة توليد مثبتة (provenanceComplete =
@@ -772,7 +772,7 @@ export function JobsHistoryPanel({
               )}
 
               {/* Candidate Counts */}
-              <div className="rounded-xl border border-border/80 bg-white p-4 shadow-sm text-[11px]">
+              <div className="rounded-xl border border-border/80 bg-white p-4 shadow-sm text-caption">
                 <h4 className="font-bold text-slate-900 mb-2">
                   ملخص المرشحين ({totalCandidatesCount(inspectedJob.candidates)})
                 </h4>
@@ -820,7 +820,7 @@ export function JobsHistoryPanel({
                     data-testid="inspector-run-job-btn"
                     onClick={() => void handleRunJob(inspectedJob.jobId)}
                     disabled={busyJobId !== null}
-                    className="inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700 transition disabled:opacity-40"
+                    className="inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2 text-caption font-semibold text-white shadow-sm hover:bg-emerald-700 transition disabled:opacity-40"
                   >
                     <Play className="size-3.5" />
                     <span className="min-w-0 break-all">
@@ -838,7 +838,7 @@ export function JobsHistoryPanel({
                       data-testid="inspector-cancel-job-btn"
                       onClick={() => void handleCancelJob(inspectedJob.jobId)}
                       disabled={busyJobId !== null}
-                      className="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-caption font-semibold text-rose-700 hover:bg-rose-100 transition disabled:opacity-40"
                     >
                       <XCircle className="size-3.5" />
                       <span>إلغاء الدفعة</span>
@@ -868,7 +868,7 @@ export function JobsHistoryPanel({
                         "",
                     });
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-amber-600 transition disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-caption font-semibold text-white shadow-sm hover:bg-amber-600 transition disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <span>
                     فتح مرشحي هذه الدفعة في مساحة المراجعة (

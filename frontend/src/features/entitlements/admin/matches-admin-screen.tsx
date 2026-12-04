@@ -24,8 +24,8 @@ import {
 } from "./matches-admin.api";
 
 const CARD = "space-y-4 rounded-2xl border-2 border-brand-navy bg-white p-5";
-const LABEL = "mb-1.5 block text-sm font-bold";
-const HELP = "mt-1 text-xs text-muted-foreground";
+const LABEL = "mb-1.5 block text-small font-bold";
+const HELP = "mt-1 text-caption text-muted-foreground";
 
 /** Why a balance moved, in the words of the person reading the list. */
 const REASON: Record<string, string> = {
@@ -48,8 +48,8 @@ export function MatchesAdminScreen() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">المباريات والحملة</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <h1 className="text-h2 font-bold">المباريات والحملة</h1>
+        <p className="mt-1 text-small text-muted-foreground">
           أضف مباريات لحساب، غيّر العدد المجاني الأسبوعي، وسوِّ أكواد هدايا.
         </p>
       </div>
@@ -85,7 +85,7 @@ function GrantCard() {
 
   return (
     <section className={CARD} data-testid="admin-grant-matches">
-      <h2 className="text-xl font-bold">أضف مباريات لحساب</h2>
+      <h2 className="text-h3 font-bold">أضف مباريات لحساب</h2>
       <form
         className="flex flex-wrap items-end gap-3"
         onSubmit={(event) => {
@@ -111,14 +111,14 @@ function GrantCard() {
         </Button>
       </form>
       {lookup.isError ? (
-        <p role="alert" className="text-sm font-bold text-foreground">
+        <p role="alert" className="text-small font-bold text-foreground">
           {getApiErrorMessage(lookup.error, "ما قدرنا ندوّر على الحساب.")}
         </p>
       ) : null}
 
       {account ? (
         <div className="space-y-4 rounded-xl border-2 border-dashed border-brand-dash bg-brand-lavender p-4">
-          <p className="text-sm">
+          <p className="text-small">
             <b dir="ltr">{account.email}</b> · رصيده الحين{" "}
             <b className="akwaan-numeral">{account.balance}</b>
             {account.weekly ? (
@@ -191,22 +191,22 @@ function GrantCard() {
             نهاية الحملة. العملية تتسجل باسمك مع السبب.
           </p>
           {done ? (
-            <p role="status" className="text-sm font-bold text-brand-navy">
+            <p role="status" className="text-small font-bold text-brand-navy">
               {done}
             </p>
           ) : null}
           {grant.isError ? (
-            <p role="alert" className="text-sm font-bold text-foreground">
+            <p role="alert" className="text-small font-bold text-foreground">
               {getApiErrorMessage(grant.error, "ما قدرنا نضيف المباريات.")}
             </p>
           ) : null}
 
           {account.movements.length > 0 ? (
             <details>
-              <summary className="cursor-pointer text-sm font-bold">
+              <summary className="cursor-pointer text-small font-bold">
                 آخر الحركات على رصيده
               </summary>
-              <ul className="mt-2 space-y-1 text-sm">
+              <ul className="mt-2 space-y-1 text-small">
                 {account.movements.map((movement, index) => (
                   <li key={index} className="flex flex-wrap gap-x-3">
                     <b className="akwaan-numeral" dir="ltr">
@@ -240,7 +240,7 @@ function WeeklyLimitCard() {
 
   return (
     <section className={CARD} data-testid="admin-weekly-limit">
-      <h2 className="text-xl font-bold">المباريات المجانية في الأسبوع</h2>
+      <h2 className="text-h3 font-bold">المباريات المجانية في الأسبوع</h2>
       {settings.isPending ? (
         <p className="text-muted-foreground">جاري التحميل…</p>
       ) : settings.isError ? (
@@ -249,7 +249,7 @@ function WeeklyLimitCard() {
         </p>
       ) : (
         <>
-          <p className="text-sm">
+          <p className="text-small">
             الحملة{" "}
             <b>{settings.data.open ? "شغالة" : "منتهية"}</b>
             {" · "}
@@ -289,7 +289,7 @@ function WeeklyLimitCard() {
             كثر الطلب. يتجدد كل خميس وما يتجمع.
           </p>
           {save.isError ? (
-            <p role="alert" className="text-sm font-bold text-foreground">
+            <p role="alert" className="text-small font-bold text-foreground">
               {getApiErrorMessage(save.error, "ما انحفظ. جرّب مرة ثانية.")}
             </p>
           ) : null}
@@ -320,8 +320,8 @@ function GiftCodesCard() {
 
   return (
     <section className={CARD} data-testid="admin-gift-codes">
-      <h2 className="text-xl font-bold">أكواد الهدايا</h2>
-      <p className="text-sm text-muted-foreground">
+      <h2 className="text-h3 font-bold">أكواد الهدايا</h2>
+      <p className="text-small text-muted-foreground">
         الكود يعطي مباريات لرصيد اللي يدخله، مرة وحدة لكل حساب. غير أكواد
         الخصم: هذي ما لها علاقة بالشراء.
       </p>
@@ -402,7 +402,7 @@ function GiftCodesCard() {
         </Button>
       </form>
       {create.isError ? (
-        <p role="alert" className="text-sm font-bold text-foreground">
+        <p role="alert" className="text-small font-bold text-foreground">
           {getApiErrorMessage(create.error, "ما قدرنا نسوّي الكود.")}
         </p>
       ) : null}

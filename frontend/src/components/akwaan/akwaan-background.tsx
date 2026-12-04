@@ -25,7 +25,7 @@
 /** Flat discs. No gradient, no ring, no shine — the point of the change. */
 const DISCS = [
   { size: 14, top: "7%", left: "46%", fill: "#E3DCF6" },
-  { size: 26, top: "34%", right: "5%", fill: "#EFE3C6" },
+  { size: 26, top: "34%", right: "1.5%", fill: "#EFE3C6" }, // at 5% it sat behind the hero headline's edge on a 1000–1100px laptop
   { size: 20, top: "53%", left: "4%", fill: "#E3DCF6" },
   { size: 16, top: "76%", right: "9%", fill: "#E3DCF6" },
 ] as const;

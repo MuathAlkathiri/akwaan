@@ -29,7 +29,7 @@ export function GiftCodeForm({ className }: { className?: string }) {
     >
       <label
         htmlFor="gift-code"
-        className="mb-1.5 block text-sm font-bold text-brand-navy"
+        className="mb-1.5 block text-small font-bold text-brand-navy"
       >
         عندك كود؟
       </label>
@@ -46,12 +46,12 @@ export function GiftCodeForm({ className }: { className?: string }) {
           autoCapitalize="characters"
           maxLength={32}
           placeholder="CODE"
-          className="h-11 min-w-0 flex-1 rounded-xl border-[3px] border-brand-navy bg-white px-3 text-sm font-bold uppercase tracking-wider text-brand-navy placeholder:font-semibold placeholder:tracking-normal placeholder:text-brand-dash focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))]"
+          className="h-11 min-w-0 flex-1 rounded-xl border-[3px] border-brand-navy bg-white px-3 text-small font-bold uppercase tracking-wider text-brand-navy placeholder:font-semibold placeholder:tracking-normal placeholder:text-brand-dash focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))]"
         />
         <button
           type="submit"
           disabled={!code.trim() || redeem.isPending}
-          className="h-11 shrink-0 rounded-xl border-[3px] border-brand-navy bg-brand-gold px-4 text-sm font-bold text-brand-navy disabled:border-brand-dash disabled:bg-brand-wash disabled:text-brand-plum"
+          className="h-11 shrink-0 rounded-xl border-[3px] border-brand-navy bg-brand-gold px-4 text-small font-bold text-brand-navy disabled:border-brand-dash disabled:bg-brand-wash disabled:text-brand-plum"
         >
           {redeem.isPending ? "لحظة…" : "فعّل"}
         </button>
@@ -60,7 +60,7 @@ export function GiftCodeForm({ className }: { className?: string }) {
         <p
           role="status"
           data-testid="gift-code-success"
-          className="mt-2 rounded-xl border-2 border-brand-navy bg-brand-gold px-3 py-2 text-sm font-bold text-brand-navy"
+          className="mt-2 rounded-xl border-2 border-brand-navy bg-brand-gold px-3 py-2 text-small font-bold text-brand-navy"
         >
           انضافت {spokenMatches(redeem.data.tokens)} لرصيدك.
         </p>
@@ -69,7 +69,7 @@ export function GiftCodeForm({ className }: { className?: string }) {
         <p
           role="alert"
           data-testid="gift-code-error"
-          className="mt-2 rounded-xl border-2 border-brand-navy bg-brand-lavender px-3 py-2 text-sm font-bold text-brand-navy"
+          className="mt-2 rounded-xl border-2 border-brand-navy bg-brand-lavender px-3 py-2 text-small font-bold text-brand-navy"
         >
           {getApiErrorMessage(redeem.error, "ما قدرنا نفعّل الكود. جرّب مرة ثانية.")}
         </p>

@@ -66,18 +66,18 @@ export function LaunchAllowance({ className }: { className?: string }) {
         className,
       )}
     >
-      <span className="inline-flex min-h-7 items-center rounded-full border-2 border-brand-navy bg-white px-3 text-xs font-bold">
+      <span className="inline-flex min-h-7 items-center rounded-full border-2 border-brand-navy bg-white px-3 text-small font-bold">
         إطلاق تجريبي
       </span>
 
       {!weekly ? (
-        <p className="text-base font-bold sm:text-lg">
+        <p className="text-lead font-bold">
           أول شهر ببلاش: <b className="font-extrabold">3 مباريات</b> كل أسبوع
           لكل حساب.
         </p>
       ) : out ? (
         <>
-          <p className="text-base font-bold sm:text-lg">
+          <p className="text-lead font-bold">
             خلصت مبارياتك،{" "}
             {weekly.renewsAt
               ? "تتجدد يوم الخميس."
@@ -96,13 +96,13 @@ export function LaunchAllowance({ className }: { className?: string }) {
           <a
             href={moreMatchesMailto(user?.email)}
             data-testid="launch-allowance-contact"
-            className="inline-flex min-h-11 items-center rounded-full border-[3px] border-brand-navy bg-white px-5 text-[15px] font-bold text-brand-navy no-underline transition-transform hover:-translate-y-0.5"
+            className="inline-flex min-h-11 items-center rounded-full border-[3px] border-brand-navy bg-white px-5 text-body font-bold text-brand-navy no-underline transition-transform hover:-translate-y-0.5"
           >
             تبي أكثر؟ كلمنا
           </a>
         </>
       ) : (
-        <p className="text-base font-bold sm:text-lg">
+        <p className="text-lead font-bold">
           باقي لك{" "}
           <b className="font-extrabold">{spokenMatches(weekly.remaining)}</b>{" "}
           هالأسبوع.
@@ -138,27 +138,27 @@ function InviteOnlyStrip({
         className,
       )}
     >
-      <span className="inline-flex min-h-7 items-center rounded-full border-2 border-brand-navy bg-white px-3 text-xs font-bold">
+      <span className="inline-flex min-h-7 items-center rounded-full border-2 border-brand-navy bg-white px-3 text-small font-bold">
         إطلاق تجريبي
       </span>
       {state === "guest" ? (
-        <p className="text-base font-bold sm:text-lg">
+        <p className="text-lead font-bold">
           التجربة الحالية بالدعوة: سجّل دخولك وحط كود الدعوة وابدأ.
         </p>
       ) : state === "has" ? (
-        <p className="text-base font-bold sm:text-lg">
+        <p className="text-lead font-bold">
           عندك <b className="font-extrabold">{spokenMatches(balance)}</b> في
           رصيدك.
         </p>
       ) : (
         <>
-          <p className="text-base font-bold sm:text-lg">
+          <p className="text-lead font-bold">
             التجربة الحالية بالدعوة: حط كود الدعوة من رصيد المباريات فوق.
           </p>
           <a
             href={moreMatchesMailto(email)}
             data-testid="launch-allowance-contact"
-            className="inline-flex min-h-11 items-center rounded-full border-[3px] border-brand-navy bg-white px-5 text-[15px] font-bold text-brand-navy no-underline transition-transform hover:-translate-y-0.5"
+            className="inline-flex min-h-11 items-center rounded-full border-[3px] border-brand-navy bg-white px-5 text-body font-bold text-brand-navy no-underline transition-transform hover:-translate-y-0.5"
           >
             تبي كود؟ كلمنا
           </a>

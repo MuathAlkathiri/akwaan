@@ -74,7 +74,7 @@ export function OccurrenceScopesStep({
           <span
             data-testid="scope-count"
             className={cn(
-              "rounded-full border px-3 py-1.5 text-sm font-black akwaan-numeral",
+              "rounded-full border px-3 py-1.5 text-small font-black akwaan-numeral",
               complete
                 ? "border-brand-navy bg-success-subtle text-foreground"
                 : "border-primary/15 bg-primary/[0.07] text-primary",
@@ -133,19 +133,19 @@ export function OccurrenceScopesStep({
             ))}
           </ul>
         ) : (
-          <p className="rounded-3xl border border-border bg-card p-10 text-center text-sm leading-6 text-muted-foreground">
+          <p className="rounded-3xl border border-border bg-card p-10 text-center text-small leading-ui text-muted-foreground">
             لا توجد نطاقات جاهزة في هذا العالم بعد. اختر عالماً آخر لهذه المحطة.
           </p>
         )}
 
         {issue && (
-          <p role="alert" className="text-sm font-bold text-foreground">
+          <p role="alert" className="text-small font-bold text-foreground">
             {issue}
           </p>
         )}
 
         <StepFooter onBack={onBack}>
-          <p className="text-sm leading-6 text-muted-foreground">
+          <p className="text-small leading-ui text-muted-foreground">
             {!complete
               ? `اختر ${SCOPES_PER_OCCURRENCE - selectedScopeIds.length} نطاقات إضافية.`
               : isFinalOccurrence
@@ -208,15 +208,15 @@ function ScopeChoiceCard({
         )}
       </ScopeCardMedia>
       <span className="relative -mt-3 flex flex-1 flex-col gap-2 px-5 pb-4">
-        <span className="block text-xl font-black tracking-tight text-foreground">
+        <span className="block text-h3 font-black tracking-tight text-foreground">
           {scope.name}
         </span>
         {scope.description && (
-          <span className="line-clamp-2 text-sm leading-6 text-muted-foreground">
+          <span className="line-clamp-2 text-small leading-ui text-muted-foreground">
             {scope.description}
           </span>
         )}
-        <span className="mt-auto flex flex-wrap gap-3 pt-1 text-xs font-bold text-muted-foreground">
+        <span className="mt-auto flex flex-wrap gap-3 pt-1 text-small font-bold text-muted-foreground">
           <span className="inline-flex items-center gap-1.5 text-foreground">
             <Layers className="h-4 w-4" aria-hidden />
             <span className="akwaan-numeral">

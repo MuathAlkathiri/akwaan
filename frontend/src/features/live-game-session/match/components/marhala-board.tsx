@@ -271,7 +271,7 @@ export function MarhalaBoard({
             left: `${(route.pill.x / W) * 100}%`,
             top: `${(route.pill.y / H) * 100}%`,
           }}
-          className="pointer-events-none absolute inline-flex min-h-[26px] -translate-x-1/2 -translate-y-1/2 items-center whitespace-nowrap rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2.5 text-[11px] font-extrabold text-[hsl(var(--brand-navy))] lg:text-[13px]"
+          className="pointer-events-none absolute inline-flex min-h-[26px] -translate-x-1/2 -translate-y-1/2 items-center whitespace-nowrap rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2.5 text-small font-extrabold text-[hsl(var(--brand-navy))]"
         >
           {route.kind === "boost" ? "يطلّعك لـ " : "ينزّلك لـ "}
           <span className="akwaan-numeral ms-1">{route.to}</span>
@@ -631,7 +631,7 @@ function Token({
         travelling ? "z-20" : active ? "z-10" : "z-0",
       )}
     >
-      <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2 py-px text-[10px] font-extrabold text-[hsl(var(--brand-navy))] lg:text-[11px]">
+      <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2 py-px text-small font-extrabold text-[hsl(var(--brand-navy))]">
         <span
           aria-hidden
           className={cn(
@@ -690,7 +690,7 @@ export function MarhalaBoardLegend({ className }: { className?: string }) {
     <ul
       data-testid="marhala-board-legend"
       className={cn(
-        "flex list-none flex-wrap items-center justify-center gap-x-6 gap-y-1.5 text-[13px] font-semibold text-[hsl(var(--brand-navy))] lg:text-sm",
+        "flex list-none flex-wrap items-center justify-center gap-x-6 gap-y-1.5 text-small font-semibold text-[hsl(var(--brand-navy))]",
         className,
       )}
     >

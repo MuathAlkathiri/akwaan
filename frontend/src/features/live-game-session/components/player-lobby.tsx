@@ -60,7 +60,7 @@ export function PlayerLobby({ participantId }: { participantId: string }) {
             </Badge>
           </div>
           <Button
-            className="h-14 w-full text-lg font-black"
+            className="h-14 w-full text-lead font-black"
             onClick={() =>
               command(
                 participant.ready ? "participant-not-ready" : "participant-ready",
@@ -71,12 +71,12 @@ export function PlayerLobby({ participantId }: { participantId: string }) {
             {participant.ready ? "رجعني مو جاهز" : "أنا جاهز"}
           </Button>
           {!participant.teamId && (
-            <p className="text-sm font-bold text-muted-foreground">
+            <p className="text-small font-bold text-muted-foreground">
               المضيف لازم يحطك في فريق قبل ما تقدر تجهز.
             </p>
           )}
           {error && (
-            <p role="alert" className="text-sm font-bold text-foreground">
+            <p role="alert" className="text-small font-bold text-foreground">
               {error.message}
             </p>
           )}

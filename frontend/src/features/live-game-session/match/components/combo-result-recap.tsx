@@ -103,7 +103,7 @@ function StageTrail({ run }: { run: ComboRunDetail }) {
           <span
             aria-hidden
             className={cn(
-              "grid size-5 place-items-center rounded-full border-2 border-brand-navy text-[0.65rem] font-black leading-none text-brand-navy",
+              "grid size-5 place-items-center rounded-full border-2 border-brand-navy text-small font-black leading-none text-brand-navy",
               mark === "cleared" && "bg-sem-success",
               mark === "lost" && "bg-sem-error",
               mark === "unplayed" && "bg-white opacity-45",
@@ -171,7 +171,7 @@ export function ComboResultRecap({
                   label: "نقاط الكومبو",
                   value: (
                     <span
-                      className="akwaan-numeral text-4xl font-black leading-none"
+                      className="akwaan-numeral text-h2 font-black leading-none"
                       data-testid={`combo-points-${team.id}`}
                     >
                       {totals[team.id]}
@@ -200,7 +200,7 @@ export function ComboResultRecap({
       {/* A Match point means "won a challenge", so it must never read as the
           Combo total carrying over. */}
       <p
-        className="text-center text-sm font-bold text-brand-slate"
+        className="text-center text-small font-bold text-brand-slate"
         data-testid="combo-match-note"
       >
         نقاط الكومبو ما تنضاف لنتيجة المباراة

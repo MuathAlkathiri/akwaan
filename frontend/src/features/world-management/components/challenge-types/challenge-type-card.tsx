@@ -41,7 +41,7 @@ export function ChallengeTypeCard({
             <ReadinessBadge readiness={challengeType.readiness?.readiness} />
           </div>
           {challengeType.description && (
-            <p className="mt-0.5 text-sm text-muted-foreground">
+            <p className="mt-0.5 text-small text-muted-foreground">
               {challengeType.description}
             </p>
           )}

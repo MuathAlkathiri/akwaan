@@ -93,10 +93,27 @@ const CHALLENGES: {
   },
 ];
 
-const TAG = "min-h-[60px] self-center px-[26px] text-[22px] sm:text-[30px]";
+const TAG = "min-h-[60px] self-center px-[26px] text-h2";
 const CARD = cn("rounded-[20px] p-6", STICKER.base);
 const LINK =
   "font-bold text-[hsl(var(--brand-navy))] underline decoration-2 underline-offset-4 hover:text-brand-bronze";
+
+/**
+ * The rest of a long answer, one tap away. The first paragraph answers the
+ * question; the detail stays on the page (and in the markup) without making
+ * every visitor scroll past it.
+ */
+function Fold({ children }: { children: React.ReactNode }) {
+  return (
+    <details className="group">
+      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-bold text-[hsl(var(--brand-navy))] underline decoration-2 underline-offset-4 hover:text-brand-bronze [&::-webkit-details-marker]:hidden">
+        <span className="group-open:hidden">التفاصيل</span>
+        <span className="hidden group-open:inline">أخفِ التفاصيل</span>
+      </summary>
+      <div className="mt-3 flex flex-col gap-4">{children}</div>
+    </details>
+  );
+}
 
 function ChallengeCard({
   Icon,
@@ -124,10 +141,10 @@ function ChallengeCard({
         <Icon className="size-8 text-[hsl(var(--brand-gold))]" strokeWidth={2} />
       </span>
       <div className="flex flex-col gap-2">
-        <dt className="font-display text-[21px] font-extrabold sm:text-2xl">
+        <dt className="font-display text-h3 font-extrabold">
           {title}
         </dt>
-        <dd className="m-0 text-base leading-[1.85]">{children}</dd>
+        <dd className="m-0 text-body">{children}</dd>
       </div>
     </div>
   );
@@ -149,10 +166,10 @@ export function HowToPlayDetails() {
               >
                 <Icon className="size-7 text-[hsl(var(--brand-navy))]" strokeWidth={2} />
               </span>
-              <h3 className="font-display text-[21px] font-extrabold text-[hsl(var(--brand-navy))]">
+              <h3 className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
                 {title}
               </h3>
-              <p className="text-base leading-[1.85] text-brand-slate">{copy}</p>
+              <p className="text-body text-brand-slate">{copy}</p>
             </li>
           ))}
         </ul>
@@ -168,12 +185,13 @@ export function HowToPlayDetails() {
             STICKER.base,
           )}
         >
-          <div className="flex flex-[1_1_420px] flex-col gap-4 text-base leading-[1.85] text-brand-slate sm:text-[17px]">
+          <div className="flex flex-[1_1_420px] flex-col gap-4 text-body text-brand-slate">
             <p className="text-[hsl(var(--brand-navy))]">
               المضيف يفتح المباراة على الشاشة المشتركة، وتظهر غرفة انتظار فيها
               رمز QR. كل لاعب يمسح الرمز بكاميرا جواله، يكتب اسمه، يختار شخصيته
               وفريقه، ويطلع اسمه على الشاشة مباشرة قدام الجميع.
             </p>
+            <Fold>
             <p>
               المسح مرة وحدة بس لكل مباراة. بعدها جوال اللاعب يبقى مربوط طول
               الوقت، ولو سكّر الصفحة بالغلط أو انقطع عنه النت، يرجع لنفس فريقه
@@ -184,6 +202,7 @@ export function HowToPlayDetails() {
               اللاعبين وقت ما يفتح الانضمام — فتنفع للجلسة الصغيرة ولجلسة
               الأهل الكبيرة.
             </p>
+            </Fold>
           </div>
           {/* A drawing of a code, never a real one: there is no Match to join
               from this page. */}
@@ -192,7 +211,7 @@ export function HowToPlayDetails() {
             className="mx-auto flex size-[200px] shrink-0 -rotate-3 flex-col items-center justify-center gap-2.5 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-white shadow-[5px_6px_0_hsl(var(--brand-navy))]"
           >
             <QrCode className="size-24 text-[hsl(var(--brand-navy))]" strokeWidth={1.8} />
-            <span className="text-sm font-bold text-[hsl(var(--brand-navy))]">
+            <span className="text-small font-bold text-[hsl(var(--brand-navy))]">
               امسحوا الرمز للانضمام
             </span>
           </div>
@@ -214,14 +233,14 @@ export function HowToPlayDetails() {
               )}
             >
               <h3 className="flex items-baseline gap-3 text-[hsl(var(--brand-navy))]">
-                <span className="text-[64px] font-bold leading-none">{figure}</span>
-                <span className="font-display text-[21px] font-extrabold">
+                <span className="text-numeral font-bold">{figure}</span>
+                <span className="font-display text-h3 font-extrabold">
                   {title}
                 </span>
               </h3>
               <p
                 className={cn(
-                  "text-base leading-[1.85]",
+                  "text-body",
                   index % 2 === 0 ? "text-[hsl(var(--brand-navy))]" : "text-brand-slate",
                 )}
               >
@@ -235,16 +254,16 @@ export function HowToPlayDetails() {
               className="size-14 text-[hsl(var(--brand-navy))]"
               strokeWidth={1.9}
             />
-            <h3 className="font-display text-[21px] font-extrabold text-[hsl(var(--brand-navy))]">
+            <h3 className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
               الترتيب على النظام
             </h3>
-            <p className="text-base leading-[1.85] text-brand-slate">
+            <p className="text-body text-brand-slate">
               ما تختارون التحديات بنفسكم — أكوان هو اللي يركّب اللوحة ويغيّر
               ترتيب العرض من مباراة لمباراة.
             </p>
           </li>
         </ul>
-        <p className="max-w-[760px] self-center text-center text-[17px] leading-[1.9] text-[hsl(var(--brand-navy))] sm:text-lg">
+        <p className="max-w-[760px] self-center text-center text-lead text-[hsl(var(--brand-navy))]">
           المباراة الكاملة تأخذ منكم حوالي{" "}
           <b className="font-extrabold">40 إلى 45 دقيقة</b> مع النقاش والضحك،
           وتنتهي بشاشة نتيجة تبيّن الفريق الفايز.
@@ -255,7 +274,7 @@ export function HowToPlayDetails() {
         <SectionTag tone="purple" tilt={-1} className={TAG}>
           <h2 id="challenges-title">التحديات اللي تلعبونها</h2>
         </SectionTag>
-        <p className="max-w-[720px] self-center text-center text-[17px] leading-[1.8] text-brand-slate sm:text-lg">
+        <p className="max-w-[720px] self-center text-center text-lead text-brand-slate">
           3 تحديات مشتركة تلقونها في كل العوالم، ويضاف لها تحدي خاص يميّز كل
           عالم عن الثاني:
         </p>
@@ -285,12 +304,13 @@ export function HowToPlayDetails() {
         <SectionTag tone="white" tilt={1.5} className={TAG}>
           <h2 id="scoring-title">كيف تُحسب النقاط؟</h2>
         </SectionTag>
-        <div className="flex flex-col gap-4 rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper px-6 py-7 text-base leading-[1.85] text-brand-slate shadow-[6px_7px_0_hsl(var(--brand-gold))] sm:px-9 sm:py-8 sm:text-[17px]">
+        <div className="flex flex-col gap-4 rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper px-6 py-7 text-body text-brand-slate shadow-[6px_7px_0_hsl(var(--brand-gold))] sm:px-9 sm:py-8">
           <p className="text-[hsl(var(--brand-navy))]">
             ما فيه حكم ولا شخص يوقف عن اللعب عشان يصحّح. كل إجابة تتحسب
             تلقائيًا، وما أحد يشوف إجابة غيره قبل الكشف — عشان كذا ما تحتاجون
             تتفقون على شيء ولا تتناقشون في النتيجة.
           </p>
+          <Fold>
           <p>
             في «اقرأ خصمك» النقطة معلّقة بقراءتك لخصمك مثل ما هي معلّقة
             بالإجابة: لو قرأته صح تكسب نقطة، ولو قرأته غلط تخسر نقطة. وإذا
@@ -306,6 +326,7 @@ export function HowToPlayDetails() {
             المجموع المعروض على الشاشة ما ينزل تحت 0، وبعد آخر تحدي تطلع
             شاشة النتيجة بمجموع الفريقين.
           </p>
+          </Fold>
         </div>
       </section>
 
@@ -318,11 +339,11 @@ export function HowToPlayDetails() {
       >
         <h2
           id="repeat-title"
-          className="font-display text-[22px] font-extrabold text-[hsl(var(--brand-navy))] sm:text-[26px]"
+          className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]"
         >
           ولا سؤال يتكرر عليك
         </h2>
-        <p className="text-base leading-[1.85] text-[hsl(var(--brand-navy))] sm:text-[17px]">
+        <p className="text-body text-[hsl(var(--brand-navy))]">
           أي محتوى لعبته في تحدي معيّن ما يرجع لك في نفس التحدي مرة ثانية على
           نفس الحساب. يعني المباراة الجديدة تجيب لكم شيء جديد، لا إعادة لنفس
           الأسئلة. عندك سؤال ثاني؟ جوابه موجود في{" "}

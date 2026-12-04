@@ -67,7 +67,7 @@ function BombItemImage({ url, altText }: { url: string; altText: string }) {
       {state === "loading" && (
         <div
           role="status"
-          className="absolute inset-0 flex animate-pulse items-center justify-center text-sm text-muted-foreground"
+          className="absolute inset-0 flex animate-pulse items-center justify-center text-small text-muted-foreground"
         >
           نحمّل الصورة…
         </div>
@@ -207,7 +207,7 @@ function BombItemAudio({ url }: { url: string }) {
         </Button>
       </div>
 
-      <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+      <div className="flex items-center gap-2 text-small font-medium text-muted-foreground">
         <Volume2
           className={`size-5 ${isPlaying ? "animate-pulse text-primary" : ""}`}
           aria-hidden
@@ -220,7 +220,7 @@ function BombItemAudio({ url }: { url: string }) {
       </div>
 
       {hasError && (
-        <p role="alert" className="text-xs text-foreground">
+        <p role="alert" className="text-small text-foreground">
           تعذر تشغيل المقطع الصوتي. يمكنك كتابة الإجابة أو تخطي السؤال.
         </p>
       )}
@@ -605,12 +605,12 @@ export function BombGameplayPanel({
         >
           <Bomb className="size-7 text-muted-foreground" />
         </span>
-        <p className="text-base font-black text-foreground">
+        <p className="text-body font-black text-foreground">
           {waitingForTeammate
             ? `${waitingForTeammate.displayName} يجاوب الآن`
             : "الدور على الفريق الآخر"}
         </p>
-        <p className="text-sm font-bold text-muted-foreground">
+        <p className="text-small font-bold text-muted-foreground">
           تابعوا الشاشة.
         </p>
       </section>
@@ -645,7 +645,7 @@ export function BombGameplayPanel({
             />
             <span
               className={cn(
-                "akwaan-numeral absolute inset-x-0 top-[36%] text-center text-[29px] font-bold leading-none text-white",
+                "akwaan-numeral absolute inset-x-0 top-[36%] text-center text-h2 font-bold leading-none text-white",
                 clockUrgency === "critical" && "akwaan-countdown-beat",
               )}
             >
@@ -656,7 +656,7 @@ export function BombGameplayPanel({
         className="flex min-h-0 flex-1 flex-col"
       >
         <div dir="rtl" className="flex min-h-0 flex-1 flex-col gap-3">
-          <p className="-mt-2 text-[13px] text-brand-slate">
+          <p className="-mt-2 text-small text-brand-slate">
             ساعتك تمشي
             {opponentTeamId && (
               <>
@@ -676,7 +676,7 @@ export function BombGameplayPanel({
           )}
           <p
             data-testid="bomb-phone-prompt"
-            className="shrink-0 text-center font-display text-xl font-extrabold leading-relaxed"
+            className="shrink-0 text-center font-display text-h3 font-extrabold leading-prose"
           >
             {prompt}
           </p>
@@ -684,7 +684,7 @@ export function BombGameplayPanel({
           {resolvingExpiration ? (
             <p
               role="status"
-              className="flex flex-1 items-center justify-center text-center text-lg font-bold text-brand-plum"
+              className="flex flex-1 items-center justify-center text-center text-lead font-bold text-brand-plum"
             >
               انتهى وقتكم. نحسب النتيجة…
             </p>
@@ -753,7 +753,7 @@ export function BombGameplayPanel({
                     disabled={!canSkip || sending || connection !== "connected"}
                     onClick={skip}
                     data-testid="bomb-phone-skip"
-                    className="min-h-[62px] shrink-0 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-[15px] font-bold disabled:opacity-60"
+                    className="min-h-[62px] shrink-0 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-body font-bold disabled:opacity-60"
                   >
                     تخطي <bdi dir="ltr">−5</bdi> ث
                   </button>
@@ -768,7 +768,7 @@ export function BombGameplayPanel({
                     aria-busy={sending}
                     data-testid="bomb-phone-submit"
                     className={cn(
-                      "min-h-[62px] flex-1 rounded-full border-[3px] border-[hsl(var(--brand-navy))] font-display text-xl font-extrabold",
+                      "min-h-[62px] flex-1 rounded-full border-[3px] border-[hsl(var(--brand-navy))] font-display text-h3 font-extrabold",
                       // Gold once there is something to send; lavender until then.
                       answer.trim()
                         ? "bg-[hsl(var(--brand-gold))]"
@@ -827,7 +827,7 @@ export function BombGameplayPanel({
         {...(context.eyebrow ? { eyebrow: context.eyebrow } : {})}
         title={context.title ?? "القنبلة"}
         aside={
-          <span className="text-base font-bold lg:text-lg">
+          <span className="text-body font-bold lg:text-lead">
             اللي تخلص ساعته والقنبلة عنده يخسر
           </span>
         }
@@ -884,7 +884,7 @@ export function BombGameplayPanel({
                 <span
                   className={cn(
                     "akwaan-numeral absolute inset-x-0 top-[36%] text-center font-bold leading-none text-white",
-                    withPicture ? "text-[44px]" : "text-5xl lg:text-[66px]",
+                    withPicture ? "text-display" : "text-numeral",
                     clockUrgency === "critical" && "akwaan-countdown-beat",
                   )}
                 >
@@ -907,26 +907,26 @@ export function BombGameplayPanel({
                 <h1
                   data-testid="bomb-stage-prompt"
                   className={cn(
-                    "font-display text-3xl font-extrabold leading-normal",
-                    !withPicture && "lg:text-4xl lg:leading-normal",
+                    "font-display text-h2 font-extrabold leading-ui",
+                    !withPicture && "lg:text-h2 lg:leading-ui",
                   )}
                 >
                   <BidiText>{prompt}</BidiText>
                 </h1>
               ) : (
-                <p className="rounded-[18px] border-[3px] border-dashed border-brand-dash bg-white px-6 py-4 text-xl font-bold text-brand-plum">
+                <p className="rounded-[18px] border-[3px] border-dashed border-brand-dash bg-white px-6 py-4 text-h3 font-bold text-brand-plum">
                   خلص هذا السؤال. نجهّز اللي بعده…
                 </p>
               )}
               {resolvingExpiration && (
                 <p
                   role="status"
-                  className="rounded-[18px] border-[3px] border-dashed border-brand-dash bg-white px-6 py-3 text-xl font-bold text-brand-plum"
+                  className="rounded-[18px] border-[3px] border-dashed border-brand-dash bg-white px-6 py-3 text-h3 font-bold text-brand-plum"
                 >
                   انتهى الوقت. نحسب النتيجة…
                 </p>
               )}
-              <p className="text-base font-semibold text-brand-slate">
+              <p className="text-body font-semibold text-brand-slate">
                 السؤال{" "}
                 <span className="akwaan-numeral">
                   {Math.min(itemIndex + 1, itemCount)}
@@ -939,7 +939,7 @@ export function BombGameplayPanel({
       </div>
 
       {activePlayer && phase === "presenting" && !resolvingExpiration && (
-        <p className="text-[17px] font-semibold text-brand-slate">
+        <p className="text-body font-semibold text-brand-slate">
           {activePlayer} يجاوب من جواله…
         </p>
       )}
@@ -982,7 +982,7 @@ export function BombGameplayPanel({
                   </span>
                 )}
                 {voice.transcript && (
-                  <p className="text-lg font-semibold" aria-live="polite">
+                  <p className="text-lead font-semibold" aria-live="polite">
                     «{voice.transcript}»
                   </p>
                 )}
@@ -991,8 +991,8 @@ export function BombGameplayPanel({
                   <p
                     className={
                       voice.state === "recognized" && !voice.muted
-                        ? "text-sm text-primary"
-                        : "text-sm text-muted-foreground"
+                        ? "text-small text-primary"
+                        : "text-small text-muted-foreground"
                     }
                     role="status"
                   >
@@ -1135,14 +1135,14 @@ function BombSide({
         />
       </svg>
       {playerName && (
-        <span className="font-display text-3xl font-black [overflow-wrap:anywhere]">
+        <span className="font-display text-h2 font-black [overflow-wrap:anywhere]">
           {playerName}
         </span>
       )}
       <span
         className={cn(
           "inline-flex items-center gap-2 font-bold",
-          playerName ? "text-[17px]" : "font-display text-2xl font-extrabold",
+          playerName ? "text-body" : "font-display text-h3 font-extrabold",
         )}
       >
         <span
@@ -1167,20 +1167,20 @@ function BombSide({
       >
         <span
           dir="ltr"
-          className="akwaan-numeral text-[54px] font-bold leading-[1.1]"
+          className="akwaan-numeral text-numeral font-bold"
         >
           {seconds}
         </span>
-        <span className="text-sm font-bold">
+        <span className="text-small font-bold">
           {holding ? "ساعته تمشي" : "ساعته واقفة"}
         </span>
       </div>
       {holding ? (
-        <span className="inline-flex min-h-10 -rotate-3 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-[18px] text-lg font-extrabold">
+        <span className="inline-flex min-h-10 -rotate-3 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-[18px] text-lead font-extrabold">
           القنبلة عنده
         </span>
       ) : (
-        <span className="inline-flex min-h-10 items-center rounded-full border-2 border-dashed border-brand-dash bg-white px-[18px] text-[17px] font-semibold text-brand-plum">
+        <span className="inline-flex min-h-10 items-center rounded-full border-2 border-dashed border-brand-dash bg-white px-[18px] text-body font-semibold text-brand-plum">
           ينتظر دوره
         </span>
       )}

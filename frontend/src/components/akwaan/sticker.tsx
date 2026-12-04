@@ -59,7 +59,7 @@ export function SectionTag({
       style={{ transform: `rotate(${tilt}deg)` }}
       className={cn(
         "inline-flex min-h-16 items-center rounded-[14px] px-7",
-        "font-display text-[28px] font-extrabold sm:text-[34px]",
+        "font-display text-h2 font-extrabold",
         STICKER.base,
         tones[tone],
         className,
@@ -88,7 +88,7 @@ export function GoldPill({
       {...props}
       className={cn(
         "inline-flex min-h-[3.5rem] items-center justify-center rounded-full px-10",
-        "font-display text-[19px] font-extrabold sm:min-h-[4.25rem] sm:text-[22px]",
+        "font-display text-h3 font-extrabold sm:min-h-[4.25rem]",
         "bg-[hsl(var(--brand-gold))] text-[hsl(var(--brand-navy))]",
         STICKER.base,
         "transition-transform duration-150 hover:-translate-y-0.5",
@@ -110,7 +110,7 @@ export function GoldPill({
  */
 export function ChallengePill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex min-h-[1.625rem] items-center gap-1.5 whitespace-nowrap rounded-full bg-[hsl(var(--brand-gold))] px-3 text-[13px] font-bold text-[hsl(var(--brand-navy))]">
+    <span className="inline-flex min-h-[1.625rem] items-center gap-1.5 whitespace-nowrap rounded-full bg-[hsl(var(--brand-gold))] px-3 text-small font-bold text-[hsl(var(--brand-navy))]">
       <Spark className="size-2.5 shrink-0" />
       {children}
     </span>
