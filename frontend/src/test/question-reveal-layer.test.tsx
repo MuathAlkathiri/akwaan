@@ -167,4 +167,15 @@ describe("QuestionRevealLayer", () => {
     const card = screen.getByTestId("question-reveal");
     expect(card.closest("[data-watch-only]")).toBeNull();
   });
+
+  it("leaves the mechanic a direct child of the stage, with no box interposed", () => {
+    clock.now = T0 + 1_000;
+    const { container } = render(
+      tree(snapshot("closest", { resolvedAt: RESOLVED_AT }), "participant"),
+    );
+    // The stage parent centres the mechanic and spaces its siblings, so a
+    // wrapper around it would change the layout of every panel.
+    const panel = container.querySelector("[data-watch-only]");
+    expect(panel?.parentElement).toBe(container);
+  });
 });

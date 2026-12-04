@@ -518,10 +518,11 @@ export function MatchGameplayRenderer({ actor }: { actor: MatchActor }) {
       <CountdownSurfaceProvider
         surface={actor === "participant" ? "compact" : "stage"}
       >
-        <div className="relative flex min-h-0 flex-1 flex-col">
-          {renderMechanic(runtime, actor)}
-          <QuestionRevealLayer runtime={runtime} />
-        </div>
+        {/* No box around the mechanic: the stage parent centres it and spaces
+            its siblings, and a wrapper would change both. The layer is
+            absolutely positioned against that parent, which is `relative`. */}
+        {renderMechanic(runtime, actor)}
+        <QuestionRevealLayer runtime={runtime} />
       </CountdownSurfaceProvider>
     </WaitingForNextQuestionProvider>
   );
