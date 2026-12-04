@@ -1190,7 +1190,8 @@ const lineOf = (position: string) => POSITION_LINE[position];
 /**
  * Whether the card's numbers make a position on a nearby line tempting
  * (ANGLES.md v2.1 angle 5): a fast dribbler gets the wings, a shooter the
- * front line, a passer the middle, a defender the back. Its own line always
+ * front line, a passer the middle, a defender the back and the holding
+ * role. Its own line always
  * is; a line two away never.
  */
 function positionTempts(card: FcCardRecord, position: string): boolean {
@@ -1202,7 +1203,8 @@ function positionTempts(card: FcCardRecord, position: string): boolean {
   const s = card.stats;
   if (WIDE.has(position)) return s.pac >= 75 && s.dri >= 75;
   if (line === 'attack') return s.sho >= 75;
-  if (line === 'midfield') return s.pas >= 75 || s.def >= 70;
+  if (position === 'CDM') return s.def >= 70;
+  if (line === 'midfield') return s.pas >= 75;
   return s.def >= 70;
 }
 
