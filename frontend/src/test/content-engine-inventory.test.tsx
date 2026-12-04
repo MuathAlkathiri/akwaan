@@ -149,6 +149,12 @@ describe("inventory row progress", () => {
   });
 });
 
+/** The table shows counts; a cell's fill controls open when it is pressed. */
+async function openCell(id = "anime/aot/ryo") {
+  fireEvent.click(await screen.findByTestId(`inventory-cell-${id}`));
+  return screen.findByTestId(`inventory-row-${id}`);
+}
+
 function renderPanel(inventory: api.EngineInventory, onOpenReview = vi.fn()) {
   vi.spyOn(api, "getAuthoringOptions").mockResolvedValue({
     limits: { minTargetCount: 1, maxTargetCount: 25, maxBatchGuidanceLength: 1000 },
@@ -181,14 +187,14 @@ const inventory = (rows: api.EngineInventoryRow[], overrides: Partial<api.Engine
 describe("inventory screen", () => {
   it("shows each row's names, its approved count and one fill action", async () => {
     renderPanel(inventory([row(), row({ mechanicKey: "closest", mechanicName: null, scopeName: null, approved: null, unreadableReason: "TARGET_AMBIGUOUS" })]));
-    const first = await screen.findByTestId("inventory-row-anime/aot/ryo");
+    const first = await openCell();
     expect(first).toHaveTextContent("هجوم العمالقة · اقرأ خصمك");
     expect(first).toHaveTextContent("عالم الأنمي");
     expect(within(first).getByTestId("inventory-approved")).toHaveTextContent("٣");
     expect(within(first).getByTestId("inventory-fill")).toHaveTextContent("عبّي ٢٠");
     expect(within(first).getByTestId("inventory-fill")).not.toHaveTextContent("ر.س");
 
-    const unread = screen.getByTestId("inventory-row-anime/aot/closest");
+    const unread = await openCell("anime/aot/closest");
     expect(unread).toHaveTextContent("⚠️ بلا اسم معروض · ⚠️ بلا اسم معروض");
     expect(within(unread).getByTestId("inventory-approved")).toHaveTextContent("تعذّر العد");
     expect(within(unread).getByTestId("inventory-approved")).not.toHaveTextContent("صفر");
@@ -196,13 +202,13 @@ describe("inventory screen", () => {
 
   it("spells out an empty row instead of the Arabic zero dot", async () => {
     renderPanel(inventory([row({ approved: 0 })]));
-    const r = await screen.findByTestId("inventory-row-anime/aot/ryo");
+    const r = await openCell();
     expect(within(r).getByTestId("inventory-approved")).toHaveTextContent("صفر");
   });
 
   it("loads one World at a time: the first by name, then the one last chosen", async () => {
     renderPanel(inventory([row()]));
-    await screen.findByTestId("inventory-row-anime/aot/ryo");
+    await screen.findByTestId("inventory-cell-anime/aot/ryo");
     expect(api.getInventory).toHaveBeenCalledWith({ worldKey: "anime" });
     const select = screen.getByLabelText("العالم") as HTMLSelectElement;
     expect(Array.from(select.options).map((o) => o.value)).toEqual(["anime", "football"]);
@@ -214,7 +220,7 @@ describe("inventory screen", () => {
 
   it("changes the row in place while a fill runs, and disables a second fill", async () => {
     renderPanel(inventory([row({ latestJob: job() })]));
-    const r = await screen.findByTestId("inventory-row-anime/aot/ryo");
+    const r = await openCell();
     expect(within(r).getByTestId("inventory-progress")).toHaveTextContent("جارٍ التوليد… ٧ من ٢٠");
     expect(within(r).getByTestId("inventory-fill")).toBeDisabled();
   });
@@ -225,7 +231,7 @@ describe("inventory screen", () => {
         row({ latestJob: job({ phase: "failed", status: "failed", lastError: { code: "PROVIDER_TIMEOUT", message: "المزوّد ما رد في الوقت.", fix: "أعد المحاولة بعد دقائق.", raw: "Provider timed out" } }) }),
       ]),
     );
-    const r = await screen.findByTestId("inventory-row-anime/aot/ryo");
+    const r = await openCell();
     const failure = within(r).getByTestId("inventory-failure");
     expect(failure).toHaveTextContent("المزوّد ما رد في الوقت. أعد المحاولة بعد دقائق.");
     expect(failure).toHaveAttribute("data-blocker-code", "PROVIDER_TIMEOUT");
@@ -236,13 +242,13 @@ describe("inventory screen", () => {
   it("resumes a stalled batch that can pick up again", async () => {
     const run = vi.spyOn(api, "runJob").mockResolvedValue({ jobId: "job-1", alreadyRunning: false });
     renderPanel(inventory([row({ latestJob: job({ phase: "stalled", stalled: true, status: "queued", resumable: true }) })]));
-    fireEvent.click(await screen.findByTestId("inventory-resume"));
+    fireEvent.click(within(await openCell()).getByTestId("inventory-resume"));
     await waitFor(() => expect(run).toHaveBeenCalledWith("job-1"));
   });
 
   it("opens review on what waits for a decision", async () => {
     const onOpenReview = renderPanel(inventory([row({ awaitingReview: 12 })]));
-    const open = await screen.findByTestId("inventory-open-review");
+    const open = within(await openCell()).getByTestId("inventory-open-review");
     expect(open).toHaveTextContent("١٢ ينتظرون قرارك");
     fireEvent.click(open);
     expect(onOpenReview).toHaveBeenCalledWith({ worldKey: "anime", scopeKey: "aot", jobId: "" });
@@ -251,7 +257,7 @@ describe("inventory screen", () => {
   it("puts the cost on the button once priced, only when above zero", async () => {
     vi.spyOn(api, "preflightJob").mockResolvedValue(preflight({ totalEstimatedSar: 0.8 }));
     renderPanel(inventory([row()]));
-    const fill = await screen.findByTestId("inventory-fill");
+    const fill = within(await openCell()).getByTestId("inventory-fill");
     fireEvent.focus(fill);
     await waitFor(() => expect(fill).toHaveTextContent("عبّي ٢٠ — ٠٫٨ ر.س"));
   });
@@ -263,6 +269,89 @@ describe("inventory screen", () => {
       }),
     );
     expect(await screen.findByTestId("inventory-engine-problem")).toHaveTextContent("سعر النموذج غير معروف. أضف تسعيره في إعدادات الخادم.");
-    expect(screen.getByTestId("inventory-fill")).toBeDisabled();
+    expect(within(await openCell()).getByTestId("inventory-fill")).toBeDisabled();
+  });
+});
+
+describe("inventory table", () => {
+  const opts = {
+    mechanics: [
+      { mechanicKey: "ryo", category: "standard", boundWorldKey: null },
+      { mechanicKey: "closest", category: "standard", boundWorldKey: null },
+      { mechanicKey: "combo", category: "signature", boundWorldKey: "anime" },
+    ],
+  } as unknown as api.EngineAuthoringOptions;
+
+  it("lays a World out as Scopes by challenges, shared challenges first and thinnest Scope first", async () => {
+    const { buildInventoryMatrix } = await import("@/features/content-engine-review/inventory-matrix");
+    const model = buildInventoryMatrix(
+      [
+        row({ mechanicKey: "combo", mechanicName: "الكومبو", approved: 5 }),
+        row({ mechanicKey: "closest", mechanicName: "مين أقرب", approved: 9, awaitingReview: 4 }),
+        row({ approved: 0, latestJob: job() }),
+        row({ scopeKey: "op", scopeName: "ون بيس", approved: 0 }),
+        row({ scopeKey: "bl", scopeName: "بليتش", approved: null, unreadableReason: "x" }),
+      ],
+      opts,
+    );
+    expect(model.columns.map((c) => [c.mechanicKey, c.signature])).toEqual([
+      ["ryo", false],
+      ["closest", false],
+      ["combo", true],
+    ]);
+    expect(model.scopes.map((s) => [s.scopeKey, s.total])).toEqual([
+      ["op", 0],
+      ["aot", 14],
+      ["bl", null],
+    ]);
+    expect(model.scopes[0].cells.has("closest")).toBe(false);
+    expect(model.summary).toEqual({ empty: 2, awaitingReview: 4, running: 1, failed: 0, stalled: 0 });
+  });
+
+  it("shows each cell's count and state, a dash where the engine cannot generate, and the World's summary", async () => {
+    const onOpenReview = renderPanel(
+      inventory([
+        row({ approved: 0, latestJob: job({ phase: "failed", status: "failed" }) }),
+        row({ mechanicKey: "closest", mechanicName: "مين أقرب", approved: 12, awaitingReview: 20 }),
+        row({ scopeKey: "op", scopeName: "ون بيس", approved: 3, latestJob: job() }),
+      ]),
+    );
+    const empty = await screen.findByTestId("inventory-cell-anime/aot/ryo");
+    expect(empty).toHaveTextContent("صفر");
+    expect(empty).toHaveTextContent("فشل");
+    expect(screen.getByTestId("inventory-cell-anime/aot/closest")).toHaveTextContent("١٢");
+    expect(screen.getByTestId("inventory-cell-anime/aot/closest")).toHaveTextContent("٢٠ للمراجعة");
+    expect(screen.getByTestId("inventory-cell-anime/op/ryo")).toHaveTextContent("يولّد ٧/٢٠");
+    expect(screen.queryByTestId("inventory-cell-anime/op/closest")).toBeNull();
+    expect(screen.getByTestId("inventory-matrix")).toHaveTextContent("—");
+    expect(screen.queryByTestId("inventory-row-anime/aot/ryo")).toBeNull();
+
+    const summary = screen.getByTestId("inventory-summary");
+    expect(summary).toHaveTextContent("١ خانة فاضية");
+    expect(summary).toHaveTextContent("١ يولّد الحين");
+    expect(summary).toHaveTextContent("١ فشل");
+    fireEvent.click(within(summary).getByTestId("inventory-summary-review"));
+    expect(onOpenReview).toHaveBeenCalledWith({ worldKey: "anime", scopeKey: "", jobId: "" });
+  });
+
+  it("opens one cell at a time and closes it on a second press", async () => {
+    renderPanel(inventory([row(), row({ mechanicKey: "closest", mechanicName: "مين أقرب" })]));
+    await openCell();
+    fireEvent.click(screen.getByTestId("inventory-cell-anime/aot/closest"));
+    expect(await screen.findByTestId("inventory-row-anime/aot/closest")).toBeInTheDocument();
+    expect(screen.queryByTestId("inventory-row-anime/aot/ryo")).toBeNull();
+    fireEvent.click(screen.getByTestId("inventory-cell-anime/aot/closest"));
+    expect(screen.queryByTestId("inventory-row-anime/aot/closest")).toBeNull();
+  });
+
+  it("on a phone shows a tab per challenge with that challenge's Scopes", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("max-width"), addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+    renderPanel(inventory([row(), row({ mechanicKey: "closest", mechanicName: "مين أقرب", approved: 8 })]));
+    expect(await screen.findByTestId("inventory-row-anime/aot/ryo")).toBeInTheDocument();
+    expect(screen.queryByTestId("inventory-matrix")).toBeNull();
+    fireEvent.click(screen.getByTestId("inventory-tab-closest"));
+    expect(await screen.findByTestId("inventory-row-anime/aot/closest")).toBeInTheDocument();
+    expect(screen.queryByTestId("inventory-row-anime/aot/ryo")).toBeNull();
+    vi.unstubAllGlobals();
   });
 });
