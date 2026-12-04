@@ -162,7 +162,7 @@ export function WorldsHome() {
 
   return (
     <JourneyShell className="max-w-[1440px]">
-      <div className="relative space-y-16 pb-6">
+      <div className="relative space-y-10 lg:space-y-12">
         <AkwaanHero />
         <LaunchAllowance className="mx-auto max-w-3xl" />
         <ResumeMatchCard />
@@ -184,7 +184,7 @@ export function WorldsHome() {
                   اختر 3 عوالم، والترتيب اللي تختاره هو ترتيب اللعب.
                 </p>
               </div>
-              <div className="h-8" />
+              <div className="h-6" />
 
               {query.isLoading ? (
                 <CardSkeletons count={4} />
@@ -200,8 +200,10 @@ export function WorldsHome() {
                   {/* Active Worlds as circular portals — all of them, still exactly-3 to select. */}
                   {/* A wrap that centres, not a fixed four-column grid. Five Worlds in four
                       columns left the fifth alone at the row's start with three columns of
-                      white beside it, and the same happened again below. */}
-                  <ul className="flex list-none flex-wrap justify-center gap-x-5 gap-y-8 [&>li]:basis-[clamp(9.5rem,17.5%,13.5rem)]">
+                      white beside it, and the same happened again below. The basis is
+                      small enough that six Worlds share one row on a desktop: at 17.5%
+                      the sixth wrapped alone and left a row of white under the first. */}
+                  <ul className="flex list-none flex-wrap justify-center gap-x-5 gap-y-8 [&>li]:basis-[clamp(9rem,15%,12.5rem)]">
                     {worlds.map((world) => {
                       const occurrence = draft.occurrences.find(
                         (item) => item.worldId === world.id,
@@ -246,7 +248,7 @@ export function WorldsHome() {
                       nothing, rather than an empty heading over an empty grid. */}
                   {upcoming.length > 0 && (
                     <>
-                      <div className="mb-7 mt-16 flex justify-center">
+                      <div className="mb-6 mt-12 flex justify-center">
                         <SectionTag
                           tone="white"
                           tilt={-1.5}
@@ -295,7 +297,7 @@ function AkwaanHero() {
     // `justify-between` on a 1440px container the headline and the logo sat
     // ~400px apart, and once the type scale shrank the headline the gap read
     // as a hole in the page.
-    <section className="relative z-10 mx-auto flex w-full max-w-[68rem] flex-wrap items-center justify-center gap-x-16 gap-y-12 px-4 pb-2 pt-6 sm:px-8 lg:pb-4">
+    <section className="relative z-10 mx-auto flex w-full max-w-[68rem] flex-wrap items-center justify-center gap-x-16 gap-y-6 px-4 pt-2 sm:px-8">
       {/* Right column. Its inline padding lines the headline up with the header
           logo's edge above it, which is the one alignment the eye checks on a
           page this sparse. */}
@@ -311,7 +313,7 @@ function AkwaanHero() {
           </span>
         </h1>
 
-        <p className="mt-7 max-w-[35rem] text-lead text-brand-slate">
+        <p className="mt-5 max-w-[35rem] text-lead text-brand-slate">
           مو مجرد أسئلة، كل عالم له تحديه الخاص.{" "}
           <b className="font-bold text-[hsl(var(--brand-navy))]">
             شاشة وحدة للكل
@@ -331,7 +333,7 @@ function AkwaanHero() {
         </p>
 
         <GoldPill
-          className="mt-10"
+          className="mt-7"
           onClick={() => {
             document
               .getElementById("worlds")
@@ -345,7 +347,7 @@ function AkwaanHero() {
       {/* Left column: the logo, tilted, orbited by two faces and two sparks.
           Hidden from assistive technology as a group — the wordmark is already
           announced in the header, and a second "أكوان" here is noise. */}
-      <div className="relative flex min-h-[23.75rem] max-w-[28.75rem] flex-1 basis-[22.5rem] items-center justify-center">
+      <div className="relative flex min-h-[20rem] max-w-[28.75rem] flex-1 basis-[22.5rem] items-center justify-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/brand/logo-full.svg"
@@ -490,7 +492,7 @@ const HOW_TO_PLAY = [
 
 function HowToPlaySection() {
   return (
-    <section className="relative z-10 flex flex-col gap-8 px-4 py-6 sm:px-8">
+    <section className="relative z-10 flex flex-col gap-6 px-4 sm:px-8">
       <div className="flex justify-center">
         <SectionTag tone="gold" tilt={1.5}>
           كيف تلعب

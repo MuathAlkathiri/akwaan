@@ -43,7 +43,7 @@ export function PlayVisual() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none mx-auto w-full max-w-md select-none"
+      className="pointer-events-none mx-auto w-full max-w-sm select-none"
     >
       <SharedScreenFrame stand={false}>
         <div dir="rtl" className="space-y-3 p-3 sm:p-4">
