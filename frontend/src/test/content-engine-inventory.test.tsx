@@ -26,7 +26,10 @@ const httpError = (status: number, code?: string) =>
     response: { status, data: { code, message: code ?? "x" } },
   });
 
-beforeEach(() => window.sessionStorage.clear());
+beforeEach(() => {
+  window.sessionStorage.clear();
+  window.localStorage.clear();
+});
 afterEach(() => {
   vi.restoreAllMocks();
 });
@@ -149,7 +152,11 @@ describe("inventory row progress", () => {
 function renderPanel(inventory: api.EngineInventory, onOpenReview = vi.fn()) {
   vi.spyOn(api, "getAuthoringOptions").mockResolvedValue({
     limits: { minTargetCount: 1, maxTargetCount: 25, maxBatchGuidanceLength: 1000 },
-    worlds: [{ worldKey: "anime", name: "عالم الأنمي", scopes: [] }],
+    worlds: [
+      { worldKey: "football", name: "عالم كرة القدم", eligible: true, scopes: [] },
+      { worldKey: "anime", name: "عالم الأنمي", eligible: true, scopes: [] },
+      { worldKey: "retired", name: "عالم قديم", eligible: false, scopes: [] },
+    ],
     scopes: [],
     mechanics: [],
   } as unknown as api.EngineAuthoringOptions);
@@ -191,6 +198,18 @@ describe("inventory screen", () => {
     renderPanel(inventory([row({ approved: 0 })]));
     const r = await screen.findByTestId("inventory-row-anime/aot/ryo");
     expect(within(r).getByTestId("inventory-approved")).toHaveTextContent("صفر");
+  });
+
+  it("loads one World at a time: the first by name, then the one last chosen", async () => {
+    renderPanel(inventory([row()]));
+    await screen.findByTestId("inventory-row-anime/aot/ryo");
+    expect(api.getInventory).toHaveBeenCalledWith({ worldKey: "anime" });
+    const select = screen.getByLabelText("العالم") as HTMLSelectElement;
+    expect(Array.from(select.options).map((o) => o.value)).toEqual(["anime", "football"]);
+    expect(select).not.toHaveTextContent("كل العوالم");
+    fireEvent.change(select, { target: { value: "football" } });
+    await waitFor(() => expect(api.getInventory).toHaveBeenCalledWith({ worldKey: "football" }));
+    expect(window.localStorage.getItem("akwaan.inventory.worldKey")).toBe("football");
   });
 
   it("changes the row in place while a fill runs, and disables a second fill", async () => {

@@ -32,6 +32,16 @@ const ar = (value: number) => value.toLocaleString("ar-SA");
 const rowId = (row: { worldKey: string; scopeKey: string; mechanicKey: string }) =>
   `${row.worldKey}/${row.scopeKey}/${row.mechanicKey}`;
 
+const WORLD_STORAGE_KEY = "akwaan.inventory.worldKey";
+
+const readRememberedWorld = (): string => {
+  try {
+    return window.localStorage?.getItem(WORLD_STORAGE_KEY) ?? "";
+  } catch {
+    return "";
+  }
+};
+
 const FIELD =
   "w-full min-w-0 rounded-[10px] border-2 border-brand-navy bg-white px-3 py-2 text-sm text-brand-navy";
 
@@ -64,19 +74,45 @@ export function InventoryPanel({
 }: {
   onOpenReview: (selection: { worldKey: string; scopeKey: string; jobId: string }) => void;
 }) {
-  const [worldKey, setWorldKey] = useState("");
   const options = useQuery<EngineAuthoringOptions>({
     queryKey: ["content-engine-options"],
     queryFn: getAuthoringOptions,
     staleTime: 5 * 60_000,
   });
   const names = useMemo(() => buildEngineNames(options.data), [options.data]);
+  // One World at a time: counting every Scope of every World in one request
+  // is slow on a small server and starves the rest of the page.
+  const worlds = useMemo(
+    () =>
+      (options.data?.worlds ?? [])
+        .filter((world) => world.eligible)
+        .map((world) => ({ key: world.worldKey, name: names.world(world.worldKey) ?? MISSING_DISPLAY_NAME }))
+        .sort(
+          (a, b) =>
+            Number(a.name === MISSING_DISPLAY_NAME) - Number(b.name === MISSING_DISPLAY_NAME) ||
+            a.name.localeCompare(b.name, "ar"),
+        ),
+    [options.data, names],
+  );
+  const [chosenWorld, setChosenWorld] = useState(readRememberedWorld);
+  const worldKey = worlds.some((world) => world.key === chosenWorld) ? chosenWorld : (worlds[0]?.key ?? "");
+  const chooseWorld = (key: string) => {
+    setChosenWorld(key);
+    try {
+      window.localStorage?.setItem(WORLD_STORAGE_KEY, key);
+    } catch {
+      // Not remembered; the choice still applies.
+    }
+  };
   const inventory = useQuery<EngineInventory>({
     queryKey: ["content-engine-inventory", worldKey],
-    queryFn: () => getInventory({ worldKey: worldKey || undefined }),
-    // A fill in progress moves every few seconds; an idle list barely moves.
+    queryFn: () => getInventory({ worldKey }),
+    enabled: Boolean(worldKey),
+    staleTime: 30_000,
+    refetchOnWindowFocus: false,
+    // Only a fill in progress moves on its own; an idle list waits for «تحديث».
     refetchInterval: (query) =>
-      query.state.data?.rows.some((row) => row.latestJob?.phase === "running") ? 4000 : 30_000,
+      query.state.data?.rows.some((row) => row.latestJob?.phase === "running") ? 8000 : false,
   });
 
   const data = inventory.data;
@@ -100,10 +136,11 @@ export function InventoryPanel({
               aria-label="العالم"
               className={`${FIELD} h-10 py-0`}
               value={worldKey}
-              onChange={(event) => setWorldKey(event.target.value)}
+              disabled={!worlds.length}
+              onChange={(event) => chooseWorld(event.target.value)}
             >
-              <option value="">كل العوالم</option>
-              {names.worlds.map((world) => (
+              {!worlds.length && <option value="">{options.isLoading ? "جارٍ التحميل…" : "لا توجد عوالم"}</option>}
+              {worlds.map((world) => (
                 <option key={world.key} value={world.key}>
                   {world.name}
                 </option>
@@ -122,7 +159,7 @@ export function InventoryPanel({
         </div>
       </div>
 
-      {inventory.isLoading && (
+      {(options.isLoading || inventory.isLoading) && (
         <div className="space-y-2" data-testid="inventory-loading">
           {[0, 1, 2].map((i) => (
             <div key={i} className="h-24 animate-pulse rounded-xl border-2 border-brand-mist bg-brand-wash" />
@@ -145,6 +182,12 @@ export function InventoryPanel({
           explanation={data.engine.problem}
           code={data.engine.problem ? undefined : "PROVIDER_CONFIG_INCOMPLETE"}
         />
+      )}
+
+      {options.isSuccess && !worlds.length && (
+        <p className="rounded-xl border-2 border-brand-navy bg-white p-6 text-center text-sm text-brand-slate" data-testid="inventory-no-worlds">
+          ما فيه عالم يقدر المحرك يولّد له الحين.
+        </p>
       )}
 
       {data && data.rows.length === 0 && (
