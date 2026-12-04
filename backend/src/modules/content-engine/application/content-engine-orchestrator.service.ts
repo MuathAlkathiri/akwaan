@@ -1,9 +1,10 @@
-import { Injectable, Optional } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import {
   AmbiguousProviderOutcomeError,
+  DEFAULT_LEASE_MS,
   LeaseLostError,
   PROVIDER_OUTPUT_TOKENS_EXHAUSTED,
   ProviderOutputTokensExhaustedError,
@@ -63,9 +64,18 @@ const MEDIA_PLANNABLE_STATUSES: ReadonlySet<string> = new Set(
   REVIEWABLE_PIPELINE_STATUSES,
 );
 
+/**
+ * How often a running job renews its lease. A fifth of the lease, so several
+ * renewals can be missed (a slow database, a long GC pause) before the lease
+ * lapses and lease recovery treats the run as dead.
+ */
+export const LEASE_HEARTBEAT_MS = Math.floor(DEFAULT_LEASE_MS / 5);
+
 /** Durable, one-job-at-a-time Phase 1c runner. It is not a scheduler or queue. */
 @Injectable()
 export class ContentEngineOrchestratorService {
+  private readonly logger = new Logger(ContentEngineOrchestratorService.name);
+
   constructor(
     @InjectModel(EngineCandidateDocument.name)
     private readonly candidates: Model<EngineCandidateDocument>,
@@ -210,7 +220,59 @@ export class ContentEngineOrchestratorService {
     return { valid: true, spec: candidateSpec };
   }
 
+  /**
+   * Run a leased job, renewing its lease for as long as the run is alive.
+   *
+   * A lease is the only evidence that a run is still in progress, and lease
+   * recovery resumes any job whose lease lapsed. Without the heartbeat a
+   * healthy run longer than the lease would be taken over mid-flight; with it,
+   * a lapsed lease means the process holding it is gone.
+   */
   async run(job: LeasedJob): Promise<void> {
+    const stopHeartbeat = this.keepLeaseAlive(job);
+    try {
+      await this.runPipeline(job);
+    } finally {
+      stopHeartbeat();
+    }
+  }
+
+  private keepLeaseAlive(job: LeasedJob): () => void {
+    if (typeof this.jobs.renew !== 'function') return () => undefined;
+    let stopped = false;
+    let renewing = false;
+    const timer = setInterval(() => {
+      if (stopped || renewing) return;
+      renewing = true;
+      Promise.resolve()
+        .then(() =>
+          this.jobs.renew({ jobId: job.jobId, leaseEpoch: job.leaseEpoch }),
+        )
+        .then((held) => {
+          // Lost or settled: fencing refuses the rest of this run's writes.
+          if (held === false) stop();
+        })
+        .catch((error: unknown) => {
+          // A missed renewal is survivable; the next tick tries again.
+          this.logger.warn({
+            event: 'engine_lease_heartbeat_failed',
+            jobId: job.jobId,
+            message: error instanceof Error ? error.message : String(error),
+          });
+        })
+        .finally(() => {
+          renewing = false;
+        });
+    }, LEASE_HEARTBEAT_MS);
+    timer.unref?.();
+    const stop = () => {
+      stopped = true;
+      clearInterval(timer);
+    };
+    return stop;
+  }
+
+  private async runPipeline(job: LeasedJob): Promise<void> {
     try {
       if (await this.stopIfCancelled(job)) return;
       const context = this.contexts.resolve(job);
