@@ -24,3 +24,23 @@ export function latestOf<T>(value: unknown): T | undefined {
     ? (list[list.length - 1] as T)
     : undefined;
 }
+
+/**
+ * The one team behind a set of misses, or no team when several missed.
+ *
+ * A `wrong` card with one team's name says which side answered and missed; with
+ * two it would name only one of them, so it names neither.
+ */
+export function soleTeam(teamIds: readonly string[]): string | null {
+  const distinct = [...new Set(teamIds)];
+  return distinct.length === 1 ? distinct[0] : null;
+}
+
+/** The teams that sent an answer, from a per-team answers record. */
+export function teamsThatAnswered(
+  answers: Record<string, string | null> | undefined,
+): string[] {
+  return Object.entries(answers ?? {})
+    .filter(([, answer]) => typeof answer === "string" && answer.trim() !== "")
+    .map(([teamId]) => teamId);
+}

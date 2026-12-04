@@ -15,6 +15,7 @@ import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useMobileSurface } from "../match/components/mobile-gameplay-shell";
 import { authoredText, type AuthoredText } from "../authored-text";
 import { CLOSEST_COLOUR_MODE, HUE_TRACK, hueColour } from "../closest-colour";
+import { formatClosestValue } from "../closest-value";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
 import type { GameplayRuntimeSnapshot } from "../model";
@@ -85,34 +86,9 @@ export function seedClosestEstimate(slider: {
   return Math.min(slider.max, slider.min + steps * slider.step);
 }
 
-/**
- * How one مين أقرب number is written, everywhere it is written.
- *
- * A calendar year is a value, not an amount: it takes no unit and no thousands
- * separator, because «1930 سنة» reads as a duration and «١٬٩٣٠» reads as a
- * quantity, and the question asked for neither. Ordinary quantities keep the
- * grouped locale formatting and their authored unit.
- *
- * The distinction is read from the item's authored `displayFormat` and never
- * guessed from magnitude: a count of 1930 and the year 1930 are the same number,
- * so nothing about the value itself can tell them apart. An item that authored
- * nothing is a quantity, which is what every item written before this field
- * existed meant.
- */
-export function formatClosestValue(
-  value: number,
-  slider?: ClosestItem["slider"],
-): string {
-  if (
-    slider?.mode === "numeric-range" &&
-    slider.displayFormat === "calendar-year"
-  )
-    return new Intl.NumberFormat("en-US", { useGrouping: false }).format(value);
-  const number = new Intl.NumberFormat("en-US", {
-    maximumFractionDigits: 4,
-  }).format(value);
-  return slider?.unit ? `${number} ${slider.unit}` : number;
-}
+// Moved beside the colour helpers so the reveal card writes a value the same
+// way; re-exported because callers already import it from here.
+export { formatClosestValue } from "../closest-value";
 
 function parsed<T>(value: unknown, fallback: T): T {
   if (typeof value !== "string") return fallback;

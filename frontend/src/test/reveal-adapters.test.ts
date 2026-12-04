@@ -189,11 +189,41 @@ describe("one-clue", () => {
     expect(both?.detail).toBe("الفريق الآخر جاوب صح أيضاً");
   });
 
-  it("one-clue: no winner is nobody", () => {
+  it("one-clue: no winner but a wrong answer is wrong, naming that team", () => {
     const moment = read(
       "one-clue",
       result({
+        answers: { [A]: "جدة", [B]: null },
         statuses: { [A]: "wrong", [B]: "no-answer" },
+        points: { [A]: 0, [B]: 0 },
+        winnerTeamIds: [],
+      }),
+    );
+    expect(moment?.verdict).toBe("wrong");
+    expect(moment?.teamId).toBe(A);
+    expect(moment?.correctAnswer).toBe("الرياض");
+  });
+
+  it("one-clue: both teams wrong is wrong with no single team", () => {
+    const moment = read(
+      "one-clue",
+      result({
+        answers: { [A]: "جدة", [B]: "مكة" },
+        statuses: { [A]: "wrong", [B]: "wrong" },
+        points: { [A]: 0, [B]: 0 },
+        winnerTeamIds: [],
+      }),
+    );
+    expect(moment?.verdict).toBe("wrong");
+    expect(moment?.teamId).toBeNull();
+  });
+
+  it("one-clue: no answer from either team is nobody", () => {
+    const moment = read(
+      "one-clue",
+      result({
+        answers: { [A]: null, [B]: null },
+        statuses: { [A]: "no-answer", [B]: "no-answer" },
         points: { [A]: 0, [B]: 0 },
         winnerTeamIds: [],
       }),
@@ -205,8 +235,23 @@ describe("one-clue", () => {
 });
 
 describe("closest", () => {
-  const result = (over: Record<string, unknown> = {}) => ({
+  // The item stays projected through the reveal, slider and all, which is
+  // what lets the card write the value the way the panel does.
+  const item = (slider: Record<string, unknown>) =>
+    JSON.stringify({ id: "item-1", prompt: { ar: "كم؟" }, slider });
+  const YEAR = item({
+    mode: "numeric-range",
+    min: 1900,
+    max: 2000,
+    step: 1,
+    displayFormat: "calendar-year",
+  });
+  const result = (
+    over: Record<string, unknown> = {},
+    currentItemJson: string | undefined = YEAR,
+  ) => ({
     phase: "revealed",
+    ...(currentItemJson ? { currentItemJson } : {}),
     revealedResultJson: JSON.stringify({
       itemIndex: 0,
       contentItemId: "item-1",
@@ -245,6 +290,40 @@ describe("closest", () => {
     );
     expect(moment?.verdict).toBe("correct");
     expect(moment?.teamId).toBeNull();
+  });
+
+  it("closest: a quantity is grouped and carries its unit", () => {
+    const moment = read(
+      "closest",
+      result(
+        { correctValue: 1500000 },
+        item({ mode: "numeric-range", min: 0, max: 2000000, unit: "نسمة" }),
+      ),
+    );
+    expect(moment?.correctAnswer).toBe("1,500,000 نسمة");
+  });
+
+  it("closest: a between-anchors position is not read out as a number", () => {
+    const moment = read(
+      "closest",
+      result(
+        { correctValue: 62 },
+        item({
+          mode: "between-anchors",
+          min: 0,
+          max: 100,
+          leftAnchor: "بارد",
+          rightAnchor: "حار",
+        }),
+      ),
+    );
+    expect(moment?.correctAnswer).toBe("على المقياس");
+  });
+
+  it("closest: without a projected item the value is still formatted", () => {
+    expect(
+      read("closest", result({ correctValue: 2500 }, ""))?.correctAnswer,
+    ).toBe("2,500");
   });
 
   it("closest: a colour question shows a swatch", () => {
@@ -315,10 +394,27 @@ describe("first-note", () => {
     expect(moment?.detail).toBe("سُرقت!");
   });
 
-  it("first-note: no winner is nobody", () => {
+  it("first-note: a named song that missed is wrong", () => {
     const moment = read(
       "first-note",
-      reveal({ winnerTeamId: null, points: { [A]: 0, [B]: 0 } }),
+      reveal({
+        answers: { [A]: "أنا لك على طول", [B]: null },
+        winnerTeamId: null,
+        points: { [A]: 0, [B]: 0 },
+      }),
+    );
+    expect(moment?.verdict).toBe("wrong");
+    expect(moment?.teamId).toBe(A);
+  });
+
+  it("first-note: no winner and no answer is nobody", () => {
+    const moment = read(
+      "first-note",
+      reveal({
+        answers: { [A]: null, [B]: null },
+        winnerTeamId: null,
+        points: { [A]: 0, [B]: 0 },
+      }),
     );
     expect(moment?.verdict).toBe("nobody");
     expect(moment?.teamId).toBeNull();
@@ -355,10 +451,27 @@ describe("laqatha", () => {
     });
   });
 
-  it("laqatha: no winner is nobody", () => {
+  it("laqatha: a claim that missed is wrong", () => {
     const moment = read(
       "laqatha",
       reveal({
+        answers: { [A]: "طلال مداح", [B]: null },
+        winnerTeamId: null,
+        solvedAtClue: null,
+        points: { [A]: 0, [B]: 0 },
+        failedTeamIds: [A],
+      }),
+    );
+    expect(moment?.verdict).toBe("wrong");
+    expect(moment?.teamId).toBe(A);
+    expect(moment?.detail).toBeUndefined();
+  });
+
+  it("laqatha: no winner and no claim is nobody", () => {
+    const moment = read(
+      "laqatha",
+      reveal({
+        answers: { [A]: null, [B]: null },
         winnerTeamId: null,
         solvedAtClue: null,
         points: { [A]: 0, [B]: 0 },
@@ -399,7 +512,24 @@ describe("ekshifni", () => {
     });
   });
 
-  it("ekshifni: no winner is nobody", () => {
+  it("ekshifni: guesses that all missed are wrong", () => {
+    const moment = read(
+      "ekshifni",
+      reveal({
+        winnerTeamId: null,
+        resolvedBy: "timeout",
+        attempts: [
+          { teamId: A, answer: "فيروز", correct: false },
+          { teamId: B, answer: "وردة", correct: false },
+        ],
+        points: { [A]: 0, [B]: 0 },
+      }),
+    );
+    expect(moment?.verdict).toBe("wrong");
+    expect(moment?.teamId).toBeNull();
+  });
+
+  it("ekshifni: no winner and no guess is nobody", () => {
     const moment = read(
       "ekshifni",
       reveal({
@@ -417,8 +547,8 @@ describe("ekshifni", () => {
 
 describe("odd-piece", () => {
   // The plugin's projected reveal, plus the item record it appends to results.
-  // The plugin records no resolution instant today; the adapter reads one from
-  // the latest result once the server writes it, and shows nothing until then.
+  // The latest result carries the instant the puzzle resolved, as the plugin
+  // writes it.
   const state = (result: Record<string, unknown>) => ({
     phase: "revealed",
     currentPuzzleIndex: 1,
@@ -463,7 +593,25 @@ describe("odd-piece", () => {
     });
   });
 
-  it("odd-piece: no winner is nobody", () => {
+  it("odd-piece: a point placed and missed is wrong", () => {
+    const moment = read(
+      "odd-piece",
+      state({
+        puzzleIndex: 1,
+        contentItemId: "p-1",
+        winnerTeamId: null,
+        attempts: [
+          { teamId: A, correct: false, outcome: "wrong" },
+          { teamId: B, correct: false, outcome: "timeout" },
+        ],
+        resolvedAt: AT,
+      }),
+    );
+    expect(moment?.verdict).toBe("wrong");
+    expect(moment?.teamId).toBe(A);
+  });
+
+  it("odd-piece: no winner and no attempt is nobody", () => {
     const moment = read(
       "odd-piece",
       state({
@@ -478,7 +626,7 @@ describe("odd-piece", () => {
     expect(moment?.correctAnswer).toBe("المرآة");
   });
 
-  it("odd-piece: a result with no resolution instant reads nothing", () => {
+  it("odd-piece: a record from before the server kept the instant reads nothing", () => {
     expect(
       read(
         "odd-piece",

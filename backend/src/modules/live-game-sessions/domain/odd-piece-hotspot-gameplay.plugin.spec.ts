@@ -272,6 +272,10 @@ describe('Odd Piece V2 hotspot gameplay', () => {
     ).runtimeState;
     expect(resolved.phase).toBe('revealed');
     expect(JSON.parse(String(resolved.resultsJson))[0].winnerTeamId).toBe('t1');
+    // The reveal card times its beat from the instant the server resolved it.
+    expect(JSON.parse(String(resolved.resultsJson))[0].resolvedAt).toBe(
+      '2026-01-01T00:00:00.000Z',
+    );
     expect(JSON.stringify(resolved)).not.toContain('0.5');
   });
 
@@ -299,6 +303,9 @@ describe('Odd Piece V2 hotspot gameplay', () => {
     ).runtimeState;
     expect(resolved.phase).toBe('revealed');
     expect(JSON.parse(String(resolved.resultsJson))[0].winnerTeamId).toBeNull();
+    expect(JSON.parse(String(resolved.resultsJson))[0].resolvedAt).toBe(
+      '2026-01-01T00:00:00.000Z',
+    );
     expect(JSON.parse(String(resolved.attemptsJson))).toEqual([
       { teamId: 't1', correct: false, outcome: 'wrong' },
       { teamId: 't2', correct: false, outcome: 'wrong' },
@@ -341,6 +348,9 @@ describe('Odd Piece V2 hotspot gameplay', () => {
       new Date('2026-01-01T00:00:30.001Z'),
     ).runtimeState;
     expect(JSON.parse(String(noClaim.resultsJson))[0].attempts).toEqual([]);
+    expect(JSON.parse(String(noClaim.resultsJson))[0].resolvedAt).toBe(
+      '2026-01-01T00:00:30.001Z',
+    );
     const claimed = command(open, 'claim-odd-piece-hotspot').runtimeState;
     const handed = command(
       claimed,
