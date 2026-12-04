@@ -1,5 +1,6 @@
 import { WorldContentStatus } from '../../world-content/domain/world-content.constants';
 import {
+  CANONICAL_SCOPE_ALIASES,
   resolveScopeInList,
   resolveWorldInList,
 } from './authoring-target-resolver';
@@ -45,11 +46,34 @@ describe('resolveWorldInList / resolveScopeInList', () => {
     expect(resolveWorldInList(worlds, 'football')).toBeNull();
   });
 
+  it('resolves GTA and Overwatch to their own runtime Scopes', () => {
+    // `scope-1785881026837` is «Overwatch» on staging and production; GTA has
+    // its own Scope with slug `gta` (owner, 2026-12-04).
+    const scopes = [
+      world('s-gta', 'gta', 'GTA'),
+      world('s-ow', 'scope-1785881026837', 'Overwatch'),
+    ];
+    expect(resolveScopeInList(scopes, 'gta')?._id).toBe('s-gta');
+    expect(resolveScopeInList(scopes, 'overwatch')?._id).toBe('s-ow');
+    expect(resolveScopeInList(scopes, 'scope-1785881026837')?._id).toBe('s-ow');
+  });
+
   it('leaves a record claimed by two alias groups unresolved', () => {
-    const scopes = [world('s1', 'scope-1785881026837', 'لعبة')];
-    expect(resolveScopeInList(scopes, 'gta')).toBeNull();
-    expect(resolveScopeInList(scopes, 'overwatch')).toBeNull();
-    expect(resolveScopeInList(scopes, 'scope-1785881026837')).toBeNull();
+    // No real entry is shared any more; add one for the duration of the test.
+    CANONICAL_SCOPE_ALIASES['shared-probe'] = ['shared-probe', 'scope-shared'];
+    CANONICAL_SCOPE_ALIASES['shared-probe-2'] = [
+      'shared-probe-2',
+      'scope-shared',
+    ];
+    try {
+      const scopes = [world('s1', 'scope-shared', 'لعبة')];
+      expect(resolveScopeInList(scopes, 'shared-probe')).toBeNull();
+      expect(resolveScopeInList(scopes, 'shared-probe-2')).toBeNull();
+      expect(resolveScopeInList(scopes, 'scope-shared')).toBeNull();
+    } finally {
+      delete CANONICAL_SCOPE_ALIASES['shared-probe'];
+      delete CANONICAL_SCOPE_ALIASES['shared-probe-2'];
+    }
   });
 
   it('returns null for nothing that matches', () => {
