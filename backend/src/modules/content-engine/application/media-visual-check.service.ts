@@ -11,7 +11,14 @@ import { EngineBudgetService } from './engine-budget.service';
 
 /** A `low`-detail image is a fixed charge of this order, whatever its size. */
 const VISION_PROMPT_TOKENS = 3_400;
-const VISION_MAX_OUTPUT_TOKENS = 200;
+/**
+ * `max_tokens` bounds a reasoning model's thinking and its answer together.
+ * At 200 a reasoning vision model (staging, 2026-12-04, claude-haiku via
+ * OpenRouter) spent all 200 thinking and returned nothing. The answer itself
+ * is under 150 tokens; the rest is room to think. Reserved and sent from this
+ * one number, so the cap stays a real cap and is settled at actual usage.
+ */
+export const VISION_MAX_OUTPUT_TOKENS = 1_500;
 
 const VISION_SCHEMA = {
   type: 'object',
@@ -24,6 +31,20 @@ const VISION_SCHEMA = {
   },
 } as const;
 
+/** The same look, plus: is this the subject, and is it from inside the game? */
+const SUBJECT_VISION_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['readableText', 'leaks', 'depictsSubject', 'inGame', 'reason'],
+  properties: {
+    readableText: { type: 'string' },
+    leaks: { type: 'boolean' },
+    depictsSubject: { type: 'boolean' },
+    inGame: { type: 'boolean' },
+    reason: { type: 'string' },
+  },
+} as const;
+
 export interface MediaVisualCheckInput {
   jobId: string;
   /** Unique per image looked at within the job; names the ledger entry. */
@@ -32,6 +53,19 @@ export interface MediaVisualCheckInput {
   question: string;
   acceptedAnswers: readonly string[];
   mustNotShow: readonly string[];
+  /**
+   * What the picture must show, for a Scope about a game. Given, the model is
+   * also asked whether the picture shows this subject *inside the named game*
+   * — and anything short of a clear yes to both is `off-subject`, never
+   * `clear`. Text-only leak checks passed a Commons photo of a stranger as a
+   * Call of Duty pistol, because nothing in it was written.
+   */
+  inGameSubject?: {
+    name: string;
+    nameAr?: string;
+    /** The game or series: "Call of Duty". */
+    title: string;
+  };
 }
 
 /**
@@ -41,6 +75,10 @@ export interface MediaVisualCheckInput {
  * what is written *in* it. A crest with the club's name on its ribbon, a shirt
  * with the player's name across the back, a captioned press photo — each is
  * the right subject and a ruined question.
+ *
+ * For a Scope about a game it also says whether the picture shows the named
+ * subject inside the game: for those, discovery is a web search and proves
+ * nothing about what a picture shows, so this look is the only evidence.
  *
  * Advisory and fail-open in one direction only: a failed or refused call
  * returns `unchecked`, never `clear`. It can keep an image from being attached
@@ -92,7 +130,9 @@ export class MediaVisualCheckService {
         prompt: this.prompt(input),
         images: [input.imageUrl],
         imageDetail: 'low',
-        responseSchema: VISION_SCHEMA as unknown as Record<string, unknown>,
+        responseSchema: (input.inGameSubject
+          ? SUBJECT_VISION_SCHEMA
+          : VISION_SCHEMA) as unknown as Record<string, unknown>,
         omitTemperature: true,
         reasoningEffort: null,
         maxOutputTokens: VISION_MAX_OUTPUT_TOKENS,
@@ -101,33 +141,69 @@ export class MediaVisualCheckService {
       raw = response.text;
       await this.budget.settle({ reservationId, usage: response.usage });
     } catch (error) {
-      const rejected =
-        (error as { definitelyNotBilled?: unknown })?.definitelyNotBilled ===
-        true;
+      const failure = error as {
+        definitelyNotBilled?: unknown;
+        billableUsage?: { promptTokens: number; completionTokens: number };
+      };
+      const rejected = failure?.definitelyNotBilled === true;
+      // An empty answer that ran out of output tokens was billed exactly what
+      // the provider reported; anything else unexplained settles at the
+      // reservation. Either way nobody looked: `unchecked`, never `clear`.
       await this.budget
         .settle({
           reservationId,
-          ...(rejected ? { providerRejected: true } : { timedOut: true }),
+          ...(rejected
+            ? { providerRejected: true }
+            : failure?.billableUsage
+              ? { usage: failure.billableUsage }
+              : { timedOut: true }),
         })
         .catch(() => undefined);
       return { status: 'unchecked' };
     }
 
+    // Empty or cut off mid-answer is a look that did not finish.
+    if (typeof raw !== 'string' || !raw.trim()) return { status: 'unchecked' };
     try {
       const verdict = JSON.parse(raw) as {
         readableText?: unknown;
         leaks?: unknown;
+        depictsSubject?: unknown;
+        inGame?: unknown;
         reason?: unknown;
       };
       if (typeof verdict.leaks !== 'boolean') return { status: 'unchecked' };
-      if (!verdict.leaks) return { status: 'clear' };
-      const evidence = [verdict.readableText, verdict.reason]
-        .filter((part): part is string => typeof part === 'string')
-        .map((part) => part.trim())
-        .filter(Boolean)
-        .join(' — ')
-        .slice(0, 300);
-      return { status: 'leaks', ...(evidence ? { evidence } : {}) };
+      const evidenceOf = (parts: unknown[]) =>
+        parts
+          .filter((part): part is string => typeof part === 'string')
+          .map((part) => part.trim())
+          .filter(Boolean)
+          .join(' — ')
+          .slice(0, 300);
+      if (verdict.leaks) {
+        const evidence = evidenceOf([verdict.readableText, verdict.reason]);
+        return { status: 'leaks', ...(evidence ? { evidence } : {}) };
+      }
+      if (input.inGameSubject) {
+        // Both must be an explicit yes. A missing field is a look that did
+        // not answer the question asked, so it proves nothing.
+        if (
+          typeof verdict.depictsSubject !== 'boolean' ||
+          typeof verdict.inGame !== 'boolean'
+        ) {
+          return { status: 'unchecked' };
+        }
+        if (!verdict.depictsSubject || !verdict.inGame) {
+          const evidence = evidenceOf([
+            !verdict.inGame
+              ? `not from inside ${input.inGameSubject.title}`
+              : `does not show ${input.inGameSubject.name}`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+      }
+      return { status: 'clear' };
     } catch {
       return { status: 'unchecked' };
     }
@@ -144,6 +220,13 @@ export class MediaVisualCheckService {
       'First, transcribe into "readableText" every piece of writing a viewer could read in the picture, in any script: names on shirts, lettering inside a badge or logo, captions, signs, scoreboards, watermarks. Empty string if there is none.',
       'Then set "leaks" to true only if that writing, or an explicit label in the picture, states an accepted answer (or an obvious part or spelling of it) or shows something from the must-not-show list.',
       'Recognising the subject from how it looks is NOT a leak: a famous face, a stadium, or a crest with no name on it is exactly what the question wants. Writing that does not reveal the answer (a sponsor, a shirt number, another name) is not a leak either.',
+      ...(input.inGameSubject
+        ? [
+            `This picture must be from INSIDE the video game ${input.inGameSubject.title}: a screenshot, in-game render or official game artwork of ${input.inGameSubject.name}${input.inGameSubject.nameAr ? ` (${input.inGameSubject.nameAr})` : ''}.`,
+            `Set "depictsSubject" to true only if the picture clearly shows ${input.inGameSubject.name} as its main subject. A different weapon, vehicle, place, item or character, a person's portrait, an animal, a plant, a landscape, or a picture where you cannot tell is false.`,
+            `Set "inGame" to true only if the picture is from the game itself (game graphics, game UI, game artwork). A real-world photograph — of the real object, place or person the game modelled, or of anything else — is false, as is fan-made real-life cosplay or merchandise.`,
+          ]
+        : []),
       'Give the deciding fact in "reason", in one short sentence.',
     ]
       .filter(Boolean)

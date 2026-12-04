@@ -133,10 +133,12 @@ export interface CandidateMediaSuggestion {
 /**
  * What a model saw when it looked at an image for the answer written on it.
  * `unchecked` means nobody looked (the check is off, or the call failed) —
- * never that the image is fine. Advisory: a person still reviews every image.
+ * never that the image is fine. `off-subject`: asked to confirm the picture
+ * shows the named subject (and, for a game Scope, shows it inside the game),
+ * the model said it does not. Advisory: a person still reviews every image.
  */
 export interface MediaVisualCheck {
-  status: 'clear' | 'leaks' | 'unchecked';
+  status: 'clear' | 'leaks' | 'unchecked' | 'off-subject';
   /** The text seen in the image, or why it gives the answer away. */
   evidence?: string;
 }
