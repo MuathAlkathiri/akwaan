@@ -71,7 +71,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -81,7 +81,11 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "recognize-sound",
@@ -91,7 +95,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "modality": "audio",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
         "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
@@ -101,7 +105,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. القنبلة الحالية تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
       "pausedFor": [
-        "bomb"
+        "read-your-opponent"
       ],
       "evidenceType": "audio"
     },
@@ -113,7 +117,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -123,7 +127,11 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "gameplay-numbers",
@@ -133,7 +141,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "modality": "numeric",
       "mechanicFit": {
         "marhala": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
         "bomb": "DO_NOT_FORCE",
         "closest": "EXCELLENT"
       },
@@ -157,6 +165,9 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
           "name": "مدة لعب",
           "brief": "قدّر مدة حدث أو أثر ثابت في Minecraft Java Edition؛ اذكر شروطه والنسخة ووحدة الزمن."
         }
+      ],
+      "pausedFor": [
+        "read-your-opponent"
       ]
     },
     {
@@ -167,67 +178,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
-      "evidenceType": "image",
-      "imageAcquisition": "upload"
-    },
-    {
-      "familyKey": "transformation-lab",
-      "name": "مختبر التحويل",
-      "description": "المادة الداخلة إلى الصهر أو التحويل؛ تحديد المادة الناتجة",
-      "playerSolve": "المادة الداخلة إلى الصهر أو التحويل؛ تحديد المادة الناتجة",
-      "modality": "image",
-      "mechanicFit": {
-        "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
-      "evidenceType": "image",
-      "imageAcquisition": "upload"
-    },
-    {
-      "familyKey": "deceptive-block",
-      "name": "البلوك المخادع",
-      "description": "صور Block textures متشابهة؛ التعرف على البلوك الصحيح من تفصيل صغير",
-      "playerSolve": "صور Block textures متشابهة؛ التعرف على البلوك الصحيح من تفصيل صغير",
-      "modality": "image",
-      "mechanicFit": {
-        "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "EXCELLENT",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": [
-        "match"
-      ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
-      "evidenceType": "image",
-      "imageAcquisition": "upload"
-    },
-    {
-      "familyKey": "world-interactions",
-      "name": "تفاعلات العالم",
-      "description": "صورتا عنصرين أو حالة بيئية؛ تحديد الناتج المعروف للتفاعل",
-      "playerSolve": "صورتا عنصرين أو حالة بيئية؛ تحديد الناتج المعروف للتفاعل",
-      "modality": "image",
-      "mechanicFit": {
-        "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -238,17 +189,20 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
       "imageAcquisition": "upload",
-      "imagePartCount": 2
+      "pausedFor": [
+        "read-your-opponent",
+        "bomb"
+      ]
     },
     {
-      "familyKey": "mob-drops",
-      "name": "غنائم الموبات",
-      "description": "صورة Mob وDrop مميز؛ تحديد العنصر أو الموب",
-      "playerSolve": "صورة Mob وDrop مميز؛ تحديد العنصر أو الموب",
+      "familyKey": "transformation-lab",
+      "name": "مختبر التحويل",
+      "description": "المادة الداخلة إلى الصهر أو التحويل؛ تحديد المادة الناتجة",
+      "playerSolve": "المادة الداخلة إلى الصهر أو التحويل؛ تحديد المادة الناتجة",
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
       },
@@ -258,7 +212,84 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "status": "paused",
       "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload"
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "read-your-opponent",
+        "bomb"
+      ]
+    },
+    {
+      "familyKey": "deceptive-block",
+      "name": "البلوك المخادع",
+      "description": "صور Block textures متشابهة؛ التعرف على البلوك الصحيح من تفصيل صغير",
+      "playerSolve": "صور Block textures متشابهة؛ التعرف على البلوك الصحيح من تفصيل صغير",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "marhala",
+        "bomb"
+      ]
+    },
+    {
+      "familyKey": "world-interactions",
+      "name": "تفاعلات العالم",
+      "description": "صورتا عنصرين أو حالة بيئية؛ تحديد الناتج المعروف للتفاعل",
+      "playerSolve": "صورتا عنصرين أو حالة بيئية؛ تحديد الناتج المعروف للتفاعل",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "LIMITED",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload",
+      "imagePartCount": 2,
+      "pausedFor": [
+        "read-your-opponent",
+        "bomb"
+      ]
+    },
+    {
+      "familyKey": "mob-drops",
+      "name": "غنائم الموبات",
+      "description": "صورة Mob وDrop مميز؛ تحديد العنصر أو الموب",
+      "playerSolve": "صورة Mob وDrop مميز؛ تحديد العنصر أو الموب",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "LIMITED",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload",
+      "pausedFor": [
+        "read-your-opponent",
+        "bomb"
+      ]
     },
     {
       "familyKey": "resource-anchors",
@@ -269,7 +300,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "closestSliderMode": "numeric-references",
       "mechanicFit": {
         "marhala": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
         "bomb": "DO_NOT_FORCE",
         "closest": "EXCELLENT"
       },
@@ -277,7 +308,10 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
         "closest"
       ],
       "status": "paused",
-      "pausedReason": "تحتاج حقائق مرجعية موثقة لقيم الحدين والهدف ضمن الإصدار نفسه قبل توليدها ومراجعتها."
+      "pausedReason": "تحتاج حقائق مرجعية موثقة لقيم الحدين والهدف ضمن الإصدار نفسه قبل توليدها ومراجعتها.",
+      "pausedFor": [
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "enchantment-effects",
@@ -287,7 +321,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "modality": "numeric",
       "mechanicFit": {
         "marhala": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
         "bomb": "DO_NOT_FORCE",
         "closest": "EXCELLENT"
       },
@@ -306,6 +340,9 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
           "name": "تطوير القتال",
           "brief": "قدّر ضرر ضربة مع تعويذة قتال ومستوى محددين في Minecraft Java Edition؛ ثبّت السلاح والهدف والصعوبة والنسخة."
         }
+      ],
+      "pausedFor": [
+        "read-your-opponent"
       ]
     }
   ]
