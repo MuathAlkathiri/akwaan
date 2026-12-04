@@ -1,3 +1,13 @@
+import { closestRevealAdapter } from "./adapters/closest";
+import { comboRevealAdapter } from "./adapters/combo";
+import { ekshifniRevealAdapter } from "./adapters/ekshifni";
+import { firstNoteRevealAdapter } from "./adapters/first-note";
+import { laTahriqhaRevealAdapter } from "./adapters/la-tahriqha";
+import { laqathaRevealAdapter } from "./adapters/laqatha";
+import { marhalaRevealAdapter } from "./adapters/marhala";
+import { oddPieceRevealAdapter } from "./adapters/odd-piece";
+import { oneClueRevealAdapter } from "./adapters/one-clue";
+import { ryoRevealAdapter } from "./adapters/ryo";
 import type { RevealMoment } from "./reveal-moment";
 
 /**
@@ -14,7 +24,18 @@ export type RevealAdapter = (
 ) => RevealMoment | undefined;
 
 /** The adapters, by mode key. Tasks 4 to 7 register one per mechanic. */
-export const REVEAL_ADAPTERS: Partial<Record<string, RevealAdapter>> = {};
+export const REVEAL_ADAPTERS: Partial<Record<string, RevealAdapter>> = {
+  "read-your-opponent": ryoRevealAdapter,
+  closest: closestRevealAdapter,
+  "one-clue": oneClueRevealAdapter,
+  combo: comboRevealAdapter,
+  marhala: marhalaRevealAdapter,
+  "odd-piece": oddPieceRevealAdapter,
+  laqatha: laqathaRevealAdapter,
+  ekshifni: ekshifniRevealAdapter,
+  "la-tahriqha": laTahriqhaRevealAdapter,
+  "first-note": firstNoteRevealAdapter,
+};
 
 /**
  * Mechanics that deliberately have no per-question reveal, each with the reason.
@@ -32,18 +53,8 @@ export const REVEAL_EXCEPTIONS: Record<string, string> = {
  * it honest, and Tasks 4 to 7 must shrink it to empty as each adapter lands.
  */
 export const REVEAL_PENDING: readonly string[] = [
-  "read-your-opponent",
-  "closest",
-  "one-clue",
   "rakkibha",
-  "combo",
   "bomb",
-  "marhala",
-  "odd-piece",
-  "laqatha",
-  "ekshifni",
-  "la-tahriqha",
-  "first-note",
   "moving-xo",
 ];
 
