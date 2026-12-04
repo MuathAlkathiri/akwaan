@@ -8,6 +8,7 @@ import {
   sourcedNumberFamilyOf,
   sourcedNumberSlider,
   usableSourcedRecords,
+  verifySourcedNumber,
   type SourcedNumberRecord,
 } from './sourced-numbers';
 
@@ -230,5 +231,87 @@ describe('GTA gameplay-numbers from the sourced dataset', () => {
     for (const key of Object.keys(status))
       expect(gta.variants[key]).toBeDefined();
     expect(SOURCED_NUMBER_FAMILIES).toContain(gta);
+  });
+});
+
+/**
+ * Staging job 6b12d060… showed 20 correct prices as «غير محسوم — 0 من 1
+ * معلومات مدعومة»: the web retrieval could not resolve a claim that already
+ * carried its two sources. The record is the evidence; these hold that.
+ */
+describe('verifySourcedNumber: the record is the fact check', () => {
+  const coquette = usable.find((record) => record.subject_en === 'Coquette')!;
+  const stamp = {
+    dataset: gta.datasetPath,
+    game: coquette.game,
+    subject: coquette.subject_en,
+    metric: coquette.metric,
+    value: coquette.value,
+    store: coquette.store ?? undefined,
+  };
+  const claim = 'Coquette costs 138,000 at Legendary Motorsport';
+
+  it('is SUPPORTED by both sources when the answer is the verified record', () => {
+    const result = verifySourcedNumber({
+      stamp,
+      correctValue: 138_000,
+      claim,
+      records: usable,
+    })!;
+    expect(result.state).toBe('SUPPORTED');
+    expect(result.automaticAdvance).toBe(true);
+    expect(result.claims).toHaveLength(1);
+    expect(result.claims[0].state).toBe('SUPPORTED');
+    expect(result.claims[0].reason).toBe('SOURCED_DATASET_VERIFIED_RECORD');
+    expect(result.claims[0].evidence.map((item) => item.url)).toEqual(
+      coquette.sources.map((source) => source.url),
+    );
+    expect(result.claims[0].evidence.length).toBeGreaterThanOrEqual(2);
+    expect(
+      result.claims[0].evidence.every((item) => item.relation === 'supports'),
+    ).toBe(true);
+  });
+
+  it('is CONTRADICTED, never supported, when the answer differs from the record', () => {
+    for (const [stamped, answer] of [
+      [138_000, 500_000],
+      [500_000, 500_000],
+    ]) {
+      const result = verifySourcedNumber({
+        stamp: { ...stamp, value: stamped },
+        correctValue: answer,
+        claim,
+        records: usable,
+      })!;
+      expect(result.state).toBe('CONTRADICTED');
+      expect(result.automaticAdvance).toBe(false);
+      expect(result.claims[0].reason).toBe('SOURCED_VALUE_DIFFERS_FROM_RECORD');
+      expect(
+        result.claims[0].evidence.every(
+          (item) => item.relation === 'contradicts',
+        ),
+      ).toBe(true);
+    }
+  });
+
+  it('leaves the ordinary check in charge when the record is missing, unverified or single-source', () => {
+    const verify = (records: SourcedNumberRecord[]) =>
+      verifySourcedNumber({ stamp, correctValue: 138_000, claim, records });
+    expect(verify([])).toBeNull();
+    expect(verify([{ ...coquette, confidence: 'likely' }])).toBeNull();
+    expect(
+      verify([{ ...coquette, sources: coquette.sources.slice(0, 1) }]),
+    ).toBeNull();
+    expect(
+      verify([{ ...coquette, store: 'Southern San Andreas Super Autos' }]),
+    ).toBeNull();
+    expect(
+      verifySourcedNumber({
+        stamp: { dataset: gta.datasetPath },
+        correctValue: 138_000,
+        claim,
+        records: usable,
+      }),
+    ).toBeNull();
   });
 });

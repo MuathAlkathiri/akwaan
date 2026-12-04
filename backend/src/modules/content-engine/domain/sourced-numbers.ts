@@ -1,5 +1,12 @@
 import { createHash } from 'crypto';
-import { COMPOSED_ENTITY_PREFIX } from './content-identity.policy';
+import {
+  SOURCED_NUMBER_ENTITY_PREFIX,
+  sourcedSlug,
+} from './content-identity.policy';
+import type {
+  FactVerificationResult,
+  RetrievedFactEvidence,
+} from './fact-verification.types';
 
 /**
  * Numbers the engine takes from a sourced dataset, never from a model.
@@ -176,12 +183,6 @@ export function usableSourcedRecords(rows: unknown): SourcedNumberRecord[] {
   );
 }
 
-const slug = (value: string) =>
-  value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-
 /**
  * The item's identity: the same record asked twice is the same question, so
  * the overlap check recognises it in any later batch.
@@ -190,7 +191,7 @@ export function sourcedNumberEntityId(
   family: Pick<SourcedNumberFamily, 'scopeKey'>,
   record: Pick<SourcedNumberRecord, 'game' | 'metric' | 'subject_en'>,
 ): string {
-  return `${COMPOSED_ENTITY_PREFIX}numbers:${family.scopeKey}:${slug(record.game)}:${record.metric}:${slug(record.subject_en)}`;
+  return `${SOURCED_NUMBER_ENTITY_PREFIX}${family.scopeKey}:${sourcedSlug(record.game)}:${record.metric}:${sourcedSlug(record.subject_en)}`;
 }
 
 export interface SourcedSlider {
@@ -361,4 +362,67 @@ export function settleSourcedNumberPrompt(
 export function sourcedNumberClaim(plan: SourcedNumberPlan): string {
   const r = plan.record;
   return `${r.subject_en} — ${r.metric} in ${r.game}${r.store ? ` (${r.store})` : ''}: ${r.value}${plan.unit ? ` ${plan.unit}` : ''}. Sources: ${r.sources.map((s) => `${s.name} ${s.url}`).join('; ')}${r.retrieved ? ` (retrieved ${r.retrieved})` : ''}.`;
+}
+
+/** What a generated item records about its record (`authoring.sourcedNumber`). */
+export interface SourcedNumberStamp {
+  dataset?: string;
+  game?: string;
+  subject?: string;
+  metric?: string;
+  value?: number;
+  store?: string;
+}
+
+/**
+ * The fact check for an item whose answer came from a dataset: the record
+ * itself is the evidence. SUPPORTED only when the record is still in the
+ * dataset as verified, with two sources, and the item's answer is the
+ * record's value; an answer that differs from it is CONTRADICTED by it.
+ * `null` when the item names no record this dataset holds — the ordinary
+ * retrieval then decides.
+ */
+export function verifySourcedNumber(input: {
+  stamp: SourcedNumberStamp | null | undefined;
+  correctValue: unknown;
+  claim: string;
+  records: readonly SourcedNumberRecord[];
+}): FactVerificationResult | null {
+  const { stamp } = input;
+  if (!stamp?.subject || !stamp.metric || !stamp.game) return null;
+  const record = input.records.find(
+    (row) =>
+      row.game === stamp.game &&
+      row.metric === stamp.metric &&
+      row.subject_en === stamp.subject &&
+      (row.store ?? undefined) === (stamp.store ?? undefined),
+  );
+  if (!record || record.confidence !== 'verified' || record.sources.length < 2)
+    return null;
+  const matches =
+    stamp.value === record.value && input.correctValue === record.value;
+  const evidence: RetrievedFactEvidence[] = record.sources.map((source) => ({
+    sourceId: `dataset:${source.url}`,
+    sourceName: source.name,
+    url: source.url,
+    excerpt: `${record.subject_en} — ${record.metric} in ${record.game}${record.store ? ` (${record.store})` : ''}: ${record.value}. Verified record of ${stamp.dataset ?? 'the Scope dataset'}.`,
+    retrievedAt: record.retrieved ?? '',
+    relation: matches ? 'supports' : 'contradicts',
+  }));
+  const state = matches ? 'SUPPORTED' : 'CONTRADICTED';
+  return {
+    state,
+    claims: [
+      {
+        claim: input.claim,
+        state,
+        evidence,
+        attempts: 0,
+        reason: matches
+          ? 'SOURCED_DATASET_VERIFIED_RECORD'
+          : 'SOURCED_VALUE_DIFFERS_FROM_RECORD',
+      },
+    ],
+    automaticAdvance: matches,
+  };
 }
