@@ -689,6 +689,89 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
     expect(p).not.toBeNull();
   });
 
+  const batch = (
+    familyKey: string,
+    mechanicKey: string,
+    variantKey: string,
+    n = 8,
+  ) => {
+    const taken = new Set<string>();
+    return Array.from({ length: n }, (_, i) =>
+      planFcCardItem({
+        familyKey,
+        mechanicKey,
+        variantKey,
+        band: 'medium',
+        deck: fullDeck,
+        seed: `cap:${variantKey}:${i}`,
+        taken,
+        iconList,
+      }),
+    ).filter((p): p is FcCardItemPlan => Boolean(p));
+  };
+
+  it('gives one star answer at most 3 of 8 times in a batch (REVIEW.md round 3)', () => {
+    for (let round = 0; round < 5; round += 1) {
+      const plans = batch('card-secrets', 'read-your-opponent', 'hidden-stars');
+      expect(plans).toHaveLength(8);
+      const counts: Record<string, number> = {};
+      for (const p of plans)
+        if (p.answer.kind === 'choice')
+          counts[p.answer.correct] = (counts[p.answer.correct] ?? 0) + 1;
+      for (const n of Object.values(counts)) expect(n).toBeLessThanOrEqual(3);
+    }
+  });
+
+  it('keeps women to half of a batch in angles 3 and 5 while men remain', () => {
+    for (const variantKey of ['hidden-playstyle', 'hidden-position']) {
+      const plans = batch('card-secrets', 'read-your-opponent', variantKey);
+      expect(plans).toHaveLength(8);
+      expect(
+        plans.filter((p) => fcGender(p.card) === 'female').length,
+      ).toBeLessThanOrEqual(4);
+    }
+  });
+
+  it('puts on a slider end only a card with an Arabic name no other card shares', () => {
+    const lists = fcStatReferenceLists(fullDeck);
+    const names = fullDeck.map((c) => c.name.toLowerCase());
+    for (const group of Object.values(lists))
+      for (const list of Object.values(group!))
+        for (const ref of list!) {
+          expect(fcArabicName(ref)).toBeTruthy();
+          expect(
+            names.filter((n) => n === ref.name.toLowerCase()),
+          ).toHaveLength(1);
+        }
+    const [fan] = enrichFcCards(
+      [{ ...byId('fc27:214100'), arName: undefined } as FcCardRecord],
+      [{ cardId: 'fc27:214100', arNameClean: 'رود خوليت', arNameFan: 'خوليت' }],
+    );
+    expect(fcArabicName(fan)).toBe('خوليت');
+  });
+
+  it('agrees «بينه / بينها» with the first player named, the verb with the card', () => {
+    const plans = batch('card-ratings', 'closest', 'between-cards', 30);
+    let checked = 0;
+    for (const p of plans) {
+      if (p.answer.kind !== 'value') continue;
+      for (let i = 0; i < 8; i += 1) {
+        const prompt = settleFcPrompt(p, '', `pr${i}`).prompt;
+        const between = prompt.match(/(بينه|بينها) وبين/);
+        if (!between) continue;
+        checked += 1;
+        expect(between[1]).toBe(
+          p.answer.references![0].gender === 'female' ? 'بينها' : 'بينه',
+        );
+        if (/تحط/.test(prompt))
+          expect(prompt).toContain(
+            fcGender(p.card) === 'female' ? 'تحطها' : 'تحطه',
+          );
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
   it('ranks PlayStyle+ distractors by fit: no Bruiser+ or Enforcer+ for Mbappé', () => {
     const mbappe = byId('fc27:231747');
     const ranked = rankPlayStyleDistractors(

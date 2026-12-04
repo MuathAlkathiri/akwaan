@@ -114,9 +114,9 @@ export const FC_ANGLE_TEMPLATES: Record<FcAngle, readonly string[]> = {
   ],
   'between-cards': [
     '{STAT} هالبطاقة وين تجي بين {A} و{B}؟',
-    'أقوى من {A} في {STAT}؟ وين تحطه بينه وبين {B}؟',
+    'أقوى من {A} في {STAT}؟ وين تحطه {A_BETWEEN} وبين {B}؟',
     '{A} {A_HAS} {a} و{B} {B_HAS} {b}… كم {STAT} هالبطاقة؟',
-    'أسرع من {A} ولا أبطأ؟ حط سرعته بينه وبين {B}',
+    'أسرع من {A} ولا أبطأ؟ حط سرعته {A_BETWEEN} وبين {B}',
   ],
 };
 
@@ -149,9 +149,9 @@ export const FC_ANGLE_TEMPLATES_FEMALE: Partial<
   ],
   'between-cards': [
     '{STAT} هالبطاقة وين تجي بين {A} و{B}؟',
-    'أقوى من {A} في {STAT}؟ وين تحطها بينها وبين {B}؟',
+    'أقوى من {A} في {STAT}؟ وين تحطها {A_BETWEEN} وبين {B}؟',
     '{A} {A_HAS} {a} و{B} {B_HAS} {b}… كم {STAT} هالبطاقة؟',
-    'أسرع من {A} ولا أبطأ؟ حط سرعتها بينها وبين {B}',
+    'أسرع من {A} ولا أبطأ؟ حط سرعتها {A_BETWEEN} وبين {B}',
   ],
 };
 
@@ -372,11 +372,20 @@ export function fcStatReferenceLists(
   const cached = referenceCache.get(deck);
   if (cached) return cached;
   const lists: FcReferenceLists = {};
+  const shortNameCount = new Map<string, number>();
+  for (const card of deck) {
+    const key = normalizeAnswer(card.name);
+    shortNameCount.set(key, (shortNameCount.get(key) ?? 0) + 1);
+  }
   for (const group of Object.keys(GROUP_STATS) as FcPositionGroup[]) {
+    // A slider end is named in Arabic, and by a name only one card answers
+    // to (two Chawingas are no reference — REVIEW.md round 3).
     const members = deck.filter(
       (card) =>
         fcPositionGroup(card.position) === group &&
-        isReferenceFamous(card, group),
+        isReferenceFamous(card, group) &&
+        Boolean(fcArabicName(card)) &&
+        (shortNameCount.get(normalizeAnswer(card.name)) ?? 0) === 1,
     );
     for (const stat of GROUP_STATS[group]) {
       const sorted = [...members].sort(
@@ -854,6 +863,27 @@ export function planFcCardItem(
     if (card) mark(card);
     return card;
   };
+  // Women at most half of a batch in angles 3 and 5 (REVIEW.md round 3),
+  // unless no man's card is left to ask.
+  const womenCapped =
+    angle === 'hidden-playstyle' || angle === 'hidden-position';
+  const balanced = <T>(items: T[], cardOf: (item: T) => FcCardRecord): T[] => {
+    if (!womenCapped) return items;
+    if (
+      countIn(input.taken, `${angle}:women`) <
+      countIn(input.taken, `${angle}:men`) + 1
+    )
+      return items;
+    const men = items.filter((item) => fcGender(cardOf(item)) === 'male');
+    return men.length ? men : items;
+  };
+  const tally = (card: FcCardRecord) => {
+    if (womenCapped)
+      bumpIn(
+        input.taken,
+        `${angle}:${fcGender(card) === 'female' ? 'women' : 'men'}`,
+      );
+  };
   const base = {
     angle,
     familyKey: FC_ANGLE_HOME[angle].familyKey,
@@ -955,8 +985,9 @@ export function planFcCardItem(
         plusStyles(card).length === 1 &&
         Boolean(FC_PLAYSTYLES[plusStyles(card)[0].key]),
     );
-    const card = choose(pool);
+    const card = choose(balanced(pool, (c) => c));
     if (!card) return null;
+    tally(card);
     const key = plusStyles(card)[0].key;
     const owned = new Set(card.playStyles.map((style) => style.key));
     const distractorPool = rankPlayStyleDistractors(card, key, owned);
@@ -988,11 +1019,32 @@ export function planFcCardItem(
         isRecognisable(card) &&
         [card.skillMoves, card.weakFoot].every((v) => v >= 2 && v <= 5),
     );
-    const card = choose(pool);
-    if (!card) return null;
-    const starsOf =
+    // One answer at most three times in a batch (REVIEW.md round 3: 4★ was
+    // the answer 5 of 8): the slot's own pick first, the other count of the
+    // same card next, then another card.
+    const preferred: 'skillMoves' | 'weakFoot' =
       hash(`${input.seed}:stars`) % 2 === 0 ? 'skillMoves' : 'weakFoot';
+    const other: 'skillMoves' | 'weakFoot' =
+      preferred === 'skillMoves' ? 'weakFoot' : 'skillMoves';
+    const room = (n: number) =>
+      countIn(input.taken, `${angle}:answer:${n}`) < 3;
+    const options = fresh(pool).flatMap((c) =>
+      ([preferred, other] as const)
+        .filter((which) => room(c[which]))
+        .slice(0, 1)
+        .map((which) => ({ card: c, starsOf: which })),
+    );
+    const chosen =
+      pick(options, `${input.seed}:${angle}`) ??
+      (() => {
+        const c = pick(fresh(pool), `${input.seed}:${angle}`);
+        return c ? { card: c, starsOf: preferred } : undefined;
+      })();
+    if (!chosen) return null;
+    const { card, starsOf } = chosen;
+    mark(card);
     const value = card[starsOf];
+    bumpIn(input.taken, `${angle}:answer:${value}`);
     const label = (n: number) => `${n}★`;
     return {
       ...base,
@@ -1052,7 +1104,7 @@ export function planFcCardItem(
       .filter((entry): entry is { card: FcCardRecord; set: string[] } =>
         Boolean(entry),
       );
-    const unused = options.filter(
+    const unused = balanced(options, (entry) => entry.card).filter(
       ({ card }) => !input.taken.has(`${angle}:${card.cardId}`),
     );
     const chosen = pick(
@@ -1062,6 +1114,7 @@ export function planFcCardItem(
     if (!chosen) return null;
     const { card, set } = chosen;
     mark(card);
+    tally(card);
     input.taken.add(`position-set:${[card.position, ...set].sort().join('|')}`);
     return {
       ...base,
@@ -1190,6 +1243,16 @@ export function planFcCardItem(
 }
 
 const IDENTITY_ANGLES = new Set<FcAngle>(['card-profile', 'walkout']);
+
+/** A per-batch counter kept in the batch's `taken` set. */
+function countIn(taken: Set<string>, key: string): number {
+  let n = 0;
+  while (taken.has(`count:${key}:${n + 1}`)) n += 1;
+  return n;
+}
+function bumpIn(taken: Set<string>, key: string): void {
+  taken.add(`count:${key}:${countIn(taken, key) + 1}`);
+}
 
 /**
  * PlayStyles of sheer strength: offered only to a card strong there, even
@@ -1489,6 +1552,9 @@ function fillTemplate(plan: FcCardItemPlan, template: string): string {
     '{a}': low ? String(low.value) : '',
     '{b}': high ? String(high.value) : '',
     '{A_HAS}': has(low?.gender),
+    // «حطها بينه وبين…»: the card's pronoun follows the card, «بينه» the
+    // player named first (REVIEW.md round 3: Julve between Yamal and…).
+    '{A_BETWEEN}': low?.gender === 'female' ? 'بينها' : 'بينه',
     '{B_HAS}': has(high?.gender),
   };
   return Object.entries(fill).reduce(
@@ -1596,6 +1662,8 @@ export interface FcCardEnrichment {
   arName?: string;
   /** fc27-ar-names.json (Data): the cleaned display form, or null. */
   arNameClean?: string | null;
+  /** fc27-ar-names.json (Data): the form fans say («لامين يامال»); wins. */
+  arNameFan?: string | null;
 }
 
 /**
@@ -1654,7 +1722,9 @@ export function enrichFcCards<T extends FcCardRecord>(
       // fc27-ar-names.json: `arNameClean` is the display form; its raw
       // `arName` (an article title) is not shown. Never an accepted answer.
       ...(() => {
-        const ar = 'arNameClean' in extra ? extra.arNameClean : extra.arName;
+        const ar =
+          extra.arNameFan ??
+          ('arNameClean' in extra ? extra.arNameClean : extra.arName);
         return typeof ar === 'string' && ar.trim() ? { arName: ar.trim() } : {};
       })(),
     };
