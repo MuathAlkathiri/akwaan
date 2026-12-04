@@ -1502,8 +1502,88 @@ describe("Content Engine Review — candidate detail in the admin layout", () =>
 
     expect(within(bar).getByTestId("button-reject-candidate")).toBeInTheDocument();
     expect(within(bar).getByTestId("button-approve-candidate").className).toContain("bg-brand-gold");
-    expect(within(bar).getByTestId("decision-bar-keys")).toHaveTextContent("التالي");
-    fireEvent.click(within(bar).getByTestId("button-footer-edit-candidate"));
-    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+    expect(within(bar).getByTestId("decision-bar-keys")).toHaveTextContent("A اعتماد");
+    expect(within(bar).getByTestId("button-edit-then-approve")).toHaveTextContent("عدّل ثم اقبل");
+  });
+
+  it("«عدّل ثم اقبل» saves through the editor, then lands on the decision without approving", async () => {
+    renderWorkspace();
+    const edit = vi.spyOn(api, "editCandidate").mockResolvedValue(QUEUE[0]);
+    const approve = vi.spyOn(api, "approveCandidate");
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const bar = await screen.findByTestId("decision-bar");
+    fireEvent.click(within(bar).getByTestId("button-edit-then-approve"));
+    const dialog = await screen.findByRole("dialog");
+    fireEvent.change(within(dialog).getByTestId("input-edit-explanation"), {
+      target: { value: "تصحيح الصياغة" },
+    });
+    fireEvent.click(within(dialog).getByRole("button", { name: "حفظ المرشح وإعادة التحقق" }));
+
+    await waitFor(() => expect(edit).toHaveBeenCalled());
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(await screen.findByTestId("edit-then-approve-note")).toHaveTextContent("انحفظ التعديل");
+    await waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByTestId("button-show-decision-requirements")),
+    );
+    expect(approve).not.toHaveBeenCalled();
+  });
+
+  it("closing the editor unsaved leaves no «then approve» behind", async () => {
+    renderWorkspace();
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    fireEvent.click(await screen.findByTestId("button-edit-then-approve"));
+    await screen.findByRole("dialog");
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape", code: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(screen.queryByTestId("edit-then-approve-note")).toBeNull();
+  });
+});
+
+describe("Content Engine Review — A and R shortcuts", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("A approves through the button when it is enabled", async () => {
+    const candidate = mockCandidate("cid-1", "السؤال الأول", {
+      humanAssessment: null, factVerification: null,
+      reviewEligibility: { assessmentCurrent: false, assessmentStale: false, evidenceCount: 0, requiresFactualOverride: false, allowedFactualOverrideCodes: [], canApprove: false, canCreateDraft: false, approvalBlockers: [], quickReview: { eligible: true, reasons: [] } },
+    } as never);
+    renderWorkspace([candidate]);
+    const approve = vi.spyOn(api, "approveCandidate").mockRejectedValue(
+      Object.assign(new Error("conflict"), { response: { status: 409, data: { message: "conflict" } } }),
+    );
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    await screen.findByTestId("button-quick-approve-candidate");
+    pressKey("KeyA");
+    await waitFor(() => expect(approve).toHaveBeenCalledTimes(1));
+  });
+
+  it("A does nothing while Approve is disabled, and R opens the rejection reasons", async () => {
+    renderWorkspace();
+    const approve = vi.spyOn(api, "approveCandidate");
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const bar = await screen.findByTestId("decision-bar");
+    expect(within(bar).getByTestId("button-approve-candidate")).toBeDisabled();
+    pressKey("KeyA");
+    expect(approve).not.toHaveBeenCalled();
+
+    expect(bar.querySelector('[aria-label="أسباب الرفض"]')).toBeNull();
+    pressKey("KeyR");
+    expect(bar.querySelector('[aria-label="أسباب الرفض"]')).not.toBeNull();
+  });
+
+  it("leaves R to a field the reviewer is typing in", async () => {
+    renderWorkspace();
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const bar = await screen.findByTestId("decision-bar");
+    const field = screen.getByPlaceholderText(/تفسير القرار/);
+    pressKey("KeyR", field);
+    expect(bar.querySelector('[aria-label="أسباب الرفض"]')).toBeNull();
   });
 });
