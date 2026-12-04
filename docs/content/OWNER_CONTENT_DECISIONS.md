@@ -984,6 +984,20 @@ whole file into a prompt.
 
 ---
 
+### D-125 · خيارات بطاقات FC في المرحلة: اسم اللاعب اللاتيني كما هو مكتوب على البطاقة
+
+- date: 2026-12-05
+- provenance: owner, chat
+- applies: world=video-games; scope=fifa; mechanic=marhala; family=*
+- type: hard-rule
+- status: active
+- enforced: engine (`identityChoices` في `fc-card-question.service.ts`)
+- decision: في أسئلة بطاقات FC بالمرحلة، الخيارات الأربعة تُكتب باسم اللاعب اللاتيني كما هو مكتوب على البطاقة، لا بالعربي. الاسم القصير اللي يشترك فيه أكثر من لاعب يُكتب كاملًا.
+- rationale: معاذ اختار «Latin as on card» لما خُيّر بين العربي واللاتيني لأسماء اللاعبين في الخيارات.
+- note: تطبيق لـD-124 على بطاقات FC.
+
+---
+
 ## Open questions for the owner
 
 Collected by `python3 decisions.py --status open,conflict`. As of v2 (2026-12-03): none open. Decisions whose enforcement lags the repo are listed in `ai/content-skills/FOLLOW_UPS.md`.
