@@ -8,13 +8,19 @@ import {
 import { RetrievedFactEvidence } from '../domain/fact-verification.types';
 import { EngineBudgetService } from './engine-budget.service';
 
-/** A claim and up to five excerpts of a few hundred characters each. */
-const ASSESSMENT_PROMPT_TOKENS = 2_000;
 /**
- * Room for a reasoning model to think and answer, as for the vision look
- * (`VISION_MAX_OUTPUT_TOKENS`). Reserved and sent from this one number.
+ * A claim and up to five excerpts of a few hundred characters each. Measured
+ * on the 22 assessments of staging job 6b12f977a5c86bd1e5052ac3's claims:
+ * 2490-3224 prompt tokens.
  */
-export const ASSESSMENT_MAX_OUTPUT_TOKENS = 1_500;
+export const ASSESSMENT_PROMPT_TOKENS = 3_500;
+/**
+ * `max_tokens` bounds a reasoning model's thinking and its answer together.
+ * At 1500, claude-haiku-5.5 on those 22 assessments used 207-1258 output
+ * tokens, and one ran into the ceiling. About twice the largest that
+ * finished. Reserved and sent from this one number, settled at actual usage.
+ */
+export const ASSESSMENT_MAX_OUTPUT_TOKENS = 3_000;
 
 const ASSESSMENT_SCHEMA = {
   type: 'object',
@@ -108,9 +114,9 @@ export class FactEvidenceAssessorService {
       return input.evidence;
     }
 
-    let raw: string;
+    let response: Awaited<ReturnType<AiProvider['generateText']>>;
     try {
-      const response = await this.provider.generateText({
+      response = await this.provider.generateText({
         model,
         prompt: this.prompt(input),
         responseSchema: ASSESSMENT_SCHEMA as unknown as Record<string, unknown>,
@@ -119,8 +125,13 @@ export class FactEvidenceAssessorService {
         maxOutputTokens: ASSESSMENT_MAX_OUTPUT_TOKENS,
         timeoutMs: 30_000,
       });
-      raw = response.text;
-      await this.budget.settle({ reservationId, usage: response.usage });
+      await this.budget.settle({
+        reservationId,
+        usage: response.usage,
+        ...(response.diagnostics
+          ? { diagnostics: { ...response.diagnostics } }
+          : {}),
+      });
     } catch (error) {
       const failure = error as {
         definitelyNotBilled?: unknown;
@@ -138,7 +149,9 @@ export class FactEvidenceAssessorService {
         .catch(() => undefined);
       return input.evidence;
     }
-    return this.apply(input.evidence, raw);
+    // Cut off at the ceiling: a fragment is no reading, even where it parses.
+    if (response.diagnostics?.finishReason === 'length') return input.evidence;
+    return this.apply(input.evidence, response.text);
   }
 
   /** The model's verdicts, kept only where its quote is in the excerpt. */

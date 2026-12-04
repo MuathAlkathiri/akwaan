@@ -1,8 +1,14 @@
+import {
+  PROVIDER_OUTPUT_TOKENS_EXHAUSTED,
+  ProviderOutputTokensExhaustedError,
+} from '../domain/content-engine.constants';
 import { FakeAiProvider } from '../testing/fake-ai.provider';
 import {
+  QUALITY_JUDGE_MAX_OUTPUT_TOKENS,
   QUALITY_JUDGE_SCHEMA,
   QualityJudgeParseError,
   QualityJudgeService,
+  truncatedAtCeiling,
 } from './quality-judge.service';
 
 const rubric = (overrides: Record<string, unknown> = {}) => ({
@@ -162,12 +168,14 @@ describe('QualityJudgeService', () => {
         provider: 'pinned-provider',
         model: 'pinned-quality-model',
         expected: expect.objectContaining({
-          maxOutputTokens: 900,
+          maxOutputTokens: QUALITY_JUDGE_MAX_OUTPUT_TOKENS,
         }),
       }),
     );
     expect(provider.calls[0].model).toBe('pinned-quality-model');
-    expect(provider.calls[0].maxOutputTokens).toBe(900);
+    expect(provider.calls[0].maxOutputTokens).toBe(
+      QUALITY_JUDGE_MAX_OUTPUT_TOKENS,
+    );
     expect(provider.calls[0].temperature).toBe(0);
     expect(provider.calls[0].omitTemperature).toBe(false);
     expect(provider.calls[0].reasoningEffort).toBeNull();
@@ -302,5 +310,137 @@ describe('QualityJudgeService', () => {
         timedOut: true,
       }),
     );
+  });
+
+  /**
+   * Staging job 6b12f977a5c86bd1e5052ac3: at a 900-token ceiling the judge
+   * (claude-haiku-5.5, a reasoning model, via OpenRouter) returned 13 answers
+   * cut off mid-JSON and 2 empty ones out of 20. Replayed with room, the same
+   * 20 drafts took 855-1989 output tokens.
+   */
+  describe('the output ceiling, which a reasoning model spends thinking', () => {
+    const run = (
+      generateText: jest.Mock,
+      localBudget = {
+        reserve: jest.fn(async () => ({ reservedMicros: 9_000 })),
+        settle: jest.fn(async () => ({ actualMicros: 4_000 })),
+      },
+    ) => ({
+      localBudget,
+      outcome: new QualityJudgeService(localBudget as never, config, {
+        generateText,
+      } as never).judge({
+        jobId: 'job-cut',
+        candidateId: 'cand-1',
+        attempt: 1,
+        draft: { prompt: { ar: 'سؤال؟' } },
+        context,
+      }),
+    });
+
+    it('leaves room for the reasoning plus the eight reasoned scores, and reserves exactly what it sends', async () => {
+      expect(QUALITY_JUDGE_MAX_OUTPUT_TOKENS).toBeGreaterThanOrEqual(2 * 1989);
+      const generateText = jest.fn(async () => ({
+        text: JSON.stringify(rubric()),
+        usage: { promptTokens: 3_910, completionTokens: 1_700 },
+        diagnostics: { finishReason: 'stop', reasoningTokens: 800 },
+      }));
+      const { localBudget, outcome } = run(generateText);
+      await expect(outcome).resolves.toMatchObject({
+        recommendation: 'REJECT',
+      });
+      expect(localBudget.reserve).toHaveBeenCalledWith(
+        expect.objectContaining({
+          expected: expect.objectContaining({
+            maxOutputTokens: QUALITY_JUDGE_MAX_OUTPUT_TOKENS,
+          }),
+        }),
+      );
+      expect(generateText).toHaveBeenCalledWith(
+        expect.objectContaining({
+          maxOutputTokens: QUALITY_JUDGE_MAX_OUTPUT_TOKENS,
+          reasoningEffort: null,
+        }),
+      );
+      // Settled at what was used, with the reasoning split kept to see.
+      expect(localBudget.settle).toHaveBeenCalledWith({
+        reservationId: 'job-cut:quality:cand-1:1',
+        usage: { promptTokens: 3_910, completionTokens: 1_700 },
+        diagnostics: { finishReason: 'stop', reasoningTokens: 800 },
+      });
+    });
+
+    it('takes an answer cut off at the ceiling as no verdict, settled at its usage, never parsed', async () => {
+      // Even a fragment that happens to parse is not trusted: it stopped
+      // because it ran out, not because it was done.
+      const generateText = jest.fn(async () => ({
+        text: JSON.stringify(rubric({ recommendation: 'PASS' })),
+        usage: { promptTokens: 3_910, completionTokens: 4_000 },
+        diagnostics: {
+          finishReason: 'length',
+          nativeFinishReason: 'max_tokens',
+          reasoningTokens: 3_100,
+          providerReportedCostUsd: 0.0021,
+        },
+      }));
+      const { localBudget, outcome } = run(generateText);
+      const error = await outcome.catch((caught: unknown) => caught);
+      expect(error).toBeInstanceOf(ProviderOutputTokensExhaustedError);
+      expect(error).toMatchObject({
+        code: PROVIDER_OUTPUT_TOKENS_EXHAUSTED,
+        stage: 'quality',
+        evidence: {
+          finishReason: 'length',
+          nativeFinishReason: 'max_tokens',
+          promptTokens: 3_910,
+          completionTokens: 4_000,
+          reasoningTokens: 3_100,
+          providerReportedCostUsd: 0.0021,
+        },
+      });
+      expect(localBudget.settle).toHaveBeenCalledTimes(1);
+      expect(localBudget.settle).toHaveBeenCalledWith(
+        expect.objectContaining({
+          usage: { promptTokens: 3_910, completionTokens: 4_000 },
+        }),
+      );
+    });
+
+    it('settles an empty answer that spent the ceiling thinking at its reported usage, not as a timeout', async () => {
+      const generateText = jest.fn(async () => {
+        throw Object.assign(new Error('OpenRouter returned no content'), {
+          outputTokensExhausted: true,
+          billableUsage: { promptTokens: 3_903, completionTokens: 4_000 },
+          evidence: {
+            finishReason: 'length',
+            completionTokens: 4_000,
+            reasoningTokens: 4_000,
+          },
+        });
+      });
+      const { localBudget, outcome } = run(generateText);
+      await expect(outcome).rejects.toBeInstanceOf(
+        ProviderOutputTokensExhaustedError,
+      );
+      expect(localBudget.settle).toHaveBeenCalledTimes(1);
+      const settled = (localBudget.settle.mock.calls[0] as unknown[])[0];
+      expect(settled).toMatchObject({
+        usage: { promptTokens: 3_903, completionTokens: 4_000 },
+      });
+      expect(settled).not.toHaveProperty('timedOut');
+    });
+
+    it('reads a finish reason only when the provider gave one', () => {
+      expect(truncatedAtCeiling({})).toBeNull();
+      expect(
+        truncatedAtCeiling({ diagnostics: { finishReason: 'stop' } }),
+      ).toBeNull();
+      expect(
+        truncatedAtCeiling({
+          diagnostics: { finishReason: 'length' },
+          usage: { completionTokens: 4_000 },
+        }),
+      ).toEqual({ finishReason: 'length', completionTokens: 4_000 });
+    });
   });
 });

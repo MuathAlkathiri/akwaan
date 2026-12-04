@@ -20,6 +20,7 @@ import {
   estimateGenerationPromptTokens,
 } from './candidate-generator.service';
 import { EngineJobAdminService } from './engine-job-admin.service';
+import { QUALITY_JUDGE_MAX_OUTPUT_TOKENS } from './quality-judge.service';
 
 // Other admin contract tests isolate authoring and budget behavior from MongoDB.
 beforeEach(() => {
@@ -1153,7 +1154,7 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
       );
 
       // Verify exact token ceiling: 4 candidates * 950 tokens = 3800 maxOutputTokens for generation
-      // and 4 candidates * 900 maxOutputTokens for quality judge pricing validation
+      // and 4 candidates * QUALITY_JUDGE_MAX_OUTPUT_TOKENS for quality judge pricing validation
       const genCall = estimateCalls.find(
         (c) =>
           c.model === 'fake-model' && c.expected.maxOutputTokens === 4 * 950,
@@ -1162,7 +1163,7 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
         (c) =>
           c.model === 'quality-judge-v1' &&
           c.callsExpected === 4 &&
-          c.expected.maxOutputTokens === 900,
+          c.expected.maxOutputTokens === QUALITY_JUDGE_MAX_OUTPUT_TOKENS,
       );
       expect(genCall).toBeDefined();
       expect(judgeCall).toBeDefined();

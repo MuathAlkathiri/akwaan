@@ -2,6 +2,7 @@ import { ConfigService } from '@nestjs/config';
 import { RetrievedFactEvidence } from '../domain/fact-verification.types';
 import {
   ASSESSMENT_MAX_OUTPUT_TOKENS,
+  ASSESSMENT_PROMPT_TOKENS,
   FactEvidenceAssessorService,
 } from './fact-evidence-assessor.service';
 
@@ -193,6 +194,80 @@ describe('FactEvidenceAssessorService', () => {
     expect(budget.settle).toHaveBeenCalledWith({
       reservationId: 'job-1:fact-assessment:cand-1:0:1',
       timedOut: true,
+    });
+  });
+
+  it('reserves and sends one ceiling with room for a reasoning model to think and answer', async () => {
+    const { service, budget, provider } = build({ sources: [] });
+    await assess(service);
+    // Staging job 6b12f977: 22 assessments used 207-1258 output tokens and
+    // 2490-3224 prompt tokens; one ran into the old 1500 ceiling.
+    expect(ASSESSMENT_MAX_OUTPUT_TOKENS).toBeGreaterThanOrEqual(2_500);
+    expect(ASSESSMENT_PROMPT_TOKENS).toBeGreaterThanOrEqual(3_224);
+    expect(budget.reserve).toHaveBeenCalledWith(
+      expect.objectContaining({
+        expected: {
+          promptTokens: ASSESSMENT_PROMPT_TOKENS,
+          maxOutputTokens: ASSESSMENT_MAX_OUTPUT_TOKENS,
+        },
+      }),
+    );
+    expect(provider!.generateText).toHaveBeenCalledWith(
+      expect.objectContaining({
+        maxOutputTokens: ASSESSMENT_MAX_OUTPUT_TOKENS,
+      }),
+    );
+  });
+
+  it('reads nothing into an answer cut off at the ceiling, even one that parses, and settles at its usage', async () => {
+    const verdict = {
+      sources: [
+        {
+          index: 1,
+          relation: 'contradicts',
+          quote:
+            'a Scorestreak featured in Call of Duty: Black Ops II and Call of Duty: Mobile',
+        },
+      ],
+    };
+    const { service, budget } = build(
+      {},
+      {
+        provider: {
+          generateText: jest.fn(async () => ({
+            text: JSON.stringify(verdict),
+            usage: { promptTokens: 2_985, completionTokens: 3_000 },
+            diagnostics: { finishReason: 'length', reasoningTokens: 2_900 },
+          })),
+        },
+      },
+    );
+    expect(await assess(service)).toEqual([WIKI, REDDIT]);
+    expect(budget.settle).toHaveBeenCalledWith({
+      reservationId: 'job-1:fact-assessment:cand-1:0:1',
+      usage: { promptTokens: 2_985, completionTokens: 3_000 },
+      diagnostics: { finishReason: 'length', reasoningTokens: 2_900 },
+    });
+  });
+
+  it('settles an empty answer that spent the ceiling thinking at its reported usage, not as a timeout', async () => {
+    const { service, budget } = build(
+      {},
+      {
+        provider: {
+          generateText: jest.fn(async () => {
+            throw Object.assign(new Error('OpenRouter returned no content'), {
+              outputTokensExhausted: true,
+              billableUsage: { promptTokens: 2_985, completionTokens: 3_000 },
+            });
+          }),
+        },
+      },
+    );
+    expect(await assess(service)).toEqual([WIKI, REDDIT]);
+    expect(budget.settle).toHaveBeenCalledWith({
+      reservationId: 'job-1:fact-assessment:cand-1:0:1',
+      usage: { promptTokens: 2_985, completionTokens: 3_000 },
     });
   });
 

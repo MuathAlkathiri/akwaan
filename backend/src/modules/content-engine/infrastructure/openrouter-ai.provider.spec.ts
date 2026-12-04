@@ -765,6 +765,48 @@ describe('reasoning token accounting', () => {
     ).toMatchObject({ reasoningTokens: 700 });
   });
 
+  it('reports a non-empty answer cut off at max_tokens, so a caller can refuse the fragment', async () => {
+    // Staging job 6b12f977: the judge's truncated JSON came back as plain
+    // text with nothing to say it had been cut off.
+    const fetchImpl = (async () => ({
+      ok: true,
+      json: async () => ({
+        choices: [
+          {
+            message: { content: '{"scores":{"mechanicNativeGameplay":3,' },
+            finish_reason: 'length',
+            native_finish_reason: 'max_tokens',
+          },
+        ],
+        usage: { prompt_tokens: 3_910, completion_tokens: 900 },
+      }),
+    })) as unknown as typeof fetch;
+    const result = await new OpenRouterAiProvider(
+      config(),
+      fetchImpl,
+    ).generateText(request);
+    expect(result.diagnostics).toEqual({
+      finishReason: 'length',
+      nativeFinishReason: 'max_tokens',
+    });
+    expect(result.usage).toMatchObject({
+      promptTokens: 3_910,
+      completionTokens: 900,
+    });
+  });
+
+  it('carries no diagnostics when the provider reported none', async () => {
+    const fetchImpl = (async () => ({
+      ok: true,
+      json: async () => ({ choices: [{ message: { content: '{}' } }] }),
+    })) as unknown as typeof fetch;
+    const result = await new OpenRouterAiProvider(
+      config(),
+      fetchImpl,
+    ).generateText(request);
+    expect(result).not.toHaveProperty('diagnostics');
+  });
+
   it('uses pinned request.model, request.omitTemperature, and request.reasoningEffort rather than drifting to live ConfigService values', async () => {
     const { seen, fetchImpl } = capture();
     // Live ConfigService has drifted to a different model, omitTemperature=true, and effort=high
