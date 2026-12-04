@@ -9,7 +9,7 @@ import {
 import { InjectConnection, InjectModel } from '@nestjs/mongoose';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
-import { ClientSession, Connection, FilterQuery, Model } from 'mongoose';
+import { ClientSession, Connection, FilterQuery, Model, Types } from 'mongoose';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
 import { AuthenticatedUser } from '../../auth/auth.types';
@@ -26,6 +26,7 @@ import { WorldRepository } from '../../world-content/persistence/world.repositor
 import { isGenerationSpecificationComplete } from '../domain/generation-specification';
 import { World } from '../../world-content/schemas/world.schema';
 import { Scope } from '../../world-content/schemas/scope.schema';
+import { ContentItem } from '../../world-content/schemas/content-item.schema';
 import { EngineInventoryFence } from '../schemas/engine-inventory-fence.schema';
 import {
   CandidateReviewEvent,
@@ -145,6 +146,41 @@ type PresentableCandidate = object & {
   mediaPlan?: Record<string, unknown>[] | null;
   mediaReviewRevision?: number | null;
   mediaEvents?: Record<string, unknown>[] | null;
+};
+
+/** The overlapping question as the reviewer must see it beside «مو مكرر». */
+interface OverlapReferenceText {
+  prompt: string | null;
+  answer: string | null;
+}
+
+const overlapReferenceKey = (kind: string, id: string) => `${kind}:${id}`;
+
+/** A short, human answer line for a draft or ContentItem answer payload. */
+const answerLine = (payload: unknown): string | null => {
+  const answer = payload as {
+    mode?: string;
+    options?: Array<{ id?: string; label?: { ar?: string } }>;
+    correctOptionId?: string;
+    correctValue?: number;
+    unit?: { ar?: string } | string;
+    acceptedAnswers?: unknown[];
+  } | null;
+  if (!answer || typeof answer !== 'object') return null;
+  if (answer.mode === 'multiple_choice')
+    return (
+      answer.options?.find((o) => o.id === answer.correctOptionId)?.label?.ar ??
+      null
+    );
+  if (answer.mode === 'closest' && Number.isFinite(answer.correctValue))
+    return String(answer.correctValue);
+  if (Array.isArray(answer.acceptedAnswers)) {
+    const first = answer.acceptedAnswers.find(
+      (entry): entry is string => typeof entry === 'string' && !!entry.trim(),
+    );
+    return first ?? null;
+  }
+  return null;
 };
 
 type PresentableJob = object & {
@@ -320,8 +356,9 @@ export class ContentEngineReviewService {
       .lean()
       .exec();
     const live = await this.withLiveMediaRights(rows);
+    const overlapTexts = await this.overlapReferenceTexts(live);
     return live.map((candidate) =>
-      this.present(candidate, byId.get(candidate.jobId)),
+      this.present(candidate, byId.get(candidate.jobId), null, overlapTexts),
     );
   }
 
@@ -367,11 +404,13 @@ export class ContentEngineReviewService {
       ...withRights,
       compatibilityEvaluation: liveCompatibility,
     };
+    const overlapTexts = await this.overlapReferenceTexts([hydratedCandidate]);
     return {
       ...this.present(
         hydratedCandidate,
         job ?? undefined,
         targetResolutionError,
+        overlapTexts,
       ),
       canonicalTarget,
       targetResolutionError,
@@ -1005,12 +1044,18 @@ export class ContentEngineReviewService {
     this.assertIdentityMetadata(current.draft ?? {}, current.authoring);
     const explanation = dto.explanation?.trim() ?? '';
     const directReview = dto.assessmentBasis === 'HUMAN_DIRECT_REVIEW';
+    // «مو مكرر» (owner, 2026-12-04): a quick approval may carry overlap
+    // acknowledgments — the reviewer saw the overlapping question and says it
+    // is not a repeat. Only acknowledgeable evidence qualifies (see
+    // `quickReviewReasons`' `overlapAside`), and the fresh gate inside the
+    // transaction still decides, exactly as on the detailed path.
+    const notDuplicate =
+      directReview && Boolean(dto.overlapAcknowledgments?.length);
     if (
       directReview &&
       (dto.factualOverrideCode ||
         dto.factualOverrideExplanation ||
-        dto.reassignedFamilyKey ||
-        dto.overlapAcknowledgments?.length)
+        dto.reassignedFamilyKey)
     ) {
       throw new BadRequestException(
         'Exceptional decisions require detailed review',
@@ -1024,7 +1069,7 @@ export class ContentEngineReviewService {
     }
     if (directReview) {
       const refs = await this.references(current.jobId, current);
-      this.assertQuickReview(current, refs.job);
+      this.assertQuickReview(current, refs.job, { overlapAside: notDuplicate });
       await this.canonicalDto(current);
     } else {
       this.assertApprovable(current, dto);
@@ -1230,7 +1275,9 @@ export class ContentEngineReviewService {
             );
           }
           if (directReview) {
-            this.assertQuickReview(fresh, job);
+            this.assertQuickReview(fresh, job, {
+              overlapAside: notDuplicate,
+            });
             if (
               JSON.stringify([
                 fresh.factVerification,
@@ -4088,7 +4135,7 @@ export class ContentEngineReviewService {
     candidate: PresentableCandidate,
     job: PresentableJob | null,
     targetResolutionError: string | null = null,
-    options: { mediaAside?: boolean } = {},
+    options: { mediaAside?: boolean; overlapAside?: boolean } = {},
   ): string[] {
     const reasons: string[] = [];
     if (
@@ -4228,11 +4275,19 @@ export class ContentEngineReviewService {
     const gate = this.overlapGate(
       (candidate.findings ?? []) as ScreenFinding[],
     );
+    // Set aside only when every overlap is acknowledgeable evidence: a proven
+    // duplicate, a batch duplicate or unverifiable evidence keeps the reason.
+    const acknowledgeableOnly =
+      !gate.historicalDuplicates.length &&
+      !gate.batchDuplicates.length &&
+      !gate.unverifiable.length &&
+      gate.required.length > 0;
     if (
-      gate.historicalDuplicates.length ||
-      gate.batchDuplicates.length ||
-      gate.unverifiable.length ||
-      gate.required.length
+      (gate.historicalDuplicates.length ||
+        gate.batchDuplicates.length ||
+        gate.unverifiable.length ||
+        gate.required.length) &&
+      !(options.overlapAside && acknowledgeableOnly)
     )
       reasons.push('التكرار أو التقاطع يتطلب مراجعة تفصيلية.');
     const fact = candidate.factVerification as {
@@ -4317,11 +4372,122 @@ export class ContentEngineReviewService {
     return { steps: [...steps.values()] };
   }
 
+  /**
+   * The overlaps a «مو مكرر» approval would acknowledge, each with the
+   * overlapping question's text. Empty unless every overlap finding is
+   * acknowledgeable evidence — a proven duplicate, a batch duplicate or
+   * unverifiable evidence never offers the button.
+   */
+  private notDuplicateSteps(
+    candidate: PresentableCandidate,
+    overlapTexts: ReadonlyMap<string, OverlapReferenceText>,
+  ): Array<{
+    fingerprint: string;
+    code: string;
+    reasonCode: string | null;
+    reference: { kind: string; id: string };
+    prompt: string | null;
+    answer: string | null;
+  }> {
+    const gate = this.overlapGate(
+      (candidate.findings ?? []) as ScreenFinding[],
+    );
+    if (
+      gate.historicalDuplicates.length ||
+      gate.batchDuplicates.length ||
+      gate.unverifiable.length
+    )
+      return [];
+    return gate.required.map((evidence) => {
+      const text = overlapTexts.get(
+        overlapReferenceKey(evidence.reference.kind, evidence.reference.id),
+      );
+      return {
+        fingerprint: evidence.fingerprint,
+        code: evidence.code,
+        reasonCode: evidence.reasonCode,
+        reference: { kind: evidence.reference.kind, id: evidence.reference.id },
+        prompt: text?.prompt ?? null,
+        answer: text?.answer ?? null,
+      };
+    });
+  }
+
+  /**
+   * Reads the questions acknowledgeable overlap findings point at: ContentItems
+   * for canonical references, candidates for candidate references. Two
+   * queries for any number of candidates.
+   */
+  private async overlapReferenceTexts(
+    candidates: PresentableCandidate[],
+  ): Promise<Map<string, OverlapReferenceText>> {
+    const itemIds = new Set<string>();
+    const candidateIds = new Set<string>();
+    for (const candidate of candidates) {
+      for (const evidence of this.overlapGate(
+        (candidate.findings ?? []) as ScreenFinding[],
+      ).required) {
+        const { kind, id } = evidence.reference;
+        if (kind === 'CANONICAL_READY' || kind === 'CANONICAL_DRAFT')
+          itemIds.add(id);
+        else candidateIds.add(id);
+      }
+    }
+    const texts = new Map<string, OverlapReferenceText>();
+    if (!itemIds.size && !candidateIds.size) return texts;
+    const validItemIds = [...itemIds].filter((id) =>
+      Types.ObjectId.isValid(id),
+    );
+    const [items, siblings] = await Promise.all([
+      validItemIds.length
+        ? this.connection
+            .model<ContentItem>(ContentItem.name)
+            .find({ _id: { $in: validItemIds } })
+            .select({ prompt: 1, answerPayload: 1, status: 1 })
+            .lean()
+            .exec()
+        : Promise.resolve([]),
+      candidateIds.size
+        ? this.candidates
+            .find({ candidateId: { $in: [...candidateIds] } })
+            .select({ candidateId: 1, draft: 1 })
+            .lean()
+            .exec()
+        : Promise.resolve([]),
+    ]);
+    for (const item of items as Array<{
+      _id: unknown;
+      status?: string;
+      prompt?: { ar?: string };
+      answerPayload?: unknown;
+    }>) {
+      const text = {
+        prompt: item.prompt?.ar?.trim() || null,
+        answer: answerLine(item.answerPayload),
+      };
+      for (const kind of ['CANONICAL_READY', 'CANONICAL_DRAFT'])
+        texts.set(overlapReferenceKey(kind, String(item._id)), text);
+    }
+    for (const sibling of siblings as Array<{
+      candidateId: string;
+      draft?: { prompt?: { ar?: string }; answerPayload?: unknown } | null;
+    }>) {
+      const text = {
+        prompt: sibling.draft?.prompt?.ar?.trim() || null,
+        answer: answerLine(sibling.draft?.answerPayload),
+      };
+      for (const kind of ['APPROVED_CANDIDATE', 'BATCH_CANDIDATE'])
+        texts.set(overlapReferenceKey(kind, sibling.candidateId), text);
+    }
+    return texts;
+  }
+
   private assertQuickReview(
     candidate: EngineCandidateDocument,
     job: PresentableJob,
+    options: { overlapAside?: boolean } = {},
   ) {
-    const reasons = this.quickReviewReasons(candidate, job);
+    const reasons = this.quickReviewReasons(candidate, job, null, options);
     if (reasons.length)
       throw new ConflictException({
         code: 'QUICK_REVIEW_INELIGIBLE',
@@ -4334,6 +4500,7 @@ export class ContentEngineReviewService {
     candidate: PresentableCandidate,
     targetResolutionError: string | null = null,
     job: PresentableJob | null = null,
+    overlapTexts: ReadonlyMap<string, OverlapReferenceText> = new Map(),
   ) {
     const reviewRevision = candidate.reviewRevision ?? 0;
     const reviewStatus = candidate.reviewStatus ?? 'pending';
@@ -4570,12 +4737,33 @@ export class ContentEngineReviewService {
         const steps = 'steps' in media ? media.steps : [];
         const eligibleWithMediaSteps =
           reasons.length > 0 && textReasons.length === 0 && steps.length > 0;
+        // «مو مكرر»: the overlap is acknowledgeable and is the only thing
+        // (besides media steps the UI already takes) between this candidate
+        // and a quick approval. Each step carries the overlapping question, so
+        // the reviewer decides with it in view; without its text, no button.
+        const notDuplicateSteps = this.notDuplicateSteps(
+          candidate,
+          overlapTexts,
+        );
+        const notDuplicateReasons = notDuplicateSteps.length
+          ? this.quickReviewReasons(candidate, job, targetResolutionError, {
+              mediaAside: true,
+              overlapAside: true,
+            })
+          : [];
+        const eligibleWithNotDuplicate =
+          notDuplicateSteps.length > 0 &&
+          notDuplicateSteps.every((step) => step.prompt !== null) &&
+          notDuplicateReasons.length === 0 &&
+          !('blocked' in media);
         return {
           eligible: reasons.length === 0,
           reasons:
             'blocked' in media ? [...textReasons, media.blocked] : reasons,
           eligibleWithMediaSteps,
           mediaSteps: steps,
+          eligibleWithNotDuplicate,
+          notDuplicateSteps,
         };
       })(),
     };
@@ -4585,6 +4773,7 @@ export class ContentEngineReviewService {
     candidate: PresentableCandidate,
     job?: PresentableJob,
     targetResolutionError: string | null = null,
+    overlapTexts: ReadonlyMap<string, OverlapReferenceText> = new Map(),
   ) {
     return {
       ...candidate,
@@ -4600,6 +4789,7 @@ export class ContentEngineReviewService {
         candidate,
         targetResolutionError,
         job ?? null,
+        overlapTexts,
       ),
       job: job
         ? {
