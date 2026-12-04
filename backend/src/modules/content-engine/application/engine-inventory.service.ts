@@ -73,6 +73,11 @@ export interface InventoryRow {
 
 export interface EngineInventory {
   worldKey: string | null;
+  /**
+   * The runtime World's `_id` (alias-resolved) for the World read; null when
+   * every World was read or the World has no runtime record.
+   */
+  worldId: string | null;
   generatedAt: string;
   stallThresholdMinutes: number;
   /** Whether a new batch can be submitted at all, with the fix when not. */
@@ -90,6 +95,109 @@ type LatestJobRow = EngineJobDocument & {
   createdAt?: Date;
   updatedAt?: Date;
 };
+
+/** Approved questions a cell should hold; the owner's target (2026-12-04). */
+export const DEFAULT_CELL_TARGET = 60;
+export const MAX_CELL_TARGET = 500;
+
+export interface WorldInventorySummary {
+  worldKey: string;
+  /** The runtime World's `_id` after alias resolution; null when unresolved. */
+  worldId: string | null;
+  worldName: string | null;
+  /** Scope × mechanic combinations the batch form can generate. */
+  cells: number;
+  /** Readable cells with no approved question. */
+  emptyCells: number;
+  /** Readable cells with at least one approved question but fewer than `target`. */
+  belowTarget: number;
+  /** Readable cells at or above `target`. */
+  fullCells: number;
+  /** Cells in Scopes that could not be counted; not in the three above. */
+  unreadableCells: number;
+  /** Approved questions still missing to bring every readable cell to `target`. */
+  shortfall: number;
+  approvedTotal: number;
+  awaitingReview: number;
+  /** Latest batch of a cell still working. */
+  runningJobs: number;
+  /** Latest batch of a cell queued or leased but quiet past the stall threshold. */
+  stalledJobs: number;
+  unreadableScopes: number;
+}
+
+export interface EngineInventorySummary {
+  generatedAt: string;
+  target: number;
+  worlds: WorldInventorySummary[];
+}
+
+/** Folds the all-World inventory into one row per World, poorest first. */
+export function summarize(
+  inventory: Pick<EngineInventory, 'generatedAt' | 'rows' | 'unreadable'>,
+  worlds: Array<{
+    worldKey: string;
+    name?: string | null;
+    runtimeWorldId?: string | null;
+  }>,
+  target: number,
+): EngineInventorySummary {
+  const byWorld = new Map<string, WorldInventorySummary>(
+    worlds.map((world) => [
+      world.worldKey,
+      {
+        worldKey: world.worldKey,
+        worldId: world.runtimeWorldId ?? null,
+        worldName: world.name ?? null,
+        cells: 0,
+        emptyCells: 0,
+        belowTarget: 0,
+        fullCells: 0,
+        unreadableCells: 0,
+        shortfall: 0,
+        approvedTotal: 0,
+        awaitingReview: 0,
+        runningJobs: 0,
+        stalledJobs: 0,
+        unreadableScopes: 0,
+      },
+    ]),
+  );
+  for (const row of inventory.rows) {
+    const world = byWorld.get(row.worldKey);
+    if (!world) continue;
+    world.cells += 1;
+    world.awaitingReview += row.awaitingReview;
+    if (row.latestJob?.phase === 'running') world.runningJobs += 1;
+    if (row.latestJob?.phase === 'stalled') world.stalledJobs += 1;
+    if (row.approved === null) {
+      world.unreadableCells += 1;
+      continue;
+    }
+    world.approvedTotal += row.approved;
+    world.shortfall += Math.max(0, target - row.approved);
+    if (row.approved === 0) world.emptyCells += 1;
+    else if (row.approved < target) world.belowTarget += 1;
+    else world.fullCells += 1;
+  }
+  for (const scope of inventory.unreadable) {
+    const world = byWorld.get(scope.worldKey);
+    if (world) world.unreadableScopes += 1;
+  }
+  // Poorest first: most missing questions, then most empty cells. A World
+  // nothing could be counted for is not "rich": it goes last.
+  const rows = [...byWorld.values()].sort((a, b) => {
+    const aBlind = a.cells > 0 && a.unreadableCells === a.cells;
+    const bBlind = b.cells > 0 && b.unreadableCells === b.cells;
+    if (aBlind !== bBlind) return aBlind ? 1 : -1;
+    return (
+      b.shortfall - a.shortfall ||
+      b.emptyCells - a.emptyCells ||
+      a.worldKey.localeCompare(b.worldKey)
+    );
+  });
+  return { generatedAt: inventory.generatedAt, target, worlds: rows };
+}
 
 const iso = (value: Date | string | null | undefined): string | null =>
   value ? new Date(value).toISOString() : null;
@@ -165,7 +273,33 @@ export class EngineInventoryService {
   ): Promise<EngineInventory> {
     const now = input.now ?? new Date();
     const options = await this.admin.options();
-    const worldKey = input.worldKey?.trim() || null;
+    return this.compute(options, input.worldKey?.trim() || null, now);
+  }
+
+  /**
+   * One row per World: how many of its inventory cells (Scope × mechanic the
+   * batch form can generate) are empty, below `target`, or at it, and what
+   * waits or runs there. Every World in one call, poorest first.
+   *
+   * Same reads as `inventory()` for all Worlds — the per-Scope count cache,
+   * bounded concurrency and alias-resolved options are shared — so opening the
+   * summary warms the per-World inventory and the other way round.
+   */
+  async summary(
+    input: { target?: number; now?: Date } = {},
+  ): Promise<EngineInventorySummary> {
+    const now = input.now ?? new Date();
+    const target = input.target ?? DEFAULT_CELL_TARGET;
+    const options = await this.admin.options();
+    const inventory = await this.compute(options, null, now);
+    return summarize(inventory, options.worlds, target);
+  }
+
+  private async compute(
+    options: Awaited<ReturnType<EngineJobAdminService['options']>>,
+    worldKey: string | null,
+    now: Date,
+  ): Promise<EngineInventory> {
     if (worldKey && !options.worlds.some((w) => w.worldKey === worldKey)) {
       throw new BadRequestException({
         code: 'UNKNOWN_WORLD',
@@ -249,6 +383,10 @@ export class EngineInventoryService {
 
     return {
       worldKey,
+      worldId: worldKey
+        ? (options.worlds.find((w) => w.worldKey === worldKey)
+            ?.runtimeWorldId ?? null)
+        : null,
       generatedAt: now.toISOString(),
       stallThresholdMinutes: STALL_THRESHOLD_MS / 60_000,
       engine: {
@@ -266,10 +404,6 @@ export class EngineInventoryService {
     };
   }
 
-  /**
-   * Per Scope: the human-approved count by mechanic, or why it could not be
-   * counted. Each Scope is read once, however many mechanics it has.
-   */
   /**
    * Per Scope: the human-approved count by mechanic, or why it could not be
    * counted. Each Scope is read once, however many mechanics it has, at most
