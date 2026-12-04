@@ -111,12 +111,12 @@ export function StateCard({
       <FacePlanet className={size === "phone" ? "size-20" : "size-28"} />
       <h1
         className={cn(
-          "font-display font-black leading-snug",
+          "font-display font-black leading-heading",
           size === "screen"
-            ? "text-4xl"
+            ? "text-h2"
             : size === "phone"
-              ? "text-2xl"
-              : "text-3xl",
+              ? "text-h3"
+              : "text-h2",
         )}
       >
         {title}
@@ -124,8 +124,8 @@ export function StateCard({
       {line && (
         <p
           className={cn(
-            "max-w-prose leading-relaxed text-brand-slate",
-            size === "screen" ? "text-xl" : "text-base",
+            "max-w-prose leading-prose text-brand-slate",
+            size === "screen" ? "text-h3" : "text-body",
           )}
         >
           {line}
@@ -138,7 +138,7 @@ export function StateCard({
         </div>
       )}
       {detail && (
-        <p dir="ltr" className="font-mono text-xs text-brand-slate/80">
+        <p dir="ltr" className="font-mono text-small text-brand-slate/80">
           {detail}
         </p>
       )}
@@ -149,7 +149,7 @@ export function StateCard({
 /** The gold primary and the white secondary every state offers. */
 export const STATE_ACTION = {
   primary:
-    "inline-flex min-h-12 items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 font-display text-base font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5",
+    "inline-flex min-h-12 items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 font-display text-body font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5",
   secondary:
-    "inline-flex min-h-12 items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-6 font-display text-base font-extrabold text-[hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5",
+    "inline-flex min-h-12 items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-6 font-display text-body font-extrabold text-[hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5",
 } as const;

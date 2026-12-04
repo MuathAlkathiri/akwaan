@@ -110,7 +110,7 @@ export function ChallengeCountdown({
             />
           )}
           {urgency === "expired" ? (
-            <span className="px-2 text-center font-display text-lg font-extrabold leading-tight lg:text-xl">
+            <span className="px-2 text-center font-display text-lead font-extrabold leading-heading lg:text-h3">
               انتهى الوقت
             </span>
           ) : (
@@ -123,7 +123,7 @@ export function ChallengeCountdown({
               >
                 {seconds}
               </span>
-              <span className="text-sm font-semibold opacity-80 lg:text-lg">
+              <span className="text-small font-semibold opacity-80 lg:text-lead">
                 ثانية
               </span>
             </>
@@ -194,12 +194,12 @@ export function ChallengeCountdown({
         className,
       )}
     >
-      {/* Second-largest on the screen, and second by a real margin: at `text-6xl` the
+      {/* Second-largest on the screen, and second by a real margin: at `text-display` the
           clock rendered at 72px against a 40px question, which inverted the hierarchy
           — the room read the timer first and the question second. */}
-      <span className="relative akwaan-numeral text-3xl font-black sm:text-4xl">
+      <span className="relative akwaan-numeral text-h2 font-black">
         {urgency === "expired" ? (
-          <span className="text-2xl sm:text-3xl">انتهى الوقت</span>
+          <span className="text-h3 sm:text-h2">انتهى الوقت</span>
         ) : (
           <span
             className={cn(
@@ -220,7 +220,7 @@ export function ChallengeCountdown({
         )}
       </span>
       {urgency !== "expired" && (
-        <span className="mt-1 text-xs font-bold text-muted-foreground">
+        <span className="mt-1 text-small font-bold text-muted-foreground">
           ثانية
         </span>
       )}

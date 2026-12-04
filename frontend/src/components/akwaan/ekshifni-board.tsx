@@ -240,7 +240,7 @@ export function EkshifniBoard({
             className="absolute inset-0 grid place-items-center bg-muted p-6 text-center"
             role="status"
           >
-            <p className="text-base font-black text-muted-foreground">
+            <p className="text-body font-black text-muted-foreground">
               ما قدرنا نعرض الصورة الحين
             </p>
           </div>
@@ -297,14 +297,14 @@ export function EkshifniBoard({
                   ) : region.number <= 2 ? (
                     <span
                       data-ekshifni-label={region.number}
-                      className="akwaan-numeral text-2xl font-black text-primary-foreground drop-shadow sm:text-3xl"
+                      className="akwaan-numeral text-h3 font-black text-primary-foreground drop-shadow sm:text-h2"
                     >
                       {region.number}
                     </span>
                   ) : (
                     <span
                       data-ekshifni-label={region.number}
-                      className="akwaan-numeral absolute grid min-w-7 place-items-center rounded-full border border-white/80 bg-[hsl(var(--brand-navy)/.92)] px-1 py-0.5 text-base font-black leading-none text-primary-foreground shadow-sm sm:min-w-8 sm:text-lg"
+                      className="akwaan-numeral absolute grid min-w-7 place-items-center rounded-full border border-white/80 bg-[hsl(var(--brand-navy)/.92)] px-1 py-0.5 text-body font-black leading-none text-primary-foreground shadow-sm sm:min-w-8 sm:text-lead"
                       style={{
                         top: "50%",
                         transform: "translateY(-50%)",

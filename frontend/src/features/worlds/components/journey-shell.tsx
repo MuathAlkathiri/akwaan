@@ -42,7 +42,7 @@ export interface JourneyCrumb {
 export function JourneyTrail({ trail }: { trail: JourneyCrumb[] }) {
   return (
     <nav aria-label="مسار التصفح" className="mb-6">
-      <ol className="flex flex-wrap items-center gap-1 text-sm font-bold text-muted-foreground">
+      <ol className="flex flex-wrap items-center gap-1 text-small font-bold text-muted-foreground">
         {trail.map((crumb, index) => {
           const last = index === trail.length - 1;
           return (
@@ -97,11 +97,11 @@ export function JourneySection({
     <section aria-labelledby={id} className="scroll-mt-24">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 id={id} className="text-2xl font-black text-foreground">
+          <h2 id={id} className="text-h3 font-black text-foreground">
             {title}
           </h2>
           {description && (
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">
+            <p className="mt-1 text-small leading-ui text-muted-foreground">
               {description}
             </p>
           )}
@@ -124,7 +124,7 @@ export function SectionHeading({
   return (
     <div className="mb-7 flex items-center justify-center gap-3">
       <Flourish />
-      <h2 id={id} className="text-2xl font-black text-foreground sm:text-3xl">
+      <h2 id={id} className="text-h3 font-black text-foreground sm:text-h2">
         {title}
       </h2>
       <Flourish flip />

@@ -306,7 +306,7 @@ function AkwaanHero() {
               digit is the first thing on the page. */}
           <span className="font-body font-bold">3</span> عوالم مختلفة
           <br />
-          <span className="text-[0.82em] text-[hsl(var(--brand-purple))]">
+          <span className="text-[hsl(var(--brand-purple))]">
             منافسة واحدة
           </span>
         </h1>

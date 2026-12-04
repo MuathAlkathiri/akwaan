@@ -31,17 +31,17 @@ export function PresentationFields({
   return (
     <div className="space-y-3 rounded-xl border p-3">
       <div>
-        <p className="text-sm font-semibold">
+        <p className="text-small font-semibold">
           {inheritedFrom ? "العرض والتقديم (موروث من المكانيكا)" : "العرض والتقديم"}
         </p>
         {inheritedFrom && (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-caption text-muted-foreground">
             هذه القيم جاءت من «{inheritedFrom}». عدّلها فقط لتمييز هذا العالم عن
             غيره.
           </p>
         )}
         {differentiationHint && (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-caption text-muted-foreground">
             يجب أن يختلف اسم التحدي بين كل عالمين، وأن يختلف عنصران على الأقل من
             هذه الخصائص. تغيير اللون أو الأيقونة وحده لا يكفي.
           </p>
@@ -50,7 +50,7 @@ export function PresentationFields({
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-sm font-medium">نوع الإدخال</label>
+          <label className="mb-1.5 block text-small font-medium">نوع الإدخال</label>
           <Input
             value={value.inputType}
             disabled={disabled}
@@ -60,7 +60,7 @@ export function PresentationFields({
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm font-medium">
+          <label className="mb-1.5 block text-small font-medium">
             المؤقت (ثانية)
           </label>
           <Input
@@ -81,7 +81,7 @@ export function PresentationFields({
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm font-medium">حزمة الصوت</label>
+          <label className="mb-1.5 block text-small font-medium">حزمة الصوت</label>
           <Input
             value={value.soundPack ?? ""}
             disabled={disabled}
@@ -97,7 +97,7 @@ export function PresentationFields({
         </div>
 
         <div className="sm:col-span-2">
-          <label className="mb-1.5 block text-sm font-medium">
+          <label className="mb-1.5 block text-small font-medium">
             أسلوب الكشف
           </label>
           <Input

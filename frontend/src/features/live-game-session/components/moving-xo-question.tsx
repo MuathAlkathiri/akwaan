@@ -20,7 +20,7 @@ export function MovingXoQuestion({
   return (
     <section
       data-testid="moving-xo-question"
-      className={cn("space-y-3", compact ? "text-base" : "text-lg")}
+      className={cn("space-y-3", compact ? "text-body" : "text-lead")}
     >
       {asset && question.media?.type === "image" && (
         <MarhalaQuestionImage
@@ -44,7 +44,7 @@ export function MovingXoQuestion({
         className={cn(
           "font-display font-extrabold text-[hsl(var(--brand-navy))] [text-wrap:pretty]",
           compact
-            ? "text-center text-xl leading-relaxed"
+            ? "text-center text-h3 leading-prose"
             : asset
               ? // With a picture the picture is the question; the sentence
                 // only explains it and must leave it the room.
@@ -63,7 +63,7 @@ export function MovingXoQuestion({
           {question.options.map((option) => (
             <li
               key={option.id}
-              className="rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 py-3 text-center text-xl font-bold text-[hsl(var(--brand-navy))]"
+              className="rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 py-3 text-center text-h3 font-bold text-[hsl(var(--brand-navy))]"
             >
               <BidiText>{authoredText(option.label)}</BidiText>
             </li>

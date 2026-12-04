@@ -137,7 +137,7 @@ export function MarhalaScreen({
         {...(context.eyebrow ? { eyebrow: context.eyebrow } : {})}
         title={context.title ?? MARHALA_CHALLENGE_NAME}
         aside={
-          <p className="text-base font-bold lg:text-lg">
+          <p className="text-body font-bold lg:text-lead">
             أول فريق يوصل النهاية يفوز
           </p>
         }
@@ -192,7 +192,7 @@ export function MarhalaScreen({
             <p
               data-testid="marhala-turn-chip"
               className={cn(
-                "inline-flex min-h-[44px] -rotate-2 items-center gap-2.5 rounded-full border-[3px] bg-[hsl(var(--brand-gold))] px-[18px] text-lg font-extrabold text-[hsl(var(--brand-navy))]",
+                "inline-flex min-h-[44px] -rotate-2 items-center gap-2.5 rounded-full border-[3px] bg-[hsl(var(--brand-gold))] px-[18px] text-lead font-extrabold text-[hsl(var(--brand-navy))]",
                 NAVY_BORDER,
               )}
             >
@@ -217,7 +217,7 @@ export function MarhalaScreen({
               )}
           </div>
           {!done && (
-            <p className="-mt-2 text-sm font-semibold text-brand-slate">
+            <p className="-mt-2 text-small font-semibold text-brand-slate">
               الدور <span className="akwaan-numeral">{view.turnNumber}</span>
               {holderName && (
                 <span data-testid="marhala-turn-holder">
@@ -320,7 +320,7 @@ function BoardCentre({
         {effect && (
           <p
             data-testid="marhala-centre-effect"
-            className="font-display text-base font-black text-[hsl(var(--brand-navy))] sm:text-lg"
+            className="font-display text-body font-black text-[hsl(var(--brand-navy))] sm:text-lead"
           >
             {effect.kind === "boost" ? "وقفوا على قفزة!" : "وقفوا على فخ!"}
           </p>
@@ -330,17 +330,17 @@ function BoardCentre({
   }
   if (view.phase === "completed") {
     return (
-      <p className="text-sm font-black text-brand-slate sm:text-lg">
+      <p className="text-small font-black text-brand-slate sm:text-lead">
         انتهى السباق
       </p>
     );
   }
   return (
     <div data-testid="marhala-centre-calm" className="space-y-0.5">
-      <p className="text-xs font-bold text-brand-slate">
+      <p className="text-small font-bold text-brand-slate">
         الدور <span className="akwaan-numeral">{view.turnNumber}</span>
       </p>
-      <p className="text-sm font-black leading-tight text-[hsl(var(--brand-navy))] sm:text-xl">
+      <p className="text-small font-black leading-heading text-[hsl(var(--brand-navy))] sm:text-h3">
         {teamName(view.activeTeamId)}
       </p>
     </div>
@@ -369,7 +369,7 @@ function NextQuestionPanel() {
         aria-hidden
         className="size-2 animate-pulse rounded-full bg-[hsl(var(--brand-gold))] motion-reduce:animate-none"
       />
-      <p className="text-sm font-bold text-brand-slate">
+      <p className="text-small font-bold text-brand-slate">
         السؤال الجاي بعد لحظة…
       </p>
     </div>
@@ -405,11 +405,11 @@ function StandingsStrip({
               NAVY_BORDER,
             )}
           >
-            <span className="inline-flex min-w-0 items-center gap-2 text-base font-extrabold text-[hsl(var(--brand-navy))]">
+            <span className="inline-flex min-w-0 items-center gap-2 text-body font-extrabold text-[hsl(var(--brand-navy))]">
               <TeamDot className={identity.dot} size={14} />
               <span className="truncate">{team.name}</span>
             </span>
-            <span className="shrink-0 text-sm font-semibold text-brand-slate">
+            <span className="shrink-0 text-small font-semibold text-brand-slate">
               المحطة <span className="akwaan-numeral">{position}</span> · آخر
               حفظ{" "}
               <span className="akwaan-numeral">
@@ -437,7 +437,7 @@ function DecisionPanel({ view }: { view: MarhalaView }) {
         <h2 className="font-display text-h2 font-black text-[hsl(var(--brand-navy))]">
           اختاروا مستوى السؤال
         </h2>
-        <p className="mt-1 text-body leading-relaxed text-brand-slate">
+        <p className="mt-1 text-body leading-prose text-brand-slate">
           كل ما صعب السؤال كبر النرد. جاوبوا صح وارموا.
         </p>
       </div>
@@ -454,7 +454,7 @@ function DecisionPanel({ view }: { view: MarhalaView }) {
                 : "border-dashed border-brand-dash bg-brand-wash text-brand-slate",
             )}
           >
-            <span className="font-display text-xl font-extrabold">
+            <span className="font-display text-h3 font-extrabold">
               {band.label}
             </span>
             <span className="text-small font-semibold">النرد</span>
@@ -493,7 +493,7 @@ function BandChip({ view }: { view: MarhalaView }) {
     <span
       data-testid="marhala-selected-band"
       className={cn(
-        "inline-flex min-h-[30px] items-center gap-1.5 self-start rounded-full border-2 bg-[hsl(var(--brand-gold))] px-3 text-sm font-bold text-[hsl(var(--brand-navy))]",
+        "inline-flex min-h-[30px] items-center gap-1.5 self-start rounded-full border-2 bg-[hsl(var(--brand-gold))] px-3 text-small font-bold text-[hsl(var(--brand-navy))]",
         NAVY_BORDER,
       )}
     >
@@ -523,7 +523,7 @@ function PendingPanel({ view }: { view: MarhalaView }) {
       role="status"
     >
       <BandChip view={view} />
-      <p className="flex items-center gap-2 text-base font-bold text-[hsl(var(--brand-navy))]">
+      <p className="flex items-center gap-2 text-body font-bold text-[hsl(var(--brand-navy))]">
         <Loader2 className="size-4 animate-spin" aria-hidden />
         نجهّز السؤال…
       </p>
@@ -553,7 +553,7 @@ export function MarhalaQuestionImage({
       {state === "loading" && (
         <div
           role="status"
-          className="absolute inset-0 flex animate-pulse items-center justify-center text-sm font-bold text-brand-slate motion-reduce:animate-none"
+          className="absolute inset-0 flex animate-pulse items-center justify-center text-small font-bold text-brand-slate motion-reduce:animate-none"
         >
           نحمّل الصورة…
         </div>
@@ -580,7 +580,7 @@ export function MarhalaQuestionImage({
           data-testid="marhala-image-unavailable"
           className="flex flex-col items-center gap-3 p-4 text-center"
         >
-          <p className="text-base font-bold text-[hsl(var(--brand-navy))]">
+          <p className="text-body font-bold text-[hsl(var(--brand-navy))]">
             ما قدرنا نحمّل الصورة
           </p>
           {resolvedUrl && (
@@ -799,7 +799,7 @@ export function MarhalaQuestionAudio({
 
       <div className="flex items-center gap-2">
         <Volume2 className="size-5 text-primary" aria-hidden />
-        <span className="text-xs font-black text-foreground">
+        <span className="text-small font-black text-foreground">
           مقطع صوتي للسؤال
         </span>
       </div>
@@ -808,7 +808,7 @@ export function MarhalaQuestionAudio({
         <p
           data-testid="marhala-audio-error"
           role="status"
-          className="text-xs font-bold text-foreground"
+          className="text-small font-bold text-foreground"
         >
           تعذّر تشغيل المقطع الصوتي
         </p>
@@ -882,10 +882,10 @@ function QuestionPanel({
         <MarhalaQuestionAudio url={media.url} />
       )}
 
-      <p className="font-display text-xl font-extrabold leading-relaxed text-[hsl(var(--brand-navy))] sm:text-2xl">
+      <p className="font-display text-h3 font-extrabold leading-prose text-[hsl(var(--brand-navy))]">
         <BidiText>{marhalaPromptText(view)}</BidiText>
       </p>
-      <p className="text-sm font-semibold text-brand-slate">
+      <p className="text-small font-semibold text-brand-slate">
         جاوبوا صح عشان ترمون النرد.
       </p>
     </div>
@@ -912,17 +912,17 @@ function MovementReveal({
       data-movement={movement}
       role="status"
     >
-      <span className="inline-flex min-h-[32px] -rotate-3 items-center rounded-[10px] border-[3px] border-brand-navy bg-sem-success px-3 text-sm font-extrabold text-foreground">
+      <span className="inline-flex min-h-[32px] -rotate-3 items-center rounded-[10px] border-[3px] border-brand-navy bg-sem-success px-3 text-small font-extrabold text-foreground">
         جاوبوا صح
       </span>
-      <p className="font-display text-2xl font-black text-[hsl(var(--brand-navy))]">
+      <p className="font-display text-h3 font-black text-[hsl(var(--brand-navy))]">
         {teamName} طلع لهم <span className="akwaan-numeral">{movement}</span>
       </p>
       {effect && (
         <p
           data-testid={`marhala-effect-${effect.kind}`}
           className={cn(
-            "inline-flex min-h-[32px] items-center rounded-full border-2 px-3 text-sm font-extrabold",
+            "inline-flex min-h-[32px] items-center rounded-full border-2 px-3 text-small font-extrabold",
             NAVY_BORDER,
             effect.kind === "boost"
               ? "bg-[hsl(var(--brand-purple))] text-white"
@@ -948,7 +948,7 @@ function LastTurnLine({
   if (!turn) return null;
   const name = teamName(turn.teamId);
   const line =
-    "rounded-[14px] border-2 border-dashed border-brand-dash bg-white/70 px-3 py-2 text-center text-sm font-semibold text-brand-plum";
+    "rounded-[14px] border-2 border-dashed border-brand-dash bg-white/70 px-3 py-2 text-center text-small font-semibold text-brand-plum";
   if (!turn.correct) {
     return (
       <p
@@ -1002,10 +1002,10 @@ function TerminalPanel({
         data-testid="marhala-exhausted"
         role="status"
       >
-        <p className="font-display text-lg font-black text-[hsl(var(--brand-navy))]">
+        <p className="font-display text-lead font-black text-[hsl(var(--brand-navy))]">
           خلصت الأسئلة الجديدة لهالتحدي
         </p>
-        <p className="text-sm font-semibold text-brand-slate">
+        <p className="text-small font-semibold text-brand-slate">
           انتهى السباق بدون فائز، وما انحسبت نقطة لهالتحدي.
         </p>
       </div>
@@ -1020,11 +1020,11 @@ function TerminalPanel({
       data-testid="marhala-finished"
       role="status"
     >
-      <p className="text-sm font-bold text-[hsl(var(--brand-navy))]">
+      <p className="text-small font-bold text-[hsl(var(--brand-navy))]">
         وصلوا المحطة{" "}
         <span className="akwaan-numeral">{MARHALA_FINISH_POSITION}</span>
       </p>
-      <p className="font-display text-3xl font-black text-[hsl(var(--brand-navy))]">
+      <p className="font-display text-h2 font-black text-[hsl(var(--brand-navy))]">
         {result?.winnerTeamId
           ? `فوز ${teamName(result.winnerTeamId)}`
           : "انتهى السباق"}

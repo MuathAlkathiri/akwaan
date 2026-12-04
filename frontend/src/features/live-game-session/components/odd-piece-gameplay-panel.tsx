@@ -12,11 +12,11 @@ import { ChallengeCountdown } from "../match/components/challenge-countdown";
 import { countdownThresholdsForWindow } from "../match/components/countdown-urgency";
 
 const GOLD_ACTION =
-  "inline-flex min-h-[60px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-7 font-display text-xl font-black text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] disabled:shadow-none";
+  "inline-flex min-h-[60px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-7 font-display text-h3 font-black text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] disabled:shadow-none";
 const TEAM_ROW =
   "flex items-center justify-between gap-2.5 rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] px-4 py-3.5";
 const TOGGLE =
-  "inline-flex min-h-9 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-4 text-sm font-bold";
+  "inline-flex min-h-9 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-4 text-small font-bold";
 const TOGGLE_ON = "bg-[hsl(var(--brand-gold))]";
 
 /** «نقطة», «نقطتين», «3 نقاط» — never «2 نقاط». */
@@ -244,7 +244,7 @@ function OddPieceHotspotGameplayPanel({
                 <HotspotImageSurface image={image} onTap={() => undefined} />
               </div>
             ) : (
-              <p className="w-full rounded-[20px] border-2 border-dashed border-brand-dash bg-brand-wash p-10 text-center text-lg font-bold">
+              <p className="w-full rounded-[20px] border-2 border-dashed border-brand-dash bg-brand-wash p-10 text-center text-lead font-bold">
                 الصورة مو متوفرة الحين
               </p>
             )}
@@ -262,12 +262,12 @@ function OddPieceHotspotGameplayPanel({
                   />
                 )}
               <h2
-                className="font-display text-2xl font-black"
+                className="font-display text-h3 font-black"
                 data-testid="odd-piece-v2-prompt"
               >
                 {view.prompt}
               </h2>
-              <p className="text-base leading-prose text-brand-slate">
+              <p className="text-body leading-prose text-brand-slate">
                 {view.phase === "answering"
                   ? "عندهم 5 ثواني يلمسون فيها القطعة من الجوال. أول لمسة هي الإجابة."
                   : "في الصورة قطعة مو منها. تناقشوا، وأول فريق يضغط «جاوب» ياخذ الفرصة."}
@@ -290,7 +290,7 @@ function OddPieceHotspotGameplayPanel({
                       : "bg-white",
                   )}
                 >
-                  <span className="inline-flex items-center gap-2 font-display text-xl font-extrabold">
+                  <span className="inline-flex items-center gap-2 font-display text-h3 font-extrabold">
                     <TeamDot className={dotOf(teamId)} />
                     {teamName(teamId)}
                   </span>
@@ -301,7 +301,7 @@ function OddPieceHotspotGameplayPanel({
               );
             })}
 
-            <p className="text-center text-sm text-brand-slate">
+            <p className="text-center text-small text-brand-slate">
               {view.phase === "answering"
                 ? "لو ما صابوها، الفرصة تروح للفريق الثاني."
                 : "الصورة نفسها في جوالاتكم، وتقدرون تكبّرونها."}
@@ -381,7 +381,7 @@ function HotspotPresentationGate({
           />
         </div>
       ) : null}
-      <p className="text-lg font-bold text-brand-slate">
+      <p className="text-lead font-bold text-brand-slate">
         {error
           ? "ما قدرنا نحمّل الصورة. نحاول مرة ثانية…"
           : "نجهّز الصورة للكل…"}
@@ -481,14 +481,14 @@ function OddPieceHotspotPhoneController({
             className="flex items-center justify-between gap-2.5 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 py-2.5"
             data-testid="odd-piece-v2-phone-tap-bar"
           >
-            <span className="font-display text-xl font-black">
+            <span className="font-display text-h3 font-black">
               المس القطعة الدخيلة
             </span>
             <span
               role="timer"
               aria-label={`باقي ${seconds} ثواني`}
               dir="ltr"
-              className="akwaan-numeral text-3xl font-bold leading-none"
+              className="akwaan-numeral text-h2 font-bold leading-none"
             >
               {seconds} ث
             </span>
@@ -514,7 +514,7 @@ function OddPieceHotspotPhoneController({
         )}
         {view.phase === "open" && (
           <>
-            <p className="text-sm leading-ui text-brand-slate">
+            <p className="text-small leading-ui text-brand-slate">
               {!view.canClaim ? (
                 "راحت فرصتكم في هالصورة."
               ) : mayAct ? (
@@ -662,7 +662,7 @@ function HotspotResolution({
         data-testid="odd-piece-v2-split-comparison"
       >
         <div className="flex flex-col gap-2">
-          <p className="text-base font-extrabold">المعدّلة</p>
+          <p className="text-body font-extrabold">المعدّلة</p>
           <HotspotImageSurface
             image={modifiedImage}
             onTap={() => undefined}
@@ -671,7 +671,7 @@ function HotspotResolution({
           />
         </div>
         <div className="flex flex-col gap-2">
-          <p className="text-base font-extrabold">الأصلية</p>
+          <p className="text-body font-extrabold">الأصلية</p>
           <HotspotImageSurface
             image={originalImage}
             onTap={() => undefined}
@@ -682,7 +682,7 @@ function HotspotResolution({
     ) : mode === "original" && originalImage ? (
       <div className="flex w-full flex-col gap-2">
         {/* On the phone the toggle above already names the picture. */}
-        {!compact && <p className="text-base font-extrabold">الأصلية</p>}
+        {!compact && <p className="text-body font-extrabold">الأصلية</p>}
         <HotspotImageSurface
           image={originalImage}
           onTap={() => undefined}
@@ -691,7 +691,7 @@ function HotspotResolution({
       </div>
     ) : modifiedImage ? (
       <div className="flex w-full flex-col gap-2">
-        {!compact && <p className="text-base font-extrabold">المعدّلة</p>}
+        {!compact && <p className="text-body font-extrabold">المعدّلة</p>}
         <HotspotImageSurface
           image={modifiedImage}
           onTap={() => undefined}
@@ -715,8 +715,8 @@ function HotspotResolution({
         </span>
         <span
           className={cn(
-            "font-display font-black leading-tight",
-            compact ? "text-2xl" : "text-h2",
+            "font-display font-black leading-heading",
+            compact ? "text-h3" : "text-h2",
           )}
         >
           {reveal?.intruderPartLabel}
@@ -724,7 +724,7 @@ function HotspotResolution({
         <span
           className={cn(
             "text-brand-slate",
-            compact ? "text-sm leading-ui" : "text-body",
+            compact ? "text-small leading-ui" : "text-body",
           )}
         >
           السيارة <bdi>{reveal?.targetVehicleLabel}</bdi>، والقطعة مأخوذة من{" "}
@@ -745,7 +745,7 @@ function HotspotResolution({
                 : "bg-white",
             )}
           >
-            <span className="inline-flex items-center gap-2 font-display text-xl font-extrabold">
+            <span className="inline-flex items-center gap-2 font-display text-h3 font-extrabold">
               <TeamDot className={dotOf(teamId)} />
               {teamName(teamId)}
             </span>
@@ -770,12 +770,12 @@ function HotspotResolution({
 
       {result && (
         <div className="flex flex-col gap-2 rounded-[18px] border-2 border-[hsl(var(--brand-navy))] bg-white px-4 py-3 text-center">
-          <p className="font-display text-lg font-extrabold">
+          <p className="font-display text-lead font-extrabold">
             {result.tie
               ? "متعادلين للحين"
               : `${teamName(result.winnerTeamId ?? undefined)} متقدمين`}
           </p>
-          <div className="flex flex-wrap justify-center gap-2 text-sm font-bold">
+          <div className="flex flex-wrap justify-center gap-2 text-small font-bold">
             {Object.entries(result.points).map(([teamId, points]) => (
               <span
                 key={teamId}
@@ -788,7 +788,7 @@ function HotspotResolution({
           </div>
           {!result.tie && (
             <p
-              className="text-sm font-bold text-brand-slate"
+              className="text-small font-bold text-brand-slate"
               data-testid="odd-piece-v2-mechanic-point"
             >
               الفايز بالتحدي ياخذ <bdi dir="ltr">+1</bdi> نقطة
@@ -1056,7 +1056,7 @@ function HotspotImageSurface({
         )}
       </div>
       {instruction !== undefined && (
-        <div className="flex min-h-9 items-center justify-between gap-2 text-sm font-bold text-brand-slate">
+        <div className="flex min-h-9 items-center justify-between gap-2 text-small font-bold text-brand-slate">
           <span>{instruction}</span>
           {transform.scale > 1 && (
             <button
@@ -1083,7 +1083,7 @@ function PhoneStatus({
 }) {
   return (
     <p
-      className="flex flex-1 items-center justify-center px-4 text-lg font-bold text-brand-slate"
+      className="flex flex-1 items-center justify-center px-4 text-lead font-bold text-brand-slate"
       data-testid={testId}
     >
       {children}

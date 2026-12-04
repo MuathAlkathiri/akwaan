@@ -125,7 +125,7 @@ export function ContentItemSection({ worldId }: { worldId: string }) {
             data-testid={`${dimension.key}-difficulty-controls`}
           >
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm text-muted-foreground">
+              <span className="text-small text-muted-foreground">
                 الصعوبة — {dimension.mechanicName}
               </span>
               <Button

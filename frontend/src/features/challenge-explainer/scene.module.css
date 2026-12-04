@@ -30,6 +30,8 @@
 }
 
 .counter {
+  flex: none;
+  white-space: nowrap;
   font-weight: 700;
 }
 

@@ -174,7 +174,7 @@ export function MovingXoPhonePanel({
       {phase === "answering" && view.question && mayAnswer && (
         <div className="flex min-h-0 flex-1 flex-col gap-3.5">
           <div className="flex items-center justify-between gap-2.5">
-            <span className="text-sm font-bold text-brand-plum">
+            <span className="text-small font-bold text-brand-plum">
               جاوبوا صح عشان تلعبون حركتكم
             </span>
             {timer}
@@ -209,7 +209,7 @@ export function MovingXoPhonePanel({
                     aria-label="الإجابة"
                     autoComplete="off"
                     enterKeyHint="send"
-                    className="min-h-[60px] rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-center text-xl font-bold text-[hsl(var(--brand-navy))] outline-none focus-visible:border-[hsl(var(--brand-gold))] focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))]"
+                    className="min-h-[60px] rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-center text-h3 font-bold text-[hsl(var(--brand-navy))] outline-none focus-visible:border-[hsl(var(--brand-gold))] focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))]"
                   />
                 </div>
                 <button
@@ -258,12 +258,12 @@ export function MovingXoPhonePanel({
       {phase === "placement" && mayPlace && (
         <div className="flex min-h-0 flex-1 flex-col items-center gap-3.5">
           <div className="flex w-full items-center justify-between gap-2.5">
-            <span className="inline-flex min-h-8 -rotate-3 items-center rounded-[10px] border-[3px] border-brand-navy bg-sem-success px-3 text-sm font-extrabold text-foreground">
+            <span className="inline-flex min-h-8 -rotate-3 items-center rounded-[10px] border-[3px] border-brand-navy bg-sem-success px-3 text-small font-extrabold text-foreground">
               جاوبتوا صح
             </span>
             {timer}
           </div>
-          <h1 className="text-center font-display text-2xl font-black text-[hsl(var(--brand-navy))]">
+          <h1 className="text-center font-display text-h3 font-black text-[hsl(var(--brand-navy))]">
             اختاروا خانتكم
           </h1>
           <MovingXoBoard
@@ -282,7 +282,7 @@ export function MovingXoPhonePanel({
             }}
             disabled={!live || Boolean(sending)}
           />
-          <p className="text-center text-sm leading-relaxed text-brand-plum">
+          <p className="text-center text-small leading-prose text-brand-plum">
             {view.decisivePhase
               ? "الحسم: كل علامة تحطونها تبقى في مكانها."
               : movingCell !== undefined
@@ -293,7 +293,7 @@ export function MovingXoPhonePanel({
             <p
               role="status"
               data-testid="moving-xo-placement-pending"
-              className="mt-auto flex min-h-[62px] items-center justify-center gap-2 text-sm font-bold text-brand-slate"
+              className="mt-auto flex min-h-[62px] items-center justify-center gap-2 text-small font-bold text-brand-slate"
             >
               <Loader2 className="size-4 animate-spin" aria-hidden />
               نحط علامتكم…
@@ -332,7 +332,7 @@ export function MovingXoPhonePanel({
 
 /** The one gold action a phone screen ends on. */
 const GOLD_ACTION =
-  "min-h-[62px] rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 font-display text-xl font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform duration-fast active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_3px_0_hsl(var(--brand-navy))] disabled:cursor-not-allowed disabled:opacity-55 disabled:shadow-none";
+  "min-h-[62px] rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform duration-fast active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_3px_0_hsl(var(--brand-navy))] disabled:cursor-not-allowed disabled:opacity-55 disabled:shadow-none";
 
 function PendingPhone() {
   return (
@@ -345,7 +345,7 @@ function PendingPhone() {
         className="size-6 animate-spin text-[hsl(var(--brand-navy))]"
         aria-hidden
       />
-      <p className="font-display text-lg font-extrabold text-[hsl(var(--brand-navy))]">
+      <p className="font-display text-lead font-extrabold text-[hsl(var(--brand-navy))]">
         نجهّز اللغز…
       </p>
     </div>
@@ -362,10 +362,10 @@ function SentState({ label }: { label: string }) {
       <span className="grid size-14 place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))]">
         <Check className="size-7 text-[hsl(var(--brand-navy))]" aria-hidden />
       </span>
-      <p className="font-display text-lg font-extrabold text-[hsl(var(--brand-navy))]">
+      <p className="font-display text-lead font-extrabold text-[hsl(var(--brand-navy))]">
         {label}
       </p>
-      <p className="text-sm font-semibold text-brand-slate">ننتظر النتيجة…</p>
+      <p className="text-small font-semibold text-brand-slate">ننتظر النتيجة…</p>
     </div>
   );
 }
@@ -389,12 +389,12 @@ function WaitingPhone({
       data-testid={testId}
       className="flex min-h-0 flex-1 flex-col justify-center gap-4"
     >
-      <p className="text-center font-display text-xl font-extrabold text-[hsl(var(--brand-navy))]">
+      <p className="text-center font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
         {title}
       </p>
       {children}
       {body && (
-        <p className="text-center text-sm font-semibold leading-relaxed text-brand-slate">
+        <p className="text-center text-small font-semibold leading-prose text-brand-slate">
           {body}
         </p>
       )}
@@ -437,7 +437,7 @@ function PhoneTerminal({
         )}
         data-testid="moving-xo-phone-terminal"
       >
-        <p className="font-display text-xl font-black text-[hsl(var(--brand-navy))]">
+        <p className="font-display text-h3 font-black text-[hsl(var(--brand-navy))]">
           {outcome === "win"
             ? `فوز ${winner?.name ?? "الفريق"}`
             : outcome === "draw"

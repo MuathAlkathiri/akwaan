@@ -69,7 +69,7 @@ export function MatchScoreHud({
               data-team-id={team.id}
               data-active={isActive || undefined}
               className={cn(
-                "flex min-h-11 min-w-0 items-center gap-1.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-2.5 sm:min-h-[3.25rem] sm:gap-2 sm:px-3 xl:gap-3 xl:px-4",
+                "flex min-h-11 min-w-0 items-center gap-1 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-2 sm:min-h-[3.25rem] sm:gap-2 sm:px-3 xl:gap-3 xl:px-4",
                 // The side on turn is lifted off the page; the other lies flat.
                 isActive &&
                   "bg-brand-lavender shadow-[4px_5px_0_hsl(var(--brand-navy))]",
@@ -137,7 +137,8 @@ export function MatchScoreHud({
         data-testid="hud-vs"
         aria-hidden
         dir="ltr"
-        className="order-2 shrink-0 px-0.5 font-display text-xs font-extrabold text-brand-bronze sm:text-lg"
+        // On a phone the two pills fill the row; VS would push them over each other.
+        className="order-2 shrink-0 px-0.5 font-display text-small font-extrabold text-brand-bronze max-sm:hidden sm:text-lead"
       >
         VS
       </span>
@@ -175,7 +176,7 @@ function DoubleAffordance({
       <span
         data-testid="hud-double-armed"
         aria-label={`الدبل مفعّل لفريق ${teamName}`}
-        className="shrink-0 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-2 py-0.5 text-xs font-extrabold leading-none text-[hsl(var(--brand-navy))] sm:text-sm"
+        className="shrink-0 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-2 py-0.5 text-small font-extrabold leading-none text-[hsl(var(--brand-navy))]"
         dir="ltr"
       >
         2×
@@ -205,7 +206,7 @@ function DoubleAffordance({
         title="استخدام الدبل"
         disabled={pending}
         onClick={onArm}
-        className="rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2 py-0.5 text-xs font-extrabold leading-none text-[hsl(var(--brand-navy))] transition hover:bg-[hsl(var(--brand-gold))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-purple))] disabled:opacity-40 sm:text-sm"
+        className="rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2 py-0.5 text-small font-extrabold leading-none text-[hsl(var(--brand-navy))] transition hover:bg-[hsl(var(--brand-gold))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-purple))] disabled:opacity-40"
         dir="ltr"
       >
         2×

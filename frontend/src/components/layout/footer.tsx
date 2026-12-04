@@ -94,7 +94,7 @@ export function Footer() {
                 <a
                   href={`mailto:${SUPPORT_EMAIL}`}
                   dir="ltr"
-                  className="inline-block rounded-sm text-small text-[hsl(var(--brand-navy)/.72)] transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2"
+                  className="inline-block rounded-sm text-small text-[hsl(var(--brand-navy)/.72)] max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2"
                 >
                   {SUPPORT_EMAIL}
                 </a>
@@ -129,7 +129,7 @@ function FooterNav({
       >
         {title}
       </h2>
-      <ul className="mt-3 list-none space-y-2.5">{children}</ul>
+      <ul className="mt-3 list-none space-y-2.5 max-lg:mt-1 max-lg:space-y-0">{children}</ul>
     </nav>
   );
 }
@@ -149,7 +149,7 @@ function FooterLink({
       onClick={(event) =>
         href.includes("#") ? smoothScrollToHash(event, href) : undefined
       }
-      className="inline-block rounded-sm text-small text-[hsl(var(--brand-navy)/.72)] transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2"
+      className="inline-block rounded-sm text-small text-[hsl(var(--brand-navy)/.72)] max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2"
     >
       {children}
     </Link>

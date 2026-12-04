@@ -59,12 +59,12 @@ export function MatchConnectionBanner({ phone = false }: { phone?: boolean }) {
         data-testid="match-disconnect-strip"
         className="fixed inset-x-3 top-3 z-50 mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-0.5 rounded-[18px] border-2 border-white bg-[hsl(var(--brand-navy))] px-5 py-3 text-center text-white shadow-[4px_5px_0_hsl(var(--brand-gold))]"
       >
-        <span className="text-base font-extrabold">
+        <span className="text-body font-extrabold">
           {phone
             ? "انقطع اتصالك، نحاول نرجّعك…"
             : "انقطع اتصال الشاشة، نحاول نرجّعه…"}
         </span>
-        <span className="text-sm font-semibold text-[hsl(var(--brand-gold))]">
+        <span className="text-small font-semibold text-[hsl(var(--brand-gold))]">
           {phone
             ? "مكانك في الفريق محفوظ."
             : "المباراة محفوظة، وما راح شي. لا تحدّثون الصفحة."}
@@ -88,7 +88,7 @@ export function MatchConnectionBanner({ phone = false }: { phone?: boolean }) {
       {...(error?.code ? { "data-error-code": error.code } : {})}
       // A strip, not a screen: the last screen stays where it was, and what is
       // safe is said before what to do.
-      className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] bg-[hsl(var(--brand-navy))] px-5 py-3 text-base font-bold text-white"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] bg-[hsl(var(--brand-navy))] px-5 py-3 text-body font-bold text-white"
     >
       <span className="flex items-center gap-2">
         <AlertTriangle className="size-5 text-warning" aria-hidden />

@@ -53,7 +53,7 @@ function pointsLabel(count: number) {
 
 const NAVY_BORDER = "border-[3px] border-[hsl(var(--brand-navy))]";
 const PILL =
-  "inline-flex min-h-[60px] items-center justify-center rounded-full px-7 font-display text-xl font-extrabold transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:shadow-none";
+  "inline-flex min-h-[60px] items-center justify-center rounded-full px-7 font-display text-h3 font-extrabold transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:shadow-none";
 const GOLD_PILL = cn(
   PILL,
   NAVY_BORDER,
@@ -211,7 +211,7 @@ export function ComboGameplayPanel({
         title={context.title ?? COMBO_CHALLENGE_NAME}
         aside={
           view.phase === "completed" ? null : (
-            <span className="inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap rounded-full border-2 border-white bg-[hsl(var(--brand-gold))] px-[18px] text-lg font-extrabold text-[hsl(var(--brand-navy))]">
+            <span className="inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap rounded-full border-2 border-white bg-[hsl(var(--brand-gold))] px-[18px] text-lead font-extrabold text-[hsl(var(--brand-navy))]">
               <TeamDot className={dotOf(view.activeTeamId)} />
               جولة {activeName}
             </span>
@@ -246,7 +246,7 @@ export function ComboGameplayPanel({
             <div className="flex flex-wrap items-center justify-between gap-4">
               {view.forcedQuestion ? (
                 <p
-                  className="inline-flex min-h-11 -rotate-2 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 font-display text-xl font-black"
+                  className="inline-flex min-h-11 -rotate-2 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 font-display text-h3 font-black"
                   data-testid="combo-forced-banner"
                 >
                   سؤال إجباري · ما فيه تثبيت
@@ -255,7 +255,7 @@ export function ComboGameplayPanel({
                     : ""}
                 </p>
               ) : (
-                <span className="text-lg font-bold text-brand-slate">
+                <span className="text-lead font-bold text-brand-slate">
                   السؤال {view.questionNumber} من {view.questionsPerRun}
                 </span>
               )}
@@ -273,7 +273,7 @@ export function ComboGameplayPanel({
               </h2>
               {view.assignedParticipantId && (
                 <p
-                  className="text-lg font-bold text-brand-slate"
+                  className="text-lead font-bold text-brand-slate"
                   data-testid="combo-turn-holder"
                 >
                   الجوال مع <bdi>{holderName}</bdi>
@@ -306,7 +306,7 @@ export function ComboGameplayPanel({
                 </button>
               </div>
             ) : (
-              <p className="text-lg font-bold text-brand-slate">
+              <p className="text-lead font-bold text-brand-slate">
                 {`${activeName} يجاوبون الحين…`}
               </p>
             )}
@@ -325,14 +325,14 @@ export function ComboGameplayPanel({
                 >
                   فعّل كسر الكومبو
                 </button>
-                <p className="text-base font-bold text-brand-slate">
+                <p className="text-body font-bold text-brand-slate">
                   شحنة وحدة بس، وما يدرون إلا بعد ما يجاوبون.
                 </p>
               </div>
             )}
             {view.ownComboBreakArmed && (
               <p
-                className="rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-4 py-3 text-lg font-bold"
+                className="rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-4 py-3 text-lead font-bold"
                 data-testid="combo-armed-acknowledgement"
               >
                 فعّلتوا الكسر. يبان لهم بس لو جاوبوا هالسؤال صح.
@@ -347,7 +347,7 @@ export function ComboGameplayPanel({
             )}
             data-testid="combo-decision"
           >
-            <span className="inline-flex min-h-10 -rotate-3 items-center self-start rounded-[10px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-mint px-4 text-lg font-extrabold">
+            <span className="inline-flex min-h-10 -rotate-3 items-center self-start rounded-[10px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-mint px-4 text-lead font-extrabold">
               جاوبوا صح ·{" "}
               <bdi dir="ltr" className="ms-1">
                 +{view.lastQuestionReveal?.earned ?? 1}
@@ -471,8 +471,8 @@ function ComboChoice({
 }) {
   const body = (
     <>
-      <span className="font-display text-4xl font-black">{title}</span>
-      <span className="text-lg leading-prose">{line}</span>
+      <span className="font-display text-h2 font-black">{title}</span>
+      <span className="text-lead leading-prose">{line}</span>
     </>
   );
   const className = cn(
@@ -535,7 +535,7 @@ function ComboLadder({
     >
       <div className="flex items-center justify-between rounded-[18px] bg-[hsl(var(--brand-navy))] px-4 py-3 text-white">
         <span className="flex flex-col">
-          <span className="text-sm font-semibold text-[hsl(var(--brand-gold))]">
+          <span className="text-small font-semibold text-[hsl(var(--brand-gold))]">
             رصيد على المحك
           </span>
           <span className="text-small">يروح كله لو غلطتوا</span>
@@ -567,16 +567,16 @@ function ComboLadder({
                   "border-2 border-dashed border-brand-dash bg-white",
               )}
             >
-              <span className="font-display text-xl font-extrabold">
+              <span className="font-display text-h3 font-extrabold">
                 السؤال {step}
               </span>
               {isDone && (
-                <span dir="ltr" className="text-base font-extrabold">
+                <span dir="ltr" className="text-body font-extrabold">
                   {everyStepPaidOne ? "+1 ✓" : "✓"}
                 </span>
               )}
               {isCurrent && (
-                <span className="text-sm font-extrabold">
+                <span className="text-small font-extrabold">
                   {forced ? (
                     <>
                       إجباري · <bdi dir="ltr">+2</bdi>
@@ -593,7 +593,7 @@ function ComboLadder({
 
       {opponent && (
         <div
-          className="mt-auto flex items-center justify-between gap-2 rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3.5 py-2.5 text-sm font-bold"
+          className="mt-auto flex items-center justify-between gap-2 rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3.5 py-2.5 text-small font-bold"
           data-testid={`combo-charge-${opponent.id}`}
         >
           <span className="inline-flex items-center gap-2">
@@ -680,10 +680,10 @@ function PhoneComboController({
               className="flex shrink-0 items-center justify-between rounded-2xl bg-[hsl(var(--brand-navy))] px-4 py-3 text-white"
               data-testid="combo-phone-balance"
             >
-              <span className="text-sm font-bold text-[hsl(var(--brand-gold))]">
+              <span className="text-small font-bold text-[hsl(var(--brand-gold))]">
                 رصيدكم على المحك
               </span>
-              <span className="akwaan-numeral text-4xl font-bold leading-none">
+              <span className="akwaan-numeral text-h2 font-bold leading-none">
                 {comboStreakPoints(view)}
               </span>
             </div>
@@ -703,13 +703,13 @@ function PhoneComboController({
             data-testid="combo-phone-coaching"
             role="status"
           >
-            <p className="text-lg font-black">
+            <p className="text-lead font-black">
               دوركم — الجوال مع <bdi>{holderName}</bdi>
             </p>
-            <h2 className="font-display text-xl font-black leading-relaxed">
+            <h2 className="font-display text-h3 font-black leading-prose">
               <BidiText>{comboPromptText(view)}</BidiText>
             </h2>
-            <p className="text-sm font-bold text-brand-slate">
+            <p className="text-small font-bold text-brand-slate">
               تشاوروا في الإجابة، والإرسال من جواله.
             </p>
           </section>
@@ -723,7 +723,7 @@ function PhoneComboController({
             <div className="flex flex-1 flex-col justify-center gap-3.5">
               {view.forcedQuestion && (
                 <p
-                  className="mx-auto inline-flex min-h-[34px] items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-sm font-extrabold"
+                  className="mx-auto inline-flex min-h-[34px] items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-small font-extrabold"
                   data-testid="combo-phone-forced"
                 >
                   سؤال إجباري · ما فيه تثبيت
@@ -780,11 +780,11 @@ function PhoneComboController({
             ) : holds ? (
               <>
                 <div className="flex flex-1 flex-col items-center justify-center gap-2">
-                  <p className="font-display text-3xl font-black">
+                  <p className="font-display text-h2 font-black">
                     نوقف ولا نكمل؟
                   </p>
                   {view.questionNumber < view.questionsPerRun && (
-                    <p className="text-sm text-brand-slate">
+                    <p className="text-small text-brand-slate">
                       السؤال الجاي: {view.questionNumber + 1} من{" "}
                       {view.questionsPerRun}
                     </p>
@@ -802,10 +802,10 @@ function PhoneComboController({
                       )}
                       data-testid="combo-phone-cash-out"
                     >
-                      <span className="font-display text-2xl font-black">
+                      <span className="font-display text-h3 font-black">
                         {sending === "cash-out" ? "نثبّت…" : "ثبّت"}
                       </span>
-                      <span className="text-sm leading-ui">
+                      <span className="text-small leading-ui">
                         خذوا {pointsLabel(comboStreakPoints(view))} وانهوا
                         جولتكم
                       </span>
@@ -819,10 +819,10 @@ function PhoneComboController({
                       className={cn(PHONE_CHOICE, "bg-white")}
                       data-testid="combo-phone-continue"
                     >
-                      <span className="font-display text-2xl font-black">
+                      <span className="font-display text-h3 font-black">
                         {sending === "continue" ? "نكمّل…" : "كمّل"}
                       </span>
-                      <span className="text-sm leading-ui">
+                      <span className="text-small leading-ui">
                         الرصيد كله على المحك
                       </span>
                     </button>
@@ -843,7 +843,7 @@ function PhoneComboController({
             data-testid="combo-phone-break-reveal"
           >
             <div className="flex flex-1 flex-col items-center justify-center gap-3">
-              <span className="inline-flex min-h-[34px] -rotate-3 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-sm font-extrabold">
+              <span className="inline-flex min-h-[34px] -rotate-3 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-small font-extrabold">
                 كسر الكومبو!
               </span>
               <p className="font-display text-h3 font-black">
@@ -875,7 +875,7 @@ function PhoneComboController({
                 </button>
               </MobileActionArea>
             ) : (
-              <p className="pb-2 text-sm font-bold text-brand-slate">
+              <p className="pb-2 text-small font-bold text-brand-slate">
                 {view.isActiveTeam ? "ننتظر زميلكم يبدأ…" : "ننتظرهم يبدأون…"}
               </p>
             )}
@@ -890,7 +890,7 @@ function PhoneComboController({
             {view.canArmComboBreak && can("arm-combo-break") ? (
               <>
                 <div className="flex flex-1 flex-col items-center justify-center gap-3">
-                  <span className="inline-flex min-h-[34px] items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-sm font-extrabold">
+                  <span className="inline-flex min-h-[34px] items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-small font-extrabold">
                     عندكم شحنة وحدة
                   </span>
                   <p className="font-display text-h2 font-black">
@@ -942,7 +942,7 @@ function PhoneComboController({
           >
             {broken ? (
               <>
-                <p className="font-display text-3xl font-black">
+                <p className="font-display text-h2 font-black">
                   انكسر الكومبو
                 </p>
                 <p className="font-bold text-brand-slate">
@@ -951,15 +951,15 @@ function PhoneComboController({
               </>
             ) : latestRun ? (
               <>
-                <p className="font-display text-2xl font-black">انحفظ الرصيد</p>
-                <p className="akwaan-numeral inline-flex min-w-20 justify-center rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 py-2 text-4xl font-bold shadow-[4px_5px_0_hsl(var(--brand-navy))]">
+                <p className="font-display text-h3 font-black">انحفظ الرصيد</p>
+                <p className="akwaan-numeral inline-flex min-w-20 justify-center rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 py-2 text-h2 font-bold shadow-[4px_5px_0_hsl(var(--brand-navy))]">
                   {latestRun.bankedPoints}
                 </p>
               </>
             ) : (
-              <p className="font-display text-xl font-black">انتهى التحدي</p>
+              <p className="font-display text-h3 font-black">انتهى التحدي</p>
             )}
-            <p className="text-sm font-bold text-brand-slate">
+            <p className="text-small font-bold text-brand-slate">
               {view.phase === "completed"
                 ? "شوفوا النتيجة على الشاشة"
                 : "ننتظر الجولة الجاية…"}
@@ -973,7 +973,7 @@ function PhoneComboController({
 
 function PhoneWaiting({ children }: { children: React.ReactNode }) {
   return (
-    <p className="flex flex-1 items-center justify-center px-4 text-lg font-bold text-brand-slate">
+    <p className="flex flex-1 items-center justify-center px-4 text-lead font-bold text-brand-slate">
       {children}
     </p>
   );
@@ -1015,18 +1015,18 @@ function RunRecap({
               className="flex flex-col items-center gap-1.5 rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] bg-white p-5"
               data-testid={`combo-recap-${teamId}`}
             >
-              <p className="inline-flex items-center gap-2.5 font-display text-xl font-extrabold">
+              <p className="inline-flex items-center gap-2.5 font-display text-h3 font-extrabold">
                 <TeamDot className={dotOf(teamId)} />
                 {teamName(teamId)}
               </p>
               <p className="akwaan-numeral text-numeral font-bold">
                 {run ? run.bankedPoints : "—"}
               </p>
-              <p className="text-base font-bold text-brand-slate">
+              <p className="text-body font-bold text-brand-slate">
                 {run ? describeComboRunEnd(run) : "ما لعبوا للحين"}
               </p>
               {run?.brokenByTeamId ? (
-                <p className="text-base font-bold">
+                <p className="text-body font-bold">
                   {`على يد ${teamName(run.brokenByTeamId)}`}
                 </p>
               ) : null}
@@ -1037,7 +1037,7 @@ function RunRecap({
 
       {finished && view.result ? (
         <p
-          className="font-display text-3xl font-black"
+          className="font-display text-h2 font-black"
           data-testid="combo-result"
         >
           {view.result.tie

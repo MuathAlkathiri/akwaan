@@ -33,7 +33,7 @@ import {
 } from "../match/ekshifni.presentation";
 
 const GOLD_ACTION =
-  "inline-flex min-h-[62px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-7 font-display text-xl font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] disabled:shadow-none";
+  "inline-flex min-h-[62px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-7 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] disabled:shadow-none";
 const TEAM_ROW =
   "flex items-center justify-between gap-2.5 rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 py-3";
 
@@ -76,7 +76,7 @@ function RegionNumbers({
               aria-label={`اكشف المنطقة ${region.number}`}
               data-testid={`ekshifni-pick-${region.number}`}
               className={cn(
-                "akwaan-numeral h-16 w-full rounded-2xl text-2xl font-bold",
+                "akwaan-numeral h-16 w-full rounded-2xl text-h3 font-bold",
                 region.revealed
                   ? shut
                   : "border-[3px] border-[hsl(var(--brand-navy))] bg-white",
@@ -88,7 +88,7 @@ function RegionNumbers({
             <div
               data-testid={`ekshifni-chip-${region.number}`}
               className={cn(
-                "akwaan-numeral grid h-16 place-items-center rounded-2xl text-2xl font-bold",
+                "akwaan-numeral grid h-16 place-items-center rounded-2xl text-h3 font-bold",
                 shut,
                 region.revealed && "line-through",
               )}
@@ -112,7 +112,7 @@ function ValueLadder({ current }: { current: number }) {
             key={value}
             {...(value === current ? { "aria-current": "true" as const } : {})}
             className={cn(
-              "akwaan-numeral inline-flex size-[46px] items-center justify-center rounded-full text-xl font-bold",
+              "akwaan-numeral inline-flex size-[46px] items-center justify-center rounded-full text-h3 font-bold",
               value > current &&
                 "border-[3px] border-[hsl(var(--brand-navy))] bg-white text-brand-slate line-through",
               value === current &&
@@ -254,7 +254,7 @@ export function EkshifniGameplayPanel({
           the winner out for itself. */}
       {view.result.winnerTeamId ? (
         <p
-          className="inline-flex items-center gap-2.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 py-2 font-display text-2xl font-black shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+          className="inline-flex items-center gap-2.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 py-2 font-display text-h3 font-black shadow-[4px_5px_0_hsl(var(--brand-navy))]"
           data-testid="ekshifni-recap-winner"
         >
           <TeamDot className={dotOf(view.result.winnerTeamId)} />
@@ -262,7 +262,7 @@ export function EkshifniGameplayPanel({
         </p>
       ) : (
         <p
-          className="font-display text-2xl font-black"
+          className="font-display text-h3 font-black"
           data-testid="ekshifni-tie"
         >
           تعادل! الفريقين خلصوا بنفس المجموع.
@@ -279,7 +279,7 @@ export function EkshifniGameplayPanel({
                 : "bg-white",
             )}
           >
-            <p className="inline-flex items-center gap-2.5 font-display text-xl font-extrabold">
+            <p className="inline-flex items-center gap-2.5 font-display text-h3 font-extrabold">
               <TeamDot className={dotOf(teamId)} />
               {teamName(teamId)}
             </p>
@@ -319,7 +319,7 @@ export function EkshifniGameplayPanel({
             >
               {/* The stake, not a score: «لو جاوبنا الحين، كم ناخذ؟» is the
                   whole tension of buying another region. */}
-              <span className="text-sm font-bold text-[hsl(var(--brand-gold))]">
+              <span className="text-small font-bold text-[hsl(var(--brand-gold))]">
                 قيمة الصورة الحين
               </span>
               <span className="akwaan-numeral text-h2 font-bold leading-none">
@@ -340,7 +340,7 @@ export function EkshifniGameplayPanel({
                 mayReveal &&
                 can("reveal-ekshifni-region") ? (
                   <>
-                    <p className="font-display text-lg font-extrabold">
+                    <p className="font-display text-lead font-extrabold">
                       اكشف منطقة{" "}
                       <span className="font-sans text-small font-semibold text-brand-slate">
                         الدور عليكم
@@ -358,7 +358,7 @@ export function EkshifniGameplayPanel({
                 ) : (
                   <>
                     <p
-                      className="font-display text-lg font-extrabold"
+                      className="font-display text-lead font-extrabold"
                       data-testid="ekshifni-no-initiative"
                     >
                       {view.canReveal ? (
@@ -379,7 +379,7 @@ export function EkshifniGameplayPanel({
 
               {view.canAnswer && !mayAnswer ? (
                 <p
-                  className="mt-auto rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender p-4 text-center text-base font-bold"
+                  className="mt-auto rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender p-4 text-center text-body font-bold"
                   data-testid="ekshifni-answer-teammate"
                 >
                   الإجابة من جوال <bdi>{holderName}</bdi>. عرفتوه؟ قولوا له.
@@ -394,7 +394,7 @@ export function EkshifniGameplayPanel({
                 >
                   {/* Said on the phone that cannot reveal too, because that is
                       the phone at risk of concluding the turn owns the answer. */}
-                  <p className="mt-auto font-display text-lg font-extrabold">
+                  <p className="mt-auto font-display text-lead font-extrabold">
                     عرفته؟ جاوب{" "}
                     {!view.canReveal && (
                       <span className="font-sans text-small font-semibold text-brand-slate">
@@ -430,8 +430,8 @@ export function EkshifniGameplayPanel({
                   className="mt-auto rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender p-4 text-center"
                   data-testid="ekshifni-answer-locked"
                 >
-                  <p className="text-base font-extrabold">جوابكم ما كان صح</p>
-                  <p className="mt-1 text-sm font-bold text-brand-slate">
+                  <p className="text-body font-extrabold">جوابكم ما كان صح</p>
+                  <p className="mt-1 text-small font-bold text-brand-slate">
                     ترجع لكم الإجابة بعد ما يتحرك الخصم.
                   </p>
                 </div>
@@ -459,7 +459,7 @@ export function EkshifniGameplayPanel({
         title={context.title ?? EKSHIFNI_CHALLENGE_NAME}
         aside={
           playing && view.initiativeTeamId ? (
-            <span className="inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap rounded-full border-2 border-white bg-[hsl(var(--brand-gold))] px-[18px] text-lg font-extrabold text-[hsl(var(--brand-navy))]">
+            <span className="inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap rounded-full border-2 border-white bg-[hsl(var(--brand-gold))] px-[18px] text-lead font-extrabold text-[hsl(var(--brand-navy))]">
               <TeamDot className={dotOf(view.initiativeTeamId)} />
               {teamName(view.initiativeTeamId)} يختار المنطقة
             </span>
@@ -525,7 +525,7 @@ export function EkshifniGameplayPanel({
                         <TeamDot className={dotOf(team.id)} />
                         {team.name}
                       </span>
-                      <span className="text-sm font-bold">
+                      <span className="text-small font-bold">
                         {team.id === view.answerPenaltyTeamId
                           ? "موقوفين لين يتحرك الخصم"
                           : "يقدرون يجاوبون"}
@@ -538,7 +538,7 @@ export function EkshifniGameplayPanel({
                     in the same breath. */}
                 {view.initiativeTeamId && (
                   <p
-                    className="text-center text-sm leading-ui text-brand-slate"
+                    className="text-center text-small leading-ui text-brand-slate"
                     data-testid="ekshifni-initiative"
                   >
                     {teamName(view.initiativeTeamId)} يختارون المنطقة. الإجابة

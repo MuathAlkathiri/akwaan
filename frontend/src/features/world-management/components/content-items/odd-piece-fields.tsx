@@ -51,7 +51,7 @@ export function OddPieceFields({
             }}
           />
         )}
-        <label className="block space-y-1 text-sm">
+        <label className="block space-y-1 text-small">
           <span>رابط الصورة</span>
           <Input
             value={image.url}
@@ -61,7 +61,7 @@ export function OddPieceFields({
           />
         </label>
         <div className="grid gap-2 sm:grid-cols-3">
-          <label className="space-y-1 text-xs">
+          <label className="space-y-1 text-caption">
             <span>العرض</span>
             <Input
               type="number"
@@ -73,7 +73,7 @@ export function OddPieceFields({
               dir="ltr"
             />
           </label>
-          <label className="space-y-1 text-xs">
+          <label className="space-y-1 text-caption">
             <span>الارتفاع</span>
             <Input
               type="number"
@@ -85,10 +85,10 @@ export function OddPieceFields({
               dir="ltr"
             />
           </label>
-          <label className="space-y-1 text-xs">
+          <label className="space-y-1 text-caption">
             <span>الاتجاه</span>
             <select
-              className="h-10 w-full rounded-md border bg-background px-3 text-sm"
+              className="h-10 w-full rounded-md border bg-background px-3 text-small"
               value={image.orientation}
               onChange={(event) =>
                 setV2Image(key, {
@@ -104,10 +104,10 @@ export function OddPieceFields({
           </label>
         </div>
         <div className="grid gap-2 sm:grid-cols-2">
-          <label className="space-y-1 text-xs">
+          <label className="space-y-1 text-caption">
             <span>أصل الأصل</span>
             <select
-              className="h-10 w-full rounded-md border bg-background px-3 text-sm"
+              className="h-10 w-full rounded-md border bg-background px-3 text-small"
               value={image.assetOrigin}
               onChange={(event) =>
                 setV2Image(key, {
@@ -120,7 +120,7 @@ export function OddPieceFields({
               <option value="ai-edited">تعديل موضعي بمساعدة AI</option>
             </select>
           </label>
-          <label className="space-y-1 text-xs">
+          <label className="space-y-1 text-caption">
             <span>رابط المصدر</span>
             <Input
               value={image.sourceUrl}
@@ -131,7 +131,7 @@ export function OddPieceFields({
             />
           </label>
         </div>
-        <label className="block space-y-1 text-xs">
+        <label className="block space-y-1 text-caption">
           <span>ملاحظة الحقوق (اختيارية)</span>
           <Input
             value={image.licenceNote}
@@ -142,7 +142,7 @@ export function OddPieceFields({
         </label>
         {image.assetOrigin === "ai-edited" && (
           <div className="grid gap-2 sm:grid-cols-2">
-            <label className="space-y-1 text-xs">
+            <label className="space-y-1 text-caption">
               <span>منطقة التعديل</span>
               <Input
                 value={image.editedRegion}
@@ -153,7 +153,7 @@ export function OddPieceFields({
                 dir="ltr"
               />
             </label>
-            <label className="space-y-1 text-xs">
+            <label className="space-y-1 text-caption">
               <span>نموذج التعديل</span>
               <Input
                 value={image.editModel}
@@ -186,13 +186,13 @@ export function OddPieceFields({
     >
       <div>
         <h3 className="font-bold">القطعة الدخيلة</h3>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-caption text-muted-foreground">
           صورة سيارة حقيقية فيها قطعة وحدة متغيرة (شبك، شمعات، شكمان، دركسون،
           قير…)، والفريق يحدد مكانها على الصورة.
         </p>
       </div>
       <div className="grid gap-3 md:grid-cols-2">
-        <label className="space-y-1 text-sm">
+        <label className="space-y-1 text-small">
           <span>هوية السيارة الأساسية</span>
           <Input
             value={value.targetVehicleIdentity}
@@ -203,7 +203,7 @@ export function OddPieceFields({
             dir="ltr"
           />
         </label>
-        <label className="space-y-1 text-sm">
+        <label className="space-y-1 text-small">
           <span>اسم السيارة في الكشف</span>
           <Input
             value={value.targetVehicleLabel}
@@ -216,10 +216,10 @@ export function OddPieceFields({
 
       <div className="space-y-4" data-testid="odd-piece-v2-fields">
         <div className="grid gap-3 md:grid-cols-2">
-          <label className="space-y-1 text-sm">
+          <label className="space-y-1 text-small">
             <span>الصعوبة</span>
             <select
-              className="h-10 w-full rounded-md border bg-background px-3 text-sm"
+              className="h-10 w-full rounded-md border bg-background px-3 text-small"
               value={v2.difficulty}
               onChange={(event) =>
                 setV2({
@@ -236,7 +236,7 @@ export function OddPieceFields({
               ))}
             </select>
           </label>
-          <label className="space-y-1 text-sm">
+          <label className="space-y-1 text-small">
             <span>تسامح النقر (منسوب للصورة)</span>
             <Input
               type="number"
@@ -251,7 +251,7 @@ export function OddPieceFields({
           </label>
         </div>
         <div className="grid gap-3 md:grid-cols-2">
-          <label className="space-y-1 text-sm">
+          <label className="space-y-1 text-small">
             <span>هوية السيارة الدخيلة</span>
             <Input
               value={v2.intruderVehicleIdentity}
@@ -261,7 +261,7 @@ export function OddPieceFields({
               dir="ltr"
             />
           </label>
-          <label className="space-y-1 text-sm">
+          <label className="space-y-1 text-small">
             <span>اسم السيارة الدخيلة</span>
             <Input
               value={v2.intruderVehicleLabel}
@@ -270,7 +270,7 @@ export function OddPieceFields({
               }
             />
           </label>
-          <label className="space-y-1 text-sm">
+          <label className="space-y-1 text-small">
             <span>هوية القطعة الدخيلة</span>
             <Input
               value={v2.intruderPartIdentity}
@@ -280,7 +280,7 @@ export function OddPieceFields({
               dir="ltr"
             />
           </label>
-          <label className="space-y-1 text-sm">
+          <label className="space-y-1 text-small">
             <span>اسم القطعة الدخيلة</span>
             <Input
               value={v2.intruderPartLabel}

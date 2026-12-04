@@ -69,11 +69,11 @@ export function AkwaanLoader({
           />
         </div>
         {label && (
-          <p className="font-display text-2xl font-black leading-snug">
+          <p className="font-display text-h3 font-black leading-heading">
             {label}
           </p>
         )}
-        {line && <p className="text-base text-brand-slate">{line}</p>}
+        {line && <p className="text-body text-brand-slate">{line}</p>}
         <span aria-hidden className="flex items-center gap-1.5">
           {[0, 1, 2].map((dot) => (
             <span

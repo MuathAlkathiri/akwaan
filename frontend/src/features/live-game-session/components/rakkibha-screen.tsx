@@ -64,7 +64,7 @@ export function RakkibhaScreen({
       <Card dir="rtl" className="overflow-hidden border-border">
         <CardHeader className={cn("bg-muted/50", scopeName && "pt-11")}>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle className="text-2xl font-black">
+            <CardTitle className="text-h3 font-black">
               {RAKKIBHA_CHALLENGE_NAME}
             </CardTitle>
             {!completed && (
@@ -84,7 +84,7 @@ export function RakkibhaScreen({
               return (
                 <li key={entry.teamId} data-team-status={status}>
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-lg font-black">
+                    <span className="text-lead font-black">
                       {teams.get(entry.teamId) ?? entry.teamId}
                     </span>
                     <span className="flex items-center gap-2">
@@ -117,7 +117,7 @@ export function RakkibhaScreen({
 
           {completed && (
             <div className="rounded-[var(--radius)] bg-success-subtle p-5 text-center">
-              <p className="text-xl font-black text-foreground">
+              <p className="text-h3 font-black text-foreground">
                 {result?.tie
                   ? "تعادل — لا نقطة لأي فريق"
                   : `فاز ${teams.get(String(result?.winnerTeamId)) ?? ""}`}

@@ -74,7 +74,7 @@ export function OccurrenceWorldStep({
           ))}
         </ul>
       ) : (
-        <p className="rounded-3xl border border-border bg-card p-10 text-center text-sm leading-6 text-muted-foreground">
+        <p className="rounded-3xl border border-border bg-card p-10 text-center text-small leading-ui text-muted-foreground">
           لا توجد عوالم جاهزة للعب بعد.
         </p>
       )}
@@ -136,21 +136,21 @@ function WorldChoiceCard({
       </span>
       <span className="flex flex-1 flex-col gap-2 px-5 pb-5">
         <span className="flex items-center gap-2">
-          <span className="block text-lg font-black text-foreground">
+          <span className="block text-lead font-black text-foreground">
             {world.name}
           </span>
           {repeated && (
-            <span className="rounded-full border border-primary/20 bg-primary/[0.07] px-2 py-0.5 text-xs font-black text-primary">
+            <span className="rounded-full border border-primary/20 bg-primary/[0.07] px-2 py-0.5 text-small font-black text-primary">
               مُختار في محطة أخرى
             </span>
           )}
         </span>
         {world.description && (
-          <span className="line-clamp-2 text-sm leading-6 text-muted-foreground">
+          <span className="line-clamp-2 text-small leading-ui text-muted-foreground">
             {world.description}
           </span>
         )}
-        <span className="mt-auto flex flex-wrap gap-3 pt-1 text-xs font-bold text-muted-foreground">
+        <span className="mt-auto flex flex-wrap gap-3 pt-1 text-small font-bold text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <Layers className="h-4 w-4" aria-hidden />
             <span className="akwaan-numeral">{world.scopeCount}</span>{" "}

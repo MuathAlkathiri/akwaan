@@ -57,12 +57,12 @@ export function GameplayInteractionPanel({
 
       {interaction?.prompt && (
         <div>
-          <p className="text-sm text-muted-foreground">Prompt</p>
+          <p className="text-small text-muted-foreground">Prompt</p>
           <p className="font-medium">
             {String(interaction.prompt.payload.message ?? "Prompt available")}
           </p>
           {remainingMs !== undefined && (
-            <p className="mt-2 flex items-center gap-1 text-sm">
+            <p className="mt-2 flex items-center gap-1 text-small">
               <Timer className="size-4" aria-hidden />
               {Math.ceil(remainingMs / 1000)}s remaining
             </p>
@@ -77,7 +77,7 @@ export function GameplayInteractionPanel({
             {interaction.submissions.map((submission) => (
               <li
                 key={submission.id}
-                className="flex flex-wrap items-center justify-between gap-2 text-sm"
+                className="flex flex-wrap items-center justify-between gap-2 text-small"
               >
                 <span>
                   {String(submission.payload.signal ?? "Submission")} ·{" "}
@@ -109,7 +109,7 @@ export function GameplayInteractionPanel({
       ) : null}
 
       {interaction?.outcome && (
-        <div className="rounded-lg bg-muted p-3 text-sm">
+        <div className="rounded-lg bg-muted p-3 text-small">
           Outcome: {String(interaction.outcome.payload.state ?? "resolved")}
         </div>
       )}

@@ -47,8 +47,8 @@ export function ScopeCard({ scope, onEdit, onDelete }: ScopeCardProps) {
                   key={entry.challengeTypeId}
                   className={
                     entry.ready === 0
-                      ? "inline-flex items-center gap-1 rounded-lg border border-destructive/40 bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive"
-                      : "inline-flex items-center gap-1 rounded-lg border bg-muted/40 px-2 py-0.5 text-xs font-medium text-muted-foreground"
+                      ? "inline-flex items-center gap-1 rounded-lg border border-destructive/40 bg-destructive/10 px-2 py-0.5 text-caption font-medium text-destructive"
+                      : "inline-flex items-center gap-1 rounded-lg border bg-muted/40 px-2 py-0.5 text-caption font-medium text-muted-foreground"
                   }
                 >
                   <span>{entry.displayName}</span>
@@ -89,7 +89,7 @@ export function ScopeCard({ scope, onEdit, onDelete }: ScopeCardProps) {
         satisfiedText="النطاق يمكنه استخدام تحديات اللوحة."
       />
       {Boolean(scope.compatibility?.excludedSlots?.length) && (
-        <p className="text-xs text-muted-foreground">
+        <p className="text-caption text-muted-foreground">
           مستثنى:{" "}
           {scope.compatibility.excludedSlots
             .map((slot) => slot.displayName)

@@ -237,7 +237,7 @@ export function WaitingRoom() {
         )}
         <span
           data-testid="waiting-room-count"
-          className="inline-flex min-h-12 items-center gap-2 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-lg font-bold text-[hsl(var(--brand-navy))]"
+          className="inline-flex min-h-12 items-center gap-2 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-lead font-bold text-[hsl(var(--brand-navy))]"
         >
           {players.length === 0 ? (
             "ننتظر أول لاعب"
@@ -287,9 +287,9 @@ export function WaitingRoom() {
                 (step, index) => (
                   <li
                     key={step}
-                    className="inline-flex items-center gap-2.5 whitespace-nowrap text-lg font-bold text-[hsl(var(--brand-navy))]"
+                    className="inline-flex items-center gap-2.5 whitespace-nowrap text-lead font-bold text-[hsl(var(--brand-navy))]"
                   >
-                    <span className="grid size-[34px] shrink-0 place-items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] text-base font-extrabold">
+                    <span className="grid size-[34px] shrink-0 place-items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] text-body font-extrabold">
                       {index + 1}
                     </span>
                     {step}
@@ -298,7 +298,7 @@ export function WaitingRoom() {
               )}
             </ol>
           </div>
-          <span className="mt-auto text-lg font-semibold text-brand-slate">
+          <span className="mt-auto text-lead font-semibold text-brand-slate">
             مسحة وحدة تكفي لكل المباراة.
           </span>
         </section>
@@ -331,7 +331,7 @@ export function WaitingRoom() {
                       {team.name}
                     </h2>
                     {side.length > 0 && (
-                      <span className="text-lg font-bold text-brand-slate">
+                      <span className="text-lead font-bold text-brand-slate">
                         {countLabel(side.length)}
                       </span>
                     )}
@@ -340,7 +340,7 @@ export function WaitingRoom() {
                   {side.length === 0 ? (
                     <p
                       data-testid="waiting-room-empty-side"
-                      className="grid min-h-[60px] place-items-center rounded-2xl border-2 border-dashed border-brand-dash text-lg font-semibold text-brand-plum"
+                      className="grid min-h-[60px] place-items-center rounded-2xl border-2 border-dashed border-brand-dash text-lead font-semibold text-brand-plum"
                     >
                       ننتظر اللاعبين…
                     </p>
@@ -351,7 +351,7 @@ export function WaitingRoom() {
                           key={person.id}
                           data-testid="waiting-room-player"
                           className={cn(
-                            "inline-flex min-h-[60px] items-center gap-2 rounded-full bg-white py-1 pe-2 ps-2 text-xl font-bold text-[hsl(var(--brand-navy))]",
+                            "inline-flex min-h-[60px] items-center gap-2 rounded-full bg-white py-1 pe-2 ps-2 text-h3 font-bold text-[hsl(var(--brand-navy))]",
                             STICKER.small,
                             !person.connected && "opacity-60",
                           )}
@@ -379,7 +379,7 @@ export function WaitingRoom() {
                             </span>
                           )}
                           {!person.connected && (
-                            <span className="rounded-full bg-brand-wash px-2 py-0.5 text-xs font-bold text-brand-plum">
+                            <span className="rounded-full bg-brand-wash px-2 py-0.5 text-small font-bold text-brand-plum">
                               خرج
                             </span>
                           )}
@@ -433,7 +433,7 @@ export function WaitingRoom() {
                     />
                     <label
                       htmlFor={`captain-${team.id}`}
-                      className="whitespace-nowrap text-lg font-bold text-[hsl(var(--brand-navy))]"
+                      className="whitespace-nowrap text-lead font-bold text-[hsl(var(--brand-navy))]"
                     >
                       قائد الفريق
                     </label>
@@ -450,7 +450,7 @@ export function WaitingRoom() {
                           participantId: event.target.value || null,
                         });
                       }}
-                      className="min-h-[52px] min-w-[9rem] flex-1 rounded-[14px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-lg font-semibold text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))] disabled:opacity-50"
+                      className="min-h-[52px] min-w-[9rem] flex-1 rounded-[14px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-lead font-semibold text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))] disabled:opacity-50"
                     >
                       <option value="">بدون قائد</option>
                       {side.map((person) => (
@@ -461,7 +461,7 @@ export function WaitingRoom() {
                     </select>
                     <span
                       id={`captain-hint-${team.id}`}
-                      className="text-sm text-brand-slate"
+                      className="text-small text-brand-slate"
                     >
                       بدون قائد = تناوب تلقائي
                     </span>
@@ -518,7 +518,7 @@ export function WaitingRoom() {
               <p
                 role="alert"
                 data-testid="waiting-room-failure"
-                className="rounded-2xl bg-brand-lavender px-4 py-3 text-base font-bold text-[hsl(var(--brand-navy))]"
+                className="rounded-2xl bg-brand-lavender px-4 py-3 text-body font-bold text-[hsl(var(--brand-navy))]"
               >
                 {failure}
               </p>
@@ -531,7 +531,7 @@ export function WaitingRoom() {
               data-testid="waiting-room-split"
               disabled={busy || players.length < 2}
               onClick={() => void splitThem()}
-              className="inline-flex min-h-16 items-center justify-center gap-2.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-7 text-xl font-bold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] disabled:pointer-events-none disabled:opacity-40"
+              className="inline-flex min-h-16 items-center justify-center gap-2.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-7 text-h3 font-bold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] disabled:pointer-events-none disabled:opacity-40"
             >
               <Shuffle className="size-5" aria-hidden />
               قسّمنا عشوائي

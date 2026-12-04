@@ -129,11 +129,11 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
             className="size-6 animate-spin text-disabled-foreground"
             aria-hidden
           />
-          <p className="text-sm text-muted-foreground">جارٍ استعادة التحدي…</p>
+          <p className="text-small text-muted-foreground">جارٍ استعادة التحدي…</p>
           <button
             type="button"
             onClick={() => resync?.()}
-            className="text-sm font-black text-primary underline underline-offset-4"
+            className="text-small font-black text-primary underline underline-offset-4"
           >
             حاول الآن
           </button>
@@ -157,7 +157,7 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
             {aborting ? "نلغي التحدي…" : "العودة إلى اللوحة"}
           </Button>
           {abortError && (
-            <p role="alert" className="text-sm font-bold text-foreground">
+            <p role="alert" className="text-small font-bold text-foreground">
               {abortError}
             </p>
           )}

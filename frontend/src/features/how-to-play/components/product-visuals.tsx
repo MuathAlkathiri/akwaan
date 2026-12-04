@@ -143,7 +143,7 @@ export function BoardPreview({
               <span className="min-w-0 flex-1">
                 <span
                   className={cn(
-                    "block truncate font-black leading-tight",
+                    "block truncate font-black leading-heading",
                     compact ? "text-[0.5rem]" : "text-[0.6rem] sm:text-[0.68rem]",
                     locked ? "text-disabled-foreground" : "text-foreground",
                   )}
@@ -151,7 +151,7 @@ export function BoardPreview({
                   {name}
                 </span>
                 {!compact && (
-                  <span className="block truncate text-[0.5rem] font-bold leading-tight text-muted-foreground sm:text-[0.55rem]">
+                  <span className="block truncate text-[0.5rem] font-bold leading-heading text-muted-foreground sm:text-[0.55rem]">
                     {slotStatusLabels[status]}
                   </span>
                 )}
@@ -191,7 +191,7 @@ export function PhoneScreen({ slot }: { slot: "1" | "2" }) {
           {slot === "1" ? "الفريق الأول" : "الفريق الثاني"}
         </span>
       </span>
-      <span className="w-full rounded-md border border-border bg-background px-1 py-1.5 text-center text-[0.4rem] font-bold leading-tight text-muted-foreground">
+      <span className="w-full rounded-md border border-border bg-background px-1 py-1.5 text-center text-[0.4rem] font-bold leading-heading text-muted-foreground">
         جوالك جاهز
       </span>
       <span className="h-1 w-2/3 rounded-full bg-[hsl(var(--brand-navy)/.08)]" />

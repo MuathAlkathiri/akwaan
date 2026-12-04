@@ -141,7 +141,7 @@ export function AnswerNote({
       role="status"
       data-tone={tone}
       className={cn(
-        "rounded-[14px] border-2 border-[hsl(var(--brand-navy))] px-3.5 py-2 text-center text-sm font-bold leading-relaxed text-[hsl(var(--brand-navy))]",
+        "rounded-[14px] border-2 border-[hsl(var(--brand-navy))] px-3.5 py-2 text-center text-small font-bold leading-prose text-[hsl(var(--brand-navy))]",
         tone === "rejected" ? "bg-destructive-subtle" : "bg-brand-lavender",
         className,
       )}

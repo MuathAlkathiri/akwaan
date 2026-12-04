@@ -61,7 +61,7 @@ export function Stat({
     <span
       className={cn(
         "inline-flex items-center gap-1.5 rounded-full border font-bold",
-        compact ? "px-2.5 py-1 text-xs" : "px-3 py-1.5 text-sm",
+        compact ? "px-2.5 py-1 text-small" : "px-3 py-1.5 text-small",
         tone === "brand"
           ? "border-primary/15 bg-primary/[0.07] text-primary"
           : "border-brand-navy bg-success-subtle text-foreground",

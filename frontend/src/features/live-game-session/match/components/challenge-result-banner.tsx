@@ -65,7 +65,7 @@ export function ChallengeWinnerBanner({
       )}
     >
       <div className="flex min-w-0 flex-col gap-0.5">
-        <p className="text-base font-semibold">نتيجة التحدي</p>
+        <p className="text-body font-semibold">نتيجة التحدي</p>
         <p className="inline-flex min-w-0 items-center gap-3 font-display text-display font-black leading-heading">
           {winnerId && (
             <span
@@ -134,7 +134,7 @@ export function ChallengeWinnerBanner({
               ? "challenge-result-continue-preview"
               : "challenge-result-continue"
           }
-          className="inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-navy))] px-7 font-display text-xl font-extrabold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+          className="inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-navy))] px-7 font-display text-h3 font-extrabold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
         >
           {continueAction.label}
         </button>
@@ -181,7 +181,7 @@ export function ResultRoundCard({
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-base font-bold text-brand-slate">
+        <span className="text-body font-bold text-brand-slate">
           الجولة <span className="akwaan-numeral">{round}</span>
         </span>
         {stamp && (
@@ -205,7 +205,7 @@ export function ResultRoundCard({
       {facts?.map((fact) => (
         <div key={fact.label} className="flex min-w-0 flex-col gap-0.5">
           <span className="text-small text-brand-slate">{fact.label}</span>
-          <span className="break-words text-xl font-bold">{fact.value}</span>
+          <span className="break-words text-h3 font-bold">{fact.value}</span>
         </div>
       ))}
       {children}

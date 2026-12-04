@@ -167,7 +167,7 @@ export function ChallengePreflight({
           the other, and the challenge's name in the middle of it all. */}
       <header
         data-testid="preflight-band"
-        className="relative h-[92px] flex-none overflow-hidden rounded-[22px] border-[3px] border-brand-navy bg-brand-navy text-white shadow-[6px_7px_0_hsl(var(--brand-gold))]"
+        className="relative min-h-[92px] flex-none overflow-hidden rounded-[22px] sm:h-[92px] border-[3px] border-brand-navy bg-brand-navy text-white shadow-[6px_7px_0_hsl(var(--brand-gold))]"
       >
         {bannerUrl && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -181,13 +181,15 @@ export function ChallengePreflight({
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(90deg,hsl(var(--brand-navy))_0%,hsl(var(--brand-navy))_50%,hsl(var(--brand-navy)/0.5)_72%,hsl(var(--brand-navy)/0.15)_100%)]"
         />
-        <div className="absolute inset-0 flex items-center justify-between gap-6 px-8">
+        {/* On a phone the band grows instead of clipping: the world, the
+            starting team and the challenge name wrap onto their own lines. */}
+        <div className="relative flex min-h-[92px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:absolute sm:inset-0 sm:flex-nowrap sm:px-8 sm:py-0">
           <span className="font-display text-h3 font-extrabold [text-shadow:0_2px_0_hsl(var(--brand-navy))]">
             {preflight.worldName}
           </span>
-          <div className="flex items-center gap-[18px]">
+          <div className="flex flex-wrap items-center gap-x-[18px] gap-y-2">
             {starting >= 0 && (
-              <span className="inline-flex min-h-[34px] items-center gap-2 rounded-full bg-white px-3.5 text-body font-bold text-brand-navy">
+              <span className="inline-flex min-h-[34px] items-center gap-2 whitespace-nowrap rounded-full bg-white px-3.5 text-body font-bold text-brand-navy">
                 <i
                   aria-hidden
                   className={cn(
@@ -201,7 +203,7 @@ export function ChallengePreflight({
               </span>
             )}
             <div className="flex flex-col items-start">
-              <span className="text-sm font-bold text-brand-gold">
+              <span className="text-small font-bold text-brand-gold">
                 التحدي القادم
               </span>
               <h1 className="font-display text-display font-black">
@@ -292,7 +294,7 @@ export function ChallengePreflight({
               </bdi>
               <span
                 className={cn(
-                  "inline-flex min-h-[30px] items-center rounded-full border-2 border-brand-navy px-3 text-sm font-bold",
+                  "inline-flex min-h-[30px] items-center rounded-full border-2 border-brand-navy px-3 text-small font-bold",
                   team.ready ? "bg-brand-mint" : "bg-brand-gold",
                 )}
               >
@@ -351,7 +353,7 @@ export function ChallengePreflight({
             {launching ? "نبدأ الحين…" : "ابدأ التحدي"}
           </span>
           {!launching && waitingFor && (
-            <span className="text-sm font-semibold">بانتظار {waitingFor}</span>
+            <span className="text-small font-semibold">بانتظار {waitingFor}</span>
           )}
         </button>
       </footer>
@@ -367,7 +369,7 @@ export function ChallengePreflight({
             )}
           >
             <div className="flex w-full items-center justify-between">
-              <h2 className="font-display text-lg font-extrabold">
+              <h2 className="font-display text-lead font-extrabold">
                 انضموا من الجوال
               </h2>
               <button
@@ -383,13 +385,13 @@ export function ChallengePreflight({
             <ScannableQr value={joinUrl} size={172} />
 
             <div className="flex flex-col items-center gap-1">
-              <span className="text-xs font-bold text-brand-slate">
+              <span className="text-small font-bold text-brand-slate">
                 كود الغرفة
               </span>
               <bdi
                 dir="ltr"
                 data-testid="preflight-join-code"
-                className="akwaan-numeral rounded-xl border-2 border-brand-navy bg-brand-lavender px-4 py-1.5 font-mono text-2xl font-black tracking-[0.2em] text-brand-navy"
+                className="akwaan-numeral rounded-xl border-2 border-brand-navy bg-brand-lavender px-4 py-1.5 font-mono text-h3 font-black tracking-[0.2em] text-brand-navy"
               >
                 {preflight.join.joinCode}
               </bdi>
@@ -467,10 +469,10 @@ export function ChallengePreflight({
                   aria-hidden
                   className={`size-3.5 rounded-full border border-brand-navy ${teamIdentity(TEAM_SLOT_ORDER[openTeamIndex % TEAM_SLOT_ORDER.length]).dot}`}
                 />
-                <h2 className="font-display text-xl font-extrabold">
+                <h2 className="font-display text-h3 font-extrabold">
                   {teamNames[openTeamIndex] ?? openTeam.teamName}
                 </h2>
-                <span className="rounded-full border-2 border-brand-navy bg-white px-2.5 py-0.5 text-xs font-bold">
+                <span className="rounded-full border-2 border-brand-navy bg-white px-2.5 py-0.5 text-small font-bold">
                   <bdi dir="ltr" className="akwaan-numeral">
                     {openTeam.connectedCount}/
                     {openTeam.maximum ?? openTeam.minimum}
@@ -488,7 +490,7 @@ export function ChallengePreflight({
             </div>
 
             {openPlayers.length === 0 ? (
-              <p className="rounded-2xl border-2 border-dashed border-brand-dash bg-white p-4 text-center text-sm font-bold text-brand-slate">
+              <p className="rounded-2xl border-2 border-dashed border-brand-dash bg-white p-4 text-center text-small font-bold text-brand-slate">
                 ما انضم أحد لهالفريق للحين.
               </p>
             ) : (
@@ -504,7 +506,7 @@ export function ChallengePreflight({
                         <bdi>{player.displayName}</bdi>
                       </span>
                       {player.isCaptain && (
-                        <span className="inline-flex items-center gap-1 rounded-full border-2 border-brand-navy bg-brand-gold px-2.5 py-0.5 text-xs font-extrabold text-brand-navy">
+                        <span className="inline-flex items-center gap-1 rounded-full border-2 border-brand-navy bg-brand-gold px-2.5 py-0.5 text-small font-extrabold text-brand-navy">
                           <Crown className="size-3.5" aria-hidden />
                           قائد الفريق
                         </span>
@@ -512,7 +514,7 @@ export function ChallengePreflight({
                     </div>
                     <span
                       className={cn(
-                        "rounded-full border-2 border-brand-navy px-2.5 py-0.5 text-xs font-extrabold text-brand-navy",
+                        "rounded-full border-2 border-brand-navy px-2.5 py-0.5 text-small font-extrabold text-brand-navy",
                         player.ready ? "bg-brand-mint" : "bg-brand-coral",
                       )}
                     >
@@ -527,7 +529,7 @@ export function ChallengePreflight({
               </ul>
             )}
 
-            <p className="mt-auto rounded-2xl border-2 border-brand-navy bg-brand-lavender p-3.5 text-sm font-bold leading-relaxed text-brand-navy">
+            <p className="mt-auto rounded-2xl border-2 border-brand-navy bg-brand-lavender p-3.5 text-small font-bold leading-prose text-brand-navy">
               التحدي يبدأ بالضغط على «ابدأ التحدي» من الشاشة الرئيسية، مو من
               الجوال.
             </p>

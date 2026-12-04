@@ -224,7 +224,7 @@ export function MarhalaPhonePanel({
             aria-hidden
             className="size-2 animate-pulse rounded-full bg-[hsl(var(--brand-gold))] motion-reduce:animate-none"
           />
-          <p className="text-sm font-bold text-brand-slate">
+          <p className="text-small font-bold text-brand-slate">
             السؤال الجاي بعد لحظة…
           </p>
         </div>
@@ -233,7 +233,7 @@ export function MarhalaPhonePanel({
       {calm && view.phase !== "completed" && view.actorTeamId && (
         <p
           data-testid="marhala-phone-position"
-          className="flex items-center justify-between gap-2 rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3.5 py-2.5 text-sm font-bold text-[hsl(var(--brand-navy))]"
+          className="flex items-center justify-between gap-2 rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3.5 py-2.5 text-small font-bold text-[hsl(var(--brand-navy))]"
         >
           <span>
             أنتم في المحطة <span className="akwaan-numeral">{ownPosition}</span>
@@ -281,7 +281,7 @@ export function MarhalaPhonePanel({
             className="size-4 animate-spin text-[hsl(var(--brand-navy))]"
             aria-hidden
           />
-          <p className="text-sm font-bold text-[hsl(var(--brand-navy))]">
+          <p className="text-small font-bold text-[hsl(var(--brand-navy))]">
             نجهّز السؤال…
           </p>
         </div>
@@ -301,10 +301,10 @@ export function MarhalaPhonePanel({
               >
                 <Check className="size-7 text-[hsl(var(--brand-navy))]" />
               </span>
-              <p className="font-display text-lg font-extrabold text-[hsl(var(--brand-navy))]">
+              <p className="font-display text-lead font-extrabold text-[hsl(var(--brand-navy))]">
                 وصلت إجابتكم
               </p>
-              <p className="text-sm font-semibold text-brand-slate">
+              <p className="text-small font-semibold text-brand-slate">
                 عيونكم على الشاشة.
               </p>
             </div>
@@ -329,7 +329,7 @@ export function MarhalaPhonePanel({
               {view.media?.type === "audio" && view.media.url && (
                 <MarhalaQuestionAudio url={view.media.url} />
               )}
-              <p className="text-center font-display text-xl font-extrabold leading-relaxed text-[hsl(var(--brand-navy))]">
+              <p className="text-center font-display text-h3 font-extrabold leading-prose text-[hsl(var(--brand-navy))]">
                 <BidiText>{marhalaPromptText(view)}</BidiText>
               </p>
               <MobileActionArea className="gap-3">
@@ -348,7 +348,7 @@ export function MarhalaPhonePanel({
                     onChange={(event) => setAnswer(event.target.value)}
                     aria-label="الإجابة"
                     autoComplete="off"
-                    className="min-h-[60px] rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-center text-xl font-bold text-[hsl(var(--brand-navy))] outline-none focus-visible:border-[hsl(var(--brand-gold))] focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))]"
+                    className="min-h-[60px] rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-center text-h3 font-bold text-[hsl(var(--brand-navy))] outline-none focus-visible:border-[hsl(var(--brand-gold))] focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))]"
                   />
                 </div>
                 <div className="flex items-center gap-2">
@@ -401,7 +401,7 @@ export function MarhalaPhonePanel({
                   <p
                     role="status"
                     data-testid="marhala-voice-state"
-                    className="text-center text-xs font-bold text-brand-slate"
+                    className="text-center text-small font-bold text-brand-slate"
                   >
                     {VOICE_NOTE[voice.state]}
                   </p>
@@ -416,7 +416,7 @@ export function MarhalaPhonePanel({
             className="flex min-h-0 flex-1 flex-col gap-3.5"
           >
             <QuestionHead view={view} remainingMs={remainingMs} />
-            <p className="text-center font-display text-xl font-extrabold leading-relaxed text-[hsl(var(--brand-navy))]">
+            <p className="text-center font-display text-h3 font-extrabold leading-prose text-[hsl(var(--brand-navy))]">
               <BidiText>{marhalaPromptText(view)}</BidiText>
             </p>
             <DecidesLine holderName={holderName} className="mt-auto" />
@@ -440,7 +440,7 @@ const STICKER =
 
 /** The one gold action a phone screen ends on. */
 const GOLD_ACTION =
-  "min-h-[62px] rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 font-display text-xl font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform duration-fast active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_3px_0_hsl(var(--brand-navy))] disabled:cursor-not-allowed disabled:opacity-55 disabled:shadow-none";
+  "min-h-[62px] rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform duration-fast active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_3px_0_hsl(var(--brand-navy))] disabled:cursor-not-allowed disabled:opacity-55 disabled:shadow-none";
 
 /** Who decides for the team this turn — the captain, or the rotation's pick. */
 function DecidesLine({
@@ -477,7 +477,7 @@ function QuestionHead({
     <div className="flex items-center justify-between gap-2.5">
       <div className="flex flex-col gap-1.5">
         {band && (
-          <span className="font-display text-lg font-extrabold text-[hsl(var(--brand-navy))]">
+          <span className="font-display text-lead font-extrabold text-[hsl(var(--brand-navy))]">
             سؤال {MARHALA_DIFFICULTY_LABEL[band]}
           </span>
         )}
@@ -530,7 +530,7 @@ function BandChoices({
       className="flex min-h-0 flex-1 flex-col gap-3.5"
       data-testid="marhala-band-choices"
     >
-      <h1 className="text-center font-display text-2xl font-black text-[hsl(var(--brand-navy))]">
+      <h1 className="text-center font-display text-h3 font-black text-[hsl(var(--brand-navy))]">
         اختاروا مستوى السؤال
       </h1>
       <div className="flex flex-col gap-2.5">
@@ -581,8 +581,8 @@ function BandChoices({
                 )}
               </span>
               <span className="flex flex-none flex-col items-center gap-0.5">
-                <span className="text-xs font-semibold">النرد</span>
-                <span dir="ltr" className="akwaan-numeral text-2xl font-bold">
+                <span className="text-small font-semibold">النرد</span>
+                <span dir="ltr" className="akwaan-numeral text-h3 font-bold">
                   {band.range.min} – {band.range.max}
                 </span>
               </span>
@@ -675,7 +675,7 @@ function RollCard({
       className="flex min-h-0 flex-1 flex-col gap-3.5"
       role="status"
     >
-      <span className="inline-flex min-h-[32px] -rotate-3 items-center self-center rounded-[10px] border-[3px] border-brand-navy bg-sem-success px-3 text-sm font-extrabold text-foreground">
+      <span className="inline-flex min-h-[32px] -rotate-3 items-center self-center rounded-[10px] border-[3px] border-brand-navy bg-sem-success px-3 text-small font-extrabold text-foreground">
         {own ? "جاوبتوا صح" : "جاوبوا صح"}
       </span>
       <div className="flex flex-col items-center gap-[18px] pt-1.5">
@@ -684,12 +684,12 @@ function RollCard({
         ) : (
           <span
             aria-hidden
-            className="grid size-[120px] -rotate-[8deg] animate-pulse place-items-center rounded-[26px] border-4 border-[hsl(var(--brand-navy))] bg-white font-display text-5xl font-black text-[hsl(var(--brand-navy))] shadow-[6px_7px_0_hsl(var(--brand-navy))] motion-reduce:animate-none"
+            className="grid size-[120px] -rotate-[8deg] animate-pulse place-items-center rounded-[26px] border-4 border-[hsl(var(--brand-navy))] bg-white font-display text-display font-black text-[hsl(var(--brand-navy))] shadow-[6px_7px_0_hsl(var(--brand-navy))] motion-reduce:animate-none"
           >
             ؟
           </span>
         )}
-        <h1 className="text-center font-display text-3xl font-black text-[hsl(var(--brand-navy))]">
+        <h1 className="text-center font-display text-h2 font-black text-[hsl(var(--brand-navy))]">
           {settled ? (
             <>
               طلع {own ? "لكم" : "لهم"}{" "}
@@ -721,7 +721,7 @@ function RollCard({
             )}
             <span
               className={cn(
-                "akwaan-numeral inline-flex size-[52px] flex-none items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] text-lg font-bold",
+                "akwaan-numeral inline-flex size-[52px] flex-none items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] text-lead font-bold",
                 turn.tile === "boost"
                   ? "bg-[hsl(var(--brand-purple))] text-white"
                   : turn.tile === "trap"
@@ -742,18 +742,18 @@ function RollCard({
                       : "bg-[#2E2860]",
                   )}
                 />
-                <span className="akwaan-numeral inline-flex size-[52px] flex-none items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] text-lg font-bold text-[hsl(var(--brand-navy))]">
+                <span className="akwaan-numeral inline-flex size-[52px] flex-none items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] text-lead font-bold text-[hsl(var(--brand-navy))]">
                   {final}
                 </span>
               </>
             )}
           </div>
           <div className="flex flex-col gap-0.5 rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3.5 py-3 text-center">
-            <span className="font-display text-lg font-extrabold text-[hsl(var(--brand-navy))]">
+            <span className="font-display text-lead font-extrabold text-[hsl(var(--brand-navy))]">
               {headline}
             </span>
             {(detail || remaining) && (
-              <span className="text-sm leading-relaxed text-brand-slate">
+              <span className="text-small leading-prose text-brand-slate">
                 {[detail, remaining].filter(Boolean).join(" ")}
               </span>
             )}
@@ -796,10 +796,10 @@ function WaitingCard({ title, body }: { title: string; body: string }) {
       data-testid="marhala-phone-waiting"
       role="status"
     >
-      <p className="font-display text-xl font-extrabold text-[hsl(var(--brand-navy))]">
+      <p className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
         {title}
       </p>
-      <p className="text-sm font-semibold leading-relaxed text-brand-slate">
+      <p className="text-small font-semibold leading-prose text-brand-slate">
         {body}
       </p>
     </div>

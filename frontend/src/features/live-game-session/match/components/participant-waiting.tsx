@@ -167,14 +167,14 @@ export function ParticipantWaiting({
           <h1
             className={cn(
               "font-display font-black text-brand-navy",
-              matchComplete ? "text-3xl" : "text-xl",
+              matchComplete ? "text-h2" : "text-h3",
             )}
           >
             {matchComplete
               ? "انتهت المباراة"
               : "ما فيه تحدي يحتاج الجوال الحين"}
           </h1>
-          <p className="max-w-xs text-sm leading-6 text-brand-slate">
+          <p className="max-w-xs text-small leading-ui text-brand-slate">
             {matchComplete
               ? "تمام، ما تحتاجون تخلون الجوال مفتوح."
               : "بنفتح التحدي الجاي هنا. خلّ جوالك معك."}
@@ -263,7 +263,7 @@ function MatchEnd({
         {copy.title}
       </h1>
       {teamName && (
-        <p className="inline-flex min-h-[34px] items-center gap-2 rounded-full border-2 border-brand-navy bg-white px-3.5 text-sm font-bold">
+        <p className="inline-flex min-h-[34px] items-center gap-2 rounded-full border-2 border-brand-navy bg-white px-3.5 text-small font-bold">
           <span
             aria-hidden
             className={cn(

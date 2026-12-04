@@ -34,7 +34,7 @@ export function ConnectVisual() {
             <QrGlyph />
           </span>
           <span className="min-w-0 flex-1 space-y-1.5">
-            <span className="block text-sm font-black text-[hsl(var(--brand-navy))] sm:text-base">
+            <span className="block text-small font-black text-[hsl(var(--brand-navy))] sm:text-body">
               امسحوا الرمز للانضمام
             </span>
             <span className="block h-1.5 w-4/5 rounded-full bg-[hsl(var(--brand-navy)/.09)]" />
