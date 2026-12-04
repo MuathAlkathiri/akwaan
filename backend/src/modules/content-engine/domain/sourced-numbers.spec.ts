@@ -462,3 +462,198 @@ describe('Minecraft numbers from the sourced dataset', () => {
     }
   });
 });
+
+/**
+ * God of War joins with collectible totals and trophy lists (DATA.md,
+ * 2026-12-04). Every question names the edition: «God of War» alone is five
+ * games, and Ragnarök's ravens are not 2018's.
+ */
+describe('God of War gameplay-numbers from the sourced dataset', () => {
+  const gow = sourcedNumberFamilyOf(
+    'god-of-war',
+    'gameplay-numbers',
+    'closest',
+  )!;
+  const gowData = JSON.parse(
+    readFileSync(resolve(ROOT, gow.datasetPath), 'utf8'),
+  ) as { records: SourcedNumberRecord[] };
+  const records = usableSourcedRecords(gowData);
+  const by = (metric: string) =>
+    records.filter((record) => record.metric === metric);
+
+  it('loads, for مين أقرب only, from verified records only', () => {
+    expect(SOURCED_NUMBER_FAMILIES).toContain(gow);
+    expect(
+      sourcedNumberFamilyOf('god-of-war', 'gameplay-numbers', 'bomb'),
+    ).toBeUndefined();
+    expect(records.every((record) => record.confidence === 'verified')).toBe(
+      true,
+    );
+    expect(by('collectible_total')).toHaveLength(20);
+    expect(by('collectible_in_region')).toHaveLength(78);
+    expect(by('release_year')).toHaveLength(8);
+    expect(by('trophy_count')).toHaveLength(5);
+    const unverified = gowData.records.filter(
+      (record) => record.confidence !== 'verified',
+    );
+    expect(unverified.length).toBeGreaterThan(0);
+    for (const record of unverified) expect(records).not.toContain(record);
+  });
+
+  it('draws a batch of 25 from the active template without a repeat, then refuses', () => {
+    const taken = new Set<string>();
+    const plans = Array.from({ length: 25 }, (_, ordinal) =>
+      planSourcedNumberItem({
+        family: gow,
+        variantKey: 'edition-total',
+        records,
+        seed: `gow-job:${ordinal}`,
+        taken,
+      }),
+    );
+    expect(plans.every(Boolean)).toBe(true);
+    expect(new Set(plans.map((plan) => plan!.entityId)).size).toBe(25);
+    expect(new Set(plans.map((plan) => plan!.record.metric))).toEqual(
+      new Set(['collectible_total', 'trophy_count']),
+    );
+    expect(
+      planSourcedNumberItem({
+        family: gow,
+        variantKey: 'edition-total',
+        records,
+        seed: 'gow-job:25',
+        taken,
+      }),
+    ).toBeNull();
+  });
+
+  it("keeps every verified record's own template question, which names the edition", () => {
+    for (const record of records) {
+      const variantKey = Object.entries(gow.variants).find(([, metrics]) =>
+        metrics.includes(record.metric),
+      )![0];
+      const plan = planSourcedNumberItem({
+        family: gow,
+        variantKey,
+        records: [record],
+        seed: 'gow:0',
+        taken: new Set(),
+      })!;
+      expect(plan.unit.length).toBeLessThanOrEqual(40);
+      expect(plan.templatePrompt).toMatch(/God of War/);
+      expect(plan.templatePrompt).not.toMatch(
+        /including|from Nornir|side quests/,
+      );
+      expect(settleSourcedNumberPrompt(plan, plan.templatePrompt)).toEqual({
+        prompt: plan.templatePrompt,
+        source: 'model',
+      });
+    }
+  });
+
+  it('replaces a question that drops the edition or the Platinum', () => {
+    const ravens = records.filter(
+      (record) =>
+        record.subject_en === "Odin's Ravens" &&
+        record.game === 'God of War (2018)',
+    );
+    const plan = planSourcedNumberItem({
+      family: gow,
+      variantKey: 'edition-total',
+      records: ravens,
+      seed: 'gow:0',
+      taken: new Set(),
+    })!;
+    expect(plan.templatePrompt).toBe(
+      "كم عدد Odin's Ravens في God of War (2018)؟",
+    );
+    expect(
+      settleSourcedNumberPrompt(plan, "كم عدد Odin's Ravens في God of War؟")
+        .source,
+    ).toBe('template');
+    const three = planSourcedNumberItem({
+      family: gow,
+      variantKey: 'edition-total',
+      records: records.filter(
+        (record) =>
+          record.metric === 'trophy_count' && record.game === 'God of War III',
+      ),
+      seed: 'gow:0',
+      taken: new Set(),
+    })!;
+    expect(three.templatePrompt).toContain('Remastered');
+    expect(
+      settleSourcedNumberPrompt(three, 'كم عدد تروفيات God of War III؟').source,
+    ).toBe('template');
+  });
+
+  /**
+   * KNOWN GAP, reported to the coordinator: the shared slider takes the
+   * roundest step the value lands on, so a total of 10 gets 0–30 in steps of
+   * 10 (three positions) and 15 gets steps of 5 (seven to nine). The registry
+   * has no per-record filter or slider override, and the slider is shared
+   * code; this test names the records that fall short so the list cannot
+   * grow unseen, and fails the day the slider is fixed so it can be removed.
+   */
+  it('gives every active record a slider of at least ten positions, but five totals', () => {
+    const short = new Set<string>();
+    for (const record of [...by('collectible_total'), ...by('trophy_count')])
+      for (const seed of ['a', 'b', 'c', 'd']) {
+        const { min, max, step } = sourcedNumberSlider(record.value, seed);
+        if ((max - min) / step < 10)
+          short.add(`${record.game} · ${record.subject_en} · ${record.value}`);
+      }
+    expect([...short].sort()).toEqual([
+      'God of War (2018) · Favors (side quests) · 15',
+      'God of War Ragnarök · Berserker Gravestones · 10',
+      'God of War Ragnarök · Buried Treasures · 10',
+      'God of War Ragnarök · Remnants of Asgard · 10',
+      'God of War Ragnarök · Yggdrasil Rifts · 15',
+    ]);
+  });
+
+  it('runs only the edition totals: region counts and release years are paused', () => {
+    const source =
+      'ai/.opencode/skills/worlds/video-games/scopes/god-of-war/KNOWLEDGE.md';
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'god-of-war' },
+    );
+    const family = families.find(
+      (entry) => entry.familyKey === 'gameplay-numbers',
+    )!;
+    expect(family.status).toBe('active');
+    expect(family.pausedFor).toEqual(['read-your-opponent']);
+    expect(family.closestSliderMode).toBe('numeric-range');
+    const status = Object.fromEntries(
+      (family.variants ?? []).map((variant) => [
+        variant.key,
+        variant.status ?? 'active',
+      ]),
+    );
+    expect(status).toEqual({
+      'edition-total': 'active',
+      'collectible-in-region': 'paused',
+      'release-year': 'paused',
+    });
+    expect(Object.keys(gow.variants).sort()).toEqual(
+      Object.keys(status).sort(),
+    );
+
+    // The runic attacks open for the bomb on their icons; the video waits.
+    const runic = families.find(
+      (entry) => entry.familyKey === 'runic-attacks',
+    )!;
+    expect(runic.status).toBe('active');
+    expect(runic.imageAcquisition).toBe('retrieve');
+    expect(runic.pausedFor).toEqual(['marhala', 'read-your-opponent']);
+    const runicStatus = Object.fromEntries(
+      (runic.variants ?? []).map((variant) => [
+        variant.key,
+        variant.status ?? 'active',
+      ]),
+    );
+    expect(runicStatus).toEqual({ video: 'paused', icon: 'active' });
+  });
+});

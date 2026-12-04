@@ -256,6 +256,12 @@ describe('GenerationPlannerService', () => {
     expect(inGame).toContain('"Crystal Tower, Example Quest II"');
     expect(inGame).toContain('never "Eiffel Tower"');
     expect(inGame).toContain('IN-GAME name followed by the exact game');
+    // What it is follows the name, so a perk is not its namesake character
+    // and a game item is not the real thing (staging job
+    // 6b12ef8ba5c86bd1e5ff2bb9).
+    expect(inGame).toContain('"<name> perk", "<name> killstreak"');
+    // A subject that always wears its own name cannot be pictured at all.
+    expect(inGame).toContain('WITHOUT its own name written on it');
     expect(inGame).not.toContain('real, specific, photographed subject');
     expect(inGame).not.toContain('encyclopedia name');
     // Without an example the phrase is still shaped by the title.

@@ -2114,6 +2114,15 @@ export class CandidateGeneratorService {
             ...(pictureSubject.titleAr
               ? { titleAr: pictureSubject.titleAr }
               : {}),
+            // What the screen needs to refuse a subject with no usable
+            // picture; the reasons stay in the prompt.
+            ...(pictureSubject.unpicturable?.length
+              ? {
+                  unpicturable: pictureSubject.unpicturable.map(
+                    ({ kind, terms }) => ({ kind, terms }),
+                  ),
+                }
+              : {}),
           },
         };
       }

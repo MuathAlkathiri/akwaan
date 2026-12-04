@@ -579,6 +579,42 @@ export class OpenRouterAiProvider implements AiProvider {
       throw new OpenRouterEmptyCompletionError(evidence);
     }
 
+    // Observation only. The provider reports its charge in USD credits while
+    // the engine accounts in integer SAR micros, so the cost is recorded for
+    // comparison and deliberately never fed into the ledger — converting it
+    // would bake an exchange-rate assumption into settled money. See the
+    // reconciliation proposal in the Phase 2b report. The finish reason is
+    // what tells a complete answer from one cut off at `max_tokens`: a
+    // reasoning model that thinks past the ceiling returns a truncated,
+    // non-empty answer with `finish_reason=length` (staging job
+    // 6b12f977a5c86bd1e5052ac3, quality judge).
+    const finished = payload.choices?.[0];
+    const diagnostics: Record<string, unknown> = {
+      ...(typeof finished?.finish_reason === 'string'
+        ? { finishReason: finished.finish_reason }
+        : {}),
+      ...(typeof finished?.native_finish_reason === 'string'
+        ? { nativeFinishReason: finished.native_finish_reason }
+        : {}),
+      ...(typeof payload.usage?.cost === 'number'
+        ? { providerReportedCostUsd: payload.usage.cost }
+        : {}),
+      ...(typeof payload.usage?.completion_tokens_details?.reasoning_tokens ===
+      'number'
+        ? {
+            reasoningTokens:
+              payload.usage.completion_tokens_details.reasoning_tokens,
+          }
+        : {}),
+      ...(typeof payload.usage?.cost_details?.upstream_inference_cost ===
+      'number'
+        ? {
+            upstreamInferenceCostUsd:
+              payload.usage.cost_details.upstream_inference_cost,
+          }
+        : {}),
+    };
+
     return {
       text,
       provider: 'openrouter',
@@ -587,36 +623,7 @@ export class OpenRouterAiProvider implements AiProvider {
       model: payload.model ?? model,
       durationMs: Date.now() - startedAt,
       ...(drawn.length ? { images: drawn } : {}),
-      // Observation only. The provider reports its charge in USD credits while
-      // the engine accounts in integer SAR micros, so this is recorded for
-      // comparison and deliberately never fed into the ledger — converting it
-      // would bake an exchange-rate assumption into settled money. See the
-      // reconciliation proposal in the Phase 2b report.
-      ...(typeof payload.usage?.cost === 'number' ||
-      typeof payload.usage?.completion_tokens_details?.reasoning_tokens ===
-        'number'
-        ? {
-            diagnostics: {
-              ...(typeof payload.usage?.cost === 'number'
-                ? { providerReportedCostUsd: payload.usage.cost }
-                : {}),
-              ...(typeof payload.usage?.completion_tokens_details
-                ?.reasoning_tokens === 'number'
-                ? {
-                    reasoningTokens:
-                      payload.usage.completion_tokens_details.reasoning_tokens,
-                  }
-                : {}),
-              ...(typeof payload.usage.cost_details?.upstream_inference_cost ===
-              'number'
-                ? {
-                    upstreamInferenceCostUsd:
-                      payload.usage.cost_details.upstream_inference_cost,
-                  }
-                : {}),
-            },
-          }
-        : {}),
+      ...(Object.keys(diagnostics).length ? { diagnostics } : {}),
       ...(payload.usage
         ? {
             usage: {

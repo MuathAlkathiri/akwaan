@@ -24,7 +24,11 @@ import {
   composedFamilyDraws,
   isComposedFamily,
 } from '../domain/composed-visuals';
-import { audioIntentOf, mediaIntentOf } from '../domain/candidate-media-intent';
+import {
+  audioIntentOf,
+  mediaIntentOf,
+  unpicturableKindOf,
+} from '../domain/candidate-media-intent';
 import {
   BOMB_IMAGE_SLOT,
   expectsGameplayPicture,
@@ -1128,6 +1132,21 @@ export class DeterministicScreenService {
         blocking(
           'IMAGE_ASSEMBLY_UNASSIGNED',
           'this slot has no multi-source image contract',
+        ),
+      );
+    }
+
+    // A picture slot about a kind of subject the Scope's game never shows
+    // without its name, or only as a thumbnail, cannot get a picture: staging
+    // job 6b12f977a5c86bd1e5052ac3 spent a vision look on every Perk-a-Cola
+    // machine the search found and attached none. Refused here, before any of
+    // that spending.
+    const barredKind = unpicturableKindOf(assemblyIntent, prompt);
+    if (barredKind) {
+      findings.push(
+        blocking(
+          'IN_GAME_PICTURE_SUBJECT_UNPICTURABLE',
+          `the picture is of a ${barredKind}, which this Scope's game never shows in a picture that does not give the answer away`,
         ),
       );
     }
