@@ -8,6 +8,8 @@ import {
   MARHALA_MODE_KEY,
   readMarhalaView,
 } from "@/features/live-game-session/match/marhala.presentation";
+import { QuestionReveal } from "@/features/live-game-session/match/components/question-reveal";
+import { marhalaRevealAdapter } from "@/features/live-game-session/match/reveal/adapters/marhala";
 import { matchErrorMessage } from "@/features/live-game-session/match/errors/match-errors";
 import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model";
 
@@ -245,10 +247,11 @@ describe("the holder's phone on a multiple-choice question", () => {
     const island = option.querySelector('bdi, [dir="ltr"]');
     expect(island).not.toBeNull();
     expect(island?.textContent).toBe(LONG_LATIN);
-    // One column on the narrowest phones, two from `sm`.
+    // Two columns even on a 390 px phone, with room for the label.
     const grid = screen.getByTestId("marhala-options");
-    expect(grid).toHaveClass("grid-cols-1");
-    expect(grid).toHaveClass("sm:grid-cols-2");
+    expect(grid).toHaveClass("grid-cols-2");
+    expect(grid).not.toHaveClass("grid-cols-1");
+    expect(option).toHaveClass("px-3");
   });
 
   it("a question without options still shows the text field", () => {
@@ -291,4 +294,66 @@ describe("the multiple-choice refusals", () => {
       expect(matchErrorMessage(code)).toBeTruthy();
     },
   );
+});
+
+describe("the shared reveal after a multiple-choice turn", () => {
+  const resolved = (turn: Record<string, unknown>) =>
+    marhalaRevealAdapter(
+      shared({
+        lastTurnJson: JSON.stringify({
+          turnNumber: 3,
+          teamId: "team-alpha",
+          difficulty: "medium",
+          resolvedAt: "2026-01-01T00:00:09.000Z",
+          correctAnswer: "تومي فيرسيتي",
+          correctOptionId: "opt-a",
+          ...turn,
+        }),
+      }),
+      {},
+    );
+  const show = (turn: Record<string, unknown>) => {
+    const moment = resolved(turn);
+    if (!moment) throw new Error("no reveal moment");
+    render(<QuestionReveal moment={moment} teams={TEAMS} size="compact" />);
+  };
+
+  it("names a wrong pick, in red, beside the right answer", () => {
+    show({
+      correct: false,
+      resolvedBy: "answer",
+      submittedAnswer: "CJ",
+      submittedOptionId: "opt-b",
+    });
+    const line = screen.getByTestId("question-reveal-submitted");
+    expect(line).toHaveTextContent("اختياركم");
+    expect(line).toHaveTextContent("CJ");
+    expect(line).toHaveTextContent("✗");
+    expect(line).toHaveClass("bg-brand-coral");
+    expect(line.querySelector('[dir="ltr"], bdi')).toHaveTextContent("CJ");
+    expect(screen.getByTestId("question-reveal-answer")).toHaveTextContent(
+      "تومي فيرسيتي",
+    );
+  });
+
+  it("says nothing about a pick on a correct turn", () => {
+    show({
+      correct: true,
+      resolvedBy: "answer",
+      submittedAnswer: "تومي فيرسيتي",
+      submittedOptionId: "opt-a",
+      movement: 3,
+    });
+    expect(screen.queryByTestId("question-reveal-submitted")).toBeNull();
+  });
+
+  it("says nothing about a pick when the clock ran out", () => {
+    show({
+      correct: false,
+      resolvedBy: "timeout",
+      submittedAnswer: null,
+      submittedOptionId: null,
+    });
+    expect(screen.queryByTestId("question-reveal-submitted")).toBeNull();
+  });
 });

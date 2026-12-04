@@ -351,10 +351,10 @@ export function MarhalaPhonePanel({
                 </p>
                 {options ? (
                   <MobileActionArea className="gap-3">
-                    {/* One column on the narrowest phones, two from `sm`. A
-                        label wraps inside its button and is never cut. */}
+                    {/* Two columns even on a 390 px phone (spec §4). A label
+                        wraps inside its button and is never cut. */}
                     <div
-                      className="grid grid-cols-1 gap-2 sm:grid-cols-2"
+                      className="grid grid-cols-2 gap-2"
                       data-testid="marhala-options"
                     >
                       {options.map((option) => (
@@ -364,7 +364,7 @@ export function MarhalaPhonePanel({
                           selected={chosenOption === option.id}
                           disabled={!live || Boolean(sending)}
                           onClick={() => setPickedOption(option.id)}
-                          className="w-full min-w-0 [overflow-wrap:anywhere]"
+                          className="w-full min-w-0 px-3 [overflow-wrap:anywhere]"
                         >
                           <BidiText>{option.label}</BidiText>
                         </AnswerOption>

@@ -1,4 +1,5 @@
 import { getMediaUrl } from "@/lib/api/media-url";
+import { BidiText } from "@/components/akwaan/bidi-text";
 import { cn } from "@/lib/utils";
 import type { RevealMoment } from "../reveal/reveal-moment";
 import type { RevealVerdict } from "./use-reveal-cue";
@@ -114,6 +115,22 @@ export function QuestionReveal({
             </p>
           </div>
         </div>
+      )}
+      {/* A wrong turn also says what was picked, so the room and the team see
+          the miss itself, not only the right answer. */}
+      {moment.verdict === "wrong" && moment.submittedAnswer && (
+        <p
+          data-testid="question-reveal-submitted"
+          className="flex min-w-0 items-center gap-2 self-start rounded-[12px] border-2 border-brand-navy bg-brand-coral px-3 py-1.5 text-body font-bold text-brand-navy"
+        >
+          <span className="shrink-0 text-small">اختياركم</span>
+          <span className="min-w-0 break-words [overflow-wrap:anywhere]">
+            <BidiText>{moment.submittedAnswer}</BidiText>
+          </span>
+          <span aria-hidden="true" className="shrink-0">
+            ✗
+          </span>
+        </p>
       )}
       {team && (
         <p data-testid="question-reveal-team" className="text-lead font-bold">
