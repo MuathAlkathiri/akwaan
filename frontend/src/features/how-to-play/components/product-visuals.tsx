@@ -5,7 +5,7 @@ import { challengeIcon } from "@/features/live-game-session/match/challenge-iden
 import { slotStatusLabels } from "@/features/live-game-session/match/presentation";
 import { COMBO_CHALLENGE_NAME } from "@/features/live-game-session/match/combo.presentation";
 import { ODD_PIECE_CHALLENGE_NAME } from "@/features/live-game-session/match/odd-piece.presentation";
-import { RAKKIBHA_CHALLENGE_NAME } from "@/features/live-game-session/match/rakkibha.presentation";
+import { EKSHIFNI_CHALLENGE_NAME } from "@/features/live-game-session/match/ekshifni.presentation";
 
 /**
  * The product shots the walkthrough is built from.
@@ -35,7 +35,7 @@ const BOARD = [
   // `world-signature.ts` already gives the top-5 mechanic, kept identical here.
   { key: "top-5", name: "أفضل 5", status: "completed" as const },
   { key: "combo", name: COMBO_CHALLENGE_NAME, status: "in_progress" as const },
-  { key: "rakkibha", name: RAKKIBHA_CHALLENGE_NAME, status: "available" as const },
+  { key: "ekshifni", name: EKSHIFNI_CHALLENGE_NAME, status: "available" as const },
   { key: "odd-piece", name: ODD_PIECE_CHALLENGE_NAME, status: "unavailable" as const },
 ] as const;
 

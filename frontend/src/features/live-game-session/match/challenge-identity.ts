@@ -58,3 +58,26 @@ export function challengeIcon(challengeKey: string | undefined): LucideIcon {
   if (!challengeKey) return CHALLENGE_FALLBACK_ICON;
   return CHALLENGE_ICONS[challengeKey] ?? CHALLENGE_FALLBACK_ICON;
 }
+
+/**
+ * Mechanics that are switched off: their screens, panels and stage-router case
+ * stay so a runtime already under way still renders, but nothing offers a way in
+ * — not match setup, not how-to-play, not admin authoring. The backend refuses
+ * them on its own (`RETIRED_MECHANIC_SLUGS`); this keeps the UI from inviting it.
+ *
+ * ركّبها — owner decision, 2026-12-05: «ركّبها خلاص تكنسلت لا تسوي فيها شي ،
+ * اعزلها عن الكود بس لاتحذفها ممكن بعدين نستفيد منها». Production carries it
+ * under the legacy ChallengeType slug `distributed-information`, so both are
+ * listed. To switch it back on, delete its two entries here and the matching
+ * entries in the backend's `RETIRED_MECHANIC_SLUGS` (world-content.constants.ts).
+ */
+export const RETIRED_MECHANIC_KEYS: readonly string[] = [
+  // ركّبها, retired 2026-12-05.
+  "rakkibha",
+  "distributed-information",
+];
+
+/** Exact match, like `challengeIcon`: no key is normalised into another. */
+export function isRetiredMechanic(challengeKey: string | undefined): boolean {
+  return challengeKey !== undefined && RETIRED_MECHANIC_KEYS.includes(challengeKey);
+}

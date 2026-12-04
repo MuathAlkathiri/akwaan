@@ -23,7 +23,10 @@ import {
   useWorldContentMetadata,
 } from "../../hooks/use-world-content";
 import { useEntityFormSubmit } from "../../hooks/use-entity-form-submit";
-import { buildConfigurationPayload } from "../../services/world-content-forms";
+import {
+  buildConfigurationPayload,
+  offeredToAuthors,
+} from "../../services/world-content-forms";
 import { FormIssueList } from "../shared";
 import {
   ANSWER_MODE_LABEL,
@@ -91,7 +94,11 @@ export function ConfigurationForm({
   const selectable = challengeTypes.filter(
     (challengeType) =>
       challengeType.status === "active" &&
-      !assignedChallengeTypeIds.has(challengeType.id),
+      !assignedChallengeTypeIds.has(challengeType.id) &&
+      offeredToAuthors(
+        challengeType,
+        configuration ? [configuration.challengeTypeId] : [],
+      ),
   );
   const occupiedSlots = useMemo(
     () => new Set(otherConfigurations.map((entry) => entry.slotKey)),

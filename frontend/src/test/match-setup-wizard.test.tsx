@@ -255,6 +255,22 @@ describe("pre-match setup wizard", () => {
     expect(serverCalls()).toBe(0);
   });
 
+  it("does not count the retired ركّبها among a Scope's challenges", async () => {
+    // The fixture's slot_3 still holds rakkibha, as a stale catalogue could.
+    render(<MatchSetupWizard initialWorldId={ANIME} />);
+
+    await waitFor(() =>
+      expect(screen.getByTestId("match-setup-wizard").dataset.step).toBe(
+        "scopes",
+      ),
+    );
+    const counts = screen.getAllByText(/تحدٍ متاح/, { selector: "span" });
+    expect(counts.length).toBeGreaterThan(0);
+    for (const count of counts) {
+      expect(count.textContent?.replace(/\s+/g, "")).toBe("3تحدٍمتاح");
+    }
+  });
+
   it("opens the Scope step for the chosen World and enforces exactly four", async () => {
     const user = userEvent.setup();
     render(<MatchSetupWizard />);
