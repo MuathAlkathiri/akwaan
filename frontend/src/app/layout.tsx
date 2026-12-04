@@ -3,6 +3,12 @@ import localFont from "next/font/local";
 import { Providers } from "./providers";
 import { Layout } from "@/components/layout";
 import "./globals.css";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
 
 // The identity sets headings in 800 and 900. The file is a variable font, so
 // the range is what decides whether a `font-weight: 800` lands on a real 800
@@ -22,11 +28,10 @@ const bodyFont = localFont({
   display: "swap",
 });
 
-const siteUrl = "https://playakwaan.com";
-const siteName = "أكوان";
-const siteTitle = "أكوان — لعبة جماعية لعوالم وتحديات";
-const siteDescription =
-  "أكوان لعبة جماعية للمة والسفرات: شغّلوها على شاشة واحدة وكل واحد يشارك من جواله، واختاروا بين عوالم مختلفة وتحديات متنوعة تضحّك الكل وتخلي المنافسة حماس.";
+const siteUrl = SITE_URL;
+const siteName = SITE_NAME;
+const siteTitle = SITE_TITLE;
+const siteDescription = SITE_DESCRIPTION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
