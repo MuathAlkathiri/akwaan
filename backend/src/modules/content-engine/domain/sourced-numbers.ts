@@ -78,6 +78,255 @@ const ONLINE = [
 ];
 const PRICE = ['سعر', 'بكم', 'كم يكلف', 'تكلف'];
 
+const MINECRAFT = ['Minecraft', 'ماينكرافت', 'ماين كرافت', 'ماينكرفت'];
+// Numbers differ between editions (Wither, strongholds): the question says Java.
+const JAVA = ['Java', 'جافا'];
+const HEALTH_POINTS = [
+  'نقطة صحة',
+  'نقاط صحة',
+  'نقاط الصحة',
+  'نقطة الصحة',
+  'Health Points',
+  'HP',
+];
+const LEVEL = ['مستوى', 'لفل', 'Level'];
+const SECONDS = ['ثانية', 'ثواني', 'ثوان'];
+const NETHER = ['Nether', 'النذر', 'نذر'];
+const OVERWORLD = ['Overworld', 'الأوفرورلد', 'اوفرورلد', 'العالم العادي'];
+const SLOTS = ['خانة', 'خانات', 'Slot'];
+
+/**
+ * Minecraft's fixed facts are each their own sentence («Strongholds per
+ * world», «Creeper fuse»): one template cannot word them all. Keyed by the
+ * record's `subject_en`; each question says Minecraft Java, and `mention`
+ * holds what the model's own wording must keep besides the game and edition.
+ * A record not listed here is asked by the metric's plain template.
+ */
+interface MinecraftFact {
+  ask: string;
+  mention: string[][];
+  brief: string;
+}
+
+const MINECRAFT_FACTS: Record<string, MinecraftFact> = {
+  'Overworld highest buildable layer (Y)': {
+    ask: 'في Minecraft Java، كم رقم الطبقة Y لأعلى بلوك تقدر تحطه في الـOverworld؟',
+    mention: [OVERWORLD, ['أعلى', 'اعلى'], ['طبقة', 'الطبقة', 'Y']],
+    brief:
+      'the Y layer number of the highest block a player can place in the Overworld',
+  },
+  'Overworld total build height': {
+    ask: 'كم طبقة بلوك ارتفاع البناء الكامل في الـOverworld من أسفل العالم لأعلاه في Minecraft Java؟',
+    mention: [OVERWORLD, ['ارتفاع', 'طبقة', 'طبقات']],
+    brief:
+      'the total build height of the Overworld, from the bottom of the world to the top, counted in block layers',
+  },
+  'Nether height': {
+    ask: 'كم بلوك ارتفاع عالم الـNether من أرضيته لين سقفه في Minecraft Java؟',
+    mention: [NETHER, ['ارتفاع', 'طبقة', 'طبقات']],
+    brief: 'the height of the Nether, floor to bedrock roof, in blocks',
+  },
+  'Overworld sea level (Y)': {
+    ask: 'كم رقم الطبقة Y لمستوى البحر في الـOverworld في Minecraft Java؟',
+    mention: [
+      ['البحر', 'بحر', 'Sea Level'],
+      ['طبقة', 'الطبقة', 'Y'],
+    ],
+    brief: 'the Y layer number of sea level in the Overworld',
+  },
+  'Default world border half-width': {
+    ask: 'كم بلوك يبعد حد العالم (World Border) الافتراضي عن مركز الخريطة في Minecraft Java؟',
+    mention: [
+      ['World Border', 'حد العالم', 'حدود العالم'],
+      ['مركز', 'المركز', 'Spawn'],
+    ],
+    brief:
+      'how many blocks the default World Border lies from the centre of the map (along X or Z), in blocks',
+  },
+  'Nether to Overworld horizontal distance ratio': {
+    ask: 'كل بلوك تمشيه في الـNether كم بلوك يعادل في الـOverworld في Minecraft Java؟',
+    mention: [NETHER, OVERWORLD],
+    brief:
+      'how many Overworld blocks one block walked horizontally in the Nether is worth',
+  },
+  'Strongholds per world (Java)': {
+    ask: 'كم Stronghold في العالم الواحد في Minecraft Java؟',
+    mention: [['Stronghold', 'سترونغهولد', 'سترونقهولد']],
+    brief: 'how many Strongholds one world holds in total',
+  },
+  'End portal frames in a complete portal': {
+    ask: 'كم End Portal Frame تحتاج بوابة الـEnd الكاملة في Minecraft Java؟',
+    mention: [['End Portal', 'بوابة الإند', 'بوابة الـEnd', 'بوابة End']],
+    brief: 'how many End Portal Frames a complete End portal has',
+  },
+  'Bookshelves for maximum enchanting': {
+    ask: 'كم Bookshelf تحتاج حول طاولة التطوير (Enchanting Table) عشان توصل لأعلى مستوى في Minecraft Java؟',
+    mention: [['Bookshelf', 'Bookshelves', 'رف', 'رفوف', 'مكتبة']],
+    brief:
+      'how many Bookshelves around an Enchanting Table give the highest enchanting level',
+  },
+  'Beacon level 4 pyramid base blocks': {
+    ask: 'كم بلوك يحتاج هرم الـBeacon الكامل بأربع طبقات في Minecraft Java؟',
+    mention: [
+      ['Beacon', 'بيكون'],
+      ['هرم', 'طبقات', 'Pyramid'],
+    ],
+    brief:
+      'how many base blocks (iron, gold, diamond …) a full four-layer Beacon pyramid needs',
+  },
+  'Large chest slots': {
+    ask: 'كم خانة في الصندوق الكبير (Large Chest) في Minecraft Java؟',
+    mention: [
+      [
+        'Large Chest',
+        'Double Chest',
+        'الصندوق الكبير',
+        'صندوق كبير',
+        'الصندوق المزدوج',
+        'صندوق مزدوج',
+        'صندوقين',
+      ],
+      SLOTS,
+    ],
+    brief: 'how many slots a large (double) chest has',
+  },
+  'Small chest slots': {
+    ask: 'كم خانة في الصندوق العادي الصغير (Chest) في Minecraft Java؟',
+    mention: [
+      [
+        'Small Chest',
+        'Single Chest',
+        'الصندوق الصغير',
+        'صندوق صغير',
+        'الصندوق العادي',
+        'صندوق عادي',
+        'صندوق واحد',
+      ],
+      SLOTS,
+    ],
+    brief: 'how many slots a single (small) chest has',
+  },
+  'Hotbar slots': {
+    ask: 'كم خانة في الـHotbar تحت الشاشة في Minecraft Java؟',
+    mention: [['Hotbar', 'هوت بار', 'الهوتبار'], SLOTS],
+    brief: 'how many slots the hotbar has',
+  },
+  'Full day-night cycle': {
+    ask: 'كم ثانية حقيقية يستمر اليوم الكامل (نهار وليل) في Minecraft Java؟',
+    mention: [['اليوم الكامل', 'يوم كامل', 'دورة'], SECONDS],
+    brief:
+      'how long one full Minecraft day (day and night together) lasts in real seconds',
+  },
+  Daytime: {
+    ask: 'كم ثانية يستمر النهار (بدون الشروق والغروب) في Minecraft Java؟',
+    mention: [['النهار', 'نهار'], SECONDS],
+    brief:
+      'how long daytime lasts in real seconds, not counting sunrise and sunset',
+  },
+  Nighttime: {
+    ask: 'كم ثانية يستمر الليل في Minecraft Java؟',
+    mention: [['الليل', 'ليل'], SECONDS],
+    brief: 'how long the night lasts in real seconds',
+  },
+  Sunset: {
+    ask: 'كم ثانية يستمر الغروب في Minecraft Java؟',
+    mention: [['الغروب', 'غروب', 'Sunset'], SECONDS],
+    brief: 'how long sunset lasts in real seconds',
+  },
+  'Primed TNT fuse': {
+    ask: 'بعد ما تشعل TNT، كم ثانية لين ينفجر في Minecraft Java؟',
+    mention: [['TNT', 'تي ان تي'], SECONDS],
+    brief:
+      'how many seconds a lit TNT block (lit by fire or redstone, not by another explosion) takes to explode',
+  },
+  'Creeper fuse': {
+    ask: 'من أول ما يبدأ الـCreeper يهسهس، كم Tick لين ينفجر في Minecraft Java؟',
+    mention: [
+      ['Creeper', 'كريبر'],
+      ['Tick', 'تك', 'تيك'],
+    ],
+    brief:
+      'how many game ticks pass from the moment a Creeper starts hissing until it explodes, in ticks (not seconds)',
+  },
+  'Furnace smelting time per item': {
+    ask: 'كم ثانية ياخذ الـFurnace العادي عشان يصهر قطعة وحدة في Minecraft Java؟',
+    mention: [['Furnace', 'الفرن', 'فرن'], SECONDS],
+    brief:
+      'how many seconds an ordinary Furnace (not a Blast Furnace or Smoker) takes to smelt one item',
+  },
+  'Blast furnace smelting time per item': {
+    ask: 'كم ثانية ياخذ الـBlast Furnace عشان يصهر قطعة وحدة في Minecraft Java؟',
+    mention: [['Blast Furnace', 'بلاست فرنس'], SECONDS],
+    brief: 'how many seconds a Blast Furnace takes to smelt one item',
+  },
+  'Smoker cooking time per item': {
+    ask: 'كم ثانية ياخذ الـSmoker عشان يطبخ أكلة وحدة في Minecraft Java؟',
+    mention: [['Smoker', 'سموكر'], SECONDS],
+    brief: 'how many seconds a Smoker takes to cook one food item',
+  },
+  'Campfire cooking time per item': {
+    ask: 'كم ثانية تاخذ الأكلة عشان تنطبخ على الـCampfire في Minecraft Java؟',
+    mention: [['Campfire', 'كامب فاير', 'نار المخيم'], SECONDS],
+    brief: 'how many seconds one food item takes to cook on a Campfire',
+  },
+  'Brewing stand brewing time': {
+    ask: 'كم ثانية تاخذ الجرعة عشان تنطبخ في الـBrewing Stand في Minecraft Java؟',
+    mention: [['Brewing Stand', 'منصة التخمير', 'البروينق'], SECONDS],
+    brief: 'how many seconds one brew takes in a Brewing Stand',
+  },
+  'Time standing in a Nether portal (Survival)': {
+    ask: 'في وضع Survival، كم ثانية لازم توقف داخل بوابة الـNether قبل ما تنتقل في Minecraft Java؟',
+    mention: [NETHER, ['بوابة', 'Portal'], SECONDS],
+    brief:
+      'how many seconds a Survival player must stand inside a Nether portal before being teleported',
+  },
+  'Totem of Undying Regeneration II duration': {
+    ask: 'لما يشتغل Totem of Undying، كم ثانية يعطيك تأثير Regeneration في Minecraft Java؟',
+    mention: [['Totem', 'توتم'], SECONDS],
+    brief:
+      'how many seconds of Regeneration II a Totem of Undying gives when it activates',
+  },
+  'Ender pearl use cooldown': {
+    ask: 'كم ثانية الانتظار (Cooldown) بين رمية Ender Pearl والرمية اللي بعدها في Minecraft Java؟',
+    mention: [['Ender Pearl', 'إندر بيرل', 'اندر بيرل'], SECONDS],
+    brief: 'the cooldown in seconds between two Ender Pearl throws',
+  },
+  'Dropped item despawn time': {
+    ask: 'كم ثانية يبقى الغرض اللي طاح على الأرض قبل ما يختفي في Minecraft Java؟',
+    mention: [['يختفي', 'تختفي', 'Despawn'], SECONDS],
+    brief:
+      'how many seconds a dropped item stays on the ground (in a loaded chunk) before it despawns',
+  },
+  'Enchanting table maximum enchantment level': {
+    ask: 'كم أعلى مستوى تعطيك إياه طاولة التطوير (Enchanting Table) في Minecraft Java؟',
+    mention: [['Enchanting Table', 'طاولة التطوير', 'طاولة الإنشانت']],
+    brief:
+      'the highest enchantment level the Enchanting Table offers (with full bookshelves)',
+  },
+};
+
+/**
+ * A Minecraft fact metric: the question from `MINECRAFT_FACTS`, else a plain
+ * template that names the subject as Data wrote it.
+ */
+function minecraftFactMetric(unit: string): SourcedMetricSpec {
+  return {
+    unit,
+    template: (r) =>
+      MINECRAFT_FACTS[r.subject_en]?.ask ??
+      `كم ${r.subject_en} في Minecraft Java؟`,
+    mustMention: (r) => [
+      ...(MINECRAFT_FACTS[r.subject_en]?.mention ?? [[r.subject_en]]),
+      MINECRAFT,
+      JAVA,
+    ],
+    brief: (r) => {
+      const what = MINECRAFT_FACTS[r.subject_en]?.brief ?? `"${r.subject_en}"`;
+      return `${what} in Minecraft Java Edition${unit ? ` (answer in ${unit})` : ''}. The prompt says Minecraft Java and asks exactly this, with its unit`;
+    },
+  };
+}
+
 /**
  * The families whose numbers come from a dataset. A Scope joins by adding a
  * row here and a dataset beside it; nothing else in the engine changes.
@@ -131,6 +380,67 @@ export const SOURCED_NUMBER_FAMILIES: readonly SourcedNumberFamily[] = [
         mustMention: (r) => [[r.game], ['بطل', 'أبطال', 'شخصي']],
         brief: (r) =>
           `how many protagonists the player controls in the story of ${r.game}`,
+      },
+    },
+  },
+  {
+    scopeKey: 'minecraft',
+    familyKey: 'gameplay-numbers',
+    datasetPath: 'content-sources/video-games/minecraft/gameplay-numbers.json',
+    mechanicKey: 'closest',
+    defaultVariant: 'health-or-damage',
+    variants: {
+      // Health only: the dataset holds no verified damage number yet.
+      'health-or-damage': ['mob_max_health'],
+      'distance-or-height': [
+        'world_height',
+        'count_fixed',
+        'world_border_distance',
+      ],
+      duration: ['duration_seconds', 'duration_ticks'],
+    },
+    metrics: {
+      mob_max_health: {
+        unit: 'نقطة صحة',
+        template: (r) =>
+          r.subject_en === 'Player'
+            ? 'كم نقطة صحة (Health) عند اللاعب (Player) في Minecraft Java؟ نقاط الصحة لا القلوب'
+            : `كم نقطة صحة (Health) عند ${r.subject_en} في Minecraft Java؟ نقاط الصحة لا القلوب`,
+        mustMention: (r) => [[r.subject_en], MINECRAFT, JAVA, HEALTH_POINTS],
+        brief: (r) =>
+          `the maximum health of "${r.subject_en}" in Minecraft Java Edition, in HEALTH POINTS (not hearts: one heart is two points). The prompt names "${r.subject_en}" in Latin script, says Minecraft Java, and asks for health points (نقاط الصحة), saying plainly that it is points and not hearts`,
+      },
+      world_height: minecraftFactMetric('بلوك'),
+      count_fixed: minecraftFactMetric(''),
+      world_border_distance: minecraftFactMetric('بلوك'),
+      duration_seconds: minecraftFactMetric('ثانية'),
+      duration_ticks: minecraftFactMetric('Tick'),
+    },
+  },
+  {
+    scopeKey: 'minecraft',
+    familyKey: 'enchantment-effects',
+    datasetPath: 'content-sources/video-games/minecraft/gameplay-numbers.json',
+    mechanicKey: 'closest',
+    defaultVariant: 'max-level',
+    variants: {
+      'max-level': ['enchant_max_level'],
+    },
+    metrics: {
+      enchant_max_level: {
+        unit: 'مستوى',
+        template: (r) =>
+          MINECRAFT_FACTS[r.subject_en]?.ask ??
+          `كم أعلى مستوى لـ ${r.subject_en} في Minecraft Java؟`,
+        mustMention: (r) => [
+          ...(MINECRAFT_FACTS[r.subject_en]?.mention ?? [[r.subject_en]]),
+          MINECRAFT,
+          JAVA,
+          LEVEL,
+        ],
+        brief: (r) =>
+          MINECRAFT_FACTS[r.subject_en]?.brief ??
+          `the highest level the enchantment "${r.subject_en}" reaches in Minecraft Java Edition (as in Sharpness V). The prompt names "${r.subject_en}" in Latin script, says Minecraft Java, and asks for its maximum level`,
       },
     },
   },

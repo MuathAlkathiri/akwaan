@@ -316,8 +316,8 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
     {
       "familyKey": "enchantment-effects",
       "name": "التطويرات والإنشانتمنت",
-      "description": "حساب القلوب/الضرر/المدة/الارتفاع مع Enchantment محدد مثل Feather Falling IV",
-      "playerSolve": "حساب القلوب/الضرر/المدة/الارتفاع مع Enchantment محدد مثل Feather Falling IV",
+      "description": "أعلى مستوى يوصل له Enchantment محدد في Minecraft Java Edition، مثل Sharpness V أو Feather Falling IV",
+      "playerSolve": "يتذكر اللاعب أعلى مستوى للـEnchantment المذكور (أو سقف طاولة التطوير) ويقدّره على السلايدر",
       "modality": "numeric",
       "mechanicFit": {
         "marhala": "DO_NOT_FORCE",
@@ -331,14 +331,9 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "closestSliderMode": "numeric-range",
       "variants": [
         {
-          "key": "fall-protection",
-          "name": "حماية السقوط",
-          "brief": "قدّر ضرر سقوط أو ارتفاع نجاة مع Feather Falling بمستوى محدد في Minecraft Java Edition؛ ثبّت مستوى التعويذة والدرع والحالة والنسخة."
-        },
-        {
-          "key": "combat-enchantment",
-          "name": "تطوير القتال",
-          "brief": "قدّر ضرر ضربة مع تعويذة قتال ومستوى محددين في Minecraft Java Edition؛ ثبّت السلاح والهدف والصعوبة والنسخة."
+          "key": "max-level",
+          "name": "أعلى مستوى للتطوير",
+          "brief": "قدّر أعلى مستوى يوصل له Enchantment محدد في Minecraft Java Edition (مثل Sharpness V)."
         }
       ],
       "pausedFor": [
