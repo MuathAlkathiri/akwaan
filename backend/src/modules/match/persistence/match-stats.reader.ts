@@ -1,0 +1,271 @@
+import { Injectable } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
+import {
+  MatchStats,
+  RIYADH_UTC_OFFSET,
+  STUCK_MATCH_MINUTES,
+  type OverviewWindows,
+} from '../../admin-overview/domain/overview';
+import type {
+  MatchFilter,
+  MatchRow,
+  PageQuery,
+} from '../../admin-overview/domain/activity';
+import { MatchStatus } from '../domain/match.constants';
+import { MatchDocument } from './match.schema';
+
+/** The collection the live-session module writes; read here for the owner only. */
+const LIVE_SESSIONS = 'live_game_sessions';
+
+interface Facets {
+  startedToday: Array<{ n: number }>;
+  completedToday: Array<{ n: number }>;
+  cancelledToday: Array<{ n: number }>;
+  activeNow: Array<{ n: number }>;
+  stuck: Array<{ n: number; oldest: Date }>;
+  playedLast7: Array<{ n: number }>;
+  daily: Array<{ _id: string; n: number }>;
+}
+
+const count = (rows: Array<{ n: number }>) => rows[0]?.n ?? 0;
+
+/**
+ * What was played, for the admin overview. Read-only.
+ *
+ * A Match does not carry its owner; the live session that hosts it does
+ * (`controllerActorId`, the account that paid or claimed the free Match). The
+ * owner is joined in only to leave admin test Matches out.
+ */
+@Injectable()
+export class MatchStatsReader {
+  constructor(
+    @InjectModel(MatchDocument.name)
+    private readonly matches: Model<MatchDocument>,
+  ) {}
+
+  async read(
+    windows: OverviewWindows,
+    excludeAccountIds: string[],
+  ): Promise<MatchStats> {
+    const today = windows.today.from;
+    const stalledBefore = new Date(
+      windows.now.getTime() - STUCK_MATCH_MINUTES * 60_000,
+    );
+    const [facets] = await this.matches
+      .aggregate<Facets>([
+        // Only the Matches any figure can need: recent, finished today, or live.
+        {
+          $match: {
+            $or: [
+              { createdAt: { $gte: windows.trend.from } },
+              { completedAt: { $gte: today } },
+              { status: MatchStatus.CANCELLED, updatedAt: { $gte: today } },
+              { status: MatchStatus.ACTIVE },
+            ],
+          },
+        },
+        {
+          $lookup: {
+            from: LIVE_SESSIONS,
+            localField: 'liveSessionId',
+            foreignField: 'sessionId',
+            as: 'session',
+            pipeline: [{ $project: { _id: 0, controllerActorId: 1 } }],
+          },
+        },
+        { $set: { owner: { $first: '$session.controllerActorId' } } },
+        { $match: { owner: { $nin: excludeAccountIds } } },
+        {
+          $facet: {
+            startedToday: [
+              { $match: { createdAt: { $gte: today } } },
+              { $count: 'n' },
+            ],
+            completedToday: [
+              {
+                $match: {
+                  status: MatchStatus.COMPLETED,
+                  completedAt: { $gte: today },
+                },
+              },
+              { $count: 'n' },
+            ],
+            cancelledToday: [
+              {
+                $match: {
+                  status: MatchStatus.CANCELLED,
+                  updatedAt: { $gte: today },
+                },
+              },
+              { $count: 'n' },
+            ],
+            activeNow: [
+              { $match: { status: MatchStatus.ACTIVE } },
+              { $count: 'n' },
+            ],
+            stuck: [
+              {
+                $match: {
+                  status: MatchStatus.ACTIVE,
+                  stageEnteredAt: { $lt: stalledBefore },
+                },
+              },
+              {
+                $group: {
+                  _id: null,
+                  n: { $sum: 1 },
+                  oldest: { $min: '$stageEnteredAt' },
+                },
+              },
+            ],
+            playedLast7: [
+              { $match: { createdAt: { $gte: windows.last7.from } } },
+              { $group: { _id: '$owner' } },
+              { $count: 'n' },
+            ],
+            daily: [
+              { $match: { createdAt: { $gte: windows.trend.from } } },
+              {
+                $group: {
+                  _id: {
+                    $dateToString: {
+                      format: '%Y-%m-%d',
+                      date: '$createdAt',
+                      timezone: RIYADH_UTC_OFFSET,
+                    },
+                  },
+                  n: { $sum: 1 },
+                },
+              },
+            ],
+          },
+        },
+      ])
+      .exec();
+    const oldest = facets.stuck[0]?.oldest;
+    return {
+      startedToday: count(facets.startedToday),
+      completedToday: count(facets.completedToday),
+      cancelledToday: count(facets.cancelledToday),
+      activeNow: count(facets.activeNow),
+      stuck: count(facets.stuck),
+      oldestStuckMinutes: oldest
+        ? Math.floor(
+            (windows.now.getTime() - new Date(oldest).getTime()) / 60_000,
+          )
+        : null,
+      playedLast7: count(facets.playedLast7),
+      dailyStarted: Object.fromEntries(facets.daily.map((d) => [d._id, d.n])),
+    };
+  }
+
+  /**
+   * One page of Matches, newest first, each with its owner joined in from the
+   * live session. `stuck` is an active Match whose stage has not moved since
+   * `stalledBefore`.
+   */
+  async list(
+    filter: MatchFilter,
+    page: PageQuery,
+    stalledBefore: Date,
+  ): Promise<MatchRow[]> {
+    const status: Record<MatchFilter, Record<string, unknown>> = {
+      all: {},
+      active: { status: MatchStatus.ACTIVE },
+      stuck: {
+        status: MatchStatus.ACTIVE,
+        stageEnteredAt: { $lt: stalledBefore },
+      },
+      completed: { status: MatchStatus.COMPLETED },
+      cancelled: { status: MatchStatus.CANCELLED },
+    };
+    const rows = await this.matches
+      .aggregate<
+        Omit<MatchRow, 'teams' | 'worldIds' | 'challengesPlayed'> & {
+          teams: Array<{ id: string; name: string }> | null;
+          occurrences: Array<{ worldId?: string }> | null;
+          scoreEvents: Array<{ teamId?: string; delta?: number }> | null;
+          challengeResults: unknown[] | null;
+        }
+      >([
+        {
+          $match: {
+            ...status[filter],
+            ...(page.before ? { createdAt: { $lt: page.before } } : {}),
+          },
+        },
+        { $sort: { createdAt: -1, _id: -1 } },
+        {
+          $lookup: {
+            from: LIVE_SESSIONS,
+            localField: 'liveSessionId',
+            foreignField: 'sessionId',
+            as: 'session',
+            pipeline: [{ $project: { _id: 0, controllerActorId: 1 } }],
+          },
+        },
+        {
+          $set: {
+            ownerAccountId: {
+              $ifNull: [{ $first: '$session.controllerActorId' }, null],
+            },
+          },
+        },
+        { $match: { ownerAccountId: { $nin: page.excludeAccountIds } } },
+        { $limit: page.limit },
+        {
+          $project: {
+            _id: 0,
+            matchId: 1,
+            liveSessionId: 1,
+            ownerAccountId: 1,
+            status: 1,
+            stage: 1,
+            stageEnteredAt: 1,
+            createdAt: 1,
+            startedAt: 1,
+            completedAt: 1,
+            teams: 1,
+            occurrences: 1,
+            scoreEvents: 1,
+            challengeResults: 1,
+          },
+        },
+      ])
+      .exec();
+    const iso = (value: unknown) =>
+      value ? new Date(value as string).toISOString() : null;
+    return rows.map((row) => {
+      const events = Array.isArray(row.scoreEvents) ? row.scoreEvents : [];
+      return {
+        matchId: row.matchId,
+        liveSessionId: row.liveSessionId,
+        ownerAccountId: row.ownerAccountId ?? null,
+        status: row.status,
+        stage: row.stage,
+        stageEnteredAt: iso(row.stageEnteredAt),
+        createdAt: iso(row.createdAt) ?? new Date(0).toISOString(),
+        startedAt: iso(row.startedAt),
+        completedAt: iso(row.completedAt),
+        worldIds: [
+          ...new Set(
+            (Array.isArray(row.occurrences) ? row.occurrences : [])
+              .map((occurrence) => occurrence?.worldId)
+              .filter((id): id is string => typeof id === 'string'),
+          ),
+        ],
+        teams: (Array.isArray(row.teams) ? row.teams : []).map((team) => ({
+          id: team.id,
+          name: team.name,
+          score: events
+            .filter((event) => event.teamId === team.id)
+            .reduce((total, event) => total + (event.delta ?? 0), 0),
+        })),
+        challengesPlayed: Array.isArray(row.challengeResults)
+          ? row.challengeResults.length
+          : 0,
+      };
+    });
+  }
+}

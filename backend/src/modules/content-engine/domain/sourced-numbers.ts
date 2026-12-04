@@ -1,0 +1,364 @@
+import { createHash } from 'crypto';
+import { COMPOSED_ENTITY_PREFIX } from './content-identity.policy';
+
+/**
+ * Numbers the engine takes from a sourced dataset, never from a model.
+ *
+ * Staging batch 6b12ad7f… asked «مين أقرب» about GTA Online prices from model
+ * memory: Coquette came back 500,000 against a true 138,000, Sultan 400,000
+ * against 12,000, and the fact check passed every one. So for a family that
+ * names a dataset here, the engine picks the record and fixes the answer, and
+ * the model only words the question — the pattern of the FC card questions.
+ *
+ * Only `confidence: "verified"` records are ever used: two independent sources
+ * agree on the value (and on the store, where both name one). `single` and
+ * `disputed` stay in the file for Data's next pass and never reach a player.
+ */
+
+export interface SourcedNumberSource {
+  name: string;
+  url: string;
+}
+
+/** One row of a Data-owned dataset (DATA.md). */
+export interface SourcedNumberRecord {
+  game: string;
+  subject_en: string;
+  subject_ar?: string | null;
+  metric: string;
+  value: number;
+  unit?: string | null;
+  store?: string | null;
+  note?: string | null;
+  sources: SourcedNumberSource[];
+  retrieved?: string | null;
+  confidence: string;
+}
+
+/** How one metric is asked, shown and claimed. */
+export interface SourcedMetricSpec {
+  /** Shown on the slider; at most 40 characters (the screen's rule). */
+  unit: string;
+  /** The question when the model's wording cannot be kept. */
+  template: (record: SourcedNumberRecord) => string;
+  /** Words the question must carry, each as a set of accepted spellings. */
+  mustMention: (record: SourcedNumberRecord) => string[][];
+  /** What the model is told the question is about. */
+  brief: (record: SourcedNumberRecord) => string;
+}
+
+export interface SourcedNumberFamily {
+  scopeKey: string;
+  familyKey: string;
+  /** Repository-relative, read at runtime beside the authoring files. */
+  datasetPath: string;
+  /** The mechanic whose answer is a number on a slider. */
+  mechanicKey: string;
+  /** Used when a slot names no template (plans made before templates). */
+  defaultVariant: string;
+  /** Template → the metrics its records may come from. */
+  variants: Record<string, string[]>;
+  metrics: Record<string, SourcedMetricSpec>;
+}
+
+const ONLINE = [
+  'GTA Online',
+  'جي تي اي اونلاين',
+  'جي تي أي أونلاين',
+  'أونلاين',
+  'اونلاين',
+  'Online',
+];
+const PRICE = ['سعر', 'بكم', 'كم يكلف', 'تكلف'];
+
+/**
+ * The families whose numbers come from a dataset. A Scope joins by adding a
+ * row here and a dataset beside it; nothing else in the engine changes.
+ */
+export const SOURCED_NUMBER_FAMILIES: readonly SourcedNumberFamily[] = [
+  {
+    scopeKey: 'gta',
+    familyKey: 'gameplay-numbers',
+    datasetPath: 'content-sources/video-games/gta/gameplay-numbers.json',
+    mechanicKey: 'closest',
+    defaultVariant: 'vehicle-price',
+    variants: {
+      'vehicle-price': ['store_price'],
+      // No verified record yet (top speeds are single-source): the variant is
+      // paused in the catalog, and listed here so it starts the day Data
+      // verifies one.
+      'vehicle-performance': ['top_speed_measured'],
+      'world-measure': ['max_wanted_stars', 'playable_protagonists'],
+    },
+    metrics: {
+      store_price: {
+        unit: '$',
+        template: (r) =>
+          `كم سعر ${r.subject_en} الأساسي في متجر ${r.store} في GTA Online؟`,
+        mustMention: (r) => [
+          [r.subject_en],
+          ONLINE,
+          PRICE,
+          ...(r.store ? [[r.store, ...storeWords(r.store)]] : []),
+        ],
+        brief: (r) =>
+          `the BASE store price of "${r.subject_en}" at ${r.store} in GTA Online (not the GTA V story mode, not a trade price, sale or upgrade). The prompt names "${r.subject_en}" in Latin script, says GTA Online, names the store ${r.store}, and asks for the base price in in-game dollars`,
+      },
+      top_speed_measured: {
+        unit: 'mph',
+        template: (r) =>
+          `كم السرعة القصوى المقاسة لـ ${r.subject_en} في ${r.game} بالميل في الساعة؟`,
+        mustMention: (r) => [[r.subject_en], [r.game], ['سرعة', 'السرعة']],
+        brief: (r) =>
+          `the measured top speed of "${r.subject_en}" in ${r.game}, in mph`,
+      },
+      max_wanted_stars: {
+        unit: 'نجوم',
+        template: (r) => `كم أقصى عدد نجوم مطلوب في ${r.game}؟`,
+        mustMention: (r) => [[r.game], ['نجم', 'نجوم']],
+        brief: (r) => `the maximum wanted level, in stars, in ${r.game}`,
+      },
+      playable_protagonists: {
+        unit: '',
+        template: (r) => `كم عدد الأبطال اللي تلعب فيهم في قصة ${r.game}؟`,
+        mustMention: (r) => [[r.game], ['بطل', 'أبطال', 'شخصي']],
+        brief: (r) =>
+          `how many protagonists the player controls in the story of ${r.game}`,
+      },
+    },
+  },
+];
+
+/** The distinctive words of a store name, so «Legendary» counts as naming it. */
+function storeWords(store: string): string[] {
+  return store
+    .split(/[^A-Za-z]+/)
+    .filter(
+      (word) =>
+        word.length >= 5 && !/^(Super|Autos|Travel|Cache|Carry)$/i.test(word),
+    );
+}
+
+export function sourcedNumberFamilyOf(
+  scopeKey: string | null | undefined,
+  familyKey: string | null | undefined,
+  mechanicKey?: string | null,
+): SourcedNumberFamily | undefined {
+  return SOURCED_NUMBER_FAMILIES.find(
+    (family) =>
+      family.scopeKey === scopeKey &&
+      family.familyKey === familyKey &&
+      (mechanicKey === undefined || family.mechanicKey === mechanicKey),
+  );
+}
+
+/** The rows a question may use: verified, finite, positive, fully sourced. */
+export function usableSourcedRecords(rows: unknown): SourcedNumberRecord[] {
+  const list = Array.isArray(rows)
+    ? rows
+    : Array.isArray((rows as { records?: unknown })?.records)
+      ? (rows as { records: unknown[] }).records
+      : [];
+  return (list as SourcedNumberRecord[]).filter(
+    (row) =>
+      row &&
+      row.confidence === 'verified' &&
+      typeof row.subject_en === 'string' &&
+      row.subject_en.trim() !== '' &&
+      typeof row.game === 'string' &&
+      typeof row.metric === 'string' &&
+      typeof row.value === 'number' &&
+      Number.isFinite(row.value) &&
+      Number.isInteger(row.value) &&
+      row.value > 0 &&
+      Array.isArray(row.sources) &&
+      row.sources.length >= 2,
+  );
+}
+
+const slug = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+/**
+ * The item's identity: the same record asked twice is the same question, so
+ * the overlap check recognises it in any later batch.
+ */
+export function sourcedNumberEntityId(
+  family: Pick<SourcedNumberFamily, 'scopeKey'>,
+  record: Pick<SourcedNumberRecord, 'game' | 'metric' | 'subject_en'>,
+): string {
+  return `${COMPOSED_ENTITY_PREFIX}numbers:${family.scopeKey}:${slug(record.game)}:${record.metric}:${slug(record.subject_en)}`;
+}
+
+export interface SourcedSlider {
+  min: number;
+  max: number;
+  step: number;
+}
+
+export interface SourcedNumberPlan {
+  familyKey: string;
+  variantKey: string;
+  record: SourcedNumberRecord;
+  entityId: string;
+  slider: SourcedSlider;
+  unit: string;
+  templatePrompt: string;
+  mustMention: string[][];
+  brief: string;
+  datasetPath: string;
+}
+
+const hash = (value: string): number =>
+  parseInt(createHash('sha256').update(value).digest('hex').slice(0, 8), 16);
+
+/** A uniform number in [0, 1) from a seed: the same job draws the same item. */
+const unit = (seed: string): number => hash(seed) / 0x1_0000_0000;
+
+const ROUND = [
+  1_000_000, 500_000, 100_000, 50_000, 10_000, 5_000, 1_000, 500, 100, 50, 10,
+  5, 1,
+];
+
+/**
+ * A slider the answer sits on, never in the middle of it.
+ *
+ * The step is the roundest one the value lands on, so the target is
+ * reachable; the ends are rounder still. The width is 1.6–2.8 times the
+ * value and the value sits in the outer parts of it — a team that drops the
+ * marker in the centre without thinking does not win the round.
+ */
+export function sourcedNumberSlider(
+  value: number,
+  seed: string,
+): SourcedSlider {
+  const step =
+    ROUND.filter((r) => r <= 1_000).find((r) => value % r === 0) ?? 1;
+  const grid = Math.max(step, ROUND.find((r) => r <= value / 4) ?? 1);
+  const width =
+    Math.ceil((value * (1.6 + unit(`${seed}:width`) * 1.2)) / grid) * grid;
+  let fraction = 0.2 + unit(`${seed}:place`) * 0.44;
+  if (fraction >= 0.42) fraction += 0.16;
+  let min = Math.max(0, Math.floor((value - fraction * width) / grid) * grid);
+  let max = min + width;
+  if (max <= value) max = (Math.floor(value / grid) + 1) * grid;
+  if (min >= value) min = Math.max(0, (Math.ceil(value / grid) - 1) * grid);
+  const centred = () => {
+    const at = (value - min) / (max - min);
+    return at > 0.42 && at < 0.58;
+  };
+  for (let guard = 0; centred() && guard < 50; guard += 1) max += grid;
+  return { min, max, step };
+}
+
+/**
+ * One item for one slot, seeded by the job and ordinal. Records already in
+ * this batch (`taken`) or in the Scope's library (`used`, entity ids) are
+ * skipped; none left is `null`, and the caller refuses the batch rather than
+ * let a model guess.
+ */
+export function planSourcedNumberItem(input: {
+  family: SourcedNumberFamily;
+  variantKey?: string | null;
+  records: readonly SourcedNumberRecord[];
+  seed: string;
+  taken: Set<string>;
+  used?: ReadonlySet<string>;
+}): SourcedNumberPlan | null {
+  const { family } = input;
+  const variantKey =
+    input.variantKey && family.variants[input.variantKey]
+      ? input.variantKey
+      : family.defaultVariant;
+  const metrics = family.variants[variantKey] ?? [];
+  const pool = input.records
+    .filter(
+      (record) =>
+        metrics.includes(record.metric) && family.metrics[record.metric],
+    )
+    .map((record) => ({
+      record,
+      entityId: sourcedNumberEntityId(family, record),
+    }))
+    .filter(
+      ({ entityId }) =>
+        !input.taken.has(entityId) && !input.used?.has(entityId),
+    )
+    .sort((a, b) => a.entityId.localeCompare(b.entityId));
+  if (!pool.length) return null;
+  const { record, entityId } = pool[hash(input.seed) % pool.length];
+  input.taken.add(entityId);
+  const spec = family.metrics[record.metric];
+  return {
+    familyKey: family.familyKey,
+    variantKey,
+    record,
+    entityId,
+    slider: sourcedNumberSlider(record.value, input.seed),
+    unit: spec.unit,
+    templatePrompt: spec.template(record),
+    mustMention: spec.mustMention(record),
+    brief: spec.brief(record),
+    datasetPath: family.datasetPath,
+  };
+}
+
+/** What the model is told for the slot: wording only, never the number. */
+export function sourcedNumberBrief(plan: SourcedNumberPlan): string {
+  return [
+    `ENGINE-FIXED ITEM from a sourced dataset. The question is about ${plan.brief}.`,
+    'Write ONLY the Arabic prompt (and a one-line concept). Do not state, hint at or round any number; do not invent a price, speed or count from memory.',
+    'Whatever you return for correctValue, the slider, the unit or the reasoning is discarded: the engine sets the answer and the slider from the dataset.',
+  ].join(' ');
+}
+
+const fold = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[إأآ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه');
+
+/**
+ * The model's wording, kept only when it names what the answer depends on and
+ * states no number; otherwise the template. A question that forgets the game
+ * or the store asks for a different price (the Buzzard costs one thing in the
+ * story and another online).
+ */
+export function settleSourcedNumberPrompt(
+  plan: SourcedNumberPlan,
+  written: unknown,
+): { prompt: string; source: 'model' | 'template'; reason?: string } {
+  const fallback = (reason: string) => ({
+    prompt: plan.templatePrompt,
+    source: 'template' as const,
+    reason,
+  });
+  const prompt = typeof written === 'string' ? written.trim() : '';
+  if (!prompt) return fallback('PROMPT_EMPTY');
+  if (prompt.length > 140) return fallback('PROMPT_TOO_LONG');
+  const folded = fold(prompt);
+  for (const options of plan.mustMention) {
+    if (!options.some((option) => option && folded.includes(fold(option))))
+      return fallback(`PROMPT_MISSING:${options[0]}`);
+  }
+  // Names may carry digits («9F», «PCJ 600»); nothing else may.
+  let rest = prompt;
+  for (const name of [
+    plan.record.subject_en,
+    plan.record.store ?? '',
+    plan.record.game,
+  ])
+    if (name) rest = rest.split(name).join(' ');
+  if (/[0-9٠-٩]/.test(rest)) return fallback('PROMPT_STATES_A_NUMBER');
+  return { prompt, source: 'model' };
+}
+
+/** The claim the fact check and the reviewer read, with both sources. */
+export function sourcedNumberClaim(plan: SourcedNumberPlan): string {
+  const r = plan.record;
+  return `${r.subject_en} — ${r.metric} in ${r.game}${r.store ? ` (${r.store})` : ''}: ${r.value}${plan.unit ? ` ${plan.unit}` : ''}. Sources: ${r.sources.map((s) => `${s.name} ${s.url}`).join('; ')}${r.retrieved ? ` (retrieved ${r.retrieved})` : ''}.`;
+}

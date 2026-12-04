@@ -1,0 +1,126 @@
+import { resolve } from 'path';
+import { SourcedNumberQuestionService } from './sourced-number-question.service';
+
+const ROOT = resolve(__dirname, '../../../../..');
+const service = () =>
+  new SourcedNumberQuestionService({
+    get: (key: string) => (key === 'ENGINE_AUTHORING_ROOT' ? ROOT : undefined),
+  } as never);
+
+const slot = { familyKey: 'gameplay-numbers', variantKey: 'vehicle-price' };
+
+describe('SourcedNumberQuestionService', () => {
+  it('plans only the sourced slots of a batch, each a different record', () => {
+    const { plans, unplanned } = service().planBatch({
+      jobId: 'job-1',
+      mechanicKey: 'closest',
+      scopeKey: 'gta',
+      slots: [slot, { familyKey: 'vehicle-balance' }, slot, slot],
+    });
+    expect(unplanned).toEqual([]);
+    expect([...plans.keys()]).toEqual([0, 2, 3]);
+    expect(new Set([...plans.values()].map((plan) => plan.entityId)).size).toBe(
+      3,
+    );
+  });
+
+  it('skips records the library already asked, and reports a slot it cannot fill', () => {
+    const first = service()
+      .planBatch({
+        jobId: 'job-1',
+        mechanicKey: 'closest',
+        scopeKey: 'gta',
+        slots: [slot],
+      })
+      .plans.get(0)!;
+    const again = service()
+      .planBatch({
+        jobId: 'job-1',
+        mechanicKey: 'closest',
+        scopeKey: 'gta',
+        slots: [slot],
+        usedEntityIds: [first.entityId],
+      })
+      .plans.get(0)!;
+    expect(again.entityId).not.toBe(first.entityId);
+
+    expect(
+      service().planBatch({
+        jobId: 'job-1',
+        mechanicKey: 'closest',
+        scopeKey: 'gta',
+        slots: [
+          { familyKey: 'gameplay-numbers', variantKey: 'vehicle-performance' },
+        ],
+      }).unplanned,
+    ).toEqual([0]);
+  });
+
+  it('builds the closest item from the record: the model’s number never survives', () => {
+    const numbers = service();
+    const plan = numbers
+      .planBatch({
+        jobId: 'job-1',
+        mechanicKey: 'closest',
+        scopeKey: 'gta',
+        slots: [slot],
+      })
+      .plans.get(0)!;
+    const built = numbers.build({
+      plan,
+      // What the staging batch did: a confident, wrong number.
+      raw: {
+        prompt: `كم سعر ${plan.record.subject_en} الأساسي في متجر ${plan.record.store} في GTA Online؟`,
+        correctValue: 500_000,
+        min: 0,
+        max: 1_000_000,
+        step: 1000,
+      },
+    });
+    const draft = built.draft as {
+      answerPayload: { correctValue: number };
+      mechanicPayload: {
+        closestSlider: { min: number; max: number; step: number; unit: string };
+      };
+      metadata: { entityId: string };
+    };
+    expect(draft.answerPayload.correctValue).toBe(plan.record.value);
+    expect(draft.mechanicPayload.closestSlider).toMatchObject({
+      mode: 'numeric-range',
+      ...plan.slider,
+      unit: '$',
+    });
+    expect(draft.metadata.entityId).toBe(plan.entityId);
+    expect(built.authoring.stepsFromMin).toBe(
+      (plan.record.value - plan.slider.min) / plan.slider.step,
+    );
+    expect(built.authoring.sourcedNumber).toMatchObject({
+      value: plan.record.value,
+      store: plan.record.store,
+      game: 'GTA Online',
+      promptSource: 'model',
+    });
+    // The claim carries both sources, for the fact check and the reviewer.
+    expect(built.factualClaims[0]).toContain(String(plan.record.value));
+    for (const source of plan.record.sources)
+      expect(built.factualClaims[0]).toContain(source.url);
+  });
+
+  it('falls back to the template when the model’s wording drops the game', () => {
+    const numbers = service();
+    const plan = numbers
+      .planBatch({
+        jobId: 'job-2',
+        mechanicKey: 'closest',
+        scopeKey: 'gta',
+        slots: [slot],
+      })
+      .plans.get(0)!;
+    const built = numbers.build({ plan, raw: { prompt: 'كم سعرها؟' } });
+    expect((built.draft.prompt as { ar: string }).ar).toBe(plan.templatePrompt);
+    expect(built.authoring.sourcedNumber).toMatchObject({
+      promptSource: 'template',
+      modelPrompt: 'كم سعرها؟',
+    });
+  });
+});

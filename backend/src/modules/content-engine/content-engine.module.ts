@@ -63,6 +63,7 @@ import { SvgRasterizer } from './infrastructure/svg-rasterizer';
 import { ComposedVisualService } from './application/composed-visual.service';
 import { FcCardComposer } from './application/fc-card-composer.service';
 import { FcCardQuestionService } from './application/fc-card-question.service';
+import { SourcedNumberQuestionService } from './application/sourced-number-question.service';
 import { FcCard, FcCardSchema } from '../world-content/schemas/fc-card.schema';
 import { DifferenceSceneService } from './application/difference-scene.service';
 import { DifferenceSceneStore } from './infrastructure/difference-scene.store';
@@ -294,6 +295,7 @@ import {
     ComposedVisualService,
     FcCardComposer,
     FcCardQuestionService,
+    SourcedNumberQuestionService,
     DifferenceSceneStore,
     DifferenceSceneService,
     CandidateMediaReviewService,

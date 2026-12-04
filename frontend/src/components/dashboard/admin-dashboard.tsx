@@ -18,10 +18,22 @@ import {
   WORLD_STATUS,
   worldsForList,
 } from "@/features/dashboard/dashboard-summary";
-import { useUsers } from "@/features/users/hooks/use-users";
+import {
+  durationLabel,
+  engineUsage,
+  overviewAttention,
+  percentLabel,
+  sarFromMicros,
+  sarLabel,
+  useAdminOverview,
+  weekChange,
+  type AdminOverview,
+} from "@/features/dashboard/overview";
 import { useWorlds } from "@/features/world-management/hooks/use-world-content";
 import type { World } from "@/features/world-management/types";
 import { cn } from "@/lib/utils";
+
+import { TrendBars } from "./trend-bars";
 
 /** Read-only: the dashboard lists, it never changes anything. */
 const useAwaitingReview = () =>
@@ -32,19 +44,23 @@ const useAwaitingReview = () =>
   });
 
 export function AdminDashboard() {
-  const users = useUsers();
+  const overview = useAdminOverview();
   const worlds = useWorlds();
   const review = useAwaitingReview();
 
   const summary = worlds.data ? summarizeWorlds(worlds.data) : undefined;
-  const attention = worlds.data ? attentionItems(worlds.data, review.data) : [];
-  const failed = [users, worlds, review].filter((query) => query.isError);
+  const attention = [
+    ...(overview.data ? overviewAttention(overview.data) : []),
+    ...(worlds.data ? attentionItems(worlds.data, review.data) : []),
+  ];
+  const failed = [overview, worlds, review].filter((query) => query.isError);
+  const data = overview.data;
 
   return (
     <div className="flex flex-col gap-6">
       <AdminPageHeader
         title="لوحة التحكم"
-        subtitle="نظرة سريعة على العوالم والمحتوى والمستخدمين."
+        subtitle="يومك بتوقيت الرياض. حسابات الأدمن ما تنحسب في الأرقام."
       />
 
       {failed.length > 0 && (
@@ -54,48 +70,42 @@ export function AdminDashboard() {
         />
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section aria-label="اليوم" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" data-testid="overview-today">
         <StatCard
-          label="المستخدمين"
-          value={users.data?.length}
-          pending={users.isPending}
-          helper="كل الحسابات المسجّلة"
+          label="مبيعات اليوم"
+          value={data && sarLabel(data.sales.today.halalas)}
+          pending={overview.isPending}
+          helper={data && salesHelper(data)}
+          detail={data && `آخر 7 أيام ${sarLabel(data.sales.last7.halalas)} · ${weekChange(data.sales.last7.halalas, data.sales.previous7.halalas)}`}
         />
         <StatCard
-          label="العوالم النشطة"
-          value={summary && `${summary.active} من ${summary.total}`}
-          pending={worlds.isPending}
-          helper={
-            summary &&
-            (summary.needSetup > 0 ? `${summary.needSetup} تحتاج تجهيز` : "كلها جاهزة")
-          }
+          label="مباريات اليوم"
+          value={data?.matches.startedToday}
+          pending={overview.isPending}
+          helper={data && `خلصت ${data.matches.completedToday} · شغّالة الحين ${data.matches.activeNow}`}
+          detail={data && matchesDetail(data)}
         />
         <StatCard
-          label="عناصر المحتوى"
-          value={summary?.contentItems}
-          pending={worlds.isPending}
-          helper="في كل العوالم"
+          label="لاعبين جدد اليوم"
+          value={data?.players.newToday}
+          pending={overview.isPending}
+          helper={data && `آخر 7 أيام ${data.players.new7} · الكل ${data.players.total}`}
+          detail={data && `${data.players.playedLast7} حساب لعب آخر 7 أيام`}
         />
-        <StatCard
-          label="بانتظار المراجعة"
-          value={review.data === undefined ? undefined : reviewCountLabel(review.data)}
-          pending={review.isPending}
-          helper="عناصر من محرّك المحتوى"
-          highlight
-        />
-      </div>
+        <EngineCard overview={data} pending={overview.isPending} />
+      </section>
 
       <div className="grid items-start gap-5 xl:grid-cols-[1.3fr_1fr] [&>*]:min-w-0">
         <AdminCard>
           <h2 className="mb-1 font-display text-h3 font-extrabold">يحتاج انتباهك</h2>
-          {worlds.isPending ? (
+          {worlds.isPending && overview.isPending ? (
             <p className="py-6 text-brand-slate">جاري التحميل…</p>
-          ) : worlds.isError ? (
-            <p className="py-6 text-brand-slate">ما نقدر نقول للحين: العوالم ما وصلت.</p>
           ) : attention.length === 0 ? (
-            <p className="py-6 text-brand-slate">كل شي تمام. ما فيه شي ينتظرك.</p>
+            <p className="py-6 text-brand-slate">
+              {failed.length > 0 ? "ما نقدر نقول للحين: بعض الأرقام ما وصلت." : "كل شي تمام. ما فيه شي ينتظرك."}
+            </p>
           ) : (
-            <ul>
+            <ul data-testid="overview-attention">
               {attention.map((item) => (
                 <li
                   key={item.key}
@@ -106,42 +116,125 @@ export function AdminDashboard() {
                     <span className="font-bold">{item.title}</span>
                     <span className="text-caption text-brand-slate">{item.detail}</span>
                   </div>
-                  <Link
-                    href={item.href}
-                    className="inline-flex min-h-11 items-center text-small font-bold underline-offset-4 hover:text-brand-bronze hover:underline"
-                  >
-                    {item.action}
-                  </Link>
+                  {item.href && item.action && (
+                    <Link
+                      href={item.href}
+                      className="inline-flex min-h-11 items-center text-small font-bold underline-offset-4 hover:text-brand-bronze hover:underline"
+                    >
+                      {item.action}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
           )}
         </AdminCard>
 
-        <AdminCard>
-          <div className="mb-1 flex items-center justify-between">
-            <h2 className="font-display text-h3 font-extrabold">العوالم</h2>
-            <Link
-              href="/admin/worlds"
-              className="inline-flex min-h-11 items-center text-small font-bold hover:text-brand-bronze"
-            >
-              كل العوالم
-            </Link>
-          </div>
-          {worlds.isPending ? (
+        <AdminCard className="flex flex-col gap-5">
+          <h2 className="font-display text-h3 font-extrabold">آخر 14 يوم</h2>
+          {overview.isPending ? (
             <p className="py-6 text-brand-slate">جاري التحميل…</p>
-          ) : worlds.isError ? (
-            <p className="py-6 text-brand-slate">العوالم ما وصلت.</p>
+          ) : !data ? (
+            <p className="py-6 text-brand-slate">الأرقام ما وصلت.</p>
           ) : (
-            <ul>
-              {worldsForList(worlds.data ?? []).map((world) => (
-                <WorldRow key={world.id} world={world} />
-              ))}
-            </ul>
+            <>
+              <TrendBars
+                title="المبيعات"
+                testId="trend-sales"
+                days={data.trend.map((day) => ({ date: day.date, value: day.salesHalalas }))}
+                format={sarLabel}
+              />
+              <TrendBars
+                title="المباريات"
+                testId="trend-matches"
+                days={data.trend.map((day) => ({ date: day.date, value: day.matchesStarted }))}
+                format={(value) => `${value} مباراة`}
+              />
+            </>
           )}
         </AdminCard>
       </div>
+
+      <AdminCard>
+        <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-display text-h3 font-extrabold">العوالم</h2>
+            {summary && (
+              <p className="text-caption text-brand-slate">
+                {summary.active} نشط من {summary.total} · {summary.contentItems} عنصر محتوى
+                {review.data ? ` · ${reviewCountLabel(review.data)} بانتظار المراجعة` : ""}
+              </p>
+            )}
+          </div>
+          <Link
+            href="/admin/worlds"
+            className="inline-flex min-h-11 items-center text-small font-bold hover:text-brand-bronze"
+          >
+            كل العوالم
+          </Link>
+        </div>
+        {worlds.isPending ? (
+          <p className="py-6 text-brand-slate">جاري التحميل…</p>
+        ) : worlds.isError ? (
+          <p className="py-6 text-brand-slate">العوالم ما وصلت.</p>
+        ) : (
+          <ul className="grid gap-x-8 lg:grid-cols-2">
+            {worldsForList(worlds.data ?? []).map((world) => (
+              <WorldRow key={world.id} world={world} />
+            ))}
+          </ul>
+        )}
+      </AdminCard>
     </div>
+  );
+}
+
+function salesHelper(data: AdminOverview) {
+  const { count, discounted } = data.sales.today;
+  if (count === 0) return "ما فيه طلبات اليوم";
+  return discounted > 0 ? `${count} طلب · ${discounted} بكود خصم` : `${count} طلب`;
+}
+
+function matchesDetail(data: AdminOverview) {
+  const parts: string[] = [];
+  if (data.matches.cancelledToday) parts.push(`انلغت ${data.matches.cancelledToday}`);
+  if (data.matches.refundedToday) parts.push(`رجع رصيد ${data.matches.refundedToday}`);
+  if (data.matches.stuck)
+    parts.push(
+      `علّقت ${data.matches.stuck}${
+        data.matches.oldestStuckMinutes !== null ? ` (أقدمها ${durationLabel(data.matches.oldestStuckMinutes)})` : ""
+      }`,
+    );
+  return parts.length ? parts.join(" · ") : undefined;
+}
+
+function EngineCard({ overview, pending }: { overview?: AdminOverview; pending: boolean }) {
+  const engine = overview?.engine;
+  if (!pending && !engine)
+    return (
+      <StatCard
+        label="صرف المحرك هذا الشهر"
+        value="—"
+        pending={false}
+        helper="الرقم ما وصل من المحرك بعد"
+      />
+    );
+  const usage = engine ? engineUsage(engine) : 0;
+  return (
+    <StatCard
+      label="صرف المحرك هذا الشهر"
+      value={engine ? sarFromMicros(engine.spentMicros) : undefined}
+      pending={pending}
+      helper={engine ? `من ${sarFromMicros(engine.capMicros)} · ${percentLabel(Math.round(usage * 100))}` : undefined}
+      detail={
+        engine
+          ? engine.awaitingReviewJobs
+            ? `${engine.awaitingReviewJobs} دفعة تنتظر مراجعتك`
+            : undefined
+          : undefined
+      }
+      highlight={usage >= 0.8}
+    />
   );
 }
 
@@ -150,12 +243,15 @@ function StatCard({
   value,
   pending,
   helper,
+  detail,
   highlight,
 }: {
   label: string;
   value?: string | number;
   pending: boolean;
   helper?: string;
+  /** A quieter second line, for what is worth knowing but not the headline. */
+  detail?: string;
   highlight?: boolean;
 }) {
   return (
@@ -168,14 +264,15 @@ function StatCard({
       <span className="text-small font-semibold text-brand-slate">{label}</span>
       <span
         className={cn(
-          "text-h2 font-bold",
+          "text-h2 font-bold leading-heading",
           // The numeral class sets LTR, which would print «3 من 4» backwards.
           typeof value === "number" && "akwaan-numeral",
         )}
       >
         {pending ? "…" : (value ?? "—")}
       </span>
-      {helper && <span className="text-caption text-brand-slate">{helper}</span>}
+      {helper && <span className="text-caption font-semibold text-brand-navy">{helper}</span>}
+      {detail && <span className="text-caption text-brand-slate">{detail}</span>}
     </div>
   );
 }
