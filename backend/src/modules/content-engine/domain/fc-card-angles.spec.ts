@@ -319,7 +319,7 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
       for (const p of shown) if (p) expect(asked).not.toContain(p.cardId);
     });
 
-    it('offers the name and three close names, in one script (D-123/D-124)', () => {
+    it('offers the printed name and three close printed names, in Latin (D-123, owner 2026-12-05)', () => {
       const arabic = (label: string) => /[\u0600-\u06FF]/.test(label);
       for (const band of ['easy', 'medium', 'hard'] as const)
         for (const p of many(
@@ -333,8 +333,9 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
           expect(distractorPool.length).toBeGreaterThanOrEqual(3);
           expect(distractorPool.length).toBeLessThanOrEqual(6);
           expect(distractorPool).not.toContain(correct);
-          for (const label of distractorPool)
-            expect(arabic(label)).toBe(arabic(correct));
+          expect(arabic(correct)).toBe(false);
+          expect([p.card.name, p.card.fullName]).toContain(correct);
+          for (const label of distractorPool) expect(arabic(label)).toBe(false);
           const settled = settleFcOptions(p, [], `o-${p.cardId}`);
           expect(settled.options.map((o) => o.id)).toEqual([
             'a',
@@ -358,10 +359,11 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
       expect(hard).not.toBeNull();
       expect(hard.correct).toBe(easy.correct);
       expect(hard.distractorPool).not.toEqual(easy.distractorPool);
-      const labelOf = (c: FcCardRecord) =>
-        hard.script === 'arabic' ? fcArabicName(c) : c.name;
+      expect(hard.script).toBe('latin');
       for (const label of hard.distractorPool) {
-        const other = deck.find((c) => labelOf(c) === label)!;
+        const other = deck.find(
+          (c) => c.name === label || c.fullName === label,
+        )!;
         expect(fcGender(other)).toBe(fcGender(card));
         expect(fcPositionGroup(other.position)).toBe(
           fcPositionGroup(card.position),

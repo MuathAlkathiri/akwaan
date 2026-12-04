@@ -788,11 +788,9 @@ function nameForms(card: FcCardRecord, pool: readonly FcCardRecord[]) {
  * three wrong ones sit: hard draws the closest, easy those a player who
  * knows the card tells apart at once.
  *
- * All four are written in one script so the script gives nothing away:
- * Arabic, the form our players say a footballer's name in, when the card
- * and enough of its neighbours have an Arabic name recorded; else the name
- * as the card prints it. A short name another card shares is written in
- * full. Null when fewer than three neighbours qualify.
+ * All four are the name as the card prints it, in Latin script (owner,
+ * 2026-12-05), so the script gives nothing away. A short name another card
+ * shares is written in full. Null when fewer than three neighbours qualify.
  */
 export function identityChoices(
   card: FcCardRecord,
@@ -801,7 +799,7 @@ export function identityChoices(
 ): {
   correct: string;
   distractorPool: string[];
-  script: 'arabic' | 'latin';
+  script: 'latin';
 } | null {
   const group = fcPositionGroup(card.position);
   if (!group) return null;
@@ -853,8 +851,6 @@ export function identityChoices(
     const from = Math.max(0, Math.min(start, labels.length - 6));
     return { correct, distractorPool: labels.slice(from, from + 6) };
   };
-  const arabic = build(fcArabicName);
-  if (arabic) return { ...arabic, script: 'arabic' };
   const latin = build(latinOf);
   return latin ? { ...latin, script: 'latin' } : null;
 }
