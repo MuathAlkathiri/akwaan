@@ -1,3 +1,4 @@
+import { getMediaUrl } from "@/lib/api/media-url";
 import { cn } from "@/lib/utils";
 import type { RevealMoment } from "../reveal/reveal-moment";
 import type { RevealVerdict } from "./use-reveal-cue";
@@ -97,7 +98,7 @@ export function QuestionReveal({
             {moment.correctMedia?.kind === "image" && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={moment.correctMedia.value}
+                src={getMediaUrl(moment.correctMedia.value)}
                 alt=""
                 className="h-14 w-14 shrink-0 rounded-[10px] border-2 border-brand-navy object-cover"
               />

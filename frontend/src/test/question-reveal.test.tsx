@@ -42,6 +42,20 @@ describe("QuestionReveal", () => {
     );
   });
 
+  it("serves an image answer from the API, never as a raw upload path", () => {
+    const { container } = render(
+      <QuestionReveal
+        moment={moment({
+          correctMedia: { kind: "image", value: "/uploads/piece.png" },
+        })}
+        teams={teams}
+        size="stage"
+      />,
+    );
+    const src = container.querySelector("img")?.getAttribute("src") ?? "";
+    expect(src).toMatch(/^https?:\/\/.+\/uploads\/piece\.png$/);
+  });
+
   it("wrong shakes, nobody fades", () => {
     const { rerender } = render(
       <QuestionReveal
