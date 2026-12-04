@@ -299,134 +299,16 @@ export const positionInDoubt = (card: FcCardRecord): boolean =>
   positionDoubtReasons(card).length > 0;
 
 /**
- * Arabic display names for the cards that stand on an angle-7 slider end
- * (ANGLES.md v2: «مبابي 96», not «Mbappe 96»). Data's `arName` on a card
- * wins; a card on neither keeps its Latin name and the model names it in
- * Arabic in the question. Common Saudi spellings, as a commentator says them.
+ * The Arabic name an angle-7 slider end shows (ANGLES.md v2: «مبابي 96»),
+ * from Data's fc27-ar-names.json. Undefined: the end keeps its Latin name
+ * and the model names the card in Arabic in the question. Display only —
+ * never an accepted answer (the forms are formal, «رود خوليت»).
  */
-export const FC_AR_NAMES: Readonly<Record<string, string>> = {
-  'fc27:10535': 'تشافي',
-  'fc27:1114': 'باجيو',
-  'fc27:158023': 'ميسي',
-  'fc27:1625': 'هنري',
-  'fc27:166906': 'باريزي',
-  'fc27:194765': 'غريزمان',
-  'fc27:203376': 'فان دايك',
-  'fc27:207865': 'ماركينيوس',
-  'fc27:20801': 'كريستيانو رونالدو',
-  'fc27:209331': 'محمد صلاح',
-  'fc27:211110': 'ديبالا',
-  'fc27:212198': 'برونو فيرنانديز',
-  'fc27:212218': 'لابورت',
-  'fc27:212228': 'توني',
-  'fc27:226161': 'يورينتي',
-  'fc27:227203': 'أليكسيا بوتياس',
-  'fc27:227796': 'بوليسيتش',
-  'fc27:229558': 'أوباميكانو',
-  'fc27:230899': 'لوكمان',
-  'fc27:231443': 'ديمبيلي',
-  'fc27:231478': 'لاوتارو مارتينيز',
-  'fc27:231677': 'راشفورد',
-  'fc27:231747': 'مبابي',
-  'fc27:231866': 'رودري',
-  'fc27:232656': 'ثيو هيرنانديز',
-  'fc27:233731': 'إيزاك',
-  'fc27:234396': 'ديفيز',
-  'fc27:234579': 'كينيونيس',
-  'fc27:235212': 'حكيمي',
-  'fc27:238794': 'فينيسيوس',
-  'fc27:239085': 'هالاند',
-  'fc27:241084': 'لويس دياز',
-  'fc27:241461': 'فيران توريس',
-  'fc27:242444': 'جواو فيليكس',
-  'fc27:243014': 'مبيومو',
-  'fc27:243715': 'ساليبا',
-  'fc27:244067': 'لاكروا',
-  'fc27:244260': 'داني أولمو',
-  'fc27:246147': 'غرينوود',
-  'fc27:246191': 'خوليان ألفاريز',
-  'fc27:246420': 'دوكو',
-  'fc27:247635': 'كفاراتسخيليا',
-  'fc27:247827': 'أوليسيه',
-  'fc27:251570': 'شرقي',
-  'fc27:251854': 'بيدري',
-  'fc27:252145': 'نونو مينديز',
-  'fc27:253072': 'داروين نونيز',
-  'fc27:256196': 'باتشو',
-  'fc27:256516': 'نيكو ويليامز',
-  'fc27:256630': 'فيرتز',
-  'fc27:256790': 'موسيالا',
-  'fc27:264652': 'باركولا',
-  'fc27:266928': 'رودمان',
-  'fc27:268438': 'غارناتشو',
-  'fc27:277031': 'خوسانوف',
-  'fc27:277643': 'لامين يامال',
-  'fc27:41': 'إنييستا',
-  'fc27:41236': 'إبراهيموفيتش',
-  'fc27:5003': 'كافو',
-  'fc27:54050': 'روني',
-  'fc27:78012': 'ديوماندي',
-  'fc27:166691': 'زيكو',
-  'fc27:167135': 'كارلوس ألبرتو',
-  'fc27:190048': 'غيرد مولر',
-  'fc27:192181': 'فان باستن',
-  'fc27:210008': 'رابيو',
-  'fc27:214100': 'خوليت',
-  'fc27:224232': 'باريلا',
-  'fc27:224293': 'روبن نيفيز',
-  'fc27:225375': 'لايمر',
-  'fc27:226301': 'أليكس مورغان',
-  'fc27:226359': 'سينكلير',
-  'fc27:226893': 'ديبينيا',
-  'fc27:227006': 'ساوا',
-  'fc27:227190': 'إيرين باريديس',
-  'fc27:227323': 'رايتن',
-  'fc27:227353': 'كنزة دالي',
-  'fc27:227361': 'دياني',
-  'fc27:228702': 'دي يونغ',
-  'fc27:230025': 'بوبي تشارلتون',
-  'fc27:232075': 'لافيل',
-  'fc27:232202': 'كاسكارينو',
-  'fc27:241096': 'تونالي',
-  'fc27:241667': 'بونماتي',
-  'fc27:241846': 'باجور',
-  'fc27:242519': 'أوزيبيو',
-  'fc27:243404': 'ستانواي',
-  'fc27:245037': 'إريك غارسيا',
-  'fc27:245697': 'كلارا ماتيو',
-  'fc27:245830': 'هاسيغاوا',
-  'fc27:246104': 'غرافنبيرخ',
-  'fc27:246863': 'نميشا',
-  'fc27:247819': 'شلوتربيك',
-  'fc27:248822': 'بول',
-  'fc27:253436': 'أونا باتي',
-  'fc27:254642': 'بوشكاش',
-  'fc27:255253': 'فيتينيا',
-  'fc27:257001': 'كلوي كيلي',
-  'fc27:257008': 'هيمب',
-  'fc27:258980': 'روسو',
-  'fc27:259287': 'هاردر',
-  'fc27:261733': 'بالتيمور',
-  'fc27:262531': 'كلاوديا بينا',
-  'fc27:264012': 'صوفيا ويلسون',
-  'fc27:265249': 'لورين جيمس',
-  'fc27:265293': 'لو تيسييه',
-  'fc27:265674': 'باشا',
-  'fc27:265898': 'دومورني',
-  'fc27:272834': 'جواو نيفيز',
-  'fc27:273153': 'كايسيدو',
-  'fc27:275276': 'برينز',
-  'fc27:276359': 'باندا',
-  'fc27:278219': 'تابيثا تشاوينغا',
-  'fc27:279799': 'تيموا تشاوينغا',
-};
-
-/** The Arabic name a slider end shows: Data's, else ours; undefined if neither. */
 export const fcArabicName = (card: FcCardRecord): string | undefined => {
   const recorded = (card as { arName?: unknown }).arName;
   return typeof recorded === 'string' && recorded.trim()
     ? recorded.trim()
-    : FC_AR_NAMES[card.cardId];
+    : undefined;
 };
 
 /** Angle 7's position groups (ANGLES.md v2). */
@@ -576,6 +458,11 @@ export interface FcComparisonCard {
   nationId: string;
   position: string;
   rating: number;
+  /** Present on the FC27 Icon list since round 3: the stat fingerprints use them. */
+  stats?: Record<FcStatSlot, number>;
+  skillMoves?: number;
+  weakFoot?: number;
+  altPositions?: string[];
 }
 
 /**
@@ -622,25 +509,36 @@ export function fcIdentityFit(
       other.nationId === card.nationId &&
       other.position === card.position,
   );
-  const peers = others.filter((other) => other.position === card.position);
+  // Peers: every comparison card of the same main position. A listed Icon
+  // that is also in the deck counts once; a check runs only over the peers
+  // that carry what it compares.
+  const peerMap = new Map<string, FcComparisonCard>();
+  for (const other of [...listed, ...others])
+    if (other.cardId !== card.cardId && other.position === card.position)
+      peerMap.set(other.cardId, other);
+  const peers = [...peerMap.values()];
   let fingerprint: string | null = null;
   if (peers.length) {
     // (أ) the top of a stat only, 90 or more and two clear: nobody knows a
     // card as «the slowest full-back» (ANGLES.md v2.1, Reiten).
+    const withStats = peers.filter((peer) => peer.stats);
     for (const stat of FC_STAT_ORDER) {
-      const best = Math.max(...peers.map((peer) => peer.stats[stat]));
+      if (!withStats.length) break;
+      const best = Math.max(...withStats.map((peer) => peer.stats![stat]));
       if (card.stats[stat] >= 90 && card.stats[stat] >= best + 2) {
         fingerprint = `top-${stat}`;
         break;
       }
     }
     // (ب) 5★ skills with a 5★ weak foot, the one pill set FUT talks about.
-    const fiveFive = (c: FcCardRecord) =>
+    const fiveFive = (c: FcComparisonCard) =>
       c.skillMoves === 5 && c.weakFoot === 5;
     if (!fingerprint && fiveFive(card) && !peers.some(fiveFive))
       fingerprint = 'five-five';
     // (ج) plays everywhere: the back line with the front line or the No. 10.
-    if (!fingerprint && playsEverywhere(card) && !peers.some(playsEverywhere))
+    const everywhere = (c: FcComparisonCard) =>
+      Boolean(c.altPositions) && playsEverywhere(c as FcCardRecord);
+    if (!fingerprint && playsEverywhere(card) && !peers.some(everywhere))
       fingerprint = 'plays-everywhere';
   }
   const fame = fcFame(card);
@@ -997,11 +895,13 @@ export function planFcCardItem(
         dataFameTier: fcRecordedFame(card),
         twin: fit.twin,
         fingerprint: fit.fingerprint,
-        // The full Icon list has flag, position and rating only: it joins
-        // the twin check; fingerprints compare stats within our deck.
+        // Which cards each check ran against: the deck, plus the full FC27
+        // Icon list where it was given (with its stats, round 3).
         comparisonSet: {
           twin: listed.length ? 'deck+fc27-icon-list' : 'deck',
-          fingerprint: 'deck',
+          fingerprint: listed.some((icon) => icon.stats)
+            ? 'deck+fc27-icon-list'
+            : 'deck',
         },
       },
     };
@@ -1694,6 +1594,8 @@ export interface FcCardEnrichment {
   wikiAvgDailyViews?: number;
   /** Arabic display name, where Data records one. */
   arName?: string;
+  /** fc27-ar-names.json (Data): the cleaned display form, or null. */
+  arNameClean?: string | null;
 }
 
 /**
@@ -1749,9 +1651,12 @@ export function enrichFcCards<T extends FcCardRecord>(
       ...(typeof extra.wikiAvgDailyViews === 'number'
         ? { wikiAvgDailyViews: extra.wikiAvgDailyViews }
         : {}),
-      ...(typeof extra.arName === 'string' && extra.arName.trim()
-        ? { arName: extra.arName.trim() }
-        : {}),
+      // fc27-ar-names.json: `arNameClean` is the display form; its raw
+      // `arName` (an article title) is not shown. Never an accepted answer.
+      ...(() => {
+        const ar = 'arNameClean' in extra ? extra.arNameClean : extra.arName;
+        return typeof ar === 'string' && ar.trim() ? { arName: ar.trim() } : {};
+      })(),
     };
   });
 }

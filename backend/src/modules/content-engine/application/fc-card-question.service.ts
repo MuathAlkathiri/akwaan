@@ -60,6 +60,10 @@ export const FC_ENRICHMENT_PATH =
 export const FC_ICON_LIST_PATH =
   'content-sources/video-games/fifa/fc27-icons-list.json';
 
+/** Data's Arabic display names, for angle-7 slider ends (repo-relative). */
+export const FC_AR_NAMES_PATH =
+  'content-sources/video-games/fifa/fc27-ar-names.json';
+
 /** Data's per-card gender and fame tier for FC27 (repo-relative). */
 export const FC_CARD_META_PATH =
   'content-sources/video-games/fifa/fc27-card-meta.json';
@@ -92,8 +96,8 @@ export class FcCardQuestionService {
    */
   private enrichment(): FcCardEnrichment[] {
     const root = this.authoringRoot();
-    return [FC_ENRICHMENT_PATH, FC_CARD_META_PATH].flatMap((path) =>
-      readEnrichmentFile(join(root, path)),
+    return [FC_ENRICHMENT_PATH, FC_CARD_META_PATH, FC_AR_NAMES_PATH].flatMap(
+      (path) => readEnrichmentFile(join(root, path)),
     );
   }
 
@@ -505,7 +509,31 @@ export function readIconList(file: string): FcComparisonCard[] {
         nationId: String(nationId),
         position,
         rating: typeof row.rating === 'number' ? row.rating : 0,
+        ...iconCardDetails(row),
       },
     ];
   });
+}
+
+/**
+ * What the FC27 Icon list adds for the fingerprints, where the row has it:
+ * the six stats, the stars, the foot, the alternate positions, the PS+.
+ */
+function iconCardDetails(
+  row: Record<string, unknown>,
+): Partial<FcComparisonCard> {
+  const stats = row.stats as Record<string, unknown> | undefined;
+  const six = ['pac', 'sho', 'pas', 'dri', 'def', 'phy'] as const;
+  const details: Partial<FcComparisonCard> = {};
+  if (stats && six.every((key) => typeof stats[key] === 'number'))
+    details.stats = Object.fromEntries(
+      six.map((key) => [key, stats[key] as number]),
+    ) as FcComparisonCard['stats'];
+  if (typeof row.skillMoves === 'number') details.skillMoves = row.skillMoves;
+  if (typeof row.weakFoot === 'number') details.weakFoot = row.weakFoot;
+  if (Array.isArray(row.altPositions))
+    details.altPositions = row.altPositions.filter(
+      (p): p is string => typeof p === 'string',
+    );
+  return details;
 }

@@ -32,7 +32,10 @@ import {
   type FcCardItemPlan,
 } from './fc-card-angles';
 import { FC_MASK_SETS } from './fc-card-layout';
-import { readEnrichmentFile } from '../application/fc-card-question.service';
+import {
+  readEnrichmentFile,
+  readIconList,
+} from '../application/fc-card-question.service';
 import type { FcCardRecord } from './fc-card.policy';
 
 const DATASET = resolve(
@@ -55,7 +58,19 @@ const meta = [
       '../../../../../content-sources/video-games/fifa/fc27-fullnames-playstyles.json',
     ),
   ),
+  ...readEnrichmentFile(
+    resolve(
+      __dirname,
+      '../../../../../content-sources/video-games/fifa/fc27-ar-names.json',
+    ),
+  ),
 ];
+const iconList = readIconList(
+  resolve(
+    __dirname,
+    '../../../../../content-sources/video-games/fifa/fc27-icons-list.json',
+  ),
+);
 const deck = enrichFcCards(fcQuestionDeck(all), meta);
 const GOLDS = resolve(
   __dirname,
@@ -88,6 +103,7 @@ const plan = (
     deck: options.cards ?? deck,
     seed: options.seed ?? 'seed',
     taken: new Set(),
+    iconList,
   });
 
 /** Every plan an angle can produce, by walking seeds. */
@@ -159,7 +175,7 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
           'card-profile',
           band,
         )) {
-          const fit = fcIdentityFit(p.card, known);
+          const fit = fcIdentityFit(p.card, known, iconList);
           expect(fit.bands).toContain(band);
           expect(fcFame(p.card)).not.toBe('obscure');
           expect(p.hide.includes('nationFlag')).toBe(band === 'medium');
@@ -220,10 +236,10 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
       const sawa = fullDeck.find(
         (card) =>
           fcGender(card) === 'female' &&
-          fcIdentityFit(card, known).bands.length > 0,
+          fcIdentityFit(card, known, iconList).bands.length > 0,
       )!;
       expect(sawa).toBeDefined();
-      const fit = fcIdentityFit(sawa, known);
+      const fit = fcIdentityFit(sawa, known, iconList);
       const p = plan('masked-player-card', 'marhala', 'card-profile', {
         band: fit.bands[0],
         cards: fullDeck,
@@ -312,9 +328,11 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
         cardId: 'fc27:999999',
         name: 'Henry',
       };
+      // Whatever band the Icon list leaves Henry in.
+      const band = fcIdentityFit(henry, [henry, other], iconList).bands[0];
       const p = Array.from({ length: 20 }, (_, i) =>
         plan('masked-player-card', 'marhala', 'card-profile', {
-          band: 'easy',
+          band,
           cards: [henry, other],
           seed: `h${i}`,
         }),
@@ -605,28 +623,70 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
     for (const card of lists.forward!.pac!) expect(fcFame(card)).toBe('known');
   });
 
-  it('writes the slider ends in Arabic (ANGLES.md v2)', () => {
-    const plans = Array.from({ length: 30 }, (_, i) =>
+  it('writes the slider ends in Data’s Arabic, else the Latin name (ANGLES.md v2)', () => {
+    const plans = Array.from({ length: 40 }, (_, i) =>
       plan('card-ratings', 'closest', 'between-cards', {
         seed: `ar${i}`,
         cards: fullDeck,
       }),
     ).filter((p): p is FcCardItemPlan => Boolean(p));
     expect(plans.length).toBeGreaterThan(10);
+    let arabic = 0;
     for (const p of plans) {
       if (p.answer.kind !== 'value') throw new Error('value');
-      for (const anchor of [
-        p.answer.slider.leftAnchor,
-        p.answer.slider.rightAnchor,
-      ])
-        expect(anchor).toMatch(/^[\u0600-\u06FF ]+$/);
+      for (const [anchor, ref] of [
+        [p.answer.slider.leftAnchor, p.answer.references![0]],
+        [p.answer.slider.rightAnchor, p.answer.references![1]],
+      ] as const) {
+        expect(anchor).toBe(ref.arName ?? ref.name);
+        if (ref.arName) {
+          arabic += 1;
+          expect(anchor).toMatch(/^[\u0600-\u06FF ]+$/);
+        }
+      }
+      // Display only: the Arabic never joins the accepted answers.
     }
+    expect(arabic).toBeGreaterThan(plans.length);
+    const [enriched] = enrichFcCards(
+      [byId('fc27:214100')],
+      [{ cardId: 'fc27:214100', arName: 'raw', arNameClean: 'رود خوليت' }],
+    );
+    expect(fcArabicName(enriched)).toBe('رود خوليت');
+    const [none] = enrichFcCards(
+      [{ ...byId('fc27:214100'), arName: undefined } as FcCardRecord],
+      [{ cardId: 'fc27:214100', arName: 'raw', arNameClean: null }],
+    );
+    expect(fcArabicName(none)).toBeUndefined();
+  });
+
+  it('runs angle 1 checks against the full FC27 Icon list (stats included)', () => {
+    expect(iconList.length).toBeGreaterThan(100);
+    expect(iconList.every((icon) => icon.stats)).toBe(true);
+    const known = fcComparisonDeck(fullDeck);
+    // Mbappé's PAC 96 still stands two clear of every ST Icon.
     expect(
-      fcArabicName({
-        ...byId('fc27:231747'),
-        arName: 'كيليان',
-      } as FcCardRecord),
-    ).toBe('كيليان');
+      fcIdentityFit(byId('fc27:231747'), known, iconList).fingerprint,
+    ).toBe('top-pac');
+    // A Gold ST at PAC 93 is not top once the Icons count.
+    const fast = {
+      ...byId('fc27:231747'),
+      cardId: 'fc27:900002',
+      stats: { pac: 93, sho: 70, pas: 70, dri: 70, def: 30, phy: 70 },
+      skillMoves: 3,
+      weakFoot: 3,
+      altPositions: [],
+    };
+    const fastestIconSt = Math.max(
+      ...iconList.filter((i) => i.position === 'ST').map((i) => i.stats!.pac),
+    );
+    expect(fcIdentityFit(fast, known, iconList).fingerprint).toBe(
+      93 >= fastestIconSt + 2 ? 'top-pac' : null,
+    );
+    const p = plan('masked-player-card', 'marhala', 'card-profile', {
+      band: 'medium',
+      cards: fullDeck,
+    })!;
+    expect(p).not.toBeNull();
   });
 
   it('ranks PlayStyle+ distractors by fit: no Bruiser+ or Enforcer+ for Mbappé', () => {
@@ -803,11 +863,13 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
       () => {
         const henry = enriched.find((c) => c.cardId === 'fc27:1625')!;
         expect(henry.fullName).toBe('Thierry Henry');
+        const cards = enriched.filter(
+          (c) => c.cardId === 'fc27:1625' || !isRecognisable(c),
+        );
         const p = plan('masked-player-card', 'marhala', 'card-profile', {
-          band: 'easy',
-          cards: enriched.filter(
-            (c) => c.cardId === 'fc27:1625' || !isRecognisable(c),
-          ),
+          band: fcIdentityFit(henry, cards.filter(isRecognisable), iconList)
+            .bands[0],
+          cards,
         })!;
         expect(settleFcAcceptedAnswers(p, ['Henry', 'هنري'], 10)[0]).toBe(
           'Thierry Henry',
