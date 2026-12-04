@@ -956,6 +956,19 @@ whole file into a prompt.
 
 ---
 
+### D-123 · المرحلة تُجاب باختيار من خيارات، لا بكتابة الإجابة
+
+- date: 2026-12-04
+- provenance: owner, chat
+- applies: world=*; scope=*; mechanic=marhala; family=*
+- type: hard-rule
+- status: active
+- enforced: none yet (conflict: المحرك ما زال يولّد المرحلة `match` في `generation-specification.ts`، ولا أحد يعرف إن كانت واجهة اللعب تعرضها خيارات)
+- decision: تحدي المرحلة صار فيه اختيارات: اللاعب يختار الإجابة من خيارات بدل ما يكتبها. كل سؤال مرحلة يحتاج خيارات ومشتتات معقولة، وفيه إجابة صحيحة واحدة.
+- rationale: معاذ: «تحدي المرحلة صار فيه اختيارات بدال مايكون ماتش». «قرار جديد دوبني قررته».
+- note: عدد الخيارات ما تحدد. التطبيق يحتاج تعديل المحرك (answer mode المرحلة وعقد التوليد والمشتتات) ودعم الواجهة. الأسئلة المنشورة سابقًا للمرحلة كلها match.
+
+---
 
 ## Open questions for the owner
 
