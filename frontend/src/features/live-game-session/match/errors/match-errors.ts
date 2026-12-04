@@ -101,6 +101,12 @@ const messages: Record<string, string> = {
   TEAM_ACTION_NOT_ASSIGNED: "ما فيه قرار مفتوح لهذا التحدي الحين.",
   RYO_NOT_ASSIGNED_PARTICIPANT:
     "لاعب ثاني من فريقك هو المسؤول عن هذا الإجراء في هذه الفقرة.",
+  // المرحلة multiple choice: a choice the question does not offer, or an
+  // answer sent in the wrong shape (a typed answer to a four-choice question).
+  MARHALA_OPTION_UNKNOWN:
+    "هذا الاختيار مو من خيارات السؤال. اختاروا مرة ثانية.",
+  MARHALA_ANSWER_SHAPE_INVALID:
+    "طريقة الإجابة ما تناسب هذا السؤال. حدّثوا الشاشة وجرّبوا مرة ثانية.",
 
   // Transport.
   GAMEPLAY_RUNTIME_NOT_FOUND: "جارٍ استعادة التحدي الحالي.",

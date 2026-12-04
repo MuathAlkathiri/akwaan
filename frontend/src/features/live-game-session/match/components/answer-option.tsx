@@ -25,12 +25,14 @@ export function AnswerOption({
   onClick,
   children,
   className,
+  testId,
 }: {
   selected?: boolean;
   disabled?: boolean;
   onClick: () => void;
   children: React.ReactNode;
   className?: string;
+  testId?: string;
 }) {
   return (
     <Button
@@ -38,6 +40,7 @@ export function AnswerOption({
       variant="outline"
       size="lg"
       data-selected={selected ? "true" : "false"}
+      data-testid={testId}
       disabled={disabled}
       onClick={onClick}
       className={cn(

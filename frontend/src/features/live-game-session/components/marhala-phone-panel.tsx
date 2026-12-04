@@ -36,6 +36,7 @@ import {
 } from "../hooks/use-marhala-turn-replay";
 import { useWaitingForNextQuestion } from "../hooks/use-recurring-question-transition";
 import { MobileActionArea } from "../match/components/mobile-action-area";
+import { AnswerOption } from "../match/components/answer-option";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { WatchOnly } from "./watch-only";
 
@@ -59,6 +60,9 @@ export function MarhalaPhonePanel({
 }) {
   const { gameplayCommand, connection, snapshot } = useLiveSession();
   const [answer, setAnswer] = useState("");
+  // The choice tapped on a multiple-choice question. A tap only selects; the
+  // gold button sends it, so a thumb that lands on the wrong choice costs nothing.
+  const [pickedOption, setPickedOption] = useState<string | undefined>();
   // Presentational only, as in every other controller: `gameplayCommand` is
   // fire-and-forget, so this closes the double-tap window. It is released by the
   // authoritative turn/phase moving on — the runtime publishes no "submitted"
@@ -107,6 +111,7 @@ export function MarhalaPhonePanel({
   // question. Any authoritative move releases both.
   useEffect(() => {
     setAnswer("");
+    setPickedOption(undefined);
     setSending(undefined);
   }, [runtime.runtimeId, round?.id, view.turnNumber, view.phase]);
   useEffect(() => {
@@ -117,7 +122,10 @@ export function MarhalaPhonePanel({
   // `auto-submit`. The player reads what was heard and presses the same button
   // they would have pressed after typing.
   // Eligibility is declared per mechanic, never inferred from the input type.
-  const voiceAllowed = voiceInputPolicy(runtime.mode.key) === "transcript";
+  // A multiple-choice question has no field for speech to fill.
+  const options = view.questionOptions;
+  const voiceAllowed =
+    voiceInputPolicy(runtime.mode.key) === "transcript" && !options;
   const voice = useVoiceInput({
     enabled: voiceAllowed && mayAnswer && view.phase === "question" && !sending,
     connection,
@@ -153,8 +161,19 @@ export function MarhalaPhonePanel({
     send("choose-marhala-difficulty", { difficulty });
   };
 
+  // A pick the current question does not offer is not a pick.
+  const chosenOption = options?.some((option) => option.id === pickedOption)
+    ? pickedOption
+    : undefined;
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
+    if (options) {
+      if (!chosenOption || !live || !mayAnswer || sending) return;
+      setSending("answer");
+      send("submit-marhala-answer", { optionId: chosenOption });
+      return;
+    }
     if (!answer.trim() || !live || !mayAnswer || sending) return;
     setSending("answer");
     send("submit-marhala-answer", { answer: answer.trim() });
@@ -330,86 +349,122 @@ export function MarhalaPhonePanel({
                 <p className="text-center font-display text-h3 font-extrabold leading-prose text-[hsl(var(--brand-navy))]">
                   <BidiText>{marhalaPromptText(view)}</BidiText>
                 </p>
-                <MobileActionArea className="gap-3">
-                  <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="marhala-answer"
-                      className="text-body font-bold text-[hsl(var(--brand-navy))]"
+                {options ? (
+                  <MobileActionArea className="gap-3">
+                    {/* One column on the narrowest phones, two from `sm`. A
+                        label wraps inside its button and is never cut. */}
+                    <div
+                      className="grid grid-cols-1 gap-2 sm:grid-cols-2"
+                      data-testid="marhala-options"
                     >
-                      إجابتكم
-                    </label>
-                    <input
-                      id="marhala-answer"
-                      ref={answerInput}
-                      type="text"
-                      value={answer}
-                      onChange={(event) => setAnswer(event.target.value)}
-                      aria-label="الإجابة"
-                      autoComplete="off"
-                      className="min-h-[60px] rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-center text-h3 font-bold text-[hsl(var(--brand-navy))] outline-none focus-visible:border-[hsl(var(--brand-gold))] focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))]"
-                    />
-                  </div>
-                  <div className="flex items-center gap-2">
+                      {options.map((option) => (
+                        <AnswerOption
+                          key={option.id}
+                          testId={`marhala-option-${option.id}`}
+                          selected={chosenOption === option.id}
+                          disabled={!live || Boolean(sending)}
+                          onClick={() => setPickedOption(option.id)}
+                          className="w-full min-w-0 [overflow-wrap:anywhere]"
+                        >
+                          <BidiText>{option.label}</BidiText>
+                        </AnswerOption>
+                      ))}
+                    </div>
                     <button
                       type="submit"
-                      disabled={!answer.trim() || !live || Boolean(sending)}
-                      className={cn(GOLD_ACTION, "flex-1")}
-                      data-testid="marhala-answer-submit"
+                      disabled={!chosenOption || !live || Boolean(sending)}
+                      className={GOLD_ACTION}
+                      data-testid="marhala-answer-confirm"
                     >
-                      إرسال الإجابة
+                      ثبّت الإجابة
                     </button>
-                    {/* Secondary, exactly as in القنبلة: typing is the primary path
-                    and stays usable whatever the microphone is doing. */}
-                    {voiceAllowed && voice.state !== "unsupported" && (
-                      <Button
-                        type="button"
-                        variant={
-                          voice.state === "listening"
-                            ? "destructive"
-                            : "outline"
-                        }
-                        disabled={
-                          !live ||
-                          Boolean(sending) ||
-                          voice.state === "processing" ||
-                          voice.state === "permission-denied"
-                        }
-                        onClick={() =>
-                          voice.state === "listening"
-                            ? voice.stop("idle")
-                            : voice.start()
-                        }
-                        aria-label={
-                          voice.state === "listening"
-                            ? "إيقاف الاستماع"
-                            : "الإجابة بالصوت"
-                        }
-                        data-testid="marhala-voice"
-                        className="size-[62px] shrink-0 rounded-full border-[3px] border-[hsl(var(--brand-navy))]"
+                  </MobileActionArea>
+                ) : (
+                  <MobileActionArea className="gap-3">
+                    <div className="flex flex-col gap-1.5">
+                      <label
+                        htmlFor="marhala-answer"
+                        className="text-body font-bold text-[hsl(var(--brand-navy))]"
                       >
-                        {voice.state === "listening" ? (
-                          <Square className="size-5 fill-current" aria-hidden />
-                        ) : voice.state === "processing" ? (
-                          <Loader2
-                            className="size-5 animate-spin"
-                            aria-hidden
-                          />
-                        ) : (
-                          <Mic className="size-5" aria-hidden />
-                        )}
-                      </Button>
+                        إجابتكم
+                      </label>
+                      <input
+                        id="marhala-answer"
+                        ref={answerInput}
+                        type="text"
+                        value={answer}
+                        onChange={(event) => setAnswer(event.target.value)}
+                        aria-label="الإجابة"
+                        autoComplete="off"
+                        className="min-h-[60px] rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-center text-h3 font-bold text-[hsl(var(--brand-navy))] outline-none focus-visible:border-[hsl(var(--brand-gold))] focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))]"
+                      />
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="submit"
+                        disabled={!answer.trim() || !live || Boolean(sending)}
+                        className={cn(GOLD_ACTION, "flex-1")}
+                        data-testid="marhala-answer-submit"
+                      >
+                        إرسال الإجابة
+                      </button>
+                      {/* Secondary, exactly as in القنبلة: typing is the
+                          primary path and stays usable whatever the
+                          microphone is doing. */}
+                      {voiceAllowed && voice.state !== "unsupported" && (
+                        <Button
+                          type="button"
+                          variant={
+                            voice.state === "listening"
+                              ? "destructive"
+                              : "outline"
+                          }
+                          disabled={
+                            !live ||
+                            Boolean(sending) ||
+                            voice.state === "processing" ||
+                            voice.state === "permission-denied"
+                          }
+                          onClick={() =>
+                            voice.state === "listening"
+                              ? voice.stop("idle")
+                              : voice.start()
+                          }
+                          aria-label={
+                            voice.state === "listening"
+                              ? "إيقاف الاستماع"
+                              : "الإجابة بالصوت"
+                          }
+                          data-testid="marhala-voice"
+                          className="size-[62px] shrink-0 rounded-full border-[3px] border-[hsl(var(--brand-navy))]"
+                        >
+                          {voice.state === "listening" ? (
+                            <Square
+                              className="size-5 fill-current"
+                              aria-hidden
+                            />
+                          ) : voice.state === "processing" ? (
+                            <Loader2
+                              className="size-5 animate-spin"
+                              aria-hidden
+                            />
+                          ) : (
+                            <Mic className="size-5" aria-hidden />
+                          )}
+                        </Button>
+                      )}
+                    </div>
+                    {voiceAllowed && VOICE_NOTE[voice.state] && (
+                      <p
+                        role="status"
+                        data-testid="marhala-voice-state"
+                        className="text-center text-small font-bold text-brand-slate"
+                      >
+                        {VOICE_NOTE[voice.state]}
+                      </p>
                     )}
-                  </div>
-                  {voiceAllowed && VOICE_NOTE[voice.state] && (
-                    <p
-                      role="status"
-                      data-testid="marhala-voice-state"
-                      className="text-center text-small font-bold text-brand-slate"
-                    >
-                      {VOICE_NOTE[voice.state]}
-                    </p>
-                  )}
-                </MobileActionArea>
+                  </MobileActionArea>
+                )}
               </form>
             </WatchOnly>
           )
