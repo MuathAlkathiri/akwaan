@@ -180,13 +180,14 @@ needed.
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
-      ]
+      ],
+      "pausedReason": "دفعة staging 6b132440 (2026-12-04): الـPerks اللي طلعت (Charge Boost لـReinhardt، Rapid Recovery لـMercy) ما ثبّتها التحقق، وما انوجدت لها أيقونة. تعود بعد قائمة موثّقة بأسماء الـPerks الحقيقية لكل بطل مع أيقوناتها (Data)."
     },
     {
       "familyKey": "stadium-mode",
@@ -203,13 +204,14 @@ needed.
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
-      ]
+      ],
+      "pausedReason": "دفعة staging 6b132440 (2026-12-04): الموديل اخترع أسماء عامة لعناصر Stadium وقواه (Ultimate Charge، Health Surge، Bulwark، Hero Swap…)، فما ثبّت التحقق ولا وحدة، وما انوجدت ولا صورة. تعود بعد قائمة موثّقة بعناصر Stadium وقواه الحقيقية مع أيقوناتها (Data)."
     },
     {
       "familyKey": "odd-ability",
