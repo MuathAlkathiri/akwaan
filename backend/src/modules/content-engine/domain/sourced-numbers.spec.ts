@@ -315,3 +315,340 @@ describe('verifySourcedNumber: the record is the fact check', () => {
     ).toBeNull();
   });
 });
+
+/**
+ * Minecraft «مين أقرب» answers from Data's verified dataset
+ * (docs/content/scopes/video-games/minecraft/DATA.md), never from the model:
+ * mob health in health points, world facts, durations and enchantment levels.
+ */
+describe('Minecraft numbers from the sourced dataset', () => {
+  const numbers = sourcedNumberFamilyOf(
+    'minecraft',
+    'gameplay-numbers',
+    'closest',
+  )!;
+  const enchant = sourcedNumberFamilyOf(
+    'minecraft',
+    'enchantment-effects',
+    'closest',
+  )!;
+  const rows = usableSourcedRecords(
+    JSON.parse(readFileSync(resolve(ROOT, numbers.datasetPath), 'utf8')),
+  );
+  const fold = (value: string) =>
+    value
+      .toLowerCase()
+      .replace(/[إأآ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه');
+
+  it('registers both families on one dataset, for مين أقرب only', () => {
+    expect(numbers).toBeDefined();
+    expect(enchant).toBeDefined();
+    expect(enchant.datasetPath).toBe(numbers.datasetPath);
+    expect(
+      sourcedNumberFamilyOf('minecraft', 'gameplay-numbers', 'bomb'),
+    ).toBeUndefined();
+    expect(numbers.variants[numbers.defaultVariant]).toBeDefined();
+    expect(enchant.variants[enchant.defaultVariant]).toBeDefined();
+  });
+
+  it('loads verified records only, and the single-source orb timer is not one', () => {
+    expect(rows.length).toBeGreaterThanOrEqual(100);
+    expect(rows.every((record) => record.confidence === 'verified')).toBe(true);
+    expect(
+      rows.some(
+        (record) => record.subject_en === 'Experience orb despawn time',
+      ),
+    ).toBe(false);
+  });
+
+  const cases: Array<[typeof numbers, string]> = [
+    ...Object.keys(numbers.variants).map(
+      (key) => [numbers, key] as [typeof numbers, string],
+    ),
+    [enchant, 'max-level'],
+  ];
+
+  it.each(cases.map(([family, key]) => [family.familyKey, key, family]))(
+    '%s / %s has at least 8 usable records, each with a unit and a spec',
+    (_family, key, family) => {
+      const f = family as typeof numbers;
+      const metrics = f.variants[key as string];
+      const pool = rows.filter((record) => metrics.includes(record.metric));
+      expect(pool.length).toBeGreaterThanOrEqual(8);
+      for (const record of pool) {
+        const spec = f.metrics[record.metric];
+        expect(spec).toBeDefined();
+        expect(spec.unit.length).toBeLessThanOrEqual(40);
+      }
+    },
+  );
+
+  it('words every record with a template that satisfies its own mustMention', () => {
+    for (const [family, key] of cases) {
+      const metrics = family.variants[key];
+      for (const record of rows.filter((r) => metrics.includes(r.metric))) {
+        const plan = planSourcedNumberItem({
+          family,
+          variantKey: key,
+          records: [record],
+          seed: `mc:${record.subject_en}`,
+          taken: new Set(),
+        })!;
+        expect(plan.record.value).toBe(record.value);
+        expect(plan.templatePrompt).toMatch(/Minecraft Java/);
+        expect(plan.templatePrompt).not.toMatch(/\$\{|undefined|null/);
+        const folded = fold(plan.templatePrompt);
+        for (const options of plan.mustMention)
+          expect(options.some((option) => folded.includes(fold(option)))).toBe(
+            true,
+          );
+        // The template never names the answer.
+        expect(plan.templatePrompt).not.toContain(String(record.value));
+        // The model's wording, if it is the template, is kept.
+        expect(settleSourcedNumberPrompt(plan, plan.templatePrompt)).toEqual(
+          expect.objectContaining({ source: 'model' }),
+        );
+      }
+    }
+  });
+
+  it('asks health in points, not hearts: the Warden is 500', () => {
+    const plan = planSourcedNumberItem({
+      family: numbers,
+      variantKey: 'health-or-damage',
+      records: rows.filter((record) => record.subject_en === 'Warden'),
+      seed: 'job:0',
+      taken: new Set(),
+    })!;
+    expect(plan.record.value).toBe(500);
+    expect(plan.unit).toBe('نقطة صحة');
+    expect(plan.templatePrompt).toContain('Warden');
+    expect(plan.templatePrompt).toContain('نقاط الصحة لا القلوب');
+    expect(
+      settleSourcedNumberPrompt(plan, 'كم قلب عند Warden في Minecraft Java؟')
+        .source,
+    ).toBe('template');
+  });
+
+  it('puts every Minecraft value on a reachable slider, from 1 second to the world border', () => {
+    for (const record of rows) {
+      for (const seed of ['a', 'b', 'c']) {
+        const { min, max, step } = sourcedNumberSlider(record.value, seed);
+        const value = record.value;
+        expect(min).toBeGreaterThanOrEqual(0);
+        expect(min).toBeLessThan(value);
+        expect(max).toBeGreaterThan(value);
+        expect((value - min) % step).toBe(0);
+        const at = (value - min) / (max - min);
+        expect(at > 0.42 && at < 0.58).toBe(false);
+      }
+    }
+  });
+
+  it('maps every template the catalog declares for these families to the data', () => {
+    const source =
+      'ai/.opencode/skills/worlds/video-games/scopes/minecraft/KNOWLEDGE.md';
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'minecraft' },
+    );
+    for (const family of [numbers, enchant]) {
+      const entry = families.find((e) => e.familyKey === family.familyKey)!;
+      const keys = (entry.variants ?? []).map((variant) => variant.key);
+      expect(keys.sort()).toEqual(Object.keys(family.variants).sort());
+    }
+  });
+});
+
+/**
+ * God of War joins with collectible totals and trophy lists (DATA.md,
+ * 2026-12-04). Every question names the edition: «God of War» alone is five
+ * games, and Ragnarök's ravens are not 2018's.
+ */
+describe('God of War gameplay-numbers from the sourced dataset', () => {
+  const gow = sourcedNumberFamilyOf(
+    'god-of-war',
+    'gameplay-numbers',
+    'closest',
+  )!;
+  const gowData = JSON.parse(
+    readFileSync(resolve(ROOT, gow.datasetPath), 'utf8'),
+  ) as { records: SourcedNumberRecord[] };
+  const records = usableSourcedRecords(gowData);
+  const by = (metric: string) =>
+    records.filter((record) => record.metric === metric);
+
+  it('loads, for مين أقرب only, from verified records only', () => {
+    expect(SOURCED_NUMBER_FAMILIES).toContain(gow);
+    expect(
+      sourcedNumberFamilyOf('god-of-war', 'gameplay-numbers', 'bomb'),
+    ).toBeUndefined();
+    expect(records.every((record) => record.confidence === 'verified')).toBe(
+      true,
+    );
+    expect(by('collectible_total')).toHaveLength(20);
+    expect(by('collectible_in_region')).toHaveLength(78);
+    expect(by('release_year')).toHaveLength(8);
+    expect(by('trophy_count')).toHaveLength(5);
+    const unverified = gowData.records.filter(
+      (record) => record.confidence !== 'verified',
+    );
+    expect(unverified.length).toBeGreaterThan(0);
+    for (const record of unverified) expect(records).not.toContain(record);
+  });
+
+  it('draws a batch of 25 from the active template without a repeat, then refuses', () => {
+    const taken = new Set<string>();
+    const plans = Array.from({ length: 25 }, (_, ordinal) =>
+      planSourcedNumberItem({
+        family: gow,
+        variantKey: 'edition-total',
+        records,
+        seed: `gow-job:${ordinal}`,
+        taken,
+      }),
+    );
+    expect(plans.every(Boolean)).toBe(true);
+    expect(new Set(plans.map((plan) => plan!.entityId)).size).toBe(25);
+    expect(new Set(plans.map((plan) => plan!.record.metric))).toEqual(
+      new Set(['collectible_total', 'trophy_count']),
+    );
+    expect(
+      planSourcedNumberItem({
+        family: gow,
+        variantKey: 'edition-total',
+        records,
+        seed: 'gow-job:25',
+        taken,
+      }),
+    ).toBeNull();
+  });
+
+  it("keeps every verified record's own template question, which names the edition", () => {
+    for (const record of records) {
+      const variantKey = Object.entries(gow.variants).find(([, metrics]) =>
+        metrics.includes(record.metric),
+      )![0];
+      const plan = planSourcedNumberItem({
+        family: gow,
+        variantKey,
+        records: [record],
+        seed: 'gow:0',
+        taken: new Set(),
+      })!;
+      expect(plan.unit.length).toBeLessThanOrEqual(40);
+      expect(plan.templatePrompt).toMatch(/God of War/);
+      expect(plan.templatePrompt).not.toMatch(
+        /including|from Nornir|side quests/,
+      );
+      expect(settleSourcedNumberPrompt(plan, plan.templatePrompt)).toEqual({
+        prompt: plan.templatePrompt,
+        source: 'model',
+      });
+    }
+  });
+
+  it('replaces a question that drops the edition or the Platinum', () => {
+    const ravens = records.filter(
+      (record) =>
+        record.subject_en === "Odin's Ravens" &&
+        record.game === 'God of War (2018)',
+    );
+    const plan = planSourcedNumberItem({
+      family: gow,
+      variantKey: 'edition-total',
+      records: ravens,
+      seed: 'gow:0',
+      taken: new Set(),
+    })!;
+    expect(plan.templatePrompt).toBe(
+      "كم عدد Odin's Ravens في God of War (2018)؟",
+    );
+    expect(
+      settleSourcedNumberPrompt(plan, "كم عدد Odin's Ravens في God of War؟")
+        .source,
+    ).toBe('template');
+    const three = planSourcedNumberItem({
+      family: gow,
+      variantKey: 'edition-total',
+      records: records.filter(
+        (record) =>
+          record.metric === 'trophy_count' && record.game === 'God of War III',
+      ),
+      seed: 'gow:0',
+      taken: new Set(),
+    })!;
+    expect(three.templatePrompt).toContain('Remastered');
+    expect(
+      settleSourcedNumberPrompt(three, 'كم عدد تروفيات God of War III؟').source,
+    ).toBe('template');
+  });
+
+  /**
+   * KNOWN GAP, reported to the coordinator: the shared slider takes the
+   * roundest step the value lands on, so a total of 10 gets 0–30 in steps of
+   * 10 (three positions) and 15 gets steps of 5 (seven to nine). The registry
+   * has no per-record filter or slider override, and the slider is shared
+   * code; this test names the records that fall short so the list cannot
+   * grow unseen, and fails the day the slider is fixed so it can be removed.
+   */
+  it('gives every active record a slider of at least ten positions, but five totals', () => {
+    const short = new Set<string>();
+    for (const record of [...by('collectible_total'), ...by('trophy_count')])
+      for (const seed of ['a', 'b', 'c', 'd']) {
+        const { min, max, step } = sourcedNumberSlider(record.value, seed);
+        if ((max - min) / step < 10)
+          short.add(`${record.game} · ${record.subject_en} · ${record.value}`);
+      }
+    expect([...short].sort()).toEqual([
+      'God of War (2018) · Favors (side quests) · 15',
+      'God of War Ragnarök · Berserker Gravestones · 10',
+      'God of War Ragnarök · Buried Treasures · 10',
+      'God of War Ragnarök · Remnants of Asgard · 10',
+      'God of War Ragnarök · Yggdrasil Rifts · 15',
+    ]);
+  });
+
+  it('runs only the edition totals: region counts and release years are paused', () => {
+    const source =
+      'ai/.opencode/skills/worlds/video-games/scopes/god-of-war/KNOWLEDGE.md';
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'god-of-war' },
+    );
+    const family = families.find(
+      (entry) => entry.familyKey === 'gameplay-numbers',
+    )!;
+    expect(family.status).toBe('active');
+    expect(family.pausedFor).toEqual(['read-your-opponent']);
+    expect(family.closestSliderMode).toBe('numeric-range');
+    const status = Object.fromEntries(
+      (family.variants ?? []).map((variant) => [
+        variant.key,
+        variant.status ?? 'active',
+      ]),
+    );
+    expect(status).toEqual({
+      'edition-total': 'active',
+      'collectible-in-region': 'paused',
+      'release-year': 'paused',
+    });
+    expect(Object.keys(gow.variants).sort()).toEqual(
+      Object.keys(status).sort(),
+    );
+
+    // The runic attacks stay paused until their names are sourced; the video
+    // angle stays paused on its own as well.
+    const runic = families.find(
+      (entry) => entry.familyKey === 'runic-attacks',
+    )!;
+    expect(runic.status).toBe('paused');
+    expect(runic.pausedReason).toBeTruthy();
+    const runicVideo = (runic.variants ?? []).find((v) => v.key === 'video');
+    expect(runicVideo?.status).toBe('paused');
+  });
+});

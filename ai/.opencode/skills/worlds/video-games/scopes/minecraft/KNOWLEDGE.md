@@ -189,7 +189,8 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "صور الوصفات المجلوبة تعرض خانة الناتج فتكشف الإجابة؛ تحتاج composer يرسم الشبكة بلا ناتج.",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
@@ -200,8 +201,20 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
     {
       "familyKey": "transformation-lab",
       "name": "مختبر التحويل",
-      "description": "المادة الداخلة إلى الصهر أو التحويل؛ تحديد المادة الناتجة",
-      "playerSolve": "المادة الداخلة إلى الصهر أو التحويل؛ تحديد المادة الناتجة",
+      "description": "الصورة تعرض المادة الداخلة قبل الصهر أو التحويل (مثل Raw Gold أو Gold Ore أو Wet Sponge أو Clay Ball أو Kelp أو Sand أو Cobblestone)؛ اللاعب يحدد المادة الناتجة. الصورة لا تعرض الناتج أبدًا.",
+      "playerSolve": "The picture shows the INPUT material as it is BEFORE smelting or transformation (e.g. Raw Gold or Gold Ore, Wet Sponge, Clay Ball, Kelp, Sand, Cobblestone); the player names the PRODUCT it becomes (Gold Ingot, Sponge, Brick, Dried Kelp, Glass, Stone). `imageSubject` is always the input item by its in-game name, never the product; the product must not appear anywhere in the picture, so put the product's name and its item icon in `imageMustNotShow`. Use only inputs whose product is single and unambiguous, and whose input looks clearly different from the product.",
+      "variants": [
+        {
+          "key": "ores-and-raw-metals",
+          "name": "خامات ومعادن خام",
+          "brief": "Picture = the raw input: Raw Iron, Raw Gold, Raw Copper, Ancient Debris, or an ore block (Iron Ore, Gold Ore, Copper Ore). Answer = what the furnace gives (Iron Ingot, Gold Ingot, Copper Ingot, Netherite Scrap). `imageSubject` is the input item, e.g. \"Raw Gold\"; `imageMustNotShow` lists the product, e.g. [\"Gold Ingot\"]. Never picture the ingot or scrap."
+        },
+        {
+          "key": "everyday-materials",
+          "name": "مواد يومية",
+          "brief": "Picture = a non-metal input before the furnace or the change: Wet Sponge, Clay Ball, Kelp, Sand, Cobblestone, Cactus, Netherrack, Oak Log. Answer = its product (Sponge, Brick, Dried Kelp, Glass, Stone, Green Dye, Nether Brick, Charcoal). `imageSubject` is the input, e.g. \"Wet Sponge\" (not \"Sponge\"); `imageMustNotShow` lists the product, e.g. [\"dry Sponge\"]. Never picture the product."
+        }
+      ],
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
@@ -271,8 +284,20 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
     {
       "familyKey": "mob-drops",
       "name": "غنائم الموبات",
-      "description": "صورة Mob وDrop مميز؛ تحديد العنصر أو الموب",
-      "playerSolve": "صورة Mob وDrop مميز؛ تحديد العنصر أو الموب",
+      "description": "صورة Mob داخل اللعبة له غنيمة مميزة واحدة لا يشاركه فيها غيره؛ اللاعب يحدد تلك الغنيمة. الصورة تعرض الموب فقط ولا تعرض الغنيمة أبدًا. لا تُستخدم موبات تُسقط أكثر من غنيمة معروفة (Cow، Chicken، Pig، Sheep، Zombie، Skeleton، Spider).",
+      "playerSolve": "The picture shows a mob in-game; the player names its ONE signature drop. Use only mobs whose signature drop is unique and unambiguous: Blaze → Blaze Rod, Squid → Ink Sac, Slime → Slimeball, Ghast → Ghast Tear, Creeper → Gunpowder, Enderman → Ender Pearl, Wither Skeleton → Wither Skeleton Skull, Shulker → Shulker Shell, Phantom → Phantom Membrane, Evoker → Totem of Undying, Elder Guardian → Wet Sponge. Never use Cow, Chicken, Pig, Sheep, Zombie, Skeleton or Spider: each drops more than one well-known item, so the answer is ambiguous. `imageSubject` is the mob by its in-game name, never the drop; put the drop's name and its item icon in `imageMustNotShow`.",
+      "variants": [
+        {
+          "key": "overworld-mobs",
+          "name": "موبات العالم العلوي",
+          "brief": "Choose one of: Squid → Ink Sac, Slime → Slimeball, Creeper → Gunpowder, Phantom → Phantom Membrane, Evoker → Totem of Undying, Elder Guardian → Wet Sponge. Picture = the mob in-game (`imageSubject` e.g. \"Creeper\"); `imageMustNotShow` lists the drop (e.g. [\"Gunpowder\"]). Never picture the drop, never use Cow, Chicken, Pig, Sheep, Zombie, Skeleton or Spider."
+        },
+        {
+          "key": "nether-and-end-mobs",
+          "name": "موبات النذر والإند",
+          "brief": "Choose one of: Blaze → Blaze Rod, Ghast → Ghast Tear, Wither Skeleton → Wither Skeleton Skull, Enderman → Ender Pearl, Shulker → Shulker Shell. Picture = the mob in-game (`imageSubject` e.g. \"Blaze\"); `imageMustNotShow` lists the drop (e.g. [\"Blaze Rod\"]). Never picture the drop."
+        }
+      ],
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
@@ -316,8 +341,8 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
     {
       "familyKey": "enchantment-effects",
       "name": "التطويرات والإنشانتمنت",
-      "description": "حساب القلوب/الضرر/المدة/الارتفاع مع Enchantment محدد مثل Feather Falling IV",
-      "playerSolve": "حساب القلوب/الضرر/المدة/الارتفاع مع Enchantment محدد مثل Feather Falling IV",
+      "description": "أعلى مستوى يوصل له Enchantment محدد في Minecraft Java Edition، مثل Sharpness V أو Feather Falling IV",
+      "playerSolve": "يتذكر اللاعب أعلى مستوى للـEnchantment المذكور (أو سقف طاولة التطوير) ويقدّره على السلايدر",
       "modality": "numeric",
       "mechanicFit": {
         "marhala": "DO_NOT_FORCE",
@@ -331,14 +356,9 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "closestSliderMode": "numeric-range",
       "variants": [
         {
-          "key": "fall-protection",
-          "name": "حماية السقوط",
-          "brief": "قدّر ضرر سقوط أو ارتفاع نجاة مع Feather Falling بمستوى محدد في Minecraft Java Edition؛ ثبّت مستوى التعويذة والدرع والحالة والنسخة."
-        },
-        {
-          "key": "combat-enchantment",
-          "name": "تطوير القتال",
-          "brief": "قدّر ضرر ضربة مع تعويذة قتال ومستوى محددين في Minecraft Java Edition؛ ثبّت السلاح والهدف والصعوبة والنسخة."
+          "key": "max-level",
+          "name": "أعلى مستوى للتطوير",
+          "brief": "قدّر أعلى مستوى يوصل له Enchantment محدد في Minecraft Java Edition (مثل Sharpness V)."
         }
       ],
       "pausedFor": [

@@ -26,6 +26,7 @@ import {
   type FillTarget,
 } from "./inventory-fill";
 import { EngineOverview } from "./engine-overview";
+import { FillAllControl } from "./inventory-fill-all-panel";
 import { InventoryMatrix, InventorySummary, buildInventoryMatrix } from "./inventory-matrix";
 import { playersLeftLabel, usePlayersLeft } from "@/features/dashboard/players-left";
 import { DIFFICULTY_LABELS, extractApiError } from "./job-status-helpers";
@@ -206,6 +207,16 @@ export function InventoryPanel({
         <>
           <InventorySummary
             summary={matrix.summary}
+            onOpenReview={() => onOpenReview({ worldKey, scopeKey: "", jobId: "" })}
+          />
+          <FillAllControl
+            worldKey={worldKey}
+            worldName={names.world(worldKey) ?? MISSING_DISPLAY_NAME}
+            nameOfWorld={(key) => names.world(key)}
+            rows={data.rows}
+            limits={data.limits}
+            engineReady={data.engine.submissionReady}
+            awaitingReview={matrix.summary.awaitingReview}
             onOpenReview={() => onOpenReview({ worldKey, scopeKey: "", jobId: "" })}
           />
           <WorldPlayersLeft worldId={data.worldId ?? null} />

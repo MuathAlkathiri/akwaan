@@ -36,9 +36,20 @@ const MECHANICS = ['marhala', 'read-your-opponent', 'bomb', 'closest'] as const;
  * Every other image family stays paused, and the assertions below hold it
  * there: a sound family, a board assembled from several authentic parts
  * (one search finds one picture), a family paused for a reason other than
- * rights or media (runic-attacks' video angle, FC families Gate 1 refused),
- * and the FC cards the engine draws itself.
+ * rights or media (FC families Gate 1 refused), and the FC cards the engine
+ * draws itself. runic-attacks opens on its icon angle alone: the engine takes
+ * a game's icons as in-game pictures, and its video angle stays paused.
  */
+// Opened for retrieval, then paused after review: the retrieved picture
+// leaks the answer. Acquisition stays `retrieve` for when a composer lands.
+const RETRIEVE_PAUSED = new Set([
+  'minecraft/crafting-grid',
+  // Staging batches 6b12f9e8 and 6b130b55 (2026-12-04): place pictures were
+  // labelled maps or the wrong scene; runic names were invented, no icons.
+  'god-of-war/place-and-map',
+  'god-of-war/runic-attacks',
+]);
+
 const RETRIEVE_OPENED = new Set([
   'call-of-duty/place-and-map',
   'call-of-duty/visual-recognition',
@@ -46,7 +57,6 @@ const RETRIEVE_OPENED = new Set([
   'call-of-duty/killstreak-recognition',
   'call-of-duty/warzone-buy-station',
   'call-of-duty/zombies-lab',
-  'god-of-war/place-and-map',
   'god-of-war/visual-recognition',
   'god-of-war/hidden-boss',
   'god-of-war/required-weapon',
@@ -63,7 +73,6 @@ const RETRIEVE_OPENED = new Set([
   'marvel-rivals/team-up',
   'minecraft/place-and-map',
   'minecraft/visual-recognition',
-  'minecraft/crafting-grid',
   'minecraft/transformation-lab',
   'minecraft/deceptive-block',
   'minecraft/mob-drops',
@@ -138,6 +147,12 @@ describe('approved Video Games family catalogs', () => {
         // owner's, never a blocker).
         const engineDrawn = scope === 'fifa' && isFcCardFamily(family.familyKey);
         const retrieved = RETRIEVE_OPENED.has(`${scope}/${family.familyKey}`);
+        if (RETRIEVE_PAUSED.has(`${scope}/${family.familyKey}`)) {
+          expect(family.status).toBe('paused');
+          expect(family.pausedReason).toBeTruthy();
+          expect(family.imageAcquisition).toBe('retrieve');
+          continue;
+        }
         if (retrieved) {
           expect(family.status).toBe('active');
           expect(family.pausedReason).toBeUndefined();
@@ -259,6 +274,7 @@ describe('approved Video Games family catalogs', () => {
     const expected: Record<string, string[]> = {
       'call-of-duty': ['gameplay-numbers'],
       gta: ['gameplay-numbers'],
+      'god-of-war': ['gameplay-numbers'],
       'marvel-rivals': ['gameplay-numbers'],
       valorant: ['gameplay-numbers'],
       minecraft: ['gameplay-numbers', 'enchantment-effects'],
@@ -292,11 +308,11 @@ describe('approved Video Games family catalogs', () => {
         new Set(familyKeys),
       );
       if (familyKeys.length === 1) {
-        // GTA runs one template until Data verifies more (sourced numbers:
-        // vehicle-performance and world-measure are paused).
+        // GTA and God of War run one template until Data verifies more
+        // (sourced numbers: the other templates are paused).
         expect(
           new Set(result.slots.slice(0, 3).map((slot) => slot.variantKey)).size,
-        ).toBe(scope === 'gta' ? 1 : 3);
+        ).toBe(scope === 'gta' || scope === 'god-of-war' ? 1 : 3);
       }
       for (const slot of result.slots) {
         const family = families.find(
@@ -311,6 +327,35 @@ describe('approved Video Games family catalogs', () => {
         expect(slot.creativeAngle).toContain('TEMPLATE');
       }
     }
+  });
+
+  it('keeps runic-attacks out of the bomb until its names are sourced', () => {
+    const source = `${BASE}/god-of-war/KNOWLEDGE.md`;
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'god-of-war' },
+    );
+    const runic = families.filter(
+      (family) => family.familyKey === 'runic-attacks',
+    );
+    expect(() =>
+      allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: 'god-of-war',
+        mechanicKey: 'bomb',
+        count: 6,
+        difficultyQuotas: { medium: 6 },
+        catalog: {
+          version: 1,
+          worldKey: 'video-games',
+          scopeKey: 'god-of-war',
+          families: runic,
+          digest: computeFamilyCatalogDigest(runic),
+          structuredSources: [source],
+        },
+      } as Parameters<typeof allocateCreativeSlots>[0]),
+    ).toThrow(/NO_COMPATIBLE_FAMILIES_FOR_MECHANIC/);
   });
 
   it('opens the three FC families Gate 1 approved, one home each (D-114)', () => {

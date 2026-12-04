@@ -80,8 +80,8 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
     {
       "familyKey": "place-and-map",
       "name": "اعرف المكان والخريطة",
-      "description": "صورة عالم أو منطقة من جزء محدد؛ تحديد الموقع",
-      "playerSolve": "صورة عالم أو منطقة من جزء محدد؛ تحديد الموقع",
+      "description": "لقطة من داخل اللعبة لمعلم محدد يُعرف به المكان (معبد Tyr، Lake of Nine مع Jörmungandr، شجرة Alfheim المضيئة، جسر Helheim، جبل Olympus) من جزء محدد؛ تحديد اسم المكان. موضوع الصورة هو المعلم نفسه لا اسم العالم، ولا لقطة خريطة أو قائمة أو نص يكتب الاسم على الشاشة.",
+      "playerSolve": "لقطة لمعلم محدد داخل اللعبة؛ تحديد اسم المكان أو العالم الذي فيه",
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
@@ -92,13 +92,14 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
-      ]
+      ],
+      "pausedReason": "دفعتا staging 6b12f9e8 و6b130b55 (2026-12-04): سؤال واحد صالح من 13. Brave يجد خرائط يكتب عليها اسم العالم فتُرفض، أو لقطات لا تُظهر المكان (قتال Baldur، جذع شجرة). تعود مع صور مرفوعة يدويًا أو من مكتبة الصور لمعالم محددة."
     },
     {
       "familyKey": "recognize-sound",
@@ -148,10 +149,9 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
     {
       "familyKey": "gameplay-numbers",
       "name": "أرقام اللعب وخصائصه",
-      "description": "عدد مقتنيات أو غربان/صناديق أو أرقام رحلة داخل جزء/منطقة محددة تعرض في مين أقرب كموضع بين مرجعين من الإصدار نفسه، بمقياس رقمي بين مرجعين.",
+      "description": "عدد مقتنيات أو غربان/صناديق أو تروفيات داخل جزء محدد، يقدّره اللاعب على منزلق رقمي؛ الرقم من بيانات موثقة.",
       "playerSolve": "عدد مقتنيات أو غربان/صناديق أو أرقام رحلة داخل جزء/منطقة محددة",
-      "modality": "numeric-comparison",
-      "closestSliderMode": "numeric-references",
+      "modality": "numeric",
       "mechanicFit": {
         "marhala": "DO_NOT_FORCE",
         "read-your-opponent": "GOOD",
@@ -161,11 +161,32 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "answerModes": [
         "closest"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج حقائق مرجعية موثقة لقيم الحدين والهدف ضمن الإصدار نفسه قبل توليدها ومراجعتها.",
+      "closestSliderMode": "numeric-range",
+      "variants": [
+        {
+          "key": "edition-total",
+          "name": "عدد في جزء محدد",
+          "brief": "المحرك يختار السجل (مجموع مقتنيات في God of War (2018) أو God of War Ragnarök، أو عدد تروفيات جزء محدد) والرقم من البيانات الموثقة؛ صِغ السؤال فقط: اذكر اسم العنصر بالحروف اللاتينية كما هو، واسم الجزء كاملًا (God of War (2018) لا God of War وحدها)، ولا تذكر أي رقم."
+        },
+        {
+          "key": "collectible-in-region",
+          "name": "عدد في منطقة",
+          "brief": "المحرك يختار السجل (عدد مقتنيات في منطقة من God of War (2018)) والرقم من البيانات الموثقة؛ صِغ السؤال فقط: اذكر العنصر والمنطقة بالحروف اللاتينية واسم الجزء كاملًا.",
+          "status": "paused",
+          "pausedReason": "قيم المناطق في الغالب بين 1 و7 فلا تعطي منزلقًا من عشرة مواضع على الأقل، والسجل لا يملك مرشحًا لقيمة دنيا داخل المقياس؛ ستة سجلات فقط قيمتها 8 فأكثر (Midgard كاملًا وArtifacts في The River Pass)."
+        },
+        {
+          "key": "release-year",
+          "name": "سنة الإصدار",
+          "brief": "المحرك يختار الجزء وسنة إصداره من البيانات الموثقة؛ صِغ السؤال فقط: اذكر اسم الجزء كاملًا.",
+          "status": "paused",
+          "pausedReason": "منزلق المحرك للسنة يمتد من مئات إلى آلاف (لا منزلق سنوات في السجل)، واسما God of War (2005) وGod of War (2018) يحملان الجواب نفسه؛ ثمانية سجلات فقط."
+        }
+      ],
       "pausedFor": [
         "read-your-opponent"
-      ]
+      ],
+      "status": "active"
     },
     {
       "familyKey": "runic-attacks",
@@ -186,7 +207,9 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
         {
           "key": "video",
           "name": "فيديو الهجمة",
-          "brief": "فيديو قصير لهجمة حقيقية؛ تحديد اسم الهجمة"
+          "brief": "فيديو قصير لهجمة حقيقية؛ تحديد اسم الهجمة",
+          "status": "paused",
+          "pausedReason": "فيديو؛ مسار العرض غير متحقق"
         },
         {
           "key": "icon",
@@ -195,13 +218,13 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
         }
       ],
       "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. زاوية الفيديو تحتاج مسار عرض متحققًا؛ يمكن استعمال زاوية الأيقونة بعد توفر الوسيط.",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
-      ]
+      ],
+      "pausedReason": "دفعة staging 6b130b55 (2026-12-04): الموديل اخترع أسماء الهجمات (Lightning Strike، Wind Vortex، Frost Nova…) ولم تُوجد أيقونة واحدة. تعود بعد قائمة موثّقة لأسماء Runic Attacks الحقيقية لكل جزء مع أيقوناتها (Data)."
     },
     {
       "familyKey": "hidden-boss",
@@ -227,7 +250,9 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
         {
           "key": "arena",
           "name": "ساحة القتال",
-          "brief": "صورة ساحة قتال مميزة خالية؛ تحديد الزعيم المرتبط بها"
+          "brief": "صورة ساحة قتال مميزة خالية؛ تحديد الزعيم المرتبط بها",
+          "status": "paused",
+          "pausedReason": "صفر صور في دفعة staging 6b12f9e8: ساحات القتال الخالية لا تُوجد عبر Brave. تعود مع صور مرفوعة."
         }
       ],
       "status": "active",

@@ -1,0 +1,2425 @@
+{
+ "dataset": "gameplay-numbers",
+ "scope": "video-games/minecraft",
+ "family": "مين أقرب (gameplay-numbers)",
+ "variants": [
+  "health-or-damage",
+  "distance-or-height",
+  "duration",
+  "enchantment-effects"
+ ],
+ "generated": "2026-12-04",
+ "note": "Java Edition, current wiki state read on the retrieval date (values that differ by version name the version in note). verified = minecraft.wiki and the Fandom Minecraft wiki agree (Fandom is a historical fork of the same community wiki, so independence is partial; no third source was used). single = one source; disputed = sources disagree. Only verified records are usable as answers. Health is in health points (hearts = HP/2). subject_ar is null where no common Arabic form is known to the Data role (not guessed). Each record's note carries its variant.",
+ "counts": [
+  {
+   "game": "Minecraft Java Edition",
+   "metric": "count_fixed",
+   "confidence": "verified",
+   "n": 8
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "metric": "duration_seconds",
+   "confidence": "single",
+   "n": 1
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "metric": "duration_seconds",
+   "confidence": "verified",
+   "n": 14
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "metric": "duration_ticks",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "metric": "enchant_max_level",
+   "confidence": "verified",
+   "n": 30
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "metric": "mob_max_health",
+   "confidence": "verified",
+   "n": 46
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "metric": "world_border_distance",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "metric": "world_height",
+   "confidence": "verified",
+   "n": 4
+  }
+ ],
+ "records": [
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Ender Dragon",
+   "subject_ar": "تنين الإندر",
+   "metric": "mob_max_health",
+   "value": 200,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 200 health points = 100 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Ender_Dragon"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Ender_Dragon"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Wither",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 300,
+   "unit": "health points",
+   "store": null,
+   "note": "Java Edition value (Bedrock differs by difficulty). Max health 300 health points = 150 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Wither"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Wither"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Warden",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 500,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 500 health points = 250 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Warden"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Warden"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Iron Golem",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 100,
+   "unit": "health points",
+   "store": null,
+   "note": "Uncracked, full health. Max health 100 health points = 50 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Iron_Golem"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Iron_Golem"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Ravager",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 100,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 100 health points = 50 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Ravager"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Ravager"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Piglin Brute",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 50,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 50 health points = 25 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Piglin_Brute"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Piglin_Brute"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Elder Guardian",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 80,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 80 health points = 40 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Elder_Guardian"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Elder_Guardian"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Enderman",
+   "subject_ar": "إندرمان",
+   "metric": "mob_max_health",
+   "value": 40,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 40 health points = 20 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Enderman"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Enderman"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Hoglin",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 40,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 40 health points = 20 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Hoglin"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Hoglin"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Zoglin",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 40,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 40 health points = 20 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Zoglin"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Zoglin"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Breeze",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 30,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 30 health points = 15 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Breeze"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Breeze"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Guardian",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 30,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 30 health points = 15 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Guardian"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Guardian"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Shulker",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 30,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 30 health points = 15 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Shulker"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Shulker"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Witch",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 26,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 26 health points = 13 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Witch"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Witch"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Evoker",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 24,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 24 health points = 12 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Evoker"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Evoker"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Vindicator",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 24,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 24 health points = 12 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Vindicator"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Vindicator"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Pillager",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 24,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 24 health points = 12 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Pillager"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Pillager"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Creeper",
+   "subject_ar": "كريبر",
+   "metric": "mob_max_health",
+   "value": 20,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 20 health points = 10 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Creeper"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Creeper"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Zombie",
+   "subject_ar": "زومبي",
+   "metric": "mob_max_health",
+   "value": 20,
+   "unit": "health points",
+   "store": null,
+   "note": "Standard zombie; zombie leaders (Java raids/spawn bonus) have more. Max health 20 health points = 10 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Zombie"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Zombie"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Skeleton",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 20,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 20 health points = 10 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Skeleton"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Skeleton"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Wither Skeleton",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 20,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 20 health points = 10 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Wither_Skeleton"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Wither_Skeleton"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Stray",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 20,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 20 health points = 10 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Stray"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Stray"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Phantom",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 20,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 20 health points = 10 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Phantom"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Phantom"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Villager",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 20,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 20 health points = 10 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Villager"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Villager"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Allay",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 20,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 20 health points = 10 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Allay"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Allay"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Blaze",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 20,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 20 health points = 10 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Blaze"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Blaze"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Strider",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 20,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 20 health points = 10 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Strider"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Strider"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Piglin",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 16,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 16 health points = 8 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Piglin"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Piglin"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Bogged",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 16,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 16 health points = 8 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Bogged"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Bogged"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Spider",
+   "subject_ar": "عنكبوت",
+   "metric": "mob_max_health",
+   "value": 16,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 16 health points = 8 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Spider"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Spider"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Vex",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 14,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 14 health points = 7 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Vex"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Vex"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Sniffer",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 14,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 14 health points = 7 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Sniffer"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Sniffer"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Cave Spider",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 12,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 12 health points = 6 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Cave_Spider"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Cave_Spider"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Ghast",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 10,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 10 health points = 5 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Ghast"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Ghast"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Silverfish",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 8,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 8 health points = 4 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Silverfish"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Silverfish"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Endermite",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 8,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 8 health points = 4 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Endermite"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Endermite"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Snow Golem",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 4,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 4 health points = 2 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Snow_Golem"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Snow_Golem"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Camel",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 32,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 32 health points = 16 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Camel"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Camel"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Pig",
+   "subject_ar": "خنزير",
+   "metric": "mob_max_health",
+   "value": 10,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 10 health points = 5 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Pig"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Pig"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Cow",
+   "subject_ar": "بقرة",
+   "metric": "mob_max_health",
+   "value": 10,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 10 health points = 5 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Cow"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Cow"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Squid",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 10,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 10 health points = 5 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Squid"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Squid"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Sheep",
+   "subject_ar": "خروف",
+   "metric": "mob_max_health",
+   "value": 8,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 8 health points = 4 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Sheep"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Sheep"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Bat",
+   "subject_ar": "خفاش",
+   "metric": "mob_max_health",
+   "value": 6,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 6 health points = 3 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Bat"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Bat"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Chicken",
+   "subject_ar": "دجاجة",
+   "metric": "mob_max_health",
+   "value": 4,
+   "unit": "health points",
+   "store": null,
+   "note": "Max health 4 health points = 2 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Chicken"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Chicken"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Rabbit",
+   "subject_ar": "أرنب",
+   "metric": "mob_max_health",
+   "value": 3,
+   "unit": "health points",
+   "store": null,
+   "note": "Normal rabbit (the Killer Bunny variant is separate). Max health 3 health points = 1.5 hearts (1 heart = 2 HP). Java Edition, wiki state read 2026-12-04. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Rabbit"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Rabbit"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Player",
+   "subject_ar": null,
+   "metric": "mob_max_health",
+   "value": 20,
+   "unit": "health points",
+   "store": null,
+   "note": "Default player max health 20 health points = 10 hearts. Variant: health-or-damage.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Player"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Player"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Overworld highest buildable layer (Y)",
+   "subject_ar": null,
+   "metric": "world_height",
+   "value": 319,
+   "unit": "blocks",
+   "store": null,
+   "note": "Highest placeable block is at layer Y=319 (top face at 320); build range -64 to 319. Java 1.18+. Value is the Y layer number.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Height"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Height"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Overworld total build height",
+   "subject_ar": null,
+   "metric": "world_height",
+   "value": 384,
+   "unit": "blocks",
+   "store": null,
+   "note": "Overworld build range -64 to 319 = 384 layers (chunks are 16x384x16). Java 1.18+.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Overworld"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Overworld"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Nether height",
+   "subject_ar": null,
+   "metric": "world_height",
+   "value": 128,
+   "unit": "blocks",
+   "store": null,
+   "note": "Nether is 128 blocks high (Y 0-127, bedrock roof at 123-127). Java build limit above the roof is 256, which is not this value.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Nether"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Nether"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Overworld sea level (Y)",
+   "subject_ar": null,
+   "metric": "world_height",
+   "value": 62,
+   "unit": "blocks",
+   "store": null,
+   "note": "Sea level at layer 62 (bottom-face convention; 63 if the top face is used). Value is the Y layer number. Java 1.18+.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Height"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Height"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Default world border half-width",
+   "subject_ar": null,
+   "metric": "world_border_distance",
+   "value": 29999984,
+   "unit": "blocks",
+   "store": null,
+   "note": "Default world border is at X/Z +/-29,999,984 (diameter 59,999,968). Java Edition.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/World_border"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/World_border"
+    },
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Overworld"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Nether to Overworld horizontal distance ratio",
+   "subject_ar": null,
+   "metric": "count_fixed",
+   "value": 8,
+   "unit": "Overworld blocks per Nether block",
+   "store": null,
+   "note": "1 block moved horizontally in the Nether = 8 blocks in the Overworld (1:8); does not apply to Y. Variant: distance-or-height.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Nether_portal"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Nether_portal"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Strongholds per world (Java)",
+   "subject_ar": null,
+   "metric": "count_fixed",
+   "value": 128,
+   "unit": "strongholds",
+   "store": null,
+   "note": "Java: 128 strongholds in total across eight rings. Variant: distance-or-height.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Stronghold"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Stronghold"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "End portal frames in a complete portal",
+   "subject_ar": null,
+   "metric": "count_fixed",
+   "value": 12,
+   "unit": "frames",
+   "store": null,
+   "note": "12 End portal frames, each needing an Eye of Ender, ring a 3x3 opening. Variant: distance-or-height.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/End_portal"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/End_portal"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Bookshelves for maximum enchanting",
+   "subject_ar": null,
+   "metric": "count_fixed",
+   "value": 15,
+   "unit": "bookshelves",
+   "store": null,
+   "note": "Up to fifteen bookshelves around an enchanting table give the maximum (level 30) enchantments.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Bookshelf"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Bookshelf"
+    },
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Enchanting_Table"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Beacon level 4 pyramid base blocks",
+   "subject_ar": null,
+   "metric": "count_fixed",
+   "value": 164,
+   "unit": "blocks",
+   "store": null,
+   "note": "A 4-layer beacon pyramid needs 164 base blocks (9+25+49+81).",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Beacon"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Beacon"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Large chest slots",
+   "subject_ar": null,
+   "metric": "count_fixed",
+   "value": 54,
+   "unit": "slots",
+   "store": null,
+   "note": "A large (double) chest has 54 slots; a small chest 27.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Chest"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Chest"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Small chest slots",
+   "subject_ar": null,
+   "metric": "count_fixed",
+   "value": 27,
+   "unit": "slots",
+   "store": null,
+   "note": "A small chest has 27 slots.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Chest"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Chest"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Hotbar slots",
+   "subject_ar": null,
+   "metric": "count_fixed",
+   "value": 9,
+   "unit": "slots",
+   "store": null,
+   "note": "The hotbar is the bottom nine inventory slots.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Hotbar"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Hotbar"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Full day-night cycle",
+   "subject_ar": null,
+   "metric": "duration_seconds",
+   "value": 1200,
+   "unit": "seconds",
+   "store": null,
+   "note": "One Minecraft day = 24,000 ticks = 20 real minutes at normal tick speed.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Daylight_cycle"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Daylight_cycle"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Daytime",
+   "subject_ar": null,
+   "metric": "duration_seconds",
+   "value": 600,
+   "unit": "seconds",
+   "store": null,
+   "note": "Daytime (excluding sunset/sunrise) lasts 10 minutes.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Daylight_cycle"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Daylight_cycle"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Nighttime",
+   "subject_ar": null,
+   "metric": "duration_seconds",
+   "value": 500,
+   "unit": "seconds",
+   "store": null,
+   "note": "Nighttime lasts 8 minutes 20 seconds (10,000 ticks).",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Daylight_cycle"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Daylight_cycle"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Sunset",
+   "subject_ar": null,
+   "metric": "duration_seconds",
+   "value": 50,
+   "unit": "seconds",
+   "store": null,
+   "note": "Sunset lasts 50 seconds (1,000 ticks).",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Daylight_cycle"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Daylight_cycle"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Primed TNT fuse",
+   "subject_ar": null,
+   "metric": "duration_seconds",
+   "value": 4,
+   "unit": "seconds",
+   "store": null,
+   "note": "TNT lit by fire/redstone/commands explodes after 80 ticks = 4 seconds (chain-reaction TNT has a shorter random fuse).",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/TNT"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/TNT"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Creeper fuse",
+   "subject_ar": null,
+   "metric": "duration_ticks",
+   "value": 30,
+   "unit": "game ticks",
+   "store": null,
+   "note": "Creeper explodes 1.5 seconds (30 ticks) after it starts hissing; stored in ticks because the value 1.5 s is not an integer.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Creeper"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Creeper"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Furnace smelting time per item",
+   "subject_ar": null,
+   "metric": "duration_seconds",
+   "value": 10,
+   "unit": "seconds",
+   "store": null,
+   "note": "A furnace takes 10 seconds (200 ticks) per item.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Smelting"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Smelting"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Blast furnace smelting time per item",
+   "subject_ar": null,
+   "metric": "duration_seconds",
+   "value": 5,
+   "unit": "seconds",
+   "store": null,
+   "note": "Blast furnace smelts twice as fast as a furnace: 5 seconds (100 ticks) per item.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Smelting"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Smelting"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Smoker cooking time per item",
+   "subject_ar": null,
+   "metric": "duration_seconds",
+   "value": 5,
+   "unit": "seconds",
+   "store": null,
+   "note": "Smoker cooks food twice as fast as a furnace: 5 seconds (100 ticks).",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Smelting"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Smelting"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Campfire cooking time per item",
+   "subject_ar": null,
+   "metric": "duration_seconds",
+   "value": 30,
+   "unit": "seconds",
+   "store": null,
+   "note": "Food takes 30 seconds (600 ticks) on a campfire.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Campfire"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Campfire"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Brewing stand brewing time",
+   "subject_ar": null,
+   "metric": "duration_seconds",
+   "value": 20,
+   "unit": "seconds",
+   "store": null,
+   "note": "One brew takes 20 seconds (400 ticks) (reduced from 30 s in 12w01a / 1.1).",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Brewing_Stand"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Brewing_Stand"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Time standing in a Nether portal (Survival)",
+   "subject_ar": null,
+   "metric": "duration_seconds",
+   "value": 4,
+   "unit": "seconds",
+   "store": null,
+   "note": "Survival: 80 ticks (4 seconds) inside a Nether portal block before teleport.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Nether_portal"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Nether_portal"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Totem of Undying Regeneration II duration",
+   "subject_ar": null,
+   "metric": "duration_seconds",
+   "value": 45,
+   "unit": "seconds",
+   "store": null,
+   "note": "Totem grants Regeneration II for 45 seconds on activation.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Totem_of_Undying"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Totem_of_Undying"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Ender pearl use cooldown",
+   "subject_ar": null,
+   "metric": "duration_seconds",
+   "value": 1,
+   "unit": "seconds",
+   "store": null,
+   "note": "One second (20 ticks) cooldown between pearl throws.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Ender_Pearl"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Ender_Pearl"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Dropped item despawn time",
+   "subject_ar": null,
+   "metric": "duration_seconds",
+   "value": 300,
+   "unit": "seconds",
+   "store": null,
+   "note": "Items despawn after 5 minutes in a loaded chunk.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Item"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Item"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Sharpness",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 5,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 5 by the enchant's own page (Java). Variant: combat-enchantment.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Sharpness"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Sharpness"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Smite",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 5,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 5 by the enchant's own page (Java). Variant: combat-enchantment.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Smite"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Smite"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Bane of Arthropods",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 5,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 5 by the enchant's own page (Java). Variant: combat-enchantment.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Bane_of_Arthropods"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Bane_of_Arthropods"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Knockback",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 2,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 2 by the enchant's own page (Java). Variant: combat-enchantment.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Knockback"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Knockback"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Fire Aspect",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 2,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 2 by the enchant's own page (Java). Variant: combat-enchantment.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Fire_Aspect"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Fire_Aspect"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Looting",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 3,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 3 by the enchant's own page (Java). Variant: combat-enchantment.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Looting"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Looting"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Sweeping Edge",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 3,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 3 by the enchant's own page (Java). Variant: combat-enchantment.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Sweeping_Edge"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Sweeping_Edge"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Power",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 5,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 5 by the enchant's own page (Java). Variant: combat-enchantment.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Power"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Power"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Punch",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 2,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 2 by the enchant's own page (Java). Variant: combat-enchantment.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Punch"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Punch"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Impaling",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 5,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 5 by the enchant's own page (Java). Variant: combat-enchantment.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Impaling"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Impaling"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Piercing",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 4,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 4 by the enchant's own page (Java). Variant: combat-enchantment.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Piercing"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Piercing"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Quick Charge",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 3,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 3 by the enchant's own page (Java). Variant: combat-enchantment.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Quick_Charge"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Quick_Charge"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Density",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 5,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 5 by the enchant's own page (Java). Variant: combat-enchantment.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Density"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Density"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Breach",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 4,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 4 by the enchant's own page (Java). Variant: combat-enchantment.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Breach"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Breach"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Thorns",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 3,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 3 by the enchant's own page (Java). Variant: combat-enchantment.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Thorns"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Thorns"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Protection",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 4,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 4 by the enchant's own page (Java). Variant: fall-protection.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Protection"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Protection"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Fire Protection",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 4,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 4 by the enchant's own page (Java). Variant: fall-protection.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Fire_Protection"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Fire_Protection"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Blast Protection",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 4,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 4 by the enchant's own page (Java). Variant: fall-protection.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Blast_Protection"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Blast_Protection"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Projectile Protection",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 4,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 4 by the enchant's own page (Java). Variant: fall-protection.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Projectile_Protection"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Projectile_Protection"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Feather Falling",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 4,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 4 by the enchant's own page (Java). Variant: fall-protection.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Feather_Falling"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Feather_Falling"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Depth Strider",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 3,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 3 by the enchant's own page (Java). Variant: other-utility.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Depth_Strider"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Depth_Strider"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Frost Walker",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 2,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 2 by the enchant's own page (Java). Variant: other-utility.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Frost_Walker"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Frost_Walker"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Respiration",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 3,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 3 by the enchant's own page (Java). Variant: other-utility.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Respiration"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Respiration"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Wind Burst",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 3,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 3 by the enchant's own page (Java). Variant: combat-enchantment.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Wind_Burst"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Wind_Burst"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Efficiency",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 5,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 5 by the enchant's own page (Java). Variant: other-utility.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Efficiency"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Efficiency"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Unbreaking",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 3,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 3 by the enchant's own page (Java). Variant: other-utility.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Unbreaking"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Unbreaking"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Fortune",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 3,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 3 by the enchant's own page (Java). Variant: other-utility.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Fortune"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Fortune"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Lure",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 3,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 3 by the enchant's own page (Java). Variant: other-utility.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Lure"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Lure"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Luck of the Sea",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 3,
+   "unit": "level",
+   "store": null,
+   "note": "Maximum level 3 by the enchant's own page (Java). Variant: other-utility.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Luck_of_the_Sea"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Luck_of_the_Sea"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Enchanting table maximum enchantment level",
+   "subject_ar": null,
+   "metric": "enchant_max_level",
+   "value": 30,
+   "unit": "level",
+   "store": null,
+   "note": "Top enchanting-table option is level 30 with 15 bookshelves (Java 1.8+).",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Bookshelf"
+    },
+    {
+     "name": "Minecraft Wiki (Fandom)",
+     "url": "https://minecraft.fandom.com/wiki/Bookshelf"
+    },
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Enchanting_Table"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Minecraft Java Edition",
+   "subject_en": "Experience orb despawn time",
+   "subject_ar": null,
+   "metric": "duration_seconds",
+   "value": 300,
+   "unit": "seconds",
+   "store": null,
+   "note": "Orb despawns after 6000 ticks (5 minutes) per minecraft.wiki only; Fandom page text read did not state it.",
+   "sources": [
+    {
+     "name": "Minecraft Wiki (minecraft.wiki)",
+     "url": "https://minecraft.wiki/w/Experience_Orb"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  }
+ ],
+ "excluded": [
+  {
+   "subject": "Overworld lowest layer Y=-64",
+   "reason": "negative value: slider/usable filter needs a positive number"
+  },
+  {
+   "subject": "Dropped XP orb despawn (300 s)",
+   "reason": "minecraft.wiki states 5 minutes (6000 ticks); Fandom page did not state it in the text read: not a second source"
+  },
+  {
+   "subject": "Overworld build height 'buildable layers'",
+   "reason": "Fandom Height page says 383 layers, minecraft.wiki says 384; Fandom's own Overworld/Nether pages say 384: Fandom typo, 384 kept (two pages agree)"
+  },
+  {
+   "subject": "Horse, Wolf, Cat, Panda max health",
+   "reason": "not a single clean value (ranges, tamed/wild, Java/Bedrock differ)"
+  },
+  {
+   "subject": "Slime, Magma Cube health",
+   "reason": "depends on size (16/9/4/1; Fandom lacks the semi-large size)"
+  },
+  {
+   "subject": "Husk, Drowned, Zombified Piglin health",
+   "reason": "20 HP base but leader variants and edition differences; covered by Zombie"
+  },
+  {
+   "subject": "Sharpness damage per level (0.5*level+0.5)",
+   "reason": "non-integer values; engine requires integers; not verified against a second page in this run"
+  },
+  {
+   "subject": "Creeper fuse 1.5 s",
+   "reason": "stored instead as duration_ticks 30 (non-integer seconds are filtered by the engine)"
+  },
+  {
+   "subject": "Cloud height (192/191)",
+   "reason": "changed across 1.21.x snapshots; not version-stable"
+  },
+  {
+   "subject": "Nether build limit (256 Java / 128 Bedrock)",
+   "reason": "edition-dependent; Nether height 128 used"
+  }
+ ]
+}
