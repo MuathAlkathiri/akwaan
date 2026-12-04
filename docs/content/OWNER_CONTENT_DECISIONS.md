@@ -5,7 +5,7 @@ through `decisions.py`, which returns only the entries that apply to a request. 
 whole file into a prompt.
 
 - **Snapshot:** ledger v2 · 2026-12-04 · repo commit 9dbe324b (`feat/new-identity`)
-- **2026-12-04 additions:** D-111…D-119 (بطاقات FC: العقد، الخط البديل، إصدار واحد، تعليقاتنا، ذهبيات FC27 المضافة بلا حراس؛ وعائلة لكل تحدي؛ والموديل المؤلِّف يجيب الوسيط).
+- **2026-12-04 additions:** D-111…D-120 (بطاقات FC: العقد، الخط البديل، إصدار واحد، تعليقاتنا، ذهبيات FC27 المضافة بلا حراس؛ وعائلة لكل تحدي؛ والموديل المؤلِّف يجيب الوسيط؛ ومسارا البرومو D-120). **وحُسم تعارضان:** D-100 نسخه D-113، و D-117/D-118 صُحّح عالمهما إلى `video-games`.
 - **v2 changes (2026-12-03):** owner resolved D-045, D-056, D-062, D-074, D-101 → new entries D-046, D-057, D-063, D-075, D-103.
 - **Initial sources:** the owner's own statements recorded in Claude project memory (each tagged
   `[stated]` there) from 2026-11-22 to 2026-12-02, the project docs `claude/akwaan-engine-rules-audit.md`
@@ -753,10 +753,11 @@ whole file into a prompt.
 - provenance: project memory areas/akwaan-content-engine.md [stated]
 - applies: world=video-games; scope=fifa; mechanic=*; family=*
 - type: hard-rule
-- status: active
-- enforced: none yet (dataset being collected)
+- status: superseded
+- enforced: none (superseded by D-113)
 - decision: The card picture stays the real card, nothing erased; a «[ ؟ ]» box the size of the real slot is drawn over whatever the question asks (a play style, or a stat like pace), so one stored card serves several questions. Card data is collected into a recorded set (ChatGPT is on it), not looked up at generation time.
 - rationale: Owner design.
+- note: مرسوم المربع «[ ؟ ]» نسخه D-113 (2026-12-03): الخانة المخفية تُترك فارغة ولا تُملأ ببديل. ما يبقى من D-100 حيًّا داخل D-113 هو مبدآه الآخران: الصورة تبقى البطاقة الحقيقية بلا محو، والبيانات مجموعة في مجموعة مسجّلة لا تُستعلم وقت التوليد. `ANGLES.md` اتبع D-113. سُجّل التعارض وحُسم بموافقة معاذ 2026-12-04.
 
 ### D-101 · FC card difficulty and masking (earlier policy)
 - date: before 2026-11-12
@@ -775,7 +776,7 @@ whole file into a prompt.
 - type: hard-rule
 - status: active
 - supersedes: D-101
-- enforced: none yet (dataset being collected; D-100)
+- enforced: none yet (dataset being collected; D-113)
 - decision: Card type must not be the primary difficulty rule. Difficulty depends on the hidden attribute, player familiarity, the visual information still available, and how reasonably the answer can be inferred.
 - rationale: The same card can carry an easy or a hard question depending on what is hidden (D-100's «[ ؟ ]» box).
 
@@ -831,6 +832,7 @@ whole file into a prompt.
 - applies: world=video-games; scope=fifa; mechanic=*; family=*
 - type: hard-rule
 - status: active
+- supersedes: D-100 (مرسوم المربع «[ ؟ ]» فقط؛ بقية D-100 سارية داخل هذا الإدخال)
 - enforced: none yet (composer not built)
 - decision: Every masked slot on a composed card is an omission, never a substitution. When a question hides the player's name, the face is removed too and both slots are simply left empty — no silhouette, no blur, no question-mark figure, no placeholder art of any kind. The same holds for a hidden stat, PlayStyle, foot, star rating or badge. The clues that remain after the mask are the question; the difficulty band decides how many remain (D-103).
 - rationale: Owner: a stand-in image is art we invented sitting where EA's art belongs — the player reads it as a glitch, and it carries no information either way. It also spares us maintaining substitute art across every frame.
@@ -875,7 +877,7 @@ whole file into a prompt.
 ### D-117 · بطاقات FC تُعتمد من إصدار واحد
 - date: 2026-12-04
 - provenance: owner, chat
-- applies: world=football; scope=fifa; mechanic=*; family=*
+- applies: world=video-games; scope=fifa; mechanic=*; family=*
 - type: hard-rule
 - status: active
 - enforced: `--edition` in fetch-fc-card-layers; human
@@ -888,7 +890,7 @@ whole file into a prompt.
 ### D-118 · تعليقاتنا على بطاقة FC تُرسم بلوننا في مواضعها المقيسة
 - date: 2026-12-04
 - provenance: owner, chat
-- applies: world=football; scope=fifa; mechanic=*; family=*
+- applies: world=video-games; scope=fifa; mechanic=*; family=*
 - type: hard-rule
 - status: active
 - enforced: `FC_PILLS` + `FC_PILL_STYLE`; fc-card-layout.spec.ts; human
@@ -910,6 +912,21 @@ whole file into a prompt.
 - note: يعدّل العدد في D-117 لا مبدأه. 194 مرشحًا قبل حذف 14 حارسًا و3 موجودة أصلًا (Mbappé, Putellas, Haaland).
 
 ---
+
+### D-120 · البرومو يُخدَم بزوايا لا تمسّ الصورة، أو بخانة واحدة ثابتة
+
+- date: 2026-12-04
+- provenance: owner, chat
+- applies: world=video-games; scope=fifa; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: none yet (لا بيانات برومو بعد)
+- decision: بطاقات الأحداث والبرومو تُخدَم بأحد مسارين، ولا ثالث لهما: **زوايا لا تمسّ الصورة** (سؤال عن البطاقة كاملة)، أو **إخفاء أسلوب اللعب وحده** إن ثبت أن خانته ثابتة الموضع عبر التصاميم. ويُقاس هذا الثبات على خمسة تصاميم برومو مختلفة **قبل** بناء أي عائلة برومو؛ فإن لم يثبت، فالمسار الأول وحده. ولا يُركَّب تخطيط لكل تصميم برومو.
+- rationale: معاذ: نتوسع بزوايا تناسب البرومو بدل ما نلاحق تصاميمه. وخانة واحدة ثابتة الموضع تكسر «البرومو لا ينتهي» بإحداثيات واحدة تغطي كل التصاميم، بدل تخطيط لكل واحد. والتفكير الأدق يؤجَّل لوقت التوسّع.
+- note: يؤكد D-112 و D-116 (الموديل يجيب صورة ما لا يركّبه المحرك) ولا يعدّلهما. والعائق العملي في البرومو ليس التصميم بل البيانات: زاوية «أي برومو؟» مسجّلة blocked لانعدامها، فأي عائلة برومو تبدأ من دور Data. وملاحظة على التنفيذ: مزوّدو اكتشاف الصور في المحرك (Wikidata · Wikimedia Commons · Brave) موسوعيون ولا يحملون فن بطاقات FUT، فيُتوقع ضعف العائد من مسار الاكتشاف على البرومو تحديدًا — يُختبر على عشر بطاقات قبل الاعتماد عليه، والبديل أن تجمع Data صور البرومو مرة واحدة كما جمعت الطبقات.
+
+---
+
 
 ## Open questions for the owner
 
