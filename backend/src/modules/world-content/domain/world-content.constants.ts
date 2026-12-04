@@ -221,6 +221,19 @@ export const VISUAL_PUZZLE_SCOPE_SLUGS = [
 ] as const;
 
 export const MARHALA_SLUG = 'marhala';
+/** المرحلة's multiple-choice items carry exactly four authored options. */
+export const MARHALA_OPTION_COUNT = 4;
+/**
+ * Transition: while المرحلة's ChallengeType answer mode stays MATCH it consumes
+ * both its legacy typed items and the new multiple-choice ones. Consulted only
+ * where the type slug is MARHALA_SLUG. Never widen
+ * ANSWER_MODE_COMPATIBLE_ITEM_MODES[MATCH]: Bomb and the other MATCH mechanics
+ * would start drawing multiple-choice items.
+ */
+export const MARHALA_CONSUMABLE_ITEM_MODES: readonly ChallengeAnswerMode[] = [
+  ChallengeAnswerMode.MATCH,
+  ChallengeAnswerMode.MULTIPLE_CHOICE,
+];
 /** Cars Signature: القطعة الدخيلة. */
 export const ODD_PIECE_SLUG = 'odd-piece';
 export const ONE_CLUE_ITEM_COUNT = 3;
