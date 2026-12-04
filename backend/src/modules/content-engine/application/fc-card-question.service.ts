@@ -55,6 +55,10 @@ export interface FcBuiltCandidate {
 export const FC_ENRICHMENT_PATH =
   'content-sources/video-games/fifa/fc27-fullnames-playstyles.json';
 
+/** Data's per-card gender and fame tier for FC27 (repo-relative). */
+export const FC_CARD_META_PATH =
+  'content-sources/video-games/fifa/fc27-card-meta.json';
+
 /** The typed-answer cap the marhala parser enforces (COMBO_MAX_ACCEPTED_ANSWERS). */
 const COMBO_CAP = 10;
 
@@ -92,12 +96,9 @@ export class FcCardQuestionService {
         root = dirname(root);
       }
     }
-    const file = join(root, FC_ENRICHMENT_PATH);
-    if (!existsSync(file)) return [];
-    const parsed = JSON.parse(readFileSync(file, 'utf8')) as {
-      cards?: FcCardEnrichment[];
-    };
-    return Array.isArray(parsed.cards) ? parsed.cards : [];
+    return [FC_ENRICHMENT_PATH, FC_CARD_META_PATH].flatMap((path) =>
+      readEnrichmentFile(join(root, path)),
+    );
   }
 
   /** Cards a question may use, with their stored layers (D-112, D-117). */
@@ -421,4 +422,33 @@ export class FcCardQuestionService {
 function altText(plan: FcCardItemPlan): string {
   const kind = plan.card.rarity === 'icon' ? 'أيقونة' : 'ذهبية نادرة';
   return `بطاقة FC27 ${kind} وفيها خانات فاضية`;
+}
+
+/**
+ * One of Data's per-card files: `{ cards: [...] }` or a bare array, each row
+ * keyed by `cardId` or by fut.gg `playerId` (→ `fc27:<id>`). Absent file,
+ * no rows.
+ */
+export function readEnrichmentFile(file: string): FcCardEnrichment[] {
+  if (!existsSync(file)) return [];
+  const parsed = JSON.parse(readFileSync(file, 'utf8')) as unknown;
+  const rows = Array.isArray(parsed)
+    ? parsed
+    : Array.isArray((parsed as { cards?: unknown })?.cards)
+      ? (parsed as { cards: unknown[] }).cards
+      : [];
+  return rows.flatMap((row) => {
+    if (!row || typeof row !== 'object') return [];
+    const record = row as Record<string, unknown>;
+    const cardId =
+      typeof record.cardId === 'string'
+        ? record.cardId
+        : typeof record.playerId === 'string' ||
+            typeof record.playerId === 'number'
+          ? `fc27:${record.playerId}`
+          : undefined;
+    return cardId
+      ? [{ ...(record as object), cardId } as FcCardEnrichment]
+      : [];
+  });
 }

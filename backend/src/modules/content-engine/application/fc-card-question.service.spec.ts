@@ -1,7 +1,11 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { ComposedVisualService } from './composed-visual.service';
-import { FcCardQuestionService } from './fc-card-question.service';
+import {
+  FcCardQuestionService,
+  readEnrichmentFile,
+} from './fc-card-question.service';
 import { fcQuestionDeck } from '../domain/fc-card-angles';
 
 const DATASET = resolve(
@@ -247,5 +251,29 @@ describe('FcCardQuestionService', () => {
     expect(built.authoring.composedVisual).toMatchObject({
       failureReason: 'FC_CARD_LAYER_MISSING: face',
     });
+  });
+
+  it('reads Data’s card-meta rows keyed by cardId or by fut.gg playerId', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fc-meta-'));
+    const file = join(dir, 'fc27-card-meta.json');
+    writeFileSync(
+      file,
+      JSON.stringify({
+        cards: [
+          { cardId: 'fc27:1625', fameTier: 'household', gender: 'male' },
+          { playerId: 227203, fameTier: 'known', gender: 'female' },
+          { note: 'no id' },
+        ],
+      }),
+    );
+    expect(readEnrichmentFile(file)).toEqual([
+      { cardId: 'fc27:1625', fameTier: 'household', gender: 'male' },
+      expect.objectContaining({
+        cardId: 'fc27:227203',
+        fameTier: 'known',
+        gender: 'female',
+      }),
+    ]);
+    expect(readEnrichmentFile(join(dir, 'absent.json'))).toEqual([]);
   });
 });
