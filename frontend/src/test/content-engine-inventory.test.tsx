@@ -6,6 +6,31 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as api from "@/features/content-engine-review/api";
 import { fillRow, rowIntent } from "@/features/content-engine-review/inventory-fill";
 import { InventoryPanel, rowProgress } from "@/features/content-engine-review/inventory-panel";
+import { budgetUsage, worldNeed } from "@/features/content-engine-review/engine-overview";
+
+const playersLeftState = vi.hoisted(() => ({ data: undefined as unknown }));
+vi.mock("@/features/dashboard/players-left", async (original) => ({
+  ...(await original<typeof import("@/features/dashboard/players-left")>()),
+  usePlayersLeft: () => ({ isPending: false, isError: false, data: playersLeftState.data }),
+}));
+
+const worldSummary = (patch: Partial<api.EngineWorldSummary> = {}): api.EngineWorldSummary => ({
+  worldKey: "anime",
+  worldId: "w-anime",
+  worldName: "عالم الأنمي",
+  cells: 10,
+  emptyCells: 2,
+  belowTarget: 5,
+  fullCells: 3,
+  unreadableCells: 0,
+  shortfall: 240,
+  approvedTotal: 360,
+  awaitingReview: 4,
+  runningJobs: 1,
+  stalledJobs: 0,
+  unreadableScopes: 0,
+  ...patch,
+});
 
 const target = { worldKey: "anime", scopeKey: "aot", mechanicKey: "ryo" };
 
@@ -167,6 +192,20 @@ function renderPanel(inventory: api.EngineInventory, onOpenReview = vi.fn()) {
     mechanics: [],
   } as unknown as api.EngineAuthoringOptions);
   vi.spyOn(api, "getInventory").mockResolvedValue(inventory);
+  vi.spyOn(api, "getEngineBudget").mockResolvedValue({
+    periodKey: "2026-12",
+    capMicros: 25_000_000,
+    spentMicros: 21_000_000,
+    reservedMicros: 1_000_000,
+  });
+  vi.spyOn(api, "getInventorySummary").mockResolvedValue({
+    generatedAt: "2026-12-05T00:00:00Z",
+    target: 60,
+    worlds: [
+      worldSummary(),
+      worldSummary({ worldKey: "football", worldId: "w-fb", worldName: "عالم كرة القدم", emptyCells: 0, belowTarget: 0, fullCells: 8, shortfall: 0, runningJobs: 0, awaitingReview: 0 }),
+    ],
+  });
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
   const Wrapper = ({ children }: { children: ReactNode }) => <QueryClientProvider client={client}>{children}</QueryClientProvider>;
   render(<InventoryPanel onOpenReview={onOpenReview} />, { wrapper: Wrapper });
@@ -182,6 +221,35 @@ const inventory = (rows: api.EngineInventoryRow[], overrides: Partial<api.Engine
   rows,
   unreadable: [],
   ...overrides,
+});
+
+describe("engine overview", () => {
+  it("says what a World still needs, and what the month has cost", () => {
+    expect(worldNeed(worldSummary())).toEqual({ label: "ينقصه 240 سؤال", tone: "failed" });
+    expect(worldNeed(worldSummary({ emptyCells: 0 })).tone).toBe("pending");
+    expect(worldNeed(worldSummary({ shortfall: 0 })).label).toBe("كافي");
+    expect(worldNeed(worldSummary({ cells: 3, unreadableCells: 3 })).label).toBe("تعذّر العد");
+    expect(worldNeed(worldSummary({ cells: 0 })).label).toBe("ما فيه خانات");
+    expect(budgetUsage({ periodKey: "x", capMicros: 10, spentMicros: 6, reservedMicros: 2 })).toBeCloseTo(0.8);
+    expect(budgetUsage({ periodKey: "x", capMicros: 0, spentMicros: 6, reservedMicros: 0 })).toBe(0);
+  });
+
+  it("lists every World poorest first with its players, and opens one on a press", async () => {
+    playersLeftState.data = { threshold: 30, worlds: [{ worldId: "w-anime", players: 9, runningLow: 2, outOfQuestions: 1, lowestRemaining: 0, totalReady: 300 }] };
+    renderPanel(inventory([row()], { worldId: "w-anime" }));
+    const budget = await screen.findByTestId("engine-budget");
+    expect(budget).toHaveTextContent("صرف الشهر: 21 ر.س من 25 ر.س");
+    expect(budget).toHaveTextContent("1 ر.س محجوز لدفعات شغّالة · باقي 3 ر.س");
+    const anime = await screen.findByTestId("engine-world-anime");
+    expect(anime).toHaveTextContent("ينقصه 240 سؤال");
+    expect(anime).toHaveTextContent("2 فاضية · 5 ناقصة · 3 كافية");
+    expect(anime).toHaveTextContent("2 لاعب قرب يخلّصه · 1 خلّصه");
+    expect(screen.getByTestId("engine-world-football")).toHaveTextContent("كافي");
+    expect(await screen.findByTestId("inventory-players-left")).toHaveTextContent("2 لاعب قرب يخلّصه · 1 خلّصه");
+    fireEvent.click(screen.getByTestId("engine-world-football"));
+    await waitFor(() => expect(api.getInventory).toHaveBeenCalledWith({ worldKey: "football" }));
+    playersLeftState.data = undefined;
+  });
 });
 
 describe("inventory screen", () => {
