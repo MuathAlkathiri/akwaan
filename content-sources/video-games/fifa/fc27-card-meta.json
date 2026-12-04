@@ -3171,6 +3171,716 @@
    "rating": 77,
    "rarity": "gold-rare",
    "readAt": "2026-12-04"
+  },
+  "fc27:202126": {
+   "fullName": "Harry Kane",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/202126-harry-kane/27-202126/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 90,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:246219": {
+   "fullName": "Khadija Shaw",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/246219-khadija-shaw/27-246219/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 90,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:232580": {
+   "fullName": "Gabriel",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/232580-gabriel/27-232580/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 89,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:234378": {
+   "fullName": "Declan Rice",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/234378-declan-rice/27-234378/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 88,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:236479": {
+   "fullName": "Mapi León",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/236479-mapi-leon/27-236479/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 88,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:246669": {
+   "fullName": "Bukayo Saka",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/246669-bukayo-saka/27-246669/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 87,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:213331": {
+   "fullName": "Jonathan Tah",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/213331-jonathan-tah/27-213331/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 87,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:239818": {
+   "fullName": "Rúben Dias",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/239818-ruben-dias/27-239818/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 87,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:237383": {
+   "fullName": "Alessandro Bastoni",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/237383-alessandro-bastoni/27-237383/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 86,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:239580": {
+   "fullName": "Bremer",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/239580-bremer/27-239580/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 86,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:247851": {
+   "fullName": "Bruno Guimarães",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/247851-bruno-guimaraes/27-247851/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 86,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:239231": {
+   "fullName": "Cucurella",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/239231-cucurella/27-239231/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 86,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:247090": {
+   "fullName": "Enzo Fernández",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/247090-enzo-fernandez/27-50578738/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 86,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:226271": {
+   "fullName": "Fabián Ruiz",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/226271-fabian/27-226271/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 86,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:226268": {
+   "fullName": "Federico Dimarco",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/226268-federico-dimarco/27-226268/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 86,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:265239": {
+   "fullName": "Katie McCabe",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/265239-katie-mccabe/27-265239/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 86,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:231432": {
+   "fullName": "Lindsey Heaps",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/231432-lindsey-horan/27-231432/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 86,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:246272": {
+   "fullName": "Marie Katoto",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/246272-katoto/27-246272/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 86,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:222665": {
+   "fullName": "Martin Ødegaard",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/222665-martin-odegaard/27-222665/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 86,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:256079": {
+   "fullName": "Moisés Caicedo",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/256079-moises-caicedo/27-256079/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 86,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:278046": {
+   "fullName": "Pau Cubarsí",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/278046-pau-cubarsi-paredes-pau-cubarsi/27-278046/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 86,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:237238": {
+   "fullName": "Scott McTominay",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/237238-scott-mctominay/27-237238/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 86,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:241651": {
+   "fullName": "Viktor Gyökeres",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/241651-viktor-gyokeres/27-241651/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 86,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:227310": {
+   "fullName": "Ada Hegerberg",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/227310-ada-martine-stolsmo-hegerberg/27-227310/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:227254": {
+   "fullName": "Alex Greenwood",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/227254-alex-greenwood/27-227254/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:241236": {
+   "fullName": "Antoine Semenyo",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/241236-antoine-semenyo/27-241236/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:227110": {
+   "fullName": "Caitlin Foord",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/227110-caitlin-foord/27-227110/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:257534": {
+   "fullName": "Cole Palmer",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/257534-cole-palmer/27-257534/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:244176": {
+   "fullName": "Deniz Undav",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/244176-deniz-undav/27-244176/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:240030": {
+   "fullName": "Ellie Carpenter",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/240030-ellie-carpenter/27-240030/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:248343": {
+   "fullName": "Emily Fox",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/248343-emily-fox/27-248343/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:277179": {
+   "fullName": "Fermín",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/277179-fermin-lopez-marin-fermin/27-277179/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:199503": {
+   "fullName": "Granit Xhaka",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/199503-granit-xhaka/27-199503/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:210035": {
+   "fullName": "Grimaldo",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/210035-grimaldo/27-210035/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:208128": {
+   "fullName": "Hakan Çalhanoğlu",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/208128-hakan-calhanoglu/27-208128/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:257289": {
+   "fullName": "Hugo Ekitiké",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/257289-hugo-ekitike/27-257289/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:265340": {
+   "fullName": "Jess Park",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/265340-jess-park/27-265340/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:240714": {
+   "fullName": "Jill Roord",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/240714-jill-roord/27-240714/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:251517": {
+   "fullName": "Joško Gvardiol",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/251517-josko-gvardiol/27-251517/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:241486": {
+   "fullName": "Jules Koundé",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/241486-jules-kounde/27-241486/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:242830": {
+   "fullName": "Keira Walsh",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/242830-keira-walsh/27-242830/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:267234": {
+   "fullName": "Kerolin Nicoli",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/267234-kerolin-nicoli/27-267234/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:264875": {
+   "fullName": "Kerstin Casparij",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/264875-kerstin-casparij/27-264875/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:192985": {
+   "fullName": "Kevin De Bruyne",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/192985-kevin-de-bruyne/27-192985/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:244302": {
+   "fullName": "Lea Schüller",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/244302-lea-schuller/27-244302/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:246426": {
+   "fullName": "Leah Williamson",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/246426-leah-cathrine-williamson/27-246426/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:227246": {
+   "fullName": "Lucy Bronze",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/227246-lucy-bronze/27-227246/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:177003": {
+   "fullName": "Luka Modrić",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/177003-luka-modric/27-177003/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:232073": {
+   "fullName": "Mallory Swanson",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/232073-mallory-swanson/27-232073/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:241159": {
+   "fullName": "Marc Guéhi",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/241159-marc-guehi/27-241159/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:228093": {
+   "fullName": "Marcus Thuram",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/228093-marcus-thuram/27-228093/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:227125": {
+   "fullName": "Sam Kerr",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/227125-samantha-may-kerr/27-227125/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:215441": {
+   "fullName": "Serhou Guirassy",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/215441-serhou-guirassy/27-215441/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:232293": {
+   "fullName": "Victor Osimhen",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/232293-victor-osimhen/27-232293/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:216393": {
+   "fullName": "Youri Tielemans",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/216393-youri-tielemans/27-216393/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:252371": {
+   "fullName": "Jude Bellingham",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/252371-jude-bellingham/27-252371/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 90,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:233419": {
+   "fullName": "Raphinha",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/233419-raphinha/27-233419/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 88,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:239053": {
+   "fullName": "Federico Valverde",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/239053-federico-valverde/27-239053/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 87,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:233662": {
+   "fullName": "Sakina Karchaoui",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/233662-sakina-karchaoui/27-233662/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 87,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:269404": {
+   "fullName": "Salma Paralluelo",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/269404-salma-paralluelo/27-269404/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 87,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:236772": {
+   "fullName": "Dominik Szoboszlai",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/236772-dominik-szoboszlai/27-236772/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 86,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:271421": {
+   "fullName": "Désiré Doué",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/271421-desire-doue/27-271421/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 86,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:227337": {
+   "fullName": "Svenja Huth",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/227337-svenja-huth/27-227337/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 85,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:243812": {
+   "fullName": "Rodrygo",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/243812-rodrygo/27-243812/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 84,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:271446": {
+   "fullName": "Vicky López",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/271446-vicky-lopez/27-271446/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 84,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:246774": {
+   "fullName": "Alba Redondo",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/246774-alba-redondo/27-246774/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 83,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:240717": {
+   "fullName": "Lineth Beerensteyn",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/240717-lineth-beerensteyn/27-240717/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 83,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:251852": {
+   "fullName": "Karim Adeyemi",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/251852-karim-adeyemi/27-251852/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 82,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:265861": {
+   "fullName": "Maëlle Garbino",
+   "gender": "female",
+   "genderSource": "https://www.fut.gg/players/265861-maelle-garbino/27-265861/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 82,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:208722": {
+   "fullName": "Sadio Mané",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/208722-sadio-mane/27-208722/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 82,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
+  },
+  "fc27:263205": {
+   "fullName": "Barış Alper Yılmaz",
+   "gender": "male",
+   "genderSource": "https://www.fut.gg/players/263205-baris-alper-yilmaz/27-263205/ (playerDef.gender; 1=male 2=female)",
+   "fameTier": null,
+   "basis": "fameTier not computed for import batch 2 (engine does not use it)",
+   "rating": 80,
+   "rarity": "gold-rare",
+   "readAt": "2026-12-04"
   }
  }
 }
