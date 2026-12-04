@@ -124,3 +124,63 @@ describe('SourcedNumberQuestionService', () => {
     });
   });
 });
+
+describe('SourcedNumberQuestionService.verify', () => {
+  const built = () => {
+    const svc = service();
+    const plan = svc
+      .planBatch({
+        jobId: 'job-v',
+        mechanicKey: 'closest',
+        scopeKey: 'gta',
+        slots: [slot],
+      })
+      .plans.get(0)!;
+    return { svc, plan };
+  };
+
+  it('supports a built item from its own record, without the web', () => {
+    const { svc, plan } = built();
+    const result = svc.verify({
+      authoring: {
+        sourcedNumber: {
+          dataset: 'content-sources/video-games/gta/gameplay-numbers.json',
+          game: plan.record.game,
+          subject: plan.record.subject_en,
+          metric: plan.record.metric,
+          value: plan.record.value,
+          store: plan.record.store ?? undefined,
+        },
+      },
+      draft: {
+        answerPayload: { mode: 'closest', correctValue: plan.record.value },
+      },
+      factualClaims: ['claim'],
+    })!;
+    expect(result.state).toBe('SUPPORTED');
+    expect(result.claims[0].claim).toBe('claim');
+  });
+
+  it('contradicts a draft whose answer was changed from the record', () => {
+    const { svc, plan } = built();
+    const result = svc.verify({
+      authoring: {
+        sourcedNumber: {
+          dataset: 'content-sources/video-games/gta/gameplay-numbers.json',
+          game: plan.record.game,
+          subject: plan.record.subject_en,
+          metric: plan.record.metric,
+          value: plan.record.value,
+          store: plan.record.store ?? undefined,
+        },
+      },
+      draft: { answerPayload: { correctValue: plan.record.value + 1 } },
+    })!;
+    expect(result.state).toBe('CONTRADICTED');
+  });
+
+  it('returns null for an item that is not sourced', () => {
+    expect(service().verify({ authoring: {}, draft: {} })).toBeNull();
+    expect(service().verify({ authoring: null, draft: null })).toBeNull();
+  });
+});

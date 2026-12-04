@@ -9,6 +9,7 @@ import {
   ProviderOutputTokensExhaustedError,
   REVIEWABLE_PIPELINE_STATUSES,
 } from '../domain/content-engine.constants';
+import { SourcedNumberQuestionService } from './sourced-number-question.service';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import {
   RuleConflictError,
@@ -82,6 +83,8 @@ export class ContentEngineOrchestratorService {
     private readonly config?: ConfigService,
     @Optional()
     private readonly mediaEnrichment?: CandidateMediaEnrichmentService,
+    @Optional()
+    private readonly sourcedNumbers?: SourcedNumberQuestionService,
   ) {}
 
   async runNext(owner: string): Promise<{ jobId: string } | null> {
@@ -544,7 +547,11 @@ export class ContentEngineOrchestratorService {
       for (const row of rows) {
         if (row.status !== 'screened_pass' || row.factVerification) continue;
         if (await this.stopIfCancelled(job)) return;
-        const result = await this.facts.verify(row.factualClaims ?? []);
+        // An answer taken from a dataset record is checked against that record,
+        // not searched for again: its two sources are the evidence.
+        const result =
+          this.sourcedNumbers?.verify(row) ??
+          (await this.facts.verify(row.factualClaims ?? []));
         await this.updateCandidate(job, String(row._id), {
           factVerification: result,
           ...(result.state === 'CONTRADICTED'
