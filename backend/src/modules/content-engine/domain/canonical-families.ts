@@ -3,6 +3,7 @@ import {
   CanonicalFamily,
   CanonicalFamilyCatalog,
   CatalogPictureSubject,
+  CatalogUnpicturableKind,
   FAMILY_GENERATION_STATUSES,
   FamilyGenerationStatus,
   ExtractedTableFamily,
@@ -930,6 +931,7 @@ export function parsePictureSubject(
         'pictureSubject must be { "realm": "in-game", "title": "<game>" }',
       );
     }
+    const unpicturable = parseUnpicturable(subject.unpicturable, source);
     if (found) {
       throw new FamilyResolutionError(
         'DUPLICATE_PICTURE_SUBJECT',
@@ -943,9 +945,44 @@ export function parsePictureSubject(
       ...(titleAr ? { titleAr } : {}),
       ...(example ? { example } : {}),
       ...(realWorldExample ? { realWorldExample } : {}),
+      ...(unpicturable ? { unpicturable } : {}),
     };
   }
   return found;
+}
+
+/**
+ * `pictureSubject.unpicturable`, read strictly: a bar the screen cannot match
+ * (no terms) or cannot explain (no reason) would be a silent no-op.
+ */
+function parseUnpicturable(
+  value: unknown,
+  source: string,
+): CatalogUnpicturableKind[] | undefined {
+  if (value === undefined) return undefined;
+  const invalid = () =>
+    new FamilyResolutionError(
+      'INVALID_PICTURE_SUBJECT',
+      source,
+      'pictureSubject.unpicturable must be a list of { "kind", "terms": [..], "reason", "instead"? }',
+    );
+  if (!Array.isArray(value) || value.length === 0) throw invalid();
+  return value.map((entry) => {
+    const record = asRecord(entry);
+    const str = (key: string) =>
+      typeof record?.[key] === 'string' ? (record[key] as string).trim() : '';
+    const terms = Array.isArray(record?.terms)
+      ? (record.terms as unknown[])
+          .filter((term): term is string => typeof term === 'string')
+          .map((term) => term.trim())
+          .filter(Boolean)
+      : [];
+    const kind = str('kind');
+    const reason = str('reason');
+    const instead = str('instead');
+    if (!record || !kind || !reason || !terms.length) throw invalid();
+    return { kind, terms, reason, ...(instead ? { instead } : {}) };
+  });
 }
 
 /**

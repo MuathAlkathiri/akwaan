@@ -613,7 +613,10 @@ export class ContentEngineOrchestratorService {
         // not searched for again: its two sources are the evidence.
         const result =
           this.sourcedNumbers?.verify(row) ??
-          (await this.facts.verify(row.factualClaims ?? []));
+          (await this.facts.verify(row.factualClaims ?? [], {
+            jobId: job.jobId,
+            candidateId: row.candidateId ?? String(row._id),
+          }));
         await this.updateCandidate(job, String(row._id), {
           factVerification: result,
           ...(result.state === 'CONTRADICTED'

@@ -96,6 +96,27 @@ describe('CandidateGeneratorService — the picture realm travels with the inten
     });
   });
 
+  it('carries the kinds with no usable picture, for the screen, without their prose', async () => {
+    // Staging job 6b12f977a5c86bd1e5052ac3: perks the screen must refuse.
+    const authoring = await run({
+      realm: 'in-game',
+      title: 'Call of Duty',
+      unpicturable: [
+        {
+          kind: 'perk',
+          terms: ['perk', 'بيرك'],
+          reason: 'its name is always on it.',
+          instead: 'a weapon.',
+        },
+      ],
+    });
+    expect(mediaIntentOf(authoring, 'item-image')?.pictureSubject).toEqual({
+      realm: 'in-game',
+      title: 'Call of Duty',
+      unpicturable: [{ kind: 'perk', terms: ['perk', 'بيرك'] }],
+    });
+  });
+
   it('leaves a real-photo Scope intent exactly as it was', async () => {
     const authoring = await run();
     const intent = mediaIntentOf(authoring, 'item-image');

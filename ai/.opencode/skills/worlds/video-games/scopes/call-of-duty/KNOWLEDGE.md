@@ -69,7 +69,15 @@ publisher material, supported by reliable gameplay evidence when needed.
     "realm": "in-game",
     "title": "Call of Duty",
     "titleAr": "كول أوف ديوتي",
-    "example": "Nuketown, Call of Duty: Black Ops"
+    "example": "Nuketown, Call of Duty: Black Ops",
+    "unpicturable": [
+      {
+        "kind": "perk",
+        "terms": ["perk", "perks", "perk-a-cola", "بيرك", "بيركات"],
+        "reason": "a Zombies Perk-a-Cola is only ever seen as a machine or can with its name across it, and a multiplayer perk icon exists only as a thumbnail too small to show, so no picture of a perk works.",
+        "instead": "a weapon, a wonder weapon, a Zombies power-up (Max Ammo, Insta-Kill, Nuke, Carpenter), a killstreak in action, a piece of equipment in the world, or a map."
+      }
+    ]
   },
   "families": [
     {

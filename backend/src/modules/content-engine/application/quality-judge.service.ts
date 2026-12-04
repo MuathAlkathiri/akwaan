@@ -5,6 +5,7 @@ import {
   AmbiguousProviderOutcomeError,
   ENGINE_AI_PROVIDER,
   outputTokensExhaustion,
+  ProviderCompletionEvidence,
   ProviderOutputTokensExhaustedError,
   providerEvidenceOf,
 } from '../domain/content-engine.constants';
@@ -15,7 +16,17 @@ import {
 import { ResolvedAuthoringContext } from './authoring-context.service';
 import { EngineBudgetService } from './engine-budget.service';
 
-export const QUALITY_JUDGE_MAX_OUTPUT_TOKENS = 900;
+/**
+ * `max_tokens` bounds a reasoning model's thinking and its answer together.
+ * At 900, claude-haiku-5.5 via OpenRouter (staging job
+ * 6b12f977a5c86bd1e5052ac3) ran out on 15 of 20 calls: 13 answers cut off
+ * mid-JSON, 2 with all 900 spent thinking and nothing written. Replayed on
+ * the same 20 drafts with room to finish, it used 855-1989 output tokens
+ * (0-1013 of them reasoning; the eight reasoned scores alone are up to ~1100).
+ * Twice the largest. Reserved, preflighted and sent from this one number, so
+ * the cap stays a real cap and is settled at actual usage.
+ */
+export const QUALITY_JUDGE_MAX_OUTPUT_TOKENS = 4_000;
 export const QUALITY_JUDGE_DRAFT_TOKEN_ALLOWANCE = 200;
 
 export function composeQualityJudgePrompt(
@@ -190,9 +201,9 @@ export class QualityJudgeService {
       },
     });
 
-    let raw: string;
+    let response: Awaited<ReturnType<AiProvider['generateText']>>;
     try {
-      const response = await this.provider.generateText({
+      response = await this.provider.generateText({
         model,
         prompt,
         responseSchema: QUALITY_JUDGE_SCHEMA,
@@ -207,8 +218,13 @@ export class QualityJudgeService {
         reasoningEffort: null,
         maxOutputTokens: QUALITY_JUDGE_MAX_OUTPUT_TOKENS,
       });
-      raw = response.text;
-      await this.budget.settle({ reservationId, usage: response.usage });
+      await this.budget.settle({
+        reservationId,
+        usage: response.usage,
+        ...(response.diagnostics
+          ? { diagnostics: { ...response.diagnostics } }
+          : {}),
+      });
     } catch (error) {
       // Same rule as generation: a completed call that exhausted its output
       // ceiling has a known cost and a deterministic outcome.
@@ -238,7 +254,14 @@ export class QualityJudgeService {
         error instanceof Error ? error.message : String(error),
       );
     }
-    return this.parse(raw);
+    // Cut off at the ceiling: whatever text came back is a fragment, paid for
+    // at its reported usage above. It is no verdict — the candidate goes to
+    // the human unjudged, as for an empty exhaustion, and never on a guess.
+    const truncation = truncatedAtCeiling(response);
+    if (truncation) {
+      throw new ProviderOutputTokensExhaustedError('quality', truncation);
+    }
+    return this.parse(response.text);
   }
 
   private prompt(
@@ -289,6 +312,33 @@ export class QualityJudgeService {
     }
     return candidate as QualityEvaluation;
   }
+}
+
+/**
+ * The evidence of an answer stopped by `max_tokens` (`finish_reason=length`),
+ * or `null` for one that finished. Metadata only, never the text.
+ */
+export function truncatedAtCeiling(response: {
+  diagnostics?: Record<string, unknown>;
+  usage?: { promptTokens?: number; completionTokens?: number };
+}): ProviderCompletionEvidence | null {
+  const diagnostics = response.diagnostics ?? {};
+  if (diagnostics.finishReason !== 'length') return null;
+  const numberOf = (value: unknown) =>
+    typeof value === 'number' && Number.isFinite(value) ? value : undefined;
+  const text = (value: unknown) =>
+    typeof value === 'string' ? value : undefined;
+  const evidence: ProviderCompletionEvidence = {
+    finishReason: 'length',
+    nativeFinishReason: text(diagnostics.nativeFinishReason),
+    promptTokens: numberOf(response.usage?.promptTokens),
+    completionTokens: numberOf(response.usage?.completionTokens),
+    reasoningTokens: numberOf(diagnostics.reasoningTokens),
+    providerReportedCostUsd: numberOf(diagnostics.providerReportedCostUsd),
+  };
+  return Object.fromEntries(
+    Object.entries(evidence).filter(([, value]) => value !== undefined),
+  ) as ProviderCompletionEvidence;
 }
 
 export class QualityJudgeParseError extends Error {
