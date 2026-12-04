@@ -1,8 +1,13 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { ComposedVisualService } from './composed-visual.service';
-import { FcCardQuestionService } from './fc-card-question.service';
-import { fcQuestionDeck } from '../domain/fc-card-angles';
+import {
+  FcCardQuestionService,
+  readEnrichmentFile,
+  readIconList,
+} from './fc-card-question.service';
+import { fcIdentityFit, fcQuestionDeck } from '../domain/fc-card-angles';
 
 const DATASET = resolve(
   __dirname,
@@ -94,7 +99,21 @@ describe('FcCardQuestionService', () => {
       scopeKey: 'fifa',
       slots: [{ familyKey: 'masked-player-card', variantKey: 'walkout' }],
     });
-    expect(bomb.unplanned).toEqual([0]);
+    expect(bomb.unplanned).toEqual([]);
+    const walkout = bomb.plans.get(0)!;
+    expect(walkout.card.rarity).toBe('gold-rare');
+    const built = await fc.build({
+      plan: walkout,
+      raw: { prompt: 'مين هالنجم اللي طلع؟', acceptedAnswers: ['اسم'] },
+      seed: 'job:0',
+      target: target('bomb'),
+    });
+    // D-023: the bare fixed question, and no band on القنبلة.
+    expect(built.draft.prompt).toEqual({ ar: 'مين هذا اللاعب؟' });
+    expect(built.draft.mechanicPayload).toBeUndefined();
+    expect(built.draft.answerPayload).toMatchObject({ mode: 'match' });
+    const slot = (built.mediaPlan as Array<Record<string, unknown>>)[0];
+    expect(slot.status).toBe('resolved');
   });
 
   it('only uses FC27 cards whose layers are stored', async () => {
@@ -233,5 +252,80 @@ describe('FcCardQuestionService', () => {
     expect(built.authoring.composedVisual).toMatchObject({
       failureReason: 'FC_CARD_LAYER_MISSING: face',
     });
+  });
+
+  it('reads Data’s card-meta rows keyed by cardId or by fut.gg playerId', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fc-meta-'));
+    const file = join(dir, 'fc27-card-meta.json');
+    writeFileSync(
+      file,
+      JSON.stringify({
+        cards: [
+          { cardId: 'fc27:1625', fameTier: 'household', gender: 'male' },
+          { playerId: 227203, fameTier: 'known', gender: 'female' },
+          { note: 'no id' },
+        ],
+      }),
+    );
+    expect(readEnrichmentFile(file)).toEqual([
+      { cardId: 'fc27:1625', fameTier: 'household', gender: 'male' },
+      expect.objectContaining({
+        cardId: 'fc27:227203',
+        fameTier: 'known',
+        gender: 'female',
+      }),
+    ]);
+    expect(readEnrichmentFile(join(dir, 'absent.json'))).toEqual([]);
+  });
+
+  it('reads card-meta rows keyed by cardId in an object', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fc-meta-'));
+    const file = join(dir, 'meta.json');
+    writeFileSync(
+      file,
+      JSON.stringify({
+        cards: { 'fc27:1625': { fameTier: 'household', gender: 'male' } },
+      }),
+    );
+    expect(readEnrichmentFile(file)).toEqual([
+      { cardId: 'fc27:1625', fameTier: 'household', gender: 'male' },
+    ]);
+  });
+
+  it('reads the full Icon list for the twin check, outfield only', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fc-icons-'));
+    const file = join(dir, 'icons.json');
+    writeFileSync(
+      file,
+      JSON.stringify({
+        cards: [
+          { playerId: '237067', rating: 95, position: 'CAM', nationId: '54' },
+          { playerId: '1179', rating: 91, position: 'GK', nationId: '27' },
+        ],
+      }),
+    );
+    const listed = readIconList(file);
+    expect(listed).toEqual([
+      {
+        cardId: 'fc27:237067',
+        rarity: 'icon',
+        nationId: '54',
+        position: 'CAM',
+        rating: 95,
+      },
+    ]);
+    const card = {
+      ...fcQuestionDeck(stored)[0],
+      cardId: 'fc27:1',
+      rarity: 'icon' as const,
+      nationId: '54',
+      position: 'CAM',
+    };
+    expect(fcIdentityFit(card, [], listed).twin).toBe(true);
+    // A Gold frame is no twin of an Icon (REVIEW.md round 2).
+    expect(
+      fcIdentityFit({ ...card, rarity: 'gold-rare' as const }, [], listed).twin,
+    ).toBe(false);
+    expect(fcIdentityFit(card, [], []).twin).toBe(false);
   });
 });

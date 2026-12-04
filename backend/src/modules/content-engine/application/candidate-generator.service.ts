@@ -2018,8 +2018,14 @@ export class CandidateGeneratorService {
                   : {}),
                 // The sentence the template fixed, so the screen can tell a
                 // written question from the one it was asked for.
-                ...(assignedSlot.variantPrompt
-                  ? { variantPrompt: assignedSlot.variantPrompt }
+                // An FC walkout fixes its own question by the card's
+                // gender («مين هذي اللاعبة؟»), and the screen holds the
+                // item to that one.
+                ...(fcPlan?.fixedPrompt || assignedSlot.variantPrompt
+                  ? {
+                      variantPrompt:
+                        fcPlan?.fixedPrompt ?? assignedSlot.variantPrompt,
+                    }
                   : {}),
               },
             }

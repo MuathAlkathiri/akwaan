@@ -11,6 +11,7 @@ import {
   FC_STAT_NAMES,
   enrichFcCards,
   type FcCardEnrichment,
+  type FcComparisonCard,
   fcCardBrief,
   fcQuestionDeck,
   isFcCardFamily,
@@ -55,6 +56,18 @@ export interface FcBuiltCandidate {
 export const FC_ENRICHMENT_PATH =
   'content-sources/video-games/fifa/fc27-fullnames-playstyles.json';
 
+/** Data's full FC27 Icon list: flag, position, rating (repo-relative). */
+export const FC_ICON_LIST_PATH =
+  'content-sources/video-games/fifa/fc27-icons-list.json';
+
+/** Data's Arabic display names, for angle-7 slider ends (repo-relative). */
+export const FC_AR_NAMES_PATH =
+  'content-sources/video-games/fifa/fc27-ar-names.json';
+
+/** Data's per-card gender and fame tier for FC27 (repo-relative). */
+export const FC_CARD_META_PATH =
+  'content-sources/video-games/fifa/fc27-card-meta.json';
+
 /** The typed-answer cap the marhala parser enforces (COMBO_MAX_ACCEPTED_ANSWERS). */
 const COMBO_CAP = 10;
 
@@ -65,6 +78,7 @@ const COMBO_CAP = 10;
 @Injectable()
 export class FcCardQuestionService {
   private deckCache?: { at: number; cards: StoredFcCard[] };
+  private iconListCache?: FcComparisonCard[];
 
   constructor(
     @Optional()
@@ -81,6 +95,22 @@ export class FcCardQuestionService {
    * read from the repository beside the card set. Absent file, no additions.
    */
   private enrichment(): FcCardEnrichment[] {
+    const root = this.authoringRoot();
+    return [FC_ENRICHMENT_PATH, FC_CARD_META_PATH, FC_AR_NAMES_PATH].flatMap(
+      (path) => readEnrichmentFile(join(root, path)),
+    );
+  }
+
+  /** The full FC27 Icon list, outfield only, for angle 1's twin check. */
+  private iconList(): FcComparisonCard[] {
+    if (!this.iconListCache)
+      this.iconListCache = readIconList(
+        join(this.authoringRoot(), FC_ICON_LIST_PATH),
+      );
+    return this.iconListCache;
+  }
+
+  private authoringRoot(): string {
     const configured = this.config
       ?.get<string>('ENGINE_AUTHORING_ROOT')
       ?.trim();
@@ -92,12 +122,7 @@ export class FcCardQuestionService {
         root = dirname(root);
       }
     }
-    const file = join(root, FC_ENRICHMENT_PATH);
-    if (!existsSync(file)) return [];
-    const parsed = JSON.parse(readFileSync(file, 'utf8')) as {
-      cards?: FcCardEnrichment[];
-    };
-    return Array.isArray(parsed.cards) ? parsed.cards : [];
+    return root;
   }
 
   /** Cards a question may use, with their stored layers (D-112, D-117). */
@@ -137,6 +162,7 @@ export class FcCardQuestionService {
       .filter((ordinal) => ordinal >= 0);
     if (!fcOrdinals.length) return { plans, unplanned };
     const deck = await this.deck();
+    const iconList = this.iconList();
     const taken = new Set<string>();
     for (const ordinal of fcOrdinals) {
       const slot = input.slots[ordinal]!;
@@ -153,6 +179,7 @@ export class FcCardQuestionService {
         deck,
         seed: `${input.jobId}:${ordinal}`,
         taken,
+        iconList,
       });
       if (plan) plans.set(ordinal, plan);
       else unplanned.push(ordinal);
@@ -213,13 +240,17 @@ export class FcCardQuestionService {
       draft = {
         prompt: { ar: settled.prompt },
         answerPayload: { mode: 'match', acceptedAnswers },
-        mechanicPayload: { marhalaDifficulty: plan.band },
+        // القنبلة has no band; only المرحلة carries one.
+        ...(plan.mechanicKey === 'marhala'
+          ? { mechanicPayload: { marhalaDifficulty: plan.band } }
+          : {}),
       };
-      authoring.difficultyJustification =
-        typeof raw.difficultyJustification === 'string' &&
-        raw.difficultyJustification.trim()
-          ? raw.difficultyJustification.trim()
-          : `Engine band ${plan.band}: hidden ${plan.hide.join(', ')}.`;
+      if (plan.mechanicKey === 'marhala')
+        authoring.difficultyJustification =
+          typeof raw.difficultyJustification === 'string' &&
+          raw.difficultyJustification.trim()
+            ? raw.difficultyJustification.trim()
+            : `Engine band ${plan.band}: hidden ${plan.hide.join(', ')}.`;
     } else if (answer.kind === 'choice') {
       const settledOptions = settleFcOptions(plan, raw.options, seed);
       fcCard.optionsSource = settledOptions.source;
@@ -417,4 +448,92 @@ export class FcCardQuestionService {
 function altText(plan: FcCardItemPlan): string {
   const kind = plan.card.rarity === 'icon' ? 'أيقونة' : 'ذهبية نادرة';
   return `بطاقة FC27 ${kind} وفيها خانات فاضية`;
+}
+
+/**
+ * One of Data's per-card files: `{ cards: [...] }` or a bare array, each row
+ * keyed by `cardId` or by fut.gg `playerId` (→ `fc27:<id>`). Absent file,
+ * no rows.
+ */
+export function readEnrichmentFile(file: string): FcCardEnrichment[] {
+  if (!existsSync(file)) return [];
+  const parsed = JSON.parse(readFileSync(file, 'utf8')) as unknown;
+  const cards = (parsed as { cards?: unknown })?.cards;
+  // fc27-card-meta.json keys its rows by cardId: { cards: { "fc27:1": {...} } }.
+  const rows = Array.isArray(parsed)
+    ? parsed
+    : Array.isArray(cards)
+      ? cards
+      : cards && typeof cards === 'object'
+        ? Object.entries(cards as Record<string, unknown>).map(([id, row]) =>
+            row && typeof row === 'object' ? { cardId: id, ...row } : row,
+          )
+        : [];
+  return rows.flatMap((row) => {
+    if (!row || typeof row !== 'object') return [];
+    const record = row as Record<string, unknown>;
+    const cardId =
+      typeof record.cardId === 'string'
+        ? record.cardId
+        : typeof record.playerId === 'string' ||
+            typeof record.playerId === 'number'
+          ? `fc27:${record.playerId}`
+          : undefined;
+    return cardId
+      ? [{ ...(record as object), cardId } as FcCardEnrichment]
+      : [];
+  });
+}
+
+/** fc27-icons-list.json: outfield Icons with a flag and a position. */
+export function readIconList(file: string): FcComparisonCard[] {
+  if (!existsSync(file)) return [];
+  const parsed = JSON.parse(readFileSync(file, 'utf8')) as {
+    cards?: Array<Record<string, unknown>>;
+  };
+  return (Array.isArray(parsed.cards) ? parsed.cards : []).flatMap((row) => {
+    const id = row.playerId;
+    const nationId = row.nationId;
+    const position = row.position;
+    if (
+      (typeof id !== 'string' && typeof id !== 'number') ||
+      (typeof nationId !== 'string' && typeof nationId !== 'number') ||
+      typeof position !== 'string' ||
+      position === 'GK'
+    )
+      return [];
+    return [
+      {
+        cardId: `fc27:${id}`,
+        rarity: 'icon',
+        nationId: String(nationId),
+        position,
+        rating: typeof row.rating === 'number' ? row.rating : 0,
+        ...iconCardDetails(row),
+      },
+    ];
+  });
+}
+
+/**
+ * What the FC27 Icon list adds for the fingerprints, where the row has it:
+ * the six stats, the stars, the foot, the alternate positions, the PS+.
+ */
+function iconCardDetails(
+  row: Record<string, unknown>,
+): Partial<FcComparisonCard> {
+  const stats = row.stats as Record<string, unknown> | undefined;
+  const six = ['pac', 'sho', 'pas', 'dri', 'def', 'phy'] as const;
+  const details: Partial<FcComparisonCard> = {};
+  if (stats && six.every((key) => typeof stats[key] === 'number'))
+    details.stats = Object.fromEntries(
+      six.map((key) => [key, stats[key] as number]),
+    ) as FcComparisonCard['stats'];
+  if (typeof row.skillMoves === 'number') details.skillMoves = row.skillMoves;
+  if (typeof row.weakFoot === 'number') details.weakFoot = row.weakFoot;
+  if (Array.isArray(row.altPositions))
+    details.altPositions = row.altPositions.filter(
+      (p): p is string => typeof p === 'string',
+    );
+  return details;
 }

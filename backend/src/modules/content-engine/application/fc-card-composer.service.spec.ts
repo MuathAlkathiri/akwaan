@@ -172,6 +172,15 @@ describe('FcCardComposer', () => {
     expect(hidden).toContain('>Right<'); // the foot line stays
   });
 
+  it('draws every alternate position, a third pill included', () => {
+    const out = composer.buildSvg({
+      card: { ...card, altPositions: ['CB', 'CDM', 'CM'] },
+      layers,
+    });
+    for (const position of ['CB', 'CDM', 'CM'])
+      expect(out).toContain(`>${position}<`);
+  });
+
   it('embeds a WebP layer as PNG, so a Gold frame is drawn rather than dropped', async () => {
     const sharp = (await import('sharp')).default;
     const webp = await sharp({
