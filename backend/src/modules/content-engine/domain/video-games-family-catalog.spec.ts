@@ -39,6 +39,10 @@ const MECHANICS = ['marhala', 'read-your-opponent', 'bomb', 'closest'] as const;
  * rights or media (runic-attacks' video angle, FC families Gate 1 refused),
  * and the FC cards the engine draws itself.
  */
+// Opened for retrieval, then paused after review: the retrieved picture
+// leaks the answer. Acquisition stays `retrieve` for when a composer lands.
+const RETRIEVE_PAUSED = new Set(['minecraft/crafting-grid']);
+
 const RETRIEVE_OPENED = new Set([
   'call-of-duty/place-and-map',
   'call-of-duty/visual-recognition',
@@ -63,7 +67,6 @@ const RETRIEVE_OPENED = new Set([
   'marvel-rivals/team-up',
   'minecraft/place-and-map',
   'minecraft/visual-recognition',
-  'minecraft/crafting-grid',
   'minecraft/transformation-lab',
   'minecraft/deceptive-block',
   'minecraft/mob-drops',
@@ -138,6 +141,12 @@ describe('approved Video Games family catalogs', () => {
         // owner's, never a blocker).
         const engineDrawn = scope === 'fifa' && isFcCardFamily(family.familyKey);
         const retrieved = RETRIEVE_OPENED.has(`${scope}/${family.familyKey}`);
+        if (RETRIEVE_PAUSED.has(`${scope}/${family.familyKey}`)) {
+          expect(family.status).toBe('paused');
+          expect(family.pausedReason).toBeTruthy();
+          expect(family.imageAcquisition).toBe('retrieve');
+          continue;
+        }
         if (retrieved) {
           expect(family.status).toBe('active');
           expect(family.pausedReason).toBeUndefined();
