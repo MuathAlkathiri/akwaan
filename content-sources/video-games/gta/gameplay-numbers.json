@@ -56,7 +56,7 @@
    "game": "GTA Online",
    "metric": "store_price",
    "confidence": "verified",
-   "n": 82
+   "n": 81
   },
   {
    "game": "GTA Online",
@@ -3236,7 +3236,7 @@
    "value": 1750000,
    "unit": "USD (in-game $)",
    "store": "Warstock Cache & Carry",
-   "note": "Base store price in GTA Online (not trade price, sale or upgrade); wiki also lists other prices (other game / trade / variant) which are ignored",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); wiki also lists other prices (other game / trade / variant) which are ignored; GTABase lists it as «Nagasaki Buzzard Attack Chopper» (same vehicle, one record)",
    "sources": [
     {
      "name": "GTA Wiki (Fandom) infobox",
@@ -3307,28 +3307,6 @@
     {
      "name": "GTABase",
      "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/maibatsu-sanchez"
-    }
-   ],
-   "retrieved": "2026-12-04",
-   "confidence": "verified"
-  },
-  {
-   "game": "GTA Online",
-   "subject_en": "Nagasaki Buzzard Attack Chopper",
-   "subject_ar": null,
-   "metric": "store_price",
-   "value": 1750000,
-   "unit": "USD (in-game $)",
-   "store": "Warstock Cache & Carry",
-   "note": "GTA Online price. GTA V story-mode price is $2,000,000 (different).",
-   "sources": [
-    {
-     "name": "GTA Wiki (Fandom) infobox",
-     "url": "https://gta.fandom.com/wiki/Buzzard_Attack_Chopper"
-    },
-    {
-     "name": "GTABase",
-     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/nagasaki-buzzard-attack-chopper"
     }
    ],
    "retrieved": "2026-12-04",
