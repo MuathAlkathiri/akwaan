@@ -95,7 +95,6 @@ const FILTER_SELECT =
 
 const STUDIO_SURFACES: { key: StudioSurface; label: string }[] = [
   { key: "inventory", label: "المخزون" },
-  { key: "generate", label: "توليد دفعة" },
   { key: "review", label: "مراجعة المرشحين" },
   { key: "library", label: "مكتبة الصور" },
 ];
@@ -1347,17 +1346,28 @@ export function ContentEngineReviewWorkspace() {
           ))}
         </div>
 
-        {/* Batches are the engine's business: the inventory shows what to act
-            on, and the full batch history is one quiet link away. */}
-        <button
-          type="button"
-          data-testid="surface-link-jobs"
-          aria-pressed={activeSurface === "jobs"}
-          onClick={() => setActiveSurface("jobs")}
-          className={`text-xs font-semibold underline-offset-4 hover:underline ${activeSurface === "jobs" ? "text-brand-navy underline" : "text-brand-slate"}`}
-        >
-          سجل الدفعات
-        </button>
+        {/* Batches are the engine's business: the inventory is where a fill
+            starts. The full batch form and the batch history stay one quiet
+            link away, for the rare case that needs them. */}
+        <div className="flex items-center gap-4 text-xs font-semibold">
+          {(
+            [
+              ["generate", "توليد دفعة"],
+              ["jobs", "سجل الدفعات"],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              data-testid={`surface-link-${key}`}
+              aria-pressed={activeSurface === key}
+              onClick={() => setActiveSurface(key)}
+              className={`underline-offset-4 hover:underline ${activeSurface === key ? "text-brand-navy underline" : "text-brand-slate"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
 
         {(activeJobId || filters.jobId) && (
           <div
