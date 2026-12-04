@@ -267,6 +267,7 @@ export interface FirstNoteTutorialScenario {
   prompt: string;
   title: string;
   clueLabel?: string;
+  audioUrl?: string;
   contextualClue: string;
   bids: FirstNoteTutorialBid[];
   acceptedAnswers: string[];
