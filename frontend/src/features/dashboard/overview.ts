@@ -112,9 +112,8 @@ export function overviewAttention(overview: AdminOverview): OverviewAttention[] 
         matches.oldestStuckMinutes === null
           ? `أكثر من ${durationLabel(overview.thresholds.stuckMatchMinutes)} بدون حركة`
           : `أقدمها واقفة من ${durationLabel(matches.oldestStuckMinutes)}`,
-      // No Matches screen yet: the item says so rather than linking nowhere.
-      href: null,
-      action: null,
+      href: "/admin/matches?filter=stuck",
+      action: "شوفها",
     });
   }
   if (engine && engine.failedJobs7 > 0) {
