@@ -12,6 +12,11 @@ import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../../../common/guards/roles.guard';
 import { UserRole } from '../../users/schemas/user.schema';
 import { AuthoringContextUnavailableError } from '../application/authoring-context.service';
+import {
+  DEFAULT_ACCEPTANCE_DAYS,
+  EngineAcceptanceService,
+  MAX_ACCEPTANCE_DAYS,
+} from '../application/engine-acceptance.service';
 import { EngineBudgetService } from '../application/engine-budget.service';
 import {
   DEFAULT_CELL_TARGET,
@@ -28,6 +33,24 @@ export function parseCellTarget(raw: string | undefined): number {
     throw new BadRequestException({
       code: 'INVALID_TARGET',
       message: `target must be an integer from 1 to ${MAX_CELL_TARGET}`,
+    });
+  }
+  return value;
+}
+
+/** `?days=`: an integer 1..MAX_ACCEPTANCE_DAYS; absent means the default. */
+export function parseAcceptanceDays(raw: string | undefined): number {
+  const text = raw?.trim();
+  if (!text) return DEFAULT_ACCEPTANCE_DAYS;
+  const value = /^\d+$/.test(text) ? Number(text) : NaN;
+  if (
+    !Number.isSafeInteger(value) ||
+    value < 1 ||
+    value > MAX_ACCEPTANCE_DAYS
+  ) {
+    throw new BadRequestException({
+      code: 'INVALID_DAYS',
+      message: `days must be an integer from 1 to ${MAX_ACCEPTANCE_DAYS}`,
     });
   }
   return value;
@@ -57,7 +80,27 @@ export class ContentEngineInventoryController {
   constructor(
     private readonly inventory: EngineInventoryService,
     private readonly budget: EngineBudgetService,
+    private readonly acceptanceRates: EngineAcceptanceService,
   ) {}
+
+  /** How often finished batches' questions were approved. Read-only. */
+  @Get('acceptance')
+  async readAcceptance(
+    @Query('worldKey') worldKey?: string,
+    @Query('days') days?: string,
+  ) {
+    const parsedDays = parseAcceptanceDays(days);
+    try {
+      return {
+        data: await this.acceptanceRates.acceptance({
+          days: parsedDays,
+          ...(worldKey?.trim() ? { worldKey: worldKey.trim() } : {}),
+        }),
+      };
+    } catch (error) {
+      return unavailable(error);
+    }
+  }
 
   /** This month's engine spend, for the spend bar. Writes nothing. */
   @Get('budget')
