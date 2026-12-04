@@ -5,6 +5,7 @@ import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getMediaUrl } from "@/lib/api/media-url";
 import * as api from "./api";
+import { QUALITY_DETAILS, rejectionBody } from "./reject-reasons";
 import type { CandidateMediaSlot, ReviewCandidate } from "./types";
 
 /**
@@ -107,6 +108,7 @@ export function BatchQuickReview({
     [candidates],
   );
   const [rejected, setRejected] = useState<Map<string, string>>(new Map());
+  const [details, setDetails] = useState<Map<string, string>>(new Map());
   const [outcomes, setOutcomes] = useState<Record<string, { outcome: Outcome; note?: string }>>({});
   const [running, setRunning] = useState<string | null>(null);
   const [choosing, setChoosing] = useState<string | null>(null);
@@ -132,10 +134,14 @@ export function BatchQuickReview({
       setRunning(candidate.candidateId);
       try {
         if (rejected.has(candidate.candidateId)) {
-          await api.rejectCandidate(candidate.candidateId, {
-            expectedRevision: candidate.reviewRevision,
-            reasonCode: rejected.get(candidate.candidateId) ?? REASONS[0][0],
-          });
+          await api.rejectCandidate(
+            candidate.candidateId,
+            rejectionBody(
+              candidate.reviewRevision,
+              rejected.get(candidate.candidateId) ?? REASONS[0][0],
+              details.get(candidate.candidateId),
+            ),
+          );
           done[candidate.candidateId] = { outcome: "rejected" };
         } else {
           await approveAndPublish(candidate);
@@ -148,6 +154,7 @@ export function BatchQuickReview({
     }
     setRunning(null);
     setRejected(new Map());
+    setDetails(new Map());
     await onChanged();
   };
 
@@ -275,7 +282,7 @@ export function BatchQuickReview({
                 </p>
               )}
               <div className="mt-auto flex items-center justify-between gap-2 pt-1">
-                <div className="flex items-center gap-1">
+                <div className="flex flex-wrap items-center gap-1">
                   <Button
                     size="sm"
                     variant={isRejected ? "destructive" : "outline"}
@@ -295,6 +302,29 @@ export function BatchQuickReview({
                       {REASONS.map(([code, label]) => (
                         <option key={code} value={code}>
                           {label}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                  {isRejected && rejected.get(candidate.candidateId) === "LOW_QUALITY" && (
+                    <select
+                      aria-label="وش فيها؟"
+                      className="rounded-md border bg-background px-1 py-1 text-caption"
+                      disabled={busy}
+                      value={details.get(candidate.candidateId) ?? ""}
+                      onChange={(event) =>
+                        setDetails((current) => {
+                          const next = new Map(current);
+                          if (event.target.value) next.set(candidate.candidateId, event.target.value);
+                          else next.delete(candidate.candidateId);
+                          return next;
+                        })
+                      }
+                    >
+                      <option value="">وش فيها؟</option>
+                      {QUALITY_DETAILS.map((detail) => (
+                        <option key={detail} value={detail}>
+                          {detail}
                         </option>
                       ))}
                     </select>

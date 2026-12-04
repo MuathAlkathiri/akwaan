@@ -76,3 +76,26 @@ describe("the batch screen asks for a picture only where one is required", () =>
     );
   });
 });
+
+describe("a batch rejection for quality says what was wrong", () => {
+  it("offers the details only for «جودة سيئة» and sends the one chosen", async () => {
+    const { fireEvent, waitFor } = await import("@testing-library/react");
+    const api = await import("@/features/content-engine-review/api");
+    const reject = vi.spyOn(api, "rejectCandidate").mockResolvedValue({} as never);
+    show([candidate({ candidateId: "q1", reviewRevision: 3, mediaPlan: [] }), candidate({ candidateId: "q2", reviewRevision: 1, mediaPlan: [] })]);
+
+    const first = screen.getByTestId("batch-card-q1");
+    fireEvent.click(within(first).getByRole("button", { name: /رفض/ }));
+    fireEvent.change(within(first).getByLabelText("وش فيها؟"), { target: { value: "سهل ينحل" } });
+
+    const second = screen.getByTestId("batch-card-q2");
+    fireEvent.click(within(second).getByRole("button", { name: /رفض/ }));
+    fireEvent.change(within(second).getByLabelText("سبب الرفض"), { target: { value: "FACTUAL_ERROR" } });
+    expect(within(second).queryByLabelText("وش فيها؟")).toBeNull();
+
+    fireEvent.click(screen.getByTestId("button-approve-batch"));
+    await waitFor(() => expect(reject).toHaveBeenCalledTimes(2));
+    expect(reject).toHaveBeenCalledWith("q1", { expectedRevision: 3, reasonCode: "LOW_QUALITY", explanation: "سهل ينحل" });
+    expect(reject).toHaveBeenCalledWith("q2", { expectedRevision: 1, reasonCode: "FACTUAL_ERROR" });
+  });
+});
