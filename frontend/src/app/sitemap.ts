@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = "https://playakwaan.com";
+import { SITE_URL } from "@/lib/site";
 
 /**
  * What a crawler should index, and how much each page is worth.
