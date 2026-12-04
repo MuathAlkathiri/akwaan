@@ -8,6 +8,7 @@ import {
   type OverviewWindows,
 } from '../../admin-overview/domain/overview';
 import type {
+  AccountMatchTotals,
   MatchFilter,
   MatchRow,
   PageQuery,
@@ -165,6 +166,59 @@ export class MatchStatsReader {
    * live session. `stuck` is an active Match whose stage has not moved since
    * `stalledBefore`.
    */
+  /** One account's Matches, all time: how many, how they ended, the latest. */
+  async accountTotals(accountId: string): Promise<AccountMatchTotals> {
+    const sessions = await this.sessionsOf(accountId);
+    if (!sessions.length)
+      return { total: 0, completed: 0, active: 0, lastStartedAt: null };
+    const [row] = await this.matches
+      .aggregate<{
+        total: number;
+        completed: number;
+        active: number;
+        last: Date | null;
+      }>([
+        { $match: { liveSessionId: { $in: sessions } } },
+        {
+          $group: {
+            _id: null,
+            total: { $sum: 1 },
+            completed: {
+              $sum: {
+                $cond: [{ $eq: ['$status', MatchStatus.COMPLETED] }, 1, 0],
+              },
+            },
+            active: {
+              $sum: { $cond: [{ $eq: ['$status', MatchStatus.ACTIVE] }, 1, 0] },
+            },
+            last: { $max: { $ifNull: ['$startedAt', '$createdAt'] } },
+          },
+        },
+      ])
+      .exec();
+    return {
+      total: row?.total ?? 0,
+      completed: row?.completed ?? 0,
+      active: row?.active ?? 0,
+      lastStartedAt: row?.last ? new Date(row.last).toISOString() : null,
+    };
+  }
+
+  /**
+   * The live sessions an account ran. A Match's owner is its session's
+   * controller, and `controllerActorId` is indexed, so this stays cheap.
+   */
+  private async sessionsOf(accountId: string): Promise<string[]> {
+    const rows = await this.matches.db
+      .collection<{ sessionId: string }>(LIVE_SESSIONS)
+      .find(
+        { controllerActorId: accountId },
+        { projection: { _id: 0, sessionId: 1 } },
+      )
+      .toArray();
+    return rows.map((row) => row.sessionId);
+  }
+
   async list(
     filter: MatchFilter,
     page: PageQuery,
@@ -193,6 +247,11 @@ export class MatchStatsReader {
           $match: {
             ...status[filter],
             ...(page.before ? { createdAt: { $lt: page.before } } : {}),
+            ...(page.accountId
+              ? {
+                  liveSessionId: { $in: await this.sessionsOf(page.accountId) },
+                }
+              : {}),
           },
         },
         { $sort: { createdAt: -1, _id: -1 } },
@@ -212,7 +271,9 @@ export class MatchStatsReader {
             },
           },
         },
-        { $match: { ownerAccountId: { $nin: page.excludeAccountIds } } },
+        ...(page.accountId
+          ? []
+          : [{ $match: { ownerAccountId: { $nin: page.excludeAccountIds } } }]),
         { $limit: page.limit },
         {
           $project: {

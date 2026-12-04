@@ -60,6 +60,18 @@ const dateTime = new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", {
   timeZone: "Asia/Riyadh",
 });
 
+const dateOnly = new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", {
+  dateStyle: "medium",
+  timeZone: "Asia/Riyadh",
+});
+
+/** The day alone, for a headline figure where the minute is noise. */
+export function dayLabel(iso: string | null): string {
+  if (!iso) return "—";
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? "—" : dateOnly.format(date);
+}
+
 export function whenLabel(iso: string | null): string {
   if (!iso) return "—";
   const date = new Date(iso);

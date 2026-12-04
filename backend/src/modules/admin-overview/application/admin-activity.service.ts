@@ -3,6 +3,7 @@ import { MatchStatsReader } from '../../match/persistence/match-stats.reader';
 import { PurchaseStatsReader } from '../../payments/persistence/purchase-stats.reader';
 import { UserStatsReader } from '../../users/persistence/user-stats.reader';
 import {
+  AccountProfile,
   ActivityPage,
   AdminMatch,
   AdminPurchase,
@@ -25,6 +26,8 @@ export interface ActivityQuery<F> {
   limit: number;
   /** Admin accounts are left out unless asked for, as on the dashboard. */
   includeAdmins: boolean;
+  /** One account's rows only; its own rows show even if it is an admin. */
+  accountId?: string;
 }
 
 /**
@@ -52,7 +55,10 @@ export class AdminActivityService {
       {
         before: query.before,
         limit: query.limit,
-        excludeAccountIds: await this.excluded(query.includeAdmins),
+        accountId: query.accountId,
+        excludeAccountIds: query.accountId
+          ? []
+          : await this.excluded(query.includeAdmins),
       },
       new Date(now.getTime() - UNFINISHED_PURCHASE_MINUTES * 60_000),
     );
@@ -78,7 +84,10 @@ export class AdminActivityService {
       {
         before: query.before,
         limit: query.limit,
-        excludeAccountIds: await this.excluded(query.includeAdmins),
+        accountId: query.accountId,
+        excludeAccountIds: query.accountId
+          ? []
+          : await this.excluded(query.includeAdmins),
       },
       new Date(now.getTime() - STUCK_MATCH_MINUTES * 60_000),
     );
@@ -95,6 +104,17 @@ export class AdminActivityService {
       })),
       nextBefore: nextBefore(rows, query.limit),
     };
+  }
+
+  /** One account at a glance; null when there is no such user. */
+  async accountProfile(accountId: string): Promise<AccountProfile | null> {
+    const account = await this.users.profile(accountId);
+    if (!account) return null;
+    const [purchases, matches] = await Promise.all([
+      this.purchases.accountTotals(accountId),
+      this.matches.accountTotals(accountId),
+    ]);
+    return { account, purchases, matches };
   }
 
   private async excluded(includeAdmins: boolean): Promise<string[]> {

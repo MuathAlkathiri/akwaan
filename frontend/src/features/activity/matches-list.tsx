@@ -16,25 +16,30 @@ import { useWorlds } from "@/features/world-management/hooks/use-world-content";
 
 import { useAdminMatches, type AdminMatch, type MatchFilter } from "./api";
 import {
-  accountContact,
-  accountLabel,
   MATCH_FILTER_OPTIONS,
   matchStatus,
   scoreLine,
   stageLabel,
   whenLabel,
 } from "./model";
-import { AdminsToggle } from "./sales-screen";
+import { AccountCell, AdminsToggle } from "./sales-screen";
 
 /**
  * Every Match, newest first: who owns it, which Worlds, the score, and where
  * it is standing. «علّقت» is a running Match whose stage has not moved for two
  * hours, the same rule as the dashboard.
  */
-export function MatchesList({ initialFilter = "all" }: { initialFilter?: MatchFilter }) {
+export function MatchesList({
+  initialFilter = "all",
+  accountId,
+}: {
+  initialFilter?: MatchFilter;
+  /** One account's Matches only: its profile. Drops the owner column. */
+  accountId?: string;
+}) {
   const [filter, setFilter] = useState<MatchFilter>(initialFilter);
   const [includeAdmins, setIncludeAdmins] = useState(false);
-  const matches = useAdminMatches(filter, includeAdmins);
+  const matches = useAdminMatches(filter, includeAdmins, accountId);
   const { data: worlds } = useWorlds();
   const rows = useMemo(
     () => matches.data?.pages.flatMap((page) => page.items) ?? [],
@@ -59,7 +64,7 @@ export function MatchesList({ initialFilter = "all" }: { initialFilter?: MatchFi
           className="flex-wrap [&>button]:flex-none"
           options={MATCH_FILTER_OPTIONS}
         />
-        <AdminsToggle checked={includeAdmins} onChange={setIncludeAdmins} />
+        {!accountId && <AdminsToggle checked={includeAdmins} onChange={setIncludeAdmins} />}
       </div>
       {matches.isPending ? (
         <p className="py-8 text-center text-brand-slate">جاري التحميل…</p>
@@ -71,12 +76,16 @@ export function MatchesList({ initialFilter = "all" }: { initialFilter?: MatchFi
             caption="المباريات"
             empty={filter === "all" ? "ما فيه مباريات لين الحين." : "ما فيه مباريات بهالحالة."}
             columns={[
-              {
-                key: "owner",
-                header: "صاحب المباراة",
-                className: "min-w-[11rem]",
-                cell: (row) => <OwnerCell match={row} />,
-              },
+              ...(accountId
+                ? []
+                : [
+                    {
+                      key: "owner",
+                      header: "صاحب المباراة",
+                      className: "min-w-[11rem]",
+                      cell: (row: AdminMatch) => <AccountCell account={row.account} />,
+                    },
+                  ]),
               {
                 key: "status",
                 header: "الحالة",
@@ -143,25 +152,6 @@ export function MatchesList({ initialFilter = "all" }: { initialFilter?: MatchFi
         </>
       )}
     </AdminCard>
-  );
-}
-
-function OwnerCell({ match }: { match: AdminMatch }) {
-  const contact = accountContact(match.account);
-  return (
-    <div>
-      <span className="font-semibold">{accountLabel(match.account)}</span>
-      {match.account?.isAdmin && (
-        <AdminStatusChip tone="neutral" className="ms-2">
-          أدمن
-        </AdminStatusChip>
-      )}
-      {contact && (
-        <p className="text-[13px] text-brand-slate" dir="auto">
-          {contact}
-        </p>
-      )}
-    </div>
   );
 }
 

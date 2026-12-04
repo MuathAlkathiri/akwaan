@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -113,7 +114,12 @@ export function UserAdminScreen() {
                   cell: (user) => (
                     <div className="flex flex-col">
                       <span className="flex items-center gap-2 font-bold">
-                        {user.fullName}
+                        <Link
+                          href={`/admin/accounts/${user.id}`}
+                          className="underline decoration-brand-dash underline-offset-4 hover:decoration-brand-navy"
+                        >
+                          {user.fullName}
+                        </Link>
                         {user.role === "admin" && (
                           <AdminStatusChip tone="active">{roleLabel(user.role)}</AdminStatusChip>
                         )}
@@ -181,7 +187,10 @@ export function UserAdminScreen() {
   );
 }
 
-function BalanceDrawer({ user, onClose }: { user?: User; onClose: () => void }) {
+/** The account a balance is changed for: enough to name it and key the ledger. */
+export type BalanceSubject = Pick<User, "id" | "fullName" | "email">;
+
+export function BalanceDrawer({ user, onClose }: { user?: BalanceSubject; onClose: () => void }) {
   const viewerId = useOptionalAuth()?.user?.id;
   const queryClient = useQueryClient();
   const ledger = useAccountLedger(user?.id);

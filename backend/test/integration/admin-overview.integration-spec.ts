@@ -323,4 +323,58 @@ describe('Admin overview HTTP integration', () => {
       .set('Authorization', `Bearer ${token}`)
       .expect(400);
   });
+
+  it('shows one account: its profile, only its rows, and when each balance change happened', async () => {
+    const token = await loginForToken(app, fixtureCredentials.admin);
+    const get = (path: string, status = 200) =>
+      request(app.getHttpServer())
+        .get(path)
+        .set('Authorization', `Bearer ${token}`)
+        .expect(status)
+        .then((response) => response.body.data);
+
+    const profile = await get(`/admin/accounts/${USER}`);
+    expect(profile.account).toMatchObject({
+      accountId: USER,
+      email: fixtureCredentials.user.email,
+      isAdmin: false,
+      createdAt: expect.any(String),
+    });
+    expect(profile.purchases).toMatchObject({ paid: 1, paidHalalas: 2500 });
+    expect(profile.matches).toMatchObject({
+      total: 2,
+      completed: 1,
+      active: 1,
+    });
+    expect(profile.matches.lastStartedAt).toEqual(expect.any(String));
+
+    // An admin's own profile shows its rows: the account filter wins.
+    const admin = await get(`/admin/accounts/${ADMIN}`);
+    expect(admin.account.isAdmin).toBe(true);
+    expect(admin.purchases.paid).toBe(1);
+    expect(
+      (await get(`/admin/purchases?accountId=${ADMIN}`)).items.map(
+        (p: { providerPaymentId: string }) => p.providerPaymentId,
+      ),
+    ).toEqual(['p2']);
+    expect(
+      (await get(`/admin/matches?accountId=${ADMIN}`)).items.map(
+        (m: { matchId: string }) => m.matchId,
+      ),
+    ).toEqual(['m3']);
+    expect(
+      (await get(`/admin/purchases?accountId=${USER}&filter=paid`)).items,
+    ).toHaveLength(1);
+
+    await get(`/admin/accounts/${new Types.ObjectId().toHexString()}`, 404);
+    await get('/admin/accounts/not-an-id', 404);
+    await get('/admin/purchases?accountId=not-an-id', 400);
+
+    const ledger = await request(app.getHttpServer())
+      .get(`/tokens/accounts/${USER}`)
+      .set('Authorization', `Bearer ${token}`)
+      .expect(200)
+      .then((response) => response.body);
+    expect(ledger.movements[0].at).toEqual(expect.any(String));
+  });
 });

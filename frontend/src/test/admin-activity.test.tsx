@@ -183,3 +183,19 @@ describe("MatchesList", () => {
     expect(within(list).getByText("بدون حساب")).toBeTruthy();
   });
 });
+
+describe("account links", () => {
+  it("names each row's account as a link to its profile", () => {
+    state.calls = [];
+    state.purchases = [purchase()];
+    render(<SalesScreen />);
+    const link = screen.getByRole("link", { name: "معاذ" });
+    expect(link.getAttribute("href")).toBe("/admin/accounts/u1");
+  });
+
+  it("keeps «المستخدمين» lit on a profile", async () => {
+    const { isAdminNavigationActive } = await import("@/config/admin-navigation");
+    expect(isAdminNavigationActive("/admin/accounts/u1", "/admin/subscriptions")).toBe(true);
+    expect(isAdminNavigationActive("/admin/accounts/u1", "/admin/sales")).toBe(false);
+  });
+});
