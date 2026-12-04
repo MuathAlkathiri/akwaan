@@ -1,12 +1,20 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
-  FC_IDENTITY_HARD_ONLY,
+  FC27_POSITIONS,
   walkoutIsUnique,
   FC_PLAYSTYLES,
   enrichFcCards,
-  FC_STAT_REFERENCES,
   fcCardBrief,
+  fcFame,
+  fcGender,
+  fcIdentityFit,
+  fcPositionGroup,
+  fcRecordedFame,
+  fcStatReferenceLists,
+  isStatReference,
+  positionInDoubt,
+  rankPlayStyleDistractors,
   fcQuestionDeck,
   hiddenStatFits,
   isRecognisable,
@@ -100,45 +108,141 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
           );
           expect(p.band).toBe(band);
           expect(isRecognisable(p.card)).toBe(true);
-          if (band === 'easy') expect(p.hide).not.toContain('nationFlag');
+          if (band !== 'medium') expect(p.hide).not.toContain('nationFlag');
           if (band === 'medium') expect(p.hide).toContain('nationFlag');
         }
       }
     });
 
-    it("keeps women's cards and flag-position twins out of easy", () => {
-      const easy = many(
-        'masked-player-card',
-        'marhala',
-        'card-profile',
-        'easy',
-      );
-      expect(easy.length).toBeGreaterThan(0);
-      for (const p of easy) {
-        expect(FC_IDENTITY_HARD_ONLY).not.toContain(p.cardId);
-        expect(['fc27:5003', 'fc27:167135']).not.toContain(p.cardId);
+    it('bands by fame, twin and fingerprint; the flag goes only with a fingerprint', () => {
+      const known = deck.filter(isRecognisable);
+      for (const band of ['easy', 'medium', 'hard'] as const)
+        for (const p of many(
+          'masked-player-card',
+          'marhala',
+          'card-profile',
+          band,
+        )) {
+          const fit = fcIdentityFit(p.card, known);
+          expect(fit.bands).toContain(band);
+          expect(fcFame(p.card)).not.toBe('obscure');
+          expect(p.hide.includes('nationFlag')).toBe(band === 'medium');
+          if (band === 'medium') expect(fit.fingerprint).not.toBeNull();
+          if (band === 'easy') expect(fit.twin).toBe(false);
+        }
+      // Cafu and Carlos Alberto: Brazil, RB — twins, never easy.
+      for (const id of ['fc27:5003', 'fc27:167135']) {
+        const fit = fcIdentityFit(byId(id), known);
+        expect(fit.twin).toBe(true);
+        expect(fit.bands).not.toContain('easy');
       }
-      const hard = many(
-        'masked-player-card',
-        'marhala',
-        'card-profile',
-        'hard',
+      // Mbappé's PAC 96 stands two clear of every other known ST.
+      expect(fcIdentityFit(byId('fc27:231747'), known).fingerprint).toBe(
+        'top-pac',
       );
-      for (const p of hard) {
-        const twin = !FC_IDENTITY_HARD_ONLY.includes(p.cardId);
-        // A famous twin loses its flag too; a hard-only card keeps it.
-        expect(p.hide.includes('nationFlag')).toBe(twin);
-      }
+    });
+
+    it("judges women's cards by fame like any other, in feminine wording", () => {
+      const sawa = byId('fc27:227006');
+      expect(fcGender(sawa)).toBe('female');
+      const fit = fcIdentityFit(sawa, deck.filter(isRecognisable));
+      expect(fit.bands.length).toBeGreaterThan(0);
+      const p = plan('masked-player-card', 'marhala', 'card-profile', {
+        band: fit.bands[0],
+        cards: deck.filter(
+          (card) => card.cardId === sawa.cardId || card.rarity === 'icon',
+        ),
+        seed: 'sawa',
+      });
+      const women = Array.from({ length: 40 }, (_, i) =>
+        plan('masked-player-card', 'marhala', 'card-profile', {
+          band: fit.bands[0],
+          seed: `w${i}`,
+        }),
+      ).filter((x) => x && fcGender(x.card) === 'female');
+      expect(women.length + (p ? 1 : 0)).toBeGreaterThan(0);
+      const woman = women[0] ?? p!;
+      const fallback = settleFcPrompt(woman, '', 'f');
+      expect(fallback.source).toBe('template');
+      expect(fallback.prompt).not.toMatch(/وجهه|مين هو|هذا اللاعب|صاحب هال/);
+      expect(fcCardBrief(woman)).toContain('THE PLAYER IS A WOMAN');
+    });
+
+    it('reads Data’s fame tier over the stand-in (household / known / niche)', () => {
+      const card = byId('fc27:231747');
+      expect(fcFame(card)).toBe('known');
+      expect(
+        fcRecordedFame({ ...card, fameTier: 'niche' } as FcCardRecord),
+      ).toBe('obscure');
+      expect(fcFame({ ...card, fameTier: 'known' } as FcCardRecord)).toBe(
+        'mid',
+      );
+      expect(
+        fcFame({
+          ...byId('fc27:239085'),
+          fameTier: 'household',
+        } as FcCardRecord),
+      ).toBe('known');
+      const [enriched] = enrichFcCards(
+        [card],
+        [{ cardId: card.cardId, fameTier: 'niche', gender: 'male' }],
+      );
+      expect(fcFame(enriched)).toBe('obscure');
+    });
+
+    it('keeps a card asked «who is this?» out of every other angle of the batch', () => {
+      const taken = new Set<string>();
+      const asked = Array.from({ length: 6 }, (_, i) =>
+        planFcCardItem({
+          familyKey: 'masked-player-card',
+          mechanicKey: 'marhala',
+          variantKey: 'card-profile',
+          band: 'easy',
+          deck,
+          seed: `id:${i}`,
+          taken,
+        }),
+      ).map((p) => p!.cardId);
+      const shown = (
+        [
+          ['card-secrets', 'read-your-opponent', 'hidden-playstyle'],
+          ['card-secrets', 'read-your-opponent', 'hidden-stars'],
+          ['card-secrets', 'read-your-opponent', 'hidden-position'],
+          ['card-ratings', 'closest', 'hidden-stat'],
+          ['card-ratings', 'closest', 'between-cards'],
+        ] as const
+      ).flatMap(([familyKey, mechanicKey, variantKey]) =>
+        Array.from({ length: 8 }, (_, i) =>
+          planFcCardItem({
+            familyKey,
+            mechanicKey,
+            variantKey,
+            band: 'medium',
+            deck,
+            seed: `${variantKey}:${i}`,
+            taken,
+          }),
+        ),
+      );
+      for (const p of shown) if (p) expect(asked).not.toContain(p.cardId);
     });
 
     it('does not accept a short name another card shares («Henry»)', () => {
       const henry = byId('fc27:1625');
-      const p = plan('masked-player-card', 'marhala', 'card-profile', {
-        band: 'medium',
-        cards: deck.filter(
-          (card) => card.cardId === henry.cardId || !isRecognisable(card),
-        ),
-      })!;
+      // A second askable card answering to «Henry» (another flag, so no
+      // twin): the bare name names neither.
+      const other = {
+        ...byId('fc27:239085'),
+        cardId: 'fc27:999999',
+        name: 'Henry',
+      };
+      const p = Array.from({ length: 20 }, (_, i) =>
+        plan('masked-player-card', 'marhala', 'card-profile', {
+          band: 'easy',
+          cards: [henry, other],
+          seed: `h${i}`,
+        }),
+      ).find((x) => x?.cardId === henry.cardId)!;
       expect(p.cardId).toBe('fc27:1625');
       expect(p.answer).toMatchObject({ kind: 'name', ambiguous: ['henry'] });
       const answers = settleFcAcceptedAnswers(
@@ -255,7 +359,46 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
       );
       expect(settled.source).toBe('engine');
       expect(settled.options).toHaveLength(4);
+      for (const option of settled.options)
+        expect(FC27_POSITIONS).toContain(option.label);
+      expect(positionInDoubt(p.card)).toBe(true);
     }
+  });
+
+  it('hidden-position offers the eleven FC27 positions only, and only where in doubt', () => {
+    const all = Object.values(
+      deck.reduce<Record<string, string[]>>((acc, card) => {
+        acc[card.cardId] = positionDistractors(card);
+        return acc;
+      }, {}),
+    ).flat();
+    for (const banned of ['CF', 'LWB', 'RWB', 'LF', 'RF'])
+      expect(all).not.toContain(banned);
+    // Müller, Puskás and Haaland: strikers with nothing to doubt.
+    for (const id of ['fc27:190048', 'fc27:254642', 'fc27:239085'])
+      if (deck.some((card) => card.cardId === id))
+        expect(positionInDoubt(byId(id))).toBe(false);
+    expect(positionInDoubt(byId('fc27:214100'))).toBe(true);
+    // One option set is never offered twice in a batch.
+    const taken = new Set<string>();
+    const sets = Array.from({ length: 8 }, (_, i) =>
+      planFcCardItem({
+        familyKey: 'card-secrets',
+        mechanicKey: 'read-your-opponent',
+        variantKey: 'hidden-position',
+        band: 'medium',
+        deck,
+        seed: `pos:${i}`,
+        taken,
+      }),
+    )
+      .filter((p): p is FcCardItemPlan => Boolean(p))
+      .map((p) =>
+        p.answer.kind === 'choice'
+          ? [p.answer.correct, ...p.answer.distractorPool].sort().join('|')
+          : '',
+      );
+    expect(new Set(sets).size).toBe(sets.length);
   });
 
   it('hidden-stat asks a stat worth estimating, on one 20–99 slider', () => {
@@ -270,18 +413,86 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
     }
   });
 
-  it('between-cards puts the answer strictly between two fixed references', () => {
-    for (const p of many('card-ratings', 'closest', 'between-cards')) {
-      if (p.answer.kind !== 'value') throw new Error('value');
-      const refs = FC_STAT_REFERENCES[p.answer.stat];
-      expect([refs.low, refs.high]).not.toContain(p.cardId);
-      expect(p.answer.slider.min).toBe(byId(refs.low).stats[p.answer.stat]);
-      expect(p.answer.slider.max).toBe(byId(refs.high).stats[p.answer.stat]);
-      expect(p.answer.value).toBeGreaterThan(p.answer.slider.min);
-      expect(p.answer.value).toBeLessThan(p.answer.slider.max);
-      expect(p.answer.slider.leftAnchor).toBe(byId(refs.low).name);
+  it('between-cards frames the answer with two known cards of its position group', () => {
+    const lists = fcStatReferenceLists(deck);
+    const plans = many('card-ratings', 'closest', 'between-cards');
+    expect(plans.length).toBeGreaterThan(20);
+    for (const p of plans) {
+      if (p.answer.kind !== 'value' || !p.answer.references)
+        throw new Error('value with references');
+      const group = fcPositionGroup(p.card.position)!;
+      const list = lists[group]![p.answer.stat]!;
+      expect(list.length).toBeGreaterThanOrEqual(5);
+      expect(list.length).toBeLessThanOrEqual(8);
+      const [low, high] = p.answer.references;
+      expect(list.map((c) => c.cardId)).toEqual(
+        expect.arrayContaining([low.cardId, high.cardId]),
+      );
+      expect([low.cardId, high.cardId]).not.toContain(p.cardId);
+      const { min, max } = p.answer.slider;
+      expect(max - min).toBeGreaterThanOrEqual(6);
+      expect(max - min).toBeLessThanOrEqual(25);
+      expect(p.answer.value).toBeGreaterThanOrEqual(min + 2);
+      expect(p.answer.value).toBeLessThanOrEqual(max - 2);
+      expect(Math.abs(p.answer.value - (min + max) / 2)).toBeGreaterThan(1);
       expect(p.factualClaims).toHaveLength(3);
+      // A striker's DEF and a defender's SHO get no list.
+      expect(
+        (group === 'forward' && p.answer.stat === 'def') ||
+          (group === 'centre-back' && p.answer.stat === 'sho'),
+      ).toBe(false);
     }
+  });
+
+  it('never asks in hidden-stat a (card, stat) printed on an angle-7 slider', () => {
+    for (const p of many(
+      'card-ratings',
+      'closest',
+      'hidden-stat',
+      'medium',
+      120,
+    )) {
+      if (p.answer.kind !== 'value') throw new Error('value');
+      expect(isStatReference(deck, p.card, p.answer.stat)).toBe(false);
+    }
+  });
+
+  it('uses no reference or pair more than twice in a batch', () => {
+    const taken = new Set<string>();
+    const refs = Array.from({ length: 8 }, (_, i) =>
+      planFcCardItem({
+        familyKey: 'card-ratings',
+        mechanicKey: 'closest',
+        variantKey: 'between-cards',
+        band: 'medium',
+        deck,
+        seed: `ref:${i}`,
+        taken,
+      }),
+    )
+      .filter((p): p is FcCardItemPlan => Boolean(p))
+      .flatMap((p) =>
+        p.answer.kind === 'value'
+          ? p.answer.references!.map((r) => r.cardId)
+          : [],
+      );
+    const counts = refs.reduce<Record<string, number>>(
+      (acc, id) => ({ ...acc, [id]: (acc[id] ?? 0) + 1 }),
+      {},
+    );
+    for (const n of Object.values(counts)) expect(n).toBeLessThanOrEqual(2);
+  });
+
+  it('ranks PlayStyle+ distractors by fit: no Bruiser+ or Enforcer+ for Mbappé', () => {
+    const mbappe = byId('fc27:231747');
+    const ranked = rankPlayStyleDistractors(
+      mbappe,
+      'quickstep',
+      new Set(mbappe.playStyles.map((s) => s.key)),
+    );
+    expect(ranked).not.toContain('Bruiser+');
+    expect(ranked).not.toContain('Enforcer+');
+    expect(ranked.length).toBeGreaterThanOrEqual(3);
   });
 
   it('does not repeat a card for an angle inside one batch while others remain', () => {
@@ -441,19 +652,25 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
         for (const style of card.playStyles)
           expect(FC_PLAYSTYLES[style.key]).toBeDefined();
     });
-    (data ? it : it.skip)('tells the two Henrys apart by full name', () => {
-      const henry = enriched.find((c) => c.cardId === 'fc27:1625')!;
-      expect(henry.fullName).toBe('Thierry Henry');
-      const p = plan('masked-player-card', 'marhala', 'card-profile', {
-        cards: enriched.filter(
-          (c) => c.cardId === 'fc27:1625' || !isRecognisable(c),
-        ),
-      })!;
-      expect(settleFcAcceptedAnswers(p, ['Henry', 'هنري'], 10)[0]).toBe(
-        'Thierry Henry',
-      );
-      expect(settleFcAcceptedAnswers(p, ['Henry'], 10)).not.toContain('Henry');
-    });
+    (data ? it : it.skip)(
+      'accepts «Henry» while only one askable card answers to it',
+      () => {
+        const henry = enriched.find((c) => c.cardId === 'fc27:1625')!;
+        expect(henry.fullName).toBe('Thierry Henry');
+        const p = plan('masked-player-card', 'marhala', 'card-profile', {
+          band: 'easy',
+          cards: enriched.filter(
+            (c) => c.cardId === 'fc27:1625' || !isRecognisable(c),
+          ),
+        })!;
+        expect(settleFcAcceptedAnswers(p, ['Henry', 'هنري'], 10)[0]).toBe(
+          'Thierry Henry',
+        );
+        // Rico Henry (Gold 76) is never asked «who is this?», so «Henry»
+        // names Thierry alone among the askable cards (ANGLES.md v2, D-102).
+        expect(settleFcAcceptedAnswers(p, ['Henry'], 10)).toContain('Henry');
+      },
+    );
     (data ? it : it.skip)(
       'never offers a PlayStyle the card owns, plus or not',
       () => {
@@ -516,11 +733,13 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
           expect(isRecognisable(p.card)).toBe(true);
           expect(walkoutIsUnique(p.card, wide)).toBe(true);
           expect(p.hide).toEqual([...FC_MASK_SETS.walkout]);
-          expect(
-            (p.card as { extra?: { gender?: string } }).extra?.gender,
-          ).not.toBe('female');
+          const fixed =
+            fcGender(p.card) === 'female'
+              ? 'مين هذي اللاعبة؟'
+              : 'مين هذا اللاعب؟';
+          expect(p.fixedPrompt).toBe(fixed);
           expect(settleFcPrompt(p, 'مين هالنجم؟', 'x')).toMatchObject({
-            prompt: 'مين هذا اللاعب؟',
+            prompt: fixed,
             source: 'template',
           });
         }
