@@ -362,6 +362,19 @@ describe('Odd Piece V2 hotspot gameplay', () => {
     expect(handed.phase).toBe('answering');
     expect(handed.answerOwnerTeamId).toBe('t2');
     expect(handed.deadlineAt).toBe('2026-01-01T00:00:10.001Z');
+    // The second team's window running out resolves the item; the reveal card
+    // times its beat from that instant.
+    const bothExpired = command(
+      handed,
+      'expire-odd-piece-hotspot-answer',
+      {},
+      'pb',
+      new Date('2026-01-01T00:00:10.002Z'),
+    ).runtimeState;
+    expect(bothExpired.phase).toBe('revealed');
+    expect(JSON.parse(String(bothExpired.resultsJson))[0].resolvedAt).toBe(
+      '2026-01-01T00:00:10.002Z',
+    );
   });
 
   it('keeps the hotspot, original and identities private until reveal and never stores wrong coordinates', () => {
