@@ -942,6 +942,20 @@ whole file into a prompt.
 
 ---
 
+### D-122 · «اسمع الصوت: من أي جزء؟» زاوية صوت للمرحلة في Call of Duty
+
+- date: 2026-12-04
+- provenance: owner, chat
+- applies: world=video-games; scope=call-of-duty; mechanic=marhala; family=recognize-sound
+- type: design
+- status: active
+- enforced: none yet (recognize-sound موقوفة: لا مصدر صوت ولا مسار صوت في المحرك)
+- decision: زاوية صوت جديدة في المرحلة: يسمع اللاعب مقطعًا قصيرًا، صوت إعلان killstreak أو صوت المعلق/الـannouncer، ويجيب **من أي جزء من Call of Duty** هو. الإجابة اسم الجزء، لا اسم الـkillstreak. الزاوية للمرحلة فقط، لا القنبلة.
+- rationale: معاذ: «اسمع الصوت، هذا من أي جزء». صوت الإعلان ينطق اسم الـkillstreak («UAV online»)، فسؤال «وش اسم الـkillstreak» يكشف إجابته. أما السؤال عن الجزء فلا يكشفها، والفرق بين الأجزاء مسموع (المعلق، الإعلانات، لهجة الفريق).
+- note: يحتاج مصدر صوت أصليًا ومسار صوت في المحرك قبل التوليد. يُضاف المقطع إلى زوايا recognize-sound عند فتحها.
+
+---
+
 
 ## Open questions for the owner
 

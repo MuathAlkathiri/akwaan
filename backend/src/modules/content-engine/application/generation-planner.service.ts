@@ -707,6 +707,14 @@ export const retrievedInGamePictureInstruction = (
   return [
     `A slot marked \`Picture: REQUIRED\` asks about a picture from INSIDE ${game}: a screenshot of one place, vehicle, character or item as it appears in the game. For that slot, and ONLY that slot, fill \`imageSubject\`, \`imageSubjectAr\`, \`imageKind\`, \`imageMustNotShow\` and \`imageAltText\`.`,
     `\`imageSubject\` is the subject's IN-GAME name followed by the exact game it appears in, in Latin script, so the picture search finds the game and not the real world${example}${notThis}.`,
+    // Staging job 6b12ef8ba5c86bd1e5ff2bb9 (Call of Duty): "Ghost, … Modern
+    // Warfare 2" found the character Ghost for a question about the perk,
+    // and "Stealth Bomber, …" found real B-2 renders. With the kind of thing
+    // after the name the same search found the game's own pictures.
+    'When the subject is not a place, put what it is in the game straight after its name — "<name> perk", "<name> killstreak", "<name> revolver", "<name> mine" — so a perk is not confused with a character of the same name, nor a game item with the real thing.',
+    // Same job: every picture found of a perk machine, a buy-station item or
+    // a killstreak menu card had its name written on it, so all were refused.
+    'Choose a subject the game shows WITHOUT its own name written on it. A subject whose in-game look always prints its name — a machine with its name across the top, an item seen only on a labelled menu card or buy screen — has no picture that does not give the answer away: choose another.',
     `Never the real-world place, landmark, brand or person a game subject was modelled on, and never a real place or person that the game does not show under its own name. A subject that exists only in the real world is not a subject for this slot: choose another.`,
     `The accepted answer is the name used inside ${subject.title}, never the real-world counterpart, and the prompt names the game or edition when the answer depends on it.`,
     'One subject per picture, never a scene to draw. Write the question so it CANNOT be answered without seeing the picture, and never name the subject in the prompt. Every other slot leaves `imageSubject` and `imageAltText` as empty strings, `imageKind` as an empty string, and `imageMustNotShow` as an empty array.',

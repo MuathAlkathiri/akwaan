@@ -65,6 +65,14 @@ export interface MediaVisualCheckInput {
     nameAr?: string;
     /** The game or series: "Call of Duty". */
     title: string;
+    /**
+     * What the author said the picture shows (its alt text). It tells apart
+     * two things a game gives one name: the MW2 perk "Ghost" and the
+     * character Ghost. Staging job 6b12ef8ba5c86bd1e5ff2bb9 attached the
+     * character's wallpaper to a question about the perk, because "Ghost"
+     * alone matched both.
+     */
+    description?: string;
   };
 }
 
@@ -222,9 +230,15 @@ export class MediaVisualCheckService {
       'Recognising the subject from how it looks is NOT a leak: a famous face, a stadium, or a crest with no name on it is exactly what the question wants. Writing that does not reveal the answer (a sponsor, a shirt number, another name) is not a leak either.',
       ...(input.inGameSubject
         ? [
-            `This picture must be from INSIDE the video game ${input.inGameSubject.title}: a screenshot, in-game render or official game artwork of ${input.inGameSubject.name}${input.inGameSubject.nameAr ? ` (${input.inGameSubject.nameAr})` : ''}.`,
-            `Set "depictsSubject" to true only if the picture clearly shows ${input.inGameSubject.name} as its main subject. A different weapon, vehicle, place, item or character, a person's portrait, an animal, a plant, a landscape, or a picture where you cannot tell is false.`,
-            `Set "inGame" to true only if the picture is from the game itself (game graphics, game UI, game artwork). A real-world photograph — of the real object, place or person the game modelled, or of anything else — is false, as is fan-made real-life cosplay or merchandise.`,
+            `This picture must be from INSIDE the video game ${input.inGameSubject.title}: a screenshot, in-game render, icon or official game artwork of ${input.inGameSubject.name}${input.inGameSubject.nameAr ? ` (${input.inGameSubject.nameAr})` : ''}.`,
+            ...(input.inGameSubject.description
+              ? [
+                  `The question is about this, as its author described the picture: ${input.inGameSubject.description}`,
+                ]
+              : []),
+            `Set "depictsSubject" to true only if the picture clearly shows ${input.inGameSubject.name} as its main subject${input.inGameSubject.description ? ', as described above' : ''}. A different weapon, vehicle, place, item or character, a person's portrait, an animal, a plant, a landscape, or a picture where you cannot tell is false. So is something else the game gives the same name: a character when the question is about a perk, killstreak or item of that name, or the other way round.`,
+            `Set "inGame" to true if the picture is the game's own graphics, in any form: a gameplay screenshot; a menu, loadout or HUD screen; a perk, killstreak, equipment or item icon; a weapon or vehicle render cut out on a plain background; official key art. A clean render with no game UI around it is still the game's — do not mark it false only because it looks realistic or has no interface.`,
+            `Set "inGame" to false only for a picture that is clearly NOT the game's graphics: a real-world photograph (a real place, real people, a real object in hands or on a table, a box, a shop listing, engraved maker's markings), a physical replica, toy, model or merchandise, real-life cosplay, fan art in a different style, or another game's graphics.`,
           ]
         : []),
       'Give the deciding fact in "reason", in one short sentence.',

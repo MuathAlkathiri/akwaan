@@ -195,6 +195,55 @@ describe('MediaVisualCheckService', () => {
       expect(sent.prompt).toMatch(/real-world photograph/);
     });
 
+    it("counts the game's own icons and clean renders as in-game", async () => {
+      // Owner, 2026-12-04: the Call of Duty catalog's killstreak and visual
+      // families are built on icons; a weapon render cut out on a plain
+      // background is the game's too. Staging job 6b12ef8ba5c86bd1e5ff2bb9
+      // refused the Black Ops Python render and the MW2 Stealth Bomber art
+      // as "realistic, no game UI".
+      const { service, provider } = build();
+      await service.check(inGame);
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.prompt).toMatch(/killstreak, equipment or item icon/);
+      expect(sent.prompt).toMatch(/render cut out on a plain background/);
+      expect(sent.prompt).toMatch(/do not mark it false only because it looks realistic/);
+      // Real-world photographs and replicas stay out.
+      expect(sent.prompt).toMatch(/clearly NOT the game's graphics: a real-world photograph/);
+      expect(sent.prompt).toMatch(/physical replica, toy, model or merchandise/);
+    });
+
+    it("carries the author's description so a namesake does not pass as the subject", async () => {
+      const { service, provider } = build();
+      await service.check({
+        ...inGame,
+        inGameSubject: {
+          name: 'Ghost perk, Call of Duty: Modern Warfare 2',
+          title: 'Call of Duty',
+          description: 'أيقونة بيرك تخفي اللاعب عن رادار الخصوم',
+        },
+      });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.prompt).toContain(
+        'as its author described the picture: أيقونة بيرك تخفي اللاعب عن رادار الخصوم',
+      );
+      expect(sent.prompt).toMatch(
+        /a character when the question is about a perk, killstreak or item of that name/,
+      );
+    });
+
+    it('says nothing of a description that was not given', async () => {
+      const { service, provider } = build();
+      await service.check(inGame);
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.prompt).not.toContain('as its author described');
+    });
+
     it('refuses a real-world photograph, however clean of text', async () => {
       // Staging 2026-12-04: a 1950s portrait from the Dutch national archive
       // was attached as this pistol because it carried no writing.

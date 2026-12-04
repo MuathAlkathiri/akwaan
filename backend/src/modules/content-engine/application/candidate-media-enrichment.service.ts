@@ -187,6 +187,7 @@ export class CandidateMediaEnrichmentService {
                   name: intent.subject,
                   ...(intent.subjectAr ? { nameAr: intent.subjectAr } : {}),
                   title: inGame.title,
+                  ...(intent.altText ? { description: intent.altText } : {}),
                 },
               }
             : {}),

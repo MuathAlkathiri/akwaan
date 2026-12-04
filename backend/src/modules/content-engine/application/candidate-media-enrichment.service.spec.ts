@@ -584,6 +584,35 @@ describe('CandidateMediaEnrichmentService', () => {
       });
     });
 
+    it('tells the look what the picture should show, so a perk is not its namesake character', async () => {
+      // Staging job 6b12ef8ba5c86bd1e5ff2bb9: "Ghost, Call of Duty: Modern
+      // Warfare 2" was a perk; the look, told only the name, passed the
+      // character Ghost's wallpaper.
+      const { service, check } = build({
+        web: [webShot('ghost')],
+        looks: {},
+      });
+      const authoring = cod('Ghost perk, Call of Duty: Modern Warfare 2');
+      await service.enrich(
+        input({
+          ...checked(),
+          authoring: {
+            ...authoring,
+            mediaIntent: {
+              ...authoring.mediaIntent,
+              altText: 'أيقونة بيرك تخفي اللاعب عن رادار الخصوم داخل اللعبة.',
+            },
+          },
+        }),
+      );
+      expect(check.mock.calls[0][0]).toMatchObject({
+        inGameSubject: {
+          name: 'Ghost perk, Call of Duty: Modern Warfare 2',
+          description: 'أيقونة بيرك تخفي اللاعب عن رادار الخصوم داخل اللعبة.',
+        },
+      });
+    });
+
     it('attaches an in-game picture a model confirmed', async () => {
       const { service, ingestRemote } = build({
         web: [webShot('m1911')],
