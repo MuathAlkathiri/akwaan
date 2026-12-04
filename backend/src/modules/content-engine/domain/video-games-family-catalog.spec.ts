@@ -52,6 +52,9 @@ const RETRIEVE_PAUSED = new Set([
   // invented, unverified, with no icons.
   'overwatch/hero-perks',
   'overwatch/stadium-mode',
+  // Staging batch 6b133d53 (2026-12-05): all eight team-up slots came back
+  // as plain hero portraits, with no Team-Up ability or partner.
+  'marvel-rivals/team-up',
   // Staging batch 6b133b1d (2026-12-05): 20 invented abstract symbol
   // puzzles, none from a real game; 4/20 pictures, none showing the puzzle.
   'resident-evil/missing-symbol',
@@ -77,7 +80,6 @@ const RETRIEVE_OPENED = new Set([
   'gta/cheat-codes',
   'marvel-rivals/place-and-map',
   'marvel-rivals/visual-recognition',
-  'marvel-rivals/team-up',
   'minecraft/place-and-map',
   'minecraft/visual-recognition',
   'minecraft/transformation-lab',
@@ -249,6 +251,9 @@ describe('approved Video Games family catalogs', () => {
     for (const [scope, familyKey] of [
       ['call-of-duty', 'gameplay-numbers'],
       ['fifa', 'igs-total'],
+      // Scope close 2026-12-05: no sourced dataset; balance values change
+      // every Season, so the model would answer from memory.
+      ['marvel-rivals', 'gameplay-numbers'],
     ]) {
       const source = `${BASE}/${scope}/KNOWLEDGE.md`;
       const families = parseFamilyBlock(
@@ -279,7 +284,6 @@ describe('approved Video Games family catalogs', () => {
       'call-of-duty': ['gameplay-numbers'],
       gta: ['gameplay-numbers'],
       'god-of-war': ['gameplay-numbers'],
-      'marvel-rivals': ['gameplay-numbers'],
       valorant: ['gameplay-numbers'],
       minecraft: ['gameplay-numbers', 'enchantment-effects'],
     };

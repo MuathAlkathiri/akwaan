@@ -105,6 +105,8 @@
         "closest"
       ],
       "closestSliderMode": "numeric-range",
+      "status": "paused",
+      "pausedReason": "إقفال السكوب 2026-12-05: لا dataset موثّق تحت content-sources/video-games/marvel-rivals/ ولا سطر في sourced-numbers.ts، فالصحة والتبريد والضرر ستأتي من ذاكرة الموديل، وMarvel Rivals تغيّرها كل Season. تعود بعد dataset موثّق مثبّت على Season محدد (مصدران لكل قيمة) وسطر في sourced-numbers.ts.",
       "variants": [
         {
           "key": "hero-health",
@@ -141,7 +143,8 @@
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "دفعة staging 6b133d53 (2026-12-05): خانات team-up الثماني رجعت كلها صورة بطل عادية وسؤال «من هذه الشخصية؟» (Groot، Rocket، Magneto، Storm، Star-Lord، Black Widow، Thor، Loki)، بلا أيقونة أو لقطة قدرة Team-Up ولا شريك. يعني نسخة من visual-recognition. تعود بعد قائمة موثّقة بأزواج Team-Up الحقيقية لكل Season مع أيقوناتها (Data).",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
