@@ -26,6 +26,26 @@ export const useLookupAccount = () =>
       ).data,
   });
 
+export const accountLedgerKey = (accountId: string) =>
+  ["admin", "token-account", accountId] as const;
+
+/**
+ * One account's balance and latest movements, by user id (the ledger keys
+ * accounts by the user's id). Same admin endpoint the lookup uses.
+ */
+export const useAccountLedger = (accountId: string | undefined) =>
+  useQuery({
+    queryKey: accountLedgerKey(accountId ?? "none"),
+    enabled: Boolean(accountId),
+    queryFn: async () =>
+      (
+        await apiClient.get<Pick<AccountLedger, "balance" | "movements">>(
+          `/tokens/accounts/${accountId}`,
+          { params: { limit: 10 } },
+        )
+      ).data,
+  });
+
 export const useGrantMatches = () =>
   useMutation({
     mutationFn: async (input: {
