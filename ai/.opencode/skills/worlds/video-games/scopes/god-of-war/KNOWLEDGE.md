@@ -92,13 +92,14 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
-      ]
+      ],
+      "pausedReason": "دفعتا staging 6b12f9e8 و6b130b55 (2026-12-04): سؤال واحد صالح من 13. Brave يجد خرائط يكتب عليها اسم العالم فتُرفض، أو لقطات لا تُظهر المكان (قتال Baldur، جذع شجرة). تعود مع صور مرفوعة يدويًا أو من مكتبة الصور لمعالم محددة."
     },
     {
       "familyKey": "recognize-sound",
@@ -216,13 +217,14 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
           "brief": "صورة أيقونة Rune/قدرة؛ تحديد اسمها"
         }
       ],
-      "status": "active",
+      "status": "paused",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
-      ]
+      ],
+      "pausedReason": "دفعة staging 6b130b55 (2026-12-04): الموديل اخترع أسماء الهجمات (Lightning Strike، Wind Vortex، Frost Nova…) ولم تُوجد أيقونة واحدة. تعود بعد قائمة موثّقة لأسماء Runic Attacks الحقيقية لكل جزء مع أيقوناتها (Data)."
     },
     {
       "familyKey": "hidden-boss",
@@ -248,7 +250,9 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
         {
           "key": "arena",
           "name": "ساحة القتال",
-          "brief": "صورة ساحة قتال مميزة خالية؛ تحديد الزعيم المرتبط بها"
+          "brief": "صورة ساحة قتال مميزة خالية؛ تحديد الزعيم المرتبط بها",
+          "status": "paused",
+          "pausedReason": "صفر صور في دفعة staging 6b12f9e8: ساحات القتال الخالية لا تُوجد عبر Brave. تعود مع صور مرفوعة."
         }
       ],
       "status": "active",

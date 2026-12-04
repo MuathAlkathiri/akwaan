@@ -641,19 +641,14 @@ describe('God of War gameplay-numbers from the sourced dataset', () => {
       Object.keys(status).sort(),
     );
 
-    // The runic attacks open for the bomb on their icons; the video waits.
+    // The runic attacks stay paused until their names are sourced; the video
+    // angle stays paused on its own as well.
     const runic = families.find(
       (entry) => entry.familyKey === 'runic-attacks',
     )!;
-    expect(runic.status).toBe('active');
-    expect(runic.imageAcquisition).toBe('retrieve');
-    expect(runic.pausedFor).toEqual(['marhala', 'read-your-opponent']);
-    const runicStatus = Object.fromEntries(
-      (runic.variants ?? []).map((variant) => [
-        variant.key,
-        variant.status ?? 'active',
-      ]),
-    );
-    expect(runicStatus).toEqual({ video: 'paused', icon: 'active' });
+    expect(runic.status).toBe('paused');
+    expect(runic.pausedReason).toBeTruthy();
+    const runicVideo = (runic.variants ?? []).find((v) => v.key === 'video');
+    expect(runicVideo?.status).toBe('paused');
   });
 });
