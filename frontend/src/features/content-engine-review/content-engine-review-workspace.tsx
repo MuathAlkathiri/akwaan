@@ -39,6 +39,7 @@ import { getMediaUrl } from "@/lib/api/media-url";
 import { CandidateMediaPanel } from "./candidate-media-panel";
 import { MediaLibraryPanel } from "./media-library-panel";
 import { BatchQuickReview } from "./batch-quick-review";
+import { QUALITY_DETAILS, rejectionBody } from "./reject-reasons";
 
 /** Recorded with a rights acknowledgment made as part of a one-click approval. */
 const QUICK_RIGHTS_NOTE =
@@ -2878,13 +2879,25 @@ export function ContentEngineReviewWorkspace() {
                     ].map(([reason, label]) => (
                       <Button key={reason} variant="outline" disabled={action.isPending || isReviewLocked(candidate.candidateId)} onClick={() => {
                         setRejectionReason(reason);
-                        if (reason === "OTHER") return;
+                        // «جودة» asks what was wrong with it first; one more press rejects.
+                        if (reason === "OTHER" || reason === "LOW_QUALITY") return;
                         if (decisionInFlight.current) return;
                         decisionInFlight.current = true;
                         lastActionKind.current = "other";
                         action.mutate(async () => { try { return await api.rejectCandidate(candidate.candidateId, { expectedRevision: candidate.reviewRevision, reasonCode: reason }); } finally { decisionInFlight.current = false; } });
                       }}>{label}</Button>
                     ))}
+                    {rejectionReason === "LOW_QUALITY" && <div className="flex w-full flex-wrap items-center gap-2" data-testid="reject-quality-details" aria-label="وش فيها؟">
+                      <span className="text-caption font-bold">وش فيها؟</span>
+                      {[...QUALITY_DETAILS, null].map((detail) => (
+                        <Button key={detail ?? "none"} variant={detail ? "destructive" : "outline"} size="sm" disabled={action.isPending || isReviewLocked(candidate.candidateId)} onClick={() => {
+                          if (decisionInFlight.current) return;
+                          decisionInFlight.current = true;
+                          lastActionKind.current = "other";
+                          action.mutate(async () => { try { return await api.rejectCandidate(candidate.candidateId, rejectionBody(candidate.reviewRevision, "LOW_QUALITY", detail)); } finally { decisionInFlight.current = false; } });
+                        }}>{detail ?? "رفض بدون تحديد"}</Button>
+                      ))}
+                    </div>}
                     {rejectionReason === "OTHER" && <div className="flex w-full flex-wrap gap-2">
                       <Input aria-label="شرح سبب الرفض الآخر" placeholder="اشرح سبب الرفض" value={decisionExplanation} onChange={(event) => setDecisionExplanation(event.target.value)} />
                       <Button variant="destructive" disabled={!decisionExplanation.trim() || action.isPending || isReviewLocked(candidate.candidateId)} onClick={() => {
