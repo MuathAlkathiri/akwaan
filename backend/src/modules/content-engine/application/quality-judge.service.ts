@@ -29,9 +29,42 @@ import { EngineBudgetService } from './engine-budget.service';
 export const QUALITY_JUDGE_MAX_OUTPUT_TOKENS = 4_000;
 export const QUALITY_JUDGE_DRAFT_TOKEN_ALLOWANCE = 200;
 
+/**
+ * Media is not the judge's to grade. Images are found and attached in
+ * `planMedia`, after this stage, and their review and rights are a separate
+ * gate (owner, 2026-12-04: rights are the owner's responsibility and stop no
+ * family). Staging job 6b130eeea5c86bd1e505db0b: 17 of 20 Bomb picture
+ * questions were advised REJECT as "text-only, no image" — judged before
+ * their picture existed, then attached a correct one minutes later.
+ */
+export const QUALITY_JUDGE_MEDIA_SCOPE = [
+  'Media files, their availability and their rights are reviewed by a separate media gate, not by you.',
+  'Never lower a score, recommend REJECT or write rejection feedback because media is missing, not yet attached, or its rights are not cleared.',
+].join(' ');
+
+/**
+ * Said only for a question whose contract requires a gameplay picture. The
+ * judge reads words; it is told the picture is coming and what to assume of
+ * it, so fairness, answer safety and playability are judged for the finished
+ * card rather than for the text alone.
+ */
+export const QUALITY_JUDGE_PLANNED_PICTURE = [
+  '# PICTURE QUESTION — IMAGE PLANNED',
+  'This is a picture question. Its single gameplay image is planned and is attached after this review; the draft does not carry it yet.',
+  'Judge the question as it will be played: assume the image clearly shows the subject named by the accepted answer, as an in-game picture, without the name written on it.',
+  'A prompt pointing at the picture ("this", "هذا", "هذي") is correct for a picture question, not ambiguous.',
+  'Do not treat the item as text-only, and do not score recognizabilityAndFairness, answerLeakageSafety, overallPlayability or any other dimension down for the missing image.',
+].join('\n');
+
+export interface QualityJudgeMediaContext {
+  /** The contract requires a gameplay picture that is not attached yet. */
+  picturePlanned: boolean;
+}
+
 export function composeQualityJudgePrompt(
   mechanicText: string,
   serializedDraft: string,
+  media?: QualityJudgeMediaContext,
 ): string {
   return [
     '# CANONICAL MECHANIC SKILL',
@@ -40,6 +73,8 @@ export function composeQualityJudgePrompt(
     'Evaluate only the candidate below against the canonical mechanic Skill.',
     'Score every dimension 1-5, explain every score, and return actionable rejection feedback.',
     'Do not claim factual verification. Do not override deterministic validation.',
+    QUALITY_JUDGE_MEDIA_SCOPE,
+    ...(media?.picturePlanned ? [QUALITY_JUDGE_PLANNED_PICTURE] : []),
     serializedDraft,
   ].join('\n\n');
 }
@@ -68,7 +103,11 @@ export function estimateQualityJudgePromptTokens(
       composeQualityJudgePrompt(mechanicText, serializedDraft).length / 3,
     );
   }
-  const basePrompt = composeQualityJudgePrompt(mechanicText, '');
+  // Preflight cannot know which candidates will be picture questions, so it
+  // quotes every call with the planned-picture note: an upper bound.
+  const basePrompt = composeQualityJudgePrompt(mechanicText, '', {
+    picturePlanned: true,
+  });
   return Math.ceil(basePrompt.length / 3) + draftAllowanceTokens;
 }
 
@@ -167,10 +206,15 @@ export class QualityJudgeService {
     draft: Record<string, unknown>;
     context: ResolvedAuthoringContext;
     generationSpec?: GenerationSpecification;
+    media?: QualityJudgeMediaContext;
   }): Promise<QualityEvaluation> {
     if (!this.provider) throw new Error('No engine AiProvider is bound');
     const serializedDraft = JSON.stringify(input.draft);
-    const prompt = this.prompt(input.context, input.draft);
+    const prompt = composeQualityJudgePrompt(
+      input.context.mechanic,
+      serializedDraft,
+      input.media,
+    );
     const reservationId = `${input.jobId}:quality:${input.candidateId}:${input.attempt}`;
     const providerName =
       input.generationSpec?.provider ??
@@ -193,10 +237,7 @@ export class QualityJudgeService {
       provider: providerName,
       model,
       expected: {
-        promptTokens: estimateQualityJudgePromptTokens(
-          input.context.mechanic,
-          serializedDraft,
-        ),
+        promptTokens: Math.ceil(prompt.length / 3),
         maxOutputTokens: QUALITY_JUDGE_MAX_OUTPUT_TOKENS,
       },
     });
@@ -262,13 +303,6 @@ export class QualityJudgeService {
       throw new ProviderOutputTokensExhaustedError('quality', truncation);
     }
     return this.parse(response.text);
-  }
-
-  private prompt(
-    context: ResolvedAuthoringContext,
-    draft: Record<string, unknown>,
-  ): string {
-    return composeQualityJudgePrompt(context.mechanic, JSON.stringify(draft));
   }
 
   private parse(raw: string): QualityEvaluation {

@@ -4,7 +4,11 @@ import {
 } from '../domain/content-engine.constants';
 import { FakeAiProvider } from '../testing/fake-ai.provider';
 import {
+  composeQualityJudgePrompt,
+  estimateQualityJudgePromptTokens,
   QUALITY_JUDGE_MAX_OUTPUT_TOKENS,
+  QUALITY_JUDGE_MEDIA_SCOPE,
+  QUALITY_JUDGE_PLANNED_PICTURE,
   QUALITY_JUDGE_SCHEMA,
   QualityJudgeParseError,
   QualityJudgeService,
@@ -72,6 +76,78 @@ describe('QualityJudgeService', () => {
     expect(result.recommendation).toBe('REJECT');
     expect(result.scores.overallPlayability).toBe(1);
     expect(provider.calls[0].prompt).toContain('CANONICAL MECHANIC RULES');
+  });
+
+  describe('media, which a separate gate reviews', () => {
+    const promptFor = async (media?: { picturePlanned: boolean }) => {
+      const provider = new FakeAiProvider({ text: JSON.stringify(rubric()) });
+      await new QualityJudgeService(budget, config, provider).judge({
+        jobId: 'job',
+        candidateId: 'candidate',
+        attempt: 1,
+        draft: { prompt: { ar: 'وش اسم هذي المعدة في MW2؟' } },
+        context,
+        ...(media ? { media } : {}),
+      });
+      return provider.calls[0].prompt;
+    };
+
+    it('tells every judgement that missing media and rights are not grounds to reject', async () => {
+      const prompt = await promptFor();
+      expect(prompt).toContain(QUALITY_JUDGE_MEDIA_SCOPE);
+      expect(prompt).not.toContain(QUALITY_JUDGE_PLANNED_PICTURE);
+    });
+
+    // Staging job 6b130eeea5c86bd1e505db0b: picture questions judged before
+    // their picture was attached were rejected as text-only.
+    it('tells a picture question its image is planned, before the draft', async () => {
+      const prompt = await promptFor({ picturePlanned: true });
+      expect(prompt).toContain(QUALITY_JUDGE_PLANNED_PICTURE);
+      expect(prompt.indexOf(QUALITY_JUDGE_PLANNED_PICTURE)).toBeLessThan(
+        prompt.indexOf('وش اسم هذي المعدة'),
+      );
+      expect(QUALITY_JUDGE_PLANNED_PICTURE).toMatch(
+        /Do not treat the item as text-only/,
+      );
+    });
+
+    it('reserves for the prompt it sends, and preflight quotes the planned-picture note', async () => {
+      const reserve = jest.fn(async () => ({ reservedMicros: 1 }));
+      const provider = new FakeAiProvider({ text: JSON.stringify(rubric()) });
+      await new QualityJudgeService(
+        { reserve, settle: jest.fn(async () => ({})) } as never,
+        config,
+        provider,
+      ).judge({
+        jobId: 'job',
+        candidateId: 'candidate',
+        attempt: 1,
+        draft: {},
+        context,
+        media: { picturePlanned: true },
+      });
+      const sent = provider.calls[0].prompt;
+      expect(reserve).toHaveBeenCalledWith(
+        expect.objectContaining({
+          expected: expect.objectContaining({
+            promptTokens: Math.ceil(sent.length / 3),
+          }),
+        }),
+      );
+      expect(
+        estimateQualityJudgePromptTokens(
+          'CANONICAL MECHANIC RULES',
+          undefined,
+          0,
+        ),
+      ).toBeGreaterThanOrEqual(
+        Math.ceil(
+          composeQualityJudgePrompt('CANONICAL MECHANIC RULES', '', {
+            picturePlanned: true,
+          }).length / 3,
+        ),
+      );
+    });
   });
 
   it('enforces additionalProperties: false explicitly on root, scores, and reasons in QUALITY_JUDGE_SCHEMA', () => {

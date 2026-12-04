@@ -412,6 +412,71 @@ describe('a GTA place under القنبلة that reaches review outside the happy
   });
 });
 
+/**
+ * Staging job 6b130eeea5c86bd1e505db0b (video-games/call-of-duty, القنبلة):
+ * 17 of 20 picture questions were advised REJECT as "text-only, no image" —
+ * judged before `planMedia` attached the picture each then received.
+ */
+describe('the judge of a picture question that has no picture yet', () => {
+  const judged = async (
+    rows: Record<string, unknown>[],
+    mechanicKey: string,
+    scopeKey: string,
+  ) => {
+    const judge = jest.fn(async () => ({ recommendation: 'PASS' }));
+    const { service } = build(rows, {}, mechanicKey, { judge });
+    await service.run(job({ mechanicKey, scopeKey }) as never);
+    return judge.mock.calls.map(
+      (call) => (call as unknown as [{ media?: unknown }])[0].media,
+    );
+  };
+  const survivor = (over: Record<string, unknown> = {}) => ({
+    _id: 'c1',
+    candidateId: 'c1',
+    status: 'screened_pass',
+    factVerification: { state: 'SUPPORTED', claims: [] },
+    compatibilityEvaluation: { preDraft: { blockers: [] } },
+    authoring: {
+      assignedSlot: { familyKey: 'equipment', familyModality: 'image' },
+    },
+    draft: { prompt: { ar: 'وش اسم هذي المعدة؟' } },
+    ...over,
+  });
+
+  it('is told the picture is planned', async () => {
+    expect(await judged([survivor()], 'bomb', 'call-of-duty')).toEqual([
+      { picturePlanned: true },
+    ]);
+  });
+
+  it('is not told so for a question with no picture in its contract', async () => {
+    expect(
+      await judged(
+        [survivor({ authoring: { concept: 'c' } })],
+        'read-your-opponent',
+        'arab-media-stars',
+      ),
+    ).toEqual([{ picturePlanned: false }]);
+  });
+
+  it('is not told so when the draft already carries its image', async () => {
+    expect(
+      await judged(
+        [
+          survivor({
+            draft: {
+              prompt: { ar: 'وش اسم هذي المعدة؟' },
+              media: { type: 'image', assets: [{ url: '/uploads/x.jpg' }] },
+            },
+          }),
+        ],
+        'bomb',
+        'call-of-duty',
+      ),
+    ).toEqual([{ picturePlanned: false }]);
+  });
+});
+
 describe('the paid judge and items the engine drew', () => {
   const mayJudge = (row: Record<string, unknown>): boolean =>
     (

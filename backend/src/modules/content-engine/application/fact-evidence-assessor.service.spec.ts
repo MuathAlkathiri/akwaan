@@ -4,6 +4,7 @@ import {
   ASSESSMENT_MAX_OUTPUT_TOKENS,
   ASSESSMENT_PROMPT_TOKENS,
   FactEvidenceAssessorService,
+  namesTitle,
 } from './fact-evidence-assessor.service';
 
 /**
@@ -118,6 +119,222 @@ describe('FactEvidenceAssessorService', () => {
     expect(request.prompt).toContain(
       '"a piece of equipment" for a claimed perk',
     );
+  });
+
+  /**
+   * Staging job 6b130eeea5c86bd1e505db0b passed "Dragunov is a sniper rifle in
+   * Call of Duty: Modern Warfare 2" on pages about Modern Warfare (2019),
+   * Call of Duty 4 and Modern Warfare 3. It is in neither Modern Warfare 2.
+   */
+  describe('a claim that puts its subject in one title', () => {
+    const DRAGUNOV =
+      'Dragunov is a sniper rifle in Call of Duty: Modern Warfare 2.';
+    const WIKI_DRAGUNOV = source(
+      'The Dragunov is a semi-automatic sniper rifle featured in Call of Duty 4: Modern Warfare, Call of Duty: Modern Warfare 3 and Call of Duty: Modern Warfare.',
+      {
+        sourceName: 'Dragunov | Call of Duty Wiki | Fandom',
+        url: 'https://callofduty.fandom.com/wiki/Dragunov',
+      },
+    );
+    const BLUEPRINTS = source(
+      'Every Dragunov sniper rifle blueprint and how to unlock it.',
+      {
+        sourceName:
+          'Dragunov | Weapon Blueprints in COD Modern Warfare and Warzone',
+        url: 'https://example.com/dragunov-blueprints',
+      },
+    );
+    const SUBREDDIT = source(
+      'Honestly the Dragunov is the best sniper rifle in Modern Warfare right now.',
+      {
+        sourceName: 'r/modernwarfare',
+        url: 'https://www.reddit.com/r/modernwarfare/x',
+      },
+    );
+    const FAVELA = source(
+      'Favela is a multiplayer map in Call of Duty: Modern Warfare 2, set in Rio de Janeiro.',
+      {
+        sourceName: 'Favela | Call of Duty Wiki | Fandom',
+        url: 'https://callofduty.fandom.com/wiki/Favela',
+      },
+    );
+
+    it('is not supported by sources that name another Modern Warfare', () => {
+      const { service } = build({});
+      const rows = service.apply(
+        [WIKI_DRAGUNOV, BLUEPRINTS, SUBREDDIT],
+        JSON.stringify({
+          claimTitle: 'Call of Duty: Modern Warfare 2',
+          sources: [
+            {
+              index: 1,
+              relation: 'supports',
+              quote:
+                'The Dragunov is a semi-automatic sniper rifle featured in Call of Duty 4: Modern Warfare',
+            },
+            {
+              index: 2,
+              relation: 'supports',
+              quote: 'Every Dragunov sniper rifle blueprint',
+            },
+            {
+              index: 3,
+              relation: 'supports',
+              quote: 'the Dragunov is the best sniper rifle in Modern Warfare',
+            },
+          ],
+        }),
+        DRAGUNOV,
+      );
+      expect(rows.map((row) => row.relation)).toEqual([
+        'mentions',
+        'mentions',
+        'mentions',
+      ]);
+    });
+
+    it('is supported by a source that names that very title', () => {
+      const { service } = build({});
+      const rows = service.apply(
+        [FAVELA],
+        JSON.stringify({
+          claimTitle: 'Call of Duty: Modern Warfare 2',
+          sources: [
+            {
+              index: 1,
+              relation: 'supports',
+              quote:
+                'Favela is a multiplayer map in Call of Duty: Modern Warfare 2',
+            },
+          ],
+        }),
+        'Favela is a multiplayer map in Call of Duty: Modern Warfare 2.',
+      );
+      expect(rows[0].relation).toBe('supports');
+    });
+
+    it('keeps a contradiction that names another title: Stealth Chopper, Ballistic Knife, Tactical Insertion', () => {
+      const { service } = build({});
+      const cases: Array<[string, RetrievedFactEvidence, string]> = [
+        [
+          CLAIM,
+          WIKI,
+          'a Scorestreak featured in Call of Duty: Black Ops II and Call of Duty: Mobile',
+        ],
+        [
+          'The Ballistic Knife is a throwing knife equipment item in Call of Duty: Modern Warfare 2.',
+          source(
+            'The Ballistic Knife is a weapon featured exclusively in Call of Duty: Black Ops and Call of Duty: Black Ops II.',
+          ),
+          'The Ballistic Knife is a weapon featured exclusively in Call of Duty: Black Ops',
+        ],
+        [
+          'Tactical Insertion is a perk in Call of Duty: Black Ops that spawns the player at a placed beacon.',
+          source(
+            'The Tactical Insertion is a piece of equipment in Call of Duty: Modern Warfare 2 and Call of Duty: Black Ops.',
+          ),
+          'The Tactical Insertion is a piece of equipment',
+        ],
+      ];
+      for (const [claim, row, quote] of cases) {
+        const title = /in (Call of Duty: [A-Za-z0-9 ]+?)(?: that|\.)/.exec(
+          claim,
+        )![1];
+        const [result] = service.apply(
+          [row],
+          JSON.stringify({
+            claimTitle: title,
+            sources: [{ index: 1, relation: 'contradicts', quote }],
+          }),
+          claim,
+        );
+        expect(result.relation).toBe('contradicts');
+      }
+    });
+
+    it('stands no support on a title the claim does not name', () => {
+      const { service } = build({});
+      const [row] = service.apply(
+        [FAVELA],
+        JSON.stringify({
+          claimTitle: 'Call of Duty: Modern Warfare 3',
+          sources: [
+            {
+              index: 1,
+              relation: 'supports',
+              quote:
+                'Favela is a multiplayer map in Call of Duty: Modern Warfare 2',
+            },
+          ],
+        }),
+        'Favela is a multiplayer map in Call of Duty: Modern Warfare 2.',
+      );
+      expect(row.relation).toBe('mentions');
+    });
+
+    it('asks the model for the title and says a series sibling is no support', async () => {
+      const { service, provider } = build({ claimTitle: '', sources: [] });
+      await service.assess({
+        jobId: 'job-1',
+        reservationKey: 'k',
+        claim: DRAGUNOV,
+        evidence: [WIKI_DRAGUNOV],
+      });
+      const request = provider!.generateText.mock.calls[0][0] as {
+        prompt: string;
+        responseSchema: { required: string[] };
+      };
+      expect(request.responseSchema.required).toContain('claimTitle');
+      expect(request.prompt).toContain(
+        'supported only by a source that names THAT title',
+      );
+    });
+
+    it.each([
+      ['Call of Duty: Modern Warfare 2', 'in Modern Warfare 2.', true],
+      [
+        'Call of Duty: Modern Warfare 2',
+        'Call of Duty: Modern Warfare II (2022)',
+        true,
+      ],
+      ['Call of Duty: Modern Warfare 2', 'COD MWII loadout', true],
+      ['Call of Duty: Modern Warfare 2', 'MW2 multiplayer', true],
+      [
+        'Call of Duty: Modern Warfare 2',
+        'Call of Duty: Modern Warfare (2019)',
+        false,
+      ],
+      [
+        'Call of Duty: Modern Warfare 2',
+        'Call of Duty: Modern Warfare 3',
+        false,
+      ],
+      [
+        'Call of Duty: Modern Warfare 2',
+        'Call of Duty 4: Modern Warfare',
+        false,
+      ],
+      [
+        'Call of Duty: Modern Warfare 2',
+        'COD Modern Warfare and Warzone',
+        false,
+      ],
+      ['Call of Duty: Modern Warfare', 'COD Modern Warfare and Warzone', true],
+      ['Call of Duty: Modern Warfare', 'Call of Duty 4: Modern Warfare', false],
+      ['Call of Duty: Modern Warfare', 'Modern Warfare 2', false],
+      ['Call of Duty 4: Modern Warfare', 'Modern Warfare (2019)', false],
+      ['Call of Duty 4: Modern Warfare', 'a CoD4 classic', true],
+      ['Call of Duty: Black Ops', 'Call of Duty: Black Ops II', false],
+      ['Call of Duty: Black Ops 2', 'Call of Duty: Black Ops II', true],
+      ['MW2', 'Modern Warfare 2', true],
+      ['MW2', 'Modern Warfare 3', false],
+      ['MW2', 'Modern Warfare', false],
+      ['Grand Theft Auto V', 'GTA V', true],
+      ['Grand Theft Auto V', 'Grand Theft Auto IV', false],
+      ['Call of Duty: Warzone', "in Call of Duty: Warzone's Buy Station", true],
+    ])('names %s in "%s": %s', (title, text, expected) => {
+      expect(namesTitle(text, title)).toBe(expected);
+    });
   });
 
   it('keeps a verdict only where its quote is really in that source', async () => {
