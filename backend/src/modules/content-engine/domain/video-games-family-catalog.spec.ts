@@ -42,7 +42,13 @@ const MECHANICS = ['marhala', 'read-your-opponent', 'bomb', 'closest'] as const;
  */
 // Opened for retrieval, then paused after review: the retrieved picture
 // leaks the answer. Acquisition stays `retrieve` for when a composer lands.
-const RETRIEVE_PAUSED = new Set(['minecraft/crafting-grid']);
+const RETRIEVE_PAUSED = new Set([
+  'minecraft/crafting-grid',
+  // Staging batches 6b12f9e8 and 6b130b55 (2026-12-04): place pictures were
+  // labelled maps or the wrong scene; runic names were invented, no icons.
+  'god-of-war/place-and-map',
+  'god-of-war/runic-attacks',
+]);
 
 const RETRIEVE_OPENED = new Set([
   'call-of-duty/place-and-map',
@@ -51,11 +57,9 @@ const RETRIEVE_OPENED = new Set([
   'call-of-duty/killstreak-recognition',
   'call-of-duty/warzone-buy-station',
   'call-of-duty/zombies-lab',
-  'god-of-war/place-and-map',
   'god-of-war/visual-recognition',
   'god-of-war/hidden-boss',
   'god-of-war/required-weapon',
-  'god-of-war/runic-attacks',
   'gta/place-and-map',
   'gta/visual-recognition',
   'gta/mission-memory',
@@ -325,7 +329,7 @@ describe('approved Video Games family catalogs', () => {
     }
   });
 
-  it('draws runic-attacks for the bomb on its icon angle only', () => {
+  it('keeps runic-attacks out of the bomb until its names are sourced', () => {
     const source = `${BASE}/god-of-war/KNOWLEDGE.md`;
     const families = parseFamilyBlock(
       readFileSync(resolve(ROOT, source), 'utf8'),
@@ -335,27 +339,23 @@ describe('approved Video Games family catalogs', () => {
     const runic = families.filter(
       (family) => family.familyKey === 'runic-attacks',
     );
-    const result = allocateCreativeSlots({
-      worldKey: 'video-games',
-      scopeKey: 'god-of-war',
-      mechanicKey: 'bomb',
-      count: 6,
-      difficultyQuotas: { medium: 6 },
-      catalog: {
-        version: 1,
+    expect(() =>
+      allocateCreativeSlots({
         worldKey: 'video-games',
         scopeKey: 'god-of-war',
-        families: runic,
-        digest: computeFamilyCatalogDigest(runic),
-        structuredSources: [source],
-      },
-      seed: 'runic-icon',
-    });
-    expect(result.slots).toHaveLength(6);
-    for (const slot of result.slots) {
-      expect(slot.familyKey).toBe('runic-attacks');
-      expect(slot.variantKey).toBe('icon');
-    }
+        mechanicKey: 'bomb',
+        count: 6,
+        difficultyQuotas: { medium: 6 },
+        catalog: {
+          version: 1,
+          worldKey: 'video-games',
+          scopeKey: 'god-of-war',
+          families: runic,
+          digest: computeFamilyCatalogDigest(runic),
+          structuredSources: [source],
+        },
+      } as Parameters<typeof allocateCreativeSlots>[0]),
+    ).toThrow(/NO_COMPATIBLE_FAMILIES_FOR_MECHANIC/);
   });
 
   it('opens the three FC families Gate 1 approved, one home each (D-114)', () => {
