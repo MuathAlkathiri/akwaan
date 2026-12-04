@@ -52,6 +52,8 @@ import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import { ResolvedAuthoringContext } from './authoring-context.service';
 import { ComposedVisualService } from './composed-visual.service';
 import { FcCardQuestionService } from './fc-card-question.service';
+import { SourcedNumberQuestionService } from './sourced-number-question.service';
+import { sourcedNumberFamilyOf } from '../domain/sourced-numbers';
 import { isFcCardFamily } from '../domain/fc-card-angles';
 import { isComposedFamily } from '../domain/composed-visuals';
 import { EngineBudgetService } from './engine-budget.service';
@@ -1139,6 +1141,11 @@ export interface GenerateInput {
   generationPlan?: GenerationPlan | null;
   /** Prompts already in this Scope's library; see `formatExistingContent`. */
   existingPrompts?: readonly string[];
+  /**
+   * `metadata.entityId` of what the library already holds, so a number taken
+   * from a dataset is not asked again in a later batch.
+   */
+  existingEntityIds?: readonly string[];
 }
 export const EXISTING_CONTENT_MAX_ITEMS = 80;
 export const EXISTING_CONTENT_MAX_CHARS = 160;
@@ -1513,6 +1520,7 @@ export class CandidateGeneratorService {
     private readonly provider?: AiProvider,
     @Optional() private readonly composedVisuals?: ComposedVisualService,
     @Optional() private readonly fcCards?: FcCardQuestionService,
+    @Optional() private readonly sourcedNumbers?: SourcedNumberQuestionService,
   ) {}
   maxBatchSize(): number {
     return resolveMaxBatchSize(this.config);
@@ -1684,11 +1692,49 @@ export class CandidateGeneratorService {
         `no FC27 card fits slot(s) ${fc.unplanned.join(', ')} — the deck is empty, its layers are not stored, or the angle is not approved to generate`,
       );
     }
+    // «مين أقرب» numbers from a sourced dataset (GTA prices): the engine
+    // picks the record and the answer before the model is asked, exactly as
+    // for an FC card, so no number is ever the model's.
+    const hasSourcedSlots = fcSlots.some((slot) =>
+      sourcedNumberFamilyOf(
+        input.context.scopeKey,
+        slot?.familyKey,
+        input.context.mechanicKey,
+      ),
+    );
+    if (hasSourcedSlots && !this.sourcedNumbers) {
+      throw new CandidateParseError(
+        'SOURCED_NUMBERS_NOT_CONFIGURED',
+        'a family whose numbers come from a dataset was planned and no sourced-number service is bound',
+      );
+    }
+    const sourced =
+      hasSourcedSlots && this.sourcedNumbers
+        ? this.sourcedNumbers.planBatch({
+            jobId: input.jobId,
+            mechanicKey: input.context.mechanicKey,
+            scopeKey: input.context.scopeKey,
+            slots: fcSlots,
+            usedEntityIds: input.existingEntityIds,
+          })
+        : { plans: new Map(), unplanned: [] as number[] };
+    if (sourced.unplanned.length) {
+      throw new CandidateParseError(
+        'SOURCED_NUMBERS_EXHAUSTED',
+        `no unused verified record fits slot(s) ${sourced.unplanned.join(', ')} — the dataset is missing, holds no verified record for the template, or every one is already in the library`,
+      );
+    }
     const promptPlan =
-      fc.plans.size && input.generationPlan?.slots
+      (fc.plans.size || sourced.plans.size) && input.generationPlan?.slots
         ? {
             ...input.generationPlan,
             slots: input.generationPlan.slots.map((slot, ordinal) => {
+              const numbers = sourced.plans.get(ordinal);
+              if (numbers)
+                return {
+                  ...slot,
+                  creativeAngle: `${slot.creativeAngle}\n    ${this.sourcedNumbers!.brief(numbers)}`,
+                };
               const plan = fc.plans.get(ordinal);
               if (!plan) return slot;
               // The card is drawn by the engine: no picture to name, so the
@@ -1872,9 +1918,10 @@ export class CandidateGeneratorService {
                   : -1,
               )
               .filter((ordinal) => ordinal >= 0)
-              .concat([...fc.plans.keys()]),
+              .concat([...fc.plans.keys()])
+              .concat([...sourced.plans.keys()]),
           ),
-          rawOrdinals: new Set(fc.plans.keys()),
+          rawOrdinals: new Set([...fc.plans.keys(), ...sourced.plans.keys()]),
         });
     if (input.context.mechanicKey === MARHALA_SLUG) {
       const quotas =
@@ -1970,6 +2017,16 @@ export class CandidateGeneratorService {
             mediaReviewRevision: composed.mediaReviewRevision ?? 1,
           };
         }
+      }
+      const sourcedPlan = sourced.plans.get(ordinal);
+      if (sourcedPlan && this.sourcedNumbers) {
+        const built = this.sourcedNumbers.build({
+          plan: sourcedPlan,
+          raw: parsed[ordinal].raw,
+        });
+        draft = built.draft;
+        factualClaims = built.factualClaims;
+        authoring = built.authoring as CandidateAuthoring;
       }
       const fcPlan = fc.plans.get(ordinal);
       if (fcPlan && this.fcCards) {

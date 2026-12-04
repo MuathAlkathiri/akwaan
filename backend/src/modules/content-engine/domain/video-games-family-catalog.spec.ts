@@ -292,9 +292,11 @@ describe('approved Video Games family catalogs', () => {
         new Set(familyKeys),
       );
       if (familyKeys.length === 1) {
+        // GTA runs one template until Data verifies more (sourced numbers:
+        // vehicle-performance and world-measure are paused).
         expect(
           new Set(result.slots.slice(0, 3).map((slot) => slot.variantKey)).size,
-        ).toBe(3);
+        ).toBe(scope === 'gta' ? 1 : 3);
       }
       for (const slot of result.slots) {
         const family = families.find(
