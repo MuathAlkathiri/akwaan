@@ -164,6 +164,10 @@ export const RAKKIBHA_TIMER_SECONDS = 135;
  * under the legacy ChallengeType slug `distributed-information`, so both are
  * listed. To switch it back on, delete its two entries here and the matching
  * entries in the frontend's `RETIRED_MECHANIC_KEYS` (challenge-identity.ts).
+ * The flip does not restore three hand-edited spots; put ركّبها back there too
+ * if the product still wants it: `frontend/src/app/worlds/page.tsx:28` (the
+ * signature sentence), `how-to-play-details.tsx:292` (the same sentence), and
+ * `product-visuals.tsx:38` (the mockup tile, now اكشفني).
  */
 export const RETIRED_MECHANIC_SLUGS: readonly string[] = [
   // ركّبها, retired 2026-12-05.

@@ -70,6 +70,10 @@ export function challengeIcon(challengeKey: string | undefined): LucideIcon {
  * under the legacy ChallengeType slug `distributed-information`, so both are
  * listed. To switch it back on, delete its two entries here and the matching
  * entries in the backend's `RETIRED_MECHANIC_SLUGS` (world-content.constants.ts).
+ * The flip does not restore three hand-edited spots; put ركّبها back there too
+ * if the product still wants it: `src/app/worlds/page.tsx:28` (the signature
+ * sentence), `how-to-play-details.tsx:292` (the same sentence), and
+ * `product-visuals.tsx:38` (the mockup tile, now اكشفني).
  */
 export const RETIRED_MECHANIC_KEYS: readonly string[] = [
   // ركّبها, retired 2026-12-05.
