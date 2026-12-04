@@ -5,6 +5,8 @@ import {
   Users,
   Network,
   Gift,
+  MessageSquareIcon,
+  SpellCheck,
 } from "lucide-react";
 import { LucideIcon } from "lucide-react";
 
@@ -41,6 +43,22 @@ export const adminNavigation: AdminNavigationItem[] = [
     showOnDashboard: true,
     dashboardTitle: "محرّك المحتوى",
     dashboardDescription: "مراجعة المرشحات واعتمادها كمسودات فقط.",
+  },
+  {
+    label: "ملاحظات اللاعبين",
+    href: "/admin/player-feedback",
+    icon: MessageSquareIcon,
+    showOnDashboard: true,
+    dashboardTitle: "ملاحظات اللاعبين",
+    dashboardDescription: "الأسئلة اللي بلّغ عنها اللاعبين إن فيها غلط، واللي عجبتهم.",
+  },
+  {
+    label: "الإجابات البديلة",
+    href: "/admin/answer-aliases",
+    icon: SpellCheck,
+    showOnDashboard: true,
+    dashboardTitle: "الإجابات البديلة",
+    dashboardDescription: "طرق كتابة ثانية لنفس الإجابة تنحسب صح.",
   },
   {
     label: "المستخدمين",
