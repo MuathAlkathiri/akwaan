@@ -7,6 +7,10 @@ import {
   STUCK_MATCH_MINUTES,
   type OverviewWindows,
 } from '../../admin-overview/domain/overview';
+import {
+  PLAYERS_LEFT_THRESHOLD,
+  type WorldPlayersLeft,
+} from '../../admin-overview/domain/activity';
 import type {
   AccountMatchTotals,
   MatchFilter,
@@ -15,6 +19,7 @@ import type {
 } from '../../admin-overview/domain/activity';
 import { MatchStatus } from '../domain/match.constants';
 import { MatchDocument } from './match.schema';
+import { WorldRemainingDocument } from './world-remaining.schema';
 
 /** The collection the live-session module writes; read here for the owner only. */
 const LIVE_SESSIONS = 'live_game_sessions';
@@ -43,7 +48,56 @@ export class MatchStatsReader {
   constructor(
     @InjectModel(MatchDocument.name)
     private readonly matches: Model<MatchDocument>,
+    @InjectModel(WorldRemainingDocument.name)
+    private readonly remaining: Model<WorldRemainingDocument>,
   ) {}
+
+  /**
+   * Per World, how many players are close to having seen all of it. Read from
+   * the per-account summary the home page keeps, so it is one grouped scan of
+   * a small collection; a summary can lag the catalogue by a rebuild.
+   */
+  async playersLeft(excludeAccountIds: string[]): Promise<WorldPlayersLeft[]> {
+    const rows = await this.remaining
+      .aggregate<WorldPlayersLeft & { _id: string }>([
+        { $match: { accountId: { $nin: excludeAccountIds } } },
+        {
+          $group: {
+            _id: '$worldId',
+            players: { $sum: 1 },
+            runningLow: {
+              $sum: {
+                $cond: [
+                  {
+                    $and: [
+                      { $gt: ['$remaining', 0] },
+                      { $lt: ['$remaining', PLAYERS_LEFT_THRESHOLD] },
+                    ],
+                  },
+                  1,
+                  0,
+                ],
+              },
+            },
+            outOfQuestions: {
+              $sum: { $cond: [{ $lte: ['$remaining', 0] }, 1, 0] },
+            },
+            lowestRemaining: { $min: '$remaining' },
+            totalReady: { $max: '$totalReady' },
+          },
+        },
+        { $sort: { _id: 1 } },
+      ])
+      .exec();
+    return rows.map(({ _id, ...row }) => ({
+      worldId: String(_id),
+      players: row.players,
+      runningLow: row.runningLow,
+      outOfQuestions: row.outOfQuestions,
+      lowestRemaining: row.lowestRemaining ?? null,
+      totalReady: row.totalReady ?? 0,
+    }));
+  }
 
   async read(
     windows: OverviewWindows,

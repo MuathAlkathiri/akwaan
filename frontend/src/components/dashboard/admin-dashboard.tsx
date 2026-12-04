@@ -34,6 +34,12 @@ import type { World } from "@/features/world-management/types";
 import { cn } from "@/lib/utils";
 
 import { TrendBars } from "./trend-bars";
+import {
+  playersLeftAttention,
+  playersLeftLabel,
+  usePlayersLeft,
+  type WorldPlayersLeft,
+} from "@/features/dashboard/players-left";
 
 /** Read-only: the dashboard lists, it never changes anything. */
 const useAwaitingReview = () =>
@@ -47,11 +53,14 @@ export function AdminDashboard() {
   const overview = useAdminOverview();
   const worlds = useWorlds();
   const review = useAwaitingReview();
+  const playersLeft = usePlayersLeft();
+  const worldName = (id: string) => worlds.data?.find((world) => world.id === id)?.name;
 
   const summary = worlds.data ? summarizeWorlds(worlds.data) : undefined;
   const attention = [
     ...(overview.data ? overviewAttention(overview.data) : []),
     ...(worlds.data ? attentionItems(worlds.data, review.data) : []),
+    ...(playersLeft.data && worlds.data ? playersLeftAttention(playersLeft.data, worldName) : []),
   ];
   const failed = [overview, worlds, review].filter((query) => query.isError);
   const data = overview.data;
@@ -180,7 +189,11 @@ export function AdminDashboard() {
         ) : (
           <ul className="grid gap-x-8 lg:grid-cols-2">
             {worldsForList(worlds.data ?? []).map((world) => (
-              <WorldRow key={world.id} world={world} />
+              <WorldRow
+                key={world.id}
+                world={world}
+                playersLeft={playersLeft.data?.worlds.find((row) => row.worldId === world.id)}
+              />
             ))}
           </ul>
         )}
@@ -281,7 +294,8 @@ export function StatCard({
 const worldInitial = (name: string) =>
   name.replace(/^عالم\s+/, "").replace(/^ال/, "").charAt(0);
 
-function WorldRow({ world }: { world: World }) {
+function WorldRow({ world, playersLeft }: { world: World; playersLeft?: WorldPlayersLeft }) {
+  const short = playersLeftLabel(playersLeft);
   const status = WORLD_STATUS[world.status];
   const readiness = READINESS[world.readiness.readiness];
   return (
@@ -300,6 +314,11 @@ function WorldRow({ world }: { world: World }) {
       <span className="w-20 text-end text-caption text-brand-slate">
         {world.contentItemCount} عنصر
       </span>
+      {short && (
+        <span className="basis-full ps-12 text-caption font-semibold text-brand-bronze" data-testid="world-players-left">
+          {short}
+        </span>
+      )}
     </li>
   );
 }

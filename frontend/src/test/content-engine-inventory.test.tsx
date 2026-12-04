@@ -305,7 +305,7 @@ describe("inventory table", () => {
       ["bl", null],
     ]);
     expect(model.scopes[0].cells.has("closest")).toBe(false);
-    expect(model.summary).toEqual({ empty: 2, awaitingReview: 4, running: 1, failed: 0, stalled: 0 });
+    expect(model.summary).toEqual({ empty: 2, short: 2, awaitingReview: 4, running: 1, failed: 0, stalled: 0 });
   });
 
   it("shows each cell's count and state, a dash where the engine cannot generate, and the World's summary", async () => {
@@ -330,8 +330,16 @@ describe("inventory table", () => {
     expect(summary).toHaveTextContent("١ خانة فاضية");
     expect(summary).toHaveTextContent("١ يولّد الحين");
     expect(summary).toHaveTextContent("١ فشل");
+    expect(summary).toHaveTextContent("٢ خانة تحت ٦٠");
+    expect(screen.getByTestId("inventory-cell-anime/aot/closest")).toHaveTextContent("ناقص · الهدف ٦٠");
     fireEvent.click(within(summary).getByTestId("inventory-summary-review"));
     expect(onOpenReview).toHaveBeenCalledWith({ worldKey: "anime", scopeKey: "", jobId: "" });
+  });
+
+  it("measures a cell against the target of 60, not just against zero", async () => {
+    const { cellLevel, CELL_TARGET } = await import("@/features/content-engine-review/inventory-matrix");
+    expect(CELL_TARGET).toBe(60);
+    expect([null, 0, 1, 59, 60, 200].map(cellLevel)).toEqual(["unknown", "empty", "short", "short", "enough", "enough"]);
   });
 
   it("opens one cell at a time and closes it on a second press", async () => {
