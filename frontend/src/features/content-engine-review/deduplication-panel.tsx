@@ -56,32 +56,32 @@ export function DeduplicationPanel({
   const getStatusIcon = () => {
     switch (summary.category) {
       case "proven_duplicate":
-        return <ShieldAlert className="size-5 shrink-0 text-rose-600" />;
+        return <ShieldAlert className="size-5 shrink-0 text-brand-navy" />;
       case "incomplete_verification":
-        return <AlertTriangle className="size-5 shrink-0 text-orange-600" />;
+        return <AlertTriangle className="size-5 shrink-0 text-brand-bronze" />;
       case "potential_overlap":
-        return <AlertTriangle className="size-5 shrink-0 text-amber-600" />;
+        return <AlertTriangle className="size-5 shrink-0 text-brand-bronze" />;
       case "inconclusive":
         return <Info className="size-5 shrink-0 text-slate-500" />;
       case "clean":
       default:
-        return <ShieldCheck className="size-5 shrink-0 text-emerald-600" />;
+        return <ShieldCheck className="size-5 shrink-0 text-brand-navy" />;
     }
   };
 
   const getCardBorderClass = () => {
     switch (summary.category) {
       case "proven_duplicate":
-        return "border-rose-300 bg-rose-50/50";
+        return "border-brand-navy bg-brand-coral-tint";
       case "incomplete_verification":
-        return "border-orange-300 bg-orange-50/50";
+        return "border-brand-gold bg-brand-gold-tint";
       case "potential_overlap":
-        return "border-amber-300 bg-amber-50/50";
+        return "border-brand-gold bg-brand-gold-tint";
       case "inconclusive":
         return "border-slate-300 bg-slate-50/60";
       case "clean":
       default:
-        return "border-emerald-200 bg-emerald-50/40";
+        return "border-brand-navy bg-brand-mint-tint";
     }
   };
 
@@ -127,7 +127,7 @@ export function DeduplicationPanel({
             className="h-8 gap-1.5 px-3 text-xs bg-white/90 hover:bg-white"
           >
             <RefreshCw
-              className={`size-3.5 ${isRescreening ? "animate-spin text-amber-600" : ""}`}
+              className={`size-3.5 ${isRescreening ? "animate-spin text-brand-bronze" : ""}`}
             />
             {isRescreening ? "جارٍ الفحص..." : "إعادة فحص التكرار"}
           </Button>
@@ -211,15 +211,15 @@ export function DeduplicationPanel({
           className="mt-3 pt-3 border-t border-border/60 space-y-2.5"
         >
           {summary.incompleteFindings.length > 0 && (
-            <div className="rounded-lg border border-orange-200 bg-orange-100/60 p-2.5 space-y-1">
-              <span className="font-semibold text-orange-950 block">
+            <div className="rounded-lg border border-brand-gold bg-brand-gold-tint p-2.5 space-y-1">
+              <span className="font-semibold text-brand-bronze block">
                 ملاحظات التحقق التاريخي غير المكتمل:
               </span>
               {summary.incompleteFindings.map((finding) => (
                 <div
                   key={finding.code}
                   data-testid={`incomplete-finding-${finding.code}`}
-                  className="text-orange-900 text-[11px] leading-relaxed"
+                  className="text-brand-bronze text-[11px] leading-relaxed"
                 >
                   <span className="font-mono font-bold me-1.5">
                     [{finding.code}]
@@ -344,23 +344,23 @@ function OverlapAcknowledgmentList({
     <section
       data-testid="overlap-acknowledgment-list"
       aria-labelledby="overlap-acknowledgment-heading"
-      className="mt-3 space-y-2.5 border-t border-amber-200/80 pt-3"
+      className="mt-3 space-y-2.5 border-t border-brand-gold pt-3"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-1.5">
         <h4
           id="overlap-acknowledgment-heading"
-          className="text-xs font-bold text-amber-950"
+          className="text-xs font-bold text-brand-bronze"
         >
-          إقرار المراجع بشبهات التقاطع (Overlap acknowledgment)
+          إقرار المراجع بشبهات التقاطع
         </h4>
         <span
           data-testid="overlap-acknowledgment-progress"
-          className="text-[11px] font-medium text-amber-900"
+          className="text-[11px] font-medium text-brand-bronze"
         >
           {done} / {requirements.length} مُقَرّ
         </span>
       </div>
-      <p className="text-[11px] leading-relaxed text-amber-900">
+      <p className="text-[11px] leading-relaxed text-brand-bronze">
         راجع كل تقاطع أدناه وأقرّ به منفرداً. لا يُفعَّل الاعتماد إلا بعد
         الإقرار بجميع التحذيرات الحالية، وأي دليل جديد أو متغيّر يتطلب إقراراً
         جديداً.
@@ -369,7 +369,7 @@ function OverlapAcknowledgmentList({
         <p
           role="status"
           data-testid="overlap-evidence-refreshed"
-          className="rounded-md border border-amber-300 bg-amber-100 px-2.5 py-1.5 text-[11px] font-medium text-amber-950"
+          className="rounded-md border border-brand-gold bg-brand-gold-tint px-2.5 py-1.5 text-[11px] font-medium text-brand-bronze"
         >
           تغيّرت أدلة التقاطع على الخادم منذ آخر عرض. القائمة أدناه هي الأدلة
           الحالية كما أعادها الخادم؛ أُلغي الإقرار بكل ما لم يعد مطابقاً.
@@ -385,8 +385,8 @@ function OverlapAcknowledgmentList({
               data-testid={`overlap-requirement-${requirement.referenceId}`}
               className={`rounded-lg border p-3 shadow-xs ${
                 checked
-                  ? "border-emerald-300 bg-emerald-50/70"
-                  : "border-amber-300 bg-white/95"
+                  ? "border-brand-navy bg-brand-mint-tint"
+                  : "border-brand-gold bg-white/95"
               }`}
             >
               <OverlapComparison
@@ -447,7 +447,7 @@ function OverlapAcknowledgmentList({
                   className="cursor-pointer text-xs font-medium leading-relaxed text-foreground"
                 >
                   أقرّ بأنني راجعت هذا التقاطع وأن المرشح يقدّم تحدياً مختلفاً
-                  بما يكفي (I acknowledge this overlap)
+                  بما يكفي
                 </label>
               </div>
             </li>

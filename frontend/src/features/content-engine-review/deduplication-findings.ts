@@ -96,10 +96,10 @@ export interface OverlapRequirement {
 }
 
 const REFERENCE_KIND_LABELS_AR: Record<string, string> = {
-  CANONICAL_READY: "سؤال جاهز منشور (READY ContentItem)",
-  CANONICAL_DRAFT: "مسودة قانونية (DRAFT ContentItem)",
-  APPROVED_CANDIDATE: "مرشح معتمد لم يُنشر بعد (Approved Candidate)",
-  BATCH_CANDIDATE: "مرشح آخر في الدفعة نفسها (Batch Candidate)",
+  CANONICAL_READY: "سؤال جاهز منشور",
+  CANONICAL_DRAFT: "مسودة قانونية",
+  APPROVED_CANDIDATE: "مرشح معتمد لم يُنشر بعد",
+  BATCH_CANDIDATE: "مرشح آخر في الدفعة نفسها",
 };
 
 export const referenceKindLabelAr = (kind: string) =>
@@ -286,34 +286,34 @@ export function parseDeduplicationMatch(finding: FindingItem): ParsedDeduplicati
     category = "proven_duplicate";
     if (code === "DUPLICATE_HISTORICAL_CONTENT") {
       sourceType = "canonical_ready";
-      sourceLabelAr = "محتوى جاهز معتمد (READY)";
+      sourceLabelAr = "محتوى جاهز معتمد";
     } else if (code === "DUPLICATE_HISTORICAL_DRAFT") {
       sourceType = "canonical_draft";
-      sourceLabelAr = "مسودة قانونية سابقة (DRAFT)";
+      sourceLabelAr = "مسودة قانونية سابقة";
     } else if (code === "DUPLICATE_APPROVED_CANDIDATE") {
       sourceType = "approved_candidate";
-      sourceLabelAr = "مرشح معتمد سابق (Approved Candidate)";
+      sourceLabelAr = "مرشح معتمد سابق";
     } else {
       sourceType = "current_batch";
-      sourceLabelAr = "الدفعة الحالية (In-Batch)";
+      sourceLabelAr = "الدفعة الحالية";
     }
   } else if ((POTENTIAL_OVERLAP_CODES as readonly string[]).includes(code)) {
     category = "potential_overlap";
     if (code === "POTENTIAL_OVERLAP_HISTORICAL_CONTENT") {
       sourceType = "canonical_ready";
-      sourceLabelAr = "محتوى جاهز معتمد (READY)";
+      sourceLabelAr = "محتوى جاهز معتمد";
     } else if (code === "POTENTIAL_OVERLAP_HISTORICAL_DRAFT") {
       sourceType = "canonical_draft";
-      sourceLabelAr = "مسودة قانونية سابقة (DRAFT)";
+      sourceLabelAr = "مسودة قانونية سابقة";
     } else if (code === "POTENTIAL_OVERLAP_APPROVED_CANDIDATE") {
       sourceType = "approved_candidate";
-      sourceLabelAr = "مرشح معتمد سابق (Approved Candidate)";
+      sourceLabelAr = "مرشح معتمد سابق";
     } else if (code === "CROSS_SCOPE_ADVISORY") {
       sourceType = "cross_scope";
-      sourceLabelAr = "نطاق آخر (Cross-Scope Advisory)";
+      sourceLabelAr = "نطاق آخر";
     } else {
       sourceType = "current_batch";
-      sourceLabelAr = "الدفعة الحالية (In-Batch Overlap)";
+      sourceLabelAr = "الدفعة الحالية";
     }
   } else if ((INCOMPLETE_HISTORICAL_CODES as readonly string[]).includes(code)) {
     category = "incomplete_verification";
@@ -380,7 +380,7 @@ export function parseDeduplicationMatch(finding: FindingItem): ParsedDeduplicati
 }
 
 const NEUTRAL_BADGE_CLASS =
-  "border-slate-300 bg-slate-100 text-slate-700 font-medium";
+  "border-brand-mist bg-brand-lavender text-brand-slate font-medium";
 
 /**
  * The candidate-list badge for a summary. Derived from the same classification
@@ -456,7 +456,7 @@ function classifyDeduplication(
       statusLabelAr: "تكرار مثبت — الاعتماد محظور",
       statusDescriptionAr:
         "تم رصد تطابق تام في الهوية التنافسية أو المعرفية مع محتوى سابق أو مرشح آخر في الدفعة. لا يمكن اعتماد هذا المرشح دون تعديل جوهري.",
-      badgeClass: "border-rose-300 bg-rose-100 text-rose-900 font-semibold",
+      badgeClass: "border-brand-navy bg-brand-coral text-brand-navy font-semibold",
       isApprovalBlocked: true,
       isIncomplete,
       hasProvenDuplicate: true,
@@ -473,7 +473,7 @@ function classifyDeduplication(
       statusLabelAr: "تحقق تاريخي غير مكتمل — الاعتماد محظور",
       statusDescriptionAr:
         "تعذر استكمال فحص التكرار ضد كامل السجل التاريخي للنطاق. يجب إعادة الفحص بعد توفر سجل النطاق قبل السماح بالاعتماد البشري.",
-      badgeClass: "border-orange-300 bg-orange-100 text-orange-900 font-semibold",
+      badgeClass: "border-brand-gold bg-brand-gold-tint text-brand-bronze font-semibold",
       isApprovalBlocked: true,
       isIncomplete: true,
       hasProvenDuplicate: false,
@@ -490,7 +490,7 @@ function classifyDeduplication(
       statusLabelAr: "شبهة تقاطع غير قابلة للتحقق — الاعتماد محظور",
       statusDescriptionAr:
         "توجد شبهة تقاطع محفوظة لا تحدد العنصر المرجعي الذي قورنت به، فلا يمكن الإقرار بها. أعد فحص التكرار: يعيد الخادم المقارنة بأدلة حديثة، وإن تعذر ذلك يبقى الاعتماد محظوراً.",
-      badgeClass: "border-rose-300 bg-rose-100 text-rose-900 font-semibold",
+      badgeClass: "border-brand-navy bg-brand-coral text-brand-navy font-semibold",
       isApprovalBlocked: true,
       isIncomplete: false,
       hasProvenDuplicate: false,
@@ -507,7 +507,7 @@ function classifyDeduplication(
       statusLabelAr: "شبهة تقاطع — تتطلب إقراراً صريحاً من المراجع",
       statusDescriptionAr:
         "يوجد تشابه جزئي أو تقاطع معرفي مع محتوى سابق. لا يُعتمد المرشح إلا بعد أن يقرّ المراجع صراحةً بكل تحذير على حدة؛ عرض التحذير وحده لا يُعد إقراراً.",
-      badgeClass: "border-amber-300 bg-amber-100 text-amber-900 font-semibold",
+      badgeClass: "border-brand-gold bg-brand-gold-tint text-brand-bronze font-semibold",
       isApprovalBlocked: false,
       isIncomplete: false,
       hasProvenDuplicate: false,
@@ -525,7 +525,7 @@ function classifyDeduplication(
       statusLabelAr: "تنبيه تقاطع مع نطاق آخر — للاطلاع",
       statusDescriptionAr:
         "رُصد تشابه مع محتوى في نطاق آخر. هذا تنبيه للاطلاع فقط ولا يمنع الاعتماد ولا يتطلب إقراراً.",
-      badgeClass: "border-sky-300 bg-sky-100 text-sky-900 font-medium",
+      badgeClass: "border-brand-mist bg-brand-lavender text-brand-plum font-medium",
       isApprovalBlocked: false,
       isIncomplete: false,
       hasProvenDuplicate: false,
@@ -558,7 +558,7 @@ function classifyDeduplication(
     statusLabelAr: "لم يتم رصد تكرار ضمن النطاق المفحوص",
     statusDescriptionAr:
       "تم فحص المرشح ومقارنة هويته بنجاح ضمن النطاق المفحوص وسجل الدفعة الحالية دون رصد تكرار. لا يعني ذلك تفرداً مطلقاً خارج هذا النطاق.",
-    badgeClass: "border-emerald-300 bg-emerald-100 text-emerald-900 font-medium",
+    badgeClass: "border-brand-navy bg-brand-mint text-brand-navy font-medium",
     isApprovalBlocked: false,
     isIncomplete: false,
     hasProvenDuplicate: false,

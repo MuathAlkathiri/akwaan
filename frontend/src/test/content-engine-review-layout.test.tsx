@@ -4,7 +4,10 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as api from "@/features/content-engine-review/api";
-import { ContentEngineReviewWorkspace } from "@/features/content-engine-review/content-engine-review-workspace";
+import {
+  ContentEngineReviewWorkspace,
+  QUALITY_SCORE_LABEL,
+} from "@/features/content-engine-review/content-engine-review-workspace";
 import type { ReviewCandidate, ScreenFinding } from "@/features/content-engine-review/types";
 
 /**
@@ -139,7 +142,7 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     await openReview();
     fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
     expect(await screen.findByTestId("candidate-marhala-difficulty")).toHaveTextContent(
-      "صعب (Hard)",
+      "صعب",
     );
     expect(screen.getByTestId("candidate-marhala-difficulty")).toHaveTextContent(
       "يتطلب معرفة تفاصيل القصة.",
@@ -1285,9 +1288,9 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
 
   describe("decision bar and Approve agree (assessment-first approval)", () => {
     const NEEDS_SAVE = "يجب حفظ التقييم البشري (الحقائق والجودة) للنسخة الحالية قبل الاعتماد.";
-    const COMPATIBILITY = "يوجد تعارض في التوافق مع المحتوى القانوني (Compatibility Blockers).";
+    const COMPATIBILITY = "يوجد تعارض في التوافق مع المحتوى القانوني.";
     const AUTO_CONTRADICTED =
-      "التحقق الآلي وجد تناقضًا مع المصادر (CONTRADICTED)؛ لا يمكن اعتماد المرشح كـ SUPPORTED مباشرة.";
+      "التحقق الآلي وجد تناقضًا مع المصادر؛ لا يمكن اعتماد المرشح كـ SUPPORTED مباشرة.";
     const eligibilityWith = (approvalBlockers: string[]) => ({
       assessmentCurrent: false,
       assessmentStale: false,
@@ -1306,10 +1309,10 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     const expectAgreement = () =>
       expect(approveEnabled()).toBe(summary().includes("جاهز للاعتماد."));
     const fillAssessment = () => {
-      fireEvent.change(screen.getByLabelText("factual state"), { target: { value: "SUPPORTED" } });
+      fireEvent.change(screen.getByLabelText("حالة التحقق الواقعي"), { target: { value: "SUPPORTED" } });
       fireEvent.change(screen.getByPlaceholderText("تفسير التحقق الواقعي (مطلوب)"), { target: { value: "موثق" } });
-      for (const key of ["correctness", "mechanicFit", "clarity", "multiplayerFit", "originality"]) {
-        fireEvent.change(screen.getByLabelText(key), { target: { value: "4" } });
+      for (const label of Object.values(QUALITY_SCORE_LABEL)) {
+        fireEvent.change(screen.getByLabelText(label), { target: { value: "4" } });
       }
       fireEvent.change(screen.getByPlaceholderText("شرح معيار الجودة (مطلوب)"), { target: { value: "جيد" } });
       fireEvent.change(screen.getByPlaceholderText(/تفسير القرار/), { target: { value: "قرار" } });
@@ -1352,7 +1355,7 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
         } as never),
       );
       fillAssessment();
-      expect(summary()).toContain("Compatibility Blockers");
+      expect(summary()).toContain(COMPATIBILITY);
       expect(summary()).not.toContain("يجب حفظ التقييم");
       expect(approveEnabled()).toBe(false);
       expectAgreement();
@@ -1372,7 +1375,7 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
 
       // The reviewer changes the assessment: the combined action will replace
       // it and the server re-checks, so Approve must be reachable (no deadlock).
-      fireEvent.change(screen.getByLabelText("factual state"), { target: { value: "UNSUPPORTED" } });
+      fireEvent.change(screen.getByLabelText("حالة التحقق الواقعي"), { target: { value: "UNSUPPORTED" } });
       fireEvent.change(screen.getByLabelText("factual override code"), {
         target: { value: "CLAIM_NOT_ANSWER_CRITICAL" },
       });
