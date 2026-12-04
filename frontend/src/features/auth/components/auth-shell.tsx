@@ -56,7 +56,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
         </Link>
         <Link
           href="/how-to-play"
-          className="inline-flex min-h-11 items-center text-base font-bold text-brand-navy no-underline hover:text-brand-bronze"
+          className="inline-flex min-h-11 items-center text-body font-bold text-brand-navy no-underline hover:text-brand-bronze"
         >
           كيف تلعب
         </Link>
@@ -93,7 +93,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
             {REASONS.map((reason) => (
               <li
                 key={reason}
-                className="flex items-center gap-3 text-base font-semibold text-brand-navy sm:text-lg"
+                className="flex items-center gap-3 text-lead font-semibold text-brand-navy"
               >
                 <span
                   aria-hidden

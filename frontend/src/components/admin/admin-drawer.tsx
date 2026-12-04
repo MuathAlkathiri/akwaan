@@ -75,7 +75,7 @@ export function AdminDrawer({
     <>
       <header className="flex shrink-0 items-center justify-between gap-3 border-b-2 border-brand-navy px-5 py-5 sm:px-7">
         <div className="min-w-0">
-          <Dialog.Title className="font-display text-[22px] font-extrabold leading-snug text-brand-navy">
+          <Dialog.Title className="font-display text-h3 font-extrabold text-brand-navy">
             {title}
           </Dialog.Title>
           {subject ? (
@@ -157,7 +157,7 @@ export function AdminDrawer({
             <AlertDialog.Title className="font-display text-lg font-extrabold">
               تتجاهل التعديلات؟
             </AlertDialog.Title>
-            <AlertDialog.Description className="mt-1.5 text-[15px] text-brand-slate">
+            <AlertDialog.Description className="mt-1.5 text-body text-brand-slate">
               فيه تعديلات ما انحفظت. إذا سكّرت الحين بتروح.
             </AlertDialog.Description>
             <div className="mt-5 flex flex-wrap gap-2.5">
@@ -201,10 +201,10 @@ export function AdminDrawerSection({
         className,
       )}
     >
-      <h3 className="flex items-center gap-2.5 font-display text-[17px] font-extrabold">
+      <h3 className="flex items-center gap-2.5 font-display text-body font-extrabold">
         <span
           aria-hidden
-          className="inline-flex size-[26px] items-center justify-center rounded-full bg-brand-navy font-body text-[13px] text-white"
+          className="inline-flex size-[26px] items-center justify-center rounded-full bg-brand-navy font-body text-caption text-white"
         >
           {number}
         </span>
@@ -259,14 +259,14 @@ export function AdminField({
       </label>
       {children({ id, describedBy })}
       {help && (
-        <span id={helpId} className="text-[13px] leading-relaxed text-brand-slate">
+        <span id={helpId} className="text-caption text-brand-slate">
           {help}
         </span>
       )}
       {error && (
         <span
           id={errorId}
-          className="self-start rounded-lg border-2 border-brand-navy bg-brand-coral-tint px-2.5 py-1 text-[13px] font-bold"
+          className="self-start rounded-lg border-2 border-brand-navy bg-brand-coral-tint px-2.5 py-1 text-caption font-bold"
         >
           {error}
         </span>
@@ -276,7 +276,7 @@ export function AdminField({
 }
 
 export const adminInputClass =
-  "w-full min-h-[46px] rounded-[10px] border-2 border-brand-navy bg-white px-3.5 text-[15px] text-brand-navy placeholder:text-brand-slate/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple disabled:cursor-not-allowed disabled:opacity-60";
+  "w-full min-h-[46px] rounded-[10px] border-2 border-brand-navy bg-white px-3.5 text-body text-brand-navy placeholder:text-brand-slate/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple disabled:cursor-not-allowed disabled:opacity-60";
 
 export const AdminInput = forwardRef<
   HTMLInputElement,
@@ -334,7 +334,7 @@ export function AdminReadonlyValue({
         {label}{" "}
         <span className="font-medium text-brand-slate">· ثابت</span>
       </span>
-      <div className="flex min-h-[46px] items-center rounded-[10px] border border-dashed border-brand-plum bg-brand-lavender px-3.5 text-[15px]">
+      <div className="flex min-h-[46px] items-center rounded-[10px] border border-dashed border-brand-plum bg-brand-lavender px-3.5 text-body">
         {children}
       </div>
     </div>
@@ -367,7 +367,7 @@ export function AdminSegmented<Value extends string>({
             disabled={option.disabled}
             onClick={() => onChange(option.value)}
             className={cn(
-              "min-h-[46px] flex-1 rounded-[10px] border-2 border-brand-navy px-3 text-[15px] font-bold text-brand-navy transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple disabled:cursor-not-allowed disabled:opacity-50",
+              "min-h-[46px] flex-1 rounded-[10px] border-2 border-brand-navy px-3 text-body font-bold text-brand-navy transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple disabled:cursor-not-allowed disabled:opacity-50",
               selected ? "bg-brand-gold" : "bg-white hover:bg-brand-lavender",
             )}
           >
@@ -391,7 +391,7 @@ export function AdminResultLine({
     <div
       aria-live="polite"
       className={cn(
-        "rounded-[10px] border border-dashed border-brand-plum bg-brand-lavender px-3.5 py-3 text-[15px] font-semibold",
+        "rounded-[10px] border border-dashed border-brand-plum bg-brand-lavender px-3.5 py-3 text-body font-semibold",
         className,
       )}
     >

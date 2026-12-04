@@ -118,11 +118,11 @@ export function UserAdminScreen() {
                           <AdminStatusChip tone="active">{roleLabel(user.role)}</AdminStatusChip>
                         )}
                       </span>
-                      <span dir="ltr" className="text-end text-[13px] text-brand-slate">
+                      <span dir="ltr" className="text-end text-caption text-brand-slate">
                         {user.email}
                       </span>
                       {/* On a phone the date column folds in here, so the action stays on screen. */}
-                      <span className="text-[13px] text-brand-slate sm:hidden">
+                      <span className="text-caption text-brand-slate sm:hidden">
                         سجّل في {signupDate(user)}
                       </span>
                     </div>
@@ -244,7 +244,7 @@ function BalanceDrawer({ user, onClose }: { user?: User; onClose: () => void }) 
       }
     >
       <div className="flex items-center justify-between py-4">
-        <span className="text-[15px] text-brand-slate">الرصيد الحالي</span>
+        <span className="text-body text-brand-slate">الرصيد الحالي</span>
         <span className="text-3xl font-bold" data-testid="current-balance">
           {ledger.isPending ? "…" : current === undefined ? "—" : matchesLabel(current)}
         </span>
@@ -266,7 +266,7 @@ function BalanceDrawer({ user, onClose }: { user?: User; onClose: () => void }) 
             { value: "deduct", label: "خصم مباريات", disabled: true },
           ]}
         />
-        <p className="-mt-2 text-[13px] leading-relaxed text-brand-slate">
+        <p className="-mt-2 text-caption text-brand-slate">
           الخصم ما هو متاح للحين: السيرفر يقبل الإضافة بس.
         </p>
         <AdminField label="العدد" help={`من 1 إلى ${MAX_GRANT}.`}>
@@ -331,7 +331,7 @@ function BalanceDrawer({ user, onClose }: { user?: User; onClose: () => void }) 
                 key={index}
                 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-brand-mist py-2.5 text-sm first:border-t-0"
               >
-                <b dir="ltr" className="akwaan-numeral w-10 text-[15px]">
+                <b dir="ltr" className="akwaan-numeral w-10 text-body">
                   {movement.delta}
                 </b>
                 <span className="font-bold">{movement.reason}</span>
@@ -349,7 +349,7 @@ function BalanceDrawer({ user, onClose }: { user?: User; onClose: () => void }) 
       {grant.isError && (
         <div
           role="alert"
-          className="mb-2 rounded-xl border-2 border-brand-navy bg-brand-coral-tint px-4 py-3 text-[15px] font-bold"
+          className="mb-2 rounded-xl border-2 border-brand-navy bg-brand-coral-tint px-4 py-3 text-body font-bold"
         >
           {getApiErrorMessage(grant.error, "ما انحفظ. جرّب مرة ثانية.")}
         </div>

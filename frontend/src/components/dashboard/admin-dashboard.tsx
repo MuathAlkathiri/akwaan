@@ -104,7 +104,7 @@ export function AdminDashboard() {
                   <AdminStatusChip tone={item.chip.tone}>{item.chip.label}</AdminStatusChip>
                   <div className="flex min-w-0 flex-1 flex-col">
                     <span className="font-bold">{item.title}</span>
-                    <span className="text-[13px] text-brand-slate">{item.detail}</span>
+                    <span className="text-caption text-brand-slate">{item.detail}</span>
                   </div>
                   <Link
                     href={item.href}
@@ -168,14 +168,14 @@ function StatCard({
       <span className="text-sm font-semibold text-brand-slate">{label}</span>
       <span
         className={cn(
-          "text-[38px] font-bold leading-tight",
+          "text-h2 font-bold",
           // The numeral class sets LTR, which would print «3 من 4» backwards.
           typeof value === "number" && "akwaan-numeral",
         )}
       >
         {pending ? "…" : (value ?? "—")}
       </span>
-      {helper && <span className="text-[13px] text-brand-slate">{helper}</span>}
+      {helper && <span className="text-caption text-brand-slate">{helper}</span>}
     </div>
   );
 }
@@ -200,7 +200,7 @@ function WorldRow({ world }: { world: World }) {
       <span className="min-w-0 flex-1 truncate font-bold">{world.name}</span>
       <AdminStatusChip tone={status.tone}>{status.label}</AdminStatusChip>
       <AdminStatusChip tone={readiness.tone}>{readiness.label}</AdminStatusChip>
-      <span className="w-20 text-end text-[13px] text-brand-slate">
+      <span className="w-20 text-end text-caption text-brand-slate">
         {world.contentItemCount} عنصر
       </span>
     </li>

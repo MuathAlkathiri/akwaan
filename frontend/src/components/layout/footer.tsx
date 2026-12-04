@@ -63,7 +63,7 @@ export function Footer() {
               />
             </div>
             {/* Quieter than the mark, and broken where the sentence breaks. */}
-            <p className="mt-3 text-sm leading-7 text-[hsl(var(--brand-navy)/.6)]">
+            <p className="mt-3 text-small text-[hsl(var(--brand-navy)/.6)]">
               لعبة جماعية تجمع المعرفة،
               <br />
               التحدي والحماس.
@@ -94,7 +94,7 @@ export function Footer() {
                 <a
                   href={`mailto:${SUPPORT_EMAIL}`}
                   dir="ltr"
-                  className="inline-block rounded-sm text-sm text-[hsl(var(--brand-navy)/.72)] transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2"
+                  className="inline-block rounded-sm text-small text-[hsl(var(--brand-navy)/.72)] transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2"
                 >
                   {SUPPORT_EMAIL}
                 </a>
@@ -103,7 +103,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-[hsl(var(--brand-navy)/.08)] pt-5 text-center text-sm text-muted-foreground">
+        <div className="mt-8 border-t border-[hsl(var(--brand-navy)/.08)] pt-5 text-center text-small text-muted-foreground">
           © 2026 أكوان. جميع الحقوق محفوظة.
         </div>
       </div>
@@ -125,7 +125,7 @@ function FooterNav({
     <nav aria-labelledby={id}>
       <h2
         id={id}
-        className="text-sm font-black text-[hsl(var(--brand-navy))]"
+        className="text-small font-black text-[hsl(var(--brand-navy))]"
       >
         {title}
       </h2>
@@ -149,7 +149,7 @@ function FooterLink({
       onClick={(event) =>
         href.includes("#") ? smoothScrollToHash(event, href) : undefined
       }
-      className="inline-block rounded-sm text-sm text-[hsl(var(--brand-navy)/.72)] transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2"
+      className="inline-block rounded-sm text-small text-[hsl(var(--brand-navy)/.72)] transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2"
     >
       {children}
     </Link>

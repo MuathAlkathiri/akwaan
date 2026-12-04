@@ -960,14 +960,14 @@ export function BatchSubmissionPanel({
               }`}
             />
             <p
-              className="mt-1 text-[11px] text-slate-500"
+              className="mt-1 text-caption text-slate-500"
               data-testid="target-count-capacity"
             >
               سعة التوليد المسموحة: {minTargetCount} إلى {maxTargetCount} مرشحات لكل دفعة.
             </p>
             {targetCountValidationError && (
               <p
-                className="mt-1 text-[11px] font-medium text-brand-navy"
+                className="mt-1 text-caption font-medium text-brand-navy"
                 data-testid="target-count-error"
               >
                 {targetCountValidationError}
@@ -1011,7 +1011,7 @@ export function BatchSubmissionPanel({
                 {difficulty === "mixed" &&
                   selectedMechanicCatalog?.experimentalDifficultyDistribution && (
                     <p
-                      className="mt-1.5 text-[11px] text-slate-500"
+                      className="mt-1.5 text-caption text-slate-500"
                       data-testid="ryo-mixed-distribution"
                     >
                       التوزيع التجريبي للوضع المختلط: سهل{" "}
@@ -1051,7 +1051,7 @@ export function BatchSubmissionPanel({
             {/* Board presence / Off-board authoring status */}
             {selectedMechanic && (
               <div
-                className="mt-3 flex flex-wrap items-center gap-2 border-t border-border/60 pt-3 text-[11px]"
+                className="mt-3 flex flex-wrap items-center gap-2 border-t border-border/60 pt-3 text-caption"
                 data-testid="mechanic-board-status"
               >
                 <span className="text-slate-600">
@@ -1093,7 +1093,7 @@ export function BatchSubmissionPanel({
                 توجيه إضافي للدفعة (اختياري)
               </label>
               <span
-                className={`font-mono text-[11px] ${
+                className={`font-mono text-caption ${
                   guidanceValidationError ? "text-brand-navy font-bold" : "text-slate-400"
                 }`}
                 data-testid="batch-guidance-counter"
@@ -1121,7 +1121,7 @@ export function BatchSubmissionPanel({
                 </span>
                 <button
                   type="button"
-                  className="text-[11px] underline text-slate-600 disabled:opacity-40"
+                  className="text-caption underline text-slate-600 disabled:opacity-40"
                   disabled={!worldKey}
                   onClick={() => setGapsOpen((open) => !open)}
                   data-testid="button-toggle-gaps"
@@ -1132,14 +1132,14 @@ export function BatchSubmissionPanel({
               {gapsOpen && (
                 <div className="mt-2">
                   {coverageGaps.isPending ? (
-                    <p className="text-[11px] text-slate-500">جارٍ العدّ…</p>
+                    <p className="text-caption text-slate-500">جارٍ العدّ…</p>
                   ) : coverageGaps.isError ? (
-                    <p role="alert" className="text-[11px] text-brand-navy">
+                    <p role="alert" className="text-caption text-brand-navy">
                       {extractApiError(coverageGaps.error, "ما قدرنا نعدّ النواقص.").message}
                     </p>
                   ) : (
                     <>
-                      <p className="text-[11px] leading-relaxed text-slate-500">
+                      <p className="text-caption leading-relaxed text-slate-500">
                         أقلّ الأزواج (نطاق + عائلة) رصيدًا، بعدد الأسئلة المعتمدة
                         بشريًا. اضغط صفًا ليفتح النموذج عليه.
                       </p>
@@ -1149,7 +1149,7 @@ export function BatchSubmissionPanel({
                             <button
                               type="button"
                               onClick={() => openOnGap(gap)}
-                              className="flex w-full items-center gap-2 px-2 py-1.5 text-start text-[11px] hover:bg-slate-50"
+                              className="flex w-full items-center gap-2 px-2 py-1.5 text-start text-caption hover:bg-slate-50"
                             >
                               <span
                                 className={`min-w-7 rounded px-1 text-center font-bold akwaan-numeral ${
@@ -1164,11 +1164,11 @@ export function BatchSubmissionPanel({
                                 {gap.familyName}
                               </span>
                               {gap.free && (
-                                <span className="rounded bg-brand-mint-tint px-1 text-[10px] font-bold text-brand-navy">
+                                <span className="rounded bg-brand-mint-tint px-1 text-caption font-bold text-brand-navy">
                                   مجانية
                                 </span>
                               )}
-                              <span className="ms-auto font-mono text-[10px] text-slate-400">
+                              <span className="ms-auto font-mono text-caption text-slate-400">
                                 {gap.scopeKey}
                               </span>
                             </button>
@@ -1179,7 +1179,7 @@ export function BatchSubmissionPanel({
                         // Never shown as empty: an uncountable Scope would sit
                         // at the top of the list forever, sending the owner to
                         // generate for something already full.
-                        <p className="mt-2 text-[11px] text-brand-bronze">
+                        <p className="mt-2 text-caption text-brand-bronze">
                           نطاقات ما قدرنا نعدّها:{" "}
                           {(coverageGaps.data?.unreadable ?? [])
                             .map((entry) => entry.scopeKey)
@@ -1200,7 +1200,7 @@ export function BatchSubmissionPanel({
                 {familyKeys.length > 0 && (
                   <button
                     type="button"
-                    className="text-[11px] underline text-slate-500"
+                    className="text-caption underline text-slate-500"
                     onClick={() => {
                       setFamilyKeys([]);
                       setPlanDriftMessage(null);
@@ -1211,15 +1211,15 @@ export function BatchSubmissionPanel({
                   </button>
                 )}
               </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
+              <p className="mt-1 text-caption leading-relaxed text-slate-500">
                 بلا اختيار، المحرك يوزّع الخانات بنفسه. واختيار عائلة أو أكثر
                 يحصر الدفعة فيها — وعائلة بعلامة «مجانية» يرسمها المحرك بنفسه،
                 فدفعة من المجاني وحده ما تنادي موديلًا ولا تُكلّف شيئًا.
               </p>
               {scopeFamilies.isPending && worldKey && scopeKey && mechanicKey ? (
-                <p className="mt-2 text-[11px] text-slate-500">جارٍ تحميل العوائل…</p>
+                <p className="mt-2 text-caption text-slate-500">جارٍ تحميل العوائل…</p>
               ) : offeredFamilies.length === 0 ? (
-                <p className="mt-2 text-[11px] text-slate-500">
+                <p className="mt-2 text-caption text-slate-500">
                   اختر العالم والنطاق والتحدي أولًا.
                 </p>
               ) : (
@@ -1233,7 +1233,7 @@ export function BatchSubmissionPanel({
                           type="button"
                           onClick={() => toggleFamily(family.familyKey)}
                           title={`${family.familyKey} · ${family.fit}`}
-                          className={`rounded-lg border px-2 py-1 text-[11px] font-medium transition ${
+                          className={`rounded-lg border px-2 py-1 text-caption font-medium transition ${
                             chosen
                               ? "border-brand-gold bg-brand-gold-tint text-brand-bronze"
                               : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
@@ -1241,7 +1241,7 @@ export function BatchSubmissionPanel({
                         >
                           {family.name || family.familyKey}
                           {family.free && (
-                            <span className="ms-1 rounded bg-brand-mint-tint px-1 text-[10px] font-bold text-brand-navy">
+                            <span className="ms-1 rounded bg-brand-mint-tint px-1 text-caption font-bold text-brand-navy">
                               مجانية
                             </span>
                           )}
@@ -1251,7 +1251,7 @@ export function BatchSubmissionPanel({
                   </div>
                   {familyKeys.length > 0 && (
                     <p
-                      className="mt-2 text-[11px] font-medium text-slate-600"
+                      className="mt-2 text-caption font-medium text-slate-600"
                       data-testid="family-picker-summary"
                     >
                       الدفعة محصورة في{" "}
@@ -1264,7 +1264,7 @@ export function BatchSubmissionPanel({
               )}
             </div>
             <p
-              className="mt-1 text-[11px] text-slate-500 leading-relaxed"
+              className="mt-1 text-caption text-slate-500 leading-relaxed"
               data-testid="batch-guidance-subordinate-note"
             >
               تنبيه: التوجيه الإضافي اختياري (بحد أقصى {maxGuidanceLength} حرف)
@@ -1273,7 +1273,7 @@ export function BatchSubmissionPanel({
             </p>
             {guidanceValidationError && (
               <p
-                className="mt-1 text-[11px] font-medium text-brand-navy"
+                className="mt-1 text-caption font-medium text-brand-navy"
                 data-testid="batch-guidance-error"
               >
                 {guidanceValidationError}
@@ -1396,7 +1396,7 @@ export function BatchSubmissionPanel({
           {/* Header & Primary 4-Question Cards */}
           <div className="flex items-center justify-between border-b border-border/60 pb-3">
             <div className="flex items-center gap-2">
-              <span className="flex size-5 items-center justify-center rounded-full bg-brand-gold text-[11px] font-bold text-brand-bronze">
+              <span className="flex size-5 items-center justify-center rounded-full bg-brand-gold text-caption font-bold text-brand-bronze">
                 2
               </span>
               <h3 className="font-bold text-slate-900 text-sm">
@@ -1423,7 +1423,7 @@ export function BatchSubmissionPanel({
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {/* Card 1: هل الدفعة جاهزة؟ */}
             <div className="rounded-xl border border-border/80 bg-white p-4 shadow-sm">
-              <span className="text-[11px] font-semibold text-slate-500 block mb-1">
+              <span className="text-caption font-semibold text-slate-500 block mb-1">
                 هل الدفعة جاهزة؟
               </span>
               <div className="flex items-center gap-2">
@@ -1439,7 +1439,7 @@ export function BatchSubmissionPanel({
                   </span>
                 )}
               </div>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-caption text-slate-500">
                 {preflight.resolvable && preflight.submissionReady !== false
                   ? "شروط القواعد والميزانية مستوفاة"
                   : "يلزم استيفاء شروط التسعير أو التفعيل"}
@@ -1448,20 +1448,20 @@ export function BatchSubmissionPanel({
 
             {/* Card 2: كم التكلفة المتوقعة؟ */}
             <div className="rounded-xl border border-border/80 bg-white p-4 shadow-sm">
-              <span className="text-[11px] font-semibold text-slate-500 block mb-1">
+              <span className="text-caption font-semibold text-slate-500 block mb-1">
                 كم التكلفة المتوقعة؟
               </span>
               <div className="text-base font-bold text-brand-bronze font-mono">
                 {validCost ? `${maximumCost.toFixed(4)} ر.س` : "غير متاح"}
               </div>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-caption text-slate-500">
                 سقف تقديري أقصى (غير ملزم كحد أدنى)
               </p>
             </div>
 
             {/* Card 3: كم الميزانية المتبقية؟ */}
             <div className="rounded-xl border border-border/80 bg-white p-4 shadow-sm">
-              <span className="text-[11px] font-semibold text-slate-500 block mb-1">
+              <span className="text-caption font-semibold text-slate-500 block mb-1">
                 كم الميزانية المتبقية؟
               </span>
               <div className="text-base font-bold text-brand-navy font-mono">
@@ -1469,7 +1469,7 @@ export function BatchSubmissionPanel({
                   ? `${(preflight.budget.availableMicros / 1_000_000).toFixed(4)} ر.س`
                   : "غير متاح"}
               </div>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-caption text-slate-500">
                 من أصل{" "}
                 {typeof preflight.budget?.capMicros === "number"
                   ? `${(preflight.budget.capMicros / 1_000_000).toFixed(4)} ر.س`
@@ -1480,7 +1480,7 @@ export function BatchSubmissionPanel({
 
             {/* Card 4: المزود والنموذج */}
             <div className="rounded-xl border border-border/80 bg-white p-4 shadow-sm">
-              <span className="text-[11px] font-semibold text-slate-500 block mb-1">
+              <span className="text-caption font-semibold text-slate-500 block mb-1">
                 المزود ونموذج التوليد
               </span>
               <div className="text-sm font-bold text-slate-900 truncate">
@@ -1488,7 +1488,7 @@ export function BatchSubmissionPanel({
                   options?.engine.provider ??
                   "غير محدد"}
               </div>
-              <p className="mt-1 text-[11px] font-mono text-slate-600 truncate">
+              <p className="mt-1 text-caption font-mono text-slate-600 truncate">
                 {preflight.generationSpec?.generationModel ??
                   options?.engine.generationModel ??
                   "لم يُحدد"}
@@ -1503,14 +1503,14 @@ export function BatchSubmissionPanel({
           >
             <summary className="cursor-pointer font-semibold text-slate-800 hover:text-slate-950 flex items-center justify-between">
               <span>تفاصيل تقنية متقدمة ومحاسبة الرموز</span>
-              <span className="text-[11px] font-normal text-slate-500">انقر للعرض / الإخفاء</span>
+              <span className="text-caption font-normal text-slate-500">انقر للعرض / الإخفاء</span>
             </summary>
 
             <div className="mt-4 pt-3 border-t border-border/60 space-y-4">
               {/* Identifiers & Digests */}
               <div className="flex flex-wrap items-center gap-2">
                 {preflight.generationSpec && (
-                  <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11px] text-slate-700">
+                  <span className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono text-caption text-slate-700">
                     الإصدار: v{preflight.generationSpec.specVersion} · القالب:{" "}
                     {preflight.generationSpec.promptVersion} · النمط:{" "}
                     {preflight.generationSpec.answerMode}
@@ -1519,7 +1519,7 @@ export function BatchSubmissionPanel({
 
                 {preflight.planDigest && (
                   <span
-                    className="font-mono text-[11px] text-slate-600 rounded-lg border border-slate-200 bg-white px-2.5 py-1"
+                    className="font-mono text-caption text-slate-600 rounded-lg border border-slate-200 bg-white px-2.5 py-1"
                     data-testid="preflight-plan-digest"
                   >
                     بصمة الخطة: {preflight.planDigest.slice(0, 16)}…
@@ -1534,7 +1534,7 @@ export function BatchSubmissionPanel({
                   <h4 className="font-bold text-slate-900 border-b border-border/60 pb-2">
                     المزود ومواصفة التوليد
                   </h4>
-                  <dl className="mt-2.5 space-y-1.5 text-[11px]">
+                  <dl className="mt-2.5 space-y-1.5 text-caption">
                     <div className="flex justify-between gap-2">
                       <dt className="text-slate-500">المزود:</dt>
                       <dd className="font-mono font-medium text-slate-900">
@@ -1589,7 +1589,7 @@ export function BatchSubmissionPanel({
                   <h4 className="font-bold text-slate-900 border-b border-border/60 pb-2">
                     تفصيل التكلفة التقديرية
                   </h4>
-                  <dl className="mt-2.5 space-y-1.5 text-[11px]">
+                  <dl className="mt-2.5 space-y-1.5 text-caption">
                     <div className="flex justify-between gap-2">
                       <dt className="text-slate-500">تكلفة التوليد الأساسية:</dt>
                       <dd
@@ -1654,7 +1654,7 @@ export function BatchSubmissionPanel({
                   <h4 className="font-bold text-slate-900 border-b border-border/60 pb-2">
                     قيود الميزانية الشهرية والدفعة
                   </h4>
-                  <dl className="mt-2.5 space-y-1.5 text-[11px]">
+                  <dl className="mt-2.5 space-y-1.5 text-caption">
                     <div className="flex justify-between gap-2">
                       <dt className="text-slate-500">الفترة المحاسبية:</dt>
                       <dd className="font-mono font-medium text-slate-900">
@@ -1723,7 +1723,7 @@ export function BatchSubmissionPanel({
                   </div>
                   <span
                     data-testid="preflight-plan-preview-badge"
-                    className="rounded-full border border-brand-gold bg-brand-gold-tint px-2.5 py-0.5 text-[11px] font-semibold text-brand-bronze"
+                    className="rounded-full border border-brand-gold bg-brand-gold-tint px-2.5 py-0.5 text-caption font-semibold text-brand-bronze"
                   >
                     معاينة تقديرية قبل الإطلاق
                   </span>
@@ -1770,14 +1770,14 @@ export function BatchSubmissionPanel({
                         <div
                           key={slot.slotIndex}
                           data-testid={`preflight-slot-${slot.slotIndex}`}
-                          className="rounded-lg border border-slate-200 bg-white p-2.5 text-[11px] shadow-2xs flex flex-col justify-between"
+                          className="rounded-lg border border-slate-200 bg-white p-2.5 text-caption shadow-2xs flex flex-col justify-between"
                         >
                           <div className="flex items-center justify-between gap-1 mb-1.5">
-                            <span className="font-mono font-bold text-slate-700 bg-slate-100 px-1.5 py-0.2 rounded text-[10px]">
+                            <span className="font-mono font-bold text-slate-700 bg-slate-100 px-1.5 py-0.2 rounded text-caption">
                               #{slot.slotIndex + 1}
                             </span>
                             <span
-                              className={`rounded-full px-2 py-0.2 text-[10px] font-semibold border ${
+                              className={`rounded-full px-2 py-0.2 text-caption font-semibold border ${
                                 slot.mode === "exploration"
                                   ? "border-brand-mist bg-brand-lavender text-brand-plum"
                                   : "border-brand-mist bg-brand-lavender text-brand-plum"
@@ -1790,12 +1790,12 @@ export function BatchSubmissionPanel({
                             <div className="font-bold text-slate-900 text-xs">
                               {slot.familyNameAr || slot.familyKey}
                             </div>
-                            <div className="font-mono text-[10px] text-muted-foreground dir-ltr">
+                            <div className="font-mono text-caption text-muted-foreground dir-ltr">
                               {slot.familyKey}
                             </div>
                           </div>
                           {slot.cognitiveTask && (
-                            <div className="mt-1.5 text-slate-600 text-[10px] line-clamp-2 border-t border-slate-100 pt-1">
+                            <div className="mt-1.5 text-slate-600 text-caption line-clamp-2 border-t border-slate-100 pt-1">
                               {slot.cognitiveTask}
                             </div>
                           )}
@@ -1916,7 +1916,7 @@ export function BatchSubmissionPanel({
                 {job.spentSar.toFixed(4)} ر.س
               </span>
               {job.outstandingReservedMicros > 0 && (
-                <span className="mr-1 font-mono text-brand-bronze text-[11px] block mt-0.5">
+                <span className="mr-1 font-mono text-brand-bronze text-caption block mt-0.5">
                   (محجوز: {formatSarFromMicros(job.outstandingReservedMicros)})
                 </span>
               )}
@@ -1947,7 +1947,7 @@ export function BatchSubmissionPanel({
                 </div>
                 <span
                   data-testid="job-pinned-plan-badge"
-                  className="rounded-full border border-brand-navy bg-brand-mint-tint px-2.5 py-0.5 text-[11px] font-semibold text-brand-navy"
+                  className="rounded-full border border-brand-navy bg-brand-mint-tint px-2.5 py-0.5 text-caption font-semibold text-brand-navy"
                 >
                   خطة مثبتة ومحمية
                 </span>
@@ -1957,16 +1957,16 @@ export function BatchSubmissionPanel({
                   <div
                     key={slot.slotIndex}
                     data-testid={`job-pinned-slot-${slot.slotIndex}`}
-                    className="rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-1.5 text-[11px] flex items-center gap-2"
+                    className="rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-1.5 text-caption flex items-center gap-2"
                   >
-                    <span className="font-mono font-bold text-slate-700 bg-white px-1.5 py-0.2 rounded border border-slate-200 text-[10px]">
+                    <span className="font-mono font-bold text-slate-700 bg-white px-1.5 py-0.2 rounded border border-slate-200 text-caption">
                       #{slot.slotIndex + 1}
                     </span>
                     <span className="font-semibold text-slate-800">
                       {slot.familyNameAr || slot.familyKey}
                     </span>
                     <span
-                      className={`rounded-full px-2 py-0.2 text-[10px] font-semibold border ${
+                      className={`rounded-full px-2 py-0.2 text-caption font-semibold border ${
                         slot.mode === "exploration"
                           ? "border-brand-mist bg-brand-lavender text-brand-plum"
                           : "border-brand-mist bg-brand-lavender text-brand-plum"

@@ -274,7 +274,7 @@ describe("the host is untouched", () => {
   it("keeps the full prompt, the clue list and both team panels", () => {
     renderHost();
     expect(screen.getByRole("heading", { level: 2 }).className).toContain(
-      "text-[2rem]",
+      "text-display",
     );
     expect(
       within(screen.getByTestId("one-clue-revealed-clues")).getAllByRole(

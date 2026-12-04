@@ -161,20 +161,20 @@ export function ChallengeCountdown({
           />
         )}
         {urgency === "expired" ? (
-          <span className="px-1 text-center text-[11px] font-extrabold leading-tight">
+          <span className="px-1 text-center text-small font-extrabold leading-heading">
             انتهى الوقت
           </span>
         ) : (
           <>
             <span
               className={cn(
-                "akwaan-numeral inline-block min-w-[2ch] text-center text-[26px] font-bold leading-none",
+                "akwaan-numeral inline-block min-w-[2ch] text-center text-h2 font-bold leading-none",
                 urgency === "critical" && "akwaan-countdown-beat",
               )}
             >
               {seconds}
             </span>
-            <span className="text-[10px] font-semibold opacity-80">ثانية</span>
+            <span className="text-small font-semibold opacity-80">ثانية</span>
           </>
         )}
       </span>

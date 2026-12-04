@@ -108,14 +108,14 @@ export function ParticipantWaiting({
               <Spark className="size-12" />
             </span>
           </div>
-          <h1 className="font-display text-[34px] font-black text-brand-navy">
+          <h1 className="font-display text-display font-black text-brand-navy">
             انتهى التحدي
           </h1>
           {winnerName && (
             <p
               data-testid="participant-challenge-winner"
               // Gold: a point moved. Whose it is, is the dot.
-              className="inline-flex min-h-[52px] items-center gap-2.5 rounded-full border-[3px] border-brand-navy bg-brand-gold px-[22px] text-[19px] font-extrabold text-brand-navy"
+              className="inline-flex min-h-[52px] items-center gap-2.5 rounded-full border-[3px] border-brand-navy bg-brand-gold px-[22px] text-lead font-extrabold text-brand-navy"
             >
               <span
                 aria-hidden
@@ -140,7 +140,7 @@ export function ParticipantWaiting({
           {/* The hand-off: the result settles above, and the wait for the next
               challenge sits quietly under it behind a hairline. */}
           <span aria-hidden className="h-0.5 w-[70%] bg-brand-mist" />
-          <p className="max-w-xs text-base leading-[1.8] text-brand-slate">
+          <p className="max-w-xs text-body text-brand-slate">
             بانتظار التحدي الجاي… بنفتحه لك هنا، خلّ جوالك معك.
           </p>
         </>
@@ -182,7 +182,7 @@ export function ParticipantWaiting({
         </>
       )}
       {joinedTeamName && (
-        <p className="text-[15px] font-bold text-brand-navy">
+        <p className="text-body font-bold text-brand-navy">
           أنت مع {joinedTeamName}
         </p>
       )}
@@ -231,8 +231,8 @@ function MatchEnd({
         gold ? "bg-brand-gold" : "bg-white",
       )}
     >
-      <span className="text-[13px] font-bold">{label}</span>
-      <span className="akwaan-numeral text-[44px] font-bold leading-[1.2]">
+      <span className="text-small font-bold">{label}</span>
+      <span className="akwaan-numeral text-numeral font-bold">
         {value}
       </span>
     </div>
@@ -259,7 +259,7 @@ function MatchEnd({
       ) : (
         <FacePlanet className="size-24" />
       )}
-      <h1 className="font-display text-[34px] font-black leading-[1.4]">
+      <h1 className="font-display text-display font-black">
         {copy.title}
       </h1>
       {teamName && (
@@ -278,7 +278,7 @@ function MatchEnd({
         {total("فريقكم", ownTotal, outcome !== "lose")}
         {total("الخصم", otherTotal, outcome !== "win")}
       </div>
-      <p className="text-base leading-[1.8] text-brand-slate">{copy.line}</p>
+      <p className="text-body text-brand-slate">{copy.line}</p>
     </section>
   );
 }

@@ -361,7 +361,7 @@ describe("الكومبو host regression", () => {
     );
     expect(screen.getByTestId("combo-streak")).toBeInTheDocument();
     expect(screen.getByTestId("combo-prompt").className).toContain(
-      "text-[2rem]",
+      "text-display",
     );
     expect(screen.getByTestId("challenge-context-strip")).toBeInTheDocument();
     expect(screen.queryByTestId("combo-phone-controller")).toBeNull();

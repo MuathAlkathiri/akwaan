@@ -113,7 +113,7 @@ function CellFace({ row }: { row: EngineInventoryRow }) {
       <span className="font-display text-2xl font-black leading-none">
         {row.approved === null ? "؟" : row.approved === 0 ? "صفر" : ar(row.approved)}
       </span>
-      {row.approved === null && <span className="text-[11px] font-bold text-brand-bronze">تعذّر العد</span>}
+      {row.approved === null && <span className="text-caption font-bold text-brand-bronze">تعذّر العد</span>}
       {job?.phase === "running" && (
         <AdminStatusChip tone="neutral">
           يولّد {ar(job.generated)}/{ar(job.targetCount)}
@@ -196,7 +196,7 @@ export function InventoryMatrix({
             {model.columns.map((column) => (
               <th key={column.mechanicKey} scope="col" className="border-b-2 border-brand-navy p-3 text-center text-sm font-bold">
                 {column.name}
-                {column.signature && <span className="block text-[11px] font-semibold text-brand-slate">تحدي العالم</span>}
+                {column.signature && <span className="block text-caption font-semibold text-brand-slate">تحدي العالم</span>}
               </th>
             ))}
           </tr>

@@ -93,7 +93,7 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
       className="w-[min(22rem,calc(100vw-1.5rem))] rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] bg-white p-4 text-right shadow-[6px_8px_0_hsl(var(--brand-navy))] outline-none"
     >
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="font-display text-lg font-extrabold text-[hsl(var(--brand-navy))]">
+        <h2 className="font-display text-lead font-extrabold text-[hsl(var(--brand-navy))]">
           زد مبارياتك
         </h2>
         <button
@@ -107,7 +107,7 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
       </div>
 
       {!catalogue ? (
-        <p className="py-6 text-center text-sm text-[hsl(var(--brand-navy)/.6)]">
+        <p className="py-6 text-center text-small text-[hsl(var(--brand-navy)/.6)]">
           لحظة…
         </p>
       ) : !selling ? (
@@ -115,7 +115,7 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
         // this is worth coming back to deserves to see what it will cost — but
         // nothing here can take money, so nothing here pretends it can.
         <div className="space-y-3">
-          <p className="rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold)/.2)] p-3 text-sm font-bold leading-6 text-[hsl(var(--brand-navy))]">
+          <p className="rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold)/.2)] p-3 text-small font-bold text-[hsl(var(--brand-navy))]">
             {catalogue.inviteOnly ? (
               <>
                 التجربة الحالية بالدعوة: حط كود الدعوة تحت عشان تلعب. والشراء ما
@@ -133,19 +133,19 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
             {list.map((pack) => (
               <li
                 key={pack.id}
-                className="flex items-center justify-between rounded-2xl border-2 border-[hsl(var(--brand-navy)/.18)] px-4 py-3 text-sm font-bold text-[hsl(var(--brand-navy)/.55)]"
+                className="flex items-center justify-between rounded-2xl border-2 border-[hsl(var(--brand-navy)/.18)] px-4 py-3 text-small font-bold text-[hsl(var(--brand-navy)/.55)]"
               >
                 <span>{pack.label}</span>
                 <span className="akwaan-numeral">{pack.priceRiyals} ريال</span>
               </li>
             ))}
           </ul>
-          <p className="text-center text-xs text-[hsl(var(--brand-navy)/.55)]">
+          <p className="text-center text-small text-[hsl(var(--brand-navy)/.55)]">
             هذي أسعار الباقات لما ينفتح الشراء
           </p>
           <a
             href={moreMatchesMailto(user?.email)}
-            className="flex min-h-11 items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white text-sm font-bold text-[hsl(var(--brand-navy))] no-underline"
+            className="flex min-h-11 items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white text-small font-bold text-[hsl(var(--brand-navy))] no-underline"
           >
             تبي أكثر؟ كلمنا
           </a>
@@ -162,8 +162,8 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
                 aria-pressed={chosen}
                 className={
                   chosen
-                    ? "flex w-full items-center justify-between rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-4 py-3 text-[15px] font-extrabold text-[hsl(var(--brand-navy))]"
-                    : "flex w-full items-center justify-between rounded-2xl border-[3px] border-[hsl(var(--brand-navy)/.18)] bg-white px-4 py-3 text-[15px] font-bold text-[hsl(var(--brand-navy))] transition-colors hover:border-[hsl(var(--brand-navy)/.45)]"
+                    ? "flex w-full items-center justify-between rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-4 py-3 text-body font-extrabold text-[hsl(var(--brand-navy))]"
+                    : "flex w-full items-center justify-between rounded-2xl border-[3px] border-[hsl(var(--brand-navy)/.18)] bg-white px-4 py-3 text-body font-bold text-[hsl(var(--brand-navy))] transition-colors hover:border-[hsl(var(--brand-navy)/.45)]"
                 }
               >
                 <span>{pack.label}</span>
@@ -228,31 +228,31 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
               placeholder="عندك كود؟"
               aria-label="كود خصم أو هدية"
               maxLength={32}
-              className="min-w-0 flex-1 rounded-2xl border-2 border-[hsl(var(--brand-navy)/.2)] px-4 py-2.5 text-sm font-bold text-[hsl(var(--brand-navy))] placeholder:font-normal placeholder:text-[hsl(var(--brand-navy)/.4)] focus:border-[hsl(var(--brand-navy))] focus:outline-none"
+              className="min-w-0 flex-1 rounded-2xl border-2 border-[hsl(var(--brand-navy)/.2)] px-4 py-2.5 text-small font-bold text-[hsl(var(--brand-navy))] placeholder:font-normal placeholder:text-[hsl(var(--brand-navy)/.4)] focus:border-[hsl(var(--brand-navy))] focus:outline-none"
             />
             <button
               type="submit"
               disabled={!typed.trim() || quote.isFetching || checking}
-              className="shrink-0 rounded-2xl border-2 border-[hsl(var(--brand-navy))] px-4 py-2.5 text-sm font-bold text-[hsl(var(--brand-navy))] transition-colors hover:bg-[hsl(var(--brand-navy)/.06)] disabled:opacity-40"
+              className="shrink-0 rounded-2xl border-2 border-[hsl(var(--brand-navy))] px-4 py-2.5 text-small font-bold text-[hsl(var(--brand-navy))] transition-colors hover:bg-[hsl(var(--brand-navy)/.06)] disabled:opacity-40"
             >
               تطبيق
             </button>
           </form>
 
           {redeem.isSuccess ? (
-            <p role="status" className="text-xs font-bold text-[hsl(var(--brand-navy))]">
+            <p role="status" className="text-small font-bold text-[hsl(var(--brand-navy))]">
               انضافت {spokenMatches(redeem.data.tokens)} لرصيدك.
             </p>
           ) : redeem.isError ? (
-            <p role="alert" className="text-xs font-bold text-[hsl(var(--brand-navy)/.7)]">
+            <p role="alert" className="text-small font-bold text-[hsl(var(--brand-navy)/.7)]">
               {getApiErrorMessage(redeem.error, "ما قدرنا نفعّل الكود. جرّب مرة ثانية.")}
             </p>
           ) : refusal ? (
-            <p role="status" className="text-xs font-bold text-[hsl(var(--brand-navy)/.7)]">
+            <p role="status" className="text-small font-bold text-[hsl(var(--brand-navy)/.7)]">
               {refusal}
             </p>
           ) : saved ? (
-            <p role="status" className="text-xs font-bold text-[hsl(var(--brand-navy))]">
+            <p role="status" className="text-small font-bold text-[hsl(var(--brand-navy))]">
               تم — وفّرت <span className="akwaan-numeral">{saved}</span> ريال
             </p>
           ) : null}
@@ -261,7 +261,7 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={buy}
             disabled={!packId || quote.isFetching || checkout.isPending}
-            className="mt-1 flex min-h-[3.25rem] w-full items-center justify-between rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-navy))] px-5 font-display text-[17px] font-extrabold text-white transition-transform duration-150 hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-60"
+            className="mt-1 flex min-h-[3.25rem] w-full items-center justify-between rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-navy))] px-5 font-display text-body font-extrabold text-white transition-transform duration-150 hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-60"
           >
             <span>ادفع الآن</span>
             {checkout.isPending ? (
@@ -272,7 +272,7 @@ export function BuyPanel({ onClose }: { onClose: () => void }) {
           </button>
 
           {checkout.isError ? (
-            <p role="alert" className="text-xs font-bold text-[hsl(var(--brand-navy))]">
+            <p role="alert" className="text-small font-bold text-[hsl(var(--brand-navy))]">
               ما قدرنا نفتح صفحة الدفع. جرّب مرة ثانية، وإذا تكرر راسلنا على
               support@playakwaan.com
             </p>

@@ -114,7 +114,7 @@ export function ExplainerControls({
         <div className="flex min-w-0 items-center gap-1.5">
           <span
             data-testid="explainer-phase"
-            className="rounded-full border-2 border-border px-2.5 py-0.5 text-[0.7rem] font-black text-muted-foreground"
+            className="rounded-full border-2 border-border px-2.5 py-0.5 text-small font-black text-muted-foreground"
           >
             {phase === "resolved"
               ? "الكشف"
@@ -127,7 +127,7 @@ export function ExplainerControls({
           {suspended && !userPaused && !reducedMotion && (
             <span
               data-testid="explainer-suspended"
-              className="hidden text-[0.7rem] font-black text-muted-foreground sm:inline"
+              className="hidden text-small font-black text-muted-foreground sm:inline"
             >
               موقوف مؤقتاً
             </span>

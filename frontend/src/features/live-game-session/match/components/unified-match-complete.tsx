@@ -52,7 +52,7 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
     >
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <header className="akwaan-rise flex flex-col items-center gap-5 rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-5 py-8 text-center shadow-[6px_7px_0_hsl(var(--brand-navy))] sm:px-8 sm:py-10">
-          <p className="font-display inline-flex min-h-14 -rotate-2 items-center rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 text-2xl font-extrabold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] sm:text-[32px]">
+          <p className="font-display inline-flex min-h-14 -rotate-2 items-center rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 text-h2 font-extrabold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))]">
             {tie ? "تعادل!" : "أبطال الأكوان"}
           </p>
           <h1 className="sr-only">انتهت المباراة</h1>

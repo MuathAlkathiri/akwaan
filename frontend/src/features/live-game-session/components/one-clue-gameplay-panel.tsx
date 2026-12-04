@@ -153,7 +153,7 @@ export function OneClueGameplayPanel({
           className={
             phone
               ? "text-center text-base font-black leading-snug text-foreground"
-              : "text-center text-[2rem] font-black leading-snug text-foreground sm:text-[2.5rem]"
+              : "text-center text-display font-black leading-heading text-foreground"
           }
         >
           <BidiText>

@@ -20,7 +20,7 @@ export function WorldAvatar({
       aria-hidden
       className={cn(
         "inline-flex flex-none items-center justify-center overflow-hidden rounded-full border-2 border-brand-navy bg-brand-wash font-display font-extrabold text-brand-navy",
-        size === "md" ? "size-11 text-xl" : "size-[72px] text-[34px]",
+        size === "md" ? "size-11 text-xl" : "size-[72px] text-h2",
       )}
     >
       {url ? (

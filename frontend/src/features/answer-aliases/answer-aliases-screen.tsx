@@ -145,7 +145,7 @@ export function AnswerAliasesScreen() {
                 {
                   key: "note",
                   header: "ملاحظة",
-                  className: "min-w-[10rem] text-[13px] text-brand-slate",
+                  className: "min-w-[10rem] text-caption text-brand-slate",
                   cell: (alias) => alias.note || "—",
                 },
                 {
@@ -180,7 +180,7 @@ export function AnswerAliasesScreen() {
             />
           )}
           {aliases.data && aliases.data.length > 0 && (
-            <p className="text-[13px] text-brand-slate">{ar(aliases.data.length)} مجموعة في {worldName}</p>
+            <p className="text-caption text-brand-slate">{ar(aliases.data.length)} مجموعة في {worldName}</p>
           )}
         </AdminCard>
       )}

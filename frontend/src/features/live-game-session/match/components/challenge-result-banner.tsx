@@ -66,7 +66,7 @@ export function ChallengeWinnerBanner({
     >
       <div className="flex min-w-0 flex-col gap-0.5">
         <p className="text-base font-semibold">نتيجة التحدي</p>
-        <p className="inline-flex min-w-0 items-center gap-3 font-display text-3xl font-black leading-[1.4] lg:text-[40px]">
+        <p className="inline-flex min-w-0 items-center gap-3 font-display text-display font-black leading-heading">
           {winnerId && (
             <span
               aria-hidden
@@ -90,7 +90,7 @@ export function ChallengeWinnerBanner({
             {Object.entries(totals).map(([teamId, total]) => (
               <li
                 key={teamId}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-4 text-[17px] font-bold"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-4 text-body font-bold"
               >
                 <span
                   aria-hidden
@@ -110,7 +110,7 @@ export function ChallengeWinnerBanner({
         )}
         <p
           data-testid={testIds.matchPoint ?? "challenge-match-point"}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[hsl(var(--brand-navy))] px-[18px] text-[17px] font-extrabold text-white"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[hsl(var(--brand-navy))] px-[18px] text-body font-extrabold text-white"
         >
           {tied ? (
             "لا نقطة مباراة، تعادل"
@@ -189,7 +189,7 @@ export function ResultRoundCard({
             data-testid={stamp.testId}
             className={cn(
               // A stamp is a sticker: mint or coral fill, navy line, navy words.
-              "inline-flex min-h-[30px] -rotate-6 items-center rounded-[10px] border-[3px] border-brand-navy px-3 text-[15px] font-extrabold text-sem-reveal-foreground",
+              "inline-flex min-h-[30px] -rotate-6 items-center rounded-[10px] border-[3px] border-brand-navy px-3 text-body font-extrabold text-sem-reveal-foreground",
               stamp.tone === "correct" ? "bg-sem-success" : "bg-sem-error",
             )}
           >
@@ -198,13 +198,13 @@ export function ResultRoundCard({
         )}
       </div>
       {question && (
-        <p className="text-[17px] font-semibold leading-relaxed line-clamp-3">
+        <p className="text-body font-semibold line-clamp-3">
           {question}
         </p>
       )}
       {facts?.map((fact) => (
         <div key={fact.label} className="flex min-w-0 flex-col gap-0.5">
-          <span className="text-[13px] text-brand-slate">{fact.label}</span>
+          <span className="text-small text-brand-slate">{fact.label}</span>
           <span className="break-words text-xl font-bold">{fact.value}</span>
         </div>
       ))}
@@ -216,7 +216,7 @@ export function ResultRoundCard({
             <p
               key={entry.teamId}
               className={cn(
-                "inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] px-3 text-[17px] font-extrabold",
+                "inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] px-3 text-body font-extrabold",
                 entry.points > 0 ? "bg-[hsl(var(--brand-gold))]" : "bg-white",
               )}
             >

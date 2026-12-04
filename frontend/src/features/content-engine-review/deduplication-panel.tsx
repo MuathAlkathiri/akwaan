@@ -100,7 +100,7 @@ export function DeduplicationPanel({
               </span>
               <span
                 data-testid="deduplication-status-badge"
-                className={`rounded-full border px-2.5 py-0.5 text-[11px] ${summary.badgeClass}`}
+                className={`rounded-full border px-2.5 py-0.5 text-caption ${summary.badgeClass}`}
               >
                 {summary.statusLabelAr}
               </span>
@@ -197,7 +197,7 @@ export function DeduplicationPanel({
               >
                 مقارنات غير حاسمة — للاطلاع فقط، لا تتطلب إقراراً
               </h4>
-              <p className="text-[11px] leading-relaxed text-slate-700">
+              <p className="text-caption leading-relaxed text-slate-700">
                 {INCONCLUSIVE_NOTE_AR}
               </p>
             </div>
@@ -219,7 +219,7 @@ export function DeduplicationPanel({
                 <div
                   key={finding.code}
                   data-testid={`incomplete-finding-${finding.code}`}
-                  className="text-brand-bronze text-[11px] leading-relaxed"
+                  className="text-brand-bronze text-caption leading-relaxed"
                 >
                   <span className="font-mono font-bold me-1.5">
                     [{finding.code}]
@@ -279,7 +279,7 @@ export function DeduplicationPanel({
                         />
                       )}
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
-                      <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] text-slate-700">
+                      <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-caption text-slate-700">
                         {match.sourceLabelAr}
                       </span>
                     </div>
@@ -291,7 +291,7 @@ export function DeduplicationPanel({
                       {match.referenceId && (
                         <span
                           data-testid={`match-ref-${match.referenceId}`}
-                          className="font-mono text-muted-foreground text-[11px]"
+                          className="font-mono text-muted-foreground text-caption"
                         >
                           معرّف المرجع: {match.referenceId}
                         </span>
@@ -299,7 +299,7 @@ export function DeduplicationPanel({
                     </details>
 
                     {match.scopeKey && (
-                      <div className="text-[11px] text-muted-foreground">
+                      <div className="text-caption text-muted-foreground">
                         <span className="font-medium">النطاق الخارجي: </span>
                         <span className="font-mono">{match.scopeKey}</span>
                       </div>
@@ -355,12 +355,12 @@ function OverlapAcknowledgmentList({
         </h4>
         <span
           data-testid="overlap-acknowledgment-progress"
-          className="text-[11px] font-medium text-brand-bronze"
+          className="text-caption font-medium text-brand-bronze"
         >
           {done} / {requirements.length} مُقَرّ
         </span>
       </div>
-      <p className="text-[11px] leading-relaxed text-brand-bronze">
+      <p className="text-caption leading-relaxed text-brand-bronze">
         راجع كل تقاطع أدناه وأقرّ به منفرداً. لا يُفعَّل الاعتماد إلا بعد
         الإقرار بجميع التحذيرات الحالية، وأي دليل جديد أو متغيّر يتطلب إقراراً
         جديداً.
@@ -369,7 +369,7 @@ function OverlapAcknowledgmentList({
         <p
           role="status"
           data-testid="overlap-evidence-refreshed"
-          className="rounded-md border border-brand-gold bg-brand-gold-tint px-2.5 py-1.5 text-[11px] font-medium text-brand-bronze"
+          className="rounded-md border border-brand-gold bg-brand-gold-tint px-2.5 py-1.5 text-caption font-medium text-brand-bronze"
         >
           تغيّرت أدلة التقاطع على الخادم منذ آخر عرض. القائمة أدناه هي الأدلة
           الحالية كما أعادها الخادم؛ أُلغي الإقرار بكل ما لم يعد مطابقاً.
@@ -397,7 +397,7 @@ function OverlapAcknowledgmentList({
                 <summary className="cursor-pointer font-medium">
                   التفاصيل التقنية
                 </summary>
-                <dl className="mt-2 grid gap-x-3 gap-y-1 text-[11px] sm:grid-cols-[auto_1fr]">
+                <dl className="mt-2 grid gap-x-3 gap-y-1 text-caption sm:grid-cols-[auto_1fr]">
                   <dt className="font-semibold text-slate-700">
                     المرشح الحالي
                   </dt>
@@ -425,7 +425,7 @@ function OverlapAcknowledgmentList({
                   <dt className="font-semibold text-slate-700">
                     أدلة المقارنة
                   </dt>
-                  <dd className="font-mono text-[10px] text-muted-foreground">
+                  <dd className="font-mono text-caption text-muted-foreground">
                     نسخة المرجع {shortHash(requirement.referenceContentHash)} ·
                     بصمة {shortHash(requirement.fingerprint)}
                   </dd>

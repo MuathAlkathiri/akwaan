@@ -43,11 +43,11 @@ export function TeamStatusCard({
     >
       <div className="flex min-w-0 flex-col gap-0.5">
         {role && (
-          <span className="text-[15px] font-semibold text-brand-slate">
+          <span className="text-body font-semibold text-brand-slate">
             {role}
           </span>
         )}
-        <span className="inline-flex min-w-0 items-center gap-2.5 font-display text-xl font-extrabold lg:text-[22px]">
+        <span className="inline-flex min-w-0 items-center gap-2.5 font-display text-h3 font-extrabold">
           <span
             aria-hidden
             className={cn(

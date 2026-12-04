@@ -63,18 +63,18 @@ export function TokenChip() {
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={`عندك ${arabicCount(balance, ARABIC_NOUNS.match)} — زد مبارياتك`}
-        className="inline-flex min-h-10 items-center gap-1.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-2.5 text-[15px] font-bold text-[hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5 sm:min-h-[2.875rem] sm:gap-2.5 sm:px-4"
+        className="inline-flex min-h-10 items-center gap-1.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-2.5 text-body font-bold text-[hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5 sm:min-h-[2.875rem] sm:gap-2.5 sm:px-4"
       >
         <TokenCoins />
         {/* Phones: the number alone, so the chip fits beside the burger. */}
-        <span className="text-[17px] font-extrabold akwaan-numeral sm:hidden">
+        <span className="text-body font-extrabold akwaan-numeral sm:hidden">
           {balance}
         </span>
         <span className="hidden sm:inline">
           عندك{" "}
           {countsWithNumeral ? (
             <>
-              <span className="text-[18px] font-extrabold akwaan-numeral">
+              <span className="text-lead font-extrabold akwaan-numeral">
                 {balance}
               </span>{" "}
               {arabicNoun(balance, ARABIC_NOUNS.match)}

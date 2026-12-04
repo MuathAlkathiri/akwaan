@@ -104,10 +104,10 @@ export function BoardSection({ worldId }: { worldId: string }) {
                 >
                   !
                 </span>
-                <span className="w-16 flex-none text-[13px] text-brand-slate">
+                <span className="w-16 flex-none text-caption text-brand-slate">
                   {SLOT_KEY_LABEL[slotKey]}
                 </span>
-                <p className="min-w-0 flex-1 text-[15px] text-brand-slate">لا توجد ميكانيكا</p>
+                <p className="min-w-0 flex-1 text-body text-brand-slate">لا توجد ميكانيكا</p>
                 <AdminButton
                   size="sm"
                   variant="primary"

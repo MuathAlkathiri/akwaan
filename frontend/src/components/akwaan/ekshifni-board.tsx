@@ -317,7 +317,7 @@ export function EkshifniBoard({
                     </span>
                   )
                 ) : (
-                  <span className="akwaan-numeral text-2xl font-bold text-white drop-shadow sm:text-[40px]">
+                  <span className="akwaan-numeral text-h3 font-bold text-white drop-shadow sm:text-display">
                     {region.number}
                   </span>
                 )}

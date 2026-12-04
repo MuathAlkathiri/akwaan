@@ -293,7 +293,7 @@ describe("the phone does not restate the shared screen", () => {
     const heading = screen.getByRole("heading", { level: 2 });
     expect(heading).toHaveTextContent("كم طول برج المملكة بالمتر؟");
     expect(heading.className).toContain("text-xl");
-    expect(heading.className).not.toContain("lg:text-[44px]");
+    expect(heading.className).not.toContain("text-display");
   });
 
   it("reduces the reveal to the one fact, not the host recap", () => {
@@ -354,7 +354,7 @@ describe("the host is untouched", () => {
   it("keeps the full prompt, the media and the shared context", () => {
     renderHost();
     expect(screen.getByRole("heading", { level: 2 }).className).toContain(
-      "lg:text-[44px]",
+      "text-display",
     );
     expect(document.querySelector("img")).not.toBeNull();
     expect(screen.getByTestId("closest-submission-status")).toBeInTheDocument();

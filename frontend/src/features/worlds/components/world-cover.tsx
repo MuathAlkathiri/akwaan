@@ -46,7 +46,7 @@ export function WorldArtworkPending({ className }: { className?: string }) {
     >
       <span className="flex flex-col items-center gap-1.5 text-disabled-foreground">
         <ImageOff className="size-6" />
-        <span className="text-[0.7rem] font-bold">الصورة قيد الإعداد</span>
+        <span className="text-small font-bold">الصورة قيد الإعداد</span>
       </span>
     </span>
   );

@@ -46,10 +46,10 @@ function MyMatchesContent() {
     >
       <header className="mb-10 flex flex-wrap items-end justify-between gap-5">
         <div>
-          <h1 className="font-display text-[40px] font-black leading-[1.3] text-brand-navy sm:text-[56px]">
+          <h1 className="font-display text-display font-black text-brand-navy">
             مبارياتي
           </h1>
-          <p className="mt-2 text-base leading-[1.8] text-brand-slate sm:text-lg">
+          <p className="mt-2 text-lead text-brand-slate">
             كل مباراة لعبتها، واللي ما كملت تقدر تكملها من هنا.
           </p>
         </div>
@@ -80,10 +80,10 @@ function MyMatchesContent() {
           >
             <Spark className="size-10" fill="#fff" />
           </span>
-          <h2 className="font-display text-[26px] font-black text-brand-navy sm:text-[32px]">
+          <h2 className="font-display text-h2 font-black text-brand-navy">
             ما لعبت ولا مباراة للحين
           </h2>
-          <p className="max-w-sm text-base leading-[1.8] text-brand-slate sm:text-lg">
+          <p className="max-w-sm text-lead text-brand-slate">
             اختر 3 عوالم، اجمع ربعك، وأول مباراة تطلع لك هنا.
           </p>
           <Link href="/#worlds" className={GOLD_LINK}>
@@ -186,7 +186,7 @@ function MatchSection({
     <section aria-labelledby={`section-${title}`}>
       <h2
         id={`section-${title}`}
-        className="mb-5 font-display text-2xl font-extrabold text-brand-navy sm:text-[28px]"
+        className="mb-5 font-display text-h2 font-extrabold text-brand-navy"
       >
         {title}
       </h2>

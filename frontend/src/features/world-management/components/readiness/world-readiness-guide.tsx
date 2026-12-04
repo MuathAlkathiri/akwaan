@@ -45,7 +45,7 @@ export function WorldReadinessGuide({
               {view.complete} من {view.total} متطلبات
             </span>
           </h3>
-          <span className="akwaan-numeral text-[22px] font-bold">{view.percent}%</span>
+          <span className="akwaan-numeral text-h3 font-bold">{view.percent}%</span>
         </div>
         <div
           className="mt-2 h-2.5 overflow-hidden rounded-full border-2 border-brand-navy bg-white"
@@ -65,7 +65,7 @@ export function WorldReadinessGuide({
               key={item.label}
               className="rounded-xl border border-brand-dash bg-brand-canvas px-3.5 py-3"
             >
-              <p className="text-[13px] text-brand-slate">{item.label}</p>
+              <p className="text-caption text-brand-slate">{item.label}</p>
               <p className="akwaan-numeral text-xl font-bold">
                 {item.value} / {item.total}
               </p>
@@ -95,7 +95,7 @@ export function WorldReadinessGuide({
                     <span
                       aria-label={item.complete ? "مكتمل" : "ناقص"}
                       className={cn(
-                        "mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-brand-navy shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]",
+                        "mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full text-caption font-bold text-brand-navy shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]",
                         item.complete ? "bg-brand-mint" : "bg-brand-coral",
                       )}
                     >
@@ -105,7 +105,7 @@ export function WorldReadinessGuide({
                       <p className="text-sm font-semibold">
                         {item.complete ? `${item.title} — تم` : item.title}
                       </p>
-                      <p className="mt-0.5 text-[13px] leading-5 text-brand-slate">
+                      <p className="mt-0.5 text-caption text-brand-slate">
                         {item.explanation}
                       </p>
                     </div>

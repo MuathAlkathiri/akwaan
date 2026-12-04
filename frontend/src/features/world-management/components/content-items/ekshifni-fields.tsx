@@ -226,7 +226,7 @@ export function EkshifniFields({
                 ] as const
               ).map(([key, label]) => (
                 <label key={key} className="space-y-1">
-                  <span className="block text-[11px] font-bold text-muted-foreground">
+                  <span className="block text-caption font-bold text-muted-foreground">
                     {label}
                   </span>
                   <Input

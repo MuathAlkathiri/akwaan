@@ -256,7 +256,7 @@ export function PlayerFacesPanel() {
                                     className="h-28 w-full rounded-md border object-cover"
                                   />
                                   <p className="truncate text-xs" title={suggestion.title}>{suggestion.title}</p>
-                                  <p className="text-[11px] leading-tight text-muted-foreground" title={suggestion.licenceNote}>
+                                  <p className="text-caption leading-tight text-muted-foreground" title={suggestion.licenceNote}>
                                     {suggestion.licenceNote}
                                   </p>
                                   <div className="flex items-center gap-2">

@@ -283,7 +283,7 @@ export function EkshifniGameplayPanel({
               <TeamDot className={dotOf(teamId)} />
               {teamName(teamId)}
             </p>
-            <p className="akwaan-numeral text-[56px] font-bold leading-none">
+            <p className="akwaan-numeral text-numeral font-bold">
               {points}
             </p>
           </div>
@@ -322,7 +322,7 @@ export function EkshifniGameplayPanel({
               <span className="text-sm font-bold text-[hsl(var(--brand-gold))]">
                 قيمة الصورة الحين
               </span>
-              <span className="akwaan-numeral text-[34px] font-bold leading-none">
+              <span className="akwaan-numeral text-h2 font-bold leading-none">
                 {view.currentValue}
               </span>
             </div>
@@ -342,7 +342,7 @@ export function EkshifniGameplayPanel({
                   <>
                     <p className="font-display text-lg font-extrabold">
                       اكشف منطقة{" "}
-                      <span className="font-sans text-[13px] font-semibold text-brand-slate">
+                      <span className="font-sans text-small font-semibold text-brand-slate">
                         الدور عليكم
                         {view.currentValue > 1
                           ? ` · تنزل القيمة إلى ${view.currentValue - 1}`
@@ -372,7 +372,7 @@ export function EkshifniGameplayPanel({
                     <RegionNumbers regions={view.regions} />
                   </>
                 )}
-                <p className="text-center text-[13px] leading-[1.7] text-brand-slate">
+                <p className="text-center text-small text-brand-slate">
                   الصورة على الشاشة الكبيرة بس.
                 </p>
               </div>
@@ -397,7 +397,7 @@ export function EkshifniGameplayPanel({
                   <p className="mt-auto font-display text-lg font-extrabold">
                     عرفته؟ جاوب{" "}
                     {!view.canReveal && (
-                      <span className="font-sans text-[13px] font-semibold text-brand-slate">
+                      <span className="font-sans text-small font-semibold text-brand-slate">
                         الإجابة مفتوحة لكم في أي وقت
                       </span>
                     )}
@@ -464,7 +464,7 @@ export function EkshifniGameplayPanel({
               {teamName(view.initiativeTeamId)} يختار المنطقة
             </span>
           ) : (
-            <span className="inline-flex min-h-9 items-center whitespace-nowrap rounded-full bg-white px-4 text-[15px] font-bold text-[hsl(var(--brand-navy))]">
+            <span className="inline-flex min-h-9 items-center whitespace-nowrap rounded-full bg-white px-4 text-body font-bold text-[hsl(var(--brand-navy))]">
               {view.phase === "completed" ? "نتيجة التحدي" : step}
             </span>
           )
@@ -508,11 +508,11 @@ export function EkshifniGameplayPanel({
                   data-testid="ekshifni-value"
                   data-value={view.currentValue}
                 >
-                  <span className="text-[15px] font-bold text-brand-slate">
+                  <span className="text-body font-bold text-brand-slate">
                     {step} · قيمتها الحين
                   </span>
                   <ValueLadder current={view.currentValue} />
-                  <span className="text-[15px] leading-[1.7] text-brand-slate">
+                  <span className="text-body text-brand-slate">
                     كل منطقة تنكشف تنقّص نقطة. اللي يعرفه أول ياخذ القيمة.
                   </span>
                 </div>
@@ -521,7 +521,7 @@ export function EkshifniGameplayPanel({
                   .filter((team) => team.active !== false)
                   .map((team) => (
                     <div key={team.id} className={TEAM_ROW}>
-                      <span className="inline-flex items-center gap-2 font-display text-[19px] font-extrabold">
+                      <span className="inline-flex items-center gap-2 font-display text-lead font-extrabold">
                         <TeamDot className={dotOf(team.id)} />
                         {team.name}
                       </span>
@@ -538,7 +538,7 @@ export function EkshifniGameplayPanel({
                     in the same breath. */}
                 {view.initiativeTeamId && (
                   <p
-                    className="text-center text-sm leading-[1.7] text-brand-slate"
+                    className="text-center text-sm leading-ui text-brand-slate"
                     data-testid="ekshifni-initiative"
                   >
                     {teamName(view.initiativeTeamId)} يختارون المنطقة. الإجابة

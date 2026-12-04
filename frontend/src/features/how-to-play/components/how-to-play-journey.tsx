@@ -27,7 +27,7 @@ export function HowToPlayJourney() {
       <SectionTag
         tone="gold"
         tilt={-1.5}
-        className="min-h-[60px] self-center px-[26px] text-[24px] sm:text-[30px]"
+        className="min-h-[60px] self-center px-[26px] text-h2"
       >
         <h2 id="how-to-play-journey-title">خطوات اللعب</h2>
       </SectionTag>
@@ -48,7 +48,7 @@ export function HowToPlayJourney() {
               <span
                 aria-hidden
                 className={cn(
-                  "akwaan-numeral grid size-[52px] shrink-0 place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] text-2xl font-extrabold",
+                  "akwaan-numeral grid size-[52px] shrink-0 place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] text-h3 font-extrabold",
                   index % 2 === 0
                     ? "bg-[hsl(var(--brand-gold))] text-[hsl(var(--brand-navy))]"
                     : "bg-[hsl(var(--brand-purple))] text-white",
@@ -56,7 +56,7 @@ export function HowToPlayJourney() {
               >
                 {index + 1}
               </span>
-              <h3 className="font-display text-[22px] font-extrabold text-[hsl(var(--brand-navy))] sm:text-[26px]">
+              <h3 className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
                 {title}
               </h3>
             </div>

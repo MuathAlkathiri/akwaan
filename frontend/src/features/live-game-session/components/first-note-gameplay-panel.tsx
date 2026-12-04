@@ -38,7 +38,7 @@ const WHITE_ACTION =
 const STEP_BUTTON =
   "grid size-12 flex-none place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white text-2xl font-bold text-[hsl(var(--brand-navy))] active:bg-brand-lavender disabled:opacity-50";
 const CHIP =
-  "inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 text-[15px] font-bold text-[hsl(var(--brand-navy))]";
+  "inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 text-body font-bold text-[hsl(var(--brand-navy))]";
 
 /** A correct answer pays 16 minus the seconds asked for. */
 const rewardFor = (seconds: number) => 16 - seconds;
@@ -215,7 +215,7 @@ export function FirstNoteGameplayPanel({
       <h2
         className={cn(
           "font-display font-black",
-          phone ? "text-2xl" : "text-[44px] leading-tight",
+          phone ? "text-2xl" : "text-display",
         )}
       >
         {view.reveal.title}
@@ -299,7 +299,7 @@ export function FirstNoteGameplayPanel({
               <TeamDot className={dotOf(id)} />
               {team(id)}
             </p>
-            <p className="akwaan-numeral text-[56px] font-bold leading-none">
+            <p className="akwaan-numeral text-numeral font-bold">
               {points}
             </p>
           </div>
@@ -376,7 +376,7 @@ export function FirstNoteGameplayPanel({
                   </p>
                   {view.currentBidSeconds ? (
                     <>
-                      <p className="font-display text-[4.5rem] font-black leading-none lg:text-[112px]">
+                      <p className="font-display text-numeral-xl font-black">
                         {secondsLabel(view.currentBidSeconds)}
                       </p>
                       <p className="inline-flex items-center gap-2.5 font-display text-2xl font-extrabold">
@@ -391,7 +391,7 @@ export function FirstNoteGameplayPanel({
                       </p>
                     </>
                   ) : (
-                    <p className="font-display text-[3rem] font-black leading-tight lg:text-[64px]">
+                    <p className="font-display text-display font-black">
                       ما بدت المزايدة
                     </p>
                   )}
@@ -422,7 +422,7 @@ export function FirstNoteGameplayPanel({
                     المقطع شغّال · مدة المقطع: {secondsLabel(clipSeconds ?? 0)}
                   </span>
                   <Waveform />
-                  <p className="font-display text-2xl font-extrabold lg:text-[32px]">
+                  <p className="font-display text-h2 font-extrabold">
                     {view.phase === "steal"
                       ? `فرصة سرقة وحدة بمزايدتهم: ${secondsLabel(clipSeconds ?? 0)}`
                       : `${team(view.answerOwnerTeamId)} قالوا يعرفونها من ${secondsLabel(view.finalBidSeconds ?? 0)}`}
@@ -455,7 +455,7 @@ export function FirstNoteGameplayPanel({
                     NAVY,
                   )}
                 >
-                  <span className="inline-flex items-center gap-2 font-display text-[19px] font-extrabold">
+                  <span className="inline-flex items-center gap-2 font-display text-lead font-extrabold">
                     <TeamDot className={dotOf(answering)} />
                     {team(answering)}
                   </span>
@@ -469,7 +469,7 @@ export function FirstNoteGameplayPanel({
                   </span>
                 </div>
               )}
-              <p className="text-center text-sm leading-[1.7] text-brand-slate">
+              <p className="text-center text-sm leading-ui text-brand-slate">
                 {view.phase === "auction"
                   ? "كل ما قلّت الثواني زادت النقاط. صاحب أقل مزايدة يسمع المقطع ويجاوب أول."
                   : view.phase === "answering"
@@ -550,7 +550,7 @@ export function FirstNoteGameplayPanel({
                 <div className="flex flex-1 flex-col items-center justify-center gap-1">
                   <p className="text-sm font-bold text-brand-slate">مزايدتكم</p>
                   <p
-                    className="font-display text-[52px] font-black leading-none"
+                    className="font-display text-numeral font-black"
                     data-testid="first-note-bid-value"
                   >
                     {secondsLabel(chosen)}

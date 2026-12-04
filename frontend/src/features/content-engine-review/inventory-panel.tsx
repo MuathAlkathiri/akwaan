@@ -363,7 +363,7 @@ function InventoryRow({
                 {/* Arabic zero is a dot; spelled out it cannot be misread. */}
                 {row.approved === 0 ? "صفر" : ar(row.approved)}
               </p>
-              <p className="mt-1 text-[11px] text-brand-slate">معتمد</p>
+              <p className="mt-1 text-caption text-brand-slate">معتمد</p>
             </>
           )}
         </div>

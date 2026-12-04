@@ -336,7 +336,7 @@ export function MarhalaPhonePanel({
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="marhala-answer"
-                    className="text-[15px] font-bold text-[hsl(var(--brand-navy))]"
+                    className="text-body font-bold text-[hsl(var(--brand-navy))]"
                   >
                     إجابتكم
                   </label>
@@ -454,7 +454,7 @@ function DecidesLine({
     <p
       data-testid="marhala-phone-decides"
       className={cn(
-        "rounded-[14px] border-2 border-dashed border-brand-dash bg-brand-lavender px-3.5 py-3 text-center text-[15px] font-bold text-brand-plum",
+        "rounded-[14px] border-2 border-dashed border-brand-dash bg-brand-lavender px-3.5 py-3 text-center text-body font-bold text-brand-plum",
         className,
       )}
     >
@@ -482,7 +482,7 @@ function QuestionHead({
           </span>
         )}
         {range && (
-          <span className="inline-flex min-h-[28px] items-center gap-1.5 self-start rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3 text-[13px] font-bold text-[hsl(var(--brand-navy))]">
+          <span className="inline-flex min-h-[28px] items-center gap-1.5 self-start rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3 text-small font-bold text-[hsl(var(--brand-navy))]">
             النرد
             <span dir="ltr" className="akwaan-numeral">
               {range.min} – {range.max}
@@ -561,7 +561,7 @@ function BandChoices({
               )}
             >
               <span className="flex min-w-0 flex-col gap-0.5">
-                <span className="font-display text-[22px] font-extrabold">
+                <span className="font-display text-h3 font-extrabold">
                   {MARHALA_DIFFICULTY_LABEL[band.difficulty]}
                 </span>
                 {/* The band's risk, never the stations it could reach: the
@@ -572,12 +572,12 @@ function BandChoices({
                   <span
                     data-testid={`marhala-phone-risk-${band.difficulty}`}
                     data-band-risk={band.risk}
-                    className="text-[13px] leading-snug"
+                    className="text-small"
                   >
                     {PHONE_BAND_RISK[band.risk]}
                   </span>
                 ) : (
-                  <span className="text-[13px] font-bold">لا أسئلة جديدة</span>
+                  <span className="text-small font-bold">لا أسئلة جديدة</span>
                 )}
               </span>
               <span className="flex flex-none flex-col items-center gap-0.5">
@@ -590,7 +590,7 @@ function BandChoices({
           );
         })}
       </div>
-      <p className="text-center text-[13px] leading-relaxed text-brand-slate">
+      <p className="text-center text-small text-brand-slate">
         لو جاوبتوا غلط ما ترمون النرد والدور يروح.
       </p>
       {readOnly ? (
@@ -710,7 +710,7 @@ function RollCard({
           >
             {from !== undefined && (
               <>
-                <span className="akwaan-numeral inline-flex size-10 flex-none items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white text-[15px] font-bold text-[hsl(var(--brand-navy))]">
+                <span className="akwaan-numeral inline-flex size-10 flex-none items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white text-body font-bold text-[hsl(var(--brand-navy))]">
                   {from}
                 </span>
                 <span
@@ -761,7 +761,7 @@ function RollCard({
         </>
       )}
       {nextTeamName && (
-        <p className="mt-auto text-center text-[15px] font-semibold text-brand-slate">
+        <p className="mt-auto text-center text-body font-semibold text-brand-slate">
           الدور الحين {nextTeamName}…
         </p>
       )}

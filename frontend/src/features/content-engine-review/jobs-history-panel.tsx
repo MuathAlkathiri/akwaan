@@ -399,7 +399,7 @@ export function JobsHistoryPanel({
               aria-label="تصفية فورية للدفعات المحملة حالياً"
               className="h-10 w-52 rounded-[10px] border-2 border-brand-navy bg-white px-3 text-sm text-brand-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
             />
-            <span className="text-[10px] text-slate-400">
+            <span className="text-caption text-slate-400">
               * تصفية النتائج المحملة فقط
             </span>
           </div>
@@ -451,7 +451,7 @@ export function JobsHistoryPanel({
           data-testid="jobs-feedback-banner"
         >
           {feedback.code && (
-            <span className="ml-2 rounded-md bg-white border px-2 py-0.5 font-mono text-[11px] font-semibold">
+            <span className="ml-2 rounded-md bg-white border px-2 py-0.5 font-mono text-caption font-semibold">
               {feedback.code}
             </span>
           )}
@@ -482,7 +482,7 @@ export function JobsHistoryPanel({
             >
               <Layers className="size-8 mx-auto mb-2 text-slate-400 stroke-1" />
               <p className="font-semibold text-slate-700">لا توجد دفعات مطابقة</p>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-caption text-slate-400 mt-0.5">
                 لم يتم العثور على دفعات مطابقة للفلتر المحدد حالياً.
               </p>
             </div>
@@ -525,13 +525,13 @@ export function JobsHistoryPanel({
                 }`}
               >
                 <button type="button" data-testid={`job-select-${item.jobId}`} aria-pressed={isSelected} aria-label={`عرض تفاصيل الدفعة ${itemScope} ${itemMechanic} ${item.jobId}`} onClick={() => onSelectJobId(item.jobId)} className="flex w-full flex-wrap items-center justify-between gap-2 rounded border-b border-border/40 pb-2.5 text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold">
-                  <span className="text-[15px] font-bold text-brand-navy">
+                  <span className="text-body font-bold text-brand-navy">
                     {itemTitle ?? (
                       <AdminMono className="text-xs">{batchKeys({ scopeKey: itemScope, mechanicKey: itemMechanic })}</AdminMono>
                     )}
                   </span>
                   <span
-                    className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${statusMeta.badgeClass}`}
+                    className={`rounded-full border px-2.5 py-0.5 text-caption font-semibold ${statusMeta.badgeClass}`}
                     data-testid={`job-status-${item.jobId}`}
                   >
                     {isRunningThis
@@ -544,14 +544,14 @@ export function JobsHistoryPanel({
                   <span className="text-brand-slate">
                     {names.world(itemWorld) ?? <AdminMono className="font-normal">{itemWorld}</AdminMono>}
                   </span>
-                  <span className="text-brand-slate text-[11px]">
+                  <span className="text-brand-slate text-caption">
                     المطلوب <strong className="akwaan-numeral text-brand-navy">{itemCount}</strong> · المرشحون{" "}
                     <strong className="akwaan-numeral text-brand-navy">{candCount}</strong>
                   </span>
                 </div>
 
                 {item.spentSar > 0 && (
-                  <div className="mt-2 text-end text-[11px] font-bold text-brand-navy">
+                  <div className="mt-2 text-end text-caption font-bold text-brand-navy">
                     <span className="akwaan-numeral">{item.spentSar.toFixed(4)}</span> ر.س
                   </div>
                 )}
@@ -640,7 +640,7 @@ export function JobsHistoryPanel({
             <div className="rounded-2xl border border-border/80 bg-slate-50/50 p-8 text-center text-xs text-slate-500">
               <Layers className="size-8 mx-auto mb-2 text-slate-400 stroke-1" />
               <p className="font-semibold text-slate-700">لم يتم اختيار دفعة</p>
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-caption text-slate-400 mt-1">
                 اختر دفعة من القائمة لعرض تفاصيل مواصفتها وتكلفتها وحالتها التنفيذية.
               </p>
             </div>
@@ -658,7 +658,7 @@ export function JobsHistoryPanel({
                       mechanicKey: inspectedJob.mechanicKey ?? inspectedJob.generationSpec?.mechanicKey,
                     }) ?? "الدفعة"}
                   </h3>
-                  <p className="mt-0.5 text-[11px] text-slate-500">
+                  <p className="mt-0.5 text-caption text-slate-500">
                     {JOB_STATUS_LABELS[inspectedJob.status]?.description ?? ""}
                   </p>
                 </div>
@@ -677,7 +677,7 @@ export function JobsHistoryPanel({
 
               {/* Execution & Lifecycle Metadata */}
               <div className="rounded-xl border border-border/80 bg-white p-4 shadow-sm">
-                <dl className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 text-[11px]">
+                <dl className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 text-caption">
                   <div>
                     <dt className="text-slate-500">العالم والنطاق والمكانيكا</dt>
                     <dd className="font-semibold text-brand-navy">
@@ -714,7 +714,7 @@ export function JobsHistoryPanel({
                     </dd>
                   </div>
                 </dl>
-                <details className="mt-3 text-[11px]" data-testid="inspector-run-details">
+                <details className="mt-3 text-caption" data-testid="inspector-run-details">
                   <summary className="cursor-pointer font-medium text-brand-slate">تفاصيل تقنية</summary>
                   <dl className="mt-2 space-y-1.5">
                     <div>
@@ -748,7 +748,7 @@ export function JobsHistoryPanel({
               {/* Pinned Generation Specification */}
               {inspectedJob.generationSpec ? (
                 <details
-                  className="rounded-xl border border-border/80 bg-white p-4 shadow-sm text-[11px] space-y-2"
+                  className="rounded-xl border border-border/80 bg-white p-4 shadow-sm text-caption space-y-2"
                   data-testid="inspector-generation-spec"
                 >
                   <summary className="cursor-pointer font-bold text-slate-900">تفاصيل مواصفة التوليد المثبتة · {inspectedJob.jobId}</summary>
@@ -799,7 +799,7 @@ export function JobsHistoryPanel({
                 </details>
               ) : (
                 <div
-                  className="rounded-xl border border-brand-navy bg-brand-coral-tint p-4 text-[11px] text-brand-navy"
+                  className="rounded-xl border border-brand-navy bg-brand-coral-tint p-4 text-caption text-brand-navy"
                   data-testid="inspector-legacy-job-warning"
                 >
                   دفعة قديمة بدون مواصفة توليد مثبتة، فما تقدر تشتغل تلقائياً.
@@ -807,7 +807,7 @@ export function JobsHistoryPanel({
               )}
 
               {/* Candidate Counts */}
-              <div className="rounded-xl border border-border/80 bg-white p-4 shadow-sm text-[11px]">
+              <div className="rounded-xl border border-border/80 bg-white p-4 shadow-sm text-caption">
                 <h4 className="font-bold text-slate-900 mb-2">
                   ملخص المرشحين ({totalCandidatesCount(inspectedJob.candidates)})
                 </h4>

@@ -164,7 +164,7 @@ export function ConfigurationForm({
                 disabled={Boolean(holder)}
                 onClick={() => setSlotKey(slot.key)}
                 className={cn(
-                  "flex min-h-[46px] flex-col items-center justify-center rounded-[10px] border-2 border-brand-navy px-2 py-1.5 text-[15px] font-bold text-brand-navy",
+                  "flex min-h-[46px] flex-col items-center justify-center rounded-[10px] border-2 border-brand-navy px-2 py-1.5 text-body font-bold text-brand-navy",
                   chosen ? "bg-brand-gold" : "bg-white hover:bg-brand-lavender",
                   holder && "cursor-not-allowed border-dashed border-brand-dash bg-brand-canvas font-semibold text-brand-slate hover:bg-brand-canvas",
                 )}

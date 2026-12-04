@@ -182,12 +182,12 @@ export function ChallengePreflight({
           className="absolute inset-0 bg-[linear-gradient(90deg,hsl(var(--brand-navy))_0%,hsl(var(--brand-navy))_50%,hsl(var(--brand-navy)/0.5)_72%,hsl(var(--brand-navy)/0.15)_100%)]"
         />
         <div className="absolute inset-0 flex items-center justify-between gap-6 px-8">
-          <span className="font-display text-[22px] font-extrabold [text-shadow:0_2px_0_hsl(var(--brand-navy))]">
+          <span className="font-display text-h3 font-extrabold [text-shadow:0_2px_0_hsl(var(--brand-navy))]">
             {preflight.worldName}
           </span>
           <div className="flex items-center gap-[18px]">
             {starting >= 0 && (
-              <span className="inline-flex min-h-[34px] items-center gap-2 rounded-full bg-white px-3.5 text-[15px] font-bold text-brand-navy">
+              <span className="inline-flex min-h-[34px] items-center gap-2 rounded-full bg-white px-3.5 text-body font-bold text-brand-navy">
                 <i
                   aria-hidden
                   className={cn(
@@ -204,7 +204,7 @@ export function ChallengePreflight({
               <span className="text-sm font-bold text-brand-gold">
                 التحدي القادم
               </span>
-              <h1 className="font-display text-4xl font-black leading-[1.25]">
+              <h1 className="font-display text-display font-black">
                 {preflight.challengeName}
               </h1>
             </div>
@@ -270,7 +270,7 @@ export function ChallengePreflight({
                   teamIdentity(TEAM_SLOT_ORDER[i % TEAM_SLOT_ORDER.length]).dot,
                 )}
               />
-              <span className="truncate font-display text-[17px] font-extrabold">
+              <span className="truncate font-display text-body font-extrabold">
                 {teamNames[i] ?? team.teamName}
               </span>
               <span aria-hidden className="inline-flex">
@@ -287,7 +287,7 @@ export function ChallengePreflight({
                   />
                 ))}
               </span>
-              <bdi dir="ltr" className="akwaan-numeral text-[15px] font-bold">
+              <bdi dir="ltr" className="akwaan-numeral text-body font-bold">
                 {team.connectedCount} / {slots}
               </bdi>
               <span
@@ -322,7 +322,7 @@ export function ChallengePreflight({
         {(preflight.requiresPhones || preflight.join) && (
           <button
             type="button"
-            className="inline-flex min-h-[60px] items-center gap-2.5 rounded-full border-[3px] border-brand-navy bg-brand-lavender px-[18px] text-[15px] font-bold text-brand-navy shadow-[3px_4px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5 disabled:opacity-50"
+            className="inline-flex min-h-[60px] items-center gap-2.5 rounded-full border-[3px] border-brand-navy bg-brand-lavender px-[18px] text-body font-bold text-brand-navy shadow-[3px_4px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5 disabled:opacity-50"
             disabled={!preflight.join}
             aria-expanded={qr}
             onClick={() => setQr(!qr)}
@@ -347,7 +347,7 @@ export function ChallengePreflight({
           disabled={!preflight.readyToLaunch || launching || cancelling}
           onClick={onLaunch}
         >
-          <span className="font-display text-[22px] font-extrabold">
+          <span className="font-display text-h3 font-extrabold">
             {launching ? "نبدأ الحين…" : "ابدأ التحدي"}
           </span>
           {!launching && waitingFor && (

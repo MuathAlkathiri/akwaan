@@ -136,7 +136,7 @@ function AdminNavLinks({ onNavigate }: { onNavigate?: () => void }) {
 function AdminSidebarFooter({ onNavigate }: { onNavigate?: () => void }) {
   const { logout } = useAuth();
   const itemClass =
-    "flex min-h-11 w-full items-center rounded-xl px-4 text-[15px] text-brand-sidebar-ink transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-gold";
+    "flex min-h-11 w-full items-center rounded-xl px-4 text-body text-brand-sidebar-ink transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-gold";
 
   return (
     <div className="mt-auto flex flex-col gap-1 border-t border-brand-sidebar-line pt-3">

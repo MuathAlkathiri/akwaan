@@ -223,9 +223,9 @@ export function WaitingRoom() {
             {occurrences.map((occurrence, index) => (
               <li
                 key={occurrence.occurrenceIndex}
-                className="inline-flex items-center gap-2 text-[17px] font-bold text-[hsl(var(--brand-navy))]"
+                className="inline-flex items-center gap-2 text-body font-bold text-[hsl(var(--brand-navy))]"
               >
-                <span className="grid size-6 place-items-center rounded-full bg-[hsl(var(--brand-navy))] text-[13px] font-extrabold text-white">
+                <span className="grid size-6 place-items-center rounded-full bg-[hsl(var(--brand-navy))] text-small font-extrabold text-white">
                   {index + 1}
                 </span>
                 {occurrence.worldName ?? "عالم"}
@@ -244,7 +244,7 @@ export function WaitingRoom() {
           ) : (
             <>
               انضم{" "}
-              <span className="text-[22px] font-extrabold">
+              <span className="text-h3 font-extrabold">
                 {players.length}
               </span>{" "}
               {players.length === 1 ? "لاعب" : "لاعبين"}
@@ -262,7 +262,7 @@ export function WaitingRoom() {
             STICKER.base,
           )}
         >
-          <h1 className="font-display text-[28px] font-black leading-[1.35] text-[hsl(var(--brand-navy))] sm:text-[38px]">
+          <h1 className="font-display text-display font-black text-[hsl(var(--brand-navy))]">
             امسحوا الرمز واختاروا فريقكم
           </h1>
           <div className="flex min-h-0 flex-col items-center gap-[22px]">
@@ -277,7 +277,7 @@ export function WaitingRoom() {
               {joinUrl ? (
                 <ScannableQr value={joinUrl} fluid />
               ) : (
-                <span className="text-[15px] font-semibold text-brand-plum">
+                <span className="text-body font-semibold text-brand-plum">
                   نجهّز الرمز…
                 </span>
               )}
@@ -320,7 +320,7 @@ export function WaitingRoom() {
                   <div className="flex items-center justify-between gap-4">
                     {/* The side's colour is a dot beside its name and nothing
                       else: never a band, a wash or a border. */}
-                    <h2 className="inline-flex items-center gap-3 font-display text-[26px] font-extrabold text-[hsl(var(--brand-navy))] sm:text-[30px]">
+                    <h2 className="inline-flex items-center gap-3 font-display text-h2 font-extrabold text-[hsl(var(--brand-navy))]">
                       <span
                         aria-hidden
                         className={cn(
@@ -540,7 +540,7 @@ export function WaitingRoom() {
               data-testid="waiting-room-start"
               disabled={busy || !startAction}
               onClick={() => startAction && command(startAction, {})}
-              className="px-8 sm:min-h-[76px] sm:px-11 sm:text-[26px]"
+              className="px-8 sm:min-h-[76px] sm:px-11"
             >
               نبدأ واللي يتأخر يلحقنا
             </GoldPill>

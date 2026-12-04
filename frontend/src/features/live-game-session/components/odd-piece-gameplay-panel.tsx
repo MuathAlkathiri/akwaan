@@ -200,7 +200,7 @@ function OddPieceHotspotGameplayPanel({
         {...(context.eyebrow ? { eyebrow: context.eyebrow } : {})}
         title={context.title ?? ODD_PIECE_CHALLENGE_NAME}
         aside={
-          <span className="inline-flex min-h-9 items-center whitespace-nowrap rounded-full bg-white px-4 text-[15px] font-bold text-[hsl(var(--brand-navy))]">
+          <span className="inline-flex min-h-9 items-center whitespace-nowrap rounded-full bg-white px-4 text-body font-bold text-[hsl(var(--brand-navy))]">
             {revealed ? `الكشف · ${step}` : step}
           </span>
         }
@@ -267,7 +267,7 @@ function OddPieceHotspotGameplayPanel({
               >
                 {view.prompt}
               </h2>
-              <p className="text-base leading-[1.7] text-brand-slate">
+              <p className="text-base leading-prose text-brand-slate">
                 {view.phase === "answering"
                   ? "عندهم 5 ثواني يلمسون فيها القطعة من الجوال. أول لمسة هي الإجابة."
                   : "في الصورة قطعة مو منها. تناقشوا، وأول فريق يضغط «جاوب» ياخذ الفرصة."}
@@ -294,7 +294,7 @@ function OddPieceHotspotGameplayPanel({
                     <TeamDot className={dotOf(teamId)} />
                     {teamName(teamId)}
                   </span>
-                  <span className="text-[15px] font-bold">
+                  <span className="text-body font-bold">
                     {statusOf(teamId)}
                   </span>
                 </div>
@@ -506,7 +506,7 @@ function OddPieceHotspotPhoneController({
             />
           )}
         {tapping && (
-          <p className="text-[17px] font-bold leading-[1.7]">
+          <p className="text-body font-bold">
             {pending === "answer"
               ? "وصلت لمستكم…"
               : "أول لمسة هي إجابتكم، وما تنعاد."}
@@ -514,7 +514,7 @@ function OddPieceHotspotPhoneController({
         )}
         {view.phase === "open" && (
           <>
-            <p className="text-sm leading-[1.7] text-brand-slate">
+            <p className="text-sm leading-ui text-brand-slate">
               {!view.canClaim ? (
                 "راحت فرصتكم في هالصورة."
               ) : mayAct ? (
@@ -529,7 +529,7 @@ function OddPieceHotspotPhoneController({
               <MobileActionArea>
                 <button
                   type="button"
-                  className={cn(GOLD_ACTION, "min-h-[84px] w-full text-[30px]")}
+                  className={cn(GOLD_ACTION, "min-h-[84px] w-full text-h2")}
                   disabled={!live || !view.canClaim || Boolean(pending)}
                   onClick={claim}
                   data-testid="odd-piece-v2-phone-claim"
@@ -710,13 +710,13 @@ function HotspotResolution({
         )}
         data-testid="odd-piece-v2-solution-recap"
       >
-        <span className="text-[15px] font-bold text-brand-slate">
+        <span className="text-body font-bold text-brand-slate">
           القطعة الدخيلة
         </span>
         <span
           className={cn(
             "font-display font-black leading-tight",
-            compact ? "text-2xl" : "text-[30px]",
+            compact ? "text-2xl" : "text-h2",
           )}
         >
           {reveal?.intruderPartLabel}
@@ -724,7 +724,7 @@ function HotspotResolution({
         <span
           className={cn(
             "text-brand-slate",
-            compact ? "text-sm leading-[1.55]" : "text-base leading-[1.7]",
+            compact ? "text-sm leading-ui" : "text-body",
           )}
         >
           السيارة <bdi>{reveal?.targetVehicleLabel}</bdi>، والقطعة مأخوذة من{" "}
@@ -749,7 +749,7 @@ function HotspotResolution({
               <TeamDot className={dotOf(teamId)} />
               {teamName(teamId)}
             </span>
-            <span className="text-[15px] font-bold">
+            <span className="text-body font-bold">
               {attempt?.correct ? (
                 <>
                   لمسوها صح · <bdi dir="ltr">+1</bdi>

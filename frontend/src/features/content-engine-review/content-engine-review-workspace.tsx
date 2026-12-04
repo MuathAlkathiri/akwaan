@@ -1485,7 +1485,7 @@ export function ContentEngineReviewWorkspace() {
                 }}
               />
             </div>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-caption text-muted-foreground">
               للتنقل:{" "}
               <kbd className="rounded border bg-background px-1 font-sans">J</kbd>{" "}
               التالي ·{" "}
@@ -1634,7 +1634,7 @@ export function ContentEngineReviewWorkspace() {
                     <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5">
                       <span
                         data-testid={`candidate-status-badge-${row.candidateId}`}
-                        className={`rounded-full border px-2 py-0.5 text-[11px] ${rowStatus.badgeClass}`}
+                        className={`rounded-full border px-2 py-0.5 text-caption ${rowStatus.badgeClass}`}
                       >
                         {rowStatus.label}
                       </span>
@@ -1642,7 +1642,7 @@ export function ContentEngineReviewWorkspace() {
                         <span
                           data-testid={`candidate-dedup-badge-${row.candidateId}`}
                           data-dedup-category={dedup.category}
-                          className={`rounded-full border px-2 py-0.5 text-[11px] ${dedup.listBadge.className}`}
+                          className={`rounded-full border px-2 py-0.5 text-caption ${dedup.listBadge.className}`}
                         >
                           {dedup.listBadge.labelAr}
                         </span>
@@ -1653,9 +1653,9 @@ export function ContentEngineReviewWorkspace() {
                   {row.authoring?.assignedSlot && (
                     <div
                       data-testid={`candidate-creative-slot-row-${row.candidateId}`}
-                      className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]"
+                      className="mt-2 flex flex-wrap items-center gap-1.5 text-caption"
                     >
-                      <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-700">
+                      <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-caption text-slate-700">
                         #{row.authoring.assignedSlot.slotIndex + 1}
                       </span>
                       <span
@@ -1667,7 +1667,7 @@ export function ContentEngineReviewWorkspace() {
                       </span>
                       <span
                         data-testid={`candidate-slot-mode-${row.candidateId}`}
-                        className={`rounded-full px-2 py-0.2 border text-[10px] font-semibold ${
+                        className={`rounded-full px-2 py-0.2 border text-caption font-semibold ${
                           row.authoring.assignedSlot.mode === "exploration"
                             ? "border-brand-mist bg-brand-lavender text-brand-plum"
                             : "border-brand-mist bg-brand-lavender text-brand-plum"
@@ -1682,7 +1682,7 @@ export function ContentEngineReviewWorkspace() {
                       ) ? (
                         <span
                           data-testid={`candidate-compliance-indicator-${row.candidateId}`}
-                          className="rounded-full border border-brand-navy bg-brand-coral-tint px-2 py-0.2 text-[10px] font-bold text-brand-navy"
+                          className="rounded-full border border-brand-navy bg-brand-coral-tint px-2 py-0.2 text-caption font-bold text-brand-navy"
                         >
                           تعارض مع العائلة
                         </span>
@@ -1691,7 +1691,7 @@ export function ContentEngineReviewWorkspace() {
                         ) ? (
                         <span
                           data-testid={`candidate-compliance-indicator-${row.candidateId}`}
-                          className={`rounded-full border px-2 py-0.2 text-[10px] font-semibold ${
+                          className={`rounded-full border px-2 py-0.2 text-caption font-semibold ${
                             row.reviewDecision?.familyComplianceResolution
                               ?.resolvedByReviewer ||
                             row.authoring.familyCompliance?.resolvedByReviewerId
@@ -1708,7 +1708,7 @@ export function ContentEngineReviewWorkspace() {
                       ) : (
                         <span
                           data-testid={`candidate-compliance-indicator-${row.candidateId}`}
-                          className="rounded-full border border-brand-navy bg-brand-mint-tint px-2 py-0.2 text-[10px] font-medium text-brand-navy"
+                          className="rounded-full border border-brand-navy bg-brand-mint-tint px-2 py-0.2 text-caption font-medium text-brand-navy"
                         >
                           عائلة مطابقة
                         </span>
@@ -1799,7 +1799,7 @@ export function ContentEngineReviewWorkspace() {
                   if (!source) return null;
                   const status = candidateStatusPresentation(source);
                   return (
-                    <div className="flex flex-wrap items-center gap-2 text-[13px] text-brand-slate">
+                    <div className="flex flex-wrap items-center gap-2 text-caption text-brand-slate">
                       <span
                         data-testid="candidate-detail-status"
                         className={`rounded-full border px-2.5 py-0.5 text-xs ${status.badgeClass}`}
@@ -2051,7 +2051,7 @@ export function ContentEngineReviewWorkspace() {
                     <p className="font-bold text-brand-navy text-sm">
                       {canonicalItem.data?.status === "ready" && !canonicalItem.data.readiness.blockers.length ? "تم نشر المحتوى وهو جاهز!" : "تم إنشاء مسودة المحتوى في قاعدة البيانات."}
                     </p>
-                    <p className="text-[11px] text-brand-navy mt-0.5">
+                    <p className="text-caption text-brand-navy mt-0.5">
                       معرّف المحتوى: <span className="font-mono font-bold text-brand-navy">{candidate.publishedContentItemId}</span> · الحالة: <span className="font-semibold">{canonicalItem.data?.status === "ready" ? canonicalItem.data.readiness.blockers.length ? "جاهز — توجد موانع جاهزية" : "جاهز" : canonicalItem.data?.status === "draft" ? "مسودة" : "جارٍ التحقق"}</span>
                     </p>
                     {Boolean(canonicalItem.data?.readiness.blockers.length) && <ul className="mt-1 list-disc pe-4">{canonicalItem.data!.readiness.blockers.map((issue) => <li key={issue.code}>{issue.message}</li>)}</ul>}
@@ -2098,7 +2098,7 @@ export function ContentEngineReviewWorkspace() {
                   </span>
                 </div>
                 {candidate.lastInvalidatedAssessments && (
-                  <p className="text-[11px] opacity-90 text-brand-bronze">
+                  <p className="text-caption opacity-90 text-brand-bronze">
                     ملخص التقييم المؤرشف قبل التعديل (المراجعة{" "}
                     {candidate.lastInvalidatedAssessments.previousRevision}):{" "}
                     الحالة البشرية السابقة:{" "}
@@ -2135,7 +2135,7 @@ export function ContentEngineReviewWorkspace() {
                     </strong>
                   </span>
                 </div>
-                <span className="text-brand-navy text-[11px]">
+                <span className="text-brand-navy text-caption">
                   بواسطة {candidate.humanAssessment.reviewerEmail} · الأدلة المرفقة:{" "}
                   {candidate.humanAssessment.evidence?.length ?? 0}
                 </span>
@@ -2605,7 +2605,7 @@ export function ContentEngineReviewWorkspace() {
                   <p className="font-semibold text-brand-bronze">
                     ملاحظة توثيق العائلة:
                   </p>
-                  <p className="mt-0.5 text-brand-bronze text-[11px] leading-relaxed">
+                  <p className="mt-0.5 text-brand-bronze text-caption leading-relaxed">
                     هذا المرشح يتبع عائلة تتطلب تقييمًا بشريًا. سيتم توثيق شرح القرار المكتوب أعلاه كإقرار رسمي لتوافق المرشح مع العائلة المخصصة.
                   </p>
                 </div>
@@ -2619,7 +2619,7 @@ export function ContentEngineReviewWorkspace() {
                 <p className="font-bold text-brand-navy">
                   ⛔ زر الاعتماد معطّل بسبب تعارض العائلة
                 </p>
-                <p className="mt-0.5 text-brand-navy text-[11px] leading-relaxed">
+                <p className="mt-0.5 text-brand-navy text-caption leading-relaxed">
                   لا يمكن اعتماد هذا المرشح حتى يتم تعديل السؤال بالمحرر ليتوافق مع العائلة القانونية المخصصة.
                 </p>
               </div>
@@ -2691,7 +2691,7 @@ export function ContentEngineReviewWorkspace() {
             />}
               <div className="flex flex-wrap items-center gap-2">
                 <p
-                  className="order-1 me-auto hidden text-[11px] text-brand-slate md:block"
+                  className="order-1 me-auto hidden text-caption text-brand-slate md:block"
                   data-testid="decision-bar-keys"
                 >
                   <kbd className="rounded border border-brand-mist bg-brand-lavender px-1 font-sans">J</kbd><kbd className="rounded border border-brand-mist bg-brand-lavender px-1 font-sans">K</kbd> تنقّل ·{" "}
@@ -3174,7 +3174,7 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
               <div
                 key={opt.id ?? idx}
                 data-correct={isCorrect || undefined}
-                className={`flex items-center justify-between gap-2 rounded-[10px] px-3.5 py-2.5 text-[15px] text-brand-navy ${
+                className={`flex items-center justify-between gap-2 rounded-[10px] px-3.5 py-2.5 text-body text-brand-navy ${
                   isCorrect
                     ? "border-2 border-brand-navy bg-brand-mint-tint font-bold"
                     : "border-2 border-brand-mist bg-white"
@@ -3182,7 +3182,7 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
               >
                 <span>{opt.label?.ar ?? "—"}</span>
                 {isCorrect && (
-                  <span className="shrink-0 rounded-full bg-brand-mint px-2.5 py-0.5 text-[11px] font-bold text-brand-navy shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]">
+                  <span className="shrink-0 rounded-full bg-brand-mint px-2.5 py-0.5 text-caption font-bold text-brand-navy shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]">
                     الإجابة الصحيحة
                   </span>
                 )}
@@ -3313,7 +3313,7 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
               key={entry.id}
               className="flex items-center gap-2 rounded-lg border bg-background px-3 py-2 text-sm"
             >
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-[11px] text-muted-foreground">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-caption text-muted-foreground">
                 فخ
               </span>
               <span>{entry.label ?? "—"}</span>
@@ -3638,7 +3638,7 @@ function NotDuplicateEvidence({ steps }: { steps: NotDuplicateStep[] }) {
       <ul className="mt-2 space-y-2">
         {steps.map((step) => (
           <li key={step.fingerprint} className="rounded-lg border border-brand-navy bg-white p-2.5">
-            <p className="text-[11px] font-semibold text-brand-slate">
+            <p className="text-caption font-semibold text-brand-slate">
               {OVERLAP_SOURCE_LABEL[step.reference.kind] ?? "سؤال موجود"}
             </p>
             <p className="font-semibold">{step.prompt}</p>

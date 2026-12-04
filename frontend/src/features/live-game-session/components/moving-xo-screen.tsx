@@ -134,7 +134,7 @@ export function MovingXoScreen({
         title={context.title ?? CHALLENGE_NAME}
         aside={
           terminal ? (
-            <span className="inline-flex min-h-9 items-center rounded-full bg-white px-4 text-[15px] font-bold text-[hsl(var(--brand-navy))]">
+            <span className="inline-flex min-h-9 items-center rounded-full bg-white px-4 text-body font-bold text-[hsl(var(--brand-navy))]">
               اكتمل التحدي
             </span>
           ) : (
@@ -163,7 +163,7 @@ export function MovingXoScreen({
             )}
           >
             <p className="text-lg font-bold">نتيجة التحدي</p>
-            <h2 className="flex items-center gap-3.5 font-display text-4xl font-black leading-snug lg:text-[56px]">
+            <h2 className="flex items-center gap-3.5 font-display text-display font-black leading-heading">
               {winner && (
                 <TeamDot
                   className={teamIdentityOf(winner.id, teams).dot}
@@ -327,7 +327,7 @@ export function MovingXoScreen({
           />
           <p
             data-testid="moving-xo-board-note"
-            className="max-w-[470px] text-center text-[15px] font-semibold leading-relaxed text-brand-plum"
+            className="max-w-[470px] text-center text-body font-semibold leading-relaxed text-brand-plum"
           >
             {boardNote}
           </p>
@@ -337,7 +337,7 @@ export function MovingXoScreen({
       <p
         data-testid="moving-xo-status-line"
         role="status"
-        className="text-[17px] font-semibold text-brand-slate"
+        className="text-body font-semibold text-brand-slate"
       >
         {status}
       </p>

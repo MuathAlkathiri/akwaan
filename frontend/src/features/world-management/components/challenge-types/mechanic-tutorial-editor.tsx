@@ -612,7 +612,7 @@ function LaTahriqhaTutorialEditor({
                     }
                     className="h-8 text-xs"
                   />
-                  <label className="flex shrink-0 items-center gap-1 text-[0.62rem] font-bold">
+                  <label className="flex shrink-0 items-center gap-1 text-caption font-bold">
                     <input
                       type="checkbox"
                       checked={ingredient.correct}

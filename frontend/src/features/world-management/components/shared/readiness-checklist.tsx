@@ -61,7 +61,7 @@ export function ReadinessChecklist({
               role="img"
               aria-label={style.label}
               className={cn(
-                "mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-brand-navy",
+                "mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full text-caption font-bold text-brand-navy",
                 style.className,
               )}
             >

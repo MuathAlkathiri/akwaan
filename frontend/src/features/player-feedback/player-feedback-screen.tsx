@@ -260,7 +260,7 @@ function QuestionCell({ id, worldName }: { id: string; worldName: NameOf }) {
   // A row-sized fold: the shared «تفاصيل تقنية» box is a card of its own and
   // would double every row's height.
   const technical = (
-    <details className="mt-1 text-[12px] text-brand-slate">
+    <details className="mt-1 text-caption text-brand-slate">
       <summary className="cursor-pointer select-none">تفاصيل تقنية</summary>
       <AdminMono className="mt-1 block">{id}</AdminMono>
     </details>
@@ -278,7 +278,7 @@ function QuestionCell({ id, worldName }: { id: string; worldName: NameOf }) {
   return (
     <div data-testid="reported-question">
       <p className="line-clamp-2 font-semibold leading-relaxed">{item.data.prompt?.ar || "سؤال بدون نص (صورة أو مقطع)"}</p>
-      {where && <p className="text-[13px] text-brand-slate">{where}</p>}
+      {where && <p className="text-caption text-brand-slate">{where}</p>}
       {technical}
     </div>
   );
