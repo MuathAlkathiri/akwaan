@@ -8,6 +8,7 @@ import {
   fcCardBrief,
   fcFame,
   fcGender,
+  fcComparisonDeck,
   fcIdentityFit,
   fcPositionGroup,
   fcRecordedFame,
@@ -29,6 +30,7 @@ import {
   type FcCardItemPlan,
 } from './fc-card-angles';
 import { FC_MASK_SETS } from './fc-card-layout';
+import { readEnrichmentFile } from '../application/fc-card-question.service';
 import type { FcCardRecord } from './fc-card.policy';
 
 const DATASET = resolve(
@@ -37,7 +39,37 @@ const DATASET = resolve(
 );
 const all = (JSON.parse(readFileSync(DATASET, 'utf8')) as { cards: unknown[] })
   .cards;
-const deck = fcQuestionDeck(all);
+// Data's fame tiers and genders (fc27-card-meta.json) are part of the deck
+// the engine plans from: without them every card is niche.
+const META = resolve(
+  __dirname,
+  '../../../../../content-sources/video-games/fifa/fc27-card-meta.json',
+);
+const meta = [
+  ...readEnrichmentFile(META),
+  ...readEnrichmentFile(
+    resolve(
+      __dirname,
+      '../../../../../content-sources/video-games/fifa/fc27-fullnames-playstyles.json',
+    ),
+  ),
+];
+const deck = enrichFcCards(fcQuestionDeck(all), meta);
+const GOLDS = resolve(
+  __dirname,
+  '../../../../../content-sources/video-games/fifa/fc27-gold-rare-import.json',
+);
+/** The 226 the engine plans from after D-119, with Data's fame. */
+const fullDeck = existsSync(GOLDS)
+  ? enrichFcCards(
+      fcQuestionDeck([
+        ...all,
+        ...(JSON.parse(readFileSync(GOLDS, 'utf8')) as { cards: unknown[] })
+          .cards,
+      ]),
+      meta,
+    )
+  : deck;
 const byId = (id: string) => deck.find((card) => card.cardId === id)!;
 
 const plan = (
@@ -109,7 +141,7 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
             expect.arrayContaining(['face', 'name', 'clubBadge', 'leagueLogo']),
           );
           expect(p.band).toBe(band);
-          expect(isRecognisable(p.card)).toBe(true);
+          expect(fcFame(p.card)).not.toBe('obscure');
           if (band !== 'medium') expect(p.hide).not.toContain('nationFlag');
           if (band === 'medium') expect(p.hide).toContain('nationFlag');
         }
@@ -117,7 +149,7 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
     });
 
     it('bands by fame, twin and fingerprint; the flag goes only with a fingerprint', () => {
-      const known = deck.filter(isRecognisable);
+      const known = fcComparisonDeck(deck);
       for (const band of ['easy', 'medium', 'hard'] as const)
         for (const p of many(
           'masked-player-card',
@@ -182,21 +214,24 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
     });
 
     it("judges women's cards by fame like any other, in feminine wording", () => {
-      const sawa = byId('fc27:227006');
-      expect(fcGender(sawa)).toBe('female');
-      const fit = fcIdentityFit(sawa, deck.filter(isRecognisable));
-      expect(fit.bands.length).toBeGreaterThan(0);
+      const known = fcComparisonDeck(fullDeck);
+      const sawa = fullDeck.find(
+        (card) =>
+          fcGender(card) === 'female' &&
+          fcIdentityFit(card, known).bands.length > 0,
+      )!;
+      expect(sawa).toBeDefined();
+      const fit = fcIdentityFit(sawa, known);
       const p = plan('masked-player-card', 'marhala', 'card-profile', {
         band: fit.bands[0],
-        cards: deck.filter(
-          (card) => card.cardId === sawa.cardId || card.rarity === 'icon',
-        ),
+        cards: fullDeck,
         seed: 'sawa',
       });
-      const women = Array.from({ length: 40 }, (_, i) =>
+      const women = Array.from({ length: 80 }, (_, i) =>
         plan('masked-player-card', 'marhala', 'card-profile', {
           band: fit.bands[0],
           seed: `w${i}`,
+          cards: fullDeck,
         }),
       ).filter((x) => x && fcGender(x.card) === 'female');
       expect(women.length + (p ? 1 : 0)).toBeGreaterThan(0);
@@ -301,10 +336,11 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
           ? { ...card, fullName: 'Ferenc Puskás' }
           : card,
       );
+      // Puskás is `known` to Data (ANGLES' mid): the hard band, flag shown.
       const p = plan('masked-player-card', 'marhala', 'card-profile', {
-        band: 'easy',
+        band: 'hard',
         cards: cards.filter(
-          (card) => card.cardId === 'fc27:254642' || !isRecognisable(card),
+          (card) => card.cardId === 'fc27:254642' || fcFame(card) === 'obscure',
         ),
       })!;
       expect(settleFcAcceptedAnswers(p, ['بوشكاش'], 10)).toEqual([
@@ -569,7 +605,7 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
             mechanicKey: 'closest',
             variantKey,
             band: 'medium',
-            deck,
+            deck: fullDeck,
             seed: `job:${i}`,
             taken,
           })!.cardId,
@@ -722,10 +758,14 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
         const plans = Array.from({ length: 60 }, (_, i) =>
           plan('card-secrets', 'read-your-opponent', 'hidden-playstyle', {
             seed: `e${i}`,
-            cards: enriched,
+            cards: enrichFcCards(fullDeck, data!.cards),
           }),
         ).filter((p): p is FcCardItemPlan => Boolean(p));
-        expect(new Set(plans.map((p) => p.cardId)).size).toBeGreaterThan(15);
+        // Household cards with one PS+ and recorded ordinary PlayStyles:
+        // the first set only, until Data records the Golds' ordinary ones.
+        expect(new Set(plans.map((p) => p.cardId)).size).toBeGreaterThanOrEqual(
+          8,
+        );
         for (const p of plans) {
           if (p.answer.kind !== 'choice') throw new Error('choice');
           expect(p.notes.ordinaryPlayStylesKnown).toBe(true);
@@ -747,7 +787,7 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
     const golds = existsSync(file)
       ? (JSON.parse(readFileSync(file, 'utf8')) as { cards: unknown[] }).cards
       : [];
-    const wide = fcQuestionDeck([...all, ...golds]);
+    const wide = enrichFcCards(fcQuestionDeck([...all, ...golds]), meta);
     const name = (n: string) =>
       wide.find((card) => (card.fullName ?? card.name).includes(n))!;
 
@@ -755,7 +795,7 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
       'gives Reiten no fingerprint for being the slowest known LB',
       () => {
         const reiten = wide.find((c) => c.cardId === 'fc27:227323')!;
-        const fit = fcIdentityFit(reiten, wide.filter(isRecognisable));
+        const fit = fcIdentityFit(reiten, fcComparisonDeck(wide));
         expect(fit.fingerprint).not.toBe('bottom-pac');
         expect(
           fit.fingerprint === null ||

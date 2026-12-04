@@ -422,6 +422,24 @@ export const playsEverywhere = (card: FcCardRecord): boolean => {
   );
 };
 
+/**
+ * A card of the full FC27 Icon list (fc27-icons-list.json): flag, position
+ * and rating only, no stats. It joins the twin check, not the fingerprints.
+ */
+export interface FcComparisonCard {
+  cardId: string;
+  nationId: string;
+  position: string;
+  rating: number;
+}
+
+/**
+ * Angle 1's comparison set within our deck: every known card and every
+ * Icon (ANGLES.md v2: the player knows the game, not our pool).
+ */
+export const fcComparisonDeck = (deck: readonly FcCardRecord[]) =>
+  deck.filter((card) => isRecognisable(card) || card.rarity === 'icon');
+
 /** What sets one known card apart from the others (ANGLES.md v2.1 angle 1). */
 export interface FcIdentityFit {
   /** Another known card shares the flag and the main position. */
@@ -432,7 +450,8 @@ export interface FcIdentityFit {
 }
 
 /**
- * Angle 1's checks against the comparison set (every known card):
+ * Angle 1's checks against the comparison set (every known card and every
+ * Icon; the full Icon list, which has no stats, joins the twin check only):
  *  - twin: another card with the same flag and main position;
  *  - fingerprint, against the known cards of the same main position:
  *    (أ) the highest in a stat, 90+, two clear of the next; (ب) 5★ skills
@@ -445,11 +464,15 @@ export interface FcIdentityFit {
 export function fcIdentityFit(
   card: FcCardRecord,
   known: readonly FcCardRecord[],
+  listed: readonly FcComparisonCard[] = [],
 ): FcIdentityFit {
   const others = known.filter((other) => other.cardId !== card.cardId);
-  const twin = others.some(
+  // The player knows the game, not our pool: every FC27 Icon counts.
+  const twin = [...others, ...listed].some(
     (other) =>
-      other.nationId === card.nationId && other.position === card.position,
+      other.cardId !== card.cardId &&
+      other.nationId === card.nationId &&
+      other.position === card.position,
   );
   const peers = others.filter((other) => other.position === card.position);
   let fingerprint: string | null = null;
@@ -544,16 +567,12 @@ export function fcRecordedFame(card: FcCardRecord): FcFame | null {
 }
 
 /**
- * The stand-in until Data's fame lands on a card: an Icon or a card rated
- * 85+ is known, the rest obscure. Rating is not fame (REVIEW.md round 1);
- * this is the one line to drop once fc27-card-meta.json covers the deck.
+ * How well our players know the card: Data's fame tier
+ * (fc27-card-meta.json, English-Wikipedia pageviews) and nothing else. A
+ * card Data has not rated is niche — never the rating (REVIEW.md round 1).
  */
-const fameStandIn = (card: FcCardRecord): FcFame =>
-  card.rarity === 'icon' || card.rating >= 85 ? 'known' : 'obscure';
-
-/** How well our players know the card. Data's per-card fame wins. */
 export function fcFame(card: FcCardRecord): FcFame {
-  return fcRecordedFame(card) ?? fameStandIn(card);
+  return fcRecordedFame(card) ?? 'obscure';
 }
 
 /**
@@ -748,6 +767,8 @@ export interface PlanFcCardItemInput {
   seed: string;
   /** `${angle}:${cardId}` already used in this batch. */
   taken: Set<string>;
+  /** The full FC27 Icon list, for angle 1's twin check. */
+  iconList?: readonly FcComparisonCard[];
 }
 
 /**
@@ -800,14 +821,15 @@ export function planFcCardItem(
     // ANGLES.md v2: the band follows fame and two checks the engine runs
     // against every known card (the comparison set), never the rating.
     // Women's cards are judged by fame like any other.
-    const known = input.deck.filter(isRecognisable);
+    const known = fcComparisonDeck(input.deck);
+    const listed = input.iconList ?? [];
     const pool = deck.filter((card) => {
-      const fit = fcIdentityFit(card, known);
+      const fit = fcIdentityFit(card, known, listed);
       return fit.bands.includes(input.band);
     });
     const card = choose(pool);
     if (!card) return null;
-    const fit = fcIdentityFit(card, known);
+    const fit = fcIdentityFit(card, known, listed);
     const sets = FC_MASK_SETS['who-is-the-player'];
     // The flag comes off only a card with a fingerprint (ANGLES.md: a card
     // with neither flag nor fingerprint is a lottery).
@@ -828,9 +850,12 @@ export function planFcCardItem(
         fameRecorded: Boolean(fcRecordedFame(card)),
         twin: fit.twin,
         fingerprint: fit.fingerprint,
-        // The full FC27 Icon list (ANGLES.md (هـ)) has not landed: the
-        // checks run against the cards we hold.
-        comparisonSet: 'deck',
+        // The full Icon list has flag, position and rating only: it joins
+        // the twin check; fingerprints compare stats within our deck.
+        comparisonSet: {
+          twin: listed.length ? 'deck+fc27-icon-list' : 'deck',
+          fingerprint: 'deck',
+        },
       },
     };
   }
@@ -878,9 +903,13 @@ export function planFcCardItem(
   if (angle === 'hidden-playstyle') {
     // Exactly one PlayStyle+ on the card: with two, hiding «the» one is
     // ambiguous and the composer hides the slot whole.
+    // ANGLES.md angle 3: a distractor the player owns as an ordinary
+    // PlayStyle opens a dispute, so a card is asked only once Data has
+    // recorded its ordinary ones (the D-119 Golds have not yet).
     const pool = deck.filter(
       (card) =>
         isRecognisable(card) &&
+        ordinaryStyles(card).length > 0 &&
         plusStyles(card).length === 1 &&
         Boolean(FC_PLAYSTYLES[plusStyles(card)[0].key]),
     );

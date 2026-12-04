@@ -5,8 +5,9 @@ import { ComposedVisualService } from './composed-visual.service';
 import {
   FcCardQuestionService,
   readEnrichmentFile,
+  readIconList,
 } from './fc-card-question.service';
-import { fcQuestionDeck } from '../domain/fc-card-angles';
+import { fcIdentityFit, fcQuestionDeck } from '../domain/fc-card-angles';
 
 const DATASET = resolve(
   __dirname,
@@ -275,5 +276,45 @@ describe('FcCardQuestionService', () => {
       }),
     ]);
     expect(readEnrichmentFile(join(dir, 'absent.json'))).toEqual([]);
+  });
+
+  it('reads card-meta rows keyed by cardId in an object', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fc-meta-'));
+    const file = join(dir, 'meta.json');
+    writeFileSync(
+      file,
+      JSON.stringify({
+        cards: { 'fc27:1625': { fameTier: 'household', gender: 'male' } },
+      }),
+    );
+    expect(readEnrichmentFile(file)).toEqual([
+      { cardId: 'fc27:1625', fameTier: 'household', gender: 'male' },
+    ]);
+  });
+
+  it('reads the full Icon list for the twin check, outfield only', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fc-icons-'));
+    const file = join(dir, 'icons.json');
+    writeFileSync(
+      file,
+      JSON.stringify({
+        cards: [
+          { playerId: '237067', rating: 95, position: 'CAM', nationId: '54' },
+          { playerId: '1179', rating: 91, position: 'GK', nationId: '27' },
+        ],
+      }),
+    );
+    const listed = readIconList(file);
+    expect(listed).toEqual([
+      { cardId: 'fc27:237067', nationId: '54', position: 'CAM', rating: 95 },
+    ]);
+    const card = {
+      ...fcQuestionDeck(stored)[0],
+      cardId: 'fc27:1',
+      nationId: '54',
+      position: 'CAM',
+    };
+    expect(fcIdentityFit(card, [], listed).twin).toBe(true);
+    expect(fcIdentityFit(card, [], []).twin).toBe(false);
   });
 });
