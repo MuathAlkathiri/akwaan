@@ -35,13 +35,11 @@ function readers() {
     },
     tokens: { refunds: jest.fn().mockResolvedValue(0) },
     signals: {
-      read: jest
-        .fn()
-        .mockResolvedValue({
-          defectsToday: 0,
-          defects7: 0,
-          questionsReported7: 0,
-        }),
+      read: jest.fn().mockResolvedValue({
+        defectsToday: 0,
+        defects7: 0,
+        questionsReported7: 0,
+      }),
     },
   };
 }

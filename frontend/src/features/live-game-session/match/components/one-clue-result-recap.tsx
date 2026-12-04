@@ -41,10 +41,10 @@ export function OneClueResultRecap({
               )}
             >
               <p className={cn("font-black", identity.text)}>{team.name}</p>
-              <p className="akwaan-numeral mt-1 text-3xl font-black">
+              <p className="akwaan-numeral mt-1 text-h2 font-black">
                 {details.mechanicTotals?.[team.id] ?? 0}
               </p>
-              <p className="text-xs font-bold text-muted-foreground">
+              <p className="text-small font-bold text-muted-foreground">
                 نقاط داخلية · +{matchPoints} للمباراة
               </p>
             </div>
@@ -55,7 +55,7 @@ export function OneClueResultRecap({
         {details.items?.map((item, index) => (
           <li
             key={`${index}:${item.correctAnswer}`}
-            className="flex items-center justify-between rounded-[var(--radius)] border border-border p-3 text-sm"
+            className="flex items-center justify-between rounded-[var(--radius)] border border-border p-3 text-small"
           >
             <BidiText className="font-black">{item.correctAnswer}</BidiText>
             <span className="text-muted-foreground">

@@ -113,11 +113,11 @@ export function UnifiedChallengeResultStage({
         data-testid="challenge-result-missing"
         className="mx-auto max-w-xl text-center"
       >
-        <AlertTitle className="text-base font-black">
+        <AlertTitle className="text-body font-black">
           تعذّر عرض نتيجة التحدي
         </AlertTitle>
         <AlertDescription className="space-y-3">
-          <p className="text-sm">انتهى التحدي، لكن تفاصيل نتيجته لم تصل بعد.</p>
+          <p className="text-small">انتهى التحدي، لكن تفاصيل نتيجته لم تصل بعد.</p>
           <Button
             type="button"
             onClick={() => resync?.()}
@@ -191,15 +191,15 @@ export function UnifiedChallengeResultStage({
         )}
         <div className="relative z-10 flex min-w-0 flex-col gap-0.5">
           {eyebrow && (
-            <p className="truncate text-[15px] font-semibold text-[hsl(var(--brand-gold))]">
+            <p className="truncate text-body font-semibold text-[hsl(var(--brand-gold))]">
               {eyebrow}
             </p>
           )}
-          <h1 className="truncate font-display text-2xl font-extrabold leading-tight lg:text-[28px]">
+          <h1 className="truncate font-display text-h2 font-extrabold">
             {result.challengeName ?? "نتيجة التحدي"}
           </h1>
         </div>
-        <p className="relative z-10 inline-flex min-h-9 shrink-0 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-4 text-sm font-extrabold text-[hsl(var(--brand-navy))]">
+        <p className="relative z-10 inline-flex min-h-9 shrink-0 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-4 text-small font-extrabold text-[hsl(var(--brand-navy))]">
           {headerBadge}
         </p>
       </header>
@@ -239,20 +239,20 @@ export function UnifiedChallengeResultStage({
                   ? "challenge-result-continue-preview"
                   : "challenge-result-continue"
               }
-              className="h-auto min-h-[3.5rem] min-w-60 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-navy))] px-8 font-display text-xl font-extrabold text-white shadow-[5px_6px_0_hsl(var(--brand-navy))] hover:-translate-y-0.5 hover:bg-[hsl(var(--brand-navy))]"
+              className="h-auto min-h-[3.5rem] min-w-60 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-navy))] px-8 font-display text-h3 font-extrabold text-white shadow-[5px_6px_0_hsl(var(--brand-navy))] hover:-translate-y-0.5 hover:bg-[hsl(var(--brand-navy))]"
             >
               <ArrowLeft className="size-4" aria-hidden />
               {continueAction.label}
             </Button>
           </div>
         ) : (
-          <p className="text-center text-sm font-bold text-muted-foreground">
+          <p className="text-center text-small font-bold text-muted-foreground">
             بانتظار المضيف للمتابعة…
           </p>
         ))}
 
       {bannerOwnsContinue && !continueAction && (
-        <p className="text-center text-sm font-bold text-muted-foreground">
+        <p className="text-center text-small font-bold text-muted-foreground">
           بانتظار المضيف للمتابعة…
         </p>
       )}
@@ -317,7 +317,7 @@ function ChallengeResultBody({
           className="space-y-2 text-center"
           data-testid="generic-challenge-result"
         >
-          <p className="text-2xl font-black text-foreground">
+          <p className="text-h3 font-black text-foreground">
             {result.winnerTeamId
               ? `فوز ${teamName(snapshot, result.winnerTeamId)}`
               : "انتهى التحدي دون فائز"}
@@ -337,7 +337,7 @@ function ChallengeResultBody({
                   key={entry.teamId}
                   data-testid={`challenge-result-points-${entry.teamId}`}
                   className={cn(
-                    "inline-flex items-center gap-2 rounded-full border-2 border-brand-navy px-3 py-1 text-sm font-black text-brand-navy",
+                    "inline-flex items-center gap-2 rounded-full border-2 border-brand-navy px-3 py-1 text-small font-black text-brand-navy",
                     entry.points > 0 ? "bg-brand-gold" : "bg-muted",
                   )}
                 >

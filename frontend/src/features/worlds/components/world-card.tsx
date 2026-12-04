@@ -80,14 +80,14 @@ export function WorldCard({
           <span
             className={cn(
               "block font-black tracking-tight text-foreground",
-              featured ? "text-2xl sm:text-3xl" : "line-clamp-2 text-xl",
+              featured ? "text-h3 sm:text-h2" : "line-clamp-2 text-h3",
             )}
           >
             {worldCardDisplayName(world.name)}
           </span>
         </span>
 
-        <span className="block min-h-[2.5rem] text-sm leading-6 text-muted-foreground">
+        <span className="block min-h-[2.5rem] text-small leading-ui text-muted-foreground">
           {world.description ? (
             <span className="line-clamp-2">{world.description}</span>
           ) : (
@@ -99,7 +99,7 @@ export function WorldCard({
 
         <span className="mt-auto flex items-center justify-between pt-1">
           <span
-            className="inline-flex items-center gap-2 rounded-[var(--radius)] bg-primary px-4 py-2 text-sm font-black text-primary-foreground shadow-[0_8px_20px_hsl(219_45%_16%/0.16)] transition group-hover:brightness-95"
+            className="inline-flex items-center gap-2 rounded-[var(--radius)] bg-primary px-4 py-2 text-small font-black text-primary-foreground shadow-[0_8px_20px_hsl(219_45%_16%/0.16)] transition group-hover:brightness-95"
           >
             <Compass className="h-4 w-4" aria-hidden="true" />
             استكشف العالم

@@ -482,7 +482,7 @@ export function MatchGameplayRenderer({ actor }: { actor: MatchActor }) {
           aria-live="polite"
           data-testid="challenge-preparing"
           data-preparing="recurring"
-          className="flex items-center justify-center gap-2 py-6 text-sm font-black text-muted-foreground"
+          className="flex items-center justify-center gap-2 py-6 text-small font-black text-muted-foreground"
         >
           <span
             aria-hidden
@@ -596,14 +596,14 @@ function renderMechanic(
           className="space-y-2 rounded-[var(--radius)] border border-warning/35 bg-warning-subtle p-6 text-center"
         >
           <AlertTriangle className="mx-auto size-7 text-warning" aria-hidden />
-          <p className="text-base font-black text-foreground">
+          <p className="text-body font-black text-foreground">
             لا توجد شاشة لهذا التحدي في هذا التطبيق
           </p>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-small text-muted-foreground">
             هذا التحدي يحتاج إصدارًا أحدث من اللعبة. حدِّث الصفحة، أو ألغِ
             التحدي وواصلوا اللعب.
           </p>
-          <p className="text-xs font-bold text-muted-foreground">
+          <p className="text-small font-bold text-muted-foreground">
             آلية اللعب: <span dir="ltr">{runtime.mode.key}</span>
           </p>
         </section>

@@ -1,0 +1,117 @@
+/**
+ * The two lists behind the dashboard's numbers: every purchase and every
+ * Match, newest first, one page at a time. Read-only.
+ */
+import { STUCK_MATCH_MINUTES, UNFINISHED_PURCHASE_MINUTES } from './overview';
+
+export const ACTIVITY_PAGE_LIMIT = 50;
+export const ACTIVITY_PAGE_MAX = 100;
+
+/** paid; unfinished = opened over 30 minutes ago and never paid; pending = younger. */
+export type PurchaseState = 'paid' | 'unfinished' | 'pending';
+export const PURCHASE_FILTERS = ['all', 'paid', 'unfinished'] as const;
+export type PurchaseFilter = (typeof PURCHASE_FILTERS)[number];
+
+export const MATCH_FILTERS = [
+  'all',
+  'active',
+  'stuck',
+  'completed',
+  'cancelled',
+] as const;
+export type MatchFilter = (typeof MATCH_FILTERS)[number];
+
+export interface PageQuery {
+  /** Rows created strictly before this instant: the previous page's last row. */
+  before?: Date;
+  limit: number;
+  excludeAccountIds: string[];
+}
+
+export interface ActivityAccount {
+  accountId: string;
+  fullName: string | null;
+  email: string | null;
+  phone: string | null;
+  isAdmin: boolean;
+}
+
+export interface PurchaseRow {
+  providerPaymentId: string;
+  provider: string;
+  accountId: string;
+  packId: string;
+  amountHalalas: number;
+  listPriceHalalas: number | null;
+  discountCode: string | null;
+  createdAt: string;
+  fulfilledAt: string | null;
+}
+
+export interface AdminPurchase extends Omit<PurchaseRow, 'accountId'> {
+  state: PurchaseState;
+  account: ActivityAccount;
+}
+
+export interface MatchRow {
+  matchId: string;
+  liveSessionId: string;
+  ownerAccountId: string | null;
+  status: string;
+  stage: string;
+  stageEnteredAt: string | null;
+  createdAt: string;
+  startedAt: string | null;
+  completedAt: string | null;
+  worldIds: string[];
+  teams: Array<{ id: string; name: string; score: number }>;
+  challengesPlayed: number;
+}
+
+export interface AdminMatch extends Omit<MatchRow, 'ownerAccountId'> {
+  stuck: boolean;
+  /** Minutes since the stage last moved, for an active Match; else null. */
+  idleMinutes: number | null;
+  account: ActivityAccount | null;
+}
+
+export interface ActivityPage<T> {
+  items: T[];
+  /** Pass as `before` for the next page; null on the last page. */
+  nextBefore: string | null;
+}
+
+export function purchaseState(row: PurchaseRow, now: Date): PurchaseState {
+  if (row.fulfilledAt) return 'paid';
+  const age = now.getTime() - new Date(row.createdAt).getTime();
+  return age >= UNFINISHED_PURCHASE_MINUTES * 60_000 ? 'unfinished' : 'pending';
+}
+
+export function matchIdle(
+  row: MatchRow,
+  now: Date,
+): { stuck: boolean; idleMinutes: number | null } {
+  if (row.status !== 'active' || !row.stageEnteredAt)
+    return { stuck: false, idleMinutes: null };
+  const idleMinutes = Math.floor(
+    (now.getTime() - new Date(row.stageEnteredAt).getTime()) / 60_000,
+  );
+  return { stuck: idleMinutes >= STUCK_MATCH_MINUTES, idleMinutes };
+}
+
+/** The page's cursor: the last row's creation time, when the page was full. */
+export function nextBefore(
+  rows: Array<{ createdAt: string }>,
+  limit: number,
+): string | null {
+  return rows.length === limit ? rows[rows.length - 1].createdAt : null;
+}
+
+/** An account the lists could not find still shows, by its id only. */
+export const unknownAccount = (accountId: string): ActivityAccount => ({
+  accountId,
+  fullName: null,
+  email: null,
+  phone: null,
+  isAdmin: false,
+});

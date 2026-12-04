@@ -46,10 +46,10 @@ function MyMatchesContent() {
     >
       <header className="mb-10 flex flex-wrap items-end justify-between gap-5">
         <div>
-          <h1 className="font-display text-[40px] font-black leading-[1.3] text-brand-navy sm:text-[56px]">
+          <h1 className="font-display text-display font-black text-brand-navy">
             مبارياتي
           </h1>
-          <p className="mt-2 text-base leading-[1.8] text-brand-slate sm:text-lg">
+          <p className="mt-2 text-lead text-brand-slate">
             كل مباراة لعبتها، واللي ما كملت تقدر تكملها من هنا.
           </p>
         </div>
@@ -80,10 +80,10 @@ function MyMatchesContent() {
           >
             <Spark className="size-10" fill="#fff" />
           </span>
-          <h2 className="font-display text-[26px] font-black text-brand-navy sm:text-[32px]">
+          <h2 className="font-display text-h2 font-black text-brand-navy">
             ما لعبت ولا مباراة للحين
           </h2>
-          <p className="max-w-sm text-base leading-[1.8] text-brand-slate sm:text-lg">
+          <p className="max-w-sm text-lead text-brand-slate">
             اختر 3 عوالم، اجمع ربعك، وأول مباراة تطلع لك هنا.
           </p>
           <Link href="/#worlds" className={GOLD_LINK}>
@@ -127,7 +127,7 @@ function MyMatchesContent() {
               >
                 الأحدث
               </Button>
-              <span className="akwaan-numeral text-sm font-bold text-brand-slate">
+              <span className="akwaan-numeral text-small font-bold text-brand-slate">
                 {page}
               </span>
               <Button
@@ -146,7 +146,7 @@ function MyMatchesContent() {
 }
 
 const GOLD_LINK =
-  "inline-flex min-h-[3.5rem] items-center justify-center rounded-full border-[3px] border-brand-navy bg-brand-gold px-8 font-display text-lg font-extrabold text-brand-navy no-underline shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5 sm:text-xl";
+  "inline-flex min-h-[3.5rem] items-center justify-center rounded-full border-[3px] border-brand-navy bg-brand-gold px-8 font-display text-lead font-extrabold text-brand-navy no-underline shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5 sm:text-h3";
 
 /**
  * The initial-query placeholder: the real two-section, two-column card geometry
@@ -186,7 +186,7 @@ function MatchSection({
     <section aria-labelledby={`section-${title}`}>
       <h2
         id={`section-${title}`}
-        className="mb-5 font-display text-2xl font-extrabold text-brand-navy sm:text-[28px]"
+        className="mb-5 font-display text-h2 font-extrabold text-brand-navy"
       >
         {title}
       </h2>
@@ -242,14 +242,14 @@ function MatchCard({
       )}
     >
       <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2 text-sm font-bold text-brand-slate">
+        <div className="flex min-w-0 items-center gap-2 text-small font-bold text-brand-slate">
           <CalendarDays className="size-4 shrink-0" aria-hidden />
           <span>{date}</span>
         </div>
         {completed ? (
           <span
             className={cn(
-              "inline-flex min-h-7 items-center gap-1.5 rounded-full border-2 border-brand-navy px-3 text-xs font-bold text-brand-navy",
+              "inline-flex min-h-7 items-center gap-1.5 rounded-full border-2 border-brand-navy px-3 text-small font-bold text-brand-navy",
               // Gold for a win; lavender for a draw. Never green or red.
               tie || !winner ? "bg-brand-lavender" : "bg-brand-gold",
             )}
@@ -258,7 +258,7 @@ function MatchCard({
             {tie ? "تعادل" : winner ? `فاز ${winner.name}` : "مكتملة"}
           </span>
         ) : !match.resumable ? (
-          <span className="rounded-full border-2 border-brand-dash bg-white px-3 py-1 text-xs font-bold text-brand-plum">
+          <span className="rounded-full border-2 border-brand-dash bg-white px-3 py-1 text-small font-bold text-brand-plum">
             {match.resumeState === "session_expired"
               ? "انتهت صلاحية الجلسة"
               : "غير متاحة للمتابعة"}
@@ -266,7 +266,7 @@ function MatchCard({
         ) : null}
       </div>
 
-      <p className="font-display text-lg font-extrabold leading-relaxed text-brand-navy sm:text-xl">
+      <p className="font-display text-lead font-extrabold leading-prose text-brand-navy sm:text-h3">
         {match.occurrences.map((occurrence, index) => (
           <span key={occurrence.occurrenceIndex}>
             {index > 0 && <span className="text-brand-dash"> · </span>}
@@ -282,14 +282,14 @@ function MatchCard({
             className={cn("min-w-0", index === 1 && "col-start-3")}
           >
             <p
-              className="truncate text-sm font-bold text-brand-navy sm:text-base"
+              className="truncate text-small font-bold text-brand-navy sm:text-body"
               title={team.name}
             >
               {team.name}
             </p>
             <p
               className={cn(
-                "akwaan-numeral mt-0.5 text-4xl font-bold leading-none",
+                "akwaan-numeral mt-0.5 text-h2 font-bold leading-none",
                 completed && (tie || team.id === winner?.id)
                   ? "text-[hsl(40_57%_42%)]"
                   : "text-brand-navy",
@@ -299,13 +299,13 @@ function MatchCard({
             </p>
           </div>
         ))}
-        <span className="col-start-2 row-start-1 font-display text-sm font-extrabold text-brand-bronze">
+        <span className="col-start-2 row-start-1 font-display text-small font-extrabold text-brand-bronze">
           VS
         </span>
       </div>
 
       <div className="space-y-2">
-        <p className="text-sm font-bold text-brand-slate">
+        <p className="text-small font-bold text-brand-slate">
           <span className="akwaan-numeral">
             {done}/{total}
           </span>{" "}
@@ -329,7 +329,7 @@ function MatchCard({
       {completed ? (
         <Button
           variant="outline"
-          className="mt-auto h-12 gap-2 rounded-full border-[3px] border-brand-navy bg-white text-base font-bold text-brand-navy hover:bg-brand-lavender"
+          className="mt-auto h-12 gap-2 rounded-full border-[3px] border-brand-navy bg-white text-body font-bold text-brand-navy hover:bg-brand-lavender"
           onClick={replay}
         >
           <RotateCcw className="size-4" aria-hidden />

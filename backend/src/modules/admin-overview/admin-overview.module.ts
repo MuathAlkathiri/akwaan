@@ -5,7 +5,9 @@ import { EntitlementsModule } from '../entitlements/entitlements.module';
 import { MatchModule } from '../match/match.module';
 import { PaymentsModule } from '../payments/payments.module';
 import { UsersModule } from '../users/users.module';
+import { AdminActivityService } from './application/admin-activity.service';
 import { AdminOverviewService } from './application/admin-overview.service';
+import { AdminActivityController } from './presentation/admin-activity.controller';
 import { AdminOverviewController } from './presentation/admin-overview.controller';
 
 /**
@@ -24,7 +26,7 @@ import { AdminOverviewController } from './presentation/admin-overview.controlle
     ContentSignalModule,
     ContentEngineModule,
   ],
-  controllers: [AdminOverviewController],
-  providers: [AdminOverviewService],
+  controllers: [AdminOverviewController, AdminActivityController],
+  providers: [AdminOverviewService, AdminActivityService],
 })
 export class AdminOverviewModule {}

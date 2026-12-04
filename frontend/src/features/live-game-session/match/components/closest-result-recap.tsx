@@ -100,13 +100,13 @@ export function ClosestResultRecap({
             {item.decidedBy === "first-answer" && (
               <p
                 data-testid={`closest-recap-first-answer-${item.itemIndex}`}
-                className="rounded-full border-2 border-dashed border-brand-dash bg-white px-3 py-1.5 text-center text-[15px] font-bold text-brand-plum"
+                className="rounded-full border-2 border-dashed border-brand-dash bg-white px-3 py-1.5 text-center text-body font-bold text-brand-plum"
               >
                 نفس المسافة، والنقطة للأسرع
               </p>
             )}
             {item.tie && (
-              <p className="rounded-full border-2 border-dashed border-brand-dash bg-white px-3 py-1.5 text-center text-[15px] font-bold text-brand-plum">
+              <p className="rounded-full border-2 border-dashed border-brand-dash bg-white px-3 py-1.5 text-center text-body font-bold text-brand-plum">
                 تعادل في هالجولة
               </p>
             )}

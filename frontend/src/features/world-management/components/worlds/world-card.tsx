@@ -26,7 +26,7 @@ export function WorldCard({ world, selected, onSelect }: WorldCardProps) {
     >
       <WorldAvatar world={world} />
       <span className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="truncate text-base font-bold">{world.name}</span>
+        <span className="truncate text-body font-bold">{world.name}</span>
         <span className="flex flex-wrap gap-1.5">
           <EntityStatusBadge status={world.status} />
           <ReadinessBadge readiness={world.readiness?.readiness} />

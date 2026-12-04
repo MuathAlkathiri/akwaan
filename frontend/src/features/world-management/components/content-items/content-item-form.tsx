@@ -437,14 +437,14 @@ export function ContentItemForm({
       {lockedCandidateTarget && (
         <div
           data-testid="locked-candidate-target-banner"
-          className="rounded-lg bg-brand-gold-tint p-2.5 text-xs text-brand-bronze"
+          className="rounded-lg bg-brand-gold-tint p-2.5 text-caption text-brand-bronze"
         >
           الهدف القانوني مثبت حسب مهمة التوليد (النطاق والميكانيكا وحالة المسودة
           غير قابلة لإعادة التوجيه أثناء مراجعة المرشح).
         </div>
       )}
       <div>
-        <label className="mb-2 block text-sm font-medium">النطاق</label>
+        <label className="mb-2 block text-small font-medium">النطاق</label>
         <Select
           value={values.scopeId}
           disabled={Boolean(lockedCandidateTarget)}
@@ -464,7 +464,7 @@ export function ContentItemForm({
             ))}
           </SelectContent>
         </Select>
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="mt-1 text-caption text-muted-foreground">
           {lockedCandidateTarget
             ? "النطاق مثبت على هدف مهمة التوليد ولا يمكن تغييره."
             : "العالم مشتق من النطاق تلقائياً."}
@@ -474,7 +474,7 @@ export function ContentItemForm({
       {!oneClueSelected && (
         <>
           <div>
-            <label className="mb-2 block text-sm font-medium">نص السؤال</label>
+            <label className="mb-2 block text-small font-medium">نص السؤال</label>
             <Textarea
               value={values.promptAr}
               rows={3}
@@ -483,7 +483,7 @@ export function ContentItemForm({
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium">
+            <label className="mb-2 block text-small font-medium">
               النص بالإنجليزية (اختياري)
             </label>
             <Input
@@ -495,9 +495,9 @@ export function ContentItemForm({
       )}
 
       <div className="space-y-2 rounded-xl border p-3">
-        <p className="text-sm font-semibold">التحديات المتوافقة</p>
+        <p className="text-small font-semibold">التحديات المتوافقة</p>
         {!availableChallengeTypes.length && (
-          <p className="text-sm text-muted-foreground">
+          <p className="text-small text-muted-foreground">
             لا توجد تحديات متاحة لهذا النطاق.
           </p>
         )}
@@ -509,7 +509,7 @@ export function ContentItemForm({
           return (
             <label
               key={configuration.id}
-              className="flex cursor-pointer items-start gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-muted/60"
+              className="flex cursor-pointer items-start gap-2 rounded-lg px-2 py-1.5 text-small hover:bg-muted/60"
             >
               <Checkbox
                 className="mt-0.5"
@@ -525,7 +525,7 @@ export function ContentItemForm({
               <span className="min-w-0">
                 <span className="block font-medium">{challengeName}</span>
                 {hasWorldName && (
-                  <span className="block text-xs text-muted-foreground">
+                  <span className="block text-caption text-muted-foreground">
                     نوع التحدي: {configuration.challengeType.name}
                   </span>
                 )}
@@ -629,7 +629,7 @@ export function ContentItemForm({
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-sm font-medium">الوسائط</label>
+          <label className="mb-1.5 block text-small font-medium">الوسائط</label>
           <Select
             value={values.mediaType}
             onValueChange={(next: string) =>
@@ -649,7 +649,7 @@ export function ContentItemForm({
           </Select>
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium">الحالة</label>
+          <label className="mb-1.5 block text-small font-medium">الحالة</label>
           <Select
             value={lockedCandidateTarget ? "draft" : values.status}
             disabled={Boolean(lockedCandidateTarget)}
@@ -708,7 +708,7 @@ export function ContentItemForm({
       )}
       {values.mediaType !== "none" && values.mediaType !== "image" && (
         <div>
-          <label className="mb-1.5 block text-sm font-medium">
+          <label className="mb-1.5 block text-small font-medium">
             روابط الوسائط (سطر لكل رابط)
           </label>
           <Textarea
@@ -721,7 +721,7 @@ export function ContentItemForm({
         </div>
       )}
 
-      <label className="flex items-center gap-2 text-sm">
+      <label className="flex items-center gap-2 text-small">
         <Checkbox
           checked={values.isReusableAcrossSessions}
           onCheckedChange={(checked: boolean | "indeterminate") =>
@@ -730,12 +730,12 @@ export function ContentItemForm({
         />
         <span>قابل للتكرار بين الجلسات</span>
       </label>
-      <p className="-mt-2 text-xs text-muted-foreground">
+      <p className="-mt-2 text-caption text-muted-foreground">
         المحتوى العلائقي فقط يُعاد استخدامه عادة، لأن الإجابة تتغير مع المجموعة.
       </p>
 
       <div>
-        <label className="mb-1.5 block text-sm font-medium">ملاحظات</label>
+        <label className="mb-1.5 block text-small font-medium">ملاحظات</label>
         <Textarea
           rows={2}
           value={values.notes}

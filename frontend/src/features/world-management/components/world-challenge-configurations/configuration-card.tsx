@@ -34,18 +34,18 @@ export function ConfigurationCard({
         aria-hidden
         className={
           configuration.isEnabled
-            ? "inline-flex size-7 flex-none items-center justify-center rounded-full bg-brand-mint text-sm font-bold shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]"
-            : "inline-flex size-7 flex-none items-center justify-center rounded-full bg-brand-wash text-sm font-bold text-brand-plum"
+            ? "inline-flex size-7 flex-none items-center justify-center rounded-full bg-brand-mint text-small font-bold shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]"
+            : "inline-flex size-7 flex-none items-center justify-center rounded-full bg-brand-wash text-small font-bold text-brand-plum"
         }
       >
         {configuration.isEnabled ? "✓" : "–"}
       </span>
-      <span className="w-16 flex-none text-[13px] text-brand-slate">
+      <span className="w-16 flex-none text-caption text-brand-slate">
         {SLOT_KEY_LABEL[configuration.slotKey]}
       </span>
       <div className="min-w-[13rem] flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="text-[15px] font-bold">
+          <p className="text-body font-bold">
             {worldChallengeConfigurationName(configuration)}
           </p>
           <AdminStatusChip tone="neutral">{FAMILY_LABEL[challengeType.family]}</AdminStatusChip>
@@ -53,12 +53,12 @@ export function ConfigurationCard({
             <AdminStatusChip tone="neutral">غير مفعّل</AdminStatusChip>
           )}
         </div>
-        <p className="text-[13px] text-brand-slate">
+        <p className="text-caption text-brand-slate">
           المكانيكا: {challengeType.name} · {ANSWER_MODE_LABEL[challengeType.answerMode]} ·{" "}
           {timer ? `${timer} ثانية لكل فقرة` : "إيقاع تحدده المكانيكا"}
         </p>
         {configuration.description && (
-          <p className="text-[13px] text-brand-slate">{configuration.description}</p>
+          <p className="text-caption text-brand-slate">{configuration.description}</p>
         )}
       </div>
       <div className="flex items-center gap-2">

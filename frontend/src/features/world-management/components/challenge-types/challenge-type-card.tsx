@@ -44,7 +44,7 @@ export function ChallengeTypeTable({
             <div className="flex flex-col gap-1">
               <span className="font-bold">{challengeType.name}</span>
               {challengeType.description && (
-                <span className="text-[13px] text-brand-slate">{challengeType.description}</span>
+                <span className="text-caption text-brand-slate">{challengeType.description}</span>
               )}
               {challengeType.readiness?.readiness !== "ready" && (
                 <ReadinessChecklist report={challengeType.readiness} />
@@ -59,7 +59,7 @@ export function ChallengeTypeTable({
           cell: (challengeType) => (
             <div className="flex flex-col">
               <span>{FAMILY_LABEL[challengeType.family]}</span>
-              <span className="text-[13px] text-brand-slate">
+              <span className="text-caption text-brand-slate">
                 {ANSWER_MODE_LABEL[challengeType.answerMode]}
               </span>
             </div>

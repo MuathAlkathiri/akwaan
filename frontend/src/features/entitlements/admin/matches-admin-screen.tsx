@@ -31,7 +31,7 @@ import {
 } from "./matches-admin.api";
 
 const ALERT =
-  "rounded-xl border-2 border-brand-navy bg-brand-coral-tint px-4 py-3 text-[15px] font-bold";
+  "rounded-xl border-2 border-brand-navy bg-brand-coral-tint px-4 py-3 text-body font-bold";
 
 /**
  * Matches, by hand.
@@ -40,13 +40,15 @@ const ALERT =
  * Matches on an account that asked for more, change how many are free each
  * week, and issue a code that gives Matches to whoever types it.
  */
-export function MatchesAdminScreen() {
+export function MatchesAdminScreen({ withHeader = true }: { withHeader?: boolean }) {
   return (
     <div className="flex flex-col gap-6">
-      <AdminPageHeader
-        title="المباريات والحملة"
-        subtitle="أضف مباريات لحساب، غيّر العدد المجاني الأسبوعي، وسوِّ أكواد هدايا."
-      />
+      {withHeader && (
+        <AdminPageHeader
+          title="المباريات والحملة"
+          subtitle="أضف مباريات لحساب، غيّر العدد المجاني الأسبوعي، وسوِّ أكواد هدايا."
+        />
+      )}
       <GrantCard />
       <WeeklyLimitCard />
       <GiftCodesCard />
@@ -55,7 +57,7 @@ export function MatchesAdminScreen() {
 }
 
 function CardTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display text-xl font-extrabold">{children}</h2>;
+  return <h2 className="font-display text-h3 font-extrabold">{children}</h2>;
 }
 
 function GrantCard() {
@@ -116,7 +118,7 @@ function GrantCard() {
 
       {account ? (
         <div className="flex flex-col gap-4 rounded-xl border border-dashed border-brand-plum bg-brand-lavender p-4">
-          <p className="text-[15px]">
+          <p className="text-body">
             <b dir="ltr">{account.email}</b> · رصيده الحين{" "}
             <b className="akwaan-numeral">{account.balance}</b>
             {account.weekly ? (
@@ -180,7 +182,7 @@ function GrantCard() {
               {grant.isPending ? "نضيف…" : "أضف"}
             </AdminButton>
           </form>
-          <p className="text-[13px] leading-relaxed text-brand-slate">
+          <p className="text-caption text-brand-slate">
             تنضاف لرصيده العادي: تنسحب بعد ما تخلص المجانية، وتبقى معه بعد
             نهاية الحملة. العملية تتسجل باسمك مع السبب.
           </p>
@@ -193,10 +195,10 @@ function GrantCard() {
 
           {account.movements.length > 0 ? (
             <details>
-              <summary className="cursor-pointer text-sm font-bold">
+              <summary className="cursor-pointer text-small font-bold">
                 آخر الحركات على رصيده
               </summary>
-              <ul className="mt-2 flex flex-col gap-1 text-sm">
+              <ul className="mt-2 flex flex-col gap-1 text-small">
                 {account.movements.map((raw, index) => {
                   const movement = describeMovement(raw, viewerId);
                   return (
@@ -246,7 +248,7 @@ function WeeklyLimitCard() {
         />
       ) : (
         <>
-          <div className="flex flex-wrap items-center gap-2 text-[15px]">
+          <div className="flex flex-wrap items-center gap-2 text-body">
             <span>الحملة</span>
             <AdminStatusChip tone={settings.data.open ? "active" : "neutral"}>
               {settings.data.open ? "شغالة" : "منتهية"}
@@ -285,7 +287,7 @@ function WeeklyLimitCard() {
               {save.isPending ? "نحفظ…" : "احفظ"}
             </AdminButton>
           </form>
-          <p className="text-[13px] leading-relaxed text-brand-slate">
+          <p className="text-caption text-brand-slate">
             يتغير على طول بدون نشر. نزّله لـ2 لو المحتوى ينحرق، أو ارفعه لـ4 لو
             كثر الطلب. يتجدد كل خميس وما يتجمع.
           </p>
@@ -329,7 +331,7 @@ function GiftCodesCard() {
     <AdminCard className="flex flex-col gap-4" data-testid="admin-gift-codes">
       <div>
         <CardTitle>أكواد الهدايا</CardTitle>
-        <p className="mt-1 text-[15px] text-brand-slate">
+        <p className="mt-1 text-body text-brand-slate">
           الكود يعطي مباريات لرصيد اللي يدخله، مرة وحدة لكل حساب. غير أكواد
           الخصم: هذي ما لها علاقة بالشراء.
         </p>

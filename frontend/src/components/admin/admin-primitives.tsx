@@ -34,11 +34,11 @@ export function AdminPageHeader({
       )}
     >
       <div className="min-w-0">
-        <h1 className="font-display text-[32px] font-black leading-[1.4] text-brand-navy">
+        <h1 className="font-display text-h2 font-black text-brand-navy">
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-0.5 text-[15px] text-brand-slate">{subtitle}</p>
+          <p className="mt-0.5 text-body text-brand-slate">{subtitle}</p>
         )}
       </div>
       {actions && <div className="flex flex-wrap gap-2.5">{actions}</div>}
@@ -75,7 +75,7 @@ export const AdminButton = forwardRef<
       type={type}
       className={cn(
         "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border-2 border-brand-navy text-brand-navy transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple disabled:cursor-not-allowed disabled:opacity-50",
-        size === "md" ? "min-h-[46px] px-5 text-[15px]" : "min-h-11 px-4 text-sm",
+        size === "md" ? "min-h-[46px] px-5 text-body" : "min-h-11 px-4 text-small",
         buttonVariants[variant],
         className,
       )}
@@ -124,7 +124,7 @@ export function AdminStatusChip({
     <span
       data-tone={tone}
       className={cn(
-        "inline-flex min-h-6 items-center whitespace-nowrap rounded-full px-2.5 text-xs font-bold",
+        "inline-flex min-h-6 items-center whitespace-nowrap rounded-full px-2.5 text-caption font-bold",
         chipTones[tone],
         className,
       )}
@@ -172,7 +172,7 @@ export function AdminErrorBanner({
     <div
       role="alert"
       className={cn(
-        "flex flex-wrap items-center justify-between gap-4 rounded-xl border-2 border-brand-navy bg-brand-coral-tint px-[18px] py-3.5 text-[15px] font-bold text-brand-navy",
+        "flex flex-wrap items-center justify-between gap-4 rounded-xl border-2 border-brand-navy bg-brand-coral-tint px-[18px] py-3.5 text-body font-bold text-brand-navy",
         className,
       )}
     >
@@ -206,7 +206,7 @@ export function AdminTechnicalDetails({
         className,
       )}
     >
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-bold [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 text-small font-bold [&::-webkit-details-marker]:hidden">
         {summary}
         <span
           aria-hidden
@@ -218,12 +218,12 @@ export function AdminTechnicalDetails({
       <dl className="grid gap-3 border-t border-brand-mist px-4 py-3">
         {items.map((item) => (
           <div key={item.label} className="grid gap-0.5">
-            <dt className="text-xs font-semibold text-brand-slate">
+            <dt className="text-caption font-semibold text-brand-slate">
               {item.label}
             </dt>
             <dd
               dir="ltr"
-              className="break-all text-start font-mono text-[13px]"
+              className="break-all text-start font-mono text-caption"
             >
               {item.value}
             </dd>

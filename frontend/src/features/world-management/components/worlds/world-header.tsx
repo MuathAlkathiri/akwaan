@@ -36,13 +36,13 @@ export function WorldHeader({
         <WorldAvatar world={world} size="lg" />
         <div className="min-w-[14rem] flex-1">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="font-display text-[26px] font-extrabold leading-snug">
+            <h2 className="font-display text-h2 font-extrabold">
               {world.name}
             </h2>
             <EntityStatusBadge status={world.status} />
             <ReadinessBadge readiness={world.readiness?.readiness} />
           </div>
-          <WorldStats world={world} variant="detailed" className="text-sm" />
+          <WorldStats world={world} variant="detailed" className="text-small" />
         </div>
         <div className="flex items-center gap-2">
           <AdminButton variant="primary" onClick={() => setEditOpen(true)}>

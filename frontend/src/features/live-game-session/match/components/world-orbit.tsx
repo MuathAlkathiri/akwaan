@@ -216,7 +216,7 @@ function OrbitNode({
       </span>
       <span
         className={cn(
-          "text-sm font-bold whitespace-nowrap sm:text-base xl:text-[19px]",
+          "text-small font-bold whitespace-nowrap sm:text-body xl:text-lead",
           completed && "text-brand-slate",
           unplayable && "text-disabled-foreground",
         )}
@@ -352,7 +352,7 @@ export function WorldOrbit({
               className="size-full object-cover [transform:scale(1.35)_translateY(2%)]"
             />
           ) : (
-            <span className="font-display grid size-full place-items-center p-3 text-center text-sm font-black text-[hsl(var(--brand-navy)/.65)]">
+            <span className="font-display grid size-full place-items-center p-3 text-center text-small font-black text-[hsl(var(--brand-navy)/.65)]">
               {worldName}
             </span>
           )}

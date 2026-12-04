@@ -146,7 +146,7 @@ export function Top5ResultReveal({
       <p
         role="alert"
         data-testid="top5-result-unreadable"
-        className="rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-coral-tint p-4 text-base font-bold text-[hsl(var(--brand-navy))]"
+        className="rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-coral-tint p-4 text-body font-bold text-[hsl(var(--brand-navy))]"
       >
         ما قدرنا نعرض تفاصيل نتيجة توب 5.
       </p>
@@ -160,7 +160,7 @@ export function Top5ResultReveal({
     <div className="space-y-4" data-testid="top5-result-reveal">
       <p
         data-testid="top5-reveal-step"
-        className="mx-auto flex w-fit min-h-9 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-4 text-[15px] font-bold text-[hsl(var(--brand-navy))]"
+        className="mx-auto flex w-fit min-h-9 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-4 text-body font-bold text-[hsl(var(--brand-navy))]"
       >
         {complete
           ? "انكشفت كل البطاقات"
@@ -181,7 +181,7 @@ export function Top5ResultReveal({
               className="flex min-w-0 flex-col gap-2 rounded-[24px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper px-4 py-3.5 text-[hsl(var(--brand-navy))]"
             >
               <div className="flex items-center justify-between gap-3">
-                <h2 className="inline-flex min-w-0 items-center gap-2 font-display text-xl font-black lg:text-[22px]">
+                <h2 className="inline-flex min-w-0 items-center gap-2 font-display text-h3 font-black">
                   <span
                     aria-hidden
                     className={cn(
@@ -194,7 +194,7 @@ export function Top5ResultReveal({
                 <span
                   data-testid={`top5-live-count-${team.id}`}
                   data-count={points}
-                  className="inline-flex min-h-9 shrink-0 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-lg font-extrabold"
+                  className="inline-flex min-h-9 shrink-0 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-lead font-extrabold"
                 >
                   {pointsLabel(points)}
                 </span>
@@ -230,25 +230,25 @@ export function Top5ResultReveal({
                       <div className="flex items-center gap-2.5">
                         <span
                           aria-label={`البطاقة ${card.cardNumber}`}
-                          className="akwaan-numeral inline-flex size-[30px] flex-none items-center justify-center rounded-full bg-[hsl(var(--brand-navy))] text-sm font-bold text-white"
+                          className="akwaan-numeral inline-flex size-[30px] flex-none items-center justify-center rounded-full bg-[hsl(var(--brand-navy))] text-small font-bold text-white"
                         >
                           {card.cardNumber}
                         </span>
-                        <span className="min-w-0 flex-1 font-display text-lg font-extrabold [overflow-wrap:anywhere] lg:text-[21px]">
+                        <span className="min-w-0 flex-1 font-display text-h3 font-extrabold [overflow-wrap:anywhere]">
                           {card.label}
                         </span>
                         {/* How the team came to hold it: where the teasing is. */}
                         {card.givenByTeamId ? (
                           <span
                             data-testid="top5-card-given"
-                            className="inline-flex min-h-7 shrink-0 items-center rounded-full border-2 border-dashed border-brand-plum bg-brand-wash px-2.5 text-[13px] font-extrabold text-brand-plum"
+                            className="inline-flex min-h-7 shrink-0 items-center rounded-full border-2 border-dashed border-brand-plum bg-brand-wash px-2.5 text-small font-extrabold text-brand-plum"
                           >
                             دسّها عليهم {teamName(snapshot, card.givenByTeamId)}
                           </span>
                         ) : (
                           <span
                             data-testid="top5-card-kept"
-                            className="inline-flex min-h-7 shrink-0 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2.5 text-[13px] font-bold"
+                            className="inline-flex min-h-7 shrink-0 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2.5 text-small font-bold"
                           >
                             احتفظوا فيها
                           </span>
@@ -256,12 +256,12 @@ export function Top5ResultReveal({
                       </div>
                       <div className="flex items-center gap-2 ps-10">
                         {!revealed ? (
-                          <span className="inline-flex min-h-[30px] items-center rounded-full border-2 border-dashed border-brand-dash px-3.5 text-sm font-bold text-brand-plum">
+                          <span className="inline-flex min-h-[30px] items-center rounded-full border-2 border-dashed border-brand-dash px-3.5 text-small font-bold text-brand-plum">
                             ما انكشفت
                           </span>
                         ) : inTop5 ? (
                           <>
-                            <span className="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-mint px-3 text-sm font-extrabold">
+                            <span className="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-mint px-3 text-small font-extrabold">
                               ✓ من التوب 5 · المركز{" "}
                               <span className="akwaan-numeral">
                                 {card.rank}
@@ -270,13 +270,13 @@ export function Top5ResultReveal({
                             <span
                               dir="ltr"
                               data-testid="top5-point-badge"
-                              className="akwaan-pop akwaan-numeral inline-flex min-h-[30px] items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3 text-[15px] font-extrabold"
+                              className="akwaan-pop akwaan-numeral inline-flex min-h-[30px] items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3 text-body font-extrabold"
                             >
                               +1
                             </span>
                           </>
                         ) : (
-                          <span className="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-coral px-3 text-sm font-extrabold">
+                          <span className="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-coral px-3 text-small font-extrabold">
                             ✗ برا التوب 5
                           </span>
                         )}
@@ -291,7 +291,7 @@ export function Top5ResultReveal({
       </div>
 
       {!complete && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-5 py-2.5 text-[17px] font-bold text-[hsl(var(--brand-navy))]">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-5 py-2.5 text-body font-bold text-[hsl(var(--brand-navy))]">
           <span>الكشف يمشي بنفس ترتيب ظهور البطاقات، وحدة وحدة.</span>
           <span className="text-brand-slate">
             الجاية: البطاقة{" "}

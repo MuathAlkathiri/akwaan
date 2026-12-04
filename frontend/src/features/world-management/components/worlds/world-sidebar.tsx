@@ -58,7 +58,7 @@ export function WorldSidebar({
             </li>
           ))}
           {!filteredWorlds.length && (
-            <li className="p-3 text-center text-sm text-brand-slate">
+            <li className="p-3 text-center text-small text-brand-slate">
               ما فيه عالم بهالاسم.
             </li>
           )}

@@ -139,7 +139,7 @@ export function MarhalaDie({
         ))
       ) : (
         // A value no die has a face for is still the server's value: show it.
-        <span className="akwaan-numeral col-span-3 row-span-3 text-4xl font-bold text-[hsl(var(--brand-navy))]">
+        <span className="akwaan-numeral col-span-3 row-span-3 text-h2 font-bold text-[hsl(var(--brand-navy))]">
           {value}
         </span>
       )}
@@ -182,7 +182,7 @@ export function MarhalaMovementRoll({
       aria-label={settled ? `${teamName} — طلع لهم ${result}` : undefined}
     >
       <MarhalaDie value={value} size={dieSize} dimmed={!settled} />
-      <p className="font-display text-xl font-black text-[hsl(var(--brand-navy))] sm:text-2xl">
+      <p className="font-display text-h3 font-black text-[hsl(var(--brand-navy))]">
         {settled ? (
           <>
             طلع لهم <span className="akwaan-numeral">{value}</span>
@@ -191,7 +191,7 @@ export function MarhalaMovementRoll({
           "النرد يدور…"
         )}
       </p>
-      <p className="text-xs font-bold text-brand-slate sm:text-sm">
+      <p className="text-small font-bold text-brand-slate">
         {teamName}
       </p>
     </div>

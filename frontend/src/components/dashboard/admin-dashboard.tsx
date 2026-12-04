@@ -97,7 +97,7 @@ export function AdminDashboard() {
 
       <div className="grid items-start gap-5 xl:grid-cols-[1.3fr_1fr] [&>*]:min-w-0">
         <AdminCard>
-          <h2 className="mb-1 font-display text-xl font-extrabold">يحتاج انتباهك</h2>
+          <h2 className="mb-1 font-display text-h3 font-extrabold">يحتاج انتباهك</h2>
           {worlds.isPending && overview.isPending ? (
             <p className="py-6 text-brand-slate">جاري التحميل…</p>
           ) : attention.length === 0 ? (
@@ -114,12 +114,12 @@ export function AdminDashboard() {
                   <AdminStatusChip tone={item.chip.tone}>{item.chip.label}</AdminStatusChip>
                   <div className="flex min-w-0 flex-1 flex-col">
                     <span className="font-bold">{item.title}</span>
-                    <span className="text-[13px] text-brand-slate">{item.detail}</span>
+                    <span className="text-caption text-brand-slate">{item.detail}</span>
                   </div>
                   {item.href && item.action && (
                     <Link
                       href={item.href}
-                      className="inline-flex min-h-11 items-center text-sm font-bold underline-offset-4 hover:text-brand-bronze hover:underline"
+                      className="inline-flex min-h-11 items-center text-small font-bold underline-offset-4 hover:text-brand-bronze hover:underline"
                     >
                       {item.action}
                     </Link>
@@ -131,7 +131,7 @@ export function AdminDashboard() {
         </AdminCard>
 
         <AdminCard className="flex flex-col gap-5">
-          <h2 className="font-display text-xl font-extrabold">آخر 14 يوم</h2>
+          <h2 className="font-display text-h3 font-extrabold">آخر 14 يوم</h2>
           {overview.isPending ? (
             <p className="py-6 text-brand-slate">جاري التحميل…</p>
           ) : !data ? (
@@ -158,9 +158,9 @@ export function AdminDashboard() {
       <AdminCard>
         <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-display text-xl font-extrabold">العوالم</h2>
+            <h2 className="font-display text-h3 font-extrabold">العوالم</h2>
             {summary && (
-              <p className="text-[13px] text-brand-slate">
+              <p className="text-caption text-brand-slate">
                 {summary.active} نشط من {summary.total} · {summary.contentItems} عنصر محتوى
                 {review.data ? ` · ${reviewCountLabel(review.data)} بانتظار المراجعة` : ""}
               </p>
@@ -168,7 +168,7 @@ export function AdminDashboard() {
           </div>
           <Link
             href="/admin/worlds"
-            className="inline-flex min-h-11 items-center text-sm font-bold hover:text-brand-bronze"
+            className="inline-flex min-h-11 items-center text-small font-bold hover:text-brand-bronze"
           >
             كل العوالم
           </Link>
@@ -261,18 +261,18 @@ function StatCard({
         highlight ? "bg-brand-gold-tint" : "bg-white",
       )}
     >
-      <span className="text-sm font-semibold text-brand-slate">{label}</span>
+      <span className="text-small font-semibold text-brand-slate">{label}</span>
       <span
         className={cn(
-          "text-[34px] font-bold leading-tight",
+          "text-h2 font-bold leading-heading",
           // The numeral class sets LTR, which would print «3 من 4» backwards.
           typeof value === "number" && "akwaan-numeral",
         )}
       >
         {pending ? "…" : (value ?? "—")}
       </span>
-      {helper && <span className="text-[13px] font-semibold text-brand-navy">{helper}</span>}
-      {detail && <span className="text-[12px] text-brand-slate">{detail}</span>}
+      {helper && <span className="text-caption font-semibold text-brand-navy">{helper}</span>}
+      {detail && <span className="text-caption text-brand-slate">{detail}</span>}
     </div>
   );
 }
@@ -297,7 +297,7 @@ function WorldRow({ world }: { world: World }) {
       <span className="min-w-0 flex-1 truncate font-bold">{world.name}</span>
       <AdminStatusChip tone={status.tone}>{status.label}</AdminStatusChip>
       <AdminStatusChip tone={readiness.tone}>{readiness.label}</AdminStatusChip>
-      <span className="w-20 text-end text-[13px] text-brand-slate">
+      <span className="w-20 text-end text-caption text-brand-slate">
         {world.contentItemCount} عنصر
       </span>
     </li>

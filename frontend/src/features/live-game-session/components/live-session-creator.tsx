@@ -44,7 +44,7 @@ export function LiveSessionCreator() {
       </CardHeader>
       <CardContent className="space-y-4">
         {submitError && (
-          <p role="alert" className="text-sm text-foreground">
+          <p role="alert" className="text-small text-foreground">
             {submitError}
           </p>
         )}

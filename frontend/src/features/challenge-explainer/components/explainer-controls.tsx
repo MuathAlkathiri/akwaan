@@ -38,8 +38,8 @@ export function ExplainerCaption({
             // Body size from sm; each min-height is a floor reserving the longest
             // sample caption's measured lines (3 < sm, 2 < lg, 1 from lg), so the
             // tutorial does not jump between steps. It never clips longer copy.
-            "text-center text-sm font-bold leading-6 text-muted-foreground min-h-[4.5rem] sm:text-base sm:leading-7 sm:min-h-[3.5rem] lg:min-h-[1.75rem]"
-          : "text-center text-base font-bold leading-7 text-muted-foreground"
+            "text-center text-small font-bold leading-ui text-muted-foreground min-h-[4.5rem] sm:text-body sm:leading-prose sm:min-h-[3.5rem] lg:min-h-[1.75rem]"
+          : "text-center text-body font-bold leading-prose text-muted-foreground"
       }
     >
       {caption}
@@ -114,7 +114,7 @@ export function ExplainerControls({
         <div className="flex min-w-0 items-center gap-1.5">
           <span
             data-testid="explainer-phase"
-            className="rounded-full border-2 border-border px-2.5 py-0.5 text-[0.7rem] font-black text-muted-foreground"
+            className="rounded-full border-2 border-border px-2.5 py-0.5 text-small font-black text-muted-foreground"
           >
             {phase === "resolved"
               ? "الكشف"
@@ -127,14 +127,14 @@ export function ExplainerControls({
           {suspended && !userPaused && !reducedMotion && (
             <span
               data-testid="explainer-suspended"
-              className="hidden text-[0.7rem] font-black text-muted-foreground sm:inline"
+              className="hidden text-small font-black text-muted-foreground sm:inline"
             >
               موقوف مؤقتاً
             </span>
           )}
           <span
             data-testid="explainer-progress"
-            className="akwaan-numeral shrink-0 whitespace-nowrap text-xs font-black text-muted-foreground"
+            className="akwaan-numeral shrink-0 whitespace-nowrap text-small font-black text-muted-foreground"
           >
             {step + 1} / {total}
           </span>
@@ -222,14 +222,14 @@ export function ExplainerControls({
         data-testid="explainer-caption"
         aria-live="polite"
         className={cn(
-          "font-bold leading-relaxed text-foreground",
+          "font-bold leading-prose text-foreground",
           // The caption is the instruction a room reads off the shared screen, so
           // compact mode no longer shrinks it below body size. Each min-height
           // reserves the longest caption's measured line count at that width
           // (3 lines < sm, 2 lines < lg, 1 line from lg) so steps never jump.
           compact
-            ? "text-sm sm:text-base min-h-[3.75rem] sm:min-h-[3rem] lg:min-h-[2rem]"
-            : "text-sm min-h-[2.5rem]",
+            ? "text-small sm:text-body min-h-[3.75rem] sm:min-h-[3rem] lg:min-h-[2rem]"
+            : "text-small min-h-[2.5rem]",
         )}
       >
         {caption}

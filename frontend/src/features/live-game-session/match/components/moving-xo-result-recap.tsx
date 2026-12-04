@@ -27,7 +27,7 @@ export function MovingXoResultRecap({
       data-testid="moving-xo-result-recap"
     >
       {exhausted && (
-        <p className="text-center text-xl font-bold text-brand-plum">
+        <p className="text-center text-h3 font-bold text-brand-plum">
           {MOVING_XO_CONTENT_EXHAUSTED_COPY}
         </p>
       )}

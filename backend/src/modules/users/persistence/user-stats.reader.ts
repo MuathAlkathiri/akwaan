@@ -1,11 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Model, Types } from 'mongoose';
 import {
   PlayerStats,
   RIYADH_UTC_OFFSET,
   type OverviewWindows,
 } from '../../admin-overview/domain/overview';
+import type { ActivityAccount } from '../../admin-overview/domain/activity';
 import { User, UserRole } from '../schemas/user.schema';
 
 /** Who signed up, for the admin overview. Read-only; admins are not players. */
@@ -20,6 +21,31 @@ export class UserStatsReader {
       .lean()
       .exec();
     return rows.map((row) => String(row._id));
+  }
+
+  /** Names for the accounts on a page of the admin lists. Ids that are not users are skipped. */
+  async accounts(ids: string[]): Promise<Map<string, ActivityAccount>> {
+    const valid = [...new Set(ids)].filter((id) => Types.ObjectId.isValid(id));
+    if (!valid.length) return new Map();
+    const rows = await this.users
+      .find(
+        { _id: { $in: valid.map((id) => new Types.ObjectId(id)) } },
+        { fullName: 1, email: 1, phone: 1, role: 1 },
+      )
+      .lean()
+      .exec();
+    return new Map(
+      rows.map((row) => [
+        String(row._id),
+        {
+          accountId: String(row._id),
+          fullName: row.fullName ?? null,
+          email: row.email ?? null,
+          phone: row.phone ?? null,
+          isAdmin: row.role === UserRole.ADMIN,
+        },
+      ]),
+    );
   }
 
   async read(windows: OverviewWindows): Promise<PlayerStats> {

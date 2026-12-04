@@ -13,14 +13,14 @@ import { STICKER } from "@/components/akwaan/sticker";
 export function HowToPlayCta() {
   return (
     <section className="flex flex-col items-center gap-[26px] pt-4 text-center">
-      <h2 className="max-w-[760px] font-display text-[26px] font-black leading-[1.5] text-[hsl(var(--brand-navy))] sm:text-4xl">
+      <h2 className="max-w-[760px] font-display text-h2 font-black text-[hsl(var(--brand-navy))]">
         جاهزين تجمعون أصحابكم وتبدأون المنافسة؟
       </h2>
       <Link
         href="/#worlds"
         className={cn(
           "inline-flex min-h-[3.5rem] items-center justify-center rounded-full px-10 sm:min-h-[4.25rem] sm:px-[52px]",
-          "font-display text-[19px] font-extrabold sm:text-[22px]",
+          "font-display text-h3 font-extrabold",
           "bg-[hsl(var(--brand-gold))] text-[hsl(var(--brand-navy))]",
           "transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))]",
           STICKER.base,

@@ -105,7 +105,7 @@ export function OtpCodeInput({
           aria-label={`الرقم ${index + 1} من ${LENGTH}`}
           data-testid={`otp-digit-${index}`}
           className={[
-            "h-[60px] min-w-0 flex-1 rounded-[14px] border-[3px] bg-white text-center text-2xl font-bold text-brand-navy sm:w-[52px] sm:flex-none",
+            "h-[60px] min-w-0 flex-1 rounded-[14px] border-[3px] bg-white text-center text-h3 font-bold text-brand-navy sm:w-[52px] sm:flex-none",
             "focus:outline-none focus:ring-4 focus:ring-offset-0",
             invalid
               ? "border-brand-navy focus:ring-destructive/25"

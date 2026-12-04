@@ -94,7 +94,7 @@ describe("overview helpers", () => {
     const items = overviewAttention(overview());
     expect(items.map((item) => item.key)).toEqual(["stuck", "engine-failed", "engine-budget", "defects"]);
     expect(items[0].detail).toContain("3 ساعات");
-    expect(items[0].href).toBeNull();
+    expect(items[0].href).toBe("/admin/matches?filter=stuck");
     expect(items.find((i) => i.key === "defects")?.href).toBe("/admin/player-feedback");
   });
 

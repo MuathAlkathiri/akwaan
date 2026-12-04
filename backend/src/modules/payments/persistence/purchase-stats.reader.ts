@@ -9,6 +9,11 @@ import {
   UNFINISHED_PURCHASE_MINUTES,
   type OverviewWindows,
 } from '../../admin-overview/domain/overview';
+import {
+  PageQuery,
+  PurchaseFilter,
+  PurchaseRow,
+} from '../../admin-overview/domain/activity';
 import { PurchaseIntentDocument } from './purchase-intent.schema';
 
 /**
@@ -77,6 +82,48 @@ export class PurchaseStatsReader {
     };
   }
 
+  /**
+   * One page of purchases, newest checkout first. `unfinished` is never paid
+   * and opened before `unfinishedBefore`; younger ones may still be paying.
+   */
+  async list(
+    filter: PurchaseFilter,
+    page: PageQuery,
+    unfinishedBefore: Date,
+  ): Promise<PurchaseRow[]> {
+    const createdAt: Record<string, Date> = {};
+    if (page.before) createdAt.$lt = page.before;
+    if (filter === 'unfinished')
+      createdAt.$lt = minDate(createdAt.$lt, unfinishedBefore);
+    const query: Record<string, unknown> = {
+      accountId: { $nin: page.excludeAccountIds },
+      ...(Object.keys(createdAt).length ? { createdAt } : {}),
+      ...(filter === 'paid' ? { fulfilledAt: { $exists: true } } : {}),
+      ...(filter === 'unfinished' ? { fulfilledAt: { $exists: false } } : {}),
+    };
+    const rows = await this.intents
+      .find(query)
+      .sort({ createdAt: -1, _id: -1 })
+      .limit(page.limit)
+      .lean<
+        Array<PurchaseIntentDocument & { createdAt?: Date; fulfilledAt?: Date }>
+      >()
+      .exec();
+    return rows.map((row) => ({
+      providerPaymentId: row.providerPaymentId,
+      provider: row.provider,
+      accountId: row.accountId,
+      packId: row.packId,
+      amountHalalas: row.amountHalalas,
+      listPriceHalalas: row.listPriceHalalas ?? null,
+      discountCode: row.discountCode ?? null,
+      createdAt: (row.createdAt ?? new Date(0)).toISOString(),
+      fulfilledAt: row.fulfilledAt
+        ? new Date(row.fulfilledAt).toISOString()
+        : null,
+    }));
+  }
+
   private async figures(
     range: StatsRange,
     excludeAccountIds: string[],
@@ -111,3 +158,5 @@ export class PurchaseStatsReader {
     return row ?? { count: 0, halalas: 0, discounted: 0 };
   }
 }
+
+const minDate = (a: Date | undefined, b: Date) => (a && a < b ? a : b);

@@ -51,7 +51,7 @@ export function QuestionVerdict({
     return (
       <p
         data-testid="question-verdict-done"
-        className={cn("text-sm font-bold text-muted-foreground", className)}
+        className={cn("text-small font-bold text-muted-foreground", className)}
       >
         {given === "liked" ? "وصلنا — شكرًا" : "وصلنا، بنراجعه"}
       </p>
@@ -67,7 +67,7 @@ export function QuestionVerdict({
         type="button"
         data-testid="question-verdict-liked"
         onClick={() => send("liked")}
-        className="rounded-full border-2 border-border bg-card px-4 py-2 text-sm font-black text-foreground active:scale-95"
+        className="rounded-full border-2 border-border bg-card px-4 py-2 text-small font-black text-foreground active:scale-95"
       >
         عجبني
       </button>
@@ -76,7 +76,7 @@ export function QuestionVerdict({
           type="button"
           data-testid="question-verdict-defect-confirm"
           onClick={() => send("defect")}
-          className="rounded-full border-2 border-border bg-muted px-4 py-2 text-sm font-black text-muted-foreground active:scale-95"
+          className="rounded-full border-2 border-border bg-muted px-4 py-2 text-small font-black text-muted-foreground active:scale-95"
         >
           أكيد، فيه غلط
         </button>
@@ -85,7 +85,7 @@ export function QuestionVerdict({
           type="button"
           data-testid="question-verdict-defect"
           onClick={() => setConfirmingDefect(true)}
-          className="rounded-full px-3 py-2 text-sm font-bold text-muted-foreground underline underline-offset-4"
+          className="rounded-full px-3 py-2 text-small font-bold text-muted-foreground underline underline-offset-4"
         >
           فيه غلط؟
         </button>

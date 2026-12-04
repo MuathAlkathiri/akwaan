@@ -31,7 +31,7 @@ export function TrendBars({
     <figure className="flex min-w-0 flex-col gap-2" data-testid={testId}>
       <figcaption className="flex items-baseline justify-between gap-2">
         <span className="font-bold">{title}</span>
-        <span className="text-[13px] text-brand-slate" aria-live="polite">
+        <span className="text-caption text-brand-slate" aria-live="polite">
           {shown
             ? `${trendDayLabel(shown.date)}: ${format(shown.value)}`
             : today
@@ -70,11 +70,11 @@ export function TrendBars({
           );
         })}
       </div>
-      <div className="flex justify-between text-[11px] text-brand-slate">
+      <div className="flex justify-between text-caption text-brand-slate">
         <span>{days[0] && trendDayLabel(days[0].date)}</span>
         <span>اليوم</span>
       </div>
-      <details className="text-[13px]">
+      <details className="text-caption">
         <summary className="cursor-pointer select-none text-brand-slate">عرض كجدول</summary>
         <table className="mt-2 w-full text-start">
           <tbody>

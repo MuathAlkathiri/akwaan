@@ -132,8 +132,8 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
         data-testid="top5-keep"
         className={cn(DECISION, "bg-[hsl(var(--brand-gold))]")}
       >
-        <span className="font-display text-2xl font-black">احتفظ فيها</span>
-        <span className="text-sm leading-relaxed">
+        <span className="font-display text-h3 font-black">احتفظ فيها</span>
+        <span className="text-small leading-prose">
           تحسها من التوب 5؟ خلها عندكم
         </span>
       </button>
@@ -144,8 +144,8 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
         data-testid="top5-give"
         className={cn(DECISION, "bg-white")}
       >
-        <span className="font-display text-2xl font-black">أعطها للخصم</span>
-        <span className="text-sm leading-relaxed">تحسها فخ؟ ارمها عليهم</span>
+        <span className="font-display text-h3 font-black">أعطها للخصم</span>
+        <span className="text-small leading-prose">تحسها فخ؟ ارمها عليهم</span>
       </button>
     </>
   );
@@ -167,7 +167,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
             {counter}
           </span>
           {/* The topic, for the whole challenge: every card is judged against it. */}
-          <p className="rounded-[14px] bg-[hsl(var(--brand-navy))] px-3.5 py-2.5 text-center text-[15px] font-bold leading-relaxed text-white">
+          <p className="rounded-[14px] bg-[hsl(var(--brand-navy))] px-3.5 py-2.5 text-center text-body font-bold leading-prose text-white">
             {title}
           </p>
 
@@ -176,7 +176,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
               <div className="akwaan-rise flex flex-1 flex-col items-center justify-center">
                 <p
                   data-testid="top5-current-card"
-                  className="-rotate-2 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-7 py-5 text-center font-display text-3xl font-black [overflow-wrap:anywhere] shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+                  className="-rotate-2 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-7 py-5 text-center font-display text-h2 font-black [overflow-wrap:anywhere] shadow-[4px_5px_0_hsl(var(--brand-navy))]"
                 >
                   {current.label}
                 </p>
@@ -192,14 +192,14 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
                   {deciding && (
                     <p
                       role="status"
-                      className="text-center text-sm font-bold text-brand-plum"
+                      className="text-center text-small font-bold text-brand-plum"
                     >
                       نرسل قراركم…
                     </p>
                   )}
                   <div className="flex flex-col gap-3">{decisions}</div>
                   {ownTeamId && (
-                    <p className="text-center text-[13px] text-brand-slate">
+                    <p className="text-center text-small text-brand-slate">
                       عندكم{" "}
                       <span className="akwaan-numeral">
                         {cardsOf(ownTeamId).length}
@@ -214,7 +214,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
               ) : (
                 <div
                   data-testid="top5-waiting"
-                  className="flex shrink-0 flex-col items-center gap-1 rounded-[18px] bg-brand-lavender p-4 text-center text-base"
+                  className="flex shrink-0 flex-col items-center gap-1 rounded-[18px] bg-brand-lavender p-4 text-center text-body"
                 >
                   {deciderName ? (
                     <>
@@ -238,7 +238,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
 
           {completed && (
             <p
-              className="rounded-[18px] border-[3px] border-dashed border-brand-dash bg-white p-6 text-center text-lg font-bold text-brand-plum"
+              className="rounded-[18px] border-[3px] border-dashed border-brand-dash bg-white p-6 text-center text-lead font-bold text-brand-plum"
               data-testid="top5-awaiting-result"
             >
               خلصت البطاقات. شوفوا الكشف على الشاشة.
@@ -264,13 +264,13 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
         title={title}
         aside={
           completed ? (
-            <span className="inline-flex min-h-9 items-center rounded-full bg-white px-4 text-[15px] font-bold text-[hsl(var(--brand-navy))]">
+            <span className="inline-flex min-h-9 items-center rounded-full bg-white px-4 text-body font-bold text-[hsl(var(--brand-navy))]">
               اكتمل التحدي
             </span>
           ) : (
             <span
               data-testid="top5-active-team"
-              className="inline-flex min-h-[44px] items-center gap-2.5 whitespace-nowrap rounded-full border-2 border-white bg-[hsl(var(--brand-gold))] px-[18px] text-lg font-extrabold text-[hsl(var(--brand-navy))]"
+              className="inline-flex min-h-[44px] items-center gap-2.5 whitespace-nowrap rounded-full border-2 border-white bg-[hsl(var(--brand-gold))] px-[18px] text-lead font-extrabold text-[hsl(var(--brand-navy))]"
             >
               <TeamDot
                 className={
@@ -298,7 +298,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
               )}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex min-w-0 items-center gap-2 font-display text-xl font-extrabold lg:text-[22px]">
+                <span className="inline-flex min-w-0 items-center gap-2 font-display text-h3 font-extrabold">
                   <TeamDot
                     className={
                       teamIdentityOf(team.id, snapshot?.teams ?? []).dot
@@ -306,7 +306,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
                   />
                   {team.name}
                 </span>
-                <span className="shrink-0 text-base font-bold text-brand-slate">
+                <span className="shrink-0 text-body font-bold text-brand-slate">
                   {cardsLabel(cards.length)}
                 </span>
               </div>
@@ -314,7 +314,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
                 {cards.map((record) => (
                   <li
                     key={record.entryId}
-                    className="flex min-h-[52px] items-center rounded-[14px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-xl font-bold [overflow-wrap:anywhere]"
+                    className="flex min-h-[52px] items-center rounded-[14px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-h3 font-bold [overflow-wrap:anywhere]"
                   >
                     {record.label}
                   </li>
@@ -327,7 +327,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
                   />
                 ))}
               </ul>
-              <span className="mt-auto text-sm leading-relaxed text-brand-slate">
+              <span className="mt-auto text-small leading-prose text-brand-slate">
                 ما أحد يعرف أي بطاقة من التوب 5 إلا وقت الكشف.
               </span>
             </aside>
@@ -343,7 +343,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
           <ScopeTab name={completed ? undefined : scopeName} />
           {completed ? (
             <p
-              className="font-display text-3xl font-extrabold"
+              className="font-display text-h2 font-extrabold"
               data-testid="top5-awaiting-result"
             >
               خلصت البطاقات العشر. نجهّز الكشف…
@@ -365,11 +365,11 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
                     contract keeps them hidden until the challenge resolves. */}
                 <p
                   data-testid="top5-current-card"
-                  className="-rotate-2 rounded-[26px] border-4 border-[hsl(var(--brand-navy))] bg-white px-10 py-8 font-display text-4xl font-black [overflow-wrap:anywhere] shadow-[8px_9px_0_hsl(var(--brand-navy))] lg:min-w-[420px] lg:text-[56px] lg:leading-snug"
+                  className="-rotate-2 rounded-[26px] border-4 border-[hsl(var(--brand-navy))] bg-white px-10 py-8 font-display text-display font-black [overflow-wrap:anywhere] shadow-[8px_9px_0_hsl(var(--brand-navy))] lg:min-w-[420px] leading-heading"
                 >
                   {current.label}
                 </p>
-                <p className="text-xl font-bold lg:text-[22px]">
+                <p className="text-h3 font-bold">
                   يحتفظون فيها ولا يعطونها للخصم؟
                 </p>
                 <div className="flex flex-wrap justify-center gap-3">
@@ -393,7 +393,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
       {!completed && !canDecide && (
         <p
           data-testid="top5-waiting"
-          className="text-[17px] font-semibold text-brand-slate"
+          className="text-body font-semibold text-brand-slate"
         >
           {deciderName ? (
             <span data-testid="top5-decider-name">
@@ -412,7 +412,7 @@ const DECISION =
   "flex min-h-[104px] flex-col items-center justify-center gap-1 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] px-4 py-3 text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5 disabled:opacity-60";
 
 const HINT =
-  "inline-flex min-h-10 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-4 text-base font-bold";
+  "inline-flex min-h-10 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-4 text-body font-bold";
 
 /** «بطاقة», «بطاقتين», «3 بطاقات». */
 function cardsLabel(count: number) {

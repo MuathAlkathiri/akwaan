@@ -163,7 +163,9 @@ function MatchHeaderBar({
           : "border-b border-border/60",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-[92rem] items-center gap-3 px-3 sm:h-[4.5rem] sm:px-5 lg:px-8">
+      {/* Below sm the scoreboard cannot share a row with the logo and the
+          control (it overlapped them), so it takes its own row underneath. */}
+      <div className="mx-auto flex min-h-16 max-w-[92rem] flex-wrap items-center gap-x-3 px-3 max-sm:pb-2 sm:h-[4.5rem] sm:flex-nowrap sm:px-5 lg:px-8">
         <Link
           href="/"
           className="relative block h-10 w-20 shrink-0 overflow-hidden sm:h-12 sm:w-28"
@@ -179,13 +181,13 @@ function MatchHeaderBar({
           />
         </Link>
         {hud ? (
-          <div className="min-w-0 flex-1" data-testid="match-hud-safe-area">
+          <div className="min-w-0 flex-1 max-sm:order-last max-sm:basis-full" data-testid="match-hud-safe-area">
             {hud}
           </div>
         ) : (
           <div className="flex-1" />
         )}
-        <div className="flex w-20 shrink-0 justify-end sm:w-28">{end}</div>
+        <div className="flex w-20 shrink-0 justify-end max-sm:ms-auto sm:w-28">{end}</div>
       </div>
     </header>
   );
@@ -225,16 +227,16 @@ function SiteHeader({ merged }: { merged: boolean }) {
           }}
           aria-current={isActive ? "page" : undefined}
           className={cn(
-            "relative whitespace-nowrap text-[15px] transition-colors duration-200 after:origin-center after:transition-transform after:duration-200 before:transition-[opacity,transform] before:duration-200",
+            "relative whitespace-nowrap text-body max-md:flex max-md:min-h-11 max-md:items-center transition-colors duration-200 after:origin-center after:transition-transform after:duration-200 before:transition-[opacity,transform] before:duration-200",
             isAdmin
               ? cn(
-                  "rounded-lg px-4 py-2 text-sm font-bold hover:bg-muted hover:text-primary",
+                  "rounded-lg px-4 py-2 text-small font-bold hover:bg-muted hover:text-primary",
                   isActive
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground",
                 )
               : cn(
-                  "px-1 py-2 text-[hsl(var(--brand-navy)/.72)] hover:text-[hsl(var(--brand-navy))]",
+                  "px-1 py-2.5 text-[hsl(var(--brand-navy)/.72)] hover:text-[hsl(var(--brand-navy))]",
                   isActive &&
                     "font-bold text-[hsl(var(--brand-navy))] after:absolute after:-bottom-0.5 after:left-1/2 after:h-px after:w-12 after:-translate-x-1/2 after:scale-x-100 after:bg-[hsl(var(--brand-navy)/.7)] before:absolute before:bottom-[-3px] before:left-1/2 before:z-10 before:size-1.5 before:-translate-x-1/2 before:scale-100 before:rounded-full before:bg-[hsl(var(--brand-gold))] before:opacity-100",
                 ),
@@ -293,7 +295,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               onClick={() => setMobileOpen((open) => !open)}
-              className="grid size-10 place-items-center rounded-full text-[hsl(var(--brand-navy))] transition-colors hover:bg-[hsl(var(--brand-navy)/.06)] md:hidden"
+              className="grid size-11 place-items-center rounded-full text-[hsl(var(--brand-navy))] transition-colors hover:bg-[hsl(var(--brand-navy)/.06)] md:hidden"
             >
               {mobileOpen ? (
                 <X className="size-5" aria-hidden />
@@ -314,7 +316,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
           ) : isLoginPage ? null : (
             <Link
               href="/login"
-              className="inline-flex items-center rounded-2xl bg-[hsl(var(--brand-navy))] px-3 py-2.5 text-xs font-bold text-white shadow-[0px_5px_12px_0px_#1A183D1A] outline outline-1 -outline-offset-1 outline-[hsl(var(--brand-navy))] transition-colors hover:bg-[hsl(var(--brand-navy)/.92)] sm:px-5 sm:text-sm"
+              className="inline-flex min-h-11 items-center rounded-2xl bg-[hsl(var(--brand-navy))] px-3 py-2.5 text-small font-bold text-white shadow-[0px_5px_12px_0px_#1A183D1A] outline outline-1 -outline-offset-1 outline-[hsl(var(--brand-navy))] transition-colors hover:bg-[hsl(var(--brand-navy)/.92)] sm:px-5"
             >
               تسجيل الدخول
             </Link>
@@ -334,7 +336,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
               <Link
                 href="/shop"
                 onClick={() => setMobileOpen(false)}
-                className="relative whitespace-nowrap px-1 py-2 text-[15px] font-bold text-[hsl(var(--brand-navy))]"
+                className="relative flex min-h-11 items-center whitespace-nowrap px-1 py-2 text-body font-bold text-[hsl(var(--brand-navy))]"
               >
                 زد مبارياتك
               </Link>
