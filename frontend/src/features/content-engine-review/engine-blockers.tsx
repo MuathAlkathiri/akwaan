@@ -2,6 +2,8 @@ import { AlertTriangle } from "lucide-react";
 
 import { AdminMono } from "@/components/admin";
 
+import type { EngineExplanation } from "./api";
+
 /**
  * The engine reports why it cannot generate as a code such as
  * `PRICING_NOT_CONFIGURED` and an English reason meant for logs. The person in
@@ -58,21 +60,37 @@ export function engineBlockerSentence(
   return GENERIC_BLOCKER;
 }
 
+/**
+ * The engine's own explanation (inventory, job failures) already speaks Arabic:
+ * its message, then its fix when it is a setup problem.
+ */
+export function explanationSentence(explanation: EngineExplanation): string {
+  if (!explanation.message || !ARABIC.test(explanation.message))
+    return engineBlockerSentence(explanation.code, explanation.raw);
+  return explanation.fix ? `${explanation.message} ${explanation.fix}` : explanation.message;
+}
+
 /** The sentence, with the code and the raw reason folded under «تفاصيل تقنية». */
 export function EngineBlocker({
-  code,
-  reason,
+  code: codeProp,
+  reason: reasonProp,
+  explanation,
   testId,
   tone = "coral",
   children,
 }: {
   code?: string | null;
   reason?: string | null;
+  explanation?: EngineExplanation | null;
   testId?: string;
   tone?: "coral" | "gold";
   children?: React.ReactNode;
 }) {
-  const sentence = engineBlockerSentence(code, reason);
+  const code = explanation?.code ?? codeProp;
+  const reason = explanation?.raw ?? reasonProp;
+  const sentence = explanation
+    ? explanationSentence(explanation)
+    : engineBlockerSentence(code, reason);
   const technical = [code, reason && reason !== sentence ? reason : null].filter(Boolean);
   return (
     <div

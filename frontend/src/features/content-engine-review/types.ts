@@ -26,11 +26,36 @@ export interface ReviewEligibility {
       review: boolean;
       acknowledgeRights: boolean;
     }>;
+    /**
+     * «مو مكرر»: quick approval is possible once the reviewer says the
+     * overlapping question below is not a repeat. Send every step's
+     * fingerprint back as `overlapAcknowledgments`.
+     */
+    eligibleWithNotDuplicate?: boolean;
+    notDuplicateSteps?: NotDuplicateStep[];
   };
   /** Server-reported reasons a DRAFT cannot be created (stale/untrusted approval). */
   draftBlockers?: string[];
   /** §30.22 media readiness. Absent on servers before Phase 1. */
   mediaReadiness?: CandidateMediaReadiness;
+}
+
+/** One overlapping question the reviewer can wave through as «مو مكرر». */
+export interface NotDuplicateStep {
+  fingerprint: string;
+  code:
+    | "POTENTIAL_OVERLAP_HISTORICAL_CONTENT"
+    | "POTENTIAL_OVERLAP_HISTORICAL_DRAFT"
+    | "POTENTIAL_OVERLAP_APPROVED_CANDIDATE"
+    | "POTENTIAL_OVERLAP_IN_BATCH";
+  reasonCode: string | null;
+  reference: {
+    kind: "CANONICAL_READY" | "CANONICAL_DRAFT" | "APPROVED_CANDIDATE" | "BATCH_CANDIDATE";
+    id: string;
+  };
+  /** The overlapping question's text; the button is never offered without it. */
+  prompt: string | null;
+  answer: string | null;
 }
 
 /** Rights as the server reads them; EXPIRED is derived, never stored. */

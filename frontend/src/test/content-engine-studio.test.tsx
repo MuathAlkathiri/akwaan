@@ -1298,7 +1298,7 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     );
 
     // Switch to Jobs surface
-    fireEvent.click(await screen.findByTestId("surface-tab-jobs"));
+    fireEvent.click(await screen.findByTestId("surface-link-jobs"));
     await screen.findByTestId("jobs-history-panel");
 
     // Job row is displayed and selected in inspector
@@ -1585,7 +1585,7 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
       );
 
       // Handoff Job A from Jobs surface
-      fireEvent.click(await screen.findByTestId("surface-tab-jobs"));
+      fireEvent.click(await screen.findByTestId("surface-link-jobs"));
       fireEvent.click(await screen.findByTestId("job-handoff-btn-job-A"));
 
       // Select Candidate A in Job A
@@ -1599,7 +1599,7 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
       );
 
       // Switch to Jobs surface and handoff Job B
-      fireEvent.click(screen.getByTestId("surface-tab-jobs"));
+      fireEvent.click(screen.getByTestId("surface-link-jobs"));
       fireEvent.click(await screen.findByTestId("job-handoff-btn-job-B"));
 
       // Verify Candidate B is in the queue, Candidate A is NOT selected or displayed, and ?candidate= is cleared

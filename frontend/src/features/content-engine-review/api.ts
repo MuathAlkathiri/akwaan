@@ -508,6 +508,60 @@ export const listCoverageGaps = (query: { worldKey: string; limit?: number }) =>
     apiClient.get("/admin/content-engine/coverage-gaps", { params: query }),
   );
 
+/** The engine's own explanation of a problem: Arabic, with a fix for setup problems. */
+export interface EngineExplanation {
+  code: string;
+  message: string;
+  fix: string | null;
+  /** The engine's English text, for «تفاصيل تقنية» only. */
+  raw: string;
+}
+
+export type EngineInventoryPhase = "running" | "stalled" | "done" | "failed" | "cancelled";
+
+export interface EngineInventoryRow {
+  worldKey: string;
+  scopeKey: string;
+  scopeName: string | null;
+  mechanicKey: string;
+  mechanicName: string | null;
+  /** Approved questions for this mechanic; null only when unreadable. Never shown as 0. */
+  approved: number | null;
+  unreadableReason: string | null;
+  awaitingReview: number;
+  latestJob: null | {
+    jobId: string;
+    status: EngineJobStatus["status"];
+    phase: EngineInventoryPhase;
+    generated: number;
+    targetCount: number;
+    stalled: boolean;
+    resumable: boolean;
+    lastError: EngineExplanation | null;
+    createdAt: string | null;
+    lastProgressAt: string | null;
+  };
+}
+
+export interface EngineInventory {
+  worldKey: string | null;
+  generatedAt: string;
+  stallThresholdMinutes: number;
+  engine: { submissionReady: boolean; problem: EngineExplanation | null };
+  limits: { minTargetCount: number; maxTargetCount: number };
+  /** Thinnest first; unreadable rows last. */
+  rows: EngineInventoryRow[];
+  unreadable: { worldKey: string; scopeKey: string; reason: string }[];
+}
+
+/** Read-only: approved questions per (Scope, mechanic) and each one's latest batch. */
+export const getInventory = (query: { worldKey?: string } = {}) =>
+  unwrap<EngineInventory>(
+    apiClient.get("/admin/content-engine/inventory", {
+      params: query.worldKey ? { worldKey: query.worldKey } : undefined,
+    }),
+  );
+
 export const listScopeFamilies = (query: {
   worldKey: string;
   scopeKey: string;
