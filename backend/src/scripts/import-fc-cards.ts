@@ -15,7 +15,7 @@ import {
   fcCardProblems,
 } from '../modules/content-engine/domain/fc-card.policy';
 import { FutwizCardReader } from '../modules/content-engine/infrastructure/futwiz-card.reader';
-import { auditFcCards } from './audit-fc-cards';
+import { auditFcCards, unauditableCards } from './audit-fc-cards';
 
 export interface ImportOptions {
   editions: FcEdition[];
@@ -40,6 +40,50 @@ export function parseImportOptions(args: string[]): ImportOptions {
     dryRun: !args.includes('--apply') || args.includes('--dry-run'),
     file: value('file'),
     output: value('output'),
+  };
+}
+
+/**
+ * The cards in an import file, whichever of the two shapes it uses.
+ *
+ * A bare array is the oldest shape. The Data role writes an object instead —
+ * `{edition, generated, note, cards, withheld}` — so the batch carries where
+ * it came from and which cards were deliberately left out. Both are read; a
+ * file with no card list is refused rather than imported as empty.
+ */
+export function cardsFromImportFile(raw: string): FcCardRecord[] {
+  const parsed = JSON.parse(raw) as unknown;
+  const cards = Array.isArray(parsed)
+    ? parsed
+    : (parsed as { cards?: unknown })?.cards;
+  if (!Array.isArray(cards))
+    throw new Error('input file must contain an array');
+  return cards as FcCardRecord[];
+}
+
+/**
+ * What the run is about to do, printed before any write.
+ *
+ * `unaudited` is the count the audit could not re-read — cards recorded from
+ * a source this check does not parse. It is reported rather than hidden so a
+ * batch is never mistaken for fully verified.
+ */
+export function importSummary(
+  cards: FcCardRecord[],
+  blocked: string[],
+): {
+  total: number;
+  gold: number;
+  icons: number;
+  unaudited: number;
+  blocked: string[];
+} {
+  return {
+    total: cards.length,
+    gold: cards.filter((card) => card.rarity === 'gold-rare').length,
+    icons: cards.filter((card) => card.rarity === 'icon').length,
+    unaudited: unauditableCards(cards).length,
+    blocked,
   };
 }
 
@@ -158,12 +202,10 @@ async function main(): Promise<void> {
   const reader = new FutwizCardReader();
   const found = options.file
     ? {
-        cards: JSON.parse(readFileSync(options.file, 'utf8')) as FcCardRecord[],
+        cards: cardsFromImportFile(readFileSync(options.file, 'utf8')),
         blocked: [] as string[],
       }
     : await collectFcCards(reader, options.editions, options.goldLimit);
-  if (!Array.isArray(found.cards))
-    throw new Error('input file must contain an array');
   const invalid = found.cards.flatMap((card) =>
     fcCardProblems(card).map((problem) => `${card.cardId}: ${problem}`),
   );
@@ -180,16 +222,7 @@ async function main(): Promise<void> {
     writeFileSync(path, JSON.stringify(found.cards, null, 2) + '\n');
   }
   console.log(
-    JSON.stringify(
-      {
-        total: found.cards.length,
-        gold: found.cards.filter((card) => card.rarity === 'gold-rare').length,
-        icons: found.cards.filter((card) => card.rarity === 'icon').length,
-        blocked: found.blocked,
-      },
-      null,
-      2,
-    ),
+    JSON.stringify(importSummary(found.cards, found.blocked), null, 2),
   );
   if (options.dryRun) {
     console.log('Dry run: no database or media writes.');
