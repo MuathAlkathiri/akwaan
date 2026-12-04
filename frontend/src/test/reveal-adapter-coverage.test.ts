@@ -38,7 +38,7 @@ describe("reveal adapter coverage", () => {
   it("every mode the router renders has an adapter or a named exception", () => {
     const keys = routerModeKeys();
     expect(keys.length).toBeGreaterThan(10);
-    // REVEAL_PENDING is the to-do list; Tasks 4-7 must shrink it to empty.
+    // REVEAL_PENDING is the to-do list for a mechanic whose adapter is in progress.
     const covered = new Set([
       ...Object.keys(REVEAL_ADAPTERS),
       ...Object.keys(REVEAL_EXCEPTIONS),

@@ -65,6 +65,13 @@ export interface RakkibhaResult {
   elapsedMsAtLastProgress: Record<string, number>;
 }
 
+/** A team's latest lock, for the per-team flash. Safe for every viewer. */
+export interface RakkibhaLastTeamResult {
+  teamId: string;
+  correct: boolean;
+  resolvedAt: string;
+}
+
 /** Stored privately; actor-local ids must never be interpreted without their view. */
 interface RakkibhaSelection {
   teamId: string;
@@ -513,9 +520,18 @@ function submit(
     runtime.selectionHistoryJson ?? '[]',
     'selection history',
   );
+  // Only the verdict, never the puzzle or the piece: the two teams meet the
+  // puzzles in different orders, so naming either would hand the other team an
+  // answer it may still face. The pieces stay in the terminal recap.
+  const lastTeamResult: RakkibhaLastTeamResult = {
+    teamId: plan.teamId,
+    correct,
+    resolvedAt: now.toISOString(),
+  };
   const advanced = {
     ...runtime,
     progressJson: JSON.stringify(nextProgress),
+    lastTeamResultJson: JSON.stringify(lastTeamResult),
     selectionHistoryJson: JSON.stringify([
       ...history,
       {
@@ -619,6 +635,9 @@ function publicRuntime(state: GameplayModeState): GameplayModeState {
         locked: entry.lockUntil > 0 ? entry.lockUntil : 0,
       })),
     ),
+    ...(typeof valid.lastTeamResultJson === 'string'
+      ? { lastTeamResultJson: valid.lastTeamResultJson }
+      : {}),
     ...(valid.resultJson ? { resultJson: valid.resultJson } : {}),
     ...(valid.phase === 'completed'
       ? { terminalSummaryJson: JSON.stringify(rakkibhaTerminalSummary(valid)) }

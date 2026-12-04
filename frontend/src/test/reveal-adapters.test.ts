@@ -936,8 +936,68 @@ describe("bomb", () => {
   });
 });
 
+describe("rakkibha", () => {
+  // The `lastTeamResultJson` both rakkibha projections carry: a verdict only.
+  const result = (over: Record<string, unknown> = {}) => ({
+    phase: "active",
+    lastTeamResultJson: JSON.stringify({
+      teamId: A,
+      correct: true,
+      resolvedAt: AT,
+      ...over,
+    }),
+  });
+  const onPhone = (ownTeamId: string, state: Record<string, unknown>) =>
+    readRevealMoment("rakkibha", state, { ownTeamId });
+
+  it("rakkibha: a phone of the other team sees nothing", () => {
+    expect(onPhone(B, result())).toBeUndefined();
+    expect(onPhone(B, result({ correct: false }))).toBeUndefined();
+  });
+
+  it("rakkibha: the team's own phone sees its verdict without an answer", () => {
+    expect(onPhone(A, result({ correct: false }))).toEqual({
+      key: revealKey("rakkibha", A, AT),
+      resolvedAt: AT,
+      verdict: "wrong",
+      correctAnswer: "",
+      teamId: A,
+    });
+  });
+
+  it("rakkibha: the stage shows the team and the verdict without an answer", () => {
+    expect(read("rakkibha", result())).toEqual({
+      key: revealKey("rakkibha", A, AT),
+      resolvedAt: AT,
+      verdict: "correct",
+      correctAnswer: "",
+      teamId: A,
+    });
+    expect(
+      read("rakkibha", result({ teamId: B, correct: false })),
+    ).toMatchObject({ verdict: "wrong", correctAnswer: "", teamId: B });
+  });
+
+  it("rakkibha: two locks by one team are two moments", () => {
+    const later = "2026-01-01T00:00:16.000Z";
+    expect(read("rakkibha", result())?.key).not.toBe(
+      read("rakkibha", result({ resolvedAt: later }))?.key,
+    );
+  });
+
+  it("rakkibha: no lock yet or garbage reads nothing", () => {
+    expect(read("rakkibha", { phase: "active" })).toBeUndefined();
+    expect(
+      read("rakkibha", { lastTeamResultJson: "not json" }),
+    ).toBeUndefined();
+    expect(read("rakkibha", result({ correct: "yes" }))).toBeUndefined();
+    expect(read("rakkibha", result({ teamId: null }))).toBeUndefined();
+    expect(read("rakkibha", result({ resolvedAt: undefined }))).toBeUndefined();
+  });
+});
+
 describe("registry", () => {
-  it("every registered mechanic has an adapter, and only rakkibha remains pending", () => {
+  it("every registered mechanic has an adapter, and none remains pending", () => {
     for (const key of [
       "combo",
       "marhala",
@@ -951,9 +1011,10 @@ describe("registry", () => {
       "read-your-opponent",
       "moving-xo",
       "bomb",
+      "rakkibha",
     ]) {
       expect(REVEAL_ADAPTERS[key], key).toBeTypeOf("function");
     }
-    expect([...REVEAL_PENDING]).toEqual(["rakkibha"]);
+    expect([...REVEAL_PENDING]).toEqual([]);
   });
 });

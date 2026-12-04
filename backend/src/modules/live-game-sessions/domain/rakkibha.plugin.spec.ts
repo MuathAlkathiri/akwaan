@@ -270,6 +270,64 @@ describe('Rakkibha plugin', () => {
     expect(result).not.toHaveProperty('prepareNextPresentation');
     expect(result.runtimeState.phase).toBe('active');
   });
+  it("a team's lock publishes only its verdict", () => {
+    const at = new Date(START.getTime() + 2_000);
+    const afterLock = new Date(at.getTime() + RAKKIBHA_LOCK_MS);
+    const wrong = submit(runtime(), 'a-c', 'option-2', at).runtimeState;
+    for (const projected of [
+      RAKKIBHA_PLUGIN.projectRuntimeState(wrong),
+      RAKKIBHA_PLUGIN.projectRuntimeStateForActor!(wrong, {
+        controller: false,
+        participantId: 'a-b',
+      }),
+    ]) {
+      const last = JSON.parse(String(projected.lastTeamResultJson));
+      expect(last).toEqual({
+        teamId: 'alpha',
+        correct: false,
+        resolvedAt: at.toISOString(),
+      });
+    }
+    const solved = submit(wrong, 'a-b', 'option-2', afterLock).runtimeState;
+    expect(
+      JSON.parse(
+        String(RAKKIBHA_PLUGIN.projectRuntimeState(solved).lastTeamResultJson),
+      ),
+    ).toEqual({
+      teamId: 'alpha',
+      correct: true,
+      resolvedAt: afterLock.toISOString(),
+    });
+  });
+  it("the other team's projection carries no selection or answer", () => {
+    const solved = submit(runtime(), 'a-b', 'option-2').runtimeState;
+    const other = RAKKIBHA_PLUGIN.projectRuntimeStateForActor!(solved, {
+      controller: false,
+      participantId: 'z-b',
+    });
+    expect(JSON.parse(String(other.lastTeamResultJson))).toEqual({
+      teamId: 'alpha',
+      correct: true,
+      resolvedAt: START.toISOString(),
+    });
+    // Beyond the verdict and the race counters, the opponent's view is exactly
+    // what it was before alpha's lock: none of alpha's pieces reach it.
+    const before = RAKKIBHA_PLUGIN.projectRuntimeStateForActor!(runtime(), {
+      controller: false,
+      participantId: 'z-b',
+    });
+    const withoutRace = (state: GameplayModeState) => {
+      const rest = { ...state };
+      delete rest.lastTeamResultJson;
+      delete rest.progressJson;
+      return rest;
+    };
+    expect(withoutRace(other)).toEqual(withoutRace(before));
+    const stage = JSON.stringify(RAKKIBHA_PLUGIN.projectRuntimeState(solved));
+    expect(stage).not.toContain('selectionHistoryJson');
+    expect(stage).not.toContain('.webp');
+    expect(stage).not.toContain('honeycomb-cluster');
+  });
   it('keeps the two-player reference away from every candidate set', () => {
     const twoPlayer = (
       JSON.parse(String(runtime().plansJson)) as RakkibhaTeamPlan[]

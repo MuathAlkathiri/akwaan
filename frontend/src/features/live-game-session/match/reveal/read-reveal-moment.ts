@@ -9,6 +9,7 @@ import { marhalaRevealAdapter } from "./adapters/marhala";
 import { movingXoRevealAdapter } from "./adapters/moving-xo";
 import { oddPieceRevealAdapter } from "./adapters/odd-piece";
 import { oneClueRevealAdapter } from "./adapters/one-clue";
+import { rakkibhaRevealAdapter } from "./adapters/rakkibha";
 import { ryoRevealAdapter } from "./adapters/ryo";
 import type { RevealMoment } from "./reveal-moment";
 
@@ -25,7 +26,7 @@ export type RevealAdapter = (
   ctx: { ownTeamId?: string },
 ) => RevealMoment | undefined;
 
-/** The adapters, by mode key. Tasks 4 to 7 register one per mechanic. */
+/** The adapters, by mode key: one per mechanic. */
 export const REVEAL_ADAPTERS: Partial<Record<string, RevealAdapter>> = {
   "read-your-opponent": ryoRevealAdapter,
   closest: closestRevealAdapter,
@@ -39,6 +40,7 @@ export const REVEAL_ADAPTERS: Partial<Record<string, RevealAdapter>> = {
   "first-note": firstNoteRevealAdapter,
   "moving-xo": movingXoRevealAdapter,
   bomb: bombRevealAdapter,
+  rakkibha: rakkibhaRevealAdapter,
 };
 
 /**
@@ -47,16 +49,17 @@ export const REVEAL_ADAPTERS: Partial<Record<string, RevealAdapter>> = {
  * coverage test.
  */
 export const REVEAL_EXCEPTIONS: Record<string, string> = {
-  "top-5": "truth stays for the end ownership reveal (spec 6c)",
+  "top-5": "per-card reveal lives in top5-result-reveal (spec 6c)",
 };
 
 /**
  * Mechanics the router renders that have no adapter yet and no exception.
  *
- * This is a to-do list, not a place to park mechanics: the coverage test keeps
- * it honest, and Tasks 4 to 7 must shrink it to empty as each adapter lands.
+ * This is a to-do list, not a place to park mechanics, and it is empty: every
+ * mechanic has its reveal. A new mechanic may sit here only while its adapter
+ * is being built; the coverage test keeps it honest.
  */
-export const REVEAL_PENDING: readonly string[] = ["rakkibha"];
+export const REVEAL_PENDING: readonly string[] = [];
 
 export function readRevealMoment(
   modeKey: string,
