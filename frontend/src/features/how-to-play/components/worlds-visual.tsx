@@ -68,7 +68,7 @@ export function WorldsVisual() {
           <li key={index} className="flex w-full flex-col items-center gap-2">
             <span
               className={cn(
-                "block aspect-square w-full max-w-[8.5rem] rounded-full border-2 border-white/90 bg-card",
+                "block aspect-square w-full max-w-[6.5rem] rounded-full border-2 border-white/90 bg-card",
                 query.isLoading && "animate-pulse",
               )}
             />
@@ -92,7 +92,7 @@ export function WorldsVisual() {
         const signature = worldSignatureLabel(world);
         return (
           <li key={world.id} className="flex w-full flex-col items-center gap-2">
-            <span className="relative block aspect-square w-full max-w-[8.5rem]">
+            <span className="relative block aspect-square w-full max-w-[6.5rem]">
               <span
                 className={cn(
                   "absolute inset-[5px] overflow-hidden rounded-full border-2 shadow-[0_18px_38px_-18px_rgba(24,16,54,.4)]",
@@ -160,7 +160,7 @@ function PortalGrid({ children }: { children: React.ReactNode }) {
     <ul
       aria-hidden
       dir="rtl"
-      className="mx-auto grid w-full max-w-md list-none grid-cols-2 justify-items-center gap-x-5 gap-y-6"
+      className="mx-auto grid w-full max-w-sm list-none grid-cols-2 justify-items-center gap-x-5 gap-y-4"
     >
       {children}
     </ul>

@@ -22,7 +22,7 @@ export function HowToPlayJourney() {
   return (
     <section
       aria-labelledby="how-to-play-journey-title"
-      className="flex flex-col gap-[30px]"
+      className="flex flex-col gap-6"
     >
       <SectionTag
         tone="gold"
