@@ -1458,3 +1458,52 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     expect(JSON.parse(window.sessionStorage.getItem(KEY) ?? "[]")).not.toContain("cid-1");
   });
 });
+
+describe("Content Engine Review — candidate detail in the admin layout", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("leads with the question, then the options with the right one labelled", async () => {
+    renderWorkspace();
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    await screen.findByTestId("decision-bar");
+
+    expect(screen.getByRole("heading", { level: 2, name: "السؤال الأول" })).toBeInTheDocument();
+    const options = screen.getByTestId("mc-options-summary");
+    const correct = options.querySelector("[data-correct]");
+    expect(correct).toHaveTextContent("أ");
+    expect(correct).toHaveTextContent("الإجابة الصحيحة");
+    expect(options.querySelectorAll("[data-correct]")).toHaveLength(1);
+    // Raw option ids no longer show: the reviewer reads labels, not «[a]».
+    expect(options.textContent).not.toContain("[a]");
+  });
+
+  it("folds the ids, pinned keys and raw payload into one «تفاصيل تقنية»", async () => {
+    renderWorkspace();
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    await screen.findByTestId("decision-bar");
+
+    const technical = screen.getByTestId("candidate-target-context");
+    expect(technical.tagName).toBe("DETAILS");
+    expect(technical).not.toHaveAttribute("open");
+    expect(technical).toHaveTextContent("cid-1");
+    expect(technical).toHaveTextContent("football / premier-league · read-your-opponent");
+    expect(technical).toHaveTextContent("عرض حمولة الإجابة الخام");
+  });
+
+  it("keeps reject, edit and approve together in the decision bar", async () => {
+    renderWorkspace();
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const bar = await screen.findByTestId("decision-bar");
+
+    expect(within(bar).getByTestId("button-reject-candidate")).toBeInTheDocument();
+    expect(within(bar).getByTestId("button-approve-candidate").className).toContain("bg-brand-gold");
+    expect(within(bar).getByTestId("decision-bar-keys")).toHaveTextContent("التالي");
+    fireEvent.click(within(bar).getByTestId("button-footer-edit-candidate"));
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+  });
+});

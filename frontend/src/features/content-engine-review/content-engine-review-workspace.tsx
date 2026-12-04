@@ -1686,14 +1686,14 @@ export function ContentEngineReviewWorkspace() {
               detail.isError) && (
             <div
               data-testid="candidate-detail-header"
-              className="flex flex-col gap-3 rounded-xl border bg-card p-4 shadow-sm xl:flex-row xl:items-start xl:justify-between"
+              className="flex flex-col gap-4 rounded-2xl border-2 border-brand-navy bg-white p-5 xl:flex-row xl:items-start xl:justify-between"
             >
-              <div className="min-w-0 space-y-2">
+              <div className="flex min-w-0 flex-col-reverse gap-2.5">
                 <h2
                   id="candidate-detail-heading"
                   ref={detailHeadingRef}
                   tabIndex={-1}
-                  className="scroll-mt-24 rounded-md text-lg font-bold leading-snug text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="scroll-mt-24 rounded-md font-display text-2xl font-extrabold leading-snug text-brand-navy outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   {(candidate?.candidateId === selectedId
                     ? candidate?.draft?.prompt?.ar
@@ -1705,7 +1705,7 @@ export function ContentEngineReviewWorkspace() {
                   if (!source) return null;
                   const status = candidateStatusPresentation(source);
                   return (
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                    <div className="flex flex-wrap items-center gap-2 text-[13px] text-brand-slate">
                       <span
                         data-testid="candidate-detail-status"
                         className={`rounded-full border px-2.5 py-0.5 text-xs ${status.badgeClass}`}
@@ -1863,7 +1863,7 @@ export function ContentEngineReviewWorkspace() {
           )}
 
           <SectionCard
-            title="تفاصيل المرشح"
+            title="الخيارات والإجابة"
             description={`المراجعة ${candidate.reviewRevision}`}
             actions={
               editable && !candidate.publishedContentItemId ? (
@@ -1879,6 +1879,24 @@ export function ContentEngineReviewWorkspace() {
               ) : undefined
             }
           >
+            {/* Mechanic-Specific Question & Answer Presentation */}
+            <div
+              data-testid="candidate-answer-presentation"
+              className="space-y-3"
+            >
+              <div>
+                {candidate.draft?.prompt?.en && (
+                  <p className="mt-0.5 text-xs text-muted-foreground" dir="ltr">
+                    {candidate.draft.prompt.en}
+                  </p>
+                )}
+              </div>
+
+              <MechanicAnswerSummary candidate={candidate} />
+
+            </div>
+
+
             {candidate.status === "screened_reject" && (
               <div
                 role="alert"
@@ -1907,44 +1925,6 @@ export function ContentEngineReviewWorkspace() {
                 </div>
               </div>
             )}
-
-            {/* Target Identity & Canonical Resolution Context */}
-            <div
-              data-testid="candidate-target-context"
-              className="grid gap-2 rounded-xl border bg-muted/30 p-3 text-xs sm:grid-cols-2"
-            >
-              <details className="sm:col-span-2">
-                <summary className="cursor-pointer text-muted-foreground">التفاصيل التقنية</summary>
-                <div className="mt-2 break-all font-mono">معرّف المرشح: {candidate.candidateId}</div>
-                <div className="break-all font-mono">معرّف الدفعة: {candidate.jobId}</div>
-              </details>
-              <div className="flex items-center gap-1">
-                <Lock className="size-3.5 text-brand-bronze" />
-                <span className="text-muted-foreground">الهدف المثبت: </span>
-                <span className="font-mono font-semibold">
-                  {candidate.job?.worldKey ?? candidate.canonicalTarget?.worldKey ?? "—"}{" "}
-                  /{" "}
-                  {candidate.job?.scopeKey ?? candidate.canonicalTarget?.scopeKey ?? "—"}{" "}
-                  ·{" "}
-                  {candidate.job?.mechanicKey ??
-                    candidate.canonicalTarget?.mechanicKey ??
-                    "—"}
-                </span>
-              </div>
-              <div>
-                <span className="text-muted-foreground">حالة المسودة: </span>
-                {candidate.publishedContentItemId ? (
-                  <span
-                    className="font-mono font-semibold text-brand-navy"
-                    data-testid="published-content-item-id"
-                  >
-                    {canonicalItem.data?.status === "ready" && !canonicalItem.data.readiness.blockers.length ? "READY" : canonicalItem.data?.status === "draft" ? "DRAFT" : "قيد التحقق"} ({candidate.publishedContentItemId})
-                  </span>
-                ) : (
-                  <span>لم تُنشأ مسودة المحتوى بعد</span>
-                )}
-              </div>
-            </div>
 
             {/* Creative Slot & Canonical Family Compliance Inspector */}
             <CreativeSlotInspector candidate={candidate} />
@@ -1978,7 +1958,7 @@ export function ContentEngineReviewWorkspace() {
                       {canonicalItem.data?.status === "ready" && !canonicalItem.data.readiness.blockers.length ? "تم نشر المحتوى وهو جاهز!" : "تم إنشاء مسودة المحتوى في قاعدة البيانات."}
                     </p>
                     <p className="text-[11px] text-brand-navy mt-0.5">
-                      معرّف المحتوى: <span className="font-mono font-bold text-brand-navy">{candidate.publishedContentItemId}</span> · الحالة: <span className="font-semibold">{canonicalItem.data?.status === "ready" ? canonicalItem.data.readiness.blockers.length ? "جاهز — توجد موانع جاهزية" : "READY" : canonicalItem.data?.status === "draft" ? "DRAFT" : "جارٍ التحقق"}</span>
+                      معرّف المحتوى: <span className="font-mono font-bold text-brand-navy">{candidate.publishedContentItemId}</span> · الحالة: <span className="font-semibold">{canonicalItem.data?.status === "ready" ? canonicalItem.data.readiness.blockers.length ? "جاهز — توجد موانع جاهزية" : "جاهز" : canonicalItem.data?.status === "draft" ? "مسودة" : "جارٍ التحقق"}</span>
                     </p>
                     {Boolean(canonicalItem.data?.readiness.blockers.length) && <ul className="mt-1 list-disc pe-4">{canonicalItem.data!.readiness.blockers.map((issue) => <li key={issue.code}>{issue.message}</li>)}</ul>}
                   </div>
@@ -2051,11 +2031,14 @@ export function ContentEngineReviewWorkspace() {
                 <div className="flex items-center gap-2 font-medium">
                   <ShieldCheck className="size-4 shrink-0 text-brand-navy" />
                   <span>
-                    التقييم البشري محدّث للنسخة الحالية (rev{" "}
+                    التقييم البشري محدّث للنسخة الحالية (المراجعة{" "}
                     {candidate.humanAssessment.assessedRevision ??
                       candidate.reviewRevision}
                     ) — الحالة الواقعية:{" "}
-                    <strong className="text-brand-navy font-bold">{candidate.humanAssessment.factualState}</strong>
+                    <strong className="text-brand-navy font-bold">
+                      {FACTUAL_STATE_LABEL[candidate.humanAssessment.factualState as keyof typeof FACTUAL_STATE_LABEL] ??
+                        candidate.humanAssessment.factualState}
+                    </strong>
                   </span>
                 </div>
                 <span className="text-brand-navy text-[11px]">
@@ -2064,34 +2047,6 @@ export function ContentEngineReviewWorkspace() {
                 </span>
               </div>
             )}
-
-            {/* Mechanic-Specific Question & Answer Presentation */}
-            <div
-              data-testid="candidate-answer-presentation"
-              className="space-y-3 rounded-xl border p-4"
-            >
-              <div>
-                {candidate.draft?.prompt?.en && (
-                  <p className="mt-0.5 text-xs text-muted-foreground" dir="ltr">
-                    {candidate.draft.prompt.en}
-                  </p>
-                )}
-              </div>
-
-              <MechanicAnswerSummary candidate={candidate} />
-
-              <details className="rounded-lg bg-muted/50 p-2 text-xs">
-                <summary className="cursor-pointer font-medium text-muted-foreground">
-                  عرض حمولة الإجابة الخام
-                </summary>
-                <pre
-                  className="mt-2 overflow-x-auto rounded-lg bg-muted p-3 text-xs"
-                  dir="ltr"
-                >
-                  {JSON.stringify(candidate.draft?.answerPayload, null, 2)}
-                </pre>
-              </details>
-            </div>
 
             {/* Factual Claims List */}
             {(() => {
@@ -2274,6 +2229,50 @@ export function ContentEngineReviewWorkspace() {
                 {(spending.data.reservedSar ?? 0).toFixed(4)} ر.س
               </p>
             )}
+            {/* Everything technical, folded: ids, pinned keys, the raw payload. */}
+            <details
+              data-testid="candidate-target-context"
+              className="rounded-xl border border-brand-mist bg-brand-lavender p-3 text-xs"
+            >
+              <summary className="cursor-pointer font-bold text-brand-navy">تفاصيل تقنية</summary>
+              <div className="mt-2 space-y-1.5">
+                <div className="break-all">معرّف المرشح: <AdminMono className="font-normal">{candidate.candidateId}</AdminMono></div>
+                <div className="break-all">معرّف الدفعة: <AdminMono className="font-normal">{candidate.jobId}</AdminMono></div>
+                <div className="flex flex-wrap items-center gap-1">
+                  <Lock className="size-3.5 text-brand-bronze" />
+                  <span>الهدف المثبت:</span>
+                  <AdminMono className="font-normal">
+                    {batchKeys({
+                      worldKey: candidate.job?.worldKey ?? candidate.canonicalTarget?.worldKey,
+                      scopeKey: candidate.job?.scopeKey ?? candidate.canonicalTarget?.scopeKey,
+                      mechanicKey: candidate.job?.mechanicKey ?? candidate.canonicalTarget?.mechanicKey,
+                    }) || "—"}
+                  </AdminMono>
+                </div>
+                <div>
+                  حالة المسودة:{" "}
+                  {candidate.publishedContentItemId ? (
+                    <span className="font-semibold" data-testid="published-content-item-id">
+                      {canonicalItem.data?.status === "ready" && !canonicalItem.data.readiness.blockers.length ? "جاهز" : canonicalItem.data?.status === "draft" ? "مسودة" : "قيد التحقق"}{" "}
+                      <AdminMono className="font-normal">{candidate.publishedContentItemId}</AdminMono>
+                    </span>
+                  ) : (
+                    <span>لم تُنشأ مسودة المحتوى بعد</span>
+                  )}
+                </div>
+                <details className="rounded-lg bg-white p-2">
+                  <summary className="cursor-pointer font-medium text-muted-foreground">
+                    عرض حمولة الإجابة الخام
+                  </summary>
+                  <pre
+                    className="mt-2 overflow-x-auto rounded-lg bg-muted p-3 text-xs"
+                    dir="ltr"
+                  >
+                    {JSON.stringify(candidate.draft?.answerPayload, null, 2)}
+                  </pre>
+                </details>
+              </div>
+            </details>
           </SectionCard>
 
           {quickEligible && <Button variant="outline" onClick={() => setDetailedReview((value) => !value)}>{quickMode ? "فتح المراجعة التفصيلية" : "العودة للمراجعة السريعة"}</Button>}
@@ -2560,7 +2559,7 @@ export function ContentEngineReviewWorkspace() {
             role="region"
             aria-label="إجراءات القرار"
             data-testid="decision-bar"
-            className="z-10 space-y-2 rounded-xl border bg-card p-3 shadow-sm lg:sticky lg:bottom-4 lg:shadow-[0_-10px_24px_-14px_hsl(var(--foreground)/0.35)]"
+            className="z-10 space-y-2 rounded-2xl border-2 border-brand-navy bg-white p-3 md:sticky md:bottom-4 md:shadow-[0_-10px_24px_-14px_hsl(var(--brand-navy)/0.35)]"
           >
             {quickMode && (candidate.reviewEligibility?.quickReview?.mediaSteps?.length ?? 0) > 0 && (
               <p className="text-xs text-muted-foreground" data-testid="quick-approve-media-note">
@@ -2585,7 +2584,26 @@ export function ContentEngineReviewWorkspace() {
               requirements={approvalRequirements}
             />}
               <div className="flex flex-wrap items-center gap-2">
-                {quickMode ? <Button data-testid="button-quick-approve-candidate" disabled={action.isPending || isReviewLocked(candidate.candidateId) || Boolean(revisionConflict)} onClick={() => {
+                <p
+                  className="order-1 me-auto hidden text-[11px] text-brand-slate md:block"
+                  data-testid="decision-bar-keys"
+                >
+                  <kbd className="rounded border border-brand-mist bg-brand-lavender px-1 font-sans">J</kbd> التالي ·{" "}
+                  <kbd className="rounded border border-brand-mist bg-brand-lavender px-1 font-sans">K</kbd> السابق
+                </p>
+                {editable && !candidate.publishedContentItemId && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="order-3 border-2 border-brand-navy"
+                    data-testid="button-footer-edit-candidate"
+                    disabled={isReviewLocked(candidate.candidateId)}
+                    onClick={openEditDialog}
+                  >
+                    <Pencil className="me-2 size-4" /> عدّل
+                  </Button>
+                )}
+                {quickMode ? <Button className="order-4 border-2 border-brand-navy bg-brand-gold text-brand-navy hover:bg-brand-gold/90" data-testid="button-quick-approve-candidate" disabled={action.isPending || isReviewLocked(candidate.candidateId) || Boolean(revisionConflict)} onClick={() => {
                   if (decisionInFlight.current || isReviewLocked(candidate.candidateId)) return;
                   decisionInFlight.current = true;
                   lastActionKind.current = "approve";
@@ -2619,7 +2637,7 @@ export function ContentEngineReviewWorkspace() {
                   });
                 }}><Check className="me-2 size-4" /> {action.isPending ? publicationStage === "ready" ? "جارٍ النشر…" : publicationStage === "draft" ? "جارٍ إنشاء المسودة…" : "جارٍ الاعتماد…" : "اعتماد ونشر"}</Button> : <Button
                   data-testid="button-approve-candidate"
-                  className="h-auto min-h-10 max-w-full whitespace-normal"
+                  className="order-4 h-auto min-h-10 max-w-full whitespace-normal border-2 border-brand-navy bg-brand-gold text-brand-navy hover:bg-brand-gold/90"
                   disabled={
                     action.isPending || approvalRequirements.length > 0 ||
                     isReviewLocked(candidate.candidateId) ||
@@ -2722,6 +2740,7 @@ export function ContentEngineReviewWorkspace() {
                 </Button>}
                 <Button
                   variant="destructive"
+                  className="order-2"
                   data-testid="button-reject-candidate"
                   disabled={action.isPending || isReviewLocked(candidate.candidateId) || Boolean(candidate.publishedContentItemId) || candidate.reviewStatus === "rejected"}
                   onClick={() => setRejectReasonOpen((open) => !open)}
@@ -2729,7 +2748,7 @@ export function ContentEngineReviewWorkspace() {
                   <X className="me-2 size-4" /> رفض
                 </Button>
                 {rejectReasonOpen && (
-                  <div className="flex w-full flex-wrap gap-2" aria-label="أسباب الرفض">
+                  <div className="order-6 flex w-full flex-wrap gap-2" aria-label="أسباب الرفض">
                     {[
                       ["DUPLICATE", "مكرر"],
                       ["LOW_QUALITY", "جودة السؤال سيئة أو غامض أو صعوبته غير مناسبة"],
@@ -2763,7 +2782,7 @@ export function ContentEngineReviewWorkspace() {
                 <Button
                   variant="outline"
                   data-testid="button-create-canonical-draft"
-                  className="h-auto min-h-10 max-w-full whitespace-normal"
+                  className="order-5 h-auto min-h-10 max-w-full whitespace-normal"
                   disabled={
                     action.isPending || isReviewLocked(candidate.candidateId) ||
                     candidate.reviewStatus !== "approved" ||
@@ -2780,7 +2799,7 @@ export function ContentEngineReviewWorkspace() {
                 >
                   <FilePlus2 className="me-2 size-4" /> {candidate.reviewStatus === "approved" ? "إعادة محاولة إنشاء المسودة" : "إنشاء مسودة المحتوى"}
                 </Button>
-                {candidate.reviewStatus === "approved" && candidate.publishedContentItemId && candidate.reviewDecision?.readyPublicationAuthorized === true && (canonicalItem.data?.status !== "ready" || canonicalItem.data.readiness.blockers.length > 0) && <Button variant="outline" data-testid="button-retry-ready" disabled={action.isPending || isReviewLocked(candidate.candidateId) || canonicalItem.isLoading} onClick={() => { if (decisionInFlight.current || isReviewLocked(candidate.candidateId)) return; decisionInFlight.current = true; action.mutate(async () => { try { return await completePublication(candidate); } finally { decisionInFlight.current = false; } }); }}>إعادة محاولة النشر</Button>}
+                {candidate.reviewStatus === "approved" && candidate.publishedContentItemId && candidate.reviewDecision?.readyPublicationAuthorized === true && (canonicalItem.data?.status !== "ready" || canonicalItem.data.readiness.blockers.length > 0) && <Button variant="outline" className="order-5" data-testid="button-retry-ready" disabled={action.isPending || isReviewLocked(candidate.candidateId) || canonicalItem.isLoading} onClick={() => { if (decisionInFlight.current || isReviewLocked(candidate.candidateId)) return; decisionInFlight.current = true; action.mutate(async () => { try { return await completePublication(candidate); } finally { decisionInFlight.current = false; } }); }}>إعادة محاولة النشر</Button>}
               </div>
           </div>
 
@@ -3018,10 +3037,9 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
     const options = answerPayload?.options ?? [];
     const correctId = answerPayload?.correctOptionId;
     return (
-      <div className="space-y-1.5" data-testid="mc-options-summary">
-        <p className="text-xs font-semibold text-muted-foreground">
-          خيارات الإجابة ({options.length}) — الإجابة الصحيحة:{" "}
-          <span className="font-mono">{correctId ?? "—"}</span>
+      <div className="space-y-2" data-testid="mc-options-summary">
+        <p className="text-xs font-bold text-brand-slate">
+          الخيارات (<span className="akwaan-numeral">{options.length}</span>)
         </p>
         <div className="grid gap-2 sm:grid-cols-2">
           {options.map((opt, idx) => {
@@ -3029,20 +3047,16 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
             return (
               <div
                 key={opt.id ?? idx}
-                className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm ${
+                data-correct={isCorrect || undefined}
+                className={`flex items-center justify-between gap-2 rounded-[10px] px-3.5 py-2.5 text-[15px] text-brand-navy ${
                   isCorrect
-                    ? "border-brand-navy bg-brand-mint font-semibold"
-                    : "bg-background"
+                    ? "border-2 border-brand-navy bg-brand-mint-tint font-bold"
+                    : "border-2 border-brand-mist bg-white"
                 }`}
               >
-                <span>
-                  <span className="me-1.5 font-mono text-xs text-muted-foreground">
-                    [{opt.id}]
-                  </span>
-                  {opt.label?.ar ?? "—"}
-                </span>
+                <span>{opt.label?.ar ?? "—"}</span>
                 {isCorrect && (
-                  <span className="rounded bg-brand-mint px-2 py-0.5 text-[11px] text-brand-navy">
+                  <span className="shrink-0 rounded-full bg-brand-mint px-2.5 py-0.5 text-[11px] font-bold text-brand-navy shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]">
                     الإجابة الصحيحة
                   </span>
                 )}
