@@ -172,6 +172,54 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     expect(approve).toHaveBeenCalledWith("cid-1", { expectedRevision: 1, assessmentBasis: "HUMAN_DIRECT_REVIEW", readyPublicationAuthorized: true });
   });
 
+  it("«مو مكرر» shows the overlapping question and approves with exactly the offered fingerprints", async () => {
+    const step = {
+      fingerprint: FP_A,
+      code: "POTENTIAL_OVERLAP_HISTORICAL_CONTENT" as const,
+      reasonCode: null,
+      reference: { kind: "CANONICAL_READY" as const, id: "item-9" },
+      prompt: "مين أول لاعب سجّل في النهائي؟",
+      answer: "زيدان",
+    };
+    const candidate = mockCandidate("cid-1", "مين سجّل هدف الفوز في النهائي؟", {
+      humanAssessment: null, factVerification: null,
+      reviewEligibility: { assessmentCurrent: false, assessmentStale: false, evidenceCount: 0, requiresFactualOverride: false, allowedFactualOverrideCodes: [], canApprove: false, canCreateDraft: false, approvalBlockers: [], quickReview: { eligible: false, reasons: ["يشبه سؤالاً موجوداً."], eligibleWithMediaSteps: false, mediaSteps: [], eligibleWithNotDuplicate: true, notDuplicateSteps: [step] } },
+    });
+    renderWorkspace([candidate]);
+    const approve = vi.spyOn(api, "approveCandidate").mockResolvedValue({ ...candidate, reviewStatus: "approved", reviewRevision: 2 });
+    vi.spyOn(api, "createCanonicalDraft").mockResolvedValue({ contentItemId: "draft-1", status: "draft", alreadyCreated: false });
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const button = await screen.findByTestId("button-quick-approve-candidate");
+    expect(button).toHaveTextContent("مو مكرر — اعتماد ونشر");
+    const evidence = screen.getByTestId("not-duplicate-evidence");
+    expect(evidence).toHaveTextContent("مين أول لاعب سجّل في النهائي؟");
+    expect(evidence).toHaveTextContent("زيدان");
+    expect(evidence).toHaveTextContent("سؤال منشور في اللعبة");
+    expect(screen.queryByTestId("quick-approve-unavailable")).toBeNull();
+    fireEvent.click(button);
+    await waitFor(() => expect(approve).toHaveBeenCalled());
+    expect(approve).toHaveBeenCalledWith("cid-1", {
+      expectedRevision: 1,
+      assessmentBasis: "HUMAN_DIRECT_REVIEW",
+      readyPublicationAuthorized: true,
+      overlapAcknowledgments: [{ fingerprint: FP_A }],
+    });
+  });
+
+  it("offers no «مو مكرر» when the overlap is not the only blocker", async () => {
+    const candidate = mockCandidate("cid-1", "سؤال", {
+      humanAssessment: null, factVerification: null,
+      reviewEligibility: { assessmentCurrent: false, assessmentStale: false, evidenceCount: 0, requiresFactualOverride: false, allowedFactualOverrideCodes: [], canApprove: false, canCreateDraft: false, approvalBlockers: [], quickReview: { eligible: false, reasons: ["التحقق ناقص."], eligibleWithNotDuplicate: false, notDuplicateSteps: [] } },
+    });
+    renderWorkspace([candidate]);
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    await screen.findByTestId("quick-approve-unavailable");
+    expect(screen.queryByTestId("not-duplicate-evidence")).toBeNull();
+    expect(screen.queryByTestId("button-quick-approve-candidate")).toBeNull();
+  });
+
   it("does not approve the question when a media step fails", async () => {
     const candidate = mockCandidate("cid-1", "من هذا اللاعب؟", {
       humanAssessment: null, factVerification: null,
@@ -1280,7 +1328,7 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     await openReview();
     fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
     expect(candidateParam()).toBe("cid-1");
-    fireEvent.click(screen.getByTestId("surface-tab-jobs"));
+    fireEvent.click(screen.getByTestId("surface-link-jobs"));
     await waitFor(() => expect(candidateParam()).toBeNull());
     fireEvent.click(screen.getByTestId("surface-tab-review"));
     await waitFor(() => expect(candidateParam()).toBe("cid-1"));

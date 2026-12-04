@@ -1,0 +1,249 @@
+import { ReactNode } from "react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import * as api from "@/features/content-engine-review/api";
+import { fillRow, rowIntent } from "@/features/content-engine-review/inventory-fill";
+import { InventoryPanel, rowProgress } from "@/features/content-engine-review/inventory-panel";
+
+const target = { worldKey: "anime", scopeKey: "aot", mechanicKey: "ryo" };
+
+const preflight = (overrides: Partial<api.EnginePreflight> = {}) =>
+  ({
+    resolvable: true,
+    submissionReady: true,
+    pricingConfigured: true,
+    withinBatchCap: true,
+    withinMonthlyBudget: true,
+    planDigest: "plan-1",
+    totalEstimatedSar: 0.8,
+    ...overrides,
+  }) as api.EnginePreflight;
+
+const httpError = (status: number, code?: string) =>
+  Object.assign(new Error(`status ${status}`), {
+    response: { status, data: { code, message: code ?? "x" } },
+  });
+
+beforeEach(() => window.sessionStorage.clear());
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe("«عبّي ٢٠»", () => {
+  it("prices the batch, submits the priced plan with one intent, runs it and spends the intent", async () => {
+    const pre = vi.spyOn(api, "preflightJob").mockResolvedValue(preflight());
+    const submit = vi.spyOn(api, "submitJob").mockResolvedValue({ jobId: "job-1", created: true, contextHash: "c" });
+    const run = vi.spyOn(api, "runJob").mockResolvedValue({ jobId: "job-1", alreadyRunning: false });
+    const intent = rowIntent(target);
+
+    const outcome = await fillRow(target, 20, { batchGuidance: "  ركّز  " });
+
+    expect(outcome).toEqual({ kind: "started", jobId: "job-1", alreadyRunning: false });
+    const sent = pre.mock.calls[0][0];
+    expect(sent).toMatchObject({ ...target, targetCount: 20, batchIntentId: intent, batchGuidance: "ركّز" });
+    expect(submit).toHaveBeenCalledWith({ ...sent, planDigest: "plan-1" });
+    expect(run).toHaveBeenCalledWith("job-1");
+    expect(rowIntent(target)).not.toBe(intent);
+  });
+
+  it("submits nothing when the preflight would not allow it, and says why in Arabic", async () => {
+    vi.spyOn(api, "preflightJob").mockResolvedValue(
+      preflight({ submissionReady: false, pricingConfigured: false, blockedCode: "PRICING_NOT_CONFIGURED", blockedReason: "PRICING_NOT_CONFIGURED: no rate" }),
+    );
+    const submit = vi.spyOn(api, "submitJob");
+    const intent = rowIntent(target);
+
+    const outcome = await fillRow(target, 20, {});
+
+    expect(submit).not.toHaveBeenCalled();
+    expect(outcome).toMatchObject({ kind: "blocked", code: "PRICING_NOT_CONFIGURED" });
+    expect(outcome.kind === "blocked" && outcome.sentence).toContain("سعر النموذج غير معروف");
+    expect(rowIntent(target)).toBe(intent);
+  });
+
+  it("over the batch cap is a blocker even without a code", async () => {
+    vi.spyOn(api, "preflightJob").mockResolvedValue(preflight({ withinBatchCap: false }));
+    const submit = vi.spyOn(api, "submitJob");
+    const outcome = await fillRow(target, 20, {});
+    expect(submit).not.toHaveBeenCalled();
+    expect(outcome).toMatchObject({ kind: "blocked", code: "BATCH_CAP_EXCEEDED" });
+  });
+
+  it("keeps the intent when the submit outcome is unknown, so a retry is the same batch", async () => {
+    vi.spyOn(api, "preflightJob").mockResolvedValue(preflight());
+    const submit = vi.spyOn(api, "submitJob").mockRejectedValueOnce(httpError(502));
+    const first = await fillRow(target, 20, {});
+    expect(first.kind).toBe("unknown");
+
+    submit.mockResolvedValueOnce({ jobId: "job-1", created: false, contextHash: "c" });
+    vi.spyOn(api, "getJobStatus").mockResolvedValue({ jobId: "job-1", status: "queued", cancellationRequested: false } as api.EngineJobStatus);
+    vi.spyOn(api, "runJob").mockResolvedValue({ jobId: "job-1", alreadyRunning: true });
+    await fillRow(target, 20, {});
+    expect(submit.mock.calls[0][0].batchIntentId).toBe(submit.mock.calls[1][0].batchIntentId);
+  });
+
+  it("prices again once when the plan drifts between preflight and submit", async () => {
+    const pre = vi.spyOn(api, "preflightJob").mockResolvedValueOnce(preflight()).mockResolvedValueOnce(preflight({ planDigest: "plan-2" }));
+    const submit = vi
+      .spyOn(api, "submitJob")
+      .mockRejectedValueOnce(httpError(409, "PREFLIGHT_PLAN_DRIFT"))
+      .mockResolvedValueOnce({ jobId: "job-2", created: true, contextHash: "c" });
+    vi.spyOn(api, "runJob").mockResolvedValue({ jobId: "job-2", alreadyRunning: false });
+    const outcome = await fillRow(target, 20, {});
+    expect(pre).toHaveBeenCalledTimes(2);
+    expect(submit.mock.calls[1][0].planDigest).toBe("plan-2");
+    expect(outcome).toMatchObject({ kind: "started", jobId: "job-2" });
+  });
+
+  it("does not run a matching batch that already finished", async () => {
+    vi.spyOn(api, "preflightJob").mockResolvedValue(preflight());
+    vi.spyOn(api, "submitJob").mockResolvedValue({ jobId: "job-old", created: false, contextHash: "c" });
+    vi.spyOn(api, "getJobStatus").mockResolvedValue({ jobId: "job-old", status: "completed", cancellationRequested: false } as api.EngineJobStatus);
+    const run = vi.spyOn(api, "runJob");
+    expect(await fillRow(target, 20, {})).toEqual({ kind: "existing", jobId: "job-old" });
+    expect(run).not.toHaveBeenCalled();
+  });
+});
+
+const job = (overrides: Partial<NonNullable<api.EngineInventoryRow["latestJob"]>> = {}) => ({
+  jobId: "job-1",
+  status: "leased" as const,
+  phase: "running" as const,
+  generated: 7,
+  targetCount: 20,
+  stalled: false,
+  resumable: false,
+  lastError: null,
+  createdAt: null,
+  lastProgressAt: null,
+  ...overrides,
+});
+
+const row = (overrides: Partial<api.EngineInventoryRow> = {}): api.EngineInventoryRow => ({
+  worldKey: "anime",
+  scopeKey: "aot",
+  scopeName: "هجوم العمالقة",
+  mechanicKey: "ryo",
+  mechanicName: "اقرأ خصمك",
+  approved: 3,
+  unreadableReason: null,
+  awaitingReview: 0,
+  latestJob: null,
+  ...overrides,
+});
+
+describe("inventory row progress", () => {
+  it("speaks the row's state the way the owner reads it", () => {
+    expect(rowProgress(row({ latestJob: job() }))?.text).toBe("جارٍ التوليد… ٧ من ٢٠");
+    expect(rowProgress(row({ latestJob: job({ phase: "stalled", stalled: true }) }))?.text).toBe("توقف التوليد عند ٧ من ٢٠");
+    const failed = rowProgress(
+      row({ latestJob: job({ phase: "failed", status: "failed", lastError: { code: "PROVIDER_TIMEOUT", message: "المزوّد ما رد في الوقت.", fix: null, raw: "timeout" } }) }),
+    );
+    expect(failed).toEqual({ tone: "failed", text: "فشل التوليد — المزوّد ما رد في الوقت." });
+    expect(rowProgress(row({ latestJob: job({ phase: "done", status: "completed" }) }))).toBeNull();
+  });
+});
+
+function renderPanel(inventory: api.EngineInventory, onOpenReview = vi.fn()) {
+  vi.spyOn(api, "getAuthoringOptions").mockResolvedValue({
+    limits: { minTargetCount: 1, maxTargetCount: 25, maxBatchGuidanceLength: 1000 },
+    worlds: [{ worldKey: "anime", name: "عالم الأنمي", scopes: [] }],
+    scopes: [],
+    mechanics: [],
+  } as unknown as api.EngineAuthoringOptions);
+  vi.spyOn(api, "getInventory").mockResolvedValue(inventory);
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
+  const Wrapper = ({ children }: { children: ReactNode }) => <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+  render(<InventoryPanel onOpenReview={onOpenReview} />, { wrapper: Wrapper });
+  return onOpenReview;
+}
+
+const inventory = (rows: api.EngineInventoryRow[], overrides: Partial<api.EngineInventory> = {}): api.EngineInventory => ({
+  worldKey: null,
+  generatedAt: "2026-12-05T00:00:00Z",
+  stallThresholdMinutes: 15,
+  engine: { submissionReady: true, problem: null },
+  limits: { minTargetCount: 1, maxTargetCount: 40 },
+  rows,
+  unreadable: [],
+  ...overrides,
+});
+
+describe("inventory screen", () => {
+  it("shows each row's names, its approved count and one fill action", async () => {
+    renderPanel(inventory([row(), row({ mechanicKey: "closest", mechanicName: null, scopeName: null, approved: null, unreadableReason: "TARGET_AMBIGUOUS" })]));
+    const first = await screen.findByTestId("inventory-row-anime/aot/ryo");
+    expect(first).toHaveTextContent("هجوم العمالقة · اقرأ خصمك");
+    expect(first).toHaveTextContent("عالم الأنمي");
+    expect(within(first).getByTestId("inventory-approved")).toHaveTextContent("٣");
+    expect(within(first).getByTestId("inventory-fill")).toHaveTextContent("عبّي ٢٠");
+    expect(within(first).getByTestId("inventory-fill")).not.toHaveTextContent("ر.س");
+
+    const unread = screen.getByTestId("inventory-row-anime/aot/closest");
+    expect(unread).toHaveTextContent("⚠️ بلا اسم معروض · ⚠️ بلا اسم معروض");
+    expect(within(unread).getByTestId("inventory-approved")).toHaveTextContent("تعذّر العد");
+    expect(within(unread).getByTestId("inventory-approved")).not.toHaveTextContent("صفر");
+  });
+
+  it("spells out an empty row instead of the Arabic zero dot", async () => {
+    renderPanel(inventory([row({ approved: 0 })]));
+    const r = await screen.findByTestId("inventory-row-anime/aot/ryo");
+    expect(within(r).getByTestId("inventory-approved")).toHaveTextContent("صفر");
+  });
+
+  it("changes the row in place while a fill runs, and disables a second fill", async () => {
+    renderPanel(inventory([row({ latestJob: job() })]));
+    const r = await screen.findByTestId("inventory-row-anime/aot/ryo");
+    expect(within(r).getByTestId("inventory-progress")).toHaveTextContent("جارٍ التوليد… ٧ من ٢٠");
+    expect(within(r).getByTestId("inventory-fill")).toBeDisabled();
+  });
+
+  it("says why a fill failed in Arabic and offers a retry", async () => {
+    renderPanel(
+      inventory([
+        row({ latestJob: job({ phase: "failed", status: "failed", lastError: { code: "PROVIDER_TIMEOUT", message: "المزوّد ما رد في الوقت.", fix: "أعد المحاولة بعد دقائق.", raw: "Provider timed out" } }) }),
+      ]),
+    );
+    const r = await screen.findByTestId("inventory-row-anime/aot/ryo");
+    const failure = within(r).getByTestId("inventory-failure");
+    expect(failure).toHaveTextContent("المزوّد ما رد في الوقت. أعد المحاولة بعد دقائق.");
+    expect(failure).toHaveAttribute("data-blocker-code", "PROVIDER_TIMEOUT");
+    expect(within(r).getByTestId("inventory-fill")).toHaveTextContent("أعد المحاولة");
+    expect(within(r).getByTestId("inventory-fill")).toBeEnabled();
+  });
+
+  it("resumes a stalled batch that can pick up again", async () => {
+    const run = vi.spyOn(api, "runJob").mockResolvedValue({ jobId: "job-1", alreadyRunning: false });
+    renderPanel(inventory([row({ latestJob: job({ phase: "stalled", stalled: true, status: "queued", resumable: true }) })]));
+    fireEvent.click(await screen.findByTestId("inventory-resume"));
+    await waitFor(() => expect(run).toHaveBeenCalledWith("job-1"));
+  });
+
+  it("opens review on what waits for a decision", async () => {
+    const onOpenReview = renderPanel(inventory([row({ awaitingReview: 12 })]));
+    const open = await screen.findByTestId("inventory-open-review");
+    expect(open).toHaveTextContent("١٢ ينتظرون قرارك");
+    fireEvent.click(open);
+    expect(onOpenReview).toHaveBeenCalledWith({ worldKey: "anime", scopeKey: "aot", jobId: "" });
+  });
+
+  it("puts the cost on the button once priced, only when above zero", async () => {
+    vi.spyOn(api, "preflightJob").mockResolvedValue(preflight({ totalEstimatedSar: 0.8 }));
+    renderPanel(inventory([row()]));
+    const fill = await screen.findByTestId("inventory-fill");
+    fireEvent.focus(fill);
+    await waitFor(() => expect(fill).toHaveTextContent("عبّي ٢٠ — ٠٫٨ ر.س"));
+  });
+
+  it("explains an engine that cannot generate, and blocks every fill", async () => {
+    renderPanel(
+      inventory([row()], {
+        engine: { submissionReady: false, problem: { code: "PRICING_NOT_CONFIGURED", message: "سعر النموذج غير معروف.", fix: "أضف تسعيره في إعدادات الخادم.", raw: "PRICING_NOT_CONFIGURED: x" } },
+      }),
+    );
+    expect(await screen.findByTestId("inventory-engine-problem")).toHaveTextContent("سعر النموذج غير معروف. أضف تسعيره في إعدادات الخادم.");
+    expect(screen.getByTestId("inventory-fill")).toBeDisabled();
+  });
+});
