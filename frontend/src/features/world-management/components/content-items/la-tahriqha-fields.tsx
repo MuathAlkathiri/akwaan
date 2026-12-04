@@ -106,7 +106,7 @@ export function LaTahriqhaFields({
           <span
             className={cn(
               "text-xs font-bold",
-              balanced ? "text-emerald-600" : "text-foreground",
+              balanced ? "rounded-md bg-brand-mint px-1.5 text-brand-navy" : "text-foreground",
             )}
             data-testid="la-tahriqha-balance"
           >
@@ -131,7 +131,7 @@ export function LaTahriqhaFields({
                 className={cn(
                   "grid size-9 shrink-0 place-items-center rounded-md border-2",
                   ingredient.correct
-                    ? "border-emerald-500 bg-emerald-500/15 text-emerald-600"
+                    ? "border-brand-navy bg-brand-mint text-brand-navy"
                     : "border-border bg-muted text-muted-foreground",
                 )}
               >

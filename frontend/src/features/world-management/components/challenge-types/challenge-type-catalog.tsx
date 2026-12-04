@@ -1,19 +1,19 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Plus } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { EmptyState, SectionCard } from "@/components/shared";
+import { AdminButton, AdminCard, AdminErrorBanner } from "@/components/admin";
+import { EmptyState } from "@/components/shared";
 
 import { useChallengeTypes } from "../../hooks/use-world-content";
+import { WorkspaceSection } from "../shared/workspace-section";
 import {
   EntityFormDialog,
   PermanentDeletionDialog,
   RowSkeleton,
   SearchToolbar,
 } from "../shared";
-import { ChallengeTypeCard } from "./challenge-type-card";
+import { ChallengeTypeTable } from "./challenge-type-card";
 import { ChallengeTypeForm } from "./challenge-type-form";
 import type { ChallengeType } from "../../types";
 
@@ -42,58 +42,48 @@ export function ChallengeTypeCatalog() {
   }, [challengeTypes, search]);
 
   return (
-    <SectionCard
+    <AdminCard className="p-5 sm:px-6">
+    <WorkspaceSection
       title="المكانيكا العامة"
       description="تُعرَّف مرة واحدة وتُستخدم في أكثر من عالم — الاسم الذي يراه اللاعب يُحدد داخل كل عالم"
       actions={
-        <Button size="sm" onClick={() => setAddOpen(true)}>
-          <Plus className="me-1.5 size-4" />
-          إضافة مكانيكا
-        </Button>
+        <AdminButton variant="primary" onClick={() => setAddOpen(true)}>
+          + إضافة مكانيكا
+        </AdminButton>
       }
     >
       {challengeTypesQuery.isLoading ? (
         <RowSkeleton rows={3} />
       ) : challengeTypesQuery.isError ? (
-        <div className="space-y-4">
-          <EmptyState
-            title="تعذر تحميل الميكانيكا"
-            description="لم نتمكن من جلب بيانات الميكانيكا. تحقق من تسجيل الدخول والاتصال ثم حاول مرة أخرى."
-          />
-          <div className="flex justify-center">
-            <Button
-              variant="outline"
-              disabled={challengeTypesQuery.isFetching}
-              onClick={() => void challengeTypesQuery.refetch()}
-            >
-              {challengeTypesQuery.isFetching
-                ? "جاري المحاولة..."
-                : "إعادة المحاولة"}
-            </Button>
-          </div>
-        </div>
+        <AdminErrorBanner
+          message={
+            <>
+              <b className="block">تعذر تحميل الميكانيكا</b>
+              <span className="font-normal">
+                لم نتمكن من جلب بيانات الميكانيكا. تحقق من تسجيل الدخول والاتصال ثم حاول مرة أخرى.
+              </span>
+            </>
+          }
+          retryLabel={challengeTypesQuery.isFetching ? "جاري المحاولة..." : "إعادة المحاولة"}
+          onRetry={() => void challengeTypesQuery.refetch()}
+        />
       ) : !challengeTypes.length ? (
         <EmptyState
           title="لا توجد مكانيكا بعد"
           description="ابدأ بتعريف مكانيكا واحدة، ثم أضفها إلى لوحة أي عالم."
         />
       ) : (
-        <div className="space-y-3">
+        <div className="flex flex-col gap-3">
           <SearchToolbar
             placeholder="ابحث عن مكانيكا"
             value={search}
             onChange={setSearch}
           />
-          <div className="space-y-3">
-            {filtered.map((challengeType) => (
-              <ChallengeTypeCard
-                key={challengeType.id}
-                challengeType={challengeType}
-                onEdit={() => setEditing(challengeType)}
-                onDelete={() => setPendingDelete(challengeType)}
-              />
-            ))}
-          </div>
+          <ChallengeTypeTable
+            challengeTypes={filtered}
+            onEdit={setEditing}
+            onDelete={setPendingDelete}
+          />
         </div>
       )}
 
@@ -111,6 +101,7 @@ export function ChallengeTypeCatalog() {
           if (!open) setEditing(null);
         }}
         title="تعديل المكانيكا"
+        subject={editing?.name}
       >
         {editing && (
           <ChallengeTypeForm
@@ -135,6 +126,7 @@ export function ChallengeTypeCatalog() {
         }
         onClose={() => setPendingDelete(null)}
       />
-    </SectionCard>
+    </WorkspaceSection>
+    </AdminCard>
   );
 }

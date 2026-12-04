@@ -180,7 +180,7 @@ function StatCard({
   );
 }
 
-/** «عالم الأغاني» → «غ»: the word that names it, without «عالم» or «ال». */
+/** «عالم الأغاني» → «أ»: the word that names it, without «عالم» or «ال». */
 const worldInitial = (name: string) =>
   name.replace(/^عالم\s+/, "").replace(/^ال/, "").charAt(0);
 

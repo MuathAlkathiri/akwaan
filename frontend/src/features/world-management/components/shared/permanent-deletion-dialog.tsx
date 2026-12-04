@@ -312,7 +312,7 @@ function PermanentDeletionDialogBody({
                   </span>
                 )}
                 {data.requiresHistoryPurge && (
-                  <span className="block font-bold text-amber-700 dark:text-amber-400">
+                  <span className="block font-bold text-brand-bronze">
                     مطلوب للمتابعة.
                   </span>
                 )}
@@ -453,7 +453,7 @@ function PreviewDetails({ preview }: { preview: DeletionPreview }) {
 
       {incomplete.length > 0 && (
         <div
-          className="flex gap-2 rounded-[var(--radius)] border p-3 text-amber-700 dark:text-amber-400"
+          className="flex gap-2 rounded-[var(--radius)] bg-brand-gold-tint p-3 text-brand-bronze"
           data-testid="deletion-worlds-incomplete"
         >
           <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
@@ -480,7 +480,7 @@ function PreviewDetails({ preview }: { preview: DeletionPreview }) {
                 <p
                   className={
                     blocker.clearedByHistoryPurge
-                      ? "font-bold text-amber-700 dark:text-amber-400"
+                      ? "font-bold text-brand-bronze"
                       : "font-bold text-foreground"
                   }
                 >
@@ -508,9 +508,9 @@ function PreviewDetails({ preview }: { preview: DeletionPreview }) {
       <p
         className={
           availability === "safe"
-            ? "text-sm font-bold text-green-700 dark:text-green-500"
+            ? "w-fit rounded-md bg-brand-mint px-2 text-sm font-bold text-brand-navy shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]"
             : availability === "requires_purge"
-              ? "text-sm font-bold text-amber-700 dark:text-amber-400"
+              ? "text-sm font-bold text-brand-bronze"
               : "text-sm font-bold text-foreground"
         }
         data-testid="deletion-availability"

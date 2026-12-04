@@ -31,7 +31,7 @@ export function ReadinessPanel({
 
       {!blockers.length && !warnings.length && (
         <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
-          <CheckCircle2 className="size-4 text-green-600" />
+          <CheckCircle2 className="size-4 rounded-full bg-brand-mint text-brand-navy" />
           {readyMessage}
         </p>
       )}
@@ -49,7 +49,7 @@ export function ReadinessPanel({
       {warnings.map((issue) => (
         <p
           key={`${issue.code}-${issue.message}`}
-          className="flex items-start gap-1.5 text-sm text-amber-700 dark:text-amber-400"
+          className="flex items-start gap-1.5 text-sm text-brand-bronze"
         >
           <AlertTriangle className="mt-0.5 size-4 shrink-0" />
           <span>{localizeReadinessIssue(issue)}</span>

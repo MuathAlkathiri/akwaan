@@ -82,9 +82,7 @@ export function AdminDrawer({
             <Dialog.Description className="text-sm text-brand-slate">
               {subject}
             </Dialog.Description>
-          ) : (
-            <Dialog.Description className="sr-only">{title}</Dialog.Description>
-          )}
+          ) : null}
         </div>
         <button
           type="button"
@@ -126,6 +124,8 @@ export function AdminDrawer({
         <Dialog.Overlay className="fixed inset-0 z-50 bg-brand-navy/45" />
         <Dialog.Content
           dir="rtl"
+          // No subject, no description: say so rather than repeat the title.
+          {...(subject ? {} : { "aria-describedby": undefined })}
           className={cn(
             "fixed inset-y-0 end-0 z-50 flex w-full max-w-[600px] flex-col border-s-[3px] border-brand-navy bg-white font-body text-brand-navy outline-none",
             className,

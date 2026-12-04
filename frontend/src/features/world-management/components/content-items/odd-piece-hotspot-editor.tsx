@@ -250,13 +250,13 @@ export function OddPieceHotspotEditor({
         <div
           className={`flex items-center gap-2 rounded-lg border p-2 text-sm ${
             testAccepted
-              ? "border-emerald-500/40 bg-emerald-500/10"
+              ? "border-brand-navy bg-brand-mint/40"
               : "border-brand-navy bg-destructive-subtle"
           }`}
           data-testid="odd-piece-hotspot-test-result"
         >
           {testAccepted ? (
-            <Check className="size-4 text-emerald-600" aria-hidden />
+            <Check className="size-4 text-brand-navy" aria-hidden />
           ) : (
             <X className="size-4 text-foreground" aria-hidden />
           )}
@@ -340,7 +340,7 @@ export function OddPieceHotspotEditor({
       </div>
 
       {!!polygonProblems.length && (
-        <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-2 text-xs text-amber-900 dark:text-amber-200">
+        <div className="rounded-lg bg-brand-gold-tint p-2 text-xs text-brand-bronze">
           <div className="flex items-center gap-1 font-semibold">
             <HelpCircle className="size-3.5" aria-hidden />
             المنطقة غير صالحة للحفظ
