@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
+import { ADMIN_TABS_LIST, ADMIN_TABS_TRIGGER } from "../shared/admin-tabs";
 import { WorldHeader } from "../worlds";
 import { ScopeSection } from "../scopes";
 import { BoardSection } from "../world-challenge-configurations";
@@ -24,10 +25,16 @@ export function WorldWorkspace({ world }: { world: World }) {
         onNavigate={(target) => target !== "mechanics" && setSection(target)}
       />
       <Tabs value={section} onValueChange={setSection}>
-        <TabsList>
-          <TabsTrigger value="board">لوحة التحديات</TabsTrigger>
-          <TabsTrigger value="scopes">النطاقات</TabsTrigger>
-          <TabsTrigger value="content">المحتوى</TabsTrigger>
+        <TabsList className={ADMIN_TABS_LIST}>
+          <TabsTrigger value="board" className={ADMIN_TABS_TRIGGER}>
+            لوحة التحديات
+          </TabsTrigger>
+          <TabsTrigger value="scopes" className={ADMIN_TABS_TRIGGER}>
+            النطاقات
+          </TabsTrigger>
+          <TabsTrigger value="content" className={ADMIN_TABS_TRIGGER}>
+            المحتوى
+          </TabsTrigger>
         </TabsList>
         <TabsContent id="world-board" value="board" className="mt-4">
           <BoardSection worldId={world.id} />

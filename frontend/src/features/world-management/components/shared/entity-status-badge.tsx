@@ -1,13 +1,14 @@
-import { Badge } from "@/components/ui/badge";
+import { AdminStatusChip, type AdminStatusTone } from "@/components/admin";
 import { STATUS_LABEL } from "../../utils/world-content.labels";
 import type { WorldContentStatus } from "../../types";
 
-const VARIANT: Record<WorldContentStatus, "default" | "secondary" | "outline"> = {
-  active: "default",
-  draft: "secondary",
-  archived: "outline",
+/** نشط navy; مسودة and مؤرشف lavender — the admin's one chip set. */
+const TONE: Record<WorldContentStatus, AdminStatusTone> = {
+  active: "active",
+  draft: "neutral",
+  archived: "neutral",
 };
 
 export function EntityStatusBadge({ status }: { status: WorldContentStatus }) {
-  return <Badge variant={VARIANT[status]}>{STATUS_LABEL[status]}</Badge>;
+  return <AdminStatusChip tone={TONE[status]}>{STATUS_LABEL[status]}</AdminStatusChip>;
 }

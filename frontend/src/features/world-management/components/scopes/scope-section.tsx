@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Plus } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { EmptyState, SectionCard } from "@/components/shared";
+import { AdminButton } from "@/components/admin";
+import { EmptyState } from "@/components/shared";
+import { WorkspaceSection } from "../shared/workspace-section";
 
 import { useScopes } from "../../hooks/use-world-content";
 import {
@@ -23,14 +23,13 @@ export function ScopeSection({ worldId }: { worldId: string }) {
   const [pendingDelete, setPendingDelete] = useState<Scope | null>(null);
 
   return (
-    <SectionCard
+    <WorkspaceSection
       title="نطاقات المحتوى"
       description="تصنيف المحتوى داخل العالم — لا يغيّر أي مكانيكا"
       actions={
-        <Button size="sm" onClick={() => setAddOpen(true)}>
-          <Plus className="me-1.5 size-4" />
-          إضافة نطاق
-        </Button>
+        <AdminButton size="sm" onClick={() => setAddOpen(true)}>
+          + إضافة نطاق
+        </AdminButton>
       }
     >
       {isLoading ? (
@@ -86,6 +85,6 @@ export function ScopeSection({ worldId }: { worldId: string }) {
         }
         onClose={() => setPendingDelete(null)}
       />
-    </SectionCard>
+    </WorkspaceSection>
   );
 }

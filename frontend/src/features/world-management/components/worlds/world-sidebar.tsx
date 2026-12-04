@@ -1,16 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Plus } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { AdminButton, AdminCard } from "@/components/admin";
 
-import {
-  EntityFormDialog,
-  PermanentDeletionDialog,
-  RowSkeleton,
-  SearchToolbar,
-} from "../shared";
+import { EntityFormDialog, RowSkeleton, SearchToolbar } from "../shared";
 import { WorldCard } from "./world-card";
 import { WorldForm } from "./world-form";
 import type { World } from "../../types";
@@ -30,8 +24,6 @@ export function WorldSidebar({
 }: WorldSidebarProps) {
   const [search, setSearch] = useState("");
   const [addOpen, setAddOpen] = useState(false);
-  const [editingWorld, setEditingWorld] = useState<World | null>(null);
-  const [pendingDelete, setPendingDelete] = useState<World | null>(null);
 
   const filteredWorlds = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -40,76 +32,42 @@ export function WorldSidebar({
   }, [worlds, search]);
 
   return (
-    <div className="space-y-3">
+    <AdminCard className="flex flex-col gap-2.5 p-3.5 sm:px-3.5">
       <SearchToolbar
         placeholder="ابحث عن عالم"
         value={search}
         onChange={setSearch}
         action={
-          <Button
-            size="icon"
-            onClick={() => setAddOpen(true)}
-            aria-label="إضافة عالم"
-          >
-            <Plus className="size-4" />
-          </Button>
+          <AdminButton variant="primary" onClick={() => setAddOpen(true)}>
+            + عالم
+          </AdminButton>
         }
       />
 
       {isLoading ? (
         <RowSkeleton rows={3} />
       ) : (
-        <div className="space-y-2">
+        <ul className="flex flex-col gap-0.5">
           {filteredWorlds.map((world) => (
-            <WorldCard
-              key={world.id}
-              world={world}
-              selected={world.id === selectedWorldId}
-              onSelect={() => onSelect(world.id)}
-              onEdit={() => setEditingWorld(world)}
-              onDelete={() => setPendingDelete(world)}
-            />
+            <li key={world.id}>
+              <WorldCard
+                world={world}
+                selected={world.id === selectedWorldId}
+                onSelect={() => onSelect(world.id)}
+              />
+            </li>
           ))}
           {!filteredWorlds.length && (
-            <p className="p-3 text-center text-sm text-muted-foreground">
-              لا توجد عوالم مطابقة للبحث.
-            </p>
+            <li className="p-3 text-center text-sm text-brand-slate">
+              ما فيه عالم بهالاسم.
+            </li>
           )}
-        </div>
+        </ul>
       )}
 
-      <EntityFormDialog
-        open={addOpen}
-        onOpenChange={setAddOpen}
-        title="إضافة عالم"
-      >
+      <EntityFormDialog open={addOpen} onOpenChange={setAddOpen} title="إضافة عالم">
         <WorldForm onSuccess={() => setAddOpen(false)} />
       </EntityFormDialog>
-
-      <EntityFormDialog
-        open={Boolean(editingWorld)}
-        onOpenChange={(open) => {
-          if (!open) setEditingWorld(null);
-        }}
-        title="تعديل العالم"
-      >
-        {editingWorld && (
-          <WorldForm
-            key={editingWorld.id}
-            world={editingWorld}
-            onSuccess={() => setEditingWorld(null)}
-          />
-        )}
-      </EntityFormDialog>
-
-      <PermanentDeletionDialog
-        target={
-          pendingDelete
-            ? { kind: "world", id: pendingDelete.id, name: pendingDelete.name }
-            : null
-        }
-        onClose={() => setPendingDelete(null)}
-      />
-    </div>
+    </AdminCard>
   );
 }

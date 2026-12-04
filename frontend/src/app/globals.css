@@ -6,6 +6,30 @@
 @tailwind utilities;
 
 @layer components {
+  /*
+   * Forms inside the admin side drawer (HQ-70). The world-management forms
+   * still use the shared shadcn fields; inside the drawer they take the admin
+   * field look — navy 2px frame, 46px tall, 10px radius — without each form
+   * being rewritten. Scoped to `.admin-form`, so nothing outside changes.
+   */
+  .admin-form [data-slot="input"]:not([type="checkbox"]):not([type="file"]),
+  .admin-form [data-slot="textarea"],
+  .admin-form [data-slot="select-trigger"] {
+    min-height: 46px;
+    border-width: 2px;
+    border-color: hsl(var(--brand-navy));
+    border-radius: 10px;
+    background-color: #fff;
+    font-size: 15px;
+    box-shadow: none;
+  }
+  .admin-form [data-slot="select-trigger"] {
+    width: 100%;
+  }
+  .admin-form label {
+    font-weight: 700;
+  }
+
   /* ---- World portal soft glow ------------------------------------------- */
   .akwaan-portal::before {
     content: "";

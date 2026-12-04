@@ -1,8 +1,8 @@
 "use client";
 
+import { EntityFormSubmit, useEntityFormId } from "../shared/entity-form-dialog";
 import { useEffect, useState } from "react";
 
-import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import {
@@ -96,6 +96,7 @@ export function ContentItemForm({
   submitLabel,
   lockedCandidateTarget,
 }: ContentItemFormProps) {
+  const formId = useEntityFormId();
   const { data: scopes = [] } = useScopes(worldId);
   const { data: board } = useWorldBoard(worldId);
   const { data: metadata } = useWorldContentMetadata();
@@ -432,11 +433,11 @@ export function ContentItemForm({
   };
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form id={formId} onSubmit={onSubmit} className="space-y-4">
       {lockedCandidateTarget && (
         <div
           data-testid="locked-candidate-target-banner"
-          className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-2.5 text-xs text-amber-950 dark:text-amber-200"
+          className="rounded-lg bg-brand-gold-tint p-2.5 text-xs text-brand-bronze"
         >
           الهدف القانوني مثبت حسب مهمة التوليد (النطاق والميكانيكا وحالة المسودة
           غير قابلة لإعادة التوجيه أثناء مراجعة المرشح).
@@ -747,11 +748,7 @@ export function ContentItemForm({
         issues={[...localProblems, ...formSubmit.issues]}
       />
 
-      <Button
-        type="submit"
-        disabled={formSubmit.isPending || overridePending}
-        className="w-full"
-      >
+      <EntityFormSubmit disabled={formSubmit.isPending || overridePending}>
         {formSubmit.isPending || overridePending
           ? "جاري الحفظ..."
           : submitLabel
@@ -759,7 +756,7 @@ export function ContentItemForm({
             : contentItem
               ? "حفظ العنصر"
               : "إضافة عنصر"}
-      </Button>
+      </EntityFormSubmit>
     </form>
   );
 }
