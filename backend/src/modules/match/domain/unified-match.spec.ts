@@ -2,7 +2,10 @@ import { ScoringRuleRegistry } from '../../scoring/application/scoring-rule.regi
 import { ScoringService } from '../../scoring/application/scoring.service';
 import { ScoreEvent } from '../../scoring/domain/score-event';
 import { SCORING_RULE_IDS } from '../../scoring/domain/scoring-rule';
-import { WorldChallengeSlotKey } from '../../world-content/domain/world-content.constants';
+import {
+  RAKKIBHA_SLUG,
+  WorldChallengeSlotKey,
+} from '../../world-content/domain/world-content.constants';
 import { ConfiguredWorldOccurrence } from './configured-world-occurrence';
 import { Match } from './match';
 import { MatchBoardPositionKey } from './match-board-position-key';
@@ -490,6 +493,86 @@ describe('unified preconfigured Match', () => {
       expect(match.stage).toBe(MatchStage.MATCH_COMPLETE);
       expect(match.status).toBe(MatchStatus.COMPLETED);
       expect(match.serialize().completedAt).toEqual(NOW);
+    });
+
+    describe('a retired mechanic configured before it was switched off', () => {
+      // ركّبها was retired after Matches had already captured it on their
+      // board. Such a position can no longer be launched, so a not-started one
+      // must not hold the Match open forever. It simply does not count.
+      const RETIRED = {
+        occurrenceIndex: 1,
+        slotKey: WorldChallengeSlotKey.SLOT_3,
+      };
+      const withRetired = () =>
+        boardPositions().map((position) =>
+          position.occurrenceIndex === RETIRED.occurrenceIndex &&
+          position.slotKey === RETIRED.slotKey
+            ? { ...position, challengeTypeSlug: RAKKIBHA_SLUG }
+            : position,
+        );
+      const isRetired = (position: {
+        occurrenceIndex: number;
+        slotKey: WorldChallengeSlotKey;
+      }) =>
+        position.occurrenceIndex === RETIRED.occurrenceIndex &&
+        position.slotKey === RETIRED.slotKey;
+
+      it('completes the Match without a ركّبها position that never started', () => {
+        const match = unifiedMatch({ boardPositions: withRetired() });
+        for (const occurrenceIndex of [2, 0, 1]) {
+          for (const slotKey of MATCH_SLOT_ORDER) {
+            if (isRetired({ occurrenceIndex, slotKey })) continue;
+            play(match, occurrenceIndex, slotKey);
+          }
+        }
+        expect(match.stage).toBe(MatchStage.MATCH_COMPLETE);
+        expect(match.status).toBe(MatchStatus.COMPLETED);
+        // Nothing was invented for it: it stays unplayed, and the score is
+        // exactly the eleven positions that were played.
+        expect(match.unifiedBoard().find(isRetired)?.status).toBe(
+          MatchSlotStatus.AVAILABLE,
+        );
+        expect(match.challengeResults).toHaveLength(11);
+      });
+
+      it('still waits for a ركّبها position that is in progress', () => {
+        const board = unifiedMatch({ boardPositions: withRetired() })
+          .unifiedBoard()
+          .map((position) => ({
+            ...position,
+            status: isRetired(position)
+              ? MatchSlotStatus.IN_PROGRESS
+              : MatchSlotStatus.COMPLETED,
+          }));
+        expect(unifiedMatchBoardPolicy.isComplete(board)).toBe(false);
+      });
+
+      it('counts a ركّبها position that was played like any other', () => {
+        const match = unifiedMatch({ boardPositions: withRetired() });
+        for (const occurrenceIndex of [2, 0, 1]) {
+          for (const slotKey of MATCH_SLOT_ORDER) {
+            play(match, occurrenceIndex, slotKey);
+          }
+        }
+        expect(match.stage).toBe(MatchStage.MATCH_COMPLETE);
+        expect(match.unifiedBoard().find(isRetired)?.status).toBe(
+          MatchSlotStatus.COMPLETED,
+        );
+        expect(match.challengeResults).toHaveLength(12);
+      });
+
+      it('still requires every other not-started position', () => {
+        const board = unifiedMatch({ boardPositions: withRetired() })
+          .unifiedBoard()
+          .map((position, index) => ({
+            ...position,
+            status:
+              isRetired(position) || index === 0
+                ? MatchSlotStatus.AVAILABLE
+                : MatchSlotStatus.COMPLETED,
+          }));
+        expect(unifiedMatchBoardPolicy.isComplete(board)).toBe(false);
+      });
     });
 
     it('keeps the two occurrences of one World scored separately', () => {
