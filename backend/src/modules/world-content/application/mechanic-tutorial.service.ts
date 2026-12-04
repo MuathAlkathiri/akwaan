@@ -742,6 +742,7 @@ export class MechanicTutorialService {
           ? { clueLabel: firstNote.clueLabel.trim() }
           : {}),
         contextualClue: firstNote.contextualClue.trim(),
+        ...(firstNote.audioUrl ? { audioUrl: firstNote.audioUrl } : {}),
         bids: firstNote.bids.map((bid) => ({
           team: bid.team,
           seconds: bid.seconds,

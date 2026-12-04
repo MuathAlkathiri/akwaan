@@ -1146,6 +1146,14 @@ function FirstNoteTutorialEditor({
           placeholder="إجابة مقبولة | بديلة"
         />
         <Input
+          aria-label="مسار مقطع شرح من أول نغمة"
+          value={firstNote.audioUrl ?? ""}
+          onChange={(event) =>
+            update({ audioUrl: event.target.value.trim() || undefined })
+          }
+          placeholder="/tutorial-media/first-note/ala-baly-intro-15s.m4a"
+        />
+        <Input
           data-testid="tutorial-first-note-first"
           value={firstNote.firstSubmittedAnswer}
           onChange={(event) =>

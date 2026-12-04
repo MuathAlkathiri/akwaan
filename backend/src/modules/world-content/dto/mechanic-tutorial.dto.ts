@@ -655,6 +655,12 @@ export class TutorialScenarioDto {
   contextualClue?: string;
 
   @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(180)
+  audioUrl?: string;
+
+  @ApiPropertyOptional()
   @ValidateIf((value: TutorialScenarioDto) => value.kind === 'first-note')
   @IsString()
   @MaxLength(80)
