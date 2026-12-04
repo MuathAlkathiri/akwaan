@@ -1322,6 +1322,20 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     await waitFor(() => expect(reject).toHaveBeenCalledWith("cid-1", { expectedRevision: 1, reasonCode: "OTHER", explanation: "تفصيل السبب" }));
   });
 
+  it("keeps batches off the tabs: the batch form and history are quiet links", async () => {
+    vi.spyOn(api, "listJobs").mockResolvedValue({ items: [], nextCursor: null });
+    renderWorkspace();
+    await openReview();
+    const tabs = screen.getByTestId("studio-surface-nav");
+    expect(within(tabs).queryByTestId("surface-tab-generate")).toBeNull();
+    expect(within(tabs).queryByTestId("surface-tab-jobs")).toBeNull();
+    expect(within(tabs).getByTestId("surface-tab-inventory")).toHaveTextContent("المخزون");
+    fireEvent.click(screen.getByTestId("surface-link-generate"));
+    expect(screen.getByTestId("surface-link-generate")).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByTestId("surface-link-jobs"));
+    expect(await screen.findByTestId("jobs-history-panel")).toBeInTheDocument();
+  });
+
   it("removes the candidate from the URL when leaving the review surface", async () => {
     vi.spyOn(api, "listJobs").mockResolvedValue({ items: [], nextCursor: null });
     renderWorkspace();
