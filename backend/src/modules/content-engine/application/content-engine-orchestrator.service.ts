@@ -249,6 +249,7 @@ export class ContentEngineOrchestratorService {
       // What the Scope already holds, read from the same inventory load, so
       // the generator is shown the library it must not repeat.
       let existingPrompts: string[] = [];
+      let existingEntityIds: string[] = [];
       {
         let complete = false;
         try {
@@ -273,8 +274,19 @@ export class ContentEngineOrchestratorService {
                 return typeof prompt === 'string' ? prompt : '';
               })
               .filter(Boolean);
+            existingEntityIds = (session?.historicalRecords ?? [])
+              .map(
+                (record) =>
+                  (record.draft as { metadata?: { entityId?: unknown } })
+                    ?.metadata?.entityId,
+              )
+              .filter(
+                (entityId): entityId is string =>
+                  typeof entityId === 'string' && entityId !== '',
+              );
           } catch {
             existingPrompts = [];
+            existingEntityIds = [];
           }
         } catch {
           complete = false;
@@ -431,6 +443,7 @@ export class ContentEngineOrchestratorService {
           count: provenance.spec?.targetCount ?? job.targetCount,
           generationPlan: pinnedPlan ?? undefined,
           existingPrompts,
+          existingEntityIds,
           ...(provenance.spec
             ? {
                 generationSpec: provenance.spec,
