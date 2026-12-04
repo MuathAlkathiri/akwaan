@@ -20,6 +20,17 @@ import { HistoricalCoverageService } from './historical-coverage.service';
  */
 export const STALL_THRESHOLD_MS = 15 * 60_000;
 
+/** Scopes counted at once: enough to overlap round trips, not to starve the API. */
+export const COUNT_CONCURRENCY = 4;
+
+/**
+ * How long a Scope's approved counts are reused. Approvals change them, but a
+ * row lagging by under a minute is fine; batch progress is never cached.
+ */
+export const COUNT_CACHE_MS = 45_000;
+
+type ScopeCount = { counts: Map<string, number> } | { reason: string };
+
 /** The reason a batch that finished normally hands its candidates over with. */
 const NORMAL_HANDOFF_REASON = 'PHASE_1C_EVALUATION_COMPLETE';
 
@@ -143,6 +154,12 @@ export class EngineInventoryService {
     private readonly coverage: HistoricalCoverageService,
   ) {}
 
+  /** Per-Scope approved counts, by `world\u0000scope`; see `countApproved`. */
+  private readonly countCache = new Map<
+    string,
+    { at: number; count: Promise<ScopeCount> }
+  >();
+
   async inventory(
     input: { worldKey?: string; now?: Date } = {},
   ): Promise<EngineInventory> {
@@ -182,7 +199,7 @@ export class EngineInventoryService {
     }
 
     const [approvedByScope, latestJobs, awaiting] = await Promise.all([
-      this.countApproved(targets),
+      this.countApproved(targets, now),
       this.latestJobs(worldKey, now),
       this.awaitingReview(worldKey),
     ]);
@@ -253,31 +270,62 @@ export class EngineInventoryService {
    * Per Scope: the human-approved count by mechanic, or why it could not be
    * counted. Each Scope is read once, however many mechanics it has.
    */
+  /**
+   * Per Scope: the human-approved count by mechanic, or why it could not be
+   * counted. Each Scope is read once, however many mechanics it has, at most
+   * `COUNT_CONCURRENCY` at a time, and served from a short cache so a poll
+   * while a fill runs does not recount every Scope. A count already being
+   * taken is shared, not started twice.
+   */
   private async countApproved(
     targets: Array<{ worldKey: string; scopeKey: string }>,
-  ): Promise<
-    Map<string, { counts: Map<string, number> } | { reason: string }>
-  > {
-    const result = new Map<
-      string,
-      { counts: Map<string, number> } | { reason: string }
-    >();
-    for (const target of targets) {
-      const scope = `${target.worldKey}\u0000${target.scopeKey}`;
-      if (result.has(scope)) continue;
-      try {
-        const report = await this.coverage.getCoverage({
-          worldKey: target.worldKey,
-          scopeKey: target.scopeKey,
-        });
-        result.set(scope, { counts: humanApprovedByMechanic(report) });
-      } catch (error) {
-        result.set(scope, {
-          reason: error instanceof Error ? error.message : String(error),
-        });
+    now: Date,
+  ): Promise<Map<string, ScopeCount>> {
+    const scopes = [
+      ...new Map(
+        targets.map((t) => [
+          `${t.worldKey}\u0000${t.scopeKey}`,
+          { worldKey: t.worldKey, scopeKey: t.scopeKey },
+        ]),
+      ).entries(),
+    ];
+    const result = new Map<string, ScopeCount>();
+    let next = 0;
+    const worker = async () => {
+      while (next < scopes.length) {
+        const [key, scope] = scopes[next++];
+        result.set(key, await this.countScope(key, scope, now));
       }
-    }
-    return result;
+    };
+    await Promise.all(
+      Array.from(
+        { length: Math.min(COUNT_CONCURRENCY, scopes.length) },
+        worker,
+      ),
+    );
+    // Keep the caller's order: the map is read by key, the unreadable list
+    // in iteration order.
+    return new Map(scopes.map(([key]) => [key, result.get(key)!]));
+  }
+
+  private countScope(
+    key: string,
+    scope: { worldKey: string; scopeKey: string },
+    now: Date,
+  ): Promise<ScopeCount> {
+    const cached = this.countCache.get(key);
+    if (cached && now.getTime() - cached.at < COUNT_CACHE_MS)
+      return cached.count;
+    const count = this.coverage
+      .getCoverage(scope)
+      .then((report): ScopeCount => ({
+        counts: humanApprovedByMechanic(report),
+      }))
+      .catch((error: unknown): ScopeCount => ({
+        reason: error instanceof Error ? error.message : String(error),
+      }));
+    this.countCache.set(key, { at: now.getTime(), count });
+    return count;
   }
 
   /** The newest batch of every target, with its progress. */
@@ -289,6 +337,24 @@ export class EngineInventoryService {
       .aggregate<{ job: LatestJobRow }>([
         ...(worldKey ? [{ $match: { worldKey } }] : []),
         { $sort: { _id: -1 } },
+        // Only what a row reads: `$$ROOT` would carry each job's generation
+        // spec and stage checkpoints through the group.
+        {
+          $project: {
+            worldKey: 1,
+            scopeKey: 1,
+            mechanicKey: 1,
+            status: 1,
+            targetCount: 1,
+            attempts: 1,
+            cancellationRequested: 1,
+            awaitingReviewReason: 1,
+            lastError: 1,
+            leaseExpiresAt: 1,
+            createdAt: 1,
+            updatedAt: 1,
+          },
+        },
         {
           $group: {
             _id: {

@@ -1,6 +1,8 @@
 import { BadRequestException } from '@nestjs/common';
 import { Types } from 'mongoose';
 import {
+  COUNT_CACHE_MS,
+  COUNT_CONCURRENCY,
   EngineInventoryService,
   STALL_THRESHOLD_MS,
   humanApprovedByMechanic,
@@ -428,5 +430,117 @@ describe('EngineInventoryService.inventory', () => {
     expect(engine.submissionReady).toBe(false);
     expect(engine.problem).toMatchObject({ code: 'PRICING_NOT_CONFIGURED' });
     expect(engine.problem?.fix).toBeTruthy();
+  });
+});
+
+describe('EngineInventoryService speed', () => {
+  const manyScopes = (count: number) => ({
+    ...options,
+    worlds: [
+      {
+        worldKey: 'football',
+        scopes: Array.from({ length: count }, (_, i) => ({
+          scopeKey: `scope-${i}`,
+          name: null,
+          mechanics: [mechanic('read-your-opponent'), mechanic('closest')],
+        })),
+      },
+    ],
+  });
+
+  const harness = (scopeCount: number) => {
+    let inFlight = 0;
+    let maxInFlight = 0;
+    const getCoverage = jest.fn(async () => {
+      inFlight += 1;
+      maxInFlight = Math.max(maxInFlight, inFlight);
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      inFlight -= 1;
+      return { families: {}, unclassified: family({ closest: 1 }) };
+    });
+    let latest: unknown[] = [];
+    const service = new EngineInventoryService(
+      {
+        aggregate: jest.fn(() => ({
+          exec: async () => latest.map((row) => ({ job: row })),
+        })),
+        find: jest.fn(),
+      } as never,
+      { aggregate: jest.fn(() => ({ exec: async () => [] })) } as never,
+      { options: jest.fn(async () => manyScopes(scopeCount)) } as never,
+      { getCoverage } as never,
+    );
+    return {
+      service,
+      getCoverage,
+      maxInFlight: () => maxInFlight,
+      setLatest: (rows: unknown[]) => (latest = rows),
+    };
+  };
+
+  it('reads Scopes with bounded concurrency, once each', async () => {
+    const h = harness(10);
+    const result = await h.service.inventory({ now: NOW });
+    expect(h.getCoverage).toHaveBeenCalledTimes(10);
+    expect(h.maxInFlight()).toBe(COUNT_CONCURRENCY);
+    expect(result.rows).toHaveLength(20);
+  });
+
+  it('reuses approved counts within the cache window and recounts after it', async () => {
+    const h = harness(3);
+    await h.service.inventory({ now: NOW });
+    await h.service.inventory({
+      now: new Date(NOW.getTime() + COUNT_CACHE_MS - 1),
+    });
+    expect(h.getCoverage).toHaveBeenCalledTimes(3);
+    await h.service.inventory({
+      now: new Date(NOW.getTime() + COUNT_CACHE_MS + 1),
+    });
+    expect(h.getCoverage).toHaveBeenCalledTimes(6);
+  });
+
+  it('shares a count already being taken instead of starting another', async () => {
+    const h = harness(3);
+    await Promise.all([
+      h.service.inventory({ now: NOW }),
+      h.service.inventory({ now: NOW }),
+    ]);
+    expect(h.getCoverage).toHaveBeenCalledTimes(3);
+  });
+
+  it('keeps batch progress live while counts are cached', async () => {
+    const h = harness(1);
+    await h.service.inventory({ now: NOW });
+    h.setLatest([
+      job(JOB_RUNNING, ['football', 'scope-0', 'closest'], {
+        status: 'leased',
+        updatedAt: minutesAgo(1),
+        leaseExpiresAt: new Date(NOW.getTime() + 60_000),
+      }),
+    ]);
+    const later = await h.service.inventory({
+      now: new Date(NOW.getTime() + 1_000),
+    });
+    expect(h.getCoverage).toHaveBeenCalledTimes(1);
+    expect(
+      later.rows.find((r) => r.mechanicKey === 'closest')?.latestJob,
+    ).toMatchObject({ jobId: JOB_RUNNING, phase: 'running' });
+  });
+
+  it('projects only the row fields before grouping the latest jobs', async () => {
+    const { service, jobs } = build();
+    await service.inventory({ now: NOW });
+    const pipeline = (
+      jobs.aggregate.mock.calls as unknown as Array<
+        [Array<Record<string, Record<string, unknown>>>]
+      >
+    )[0][0];
+    const project = pipeline.find((stage) => stage.$project)?.$project;
+    expect(project).toBeDefined();
+    expect(project).not.toHaveProperty('generationSpec');
+    expect(project).not.toHaveProperty('stageCheckpoints');
+    expect(pipeline.findIndex((stage) => stage.$project)).toBeLessThan(
+      pipeline.findIndex((stage) => stage.$group),
+    );
   });
 });
