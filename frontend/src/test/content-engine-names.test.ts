@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { EngineAuthoringOptions } from "@/features/content-engine-review/api";
 import {
   EMPTY_ENGINE_NAMES,
+  MISSING_DISPLAY_NAME,
   batchKeys,
   batchTitle,
   buildEngineNames,
@@ -35,14 +36,29 @@ describe("engine names", () => {
     expect(names.mechanic("ryo")).toBe("اقرأ خصمك");
   });
 
-  it("lists named Worlds and each World's Scopes for the filters", () => {
-    expect(names.worlds).toEqual([{ key: "anime", name: "عالم الأنمي" }]);
+  it("lists every World and each World's Scopes for the filters", () => {
+    expect(names.worlds).toEqual([
+      { key: "anime", name: "عالم الأنمي" },
+      { key: "football", name: MISSING_DISPLAY_NAME },
+    ]);
     expect(names.scopesOf("football")).toEqual([{ key: "world-cup", name: "كأس العالم" }]);
     expect(names.scopesOf("")).toEqual([]);
   });
 
-  it("returns nothing for a key it cannot name, never the raw key", () => {
-    expect(names.world("football")).toBeNull();
+  it("marks a listed World or Scope with no display name instead of using its key", () => {
+    expect(MISSING_DISPLAY_NAME).toBe("⚠️ بلا اسم معروض");
+    expect(names.world("football")).toBe(MISSING_DISPLAY_NAME);
+    const unnamedScope = buildEngineNames({
+      worlds: [{ worldKey: "w", name: "عالم", scopes: [{ scopeKey: "s", worldKey: "w", name: null }] }],
+      scopes: [],
+      mechanics: [],
+    } as unknown as EngineAuthoringOptions);
+    expect(unnamedScope.scope("s", "w")).toBe(MISSING_DISPLAY_NAME);
+    expect(unnamedScope.scopesOf("w")).toEqual([{ key: "s", name: MISSING_DISPLAY_NAME }]);
+  });
+
+  it("returns nothing for a key the engine does not list, never the raw key", () => {
+    expect(names.world("unknown-world")).toBeNull();
     expect(names.mechanic("bomb")).toBeNull();
     expect(names.scope(undefined)).toBeNull();
     expect(EMPTY_ENGINE_NAMES.world("anime")).toBeNull();
@@ -75,5 +91,34 @@ describe("engine request errors", () => {
     expect(extractApiError(err, "فشل الفحص المسبق").message).toBe("فشل الفحص المسبق");
     const server = { response: { status: 409, data: { message: "الدفعة موجودة" } } };
     expect(extractApiError(server, "x").message).toBe("الدفعة موجودة");
+  });
+});
+
+describe("engine blockers", () => {
+  it("turns a blocker code into one Arabic sentence with the fix", async () => {
+    const { engineBlockerSentence } = await import("@/features/content-engine-review/engine-blockers");
+    const pricing = engineBlockerSentence(
+      "PRICING_NOT_CONFIGURED",
+      "PRICING_NOT_CONFIGURED: no rate configured for model x",
+    );
+    expect(pricing).toContain("سعر النموذج غير معروف");
+    expect(pricing).not.toMatch(/[A-Z_]{4,}/);
+    expect(engineBlockerSentence("LIVE_PROVIDER_DISABLED")).toContain("فعّل المزوّد الحي");
+  });
+
+  it("keeps an Arabic server reason and never shows an unknown English one", async () => {
+    const { engineBlockerSentence } = await import("@/features/content-engine-review/engine-blockers");
+    expect(engineBlockerSentence("SOMETHING_NEW", "الميزانية غير كافية")).toBe("الميزانية غير كافية");
+    const unknown = engineBlockerSentence("SOMETHING_NEW", "Something broke");
+    expect(unknown).not.toContain("Something");
+    expect(unknown).toContain("تفاصيل تقنية");
+  });
+
+  it("adds the cost to the generate button only when there is a cost", async () => {
+    const { costSuffix } = await import("@/features/content-engine-review/engine-blockers");
+    expect(costSuffix(0.8)).toBe(" — ٠٫٨ ر.س");
+    expect(costSuffix(0)).toBe("");
+    expect(costSuffix(undefined)).toBe("");
+    expect(costSuffix(Number.NaN)).toBe("");
   });
 });

@@ -499,15 +499,17 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
       "صعب نسبياً 20%",
     );
 
-    // Disabled mechanics in the current scope are surfaced with server diagnostics
-    expect(
-      screen.getByTestId("disabled-mechanics-diagnostics"),
-    ).toHaveTextContent("MECHANIC_WORLD_MISMATCH");
+    // Ineligible mechanics are a background diagnostic: off the daily path (HQ-73 §3)
+    expect(screen.queryByTestId("disabled-mechanics-diagnostics")).toBeNull();
 
     // Switching mechanic to Closest hides difficulty selector, shows deferred reason, and shows off-board authoring badge
     fireEvent.change(mechanicSelect, { target: { value: "closest" } });
     expect(screen.queryByTestId("select-difficulty")).toBeNull();
-    expect(screen.getByTestId("difficulty-deferred-note")).toHaveTextContent(
+    expect(screen.getByTestId("difficulty-deferred-note")).toHaveAttribute(
+      "data-reason",
+      "CLOSEST_DIFFICULTY_DEFERRED",
+    );
+    expect(screen.getByTestId("difficulty-deferred-note")).not.toHaveTextContent(
       "CLOSEST_DIFFICULTY_DEFERRED",
     );
     expect(screen.getByTestId("off-board-allowed-badge")).toBeInTheDocument();
@@ -518,7 +520,6 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     expect(mechanicSelect.value).toBe("closest");
 
     expect(Array.from(mechanicSelect.options).map((o) => o.value)).not.toContain("read-your-opponent");
-    expect(screen.getByTestId("disabled-mechanics-diagnostics")).toHaveTextContent("CHALLENGE_TYPE_EXCLUDED_BY_SCOPE");
 
     // Switching World to `puzzles` resets Scope to `wordplay-letters` and Mechanic to `read-your-opponent`
     fireEvent.change(worldSelect, { target: { value: "puzzles" } });
@@ -677,7 +678,11 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     await screen.findByTestId("preflight-blocking-diagnostic");
     expect(
       screen.getByTestId("preflight-blocking-diagnostic"),
-    ).toHaveTextContent("PRICING_NOT_CONFIGURED");
+    ).toHaveTextContent("سعر النموذج غير معروف");
+    expect(screen.getByTestId("preflight-blocking-diagnostic")).toHaveAttribute(
+      "data-blocker-code",
+      "PRICING_NOT_CONFIGURED",
+    );
     // Missing estimates are shown as "غير متاح", never fabricated as zero
     expect(screen.getByTestId("cost-generation-micros")).toHaveTextContent(
       "غير متاح",
@@ -772,9 +777,9 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     await waitFor(() => expect(preflight).toHaveBeenCalledTimes(2));
     await act(async () => pending[1](mockPreflightResponse({ totalEstimatedSar: 0.4, planDigest: "new-plan" })));
     expect(screen.getByTestId("button-submit-job")).toHaveTextContent("4 أسئلة");
-    expect(screen.getByTestId("button-submit-job")).toHaveTextContent("0.4000");
+    expect(screen.getByTestId("button-submit-job")).toHaveTextContent("— ٠٫٤ ر.س");
     await act(async () => pending[0](mockPreflightResponse({ totalEstimatedSar: 0.9, planDigest: "old-plan" })));
-    expect(screen.getByTestId("button-submit-job")).toHaveTextContent("0.4000");
+    expect(screen.getByTestId("button-submit-job")).toHaveTextContent("— ٠٫٤ ر.س");
   });
 
   // The confirmation dialog was removed on 2026-11-28 by the owner: it
@@ -994,7 +999,7 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     await screen.findByTestId("job-row-older");
     await waitFor(() => expect(olderReads).toBeGreaterThanOrEqual(2), { timeout: 5000 });
     expect(list.mock.calls.filter(([params]) => !params?.cursor).length).toBeGreaterThanOrEqual(2);
-    expect(screen.getByTestId("job-row-older")).toHaveTextContent("محاولات: 2");
+    expect(screen.getByTestId("job-row-older")).toHaveAttribute("data-attempts", "2");
   });
 
   it("finishes a four-second page rebuild while the first page polls every 2.5 seconds", async () => {

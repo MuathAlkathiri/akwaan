@@ -41,6 +41,8 @@ import {
   readBatchIntent,
   writeBatchIntent,
 } from "./batch-intent-storage";
+import { EngineBlocker, costSuffix } from "./engine-blockers";
+import { MISSING_DISPLAY_NAME } from "./engine-names";
 import {
   cancellationFeedback,
   DIFFICULTY_LABELS,
@@ -709,11 +711,6 @@ export function BatchSubmissionPanel({
     }
   };
 
-  const disabledMechanicsInScope = useMemo(
-    () => availableMechanics.filter((m) => !m.eligible),
-    [availableMechanics],
-  );
-
   const jobStatusMeta = job
     ? (JOB_STATUS_LABELS[job.status] ?? {
         label: job.status,
@@ -736,42 +733,11 @@ export function BatchSubmissionPanel({
             استوديو توليد المحتوى
           </h2>
           <p className="mt-1 text-xs sm:text-sm text-slate-500">
-            اشتقاق العوالم والنطاقات والمكانيكات القانونية مباشرةً من الخادم مع الفحص المسبق للتكلفة والميزانية.
+            اختر العالم والنطاق والمكانيكا، والمحرك يولّد الأسئلة وتراجعها قبل ما تنزل في اللعبة.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          {options?.engine && (
-            <>
-              <span
-                className={`rounded-full border px-3 py-1 font-semibold transition ${
-                  options.engine.engineEnabled
-                    ? "border-brand-navy bg-brand-mint-tint text-brand-navy"
-                    : "border-slate-200 bg-slate-100 text-slate-700"
-                }`}
-                data-testid="engine-enabled-badge"
-              >
-                المحرك: {options.engine.engineEnabled ? "مفعّل" : "معطّل"}
-              </span>
-              <span
-                className={`rounded-full border px-3 py-1 font-semibold transition ${
-                  options.engine.liveProviderEnabled
-                    ? "border-brand-mist bg-brand-lavender text-brand-plum"
-                    : "border-slate-200 bg-slate-100 text-slate-600"
-                }`}
-                data-testid="live-provider-badge"
-              >
-                المزود الحي:{" "}
-                {options.engine.liveProviderEnabled ? "مفعّل" : "غير مفعّل"}
-              </span>
-              {options.engine.provider && (
-                <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-slate-700">
-                  {options.engine.provider} /{" "}
-                  {options.engine.generationModel ?? "—"}
-                </span>
-              )}
-            </>
-          )}
           {onOpenJobsSurface && (
             <button
               type="button"
@@ -834,96 +800,15 @@ export function BatchSubmissionPanel({
         </div>
       )}
 
-      {/* Engine Readiness Warning */}
+      {/* Engine Readiness: one Arabic sentence with the fix */}
       {options?.engine && !options.engine.submissionReady && (
-        <div
-          className="rounded-xl border border-brand-gold bg-brand-gold-tint p-4 text-xs text-brand-bronze shadow-sm"
-          data-testid="engine-readiness-warning"
-        >
-          <span className="font-semibold">تنبيه جاهزية المحرك: </span>
-          <span className="font-mono font-medium">
-            {options.engine.blockedCode ?? "ENGINE_NOT_READY"}
-          </span>{" "}
-          — {options.engine.blockedReason ?? "إعدادات المزود أو التسعير غير مكتملة."}
-        </div>
+        <EngineBlocker
+          testId="engine-readiness-warning"
+          tone="gold"
+          code={options.engine.blockedCode ?? "PROVIDER_CONFIG_INCOMPLETE"}
+          reason={options.engine.blockedReason}
+        />
       )}
-
-      {/* Stepper: 3-Step Guided Workflow */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs" data-testid="studio-stepper">
-        <div
-          className={`flex items-center gap-3 rounded-xl border p-3 transition ${
-            mechanicKey && !selectionBlockedDiagnostic
-              ? "border-brand-navy bg-brand-mint-tint text-brand-navy"
-              : "border-brand-gold bg-brand-gold-tint text-brand-bronze"
-          }`}
-        >
-          <div
-            className={`flex size-7 shrink-0 items-center justify-center rounded-lg font-bold text-xs ${
-              mechanicKey && !selectionBlockedDiagnostic
-                ? "bg-brand-mint text-brand-navy"
-                : "bg-brand-gold text-brand-navy"
-            }`}
-          >
-            1
-          </div>
-          <div>
-            <p className="font-bold">الخطوة 1: إعداد التركيبة والتوجيه</p>
-            <p className="text-[11px] text-slate-500">العالم، النطاق، المكانيكا، والعدد</p>
-          </div>
-        </div>
-
-        <div
-          className={`flex items-center gap-3 rounded-xl border p-3 transition ${
-            preflight && preflight.resolvable && preflight.submissionReady !== false
-              ? "border-brand-navy bg-brand-mint-tint text-brand-navy"
-              : preflight
-                ? "border-brand-gold bg-brand-gold-tint text-brand-bronze"
-                : "border-slate-200 bg-slate-50/70 text-slate-600"
-          }`}
-        >
-          <div
-            className={`flex size-7 shrink-0 items-center justify-center rounded-lg font-bold text-xs ${
-              preflight && preflight.resolvable && preflight.submissionReady !== false
-                ? "bg-brand-mint text-brand-navy"
-                : preflight
-                  ? "bg-brand-gold text-brand-navy"
-                  : "bg-slate-300 text-slate-700"
-            }`}
-          >
-            2
-          </div>
-          <div>
-            <p className="font-bold">الخطوة 2: الفحص المسبق والميزانية</p>
-            <p className="text-[11px] text-slate-500">التكلفة التقديرية، الرصيد، والجاهزية</p>
-          </div>
-        </div>
-
-        <div
-          className={`flex items-center gap-3 rounded-xl border p-3 transition ${
-            job && isTerminalJobStatus(job.status)
-              ? "border-brand-navy bg-brand-mint-tint text-brand-navy"
-              : job
-                ? "border-brand-mist bg-brand-lavender text-brand-plum"
-                : "border-slate-200 bg-slate-50/70 text-slate-600"
-          }`}
-        >
-          <div
-            className={`flex size-7 shrink-0 items-center justify-center rounded-lg font-bold text-xs ${
-              job && isTerminalJobStatus(job.status)
-                ? "bg-brand-mint text-brand-navy"
-                : job
-                  ? "bg-brand-purple text-white"
-                  : "bg-slate-300 text-slate-700"
-            }`}
-          >
-            3
-          </div>
-          <div>
-            <p className="font-bold">الخطوة 3: اعتماد الخطة والتوليد</p>
-            <p className="text-[11px] text-slate-500">تسجيل الدفعة، التشغيل، ومراجعة المرشحين</p>
-          </div>
-        </div>
-      </div>
 
       {/* Selected Target Summary Pill */}
       {selectedWorld && selectedScope && selectedMechanic && (
@@ -933,10 +818,10 @@ export function BatchSubmissionPanel({
         >
           <span className="font-bold text-brand-bronze">الملخص المختار:</span>
           <span className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-slate-700">
-            العالم: <strong className="text-slate-900">{selectedWorld.name ?? selectedWorld.worldKey}</strong>
+            العالم: <strong className="text-slate-900">{selectedWorld.name ?? MISSING_DISPLAY_NAME}</strong>
           </span>
           <span className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-slate-700">
-            النطاق: <strong className="text-slate-900">{selectedScope.name ?? selectedScope.scopeKey}</strong>
+            النطاق: <strong className="text-slate-900">{selectedScope.name ?? MISSING_DISPLAY_NAME}</strong>
           </span>
           <span className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-slate-700">
             المكانيكا: <strong className="text-slate-900">{selectedMechanicCatalog?.name ?? selectedMechanic.mechanicKey}</strong>
@@ -979,11 +864,9 @@ export function BatchSubmissionPanel({
               )}
               {options?.worlds.map((world) => (
                 <option key={world.worldKey} value={world.worldKey}>
-                  {world.name
-                    ? world.name
-                    : world.worldKey}
+                  {world.name ?? MISSING_DISPLAY_NAME}
                   {!world.eligible
-                    ? ` — غير مؤهل (${world.blockedCode ?? "BLOCKED"})`
+                    ? " — غير متاح"
                     : ""}
                 </option>
               ))}
@@ -1005,11 +888,9 @@ export function BatchSubmissionPanel({
               )}
               {availableScopes.map((scope) => (
                 <option key={scope.scopeKey} value={scope.scopeKey}>
-                  {scope.name
-                    ? scope.name
-                    : scope.scopeKey}
+                  {scope.name ?? MISSING_DISPLAY_NAME}
                   {!scope.eligible
-                    ? ` — غير مؤهل (${scope.blockedCode ?? "BLOCKED"})`
+                    ? " — غير متاح"
                     : ""}
                 </option>
               ))}
@@ -1040,7 +921,7 @@ export function BatchSubmissionPanel({
                     ? "خارج اللوحة مسموح"
                     : "";
                 const blockedNote = !mechanic.eligible
-                  ? `غير متاح: ${mechanic.blockedCode ?? "BLOCKED"}`
+                  ? "غير متاح"
                   : "";
                 const suffix = [boardNote, blockedNote]
                   .filter(Boolean)
@@ -1153,16 +1034,16 @@ export function BatchSubmissionPanel({
                   )}
               </div>
             ) : (
-              <div data-testid="difficulty-deferred-note" className="space-y-1">
+              <div
+                data-testid="difficulty-deferred-note"
+                data-reason={selectedMechanic?.difficultyDeferredReason ?? undefined}
+                className="space-y-1"
+              >
                 <span className="font-semibold text-slate-800">
                   مستوى الصعوبة:{" "}
                 </span>
                 <p className="text-slate-600">
-                  تحديد الصعوبة غير متاح لهذه المكانيكا في هذه المرحلة
-                  {selectedMechanic?.difficultyDeferredReason
-                    ? ` (${selectedMechanic.difficultyDeferredReason})`
-                    : ""}
-                  .
+                  تحديد الصعوبة غير متاح لهذه المكانيكا في هذه المرحلة.
                 </p>
               </div>
             )}
@@ -1404,40 +1285,11 @@ export function BatchSubmissionPanel({
 
       {/* Server Eligibility Diagnostics */}
       {selectionBlockedDiagnostic && (
-        <div
-          className="rounded-xl border border-brand-navy bg-brand-coral-tint p-4 text-xs text-brand-navy shadow-sm"
-          data-testid="selection-blocked-diagnostic"
-        >
-          <p className="font-semibold">
-            هذا الاختيار غير مؤهل للتوليد حسب قواعد الخادم:{" "}
-            <span className="font-mono">{selectionBlockedDiagnostic.code}</span>
-          </p>
-          <p className="mt-1 font-mono text-[11px] text-brand-navy">
-            {selectionBlockedDiagnostic.reason}
-          </p>
-        </div>
-      )}
-
-      {disabledMechanicsInScope.length > 0 && (
-        <details
-          className="rounded-xl border border-border/80 bg-slate-50/40 px-4 py-3 text-xs text-slate-600 transition"
-          data-testid="disabled-mechanics-diagnostics"
-        >
-          <summary className="cursor-pointer font-medium text-slate-800 hover:text-slate-950">
-            تشخيصات المكانيكات غير المؤهلة في هذا النطاق ({disabledMechanicsInScope.length})
-          </summary>
-          <ul className="mt-2.5 space-y-1.5 text-[11px] pr-2">
-            {disabledMechanicsInScope.map((m) => (
-              <li key={m.mechanicKey} className="font-mono text-slate-600">
-                <strong className="text-slate-900">{m.mechanicKey}</strong>:{" "}
-                <span className="text-brand-bronze font-semibold">
-                  {m.blockedCode ?? "BLOCKED"}
-                </span>{" "}
-                — {m.blockedReason ?? "غير متاح"}
-              </li>
-            ))}
-          </ul>
-        </details>
+        <EngineBlocker
+          testId="selection-blocked-diagnostic"
+          code={selectionBlockedDiagnostic.code}
+          reason={selectionBlockedDiagnostic.reason}
+        />
       )}
 
       {/* Unconfirmed Submit: the batch intent is held for that request */}
@@ -1494,17 +1346,7 @@ export function BatchSubmissionPanel({
 
       {/* General Error Alert (deduplicated against preflight blocking reason) */}
       {error && (!preflight?.blockedReason || error !== preflight.blockedReason) && (
-        <div
-          className="rounded-xl border border-brand-navy bg-brand-coral-tint p-4 text-xs text-brand-navy shadow-sm"
-          data-testid="batch-error-alert"
-        >
-          {errorCode && (
-            <span className="ml-2 rounded-md bg-brand-coral-tint px-2 py-0.5 font-mono text-[11px] text-brand-navy font-semibold">
-              {errorCode}
-            </span>
-          )}
-          <span>{error}</span>
-        </div>
+        <EngineBlocker testId="batch-error-alert" code={errorCode} reason={error} />
       )}
 
       {/* Info Message */}
@@ -1520,12 +1362,37 @@ export function BatchSubmissionPanel({
         </div>
       )}
 
-      {/* Preflight & Cost UX Panel */}
+      {/* Why the engine will not run this batch: one sentence, the fix, details folded */}
+      {preflight &&
+        (preflight.blockedReason ||
+          preflight.diagnostic ||
+          (preflight.ruleConflicts && preflight.ruleConflicts.length > 0)) && (
+          <EngineBlocker
+            testId="preflight-blocking-diagnostic"
+            tone="gold"
+            code={preflight.blockedCode ?? preflight.diagnostic?.code ?? null}
+            reason={preflight.blockedReason ?? preflight.diagnostic?.message ?? null}
+          >
+            {preflight.ruleConflicts && preflight.ruleConflicts.length > 0 && (
+              <ul className="mt-2 list-disc space-y-1 pr-5 text-xs">
+                {preflight.ruleConflicts.map((conflict, idx) => (
+                  <li key={idx}>{conflict.message}</li>
+                ))}
+              </ul>
+            )}
+          </EngineBlocker>
+        )}
+
+      {/* Cost, budget and plan: background detail, folded off the daily path */}
       {preflight && (
-        <div
-          className="rounded-2xl border border-border/80 bg-slate-50/60 p-5 sm:p-6 shadow-sm text-xs text-slate-800 space-y-4"
+        <details
+          className="group rounded-2xl border border-border/80 bg-slate-50/60 p-4 text-xs text-slate-800 shadow-sm"
           data-testid="preflight-results"
         >
+          <summary className="cursor-pointer text-sm font-semibold text-slate-700">
+            تفاصيل تقنية: التكلفة والميزانية وخطة الدفعة
+          </summary>
+          <div className="mt-4 space-y-4">
           {/* Header & Primary 4-Question Cards */}
           <div className="flex items-center justify-between border-b border-border/60 pb-3">
             <div className="flex items-center gap-2">
@@ -1628,37 +1495,6 @@ export function BatchSubmissionPanel({
               </p>
             </div>
           </div>
-
-          {/* Actionable Blocker Message (Answers: ما الذي يمنع التشغيل؟) */}
-          {(preflight.blockedReason ||
-            preflight.diagnostic ||
-            (preflight.ruleConflicts && preflight.ruleConflicts.length > 0)) && (
-            <div
-              className="rounded-xl border border-brand-gold bg-brand-gold-tint p-4 text-xs text-brand-bronze"
-              data-testid="preflight-blocking-diagnostic"
-            >
-              <div className="flex items-start gap-2.5">
-                <AlertTriangle className="size-4 shrink-0 text-brand-bronze mt-0.5" />
-                <div className="space-y-1">
-                  <p className="font-bold text-brand-bronze">
-                    ما الذي يمنع التشغيل؟ ({preflight.blockedCode ?? preflight.diagnostic?.code ?? "BLOCKED"}):
-                  </p>
-                  <p className="leading-relaxed font-medium">
-                    {preflight.blockedReason ?? preflight.diagnostic?.message}
-                  </p>
-                  {preflight.ruleConflicts && preflight.ruleConflicts.length > 0 && (
-                    <ul className="mt-1.5 list-disc space-y-1 pr-4 text-[11px] text-brand-bronze">
-                      {preflight.ruleConflicts.map((conflict, idx) => (
-                        <li key={idx}>
-                          <strong>{conflict.field}</strong>: {conflict.message}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
 
           {/* Collapsible Advanced Technical Details & Token Accounting */}
           <details
@@ -1978,7 +1814,8 @@ export function BatchSubmissionPanel({
               </div>
             </div>
           </details>
-        </div>
+          </div>
+        </details>
       )}
 
       <div className="flex flex-wrap items-center gap-3 pt-2" aria-live="polite">
@@ -1986,7 +1823,7 @@ export function BatchSubmissionPanel({
         {!preflightPending && preflight && !validCost && <span role="alert">تعذر تحديد الحد الأقصى للتكلفة من الخادم.</span>}
         {!preflightPending && !preflight && error && <button type="button" onClick={() => setPreflightAttempt((value) => value + 1)} className="rounded-xl border px-4 py-2 text-sm">إعادة التحقق</button>}
         <button type="button" data-testid="button-submit-job" disabled={!canSubmitJob} onClick={() => void handleSubmitJob()} className="rounded-xl bg-brand-gold px-6 py-3 text-sm font-semibold text-brand-navy disabled:opacity-40">
-          {busy ? "جارٍ تنفيذ الطلب…" : `توليد ${parsedTargetCount || 0} أسئلة${validCost ? ` — حتى ${maximumCost.toFixed(4)} ر.س` : ""}`}
+          {busy ? "جارٍ تنفيذ الطلب…" : `توليد ${parsedTargetCount || 0} أسئلة${validCost ? costSuffix(maximumCost) : ""}`}
         </button>
         {job && !isTerminalJobStatus(job.status) && !job.cancellationRequested && (
           <button type="button" data-testid="button-cancel-job" onClick={handleCancelJob} disabled={busy !== null} className="rounded-xl border px-4 py-2 text-sm">إلغاء الدفعة</button>
