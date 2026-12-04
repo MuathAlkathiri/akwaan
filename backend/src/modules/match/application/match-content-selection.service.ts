@@ -344,7 +344,7 @@ export function turnScopeOrder(
   return [...lap.slice(start), ...lap.slice(0, start)];
 }
 
-function seededRandom(seed: string): () => number {
+export function seededRandom(seed: string): () => number {
   let hash = 2166136261;
   for (let index = 0; index < seed.length; index += 1) {
     hash ^= seed.charCodeAt(index);
@@ -357,7 +357,7 @@ function seededRandom(seed: string): () => number {
   };
 }
 
-function shuffle<T>(values: T[], random: () => number): T[] {
+export function shuffle<T>(values: T[], random: () => number): T[] {
   const result = [...values];
   for (let index = result.length - 1; index > 0; index -= 1) {
     const target = Math.floor(random() * (index + 1));

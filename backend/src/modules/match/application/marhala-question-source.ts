@@ -49,7 +49,28 @@ import { ContentExposureService } from './content-exposure.service';
 import {
   MatchContentSelector,
   TURNS_PER_SCOPE,
+  seededRandom,
+  shuffle,
 } from './match-content-selection.service';
+import {
+  MultipleChoiceOption,
+  readMultipleChoicePayload,
+} from '../../world-content/domain/multiple-choice-payload';
+import {
+  ChallengeAnswerMode,
+  MARHALA_OPTION_COUNT,
+} from '../../world-content/domain/world-content.constants';
+
+/**
+ * The options in an order only this Match and item produce. Seeded, so a retried
+ * draw shows the same order; done on the server so authored order never leaves it.
+ */
+export function shuffleOptions(
+  options: MultipleChoiceOption[],
+  seed: string,
+): MultipleChoiceOption[] {
+  return shuffle(options, seededRandom(seed));
+}
 
 /**
  * Draws "المرحلة" questions, one at a time, when a team has chosen a difficulty.
@@ -169,7 +190,11 @@ export class MarhalaQuestionSourceProvider
         : { kind: 'exhausted' };
     }
 
-    const hydrated = await this.hydrate(chosen, request.difficulty);
+    const hydrated = await this.hydrate(
+      chosen,
+      request.difficulty,
+      context.matchId,
+    );
     // An item that cannot be reduced to a playable question is a data defect;
     // the turn stays visibly pending rather than ending the race over it.
     if (!hydrated) return { kind: 'unknown' };
@@ -262,6 +287,8 @@ export class MarhalaQuestionSourceProvider
     worldId: string,
   ): Promise<MarhalaRuntimeQuestion> {
     if (!isTolerantAnswerMatchingEnabled(MARHALA_MODE_KEY)) return question;
+    // Multiple choice is judged by option id: there is no typed answer to guard.
+    if (question.options || !question.acceptedAnswers) return question;
     try {
       const domain = await withinBudget(
         this.guardCatalog.readyMatchAnswers(worldId),
@@ -293,9 +320,34 @@ export class MarhalaQuestionSourceProvider
   private async hydrate(
     contentItemId: string,
     difficulty: MarhalaDifficulty,
+    matchId: string,
   ): Promise<MarhalaRuntimeQuestion | undefined> {
     const item = await this.items.findById(contentItemId);
     if (!item) return undefined;
+    if (
+      (item.answerPayload as { mode?: string } | undefined)?.mode ===
+      ChallengeAnswerMode.MULTIPLE_CHOICE
+    ) {
+      const choices = readMultipleChoicePayload(item.answerPayload, {
+        exactCount: MARHALA_OPTION_COUNT,
+      });
+      if (!choices.ok) return undefined;
+      const media = normalizeMarhalaMedia(item.media);
+      const scopeName = await this.scopeNameOf(String(item.scopeId));
+      return {
+        contentItemId,
+        scopeId: String(item.scopeId),
+        ...(scopeName ? { scopeName } : {}),
+        difficulty,
+        prompt: item.prompt,
+        ...(media.type !== 'none' ? { media } : {}),
+        options: shuffleOptions(
+          choices.options,
+          `${matchId}:${contentItemId}:options`,
+        ),
+        correctOptionId: choices.correctOptionId,
+      };
+    }
     const accepted = (item.answerPayload as { acceptedAnswers?: string[] })
       .acceptedAnswers;
     if (!accepted?.length) return undefined;

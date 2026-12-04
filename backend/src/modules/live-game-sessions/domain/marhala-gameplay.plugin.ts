@@ -1,3 +1,4 @@
+import type { MultipleChoiceOption } from '../../world-content/domain/multiple-choice-payload';
 import {
   C4_GUARDED_V1,
   EXACT_ANSWER_MATCH,
@@ -92,7 +93,11 @@ export interface MarhalaRuntimeQuestion {
   difficulty: MarhalaDifficulty;
   prompt: unknown;
   media?: MarhalaRuntimeMedia;
-  acceptedAnswers: string[];
+  /** Present on match items only: the transition path, and questions already in play. */
+  acceptedAnswers?: string[];
+  /** Present on multiple-choice items: already shuffled, so authored order never reaches a client. */
+  options?: MultipleChoiceOption[];
+  correctOptionId?: string;
   /**
    * The collision guard built when the question was drawn, only while typo
    * tolerance is switched on. Private like the answers: never projected.
@@ -686,7 +691,7 @@ function handle(
     // Exact unless tolerance is switched on and the question's guard is current.
     const correct = matchAcceptedAnswer(
       answer,
-      question.acceptedAnswers,
+      question.acceptedAnswers ?? [],
       answerMatchPolicy(question),
     ).matched;
     const next = correct

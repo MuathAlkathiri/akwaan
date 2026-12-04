@@ -28,7 +28,7 @@ describe('MarhalaQuestionSourceProvider — answer guard at draw time', () => {
   const TOJI: GuardCatalogEntry = { id: 'toji', acceptedAnswers: ['توجي'] };
   const self = (q: MarhalaRuntimeQuestion): GuardCatalogEntry => ({
     id: q.contentItemId,
-    acceptedAnswers: q.acceptedAnswers,
+    acceptedAnswers: q.acceptedAnswers ?? [],
   });
 
   const providerWith = (
@@ -83,7 +83,7 @@ describe('MarhalaQuestionSourceProvider — answer guard at draw time', () => {
     expect(reader.readyMatchAnswers).toHaveBeenCalledWith('world-anime');
     expect(drawn.answerGuard).toMatchObject({
       policyId: C4_GUARDED_V1.id,
-      answersFingerprint: fingerprintAnswers(YUJI.acceptedAnswers),
+      answersFingerprint: fingerprintAnswers(YUJI.acceptedAnswers ?? []),
       blockedAnswers: ['توجي'],
     });
   });
@@ -108,7 +108,7 @@ describe('MarhalaQuestionSourceProvider — answer guard at draw time', () => {
     // …and the next one against the catalog as it stands now.
     expect(second.answerGuard!.blockedAnswers).toEqual(['توجي']);
     expect(
-      matchAcceptedAnswer('توجي', second.acceptedAnswers, {
+      matchAcceptedAnswer('توجي', second.acceptedAnswers ?? [], {
         kind: 'guarded-tolerant',
         config: C4_GUARDED_V1,
         guard: second.answerGuard!,
@@ -207,5 +207,92 @@ describe('MarhalaQuestionSourceProvider — Scope badge', () => {
       scopeId: 'scope-re',
       scopeName: 'ريزدنت إيفل',
     });
+  });
+});
+
+describe('MarhalaQuestionSourceProvider — multiple-choice options', () => {
+  const choiceItem = (id: string, correctIndex = 0, count = 4) => ({
+    scopeId: 'scope-re',
+    prompt: { ar: 'من هذا؟' },
+    answerPayload: {
+      mode: 'multiple_choice',
+      options: ['a', 'b', 'c', 'd'].slice(0, count).map((optionId) => ({
+        id: optionId,
+        label: { ar: `خيار ${optionId}` },
+      })),
+      correctOptionId: ['a', 'b', 'c', 'd'][correctIndex],
+    },
+    _id: id,
+  });
+
+  const hydrateWith = (item: unknown) => {
+    const args: unknown[] = new Array<unknown>(10).fill({});
+    args[5] = { findById: () => Promise.resolve(item) };
+    args[9] = { findById: () => Promise.resolve({ name: 'ريزدنت إيفل' }) };
+    const provider = new (
+      MarhalaQuestionSourceProvider as unknown as new (
+        ...a: unknown[]
+      ) => MarhalaQuestionSourceProvider
+    )(...args);
+    return (matchId: string, id = 'q-1') =>
+      (
+        provider as unknown as {
+          hydrate: (
+            id: string,
+            d: string,
+            matchId: string,
+          ) => Promise<MarhalaRuntimeQuestion | undefined>;
+        }
+      ).hydrate(id, 'easy', matchId);
+  };
+
+  it('hydrates four options and the correct id from a multiple-choice item', async () => {
+    const question = await hydrateWith(choiceItem('q-1', 2))('match-1');
+    expect(question?.options).toHaveLength(4);
+    expect(question?.options?.map((o) => o.id).sort()).toEqual([
+      'a',
+      'b',
+      'c',
+      'd',
+    ]);
+    expect(question?.correctOptionId).toBe('c');
+    expect(question?.acceptedAnswers).toBeUndefined();
+  });
+
+  it('keeps the same order for the same match and item', async () => {
+    const hydrate = hydrateWith(choiceItem('q-1'));
+    const first = await hydrate('match-1');
+    const second = await hydrate('match-1');
+    expect(second?.options).toEqual(first?.options);
+  });
+
+  it('the correct option is not always first', async () => {
+    const positions = new Set<number>();
+    for (let n = 0; n < 20; n += 1) {
+      const question = await hydrateWith(choiceItem(`q-${n}`))(
+        'match-1',
+        `q-${n}`,
+      );
+      positions.add(
+        question!.options!.findIndex((o) => o.id === question!.correctOptionId),
+      );
+    }
+    expect(positions.size).toBeGreaterThanOrEqual(3);
+  });
+
+  it('an item with three options is not playable', async () => {
+    expect(
+      await hydrateWith(choiceItem('q-1', 0, 3))('match-1'),
+    ).toBeUndefined();
+  });
+
+  it('a match item still hydrates as before', async () => {
+    const question = await hydrateWith({
+      scopeId: 'scope-re',
+      prompt: { ar: 'من هذا؟' },
+      answerPayload: { mode: 'match', acceptedAnswers: ['ليون'] },
+    })('match-1');
+    expect(question?.acceptedAnswers).toEqual(['ليون']);
+    expect(question?.options).toBeUndefined();
   });
 });
