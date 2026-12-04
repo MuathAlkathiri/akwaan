@@ -391,8 +391,9 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
       const runtimeScopes = [
         scope('s-naruto', 'w-anime', 'scope-1785880972070', 'ناروتو'),
         scope('s-saudi', 'w-football', 'scope-1785790461277', 'الدوري السعودي'),
-        // Shared by the gta and overwatch alias groups: ambiguous.
-        scope('s-shared', 'w-vg', 'scope-1785881026837', 'قراند'),
+        // Overwatch's runtime slug; GTA has its own Scope with slug `gta`.
+        scope('s-ow', 'w-vg', 'scope-1785881026837', 'Overwatch'),
+        scope('s-gta', 'w-vg', 'gta', 'GTA'),
       ];
       const service = new EngineJobAdminService(
         {} as never,
@@ -436,12 +437,16 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
         runtimeScopeId: 's-saudi',
         runtimeTargetResolved: true,
       });
-      for (const key of ['gta', 'overwatch'])
-        expect(scopeOf('video-games', key)).toMatchObject({
-          name: null,
-          runtimeScopeId: null,
-          runtimeTargetResolved: false,
-        });
+      expect(scopeOf('video-games', 'gta')).toMatchObject({
+        name: 'GTA',
+        runtimeScopeId: 's-gta',
+        runtimeTargetResolved: true,
+      });
+      expect(scopeOf('video-games', 'overwatch')).toMatchObject({
+        name: 'Overwatch',
+        runtimeScopeId: 's-ow',
+        runtimeTargetResolved: true,
+      });
     });
 
     it('derives eligible Worlds, Scopes, and Mechanics from canonical manifest, generator capability, and runtime compatibility', async () => {

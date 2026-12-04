@@ -609,7 +609,7 @@ CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
     "bleach": ("bleach", "scope-1785880986570", "بليتش"),
     "call-of-duty": ("call-of-duty", "scope-1785795334994", "كول اوف ديوتي"),
     "fifa": ("fifa", "scope-1785881042167", "فيفا"),
-    "gta": ("gta", "scope-1785881026837", "قراند"),
+    "gta": ("gta", "قراند"),
     "overwatch": ("overwatch", "scope-1785881026837", "اوفر ووتش"),
 }
 
