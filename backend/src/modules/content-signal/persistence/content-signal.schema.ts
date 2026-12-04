@@ -32,10 +32,10 @@ export class ContentSignalDocument {
   @Prop({ required: true })
   matchId!: string;
 
-  @Prop({ required: true, enum: CONTENT_SIGNAL_KINDS })
+  @Prop({ type: String, required: true, enum: CONTENT_SIGNAL_KINDS })
   kind!: ContentSignalKind;
 
-  @Prop({ required: true, enum: CONTENT_SIGNAL_SOURCES })
+  @Prop({ type: String, required: true, enum: CONTENT_SIGNAL_SOURCES })
   source!: ContentSignalSource;
 }
 

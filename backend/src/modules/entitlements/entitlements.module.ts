@@ -26,6 +26,7 @@ import {
   GiftCodeSchema,
 } from './persistence/campaign.schema';
 import { UsersModule } from '../users/users.module';
+import { TokenStatsReader } from './persistence/token-stats.reader';
 
 /**
  * Tokens: what an account may spend, and the record of why it changed.
@@ -51,12 +52,13 @@ import { UsersModule } from '../users/users.module';
   controllers: [TokensController],
   providers: [
     TokenLedgerRepository,
+    TokenStatsReader,
     TokenLedgerService,
     CampaignRepository,
     LaunchCampaignService,
     GiftCodeService,
     TokenCollectionsInitialiser,
   ],
-  exports: [TokenLedgerService, LaunchCampaignService],
+  exports: [TokenLedgerService, LaunchCampaignService, TokenStatsReader],
 })
 export class EntitlementsModule {}

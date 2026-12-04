@@ -20,6 +20,7 @@ import {
   PurchaseIntentSchema,
 } from './persistence/purchase-intent.schema';
 
+import { PurchaseStatsReader } from './persistence/purchase-stats.reader';
 /**
  * Buying Matches.
  *
@@ -39,12 +40,13 @@ import {
   controllers: [PaymentsController, DiscountCodesAdminController],
   providers: [
     PurchaseIntentRepository,
+    PurchaseStatsReader,
     DiscountCodeRepository,
     StartPurchase,
     FulfilPurchase,
     UnsettledPurchaseSweeper,
     { provide: PAYMENT_PROVIDER, useClass: MoyasarProvider },
   ],
-  exports: [StartPurchase, FulfilPurchase],
+  exports: [StartPurchase, FulfilPurchase, PurchaseStatsReader],
 })
 export class PaymentsModule {}

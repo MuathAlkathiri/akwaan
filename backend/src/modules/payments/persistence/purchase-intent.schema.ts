@@ -61,3 +61,8 @@ export type PurchaseIntentHydrated = HydratedDocument<PurchaseIntentDocument>;
 export const PurchaseIntentSchema = SchemaFactory.createForClass(
   PurchaseIntentDocument,
 );
+
+// For the admin overview: sales are counted by when they were paid, and
+// unfinished checkouts by when they were opened.
+PurchaseIntentSchema.index({ fulfilledAt: 1 });
+PurchaseIntentSchema.index({ createdAt: 1 });
