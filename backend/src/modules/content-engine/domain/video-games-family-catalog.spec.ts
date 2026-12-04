@@ -52,6 +52,9 @@ const RETRIEVE_PAUSED = new Set([
   // invented, unverified, with no icons.
   'overwatch/hero-perks',
   'overwatch/stadium-mode',
+  // Staging batch 6b133d60 (2026-12-05): one usable callout of ten; pictures
+  // missing, edited, captioned or not showing the callout.
+  'valorant/place-and-map',
   // Staging batch 6b133d53 (2026-12-05): all eight team-up slots came back
   // as plain hero portraits, with no Team-Up ability or partner.
   'marvel-rivals/team-up',
@@ -89,7 +92,6 @@ const RETRIEVE_OPENED = new Set([
   'overwatch/visual-recognition',
   'resident-evil/survival-recipes',
   'resident-evil/umbrella-files',
-  'valorant/place-and-map',
   'valorant/visual-recognition',
 ]);
 
@@ -284,7 +286,8 @@ describe('approved Video Games family catalogs', () => {
       'call-of-duty': ['gameplay-numbers'],
       gta: ['gameplay-numbers'],
       'god-of-war': ['gameplay-numbers'],
-      valorant: ['gameplay-numbers'],
+      // marvel-rivals and valorant gameplay-numbers are paused: no sourced
+      // dataset (Scope closes 2026-12-05).
       minecraft: ['gameplay-numbers', 'enchantment-effects'],
     };
 
