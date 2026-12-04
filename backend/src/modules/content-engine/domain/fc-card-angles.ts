@@ -411,7 +411,18 @@ export function isStatReference(
   return Boolean(list?.some((ref) => ref.cardId === card.cardId));
 }
 
-/** What sets one known card apart from the others (ANGLES.md v2 angle 1). */
+const BACK_LINE = new Set(['CB', 'LB', 'RB']);
+const FRONT_OR_TEN = new Set(['ST', 'LW', 'RW', 'CAM']);
+
+/** A card whose positions join the back line to the front line or the No. 10 (Gullit). */
+export const playsEverywhere = (card: FcCardRecord): boolean => {
+  const all = [card.position, ...card.altPositions];
+  return (
+    all.some((p) => BACK_LINE.has(p)) && all.some((p) => FRONT_OR_TEN.has(p))
+  );
+};
+
+/** What sets one known card apart from the others (ANGLES.md v2.1 angle 1). */
 export interface FcIdentityFit {
   /** Another known card shares the flag and the main position. */
   twin: boolean;
@@ -423,9 +434,10 @@ export interface FcIdentityFit {
 /**
  * Angle 1's checks against the comparison set (every known card):
  *  - twin: another card with the same flag and main position;
- *  - fingerprint: (أ) a stat two or more beyond every other card of the
- *    position, (ب) a skills/weak-foot/foot/PlayStyle+ set no other card of
- *    the position has, (ج) an alternate-position set no other has.
+ *  - fingerprint, against the known cards of the same main position:
+ *    (أ) the highest in a stat, 90+, two clear of the next; (ب) 5★ skills
+ *    and 5★ weak foot, which no other has; (ج) plays everywhere, which no
+ *    other does.
  * Bands: easy = known, no twin; medium = known with a fingerprint (flag
  * hidden); hard = known twin without one, or mid without a twin. Obscure,
  * and mid with a twin, are never asked.
@@ -442,36 +454,23 @@ export function fcIdentityFit(
   const peers = others.filter((other) => other.position === card.position);
   let fingerprint: string | null = null;
   if (peers.length) {
+    // (أ) the top of a stat only, 90 or more and two clear: nobody knows a
+    // card as «the slowest full-back» (ANGLES.md v2.1, Reiten).
     for (const stat of FC_STAT_ORDER) {
-      const values = peers.map((peer) => peer.stats[stat]);
-      if (card.stats[stat] >= Math.max(...values) + 2) {
+      const best = Math.max(...peers.map((peer) => peer.stats[stat]));
+      if (card.stats[stat] >= 90 && card.stats[stat] >= best + 2) {
         fingerprint = `top-${stat}`;
         break;
       }
-      if (card.stats[stat] <= Math.min(...values) - 2) {
-        fingerprint = `bottom-${stat}`;
-        break;
-      }
     }
-    const pills = (c: FcCardRecord) =>
-      [
-        c.skillMoves,
-        c.weakFoot,
-        c.foot,
-        plusStyles(c)
-          .map((style) => style.key)
-          .sort()
-          .join('+'),
-      ].join('|');
-    if (!fingerprint && peers.every((peer) => pills(peer) !== pills(card)))
-      fingerprint = 'pills';
-    const alts = (c: FcCardRecord) => [...c.altPositions].sort().join('|');
-    if (
-      !fingerprint &&
-      card.altPositions.length &&
-      peers.every((peer) => alts(peer) !== alts(card))
-    )
-      fingerprint = 'alt-positions';
+    // (ب) 5★ skills with a 5★ weak foot, the one pill set FUT talks about.
+    const fiveFive = (c: FcCardRecord) =>
+      c.skillMoves === 5 && c.weakFoot === 5;
+    if (!fingerprint && fiveFive(card) && !peers.some(fiveFive))
+      fingerprint = 'five-five';
+    // (ج) plays everywhere: the back line with the front line or the No. 10.
+    if (!fingerprint && playsEverywhere(card) && !peers.some(playsEverywhere))
+      fingerprint = 'plays-everywhere';
   }
   const fame = fcFame(card);
   const bands: FcBand[] = [];
@@ -966,7 +965,11 @@ export function planFcCardItem(
               .map((i) => wrong[(i + offset) % wrong.length])
               .filter((v, i, all) => all.indexOf(v) === i),
           )
-          .filter((set) => set.length === 3);
+          .filter(
+            (set) =>
+              set.length === 3 &&
+              set.some((position) => isAnchorPosition(card, position)),
+          );
         const set = sets.find(
           (candidate) =>
             !input.taken.has(
@@ -1181,11 +1184,46 @@ const statLine = (card: FcCardRecord) =>
     ' · ',
   );
 
-/** Wrong positions a card may be offered: never one printed on it. */
+const LINE_ORDER = { defence: 0, midfield: 1, attack: 2 } as const;
+const lineOf = (position: string) => POSITION_LINE[position];
+
+/**
+ * Whether the card's numbers make a position on a nearby line tempting
+ * (ANGLES.md v2.1 angle 5): a fast dribbler gets the wings, a shooter the
+ * front line, a passer the middle, a defender the back. Its own line always
+ * is; a line two away never.
+ */
+function positionTempts(card: FcCardRecord, position: string): boolean {
+  const own = lineOf(card.position);
+  const line = lineOf(position);
+  if (!own || !line) return false;
+  if (line === own) return true;
+  if (Math.abs(LINE_ORDER[line] - LINE_ORDER[own]) > 1) return false;
+  const s = card.stats;
+  if (WIDE.has(position)) return s.pac >= 75 && s.dri >= 75;
+  if (line === 'attack') return s.sho >= 75;
+  if (line === 'midfield') return s.pas >= 75 || s.def >= 70;
+  return s.def >= 70;
+}
+
+/**
+ * A wrong position that anchors the options: on the card's own line, or
+ * one of its two nearest neighbours.
+ */
+export const isAnchorPosition = (card: FcCardRecord, position: string) =>
+  lineOf(position) === lineOf(card.position) ||
+  (FC_POSITION_NEIGHBOURS[card.position] ?? []).slice(0, 2).includes(position);
+
+/**
+ * Wrong positions a card may be offered, nearest first: the eleven FC27
+ * positions only, never one printed on the card, and off its own line
+ * only where its numbers make the position tempting.
+ */
 export function positionDistractors(card: FcCardRecord): string[] {
   const banned = new Set([card.position, ...card.altPositions]);
-  return (FC_POSITION_NEIGHBOURS[card.position] ?? []).filter(
-    (position) => !banned.has(position),
+  const near = FC_POSITION_NEIGHBOURS[card.position] ?? [];
+  return [...near, ...FC27_POSITIONS.filter((p) => !near.includes(p))].filter(
+    (position) => !banned.has(position) && positionTempts(card, position),
   );
 }
 

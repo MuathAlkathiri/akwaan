@@ -12,7 +12,9 @@ import {
   fcPositionGroup,
   fcRecordedFame,
   fcStatReferenceLists,
+  isAnchorPosition,
   isStatReference,
+  playsEverywhere,
   positionInDoubt,
   rankPlayStyleDistractors,
   fcQuestionDeck,
@@ -140,6 +142,43 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
       expect(fcIdentityFit(byId('fc27:231747'), known).fingerprint).toBe(
         'top-pac',
       );
+    });
+
+    it('counts only a fingerprint a follower would know (ANGLES.md v2.1)', () => {
+      const known = deck.filter(isRecognisable);
+      // (ج) Gullit, CAM with CB.
+      expect(playsEverywhere(byId('fc27:214100'))).toBe(true);
+      expect(fcIdentityFit(byId('fc27:214100'), known).fingerprint).toMatch(
+        /^(top-|five-five|plays-everywhere)/,
+      );
+      // (أ) the top end only: a stat at the bottom never counts.
+      const slowest = {
+        ...byId('fc27:231747'),
+        cardId: 'fc27:900001',
+        nationId: '0',
+        stats: { pac: 40, sho: 70, pas: 70, dri: 70, def: 30, phy: 70 },
+        skillMoves: 3,
+        weakFoot: 3,
+        altPositions: [],
+      };
+      expect(fcIdentityFit(slowest, known).fingerprint).toBeNull();
+      // (أ) needs 90+: two clear at 88 is not a fingerprint.
+      const peers = known.filter((c) => c.position === 'ST');
+      const topSho = Math.max(...peers.map((c) => c.stats.sho));
+      expect(
+        fcIdentityFit(
+          { ...slowest, stats: { ...slowest.stats, sho: topSho + 2 } },
+          known,
+        ).fingerprint,
+      ).toBe(topSho + 2 >= 90 ? 'top-sho' : null);
+      // (ب) 5★/5★ alone among the position.
+      const fiveFive = known.some(
+        (c) => c.position === 'ST' && c.skillMoves === 5 && c.weakFoot === 5,
+      );
+      expect(
+        fcIdentityFit({ ...slowest, skillMoves: 5, weakFoot: 5 }, known)
+          .fingerprint,
+      ).toBe(fiveFive ? null : 'five-five');
     });
 
     it("judges women's cards by fame like any other, in feminine wording", () => {
@@ -362,6 +401,12 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
       for (const option of settled.options)
         expect(FC27_POSITIONS).toContain(option.label);
       expect(positionInDoubt(p.card)).toBe(true);
+      // ANGLES.md v2.1: one wrong option on the card's line or next to it.
+      expect(
+        p.answer.distractorPool.some((pos) => isAnchorPosition(p.card, pos)),
+      ).toBe(true);
+      for (const pos of p.answer.distractorPool)
+        expect(positionDistractors(p.card)).toContain(pos);
     }
   });
 
@@ -705,6 +750,19 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
     const wide = fcQuestionDeck([...all, ...golds]);
     const name = (n: string) =>
       wide.find((card) => (card.fullName ?? card.name).includes(n))!;
+
+    (golds.length ? it : it.skip)(
+      'gives Reiten no fingerprint for being the slowest known LB',
+      () => {
+        const reiten = wide.find((c) => c.cardId === 'fc27:227323')!;
+        const fit = fcIdentityFit(reiten, wide.filter(isRecognisable));
+        expect(fit.fingerprint).not.toBe('bottom-pac');
+        expect(
+          fit.fingerprint === null ||
+            /^(top-|five-five|plays-everywhere)/.test(fit.fingerprint),
+        ).toBe(true);
+      },
+    );
 
     (golds.length ? it : it.skip)('adds the Golds, and no goalkeeper', () => {
       expect(wide).toHaveLength(69 + 157);
