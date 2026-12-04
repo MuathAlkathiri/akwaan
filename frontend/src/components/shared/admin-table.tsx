@@ -47,7 +47,7 @@ export function AdminTable<Row>({
                 key={column.key}
                 scope="col"
                 className={cn(
-                  "whitespace-nowrap px-2.5 py-3 text-start text-[13px] font-semibold text-brand-slate xl:px-3.5",
+                  "whitespace-nowrap px-2.5 py-3 text-start text-caption font-semibold text-brand-slate xl:px-3.5",
                   column.className,
                 )}
               >
@@ -61,7 +61,7 @@ export function AdminTable<Row>({
             <tr>
               <td
                 colSpan={columns.length}
-                className="border-t border-brand-mist px-3.5 py-8 text-center text-[15px] text-brand-slate"
+                className="border-t border-brand-mist px-3.5 py-8 text-center text-body text-brand-slate"
               >
                 {empty}
               </td>
@@ -73,7 +73,7 @@ export function AdminTable<Row>({
                   <td
                     key={column.key}
                     className={cn(
-                      "border-t border-brand-mist px-2.5 py-3 align-middle text-[15px] xl:px-3.5",
+                      "border-t border-brand-mist px-2.5 py-3 align-middle text-body xl:px-3.5",
                       column.className,
                     )}
                   >

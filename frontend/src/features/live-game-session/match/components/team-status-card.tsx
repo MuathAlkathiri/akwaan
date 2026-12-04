@@ -43,11 +43,11 @@ export function TeamStatusCard({
     >
       <div className="flex min-w-0 flex-col gap-0.5">
         {role && (
-          <span className="text-[15px] font-semibold text-brand-slate">
+          <span className="text-body font-semibold text-brand-slate">
             {role}
           </span>
         )}
-        <span className="inline-flex min-w-0 items-center gap-2.5 font-display text-xl font-extrabold lg:text-[22px]">
+        <span className="inline-flex min-w-0 items-center gap-2.5 font-display text-h3 font-extrabold">
           <span
             aria-hidden
             className={cn(
@@ -59,12 +59,12 @@ export function TeamStatusCard({
         </span>
       </div>
       {done ? (
-        <span className="inline-flex min-h-9 shrink-0 items-center gap-2 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-base font-bold">
+        <span className="inline-flex min-h-9 shrink-0 items-center gap-2 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-body font-bold">
           <Check className="size-4" strokeWidth={3} aria-hidden />
           {doneLabel}
         </span>
       ) : (
-        <span className="inline-flex min-h-9 shrink-0 items-center rounded-full border-2 border-dashed border-brand-dash bg-white px-3.5 text-base font-semibold text-brand-plum">
+        <span className="inline-flex min-h-9 shrink-0 items-center rounded-full border-2 border-dashed border-brand-dash bg-white px-3.5 text-body font-semibold text-brand-plum">
           {pendingLabel}
         </span>
       )}

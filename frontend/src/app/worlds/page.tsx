@@ -44,17 +44,17 @@ const CONSTANTS = [
   "الحساب تلقائي بالكامل، ولا أحد يحكم على إجابة أحد.",
 ] as const;
 
-const TAG = "min-h-[60px] self-center px-[26px] text-[22px] sm:text-[30px]";
-const BODY = "text-base leading-[1.9] text-brand-slate sm:text-[17px]";
+const TAG = "min-h-[60px] self-center px-[26px] text-h2";
+const BODY = "text-body text-brand-slate";
 
 export default function WorldsIndexPage() {
   return (
     <div className="relative z-10 mx-auto flex w-full max-w-[1180px] flex-col gap-14 px-4 pb-20 pt-8 sm:px-8 lg:gap-[72px] lg:pt-12">
       <section className="flex max-w-[760px] flex-col items-start">
-        <h1 className="font-display text-[40px] font-black leading-[1.3] text-brand-navy sm:text-[62px]">
+        <h1 className="font-display text-display font-black text-brand-navy">
           عوالم <span className="text-brand-purple">أكوان</span>
         </h1>
-        <p className="mt-5 text-base leading-[1.9] text-brand-slate sm:text-lg">
+        <p className="mt-5 text-lead text-brand-slate">
           أكوان مو قائمة تصنيفات تختار منها سؤال. «العالم» هو الموضوع الكبير
           اللي تلعبون داخله — كرة قدم، أنمي، فيديو قيمز، ألغاز وغيرها — وكل
           عالم يجي معه أسلوب لعب يميّزه، لا مجرد أسئلة بلون ثاني. تختارون 3
@@ -108,12 +108,12 @@ export default function WorldsIndexPage() {
                 index === 0 ? "bg-brand-gold" : "bg-brand-paper",
               )}
             >
-              <h3 className="font-display text-[21px] font-extrabold text-brand-navy">
+              <h3 className="font-display text-h3 font-extrabold text-brand-navy">
                 {title}
               </h3>
               <p
                 className={cn(
-                  "text-base leading-[1.85]",
+                  "text-body",
                   index === 0 ? "text-brand-navy" : "text-brand-slate",
                 )}
               >
@@ -172,7 +172,7 @@ export default function WorldsIndexPage() {
           <Link
             href="/#worlds"
             className={cn(
-              "inline-flex min-h-[3.5rem] items-center justify-center rounded-full bg-brand-gold px-10 font-display text-[19px] font-extrabold text-brand-navy no-underline transition-transform duration-150 hover:-translate-y-0.5 sm:min-h-[4.25rem] sm:text-[22px]",
+              "inline-flex min-h-[3.5rem] items-center justify-center rounded-full bg-brand-gold px-10 font-display text-h3 font-extrabold text-brand-navy no-underline transition-transform duration-150 hover:-translate-y-0.5 sm:min-h-[4.25rem]",
               STICKER.base,
             )}
           >
@@ -180,7 +180,7 @@ export default function WorldsIndexPage() {
           </Link>
           <Link
             href="/how-to-play"
-            className="text-base font-bold text-brand-navy underline decoration-2 underline-offset-4 hover:text-brand-bronze"
+            className="inline-flex min-h-11 items-center text-body font-bold text-brand-navy underline decoration-2 underline-offset-4 hover:text-brand-bronze"
           >
             كيف تلعب أكوان؟
           </Link>

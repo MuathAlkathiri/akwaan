@@ -143,7 +143,7 @@ export function ConfigurationForm({
   return (
     <form id={formId} onSubmit={onSubmit} className="space-y-4">
       <div>
-        <label className="mb-2 block text-sm font-medium">
+        <label className="mb-2 block text-small font-medium">
           <span className="akwaan-numeral">1</span>. الموضع
         </label>
         {/* Four buttons, not a dropdown: a taken slot shows what holds it and
@@ -164,14 +164,14 @@ export function ConfigurationForm({
                 disabled={Boolean(holder)}
                 onClick={() => setSlotKey(slot.key)}
                 className={cn(
-                  "flex min-h-[46px] flex-col items-center justify-center rounded-[10px] border-2 border-brand-navy px-2 py-1.5 text-[15px] font-bold text-brand-navy",
+                  "flex min-h-[46px] flex-col items-center justify-center rounded-[10px] border-2 border-brand-navy px-2 py-1.5 text-body font-bold text-brand-navy",
                   chosen ? "bg-brand-gold" : "bg-white hover:bg-brand-lavender",
                   holder && "cursor-not-allowed border-dashed border-brand-dash bg-brand-canvas font-semibold text-brand-slate hover:bg-brand-canvas",
                 )}
               >
                 {SLOT_KEY_LABEL[slot.key]}
                 {holder && (
-                  <span className="text-xs font-normal">
+                  <span className="text-caption font-normal">
                     {worldChallengeConfigurationName(holder)}
                   </span>
                 )}
@@ -179,14 +179,14 @@ export function ConfigurationForm({
             );
           })}
         </div>
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="mt-1 text-caption text-muted-foreground">
           كل عالم يملك أربع خانات متساوية. نوع التحدي الذي تختاره هو ما يحدد
           طريقة اللعب.
         </p>
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium">
+        <label className="mb-2 block text-small font-medium">
           <span className="akwaan-numeral">2</span>. المكانيكا
         </label>
         <Select
@@ -207,7 +207,7 @@ export function ConfigurationForm({
         </Select>
 
         {!loadingChallengeTypes && !selectable.length && !configuration && (
-          <p className="mt-1 text-xs text-foreground">
+          <p className="mt-1 text-caption text-foreground">
             لا توجد مكانيكا نشطة أخرى متاحة. فعّل مكانيكا عامة أو استبدل أحد
             تحديات اللوحة.
           </p>
@@ -217,9 +217,9 @@ export function ConfigurationForm({
       {selected && <SelectedMechanicSummary challengeType={selected} />}
 
       <div className="space-y-3 rounded-xl border p-3">
-        <p className="text-sm font-semibold">النص الظاهر في هذا العالم</p>
+        <p className="text-small font-semibold">النص الظاهر في هذا العالم</p>
         <div>
-          <label className="mb-1.5 block text-sm font-medium">اسم التحدي</label>
+          <label className="mb-1.5 block text-small font-medium">اسم التحدي</label>
           <Input
             value={displayName}
             placeholder={selected?.name ?? "اتركه فارغاً لاستخدام الاسم العام"}
@@ -227,7 +227,7 @@ export function ConfigurationForm({
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium">الوصف</label>
+          <label className="mb-1.5 block text-small font-medium">الوصف</label>
           <Textarea
             value={description}
             placeholder="وصف مختصر مناسب لهذا العالم (اختياري)"
@@ -238,7 +238,7 @@ export function ConfigurationForm({
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-sm font-medium">
+          <label className="mb-1.5 block text-small font-medium">
             ترتيب العرض
           </label>
           <input
@@ -246,10 +246,10 @@ export function ConfigurationForm({
             min={0}
             value={sortOrder}
             onChange={(event) => setSortOrder(Number(event.target.value) || 0)}
-            className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm"
+            className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-small"
           />
         </div>
-        <label className="flex items-end gap-2 pb-2 text-sm">
+        <label className="flex items-end gap-2 pb-2 text-small">
           <Checkbox
             checked={isEnabled}
             onCheckedChange={(checked: boolean | "indeterminate") =>
@@ -284,7 +284,7 @@ function SelectedMechanicSummary({
 }) {
   const timer = challengeType.defaultPresentation.timerSeconds;
   return (
-    <div className="flex gap-2 rounded-xl border bg-muted/40 p-3 text-xs">
+    <div className="flex gap-2 rounded-xl border bg-muted/40 p-3 text-caption">
       <Info className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
       <div className="space-y-0.5">
         <p>

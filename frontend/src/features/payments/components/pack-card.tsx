@@ -27,16 +27,16 @@ export function PackCard({
   return (
     <div className="flex max-w-[25rem] flex-1 basis-[17.5rem] flex-col items-center gap-3.5 rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] bg-white p-6 text-center shadow-[7px_8px_0_hsl(var(--brand-navy))]">
       <Coins count={Math.min(pack.tokens, 3)} />
-      <h2 className="mt-1 font-display text-2xl font-extrabold">
+      <h2 className="mt-1 font-display text-h3 font-extrabold">
         {pack.label}
       </h2>
       <div className="flex items-baseline gap-2">
-        <span className="text-[3.5rem] font-bold leading-none akwaan-numeral">
+        <span className="text-numeral font-bold akwaan-numeral">
           {pack.priceRiyals}
         </span>
-        <span className="text-xl font-semibold">ريال</span>
+        <span className="text-h3 font-semibold">ريال</span>
       </div>
-      <span className="text-[15px] font-semibold text-[hsl(var(--brand-navy)/.65)]">
+      <span className="text-body font-semibold text-[hsl(var(--brand-navy)/.65)]">
         <b className="text-[hsl(var(--brand-navy))] akwaan-numeral">{perMatch}</b>{" "}
         ريال للمباراة
       </span>
@@ -47,8 +47,8 @@ export function PackCard({
         onClick={onBuy}
         className={
           disabled
-            ? "min-h-[3.625rem] w-full rounded-full border-[3px] border-[hsl(var(--brand-purple)/.35)] bg-[hsl(var(--brand-purple)/.08)] font-display text-[15px] font-bold text-[hsl(var(--brand-purple))]"
-            : "min-h-[3.625rem] w-full rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-display text-[19px] font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5 disabled:translate-y-0 disabled:shadow-none"
+            ? "min-h-[3.625rem] w-full rounded-full border-[3px] border-[hsl(var(--brand-purple)/.35)] bg-[hsl(var(--brand-purple)/.08)] font-display text-body font-bold text-[hsl(var(--brand-purple))]"
+            : "min-h-[3.625rem] w-full rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-display text-lead font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5 disabled:translate-y-0 disabled:shadow-none"
         }
       >
         {disabled ? disabledLabel : busy ? "نفتح الدفع…" : buyLabel}

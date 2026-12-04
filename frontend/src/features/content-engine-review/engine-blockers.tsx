@@ -97,17 +97,17 @@ export function EngineBlocker({
       role="alert"
       data-testid={testId}
       data-blocker-code={code ?? undefined}
-      className={`rounded-xl border border-brand-navy p-4 text-sm text-brand-navy shadow-sm ${
+      className={`rounded-xl border border-brand-navy p-4 text-small text-brand-navy shadow-sm ${
         tone === "gold" ? "bg-brand-gold-tint" : "bg-brand-coral-tint"
       }`}
     >
-      <p className="flex items-start gap-2 font-semibold leading-relaxed">
+      <p className="flex items-start gap-2 font-semibold leading-prose">
         <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
         <span>{sentence}</span>
       </p>
       {children}
       {technical.length > 0 && (
-        <details className="mt-2 text-xs">
+        <details className="mt-2 text-caption">
           <summary className="cursor-pointer font-medium">تفاصيل تقنية</summary>
           <div className="mt-1.5 space-y-1">
             {technical.map((line) => (

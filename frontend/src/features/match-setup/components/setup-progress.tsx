@@ -44,7 +44,7 @@ export function SetupProgress({
               aria-current={active ? "step" : undefined}
               onClick={() => onEditWorld(occurrence.occurrenceIndex)}
               className={cn(
-                "inline-flex items-center gap-2 rounded-[var(--radius)] border px-4 py-2 text-sm font-black transition disabled:cursor-not-allowed",
+                "inline-flex items-center gap-2 rounded-[var(--radius)] border px-4 py-2 text-small font-black transition disabled:cursor-not-allowed",
                 active
                   ? "border-primary/40 bg-primary/[0.08] text-primary"
                   : complete

@@ -123,11 +123,11 @@ export function BombHolderSetup({
           className="flex flex-col gap-3"
         >
           <header className="text-center">
-            <p className="flex items-center justify-center gap-1.5 text-lg font-black">
+            <p className="flex items-center justify-center gap-1.5 text-lead font-black">
               <Bomb className="size-5" aria-hidden />
               مين يمسك القنبلة؟
             </p>
-            <p className="text-sm font-bold text-muted-foreground">
+            <p className="text-small font-bold text-muted-foreground">
               تقدر تختار نفسك. ما يبدأ الوقت لين يختار الفريقين.
             </p>
           </header>
@@ -150,11 +150,11 @@ export function BombHolderSetup({
                         payload: { participantId: person.id },
                       })
                     }
-                    className="h-14 w-full justify-between text-base font-black"
+                    className="h-14 w-full justify-between text-body font-black"
                   >
                     <bdi>{person.displayName}</bdi>
                     {person.id === me && (
-                      <span className="text-xs font-bold opacity-80">أنا</span>
+                      <span className="text-small font-bold opacity-80">أنا</span>
                     )}
                     {selected && <Check className="size-5" aria-hidden />}
                   </Button>
@@ -191,7 +191,7 @@ export function BombHolderSetup({
       // Read from across a room: centred, and larger on a room-sized screen.
       className="mx-auto flex min-h-[60vh] w-full max-w-3xl flex-col justify-center gap-4 py-6 lg:max-w-5xl lg:gap-6"
     >
-      <h2 className="flex items-center justify-center gap-2 text-center text-2xl font-black md:text-3xl lg:text-4xl">
+      <h2 className="flex items-center justify-center gap-2 text-center text-h3 font-black md:text-h2">
         <Bomb className="size-7 lg:size-9" aria-hidden />
         كل فريق يختار مين يمسك القنبلة
       </h2>
@@ -209,14 +209,14 @@ export function BombHolderSetup({
               <div className={cn("h-2.5", identity?.identity.dot)} />
               <div className="space-y-2 p-4 lg:space-y-3 lg:p-6">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xl font-black lg:text-3xl">
+                  <p className="text-h3 font-black lg:text-h2">
                     {identity?.name ?? "الفريق"}
                   </p>
                   {/* Readiness in words, not by icon alone. */}
                   <span
                     data-testid={`bomb-holder-readiness-${team.teamId}`}
                     className={cn(
-                      "shrink-0 rounded-full border px-2.5 py-1 text-xs font-black lg:text-sm",
+                      "shrink-0 rounded-full border px-2.5 py-1 text-small font-black",
                       ready
                         ? "border-brand-navy bg-success-subtle text-foreground"
                         : "border-border bg-muted text-muted-foreground",
@@ -226,13 +226,13 @@ export function BombHolderSetup({
                   </span>
                 </div>
                 {team.captainParticipantId && (
-                  <p className="flex items-center gap-1.5 text-sm font-bold text-muted-foreground lg:text-lg">
+                  <p className="flex items-center gap-1.5 text-small font-bold text-muted-foreground lg:text-lead">
                     <Crown className="size-4 lg:size-5" aria-hidden />
                     القائد: <bdi>{nameOf(team.captainParticipantId)}</bdi>
                   </p>
                 )}
                 <p
-                  className="flex items-center gap-2 text-lg font-black lg:text-2xl"
+                  className="flex items-center gap-2 text-lead font-black lg:text-h3"
                   role="status"
                 >
                   {ready ? (
@@ -251,7 +251,7 @@ export function BombHolderSetup({
                   )}
                 </p>
                 {team.autoAssigned && (
-                  <p className="text-xs font-bold text-muted-foreground lg:text-base">
+                  <p className="text-small font-bold text-muted-foreground lg:text-body">
                     بدون قائد — اختيار تلقائي بالتناوب
                   </p>
                 )}
@@ -277,7 +277,7 @@ export function BombHolderSetup({
             payload: {},
           });
         }}
-        className="mx-auto h-12 min-w-56 gap-2 text-base font-black lg:h-16 lg:min-w-72 lg:text-xl"
+        className="mx-auto h-12 min-w-56 gap-2 text-body font-black lg:h-16 lg:min-w-72 lg:text-h3"
       >
         {starting ? (
           <Loader2
@@ -309,8 +309,8 @@ function Waiting({
       data-testid={testId}
       className="surface-card space-y-1 p-5 text-center"
     >
-      {title && <p className="text-lg font-black">{title}</p>}
-      <p className="text-sm font-bold text-muted-foreground">{body}</p>
+      {title && <p className="text-lead font-black">{title}</p>}
+      <p className="text-small font-bold text-muted-foreground">{body}</p>
     </div>
   );
 }

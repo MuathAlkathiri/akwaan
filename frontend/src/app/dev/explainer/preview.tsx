@@ -468,7 +468,7 @@ export function Preview({
               key={route.slug}
               href={`/dev/explainer/${route.slug}`}
               className={cn(
-                "rounded-full border-2 border-brand-navy px-3 py-1 text-xs font-bold transition-colors",
+                "rounded-full border-2 border-brand-navy px-3 py-1 text-small font-bold transition-colors",
                 route.slug === currentSlug
                   ? "bg-brand-navy text-white"
                   : "bg-white text-brand-navy hover:bg-brand-lavender",
@@ -480,7 +480,7 @@ export function Preview({
         </nav>
 
         <div className="flex flex-wrap items-center gap-3">
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-brand-navy bg-brand-lavender px-3 py-1 text-xs font-bold text-brand-navy">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-brand-navy bg-brand-lavender px-3 py-1 text-small font-bold text-brand-navy">
             <input
               type="checkbox"
               data-testid="preview-sample-toggle"
@@ -491,10 +491,10 @@ export function Preview({
             بيانات تجريبية (للمعاينة فقط)
           </label>
 
-          <label className="flex items-center gap-2 text-sm font-bold text-brand-navy">
+          <label className="flex items-center gap-2 text-small font-bold text-brand-navy">
             العالم
             <select
-              className="rounded-xl border-2 border-brand-navy bg-white px-3 py-1.5 text-sm font-bold"
+              className="rounded-xl border-2 border-brand-navy bg-white px-3 py-1.5 text-small font-bold"
               value={world?.id ?? ""}
               onChange={(e) => {
                 select(e.target.value);

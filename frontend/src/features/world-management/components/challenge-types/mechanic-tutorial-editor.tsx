@@ -385,7 +385,7 @@ function TutorialEditorScope({
       <div className="rounded-[var(--radius)] border border-border bg-muted/20 p-3">
         <label
           htmlFor="tutorial-world-scope"
-          className="mb-1 block text-xs font-black text-muted-foreground"
+          className="mb-1 block text-caption font-black text-muted-foreground"
         >
           نطاق مثال الشرح
         </label>
@@ -394,7 +394,7 @@ function TutorialEditorScope({
           data-testid="tutorial-world-selector"
           value={worldId ?? ""}
           onChange={(event) => onWorldChange(event.target.value)}
-          className="h-10 w-full rounded-[var(--radius)] border border-border bg-background px-2 text-sm font-bold"
+          className="h-10 w-full rounded-[var(--radius)] border border-border bg-background px-2 text-small font-bold"
         >
           <option value="">عام / الافتراضي</option>
           {worldOptions.map((option) => (
@@ -404,7 +404,7 @@ function TutorialEditorScope({
             </option>
           ))}
         </select>
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">
+        <p className="mt-1 text-caption leading-ui text-muted-foreground">
           {selected
             ? `مثال خاص بعالم ${selected.worldName}. نفس التسلسل والقواعد والنتيجة تبقى ثابتة.`
             : `مثال عام للمكانيكا ${mechanicKey}. سيستخدمه اللاعب عند عدم وجود نشر خاص بالعالم.`}
@@ -415,7 +415,7 @@ function TutorialEditorScope({
             data-testid="tutorial-scope-lifecycle"
           >
             <p
-              className="text-xs font-bold text-muted-foreground"
+              className="text-caption font-bold text-muted-foreground"
               data-testid="tutorial-scope-resolution"
             >
               {scopeState.published
@@ -441,7 +441,7 @@ function TutorialEditorScope({
             )}
             {(scopeState.revisions?.length ?? 0) > 0 && (
               <div className="space-y-1.5">
-                <p className="text-xs font-bold text-muted-foreground">
+                <p className="text-caption font-bold text-muted-foreground">
                   استعادة مراجعة منشورة سابقة
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -564,8 +564,8 @@ function LaTahriqhaTutorialEditor({
     >
       <header className="flex flex-wrap items-center justify-between gap-2">
         <span>
-          <h3 className="text-sm font-black">شرح لا تحرقها</h3>
-          <p className="text-xs leading-5 text-muted-foreground">
+          <h3 className="text-small font-black">شرح لا تحرقها</h3>
+          <p className="text-caption leading-ui text-muted-foreground">
             ثلاثة أطباق، ثماني بطاقات، والنتيجة تُشتق من قاعدة الطبق نفسها.
           </p>
         </span>
@@ -610,9 +610,9 @@ function LaTahriqhaTutorialEditor({
                         label: event.target.value,
                       })
                     }
-                    className="h-8 text-xs"
+                    className="h-8 text-caption"
                   />
-                  <label className="flex shrink-0 items-center gap-1 text-[0.62rem] font-bold">
+                  <label className="flex shrink-0 items-center gap-1 text-caption font-bold">
                     <input
                       type="checkbox"
                       checked={ingredient.correct}
@@ -810,8 +810,8 @@ function OddPieceTutorialEditor({
     >
       <header className="flex flex-wrap items-center justify-between gap-2">
         <span>
-          <h3 className="text-sm font-black">شرح القطعة الدخيلة</h3>
-          <p className="text-xs leading-5 text-muted-foreground">
+          <h3 className="text-small font-black">شرح القطعة الدخيلة</h3>
+          <p className="text-caption leading-ui text-muted-foreground">
             صورة سيارة حقيقية فيها قطعة متغيرة، مع الصورة الأصلية ومنطقة الحل.
           </p>
         </span>
@@ -946,7 +946,7 @@ function OddPieceTutorialEditor({
           }}
         />
       </div>
-      <p className="rounded-lg bg-muted/50 p-2 text-xs leading-5 text-muted-foreground">
+      <p className="rounded-lg bg-muted/50 p-2 text-caption leading-ui text-muted-foreground">
         الصور المحلية والمصادر والترخيص محفوظة في حزمة المعاينة؛ لا تُرفع هذه
         المسودة إلى R2 من هذا المحرر.
       </p>
@@ -1082,8 +1082,8 @@ function FirstNoteTutorialEditor({
     >
       <header className="flex flex-wrap items-center justify-between gap-2">
         <span>
-          <h3 className="text-sm font-black">شرح من أول نغمة</h3>
-          <p className="text-xs leading-5 text-muted-foreground">
+          <h3 className="text-small font-black">شرح من أول نغمة</h3>
+          <p className="text-caption leading-ui text-muted-foreground">
             دليل واحد، مزاد 8 ثم 5 ثم 3، ثم إجابة وسرقة بنفس المقطع.
           </p>
         </span>
@@ -1295,8 +1295,8 @@ function LaqathaTutorialEditor({
     >
       <header className="flex flex-wrap items-center justify-between gap-2">
         <span>
-          <h3 className="text-sm font-black">شرح القطها</h3>
-          <p className="text-xs leading-5 text-muted-foreground">
+          <h3 className="text-small font-black">شرح القطها</h3>
+          <p className="text-caption leading-ui text-muted-foreground">
             خمسة أدلة: الفريق الأول يخطئ في نافذة 4 نقاط، ثم يكمل الفريق الثاني
             من الدليل الثالث.
           </p>
@@ -1321,7 +1321,7 @@ function LaqathaTutorialEditor({
             key={clue.order}
             className="grid grid-cols-[3rem_minmax(0,1fr)] gap-2"
           >
-            <span className="grid place-items-center rounded border text-xs font-black">
+            <span className="grid place-items-center rounded border text-caption font-black">
               {clue.value}
             </span>
             <Input
@@ -1501,8 +1501,8 @@ function MarhalaTutorialEditor({
     >
       <header className="flex flex-wrap items-center justify-between gap-2">
         <span>
-          <h3 className="text-sm font-black">شرح المرحلة</h3>
-          <p className="text-xs leading-5 text-muted-foreground">
+          <h3 className="text-small font-black">شرح المرحلة</h3>
+          <p className="text-caption leading-ui text-muted-foreground">
             لوحة حقيقية 4×4: اختيار الصعوبة، سؤال، حركة وتأثير مربع.
           </p>
         </span>
@@ -1554,7 +1554,7 @@ function MarhalaTutorialEditor({
                 .value as MarhalaTutorialScenario["difficulty"],
             })
           }
-          className="h-10 rounded-[var(--radius)] border border-border bg-background px-2 text-sm font-bold"
+          className="h-10 rounded-[var(--radius)] border border-border bg-background px-2 text-small font-bold"
         >
           <option value="easy">سهل 1–2</option>
           <option value="medium">متوسط 2–4</option>
@@ -1704,8 +1704,8 @@ function Top5TutorialEditor({
     >
       <header className="flex flex-wrap items-center justify-between gap-2">
         <span>
-          <h3 className="text-sm font-black">شرح أفضل 5</h3>
-          <p className="text-xs text-muted-foreground">
+          <h3 className="text-small font-black">شرح أفضل 5</h3>
+          <p className="text-caption text-muted-foreground">
             أدخل قائمة من عشر بطاقات؛ النتيجة والملكية تُشتقان من قرارات
             الاحتفاظ والدس.
           </p>
@@ -1783,7 +1783,7 @@ function Top5TutorialEditor({
                 startingTeam: event.target.value as "team-a" | "team-b",
               })
             }
-            className="h-10 w-full rounded-[var(--radius)] border border-border bg-background px-2 text-sm font-bold"
+            className="h-10 w-full rounded-[var(--radius)] border border-border bg-background px-2 text-small font-bold"
           >
             <option value="team-a">الفريق الأول</option>
             <option value="team-b">الفريق الثاني</option>
@@ -1871,7 +1871,7 @@ function Top5TutorialEditor({
         {top5.decisions.map((decision, index) => (
           <div
             key={index}
-            className="flex items-center justify-between gap-2 rounded-lg border px-2 py-1.5 text-xs font-bold"
+            className="flex items-center justify-between gap-2 rounded-lg border px-2 py-1.5 text-caption font-bold"
           >
             <span>قرار البطاقة {index + 1}</span>
             <select
@@ -2031,8 +2031,8 @@ function ComboTutorialEditor({
     >
       <header className="flex flex-wrap items-center justify-between gap-2">
         <span>
-          <h3 className="text-sm font-black">شرح الكومبو</h3>
-          <p className="text-xs leading-5 text-muted-foreground">
+          <h3 className="text-small font-black">شرح الكومبو</h3>
+          <p className="text-caption leading-ui text-muted-foreground">
             مثال قصير: إجابتان صحيحتان، قرار استمرار، ثم كسر في السؤال الإجباري.
           </p>
         </span>
@@ -2041,7 +2041,7 @@ function ComboTutorialEditor({
       <div className="space-y-2">
         {combo.stages.map((stage, index) => (
           <div key={stage.stage} className="space-y-2 rounded-lg border p-2">
-            <p className="text-xs font-black text-muted-foreground">
+            <p className="text-caption font-black text-muted-foreground">
               المرحلة {stage.stage} ·{" "}
               {index < 2 ? "إجابة صحيحة" : "إجابة خاطئة في السؤال الإجباري"}
             </p>
@@ -2189,8 +2189,8 @@ function EkshifniTutorialEditor({
     >
       <header className="flex flex-wrap items-center justify-between gap-2">
         <span>
-          <h3 className="text-sm font-black">شرح اكشفني</h3>
-          <p className="text-xs text-muted-foreground">
+          <h3 className="text-small font-black">شرح اكشفني</h3>
+          <p className="text-caption text-muted-foreground">
             صورة حقيقية وست نوافذ كشف؛ المبادرة والإجابات والنتيجة مشتقة من
             قواعد اللعب.
           </p>
@@ -2237,7 +2237,7 @@ function EkshifniTutorialEditor({
           placeholder="إجابة الفريق الثاني الصحيحة"
         />
       </div>
-      <p className="rounded-lg border bg-muted/30 p-2 text-xs leading-5 text-muted-foreground">
+      <p className="rounded-lg border bg-muted/30 p-2 text-caption leading-ui text-muted-foreground">
         النوافذ الست وبصمة الملف وملاحظة المصدر محفوظة مع السيناريو. حقوق النشر
         الخارجية غير مثبتة لهذا الأصل الأرشيفي؛ لا يُنشر قبل التخليص.
       </p>
@@ -2361,8 +2361,8 @@ function OneClueTutorialEditor({
     >
       <header className="flex flex-wrap items-center justify-between gap-2">
         <span>
-          <h3 className="text-sm font-black">شرح من دليل واحد</h3>
-          <p className="text-xs leading-5 text-muted-foreground">
+          <h3 className="text-small font-black">شرح من دليل واحد</h3>
+          <p className="text-caption leading-ui text-muted-foreground">
             خمسة أدلة متدرجة؛ كل فريق يثبّت إجابة واحدة، والنتيجة مشتقة من قواعد
             اللعب.
           </p>
@@ -2611,8 +2611,8 @@ function BombTutorialEditor({
     >
       <header className="flex flex-wrap items-center justify-between gap-2">
         <span>
-          <h3 className="text-sm font-black">شرح القنبلة</h3>
-          <p className="text-xs text-muted-foreground">
+          <h3 className="text-small font-black">شرح القنبلة</h3>
+          <p className="text-caption text-muted-foreground">
             إجابة صحيحة تمرّر الضغط؛ انتهاء الساعة يحسم التحدي.
           </p>
         </span>
@@ -2879,8 +2879,8 @@ function ClosestTutorialEditor({
     >
       <header className="flex flex-wrap items-center justify-between gap-2">
         <span>
-          <h3 className="text-sm font-black">شرح مين أقرب</h3>
-          <p className="text-xs text-muted-foreground">
+          <h3 className="text-small font-black">شرح مين أقرب</h3>
+          <p className="text-caption text-muted-foreground">
             مثال رقمي تعليمي؛ المسافات والنتيجة مشتقة من قواعد اللعبة.
           </p>
         </span>
@@ -3101,7 +3101,7 @@ function RyoTutorialEditor({
     return (
       <p
         data-testid="tutorial-editor-error"
-        className="rounded-[var(--radius)] bg-muted p-3 text-sm font-bold text-muted-foreground"
+        className="rounded-[var(--radius)] bg-muted p-3 text-small font-bold text-muted-foreground"
       >
         {loadError}
       </p>
@@ -3124,10 +3124,10 @@ function RyoTutorialEditor({
     >
       <header className="flex flex-wrap items-center justify-between gap-2">
         <span>
-          <h3 className="text-sm font-black text-foreground">
+          <h3 className="text-small font-black text-foreground">
             الشرح التعليمي للمكانيكا
           </h3>
-          <p className="text-xs leading-5 text-muted-foreground">
+          <p className="text-caption leading-ui text-muted-foreground">
             مثال تعليمي واحد لكل مكانيكا. النتيجة تُحتسب من قواعد اللعبة نفسها.
           </p>
         </span>
@@ -3204,7 +3204,7 @@ function RyoTutorialEditor({
                 opposingDecision: event.target.value as "TRUST" | "STEAL",
               }))
             }
-            className="h-10 w-full rounded-[var(--radius)] border border-border bg-background px-2 text-sm font-bold"
+            className="h-10 w-full rounded-[var(--radius)] border border-border bg-background px-2 text-small font-bold"
           >
             <option value="TRUST">يثق فيهم</option>
             <option value="STEAL">يسرق منهم</option>
@@ -3247,7 +3247,7 @@ function RyoTutorialEditor({
 
       {previewScenario && (
         <div className="space-y-1.5" data-testid="tutorial-preview">
-          <p className="text-xs font-black text-muted-foreground">
+          <p className="text-caption font-black text-muted-foreground">
             معاينة بالشرح الحقيقي
           </p>
           <MechanicTutorialRenderer
@@ -3272,7 +3272,7 @@ function FieldLabel({
   return (
     <label
       htmlFor={htmlFor}
-      className="block text-xs font-black text-muted-foreground"
+      className="block text-caption font-black text-muted-foreground"
     >
       {children}
     </label>
@@ -3294,7 +3294,7 @@ function PublishState({ state }: { state: AdminTutorialState | null }) {
       data-published={state.published ? "true" : "false"}
       data-dirty={state.hasUnpublishedChanges ? "true" : "false"}
       className={cn(
-        "rounded-full px-2.5 py-1 text-xs font-black",
+        "rounded-full px-2.5 py-1 text-caption font-black",
         state.published && !state.hasUnpublishedChanges
           ? "bg-success-subtle text-foreground"
           : "bg-muted text-muted-foreground",
@@ -3311,7 +3311,7 @@ function ValidationReport({ validation }: { validation: TutorialValidation }) {
       <p
         data-testid="tutorial-validation"
         data-valid="true"
-        className="flex items-center gap-2 rounded-[var(--radius)] bg-success-subtle p-2.5 text-xs font-bold text-foreground"
+        className="flex items-center gap-2 rounded-[var(--radius)] bg-success-subtle p-2.5 text-caption font-bold text-foreground"
       >
         <CheckCircle2 className="size-4" aria-hidden />
         جاهز للنشر — ما فيه تعارض مع محتوى المباريات.
@@ -3322,7 +3322,7 @@ function ValidationReport({ validation }: { validation: TutorialValidation }) {
     <div
       data-testid="tutorial-validation"
       data-valid="false"
-      className="space-y-1.5 rounded-[var(--radius)] bg-destructive-subtle p-2.5 text-xs font-bold text-foreground"
+      className="space-y-1.5 rounded-[var(--radius)] bg-destructive-subtle p-2.5 text-caption font-bold text-foreground"
     >
       {validation.issues.map((issue) => (
         <p key={issue.code} className="flex items-start gap-2">
@@ -3367,7 +3367,7 @@ function OptionPicker({
         data-testid={testId}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="h-10 w-full rounded-[var(--radius)] border border-border bg-background px-2 text-sm font-bold"
+        className="h-10 w-full rounded-[var(--radius)] border border-border bg-background px-2 text-small font-bold"
       >
         {options.map((option, index) => (
           <option key={option.id} value={option.id}>

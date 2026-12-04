@@ -45,28 +45,28 @@ function ResumableMatch() {
     >
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[hsl(var(--brand-gold)/.45)] bg-white px-5 py-4 shadow-[0_14px_36px_-26px_hsl(var(--brand-navy)/.5)]">
         <div className="min-w-0">
-          <p className="text-sm font-bold text-[hsl(var(--brand-navy)/.62)]">
+          <p className="text-small font-bold text-[hsl(var(--brand-navy)/.62)]">
             عندك مباراة ما خلصت
           </p>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
             {teams.map((team, index) => (
               <span key={team.id} className="flex items-center gap-1.5">
                 {index > 0 && (
-                  <span className="text-muted-foreground px-1 text-xs font-black">
+                  <span className="text-muted-foreground px-1 text-small font-black">
                     ×
                   </span>
                 )}
-                <span className={`text-lg font-black ${team.identity.text}`}>
+                <span className={`text-lead font-black ${team.identity.text}`}>
                   {team.name}
                 </span>
-                <span className="akwaan-numeral text-lg font-black text-[hsl(var(--brand-navy))]">
+                <span className="akwaan-numeral text-lead font-black text-[hsl(var(--brand-navy))]">
                   {team.displayScore}
                 </span>
               </span>
             ))}
           </div>
           {totalChallenges > 0 && (
-            <p className="akwaan-numeral text-muted-foreground mt-1 text-sm font-bold">
+            <p className="akwaan-numeral text-muted-foreground mt-1 text-small font-bold">
               {completedChallenges}/{totalChallenges} تحديات
             </p>
           )}

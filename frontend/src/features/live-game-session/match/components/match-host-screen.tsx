@@ -44,9 +44,9 @@ export function MatchHostScreen() {
           data-error-code={error.code}
           className="mx-auto max-w-xl text-center"
         >
-          <AlertTitle className="text-2xl font-black">{copy.title}</AlertTitle>
+          <AlertTitle className="text-h3 font-black">{copy.title}</AlertTitle>
           <AlertDescription className="space-y-4">
-            <p className="text-base leading-7">{copy.body}</p>
+            <p className="text-body leading-prose">{copy.body}</p>
             <div className="flex flex-wrap items-center justify-center gap-2">
               {copy.retryable && (
                 <Button

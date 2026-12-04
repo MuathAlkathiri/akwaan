@@ -191,7 +191,7 @@ describe("the phone is a controller", () => {
     expect(screen.getAllByRole("textbox")).toHaveLength(1);
     expect(screen.getAllByRole("button")).toHaveLength(1);
     expect(input.className).toContain("h-20");
-    expect(input.className).toContain("text-4xl");
+    expect(input.className).toContain("text-h2");
   });
 
   it("keeps the decimal keyboard and the existing numeric semantics", () => {
@@ -292,8 +292,8 @@ describe("the phone does not restate the shared screen", () => {
     // Present, but not the shared screen's hero treatment.
     const heading = screen.getByRole("heading", { level: 2 });
     expect(heading).toHaveTextContent("كم طول برج المملكة بالمتر؟");
-    expect(heading.className).toContain("text-xl");
-    expect(heading.className).not.toContain("lg:text-[44px]");
+    expect(heading.className).toContain("text-h3");
+    expect(heading.className).not.toContain("text-display");
   });
 
   it("reduces the reveal to the one fact, not the host recap", () => {
@@ -354,7 +354,7 @@ describe("the host is untouched", () => {
   it("keeps the full prompt, the media and the shared context", () => {
     renderHost();
     expect(screen.getByRole("heading", { level: 2 }).className).toContain(
-      "lg:text-[44px]",
+      "text-display",
     );
     expect(document.querySelector("img")).not.toBeNull();
     expect(screen.getByTestId("closest-submission-status")).toBeInTheDocument();

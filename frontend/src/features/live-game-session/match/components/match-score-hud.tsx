@@ -69,7 +69,7 @@ export function MatchScoreHud({
               data-team-id={team.id}
               data-active={isActive || undefined}
               className={cn(
-                "flex min-h-11 min-w-0 items-center gap-1.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-2.5 sm:min-h-[3.25rem] sm:gap-2 sm:px-3 xl:gap-3 xl:px-4",
+                "flex min-h-11 min-w-0 items-center gap-1 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-2 sm:min-h-[3.25rem] sm:gap-2 sm:px-3 xl:gap-3 xl:px-4",
                 // The side on turn is lifted off the page; the other lies flat.
                 isActive &&
                   "bg-brand-lavender shadow-[4px_5px_0_hsl(var(--brand-navy))]",
@@ -87,7 +87,7 @@ export function MatchScoreHud({
                 // الأول» / «الفريق الثاني»), and "الفريق الـ…" on the shared
                 // screen hid which side was which. The type steps down with
                 // the width instead.
-                className="shrink-0 whitespace-nowrap font-display text-[11px] font-extrabold text-[hsl(var(--brand-navy))] sm:text-base lg:text-lg xl:text-[22px]"
+                className="shrink-0 whitespace-nowrap font-display text-small font-extrabold text-[hsl(var(--brand-navy))] sm:text-body lg:text-lead xl:text-h3"
                 title={team.name}
               >
                 {team.name}
@@ -114,7 +114,7 @@ export function MatchScoreHud({
                     <Minus className="size-3.5" aria-hidden />
                   </button>
                 )}
-                <strong className="akwaan-numeral min-w-6 text-center text-xl font-bold leading-none tabular-nums sm:min-w-8 sm:text-[28px] xl:min-w-9 xl:text-[34px]">
+                <strong className="akwaan-numeral min-w-6 text-center text-h3 font-bold leading-none tabular-nums sm:min-w-8 sm:text-h2 xl:min-w-9">
                   {team.score}
                 </strong>
                 {canScore && (
@@ -137,7 +137,8 @@ export function MatchScoreHud({
         data-testid="hud-vs"
         aria-hidden
         dir="ltr"
-        className="order-2 shrink-0 px-0.5 font-display text-xs font-extrabold text-brand-bronze sm:text-lg"
+        // On a phone the two pills fill the row; VS would push them over each other.
+        className="order-2 shrink-0 px-0.5 font-display text-small font-extrabold text-brand-bronze max-sm:hidden sm:text-lead"
       >
         VS
       </span>
@@ -175,7 +176,7 @@ function DoubleAffordance({
       <span
         data-testid="hud-double-armed"
         aria-label={`الدبل مفعّل لفريق ${teamName}`}
-        className="shrink-0 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-2 py-0.5 text-xs font-extrabold leading-none text-[hsl(var(--brand-navy))] sm:text-sm"
+        className="shrink-0 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-2 py-0.5 text-small font-extrabold leading-none text-[hsl(var(--brand-navy))]"
         dir="ltr"
       >
         2×
@@ -189,7 +190,7 @@ function DoubleAffordance({
       <span
         data-testid="hud-double-idle"
         aria-hidden
-        className="shrink-0 rounded-full border border-border px-1.5 py-0.5 text-[0.7rem] font-black leading-none text-muted-foreground/70"
+        className="shrink-0 rounded-full border border-border px-1.5 py-0.5 text-small font-black leading-none text-muted-foreground/70"
         dir="ltr"
       >
         2×
@@ -205,14 +206,14 @@ function DoubleAffordance({
         title="استخدام الدبل"
         disabled={pending}
         onClick={onArm}
-        className="rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2 py-0.5 text-xs font-extrabold leading-none text-[hsl(var(--brand-navy))] transition hover:bg-[hsl(var(--brand-gold))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-purple))] disabled:opacity-40 sm:text-sm"
+        className="rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2 py-0.5 text-small font-extrabold leading-none text-[hsl(var(--brand-navy))] transition hover:bg-[hsl(var(--brand-gold))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-purple))] disabled:opacity-40"
         dir="ltr"
       >
         2×
       </button>
       <span
         role="tooltip"
-        className="pointer-events-none absolute left-1/2 top-full z-30 mt-1 -translate-x-1/2 whitespace-nowrap rounded-md bg-[hsl(var(--brand-navy))] px-2 py-1 text-[0.65rem] font-bold text-white opacity-0 shadow transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
+        className="pointer-events-none absolute left-1/2 top-full z-30 mt-1 -translate-x-1/2 whitespace-nowrap rounded-md bg-[hsl(var(--brand-navy))] px-2 py-1 text-small font-bold text-white opacity-0 shadow transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
       >
         استخدام الدبل
       </span>

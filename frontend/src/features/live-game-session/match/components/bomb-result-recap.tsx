@@ -61,7 +61,7 @@ export function BombResultRecap({
             ]}
           >
             {item.outcome !== "correct" && (
-              <p className="rounded-full border-2 border-dashed border-brand-dash bg-white px-3 py-1.5 text-center text-[15px] font-bold text-brand-plum">
+              <p className="rounded-full border-2 border-dashed border-brand-dash bg-white px-3 py-1.5 text-center text-body font-bold text-brand-plum">
                 {item.outcome === "skipped" ? "تم التخطي" : "انتهى الوقت"}
               </p>
             )}

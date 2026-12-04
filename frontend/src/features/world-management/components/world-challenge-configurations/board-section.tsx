@@ -100,14 +100,14 @@ export function BoardSection({ worldId }: { worldId: string }) {
               >
                 <span
                   aria-hidden
-                  className="inline-flex size-7 flex-none items-center justify-center rounded-full bg-brand-coral text-sm font-bold shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]"
+                  className="inline-flex size-7 flex-none items-center justify-center rounded-full bg-brand-coral text-small font-bold shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]"
                 >
                   !
                 </span>
-                <span className="w-16 flex-none text-[13px] text-brand-slate">
+                <span className="w-16 flex-none text-caption text-brand-slate">
                   {SLOT_KEY_LABEL[slotKey]}
                 </span>
-                <p className="min-w-0 flex-1 text-[15px] text-brand-slate">لا توجد ميكانيكا</p>
+                <p className="min-w-0 flex-1 text-body text-brand-slate">لا توجد ميكانيكا</p>
                 <AdminButton
                   size="sm"
                   variant="primary"

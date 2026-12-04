@@ -76,7 +76,7 @@ export function Shop() {
       </section>
 
       {checkout.isError ? (
-        <p role="alert" className="text-center text-[17px] font-semibold">
+        <p role="alert" className="text-center text-body font-semibold">
           ما قدرنا نفتح صفحة الدفع. جرّب مرة ثانية، وإذا تكرر كلّمنا.
         </p>
       ) : null}
@@ -104,7 +104,7 @@ function Balance({ balance }: { balance?: number }) {
         </svg>
       </span>
       <div className="flex flex-1 basis-[26rem] flex-col gap-2.5">
-        <h1 className="font-display text-[2.6rem] font-black leading-tight sm:text-[3.375rem]">
+        <h1 className="font-display text-display font-black">
           {balance === undefined ? (
             // Nothing rather than a zero that is only a loading state: a shop
             // that opens by saying you have none is wrong more often than not.
@@ -121,7 +121,7 @@ function Balance({ balance }: { balance?: number }) {
             <>عندك {arabicCount(balance, ARABIC_NOUNS.match)}</>
           )}
         </h1>
-        <p className="max-w-[40rem] text-[19px] leading-8 text-[hsl(var(--brand-navy)/.65)]">
+        <p className="max-w-[40rem] text-lead text-[hsl(var(--brand-navy)/.65)]">
           مباراة وحدة = 3 عوالم تختارونها، الفريق كله يلعب، شاشة وحدة للكل
           وجوال لكل لاعب.
         </p>
@@ -140,7 +140,7 @@ function Assurances() {
           "المباريات ما لها تاريخ انتهاء.",
           "الدفع يتم عند مُيسّر، وبيانات بطاقتك ما تمرّ على أكوان أبدًا.",
         ].map((line) => (
-          <li key={line} className="flex items-center gap-3 text-[17px] leading-7">
+          <li key={line} className="flex items-center gap-3 text-body">
             <span
               aria-hidden="true"
               className="inline-flex size-[1.875rem] shrink-0 items-center justify-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))]"
@@ -156,7 +156,7 @@ function Assurances() {
 
       <div className="flex flex-1 basis-[23.75rem] flex-col gap-4 rounded-[20px] border-2 border-dashed border-[hsl(var(--brand-purple)/.4)] bg-[hsl(var(--brand-purple)/.06)] p-6">
         <div className="flex flex-col gap-2.5">
-          <span className="text-sm font-semibold text-[hsl(var(--brand-navy)/.65)]">
+          <span className="text-small font-semibold text-[hsl(var(--brand-navy)/.65)]">
             طرق الدفع
           </span>
           <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
@@ -164,7 +164,7 @@ function Assurances() {
               <li
                 key={method}
                 dir="ltr"
-                className="inline-flex min-h-9 items-center rounded-[10px] border-2 border-[hsl(var(--brand-navy))] bg-white px-3.5 text-sm font-bold"
+                className="inline-flex min-h-9 items-center rounded-[10px] border-2 border-[hsl(var(--brand-navy))] bg-white px-3.5 text-small font-bold"
               >
                 {method}
               </li>
@@ -174,10 +174,10 @@ function Assurances() {
         {/* The name on the bank statement is the business, not the game. A
             player who does not recognise it opens a dispute with their bank
             instead of writing to us, and that costs far more than this line. */}
-        <p className="text-[15px] leading-7 text-[hsl(var(--brand-navy)/.65)]">
+        <p className="text-body text-[hsl(var(--brand-navy)/.65)]">
           يظهر الخصم في كشف حسابك باسم النشاط التجاري المسجّل، مو باسم «أكوان».
         </p>
-        <Link href="/refund" className="min-h-11 text-[15px] font-bold underline">
+        <Link href="/refund" className="min-h-11 text-body font-bold underline">
           سياسة الاسترجاع
         </Link>
       </div>

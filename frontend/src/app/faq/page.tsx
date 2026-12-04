@@ -95,10 +95,10 @@ export default function FaqPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      <h1 className="font-display text-[36px] font-black leading-[1.3] text-brand-navy sm:text-[56px]">
+      <h1 className="font-display text-display font-black text-brand-navy">
         الأسئلة <span className="text-brand-purple">الشائعة</span>
       </h1>
-      <p className="mt-4 max-w-2xl text-base leading-[1.9] text-brand-slate sm:text-lg">
+      <p className="mt-4 max-w-2xl text-lead text-brand-slate">
         كل اللي يسأل عنه أي أحد قبل أول مباراة، بأقصر جواب ممكن. وإذا تبغى
         الشرح الكامل من الصفر، فيه صفحة{" "}
         <Link href="/how-to-play" className={link}>
@@ -117,17 +117,17 @@ export default function FaqPage() {
               open={index === 0}
               className="group rounded-[20px] border-[3px] border-brand-navy bg-brand-paper open:bg-brand-lavender open:shadow-[6px_7px_0_hsl(var(--brand-navy))]"
             >
-              <summary className="flex min-h-[4.25rem] cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 font-display text-lg font-extrabold text-brand-navy sm:px-6 sm:text-xl [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-[4.25rem] cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 font-display text-h3 font-extrabold text-brand-navy sm:px-6 [&::-webkit-details-marker]:hidden">
                 {question}
                 <span
                   aria-hidden
-                  className="grid size-9 shrink-0 place-items-center rounded-full border-[3px] border-brand-navy bg-white text-xl font-bold leading-none group-open:bg-brand-gold"
+                  className="grid size-9 shrink-0 place-items-center rounded-full border-[3px] border-brand-navy bg-white text-h3 font-bold leading-none group-open:bg-brand-gold"
                 >
                   <span className="group-open:hidden">+</span>
                   <span className="hidden group-open:inline">−</span>
                 </span>
               </summary>
-              <p className="px-5 pb-6 text-base leading-[1.95] text-brand-navy sm:px-6 sm:text-[17px]">
+              <p className="px-5 pb-6 text-body text-brand-navy sm:px-6">
                 {answer}
               </p>
             </details>
@@ -135,18 +135,18 @@ export default function FaqPage() {
         </div>
 
         <aside className="w-full shrink-0 rounded-3xl border-[3px] border-brand-navy bg-brand-navy p-6 text-white shadow-[6px_7px_0_hsl(var(--brand-gold))] lg:sticky lg:top-28 lg:w-[320px]">
-          <h2 className="font-display text-2xl font-extrabold">باقي سؤال؟</h2>
-          <p className="mt-2 text-base leading-[1.8] text-white/85">
+          <h2 className="font-display text-h3 font-extrabold">باقي سؤال؟</h2>
+          <p className="mt-2 text-body text-white/85">
             راسلنا ونرد عليك.
           </p>
           <a
             href="mailto:support@playakwaan.com"
             dir="ltr"
-            className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-full border-[3px] border-brand-navy bg-brand-gold px-4 text-[15px] font-bold text-brand-navy no-underline"
+            className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-full border-[3px] border-brand-navy bg-brand-gold px-4 text-body font-bold text-brand-navy no-underline"
           >
             support@playakwaan.com
           </a>
-          <p className="mt-4 text-[15px] leading-[1.8] text-white/85">
+          <p className="mt-4 text-body text-white/85">
             وتبغى تعرف العوالم وتحدياتها؟ شوف{" "}
             <Link
               href="/worlds"
