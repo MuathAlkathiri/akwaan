@@ -170,8 +170,9 @@ export class FcCardComposer {
       ` dominant-baseline="central">${esc(line)}</text>`;
 
     if (!hide.has('altPositions')) {
-      // Tags stack downward from the measured first one.
-      card.altPositions.slice(0, 2).forEach((position, index) => {
+      // Tags stack downward from the measured first one; every one is
+      // drawn (REVIEW.md round 1: a third pill is part of the card).
+      card.altPositions.forEach((position, index) => {
         const tag = {
           ...FC_PILLS.altPosition,
           y: FC_PILLS.altPosition.y + index * FC_PILLS.altPosition.h,
@@ -228,7 +229,9 @@ export class FcCardComposer {
     // Every layer is embedded as PNG: the SVG renderer draws a WebP layer
     // (the stored FC27 Gold frame is one) as nothing, silently.
     const png = (bytes?: Buffer) =>
-      bytes?.length ? this.rasterizer.rasterToPng(bytes) : Promise.resolve(bytes);
+      bytes?.length
+        ? this.rasterizer.rasterToPng(bytes)
+        : Promise.resolve(bytes);
     const { layers } = input;
     const normalised: FcCardLayers = {
       frame: (await png(layers.frame))!,
@@ -240,6 +243,8 @@ export class FcCardComposer {
         ? ((await Promise.all(layers.playStyles.map(png))) as Buffer[])
         : undefined,
     };
-    return this.rasterizer.toPng(this.buildSvg({ ...input, layers: normalised }));
+    return this.rasterizer.toPng(
+      this.buildSvg({ ...input, layers: normalised }),
+    );
   }
 }
