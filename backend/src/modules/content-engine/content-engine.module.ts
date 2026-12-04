@@ -99,6 +99,8 @@ import { BraveImageSearchDiscoveryProvider } from './infrastructure/brave-image-
 import { MediaRightsModule } from '../media-rights/media-rights.module';
 import { EnginePricingService } from './domain/engine-pricing.service';
 import { EngineJobAdminService } from './application/engine-job-admin.service';
+import { EngineInventoryService } from './application/engine-inventory.service';
+import { ContentEngineInventoryController } from './presentation/content-engine-inventory.controller';
 import { ContentEngineJobsController } from './presentation/content-engine-jobs.controller';
 import { ContentEngineReviewController } from './presentation/content-engine-review.controller';
 import {
@@ -180,6 +182,7 @@ import {
   controllers: [
     ContentEngineReviewController,
     ContentEngineJobsController,
+    ContentEngineInventoryController,
     ContentEngineMediaLibraryController,
     ContentEngineAnswerAliasController,
   ],
@@ -270,6 +273,7 @@ import {
     ContentItemService,
     AnswerAliasAdminService,
     EngineJobAdminService,
+    EngineInventoryService,
     AuthoringContextService,
     CandidateGeneratorService,
     DeterministicScreenService,

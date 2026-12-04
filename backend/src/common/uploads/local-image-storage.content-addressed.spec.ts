@@ -12,7 +12,9 @@ import {
   LocalImageStorageService,
   SaveContentAddressedImageOptions,
 } from './local-image-storage.service';
-import { MediaObjectStorage } from './media-object-storage';
+import { MediaObjectStorage,
+  type StoredObject,
+} from './media-object-storage';
 
 const options: SaveContentAddressedImageOptions = {
   directory: ['test-media', 'items'],
@@ -39,6 +41,7 @@ describe('LocalImageStorageService.saveContentAddressed', () => {
         async () => undefined,
       ),
       remove: jest.fn<Promise<void>, [string]>(async () => undefined),
+      get: jest.fn<Promise<StoredObject | null>, [string]>(async () => null),
       publicUrl: jest.fn<string | undefined, [string]>(() => undefined),
     };
     storage = new LocalImageStorageService(

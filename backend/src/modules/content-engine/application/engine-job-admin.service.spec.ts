@@ -350,6 +350,105 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
   );
 
   describe('Authoring options discovery (options())', () => {
+    it('resolves aliased runtime Worlds and Scopes by the runtime alias rules', async () => {
+      const config = makeConfig();
+      const authoringContexts = new AuthoringContextService(config);
+      const runtimeWorlds = [
+        {
+          _id: 'w-anime',
+          slug: 'world-1785615381449',
+          name: 'عالم الانمي',
+          status: WorldContentStatus.ACTIVE,
+        },
+        {
+          _id: 'w-football',
+          slug: 'test',
+          name: 'كرة القدم',
+          status: WorldContentStatus.ACTIVE,
+        },
+        {
+          _id: 'w-vg',
+          slug: 'world-1785784447249',
+          name: 'الألعاب',
+          status: WorldContentStatus.ACTIVE,
+        },
+      ];
+      const scope = (
+        id: string,
+        worldId: string,
+        slug: string,
+        name: string,
+      ) => ({
+        _id: id,
+        worldId,
+        slug,
+        name,
+        status: WorldContentStatus.ACTIVE,
+        excludedChallengeTypeIds: [],
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
+      const runtimeScopes = [
+        scope('s-naruto', 'w-anime', 'scope-1785880972070', 'ناروتو'),
+        scope('s-saudi', 'w-football', 'scope-1785790461277', 'الدوري السعودي'),
+        // Overwatch's runtime slug; GTA has its own Scope with slug `gta`.
+        scope('s-ow', 'w-vg', 'scope-1785881026837', 'Overwatch'),
+        scope('s-gta', 'w-vg', 'gta', 'GTA'),
+      ];
+      const service = new EngineJobAdminService(
+        {} as never,
+        {} as never,
+        {
+          snapshot: jest.fn(async () => budgetSnapshot),
+          estimate: jest.fn(() => 1_000),
+        } as never,
+        authoringContexts,
+        {} as never,
+        config,
+        { list: jest.fn(async () => runtimeWorlds) } as never,
+        { list: jest.fn(async () => runtimeScopes) } as never,
+        { list: jest.fn(async () => []) } as never,
+        { list: jest.fn(async () => []) } as never,
+      );
+
+      const options = await service.options();
+      const world = (key: string) =>
+        options.worlds.find((w) => w.worldKey === key)!;
+      const scopeOf = (worldKey: string, scopeKey: string) =>
+        world(worldKey).scopes.find((s) => s.scopeKey === scopeKey)!;
+
+      expect(world('anime')).toMatchObject({
+        name: 'عالم الانمي',
+        runtimeWorldId: 'w-anime',
+        runtimeTargetResolved: true,
+      });
+      expect(world('football')).toMatchObject({
+        name: 'كرة القدم',
+        runtimeWorldId: 'w-football',
+        runtimeTargetResolved: true,
+      });
+      expect(scopeOf('anime', 'naruto')).toMatchObject({
+        name: 'ناروتو',
+        runtimeScopeId: 's-naruto',
+        runtimeTargetResolved: true,
+      });
+      expect(scopeOf('football', 'saudi-league')).toMatchObject({
+        name: 'الدوري السعودي',
+        runtimeScopeId: 's-saudi',
+        runtimeTargetResolved: true,
+      });
+      expect(scopeOf('video-games', 'gta')).toMatchObject({
+        name: 'GTA',
+        runtimeScopeId: 's-gta',
+        runtimeTargetResolved: true,
+      });
+      expect(scopeOf('video-games', 'overwatch')).toMatchObject({
+        name: 'Overwatch',
+        runtimeScopeId: 's-ow',
+        runtimeTargetResolved: true,
+      });
+    });
+
     it('derives eligible Worlds, Scopes, and Mechanics from canonical manifest, generator capability, and runtime compatibility', async () => {
       const config = makeConfig();
       const authoringContexts = new AuthoringContextService(config);

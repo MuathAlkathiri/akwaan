@@ -1026,6 +1026,37 @@ class TestFootballBombR1Milestone(unittest.TestCase):
         self.assertEqual(plan.blockers(), [])
 
 
+
+class TestScopeAliasesResolveToTheirOwnScope(unittest.TestCase):
+    """`scope-1785881026837` is «Overwatch»; GTA has its own Scope `gta`.
+
+    Both alias groups once listed that id, so whichever Scope the API returned
+    last became `gta` — GTA content could be promoted into Overwatch.
+    """
+
+    def test_gta_and_overwatch_resolve_to_their_own_scope(self):
+        class FakeApi:
+            def get(self, path):
+                return [
+                    {"id": "s-gta", "slug": "gta", "name": "GTA"},
+                    {"id": "s-ow", "slug": "scope-1785881026837", "name": "Overwatch"},
+                ]
+
+        for order in (1, -1):
+            api = FakeApi()
+            scopes = FakeApi.get(api, "")[::order]
+            api.get = lambda path, scopes=scopes: scopes
+            resolved = promoter.scopes_of_world(api, "w-vg")
+            self.assertEqual(resolved["gta"]["id"], "s-gta")
+            self.assertEqual(resolved["overwatch"]["id"], "s-ow")
+
+    def test_no_runtime_alias_is_shared_by_two_scopes(self):
+        seen: dict[str, str] = {}
+        for canonical, aliases in promoter.CANONICAL_SCOPE_ALIASES.items():
+            for alias in aliases:
+                self.assertNotIn(alias, seen, f"{alias} in {seen.get(alias)} and {canonical}")
+                seen[alias] = canonical
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 

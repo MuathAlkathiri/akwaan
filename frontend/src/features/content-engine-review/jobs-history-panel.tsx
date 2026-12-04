@@ -517,6 +517,7 @@ export function JobsHistoryPanel({
               <div
                 key={item.jobId}
                 data-testid={`job-row-${item.jobId}`}
+                data-attempts={item.attempts}
                 className={`rounded-xl border-2 p-3.5 text-xs transition ${
                   isSelected
                     ? "border-brand-navy bg-brand-lavender"
@@ -549,19 +550,11 @@ export function JobsHistoryPanel({
                   </span>
                 </div>
 
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-                  <span>
-                    المرحلة:{" "}
-                    <strong className="text-brand-navy">
-                      {PIPELINE_STAGE_LABELS[item.pipelineStage] ??
-                        item.pipelineStage}
-                    </strong>{" "}
-                    · محاولات: {item.attempts}
-                  </span>
-                  <span className="font-bold text-brand-navy">
+                {item.spentSar > 0 && (
+                  <div className="mt-2 text-end text-[11px] font-bold text-brand-navy">
                     <span className="akwaan-numeral">{item.spentSar.toFixed(4)}</span> ر.س
-                  </span>
-                </div>
+                  </div>
+                )}
 
                 <div
                   className="mt-3 flex flex-wrap items-center gap-2 border-t border-border/60 pt-2.5"
@@ -699,27 +692,6 @@ export function JobsHistoryPanel({
                         .filter(Boolean)
                         .join(" · ")}
                     </dd>
-                    <dd dir="ltr" className="text-start font-mono text-[11px] text-brand-slate">
-                      {inspectedJob.worldKey ??
-                        inspectedJob.generationSpec?.worldKey ??
-                        "—"}{" "}
-                      /{" "}
-                      {inspectedJob.scopeKey ??
-                        inspectedJob.generationSpec?.scopeKey ??
-                        "—"}{" "}
-                      /{" "}
-                      {inspectedJob.mechanicKey ??
-                        inspectedJob.generationSpec?.mechanicKey ??
-                        "—"}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-slate-500">المرحلة والمحاولات:</dt>
-                    <dd className="font-medium text-brand-navy">
-                      {PIPELINE_STAGE_LABELS[inspectedJob.pipelineStage] ??
-                        inspectedJob.pipelineStage}{" "}
-                      (محاولات: {inspectedJob.attempts})
-                    </dd>
                   </div>
                   <div>
                     <dt className="text-slate-500">التكلفة الفعلية والمحجوزة:</dt>
@@ -742,6 +714,35 @@ export function JobsHistoryPanel({
                     </dd>
                   </div>
                 </dl>
+                <details className="mt-3 text-[11px]" data-testid="inspector-run-details">
+                  <summary className="cursor-pointer font-medium text-brand-slate">تفاصيل تقنية</summary>
+                  <dl className="mt-2 space-y-1.5">
+                    <div>
+                      <dt className="text-slate-500">المفاتيح:</dt>
+                    <dd dir="ltr" className="text-start font-mono text-brand-slate">
+                      {inspectedJob.worldKey ??
+                        inspectedJob.generationSpec?.worldKey ??
+                        "—"}{" "}
+                      /{" "}
+                      {inspectedJob.scopeKey ??
+                        inspectedJob.generationSpec?.scopeKey ??
+                        "—"}{" "}
+                      /{" "}
+                      {inspectedJob.mechanicKey ??
+                        inspectedJob.generationSpec?.mechanicKey ??
+                        "—"}
+                    </dd>
+                    </div>
+                    <div>
+                      <dt className="text-slate-500">المرحلة والمحاولات:</dt>
+                      <dd className="font-medium text-brand-navy">
+                        {PIPELINE_STAGE_LABELS[inspectedJob.pipelineStage] ??
+                          inspectedJob.pipelineStage}{" "}
+                        (محاولات: {inspectedJob.attempts})
+                      </dd>
+                    </div>
+                  </dl>
+                </details>
               </div>
 
               {/* Pinned Generation Specification */}

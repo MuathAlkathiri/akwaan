@@ -6,6 +6,7 @@ const chain = <T>(value: T) => {
     lean: () => query,
     session: () => query,
     limit: () => query,
+    select: () => query,
     exec: async () => value,
   };
   return query;
@@ -59,6 +60,8 @@ const build = (
     jobOverride?: Record<string, unknown> | null;
     compatibilityBlockers?: Array<{ code: string; message: string }>;
     inventoryStatus?: string;
+    siblings?: Array<Record<string, unknown>>;
+    contentItemRows?: Array<Record<string, unknown>>;
   } = {},
 ) => {
   const current = options.current ?? candidate();
@@ -68,6 +71,7 @@ const build = (
     findOne: jest.fn(() => chain(current)),
     findOneAndUpdate: jest.fn(() => chain(updated)),
     updateOne: jest.fn(async () => ({ modifiedCount: 1 })),
+    find: jest.fn(() => chain(options.siblings ?? [])),
   };
   const defaultJob = {
     _id: 'job-1',
@@ -163,10 +167,19 @@ const build = (
       chain([{ _id: 'scope-id', slug: 'scope', name: 'Scope' }]),
     ),
   };
+  const contentItemModel = {
+    find: jest.fn(() => chain(options.contentItemRows ?? [])),
+  };
   const connection = {
     startSession: async () => mongoSession,
     model: (name: string) =>
-      name === 'World' ? worldModel : name === 'Scope' ? scopeModel : fence,
+      name === 'World'
+        ? worldModel
+        : name === 'Scope'
+          ? scopeModel
+          : name === 'ContentItem'
+            ? contentItemModel
+            : fence,
   };
   const service = new ContentEngineReviewService(
     candidates as never,
@@ -198,6 +211,8 @@ describe('ContentEngineReviewService enforcement characterization', () => {
       eligible: true,
       reasons: [],
       eligibleWithMediaSteps: false,
+      eligibleWithNotDuplicate: false,
+      notDuplicateSteps: [],
       mediaSteps: [],
     });
   });
@@ -1635,5 +1650,336 @@ describe('ContentEngineReviewService enforcement characterization', () => {
         ).authoring.assignedSlot.familyKey,
       ).toBe('anagram-rearrange');
     });
+  });
+});
+
+describe('«مو مكرر»: quick approval that acknowledges an overlap', () => {
+  const ITEM_ID = '64b7f0c2a1b2c3d4e5f60718';
+  const FP = `ovl1:${'a'.repeat(64)}`;
+  const overlap = (overrides: Record<string, unknown> = {}) => ({
+    code: 'POTENTIAL_OVERLAP_HISTORICAL_CONTENT',
+    severity: 'warning',
+    message: 'Potential overlap',
+    fingerprint: FP,
+    evidence: {
+      candidateContentHash: 'c'.repeat(64),
+      reasonCode: 'SAME_SUBJECT_DIFFERENT_ANGLE',
+      reference: {
+        kind: 'CANONICAL_READY',
+        id: ITEM_ID,
+        contentHash: 'r'.repeat(64),
+      },
+    },
+    ...overrides,
+  });
+  const quick = (findings: unknown[], extra: Record<string, unknown> = {}) =>
+    candidate({
+      humanAssessment: null,
+      factVerification: null,
+      qualityEvaluation: null,
+      findings,
+      ...extra,
+    });
+  const overlappingItem = {
+    _id: ITEM_ID,
+    status: 'ready',
+    prompt: { ar: 'من سجّل هدف الفوز في نهائي ٢٠١٢؟' },
+    answerPayload: {
+      mode: 'multiple_choice',
+      options: [
+        { id: 'a', label: { ar: 'دروغبا' } },
+        { id: 'b', label: { ar: 'لامبارد' } },
+      ],
+      correctOptionId: 'a',
+    },
+  };
+  const approveNotDuplicate = (
+    service: ContentEngineReviewService,
+    fingerprint = FP,
+  ) =>
+    service.approve(
+      'candidate-1',
+      {
+        expectedRevision: 1,
+        assessmentBasis: 'HUMAN_DIRECT_REVIEW',
+        overlapAcknowledgments: [{ fingerprint }],
+      },
+      actor,
+    );
+
+  it('offers the button with the overlapping question beside it', async () => {
+    const { service } = build({
+      current: quick([overlap()]),
+      contentItemRows: [overlappingItem],
+    });
+    const { quickReview } = (await service.detail('candidate-1'))
+      .reviewEligibility;
+    expect(quickReview.eligible).toBe(false);
+    expect(quickReview.eligibleWithNotDuplicate).toBe(true);
+    expect(quickReview.notDuplicateSteps).toEqual([
+      {
+        fingerprint: FP,
+        code: 'POTENTIAL_OVERLAP_HISTORICAL_CONTENT',
+        reasonCode: 'SAME_SUBJECT_DIFFERENT_ANGLE',
+        reference: { kind: 'CANONICAL_READY', id: ITEM_ID },
+        prompt: 'من سجّل هدف الفوز في نهائي ٢٠١٢؟',
+        answer: 'دروغبا',
+      },
+    ]);
+  });
+
+  it('reads a sibling candidate as the overlapping question in a batch', async () => {
+    const { service } = build({
+      current: quick([
+        overlap({
+          code: 'POTENTIAL_OVERLAP_APPROVED_CANDIDATE',
+          evidence: {
+            candidateContentHash: 'c'.repeat(64),
+            reasonCode: null,
+            reference: {
+              kind: 'APPROVED_CANDIDATE',
+              id: 'candidate-9',
+              contentHash: 'r'.repeat(64),
+            },
+          },
+        }),
+      ]),
+      siblings: [
+        {
+          candidateId: 'candidate-9',
+          draft: {
+            prompt: { ar: 'كم مرة فاز؟' },
+            answerPayload: { mode: 'closest', correctValue: 5 },
+          },
+        },
+      ],
+    });
+    const { quickReview } = (await service.detail('candidate-1'))
+      .reviewEligibility;
+    expect(quickReview.eligibleWithNotDuplicate).toBe(true);
+    expect(quickReview.notDuplicateSteps[0]).toMatchObject({
+      prompt: 'كم مرة فاز؟',
+      answer: '5',
+    });
+  });
+
+  it('withholds the button when the overlapping question cannot be shown', async () => {
+    const { service } = build({ current: quick([overlap()]) });
+    const { quickReview } = (await service.detail('candidate-1'))
+      .reviewEligibility;
+    expect(quickReview.notDuplicateSteps[0].prompt).toBeNull();
+    expect(quickReview.eligibleWithNotDuplicate).toBe(false);
+  });
+
+  it('clears the flag and approves in one act, recorded like the detailed path', async () => {
+    const { service, candidates } = build({
+      current: quick([overlap()]),
+      screen: { passed: true, findings: [overlap()] },
+    });
+    jest
+      .spyOn(service as never, 'canonicalDto' as never)
+      .mockResolvedValue({} as never);
+    await approveNotDuplicate(service);
+    const update = (
+      candidates.findOneAndUpdate.mock.calls as unknown as Array<
+        [
+          unknown,
+          {
+            $set: { reviewDecision: Record<string, unknown> };
+            $push: {
+              reviewEvents: {
+                $each: Array<{
+                  action: string;
+                  details: { overlapAcknowledgments?: string[] };
+                }>;
+              };
+            };
+          },
+        ]
+      >
+    )[0][1];
+    expect(update.$set.reviewDecision).toMatchObject({
+      decision: 'approved',
+      assessmentBasis: 'HUMAN_DIRECT_REVIEW',
+      overlapAcknowledgments: [
+        expect.objectContaining({
+          fingerprint: FP,
+          code: 'POTENTIAL_OVERLAP_HISTORICAL_CONTENT',
+          reference: expect.objectContaining({ id: ITEM_ID }),
+          acknowledgedRevision: 1,
+        }),
+      ],
+    });
+    const approved = update.$push.reviewEvents.$each.find(
+      (event) => event.action === 'approved',
+    );
+    expect(approved?.details.overlapAcknowledgments).toEqual([FP]);
+  });
+
+  it.each([
+    [
+      'a proven historical duplicate',
+      [
+        overlap(),
+        {
+          code: 'DUPLICATE_HISTORICAL_CONTENT',
+          severity: 'blocking',
+          message: 'duplicate',
+        },
+      ],
+    ],
+    [
+      'a duplicate in the batch',
+      [
+        overlap(),
+        { code: 'DUPLICATE_IN_BATCH', severity: 'blocking', message: 'dup' },
+      ],
+    ],
+    [
+      'incomplete historical verification',
+      [
+        overlap(),
+        {
+          code: 'HISTORICAL_INVENTORY_PARTIAL',
+          severity: 'warning',
+          message: 'partial',
+        },
+      ],
+    ],
+    [
+      'overlap evidence that cannot be verified',
+      [overlap({ fingerprint: undefined })],
+    ],
+  ])('refuses it alongside %s', async (_label, findings) => {
+    const { service, candidates } = build({
+      current: quick(findings),
+      contentItemRows: [overlappingItem],
+    });
+    expect(
+      (await service.detail('candidate-1')).reviewEligibility.quickReview
+        .eligibleWithNotDuplicate,
+    ).toBe(false);
+    await expect(approveNotDuplicate(service)).rejects.toThrow(
+      'Detailed review is required',
+    );
+    expect(candidates.findOneAndUpdate).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['contradicting evidence', { factVerification: { state: 'CONTRADICTED' } }],
+    [
+      'a family mismatch',
+      {
+        findings: [
+          overlap(),
+          {
+            code: 'FAMILY_COMPLIANCE_MISMATCH',
+            severity: 'warning',
+            message: 'family',
+          },
+        ],
+      },
+    ],
+  ])(
+    'refuses it when the overlap is not the only blocker: %s',
+    async (_label, extra) => {
+      const { service, candidates } = build({
+        current: quick([overlap()], extra),
+        contentItemRows: [overlappingItem],
+      });
+      expect(
+        (await service.detail('candidate-1')).reviewEligibility.quickReview
+          .eligibleWithNotDuplicate,
+      ).toBe(false);
+      await expect(approveNotDuplicate(service)).rejects.toThrow(
+        'Detailed review is required',
+      );
+      expect(candidates.findOneAndUpdate).not.toHaveBeenCalled();
+    },
+  );
+
+  it('refuses it when compatibility has a blocker', async () => {
+    const { service, candidates } = build({
+      current: quick([overlap()]),
+      contentItemRows: [overlappingItem],
+      compatibilityBlockers: [{ code: 'BAD', message: 'bad' }],
+    });
+    expect(
+      (await service.detail('candidate-1')).reviewEligibility.quickReview
+        .eligibleWithNotDuplicate,
+    ).toBe(false);
+    await expect(approveNotDuplicate(service)).rejects.toThrow();
+    expect(candidates.findOneAndUpdate).not.toHaveBeenCalled();
+  });
+
+  it('refuses it when the fresh screen inside the transaction proves a duplicate', async () => {
+    const { service, candidates } = build({
+      current: quick([overlap()]),
+      screen: {
+        passed: false,
+        findings: [
+          {
+            code: 'DUPLICATE_HISTORICAL_CONTENT',
+            severity: 'blocking',
+            message: 'duplicate',
+          },
+        ],
+      },
+    });
+    jest
+      .spyOn(service as never, 'canonicalDto' as never)
+      .mockResolvedValue({} as never);
+    await expect(approveNotDuplicate(service)).rejects.toThrow(
+      'Fresh screening has blocking findings',
+    );
+    expect(candidates.findOneAndUpdate).not.toHaveBeenCalled();
+  });
+
+  it('refuses an acknowledgment that no longer matches the fresh evidence', async () => {
+    const { service, candidates } = build({
+      current: quick([overlap()]),
+      screen: { passed: true, findings: [overlap()] },
+    });
+    jest
+      .spyOn(service as never, 'canonicalDto' as never)
+      .mockResolvedValue({} as never);
+    await expect(
+      approveNotDuplicate(service, `ovl1:${'b'.repeat(64)}`),
+    ).rejects.toMatchObject({
+      response: expect.objectContaining({
+        code: 'OVERLAP_ACKNOWLEDGMENT_REQUIRED',
+      }),
+    });
+    expect(candidates.findOneAndUpdate).not.toHaveBeenCalled();
+  });
+
+  it('still keeps factual overrides out of quick review', async () => {
+    const { service } = build({ current: quick([overlap()]) });
+    await expect(
+      service.approve(
+        'candidate-1',
+        {
+          expectedRevision: 1,
+          assessmentBasis: 'HUMAN_DIRECT_REVIEW',
+          overlapAcknowledgments: [{ fingerprint: FP }],
+          factualOverrideCode: 'CLAIM_NOT_ANSWER_CRITICAL',
+        } as never,
+        actor,
+      ),
+    ).rejects.toThrow('Exceptional decisions require detailed review');
+  });
+
+  it('keeps a plain quick approval refusing an unacknowledged overlap', async () => {
+    const { service } = build({
+      current: quick([overlap()]),
+      contentItemRows: [overlappingItem],
+    });
+    await expect(
+      service.approve(
+        'candidate-1',
+        { expectedRevision: 1, assessmentBasis: 'HUMAN_DIRECT_REVIEW' },
+        actor,
+      ),
+    ).rejects.toThrow('Detailed review is required');
   });
 });

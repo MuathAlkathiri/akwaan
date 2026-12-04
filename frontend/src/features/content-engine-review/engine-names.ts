@@ -3,7 +3,9 @@ import { useQuery } from "@tanstack/react-query";
 import { getAuthoringOptions, type EngineAuthoringOptions } from "./api";
 
 /**
- * Arabic names for the engine's keys. Every surface of the studio shows
+ * Arabic names for the engine's keys. A World or Scope the engine lists with
+ * no display name reads «⚠️ بلا اسم معروض»; a key the engine does not list at
+ * all (or before the options load) gives null. Every surface of the studio shows
  * «عالم الأنمي · هجوم العمالقة», never `anime / attack-on-titan`. The names come
  * from the same authoring-options response the batch form already loads, so
  * this adds no request of its own once that is cached.
@@ -12,11 +14,17 @@ export interface EngineNames {
   world: (worldKey: string | null | undefined) => string | null;
   scope: (scopeKey: string | null | undefined, worldKey?: string | null) => string | null;
   mechanic: (mechanicKey: string | null | undefined) => string | null;
-  /** Named Worlds, for filter dropdowns. */
+  /** Every World the engine lists, for filter dropdowns. */
   worlds: { key: string; name: string }[];
-  /** A World's named Scopes, for filter dropdowns. */
+  /** A World's Scopes, for filter dropdowns. */
   scopesOf: (worldKey: string | null | undefined) => { key: string; name: string }[];
 }
+
+/**
+ * Shown where a World or Scope has no display name. A missing name is a data
+ * gap the owner should see and fix, so it is never papered over with the key.
+ */
+export const MISSING_DISPLAY_NAME = "⚠️ بلا اسم معروض";
 
 export const EMPTY_ENGINE_NAMES: EngineNames = {
   world: () => null,
@@ -34,17 +42,22 @@ export function buildEngineNames(options: EngineAuthoringOptions | undefined): E
   const mechanics = new Map<string, string>();
   const scopeLists = new Map<string, Map<string, string>>();
 
-  const addScope = (worldKey: string, scopeKey: string, name: string | null) => {
-    if (!name) return;
+  // A World or Scope the engine lists without a display name is shown as
+  // missing rather than dropped or named by its key.
+  const addScope = (worldKey: string, scopeKey: string, rawName: string | null) => {
+    const existing = scopes.get(`${worldKey}/${scopeKey}`);
+    if (!rawName && existing) return;
+    const name = rawName || MISSING_DISPLAY_NAME;
     const list = scopeLists.get(worldKey) ?? new Map<string, string>();
     list.set(scopeKey, name);
     scopeLists.set(worldKey, list);
     scopes.set(`${worldKey}/${scopeKey}`, name);
-    if (!scopesByKey.has(scopeKey)) scopesByKey.set(scopeKey, name);
+    if (!scopesByKey.has(scopeKey) || (rawName && scopesByKey.get(scopeKey) === MISSING_DISPLAY_NAME))
+      scopesByKey.set(scopeKey, name);
   };
 
   for (const world of options.worlds ?? []) {
-    if (world.name) worlds.set(world.worldKey, world.name);
+    worlds.set(world.worldKey, world.name || MISSING_DISPLAY_NAME);
     for (const scope of world.scopes ?? []) addScope(world.worldKey, scope.scopeKey, scope.name);
   }
   for (const scope of options.scopes ?? []) addScope(scope.worldKey, scope.scopeKey, scope.name);

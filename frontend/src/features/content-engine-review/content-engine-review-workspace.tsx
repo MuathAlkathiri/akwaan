@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { InventoryPanel } from "./inventory-panel";
 import { BatchSubmissionPanel } from "./batch-submission-panel";
 import { JobsHistoryPanel } from "./jobs-history-panel";
 import { type QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -57,6 +58,7 @@ import {
 import type {
   FactualOverrideCode,
   FactualState,
+  NotDuplicateStep,
   QualityRubric,
   ReviewCandidate,
 } from "./types";
@@ -70,7 +72,7 @@ import {
   isShortcutBlockedTarget,
 } from "./review-navigation";
 
-export type StudioSurface = "generate" | "jobs" | "review" | "library";
+export type StudioSurface = "inventory" | "generate" | "jobs" | "review" | "library";
 
 const FACTUAL_STATE_LABEL = {
   SUPPORTED: "مدعوم",
@@ -92,8 +94,7 @@ const FILTER_SELECT =
   "h-10 w-full min-w-0 rounded-[10px] border-2 border-brand-navy bg-white px-3 text-sm font-normal text-brand-navy";
 
 const STUDIO_SURFACES: { key: StudioSurface; label: string }[] = [
-  { key: "generate", label: "توليد دفعة" },
-  { key: "jobs", label: "سجل الدفعات" },
+  { key: "inventory", label: "المخزون" },
   { key: "review", label: "مراجعة المرشحين" },
   { key: "library", label: "مكتبة الصور" },
 ];
@@ -119,7 +120,7 @@ interface PersistedStudioState {
 
 const readInitialStudioState = (): PersistedStudioState => {
   const fallback: PersistedStudioState = {
-    surface: "generate",
+    surface: "inventory",
     activeJobId: null,
     filters: {
       jobId: "",
@@ -136,6 +137,7 @@ const readInitialStudioState = (): PersistedStudioState => {
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<PersistedStudioState>;
       if (
+        parsed.surface === "inventory" ||
         parsed.surface === "generate" ||
         parsed.surface === "jobs" ||
         parsed.surface === "review" ||
@@ -163,6 +165,7 @@ const readInitialStudioState = (): PersistedStudioState => {
     const params = new URLSearchParams(window.location.search);
     const qSurface = params.get("surface");
     if (
+      qSurface === "inventory" ||
       qSurface === "generate" ||
       qSurface === "jobs" ||
       qSurface === "review"
@@ -659,7 +662,7 @@ export function ContentEngineReviewWorkspace() {
       try {
         const params = new URLSearchParams(window.location.search);
         const surface = params.get("surface");
-        if (surface === "generate" || surface === "jobs" || surface === "review" || surface === "library") {
+        if (surface === "inventory" || surface === "generate" || surface === "jobs" || surface === "review" || surface === "library") {
           setActiveSurface(surface);
         }
         setSelectedId(params.get(CANDIDATE_URL_PARAM) ?? undefined);
@@ -759,7 +762,15 @@ export function ContentEngineReviewWorkspace() {
       rawCandidate.jobId !== activeFilterJobId,
   );
   const candidate = isCandidateJobMismatch ? undefined : rawCandidate;
-  const quickEligible = Boolean(candidate?.reviewEligibility?.quickReview?.eligible || candidate?.reviewEligibility?.quickReview?.eligibleWithMediaSteps);
+  const quickReview = candidate?.reviewEligibility?.quickReview;
+  // «مو مكرر»: the only thing between this candidate and a one-click approval
+  // is an overlap the reviewer can judge from the question shown beside it.
+  const notDuplicateSteps =
+    quickReview && !quickReview.eligible && !quickReview.eligibleWithMediaSteps && quickReview.eligibleWithNotDuplicate
+      ? (quickReview.notDuplicateSteps ?? [])
+      : [];
+  const notDuplicateMode = notDuplicateSteps.length > 0;
+  const quickEligible = Boolean(quickReview?.eligible || quickReview?.eligibleWithMediaSteps || notDuplicateMode);
   const quickMode = quickEligible && !detailedReview;
   const canonicalItem = useQuery({
     queryKey: ["content-engine-canonical-item", candidate?.publishedContentItemId],
@@ -1305,7 +1316,7 @@ export function ContentEngineReviewWorkspace() {
           silently disables the sticky queue and decision bar. */}
       <AdminPageHeader
         title="محرّك المحتوى"
-        subtitle="توليد الدفعات، ومتابعة تشغيلها، ومراجعة المرشحين قبل ما يصيرون محتوى في اللعبة."
+        subtitle="كم سؤال عندك لكل نطاق ومكانيكا، عبّي الناقص، وراجع الأسئلة قبل ما تنزل في اللعبة."
       />
 
       <nav
@@ -1335,6 +1346,29 @@ export function ContentEngineReviewWorkspace() {
           ))}
         </div>
 
+        {/* Batches are the engine's business: the inventory is where a fill
+            starts. The full batch form and the batch history stay one quiet
+            link away, for the rare case that needs them. */}
+        <div className="flex items-center gap-4 text-xs font-semibold">
+          {(
+            [
+              ["generate", "توليد دفعة"],
+              ["jobs", "سجل الدفعات"],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              data-testid={`surface-link-${key}`}
+              aria-pressed={activeSurface === key}
+              onClick={() => setActiveSurface(key)}
+              className={`underline-offset-4 hover:underline ${activeSurface === key ? "text-brand-navy underline" : "text-brand-slate"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
         {(activeJobId || filters.jobId) && (
           <div
             className="flex min-w-0 max-w-full flex-wrap items-center gap-2 text-xs text-brand-slate"
@@ -1348,6 +1382,22 @@ export function ContentEngineReviewWorkspace() {
       </nav>
 
       {activeSurface === "library" && <MediaLibraryPanel />}
+
+      {activeSurface === "inventory" && (
+        <InventoryPanel
+          onOpenReview={(selection) => {
+            handleCandidateHandoff(selection);
+            // Exactly what was pressed: a World-wide link clears an older Scope filter.
+            setFilters((current) => ({
+              ...current,
+              jobId: "",
+              worldKey: selection.worldKey,
+              scopeKey: selection.scopeKey,
+              status: "awaiting_review",
+            }));
+          }}
+        />
+      )}
 
       {activeSurface === "generate" && (
         <BatchSubmissionPanel
@@ -2613,6 +2663,9 @@ export function ContentEngineReviewWorkspace() {
                   : "."}
               </p>
             )}
+            {quickMode && notDuplicateMode && (
+              <NotDuplicateEvidence steps={notDuplicateSteps} />
+            )}
             {!quickEligible && candidate.reviewStatus !== "approved" && (candidate.reviewEligibility?.quickReview?.reasons?.length ?? 0) > 0 && (
               <div className="rounded-md bg-muted p-2 text-xs" data-testid="quick-approve-unavailable">
                 <p className="font-semibold">ليش ما فيه اعتماد بضغطة لهذا السؤال؟</p>
@@ -2674,7 +2727,15 @@ export function ContentEngineReviewWorkspace() {
                         if (step.acknowledgeRights) mediaRevision = (await api.acknowledgeCandidateMediaRights(candidate.candidateId, step.slotKey, { expectedMediaReviewRevision: mediaRevision, note: QUICK_RIGHTS_NOTE })).mediaReviewRevision ?? mediaRevision + 1;
                       }
                       try {
-                        approved = await api.approveCandidate(candidate.candidateId, { expectedRevision: candidate.reviewRevision, assessmentBasis: "HUMAN_DIRECT_REVIEW", readyPublicationAuthorized: true });
+                        approved = await api.approveCandidate(candidate.candidateId, {
+                          expectedRevision: candidate.reviewRevision,
+                          assessmentBasis: "HUMAN_DIRECT_REVIEW",
+                          readyPublicationAuthorized: true,
+                          // «مو مكرر»: exactly the fingerprints the server offered.
+                          ...(notDuplicateMode
+                            ? { overlapAcknowledgments: notDuplicateSteps.map((step) => ({ fingerprint: step.fingerprint })) }
+                            : {}),
+                        });
                       } catch (error) {
                         const status = (error as { response?: { status?: number } })?.response?.status;
                         if (typeof status !== "number" || status === 408 || status === 429 || status >= 500) {
@@ -2689,7 +2750,7 @@ export function ContentEngineReviewWorkspace() {
                       return await completePublication(approved);
                     } finally { decisionInFlight.current = false; setPublicationStage(null); }
                   });
-                }}><Check className="me-2 size-4" /> {action.isPending ? publicationStage === "ready" ? "جارٍ النشر…" : publicationStage === "draft" ? "جارٍ إنشاء المسودة…" : "جارٍ الاعتماد…" : "اعتماد ونشر"}</Button> : <Button
+                }}><Check className="me-2 size-4" /> {action.isPending ? publicationStage === "ready" ? "جارٍ النشر…" : publicationStage === "draft" ? "جارٍ إنشاء المسودة…" : "جارٍ الاعتماد…" : notDuplicateMode ? "مو مكرر — اعتماد ونشر" : "اعتماد ونشر"}</Button> : <Button
                   aria-keyshortcuts="A"
                   data-testid="button-approve-candidate"
                   className="order-4 h-auto min-h-10 max-w-full whitespace-normal border-2 border-brand-navy bg-brand-gold text-brand-navy hover:bg-brand-gold/90"
@@ -3552,4 +3613,42 @@ export function toEditableContentItem(
     compatibleFamilies: [],
     isSessionReuseExempt: false,
   };
+}
+
+/**
+ * The overlapping question beside the decision: the reviewer sees what the
+ * engine thinks this repeats, and «مو مكرر — اعتماد ونشر» says it does not.
+ */
+const OVERLAP_SOURCE_LABEL: Record<string, string> = {
+  CANONICAL_READY: "سؤال منشور في اللعبة",
+  CANONICAL_DRAFT: "مسودة سؤال",
+  APPROVED_CANDIDATE: "مرشح معتمد",
+  BATCH_CANDIDATE: "مرشح في نفس الدفعة",
+};
+
+function NotDuplicateEvidence({ steps }: { steps: NotDuplicateStep[] }) {
+  return (
+    <div
+      className="rounded-xl border-2 border-brand-navy bg-brand-gold-tint p-3 text-sm text-brand-navy"
+      data-testid="not-duplicate-evidence"
+    >
+      <p className="font-bold">
+        {steps.length === 1 ? "يشبه هذا السؤال:" : `يشبه ${steps.length} أسئلة:`}
+      </p>
+      <ul className="mt-2 space-y-2">
+        {steps.map((step) => (
+          <li key={step.fingerprint} className="rounded-lg border border-brand-navy bg-white p-2.5">
+            <p className="text-[11px] font-semibold text-brand-slate">
+              {OVERLAP_SOURCE_LABEL[step.reference.kind] ?? "سؤال موجود"}
+            </p>
+            <p className="font-semibold">{step.prompt}</p>
+            {step.answer && <p className="mt-0.5 text-xs">الإجابة: {step.answer}</p>}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-xs">
+        إذا كان سؤالك يسأل عن شي ثاني، اضغط «مو مكرر — اعتماد ونشر». وإذا كان نفسه، ارفضه.
+      </p>
+    </div>
+  );
 }
