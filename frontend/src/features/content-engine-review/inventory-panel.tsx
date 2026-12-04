@@ -25,6 +25,7 @@ import {
   type FillChoices,
   type FillTarget,
 } from "./inventory-fill";
+import { acceptanceLine, lossLine, useAcceptance } from "./acceptance";
 import { EngineOverview } from "./engine-overview";
 import { FillAllControl } from "./inventory-fill-all-panel";
 import { InventoryMatrix, InventorySummary, buildInventoryMatrix } from "./inventory-matrix";
@@ -303,6 +304,12 @@ function InventoryRow({
     staleTime: 5 * 60_000,
   });
 
+  const acceptance = useAcceptance();
+  const cellStats = acceptance.data?.cells.find(
+    (c) => c.worldKey === row.worldKey && c.scopeKey === row.scopeKey && c.mechanicKey === row.mechanicKey,
+  );
+  const kept = acceptanceLine(cellStats);
+  const lost = lossLine(cellStats);
   const job = row.latestJob;
   const running = job?.phase === "running";
   const progress = rowProgress(row);
@@ -366,6 +373,14 @@ function InventoryRow({
             {scopeName} · {mechanicName}
           </p>
           <p className="text-caption text-brand-slate">{worldName ?? MISSING_DISPLAY_NAME}</p>
+          {kept && (
+            <div className="mt-1.5 text-caption" data-testid="inventory-acceptance">
+              <p className="font-semibold text-brand-navy">
+                آخر {acceptance.data?.days} يوم: {kept}
+              </p>
+              {lost && <p className="text-brand-slate">{lost}</p>}
+            </div>
+          )}
         </div>
 
         <div className="text-center" data-testid="inventory-approved">

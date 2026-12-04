@@ -8,6 +8,7 @@ import { playersLeftLabel, usePlayersLeft } from "@/features/dashboard/players-l
 import { cn } from "@/lib/utils";
 
 import { getEngineBudget, getInventorySummary, type EngineBudget, type EngineWorldSummary } from "./api";
+import { acceptanceLine, useAcceptance } from "./acceptance";
 import { MISSING_DISPLAY_NAME } from "./engine-names";
 import { CELL_TARGET } from "./inventory-matrix";
 
@@ -42,6 +43,7 @@ export function EngineOverview({
     refetchOnWindowFocus: false,
   });
   const playersLeft = usePlayersLeft();
+  const acceptance = useAcceptance();
   const leftFor = (worldId: string | null) =>
     worldId ? playersLeft.data?.worlds.find((row) => row.worldId === worldId) : undefined;
 
@@ -63,6 +65,7 @@ export function EngineOverview({
             {summary.data.worlds.map((world) => {
               const need = worldNeed(world);
               const short = playersLeftLabel(leftFor(world.worldId));
+              const kept = acceptanceLine(acceptance.data?.worlds.find((row) => row.worldKey === world.worldKey));
               const selected = world.worldKey === worldKey;
               return (
                 <li key={world.worldKey}>
@@ -84,6 +87,11 @@ export function EngineOverview({
                     {world.runningJobs > 0 && <AdminStatusChip tone="neutral">{world.runningJobs} يولّد</AdminStatusChip>}
                     {world.awaitingReview > 0 && (
                       <AdminStatusChip tone="pending">{world.awaitingReview} للمراجعة</AdminStatusChip>
+                    )}
+                    {kept && (
+                      <span className="basis-full text-caption text-brand-slate" data-testid="engine-world-acceptance">
+                        {kept}
+                      </span>
                     )}
                     {short && (
                       <span className="basis-full text-caption font-semibold text-brand-bronze" data-testid="engine-world-players-left">

@@ -180,7 +180,14 @@ async function openCell(id = "anime/aot/ryo") {
   return screen.findByTestId(`inventory-row-${id}`);
 }
 
+let acceptanceData: api.EngineAcceptance | null = null;
+
 function renderPanel(inventory: api.EngineInventory, onOpenReview = vi.fn()) {
+  const acceptance = acceptanceData;
+  acceptanceData = null;
+  vi.spyOn(api, "getAcceptance").mockImplementation(() =>
+    acceptance ? Promise.resolve(acceptance) : Promise.reject(new Error("not deployed")),
+  );
   vi.spyOn(api, "getAuthoringOptions").mockResolvedValue({
     limits: { minTargetCount: 1, maxTargetCount: 25, maxBatchGuidanceLength: 1000 },
     worlds: [
@@ -266,6 +273,30 @@ describe("inventory screen", () => {
     expect(unread).toHaveTextContent("⚠️ بلا اسم معروض · ⚠️ بلا اسم معروض");
     expect(within(unread).getByTestId("inventory-approved")).toHaveTextContent("تعذّر العد");
     expect(within(unread).getByTestId("inventory-approved")).not.toHaveTextContent("0");
+  });
+
+  it("says how the cell's batches ended over the last 90 days, and the World's beside the World", async () => {
+    const stats = (approved: number, rejected: number): api.EngineAcceptanceStats => ({
+      jobs: 3, generated: 60, generationFailed: 2, screenedOut: 10, reachedReview: 48, approved, rejected, pending: 0,
+      spentMicros: 4_000_000, acceptanceRate: approved / (approved + rejected), approvedPer20: Math.round((approved / 60) * 200) / 10, microsPerApproved: Math.round(4_000_000 / approved),
+    });
+    acceptanceData = {
+      days: 90, since: "2026-09-05T00:00:00Z", minDecisions: 10, overall: stats(30, 18),
+      worlds: [{ worldKey: "anime", ...stats(30, 18) }],
+      cells: [{ worldKey: "anime", scopeKey: "aot", mechanicKey: "ryo", ...stats(30, 18) }],
+    };
+    renderPanel(inventory([row({ approved: 12 })]));
+    const r = await openCell();
+    const line = await within(r).findByTestId("inventory-acceptance");
+    expect(line).toHaveTextContent("آخر 90 يوم: تقبل \u206663%\u2069 · من كل 20 تطلع 10 · السؤال المعتمد 0.13 ر.س");
+    expect(line).toHaveTextContent("من 60 تولّد: 30 اعتمدته · 18 رفضته · 10 طاح في الفحص · 2 ما تولّد");
+    expect(await screen.findByTestId("engine-world-acceptance")).toHaveTextContent("تقبل");
+  });
+
+  it("shows nothing about acceptance while the engine cannot answer", async () => {
+    renderPanel(inventory([row({ approved: 12 })]));
+    const r = await openCell();
+    expect(within(r).queryByTestId("inventory-acceptance")).toBeNull();
   });
 
   it("shows an empty row as 0, in Western digits like every count", async () => {
