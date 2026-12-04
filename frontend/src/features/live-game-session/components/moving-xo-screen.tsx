@@ -134,14 +134,14 @@ export function MovingXoScreen({
         title={context.title ?? CHALLENGE_NAME}
         aside={
           terminal ? (
-            <span className="inline-flex min-h-9 items-center rounded-full bg-white px-4 text-[15px] font-bold text-[hsl(var(--brand-navy))]">
+            <span className="inline-flex min-h-9 items-center rounded-full bg-white px-4 text-body font-bold text-[hsl(var(--brand-navy))]">
               اكتمل التحدي
             </span>
           ) : (
             <span
               data-testid="moving-xo-active-team"
               data-team-id={view.activeTeamId}
-              className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border-2 border-white bg-[hsl(var(--brand-gold))] px-[18px] text-lg font-extrabold text-[hsl(var(--brand-navy))]"
+              className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border-2 border-white bg-[hsl(var(--brand-gold))] px-[18px] text-lead font-extrabold text-[hsl(var(--brand-navy))]"
             >
               <TeamDot className={activeIdentity.dot} />
               {view.decisivePhase ? "الحسم · " : ""}دور {activeName}
@@ -162,8 +162,8 @@ export function MovingXoScreen({
               STICKER,
             )}
           >
-            <p className="text-lg font-bold">نتيجة التحدي</p>
-            <h2 className="flex items-center gap-3.5 font-display text-4xl font-black leading-snug lg:text-[56px]">
+            <p className="text-lead font-bold">نتيجة التحدي</p>
+            <h2 className="flex items-center gap-3.5 font-display text-display font-black leading-heading">
               {winner && (
                 <TeamDot
                   className={teamIdentityOf(winner.id, teams).dot}
@@ -172,14 +172,14 @@ export function MovingXoScreen({
               )}
               فوز {winner?.name ?? "الفريق"}
             </h2>
-            <p className="text-xl leading-relaxed">
+            <p className="text-h3 leading-prose">
               كمّلوا 3 في صف بعد{" "}
               <span className="akwaan-numeral">
                 {view.successfulMoveCount}
               </span>{" "}
               حركات.
             </p>
-            <p className="inline-flex min-h-12 items-center self-start rounded-full bg-[hsl(var(--brand-navy))] px-5 text-lg font-extrabold text-white">
+            <p className="inline-flex min-h-12 items-center self-start rounded-full bg-[hsl(var(--brand-navy))] px-5 text-lead font-extrabold text-white">
               <span dir="ltr" className="akwaan-numeral me-1.5">
                 +{doubled ? 2 : 1}
               </span>
@@ -201,13 +201,13 @@ export function MovingXoScreen({
                 data-testid="moving-xo-decisive"
                 className="flex flex-col items-start gap-2"
               >
-                <span className="inline-flex min-h-11 -rotate-2 items-center rounded-[14px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 font-display text-2xl font-black shadow-[4px_5px_0_hsl(var(--brand-navy))]">
+                <span className="inline-flex min-h-11 -rotate-2 items-center rounded-[14px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 font-display text-h3 font-black shadow-[4px_5px_0_hsl(var(--brand-navy))]">
                   الحسم!
                 </span>
-                <span className="font-display text-xl font-extrabold">
+                <span className="font-display text-h3 font-extrabold">
                   العلامات ما عاد تنتقل
                 </span>
-                <span className="max-w-xl text-base leading-relaxed text-brand-slate">
+                <span className="max-w-xl text-body leading-prose text-brand-slate">
                   من الحين كل علامة تنحط تبقى في مكانها، وتقدرون تحطون أكثر من
                   3. أول فريق يصف 3 في خط واحد يفوز.
                 </span>
@@ -224,7 +224,7 @@ export function MovingXoScreen({
                   aria-hidden
                   className="size-3 animate-pulse rounded-full bg-[hsl(var(--brand-gold))] motion-reduce:animate-none"
                 />
-                <p className="font-display text-2xl font-extrabold">
+                <p className="font-display text-h3 font-extrabold">
                   نجهّز اللغز الجاي…
                 </p>
               </div>
@@ -232,7 +232,7 @@ export function MovingXoScreen({
 
             {phase === "answering" && view.question && (
               <>
-                <p className="inline-flex min-h-[34px] items-center self-start rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3.5 text-base font-bold">
+                <p className="inline-flex min-h-[34px] items-center self-start rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3.5 text-body font-bold">
                   جاوبوا صح عشان تلعبون حركتكم
                   {holderName && (
                     <span
@@ -258,15 +258,15 @@ export function MovingXoScreen({
                 className="flex flex-col gap-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                  <span className="inline-flex min-h-10 -rotate-3 items-center rounded-[10px] border-[3px] border-brand-navy bg-sem-success px-4 text-lg font-extrabold text-foreground">
+                  <span className="inline-flex min-h-10 -rotate-3 items-center rounded-[10px] border-[3px] border-brand-navy bg-sem-success px-4 text-lead font-extrabold text-foreground">
                     جاوبوا صح
                   </span>
                   {timer}
                 </div>
-                <h2 className="font-display text-4xl font-black leading-normal lg:text-5xl">
+                <h2 className="font-display text-h2 font-black leading-ui lg:text-display">
                   {activeName} يختار خانته
                 </h2>
-                <p className="text-xl leading-relaxed text-brand-slate">
+                <p className="text-h3 leading-prose text-brand-slate">
                   الخانات المتاحة محددة بالذهبي، والاختيار من جوال{" "}
                   {holderName ? (
                     <bdi
@@ -285,11 +285,11 @@ export function MovingXoScreen({
 
             {terminal && view.outcome === "draw" && (
               <div data-testid="moving-xo-draw" className="text-center">
-                <p className="font-display text-5xl font-black">تعادل!</p>
-                <p className="mt-3 text-xl font-semibold text-brand-slate">
+                <p className="font-display text-display font-black">تعادل!</p>
+                <p className="mt-3 text-h3 font-semibold text-brand-slate">
                   امتلت اللوحة وما أحد كمّلها.
                 </p>
-                <p className="mx-auto mt-4 inline-flex min-h-10 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-4 text-base font-bold">
+                <p className="mx-auto mt-4 inline-flex min-h-10 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-4 text-body font-bold">
                   ما فيه نقطة لأي فريق
                 </p>
               </div>
@@ -300,7 +300,7 @@ export function MovingXoScreen({
                 data-testid="moving-xo-neutral-completion"
                 className="text-center"
               >
-                <p className="font-display text-2xl font-extrabold">
+                <p className="font-display text-h3 font-extrabold">
                   {MOVING_XO_CONTENT_EXHAUSTED_COPY}
                 </p>
               </div>
@@ -327,7 +327,7 @@ export function MovingXoScreen({
           />
           <p
             data-testid="moving-xo-board-note"
-            className="max-w-[470px] text-center text-[15px] font-semibold leading-relaxed text-brand-plum"
+            className="max-w-[470px] text-center text-body font-semibold leading-prose text-brand-plum"
           >
             {boardNote}
           </p>
@@ -337,7 +337,7 @@ export function MovingXoScreen({
       <p
         data-testid="moving-xo-status-line"
         role="status"
-        className="text-[17px] font-semibold text-brand-slate"
+        className="text-body font-semibold text-brand-slate"
       >
         {status}
       </p>

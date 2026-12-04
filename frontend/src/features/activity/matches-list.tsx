@@ -103,7 +103,7 @@ export function MatchesList({
                   <div>
                     <span dir="auto">{scoreLine(row)}</span>
                     {row.challengesPlayed > 0 && (
-                      <p className="text-[12px] text-brand-slate">{row.challengesPlayed} تحدي انلعب</p>
+                      <p className="text-caption text-brand-slate">{row.challengesPlayed} تحدي انلعب</p>
                     )}
                   </div>
                 ),
@@ -123,14 +123,14 @@ export function MatchesList({
               {
                 key: "when",
                 header: "البداية",
-                className: "whitespace-nowrap text-[13px]",
+                className: "whitespace-nowrap text-caption",
                 cell: (row) => whenLabel(row.startedAt ?? row.createdAt),
               },
               {
                 key: "technical",
                 header: <span className="sr-only">تفاصيل تقنية</span>,
                 cell: (row) => (
-                  <details className="text-[12px] text-brand-slate">
+                  <details className="text-caption text-brand-slate">
                     <summary className="cursor-pointer select-none whitespace-nowrap">تفاصيل تقنية</summary>
                     <AdminMono className="mt-1 block">{row.matchId}</AdminMono>
                     <AdminMono className="mt-1 block">{row.liveSessionId}</AdminMono>
@@ -161,7 +161,7 @@ function StageCell({ match }: { match: AdminMatch }) {
     <div>
       <span>{stageLabel(match.stage)}</span>
       {match.idleMinutes !== null && (
-        <p className="text-[12px] text-brand-slate">من {durationLabel(match.idleMinutes)}</p>
+        <p className="text-caption text-brand-slate">من {durationLabel(match.idleMinutes)}</p>
       )}
     </div>
   );

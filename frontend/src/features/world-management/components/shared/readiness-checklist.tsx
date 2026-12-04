@@ -55,13 +55,13 @@ export function ReadinessChecklist({
           <li
             key={check.code}
             data-check-state={check.state}
-            className="flex items-start gap-1.5 text-xs leading-5"
+            className="flex items-start gap-1.5 text-caption leading-ui"
           >
             <span
               role="img"
               aria-label={style.label}
               className={cn(
-                "mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-brand-navy",
+                "mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full text-caption font-bold text-brand-navy",
                 style.className,
               )}
             >

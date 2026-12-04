@@ -1,6 +1,18 @@
 import { clsx, type ClassValue } from "clsx"
 import axios from "axios"
-import { twMerge } from "tailwind-merge"
+import { extendTailwindMerge } from "tailwind-merge"
+
+// tailwind-merge does not read tailwind.config.ts. Without this, it reads
+// `text-body` as a colour and `cn("text-body", "text-brand-navy")` silently
+// drops the size. Keep these lists in step with fontSize/lineHeight there.
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      "font-size": [{ text: ["display", "h2", "h3", "lead", "body", "small", "caption", "numeral", "numeral-xl"] }],
+      leading: [{ leading: ["display", "heading", "ui", "prose"] }],
+    },
+  },
+})
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))

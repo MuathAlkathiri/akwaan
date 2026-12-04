@@ -75,7 +75,7 @@ export function PurchasesList({ accountId }: { accountId?: string }) {
             <p className="py-8 text-center text-brand-slate">جاري التحميل…</p>
           ) : (
             <>
-              <p className="text-sm font-semibold" data-testid="sales-total">
+              <p className="text-small font-semibold" data-testid="sales-total">
                 المعروض: {total.count} طلب مدفوع · {sarLabel(total.halalas)}
               </p>
               <AdminTable
@@ -119,14 +119,14 @@ export function PurchasesList({ accountId }: { accountId?: string }) {
                   {
                     key: "when",
                     header: "الوقت",
-                    className: "whitespace-nowrap text-[13px]",
+                    className: "whitespace-nowrap text-caption",
                     cell: (row) => whenLabel(row.fulfilledAt ?? row.createdAt),
                   },
                   {
                     key: "technical",
                     header: <span className="sr-only">تفاصيل تقنية</span>,
                     cell: (row) => (
-                      <details className="text-[12px] text-brand-slate">
+                      <details className="text-caption text-brand-slate">
                         <summary className="cursor-pointer select-none whitespace-nowrap">تفاصيل تقنية</summary>
                         <AdminMono className="mt-1 block">{row.providerPaymentId}</AdminMono>
                         <AdminMono className="mt-1 block">{row.account.accountId}</AdminMono>
@@ -185,7 +185,7 @@ function Filters({
 
 export function AdminsToggle({ checked, onChange }: { checked: boolean; onChange: (value: boolean) => void }) {
   return (
-    <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold">
+    <label className="flex min-h-11 cursor-pointer items-center gap-2 text-small font-semibold">
       <input
         type="checkbox"
         className="size-4 accent-brand-navy"
@@ -216,7 +216,7 @@ export function AccountCell({ account }: { account: ActivityAccount | null }) {
         </AdminStatusChip>
       )}
       {contact && (
-        <p className="text-[13px] text-brand-slate" dir="auto">
+        <p className="text-caption text-brand-slate" dir="auto">
           {contact}
         </p>
       )}
@@ -231,12 +231,12 @@ function AmountCell({ purchase }: { purchase: AdminPurchase }) {
     <div>
       <span className="font-bold">{sarLabel(purchase.amountHalalas)}</span>
       {discounted && (
-        <span className="ms-2 text-[13px] text-brand-slate line-through">
+        <span className="ms-2 text-caption text-brand-slate line-through">
           {sarLabel(purchase.listPriceHalalas!)}
         </span>
       )}
       {purchase.discountCode && (
-        <p className="text-[12px] text-brand-slate">
+        <p className="text-caption text-brand-slate">
           بكود <AdminMono>{purchase.discountCode}</AdminMono>
         </p>
       )}

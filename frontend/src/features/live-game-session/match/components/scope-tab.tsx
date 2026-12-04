@@ -60,8 +60,8 @@ export function ScopeTab({
       className={cn(
         "absolute z-10 m-0 inline-flex max-w-[calc(100%-2rem)] items-center whitespace-nowrap rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[#6A4FC9] font-display font-extrabold text-white",
         compact
-          ? "-top-5 right-4 h-10 gap-2 px-4 text-[17px] shadow-[3px_4px_0_hsl(var(--brand-navy))]"
-          : "-top-[30px] right-11 h-[60px] gap-3 px-[26px] text-[26px] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
+          ? "-top-5 right-4 h-10 gap-2 px-4 text-body shadow-[3px_4px_0_hsl(var(--brand-navy))]"
+          : "-top-[30px] right-11 h-[60px] gap-3 px-[26px] text-h3 shadow-[4px_5px_0_hsl(var(--brand-navy))]",
       )}
     >
       <OrbitMark className={compact ? "size-[19px]" : "size-7"} />

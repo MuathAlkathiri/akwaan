@@ -34,10 +34,10 @@ export function ShopBanner({
         role="status"
         className={`${sticker} flex flex-wrap items-center gap-4 bg-[hsl(var(--brand-gold))]`}
       >
-        <span className="font-display text-2xl font-extrabold">
+        <span className="font-display text-h3 font-extrabold">
           التجربة الحالية بالدعوة
         </span>
-        <span className="flex-1 basis-[26rem] text-[17px] leading-8">
+        <span className="flex-1 basis-[26rem] text-body">
           اللعب الحين بكود دعوة. الشراء ما انفتح للحين، والأسعار تحت عشان
           تعرفها من الحين.
         </span>
@@ -51,10 +51,10 @@ export function ShopBanner({
         role="status"
         className={`${sticker} flex flex-wrap items-center gap-4 bg-[hsl(var(--brand-gold))]`}
       >
-        <span className="font-display text-2xl font-extrabold">
+        <span className="font-display text-h3 font-extrabold">
           الشهر الأول علينا
         </span>
-        <span className="flex-1 basis-[26rem] text-[17px] leading-8">
+        <span className="flex-1 basis-[26rem] text-body">
           كل حساب له <b>3 مباريات ببلاش كل أسبوع</b>
           {freeUntil ? <> لين <b>{freeUntil}</b></> : null}، تتجدد يوم الخميس.
           الشراء ما انفتح للحين، والأسعار تحت عشان تعرفها من الحين.
@@ -72,11 +72,11 @@ export function ShopBanner({
         <div className="flex items-center gap-4">
           <TickDisc />
           <div className="flex flex-col gap-0.5">
-            <span className="font-display text-2xl font-extrabold">
+            <span className="font-display text-h3 font-extrabold">
               تم الدفع
             </span>
             {tokensAdded ? (
-              <span className="text-[17px]">
+              <span className="text-body">
                 انضافت <b>{arabicCount(tokensAdded, ARABIC_NOUNS.match)}</b>{" "}
                 لرصيدك.
               </span>
@@ -85,7 +85,7 @@ export function ShopBanner({
         </div>
         <Link
           href="/"
-          className="inline-flex min-h-14 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-navy))] px-7 font-display text-lg font-extrabold text-white shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+          className="inline-flex min-h-14 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-navy))] px-7 font-display text-lead font-extrabold text-white shadow-[4px_5px_0_hsl(var(--brand-navy))]"
         >
           ابدأ مباراة
         </Link>
@@ -102,10 +102,10 @@ export function ShopBanner({
         <div className="flex flex-1 basis-[32rem] items-start gap-4">
           <WarnDisc />
           <div className="flex flex-col gap-1">
-            <span className="font-display text-2xl font-extrabold">
+            <span className="font-display text-h3 font-extrabold">
               ما وصلنا تأكيد الدفع
             </span>
-            <span className="text-[17px] leading-8">
+            <span className="text-body">
               رصيدك مثل ما هو. إذا انخصم منك المبلغ، المباريات بتنضاف لرصيدك
               تلقائي خلال دقايق. وإذا ما انضافت، كلّمنا على{" "}
               <a
@@ -129,8 +129,8 @@ export function ShopBanner({
       role="status"
       className={`${sticker} flex flex-wrap items-center gap-4 bg-[hsl(var(--brand-purple)/.08)]`}
     >
-      <span className="font-display text-2xl font-extrabold">رصيدك خلص</span>
-      <span className="flex-1 basis-[26rem] text-[17px] leading-8">
+      <span className="font-display text-h3 font-extrabold">رصيدك خلص</span>
+      <span className="flex-1 basis-[26rem] text-body">
         مباراتك محفوظة بعوالمها. اشترِ باقة ونرجّعك لها على طول.
       </span>
     </div>

@@ -30,7 +30,7 @@ export function AccountProfileScreen({ accountId }: { accountId: string }) {
   const viewerId = useOptionalAuth()?.user?.id;
 
   const back = (
-    <Link href="/admin/subscriptions" className="inline-flex min-h-11 items-center text-sm font-bold hover:text-brand-bronze">
+    <Link href="/admin/subscriptions" className="inline-flex min-h-11 items-center text-small font-bold hover:text-brand-bronze">
       → كل المستخدمين
     </Link>
   );
@@ -62,11 +62,11 @@ export function AccountProfileScreen({ accountId }: { accountId: string }) {
         {back}
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="flex flex-wrap items-center gap-3 font-display text-[clamp(28px,4vw,40px)] font-extrabold leading-tight">
+            <h1 className="flex flex-wrap items-center gap-3 font-display text-h2 font-black">
               {account ? accountLabel(account) : "…"}
               {account?.isAdmin && <AdminStatusChip tone="active">أدمن</AdminStatusChip>}
             </h1>
-            <p className="text-[15px] text-brand-slate">
+            <p className="text-body text-brand-slate">
               {contact && (
                 <span dir="auto" className="me-2">
                   {contact}
@@ -110,7 +110,7 @@ export function AccountProfileScreen({ accountId }: { accountId: string }) {
       </section>
 
       <section className="flex flex-col gap-3" aria-labelledby="account-ledger">
-        <h2 id="account-ledger" className="font-display text-xl font-extrabold">
+        <h2 id="account-ledger" className="font-display text-h3 font-extrabold">
           سجل الرصيد
         </h2>
         <AdminCard data-testid="account-ledger">
@@ -125,16 +125,16 @@ export function AccountProfileScreen({ accountId }: { accountId: string }) {
               {movements.map((movement, index) => (
                 <li
                   key={index}
-                  className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-brand-mist py-2.5 text-sm first:border-t-0"
+                  className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-brand-mist py-2.5 text-small first:border-t-0"
                 >
-                  <b dir="ltr" className="akwaan-numeral w-10 text-[15px]">
+                  <b dir="ltr" className="akwaan-numeral w-10 text-body">
                     {movement.delta}
                   </b>
                   <span className="font-bold">{movement.reason}</span>
                   {movement.by && <span className="text-brand-slate">· {movement.by}</span>}
                   {movement.note && <span className="text-brand-slate">· {movement.note}</span>}
                   <span className="ms-auto flex gap-3 text-brand-slate">
-                    {movement.at && <span className="text-[13px]">{whenLabel(movement.at)}</span>}
+                    {movement.at && <span className="text-caption">{whenLabel(movement.at)}</span>}
                     <span>الرصيد {movement.balanceAfter}</span>
                   </span>
                 </li>
@@ -142,20 +142,20 @@ export function AccountProfileScreen({ accountId }: { accountId: string }) {
             </ul>
           )}
           {movements.length === LEDGER_LIMIT && (
-            <p className="mt-2 text-[13px] text-brand-slate">آخر {LEDGER_LIMIT} حركة بس.</p>
+            <p className="mt-2 text-caption text-brand-slate">آخر {LEDGER_LIMIT} حركة بس.</p>
           )}
         </AdminCard>
       </section>
 
       <section className="flex flex-col gap-3" aria-labelledby="account-purchases">
-        <h2 id="account-purchases" className="font-display text-xl font-extrabold">
+        <h2 id="account-purchases" className="font-display text-h3 font-extrabold">
           المشتريات
         </h2>
         <PurchasesList accountId={accountId} />
       </section>
 
       <section className="flex flex-col gap-3" aria-labelledby="account-matches">
-        <h2 id="account-matches" className="font-display text-xl font-extrabold">
+        <h2 id="account-matches" className="font-display text-h3 font-extrabold">
           المباريات
         </h2>
         <MatchesList accountId={accountId} />

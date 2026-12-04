@@ -135,7 +135,7 @@ export function EkshifniRegionEditor({
   if (!src) {
     return (
       <p
-        className="rounded-lg border border-dashed p-4 text-center text-xs text-muted-foreground"
+        className="rounded-lg border border-dashed p-4 text-center text-caption text-muted-foreground"
         data-testid="ekshifni-preview-empty"
       >
         أضف صورة المشهور أولاً لتحديد مواضع الأجزاء عليها.
@@ -198,11 +198,11 @@ export function EkshifniRegionEditor({
                 height: `${box.height * 100}%`,
               }}
             >
-              <span className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-lg font-black text-foreground drop-shadow">
+              <span className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-lead font-black text-foreground drop-shadow">
                 {index + 1}
               </span>
               {active && (
-                <span className="pointer-events-none absolute -top-6 right-0 whitespace-nowrap rounded bg-foreground px-1.5 py-0.5 text-[11px] font-bold text-background">
+                <span className="pointer-events-none absolute -top-6 right-0 whitespace-nowrap rounded bg-foreground px-1.5 py-0.5 text-caption font-bold text-background">
                   {EKSHIFNI_ROLE_LABEL[region.role] ?? region.role}
                 </span>
               )}

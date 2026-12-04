@@ -20,7 +20,7 @@
     border-color: hsl(var(--brand-navy));
     border-radius: 10px;
     background-color: #fff;
-    font-size: 15px;
+    font-size: 1rem; /* `text-body`: admin 15px mapped to body like the rest of admin */
     box-shadow: none;
   }
   .admin-form [data-slot="select-trigger"] {
@@ -651,6 +651,8 @@
   box-shadow: 6px 7px 0 hsl(var(--brand-navy));
 }
 .akwaan-stage-countdown-digits {
+  /* Outside the type scale on purpose: the digits are sized to the box above,
+     which steps by height as well as width. A fluid `numeral` would not fit it. */
   font-size: 3.5rem;
 }
 @media (min-width: 1024px) {

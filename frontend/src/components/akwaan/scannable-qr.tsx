@@ -78,7 +78,7 @@ export function ScannableQr({
           className="sm:max-w-[min(90vw,90vh,32rem)]"
         >
           <DialogHeader>
-            <DialogTitle className="text-center text-base font-black">
+            <DialogTitle className="text-center text-body font-black">
               {enlargedTitle}
             </DialogTitle>
           </DialogHeader>

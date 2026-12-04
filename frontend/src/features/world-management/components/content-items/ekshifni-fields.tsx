@@ -65,13 +65,13 @@ export function EkshifniFields({
     >
       <div>
         <h3 className="font-bold">اكشفني</h3>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-caption text-muted-foreground">
           ستة أجزاء تُكشف فوق صورة المشهور. الأبعاد نسبة من الصورة (بين 0 و 1)
           حتى تظهر نفس المنطقة على الشاشة والجوال. أرقام اللاعبين 1 إلى 6 تتبع
           هذا الترتيب — نوع الجزء لا يظهر لأحد.
         </p>
       </div>
-      <label className="block space-y-1 text-sm">
+      <label className="block space-y-1 text-small">
         <span className="font-semibold">اسم المشهور (الإجابة المستهدفة)</span>
         <Input
           value={value.targetAnswer}
@@ -83,7 +83,7 @@ export function EkshifniFields({
         />
       </label>
 
-      <label className="block space-y-1 text-sm">
+      <label className="block space-y-1 text-small">
         <span className="font-semibold">الإجابات المقبولة</span>
         <Textarea
           rows={3}
@@ -92,7 +92,7 @@ export function EkshifniFields({
           onChange={(event) => onAcceptedAnswersChange(event.target.value)}
           data-testid="ekshifni-accepted-answers"
         />
-        <p className="text-xs text-muted-foreground">
+        <p className="text-caption text-muted-foreground">
           صيغة في كل سطر. تُستخدم لمطابقة الطرق الصحيحة لكتابة اسم المشهور.
         </p>
       </label>
@@ -100,7 +100,7 @@ export function EkshifniFields({
           decimals are checkable but not authorable — a producer needs to see
           that window 1 is actually on the eyes before publishing. */}
       <div className="space-y-2">
-        <p className="text-xs font-bold text-muted-foreground">
+        <p className="text-caption font-bold text-muted-foreground">
           اسحب المربع لتحريكه، واسحب الزوايا لتغيير حجمه.
         </p>
         <EkshifniRegionEditor
@@ -125,7 +125,7 @@ export function EkshifniFields({
       {imageUrl ? (
         <div className="space-y-2" data-testid="ekshifni-runtime-preview">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold text-muted-foreground">
+            <span className="text-caption font-bold text-muted-foreground">
               معاينة اللعب
             </span>
             {value.regions.map((_region, index) => (
@@ -136,7 +136,7 @@ export function EkshifniFields({
                 data-testid={`ekshifni-preview-toggle-${index + 1}`}
                 aria-pressed={previewOpen.includes(index)}
                 className={cn(
-                  "akwaan-numeral size-8 rounded-md border text-sm font-black",
+                  "akwaan-numeral size-8 rounded-md border text-small font-black",
                   previewOpen.includes(index)
                     ? "border-brand-gold bg-brand-gold/20"
                     : "border-border bg-card",
@@ -149,7 +149,7 @@ export function EkshifniFields({
               <button
                 type="button"
                 onClick={() => setPreviewOpen([])}
-                className="text-xs font-bold text-muted-foreground underline"
+                className="text-caption font-bold text-muted-foreground underline"
               >
                 إعادة التغطية
               </button>
@@ -185,7 +185,7 @@ export function EkshifniFields({
             )}
             data-testid={`ekshifni-region-${index + 1}`}
           >
-            <legend className="px-1 text-sm font-bold">
+            <legend className="px-1 text-small font-bold">
               الجزء {index + 1}
             </legend>
             <Input
@@ -205,7 +205,7 @@ export function EkshifniFields({
                   role: event.target.value as EkshifniRegionRole,
                 })
               }
-              className="h-9 rounded-md border bg-background px-2 text-sm"
+              className="h-9 rounded-md border bg-background px-2 text-small"
             >
               {EKSHIFNI_REGION_ROLES.map((role) => (
                 <option key={role} value={role}>
@@ -226,7 +226,7 @@ export function EkshifniFields({
                 ] as const
               ).map(([key, label]) => (
                 <label key={key} className="space-y-1">
-                  <span className="block text-[11px] font-bold text-muted-foreground">
+                  <span className="block text-caption font-bold text-muted-foreground">
                     {label}
                   </span>
                   <Input

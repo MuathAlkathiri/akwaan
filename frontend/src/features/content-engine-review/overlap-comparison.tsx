@@ -115,8 +115,8 @@ function ContentColumn({
       className="min-w-0 space-y-2 rounded-md bg-slate-50 p-3"
       aria-label={title}
     >
-      <h5 className="text-sm font-bold text-foreground">{title}</h5>
-      <dl className="space-y-2 text-xs leading-relaxed">
+      <h5 className="text-small font-bold text-foreground">{title}</h5>
+      <dl className="space-y-2 text-caption leading-prose">
         <div>
           <dt className="font-semibold">السؤال</dt>
           <dd className="whitespace-pre-wrap break-words">
@@ -197,7 +197,7 @@ export function OverlapComparison({
 
   return (
     <>
-      <p className="mb-3 text-xs leading-relaxed text-brand-bronze">
+      <p className="mb-3 text-caption leading-prose text-brand-bronze">
         {proven
           ? "رصد النظام تطابقاً مؤكداً؛ هذا التكرار يمنع الاعتماد."
           : requirement.reasonCode === "UNCERTAIN_FACTUAL_RELATIONSHIP"
@@ -215,7 +215,7 @@ export function OverlapComparison({
       </p>
       {!proven &&
         requirement.reasonCode !== "UNSUPPORTED_MECHANIC_COMPARISON" && (
-          <p className="mb-3 text-xs text-brand-bronze">
+          <p className="mb-3 text-caption text-brand-bronze">
             هذا تحذير يتطلب مراجعة بشرية، وليس تكراراً مؤكداً.
           </p>
         )}
@@ -231,11 +231,11 @@ export function OverlapComparison({
           <ContentColumn title="المحتوى المرجعي" content={reference} />
         ) : (
           <section
-            className="rounded-md bg-slate-50 p-3 text-xs"
+            className="rounded-md bg-slate-50 p-3 text-caption"
             aria-label="المحتوى المرجعي"
             role="status"
           >
-            <h5 className="mb-2 text-sm font-bold">المحتوى المرجعي</h5>
+            <h5 className="mb-2 text-small font-bold">المحتوى المرجعي</h5>
             {reference === undefined ? (
               "جارٍ تحميل المحتوى المرجعي..."
             ) : (
@@ -255,7 +255,7 @@ export function OverlapComparison({
           </section>
         )}
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">
+      <p className="mt-2 text-caption text-muted-foreground">
         تُعرض النسخة الحالية من المرجع؛ يعيد الخادم التحقق من الأدلة عند
         الاعتماد أو إنشاء المسودة.
       </p>

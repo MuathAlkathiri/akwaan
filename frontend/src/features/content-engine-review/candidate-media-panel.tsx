@@ -174,7 +174,7 @@ export function CandidateMediaPanel({
       data-testid="candidate-media-panel"
     >
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <h3 id="candidate-media-heading" className="text-base font-semibold">
+        <h3 id="candidate-media-heading" className="text-body font-semibold">
           وسائط المرشح
         </h3>
         <Badge
@@ -183,14 +183,14 @@ export function CandidateMediaPanel({
         >
           {readiness.ready ? "الوسائط جاهزة" : "الوسائط غير جاهزة"}
         </Badge>
-        <span className="text-xs text-muted-foreground">
+        <span className="text-caption text-muted-foreground">
           مراجعة الوسائط رقم {revision} · منفصلة عن مراجعة النص
         </span>
       </div>
 
       {!readiness.ready && (
         <ul
-          className="mb-3 list-disc space-y-1 ps-5 text-sm text-foreground"
+          className="mb-3 list-disc space-y-1 ps-5 text-small text-foreground"
           data-testid="media-blockers"
         >
           {readiness.blockers.map((finding) => (
@@ -205,7 +205,7 @@ export function CandidateMediaPanel({
       {conflictNotice && (
         <p
           role="alert"
-          className="mb-3 rounded-md bg-brand-gold p-2 text-sm"
+          className="mb-3 rounded-md bg-brand-gold p-2 text-small"
           data-testid="media-conflict-notice"
         >
           {conflictNotice}
@@ -214,7 +214,7 @@ export function CandidateMediaPanel({
 
       {lockedReason && (
         <p
-          className="mb-3 rounded-md bg-muted p-2 text-sm"
+          className="mb-3 rounded-md bg-muted p-2 text-small"
           data-testid="media-locked"
         >
           {lockedReason}
@@ -267,7 +267,7 @@ function VisualCheckNote({
   if (check.status === "leaks") {
     return (
       <p
-        className="mt-1 rounded bg-brand-coral-tint p-1 text-xs font-semibold text-brand-navy"
+        className="mt-1 rounded bg-brand-coral-tint p-1 text-caption font-semibold text-brand-navy"
         data-testid="media-visual-leak"
       >
         تكشف الإجابة{check.evidence ? `: ${check.evidence}` : ""}
@@ -276,7 +276,7 @@ function VisualCheckNote({
   }
   return attached ? (
     <p
-      className="mt-1 text-xs text-brand-navy"
+      className="mt-1 text-caption text-brand-navy"
       data-testid="media-visual-clear"
     >
       فحصناها: ما فيها كتابة تكشف الإجابة. القرار الأخير لك.
@@ -423,7 +423,7 @@ function MediaSlotCard({
       data-testid={`media-slot-${slotKey}`}
     >
       <header className="mb-2 flex flex-wrap items-center gap-2">
-        <span className="font-mono text-sm font-semibold">{slotKey}</span>
+        <span className="font-mono text-small font-semibold">{slotKey}</span>
         {required && gameplay ? (
           <Badge data-testid="media-slot-purpose">وسائط لعب مطلوبة</Badge>
         ) : (
@@ -432,7 +432,7 @@ function MediaSlotCard({
           </Badge>
         )}
         {descriptor && (
-          <span className="text-xs text-muted-foreground">
+          <span className="text-caption text-muted-foreground">
             {descriptor.mediaType === "audio" ? "صوت" : "صورة"}
           </span>
         )}
@@ -444,7 +444,7 @@ function MediaSlotCard({
       {descriptor?.mediaType === "audio" &&
         candidate.authoring?.audioIntent?.slotKey === slotKey && (
           <div
-            className="mb-2 rounded-md bg-muted p-2 text-sm"
+            className="mb-2 rounded-md bg-muted p-2 text-small"
             data-testid="audio-upload-intent"
           >
             <p className="font-semibold">
@@ -453,7 +453,7 @@ function MediaSlotCard({
                 candidate.authoring.audioIntent.subject}
             </p>
             <p>{candidate.authoring.audioIntent.cue}</p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-caption text-muted-foreground">
               {candidate.authoring.audioIntent.sourceContext}
             </p>
           </div>
@@ -462,7 +462,7 @@ function MediaSlotCard({
         candidate.authoring?.mediaIntent?.slotKey === slotKey &&
         Boolean(candidate.authoring.mediaIntent.parts?.length) && (
           <div
-            className="mb-2 rounded-md bg-muted p-2 text-sm"
+            className="mb-2 rounded-md bg-muted p-2 text-small"
             data-testid="image-assembly-intent"
           >
             <p className="font-semibold">أجزاء الصورة المركّبة المطلوبة</p>
@@ -472,7 +472,7 @@ function MediaSlotCard({
               ))}
             </ol>
             <p>{candidate.authoring.mediaIntent.assemblyInstruction}</p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-caption text-muted-foreground">
               ارفع صورة نهائية واحدة بعد مطابقة كل جزء ومراجعة حقوق مصادره.
             </p>
           </div>
@@ -480,14 +480,14 @@ function MediaSlotCard({
 
       {!slot ? (
         <p
-          className="text-sm text-muted-foreground"
+          className="text-small text-muted-foreground"
           data-testid="media-slot-missing"
         >
           لا توجد وسائط لهذه الخانة بعد.
         </p>
       ) : !assetUrl ? (
         <p
-          className="text-sm text-muted-foreground"
+          className="text-small text-muted-foreground"
           data-testid="media-slot-waiting"
         >
           {FAILURE_REASON_LABELS[slot.failureReason ?? ""] ??
@@ -496,7 +496,7 @@ function MediaSlotCard({
       ) : (
         <div className="flex flex-wrap gap-3">
           <MediaPreview url={assetUrl} mediaType={descriptor?.mediaType} />
-          <dl className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5 text-xs">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5 text-caption">
             <dt className="text-muted-foreground">المصدر</dt>
             <dd data-testid="media-slot-provenance">
               {slot.provenance?.acquisition ?? "—"} ·{" "}
@@ -557,7 +557,7 @@ function MediaSlotCard({
       {rightsStatus === "BLOCKED" && (
         <p
           role="alert"
-          className="mt-2 rounded-md bg-destructive-subtle p-2 text-sm text-foreground"
+          className="mt-2 rounded-md bg-destructive-subtle p-2 text-small text-foreground"
           data-testid="media-rights-blocked"
         >
           الحقوق محظورة: مانع صارم للاعتماد. استبدل الوسائط أو صحّح سجل الحقوق
@@ -566,7 +566,7 @@ function MediaSlotCard({
       )}
       {rightsWarning && (
         <p
-          className="mt-2 rounded-md bg-brand-gold p-2 text-sm"
+          className="mt-2 rounded-md bg-brand-gold p-2 text-small"
           data-testid="media-rights-warning"
         >
           {rightsWarning.acknowledged
@@ -578,7 +578,7 @@ function MediaSlotCard({
       {error && (
         <p
           role="alert"
-          className="mt-2 rounded-md bg-destructive-subtle p-2 text-sm text-foreground"
+          className="mt-2 rounded-md bg-destructive-subtle p-2 text-small text-foreground"
           data-testid="media-action-error"
         >
           {error.message}
@@ -589,10 +589,10 @@ function MediaSlotCard({
 
       {!locked && (slot?.suggestions?.length ?? 0) > 0 && (
         <section className="mt-3" data-testid="media-suggestions">
-          <h4 className="mb-1 text-sm font-semibold">
+          <h4 className="mb-1 text-small font-semibold">
             صور مقترحة ({slot?.suggestions?.length})
           </h4>
-          <p className="mb-2 text-xs text-muted-foreground">
+          <p className="mb-2 text-caption text-muted-foreground">
             {assetUrl
               ? "لو الصورة الحالية ما تناسب، اختر وحدة من هذي. الاختيار يلغي اعتماد الصورة الحالية والإقرار بحقوقها."
               : "اختر الصورة اللي تناسب السؤال، وبعدها راجعها واعتمدها."}
@@ -613,17 +613,17 @@ function MediaSlotCard({
                   referrerPolicy="no-referrer"
                   className="h-28 w-full rounded object-cover"
                 />
-                <p className="truncate text-xs" title={suggestion.title}>
+                <p className="truncate text-caption" title={suggestion.title}>
                   {suggestion.title}
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-caption text-muted-foreground">
                   {PROVIDER_LABELS[suggestion.provider] ?? suggestion.provider}{" "}
                   · {suggestion.width}×{suggestion.height}
                 </p>
                 <VisualCheckNote check={suggestion.visualCheck} />
                 {suggestion.provider === "brave-search" && (
                   <p
-                    className="text-xs text-brand-bronze"
+                    className="text-caption text-brand-bronze"
                     data-testid="media-suggestion-web"
                   >
                     من بحث الويب: الترخيص غير معروف، تأكد من المصدر قبل ما
@@ -649,7 +649,7 @@ function MediaSlotCard({
                     href={suggestion.pageUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="text-xs underline"
+                    className="text-caption underline"
                   >
                     المصدر والترخيص
                   </a>
@@ -662,7 +662,7 @@ function MediaSlotCard({
 
       {!locked && descriptor && !uploadSupported && (
         <p
-          className="mt-2 rounded-md bg-muted p-2 text-sm"
+          className="mt-2 rounded-md bg-muted p-2 text-small"
           data-testid="media-slot-unsupported"
         >
           {UNSUPPORTED_REASON_LABELS[
@@ -701,7 +701,7 @@ function MediaSlotCard({
                   : "رفع الصورة"}
             </Button>
             {assetUrl && (
-              <span className="text-xs text-muted-foreground">
+              <span className="text-caption text-muted-foreground">
                 الاستبدال يلغي اعتماد الوسائط والإقرار بالحقوق الحاليين.
               </span>
             )}
@@ -723,10 +723,10 @@ function MediaSlotCard({
           {assetUrl &&
             !(reviewIsCurrent && slot?.review?.status === "rejected") && (
               <fieldset className="space-y-2" disabled={busy}>
-                <legend className="text-sm font-medium">رفض الوسائط</legend>
+                <legend className="text-small font-medium">رفض الوسائط</legend>
                 <select
                   aria-label="سبب الرفض"
-                  className="rounded-md border bg-background px-2 py-1 text-sm"
+                  className="rounded-md border bg-background px-2 py-1 text-small"
                   value={reasonCode}
                   onChange={(event) => setReasonCode(event.target.value)}
                 >
@@ -763,7 +763,7 @@ function MediaSlotCard({
 
       {rightsAckOpen && descriptor && rightsAckRequired && (
         <fieldset className="mt-3 space-y-2" disabled={busy}>
-          <legend className="text-sm font-medium">
+          <legend className="text-small font-medium">
             الإقرار بتحذير الحقوق (اختياري)
           </legend>
           <Textarea

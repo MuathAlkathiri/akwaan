@@ -52,13 +52,13 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
     >
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <header className="akwaan-rise flex flex-col items-center gap-5 rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-5 py-8 text-center shadow-[6px_7px_0_hsl(var(--brand-navy))] sm:px-8 sm:py-10">
-          <p className="font-display inline-flex min-h-14 -rotate-2 items-center rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 text-2xl font-extrabold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] sm:text-[32px]">
+          <p className="font-display inline-flex min-h-14 -rotate-2 items-center rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 text-h2 font-extrabold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))]">
             {tie ? "تعادل!" : "أبطال الأكوان"}
           </p>
           <h1 className="sr-only">انتهت المباراة</h1>
           {/* The winner comes from the Match's own result; nothing is derived
               by comparing the two totals on this screen. */}
-          <p className="font-display inline-flex items-center gap-3 text-3xl font-black text-[hsl(var(--brand-navy))] sm:text-5xl">
+          <p className="font-display inline-flex items-center gap-3 text-h2 font-black text-[hsl(var(--brand-navy))] sm:text-display">
             {winner && !tie && (
               <span
                 aria-hidden
@@ -75,7 +75,7 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
               : `الفائز: ${winner!.name}`}
           </p>
           {tie && result?.tie && (
-            <p className="text-lg font-bold text-brand-slate">
+            <p className="text-lead font-bold text-brand-slate">
               ما أحد غلب أحد. الحسم في المباراة الجاية.
             </p>
           )}
@@ -87,7 +87,7 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
                   key={team.teamId}
                   className="flex min-w-[10rem] flex-col items-center gap-1 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-6 py-4"
                 >
-                  <span className="inline-flex items-center gap-2 text-lg font-bold text-[hsl(var(--brand-navy))]">
+                  <span className="inline-flex items-center gap-2 text-lead font-bold text-[hsl(var(--brand-navy))]">
                     <span
                       aria-hidden
                       className={cn(
@@ -100,7 +100,7 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
                   {/* Gold on the number that won; both, when nobody did. */}
                   <span
                     className={cn(
-                      "akwaan-numeral text-6xl font-bold leading-none sm:text-7xl",
+                      "akwaan-numeral text-display font-bold leading-none",
                       leads
                         ? "text-[#B8892F]"
                         : "text-[hsl(var(--brand-navy))]",
@@ -112,7 +112,7 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
               );
             })}
           </ul>
-          <p className="text-sm font-bold text-brand-slate">
+          <p className="text-small font-bold text-brand-slate">
             <span className="akwaan-numeral">
               {unified.board.completedPositionCount}/
               {unified.board.totalPositionCount}
@@ -123,7 +123,7 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
               challenges, not the points any one of them was decided by. */}
           <p
             data-testid="match-complete-score-meaning"
-            className="text-xs font-bold text-brand-slate"
+            className="text-small font-bold text-brand-slate"
           >
             كل تحدٍّ مكتمل يساوي نقطة واحدة للمباراة
           </p>
@@ -131,13 +131,13 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
             <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
               <Link
                 href="/#worlds"
-                className="font-display inline-flex min-h-[3.75rem] items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-9 text-xl font-extrabold text-[hsl(var(--brand-navy))] no-underline shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5"
+                className="font-display inline-flex min-h-[3.75rem] items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-9 text-h3 font-extrabold text-[hsl(var(--brand-navy))] no-underline shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5"
               >
                 مباراة جديدة
               </Link>
               <Link
                 href="/"
-                className="inline-flex min-h-[3.75rem] items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-8 text-lg font-bold text-[hsl(var(--brand-navy))] no-underline shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5"
+                className="inline-flex min-h-[3.75rem] items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-8 text-lead font-bold text-[hsl(var(--brand-navy))] no-underline shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5"
               >
                 الرئيسية
               </Link>
@@ -150,7 +150,7 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
         <section className="space-y-4" aria-labelledby="match-story-title">
           <h2
             id="match-story-title"
-            className="font-display text-2xl font-extrabold text-[hsl(var(--brand-navy))]"
+            className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]"
           >
             كيف مشت المباراة
           </h2>
@@ -179,18 +179,18 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
                 className="surface-card space-y-3 p-4 sm:p-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="font-display text-xl font-extrabold text-[hsl(var(--brand-navy))]">
+                  <h3 className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
                     {occurrence.worldName ?? "عالم"}
                   </h3>
                   <span
                     data-testid={`complete-world-score-${occurrence.occurrenceIndex}`}
-                    className="akwaan-numeral inline-flex min-h-8 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3 text-base font-extrabold text-[hsl(var(--brand-navy))]"
+                    className="akwaan-numeral inline-flex min-h-8 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3 text-body font-extrabold text-[hsl(var(--brand-navy))]"
                     dir="ltr"
                   >
                     {wins.map((entry) => entry.won).join(" - ")}
                   </span>
                 </div>
-                <p className="inline-flex items-center gap-2 text-base font-bold text-brand-slate">
+                <p className="inline-flex items-center gap-2 text-body font-bold text-brand-slate">
                   {worldWinner ? (
                     <>
                       <span
@@ -219,7 +219,7 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
                           aria-label="مكتمل"
                         />
                       )}
-                      <span className="min-w-0 flex-1 truncate text-sm font-bold text-[hsl(var(--brand-navy))]">
+                      <span className="min-w-0 flex-1 truncate text-small font-bold text-[hsl(var(--brand-navy))]">
                         {position.challengeName}
                       </span>
                       {position.scoreSummary && (
@@ -239,7 +239,7 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
       </div>
 
       {actor === "controller" && (
-        <p className="text-center text-sm font-bold text-brand-slate">
+        <p className="text-center text-small font-bold text-brand-slate">
           لا حاجة لأي إعداد إضافي. المباراة مكتملة ومحفوظة.
         </p>
       )}

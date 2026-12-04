@@ -49,7 +49,7 @@ export function MarhalaFields({
         <p
           role="alert"
           data-testid="marhala-difficulty-unknown"
-          className="flex items-start gap-1.5 text-xs font-medium text-warning"
+          className="flex items-start gap-1.5 text-caption font-medium text-warning"
         >
           <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
           الصعوبة المحفوظة لهذا العنصر غير معروفة، ولا يمكن استخدامه في اللعب.

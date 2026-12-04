@@ -30,7 +30,7 @@ export function ResolutionReveal({
       <h3
         className={cn(
           "break-words font-display font-extrabold",
-          compact ? "text-lg" : "text-xl sm:text-2xl",
+          compact ? "text-lead" : "text-h3",
         )}
       >
         {title}
@@ -49,8 +49,8 @@ export function ResolutionAnswerRow({
 }) {
   return (
     <div className="flex min-w-0 flex-col gap-0.5">
-      <p className="text-[13px] text-brand-slate sm:text-sm">{label}</p>
-      <div className="break-words text-xl font-bold [overflow-wrap:anywhere] sm:text-2xl">
+      <p className="text-small text-brand-slate">{label}</p>
+      <div className="break-words text-h3 font-bold [overflow-wrap:anywhere]">
         {children}
       </div>
     </div>
@@ -73,7 +73,7 @@ export function ResolutionOutcome({
     return (
       <p
         data-outcome-tone="neutral"
-        className="break-words rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3.5 py-2 text-base font-bold"
+        className="break-words rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3.5 py-2 text-body font-bold"
       >
         {children}
       </p>
@@ -83,7 +83,7 @@ export function ResolutionOutcome({
     <p
       data-outcome-tone={tone}
       className={cn(
-        "inline-flex min-h-9 -rotate-3 items-center self-start break-words rounded-[10px] border-[3px] border-brand-navy px-3.5 text-base font-extrabold text-sem-reveal-foreground",
+        "inline-flex min-h-9 -rotate-3 items-center self-start break-words rounded-[10px] border-[3px] border-brand-navy px-3.5 text-body font-extrabold text-sem-reveal-foreground",
         tone === "correct" ? "bg-sem-success" : "bg-sem-error",
       )}
     >

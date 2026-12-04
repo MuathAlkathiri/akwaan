@@ -60,12 +60,12 @@ export function MarhalaResultRecap({
               aria-hidden
             />
             <p
-              className="text-xl font-black text-foreground sm:text-2xl"
+              className="text-h3 font-black text-foreground"
               data-testid="marhala-result-exhausted"
             >
               خلصت الأسئلة الجديدة المتاحة لهذا التحدي
             </p>
-            <p className="text-sm font-bold text-muted-foreground">
+            <p className="text-small font-bold text-muted-foreground">
               لم يصل أي فريق إلى النهاية، ولم تُمنح نقاط لهذا التحدي.
             </p>
           </>
@@ -73,7 +73,7 @@ export function MarhalaResultRecap({
           <>
             <Trophy className="mx-auto size-7 text-brand-gold" aria-hidden />
             <p
-              className="text-2xl font-black text-foreground sm:text-3xl"
+              className="text-h3 font-black text-foreground sm:text-h2"
               data-testid="marhala-result-winner"
             >
               {result.winnerTeamId
@@ -81,7 +81,7 @@ export function MarhalaResultRecap({
                 : "انتهى السباق"}
             </p>
             {details.turnsPlayed !== undefined && (
-              <p className="text-sm font-bold text-muted-foreground">
+              <p className="text-small font-bold text-muted-foreground">
                 بعد{" "}
                 <span className="akwaan-numeral">{details.turnsPlayed}</span>{" "}
                 دوراً على اللوحة
@@ -119,10 +119,10 @@ export function MarhalaResultRecap({
                 identity.border,
               )}
             >
-              <p className={cn("truncate text-sm font-black", identity.text)}>
+              <p className={cn("truncate text-small font-black", identity.text)}>
                 {team.name}
               </p>
-              <p className="inline-flex items-center gap-1 text-xs font-bold text-muted-foreground">
+              <p className="inline-flex items-center gap-1 text-small font-bold text-muted-foreground">
                 {position >= MARHALA_FINISH_POSITION ? (
                   <>
                     <Flag className="size-3.5 text-brand-gold" aria-hidden />
@@ -151,7 +151,7 @@ export function MarhalaResultRecap({
                 <p
                   key={entry.teamId}
                   className={cn(
-                    "inline-flex items-center gap-2 rounded-full border-2 border-brand-navy px-3 py-1 text-sm font-black text-brand-navy",
+                    "inline-flex items-center gap-2 rounded-full border-2 border-brand-navy px-3 py-1 text-small font-black text-brand-navy",
                     entry.points > 0 ? "bg-brand-gold" : "bg-muted",
                   )}
                 >

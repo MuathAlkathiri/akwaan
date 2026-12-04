@@ -16,7 +16,7 @@ export function WorldStats({
   className,
 }: WorldStatsProps) {
   return (
-    <p className={cn("text-xs text-muted-foreground", className)}>
+    <p className={cn("text-caption text-muted-foreground", className)}>
       {variant === "compact" ? (
         <>
           {world.scopeCount} نطاق · {world.challengeConfigurationCount} تحدٍ ·{" "}

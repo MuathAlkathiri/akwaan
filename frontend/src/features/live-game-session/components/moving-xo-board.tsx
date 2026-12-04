@@ -150,7 +150,7 @@ export function MovingXoBoard({
               <span
                 className={cn(
                   "absolute inset-x-0 bottom-1.5 text-center font-bold text-brand-plum",
-                  compact ? "text-[11px]" : "text-[13px]",
+                  "text-small",
                 )}
               >
                 بتنتقل
@@ -207,7 +207,7 @@ export function MovingXoLegend({
     <ul
       data-testid="moving-xo-legend"
       className={cn(
-        "flex list-none flex-wrap items-center justify-center gap-x-[22px] gap-y-1 text-base font-bold text-[hsl(var(--brand-navy))]",
+        "flex list-none flex-wrap items-center justify-center gap-x-[22px] gap-y-1 text-body font-bold text-[hsl(var(--brand-navy))]",
         className,
       )}
     >

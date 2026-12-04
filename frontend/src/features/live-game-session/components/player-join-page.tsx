@@ -228,10 +228,10 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
 
       <Card className="surface-card">
         <CardHeader className="pb-3 text-center">
-          <CardTitle className="font-display text-[26px] font-black text-brand-navy">
+          <CardTitle className="font-display text-h2 font-black text-brand-navy">
             اسمك طال عمرك
           </CardTitle>
-          <p className="text-sm text-brand-slate">
+          <p className="text-small text-brand-slate">
             اكتب اسمك واختر فريقك، وجوالك يتحدّث لحاله مع كل تحدي.
           </p>
         </CardHeader>
@@ -268,7 +268,7 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
                           inputMode="text"
                           maxLength={40}
                           placeholder="مثال: مُعاذ"
-                          className="h-[52px] rounded-[14px] border-[3px] border-brand-navy bg-white text-base font-semibold"
+                          className="h-[52px] rounded-[14px] border-[3px] border-brand-navy bg-white text-body font-semibold"
                           {...field}
                         />
                       </FormControl>
@@ -338,7 +338,7 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
                         errorCode(join.error) === "AVATAR_TAKEN") && (
                         <p
                           role="alert"
-                          className="text-sm font-bold text-foreground"
+                          className="text-small font-bold text-foreground"
                         >
                           أحد سبقك عليها، فاخترنا لك غيرها.
                         </p>
@@ -391,7 +391,7 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
                                 className={cn(
                                   // Neutral cards: the team is its dot and its
                                   // name. Picked is the gold outline.
-                                  "flex min-h-16 cursor-pointer items-center gap-2 rounded-2xl border-[3px] border-brand-navy bg-white px-3 py-3 text-sm font-bold text-brand-navy transition-colors duration-base ease-akwaan",
+                                  "flex min-h-16 cursor-pointer items-center gap-2 rounded-2xl border-[3px] border-brand-navy bg-white px-3 py-3 text-small font-bold text-brand-navy transition-colors duration-base ease-akwaan",
                                   selected &&
                                     "bg-brand-lavender shadow-[3px_4px_0_hsl(var(--brand-navy))] outline outline-[3px] outline-brand-gold",
                                 )}
@@ -410,12 +410,12 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
                                     identity.dot,
                                   )}
                                 />
-                                <span className="min-w-0 flex-1 leading-tight">
+                                <span className="min-w-0 flex-1 leading-heading">
                                   <span className="block break-words">
                                     {team.name}
                                   </span>
                                   {count !== undefined && (
-                                    <span className="mt-0.5 block text-xs font-bold opacity-80">
+                                    <span className="mt-0.5 block text-small font-bold opacity-80">
                                       {count === 0
                                         ? "ما فيه أحد"
                                         : `${count} لاعبين`}
@@ -428,7 +428,7 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
                                   {isSmaller && (
                                     <span
                                       data-smaller-team="true"
-                                      className="mt-1 inline-block rounded-full border-2 border-foreground bg-[hsl(var(--brand-gold))] px-2 py-0.5 text-[11px] font-black text-foreground"
+                                      className="mt-1 inline-block rounded-full border-2 border-foreground bg-[hsl(var(--brand-gold))] px-2 py-0.5 text-small font-black text-foreground"
                                     >
                                       ناقصهم
                                     </span>
@@ -446,7 +446,7 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
               )}
 
               {metadata.data.assignmentPolicy === "host-assigned" && (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-small text-muted-foreground">
                   المضيف يحدد فريقك بعد ما تدخل.
                 </p>
               )}
@@ -466,7 +466,7 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
               <Button
                 type="submit"
                 size="lg"
-                className="h-auto min-h-[3.75rem] w-full rounded-full border-[3px] border-brand-navy bg-brand-gold font-display text-xl font-extrabold text-brand-navy shadow-[5px_6px_0_hsl(var(--brand-navy))] hover:bg-brand-gold"
+                className="h-auto min-h-[3.75rem] w-full rounded-full border-[3px] border-brand-navy bg-brand-gold font-display text-h3 font-extrabold text-brand-navy shadow-[5px_6px_0_hsl(var(--brand-navy))] hover:bg-brand-gold"
                 disabled={join.isPending}
               >
                 <CheckCircle2 className="size-5" aria-hidden />

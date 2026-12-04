@@ -43,7 +43,7 @@ export function LegalShell({
             href={page.href}
             aria-current={page.key === current ? "page" : undefined}
             className={cn(
-              "inline-flex min-h-11 items-center rounded-full border-[3px] border-brand-navy px-5 text-[15px] font-bold text-brand-navy no-underline",
+              "inline-flex min-h-11 items-center rounded-full border-[3px] border-brand-navy px-5 text-body font-bold text-brand-navy no-underline",
               page.key === current ? "bg-brand-gold" : "bg-white",
             )}
           >
@@ -54,15 +54,15 @@ export function LegalShell({
 
       <div className="mt-8 flex flex-col items-start gap-8 lg:flex-row-reverse">
         <aside className="w-full shrink-0 rounded-[20px] border-[3px] border-brand-navy bg-brand-lavender p-5 lg:sticky lg:top-28 lg:w-[280px]">
-          <h2 className="font-display text-lg font-extrabold text-brand-navy">
+          <h2 className="font-display text-lead font-extrabold text-brand-navy">
             في هذي الصفحة
           </h2>
-          <ol className="m-0 mt-3 flex list-none flex-col gap-2 p-0">
+          <ol className="m-0 mt-3 flex list-none flex-col gap-2 p-0 max-lg:gap-0">
             {sections.map((section, index) => (
               <li key={section}>
                 <a
                   href={`#${legalAnchor(index)}`}
-                  className="text-[15px] font-semibold leading-7 text-brand-navy underline-offset-4 hover:underline"
+                  className="text-body font-semibold text-brand-navy underline-offset-4 hover:underline max-lg:flex max-lg:min-h-11 max-lg:items-center"
                 >
                   {index + 1}. {section}
                 </a>
@@ -78,10 +78,10 @@ export function LegalShell({
           )}
         >
           <div className="mx-auto max-w-[760px]">
-            <h1 className="font-display text-3xl font-black text-brand-navy sm:text-[40px]">
+            <h1 className="font-display text-display font-black text-brand-navy">
               {title}
             </h1>
-            <div className="mt-8 space-y-9 text-base leading-[2] text-brand-navy sm:text-[17px]">
+            <div className="mt-8 space-y-9 text-body text-brand-navy">
               {children}
             </div>
           </div>
@@ -103,7 +103,7 @@ export function LegalSection({
 }) {
   return (
     <section id={legalAnchor(index)} className="scroll-mt-28 space-y-3">
-      <h2 className="flex items-baseline gap-3 font-display text-xl font-extrabold text-brand-navy sm:text-2xl">
+      <h2 className="flex items-baseline gap-3 font-display text-h3 font-extrabold text-brand-navy">
         <span aria-hidden className="text-brand-purple">
           {index + 1}
         </span>

@@ -156,10 +156,10 @@ export function MobileGameplayShell({
               className="flex shrink-0 items-center justify-between gap-2 border-b-[3px] border-[hsl(var(--brand-navy))] bg-white px-3 py-2.5"
             >
               <div className="min-w-0">
-                <p className="truncate text-[0.7rem] font-bold text-brand-slate">
+                <p className="truncate text-small font-bold text-brand-slate">
                   {challengeName?.worldName ?? "أكوان"}
                 </p>
-                <p className="truncate font-display text-[15px] font-extrabold leading-tight text-[hsl(var(--brand-navy))]">
+                <p className="truncate font-display text-body font-extrabold text-[hsl(var(--brand-navy))]">
                   {challengeName?.challengeName ?? "المباراة"}
                 </p>
               </div>
@@ -180,7 +180,7 @@ export function MobileGameplayShell({
               <div
                 data-testid="mobile-shell-team"
                 data-team-id={team.id}
-                className="flex items-center justify-center gap-2.5 border-b-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 py-2 font-display text-[17px] font-extrabold text-[hsl(var(--brand-navy))]"
+                className="flex items-center justify-center gap-2.5 border-b-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 py-2 font-display text-body font-extrabold text-[hsl(var(--brand-navy))]"
               >
                 <span
                   aria-hidden
@@ -240,7 +240,7 @@ export function MobileStatus({ phase }: { phase: MobilePhase }) {
       role="status"
       aria-live="polite"
       className={cn(
-        "inline-flex shrink-0 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] px-2.5 py-1 text-[0.7rem] font-bold text-[hsl(var(--brand-navy))]",
+        "inline-flex shrink-0 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] px-2.5 py-1 text-small font-bold text-[hsl(var(--brand-navy))]",
         phase === "action" ? "bg-[hsl(var(--brand-gold))]" : "bg-brand-wash",
       )}
     >

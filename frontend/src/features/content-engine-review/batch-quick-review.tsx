@@ -178,8 +178,8 @@ export function BatchQuickReview({
     <section data-testid="batch-quick-review" className="space-y-4 rounded-xl border bg-card p-4">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold">مراجعة الدفعة</h2>
-          <p className="text-sm text-muted-foreground">
+          <h2 className="text-lead font-bold">مراجعة الدفعة</h2>
+          <p className="text-small text-muted-foreground">
             {ready.length} جاهز للاعتماد
             {marked.length ? ` · ${marked.length} للرفض` : ""}
             {waiting.length ? ` · ${waiting.length} يحتاج صورة أو مراجعة تفصيلية` : ""}
@@ -232,7 +232,7 @@ export function BatchQuickReview({
                 // in red to go upload a picture it does not want and cannot
                 // use, which reads as a blocker on a card that is ready.
                 <div className="space-y-2">
-                  <p className="text-xs text-muted-foreground">ما فيه صورة. اختر وحدة:</p>
+                  <p className="text-caption text-muted-foreground">ما فيه صورة. اختر وحدة:</p>
                   <div className="grid grid-cols-3 gap-1">
                     {suggestions.slice(0, 6).map((suggestion) => (
                       <button
@@ -253,24 +253,24 @@ export function BatchQuickReview({
                     ))}
                   </div>
                   {!suggestions.length && (
-                    <p className="text-xs text-destructive">ما فيه مقترحات نظيفة؛ افتح التفاصيل وارفع صورة.</p>
+                    <p className="text-caption text-destructive">ما فيه مقترحات نظيفة؛ افتح التفاصيل وارفع صورة.</p>
                   )}
                 </div>
               ) : null}
               {isRepeat(candidate) && (
-                <p className="rounded bg-brand-gold-tint px-2 py-1 text-xs font-semibold text-brand-bronze">
+                <p className="rounded bg-brand-gold-tint px-2 py-1 text-caption font-semibold text-brand-bronze">
                   مكرر: هذا السؤال جا في دفعة سابقة وما اعتمدته
                 </p>
               )}
-              <p className="font-semibold leading-snug">{candidate.draft?.prompt?.ar ?? "—"}</p>
-              <p className="rounded bg-muted px-2 py-1 text-sm" data-testid="batch-card-answer">
+              <p className="font-semibold leading-heading">{candidate.draft?.prompt?.ar ?? "—"}</p>
+              <p className="rounded bg-muted px-2 py-1 text-small" data-testid="batch-card-answer">
                 {answerOf(candidate)}
               </p>
               {!eligible && !isRejected && picture && reasons.length > 0 && (
-                <p className="text-xs text-brand-bronze">{reasons[0]}</p>
+                <p className="text-caption text-brand-bronze">{reasons[0]}</p>
               )}
               {result && (
-                <p className={`text-xs ${result.outcome === "failed" ? "text-destructive" : "text-brand-navy"}`}>
+                <p className={`text-caption ${result.outcome === "failed" ? "text-destructive" : "text-brand-navy"}`}>
                   {result.outcome === "approved" ? "تم الاعتماد والنشر" : result.outcome === "rejected" ? "تم الرفض" : `فشل: ${result.note}`}
                 </p>
               )}
@@ -287,7 +287,7 @@ export function BatchQuickReview({
                   {isRejected && (
                     <select
                       aria-label="سبب الرفض"
-                      className="rounded-md border bg-background px-1 py-1 text-xs"
+                      className="rounded-md border bg-background px-1 py-1 text-caption"
                       disabled={busy}
                       value={rejected.get(candidate.candidateId)}
                       onChange={(event) => setReason(candidate.candidateId, event.target.value)}
@@ -302,13 +302,13 @@ export function BatchQuickReview({
                 </div>
                 <button
                   type="button"
-                  className="text-xs text-muted-foreground underline"
+                  className="text-caption text-muted-foreground underline"
                   onClick={() => onOpenDetail(candidate.candidateId)}
                 >
                   تفاصيل
                 </button>
               </div>
-              {running === candidate.candidateId && <p className="text-xs text-muted-foreground">جارٍ…</p>}
+              {running === candidate.candidateId && <p className="text-caption text-muted-foreground">جارٍ…</p>}
             </article>
           );
         })}

@@ -141,7 +141,7 @@ export function DiscountCodesScreen() {
           </div>
 
           {codes.isPending ? (
-            <p className="py-8 text-center text-[15px] text-brand-slate">
+            <p className="py-8 text-center text-body text-brand-slate">
               جاري التحميل…
             </p>
           ) : (
@@ -162,7 +162,7 @@ export function DiscountCodesScreen() {
                     <>
                       <AdminMono>{code.code}</AdminMono>
                       {code.note && (
-                        <div className="max-w-56 truncate text-[13px] text-brand-slate">
+                        <div className="max-w-56 truncate text-caption text-brand-slate">
                           {code.note}
                         </div>
                       )}
@@ -429,7 +429,7 @@ function NewCodeDrawer({
         </AdminFieldGrid>
 
         <div className="flex flex-col gap-2">
-          <span className="text-sm font-bold" id="packs-label">
+          <span className="text-small font-bold" id="packs-label">
             الباقات
           </span>
           <div
@@ -474,7 +474,7 @@ function NewCodeDrawer({
       {create.isError && (
         <div
           role="alert"
-          className="mb-2 rounded-xl border-2 border-brand-navy bg-brand-coral-tint px-4 py-3 text-[15px] font-bold"
+          className="mb-2 rounded-xl border-2 border-brand-navy bg-brand-coral-tint px-4 py-3 text-body font-bold"
         >
           ما انحفظ. يمكن الكود موجود من قبل.
         </div>
@@ -498,7 +498,7 @@ function PackChip({
       aria-pressed={selected}
       onClick={onClick}
       className={cn(
-        "min-h-11 rounded-full border-2 border-brand-navy px-4 text-sm font-bold text-brand-navy transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple",
+        "min-h-11 rounded-full border-2 border-brand-navy px-4 text-small font-bold text-brand-navy transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple",
         selected ? "bg-brand-gold" : "bg-white hover:bg-brand-lavender",
       )}
     >

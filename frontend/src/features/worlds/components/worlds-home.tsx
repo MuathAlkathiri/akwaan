@@ -180,7 +180,7 @@ export function WorldsHome() {
                     اختر عوالمك
                   </h2>
                 </SectionTag>
-                <p className="text-center text-lg text-brand-slate">
+                <p className="text-center text-lead text-brand-slate">
                   اختر 3 عوالم، والترتيب اللي تختاره هو ترتيب اللعب.
                 </p>
               </div>
@@ -250,7 +250,7 @@ export function WorldsHome() {
                         <SectionTag
                           tone="white"
                           tilt={-1.5}
-                          className="min-h-14 px-6 text-[24px] sm:text-[28px]"
+                          className="min-h-14 px-6 text-h3"
                         >
                           <h3 className="m-0 font-[inherit]">العوالم القادمة</h3>
                         </SectionTag>
@@ -291,23 +291,27 @@ export function WorldsHome() {
 
 function AkwaanHero() {
   return (
-    <section className="relative z-10 flex flex-wrap items-center justify-between gap-x-14 gap-y-12 px-4 pb-10 pt-10 sm:px-8 lg:pb-16 lg:pt-16">
+    // One block in the middle, not two columns pushed to opposite edges: with
+    // `justify-between` on a 1440px container the headline and the logo sat
+    // ~400px apart, and once the type scale shrank the headline the gap read
+    // as a hole in the page.
+    <section className="relative z-10 mx-auto flex w-full max-w-[68rem] flex-wrap items-center justify-center gap-x-16 gap-y-12 px-4 pb-2 pt-6 sm:px-8 lg:pb-4">
       {/* Right column. Its inline padding lines the headline up with the header
           logo's edge above it, which is the one alignment the eye checks on a
           page this sparse. */}
       <div className="flex max-w-[37.5rem] flex-1 basis-[28.75rem] flex-col items-start ps-2.5">
-        <h1 className="font-display text-[2.75rem] font-black leading-[1.3] text-[hsl(var(--brand-navy))] sm:text-[3.5rem] lg:text-[4.125rem]">
+        <h1 className="font-display text-display font-black text-[hsl(var(--brand-navy))]">
           {/* The numeral is set in the body face on purpose: the display face
               draws Arabic beautifully and Western digits stiffly, and this
               digit is the first thing on the page. */}
           <span className="font-body font-bold">3</span> عوالم مختلفة
           <br />
-          <span className="text-[0.82em] text-[hsl(var(--brand-purple))]">
+          <span className="text-[hsl(var(--brand-purple))]">
             منافسة واحدة
           </span>
         </h1>
 
-        <p className="mt-7 max-w-[35rem] text-lg leading-[1.8] text-brand-slate sm:text-[23px]">
+        <p className="mt-7 max-w-[35rem] text-lead text-brand-slate">
           مو مجرد أسئلة، كل عالم له تحديه الخاص.{" "}
           <b className="font-bold text-[hsl(var(--brand-navy))]">
             شاشة وحدة للكل
@@ -504,7 +508,7 @@ function HowToPlaySection() {
           >
             <span
               className={cn(
-                "inline-grid size-13 place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] text-2xl font-extrabold",
+                "inline-grid size-13 place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] text-h3 font-extrabold",
                 step.tone === "gold"
                   ? "bg-[hsl(var(--brand-gold))] text-[hsl(var(--brand-navy))]"
                   : "bg-[hsl(var(--brand-purple))] text-brand-paper",
@@ -512,10 +516,10 @@ function HowToPlaySection() {
             >
               {index + 1}
             </span>
-            <span className="font-display text-[22px] font-extrabold text-[hsl(var(--brand-navy))]">
+            <span className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
               {step.title}
             </span>
-            <span className="text-base leading-[1.8] text-[#3D3A5C]">
+            <span className="text-body text-[#3D3A5C]">
               {step.body}
             </span>
           </li>
@@ -575,12 +579,12 @@ function WorldSelectCard({
               style={{ transform: "rotate(12deg)" }}
               className={cn(
                 "absolute -right-4 top-10 z-10 inline-flex min-h-9 items-baseline gap-1.5",
-                "whitespace-nowrap rounded-xl bg-white px-3.5 pt-1 text-[13px] font-bold",
+                "whitespace-nowrap rounded-xl bg-white px-3.5 pt-1 text-small font-bold",
                 "text-[hsl(var(--brand-navy))]",
                 STICKER.small,
               )}
             >
-              <span className="text-[18px] font-extrabold akwaan-numeral">
+              <span className="text-lead font-extrabold akwaan-numeral">
                 {remaining}
               </span>
               سؤال
@@ -589,7 +593,7 @@ function WorldSelectCard({
 
           {/* Selection order, on the opposite corner from the count. */}
           {selected && order && (
-            <span className="absolute -top-1 left-2 z-10 grid size-9 place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-display text-base font-extrabold text-[hsl(var(--brand-navy))]">
+            <span className="absolute -top-1 left-2 z-10 grid size-9 place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-display text-body font-extrabold text-[hsl(var(--brand-navy))]">
               {order}
             </span>
           )}
@@ -602,7 +606,7 @@ function WorldSelectCard({
           row. A two-line name used to push its own pill down and the row read
           as though it had been dropped. */}
       <div className="flex min-h-[4.5rem] flex-col items-center gap-1.5 text-center">
-        <span className="font-display text-[22px] font-extrabold text-[hsl(var(--brand-navy))]">
+        <span className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
           {world.name}
         </span>
         {signature && <ChallengePill>{signature}</ChallengePill>}
@@ -641,7 +645,7 @@ function WorldCardScopes({
     .filter((scope) => selectedScopeIds.includes(scope.id))
     .map((scope) => scope.name);
   return (
-    <span className="line-clamp-2 px-1 text-xs font-bold leading-5 text-muted-foreground">
+    <span className="line-clamp-2 px-1 text-small font-bold text-muted-foreground">
       {names.length ? names.join("، ") : `${selectedScopeIds.length} نطاقات`}
     </span>
   );
@@ -674,10 +678,10 @@ function ComingSoonCard({
         )}
       </span>
       <span className="flex min-w-0 flex-1 flex-col items-start gap-2">
-        <span className="font-display text-xl font-extrabold text-[hsl(var(--brand-navy))]">
+        <span className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
           {world.name}
         </span>
-        <span className="inline-flex min-h-6 items-center rounded-full bg-brand-wash px-2.5 text-xs font-bold text-brand-plum">
+        <span className="inline-flex min-h-6 items-center rounded-full bg-brand-wash px-2.5 text-small font-bold text-brand-plum">
           قريبًا
         </span>
       </span>
@@ -737,7 +741,7 @@ function WorldSelectionSidebar({
       aria-label="العوالم المختارة"
     >
       <div className="flex flex-wrap items-center gap-x-[18px] gap-y-3.5">
-        <span className="inline-flex items-baseline gap-2 font-display text-xl font-extrabold text-[hsl(var(--brand-navy))]">
+        <span className="inline-flex items-baseline gap-2 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
           عوالمك{" "}
           {/* Written tight, as «0/3». The mockup spaces the slash out, but a
               test has long pinned this counter as one string, and the spacing
@@ -745,7 +749,7 @@ function WorldSelectionSidebar({
               than two spaces. */}
           <span
             dir="ltr"
-            className="font-body text-base font-bold akwaan-numeral text-brand-slate"
+            className="font-body text-body font-bold akwaan-numeral text-brand-slate"
           >
             {selectedCount}/{OCCURRENCE_COUNT}
           </span>
@@ -760,14 +764,14 @@ function WorldSelectionSidebar({
               <li key={occurrence.occurrenceIndex}>
                 {world ? (
                   <span className="inline-flex min-h-14 items-center gap-2.5 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white py-0 pe-4 ps-2.5">
-                    <span className="grid size-[1.625rem] shrink-0 place-items-center rounded-full bg-[hsl(var(--brand-navy))] text-[13px] font-extrabold text-white">
+                    <span className="grid size-[1.625rem] shrink-0 place-items-center rounded-full bg-[hsl(var(--brand-navy))] text-small font-extrabold text-white">
                       {index + 1}
                     </span>
                     <button
                       type="button"
                       onClick={() => onEdit(world, occurrence.occurrenceIndex)}
                       aria-label={`تعديل ${world.name}`}
-                      className="whitespace-nowrap text-base font-bold text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:underline"
+                      className="whitespace-nowrap text-body font-bold text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:underline"
                     >
                       {world.name}
                     </button>
@@ -777,10 +781,10 @@ function WorldSelectionSidebar({
                      slots read as three places rather than as one control
                      that has not been used yet. */
                   <span className="inline-flex min-h-14 items-center gap-2.5 rounded-2xl border-[3px] border-dashed border-brand-dash px-4 text-brand-plum">
-                    <span className="grid size-[1.625rem] shrink-0 place-items-center rounded-full bg-brand-dash text-[13px] font-extrabold text-[hsl(var(--brand-navy))]">
+                    <span className="grid size-[1.625rem] shrink-0 place-items-center rounded-full bg-brand-dash text-small font-extrabold text-[hsl(var(--brand-navy))]">
                       {index + 1}
                     </span>
-                    <span className="whitespace-nowrap text-[15px] font-semibold">
+                    <span className="whitespace-nowrap text-body font-semibold">
                       {index === selectedCount ? "اختر العالم الجاي" : "فاضي"}
                     </span>
                   </span>
@@ -796,7 +800,7 @@ function WorldSelectionSidebar({
           data-testid="worlds-home-start"
           disabled={!ready || submitting}
           onClick={onStart}
-          className="min-h-[3.375rem] px-7 text-[17px] sm:min-h-[3.375rem] sm:text-[17px]"
+          className="min-h-[3.375rem] px-7 text-body sm:min-h-[3.375rem]"
         >
           {/* The disabled label counts down rather than scolding. "باقي عالم
               واحد" tells the player what to do next; "اختر 3 عوالم" repeats
@@ -815,7 +819,7 @@ function WorldSelectionSidebar({
           <p
             role="alert"
             data-testid="worlds-home-start-error"
-            className="max-w-[18rem] text-[0.7rem] font-bold leading-5 text-foreground"
+            className="max-w-[18rem] text-small font-bold text-foreground"
           >
             {draft.issue.message}
           </p>
@@ -876,7 +880,7 @@ function WorldScopeFocusMode({
               type="button"
               onClick={onBack}
               className={cn(
-                "inline-flex min-h-11 items-center gap-2 rounded-[14px] bg-white px-4 text-[15px] font-bold text-[hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))]",
+                "inline-flex min-h-11 items-center gap-2 rounded-[14px] bg-white px-4 text-body font-bold text-[hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))]",
                 STICKER.small,
               )}
             >
@@ -887,14 +891,14 @@ function WorldScopeFocusMode({
               ref={headingRef}
               id="scope-focus-title"
               tabIndex={-1}
-              className="font-display text-[30px] font-black leading-[1.35] text-[hsl(var(--brand-navy))] outline-none sm:text-[44px]"
+              className="font-display text-h2 font-black text-[hsl(var(--brand-navy))] outline-none"
             >
               اختر نطاقات{" "}
               <span className="text-[hsl(var(--brand-purple))]">
                 {state.world.name}
               </span>
             </h1>
-            <p className="text-base leading-[1.8] text-brand-slate sm:text-[19px]">
+            <p className="text-lead text-brand-slate">
               حدد النطاقات اللي تبغون تدخل في المباراة.
             </p>
           </header>
@@ -944,12 +948,12 @@ function WorldScopeFocusMode({
                         <span
                           dir="auto"
                           data-testid="scope-name-overlay"
-                          className="font-display text-lg font-extrabold sm:text-[21px]"
+                          className="font-display text-h3 font-extrabold"
                         >
                           {scope.name}
                         </span>
                         {scope.readyContentItemCount > 0 && (
-                          <span className="whitespace-nowrap text-sm font-semibold text-brand-slate">
+                          <span className="whitespace-nowrap text-small font-semibold text-brand-slate">
                             <span className="font-extrabold text-[hsl(var(--brand-navy))]">
                               {scope.readyContentItemCount}
                             </span>{" "}
@@ -961,7 +965,7 @@ function WorldScopeFocusMode({
                         <span
                           aria-hidden
                           className={cn(
-                            "akwaan-soft-pop absolute -left-3.5 -top-3.5 grid size-[46px] -rotate-[8deg] place-items-center rounded-full bg-[hsl(var(--brand-gold))] text-xl font-extrabold",
+                            "akwaan-soft-pop absolute -left-3.5 -top-3.5 grid size-[46px] -rotate-[8deg] place-items-center rounded-full bg-[hsl(var(--brand-gold))] text-h3 font-extrabold",
                             STICKER.small,
                           )}
                         >
@@ -974,7 +978,7 @@ function WorldScopeFocusMode({
               })}
             </ul>
           ) : (
-            <p className="rounded-[22px] border-2 border-dashed border-brand-dash bg-white p-10 text-center text-sm leading-6 text-brand-slate">
+            <p className="rounded-[22px] border-2 border-dashed border-brand-dash bg-white p-10 text-center text-small text-brand-slate">
               ما فيه نطاقات جاهزة في هالعالم للحين.
             </p>
           )}
@@ -1019,16 +1023,16 @@ function WorldScopeFocusMode({
             </svg>
             <WorldDisc world={state.world} className="relative w-full" />
           </div>
-          <h2 className="font-display text-xl font-extrabold text-[hsl(var(--brand-navy))] lg:text-[28px]">
+          <h2 className="font-display text-h2 font-extrabold text-[hsl(var(--brand-navy))]">
             {state.world.name}
           </h2>
           {signature && <ChallengePill>{signature}</ChallengePill>}
           <div className="flex flex-col items-center gap-2.5 lg:mt-2">
             <span
               data-testid="scope-count"
-              className="text-[17px] font-bold text-[hsl(var(--brand-navy))]"
+              className="text-body font-bold text-[hsl(var(--brand-navy))]"
             >
-              <span className="text-[22px] font-extrabold">
+              <span className="text-h3 font-extrabold">
                 {selectedScopeIds.length}
               </span>{" "}
               من {SCOPES_PER_OCCURRENCE} مختارة
@@ -1050,7 +1054,7 @@ function WorldScopeFocusMode({
           <GoldPill
             disabled={!complete}
             onClick={onConfirm}
-            className="w-full px-4 text-[19px] shadow-[5px_6px_0_hsl(var(--brand-navy))] sm:min-h-[62px] sm:text-xl lg:mt-2"
+            className="w-full px-4 shadow-[5px_6px_0_hsl(var(--brand-navy))] sm:min-h-[62px] lg:mt-2"
           >
             تأكيد النطاقات
           </GoldPill>
@@ -1099,8 +1103,8 @@ export function EmptyWorlds({
 }) {
   return (
     <div className="rounded-3xl border bg-card p-10 text-center">
-      <p className="text-lg font-black">لا توجد عوالم متاحة بعد</p>
-      <p className="mt-2 text-sm text-muted-foreground">
+      <p className="text-lead font-black">لا توجد عوالم متاحة بعد</p>
+      <p className="mt-2 text-small text-muted-foreground">
         سيظهر هنا كل عالم فور تفعيله.
       </p>
     </div>

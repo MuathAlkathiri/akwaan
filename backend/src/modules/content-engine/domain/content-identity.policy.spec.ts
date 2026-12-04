@@ -1108,3 +1108,62 @@ describe('ContentIdentityPolicy (Slice 2B Hardening)', () => {
     expect(comp.dimensions.cognitiveTask).toBe('MISMATCH');
   });
 });
+
+/**
+ * Staging job 6b12d060… flagged 20 sourced «مين أقرب» prices as overlapping
+ * one another: one template wording, twenty different records. For these
+ * items the identity is the dataset record, not the wording.
+ */
+describe('ContentIdentityPolicy: sourced-number items are their record', () => {
+  const sourced = (
+    subject: string,
+    value: number,
+    prompt = 'كم سعر هذي السيارة في متجر اللعبة؟',
+  ): RawContentItemInput => ({
+    prompt: `${prompt} (${subject})`,
+    familyKey: 'gameplay-numbers',
+    scopeKey: 'gta',
+    answerPayload: { mode: ChallengeAnswerMode.CLOSEST, correctValue: value },
+    metadata: {
+      entityId: `composed:numbers:gta:gta-online:store_price:${subject.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+    },
+  } as RawContentItemInput);
+  const compare = (a: RawContentItemInput, b: RawContentItemInput) =>
+    compareContentIdentities(extractContentIdentity(a), extractContentIdentity(b));
+
+  it('different records under one template are distinct, with nothing to acknowledge', () => {
+    const result = compare(sourced('Coquette', 138_000), sourced('Massacro', 275_000));
+    expect(result.result).toBe('DISTINCT');
+    expect(result.reasonCode).toBe('DISTINCT_SOURCED_RECORD');
+    // Same value, different vehicle is still a different question.
+    expect(compare(sourced('Coquette', 138_000), sourced('Banshee', 138_000)).result).toBe('DISTINCT');
+  });
+
+  it('the same record, reworded, is a duplicate', () => {
+    const result = compare(
+      sourced('Coquette', 138_000),
+      sourced('Coquette', 138_000, 'بكم تشتري هالسيارة من Legendary Motorsport؟'),
+    );
+    expect(result.result).toBe('DUPLICATE');
+    expect(result.reasonCode).toBe('SAME_SOURCED_RECORD');
+  });
+
+  it('an older model-written item about another vehicle is distinct; one naming the same vehicle is not', () => {
+    const old = (prompt: string): RawContentItemInput => ({
+      prompt,
+      familyKey: 'gameplay-numbers',
+      scopeKey: 'gta',
+      answerPayload: { mode: ChallengeAnswerMode.CLOSEST, correctValue: 138_000 },
+    } as RawContentItemInput);
+    const other = compare(sourced('Coquette', 138_000), old('كم سعر Banshee في GTA Online؟'));
+    expect(other.result).toBe('DISTINCT');
+    expect(other.reasonCode).toBe('DISTINCT_SOURCED_RECORD');
+    // Naming the same vehicle hands it back to the ordinary comparison.
+    const same = compare(
+      sourced('Coquette', 138_000),
+      old('كم سعر هذي السيارة في متجر اللعبة؟ (Coquette)'),
+    );
+    expect(same.reasonCode).not.toBe('DISTINCT_SOURCED_RECORD');
+    expect(same.result).toBe('DUPLICATE');
+  });
+});

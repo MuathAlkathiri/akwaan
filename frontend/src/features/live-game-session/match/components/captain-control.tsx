@@ -86,7 +86,7 @@ export function CaptainControl({ compact = false }: { compact?: boolean }) {
               <div key={team.id}>
                 <label
                   htmlFor={`match-captain-${team.id}`}
-                  className="mb-1.5 flex items-center gap-2 text-sm font-black"
+                  className="mb-1.5 flex items-center gap-2 text-small font-black"
                 >
                   <span
                     className={`size-3 rounded-full ${teamIdentityOf(team.id, snapshot.teams).dot}`}
@@ -109,7 +109,7 @@ export function CaptainControl({ compact = false }: { compact?: boolean }) {
                       ),
                     )
                   }
-                  className="bg-background focus-visible:ring-ring h-11 w-full rounded-[12px] border px-3 text-base font-bold focus-visible:ring-2 focus-visible:outline-none disabled:opacity-60"
+                  className="bg-background focus-visible:ring-ring h-11 w-full rounded-[12px] border px-3 text-body font-bold focus-visible:ring-2 focus-visible:outline-none disabled:opacity-60"
                 >
                   <option value="">بدون قائد</option>
                   {side.map((person) => (
@@ -120,7 +120,7 @@ export function CaptainControl({ compact = false }: { compact?: boolean }) {
                     </option>
                   ))}
                 </select>
-                <p className="text-muted-foreground mt-1.5 text-xs font-bold">
+                <p className="text-muted-foreground mt-1.5 text-small font-bold">
                   بدون قائد = تناوب تلقائي بين لاعبي الفريق. تقدر تختار لاعبًا
                   غير متصل، وبيستلم أول ما يرجع جهازه.
                 </p>

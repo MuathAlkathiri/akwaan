@@ -126,7 +126,7 @@ describe("the phone is a decision controller", () => {
     renderPhone();
     const card = screen.getByTestId("top5-current-card");
     expect(card).toHaveTextContent("ألان شيرر");
-    expect(card.className).toContain("text-3xl");
+    expect(card.className).toContain("text-h2");
   });
 
   it("offers exactly two peer decisions in the thumb area", () => {
@@ -256,7 +256,7 @@ describe("the host is untouched", () => {
     renderHost();
     expect(screen.getByTestId("top5-panel")).toHaveTextContent("توب 5");
     expect(screen.getByTestId("top5-current-card").className).toContain(
-      "lg:text-[56px]",
+      "text-display",
     );
     expect(screen.getAllByTestId(/^top5-team-cards-/)).toHaveLength(2);
   });

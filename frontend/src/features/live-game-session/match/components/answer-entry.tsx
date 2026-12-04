@@ -59,7 +59,7 @@ export function AnswerEntry({
         autoComplete="off"
         disabled={disabled}
         data-testid={inputTestId}
-        className="min-h-[60px] min-w-0 flex-1 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-center text-[19px] font-bold text-[hsl(var(--brand-navy))] placeholder:text-brand-dash focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-gold))] disabled:opacity-60"
+        className="min-h-[60px] min-w-0 flex-1 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-center text-lead font-bold text-[hsl(var(--brand-navy))] placeholder:text-brand-dash focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-gold))] disabled:opacity-60"
       />
       {mic && mic !== "unsupported" && (
         <button
@@ -102,7 +102,7 @@ export function AnswerListeningPill({ className }: { className?: string }) {
       role="status"
       data-testid="answer-listening"
       className={cn(
-        "inline-flex min-h-[30px] items-center gap-2 self-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 text-[13px] font-bold text-[hsl(var(--brand-navy))]",
+        "inline-flex min-h-[30px] items-center gap-2 self-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 text-small font-bold text-[hsl(var(--brand-navy))]",
         className,
       )}
     >
@@ -141,7 +141,7 @@ export function AnswerNote({
       role="status"
       data-tone={tone}
       className={cn(
-        "rounded-[14px] border-2 border-[hsl(var(--brand-navy))] px-3.5 py-2 text-center text-sm font-bold leading-relaxed text-[hsl(var(--brand-navy))]",
+        "rounded-[14px] border-2 border-[hsl(var(--brand-navy))] px-3.5 py-2 text-center text-small font-bold leading-prose text-[hsl(var(--brand-navy))]",
         tone === "rejected" ? "bg-destructive-subtle" : "bg-brand-lavender",
         className,
       )}

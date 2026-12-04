@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'fs';
 import { dirname, join, resolve } from 'path';
 import { Injectable, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import type { FactVerificationResult } from '../domain/fact-verification.types';
 import {
   planSourcedNumberItem,
   settleSourcedNumberPrompt,
@@ -9,6 +10,8 @@ import {
   sourcedNumberClaim,
   sourcedNumberFamilyOf,
   usableSourcedRecords,
+  verifySourcedNumber,
+  type SourcedNumberStamp,
   type SourcedNumberPlan,
   type SourcedNumberRecord,
 } from '../domain/sourced-numbers';
@@ -81,6 +84,31 @@ export class SourcedNumberQuestionService {
       else unplanned.push(ordinal);
     });
     return { plans, unplanned };
+  }
+
+  /**
+   * The fact check for a candidate built from a dataset record: the record is
+   * the evidence (see `verifySourcedNumber`). `null` for any other candidate.
+   */
+  verify(candidate: {
+    authoring?: unknown;
+    draft?: unknown;
+    factualClaims?: readonly string[] | null;
+  }): FactVerificationResult | null {
+    const stamp = (
+      candidate.authoring as { sourcedNumber?: SourcedNumberStamp } | null
+    )?.sourcedNumber;
+    if (!stamp?.dataset) return null;
+    return verifySourcedNumber({
+      stamp,
+      correctValue: (
+        candidate.draft as { answerPayload?: { correctValue?: unknown } } | null
+      )?.answerPayload?.correctValue,
+      claim:
+        candidate.factualClaims?.[0] ??
+        `${stamp.subject} — ${stamp.metric} in ${stamp.game}: ${stamp.value}`,
+      records: this.records(stamp.dataset),
+    });
   }
 
   brief(plan: SourcedNumberPlan): string {
