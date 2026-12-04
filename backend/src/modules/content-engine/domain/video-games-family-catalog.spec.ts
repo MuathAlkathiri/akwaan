@@ -247,6 +247,9 @@ describe('approved Video Games family catalogs', () => {
     for (const [scope, familyKey] of [
       ['call-of-duty', 'gameplay-numbers'],
       ['fifa', 'igs-total'],
+      // Scope close 2026-12-05: no sourced dataset; balance values change
+      // every Season, so the model would answer from memory.
+      ['marvel-rivals', 'gameplay-numbers'],
     ]) {
       const source = `${BASE}/${scope}/KNOWLEDGE.md`;
       const families = parseFamilyBlock(
@@ -277,7 +280,6 @@ describe('approved Video Games family catalogs', () => {
       'call-of-duty': ['gameplay-numbers'],
       gta: ['gameplay-numbers'],
       'god-of-war': ['gameplay-numbers'],
-      'marvel-rivals': ['gameplay-numbers'],
       valorant: ['gameplay-numbers'],
       minecraft: ['gameplay-numbers', 'enchantment-effects'],
     };

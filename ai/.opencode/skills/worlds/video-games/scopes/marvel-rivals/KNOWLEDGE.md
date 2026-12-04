@@ -105,6 +105,8 @@
         "closest"
       ],
       "closestSliderMode": "numeric-range",
+      "status": "paused",
+      "pausedReason": "إقفال السكوب 2026-12-05: لا dataset موثّق تحت content-sources/video-games/marvel-rivals/ ولا سطر في sourced-numbers.ts، فالصحة والتبريد والضرر ستأتي من ذاكرة الموديل، وMarvel Rivals تغيّرها كل Season. تعود بعد dataset موثّق مثبّت على Season محدد (مصدران لكل قيمة) وسطر في sourced-numbers.ts.",
       "variants": [
         {
           "key": "hero-health",
