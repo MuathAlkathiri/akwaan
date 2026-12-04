@@ -645,9 +645,17 @@ function handle(
     // §23.11: a question timeout carries wrong-answer semantics exactly — no
     // move, turn passes, no extra penalty.
     const passed = handoff(runtime, 'moving-xo-question-timeout');
+    // Nobody answered, so the card still owes the room the right answer: an
+    // empty `submittedAnswer` is how a surface tells time running out apart
+    // from a wrong answer.
+    const lastAnswerRevealJson = runtime.question
+      ? revealOf(runtime.question, {}, runtime.activeTeamId, false, now)
+      : (runtime.lastAnswerRevealJson ?? null);
     return {
       ...base,
-      runtimeState: validateRuntime(asState(passed.runtime)),
+      runtimeState: validateRuntime(
+        asState({ ...passed.runtime, lastAnswerRevealJson }),
+      ),
       effects: passed.effects,
       eventType: 'moving_xo_question_expired',
       eventPayload: { teamId: runtime.activeTeamId } as GameplayModeState,

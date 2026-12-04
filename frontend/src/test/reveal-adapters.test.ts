@@ -824,6 +824,19 @@ describe("moving-xo", () => {
     expect(moment?.correctAnswer).toBe("مربع");
   });
 
+  it("moving-xo: a timeout (empty submitted answer) is nobody", () => {
+    const moment = read(
+      "moving-xo",
+      last({ correct: false, submittedAnswer: "" }),
+    );
+    expect(moment?.verdict).toBe("nobody");
+    expect(moment?.correctAnswer).toBe("مربع");
+  });
+
+  it("moving-xo: a non-string team reads nothing", () => {
+    expect(read("moving-xo", last({ teamId: 7 }))).toBeUndefined();
+  });
+
   it("moving-xo: two answers resolved at different instants are two moments", () => {
     const later = "2026-01-01T00:00:40.000Z";
     expect(read("moving-xo", last())?.key).not.toBe(

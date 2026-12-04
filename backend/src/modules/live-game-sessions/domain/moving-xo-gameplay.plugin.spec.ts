@@ -1194,6 +1194,33 @@ describe('Moving XO plugin — the last answer reveal', () => {
     });
   });
 
+  it('a question timeout writes the reveal with the correct label, on every surface', () => {
+    const open = runtime({
+      question: mcQuestion,
+      deadlineAt: new Date(NOW.getTime() - 1000).toISOString(),
+    });
+    const expired = run(
+      MOVING_XO_COMMANDS.expireQuestion,
+      {},
+      open,
+    ).runtimeState;
+    const expected = {
+      teamId: X,
+      submittedAnswer: '',
+      correct: false,
+      correctAnswer: 'مربع',
+      resolvedAt: NOW.toISOString(),
+    };
+    for (const projected of [
+      PLUGIN.projectRuntimeState(expired),
+      PLUGIN.projectRuntimeStateForActor?.(expired, { teamId: X } as never),
+      PLUGIN.projectRuntimeStateForActor?.(expired, { teamId: O } as never),
+      PLUGIN.projectRuntimeStateForActor?.(expired, {} as never),
+    ]) {
+      expect(revealOf(projected)).toEqual(expected);
+    }
+  });
+
   it('clears the reveal when the next question opens', () => {
     const resolved = run(
       MOVING_XO_COMMANDS.answer,
