@@ -25,6 +25,7 @@ import {
   type FillChoices,
   type FillTarget,
 } from "./inventory-fill";
+import { InventoryMatrix, InventorySummary, buildInventoryMatrix } from "./inventory-matrix";
 import { DIFFICULTY_LABELS, extractApiError } from "./job-status-helpers";
 
 const ar = (value: number) => value.toLocaleString("ar-SA");
@@ -116,6 +117,7 @@ export function InventoryPanel({
   });
 
   const data = inventory.data;
+  const matrix = useMemo(() => (data ? buildInventoryMatrix(data.rows, options.data) : null), [data, options.data]);
   const count = data ? Math.max(data.limits.minTargetCount, Math.min(FILL_COUNT, data.limits.maxTargetCount)) : FILL_COUNT;
 
   return (
@@ -126,7 +128,7 @@ export function InventoryPanel({
             المخزون
           </h2>
           <p className="text-sm text-brand-slate">
-            كم سؤال معتمد عندك لكل نطاق ومكانيكا، والأقل أول. «عبّي» يولّد دفعة وتراجعها قبل ما تنزل في اللعبة.
+            كم سؤال معتمد عندك لكل نطاق وتحدي. اضغط أي خانة عشان تعبّيها.
           </p>
         </div>
         <div className="flex items-end gap-2">
@@ -196,21 +198,28 @@ export function InventoryPanel({
         </p>
       )}
 
-      {data && data.rows.length > 0 && (
-        <ul className="space-y-3" data-testid="inventory-rows">
-          {data.rows.map((row) => (
-            <InventoryRow
-              key={rowId(row)}
-              row={row}
-              count={count}
-              engineReady={data.engine.submissionReady}
-              worldName={names.world(row.worldKey)}
-              options={options.data}
-              guidanceLimit={options.data?.limits.maxBatchGuidanceLength ?? 1000}
-              onOpenReview={onOpenReview}
-            />
-          ))}
-        </ul>
+      {data && matrix && data.rows.length > 0 && (
+        <>
+          <InventorySummary
+            summary={matrix.summary}
+            onOpenReview={() => onOpenReview({ worldKey, scopeKey: "", jobId: "" })}
+          />
+          <InventoryMatrix
+            model={matrix}
+            renderDetail={(row) => (
+              <InventoryRow
+                key={rowId(row)}
+                row={row}
+                count={count}
+                engineReady={data.engine.submissionReady}
+                worldName={names.world(row.worldKey)}
+                options={options.data}
+                guidanceLimit={options.data?.limits.maxBatchGuidanceLength ?? 1000}
+                onOpenReview={onOpenReview}
+              />
+            )}
+          />
+        </>
       )}
 
       {data && data.unreadable.length > 0 && (

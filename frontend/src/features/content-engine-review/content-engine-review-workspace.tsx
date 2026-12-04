@@ -1387,7 +1387,14 @@ export function ContentEngineReviewWorkspace() {
         <InventoryPanel
           onOpenReview={(selection) => {
             handleCandidateHandoff(selection);
-            setFilters((current) => ({ ...current, status: "awaiting_review" }));
+            // Exactly what was pressed: a World-wide link clears an older Scope filter.
+            setFilters((current) => ({
+              ...current,
+              jobId: "",
+              worldKey: selection.worldKey,
+              scopeKey: selection.scopeKey,
+              status: "awaiting_review",
+            }));
           }}
         />
       )}
