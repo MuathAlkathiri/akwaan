@@ -152,11 +152,31 @@ export function isFamilyPausedFor(
   );
 }
 
+/**
+ * What a picture the engine finds for this Scope must show. A Scope about a
+ * game sets `realm: "in-game"`: the subject is a place, vehicle, character or
+ * item as it exists inside the game, by its in-game name — Vinewood, not
+ * Hollywood — never the real-world thing it was modelled on. Absent, a found
+ * picture is a real photograph, as it always was.
+ */
+export interface CatalogPictureSubject {
+  realm: 'in-game';
+  /** The game or series, as players know it: "Grand Theft Auto". */
+  title: string;
+  titleAr?: string;
+  /** One well-formed `imageSubject` for this Scope. */
+  example?: string;
+  /** The real-world counterpart that must not be asked for instead. */
+  realWorldExample?: string;
+}
+
 export interface CanonicalFamilyCatalog {
   version: 1;
   worldKey: string;
   scopeKey: string;
   families: CanonicalFamily[];
+  /** Read from the block's `pictureSubject`; outside the families digest. */
+  pictureSubject?: CatalogPictureSubject;
   /** SHA-256 digest over the canonical normalized representation of families. */
   digest: string;
   /** Canonical repo-relative sources that contributed structured family blocks. */

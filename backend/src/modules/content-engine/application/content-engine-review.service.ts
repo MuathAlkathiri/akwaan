@@ -91,14 +91,9 @@ import {
   resolveMediaRequirements,
 } from '../domain/media-requirements';
 import { MediaRightsService } from '../../media-rights/application/media-rights.service';
+import { REVIEWABLE_PIPELINE_STATUSES } from '../domain/content-engine.constants';
 
 class ApprovalCasMiss extends Error {}
-
-const REVIEWABLE_PIPELINE_STATUSES = [
-  'awaiting_review',
-  'fact_blocked',
-  'screened_pass',
-] as const;
 
 const IMMUTABLE_DRAFT_TARGET_KEYS = [
   'worldId',

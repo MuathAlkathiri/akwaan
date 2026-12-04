@@ -173,6 +173,66 @@ describe('QualityJudgeService', () => {
     expect(provider.calls[0].reasoningEffort).toBeNull();
   });
 
+  describe('temperature, which the Claude 5.x models do not take', () => {
+    // Staging job 6b129ddda5c86bd1e5f64f14: generation ran with temperature
+    // omitted, the judge sent `temperature: 0`, and OpenRouter — routing only
+    // to endpoints that support every parameter — had none left: "404 No
+    // endpoints found that can handle the requested parameters".
+    const judgeWith = async (
+      env: Record<string, string>,
+      omitTemperature?: boolean,
+    ) => {
+      const provider = new FakeAiProvider({ text: JSON.stringify(rubric()) });
+      await new QualityJudgeService(
+        budget,
+        { get: (key: string) => env[key] } as never,
+        provider,
+      ).judge({
+        jobId: 'job',
+        candidateId: 'candidate',
+        attempt: 1,
+        draft: {},
+        context,
+        ...(omitTemperature === undefined
+          ? {}
+          : {
+              generationSpec: {
+                omitTemperature,
+                qualityModel: 'anthropic/claude-haiku-5.5',
+              } as never,
+            }),
+      });
+      return provider.calls[0];
+    };
+
+    it('is left out when the job was pinned without one', async () => {
+      const call = await judgeWith({}, true);
+      expect(call).not.toHaveProperty('temperature');
+      expect(call.omitTemperature).toBe(true);
+    });
+
+    it('is left out when the deployment omits it and the job predates pinning', async () => {
+      const call = await judgeWith({ ENGINE_OMIT_TEMPERATURE: 'true' });
+      expect(call).not.toHaveProperty('temperature');
+    });
+
+    it('stays at 0 for a model that takes it', async () => {
+      const call = await judgeWith({}, false);
+      expect(call.temperature).toBe(0);
+      expect(call.omitTemperature).toBe(false);
+    });
+
+    it('follows its own switch first, for a judge unlike the generator', async () => {
+      expect(
+        await judgeWith({ ENGINE_QUALITY_OMIT_TEMPERATURE: 'true' }, false),
+      ).not.toHaveProperty('temperature');
+      expect(
+        (await judgeWith({ ENGINE_QUALITY_OMIT_TEMPERATURE: 'false' }, true))
+          .temperature,
+      ).toBe(0);
+    });
+  });
+
   it('releases judge budget reservation when provider explicitly declines before running (definitelyNotBilled: true)', async () => {
     const provider = {
       generateText: jest.fn(async () => {

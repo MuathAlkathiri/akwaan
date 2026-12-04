@@ -1,6 +1,9 @@
 import { Injectable, Optional } from '@nestjs/common';
 import { createHash } from 'crypto';
-import { CanonicalFamilyCatalog } from '../domain/canonical-family.types';
+import {
+  CanonicalFamilyCatalog,
+  CatalogPictureSubject,
+} from '../domain/canonical-family.types';
 import {
   GenerationSlot,
   PlannerDiversityConfig,
@@ -383,7 +386,10 @@ export class GenerationPlannerService {
    * Formats a GenerationPlan into clear, actionable markdown instructions
    * ready to be embedded directly into LLM generation prompts.
    */
-  formatPlanForPrompt(plan: GenerationPlan): string {
+  formatPlanForPrompt(
+    plan: GenerationPlan,
+    options: { pictureSubject?: CatalogPictureSubject } = {},
+  ): string {
     const quotaLines = Object.entries(plan.difficultyQuotas)
       .map(([tier, qty]) => `  - ${tier}: exactly ${qty} item(s)`)
       .join('\n');
@@ -462,7 +468,9 @@ export class GenerationPlannerService {
             slot.imageAcquisition !== 'upload',
         )
           ? [
-              'A slot marked `Picture: REQUIRED` asks about a real photograph. For that slot, and ONLY that slot, fill `imageSubject` with the exact encyclopedia name of the one thing the picture shows, in Latin script, plus `imageSubjectAr`, `imageKind`, `imageMustNotShow` and `imageAltText`. The picture is found for you from that name, so it must be a real, specific, photographed subject — never a scene to draw, never two subjects in one picture. Write the question so it CANNOT be answered without seeing the picture, and never name the subject in the prompt: "هذا القميص من أي موسم؟", not "قميص برشلونة من أي موسم؟". Every other slot leaves `imageSubject` and `imageAltText` as empty strings, `imageKind` as an empty string, and `imageMustNotShow` as an empty array.',
+              options.pictureSubject
+                ? retrievedInGamePictureInstruction(options.pictureSubject)
+                : 'A slot marked `Picture: REQUIRED` asks about a real photograph. For that slot, and ONLY that slot, fill `imageSubject` with the exact encyclopedia name of the one thing the picture shows, in Latin script, plus `imageSubjectAr`, `imageKind`, `imageMustNotShow` and `imageAltText`. The picture is found for you from that name, so it must be a real, specific, photographed subject — never a scene to draw, never two subjects in one picture. Write the question so it CANNOT be answered without seeing the picture, and never name the subject in the prompt: "هذا القميص من أي موسم؟", not "قميص برشلونة من أي موسم؟". Every other slot leaves `imageSubject` and `imageAltText` as empty strings, `imageKind` as an empty string, and `imageMustNotShow` as an empty array.',
             ]
           : []),
         ...((plan.slots ?? []).some(
@@ -675,3 +683,32 @@ export class GenerationPlannerService {
     };
   }
 }
+
+/**
+ * `Picture: REQUIRED` in a Scope about a game. The picture is searched for
+ * from `imageSubject`, so a real-world name brings back a real-world photo
+ * (staging job 6b129ddda5c86bd1e5f64f14: a game Scope's questions came back
+ * about real streets, bridges and signs). The subject is the thing inside the
+ * game, under the game's own name, with the game named in the search phrase.
+ * Every game-specific word comes from the Scope's `pictureSubject`.
+ */
+export const retrievedInGamePictureInstruction = (
+  subject: CatalogPictureSubject,
+): string => {
+  const game = subject.titleAr
+    ? `${subject.title} (${subject.titleAr})`
+    : subject.title;
+  const example = subject.example
+    ? `: "${subject.example}"`
+    : `, as "<in-game name>, <exact ${subject.title} title>"`;
+  const notThis = subject.realWorldExample
+    ? ` — never "${subject.realWorldExample}"`
+    : '';
+  return [
+    `A slot marked \`Picture: REQUIRED\` asks about a picture from INSIDE ${game}: a screenshot of one place, vehicle, character or item as it appears in the game. For that slot, and ONLY that slot, fill \`imageSubject\`, \`imageSubjectAr\`, \`imageKind\`, \`imageMustNotShow\` and \`imageAltText\`.`,
+    `\`imageSubject\` is the subject's IN-GAME name followed by the exact game it appears in, in Latin script, so the picture search finds the game and not the real world${example}${notThis}.`,
+    `Never the real-world place, landmark, brand or person a game subject was modelled on, and never a real place or person that the game does not show under its own name. A subject that exists only in the real world is not a subject for this slot: choose another.`,
+    `The accepted answer is the name used inside ${subject.title}, never the real-world counterpart, and the prompt names the game or edition when the answer depends on it.`,
+    'One subject per picture, never a scene to draw. Write the question so it CANNOT be answered without seeing the picture, and never name the subject in the prompt. Every other slot leaves `imageSubject` and `imageAltText` as empty strings, `imageKind` as an empty string, and `imageMustNotShow` as an empty array.',
+  ].join(' ');
+};
