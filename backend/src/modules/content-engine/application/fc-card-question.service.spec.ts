@@ -306,15 +306,26 @@ describe('FcCardQuestionService', () => {
     );
     const listed = readIconList(file);
     expect(listed).toEqual([
-      { cardId: 'fc27:237067', nationId: '54', position: 'CAM', rating: 95 },
+      {
+        cardId: 'fc27:237067',
+        rarity: 'icon',
+        nationId: '54',
+        position: 'CAM',
+        rating: 95,
+      },
     ]);
     const card = {
       ...fcQuestionDeck(stored)[0],
       cardId: 'fc27:1',
+      rarity: 'icon' as const,
       nationId: '54',
       position: 'CAM',
     };
     expect(fcIdentityFit(card, [], listed).twin).toBe(true);
+    // A Gold frame is no twin of an Icon (REVIEW.md round 2).
+    expect(
+      fcIdentityFit({ ...card, rarity: 'gold-rare' as const }, [], listed).twin,
+    ).toBe(false);
     expect(fcIdentityFit(card, [], []).twin).toBe(false);
   });
 });

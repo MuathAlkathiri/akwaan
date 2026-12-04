@@ -501,6 +501,7 @@ export function readIconList(file: string): FcComparisonCard[] {
     return [
       {
         cardId: `fc27:${id}`,
+        rarity: 'icon',
         nationId: String(nationId),
         position,
         rating: typeof row.rating === 'number' ? row.rating : 0,

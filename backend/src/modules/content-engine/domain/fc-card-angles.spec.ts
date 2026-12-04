@@ -8,12 +8,14 @@ import {
   fcCardBrief,
   fcFame,
   fcGender,
+  fcArabicName,
   fcComparisonDeck,
   fcIdentityFit,
   fcPositionGroup,
   fcRecordedFame,
   fcStatReferenceLists,
   isAnchorPosition,
+  isReferenceFamous,
   isStatReference,
   playsEverywhere,
   positionInDoubt,
@@ -562,6 +564,70 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
       {},
     );
     for (const n of Object.values(counts)) expect(n).toBeLessThanOrEqual(2);
+  });
+
+  it('offers CDM only to a card that defends, even on its own line (REVIEW.md round 2)', () => {
+    for (const card of fullDeck)
+      if (card.stats.def < 70)
+        expect(positionDistractors(card)).not.toContain('CDM');
+    const messi = fullDeck.find((c) => c.cardId === 'fc27:158023')!;
+    expect(positionDistractors(messi)).not.toContain('CDM');
+  });
+
+  it('offers Long Throw+ to full-backs only (not Baresi)', () => {
+    const baresi = byId('fc27:166906');
+    expect(
+      rankPlayStyleDistractors(baresi, 'intercept', new Set(['intercept'])),
+    ).not.toContain('Long Throw+');
+    const back = fullDeck.find(
+      (c) => c.position === 'RB' || c.position === 'LB',
+    )!;
+    const own = new Set(back.playStyles.map((x) => x.key));
+    if (!own.has('longthrow'))
+      expect(rankPlayStyleDistractors(back, 'intercept', own)).toContain(
+        'Long Throw+',
+      );
+  });
+
+  it('builds back-line reference lists from household and 1000-view known cards (ANGLES.md v2.2)', () => {
+    const lists = fcStatReferenceLists(fullDeck);
+    for (const group of ['centre-back', 'full-back'] as const) {
+      const def = lists[group]?.def;
+      expect(def?.length).toBeGreaterThanOrEqual(5);
+      for (const card of def!) {
+        expect(isReferenceFamous(card, group)).toBe(true);
+        if (fcFame(card) !== 'known')
+          expect(
+            (card as { wikiAvgDailyViews?: number }).wikiAvgDailyViews,
+          ).toBeGreaterThanOrEqual(1000);
+      }
+    }
+    // The front groups stay household only.
+    for (const card of lists.forward!.pac!) expect(fcFame(card)).toBe('known');
+  });
+
+  it('writes the slider ends in Arabic (ANGLES.md v2)', () => {
+    const plans = Array.from({ length: 30 }, (_, i) =>
+      plan('card-ratings', 'closest', 'between-cards', {
+        seed: `ar${i}`,
+        cards: fullDeck,
+      }),
+    ).filter((p): p is FcCardItemPlan => Boolean(p));
+    expect(plans.length).toBeGreaterThan(10);
+    for (const p of plans) {
+      if (p.answer.kind !== 'value') throw new Error('value');
+      for (const anchor of [
+        p.answer.slider.leftAnchor,
+        p.answer.slider.rightAnchor,
+      ])
+        expect(anchor).toMatch(/^[\u0600-\u06FF ]+$/);
+    }
+    expect(
+      fcArabicName({
+        ...byId('fc27:231747'),
+        arName: 'كيليان',
+      } as FcCardRecord),
+    ).toBe('كيليان');
   });
 
   it('ranks PlayStyle+ distractors by fit: no Bruiser+ or Enforcer+ for Mbappé', () => {

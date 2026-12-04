@@ -298,6 +298,84 @@ export function positionDoubtReasons(card: FcCardRecord): string[] {
 export const positionInDoubt = (card: FcCardRecord): boolean =>
   positionDoubtReasons(card).length > 0;
 
+/**
+ * Arabic display names for the cards that stand on an angle-7 slider end
+ * (ANGLES.md v2: «مبابي 96», not «Mbappe 96»). Data's `arName` on a card
+ * wins; a card on neither keeps its Latin name and the model names it in
+ * Arabic in the question. Common Saudi spellings, as a commentator says them.
+ */
+export const FC_AR_NAMES: Readonly<Record<string, string>> = {
+  'fc27:10535': 'تشافي',
+  'fc27:1114': 'باجيو',
+  'fc27:158023': 'ميسي',
+  'fc27:1625': 'هنري',
+  'fc27:166906': 'باريزي',
+  'fc27:194765': 'غريزمان',
+  'fc27:203376': 'فان دايك',
+  'fc27:207865': 'ماركينيوس',
+  'fc27:20801': 'كريستيانو رونالدو',
+  'fc27:209331': 'محمد صلاح',
+  'fc27:211110': 'ديبالا',
+  'fc27:212198': 'برونو فيرنانديز',
+  'fc27:212218': 'لابورت',
+  'fc27:212228': 'توني',
+  'fc27:226161': 'يورينتي',
+  'fc27:227203': 'أليكسيا بوتياس',
+  'fc27:227796': 'بوليسيتش',
+  'fc27:229558': 'أوباميكانو',
+  'fc27:230899': 'لوكمان',
+  'fc27:231443': 'ديمبيلي',
+  'fc27:231478': 'لاوتارو مارتينيز',
+  'fc27:231677': 'راشفورد',
+  'fc27:231747': 'مبابي',
+  'fc27:231866': 'رودري',
+  'fc27:232656': 'ثيو هيرنانديز',
+  'fc27:233731': 'إيزاك',
+  'fc27:234396': 'ديفيز',
+  'fc27:234579': 'كينيونيس',
+  'fc27:235212': 'حكيمي',
+  'fc27:238794': 'فينيسيوس',
+  'fc27:239085': 'هالاند',
+  'fc27:241084': 'لويس دياز',
+  'fc27:241461': 'فيران توريس',
+  'fc27:242444': 'جواو فيليكس',
+  'fc27:243014': 'مبيومو',
+  'fc27:243715': 'ساليبا',
+  'fc27:244067': 'لاكروا',
+  'fc27:244260': 'داني أولمو',
+  'fc27:246147': 'غرينوود',
+  'fc27:246191': 'خوليان ألفاريز',
+  'fc27:246420': 'دوكو',
+  'fc27:247635': 'كفاراتسخيليا',
+  'fc27:247827': 'أوليسيه',
+  'fc27:251570': 'شرقي',
+  'fc27:251854': 'بيدري',
+  'fc27:252145': 'نونو مينديز',
+  'fc27:253072': 'داروين نونيز',
+  'fc27:256196': 'باتشو',
+  'fc27:256516': 'نيكو ويليامز',
+  'fc27:256630': 'فيرتز',
+  'fc27:256790': 'موسيالا',
+  'fc27:264652': 'باركولا',
+  'fc27:266928': 'رودمان',
+  'fc27:268438': 'غارناتشو',
+  'fc27:277031': 'خوسانوف',
+  'fc27:277643': 'لامين يامال',
+  'fc27:41': 'إنييستا',
+  'fc27:41236': 'إبراهيموفيتش',
+  'fc27:5003': 'كافو',
+  'fc27:54050': 'روني',
+  'fc27:78012': 'ديوماندي',
+};
+
+/** The Arabic name a slider end shows: Data's, else ours; undefined if neither. */
+export const fcArabicName = (card: FcCardRecord): string | undefined => {
+  const recorded = (card as { arName?: unknown }).arName;
+  return typeof recorded === 'string' && recorded.trim()
+    ? recorded.trim()
+    : FC_AR_NAMES[card.cardId];
+};
+
 /** Angle 7's position groups (ANGLES.md v2). */
 export type FcPositionGroup =
   'forward' | 'wide' | 'midfield' | 'full-back' | 'centre-back';
@@ -333,6 +411,21 @@ export type FcReferenceLists = Partial<
   Record<FcPositionGroup, Partial<Record<FcStatSlot, FcCardRecord[]>>>
 >;
 
+/**
+ * Who may stand on a slider end (ANGLES.md v2.2): household cards; for the
+ * back line also Data's `known` tier with 1000+ daily English-Wikipedia
+ * views — defenders draw fewer views, and four centre-backs would repeat.
+ */
+export function isReferenceFamous(
+  card: FcCardRecord,
+  group: FcPositionGroup,
+): boolean {
+  if (isRecognisable(card)) return true;
+  if (group !== 'centre-back' && group !== 'full-back') return false;
+  const views = (card as { wikiAvgDailyViews?: unknown }).wikiAvgDailyViews;
+  return fcFame(card) === 'mid' && typeof views === 'number' && views >= 1000;
+}
+
 const referenceCache = new WeakMap<readonly FcCardRecord[], FcReferenceLists>();
 
 /**
@@ -350,7 +443,8 @@ export function fcStatReferenceLists(
   for (const group of Object.keys(GROUP_STATS) as FcPositionGroup[]) {
     const members = deck.filter(
       (card) =>
-        isRecognisable(card) && fcPositionGroup(card.position) === group,
+        fcPositionGroup(card.position) === group &&
+        isReferenceFamous(card, group),
     );
     for (const stat of GROUP_STATS[group]) {
       const sorted = [...members].sort(
@@ -428,6 +522,7 @@ export const playsEverywhere = (card: FcCardRecord): boolean => {
  */
 export interface FcComparisonCard {
   cardId: string;
+  rarity: string;
   nationId: string;
   position: string;
   rating: number;
@@ -452,7 +547,9 @@ export interface FcIdentityFit {
 /**
  * Angle 1's checks against the comparison set (every known card and every
  * Icon; the full Icon list, which has no stats, joins the twin check only):
- *  - twin: another card with the same flag and main position;
+ *  - twin: another card of the same rarity with the same flag and main
+ *    position (a Gold frame never passes for an Icon: Ronaldo's Gold is
+ *    no twin of Eusébio — REVIEW.md round 2);
  *  - fingerprint, against the known cards of the same main position:
  *    (أ) the highest in a stat, 90+, two clear of the next; (ب) 5★ skills
  *    and 5★ weak foot, which no other has; (ج) plays everywhere, which no
@@ -471,6 +568,7 @@ export function fcIdentityFit(
   const twin = [...others, ...listed].some(
     (other) =>
       other.cardId !== card.cardId &&
+      other.rarity === card.rarity &&
       other.nationId === card.nationId &&
       other.position === card.position,
   );
@@ -630,6 +728,8 @@ export type FcAnswerPlan =
       references?: Array<{
         cardId: string;
         name: string;
+        /** Arabic display name; absent, the model names the card in Arabic. */
+        arName?: string;
         value: number;
         gender: FcGender;
       }>;
@@ -1118,19 +1218,21 @@ export function planFcCardItem(
         min: low.stats[stat],
         max: high.stats[stat],
         step: 1,
-        leftAnchor: low.name,
-        rightAnchor: high.name,
+        leftAnchor: fcArabicName(low) ?? low.name,
+        rightAnchor: fcArabicName(high) ?? high.name,
       },
       references: [
         {
           cardId: low.cardId,
           name: low.name,
+          arName: fcArabicName(low),
           value: low.stats[stat],
           gender: fcGender(low),
         },
         {
           cardId: high.cardId,
           name: high.name,
+          arName: fcArabicName(high),
           value: high.stats[stat],
           gender: fcGender(high),
         },
@@ -1152,7 +1254,11 @@ const IDENTITY_ANGLES = new Set<FcAngle>(['card-profile', 'walkout']);
  * beside a physical answer (Quick Step+ is physical; Bruiser+ is no doubt
  * for Mbappé).
  */
-const STRENGTH_STYLES = new Set(['bruiser', 'enforcer', 'longthrow']);
+const STRENGTH_STYLES = new Set(['bruiser', 'enforcer']);
+
+/** Long Throw+ is a full-back's: nobody picks it for Baresi (REVIEW.md round 2). */
+const throwsIn = (card: FcCardRecord) =>
+  [card.position, ...card.altPositions].some((p) => p === 'LB' || p === 'RB');
 
 /** Which of the card's six stats speaks for each PlayStyle group. */
 const GROUP_STAT: Record<string, FcStatSlot> = {
@@ -1178,11 +1284,13 @@ export function rankPlayStyleDistractors(
   const score = (group: string) =>
     card.stats[GROUP_STAT[group]] + (group === answerGroup ? 5 : 0);
   const allowed = (key: string, group: string) =>
-    STRENGTH_STYLES.has(key)
-      ? card.stats.phy >= 80
-      : group === answerGroup ||
-        (group !== 'defending' && group !== 'physical') ||
-        card.stats[GROUP_STAT[group]] >= 80;
+    key === 'longthrow'
+      ? throwsIn(card)
+      : STRENGTH_STYLES.has(key)
+        ? card.stats.phy >= 80
+        : group === answerGroup ||
+          (group !== 'defending' && group !== 'physical') ||
+          card.stats[GROUP_STAT[group]] >= 80;
   return Object.entries(FC_PLAYSTYLES)
     .filter(
       ([key, info]) =>
@@ -1227,12 +1335,15 @@ function positionTempts(card: FcCardRecord, position: string): boolean {
   const own = lineOf(card.position);
   const line = lineOf(position);
   if (!own || !line) return false;
+  const s = card.stats;
+  // The holding role tempts only a card that defends, on its own line too:
+  // a CAM like Messi or a winger like Chiesa is never «maybe a CDM»
+  // (REVIEW.md round 2).
+  if (position === 'CDM') return s.def >= 70;
   if (line === own) return true;
   if (Math.abs(LINE_ORDER[line] - LINE_ORDER[own]) > 1) return false;
-  const s = card.stats;
   if (WIDE.has(position)) return s.pac >= 75 && s.dri >= 75;
   if (line === 'attack') return s.sho >= 75;
-  if (position === 'CDM') return s.def >= 70;
   if (line === 'midfield') return s.pas >= 75;
   return s.def >= 70;
 }
@@ -1321,7 +1432,14 @@ export function fcCardBrief(plan: FcCardItemPlan): string {
     );
     if (answer.references) {
       lines.push(
-        `SLIDER: numeric-references. leftAnchor «${answer.references[0].name}» (${answer.references[0].value}${answer.references[0].gender === 'female' ? ', a woman' : ''}), rightAnchor «${answer.references[1].name}» (${answer.references[1].value}${answer.references[1].gender === 'female' ? ', a woman' : ''}). Both play the card's position group: the question compares the card with them («أسرع من فلان؟»), naming them in Arabic. Put the three values in factualClaims.`,
+        `SLIDER: numeric-references (the engine sets both ends; the app shows each name with its number). ${answer.references
+          .map(
+            (ref, index) =>
+              `${index ? 'rightAnchor' : 'leftAnchor'} «${ref.arName ?? ref.name}» (${ref.name}, ${ref.value}${ref.gender === 'female' ? ', a woman' : ''})`,
+          )
+          .join(
+            ', ',
+          )}. Both play the card's position group: the question compares the card with them («أسرع من فلان؟»), naming them in Arabic${answer.references.every((ref) => ref.arName) ? ' exactly as the anchors write them' : ' (write the Arabic for any end shown in Latin)'}. Put the three values in factualClaims.`,
       );
     } else {
       lines.push('SLIDER: numeric-range; leftAnchor and rightAnchor empty.');
@@ -1530,6 +1648,10 @@ export interface FcCardEnrichment {
   gender?: string;
   /** fc27-card-meta.json (Data): `household` | `known` | `niche`. */
   fameTier?: string;
+  /** fc27-card-meta.json (Data): English-Wikipedia daily views. */
+  wikiAvgDailyViews?: number;
+  /** Arabic display name, where Data records one. */
+  arName?: string;
 }
 
 /**
@@ -1581,6 +1703,12 @@ export function enrichFcCards<T extends FcCardRecord>(
         : {}),
       ...(typeof extra.fameTier === 'string' && extra.fameTier
         ? { fameTier: extra.fameTier }
+        : {}),
+      ...(typeof extra.wikiAvgDailyViews === 'number'
+        ? { wikiAvgDailyViews: extra.wikiAvgDailyViews }
+        : {}),
+      ...(typeof extra.arName === 'string' && extra.arName.trim()
+        ? { arName: extra.arName.trim() }
         : {}),
     };
   });
