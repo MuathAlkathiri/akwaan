@@ -55,6 +55,9 @@ const RETRIEVE_PAUSED = new Set([
   // Staging batch 6b133d53 (2026-12-05): all eight team-up slots came back
   // as plain hero portraits, with no Team-Up ability or partner.
   'marvel-rivals/team-up',
+  // Staging batch 6b133b1d (2026-12-05): 20 invented abstract symbol
+  // puzzles, none from a real game; 4/20 pictures, none showing the puzzle.
+  'resident-evil/missing-symbol',
 ]);
 
 const RETRIEVE_OPENED = new Set([
@@ -86,7 +89,6 @@ const RETRIEVE_OPENED = new Set([
   'overwatch/visual-recognition',
   'resident-evil/survival-recipes',
   'resident-evil/umbrella-files',
-  'resident-evil/missing-symbol',
   'valorant/place-and-map',
   'valorant/visual-recognition',
 ]);
