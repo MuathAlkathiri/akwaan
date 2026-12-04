@@ -1244,27 +1244,108 @@ describe('Moving XO plugin — the last answer reveal', () => {
     }
   });
 
-  it('clears the reveal when the next question opens', () => {
+  const nextQuestionJson = JSON.stringify({
+    contentItemId: 'item-2',
+    scopeId: 'scope-1',
+    answerMode: 'match',
+    prompt: { text: 'كم؟' },
+    acceptedAnswers: ['٧'],
+  });
+  // The supplier opens the next puzzle and the shared surface acknowledges it
+  // `afterMs` after the previous question resolved.
+  const openAndActivate = (resolved: GameplayModeState, afterMs: number) => {
+    const at = new Date(NOW.getTime() + afterMs);
+    const opened = run(
+      MOVING_XO_COMMANDS.openQuestion,
+      { questionJson: nextQuestionJson },
+      resolved,
+      { now: at },
+    ).runtimeState;
+    return PLUGIN.activatePresentation!(opened, at, {
+      sessionId: 's',
+      runtimeId: 'r',
+    } as never) as unknown as Record<string, unknown>;
+  };
+
+  it('keeps the reveal across the next open until the next resolution overwrites it', () => {
     const resolved = run(
       MOVING_XO_COMMANDS.answer,
       { answer: 'خطأ' },
       runtime(),
     ).runtimeState;
-    expect(revealOf(resolved)).not.toBeNull();
+    const first = revealOf(PLUGIN.projectRuntimeState(resolved));
+    expect(first).not.toBeNull();
     const reopened = run(
       MOVING_XO_COMMANDS.openQuestion,
-      {
-        questionJson: JSON.stringify({
-          contentItemId: 'item-2',
-          scopeId: 'scope-1',
-          answerMode: 'match',
-          prompt: { text: 'كم؟' },
-          acceptedAnswers: ['٧'],
-        }),
-      },
+      { questionJson: nextQuestionJson },
       resolved,
     ).runtimeState;
-    expect(revealOf(PLUGIN.projectRuntimeState(reopened))).toBeNull();
+    // Only the previous question's answer: the open one's is never in it.
+    expect(revealOf(PLUGIN.projectRuntimeState(reopened))).toEqual(first);
+    expect(JSON.stringify(PLUGIN.projectRuntimeState(reopened))).not.toContain(
+      '٧',
+    );
+    const later = new Date(NOW.getTime() + 20_000);
+    const answeredAgain = run(
+      MOVING_XO_COMMANDS.answer,
+      { answer: 'خطأ' },
+      { ...reopened, activeTeamId: O } as GameplayModeState,
+      { now: later, activeTeamId: O },
+    ).runtimeState;
+    const second = revealOf(PLUGIN.projectRuntimeState(answeredAgain));
+    expect(second.resolvedAt).toBe(later.toISOString());
+    expect(second.correctAnswer).toBe('٧');
+  });
+
+  it("moving-xo: the next question's deadline starts after the reveal beat (wrong answer)", () => {
+    const resolved = run(
+      MOVING_XO_COMMANDS.answer,
+      { answer: 'خطأ' },
+      runtime(),
+    ).runtimeState;
+    const activated = openAndActivate(resolved, 500);
+    expect(activated.deadlineAt).toBe(
+      new Date(
+        NOW.getTime() +
+          RESOLUTION_REVEAL_MS +
+          MOVING_XO_QUESTION_SECONDS * 1000,
+      ).toISOString(),
+    );
+  });
+
+  it("moving-xo: the next question's deadline starts after the reveal beat (timeout)", () => {
+    const resolved = run(
+      MOVING_XO_COMMANDS.expireQuestion,
+      {},
+      runtime({ deadlineAt: new Date(NOW.getTime() - 1).toISOString() }),
+    ).runtimeState;
+    const activated = openAndActivate(resolved, 500);
+    expect(activated.deadlineAt).toBe(
+      new Date(
+        NOW.getTime() +
+          RESOLUTION_REVEAL_MS +
+          MOVING_XO_QUESTION_SECONDS * 1000,
+      ).toISOString(),
+    );
+  });
+
+  it('starts the next question at once when the reveal is already down', () => {
+    // A correct answer's beat is spent inside its placement window, so the
+    // puzzle after a placement normally opens well past it.
+    const resolved = run(
+      MOVING_XO_COMMANDS.answer,
+      { answer: 'خطأ' },
+      runtime(),
+    ).runtimeState;
+    const activated = openAndActivate(resolved, RESOLUTION_REVEAL_MS + 4_000);
+    expect(activated.deadlineAt).toBe(
+      new Date(
+        NOW.getTime() +
+          RESOLUTION_REVEAL_MS +
+          4_000 +
+          MOVING_XO_QUESTION_SECONDS * 1000,
+      ).toISOString(),
+    );
   });
 
   it('a resolved question is never drawn again in the same match', () => {

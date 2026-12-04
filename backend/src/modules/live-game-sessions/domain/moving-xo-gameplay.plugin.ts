@@ -8,7 +8,10 @@ import {
 } from './gameplay-mode.plugin';
 import { InteractionActorProjection } from './gameplay-interaction.plugin';
 import { LiveSessionDomainError } from './live-session.errors';
-import { resolutionRevealEndsAt } from './resolution-pacing';
+import {
+  clockStartAfterReveal,
+  resolutionRevealEndsAt,
+} from './resolution-pacing';
 import {
   MOVING_XO_CELL_COUNT,
   MOVING_XO_MODE_KEY,
@@ -247,6 +250,21 @@ function opponentOf(runtime: MovingXoRuntime): string {
     runtime.teamIds.find((teamId) => teamId !== runtime.activeTeamId) ??
     runtime.activeTeamId
   );
+}
+
+/** When the question the current reveal describes resolved, if one is up. */
+function lastRevealResolvedAt(runtime: MovingXoRuntime): string | undefined {
+  if (typeof runtime.lastAnswerRevealJson !== 'string') return undefined;
+  try {
+    const reveal = JSON.parse(runtime.lastAnswerRevealJson) as {
+      resolvedAt?: unknown;
+    };
+    return typeof reveal?.resolvedAt === 'string'
+      ? reveal.resolvedAt
+      : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 function deadline(now: Date, seconds: number): string {
@@ -535,7 +553,10 @@ function handle(
             question.contentItemId,
           ],
           deadlineAt: null,
-          lastAnswerRevealJson: null,
+          // Kept, not cleared: it only ever holds the previous question's
+          // answer, and the card for it may still be up when this puzzle opens
+          // on the very commit that resolved that question. The next
+          // resolution overwrites it.
         }),
       ),
       eventType: 'moving_xo_question_opened',
@@ -920,10 +941,15 @@ export const MOVING_XO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     // Only the question window is Fair-Started. The placement clock starts from
     // the correct answer, on a surface that is by then demonstrably live.
     if (runtime.phase !== 'answering' || runtime.deadlineAt) return state;
+    // A wrong answer or a timeout opens the next puzzle at once, under the card
+    // for the question it just resolved, so the window starts when that card
+    // comes down. After a correct answer the placement window has already
+    // spent the beat, and this starts at `now` as before.
+    const start = clockStartAfterReveal(now, lastRevealResolvedAt(runtime));
     return validateRuntime(
       asState({
         ...runtime,
-        deadlineAt: deadline(now, MOVING_XO_QUESTION_SECONDS),
+        deadlineAt: deadline(start, MOVING_XO_QUESTION_SECONDS),
       }),
     );
   },
