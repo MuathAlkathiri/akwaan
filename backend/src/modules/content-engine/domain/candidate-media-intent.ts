@@ -31,6 +31,11 @@ export interface MediaIntentPictureSubject {
   /** The game or series, as players know it: "Call of Duty". */
   title: string;
   titleAr?: string;
+  /**
+   * The Scope's kinds of subject with no usable picture, with the words that
+   * name them. Carried so the screen can refuse a picture slot about one.
+   */
+  unpicturable?: Array<{ kind: string; terms: string[] }>;
 }
 
 export interface CandidateMediaIntent {
@@ -63,7 +68,60 @@ export function pictureSubjectOf(
   if (!title) return undefined;
   const titleAr =
     typeof record.titleAr === 'string' ? record.titleAr.trim() : '';
-  return { realm: 'in-game', title, ...(titleAr ? { titleAr } : {}) };
+  const unpicturable = Array.isArray(
+    (record as { unpicturable?: unknown }).unpicturable,
+  )
+    ? ((record as { unpicturable: unknown[] }).unpicturable
+        .map((entry) => {
+          const row = entry as { kind?: unknown; terms?: unknown } | null;
+          const kind = typeof row?.kind === 'string' ? row.kind.trim() : '';
+          const terms = Array.isArray(row?.terms)
+            ? row.terms
+                .filter((term): term is string => typeof term === 'string')
+                .map((term) => term.trim())
+                .filter(Boolean)
+            : [];
+          return kind && terms.length ? { kind, terms } : null;
+        })
+        .filter(Boolean) as Array<{ kind: string; terms: string[] }>)
+    : [];
+  return {
+    realm: 'in-game',
+    title,
+    ...(titleAr ? { titleAr } : {}),
+    ...(unpicturable.length ? { unpicturable } : {}),
+  };
+}
+
+/**
+ * The barred kind a picture intent or its question names, if any: "perk" for
+ * a subject "Stamin-Up perk, Call of Duty: Black Ops" or a question
+ * «وش اسم هذا البيرك؟». Whole words only, case-blind, so "Perk-a-Cola" and
+ * "perks" match and "Superkick" does not.
+ */
+export function unpicturableKindOf(
+  intent: CandidateMediaIntent | null,
+  prompt = '',
+): string | undefined {
+  const bars = intent?.pictureSubject?.unpicturable ?? [];
+  if (!bars.length) return undefined;
+  const text = [intent?.subject, intent?.subjectAr, prompt]
+    .filter(Boolean)
+    .join(' \n ')
+    .toLowerCase();
+  const escape = (value: string) =>
+    value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const bar of bars) {
+    for (const term of bar.terms) {
+      // \b does not see Arabic letters; bound on anything not a letter/digit.
+      const pattern = new RegExp(
+        `(?:^|[^\\p{L}\\p{N}])(?:ال)?${escape(term.toLowerCase())}(?:s|ات)?(?=$|[^\\p{L}\\p{N}])`,
+        'u',
+      );
+      if (pattern.test(text)) return bar.kind;
+    }
+  }
+  return undefined;
 }
 
 /** Exact original clip requested for a human-supplied audio evidence slot. */

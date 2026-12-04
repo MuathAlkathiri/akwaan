@@ -47,7 +47,6 @@ import {
   CONTENT_ENGINE_ENABLED,
   ENGINE_AI_PROVIDER,
   ENGINE_IMAGE_PROVIDER,
-  ENGINE_EVIDENCE_RETRIEVAL_ENABLED,
   ENGINE_LIVE_PROVIDER_ENABLED,
 } from './domain/content-engine.constants';
 import { AnthropicAiProvider } from './infrastructure/anthropic-ai.provider';
@@ -57,7 +56,8 @@ import {
   FACT_EVIDENCE_RETRIEVER,
   FactEvidenceRetriever,
 } from './domain/fact-verification.types';
-import { WigoloFactEvidenceRetriever } from './infrastructure/wigolo-fact-evidence.retriever';
+import { factEvidenceRetrieverFor } from './infrastructure/fact-evidence-retriever.factory';
+import { FactEvidenceAssessorService } from './application/fact-evidence-assessor.service';
 import { EngineImageIngestionService } from './infrastructure/engine-image-ingestion.service';
 import { EngineAudioIngestionService } from './infrastructure/engine-audio-ingestion.service';
 import { SvgRasterizer } from './infrastructure/svg-rasterizer';
@@ -250,19 +250,8 @@ import {
       useFactory: (
         config: ConfigService,
         wigolo: WigoloClient,
-      ): FactEvidenceRetriever | undefined => {
-        const truthy = (key: string) =>
-          ['true', '1', 'yes', 'on'].includes(
-            config.get<string>(key)?.trim().toLowerCase() ?? '',
-          );
-        // Same shape as the provider slot: engine on, retrieval explicitly on,
-        // and the underlying Wigolo stack enabled. Anything else leaves the
-        // slot unbound, and every claim stays UNRESOLVED.
-        if (!truthy(CONTENT_ENGINE_ENABLED)) return undefined;
-        if (!truthy(ENGINE_EVIDENCE_RETRIEVAL_ENABLED)) return undefined;
-        if (!truthy('WIGOLO_ENABLED')) return undefined;
-        return new WigoloFactEvidenceRetriever(wigolo, config);
-      },
+      ): FactEvidenceRetriever | undefined =>
+        factEvidenceRetrieverFor(config, wigolo),
     },
     WigoloClient,
     EnginePricingService,
@@ -284,6 +273,7 @@ import {
     DeterministicScreenService,
     CandidateCompatibilityService,
     FactVerificationService,
+    FactEvidenceAssessorService,
     QualityJudgeService,
     ContentEngineOrchestratorService,
     // Resumes a run whose server died (a deploy mid-batch).

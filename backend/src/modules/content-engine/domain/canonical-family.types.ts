@@ -168,6 +168,28 @@ export interface CatalogPictureSubject {
   example?: string;
   /** The real-world counterpart that must not be asked for instead. */
   realWorldExample?: string;
+  /**
+   * Kinds of subject this game never shows in a usable picture: every look
+   * at one prints its name, or the only clean look is a thumbnail too small
+   * to show. The generator is told not to choose one, and the screen refuses
+   * a picture slot that did (staging job 6b12f977a5c86bd1e5052ac3: 8 of 20
+   * Call of Duty items were perks, and none got a picture).
+   */
+  unpicturable?: CatalogUnpicturableKind[];
+}
+
+export interface CatalogUnpicturableKind {
+  /** What the thing is in the game, as the generator writes it: "perk". */
+  kind: string;
+  /**
+   * Words that name the kind in a subject or a question, any language:
+   * "perk", "Perk-a-Cola", "بيرك". Matched as whole words, case-blind.
+   */
+  terms: string[];
+  /** Why no picture of one works, said to the generator. */
+  reason: string;
+  /** What the Scope's picture slots choose instead. */
+  instead?: string;
 }
 
 export interface CanonicalFamilyCatalog {
