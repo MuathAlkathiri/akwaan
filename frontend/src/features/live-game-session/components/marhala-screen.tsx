@@ -22,7 +22,6 @@ import {
   MarhalaBoard,
   MarhalaBoardLegend,
 } from "../match/components/marhala-board";
-import { MarhalaAnswerReveal } from "../match/components/marhala-answer-reveal";
 import { MarhalaMovementRoll } from "../match/components/marhala-movement-roll";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
@@ -231,9 +230,10 @@ export function MarhalaScreen({
           {waitingForNext ? (
             <NextQuestionPanel />
           ) : replay.phase === "answer" && view.lastTurn ? (
-            // Answer truth first, movement second. The board beside this panel
-            // never leaves the screen for either beat.
-            <MarhalaAnswerReveal turn={view.lastTurn} teamName={teamName} />
+            // Answer truth first, movement second. The answer is the shared
+            // reveal card over the stage; this panel only waits for it, and the
+            // board beside it never leaves the screen for either beat.
+            null
           ) : replay.replaying && replay.movement !== undefined ? (
             <MovementReveal
               movement={replay.movement}

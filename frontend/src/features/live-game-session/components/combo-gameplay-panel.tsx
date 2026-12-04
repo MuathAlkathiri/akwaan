@@ -18,7 +18,6 @@ import {
   scopeHostClass,
 } from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
-import { ComboAnswerReveal } from "../match/components/combo-answer-reveal";
 import { useResolutionReveal } from "../match/use-resolution-reveal";
 import {
   type ComboQuestionReveal,
@@ -227,14 +226,17 @@ export function ComboGameplayPanel({
         )}
       >
         {reveal ? (
+          // The verdict itself is the shared reveal card over the stage; this
+          // only holds the question's place so the run's consequence still
+          // waits until the answer has been read.
           <main
+            data-testid="combo-reveal-hold"
+            aria-hidden="true"
             className={cn(
               "flex min-h-[420px] flex-col justify-center rounded-[28px] bg-brand-lavender px-[34px] py-7 shadow-[7px_8px_0_hsl(var(--brand-navy))]",
               NAVY_BORDER,
             )}
-          >
-            <ComboAnswerReveal reveal={reveal} teamName={teamName} />
-          </main>
+          />
         ) : view.phase === "question" ? (
           <main
             className={cn(
@@ -753,8 +755,8 @@ function PhoneComboController({
           </WatchOnly>
         )}
 
-        {reveal && <ComboAnswerReveal reveal={reveal} teamName={teamName} />}
-
+        {/* While the beat is open the shared reveal card carries the verdict;
+            the decision below waits for it. */}
         {!reveal && view.phase === "decision" && (
           <section
             className="flex min-h-0 flex-1 flex-col"

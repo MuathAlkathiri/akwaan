@@ -29,7 +29,6 @@ import {
 import { MarhalaQuestionAudio, MarhalaQuestionImage } from "./marhala-screen";
 import { useVoiceInput } from "../hooks/use-voice-input";
 import { voiceInputPolicy } from "../hooks/voice-eligibility";
-import { MarhalaAnswerReveal } from "../match/components/marhala-answer-reveal";
 import { MarhalaDie } from "../match/components/marhala-movement-roll";
 import {
   useMarhalaTurnReplay,
@@ -189,15 +188,8 @@ export function MarhalaPhonePanel({
       )}
     >
       <ScopeTab name={scopeName} compact />
-      {revealing && view.lastTurn && (
-        <MarhalaAnswerReveal
-          compact
-          turn={view.lastTurn}
-          teamName={(id) =>
-            id === view.actorTeamId ? "فريقكم" : "الفريق الآخر"
-          }
-        />
-      )}
+      {/* While the answer beat runs, the shared reveal card carries the
+          verdict; this region only holds the roll and the next question back. */}
 
       {rolled && (
         <RollCard
