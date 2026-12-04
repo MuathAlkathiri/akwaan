@@ -26,55 +26,55 @@ export const JOB_STATUS_LABELS: Record<
   { label: string; description: string; badgeClass: string }
 > = {
   queued: {
-    label: "في الانتظار (Queued)",
+    label: "في الانتظار",
     description: "الدفعة مسجلة وتنتظر أمر التشغيل المباشر لهذه الدفعة تحديداً.",
-    badgeClass: "border-amber-200 bg-amber-50 text-amber-800",
+    badgeClass: "border-brand-gold bg-brand-gold-tint text-brand-bronze",
   },
   leased: {
-    label: "قيد التشغيل (Running)",
+    label: "قيد التشغيل",
     description: "الدفعة مؤجرة حالياً وتعمل مراحل التوليد والفحص.",
-    badgeClass: "border-sky-200 bg-sky-50 text-sky-800",
+    badgeClass: "border-brand-mist bg-brand-lavender text-brand-plum",
   },
   awaiting_review: {
-    label: "جاهزة للمراجعة (Awaiting Review)",
+    label: "جاهزة للمراجعة",
     description: "اكتمل التوليد الآلي وتنتظر الدفعة قرار المراجع البشري.",
-    badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-800",
+    badgeClass: "border-brand-navy bg-brand-mint text-brand-navy",
   },
   completed: {
-    label: "مكتملة (Completed)",
+    label: "مكتملة",
     description: "اكتملت الدفعة بنجاح.",
-    badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-800",
+    badgeClass: "border-brand-navy bg-brand-mint text-brand-navy",
   },
   failed: {
-    label: "فشلت (Failed)",
+    label: "فشلت",
     description: "توقفت الدفعة بسبب خطأ؛ راجع سبب الفشل أدناه.",
-    badgeClass: "border-rose-200 bg-rose-50 text-rose-800",
+    badgeClass: "border-brand-navy bg-brand-coral text-brand-navy",
   },
   cancelled: {
-    label: "ملغاة (Cancelled)",
+    label: "ملغاة",
     description: "تم إلغاء الدفعة بطلب من المشرف.",
-    badgeClass: "border-slate-200 bg-slate-100 text-slate-700",
+    badgeClass: "border-brand-mist bg-brand-lavender text-brand-slate",
   },
 };
 
 export const PIPELINE_STAGE_LABELS: Record<string, string> = {
-  pending: "بانتظار البدء (pending)",
-  context_resolved: "تمت قراءة السياق القانوني (context_resolved)",
-  generated: "تم توليد المرشحين (generated)",
-  screened: "تم الفحص الحتمي (screened)",
-  verified: "تم التحقق من الحقائق (verified)",
-  compatibility_checked: "تم فحص التوافق (compatibility_checked)",
-  judged: "تم تحكيم الجودة (judged)",
-  awaiting_review: "بانتظار المراجعة البشرية (awaiting_review)",
-  provider_outcome_ambiguous: "نتيجة المزود غير حاسمة (provider_outcome_ambiguous)",
+  pending: "بانتظار البدء",
+  context_resolved: "تمت قراءة السياق القانوني",
+  generated: "تم توليد المرشحين",
+  screened: "تم الفحص الحتمي",
+  verified: "تم التحقق من الحقائق",
+  compatibility_checked: "تم فحص التوافق",
+  judged: "تم تحكيم الجودة",
+  awaiting_review: "بانتظار المراجعة البشرية",
+  provider_outcome_ambiguous: "نتيجة المزود غير حاسمة",
 };
 
 export const DIFFICULTY_LABELS: Record<string, string> = {
   mixed: "مختلط (توزيع تجريبي متوازن)",
-  easy: "سهل (Easy)",
-  medium: "متوسط (Medium)",
-  hard: "صعب (Hard)",
-  relatively_difficult: "صعب نسبياً (Relatively Difficult)",
+  easy: "سهل",
+  medium: "متوسط",
+  hard: "صعب",
+  relatively_difficult: "صعب نسبياً",
 };
 
 export const formatSarFromMicros = (
@@ -102,6 +102,10 @@ export interface ExtractedApiError {
   message: string;
   isTimeoutOrNetwork: boolean;
 }
+
+/** axios's own English wording («Request failed with status code 503»). */
+const isTransportMessage = (message: string) =>
+  /^(Request failed with status code|Network Error|timeout of)/i.test(message);
 
 export const extractApiError = (
   err: unknown,
@@ -136,7 +140,7 @@ export const extractApiError = (
     ? rawMessage.join(" — ")
     : typeof rawMessage === "string" && rawMessage.trim().length > 0
       ? rawMessage
-      : err instanceof Error && err.message
+      : err instanceof Error && err.message && !isTransportMessage(err.message)
         ? err.message
         : fallback;
 
@@ -162,28 +166,28 @@ export const CANDIDATE_PIPELINE_STATUS_LABELS: Record<
   { label: string; badgeClass: string }
 > = {
   screened_reject: {
-    label: "مرفوض آلياً (Screened Reject)",
-    badgeClass: "border-rose-300 bg-rose-100 text-rose-800 font-medium",
+    label: "مرفوض آلياً",
+    badgeClass: "border-brand-navy bg-brand-coral text-brand-navy font-medium",
   },
   awaiting_review: {
-    label: "جاهز للمراجعة (Awaiting Review)",
-    badgeClass: "border-emerald-300 bg-emerald-100 text-emerald-800 font-medium",
+    label: "جاهز للمراجعة",
+    badgeClass: "border-brand-navy bg-brand-mint text-brand-navy font-medium",
   },
   screened_pass: {
-    label: "اجتاز الفحص (Screened Pass)",
-    badgeClass: "border-sky-300 bg-sky-100 text-sky-800 font-medium",
+    label: "اجتاز الفحص",
+    badgeClass: "border-brand-mist bg-brand-lavender text-brand-plum font-medium",
   },
   fact_blocked: {
-    label: "تعثر الحقائق (Fact Blocked)",
-    badgeClass: "border-amber-300 bg-amber-100 text-amber-800 font-medium",
+    label: "تعثر الحقائق",
+    badgeClass: "border-brand-gold bg-brand-gold-tint text-brand-bronze font-medium",
   },
   generated: {
-    label: "تم التوليد (Generated)",
-    badgeClass: "border-slate-300 bg-slate-100 text-slate-700",
+    label: "تم التوليد",
+    badgeClass: "border-brand-mist bg-brand-lavender text-brand-slate",
   },
   generation_failed: {
-    label: "فشل التوليد (Generation Failed)",
-    badgeClass: "border-rose-300 bg-rose-100 text-rose-800",
+    label: "فشل التوليد",
+    badgeClass: "border-brand-navy bg-brand-coral text-brand-navy",
   },
 };
 
@@ -193,15 +197,15 @@ export const CANDIDATE_REVIEW_STATUS_LABELS: Record<
 > = {
   pending: {
     label: "بانتظار القرار البشري",
-    badgeClass: "border-amber-200 bg-amber-50 text-amber-800",
+    badgeClass: "border-brand-gold bg-brand-gold-tint text-brand-bronze",
   },
   approved: {
     label: "معتمد بشرياً",
-    badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-800 font-medium",
+    badgeClass: "border-brand-navy bg-brand-mint text-brand-navy font-medium",
   },
   rejected: {
     label: "مرفوض بشرياً",
-    badgeClass: "border-rose-200 bg-rose-50 text-rose-800 font-medium",
+    badgeClass: "border-brand-navy bg-brand-coral text-brand-navy font-medium",
   },
 };
 

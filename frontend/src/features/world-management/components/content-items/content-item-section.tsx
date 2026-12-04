@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import { ArrowDownUp, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { EmptyState, SectionCard } from "@/components/shared";
+import { EmptyState } from "@/components/shared";
+import { WorkspaceSection } from "../shared/workspace-section";
 
 import {
   useContentItems,
@@ -80,7 +81,7 @@ export function ContentItemSection({ worldId }: { worldId: string }) {
   const [pendingDelete, setPendingDelete] = useState<ContentItem | null>(null);
 
   return (
-    <SectionCard
+    <WorkspaceSection
       title="عناصر المحتوى"
       description="تنتمي إلى نطاق، ويمكن تشغيلها عبر كل تحدٍ متوافق"
       actions={
@@ -265,6 +266,6 @@ export function ContentItemSection({ worldId }: { worldId: string }) {
         }
         onClose={() => setPendingDelete(null)}
       />
-    </SectionCard>
+    </WorkspaceSection>
   );
 }

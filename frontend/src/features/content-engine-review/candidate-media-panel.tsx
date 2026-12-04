@@ -75,7 +75,7 @@ const FAILURE_REASON_LABELS: Record<string, string> = {
 const PROVIDER_LABELS: Record<string, string> = {
   wikidata: "ويكي بيانات",
   "wikimedia-commons": "ويكيميديا كومنز",
-  "brave-search": "بحث الويب (Brave)",
+  "brave-search": "بحث الويب",
 };
 
 const CONFLICT_NOTICE =
@@ -205,7 +205,7 @@ export function CandidateMediaPanel({
       {conflictNotice && (
         <p
           role="alert"
-          className="mb-3 rounded-md bg-amber-500/10 p-2 text-sm"
+          className="mb-3 rounded-md bg-brand-gold p-2 text-sm"
           data-testid="media-conflict-notice"
         >
           {conflictNotice}
@@ -267,7 +267,7 @@ function VisualCheckNote({
   if (check.status === "leaks") {
     return (
       <p
-        className="mt-1 rounded bg-red-50 p-1 text-xs font-semibold text-red-700"
+        className="mt-1 rounded bg-brand-coral-tint p-1 text-xs font-semibold text-brand-navy"
         data-testid="media-visual-leak"
       >
         تكشف الإجابة{check.evidence ? `: ${check.evidence}` : ""}
@@ -276,7 +276,7 @@ function VisualCheckNote({
   }
   return attached ? (
     <p
-      className="mt-1 text-xs text-emerald-700"
+      className="mt-1 text-xs text-brand-navy"
       data-testid="media-visual-clear"
     >
       فحصناها: ما فيها كتابة تكشف الإجابة. القرار الأخير لك.
@@ -566,7 +566,7 @@ function MediaSlotCard({
       )}
       {rightsWarning && (
         <p
-          className="mt-2 rounded-md bg-amber-500/10 p-2 text-sm"
+          className="mt-2 rounded-md bg-brand-gold p-2 text-sm"
           data-testid="media-rights-warning"
         >
           {rightsWarning.acknowledged
@@ -623,7 +623,7 @@ function MediaSlotCard({
                 <VisualCheckNote check={suggestion.visualCheck} />
                 {suggestion.provider === "brave-search" && (
                   <p
-                    className="text-xs text-amber-700"
+                    className="text-xs text-brand-bronze"
                     data-testid="media-suggestion-web"
                   >
                     من بحث الويب: الترخيص غير معروف، تأكد من المصدر قبل ما

@@ -106,7 +106,7 @@ export function Top5Fields({
           الخمسة الباقية فخاخاً. الصورة اختيارية.
         </p>
         {rankedCount !== TOP5_RANKED_COUNT && (
-          <p className="mt-1 text-xs font-bold text-amber-700" role="status">
+          <p className="mt-1 text-xs font-bold text-brand-bronze" role="status">
             المرتّبة الآن: {rankedCount} من {TOP5_RANKED_COUNT}
           </p>
         )}

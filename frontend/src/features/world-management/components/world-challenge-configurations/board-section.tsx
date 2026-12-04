@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Plus } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { EmptyState, SectionCard } from "@/components/shared";
+import { AdminButton } from "@/components/admin";
+import { EmptyState } from "@/components/shared";
+import { WorkspaceSection } from "../shared/workspace-section";
 
 import {
   useWorldBoard,
@@ -62,14 +62,13 @@ export function BoardSection({ worldId }: { worldId: string }) {
   );
 
   return (
-    <SectionCard
+    <WorkspaceSection
       title="لوحة تحديات العالم"
       description={`مكانيكا عامة مُهيأة لهذا العالم — ${enabledCount} مفعّل من ${metadata?.boardSlotCount ?? "—"}`}
       actions={
-        <Button size="sm" onClick={() => setAddOpen(true)}>
-          <Plus className="me-1.5 size-4" />
-          إضافة تحدٍ للوحة
-        </Button>
+        <AdminButton size="sm" onClick={() => setAddOpen(true)}>
+          + إضافة تحدٍ للوحة
+        </AdminButton>
       }
     >
       {isLoading ? (
@@ -80,7 +79,7 @@ export function BoardSection({ worldId }: { worldId: string }) {
           description="املأ الخانات الأربع بأربع مكانيكا مختلفة."
         />
       ) : (
-        <div className="space-y-3">
+        <div>
           {BOARD_SLOT_KEYS.map((slotKey) => {
             const configuration = bySlot.get(slotKey);
             if (configuration) {
@@ -96,24 +95,27 @@ export function BoardSection({ worldId }: { worldId: string }) {
             return (
               <div
                 key={slotKey}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed p-3"
+                className="flex flex-wrap items-center gap-3 border-b border-brand-mist py-3 last:border-b-0"
                 data-testid={`empty-slot-${slotKey}`}
               >
-                <div>
-                  <p className="font-medium">{SLOT_KEY_LABEL[slotKey]}</p>
-                  <p className="text-sm text-muted-foreground">
-                    لا توجد ميكانيكا
-                  </p>
-                </div>
-                <Button
+                <span
+                  aria-hidden
+                  className="inline-flex size-7 flex-none items-center justify-center rounded-full bg-brand-coral text-sm font-bold shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]"
+                >
+                  !
+                </span>
+                <span className="w-16 flex-none text-[13px] text-brand-slate">
+                  {SLOT_KEY_LABEL[slotKey]}
+                </span>
+                <p className="min-w-0 flex-1 text-[15px] text-brand-slate">لا توجد ميكانيكا</p>
+                <AdminButton
                   size="sm"
-                  variant="outline"
+                  variant="primary"
                   onClick={() => setAssigningSlot(slotKey)}
                   data-testid={`assign-slot-${slotKey}`}
                 >
-                  <Plus className="me-1.5 size-4" />
                   تعيين ميكانيكا
-                </Button>
+                </AdminButton>
               </div>
             );
           })}
@@ -195,6 +197,6 @@ export function BoardSection({ worldId }: { worldId: string }) {
         }
         onClose={() => setPendingDetach(null)}
       />
-    </SectionCard>
+    </WorkspaceSection>
   );
 }

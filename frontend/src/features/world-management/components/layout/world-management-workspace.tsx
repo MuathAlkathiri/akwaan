@@ -1,15 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { Globe2, Plus } from "lucide-react";
+import { Globe2 } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import {
+  AdminButton,
+  AdminCard,
+  AdminErrorBanner,
+  AdminMasterDetail,
+  AdminPageHeader,
+} from "@/components/admin";
 import { EmptyState, LoadingState } from "@/components/shared";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { useWorlds } from "../../hooks/use-world-content";
 import { useWorldSelection } from "../../hooks/use-world-selection";
 import { EntityFormDialog } from "../shared";
+import { ADMIN_TABS_LIST, ADMIN_TABS_TRIGGER } from "../shared/admin-tabs";
 import { WorldForm, WorldSidebar } from "../worlds";
 import { ChallengeTypeCatalog } from "../challenge-types";
 import { WorldWorkspace } from "./world-workspace";
@@ -28,40 +35,38 @@ export function WorldManagementWorkspace() {
   const [addFirstWorldOpen, setAddFirstWorldOpen] = useState(false);
 
   return (
-    <div dir="rtl" className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-black">إدارة العوالم</h1>
-        <p className="text-sm text-muted-foreground">
-          العالم ← النطاق ← نوع التحدي ← عنصر المحتوى
-        </p>
-      </div>
+    <div dir="rtl" className="flex flex-col gap-6">
+      <AdminPageHeader
+        title="إدارة العوالم"
+        subtitle="العالم ← النطاق ← نوع التحدي ← عنصر المحتوى"
+      />
 
       <Tabs defaultValue="worlds">
-        <TabsList>
-          <TabsTrigger value="worlds">العوالم</TabsTrigger>
-          <TabsTrigger value="mechanics">المكانيكا العامة</TabsTrigger>
+        <TabsList className={ADMIN_TABS_LIST}>
+          <TabsTrigger value="worlds" className={ADMIN_TABS_TRIGGER}>
+            العوالم
+          </TabsTrigger>
+          <TabsTrigger value="mechanics" className={ADMIN_TABS_TRIGGER}>
+            المكانيكا العامة
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="worlds" className="mt-4">
           {worldsQuery.isLoading ? (
             <LoadingState count={3} />
           ) : worldsQuery.isError ? (
-            <div className="space-y-4">
-              <EmptyState
-                icon={Globe2}
-                title="تعذر تحميل العوالم"
-                description="لم نتمكن من جلب بيانات العوالم. تحقق من تسجيل الدخول والاتصال ثم حاول مرة أخرى."
-              />
-              <div className="flex justify-center">
-                <Button
-                  variant="outline"
-                  disabled={worldsQuery.isFetching}
-                  onClick={() => void worldsQuery.refetch()}
-                >
-                  {worldsQuery.isFetching ? "جاري المحاولة..." : "إعادة المحاولة"}
-                </Button>
-              </div>
-            </div>
+            <AdminErrorBanner
+              message={
+                <>
+                  <b className="block">تعذر تحميل العوالم</b>
+                  <span className="font-normal">
+                    لم نتمكن من جلب بيانات العوالم. تحقق من تسجيل الدخول والاتصال ثم حاول مرة أخرى.
+                  </span>
+                </>
+              }
+              retryLabel={worldsQuery.isFetching ? "جاري المحاولة..." : "إعادة المحاولة"}
+              onRetry={() => void worldsQuery.refetch()}
+            />
           ) : !worlds.length ? (
             <div className="space-y-4">
               <EmptyState
@@ -70,10 +75,9 @@ export function WorldManagementWorkspace() {
                 description="ابدأ بإضافة أول عالم، مثل كرة القدم أو الأنمي أو الألعاب."
               />
               <div className="flex justify-center">
-                <Button onClick={() => setAddFirstWorldOpen(true)}>
-                  <Plus className="me-1.5 size-4" />
-                  إضافة أول عالم
-                </Button>
+                <AdminButton variant="primary" onClick={() => setAddFirstWorldOpen(true)}>
+                  + إضافة أول عالم
+                </AdminButton>
               </div>
             </div>
           ) : (
@@ -85,21 +89,28 @@ export function WorldManagementWorkspace() {
                 selectedWorldId={selectedWorldId}
                 onSelect={selectWorld}
               />
-              <div className="mt-4 grid items-start gap-6 lg:grid-cols-[20rem_1fr]">
-                <div className="hidden lg:block">
-                  <WorldSidebar
-                    worlds={worlds}
-                    isLoading={false}
-                    selectedWorldId={selectedWorldId}
-                    onSelect={selectWorld}
-                  />
-                </div>
-                {selectedWorld ? (
-                  <WorldWorkspace world={selectedWorld} />
-                ) : (
-                  <EmptyState title="اختر عالماً لعرض تفاصيله" />
-                )}
-              </div>
+              <AdminMasterDetail
+                className="mt-4 lg:mt-0"
+                list={
+                  <div className="hidden lg:block">
+                    <WorldSidebar
+                      worlds={worlds}
+                      isLoading={false}
+                      selectedWorldId={selectedWorldId}
+                      onSelect={selectWorld}
+                    />
+                  </div>
+                }
+                detail={
+                  selectedWorld ? (
+                    <AdminCard className="p-5 sm:px-6">
+                      <WorldWorkspace world={selectedWorld} />
+                    </AdminCard>
+                  ) : (
+                    <EmptyState title="اختر عالماً لعرض تفاصيله" />
+                  )
+                }
+              />
             </>
           )}
         </TabsContent>

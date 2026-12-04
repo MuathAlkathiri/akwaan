@@ -170,7 +170,7 @@ export function PlayerFacesPanel() {
       {faces.isPending ? (
         <p className="text-sm text-muted-foreground">جارٍ تحميل كشف اللاعبين…</p>
       ) : faces.isError ? (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-brand-navy">
           {extractApiError(faces.error, "ما قدرنا نحمّل كشف اللاعبين.").message}
         </p>
       ) : groups.length === 0 ? (
@@ -226,7 +226,7 @@ export function PlayerFacesPanel() {
                       </>
                     )}
                     {uploadError?.ar === player.ar && (
-                      <p role="alert" className="w-full text-sm text-red-700">{uploadError.message}</p>
+                      <p role="alert" className="w-full text-sm text-brand-navy">{uploadError.message}</p>
                     )}
                     {offered?.ar === player.ar && (
                       <div className="w-full space-y-2 rounded-lg border bg-muted/40 p-3" data-testid="face-suggestions">

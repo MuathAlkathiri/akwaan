@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { AdminMono } from "@/components/admin";
+import { useOptionalAuth } from "@/features/auth";
+import { batchKeys, batchTitle, useEngineNames } from "./engine-names";
 import {
   Layers,
   Play,
@@ -17,6 +20,8 @@ import {
   runJob,
 } from "./api";
 import {
+  CANDIDATE_PIPELINE_STATUS_LABELS,
+  CANDIDATE_REVIEW_STATUS_LABELS,
   cancellationFeedback,
   DIFFICULTY_LABELS,
   extractApiError,
@@ -40,12 +45,25 @@ export interface JobsHistoryPanelProps {
   }) => void;
 }
 
+/** Who acted on a batch: «أنت» for the reader, else the operator's email. */
+export function operatorLabel(
+  id: string | null | undefined,
+  email: string | null | undefined,
+  viewer: { id?: string; email?: string } | null | undefined,
+): string {
+  if (!id && !email) return "—";
+  if (viewer && ((id && id === viewer.id) || (email && email === viewer.email))) return "أنت";
+  return email || "أدمن";
+}
+
 export function JobsHistoryPanel({
   selectedJobId,
   onSelectJobId,
   onHandoffToReview,
 }: JobsHistoryPanelProps) {
   const queryClient = useQueryClient();
+  const names = useEngineNames();
+  const viewer = useOptionalAuth()?.user;
 
   const [statusFilter, setStatusFilter] = useState<string>("");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -357,17 +375,15 @@ export function JobsHistoryPanel({
 
   return (
     <section
-      className="mb-8 rounded-2xl border border-border/80 bg-white p-6 sm:p-8 shadow-sm space-y-6 text-foreground"
+      className="space-y-5 text-brand-navy"
       data-testid="jobs-history-panel"
     >
       {/* Header & Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/60 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-slate-900">
-            سجل دفعات التوليد ومراقبة التشغيل
-          </h2>
-          <p className="mt-1 text-xs sm:text-sm text-slate-500">
-            متابعة الدفعات، تشغيل الدفعة المحددة بالمعرّف، الإلغاء، والانتقال لمراجعة المرشحين.
+          <h2 className="font-display text-xl font-extrabold">سجل الدفعات</h2>
+          <p className="mt-1 text-sm text-brand-slate">
+            تابع كل دفعة، شغّلها أو ألغها، وافتح مرشحيها للمراجعة.
           </p>
         </div>
 
@@ -378,10 +394,10 @@ export function JobsHistoryPanel({
               data-testid="input-search-jobs"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="بحث في الدفعات المحملة..."
+              placeholder="ابحث في الدفعات…"
               title="تصفية فورية للدفعات المحملة حالياً في القائمة (لا تشمل الدفعات السابقة غير المحملة من الخادم)"
               aria-label="تصفية فورية للدفعات المحملة حالياً"
-              className="h-9 w-48 rounded-xl border border-input bg-white px-3 text-xs text-slate-900 shadow-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+              className="h-10 w-52 rounded-[10px] border-2 border-brand-navy bg-white px-3 text-sm text-brand-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
             />
             <span className="text-[10px] text-slate-400">
               * تصفية النتائج المحملة فقط
@@ -389,22 +405,22 @@ export function JobsHistoryPanel({
           </div>
 
           <label className="flex max-w-full min-w-0 flex-wrap items-center gap-2 text-slate-600 font-medium">
-            <span>تصفية الحالة:</span>
+            <span>الحالة</span>
             <select
               data-testid="jobs-filter-status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-9 max-w-full min-w-0 rounded-xl border border-input bg-white px-3 text-xs text-slate-900 shadow-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+              className="h-10 max-w-full min-w-0 rounded-[10px] border-2 border-brand-navy bg-white px-3 text-sm text-brand-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
             >
               <option value="">جميع الحالات</option>
-              <option value="queued">في الانتظار (queued)</option>
-              <option value="leased">قيد التشغيل (leased)</option>
+              <option value="queued">في الانتظار</option>
+              <option value="leased">قيد التشغيل</option>
               <option value="awaiting_review">
-                جاهزة للمراجعة (awaiting_review)
+                جاهزة للمراجعة
               </option>
-              <option value="completed">مكتملة (completed)</option>
-              <option value="failed">فشلت (failed)</option>
-              <option value="cancelled">ملغاة (cancelled)</option>
+              <option value="completed">مكتملة</option>
+              <option value="failed">فشلت</option>
+              <option value="cancelled">ملغاة</option>
             </select>
           </label>
 
@@ -417,10 +433,10 @@ export function JobsHistoryPanel({
                 void selectedJobDetailQuery.refetch();
               }
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm hover:border-slate-300 hover:bg-slate-50 transition"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-[10px] border-2 border-brand-navy bg-white px-4 text-sm font-bold text-brand-navy hover:bg-brand-lavender transition"
           >
-            <RefreshCw className="size-3.5 text-slate-500" />
-            تحديث السجل
+            <RefreshCw className="size-3.5" />
+            تحديث
           </button>
         </div>
       </div>
@@ -429,8 +445,8 @@ export function JobsHistoryPanel({
         <div
           className={`rounded-xl border p-4 text-xs shadow-sm ${
             feedback.type === "error"
-              ? "border-rose-200 bg-rose-50/70 text-rose-900"
-              : "border-sky-200 bg-sky-50/70 text-sky-900"
+              ? "border-brand-navy bg-brand-coral-tint text-brand-navy"
+              : "border-brand-mist bg-brand-lavender text-brand-plum"
           }`}
           data-testid="jobs-feedback-banner"
         >
@@ -443,12 +459,12 @@ export function JobsHistoryPanel({
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(20rem,25rem)_minmax(0,1fr)]">
         {/* Left: Jobs List */}
-        <div className="min-w-0 space-y-3 lg:col-span-6">
+        <div className="min-w-0 space-y-2 rounded-2xl border-2 border-brand-navy bg-white p-3">
           {jobsQuery.isLoading && (
             <div className="rounded-xl border border-border/80 bg-slate-50/50 p-6 text-center text-xs text-slate-500 space-y-2">
-              <div className="size-4 animate-spin rounded-full border-2 border-amber-500 border-t-transparent mx-auto" />
+              <div className="size-4 animate-spin rounded-full border-2 border-brand-gold border-t-transparent mx-auto" />
               <p>جاري تحميل سجل الدفعات...</p>
             </div>
           )}
@@ -488,6 +504,11 @@ export function JobsHistoryPanel({
             const itemCount =
               item.targetCount ?? item.generationSpec?.targetCount ?? 0;
             const candCount = totalCandidatesCount(item.candidates);
+            const itemTitle = batchTitle(names, {
+              worldKey: itemWorld,
+              scopeKey: itemScope,
+              mechanicKey: itemMechanic,
+            });
             const isRunningThis =
               (busyJobId === item.jobId && busyAction === "run") ||
               item.status === "leased";
@@ -496,47 +517,49 @@ export function JobsHistoryPanel({
               <div
                 key={item.jobId}
                 data-testid={`job-row-${item.jobId}`}
-                className={`rounded-2xl border p-4 text-xs transition shadow-sm ${
+                className={`rounded-xl border-2 p-3.5 text-xs transition ${
                   isSelected
-                    ? "border-amber-500 bg-amber-50/30 ring-1 ring-amber-500/20"
-                    : "border-border/80 bg-white hover:border-amber-300 hover:bg-amber-50/20"
+                    ? "border-brand-navy bg-brand-lavender"
+                    : "border-transparent bg-white hover:bg-brand-lavender"
                 }`}
               >
-                <button type="button" data-testid={`job-select-${item.jobId}`} aria-pressed={isSelected} aria-label={`عرض تفاصيل الدفعة ${itemScope} ${itemMechanic} ${item.jobId}`} onClick={() => onSelectJobId(item.jobId)} className="flex w-full flex-wrap items-center justify-between gap-2 rounded border-b border-border/40 pb-2.5 text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600">
-                  <span className="font-bold text-amber-800 text-sm">
-                    {itemScope} · {itemMechanic}
+                <button type="button" data-testid={`job-select-${item.jobId}`} aria-pressed={isSelected} aria-label={`عرض تفاصيل الدفعة ${itemScope} ${itemMechanic} ${item.jobId}`} onClick={() => onSelectJobId(item.jobId)} className="flex w-full flex-wrap items-center justify-between gap-2 rounded border-b border-border/40 pb-2.5 text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold">
+                  <span className="text-[15px] font-bold text-brand-navy">
+                    {itemTitle ?? (
+                      <AdminMono className="text-xs">{batchKeys({ scopeKey: itemScope, mechanicKey: itemMechanic })}</AdminMono>
+                    )}
                   </span>
                   <span
                     className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${statusMeta.badgeClass}`}
                     data-testid={`job-status-${item.jobId}`}
                   >
                     {isRunningThis
-                      ? "قيد التشغيل (Running)"
+                      ? "قيد التشغيل"
                       : statusMeta.label}
                   </span>
                 </button>
 
                 <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-slate-800 font-medium">
-                  <span className="font-mono text-slate-900">
-                    {itemWorld} / {itemScope}
+                  <span className="text-brand-slate">
+                    {names.world(itemWorld) ?? <AdminMono className="font-normal">{itemWorld}</AdminMono>}
                   </span>
-                  <span className="text-slate-600 text-[11px]">
-                    العدد: <strong className="text-slate-900">{itemCount}</strong> · المرشحون:{" "}
-                    <strong className="text-slate-900">{candCount}</strong>
+                  <span className="text-brand-slate text-[11px]">
+                    المطلوب <strong className="akwaan-numeral text-brand-navy">{itemCount}</strong> · المرشحون{" "}
+                    <strong className="akwaan-numeral text-brand-navy">{candCount}</strong>
                   </span>
                 </div>
 
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
                   <span>
                     المرحلة:{" "}
-                    <strong className="text-slate-700 font-mono">
+                    <strong className="text-brand-navy">
                       {PIPELINE_STAGE_LABELS[item.pipelineStage] ??
                         item.pipelineStage}
                     </strong>{" "}
                     · محاولات: {item.attempts}
                   </span>
-                  <span className="font-mono font-bold text-emerald-700">
-                    {item.spentSar.toFixed(4)} ر.س
+                  <span className="font-bold text-brand-navy">
+                    <span className="akwaan-numeral">{item.spentSar.toFixed(4)}</span> ر.س
                   </span>
                 </div>
 
@@ -550,7 +573,7 @@ export function JobsHistoryPanel({
                       data-testid={`job-run-btn-${item.jobId}`}
                       onClick={() => void handleRunJob(item.jobId)}
                       disabled={busyJobId !== null}
-                      className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700 transition disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded-lg bg-brand-mint px-3 py-1.5 text-xs font-semibold text-brand-navy border-2 border-brand-navy hover:bg-brand-mint transition disabled:opacity-40"
                     >
                       <Play className="size-3" />
                       <span>
@@ -568,7 +591,7 @@ export function JobsHistoryPanel({
                         data-testid={`job-cancel-btn-${item.jobId}`}
                         onClick={() => void handleCancelJob(item.jobId)}
                         disabled={busyJobId !== null}
-                        className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition disabled:opacity-40"
+                        className="rounded-lg border border-brand-navy bg-brand-coral-tint px-2.5 py-1 text-xs font-semibold text-brand-navy hover:bg-brand-coral-tint transition disabled:opacity-40"
                       >
                         إلغاء
                       </button>
@@ -587,7 +610,7 @@ export function JobsHistoryPanel({
                         mechanicKey: itemMechanic === "—" ? "" : itemMechanic,
                       });
                     }}
-                    className="inline-flex items-center gap-1 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-amber-600 transition disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-lg bg-brand-gold px-3 py-1.5 text-xs font-semibold text-brand-navy border-2 border-brand-navy hover:bg-brand-gold transition disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <span>مراجعة المرشحين ({candCount})</span>
                   </button>
@@ -612,7 +635,7 @@ export function JobsHistoryPanel({
         </div>
 
         {/* Right: Job Detail Inspector */}
-        <div className="min-w-0 lg:col-span-6">
+        <div className="min-w-0">
           {selectedJobId && selectedJobDetailQuery.isLoading && <p role="status">جارٍ تحميل تفاصيل الدفعة…</p>}
           {selectedJobId && selectedJobDetailQuery.isError && (
             <div role="alert" data-testid="job-detail-load-error" className="mb-3 rounded-xl border border-brand-navy p-4 text-sm">
@@ -630,13 +653,17 @@ export function JobsHistoryPanel({
             </div>
           )) : (
             <div
-              className="rounded-2xl border border-border/80 bg-slate-50/60 p-5 sm:p-6 text-xs text-slate-800 shadow-sm space-y-4"
+              className="rounded-2xl border-2 border-brand-navy bg-white p-5 sm:p-6 text-xs text-brand-navy space-y-4"
               data-testid="job-detail-inspector"
             >
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-3">
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">
-                    {inspectedJob.scopeKey ?? inspectedJob.generationSpec?.scopeKey ?? "الدفعة"} · {inspectedJob.mechanicKey ?? inspectedJob.generationSpec?.mechanicKey ?? "التوليد"}
+                  <h3 className="font-display text-lg font-extrabold text-brand-navy">
+                    {batchTitle(names, {
+                      worldKey: inspectedJob.worldKey ?? inspectedJob.generationSpec?.worldKey,
+                      scopeKey: inspectedJob.scopeKey ?? inspectedJob.generationSpec?.scopeKey,
+                      mechanicKey: inspectedJob.mechanicKey ?? inspectedJob.generationSpec?.mechanicKey,
+                    }) ?? "الدفعة"}
                   </h3>
                   <p className="mt-0.5 text-[11px] text-slate-500">
                     {JOB_STATUS_LABELS[inspectedJob.status]?.description ?? ""}
@@ -659,8 +686,20 @@ export function JobsHistoryPanel({
               <div className="rounded-xl border border-border/80 bg-white p-4 shadow-sm">
                 <dl className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 text-[11px]">
                   <div>
-                    <dt className="text-slate-500">الهدف (World / Scope / Mechanic):</dt>
-                    <dd className="font-mono font-semibold text-slate-900">
+                    <dt className="text-slate-500">العالم والنطاق والمكانيكا</dt>
+                    <dd className="font-semibold text-brand-navy">
+                      {[
+                        names.world(inspectedJob.worldKey ?? inspectedJob.generationSpec?.worldKey),
+                        names.scope(
+                          inspectedJob.scopeKey ?? inspectedJob.generationSpec?.scopeKey,
+                          inspectedJob.worldKey ?? inspectedJob.generationSpec?.worldKey,
+                        ),
+                        names.mechanic(inspectedJob.mechanicKey ?? inspectedJob.generationSpec?.mechanicKey),
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </dd>
+                    <dd dir="ltr" className="text-start font-mono text-[11px] text-brand-slate">
                       {inspectedJob.worldKey ??
                         inspectedJob.generationSpec?.worldKey ??
                         "—"}{" "}
@@ -676,7 +715,7 @@ export function JobsHistoryPanel({
                   </div>
                   <div>
                     <dt className="text-slate-500">المرحلة والمحاولات:</dt>
-                    <dd className="font-mono font-medium text-slate-900">
+                    <dd className="font-medium text-brand-navy">
                       {PIPELINE_STAGE_LABELS[inspectedJob.pipelineStage] ??
                         inspectedJob.pipelineStage}{" "}
                       (محاولات: {inspectedJob.attempts})
@@ -684,7 +723,7 @@ export function JobsHistoryPanel({
                   </div>
                   <div>
                     <dt className="text-slate-500">التكلفة الفعلية والمحجوزة:</dt>
-                    <dd className="font-mono text-emerald-700 font-bold">
+                    <dd className="text-brand-navy font-bold">
                       {inspectedJob.spentSar.toFixed(4)} ر.س (
                       {inspectedJob.spentMicros.toLocaleString("en-US")} ميكرو) ·
                       نداءات: {inspectedJob.providerCalls}
@@ -695,15 +734,11 @@ export function JobsHistoryPanel({
                   </div>
                   <div>
                     <dt className="text-slate-500">المشرف المنشئ والمنفّذ:</dt>
-                    <dd className="font-mono text-slate-700">
-                      إنشاء:{" "}
-                      {inspectedJob.createdByEmail ||
-                        inspectedJob.createdBy ||
-                        "—"}{" "}
-                      · تشغيل:{" "}
-                      {inspectedJob.lastExecutedByEmail ||
-                        inspectedJob.lastExecutedBy ||
-                        "—"}
+                    <dd className="text-brand-navy">
+                      أنشأها:{" "}
+                      {operatorLabel(inspectedJob.createdBy, inspectedJob.createdByEmail, viewer)}
+                      {" · "}شغّلها:{" "}
+                      {operatorLabel(inspectedJob.lastExecutedBy, inspectedJob.lastExecutedByEmail, viewer)}
                     </dd>
                   </div>
                 </dl>
@@ -763,11 +798,10 @@ export function JobsHistoryPanel({
                 </details>
               ) : (
                 <div
-                  className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-[11px] text-rose-900"
+                  className="rounded-xl border border-brand-navy bg-brand-coral-tint p-4 text-[11px] text-brand-navy"
                   data-testid="inspector-legacy-job-warning"
                 >
-                  دفعة قديمة بدون مواصفة توليد مثبتة (provenanceComplete =
-                  false). يتعذر تشغيلها تلقائياً.
+                  دفعة قديمة بدون مواصفة توليد مثبتة، فما تقدر تشتغل تلقائياً.
                 </div>
               )}
 
@@ -782,9 +816,12 @@ export function JobsHistoryPanel({
                       ([statusKey, count]) => (
                         <span
                           key={statusKey}
-                          className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-slate-800 font-medium"
+                          className="rounded-full border border-brand-mist bg-brand-lavender px-2.5 py-1 font-medium text-brand-navy"
                         >
-                          {statusKey}: <strong className="text-slate-900">{count}</strong>
+                          {CANDIDATE_PIPELINE_STATUS_LABELS[statusKey]?.label ??
+                            CANDIDATE_REVIEW_STATUS_LABELS[statusKey]?.label ??
+                            statusKey}{" "}
+                          <strong className="akwaan-numeral">{count}</strong>
                         </span>
                       ),
                     )}
@@ -797,14 +834,14 @@ export function JobsHistoryPanel({
               </div>
 
               {inspectedJob.awaitingReviewReason && (
-                <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-amber-900 font-medium">
+                <p className="rounded-xl border border-brand-gold bg-brand-gold-tint p-3 text-brand-bronze font-medium">
                   سبب انتظار المراجعة: {inspectedJob.awaitingReviewReason}
                 </p>
               )}
 
               {inspectedJob.lastError && (
                 <p
-                  className="rounded-xl border border-rose-200 bg-rose-50 p-3 font-mono text-rose-900"
+                  className="rounded-xl border border-brand-navy bg-brand-coral-tint p-3 font-mono text-brand-navy"
                   data-testid="inspector-last-error"
                 >
                   آخر خطأ مسجل: {inspectedJob.lastError}
@@ -820,7 +857,7 @@ export function JobsHistoryPanel({
                     data-testid="inspector-run-job-btn"
                     onClick={() => void handleRunJob(inspectedJob.jobId)}
                     disabled={busyJobId !== null}
-                    className="inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700 transition disabled:opacity-40"
+                    className="inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-xl bg-brand-mint px-5 py-2 text-xs font-semibold text-brand-navy border-2 border-brand-navy hover:bg-brand-mint transition disabled:opacity-40"
                   >
                     <Play className="size-3.5" />
                     <span className="min-w-0 break-all">
@@ -838,7 +875,7 @@ export function JobsHistoryPanel({
                       data-testid="inspector-cancel-job-btn"
                       onClick={() => void handleCancelJob(inspectedJob.jobId)}
                       disabled={busyJobId !== null}
-                      className="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded-xl border border-brand-navy bg-brand-coral-tint px-4 py-2 text-xs font-semibold text-brand-navy hover:bg-brand-coral-tint transition disabled:opacity-40"
                     >
                       <XCircle className="size-3.5" />
                       <span>إلغاء الدفعة</span>
@@ -868,7 +905,7 @@ export function JobsHistoryPanel({
                         "",
                     });
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-amber-600 transition disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-brand-gold px-4 py-2 text-xs font-semibold text-brand-navy border-2 border-brand-navy hover:bg-brand-gold transition disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <span>
                     فتح مرشحي هذه الدفعة في مساحة المراجعة (

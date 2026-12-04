@@ -1,11 +1,8 @@
 "use client";
-import { Pencil, Trash2 } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { AdminButton } from "@/components/admin";
+import { AdminTable } from "@/components/shared";
 import {
-  ContentThumbnail,
-  CountBadge,
   EntityStatusBadge,
   ReadinessBadge,
   ReadinessChecklist,
@@ -16,70 +13,113 @@ import {
 } from "../../utils/world-content.labels";
 import type { ChallengeType } from "../../types";
 
-interface ChallengeTypeCardProps {
-  challengeType: ChallengeType;
-  onEdit: () => void;
-  onDelete: () => void;
+interface ChallengeTypeTableProps {
+  challengeTypes: ChallengeType[];
+  onEdit: (challengeType: ChallengeType) => void;
+  onDelete: (challengeType: ChallengeType) => void;
 }
 
-export function ChallengeTypeCard({
-  challengeType,
+/**
+ * The global mechanics as one table instead of a stack of cards: what it is,
+ * its kind, whether it is usable, where it is used, how much content it has.
+ * A mechanic that is not ready still says why, under its name.
+ */
+export function ChallengeTypeTable({
+  challengeTypes,
   onEdit,
   onDelete,
-}: ChallengeTypeCardProps) {
+}: ChallengeTypeTableProps) {
   return (
-    <div className="space-y-2 rounded-xl border p-3">
-      <div className="flex items-start gap-3">
-        <ContentThumbnail url={challengeType.icon?.url} size="sm" />
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <p className="font-medium">{challengeType.name}</p>
-            <Badge variant="outline">
-              {FAMILY_LABEL[challengeType.family]}
-            </Badge>
-            <EntityStatusBadge status={challengeType.status} />
-            <ReadinessBadge readiness={challengeType.readiness?.readiness} />
-          </div>
-          {challengeType.description && (
-            <p className="mt-0.5 text-sm text-muted-foreground">
-              {challengeType.description}
-            </p>
-          )}
-          <div className="mt-1.5 flex flex-wrap items-center gap-2">
-            <Badge variant="outline" className="font-normal">
-              {ANSWER_MODE_LABEL[challengeType.answerMode]}
-            </Badge>
-            <CountBadge
-              count={challengeType.worldConfigurationCount}
-              label="عالم يستخدمها"
-            />
-            <CountBadge count={challengeType.contentItemCount} />
-          </div>
-        </div>
-        <div className="flex shrink-0 items-center gap-1">
-          <Button
-            size="icon-sm"
-            variant="ghost"
-            aria-label="تعديل المكانيكا"
-            onClick={onEdit}
-          >
-            <Pencil className="size-3.5" />
-          </Button>
-          <Button
-            size="icon-sm"
-            variant="ghost"
-            aria-label="حذف المكانيكا"
-            onClick={onDelete}
-          >
-            <Trash2 className="size-3.5 text-foreground" />
-          </Button>
-        </div>
-      </div>
-
-      <ReadinessChecklist
-        report={challengeType.readiness}
-        satisfiedText="جاهزة للاستخدام في لوحات العوالم."
-      />
-    </div>
+    <AdminTable
+      rows={challengeTypes}
+      getRowKey={(challengeType) => challengeType.id}
+      caption="المكانيكا العامة"
+      empty={<p className="py-6 text-center text-brand-slate">ما فيه مكانيكا بهالاسم.</p>}
+      columns={[
+        {
+          key: "name",
+          header: "المكانيكا",
+          className: "min-w-40",
+          cell: (challengeType) => (
+            <div className="flex flex-col gap-1">
+              <span className="font-bold">{challengeType.name}</span>
+              {challengeType.description && (
+                <span className="text-[13px] text-brand-slate">{challengeType.description}</span>
+              )}
+              {challengeType.readiness?.readiness !== "ready" && (
+                <ReadinessChecklist report={challengeType.readiness} />
+              )}
+            </div>
+          ),
+        },
+        {
+          key: "kind",
+          header: "النوع",
+          className: "min-w-28",
+          cell: (challengeType) => (
+            <div className="flex flex-col">
+              <span>{FAMILY_LABEL[challengeType.family]}</span>
+              <span className="text-[13px] text-brand-slate">
+                {ANSWER_MODE_LABEL[challengeType.answerMode]}
+              </span>
+            </div>
+          ),
+        },
+        {
+          key: "status",
+          header: "الحالة",
+          cell: (challengeType) => (
+            <div className="flex flex-wrap gap-1.5">
+              <EntityStatusBadge status={challengeType.status} />
+              <ReadinessBadge readiness={challengeType.readiness?.readiness} />
+            </div>
+          ),
+        },
+        {
+          key: "worlds",
+          header: "العوالم",
+          className: "whitespace-nowrap xl:table-cell",
+          cell: (challengeType) => (
+            <span>
+              <span className="akwaan-numeral">{challengeType.worldConfigurationCount}</span> عالم
+            </span>
+          ),
+        },
+        {
+          key: "content",
+          header: "المحتوى",
+          className: "whitespace-nowrap",
+          cell: (challengeType) => (
+            <span>
+              <span className="akwaan-numeral">{challengeType.contentItemCount}</span> عنصر
+            </span>
+          ),
+        },
+        {
+          key: "actions",
+          header: <span className="sr-only">إجراءات</span>,
+          className: "w-px whitespace-nowrap text-end",
+          cell: (challengeType) => (
+            <div className="flex flex-col items-stretch gap-1.5 xl:flex-row xl:justify-end xl:gap-2">
+              <AdminButton
+                size="sm"
+                aria-label={`تعديل ${challengeType.name}`}
+                onClick={() => onEdit(challengeType)}
+              >
+                تعديل
+              </AdminButton>
+              <AdminButton
+                size="sm"
+                variant="destructive"
+                aria-label={`حذف ${challengeType.name}`}
+                onClick={() => onDelete(challengeType)}
+              >
+                حذف
+              </AdminButton>
+            </div>
+          ),
+        },
+      ]}
+    />
   );
 }
