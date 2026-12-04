@@ -157,6 +157,26 @@ interface RuntimeCompatibilityCheck {
  * specification on submission, attributes jobs to the authenticated Admin, and
  * executes only the exact targeted job requested.
  */
+/**
+ * The item modes a ChallengeType takes, as the engine's preflight reads them.
+ *
+ * المرحلة's ChallengeType answers in `match`, and its items are chosen from
+ * four options (D-123): the runtime admits a multiple-choice المرحلة item by
+ * a rule of its own for that one mechanic, not by widening `match` for every
+ * other. The preflight mirrors that rule here, or it would refuse every
+ * المرحلة job the runtime is ready to play.
+ */
+const engineCompatibleItemModes = (
+  mechanicKey: string,
+  challengeAnswerMode: ChallengeAnswerMode,
+): readonly ChallengeAnswerMode[] => {
+  const modes = ANSWER_MODE_COMPATIBLE_ITEM_MODES[challengeAnswerMode] ?? [];
+  return mechanicKey === 'marhala' &&
+    challengeAnswerMode === ChallengeAnswerMode.MATCH
+    ? [...modes, ChallengeAnswerMode.MULTIPLE_CHOICE]
+    : modes;
+};
+
 @Injectable()
 export class EngineJobAdminService {
   private readonly logger = new Logger(EngineJobAdminService.name);
@@ -640,8 +660,10 @@ export class EngineJobAdminService {
     }
 
     if (challengeType && input.answerMode) {
-      const compatibleModes =
-        ANSWER_MODE_COMPATIBLE_ITEM_MODES[challengeType.answerMode] ?? [];
+      const compatibleModes = engineCompatibleItemModes(
+        input.mechanicKey,
+        challengeType.answerMode,
+      );
       if (!compatibleModes.includes(input.answerMode as ChallengeAnswerMode)) {
         const msg = `ANSWER_MODE_INCOMPATIBLE: ChallengeType "${input.mechanicKey}" answerMode "${challengeType.answerMode}" is incompatible with generated item mode "${input.answerMode}"`;
         return {
@@ -989,8 +1011,10 @@ export class EngineJobAdminService {
         blockedCode = 'CHALLENGE_TYPE_ARCHIVED';
         blockedReason = `CHALLENGE_TYPE_ARCHIVED: ChallengeType "${mechanic.mechanicKey}" is archived`;
       } else if (runtimeCt && answerMode) {
-        const allowedModes =
-          ANSWER_MODE_COMPATIBLE_ITEM_MODES[runtimeCt.answerMode] ?? [];
+        const allowedModes = engineCompatibleItemModes(
+          mechanic.mechanicKey,
+          runtimeCt.answerMode,
+        );
         if (!allowedModes.includes(answerMode as ChallengeAnswerMode)) {
           blockedCode = 'ANSWER_MODE_INCOMPATIBLE';
           blockedReason = `ANSWER_MODE_INCOMPATIBLE: ChallengeType "${mechanic.mechanicKey}" answerMode "${runtimeCt.answerMode}" is incompatible with "${answerMode}"`;

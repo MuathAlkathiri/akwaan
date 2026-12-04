@@ -4,6 +4,8 @@ import {
   MARHALA_CANDIDATE_SCHEMA,
   MARHALA_TASK_GUIDANCE,
   COMBO_TASK_GUIDANCE,
+  RYO_TASK_GUIDANCE,
+  settleMarhalaOptions,
 } from './candidate-generator.service';
 import { DeterministicScreenService } from './deterministic-screen.service';
 import { GenerationPlannerService } from './generation-planner.service';
@@ -65,7 +67,18 @@ const authored = (over: Record<string, unknown> = {}) => ({
   audioCue: '',
   audioSourceContext: '',
   prompt: 'من بطل قصة سان أندرياس؟',
-  acceptedAnswers: ['سي جي', 'CJ'],
+  options: [
+    { id: 'a', label: 'CJ' },
+    { id: 'b', label: 'Tommy Vercetti' },
+    { id: 'c', label: 'Niko Bellic' },
+    { id: 'd', label: 'Claude' },
+  ],
+  correctOptionId: 'a',
+  distractorRationale: [
+    { optionId: 'b', why: 'Vice City protagonist, the game before.' },
+    { optionId: 'c', why: 'GTA IV protagonist.' },
+    { optionId: 'd', why: 'GTA III protagonist, cameo in San Andreas.' },
+  ],
   factualClaims: ['Carl Johnson is the protagonist of GTA San Andreas.'],
   ...over,
 });
@@ -74,7 +87,7 @@ const parse = (over: Record<string, unknown> = {}) =>
   generator().parse(
     JSON.stringify({ candidates: [authored(over)] }),
     1,
-    'match',
+    'multiple_choice',
     { mechanicKey: MARHALA_SLUG },
   )[0];
 
@@ -116,7 +129,7 @@ describe('المرحلة generation', () => {
     ).toContain('MARHALA_AUDIO_INTENT_REQUIRED');
   });
   it('has its own version, schema and difficulty vocabulary', () => {
-    expect(promptVersionFor(MARHALA_SLUG)).toBe('marhala-v5');
+    expect(promptVersionFor(MARHALA_SLUG)).toBe('marhala-v6');
     expect(MARHALA_CANDIDATE_SCHEMA).toBeDefined();
     expect(resolveRequestedDifficulty(MARHALA_SLUG)).toBe('mixed');
     expect(resolveRequestedDifficulty(MARHALA_SLUG, 'hard')).toBe('hard');
@@ -136,20 +149,29 @@ describe('المرحلة generation', () => {
     });
     expect(spec).toMatchObject({
       mechanicKey: MARHALA_SLUG,
-      answerMode: 'match',
+      answerMode: 'multiple_choice',
       difficulty: 'mixed',
       ryoDifficultyTargets: null,
-      promptVersion: 'marhala-v5',
+      promptVersion: 'marhala-v6',
     });
     expect(isGenerationSpecificationComplete(spec)).toBe(true);
   });
 
   it('uses its own authoring guidance and keeps media optional', () => {
-    const prompt = generator().buildPrompt(context(), 5, 'match', {
+    const prompt = generator().buildPrompt(context(), 5, 'multiple_choice', {
       difficulty: 'mixed',
     });
     expect(prompt).toContain(MARHALA_TASK_GUIDANCE);
     expect(prompt).not.toContain(COMBO_TASK_GUIDANCE);
+    expect(prompt).not.toContain(RYO_TASK_GUIDANCE);
+    expect(MARHALA_TASK_GUIDANCE).toMatch(/EXACTLY FOUR options/);
+    expect(MARHALA_TASK_GUIDANCE).toMatch(/D-124/);
+    // A marhala difficulty, not an اقرأ خصمك one, reaches the planner.
+    expect(() =>
+      generator().buildPrompt(context(), 5, 'multiple_choice', {
+        difficulty: 'hard',
+      }),
+    ).not.toThrow();
     for (const scopeKey of [
       'gta',
       'call-of-duty',
@@ -275,16 +297,43 @@ describe('المرحلة generation', () => {
     expect(updateOne).toHaveBeenCalledTimes(5);
   });
 
-  it('parses a match answer with only marhalaDifficulty and retains the justification', () => {
-    const candidate = parse({ acceptedAnswers: ['سي جي', 'سي جي ', 'CJ'] });
-    expect(candidate.draft).toMatchObject({
-      answerPayload: { mode: 'match', acceptedAnswers: ['سي جي', 'CJ'] },
-      mechanicPayload: { marhalaDifficulty: 'easy' },
+  it('parses four options with only marhalaDifficulty and retains the justification', () => {
+    const candidate = parse();
+    const payload = candidate.draft.answerPayload as {
+      mode: string;
+      options: { id: string; label: { ar: string } }[];
+      correctOptionId: string;
+    };
+    expect(payload.mode).toBe('multiple_choice');
+    expect(payload.options.map((o) => o.id)).toEqual(['a', 'b', 'c', 'd']);
+    expect(payload.options.map((o) => o.label.ar).sort()).toEqual(
+      ['CJ', 'Claude', 'Niko Bellic', 'Tommy Vercetti'].sort(),
+    );
+    expect(
+      payload.options.find((o) => o.id === payload.correctOptionId)?.label.ar,
+    ).toBe('CJ');
+    expect(candidate.draft.answerPayload).not.toHaveProperty(
+      'acceptedAnswers',
+    );
+    expect(candidate.draft.mechanicPayload).toEqual({
+      marhalaDifficulty: 'easy',
     });
-    expect(candidate.draft.mechanicPayload).not.toHaveProperty('comboStage');
     expect(candidate.draft).not.toHaveProperty('difficulty');
     expect(candidate.authoring?.difficultyJustification).toBe(
       'Recognizable from the main story.',
+    );
+    // The rationale follows its option to wherever the shuffle put it.
+    const rationale = candidate.authoring?.distractorRationale as {
+      optionId: string;
+      why: string;
+    }[];
+    expect(rationale).toHaveLength(3);
+    for (const entry of rationale) {
+      expect(entry.optionId).not.toBe(payload.correctOptionId);
+    }
+    const niko = payload.options.find((o) => o.label.ar === 'Niko Bellic')!;
+    expect(rationale.find((e) => e.optionId === niko.id)?.why).toBe(
+      'GTA IV protagonist.',
     );
     expect(() => parse({ marhalaDifficulty: 'سهل' })).toThrow(
       /MARHALA_DIFFICULTY_INVALID/,
@@ -292,6 +341,80 @@ describe('المرحلة generation', () => {
     expect(() => parse({ difficultyJustification: '' })).toThrow(
       /MARHALA_DIFFICULTY_JUSTIFICATION_REQUIRED/,
     );
+  });
+
+  it('lays the options out by a stable shuffle, not where the model put the answer', () => {
+    const positions = new Set<string>();
+    for (let n = 0; n < 12; n += 1) {
+      const settled = settleMarhalaOptions(
+        authored({ prompt: `سؤال رقم ${n}؟` }),
+      );
+      positions.add(settled.correctOptionId);
+      expect(settleMarhalaOptions(authored({ prompt: `سؤال رقم ${n}؟` }))).toEqual(
+        settled,
+      );
+    }
+    expect(positions.size).toBeGreaterThan(1);
+    // A correct id that names no option is left empty for the screen.
+    expect(
+      settleMarhalaOptions(authored({ correctOptionId: 'z' })).correctOptionId,
+    ).toBe('');
+  });
+
+  it('blocks anything but four distinct options, and a correct option that stands out', () => {
+    const screen = new DeterministicScreenService({
+      get: () => undefined,
+    } as unknown as ConfigService);
+    screen.beginBatch();
+    const codes = (over: Record<string, unknown>) =>
+      screen
+        .screen(parse(over).draft, undefined, { mechanicKey: MARHALA_SLUG })
+        .findings.filter((f) => f.severity === 'blocking')
+        .map((f) => f.code);
+    const four = authored().options as { id: string; label: string }[];
+    expect(codes({ options: four.slice(0, 3) })).toContain(
+      'MARHALA_ITEM_CHOICES_INVALID',
+    );
+    expect(
+      codes({
+        options: [...four.slice(0, 3), { id: 'd', label: 'niko  bellic' }],
+      }),
+    ).toContain('MARHALA_ITEM_CHOICES_INVALID');
+    // D-124: the one Latin name among Arabic ones gives itself away.
+    expect(
+      codes({
+        options: [
+          { id: 'a', label: 'CJ' },
+          { id: 'b', label: 'تومي فيرسيتي' },
+          { id: 'c', label: 'نيكو بيليك' },
+          { id: 'd', label: 'كلود' },
+        ],
+      }),
+    ).toContain('MARHALA_CORRECT_OPTION_SCRIPT_STANDS_OUT');
+    expect(
+      codes({
+        options: [
+          { id: 'a', label: '2004' },
+          { id: 'b', label: 'Vice City' },
+          { id: 'c', label: 'Liberty City' },
+          { id: 'd', label: 'Los Santos' },
+        ],
+      }),
+    ).toContain('MARHALA_CORRECT_OPTION_NUMBER_STANDS_OUT');
+    // A typed answer is no longer an المرحلة item.
+    expect(
+      screen
+        .screen(
+          {
+            prompt: { ar: 'من بطل قصة سان أندرياس؟' },
+            answerPayload: { mode: 'match', acceptedAnswers: ['CJ'] },
+            mechanicPayload: { marhalaDifficulty: 'easy' },
+          },
+          undefined,
+          { mechanicKey: MARHALA_SLUG },
+        )
+        .findings.map((f) => f.code),
+    ).toContain('MARHALA_ITEM_CHOICES_INVALID');
   });
 
   it('blocks a missing or invalid band in deterministic screening', () => {
@@ -333,7 +456,7 @@ describe('المرحلة generation', () => {
       id: 'challenge-marhala',
       slug: MARHALA_SLUG,
       family: ChallengeFamily.SIGNATURE,
-      answerMode: ChallengeAnswerMode.MATCH,
+      answerMode: ChallengeAnswerMode.MULTIPLE_CHOICE,
       status: WorldContentStatus.ACTIVE,
     });
     const item = {

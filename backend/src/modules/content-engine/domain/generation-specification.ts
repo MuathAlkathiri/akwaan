@@ -29,8 +29,10 @@ export const MECHANIC_ANSWER_MODES = {
   // الكومبو: one typed answer graded by text match, on a four-stage ladder.
   combo: 'match',
   // المرحلة uses a chosen risk band, stored in marhalaDifficulty rather than
-  // Combo's four-stage progression.
-  marhala: 'match',
+  // Combo's four-stage progression. Answered by choosing one of exactly four
+  // options (D-123), so it shares اقرأ خصمك's answer mode and none of its
+  // bet: the mechanic key selects its own prompt, schema and screen.
+  marhala: 'multiple_choice',
   // القنبلة: one typed answer graded by text match, about one picture. Same
   // answer mode as الكومبو and a different authoring contract — the mechanic
   // key, not the answer mode, is what selects its prompt, schema and screen.
@@ -77,7 +79,7 @@ export const PROMPT_VERSIONS: Record<GeneratorAnswerMode, string> = {
 const MECHANIC_PROMPT_VERSIONS: Partial<Record<GeneratorMechanicKey, string>> =
   {
     bomb: 'bomb-v5',
-    marhala: 'marhala-v5',
+    marhala: 'marhala-v6',
     'moving-xo': 'moving-xo-v3',
   };
 

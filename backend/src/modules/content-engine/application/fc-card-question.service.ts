@@ -240,17 +240,7 @@ export class FcCardQuestionService {
       draft = {
         prompt: { ar: settled.prompt },
         answerPayload: { mode: 'match', acceptedAnswers },
-        // القنبلة has no band; only المرحلة carries one.
-        ...(plan.mechanicKey === 'marhala'
-          ? { mechanicPayload: { marhalaDifficulty: plan.band } }
-          : {}),
       };
-      if (plan.mechanicKey === 'marhala')
-        authoring.difficultyJustification =
-          typeof raw.difficultyJustification === 'string' &&
-          raw.difficultyJustification.trim()
-            ? raw.difficultyJustification.trim()
-            : `Engine band ${plan.band}: hidden ${plan.hide.join(', ')}.`;
     } else if (answer.kind === 'choice') {
       const settledOptions = settleFcOptions(plan, raw.options, seed);
       fcCard.optionsSource = settledOptions.source;
@@ -337,6 +327,18 @@ export class FcCardQuestionService {
         ? `${FC_STAT_NAMES[answer.stat].code} on an FC27 card, between ${answer.references[0].name} ${answer.references[0].value} and ${answer.references[1].name} ${answer.references[1].value}`
         : `${FC_STAT_NAMES[answer.stat].code} on an FC27 Gold or Icon card, ${slider.min} to ${slider.max}`;
       authoring.stepsFromMin = (answer.value - slider.min) / slider.step;
+    }
+    // المرحلة carries its band; no other FC angle has one.
+    if (plan.mechanicKey === 'marhala') {
+      draft.mechanicPayload = {
+        ...((draft.mechanicPayload as Record<string, unknown>) ?? {}),
+        marhalaDifficulty: plan.band,
+      };
+      authoring.difficultyJustification =
+        typeof raw.difficultyJustification === 'string' &&
+        raw.difficultyJustification.trim()
+          ? raw.difficultyJustification.trim()
+          : `Engine band ${plan.band}: hidden ${plan.hide.join(', ')}.`;
     }
     draft.metadata = { notes, entityId, source: plan.card.source };
 

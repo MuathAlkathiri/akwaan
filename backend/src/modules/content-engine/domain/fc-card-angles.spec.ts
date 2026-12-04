@@ -11,6 +11,7 @@ import {
   fcArabicName,
   fcComparisonDeck,
   fcIdentityFit,
+  identityChoices,
   fcPositionGroup,
   fcRecordedFame,
   fcStatReferenceLists,
@@ -25,7 +26,6 @@ import {
   isRecognisable,
   planFcCardItem,
   positionDistractors,
-  settleFcAcceptedAnswers,
   settleFcOptions,
   settleFcPrompt,
   type FcBand,
@@ -319,54 +319,109 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
       for (const p of shown) if (p) expect(asked).not.toContain(p.cardId);
     });
 
-    it('does not accept a short name another card shares («Henry»)', () => {
+    it('offers the name and three close names, in one script (D-123/D-124)', () => {
+      const arabic = (label: string) => /[\u0600-\u06FF]/.test(label);
+      for (const band of ['easy', 'medium', 'hard'] as const)
+        for (const p of many(
+          'masked-player-card',
+          'marhala',
+          'card-profile',
+          band,
+        )) {
+          if (p.answer.kind !== 'choice') throw new Error('choice');
+          const { correct, distractorPool } = p.answer;
+          expect(distractorPool.length).toBeGreaterThanOrEqual(3);
+          expect(distractorPool.length).toBeLessThanOrEqual(6);
+          expect(distractorPool).not.toContain(correct);
+          for (const label of distractorPool)
+            expect(arabic(label)).toBe(arabic(correct));
+          const settled = settleFcOptions(p, [], `o-${p.cardId}`);
+          expect(settled.options.map((o) => o.id)).toEqual([
+            'a',
+            'b',
+            'c',
+            'd',
+          ]);
+          expect(
+            settled.options.find((o) => o.id === settled.correctOptionId)
+              ?.label,
+          ).toBe(correct);
+          expect(new Set(settled.options.map((o) => o.label)).size).toBe(4);
+          expect(fcCardBrief(p)).toContain(`marhalaDifficulty MUST be "${band}"`);
+        }
+    });
+
+    it('draws wrong names from the same gender and line, nearer for a harder band', () => {
+      const card = byId('fc27:231747'); // Mbappé
+      const hard = identityChoices(card, deck, 'hard')!;
+      const easy = identityChoices(card, deck, 'easy')!;
+      expect(hard).not.toBeNull();
+      expect(hard.correct).toBe(easy.correct);
+      expect(hard.distractorPool).not.toEqual(easy.distractorPool);
+      const labelOf = (c: FcCardRecord) =>
+        hard.script === 'arabic' ? fcArabicName(c) : c.name;
+      for (const label of hard.distractorPool) {
+        const other = deck.find((c) => labelOf(c) === label)!;
+        expect(fcGender(other)).toBe(fcGender(card));
+        expect(fcPositionGroup(other.position)).toBe(
+          fcPositionGroup(card.position),
+        );
+        expect(isRecognisable(other)).toBe(true);
+      }
+    });
+
+    it('keeps the model\'s three wrong names only when the engine allows them', () => {
+      const p = plan('masked-player-card', 'marhala', 'card-profile', {
+        band: 'hard',
+        seed: 'm',
+      })!;
+      if (p.answer.kind !== 'choice') throw new Error('choice');
+      const own = settleFcOptions(
+        p,
+        p.answer.distractorPool.slice(0, 3).map((label, i) => ({
+          id: String(i),
+          label,
+        })),
+        'm',
+      );
+      expect(own.source).toBe('model');
+      const invented = settleFcOptions(
+        p,
+        [{ label: 'Pelé' }, { label: 'Maradona' }, { label: 'Zico' }],
+        'm',
+      );
+      expect(invented.source).toBe('engine');
+    });
+
+    it('does not let the prompt name the player', () => {
+      const p = plan('masked-player-card', 'marhala', 'card-profile', {
+        band: 'hard',
+        seed: 'leak',
+      })!;
+      if (p.answer.kind !== 'choice') throw new Error('choice');
+      expect(
+        settleFcPrompt(p, `مين هذا؟ ${p.card.name}؟`, 'x').reason,
+      ).toBe('PROMPT_STATES_ANSWER');
+      expect(settleFcPrompt(p, `مين ${p.answer.correct}؟`, 'x').reason).toBe(
+        'PROMPT_STATES_ANSWER',
+      );
+    });
+
+    it('writes a short name another card shares in full («Henry»)', () => {
       const henry = byId('fc27:1625');
-      // A second askable card answering to «Henry» (another flag, so no
-      // twin): the bare name names neither.
       const other = {
         ...byId('fc27:239085'),
         cardId: 'fc27:999999',
         name: 'Henry',
-      };
-      // Whatever band the Icon list leaves Henry in.
-      const band = fcIdentityFit(henry, [henry, other], iconList).bands[0];
-      const p = Array.from({ length: 20 }, (_, i) =>
-        plan('masked-player-card', 'marhala', 'card-profile', {
-          band,
-          cards: [henry, other],
-          seed: `h${i}`,
-        }),
-      ).find((x) => x?.cardId === henry.cardId)!;
-      expect(p.cardId).toBe('fc27:1625');
-      expect(p.answer).toMatchObject({ kind: 'name', ambiguous: ['henry'] });
-      const answers = settleFcAcceptedAnswers(
-        p,
-        ['Henry', 'تيري هنري', 'Thierry Henry'],
-        10,
+        arName: undefined,
+      } as FcCardRecord;
+      const choices = identityChoices(
+        { ...henry, arName: undefined } as FcCardRecord,
+        [...deck.map((c) => ({ ...c, arName: undefined }) as FcCardRecord), other],
+        'hard',
       );
-      expect(answers).not.toContain('Henry');
-      expect(answers).toEqual(
-        expect.arrayContaining(['تيري هنري', 'Thierry Henry']),
-      );
-    });
-
-    it('puts the recorded full name first when Data provides one', () => {
-      const cards = deck.map((card) =>
-        card.cardId === 'fc27:254642'
-          ? { ...card, fullName: 'Ferenc Puskás' }
-          : card,
-      );
-      const p = plan('masked-player-card', 'marhala', 'card-profile', {
-        band: 'easy',
-        cards: cards.filter(
-          (card) => card.cardId === 'fc27:254642' || fcFame(card) === 'obscure',
-        ),
-      })!;
-      expect(settleFcAcceptedAnswers(p, ['بوشكاش'], 10)).toEqual([
-        'Ferenc Puskás',
-        'Puskas',
-        'بوشكاش',
-      ]);
+      if (henry.fullName) expect(choices?.correct).toBe(henry.fullName);
+      expect(choices?.distractorPool ?? []).not.toContain('Henry');
     });
   });
 
@@ -942,26 +997,27 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
           expect(FC_PLAYSTYLES[style.key]).toBeDefined();
     });
     (data ? it : it.skip)(
-      'takes the full name for Thierry Henry, not «Henry» alone',
+      'offers Thierry Henry by more than «Henry» alone',
       () => {
         const henry = enriched.find((c) => c.cardId === 'fc27:1625')!;
         expect(henry.fullName).toBe('Thierry Henry');
-        const cards = enriched.filter(
-          (c) => c.cardId === 'fc27:1625' || !isRecognisable(c),
+        const latin = enriched.map(
+          (c) => ({ ...c, arName: undefined }) as FcCardRecord,
         );
-        const p = plan('masked-player-card', 'marhala', 'card-profile', {
-          band: fcIdentityFit(henry, cards.filter(isRecognisable), iconList)
-            .bands[0],
-          cards,
-        })!;
-        expect(settleFcAcceptedAnswers(p, ['Henry', 'هنري'], 10)[0]).toBe(
-          'Thierry Henry',
-        );
-        // Rico Henry is a card too: the full name is the answer, «Henry»
-        // alone is not (OWNER_ANSWERS.md §1.2).
-        expect(settleFcAcceptedAnswers(p, ['Henry'], 10)).not.toContain(
-          'Henry',
-        );
+        const rico = {
+          ...latin.find((c) => c.cardId === 'fc27:239085')!,
+          cardId: 'fc27:999998',
+          name: 'Henry',
+        } as FcCardRecord;
+        // Rico Henry is a card too: «Henry» alone names neither
+        // (OWNER_ANSWERS.md §1.2).
+        expect(
+          identityChoices(
+            latin.find((c) => c.cardId === 'fc27:1625')!,
+            [...latin, rico],
+            'hard',
+          )?.correct,
+        ).toBe('Thierry Henry');
       },
     );
     (data ? it : it.skip)(

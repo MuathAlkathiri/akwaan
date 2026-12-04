@@ -2802,6 +2802,16 @@ export class ContentEngineReviewService {
             'Multiple-choice questions must contain between 2 and 4 options',
         });
       }
+      if (
+        references.job.mechanicKey === 'marhala' &&
+        options.length !== 4
+      ) {
+        fieldErrors.push({
+          field: 'answerPayload.options',
+          code: 'MARHALA_ITEM_CHOICES_INVALID',
+          message: 'المرحلة questions must contain exactly 4 options (D-123)',
+        });
+      }
       const seenIds = new Set<string>();
       const seenNormalizedLabels = new Set<string>();
       options.forEach((opt, index) => {
@@ -4163,7 +4173,7 @@ export class ContentEngineReviewService {
       ].includes(job.mechanicKey)
     )
       reasons.push('تتطلب الميكانيكية مراجعة تفصيلية.');
-    if (job?.mechanicKey === 'bomb' || job?.mechanicKey === 'marhala') {
+    if (job?.mechanicKey === 'bomb') {
       const accepted = draft?.answerPayload as
         { mode?: string; acceptedAnswers?: unknown } | undefined;
       if (
@@ -4201,7 +4211,8 @@ export class ContentEngineReviewService {
     if (
       !typedXo &&
       (job?.mechanicKey === 'read-your-opponent' ||
-        job?.mechanicKey === 'moving-xo') &&
+        job?.mechanicKey === 'moving-xo' ||
+        job?.mechanicKey === 'marhala') &&
       (answer?.mode !== 'multiple_choice' ||
         !Array.isArray(answer.options) ||
         answer.options.length < 2 ||
@@ -4211,6 +4222,19 @@ export class ContentEngineReviewService {
         !answer.options.some((option) => option.id === answer.correctOptionId))
     )
       reasons.push('خيارات الإجابة أو الإجابة الصحيحة غير مكتملة.');
+    // D-123: exactly four options, read apart once normalized.
+    if (
+      job?.mechanicKey === 'marhala' &&
+      answer?.mode === 'multiple_choice' &&
+      Array.isArray(answer.options) &&
+      (answer.options.length !== 4 ||
+        new Set(
+          answer.options
+            .map((option) => normalizeAnswer(option.label?.ar ?? ''))
+            .filter(Boolean),
+        ).size !== 4)
+    )
+      reasons.push('المرحلة تحتاج أربعة خيارات مختلفة بالضبط.');
     if (job?.mechanicKey === 'closest') {
       const slider = (
         candidate.draft?.mechanicPayload as

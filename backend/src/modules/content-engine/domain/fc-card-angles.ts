@@ -11,7 +11,7 @@
  * where it does not hold.
  *
  * Angles (docs/content/scopes/video-games/fifa/ANGLES.md):
- *   1 masked-player-card · marhala · card-profile
+ *   1 masked-player-card · marhala · card-profile     (4 options, D-123)
  *   2 masked-player-card · bomb    · walkout          (D-119 Golds)
  *   3 card-secrets · read-your-opponent · hidden-playstyle
  *   4 card-secrets · read-your-opponent · hidden-stars
@@ -781,6 +781,84 @@ function nameForms(card: FcCardRecord, pool: readonly FcCardRecord[]) {
   return { required: required.length ? required : [card.name], ambiguous };
 }
 
+/**
+ * Angle 1's options (D-123/D-124): the card's name and the names of other
+ * known cards close to it — same gender, same position group — nearest
+ * first by rating, stats and position, and the band decides how near the
+ * three wrong ones sit: hard draws the closest, easy those a player who
+ * knows the card tells apart at once.
+ *
+ * All four are written in one script so the script gives nothing away:
+ * Arabic, the form our players say a footballer's name in, when the card
+ * and enough of its neighbours have an Arabic name recorded; else the name
+ * as the card prints it. A short name another card shares is written in
+ * full. Null when fewer than three neighbours qualify.
+ */
+export function identityChoices(
+  card: FcCardRecord,
+  deck: readonly FcCardRecord[],
+  band: FcBand,
+): {
+  correct: string;
+  distractorPool: string[];
+  script: 'arabic' | 'latin';
+} | null {
+  const group = fcPositionGroup(card.position);
+  if (!group) return null;
+  const shortTaken = (c: FcCardRecord) =>
+    deck.some(
+      (other) =>
+        other.cardId !== c.cardId &&
+        normalizeAnswer(other.name) === normalizeAnswer(c.name),
+    );
+  const latinOf = (c: FcCardRecord) =>
+    shortTaken(c) ? (c.fullName?.trim() ?? c.name) : c.name;
+  const distance = (c: FcCardRecord) =>
+    Math.abs(c.rating - card.rating) * 2 +
+    FC_STAT_ORDER.reduce(
+      (sum, stat) => sum + Math.abs(c.stats[stat] - card.stats[stat]),
+      0,
+    ) /
+      FC_STAT_ORDER.length +
+    (c.position === card.position ? 0 : 3) +
+    (c.rarity === card.rarity ? 0 : 4);
+  const neighbours = deck
+    .filter(
+      (c) =>
+        c.cardId !== card.cardId &&
+        isRecognisable(c) &&
+        fcGender(c) === fcGender(card) &&
+        fcPositionGroup(c.position) === group,
+    )
+    .map((c) => ({ c, d: distance(c) }))
+    .sort((a, b) => a.d - b.d || a.c.cardId.localeCompare(b.c.cardId))
+    .map((entry) => entry.c);
+  const build = (labelOf: (c: FcCardRecord) => string | undefined) => {
+    const correct = labelOf(card);
+    if (!correct) return null;
+    const seen = new Set([normalizeAnswer(correct)]);
+    const labels: string[] = [];
+    for (const c of neighbours) {
+      const label = labelOf(c);
+      if (!label) continue;
+      const key = normalizeAnswer(label);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      labels.push(label);
+    }
+    if (labels.length < 3) return null;
+    // Six to choose from, as every choice angle offers: the nearest six for
+    // hard, a step out for medium, further still for easy.
+    const start = band === 'hard' ? 0 : band === 'medium' ? 3 : 8;
+    const from = Math.max(0, Math.min(start, labels.length - 6));
+    return { correct, distractorPool: labels.slice(from, from + 6) };
+  };
+  const arabic = build(fcArabicName);
+  if (arabic) return { ...arabic, script: 'arabic' };
+  const latin = build(latinOf);
+  return latin ? { ...latin, script: 'latin' } : null;
+}
+
 function pick<T>(pool: readonly T[], seed: string): T | undefined {
   return pool.length ? pool[hash(seed) % pool.length] : undefined;
 }
@@ -898,13 +976,19 @@ export function planFcCardItem(
     // Women's cards are judged by fame like any other.
     const known = fcComparisonDeck(input.deck);
     const listed = input.iconList ?? [];
+    // D-123: answered by choosing, so a card is asked only when three other
+    // known cards sit close enough to it to be wrong options.
     const pool = deck.filter((card) => {
       const fit = fcIdentityFit(card, known, listed);
-      return fit.bands.includes(input.band);
+      return (
+        fit.bands.includes(input.band) &&
+        identityChoices(card, input.deck, input.band) !== null
+      );
     });
     const card = choose(pool);
     if (!card) return null;
     const fit = fcIdentityFit(card, known, listed);
+    const choices = identityChoices(card, input.deck, input.band)!;
     const sets = FC_MASK_SETS['who-is-the-player'];
     // The flag comes off only a card with a fingerprint (ANGLES.md: a card
     // with neither flag nor fingerprint is a lottery).
@@ -914,7 +998,11 @@ export function planFcCardItem(
       cardId: card.cardId,
       card,
       hide: [...hide],
-      answer: { kind: 'name', ...nameForms(card, input.deck) },
+      answer: {
+        kind: 'choice',
+        correct: choices.correct,
+        distractorPool: choices.distractorPool,
+      },
       factualClaims: [
         `${card.cardId} is the FC27 ${card.rarity} card of ${card.fullName ?? card.name}: ${card.position} ${card.rating}, ${statLine(card)} — ${source(card)}`,
       ],
@@ -925,6 +1013,7 @@ export function planFcCardItem(
         dataFameTier: fcRecordedFame(card),
         twin: fit.twin,
         fingerprint: fit.fingerprint,
+        optionScript: choices.script,
         // Which cards each check ran against: the deck, plus the full FC27
         // Icon list where it was given (with its stats, round 3).
         comparisonSet: {
@@ -1403,11 +1492,12 @@ export function fcCardBrief(plan: FcCardItemPlan): string {
     lines.push(
       'THE PLAYER IS A WOMAN: every Arabic word about her is feminine (هي، ـها، اللاعبة، صاحبة).',
     );
-  if (plan.angle === 'card-profile' && answer.kind === 'name') {
+  if (plan.angle === 'card-profile') {
     lines.push(
-      `QUESTION: who is the player. marhalaDifficulty MUST be "${plan.band}". The prompt must not name, hint or spell the player. acceptedAnswers: the player's name as our players would type it — Arabic first (common Saudi spelling), then the Latin surname, the full name, and a well-known nickname if any. The engine adds ${answer.required.map((form) => `«${form}»`).join(', ')} itself.${answer.ambiguous.length ? ` Do NOT list the bare short name «${card.name}» on its own: another FC27 card shares it.` : ''}`,
+      `المرحلة: marhalaDifficulty MUST be "${plan.band}". The prompt must not name, hint or spell the player.`,
     );
-  } else if (plan.angle === 'walkout' && answer.kind === 'name') {
+  }
+  if (plan.angle === 'walkout' && answer.kind === 'name') {
     lines.push(
       `QUESTION: القنبلة walkout — the prompt is fixed as «${plan.fixedPrompt ?? templates[0]}», word for word. acceptedAnswers: the player's name as our players would type it at speed — Arabic first (common Saudi spelling), then the Latin surname and the full name. The engine adds ${answer.required.map((form) => `«${form}»`).join(', ')} itself.${answer.ambiguous.length ? ` Do NOT list the bare short name «${card.name}» on its own: another FC27 card shares it.` : ''}`,
     );
@@ -1419,7 +1509,9 @@ export function fcCardBrief(plan: FcCardItemPlan): string {
           : 'how many Weak Foot stars the card has (ask about Weak Foot, not Skill Moves)'
         : plan.angle === 'hidden-position'
           ? "the card's main position (the one under the rating)"
-          : 'which PlayStyle+ was removed from the card';
+          : plan.angle === 'card-profile'
+            ? 'who the player is'
+            : 'which PlayStyle+ was removed from the card';
     lines.push(`QUESTION: ${what}. Correct option label: «${answer.correct}».`);
     if (answer.fixed) {
       lines.push(
@@ -1492,7 +1584,9 @@ export function settleFcPrompt(
       : answer.kind === 'choice'
         ? plan.angle === 'hidden-stars'
           ? []
-          : [answer.correct.replace(/\+$/, '')]
+          : plan.angle === 'card-profile'
+            ? [plan.card.name, plan.card.fullName ?? '', answer.correct]
+            : [answer.correct.replace(/\+$/, '')]
         : [];
   if (
     leaks
@@ -1621,8 +1715,9 @@ export function settleFcOptions(
   };
 }
 
+/** Latin labels fold to letters, digits and ★; Arabic ones as grading does. */
 const foldLabel = (label: string): string =>
-  label.toLowerCase().replace(/[^a-z0-9★]/g, '');
+  label.toLowerCase().replace(/[^a-z0-9★]/g, '') || normalizeAnswer(label);
 
 /** Typed answers: the engine's forms first, then the model's, capped. */
 export function settleFcAcceptedAnswers(
