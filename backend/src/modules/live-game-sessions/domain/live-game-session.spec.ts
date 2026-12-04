@@ -47,6 +47,22 @@ describe('LiveGameSession', () => {
       expect(nameOf(session, 0)).toBe('One');
     });
 
+    it('strips invisible format characters before measuring and comparing', () => {
+      const session = create();
+      const [first] = session.serialize().teams;
+      // A zero-width space or a bidi mark must not make «Two» a different name.
+      expect(() =>
+        session.renameTeam(first.id, 'T\u200Bw\u202Eo\u2066', now),
+      ).toThrow(expect.objectContaining({ code: 'TEAM_NAME_TAKEN' }));
+      // Nor can a name made only of them pass as non-empty.
+      expect(() =>
+        session.renameTeam(first.id, '\u200B\u200F\u2060', now),
+      ).toThrow(expect.objectContaining({ code: 'INVALID_TEAM_NAME' }));
+      // Nor do they count towards the length.
+      session.renameTeam(first.id, `${'أ'.repeat(20)}\u200F\u200B`, now);
+      expect(nameOf(session, 0)).toBe('أ'.repeat(20));
+    });
+
     it('is allowed mid-session but not once it has ended', () => {
       const session = create();
       const [first] = session.serialize().teams;

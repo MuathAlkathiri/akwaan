@@ -14,7 +14,7 @@ import {
   isPlayerAvatarKey,
 } from './player-avatars';
 import { TeamClock, TeamClockState } from './team-clock';
-import { TEAM_NAME_MAX_LENGTH } from './team-names';
+import { normaliseTeamName, TEAM_NAME_MAX_LENGTH } from './team-names';
 
 export type LiveSessionStatus =
   | 'waiting'
@@ -623,12 +623,13 @@ export class LiveGameSession {
    * الثاني»; the room may give it its own name at any point before the session
    * ends. Names are read live from here by every screen, so a rename shows
    * everywhere at once. Two teams may not share a name — the score would stop
-   * saying who is who.
+   * saying who is who. Invisible format characters are stripped before either
+   * check (`normaliseTeamName`).
    */
   renameTeam(teamId: string, name: string, now: Date): void {
     this.assertNotTerminal();
     const team = this.requireTeam(teamId);
-    const trimmed = name.trim().replace(/\s+/g, ' ');
+    const trimmed = normaliseTeamName(name);
     if (trimmed.length === 0 || [...trimmed].length > TEAM_NAME_MAX_LENGTH) {
       throw new LiveSessionDomainError(
         'INVALID_TEAM_NAME',
@@ -636,7 +637,8 @@ export class LiveGameSession {
       );
     }
     const clash = this.state.teams.some(
-      (other) => other.id !== teamId && other.name.trim() === trimmed,
+      (other) =>
+        other.id !== teamId && normaliseTeamName(other.name) === trimmed,
     );
     if (clash) {
       throw new LiveSessionDomainError(
