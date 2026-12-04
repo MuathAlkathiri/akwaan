@@ -9,6 +9,7 @@ import {
   SpellCheck,
   Receipt,
   History,
+  Activity,
 } from "lucide-react";
 import { LucideIcon } from "lucide-react";
 
@@ -102,6 +103,14 @@ export const adminNavigation: AdminNavigationItem[] = [
     showOnDashboard: true,
     dashboardTitle: "سجل العمليات",
     dashboardDescription: "كل تعديل سوّاه أدمن: مين، وش سوّى، ومتى، ونجح ولا لا.",
+  },
+  {
+    label: "حالة النظام",
+    href: "/admin/system-health",
+    icon: Activity,
+    showOnDashboard: true,
+    dashboardTitle: "حالة النظام",
+    dashboardDescription: "الخادم، والمحرك، والدفع، واللعب: شغّالة ولا فيها مشكلة.",
   },
 ];
 

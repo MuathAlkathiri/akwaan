@@ -424,4 +424,23 @@ describe('Admin overview HTTP integration', () => {
       },
     ]);
   });
+
+  it('says which code runs, that the database answers, and when a player last paid', async () => {
+    await request(app.getHttpServer()).get('/admin/system-health').expect(401);
+    const token = await loginForToken(app, fixtureCredentials.admin);
+    const body = await request(app.getHttpServer())
+      .get('/admin/system-health')
+      .set('Authorization', `Bearer ${token}`)
+      .expect(200)
+      .then((response) => response.body.data);
+    expect(body.database.ok).toBe(true);
+    expect(typeof body.database.pingMs).toBe('number');
+    expect(typeof body.payments.secretKeyConfigured).toBe('boolean');
+    expect(JSON.stringify(body)).not.toMatch(/sk_(test|live)_/);
+    // The player's sale, not the admin's test one at the same moment.
+    expect(body.payments.lastPaidAt).toBe(at(1000).toISOString());
+    expect(new Date(body.server.startedAt).getTime()).toBeLessThanOrEqual(
+      Date.now(),
+    );
+  });
 });

@@ -7,6 +7,7 @@ import { PaymentsModule } from '../payments/payments.module';
 import { UsersModule } from '../users/users.module';
 import { AdminActivityService } from './application/admin-activity.service';
 import { AdminOverviewService } from './application/admin-overview.service';
+import { SystemHealthService } from './application/system-health.service';
 import { AdminActivityController } from './presentation/admin-activity.controller';
 import { AdminOverviewController } from './presentation/admin-overview.controller';
 
@@ -27,6 +28,6 @@ import { AdminOverviewController } from './presentation/admin-overview.controlle
     ContentEngineModule,
   ],
   controllers: [AdminOverviewController, AdminActivityController],
-  providers: [AdminOverviewService, AdminActivityService],
+  providers: [AdminOverviewService, AdminActivityService, SystemHealthService],
 })
 export class AdminOverviewModule {}
