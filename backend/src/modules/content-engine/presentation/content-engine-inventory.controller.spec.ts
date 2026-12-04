@@ -5,6 +5,7 @@ import {
 import { AuthoringContextUnavailableError } from '../application/authoring-context.service';
 import {
   ContentEngineInventoryController,
+  parseAcceptanceDays,
   parseCellTarget,
 } from './content-engine-inventory.controller';
 
@@ -53,6 +54,7 @@ describe('ContentEngineInventoryController', () => {
     const controller = new ContentEngineInventoryController(
       { summary } as never,
       budget as never,
+      {} as never,
     );
     return { controller, budget, summary };
   };
@@ -95,5 +97,40 @@ describe('ContentEngineInventoryController', () => {
     await expect(controller.readSummary(undefined)).rejects.toBeInstanceOf(
       ServiceUnavailableException,
     );
+  });
+});
+
+describe('parseAcceptanceDays', () => {
+  it('defaults to 90 and accepts 1..365', () => {
+    expect(parseAcceptanceDays(undefined)).toBe(90);
+    expect(parseAcceptanceDays('1')).toBe(1);
+    expect(parseAcceptanceDays('365')).toBe(365);
+  });
+
+  it.each(['0', '366', '-1', '7.5', 'week'])('rejects %p', (raw) => {
+    expect(() => parseAcceptanceDays(raw)).toThrow(BadRequestException);
+  });
+});
+
+describe('ContentEngineInventoryController.readAcceptance', () => {
+  const make = (acceptance: jest.Mock) =>
+    new ContentEngineInventoryController(
+      {} as never,
+      {} as never,
+      { acceptance } as never,
+    );
+
+  it('passes days and a trimmed worldKey, and wraps the result in data', async () => {
+    const acceptance = jest.fn(async () => ({ days: 30 }));
+    await expect(
+      make(acceptance).readAcceptance(' كرة قدم ', '30'),
+    ).resolves.toEqual({ data: { days: 30 } });
+    expect(acceptance).toHaveBeenCalledWith({ days: 30, worldKey: 'كرة قدم' });
+  });
+
+  it('reads every World without a worldKey', async () => {
+    const acceptance = jest.fn(async () => ({}));
+    await make(acceptance).readAcceptance(undefined, undefined);
+    expect(acceptance).toHaveBeenCalledWith({ days: 90 });
   });
 });
