@@ -928,6 +928,21 @@ whole file into a prompt.
 ---
 
 
+### D-121 · شفرات الغش تُكتب باليد، والإجابة هي الشفرة نفسها
+
+- date: 2026-12-04
+- provenance: owner, chat
+- applies: world=video-games; scope=*; mechanic=*; family=cheat-codes
+- type: hard-rule
+- status: active
+- enforced: none yet (العائلة ما زالت active/retrieve في كتالوج GTA)
+- decision: عائلة شفرات الغش لا يولّدها المحرك. لكل سكوب **5–10 أسئلة إجمالًا** تُكتب باليد. **الإجابة هي الشفرة كما يُدخلها اللاعب**: تسلسل الأزرار على اليد (مثل ↑ ↓ ← →) أو الكلمة على PC، والسؤال يحدد المنصة. لا سؤال من نوع «أي شفرة تستدعي هذه المركبة؟» تكون إجابته اسم الشفرة.
+- rationale: معاذ: «ماعجبتني الطريقة»، والإجابة يجب أن تكون كلمة السر فعلًا. ودفعة المرحلة على staging (6b12b046…) أخرجت 6 أسئلة شفرات، فيها خطآن: AEZAKMI معناها «لا مطلوبية أبدًا» لا «إزالة النجوم»، وPANZER ليست شفرة San Andreas.
+- note: التنفيذ إيقاف cheat-codes في التوليد (pausedReason يشير إلى D-121) وكتابة الأسئلة يدويًا بـakwaan-question-writer من مصدر موثّق لكل منصة.
+
+---
+
+
 ## Open questions for the owner
 
 Collected by `python3 decisions.py --status open,conflict`. As of v2 (2026-12-03): none open. Decisions whose enforcement lags the repo are listed in `ai/content-skills/FOLLOW_UPS.md`.
