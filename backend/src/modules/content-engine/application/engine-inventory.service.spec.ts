@@ -35,6 +35,7 @@ const options = {
   worlds: [
     {
       worldKey: 'football',
+      runtimeWorldId: '64b7f0c2a1b2c3d4e5f6aaaa',
       scopes: [
         {
           scopeKey: 'saudi-league',
@@ -54,6 +55,7 @@ const options = {
     },
     {
       worldKey: 'anime',
+      runtimeWorldId: null,
       scopes: [
         {
           scopeKey: 'naruto',
@@ -588,6 +590,7 @@ describe('summarize', () => {
       worlds: [
         {
           worldKey: 'football',
+          worldId: null,
           worldName: 'كرة القدم',
           cells: 4,
           emptyCells: 1,
@@ -712,5 +715,26 @@ describe('EngineInventoryService.summary', () => {
     await service.summary({ now: NOW });
     await service.inventory({ worldKey: 'football', now: NOW });
     expect(coverage.getCoverage).toHaveBeenCalledTimes(3);
+  });
+});
+
+describe('worldId', () => {
+  it('gives each summary row the alias-resolved runtime World id', async () => {
+    const { service } = build();
+    const result = await service.summary({ now: NOW });
+    expect(
+      Object.fromEntries(result.worlds.map((w) => [w.worldKey, w.worldId])),
+    ).toEqual({ football: '64b7f0c2a1b2c3d4e5f6aaaa', anime: null });
+  });
+
+  it('puts the read World id at the top of the inventory, null for all Worlds', async () => {
+    const { service } = build();
+    expect(
+      (await service.inventory({ worldKey: 'football', now: NOW })).worldId,
+    ).toBe('64b7f0c2a1b2c3d4e5f6aaaa');
+    expect(
+      (await service.inventory({ worldKey: 'anime', now: NOW })).worldId,
+    ).toBeNull();
+    expect((await service.inventory({ now: NOW })).worldId).toBeNull();
   });
 });

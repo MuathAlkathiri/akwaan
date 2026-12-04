@@ -73,6 +73,11 @@ export interface InventoryRow {
 
 export interface EngineInventory {
   worldKey: string | null;
+  /**
+   * The runtime World's `_id` (alias-resolved) for the World read; null when
+   * every World was read or the World has no runtime record.
+   */
+  worldId: string | null;
   generatedAt: string;
   stallThresholdMinutes: number;
   /** Whether a new batch can be submitted at all, with the fix when not. */
@@ -97,6 +102,8 @@ export const MAX_CELL_TARGET = 500;
 
 export interface WorldInventorySummary {
   worldKey: string;
+  /** The runtime World's `_id` after alias resolution; null when unresolved. */
+  worldId: string | null;
   worldName: string | null;
   /** Scope × mechanic combinations the batch form can generate. */
   cells: number;
@@ -128,7 +135,11 @@ export interface EngineInventorySummary {
 /** Folds the all-World inventory into one row per World, poorest first. */
 export function summarize(
   inventory: Pick<EngineInventory, 'generatedAt' | 'rows' | 'unreadable'>,
-  worlds: Array<{ worldKey: string; name?: string | null }>,
+  worlds: Array<{
+    worldKey: string;
+    name?: string | null;
+    runtimeWorldId?: string | null;
+  }>,
   target: number,
 ): EngineInventorySummary {
   const byWorld = new Map<string, WorldInventorySummary>(
@@ -136,6 +147,7 @@ export function summarize(
       world.worldKey,
       {
         worldKey: world.worldKey,
+        worldId: world.runtimeWorldId ?? null,
         worldName: world.name ?? null,
         cells: 0,
         emptyCells: 0,
@@ -371,6 +383,10 @@ export class EngineInventoryService {
 
     return {
       worldKey,
+      worldId: worldKey
+        ? (options.worlds.find((w) => w.worldKey === worldKey)
+            ?.runtimeWorldId ?? null)
+        : null,
       generatedAt: now.toISOString(),
       stallThresholdMinutes: STALL_THRESHOLD_MS / 60_000,
       engine: {
