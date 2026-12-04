@@ -1,11 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { BoardSlot } from '../../world-content/domain/board-definition.policy';
-import { WorldContentStatus } from '../../world-content/domain/world-content.constants';
+import {
+  WorldContentStatus,
+  isRetiredMechanic,
+} from '../../world-content/domain/world-content.constants';
 import { WorldChallengeSlotKey } from '../../world-content/domain/world-content.constants';
 import { WorldReadinessService } from '../../world-content/application/world-readiness.service';
 import {
   MATCH_SLOT_ORDER,
   MatchSlotLaunchability,
+  MatchSlotStatus,
 } from '../domain/match.constants';
 import { MatchDomainError } from '../domain/match.errors';
 import { ChallengeLauncherRegistry } from './challenge-launcher.registry';
@@ -116,14 +120,26 @@ export class MatchWorldCatalog {
    *
    * Takes anything that names a mechanic, so a live World board slot and a
    * Match-persisted board position are judged by exactly the same rule.
+   *
+   * A retired mechanic keeps its launcher, so a position that already started
+   * still resolves; one that has not started can no longer be opened.
    */
   launchabilityFor(
-    slot: Pick<BoardSlot, 'challengeTypeSlug'> | undefined,
+    slot:
+      | (Pick<BoardSlot, 'challengeTypeSlug'> & { status?: MatchSlotStatus })
+      | undefined,
   ): MatchSlotLaunchability {
     if (!slot) return MatchSlotLaunchability.UNAVAILABLE;
-    return this.launchers.find({ challengeTypeSlug: slot.challengeTypeSlug })
-      ? MatchSlotLaunchability.LAUNCHABLE
-      : MatchSlotLaunchability.CONFIGURED_BUT_UNIMPLEMENTED;
+    if (!this.launchers.find({ challengeTypeSlug: slot.challengeTypeSlug })) {
+      return MatchSlotLaunchability.CONFIGURED_BUT_UNIMPLEMENTED;
+    }
+    // A live World slot carries no status; a Match position is still open
+    // while it is available. Either is a new entry.
+    const notStarted =
+      slot.status === undefined || slot.status === MatchSlotStatus.AVAILABLE;
+    return isRetiredMechanic(slot.challengeTypeSlug) && notStarted
+      ? MatchSlotLaunchability.CONFIGURED_BUT_UNIMPLEMENTED
+      : MatchSlotLaunchability.LAUNCHABLE;
   }
 
   private orderSlotKeys(slots: BoardSlot[]): WorldChallengeSlotKey[] {

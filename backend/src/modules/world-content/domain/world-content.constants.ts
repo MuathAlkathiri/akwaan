@@ -153,6 +153,29 @@ export const RAKKIBHA_LOCK_MS = 5_000;
  */
 export const RAKKIBHA_TIMER_SECONDS = 135;
 
+/**
+ * Mechanics that are switched off: their source, plugin, launcher and tests stay,
+ * but nothing new may enter them — no board slot is ready while it holds one, no
+ * Match launches one, and an author is not offered one. A runtime already started
+ * still resolves.
+ *
+ * ركّبها — owner decision, 2026-12-05: «ركّبها خلاص تكنسلت لا تسوي فيها شي ،
+ * اعزلها عن الكود بس لاتحذفها ممكن بعدين نستفيد منها». Production carries it
+ * under the legacy ChallengeType slug `distributed-information`, so both are
+ * listed. To switch it back on, delete its two entries here and the matching
+ * entries in the frontend's `RETIRED_MECHANIC_KEYS` (challenge-identity.ts).
+ */
+export const RETIRED_MECHANIC_SLUGS: readonly string[] = [
+  // ركّبها, retired 2026-12-05.
+  RAKKIBHA_SLUG,
+  'distributed-information',
+];
+
+/** Exact match, like the launcher registry: no slug is normalised into another. */
+export function isRetiredMechanic(slug: string): boolean {
+  return RETIRED_MECHANIC_SLUGS.includes(slug);
+}
+
 /** "بدليل واحد": a core mechanic that wraps deterministic text matching. */
 export const ONE_CLUE_SLUG = 'one-clue';
 /** The Anime Signature: two Runs of four rising-stage questions. */

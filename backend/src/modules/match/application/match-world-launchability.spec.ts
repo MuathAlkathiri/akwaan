@@ -1,7 +1,11 @@
 import { MatchWorldCatalog } from './match-world.catalog';
 import { ChallengeLauncherRegistry } from './challenge-launcher.registry';
 import type { MatchChallengeLauncher } from './challenge-launcher.registry';
-import { MatchSlotLaunchability } from '../domain/match.constants';
+import {
+  MatchSlotLaunchability,
+  MatchSlotStatus,
+} from '../domain/match.constants';
+import { RAKKIBHA_MODE_KEY } from '../../live-game-sessions/domain/rakkibha.plugin';
 import { WorldReadinessService } from '../../world-content/application/world-readiness.service';
 import { ODD_PIECE_MODE_KEY } from '../../live-game-sessions/domain/odd-piece-hotspot-gameplay.plugin';
 import { MARHALA_MODE_KEY } from '../../live-game-sessions/domain/marhala-board';
@@ -100,6 +104,45 @@ describe('MatchWorldCatalog launchability (real registry)', () => {
     expect(
       catalog.launchabilityFor({ challengeTypeSlug: 'not-a-mechanic' }),
     ).toBe(MatchSlotLaunchability.CONFIGURED_BUT_UNIMPLEMENTED);
+  });
+
+  describe('a retired mechanic (ركّبها, switched off 2026-12-05)', () => {
+    it('refuses a new launch even though its launcher stays registered', () => {
+      const catalog = catalogWith(RAKKIBHA_MODE_KEY);
+
+      expect(
+        catalog.launchabilityFor({ challengeTypeSlug: RAKKIBHA_MODE_KEY }),
+      ).toBe(MatchSlotLaunchability.CONFIGURED_BUT_UNIMPLEMENTED);
+      expect(
+        catalog.launchabilityFor({
+          challengeTypeSlug: RAKKIBHA_MODE_KEY,
+          status: MatchSlotStatus.AVAILABLE,
+        }),
+      ).toBe(MatchSlotLaunchability.CONFIGURED_BUT_UNIMPLEMENTED);
+    });
+
+    it.each([MatchSlotStatus.IN_PROGRESS, MatchSlotStatus.COMPLETED])(
+      'keeps a position that already started (%s) launchable, so an in-flight runtime still resolves',
+      (status) => {
+        const catalog = catalogWith(RAKKIBHA_MODE_KEY);
+
+        expect(
+          catalog.launchabilityFor({
+            challengeTypeSlug: RAKKIBHA_MODE_KEY,
+            status,
+          }),
+        ).toBe(MatchSlotLaunchability.LAUNCHABLE);
+      },
+    );
+
+    it('keeps the launcher itself registered and findable', () => {
+      const registry = new ChallengeLauncherRegistry();
+      registry.register(launcherFor(RAKKIBHA_MODE_KEY));
+
+      expect(registry.find({ challengeTypeSlug: RAKKIBHA_MODE_KEY })?.key).toBe(
+        RAKKIBHA_MODE_KEY,
+      );
+    });
   });
 
   it('reports an absent slot as unavailable rather than launchable', () => {
