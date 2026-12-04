@@ -1,6 +1,6 @@
 # Per-question reveal — design
 
-Status: 🟡 DESIGN APPROVED — NOT IMPLEMENTED (owner approved 2026-12-04, including 6c Top 5 and 6d ركّبها as written). Builder's confirmation for 6b (2026-12-05): Bomb questions can come back (`questionIndex` wraps as `(index + 1) % list.length`), so a skip and a timeout never show the answer; only a correct answer does.
+Status: 🚧 IN PROGRESS — implemented locally, not device-tested (owner approved 2026-12-04, including 6c Top 5 and 6d ركّبها as written). Builder's confirmation for 6b (2026-12-05): Bomb questions can come back (`questionIndex` wraps as `(index + 1) % list.length`), so a skip and a timeout never show the answer, and a correct answer shows it because the team just said it aloud. ركّبها was cancelled by the owner on 2026-12-05 and switched off, so it has no reveal.
 Date: 2026-12-04. Source: the owner's real playtest with friends.
 
 ## Why
