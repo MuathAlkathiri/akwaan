@@ -489,6 +489,11 @@ export function ContentEngineReviewWorkspace() {
   const decisionBarRef = useRef<HTMLDivElement>(null);
   const lastQueueIndex = useRef(-1);
   const [editOpen, setEditOpen] = useState(false);
+  // «عدّل ثم اقبل»: the editor was opened on the way to approving, so a
+  // successful save brings the reviewer straight to the decision. Saving
+  // re-verifies the candidate, so it never approves on its own.
+  const [approveAfterEdit, setApproveAfterEdit] = useState<string | null>(null);
+  const [guideToApproval, setGuideToApproval] = useState<string | null>(null);
   const [editExplanation, setEditExplanation] = useState("");
   const [editClaimsText, setEditClaimsText] = useState("");
   const [editModalError, setEditModalError] = useState<string | null>(null);
@@ -818,6 +823,21 @@ export function ContentEngineReviewWorkspace() {
       ) {
         return;
       }
+      if (isShortcutBlockedTarget(event.target)) return;
+      // A / R press the decision bar's own buttons, so they obey exactly the
+      // conditions the buttons do: nothing happens while one is disabled.
+      if (event.code === "KeyA" || event.code === "KeyR") {
+        const bar = decisionBarRef.current;
+        const button = bar?.querySelector<HTMLButtonElement>(
+          event.code === "KeyA"
+            ? '[data-testid="button-approve-candidate"], [data-testid="button-quick-approve-candidate"]'
+            : '[data-testid="button-reject-candidate"]',
+        );
+        if (!button || button.disabled) return;
+        event.preventDefault();
+        button.click();
+        return;
+      }
       // `code`, not `key`: the same physical keys on an Arabic layout.
       const target =
         event.code === "KeyJ"
@@ -838,6 +858,28 @@ export function ContentEngineReviewWorkspace() {
     adjacent.previousId,
     selectCandidate,
   ]);
+
+  // After «عدّل ثم اقبل» saves: land on the decision, on Approve when it is
+  // ready, otherwise on what still keeps it disabled.
+  useEffect(() => {
+    if (!guideToApproval || editOpen || candidate?.candidateId !== guideToApproval) return;
+    const frame = requestAnimationFrame(() => {
+      const bar = decisionBarRef.current;
+      if (!bar) return;
+      bar.scrollIntoView?.({ block: "nearest" });
+      const approve = bar.querySelector<HTMLButtonElement>(
+        '[data-testid="button-approve-candidate"], [data-testid="button-quick-approve-candidate"]',
+      );
+      const requirements = bar.querySelector<HTMLButtonElement>(
+        '[data-testid="button-show-decision-requirements"]',
+      );
+      (approve && !approve.disabled ? approve : (requirements ?? approve))?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [guideToApproval, editOpen, candidate?.candidateId, candidate?.reviewRevision]);
+  useEffect(() => {
+    if (guideToApproval && selectedId !== guideToApproval) setGuideToApproval(null);
+  }, [guideToApproval, selectedId]);
 
   // Keep focused and scrolled-to content clear of the sticky site header and,
   // on large screens, the sticky decision bar.
@@ -1247,8 +1289,10 @@ export function ContentEngineReviewWorkspace() {
       : null;
   }, [candidate]);
 
-  const openEditDialog = () => {
+  const openEditDialog = (thenApprove = false) => {
     if (!candidate || isReviewLocked(candidate.candidateId)) return;
+    setApproveAfterEdit(thenApprove ? candidate.candidateId : null);
+    setGuideToApproval(null);
     setEditClaimsText((candidate.factualClaims ?? []).join("\n"));
     setEditExplanation("");
     setEditModalError(null);
@@ -1872,7 +1916,7 @@ export function ContentEngineReviewWorkspace() {
                   data-testid="button-open-candidate-editor"
                   className="h-auto min-h-10 max-w-[9rem] whitespace-normal break-words sm:max-w-none"
                   disabled={isReviewLocked(candidate.candidateId)}
-                  onClick={openEditDialog}
+                  onClick={() => openEditDialog()}
                 >
                   <Pencil className="me-2 size-4" /> تعديل بالمحرر المعتمد
                 </Button>
@@ -2579,6 +2623,15 @@ export function ContentEngineReviewWorkspace() {
                 </ul>
               </div>
             )}
+            {guideToApproval === candidate.candidateId && (
+              <p
+                role="status"
+                data-testid="edit-then-approve-note"
+                className="rounded-lg border border-brand-navy bg-brand-mint-tint px-3 py-2 text-xs font-medium text-brand-navy"
+              >
+                انحفظ التعديل وانعاد التحقق. التقييم السابق ما يمشي على النسخة الجديدة، فكمّل اللي ناقص ثم اعتمد.
+              </p>
+            )}
             {!quickMode && <DecisionBarSummary
               candidate={candidate}
               requirements={approvalRequirements}
@@ -2588,22 +2641,23 @@ export function ContentEngineReviewWorkspace() {
                   className="order-1 me-auto hidden text-[11px] text-brand-slate md:block"
                   data-testid="decision-bar-keys"
                 >
-                  <kbd className="rounded border border-brand-mist bg-brand-lavender px-1 font-sans">J</kbd> التالي ·{" "}
-                  <kbd className="rounded border border-brand-mist bg-brand-lavender px-1 font-sans">K</kbd> السابق
+                  <kbd className="rounded border border-brand-mist bg-brand-lavender px-1 font-sans">J</kbd><kbd className="rounded border border-brand-mist bg-brand-lavender px-1 font-sans">K</kbd> تنقّل ·{" "}
+                  <kbd className="rounded border border-brand-mist bg-brand-lavender px-1 font-sans">A</kbd> اعتماد ·{" "}
+                  <kbd className="rounded border border-brand-mist bg-brand-lavender px-1 font-sans">R</kbd> رفض
                 </p>
                 {editable && !candidate.publishedContentItemId && (
                   <Button
                     type="button"
                     variant="outline"
                     className="order-3 border-2 border-brand-navy"
-                    data-testid="button-footer-edit-candidate"
+                    data-testid="button-edit-then-approve"
                     disabled={isReviewLocked(candidate.candidateId)}
-                    onClick={openEditDialog}
+                    onClick={() => openEditDialog(true)}
                   >
-                    <Pencil className="me-2 size-4" /> عدّل
+                    <Pencil className="me-2 size-4" /> عدّل ثم اقبل
                   </Button>
                 )}
-                {quickMode ? <Button className="order-4 border-2 border-brand-navy bg-brand-gold text-brand-navy hover:bg-brand-gold/90" data-testid="button-quick-approve-candidate" disabled={action.isPending || isReviewLocked(candidate.candidateId) || Boolean(revisionConflict)} onClick={() => {
+                {quickMode ? <Button aria-keyshortcuts="A" className="order-4 border-2 border-brand-navy bg-brand-gold text-brand-navy hover:bg-brand-gold/90" data-testid="button-quick-approve-candidate" disabled={action.isPending || isReviewLocked(candidate.candidateId) || Boolean(revisionConflict)} onClick={() => {
                   if (decisionInFlight.current || isReviewLocked(candidate.candidateId)) return;
                   decisionInFlight.current = true;
                   lastActionKind.current = "approve";
@@ -2636,6 +2690,7 @@ export function ContentEngineReviewWorkspace() {
                     } finally { decisionInFlight.current = false; setPublicationStage(null); }
                   });
                 }}><Check className="me-2 size-4" /> {action.isPending ? publicationStage === "ready" ? "جارٍ النشر…" : publicationStage === "draft" ? "جارٍ إنشاء المسودة…" : "جارٍ الاعتماد…" : "اعتماد ونشر"}</Button> : <Button
+                  aria-keyshortcuts="A"
                   data-testid="button-approve-candidate"
                   className="order-4 h-auto min-h-10 max-w-full whitespace-normal border-2 border-brand-navy bg-brand-gold text-brand-navy hover:bg-brand-gold/90"
                   disabled={
@@ -2741,6 +2796,7 @@ export function ContentEngineReviewWorkspace() {
                 <Button
                   variant="destructive"
                   className="order-2"
+                  aria-keyshortcuts="R"
                   data-testid="button-reject-candidate"
                   disabled={action.isPending || isReviewLocked(candidate.candidateId) || Boolean(candidate.publishedContentItemId) || candidate.reviewStatus === "rejected"}
                   onClick={() => setRejectReasonOpen((open) => !open)}
@@ -2868,7 +2924,10 @@ export function ContentEngineReviewWorkspace() {
 
           <EntityFormDialog
             open={editOpen}
-            onOpenChange={setEditOpen}
+            onOpenChange={(open) => {
+              setEditOpen(open);
+              if (!open) setApproveAfterEdit(null);
+            }}
             title="تعديل المرشح بالمحرر المعتمد"
           >
             {editable && candidate.canonicalTarget && (
@@ -2960,7 +3019,13 @@ export function ContentEngineReviewWorkspace() {
                     });
                     await refresh();
                   }}
-                  onSuccess={() => setEditOpen(false)}
+                  onSuccess={() => {
+                    setEditOpen(false);
+                    if (approveAfterEdit === candidate.candidateId) {
+                      setGuideToApproval(candidate.candidateId);
+                    }
+                    setApproveAfterEdit(null);
+                  }}
                 />
               </div>
             )}
