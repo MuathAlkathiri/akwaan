@@ -353,3 +353,14 @@ export class AmbiguousProviderOutcomeError extends Error {
     super(`Ambiguous provider outcome during ${stage}: ${causeMessage}`);
   }
 }
+
+/**
+ * The candidate statuses the review queue lists and a person can decide on.
+ * The media stage plans every one of them, so none reaches a reviewer without
+ * a media record.
+ */
+export const REVIEWABLE_PIPELINE_STATUSES = [
+  'awaiting_review',
+  'fact_blocked',
+  'screened_pass',
+] as const;

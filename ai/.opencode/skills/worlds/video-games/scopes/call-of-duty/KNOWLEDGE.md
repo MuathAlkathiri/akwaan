@@ -65,6 +65,12 @@ publisher material, supported by reliable gameplay evidence when needed.
 {
   "version": 1,
   "scope": "video-games.call-of-duty",
+  "pictureSubject": {
+    "realm": "in-game",
+    "title": "Call of Duty",
+    "titleAr": "كول أوف ديوتي",
+    "example": "Nuketown, Call of Duty: Black Ops"
+  },
   "families": [
     {
       "familyKey": "place-and-map",
@@ -81,10 +87,9 @@ publisher material, supported by reliable gameplay evidence when needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
@@ -127,10 +132,9 @@ publisher material, supported by reliable gameplay evidence when needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
@@ -198,10 +202,9 @@ publisher material, supported by reliable gameplay evidence when needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
@@ -222,10 +225,9 @@ publisher material, supported by reliable gameplay evidence when needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
@@ -246,10 +248,9 @@ publisher material, supported by reliable gameplay evidence when needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
@@ -270,10 +271,9 @@ publisher material, supported by reliable gameplay evidence when needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"

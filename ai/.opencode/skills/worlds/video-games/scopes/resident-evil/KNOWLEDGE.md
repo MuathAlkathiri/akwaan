@@ -69,6 +69,12 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
 {
   "version": 1,
   "scope": "video-games.resident-evil",
+  "pictureSubject": {
+    "realm": "in-game",
+    "title": "Resident Evil",
+    "titleAr": "ريزدنت إيفل",
+    "example": "Raccoon City Police Department, Resident Evil 2"
+  },
   "families": [
     {
       "familyKey": "survival-recipes",
@@ -109,10 +115,9 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
           "imageAcquisition": "upload"
         }
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "read-your-opponent",
         "bomb"
@@ -133,10 +138,9 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "read-your-opponent",
         "bomb"
@@ -200,10 +204,9 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "bomb"

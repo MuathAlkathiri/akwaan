@@ -2,6 +2,7 @@ import { createHash } from 'crypto';
 import {
   CanonicalFamily,
   CanonicalFamilyCatalog,
+  CatalogPictureSubject,
   FAMILY_GENERATION_STATUSES,
   FamilyGenerationStatus,
   ExtractedTableFamily,
@@ -894,6 +895,60 @@ export function assertFamilyCatalogParity(
 }
 
 /**
+ * The Scope's `pictureSubject`, if its family block declares one. Validated
+ * strictly: a misspelt realm would silently send a game Scope back to
+ * real-world photographs, which is the failure this field exists to stop.
+ */
+export function parsePictureSubject(
+  text: string,
+  source: string,
+): CatalogPictureSubject | undefined {
+  FAMILY_BLOCK.lastIndex = 0;
+  let found: CatalogPictureSubject | undefined;
+  for (const match of text.matchAll(FAMILY_BLOCK)) {
+    let record: Record<string, unknown> | undefined;
+    try {
+      record = asRecord(JSON.parse(match[1].trim()));
+    } catch {
+      // A malformed block is reported by parseFamilyBlock, with its detail.
+      continue;
+    }
+    const value = record?.pictureSubject;
+    if (value === undefined) continue;
+    const subject = asRecord(value);
+    const title =
+      typeof subject?.title === 'string' ? subject.title.trim() : '';
+    const text = (key: string) =>
+      typeof subject?.[key] === 'string' ? (subject[key] as string).trim() : '';
+    const titleAr = text('titleAr');
+    const example = text('example');
+    const realWorldExample = text('realWorldExample');
+    if (!subject || subject.realm !== 'in-game' || !title) {
+      throw new FamilyResolutionError(
+        'INVALID_PICTURE_SUBJECT',
+        source,
+        'pictureSubject must be { "realm": "in-game", "title": "<game>" }',
+      );
+    }
+    if (found) {
+      throw new FamilyResolutionError(
+        'DUPLICATE_PICTURE_SUBJECT',
+        source,
+        'pictureSubject is declared more than once',
+      );
+    }
+    found = {
+      realm: 'in-game',
+      title,
+      ...(titleAr ? { titleAr } : {}),
+      ...(example ? { example } : {}),
+      ...(realWorldExample ? { realWorldExample } : {}),
+    };
+  }
+  return found;
+}
+
+/**
  * Resolves the canonical family catalog across provided document sections.
  *
  * Scans Scope-layer sections (`scope`, `knowledge`) for structured blocks.
@@ -910,9 +965,23 @@ export function resolveCanonicalFamilies(
   const structuredSources: string[] = [];
   const seenKeys = new Map<string, string>();
 
+  let pictureSubject: CatalogPictureSubject | undefined;
+
   for (const section of sections) {
     const parsed = parseFamilyBlock(section.text, section.source, context);
     if (!parsed.length) continue;
+
+    const declared = parsePictureSubject(section.text, section.source);
+    if (declared) {
+      if (pictureSubject) {
+        throw new FamilyResolutionError(
+          'DUPLICATE_PICTURE_SUBJECT',
+          section.source,
+          'pictureSubject is declared in more than one source',
+        );
+      }
+      pictureSubject = declared;
+    }
 
     structuredSources.push(section.source);
     for (const fam of parsed) {
@@ -941,6 +1010,7 @@ export function resolveCanonicalFamilies(
     families,
     digest,
     structuredSources,
+    ...(pictureSubject ? { pictureSubject } : {}),
   };
 
   if (!options?.skipParityCheck && catalog.families.length > 0) {

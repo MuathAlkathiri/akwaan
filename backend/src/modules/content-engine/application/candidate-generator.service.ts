@@ -661,7 +661,7 @@ export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
           imageSubject: {
             type: 'string',
             description:
-              'The precise identity of the picture in Latin script. For Picture: REQUIRED name one photographed subject. For Picture: UPLOAD REQUIRED identify the authentic game asset or the flattened board of its assigned authentic parts. Nothing is invented.',
+              'The precise identity of the picture in Latin script. For Picture: REQUIRED name one photographed subject — or, where the plan says the picture is from inside a game, the in-game subject followed by its game. For Picture: UPLOAD REQUIRED identify the authentic game asset or the flattened board of its assigned authentic parts. Nothing is invented.',
           },
           imageSubjectAr: {
             type: 'string',
@@ -1227,7 +1227,13 @@ export function composeGenerationPrompt(
     Partial<
       Pick<
         ResolvedAuthoringContext,
-        'global' | 'mechanic' | 'world' | 'scope' | 'knowledge' | 'exemplars'
+        | 'global'
+        | 'mechanic'
+        | 'world'
+        | 'scope'
+        | 'knowledge'
+        | 'exemplars'
+        | 'canonicalFamilies'
       >
     >,
   count: number,
@@ -1271,7 +1277,10 @@ export function composeGenerationPrompt(
       difficulty: resolvedDifficulty,
       batchGuidance: normalizedGuidance,
     });
-  const formattedPlan = planner.formatPlanForPrompt(generationPlan);
+  const formattedPlan = planner.formatPlanForPrompt(generationPlan, {
+    // A Scope about a game asks for its pictures from inside the game.
+    pictureSubject: context.canonicalFamilies?.pictureSubject,
+  });
   return [
     '# AKWAAN AUTHORING CONTEXT',
     '## 1. GLOBAL GOVERNANCE',

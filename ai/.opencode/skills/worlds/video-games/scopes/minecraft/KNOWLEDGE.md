@@ -62,6 +62,12 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
 {
   "version": 1,
   "scope": "video-games.minecraft",
+  "pictureSubject": {
+    "realm": "in-game",
+    "title": "Minecraft",
+    "titleAr": "ماينكرافت",
+    "example": "Woodland Mansion, Minecraft Java Edition"
+  },
   "families": [
     {
       "familyKey": "place-and-map",
@@ -78,10 +84,9 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
@@ -124,10 +129,9 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
@@ -185,10 +189,9 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "read-your-opponent",
         "bomb"
@@ -209,10 +212,9 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "read-your-opponent",
         "bomb"
@@ -233,10 +235,9 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "bomb"
@@ -282,10 +283,9 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "read-your-opponent",
         "bomb"

@@ -1,9 +1,10 @@
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
-import { parseFamilyBlock } from './canonical-families';
+import { parseFamilyBlock, parsePictureSubject } from './canonical-families';
 import { allocateCreativeSlots } from './creative-slot-allocator';
 import { computeFamilyCatalogDigest } from './canonical-families';
 import { isFcCardFamily } from './fc-card-angles';
+import { isComposedFamily } from './composed-visuals';
 
 const ROOT = resolve(__dirname, '../../../../..');
 const BASE = 'ai/.opencode/skills/worlds/video-games/scopes';
@@ -28,11 +29,54 @@ const SHARED = [
 const MECHANICS = ['marhala', 'read-your-opponent', 'bomb', 'closest'] as const;
 
 /**
- * Image families opened on the `retrieve` path (DAY-PLAN.md step 0): the
- * engine finds the picture itself, so no upload and no rights pause holds
+ * Image families opened on the `retrieve` path (DAY-PLAN.md steps 0 and 1):
+ * the engine finds the picture itself, so no upload and no rights pause holds
  * them. Their one home stays as the catalog's pausedFor sets it (D-114).
+ *
+ * Every other image family stays paused, and the assertions below hold it
+ * there: a sound family, a board assembled from several authentic parts
+ * (one search finds one picture), a family paused for a reason other than
+ * rights or media (runic-attacks' video angle, FC families Gate 1 refused),
+ * and the FC cards the engine draws itself.
  */
-const RETRIEVE_OPENED = new Set(['gta/place-and-map']);
+const RETRIEVE_OPENED = new Set([
+  'call-of-duty/place-and-map',
+  'call-of-duty/visual-recognition',
+  'call-of-duty/weapon-from-image',
+  'call-of-duty/killstreak-recognition',
+  'call-of-duty/warzone-buy-station',
+  'call-of-duty/zombies-lab',
+  'god-of-war/place-and-map',
+  'god-of-war/visual-recognition',
+  'god-of-war/hidden-boss',
+  'god-of-war/required-weapon',
+  'gta/place-and-map',
+  'gta/visual-recognition',
+  'gta/mission-memory',
+  'gta/gangs-and-neighborhoods',
+  'gta/heists',
+  'gta/city-stores',
+  'gta/niko-phone',
+  'gta/cheat-codes',
+  'marvel-rivals/place-and-map',
+  'marvel-rivals/visual-recognition',
+  'marvel-rivals/team-up',
+  'minecraft/place-and-map',
+  'minecraft/visual-recognition',
+  'minecraft/crafting-grid',
+  'minecraft/transformation-lab',
+  'minecraft/deceptive-block',
+  'minecraft/mob-drops',
+  'overwatch/place-and-map',
+  'overwatch/visual-recognition',
+  'overwatch/hero-perks',
+  'overwatch/stadium-mode',
+  'resident-evil/survival-recipes',
+  'resident-evil/umbrella-files',
+  'resident-evil/missing-symbol',
+  'valorant/place-and-map',
+  'valorant/visual-recognition',
+]);
 
 describe('approved Video Games family catalogs', () => {
   const manifest = JSON.parse(
@@ -147,6 +191,39 @@ describe('approved Video Games family catalogs', () => {
         expect(family.pausedReason).toBeTruthy();
       }
     }
+  });
+
+  it('asks every Scope whose engine finds its pictures for in-game subjects', () => {
+    // Staging job 6b129ddda5c86bd1e5f64f14: without this, place-and-map in GTA
+    // came back as Lombard Street and the Golden Gate Bridge. A Scope with an
+    // image family on the retrieve path declares which game it pictures.
+    for (const scope of Object.keys(COUNTS)) {
+      const source = `${BASE}/${scope}/KNOWLEDGE.md`;
+      const text = readFileSync(resolve(ROOT, source), 'utf8');
+      const retrieves = parseFamilyBlock(text, source, {
+        worldKey: 'video-games',
+        scopeKey: scope,
+      }).some(
+        (family) =>
+          family.status !== 'paused' &&
+          (family.evidenceType ?? family.modality) === 'image' &&
+          family.imageAcquisition !== 'upload' &&
+          // The engine draws these itself; nothing is searched for.
+          !isFcCardFamily(family.familyKey) &&
+          !isComposedFamily(family.familyKey),
+      );
+      if (!retrieves) continue;
+      expect([scope, parsePictureSubject(text, source)?.realm]).toEqual([
+        scope,
+        'in-game',
+      ]);
+    }
+    const source = `${BASE}/gta/KNOWLEDGE.md`;
+    expect(
+      parsePictureSubject(readFileSync(resolve(ROOT, source), 'utf8'), source),
+    ).toEqual(
+      expect.objectContaining({ realm: 'in-game', title: 'Grand Theft Auto' }),
+    );
   });
 
   it('keeps unsupported slider angles paused without hiding a supported angle', () => {

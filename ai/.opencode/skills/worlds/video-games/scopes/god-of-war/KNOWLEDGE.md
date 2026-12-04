@@ -69,6 +69,13 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
 {
   "version": 1,
   "scope": "video-games.god-of-war",
+  "pictureSubject": {
+    "realm": "in-game",
+    "title": "God of War",
+    "titleAr": "إله الحرب",
+    "example": "Mount Olympus, God of War III",
+    "realWorldExample": "Mount Olympus in Greece"
+  },
   "families": [
     {
       "familyKey": "place-and-map",
@@ -85,10 +92,9 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
@@ -131,10 +137,9 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
@@ -225,10 +230,9 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
           "brief": "صورة ساحة قتال مميزة خالية؛ تحديد الزعيم المرتبط بها"
         }
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
@@ -261,10 +265,9 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
           "brief": "صورة تفاعل بيئي يتطلب أداة معينة؛ تحديد الأداة"
         }
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "bomb"

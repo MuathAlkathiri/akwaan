@@ -8,7 +8,10 @@ import {
   ProviderOutputTokensExhaustedError,
   providerEvidenceOf,
 } from '../domain/content-engine.constants';
-import { GenerationSpecification } from '../domain/generation-specification';
+import {
+  GenerationSpecification,
+  resolveOmitTemperature,
+} from '../domain/generation-specification';
 import { ResolvedAuthoringContext } from './authoring-context.service';
 import { EngineBudgetService } from './engine-budget.service';
 
@@ -117,6 +120,24 @@ export const QUALITY_JUDGE_SCHEMA: Record<string, unknown> = {
   },
 };
 
+/**
+ * Whether the judge must leave `temperature` out. `ENGINE_QUALITY_OMIT_TEMPERATURE`
+ * decides when it is set, for a judge model unlike the generator; otherwise the
+ * job's pinned specification, then `ENGINE_OMIT_TEMPERATURE`, as generation does.
+ */
+export const resolveQualityOmitTemperature = (
+  config: ConfigService | undefined,
+  spec?: Pick<GenerationSpecification, 'omitTemperature'>,
+): boolean => {
+  const own = config
+    ?.get<string>('ENGINE_QUALITY_OMIT_TEMPERATURE')
+    ?.trim()
+    .toLowerCase();
+  if (own && ['true', '1', 'yes', 'on'].includes(own)) return true;
+  if (own && ['false', '0', 'no', 'off'].includes(own)) return false;
+  return spec?.omitTemperature ?? resolveOmitTemperature(config);
+};
+
 /** One advisory structured call; it can never clear a deterministic blocker. */
 @Injectable()
 export class QualityJudgeService {
@@ -150,6 +171,10 @@ export class QualityJudgeService {
       input.generationSpec?.generationModel ??
       this.config.get<string>('ENGINE_GENERATION_MODEL') ??
       'fake-model';
+    const omitTemperature = resolveQualityOmitTemperature(
+      this.config,
+      input.generationSpec,
+    );
     await this.budget.reserve({
       reservationId,
       jobId: input.jobId,
@@ -171,8 +196,14 @@ export class QualityJudgeService {
         model,
         prompt,
         responseSchema: QUALITY_JUDGE_SCHEMA,
-        temperature: 0,
-        omitTemperature: false,
+        // A judge wants temperature 0 — where the model takes one. The Claude
+        // 5.x models list no `temperature` on any OpenRouter endpoint, and
+        // under `require_parameters` sending it leaves no endpoint at all:
+        // "404 No endpoints found that can handle the requested parameters"
+        // (staging job 6b129ddda5c86bd1e5f64f14). So the judge follows the
+        // same switch generation does, pinned on the job's specification.
+        ...(omitTemperature ? {} : { temperature: 0 }),
+        omitTemperature,
         reasoningEffort: null,
         maxOutputTokens: QUALITY_JUDGE_MAX_OUTPUT_TOKENS,
       });

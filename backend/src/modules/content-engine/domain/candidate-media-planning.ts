@@ -46,7 +46,13 @@ export type MediaPlanningReason =
   /** Generation is wanted and enabled, but no generator is wired yet. */
   | 'MEDIA_GENERATION_NOT_CONFIGURED'
   /** No acquisition route this engine can take: a human must supply it. */
-  | 'MEDIA_ACQUISITION_UNSUPPORTED';
+  | 'MEDIA_ACQUISITION_UNSUPPORTED'
+  /**
+   * The candidate reached review without passing through image discovery —
+   * its fact check contradicted it, or the job stopped before the media stage
+   * — so nothing was searched for. Nothing failed; nothing was tried.
+   */
+  | 'MEDIA_ENRICHMENT_NOT_ATTEMPTED';
 
 export interface MediaPlanningInput {
   /**
@@ -61,6 +67,11 @@ export interface MediaPlanningInput {
   scopeKey?: string | null;
   mediaPlan?: readonly CandidateMediaSlot[] | null;
   flags: EngineMediaFlags;
+  /**
+   * Plan only: this candidate will not be sent to discovery on this pass, so
+   * a slot discovery could fill says so instead of naming a provider gap.
+   */
+  acquisitionHeld?: boolean;
 }
 
 export interface MediaPlanningOutcome {
@@ -102,11 +113,13 @@ const isSettled = (slot: CandidateMediaSlot | undefined): boolean =>
 const reasonFor = (
   requirement: MediaSlotRequirement,
   flags: EngineMediaFlags,
+  acquisitionHeld = false,
 ): MediaPlanningReason => {
   if (requirement.acquisition.every((route) => route === 'upload')) {
     return 'MEDIA_UPLOAD_REQUIRED';
   }
   if (!flags.enrichment) return 'MEDIA_ENRICHMENT_DISABLED';
+  if (acquisitionHeld) return 'MEDIA_ENRICHMENT_NOT_ATTEMPTED';
   if (requirement.acquisition.includes('retrieve')) {
     return 'MEDIA_RETRIEVAL_NOT_CONFIGURED';
   }
@@ -160,7 +173,7 @@ export function planCandidateMedia(
       next.push(existing!);
       continue;
     }
-    const reason = reasonFor(requirement, input.flags);
+    const reason = reasonFor(requirement, input.flags, input.acquisitionHeld);
     // Decorative media is allowed to be absent: the World Question Fallback
     // covers the question, so `skipped` states the truth without pretending
     // something is still on its way. Required gameplay media is the opposite —
