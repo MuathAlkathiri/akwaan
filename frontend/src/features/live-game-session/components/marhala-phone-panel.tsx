@@ -38,6 +38,7 @@ import {
 import { useWaitingForNextQuestion } from "../hooks/use-recurring-question-transition";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import type { GameplayRuntimeSnapshot } from "../model";
+import { WatchOnly } from "./watch-only";
 
 /**
  * "المرحلة" on a player's phone — an input surface, not a small board.
@@ -93,7 +94,7 @@ export function MarhalaPhonePanel({
   // Three gates, all the server's: the action must be offered to this actor at
   // all, the server must consider this actor's team the one playing, and this
   // phone must be the one holding the turn — the lobby captain, or whoever the
-  // rotation reached. A teammate is not shown dead buttons; they coach.
+  // rotation reached. A teammate sees the same screen, locked (WatchOnly).
   const holdsTurn = view.isActiveTeam && view.isAssignedActor;
   const mayChoose = can("choose-marhala-difficulty") && holdsTurn;
   const mayAnswer = can("submit-marhala-answer") && holdsTurn;
@@ -289,8 +290,8 @@ export function MarhalaPhonePanel({
 
       {calm &&
         view.phase === "question" &&
-        (mayAnswer ? (
-          sending === "answer" ? (
+        (mayAnswer || coaching ? (
+          mayAnswer && sending === "answer" ? (
             <div
               className="flex flex-1 flex-col items-center justify-center gap-2 text-center"
               data-testid="marhala-phone-submitted"
@@ -309,118 +310,117 @@ export function MarhalaPhonePanel({
               </p>
             </div>
           ) : (
-            <form
-              onSubmit={submit}
-              className="flex min-h-0 flex-1 flex-col gap-3.5"
-              data-testid="marhala-answer-form"
+            <WatchOnly
+              when={coaching}
+              holderName={holderName}
+              testId="marhala-phone-coaching"
             >
-              <QuestionHead view={view} remainingMs={remainingMs} />
-              {/* The media stays on the phone, against the usual "spectacle lives
-              on the shared screen" rule, because for المرحلة it is not
-              spectacle: an image question reads "من هذه الشخصية؟", so the
-              picture *is* the question and the person typing cannot answer
-              without it. Sized for a controller, not for the room. */}
-              {view.media?.type === "image" && view.media.url && (
-                <MarhalaQuestionImage
-                  url={view.media.url}
-                  altText={view.media.altText}
-                />
-              )}
-              {view.media?.type === "audio" && view.media.url && (
-                <MarhalaQuestionAudio url={view.media.url} />
-              )}
-              <p className="text-center font-display text-h3 font-extrabold leading-prose text-[hsl(var(--brand-navy))]">
-                <BidiText>{marhalaPromptText(view)}</BidiText>
-              </p>
-              <MobileActionArea className="gap-3">
-                <div className="flex flex-col gap-1.5">
-                  <label
-                    htmlFor="marhala-answer"
-                    className="text-body font-bold text-[hsl(var(--brand-navy))]"
-                  >
-                    إجابتكم
-                  </label>
-                  <input
-                    id="marhala-answer"
-                    ref={answerInput}
-                    type="text"
-                    value={answer}
-                    onChange={(event) => setAnswer(event.target.value)}
-                    aria-label="الإجابة"
-                    autoComplete="off"
-                    className="min-h-[60px] rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-center text-h3 font-bold text-[hsl(var(--brand-navy))] outline-none focus-visible:border-[hsl(var(--brand-gold))] focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))]"
+              <form
+                onSubmit={submit}
+                className="flex min-h-0 flex-1 flex-col gap-3.5"
+                data-testid="marhala-answer-form"
+              >
+                <QuestionHead view={view} remainingMs={remainingMs} />
+                {/* The media stays on the phone, against the usual "spectacle lives
+                on the shared screen" rule, because for المرحلة it is not
+                spectacle: an image question reads "من هذه الشخصية؟", so the
+                picture *is* the question and the person typing cannot answer
+                without it. Sized for a controller, not for the room. */}
+                {view.media?.type === "image" && view.media.url && (
+                  <MarhalaQuestionImage
+                    url={view.media.url}
+                    altText={view.media.altText}
                   />
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="submit"
-                    disabled={!answer.trim() || !live || Boolean(sending)}
-                    className={cn(GOLD_ACTION, "flex-1")}
-                    data-testid="marhala-answer-submit"
-                  >
-                    إرسال الإجابة
-                  </button>
-                  {/* Secondary, exactly as in القنبلة: typing is the primary path
-                  and stays usable whatever the microphone is doing. */}
-                  {voiceAllowed && voice.state !== "unsupported" && (
-                    <Button
-                      type="button"
-                      variant={
-                        voice.state === "listening" ? "destructive" : "outline"
-                      }
-                      disabled={
-                        !live ||
-                        Boolean(sending) ||
-                        voice.state === "processing" ||
-                        voice.state === "permission-denied"
-                      }
-                      onClick={() =>
-                        voice.state === "listening"
-                          ? voice.stop("idle")
-                          : voice.start()
-                      }
-                      aria-label={
-                        voice.state === "listening"
-                          ? "إيقاف الاستماع"
-                          : "الإجابة بالصوت"
-                      }
-                      data-testid="marhala-voice"
-                      className="size-[62px] shrink-0 rounded-full border-[3px] border-[hsl(var(--brand-navy))]"
-                    >
-                      {voice.state === "listening" ? (
-                        <Square className="size-5 fill-current" aria-hidden />
-                      ) : voice.state === "processing" ? (
-                        <Loader2 className="size-5 animate-spin" aria-hidden />
-                      ) : (
-                        <Mic className="size-5" aria-hidden />
-                      )}
-                    </Button>
-                  )}
-                </div>
-                {voiceAllowed && VOICE_NOTE[voice.state] && (
-                  <p
-                    role="status"
-                    data-testid="marhala-voice-state"
-                    className="text-center text-small font-bold text-brand-slate"
-                  >
-                    {VOICE_NOTE[voice.state]}
-                  </p>
                 )}
-              </MobileActionArea>
-            </form>
+                {view.media?.type === "audio" && view.media.url && (
+                  <MarhalaQuestionAudio url={view.media.url} />
+                )}
+                <p className="text-center font-display text-h3 font-extrabold leading-prose text-[hsl(var(--brand-navy))]">
+                  <BidiText>{marhalaPromptText(view)}</BidiText>
+                </p>
+                <MobileActionArea className="gap-3">
+                  <div className="flex flex-col gap-1.5">
+                    <label
+                      htmlFor="marhala-answer"
+                      className="text-body font-bold text-[hsl(var(--brand-navy))]"
+                    >
+                      إجابتكم
+                    </label>
+                    <input
+                      id="marhala-answer"
+                      ref={answerInput}
+                      type="text"
+                      value={answer}
+                      onChange={(event) => setAnswer(event.target.value)}
+                      aria-label="الإجابة"
+                      autoComplete="off"
+                      className="min-h-[60px] rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-center text-h3 font-bold text-[hsl(var(--brand-navy))] outline-none focus-visible:border-[hsl(var(--brand-gold))] focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))]"
+                    />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="submit"
+                      disabled={!answer.trim() || !live || Boolean(sending)}
+                      className={cn(GOLD_ACTION, "flex-1")}
+                      data-testid="marhala-answer-submit"
+                    >
+                      إرسال الإجابة
+                    </button>
+                    {/* Secondary, exactly as in القنبلة: typing is the primary path
+                    and stays usable whatever the microphone is doing. */}
+                    {voiceAllowed && voice.state !== "unsupported" && (
+                      <Button
+                        type="button"
+                        variant={
+                          voice.state === "listening"
+                            ? "destructive"
+                            : "outline"
+                        }
+                        disabled={
+                          !live ||
+                          Boolean(sending) ||
+                          voice.state === "processing" ||
+                          voice.state === "permission-denied"
+                        }
+                        onClick={() =>
+                          voice.state === "listening"
+                            ? voice.stop("idle")
+                            : voice.start()
+                        }
+                        aria-label={
+                          voice.state === "listening"
+                            ? "إيقاف الاستماع"
+                            : "الإجابة بالصوت"
+                        }
+                        data-testid="marhala-voice"
+                        className="size-[62px] shrink-0 rounded-full border-[3px] border-[hsl(var(--brand-navy))]"
+                      >
+                        {voice.state === "listening" ? (
+                          <Square className="size-5 fill-current" aria-hidden />
+                        ) : voice.state === "processing" ? (
+                          <Loader2
+                            className="size-5 animate-spin"
+                            aria-hidden
+                          />
+                        ) : (
+                          <Mic className="size-5" aria-hidden />
+                        )}
+                      </Button>
+                    )}
+                  </div>
+                  {voiceAllowed && VOICE_NOTE[voice.state] && (
+                    <p
+                      role="status"
+                      data-testid="marhala-voice-state"
+                      className="text-center text-small font-bold text-brand-slate"
+                    >
+                      {VOICE_NOTE[voice.state]}
+                    </p>
+                  )}
+                </MobileActionArea>
+              </form>
+            </WatchOnly>
           )
-        ) : coaching ? (
-          <div
-            data-testid="marhala-phone-coaching"
-            role="status"
-            className="flex min-h-0 flex-1 flex-col gap-3.5"
-          >
-            <QuestionHead view={view} remainingMs={remainingMs} />
-            <p className="text-center font-display text-h3 font-extrabold leading-prose text-[hsl(var(--brand-navy))]">
-              <BidiText>{marhalaPromptText(view)}</BidiText>
-            </p>
-            <DecidesLine holderName={holderName} className="mt-auto" />
-          </div>
         ) : (
           <WaitingCard
             title="الفريق الآخر يجيب"

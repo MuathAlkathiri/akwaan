@@ -135,6 +135,16 @@ function BombItemAudio({ url }: { url: string }) {
     } else {
       if (typeof audioRef.current.play === "function") {
         try {
+          // A clip that already finished starts again from the top.
+          const element = audioRef.current;
+          if (
+            element.ended ||
+            (Number.isFinite(element.duration) &&
+              element.duration > 0 &&
+              element.currentTime >= element.duration - 0.05)
+          ) {
+            element.currentTime = 0;
+          }
           const playPromise = audioRef.current.play();
           if (playPromise !== undefined) {
             playPromise

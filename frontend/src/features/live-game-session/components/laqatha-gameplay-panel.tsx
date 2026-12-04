@@ -19,6 +19,7 @@ import {
   readLaqathaView,
   type LaqathaClueView,
 } from "../match/laqatha.presentation";
+import { getMediaUrl } from "@/lib/api/media-url";
 
 function ClueCard({ clue }: { clue: LaqathaClueView }) {
   return (
@@ -47,7 +48,7 @@ function ClueCard({ clue }: { clue: LaqathaClueView }) {
         <audio
           controls
           className="mt-2 w-full"
-          src={clue.media.assets[0].url}
+          src={getMediaUrl(clue.media.assets[0].url)}
           data-testid={`laqatha-audio-${clue.order}`}
         />
       )}

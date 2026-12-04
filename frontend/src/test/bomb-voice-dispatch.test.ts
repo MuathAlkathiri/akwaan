@@ -113,3 +113,36 @@ describe("Bomb decides what a sentence means", () => {
     expect(onSkip).not.toHaveBeenCalled();
   });
 });
+
+/**
+ * Playtest 2026-12-04: the phone showed the right answer in «…» and then said
+ * «ما سمعت شي», and nothing was sent. Some engines (notably Safari on iPhone)
+ * end the session without ever marking a result final. What the player saw is
+ * what they said, so the session's end delivers it.
+ */
+describe("an engine that ends without a final result", () => {
+  it("sends the last reading the player saw", () => {
+    const { onAnswer } = setup();
+    act(() => FakeRecognition.latest().emit("طوكيو", false));
+    act(() => FakeRecognition.latest().onend?.());
+    act(() => void vi.advanceTimersByTime(200));
+    expect(onAnswer).toHaveBeenCalledTimes(1);
+    expect(onAnswer).toHaveBeenCalledWith("طوكيو", []);
+  });
+
+  it("still reports silence when nothing was heard at all", () => {
+    const { result, onAnswer } = setup();
+    act(() => FakeRecognition.latest().onend?.());
+    act(() => void vi.advanceTimersByTime(200));
+    expect(onAnswer).not.toHaveBeenCalled();
+    expect(result.current.state).toBe("no-speech");
+  });
+
+  it("sends once when a final and the end both arrive", () => {
+    const { onAnswer } = setup();
+    act(() => FakeRecognition.latest().emit("طوكيو", true));
+    act(() => FakeRecognition.latest().onend?.());
+    act(() => void vi.advanceTimersByTime(200));
+    expect(onAnswer).toHaveBeenCalledTimes(1);
+  });
+});

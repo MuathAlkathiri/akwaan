@@ -19,6 +19,8 @@ import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { MarhalaQuestionAudio } from "./marhala-screen";
+import { getMediaUrl } from "@/lib/api/media-url";
+import { WatchOnly } from "./watch-only";
 
 /**
  * `media` is already the server-narrowed safe shape (an explicit `type`, never
@@ -198,6 +200,13 @@ export function ClosestGameplayPanel({
     !revealed &&
     runtime.availableActions.includes("mode:submit-estimate") &&
     connection === "connected";
+  // A teammate of the holder sees the holder's own slider, locked, until the
+  // team's answer is in.
+  const watching =
+    state.isAssignedActor !== true &&
+    !ownSubmitted &&
+    !revealed &&
+    runtime.availableActions.includes("mode:submit-estimate");
   const nameOf = (id: string) =>
     snapshot?.participants.find((person) => person.id === id)?.displayName ??
     "لاعب الفريق";
@@ -306,7 +315,7 @@ export function ClosestGameplayPanel({
         {!phone && item?.media?.type === "image" && item.media.url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={item.media.url}
+            src={getMediaUrl(item.media.url)}
             alt={authoredText(item.media.altText, "صورة السؤال")}
             data-testid="closest-question-image"
             data-colour={
@@ -354,8 +363,13 @@ export function ClosestGameplayPanel({
           </TeamStatusRow>
         )}
 
-        {canAnswer &&
-          (phone ? (
+        {(canAnswer || watching) && (
+          <WatchOnly
+            when={watching}
+            holderName={nameOf(assigned[actorTeamId] ?? "")}
+            testId="closest-phone-watching"
+          >
+          {phone ? (
             // The controller: the number is the whole screen, and the send button
             // sits under a thumb. Nothing competes with either.
             <div
@@ -569,8 +583,10 @@ export function ClosestGameplayPanel({
                 إرسال
               </Button>
             </div>
-          ))}
-        {!revealed && !canAnswer && actorTeamId && (
+          )}
+          </WatchOnly>
+        )}
+        {!revealed && !canAnswer && !watching && actorTeamId && (
           <div
             className={
               phone

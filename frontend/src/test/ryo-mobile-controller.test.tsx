@@ -198,10 +198,12 @@ describe("اقرأ خصمك phone controller", () => {
     expect(screen.getByText("جارٍ تثبيت اختيارك…")).toBeInTheDocument();
   });
 
-  it("gives teammates and spectators no participant-owned controls", () => {
+  it("shows teammates the holder's controls locked, and spectators none", () => {
     const { rerender } = renderPhone(runtimeWith({ assigned: false }));
-    expect(screen.queryByTestId("ryo-phone-answer-controls")).toBeNull();
-    expect(screen.getByText(/لاعب ألفا هو صاحب القرار/)).toBeInTheDocument();
+    const watch = screen.getByTestId("ryo-phone-watching");
+    expect(watch).toHaveAttribute("data-watch-only", "true");
+    expect(watch).toHaveTextContent("لاعب ألفا");
+    expect(screen.getByTestId("ryo-phone-answer-controls")).toBeInTheDocument();
     rerender(
       <LiveSessionContext.Provider value={context()}>
         <MobileGameplayShell participantId="p-answerer">

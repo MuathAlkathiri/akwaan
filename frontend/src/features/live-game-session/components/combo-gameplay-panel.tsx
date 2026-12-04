@@ -40,6 +40,7 @@ import {
   readComboView,
   type ComboView,
 } from "../match/combo.presentation";
+import { WatchOnly } from "./watch-only";
 
 type Sending = "answer" | "cash-out" | "continue" | "force" | undefined;
 
@@ -638,7 +639,7 @@ function PhoneComboController({
   submit: () => void;
   decide: (decision: "cash-out" | "continue") => void;
   force: () => void;
-  /** Who holds the open question, for a teammate's coaching state. */
+  /** Who holds the open question, named on a teammate's locked screen. */
   holderName: string;
   /** The question that just resolved, while its beat is still on screen. */
   reveal?: ComboQuestionReveal;
@@ -697,71 +698,59 @@ function PhoneComboController({
             </p>
           ))}
 
-        {view.phase === "question" && coaching && (
-          <section
-            className="flex min-h-0 flex-1 flex-col justify-center gap-3"
-            data-testid="combo-phone-coaching"
-            role="status"
+        {view.phase === "question" && (holds || coaching) && (
+          <WatchOnly
+            when={coaching}
+            holderName={holderName}
+            testId="combo-phone-coaching"
           >
-            <p className="text-lead font-black">
-              دوركم — الجوال مع <bdi>{holderName}</bdi>
-            </p>
-            <h2 className="font-display text-h3 font-black leading-prose">
-              <BidiText>{comboPromptText(view)}</BidiText>
-            </h2>
-            <p className="text-small font-bold text-brand-slate">
-              تشاوروا في الإجابة، والإرسال من جواله.
-            </p>
-          </section>
-        )}
-
-        {view.phase === "question" && holds && (
-          <section
-            className="flex min-h-0 flex-1 flex-col"
-            data-testid="combo-phone-answer"
-          >
-            <div className="flex flex-1 flex-col justify-center gap-3.5">
-              {view.forcedQuestion && (
-                <p
-                  className="mx-auto inline-flex min-h-[34px] items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-small font-extrabold"
-                  data-testid="combo-phone-forced"
-                >
-                  سؤال إجباري · ما فيه تثبيت
-                </p>
-              )}
-              <h2 className="font-display text-h3 font-black">
-                <BidiText>{comboPromptText(view)}</BidiText>
-              </h2>
-              <form
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  submit();
-                }}
-              >
-                <AnswerEntry
-                  key={`${view.runIndex}:${view.questionNumber}`}
-                  value={answer}
-                  onChange={setAnswer}
-                  inputTestId="combo-answer-input"
-                />
-              </form>
-            </div>
-            <MobileActionArea>
-              <button
-                type="button"
-                disabled={!answer.trim() || !live || Boolean(sending)}
-                onClick={submit}
-                className={cn(
-                  GOLD_PILL,
-                  "min-h-[66px] w-full",
-                  !answer.trim() && !sending && "bg-brand-lavender",
+            <section
+              className="flex min-h-0 flex-1 flex-col"
+              data-testid="combo-phone-answer"
+            >
+              <div className="flex flex-1 flex-col justify-center gap-3.5">
+                {view.forcedQuestion && (
+                  <p
+                    className="mx-auto inline-flex min-h-[34px] items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-small font-extrabold"
+                    data-testid="combo-phone-forced"
+                  >
+                    سؤال إجباري · ما فيه تثبيت
+                  </p>
                 )}
-                data-testid="combo-answer-submit"
-              >
-                {sending === "answer" ? "نرسلها…" : "إرسال الإجابة"}
-              </button>
-            </MobileActionArea>
-          </section>
+                <h2 className="font-display text-h3 font-black">
+                  <BidiText>{comboPromptText(view)}</BidiText>
+                </h2>
+                <form
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    submit();
+                  }}
+                >
+                  <AnswerEntry
+                    key={`${view.runIndex}:${view.questionNumber}`}
+                    value={answer}
+                    onChange={setAnswer}
+                    inputTestId="combo-answer-input"
+                  />
+                </form>
+              </div>
+              <MobileActionArea>
+                <button
+                  type="button"
+                  disabled={!answer.trim() || !live || Boolean(sending)}
+                  onClick={submit}
+                  className={cn(
+                    GOLD_PILL,
+                    "min-h-[66px] w-full",
+                    !answer.trim() && !sending && "bg-brand-lavender",
+                  )}
+                  data-testid="combo-answer-submit"
+                >
+                  {sending === "answer" ? "نرسلها…" : "إرسال الإجابة"}
+                </button>
+              </MobileActionArea>
+            </section>
+          </WatchOnly>
         )}
 
         {reveal && <ComboAnswerReveal reveal={reveal} teamName={teamName} />}
@@ -771,64 +760,64 @@ function PhoneComboController({
             className="flex min-h-0 flex-1 flex-col"
             data-testid="combo-phone-decision"
           >
-            {coaching ? (
-              <PhoneWaiting>
-                <span data-testid="combo-phone-coaching">
-                  القرار من جوال <bdi>{holderName}</bdi>: ثبّت أو كمّل — تشاوروا
-                </span>
-              </PhoneWaiting>
-            ) : holds ? (
-              <>
-                <div className="flex flex-1 flex-col items-center justify-center gap-2">
-                  <p className="font-display text-h2 font-black">
-                    نوقف ولا نكمل؟
-                  </p>
-                  {view.questionNumber < view.questionsPerRun && (
-                    <p className="text-small text-brand-slate">
-                      السؤال الجاي: {view.questionNumber + 1} من{" "}
-                      {view.questionsPerRun}
+            {holds || coaching ? (
+              <WatchOnly
+                when={coaching}
+                holderName={holderName}
+                testId="combo-phone-coaching"
+              >
+                <>
+                  <div className="flex flex-1 flex-col items-center justify-center gap-2">
+                    <p className="font-display text-h2 font-black">
+                      نوقف ولا نكمل؟
                     </p>
-                  )}
-                </div>
-                <MobileActionArea className="gap-3.5">
-                  {can("cash-out-combo") && (
-                    <button
-                      type="button"
-                      disabled={!live || Boolean(sending)}
-                      onClick={() => decide("cash-out")}
-                      className={cn(
-                        PHONE_CHOICE,
-                        "bg-[hsl(var(--brand-gold))]",
-                      )}
-                      data-testid="combo-phone-cash-out"
-                    >
-                      <span className="font-display text-h3 font-black">
-                        {sending === "cash-out" ? "نثبّت…" : "ثبّت"}
-                      </span>
-                      <span className="text-small leading-ui">
-                        خذوا {pointsLabel(comboStreakPoints(view))} وانهوا
-                        جولتكم
-                      </span>
-                    </button>
-                  )}
-                  {can("continue-combo") && (
-                    <button
-                      type="button"
-                      disabled={!live || Boolean(sending)}
-                      onClick={() => decide("continue")}
-                      className={cn(PHONE_CHOICE, "bg-white")}
-                      data-testid="combo-phone-continue"
-                    >
-                      <span className="font-display text-h3 font-black">
-                        {sending === "continue" ? "نكمّل…" : "كمّل"}
-                      </span>
-                      <span className="text-small leading-ui">
-                        الرصيد كله على المحك
-                      </span>
-                    </button>
-                  )}
-                </MobileActionArea>
-              </>
+                    {view.questionNumber < view.questionsPerRun && (
+                      <p className="text-small text-brand-slate">
+                        السؤال الجاي: {view.questionNumber + 1} من{" "}
+                        {view.questionsPerRun}
+                      </p>
+                    )}
+                  </div>
+                  <MobileActionArea className="gap-3.5">
+                    {(coaching || can("cash-out-combo")) && (
+                      <button
+                        type="button"
+                        disabled={!live || Boolean(sending)}
+                        onClick={() => decide("cash-out")}
+                        className={cn(
+                          PHONE_CHOICE,
+                          "bg-[hsl(var(--brand-gold))]",
+                        )}
+                        data-testid="combo-phone-cash-out"
+                      >
+                        <span className="font-display text-h3 font-black">
+                          {sending === "cash-out" ? "نثبّت…" : "ثبّت"}
+                        </span>
+                        <span className="text-small leading-ui">
+                          خذوا {pointsLabel(comboStreakPoints(view))} وانهوا
+                          جولتكم
+                        </span>
+                      </button>
+                    )}
+                    {(coaching || can("continue-combo")) && (
+                      <button
+                        type="button"
+                        disabled={!live || Boolean(sending)}
+                        onClick={() => decide("continue")}
+                        className={cn(PHONE_CHOICE, "bg-white")}
+                        data-testid="combo-phone-continue"
+                      >
+                        <span className="font-display text-h3 font-black">
+                          {sending === "continue" ? "نكمّل…" : "كمّل"}
+                        </span>
+                        <span className="text-small leading-ui">
+                          الرصيد كله على المحك
+                        </span>
+                      </button>
+                    )}
+                  </MobileActionArea>
+                </>
+              </WatchOnly>
             ) : (
               <PhoneWaiting>
                 {teamName(view.activeTeamId)} يقررون الحين…
@@ -862,18 +851,24 @@ function PhoneComboController({
                 )}
               </p>
             </div>
-            {holds && can("continue-combo") ? (
-              <MobileActionArea>
-                <button
-                  type="button"
-                  disabled={!live || Boolean(sending)}
-                  onClick={() => decide("continue")}
-                  className={cn(GOLD_PILL, "min-h-[66px] w-full")}
-                  data-testid="combo-phone-forced-continue"
-                >
-                  {sending === "continue" ? "نبدأ…" : "ابدأ السؤال الإجباري"}
-                </button>
-              </MobileActionArea>
+            {(holds && can("continue-combo")) || coaching ? (
+              <WatchOnly
+                when={coaching}
+                holderName={holderName}
+                className="flex-none"
+              >
+                <MobileActionArea>
+                  <button
+                    type="button"
+                    disabled={!live || Boolean(sending)}
+                    onClick={() => decide("continue")}
+                    className={cn(GOLD_PILL, "min-h-[66px] w-full")}
+                    data-testid="combo-phone-forced-continue"
+                  >
+                    {sending === "continue" ? "نبدأ…" : "ابدأ السؤال الإجباري"}
+                  </button>
+                </MobileActionArea>
+              </WatchOnly>
             ) : (
               <p className="pb-2 text-small font-bold text-brand-slate">
                 {view.isActiveTeam ? "ننتظر زميلكم يبدأ…" : "ننتظرهم يبدأون…"}

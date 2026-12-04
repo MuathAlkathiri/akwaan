@@ -412,27 +412,28 @@ describe("the turn holder", () => {
     });
   });
 
-  it("gives a teammate the puzzle to help with, but no answer box", () => {
+  it("shows a teammate the holder's puzzle screen, locked", () => {
     renderPhone(
       answerState({ isAssignedActor: false, assignedParticipantId: "p-9" }),
       [ANSWER],
     );
     const card = screen.getByTestId("moving-xo-phone-coaching");
+    expect(card).toHaveAttribute("data-watch-only", "true");
     expect(card).toHaveTextContent("القرار عند زميلكم");
     expect(card).toHaveTextContent("ما اسم البطل؟");
-    expect(screen.queryByRole("textbox")).toBeNull();
   });
 
-  it("gives a teammate a static board during placement", () => {
-    renderPhone(
+  it("shows a teammate the holder's board during placement, locked", () => {
+    const { gameplayCommand } = renderPhone(
       placementState({ isAssignedActor: false, assignedParticipantId: "p-9" }),
       [PLACE],
     );
-    expect(screen.getByTestId("moving-xo-phone-coaching")).toHaveTextContent(
-      "القرار عند زميلكم",
+    expect(screen.getByTestId("moving-xo-phone-coaching")).toHaveAttribute(
+      "data-watch-only",
+      "true",
     );
-    expect(screen.getByTestId("moving-xo-cell-5").tagName).toBe("DIV");
-    expect(screen.queryByRole("button")).toBeNull();
+    fireEvent.click(screen.getByTestId("moving-xo-cell-5"));
+    expect(gameplayCommand).not.toHaveBeenCalled();
   });
 
   it("keeps the whole-team rule when the server says nothing", () => {

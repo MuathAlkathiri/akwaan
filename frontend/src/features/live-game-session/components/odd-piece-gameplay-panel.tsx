@@ -45,6 +45,8 @@ import {
   ODD_PIECE_CHALLENGE_NAME,
   readOddPieceHotspotView,
 } from "../match/odd-piece.presentation";
+import { getMediaUrl } from "@/lib/api/media-url";
+import { WatchOnly } from "./watch-only";
 
 export function OddPieceGameplayPanel({
   runtime,
@@ -439,6 +441,9 @@ function OddPieceHotspotPhoneController({
     send("submit-odd-piece-hotspot", point);
   };
   const tapping = view.phase === "answering" && view.canAnswer && mayAct;
+  // A teammate sees the holder's own tap screen, locked; the picture still
+  // zooms on their phone, but a tap there sends nothing (`answer` checks).
+  const watchingTap = view.phase === "answering" && view.canAnswer && !mayAct;
   const seconds =
     remainingMs !== undefined ? Math.max(0, Math.ceil(remainingMs / 1000)) : 0;
   return (
@@ -476,23 +481,30 @@ function OddPieceHotspotPhoneController({
         dir="rtl"
         data-testid="odd-piece-v2-phone"
       >
-        {tapping && (
-          <div
-            className="flex items-center justify-between gap-2.5 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 py-2.5"
-            data-testid="odd-piece-v2-phone-tap-bar"
+        {(tapping || watchingTap) && (
+          <WatchOnly
+            when={watchingTap}
+            holderName={holderName}
+            testId="odd-piece-v2-phone-waiting"
+            className="flex-none"
           >
-            <span className="font-display text-h3 font-black">
-              المس القطعة الدخيلة
-            </span>
-            <span
-              role="timer"
-              aria-label={`باقي ${seconds} ثواني`}
-              dir="ltr"
-              className="akwaan-numeral text-h2 font-bold leading-none"
+            <div
+              className="flex items-center justify-between gap-2.5 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 py-2.5"
+              data-testid="odd-piece-v2-phone-tap-bar"
             >
-              {seconds} ث
-            </span>
-          </div>
+              <span className="font-display text-h3 font-black">
+                المس القطعة الدخيلة
+              </span>
+              <span
+                role="timer"
+                aria-label={`باقي ${seconds} ثواني`}
+                dir="ltr"
+                className="akwaan-numeral text-h2 font-bold leading-none"
+              >
+                {seconds} ث
+              </span>
+            </div>
+          </WatchOnly>
         )}
         {image &&
           !(view.phase === "revealed" || view.phase === "completed") && (
@@ -515,32 +527,33 @@ function OddPieceHotspotPhoneController({
         {view.phase === "open" && (
           <>
             <p className="text-small leading-ui text-brand-slate">
-              {!view.canClaim ? (
-                "راحت فرصتكم في هالصورة."
-              ) : mayAct ? (
-                "لقيتوها؟ اضغط «جاوب» قبل الخصم. بعدها عندك 5 ثواني تلمس فيها القطعة."
-              ) : (
-                <span data-testid="odd-piece-v2-phone-teammate">
-                  «جاوب» من جوال <bdi>{holderName}</bdi>. لقيتوها؟ قولوا له.
-                </span>
-              )}
+              {!view.canClaim
+                ? "راحت فرصتكم في هالصورة."
+                : "لقيتوها؟ اضغط «جاوب» قبل الخصم. بعدها عندك 5 ثواني تلمس فيها القطعة."}
             </p>
-            {mayAct && (
-              <MobileActionArea>
-                <button
-                  type="button"
-                  className={cn(GOLD_ACTION, "min-h-[84px] w-full text-h2")}
-                  disabled={!live || !view.canClaim || Boolean(pending)}
-                  onClick={claim}
-                  data-testid="odd-piece-v2-phone-claim"
-                >
-                  {pending === "claim" ? "نحجزها…" : "جاوب"}
-                </button>
-              </MobileActionArea>
+            {(mayAct || view.canClaim) && (
+              <WatchOnly
+                when={!mayAct}
+                holderName={holderName}
+                testId="odd-piece-v2-phone-teammate"
+                className="flex-none"
+              >
+                <MobileActionArea>
+                  <button
+                    type="button"
+                    className={cn(GOLD_ACTION, "min-h-[84px] w-full text-h2")}
+                    disabled={!live || !view.canClaim || Boolean(pending)}
+                    onClick={claim}
+                    data-testid="odd-piece-v2-phone-claim"
+                  >
+                    {pending === "claim" ? "نحجزها…" : "جاوب"}
+                  </button>
+                </MobileActionArea>
+              </WatchOnly>
             )}
           </>
         )}
-        {view.phase === "answering" && !tapping && (
+        {view.phase === "answering" && !tapping && !watchingTap && (
           <PhoneStatus testId="odd-piece-v2-phone-waiting">
             {view.canAnswer ? (
               <span>
@@ -1034,7 +1047,7 @@ function HotspotImageSurface({
         data-testid={dataTestId ?? "odd-piece-v2-image"}
       >
         <img
-          src={image.media.assets[0].url}
+          src={getMediaUrl(image.media.assets[0].url)}
           alt=""
           draggable={false}
           className="absolute inset-0 block h-full w-full select-none object-contain"

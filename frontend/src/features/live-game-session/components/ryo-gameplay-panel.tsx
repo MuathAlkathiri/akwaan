@@ -29,6 +29,7 @@ import type { GameplayRuntimeSnapshot } from "../model";
 import { MarhalaQuestionAudio } from "./marhala-screen";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { useRyoAudioReplay } from "../hooks/use-ryo-audio-replay";
+import { WatchOnly } from "./watch-only";
 
 /**
  * «إعادة المقطع» — one control, rendered on whichever surface the actor holds.
@@ -677,7 +678,7 @@ export function RyoGameplayPanel({
             {item.media?.type === "image" && item.media.url && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={item.media.url}
+                src={getMediaUrl(item.media.url)}
                 alt={authoredText(item.media.altText, "صورة السؤال")}
                 className="mx-auto max-h-52 rounded-[var(--radius)] object-contain"
               />
@@ -960,6 +961,14 @@ function PhoneRyoController({
   showReplay: boolean;
   onReplay: () => void;
 }) {
+  // The holder's teammates see the holder's own controls, locked, until the
+  // team's choice is in (product decision 2026-12-04).
+  const watching =
+    !isAssignedActor &&
+    role !== "spectator" &&
+    !alreadySubmitted &&
+    runtime.availableActions.includes("submission:create");
+  const controls = canSubmit || watching;
   const completed = runtime.modeState.phase === "completed";
   const numericAnswerValid =
     number.trim().length > 0 && Number.isFinite(Number(number));
@@ -1048,153 +1057,159 @@ function PhoneRyoController({
               </div>
             )}
 
-            {role === "answering" &&
-              canSubmit &&
-              item.answerMode === "multiple_choice" && (
-                <div
-                  className="flex min-h-0 flex-1 flex-col"
-                  data-testid="ryo-phone-answer-controls"
-                >
-                  {sending && (
-                    <p className="flex flex-1 items-center justify-center font-black text-muted-foreground">
-                      جارٍ تثبيت اختيارك…
-                    </p>
-                  )}
-                  <MobileActionArea className="grid grid-cols-1 sm:grid-cols-2">
-                    {item.options?.map((option) => (
-                      <AnswerOption
-                        key={option.id}
-                        disabled={sending}
-                        onClick={() =>
-                          submit({
-                            kind: "answer",
-                            mode: "multiple_choice",
-                            optionId: option.id,
-                          })
-                        }
-                      >
-                        <BidiText>{authoredText(option.label)}</BidiText>
-                      </AnswerOption>
-                    ))}
-                  </MobileActionArea>
-                </div>
-              )}
+            <WatchOnly
+              when={watching}
+              holderName={assignedName}
+              testId="ryo-phone-watching"
+            >
+              {role === "answering" &&
+                controls &&
+                item.answerMode === "multiple_choice" && (
+                  <div
+                    className="flex min-h-0 flex-1 flex-col"
+                    data-testid="ryo-phone-answer-controls"
+                  >
+                    {sending && (
+                      <p className="flex flex-1 items-center justify-center font-black text-muted-foreground">
+                        جارٍ تثبيت اختيارك…
+                      </p>
+                    )}
+                    <MobileActionArea className="grid grid-cols-1 sm:grid-cols-2">
+                      {item.options?.map((option) => (
+                        <AnswerOption
+                          key={option.id}
+                          disabled={sending}
+                          onClick={() =>
+                            submit({
+                              kind: "answer",
+                              mode: "multiple_choice",
+                              optionId: option.id,
+                            })
+                          }
+                        >
+                          <BidiText>{authoredText(option.label)}</BidiText>
+                        </AnswerOption>
+                      ))}
+                    </MobileActionArea>
+                  </div>
+                )}
 
-            {role === "answering" &&
-              canSubmit &&
-              item.answerMode === "closest" && (
-                <div
-                  className="flex min-h-0 flex-1 flex-col"
-                  data-testid="ryo-phone-answer-controls"
-                >
-                  <div className="flex flex-1 items-center">
-                    <Input
-                      dir="ltr"
-                      inputMode="decimal"
-                      enterKeyHint="send"
-                      value={number}
-                      onChange={(event) => setNumber(event.target.value)}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter" && numericAnswerValid) {
+              {role === "answering" &&
+                controls &&
+                item.answerMode === "closest" && (
+                  <div
+                    className="flex min-h-0 flex-1 flex-col"
+                    data-testid="ryo-phone-answer-controls"
+                  >
+                    <div className="flex flex-1 items-center">
+                      <Input
+                        dir="ltr"
+                        inputMode="decimal"
+                        enterKeyHint="send"
+                        value={number}
+                        onChange={(event) => setNumber(event.target.value)}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" && numericAnswerValid) {
+                            submit({
+                              kind: "answer",
+                              mode: "closest",
+                              value: Number(number),
+                            });
+                          }
+                        }}
+                        placeholder="اكتب تقديرك الرقمي"
+                        className="h-20 text-center text-h2 font-black"
+                        data-testid="ryo-phone-number"
+                      />
+                    </div>
+                    <MobileActionArea>
+                      <Button
+                        size="lg"
+                        disabled={!numericAnswerValid || sending}
+                        onClick={() =>
                           submit({
                             kind: "answer",
                             mode: "closest",
                             value: Number(number),
-                          });
+                          })
                         }
-                      }}
-                      placeholder="اكتب تقديرك الرقمي"
-                      className="h-20 text-center text-h2 font-black"
-                      data-testid="ryo-phone-number"
-                    />
+                        className="h-14 w-full font-black"
+                        data-testid="ryo-phone-number-submit"
+                      >
+                        {sending ? "جارٍ الإرسال…" : "إرسال الإجابة"}
+                      </Button>
+                    </MobileActionArea>
                   </div>
-                  <MobileActionArea>
-                    <Button
-                      size="lg"
-                      disabled={!numericAnswerValid || sending}
-                      onClick={() =>
-                        submit({
-                          kind: "answer",
-                          mode: "closest",
-                          value: Number(number),
-                        })
-                      }
-                      className="h-14 w-full font-black"
-                      data-testid="ryo-phone-number-submit"
-                    >
-                      {sending ? "جارٍ الإرسال…" : "إرسال الإجابة"}
-                    </Button>
-                  </MobileActionArea>
-                </div>
-              )}
-
-            {role === "opposing" && canSubmit && (
-              <section
-                className="flex min-h-0 flex-1 flex-col"
-                data-testid="ryo-phone-decision-controls"
-              >
-                {sending ? (
-                  <p className="flex flex-1 items-center justify-center text-small font-bold text-muted-foreground">
-                    جارٍ تثبيت اختيارك…
-                  </p>
-                ) : (
-                  // The space between the question and the buttons used to hold
-                  // one grey line. The decision is a read of a person, so the
-                  // person goes here.
-                  <section
-                    data-testid="ryo-phone-read-panel"
-                    className="flex flex-1 flex-col items-center justify-center gap-2.5 rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender p-3 text-center"
-                  >
-                    <p className="text-small font-semibold text-brand-slate">
-                      اللي يجاوب عنهم
-                    </p>
-                    {answererName ? (
-                      <div className="flex items-center justify-center gap-3">
-                        {answererAvatarKey && (
-                          <PlayerCharacterIcon
-                            characterKey={answererAvatarKey}
-                            size={44}
-                          />
-                        )}
-                        <span className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
-                          {answererName}
-                        </span>
-                      </div>
-                    ) : (
-                      <p className="text-lead font-black text-foreground">
-                        الفريق الثاني
-                      </p>
-                    )}
-                    <p className="text-small leading-prose text-brand-slate">
-                      تظنونه يعرف الجواب؟ قراءتكم صح تكسبكم نقطة، وغلط تكلفكم
-                      وحدة.
-                    </p>
-                  </section>
                 )}
-                <MobileActionArea className="grid grid-cols-2 gap-2.5">
-                  {DECISIONS.map(({ decision, label, description }) => (
-                    <button
-                      key={decision}
-                      type="button"
-                      data-decision={decision}
-                      disabled={sending}
-                      className="flex min-h-[120px] flex-col items-center justify-center gap-1.5 rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-2 py-3 text-center text-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))] transition-transform duration-fast active:translate-x-[2px] active:translate-y-[2px] active:bg-[hsl(var(--brand-gold))] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:cursor-not-allowed disabled:opacity-55"
-                      onClick={() => {
-                        setMyDecision(decision);
-                        submit({ kind: "decision", decision });
-                      }}
+
+              {role === "opposing" && controls && (
+                <section
+                  className="flex min-h-0 flex-1 flex-col"
+                  data-testid="ryo-phone-decision-controls"
+                >
+                  {sending ? (
+                    <p className="flex flex-1 items-center justify-center text-small font-bold text-muted-foreground">
+                      جارٍ تثبيت اختيارك…
+                    </p>
+                  ) : (
+                    // The space between the question and the buttons used to hold
+                    // one grey line. The decision is a read of a person, so the
+                    // person goes here.
+                    <section
+                      data-testid="ryo-phone-read-panel"
+                      className="flex flex-1 flex-col items-center justify-center gap-2.5 rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender p-3 text-center"
                     >
-                      <span className="font-display text-h3 font-extrabold">
-                        {label}
-                      </span>
-                      <span className="text-small leading-prose">
-                        {description}
-                      </span>
-                    </button>
-                  ))}
-                </MobileActionArea>
-              </section>
-            )}
+                      <p className="text-small font-semibold text-brand-slate">
+                        اللي يجاوب عنهم
+                      </p>
+                      {answererName ? (
+                        <div className="flex items-center justify-center gap-3">
+                          {answererAvatarKey && (
+                            <PlayerCharacterIcon
+                              characterKey={answererAvatarKey}
+                              size={44}
+                            />
+                          )}
+                          <span className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
+                            {answererName}
+                          </span>
+                        </div>
+                      ) : (
+                        <p className="text-lead font-black text-foreground">
+                          الفريق الثاني
+                        </p>
+                      )}
+                      <p className="text-small leading-prose text-brand-slate">
+                        تظنونه يعرف الجواب؟ قراءتكم صح تكسبكم نقطة، وغلط تكلفكم
+                        وحدة.
+                      </p>
+                    </section>
+                  )}
+                  <MobileActionArea className="grid grid-cols-2 gap-2.5">
+                    {DECISIONS.map(({ decision, label, description }) => (
+                      <button
+                        key={decision}
+                        type="button"
+                        data-decision={decision}
+                        disabled={sending}
+                        className="flex min-h-[120px] flex-col items-center justify-center gap-1.5 rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-2 py-3 text-center text-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))] transition-transform duration-fast active:translate-x-[2px] active:translate-y-[2px] active:bg-[hsl(var(--brand-gold))] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:cursor-not-allowed disabled:opacity-55"
+                        onClick={() => {
+                          setMyDecision(decision);
+                          submit({ kind: "decision", decision });
+                        }}
+                      >
+                        <span className="font-display text-h3 font-extrabold">
+                          {label}
+                        </span>
+                        <span className="text-small leading-prose">
+                          {description}
+                        </span>
+                      </button>
+                    ))}
+                  </MobileActionArea>
+                </section>
+              )}
+            </WatchOnly>
 
             {alreadySubmitted && !sending && myDecision ? (
               // Waiting is a live moment, not an empty screen: the choice is
@@ -1227,7 +1242,7 @@ function PhoneRyoController({
                 </p>
               </section>
             ) : (
-              (alreadySubmitted || !canSubmit) && (
+              (alreadySubmitted || !controls) && (
                 <PhoneRyoWaiting testId="ryo-phone-waiting">
                   {alreadySubmitted
                     ? sending

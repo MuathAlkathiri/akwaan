@@ -163,11 +163,14 @@ describe("a teammate's phone", () => {
     expect(screen.queryByTestId("marhala-confirm-difficulty")).toBeNull();
   });
 
-  it("shows the question to help with, but no answer box", () => {
+  it("shows the holder's own question screen, locked", () => {
     renderPhone(question({ ...teammate }), "p-2");
     const card = screen.getByTestId("marhala-phone-coaching");
+    expect(card).toHaveAttribute("data-watch-only", "true");
     expect(card.textContent).toContain(PROMPT);
-    expect(screen.queryByTestId("marhala-answer-form")).toBeNull();
+    expect(screen.getByTestId("marhala-answer-form")).toBeInTheDocument();
+    expect(screen.getByLabelText("الإجابة")).toBeDisabled();
+    expect(screen.getByTestId("marhala-answer-submit")).toBeDisabled();
   });
 });
 
