@@ -239,6 +239,31 @@ describe('GenerationPlannerService', () => {
     // And the wording rule that makes such a question worth asking at all:
     // name the subject in the prompt and the picture is decoration.
     expect(formatted).toContain('هذا القميص من أي موسم؟');
+
+    // A Scope about a game asks for the thing inside the game, under its
+    // in-game name, with the game named in the search phrase — from the
+    // Scope's data, not from anything this code knows about one game.
+    const inGame = planner.formatPlanForPrompt(plan, {
+      pictureSubject: {
+        realm: 'in-game',
+        title: 'Example Quest',
+        titleAr: 'مثال',
+        example: 'Crystal Tower, Example Quest II',
+        realWorldExample: 'Eiffel Tower',
+      },
+    });
+    expect(inGame).toContain('INSIDE Example Quest (مثال)');
+    expect(inGame).toContain('"Crystal Tower, Example Quest II"');
+    expect(inGame).toContain('never "Eiffel Tower"');
+    expect(inGame).toContain('IN-GAME name followed by the exact game');
+    expect(inGame).not.toContain('real, specific, photographed subject');
+    expect(inGame).not.toContain('encyclopedia name');
+    // Without an example the phrase is still shaped by the title.
+    expect(
+      planner.formatPlanForPrompt(plan, {
+        pictureSubject: { realm: 'in-game', title: 'Example Quest' },
+      }),
+    ).toContain('"<in-game name>, <exact Example Quest title>"');
   });
 
   it('asks for a supplied original without photographic search instructions', () => {

@@ -70,6 +70,13 @@ franchise wikis when needed.
 {
   "version": 1,
   "scope": "video-games.gta",
+  "pictureSubject": {
+    "realm": "in-game",
+    "title": "Grand Theft Auto",
+    "titleAr": "جراند ثفت أوتو",
+    "example": "Vinewood Sign, Grand Theft Auto V",
+    "realWorldExample": "Hollywood Sign"
+  },
   "families": [
     {
       "familyKey": "place-and-map",

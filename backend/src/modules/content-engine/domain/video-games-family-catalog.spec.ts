@@ -1,9 +1,10 @@
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
-import { parseFamilyBlock } from './canonical-families';
+import { parseFamilyBlock, parsePictureSubject } from './canonical-families';
 import { allocateCreativeSlots } from './creative-slot-allocator';
 import { computeFamilyCatalogDigest } from './canonical-families';
 import { isFcCardFamily } from './fc-card-angles';
+import { isComposedFamily } from './composed-visuals';
 
 const ROOT = resolve(__dirname, '../../../../..');
 const BASE = 'ai/.opencode/skills/worlds/video-games/scopes';
@@ -147,6 +148,39 @@ describe('approved Video Games family catalogs', () => {
         expect(family.pausedReason).toBeTruthy();
       }
     }
+  });
+
+  it('asks every Scope whose engine finds its pictures for in-game subjects', () => {
+    // Staging job 6b129ddda5c86bd1e5f64f14: without this, place-and-map in GTA
+    // came back as Lombard Street and the Golden Gate Bridge. A Scope with an
+    // image family on the retrieve path declares which game it pictures.
+    for (const scope of Object.keys(COUNTS)) {
+      const source = `${BASE}/${scope}/KNOWLEDGE.md`;
+      const text = readFileSync(resolve(ROOT, source), 'utf8');
+      const retrieves = parseFamilyBlock(text, source, {
+        worldKey: 'video-games',
+        scopeKey: scope,
+      }).some(
+        (family) =>
+          family.status !== 'paused' &&
+          (family.evidenceType ?? family.modality) === 'image' &&
+          family.imageAcquisition !== 'upload' &&
+          // The engine draws these itself; nothing is searched for.
+          !isFcCardFamily(family.familyKey) &&
+          !isComposedFamily(family.familyKey),
+      );
+      if (!retrieves) continue;
+      expect([scope, parsePictureSubject(text, source)?.realm]).toEqual([
+        scope,
+        'in-game',
+      ]);
+    }
+    const source = `${BASE}/gta/KNOWLEDGE.md`;
+    expect(
+      parsePictureSubject(readFileSync(resolve(ROOT, source), 'utf8'), source),
+    ).toEqual(
+      expect.objectContaining({ realm: 'in-game', title: 'Grand Theft Auto' }),
+    );
   });
 
   it('keeps unsupported slider angles paused without hiding a supported angle', () => {
