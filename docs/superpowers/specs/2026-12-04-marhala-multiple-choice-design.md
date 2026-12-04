@@ -1,6 +1,6 @@
 # المرحلة: multiple-choice answers — design
 
-**Status:** 🟡 DESIGN APPROVED — NOT IMPLEMENTED (owner approved 2026-12-04; release gate = at least one full match per band across all Video Games Scopes, as suggested).
+**Status:** 🚧 IN PROGRESS (owner approved 2026-12-04; implementation done on branch feat/playtest-fixes-2026-12-04, backfill drafted, not released; release gate = at least one full match per band across all Video Games Scopes, as suggested).
 
 **Date:** 2026-12-04. Source: the owner's real playtest.
 
