@@ -142,3 +142,24 @@ export interface AccountMatchTotals {
   active: number;
   lastStartedAt: string | null;
 }
+
+/**
+ * A player is running low on a World when fewer than this many of its
+ * questions are still new to them: about three Matches' worth (owner, 2026-12-04).
+ */
+export const PLAYERS_LEFT_THRESHOLD = 30;
+
+/** How close a World's players are to having seen everything, from `world_remaining`. */
+export interface WorldPlayersLeft {
+  worldId: string;
+  /** Players with a reading for this World: they have opened or played it. */
+  players: number;
+  /** Of those, under the threshold but not at zero. */
+  runningLow: number;
+  /** Of those, nothing new left. */
+  outOfQuestions: number;
+  /** The fewest questions any one player has left; null with no players. */
+  lowestRemaining: number | null;
+  /** Playable questions the World held at the latest reading. */
+  totalReady: number;
+}

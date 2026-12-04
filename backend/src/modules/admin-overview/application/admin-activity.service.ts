@@ -10,6 +10,7 @@ import {
   MatchFilter,
   matchIdle,
   nextBefore,
+  PLAYERS_LEFT_THRESHOLD,
   PurchaseFilter,
   purchaseState,
   unknownAccount,
@@ -115,6 +116,16 @@ export class AdminActivityService {
       this.matches.accountTotals(accountId),
     ]);
     return { account, purchases, matches };
+  }
+
+  /** Players close to running out, per World; admin accounts left out. */
+  async playersLeft() {
+    return {
+      threshold: PLAYERS_LEFT_THRESHOLD,
+      worlds: await this.matches.playersLeft(
+        await this.users.adminAccountIds(),
+      ),
+    };
   }
 
   private async excluded(includeAdmins: boolean): Promise<string[]> {

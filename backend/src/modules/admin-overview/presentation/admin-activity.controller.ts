@@ -120,4 +120,13 @@ export class AdminActivityController {
     if (!profile) throw new NotFoundException('No such account');
     return { data: profile };
   }
+
+  @Get('players-left')
+  @ApiOperation({
+    operationId: 'adminPlayersLeft',
+    summary: 'Per World, players close to having seen every question',
+  })
+  async playersLeft() {
+    return { data: await this.activity.playersLeft() };
+  }
 }

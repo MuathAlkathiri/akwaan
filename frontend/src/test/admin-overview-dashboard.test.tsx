@@ -55,7 +55,7 @@ function overview(patch: Partial<AdminOverview> = {}): AdminOverview {
   };
 }
 
-const state = vi.hoisted(() => ({ overview: undefined as unknown }));
+const state = vi.hoisted(() => ({ overview: undefined as unknown, playersLeft: undefined as unknown }));
 
 vi.mock("@/features/dashboard/overview", async (original) => ({
   ...(await original<typeof import("@/features/dashboard/overview")>()),
@@ -65,12 +65,47 @@ vi.mock("@/features/world-management/hooks/use-world-content", () => ({
   useWorlds: () => ({ isPending: false, isError: false, data: [], refetch: vi.fn() }),
 }));
 vi.mock("@/features/content-engine-review/api", () => ({ listCandidates: vi.fn() }));
+vi.mock("@/features/dashboard/players-left", async (original) => ({
+  ...(await original<typeof import("@/features/dashboard/players-left")>()),
+  usePlayersLeft: () => ({ isPending: false, isError: false, data: state.playersLeft }),
+}));
 vi.mock("@tanstack/react-query", async (original) => ({
   ...(await original<typeof import("@tanstack/react-query")>()),
   useQuery: () => ({ isPending: false, isError: false, data: 0, refetch: vi.fn() }),
 }));
 
 import { AdminDashboard } from "@/components/dashboard/admin-dashboard";
+import { playersLeftAttention, playersLeftLabel, type WorldPlayersLeft } from "@/features/dashboard/players-left";
+
+const left = (patch: Partial<WorldPlayersLeft> = {}): WorldPlayersLeft => ({
+  worldId: "w1",
+  players: 10,
+  runningLow: 0,
+  outOfQuestions: 0,
+  lowestRemaining: 40,
+  totalReady: 200,
+  ...patch,
+});
+
+describe("players running out of a World", () => {
+  it("says who is close and who is out, and nothing when nobody is", () => {
+    expect(playersLeftLabel(left({ runningLow: 3, outOfQuestions: 1 }))).toBe("3 لاعب قرب يخلّصه · 1 خلّصه");
+    expect(playersLeftLabel(left())).toBeNull();
+    expect(playersLeftLabel(undefined)).toBeNull();
+  });
+
+  it("raises one attention item naming the Worlds, worst first", () => {
+    const names: Record<string, string> = { w1: "كرة القدم", w2: "الأنمي" };
+    const items = playersLeftAttention(
+      { threshold: 30, worlds: [left({ runningLow: 1 }), left({ worldId: "w2", runningLow: 2, outOfQuestions: 2 }), left({ worldId: "w3" })] },
+      (id) => names[id],
+    );
+    expect(items).toHaveLength(1);
+    expect(items[0].title).toBe("5 لاعب باقي لهم أقل من 30 سؤال جديد");
+    expect(items[0].detail).toBe("الأنمي، كرة القدم");
+    expect(playersLeftAttention({ threshold: 30, worlds: [left()] }, () => undefined)).toEqual([]);
+  });
+});
 
 describe("overview helpers", () => {
   it("formats riyals in Western digits", () => {
@@ -111,6 +146,7 @@ describe("overview helpers", () => {
 describe("AdminDashboard", () => {
   beforeEach(() => {
     state.overview = { isPending: false, isError: false, data: overview(), refetch: vi.fn() };
+    state.playersLeft = undefined;
   });
 
   it("leads with today's sales, Matches, players and engine spend", () => {

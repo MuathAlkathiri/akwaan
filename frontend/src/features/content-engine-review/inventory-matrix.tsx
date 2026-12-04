@@ -10,6 +10,20 @@ const ar = (value: number) => value.toLocaleString("ar-SA");
 export const cellId = (row: { worldKey: string; scopeKey: string; mechanicKey: string }) =>
   `${row.worldKey}/${row.scopeKey}/${row.mechanicKey}`;
 
+/**
+ * Approved questions a cell should hold: three «عبّي ٢٠» batches (owner,
+ * 2026-12-04). Below it a cell is «ناقص», not merely non-empty.
+ */
+export const CELL_TARGET = 60;
+
+export type CellLevel = "unknown" | "empty" | "short" | "enough";
+
+export function cellLevel(approved: number | null): CellLevel {
+  if (approved === null) return "unknown";
+  if (approved === 0) return "empty";
+  return approved < CELL_TARGET ? "short" : "enough";
+}
+
 export interface MatrixColumn {
   mechanicKey: string;
   name: string;
@@ -28,7 +42,7 @@ export interface MatrixScope {
 export interface InventoryMatrixModel {
   columns: MatrixColumn[];
   scopes: MatrixScope[];
-  summary: { empty: number; awaitingReview: number; running: number; failed: number; stalled: number };
+  summary: { empty: number; short: number; awaitingReview: number; running: number; failed: number; stalled: number };
 }
 
 /**
@@ -50,7 +64,7 @@ export function buildInventoryMatrix(
 
   const columns = new Map<string, MatrixColumn>();
   const scopes = new Map<string, MatrixScope>();
-  const summary = { empty: 0, awaitingReview: 0, running: 0, failed: 0, stalled: 0 };
+  const summary = { empty: 0, short: 0, awaitingReview: 0, running: 0, failed: 0, stalled: 0 };
 
   for (const row of rows) {
     if (!columns.has(row.mechanicKey))
@@ -70,6 +84,7 @@ export function buildInventoryMatrix(
     scopes.set(row.scopeKey, scope);
 
     if (row.approved === 0) summary.empty += 1;
+    if (cellLevel(row.approved) === "short") summary.short += 1;
     summary.awaitingReview += row.awaitingReview;
     if (row.latestJob?.phase === "running") summary.running += 1;
     if (row.latestJob?.phase === "failed") summary.failed += 1;
@@ -114,6 +129,9 @@ function CellFace({ row }: { row: EngineInventoryRow }) {
         {row.approved === null ? "؟" : row.approved === 0 ? "صفر" : ar(row.approved)}
       </span>
       {row.approved === null && <span className="text-caption font-bold text-brand-bronze">تعذّر العد</span>}
+      {cellLevel(row.approved) === "short" && (
+        <span className="text-caption font-bold text-brand-bronze">ناقص · الهدف {ar(CELL_TARGET)}</span>
+      )}
       {job?.phase === "running" && (
         <AdminStatusChip tone="neutral">
           يولّد {ar(job.generated)}/{ar(job.targetCount)}
@@ -130,11 +148,12 @@ const cellClass = (row: EngineInventoryRow, selected: boolean) =>
   `flex min-h-[4.25rem] w-full flex-col items-center justify-center gap-1 rounded-[10px] border-2 border-brand-navy px-2 py-2 text-brand-navy transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple ${
     selected
       ? "bg-brand-lavender"
-      : row.approved === 0
-        ? "bg-brand-coral-tint hover:bg-brand-lavender"
-        : row.approved === null
-          ? "bg-brand-gold-tint hover:bg-brand-lavender"
-          : "bg-white hover:bg-brand-lavender"
+      : {
+          empty: "bg-brand-coral-tint hover:bg-brand-lavender",
+          short: "bg-brand-gold-tint hover:bg-brand-lavender",
+          unknown: "bg-brand-wash hover:bg-brand-lavender",
+          enough: "bg-white hover:bg-brand-lavender",
+        }[cellLevel(row.approved)]
   }`;
 
 export function InventoryMatrix({
@@ -265,6 +284,11 @@ export function InventorySummary({
         <AdminStatusChip tone="failed">{ar(summary.empty)} خانة فاضية</AdminStatusChip>
       ) : (
         <AdminStatusChip tone="ready">ما فيه خانة فاضية</AdminStatusChip>
+      )}
+      {summary.short > 0 && (
+        <AdminStatusChip tone="pending">
+          {ar(summary.short)} خانة تحت {ar(CELL_TARGET)}
+        </AdminStatusChip>
       )}
       {summary.running > 0 && <AdminStatusChip tone="neutral">{ar(summary.running)} يولّد الحين</AdminStatusChip>}
       {summary.stalled > 0 && <AdminStatusChip tone="pending">{ar(summary.stalled)} متوقف</AdminStatusChip>}
