@@ -36,6 +36,7 @@ import { FactVerificationService } from './application/fact-verification.service
 import { QualityJudgeService } from './application/quality-judge.service';
 import { CandidateCompatibilityService } from './application/candidate-compatibility.service';
 import { ContentEngineOrchestratorService } from './application/content-engine-orchestrator.service';
+import { EngineLeaseRecoverySweeper } from './application/engine-lease-recovery.sweeper';
 import { ContentEngineReviewService } from './application/content-engine-review.service';
 import { HistoricalCoverageService } from './application/historical-coverage.service';
 import { GenerationPlannerService } from './application/generation-planner.service';
@@ -285,6 +286,8 @@ import {
     FactVerificationService,
     QualityJudgeService,
     ContentEngineOrchestratorService,
+    // Resumes a run whose server died (a deploy mid-batch).
+    EngineLeaseRecoverySweeper,
     ContentEngineReviewService,
     HistoricalCoverageService,
     GenerationPlannerService,

@@ -418,6 +418,12 @@ export class GenerationJobService {
     now?: Date;
     executedBy?: string | null;
     executedByEmail?: string | null;
+    /**
+     * Claim only a job whose lease lapsed — never a queued one. Recovery uses
+     * this so it can resume an interrupted run without ever starting a job an
+     * Admin submitted but has not chosen to run.
+     */
+    requireExpiredLease?: boolean;
   }): Promise<LeasedJob | null> {
     this.assertEnabled();
     if (!Types.ObjectId.isValid(input.jobId)) return null;
@@ -425,6 +431,7 @@ export class GenerationJobService {
     const expiresAt = new Date(
       now.getTime() + (input.leaseMs ?? DEFAULT_LEASE_MS),
     );
+    const lapsed = { status: 'leased', leaseExpiresAt: { $lt: now } };
 
     const claimed = await this.jobs
       .findOneAndUpdate(
@@ -432,10 +439,9 @@ export class GenerationJobService {
           _id: new Types.ObjectId(input.jobId),
           cancellationRequested: false,
           attempts: { $lt: MAX_JOB_ATTEMPTS },
-          $or: [
-            { status: 'queued' },
-            { status: 'leased', leaseExpiresAt: { $lt: now } },
-          ],
+          $or: input.requireExpiredLease
+            ? [lapsed]
+            : [{ status: 'queued' }, lapsed],
         },
         {
           $set: {
@@ -709,6 +715,72 @@ export class GenerationJobService {
     if (updated.modifiedCount !== 1) {
       throw new LeaseLostError(jobId, leaseEpoch);
     }
+  }
+
+  /**
+   * Jobs whose holder stopped renewing: a worker that is alive keeps its lease
+   * fresh (the orchestrator's heartbeat), so a lapsed lease means the process
+   * running it died — typically an instance replaced by a deploy. Oldest
+   * lapse first.
+   */
+  async findExpiredLeases(input: { now?: Date; limit?: number } = {}): Promise<
+    Array<{
+      jobId: string;
+      leaseEpoch: number;
+      attempts: number;
+      cancellationRequested: boolean;
+    }>
+  > {
+    const now = input.now ?? new Date();
+    const rows = await this.jobs
+      .find(
+        { status: 'leased', leaseExpiresAt: { $lt: now } },
+        { leaseEpoch: 1, attempts: 1, cancellationRequested: 1 },
+      )
+      .sort({ leaseExpiresAt: 1 })
+      .limit(input.limit ?? 20)
+      .lean()
+      .exec();
+    return rows.map((row) => ({
+      jobId: String(row._id),
+      leaseEpoch: row.leaseEpoch,
+      attempts: row.attempts,
+      cancellationRequested: Boolean(row.cancellationRequested),
+    }));
+  }
+
+  /**
+   * Close a lapsed lease that must not be resumed: cancellation was asked for,
+   * or the attempt cap is spent. Fenced on the epoch *and* the lapse, so a
+   * holder that renewed, or another instance that got there first, wins.
+   */
+  async settleExpiredLease(input: {
+    jobId: string;
+    leaseEpoch: number;
+    status: Extract<EngineJobStatus, 'failed' | 'cancelled'>;
+    lastError?: string;
+    now?: Date;
+  }): Promise<boolean> {
+    const now = input.now ?? new Date();
+    const result = await this.jobs
+      .updateOne(
+        {
+          _id: input.jobId,
+          leaseEpoch: input.leaseEpoch,
+          status: 'leased',
+          leaseExpiresAt: { $lt: now },
+        },
+        {
+          $set: {
+            status: input.status,
+            leaseOwner: null,
+            leaseExpiresAt: null,
+            lastError: input.lastError ?? null,
+          },
+        },
+      )
+      .exec();
+    return result.modifiedCount === 1;
   }
 
   /**

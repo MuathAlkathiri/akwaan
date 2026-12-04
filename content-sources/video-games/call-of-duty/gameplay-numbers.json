@@ -1,0 +1,855 @@
+{
+ "dataset": "gameplay-numbers",
+ "scope": "video-games/call-of-duty",
+ "family": "مين أقرب (gameplay-numbers)",
+ "variants": [
+  "ordinary-number",
+  "weapon-range",
+  "magazine-capacity",
+  "reference-comparison"
+ ],
+ "generated": "2026-12-04",
+ "note": "verified = two independent sources agree on value; single = one source; disputed = sources disagree. Only verified records are usable as answers. subject_ar is null where no common Arabic form is known to the Data role (not guessed). IMPORTANT: this pass produced NO verified record for the family's own variants (damage, range, magazine capacity); the verified rows are release years, Juggernog cost in WaW/BO1 and Blackout max players, which need new metric rows in sourced-numbers.ts before the engine can ask them.",
+ "counts": [
+  {
+   "game": "Call of Duty (2003)",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty 2",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty 3",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty 4: Modern Warfare",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Advanced Warfare",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Black Ops",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Black Ops",
+   "metric": "zombies_perk_cost",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Black Ops 4",
+   "metric": "max_players_per_match",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Black Ops 4",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Black Ops 4",
+   "metric": "standard_players_per_match",
+   "confidence": "single",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Black Ops 6",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Black Ops 7",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Black Ops Cold War",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Black Ops II",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Black Ops III",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Ghosts",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Infinite Warfare",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Modern Warfare (2019)",
+   "metric": "max_players_per_match",
+   "confidence": "disputed",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Modern Warfare (2019)",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Modern Warfare 2 (2009)",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Modern Warfare 3 (2011)",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Modern Warfare II (2022)",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Modern Warfare III (2023)",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Vanguard",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: WWII",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Warzone",
+   "metric": "release_year",
+   "confidence": "single",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: Warzone 2.0",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: World at War",
+   "metric": "release_year",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "Call of Duty: World at War",
+   "metric": "zombies_perk_cost",
+   "confidence": "verified",
+   "n": 1
+  }
+ ],
+ "records": [
+  {
+   "game": "Call of Duty (2003)",
+   "subject_en": "Call of Duty (2003)",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2003,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty_(video_game)"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty 2",
+   "subject_en": "Call of Duty 2",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2005,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty_2"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty_2"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty 3",
+   "subject_en": "Call of Duty 3",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2006,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty_3"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty_3"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty 4: Modern Warfare",
+   "subject_en": "Call of Duty 4: Modern Warfare",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2007,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty_4:_Modern_Warfare"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty_4:_Modern_Warfare"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: World at War",
+   "subject_en": "Call of Duty: World at War",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2008,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_World_at_War"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_World_at_War"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Modern Warfare 2 (2009)",
+   "subject_en": "Call of Duty: Modern Warfare 2 (2009)",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2009,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Modern_Warfare_2"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Modern_Warfare_2"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Black Ops",
+   "subject_en": "Call of Duty: Black Ops",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2010,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Black_Ops"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Modern Warfare 3 (2011)",
+   "subject_en": "Call of Duty: Modern Warfare 3 (2011)",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2011,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Modern_Warfare_3"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Modern_Warfare_3"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Black Ops II",
+   "subject_en": "Call of Duty: Black Ops II",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2012,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_II"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Black_Ops_II"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Ghosts",
+   "subject_en": "Call of Duty: Ghosts",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2013,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Ghosts"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Ghosts"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Advanced Warfare",
+   "subject_en": "Call of Duty: Advanced Warfare",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2014,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Advanced_Warfare"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Advanced_Warfare"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Black Ops III",
+   "subject_en": "Call of Duty: Black Ops III",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2015,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_III"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Black_Ops_III"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Infinite Warfare",
+   "subject_en": "Call of Duty: Infinite Warfare",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2016,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Infinite_Warfare"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Infinite_Warfare"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: WWII",
+   "subject_en": "Call of Duty: WWII",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2017,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_WWII"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_WWII"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Black Ops 4",
+   "subject_en": "Call of Duty: Black Ops 4",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2018,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_4"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Black_Ops_4"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Modern Warfare (2019)",
+   "subject_en": "Call of Duty: Modern Warfare (2019)",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2019,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Modern_Warfare_(2019_video_game)"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Modern_Warfare_(2019)"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Warzone",
+   "subject_en": "Call of Duty: Warzone",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2020,
+   "unit": "year",
+   "store": "first release",
+   "note": "Only one source read in this pass (Wikipedia page could not be read by API).",
+   "sources": [
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Warzone"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "Call of Duty: Black Ops Cold War",
+   "subject_en": "Call of Duty: Black Ops Cold War",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2020,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_Cold_War"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Black_Ops_Cold_War"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Vanguard",
+   "subject_en": "Call of Duty: Vanguard",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2021,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Vanguard"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Vanguard"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Modern Warfare II (2022)",
+   "subject_en": "Call of Duty: Modern Warfare II (2022)",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2022,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Modern_Warfare_II_(2022_video_game)"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Modern_Warfare_II"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Warzone 2.0",
+   "subject_en": "Call of Duty: Warzone 2.0",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2022,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Warzone_(2022_video_game)"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Warzone_2.0"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Modern Warfare III (2023)",
+   "subject_en": "Call of Duty: Modern Warfare III (2023)",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2023,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Modern_Warfare_III_(2023_video_game)"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Modern_Warfare_III"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Black Ops 6",
+   "subject_en": "Call of Duty: Black Ops 6",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2024,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_6"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Black_Ops_6"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Black Ops 7",
+   "subject_en": "Call of Duty: Black Ops 7",
+   "subject_ar": null,
+   "metric": "release_year",
+   "value": 2025,
+   "unit": "year",
+   "store": "first release (any platform)",
+   "note": "Year of first release as stated by both sources. Title is the exact game (numbers differ per title: e.g. Modern Warfare 2009 vs 2022).",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_7"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Black_Ops_7"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: World at War",
+   "subject_en": "Juggernog",
+   "subject_ar": null,
+   "metric": "zombies_perk_cost",
+   "value": 2500,
+   "unit": "points",
+   "store": "Zombies, Perk-a-Cola machine",
+   "note": "Cost in the base form of the perk in this title. Later titles vary by map/round and are excluded.",
+   "sources": [
+    {
+     "name": "Call of Duty Zombies Wiki (Fandom)",
+     "url": "https://callofdutyzombies.fandom.com/wiki/Juggernog"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Juggernog"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Black Ops",
+   "subject_en": "Juggernog",
+   "subject_ar": null,
+   "metric": "zombies_perk_cost",
+   "value": 2500,
+   "unit": "points",
+   "store": "Zombies, Perk-a-Cola machine",
+   "note": "Cost in the base form of the perk in this title. Later titles vary by map/round and are excluded.",
+   "sources": [
+    {
+     "name": "Call of Duty Zombies Wiki (Fandom)",
+     "url": "https://callofdutyzombies.fandom.com/wiki/Juggernog"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Juggernog"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Black Ops 4",
+   "subject_en": "Blackout",
+   "subject_ar": null,
+   "metric": "max_players_per_match",
+   "value": 100,
+   "unit": "players",
+   "store": "Blackout battle royale, upper limit",
+   "note": "Both sources say up to 100 players. The standard Solo/Duo/Quad size is 88 per the Fandom wiki, so ask for the maximum only.",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_4"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Blackout_(Black_Ops_4)"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "Call of Duty: Black Ops 4",
+   "subject_en": "Blackout",
+   "subject_ar": null,
+   "metric": "standard_players_per_match",
+   "value": 88,
+   "unit": "players",
+   "store": "Blackout Solo/Duo/Quad",
+   "note": "Fandom only; Wikipedia gives only the 100 maximum.",
+   "sources": [
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Blackout_(Black_Ops_4)"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "Call of Duty: Modern Warfare (2019)",
+   "subject_en": "Ground War",
+   "subject_ar": null,
+   "metric": "max_players_per_match",
+   "value": 64,
+   "unit": "players",
+   "store": "Ground War",
+   "note": "Wikipedia says 64 in one sentence and «over 100» in another; the Fandom wiki says 48. No agreement.",
+   "sources": [
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Modern_Warfare_(2019_video_game)"
+    },
+    {
+     "name": "Call of Duty Wiki (Fandom)",
+     "url": "https://callofduty.fandom.com/wiki/Call_of_Duty:_Modern_Warfare_(2019)"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "disputed"
+  }
+ ],
+ "excluded": [
+  {
+   "subject": "Weapon magazine capacity (all titles)",
+   "reason": "Only the Call of Duty Wiki (Fandom) infobox states it per title; no independent second source with a pinned title/patch was readable by curl (codmunity.gg and similar pages are JS-rendered; wiki.gg returns 403). The family's main variant therefore has NO verified record."
+  },
+  {
+   "subject": "Weapon damage and range",
+   "reason": "Change per patch; no source pins a patch that two sources share."
+  },
+  {
+   "subject": "Scorestreak / killstreak costs",
+   "reason": "Only the Fandom wiki states them per title; no independent second source found."
+  },
+  {
+   "subject": "Zombies perk prices in BO2 / BO3 / BOCW / BO6 / BO7 and other perks",
+   "reason": "Fandom gives ranges that rise per round or per perk bought (e.g. BO6 2500-7500, BOCW 2500-7000); not a single answer. Independent guides (PCGamesN, Dexerto, Charlie INTEL) do not state prices."
+  },
+  {
+   "subject": "Warzone buy-station prices (UAV, loadout drop, self-revive)",
+   "reason": "Not collected: no dated-season source pair found in this pass."
+  },
+  {
+   "subject": "Warzone original max players (150 vs 200)",
+   "reason": "Fandom says «up to 200, generally 150»; the Wikipedia page could not be read by API (rate-limited/redirect). Not verified."
+  },
+  {
+   "subject": "Release year of Warzone (2020)",
+   "reason": "Recorded as single: Wikipedia page unreadable by API in this pass."
+  },
+  {
+   "subject": "Release years of Warzone Mobile, DMZ and other spin-offs",
+   "reason": "Not collected."
+  }
+ ]
+}

@@ -6,7 +6,10 @@ import {
 } from '../domain/media-discovery';
 import { EngineImageIngestionResult } from '../infrastructure/engine-image-ingestion.service';
 import { ContentEngineOrchestratorService } from './content-engine-orchestrator.service';
-import { CandidateMediaEnrichmentService } from './candidate-media-enrichment.service';
+import {
+  CandidateMediaEnrichmentService,
+  inGamePhrase,
+} from './candidate-media-enrichment.service';
 
 const media = (name: string, title?: string): DiscoveredMedia => ({
   provider: 'wikimedia-commons',
@@ -83,7 +86,7 @@ const build = (options: {
   /** The Admin's own picture for the subject, when the library has one. */
   owned?: { url: string } | null;
   /** Verdict per image title; presence switches the visual check on. */
-  looks?: Record<string, 'clear' | 'leaks' | 'unchecked'>;
+  looks?: Record<string, 'clear' | 'leaks' | 'unchecked' | 'off-subject'>;
 }) => {
   const primary =
     options.discover ??
@@ -498,6 +501,231 @@ describe('CandidateMediaEnrichmentService', () => {
       );
       expect(new Set(keys).size).toBe(keys.length);
       expect(keys[0]).toMatch(/^cand-1:item-image:[0-9a-f]{16}$/);
+    });
+  });
+
+  describe('a picture from inside a game (pictureSubject realm in-game)', () => {
+    // Staging job 6b12e5bea5c86bd1e5fef490, call-of-duty القنبلة: Commons was
+    // asked first, its full-text search matched "World at War" in archive
+    // captions, and a portrait, a tulip and a seascape were attached because
+    // the only look was for written answers.
+    const cod = (subject: string) => ({
+      concept: 'A Call of Duty sidearm any player knows.',
+      mediaIntent: {
+        slotKey: 'item-image',
+        subject,
+        kind: 'object',
+        mustNotShow: ['weapon name in the HUD'],
+        pictureSubject: { realm: 'in-game', title: 'Call of Duty' },
+      },
+    });
+    const webShot = (name: string, title?: string): DiscoveredMedia => ({
+      ...media(name, title ?? `${name} | Call of Duty Wiki`),
+      provider: 'brave-search',
+      licence: { name: null, url: null, attributionRequired: null },
+    });
+    const checked = (subject = 'M1911, Call of Duty: World at War') =>
+      input({
+        scopeKey: 'call-of-duty',
+        authoring: cod(subject),
+        check: {
+          jobId: 'job-1',
+          candidateId: 'cand-1',
+          question: 'وش اسم هذا السلاح؟',
+          acceptedAnswers: ['M1911'],
+        },
+      });
+    const commonsPortrait = media(
+      'schmidt',
+      'Annie M.G. Schmidt, Anefo 1950.jpg',
+    );
+
+    it('never asks the catalogued photo sources, only the web search', async () => {
+      const { service, discover } = build({
+        found: [commonsPortrait],
+        web: [webShot('m1911')],
+        looks: {},
+      });
+      await service.enrich(checked());
+      expect(discover).toHaveBeenCalledTimes(1);
+      expect(discover).toHaveBeenCalledWith({
+        subject: 'M1911, Call of Duty: World at War',
+        kind: 'object',
+        tier: 'fallback',
+        limit: 6,
+      });
+    });
+
+    it('names the game in the search when the author left it out', async () => {
+      const { service, discover } = build({ web: [], looks: {} });
+      await service.enrich(checked('Pave Low'));
+      expect(discover).toHaveBeenCalledWith(
+        expect.objectContaining({ subject: 'Pave Low Call of Duty' }),
+      );
+      expect(inGamePhrase('Pave Low', 'Call of Duty')).toBe(
+        'Pave Low Call of Duty',
+      );
+      expect(
+        inGamePhrase('Vinewood, Grand Theft Auto V', 'Grand Theft Auto'),
+      ).toBe('Vinewood, Grand Theft Auto V');
+    });
+
+    it('asks the look to confirm the subject inside the game', async () => {
+      const { service, check } = build({
+        web: [webShot('m1911')],
+        looks: {},
+      });
+      await service.enrich(checked());
+      expect(check.mock.calls[0][0]).toMatchObject({
+        inGameSubject: {
+          name: 'M1911, Call of Duty: World at War',
+          title: 'Call of Duty',
+        },
+      });
+    });
+
+    it('attaches an in-game picture a model confirmed', async () => {
+      const { service, ingestRemote } = build({
+        web: [webShot('m1911')],
+        looks: { m1911: 'clear' },
+      });
+      const outcome = await service.enrich(checked());
+      expect(outcome.resolved).toEqual(['item-image']);
+      expect(ingestRemote.mock.calls.map(([call]) => call.url)).toEqual([
+        'https://img.example/m1911.jpg',
+      ]);
+      const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      expect(slot.visualCheck).toEqual({ status: 'clear' });
+    });
+
+    it('refuses a real-world photo, attaches the in-game one after it, and drops the photo from the choices', async () => {
+      const { service, ingestRemote } = build({
+        web: [webShot('tulip', 'UAV Call of Duty tulip.jpg'), webShot('uav')],
+        looks: { tulip: 'off-subject', uav: 'clear' },
+      });
+      const outcome = await service.enrich(checked('UAV, Call of Duty'));
+      expect(ingestRemote.mock.calls.map(([call]) => call.url)).toEqual([
+        'https://img.example/uav.jpg',
+      ]);
+      const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      expect(slot.asset?.url).toContain('engine-uav');
+      expect(slot.suggestions ?? []).toEqual([]);
+    });
+
+    it('attaches nothing when every picture is off-subject, and says so', async () => {
+      const { service, ingestRemote } = build({
+        web: [webShot('man'), webShot('town')],
+        looks: { man: 'off-subject', town: 'off-subject' },
+      });
+      const outcome = await service.enrich(checked());
+      expect(ingestRemote).not.toHaveBeenCalled();
+      expect(outcome.resolved).toEqual([]);
+      const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      expect(slot.status).toBe('planned');
+      expect(slot.failureReason).toBe('MEDIA_DISCOVERY_NO_CONFIDENT_MATCH');
+      expect(slot.suggestions).toEqual([]);
+    });
+
+    it('fails closed when the look came back empty: nothing attached', async () => {
+      // An empty or truncated vision answer is `unchecked`.
+      const { service, ingestRemote } = build({
+        web: [webShot('m1911')],
+        looks: { m1911: 'unchecked' },
+      });
+      const outcome = await service.enrich(checked());
+      expect(ingestRemote).not.toHaveBeenCalled();
+      expect(outcome.resolved).toEqual([]);
+      const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      expect(slot.failureReason).toBe('MEDIA_DISCOVERY_NO_CONFIDENT_MATCH');
+      // Still offered: nobody judged it wrong, nobody judged it right.
+      expect(slot.suggestions?.map((s) => s.visualCheck?.status)).toEqual([
+        'unchecked',
+      ]);
+    });
+
+    it('attaches nothing unseen, even a page titled after the subject, when the check is off', async () => {
+      const { service, ingestRemote, check } = build({
+        web: [webShot('m1911', 'M1911, Call of Duty: World at War')],
+      });
+      const outcome = await service.enrich(checked());
+      expect(check).not.toHaveBeenCalled();
+      expect(ingestRemote).not.toHaveBeenCalled();
+      expect(outcome.resolved).toEqual([]);
+      const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      expect(slot.suggestions).toHaveLength(1);
+    });
+
+    it('waits with a reason when no web search is configured', async () => {
+      const { service, discover } = build({ found: [commonsPortrait] });
+      const outcome = await service.enrich(checked());
+      expect(discover).not.toHaveBeenCalled();
+      const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      expect(slot.failureReason).toBe('MEDIA_DISCOVERY_UNAVAILABLE');
+    });
+
+    it('keeps the GTA path: the confirmed in-game screenshot is attached first', async () => {
+      // GTA step 0 (gta/place-and-map, 2026-12-04) retrieved 5/5 in-game
+      // pictures through the web search; that route is unchanged.
+      const { service, ingestRemote, discover } = build({
+        web: [
+          webShot('vinewood-sign', 'Vinewood Sign | GTA Wiki'),
+          webShot('vinewood-hills', 'Vinewood Hills | GTA Wiki'),
+        ],
+        looks: {},
+      });
+      const outcome = await service.enrich(
+        input({
+          scopeKey: 'gta',
+          authoring: {
+            concept: 'A GTA V landmark.',
+            mediaIntent: {
+              slotKey: 'item-image',
+              subject: 'Vinewood Sign, Grand Theft Auto V',
+              kind: 'place',
+              mustNotShow: [],
+              pictureSubject: { realm: 'in-game', title: 'Grand Theft Auto' },
+            },
+          },
+          check: {
+            jobId: 'job-1',
+            candidateId: 'cand-1',
+            question: 'وين هذا المكان؟',
+            acceptedAnswers: ['Vinewood'],
+          },
+        }),
+      );
+      expect(discover).toHaveBeenCalledWith(
+        expect.objectContaining({
+          subject: 'Vinewood Sign, Grand Theft Auto V',
+          tier: 'fallback',
+        }),
+      );
+      expect(ingestRemote.mock.calls.map(([call]) => call.url)).toEqual([
+        'https://img.example/vinewood-sign.jpg',
+      ]);
+      const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      expect(slot.provenance?.provider).toBeDefined();
+      expect(slot.suggestions?.map((s) => s.title)).toEqual([
+        'Vinewood Hills | GTA Wiki',
+      ]);
+    });
+
+    it('leaves a real-photo Scope on the catalogued sources, as before', async () => {
+      const { service, discover, check } = build({ looks: {} });
+      await service.enrich(
+        input({
+          check: {
+            jobId: 'job-1',
+            candidateId: 'cand-1',
+            question: 'من هذا المدرب؟',
+            acceptedAnswers: ['أرسين فينغر'],
+          },
+        }),
+      );
+      expect(discover).toHaveBeenCalledWith(
+        expect.not.objectContaining({ tier: 'fallback' }),
+      );
+      expect(check.mock.calls[0][0]).not.toHaveProperty('inGameSubject');
     });
   });
 

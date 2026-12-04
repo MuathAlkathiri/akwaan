@@ -2097,6 +2097,26 @@ export class CandidateGeneratorService {
             }
           : {}),
       };
+      // A Scope about a game wants its pictures from inside the game. The
+      // prompt already says so; the search and the vision check that run
+      // later read it from here, so a found real-world photograph of the
+      // thing the game modelled is refused rather than attached (staging job
+      // 6b12e5bea5c86bd1e5fef490: Call of Duty weapons came back as Commons
+      // photos of strangers, a tulip and a seascape).
+      const pictureSubject = input.context.canonicalFamilies?.pictureSubject;
+      const intent = (mergedAuthoring as { mediaIntent?: unknown }).mediaIntent;
+      if (pictureSubject && intent && typeof intent === 'object') {
+        (mergedAuthoring as { mediaIntent?: unknown }).mediaIntent = {
+          ...(intent as Record<string, unknown>),
+          pictureSubject: {
+            realm: pictureSubject.realm,
+            title: pictureSubject.title,
+            ...(pictureSubject.titleAr
+              ? { titleAr: pictureSubject.titleAr }
+              : {}),
+          },
+        };
+      }
       const candidateAuthoring =
         Object.keys(mergedAuthoring).length > 0 ? mergedAuthoring : null;
       // Upsert on (jobId, ordinal): a recovered job refills the same slots

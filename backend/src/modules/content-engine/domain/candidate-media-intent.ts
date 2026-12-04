@@ -20,6 +20,19 @@ export const BOMB_IMAGE_KINDS = [
 
 export type BombImageKind = (typeof BOMB_IMAGE_KINDS)[number];
 
+/**
+ * Where the picture must come from, copied from the Scope's `pictureSubject`
+ * when the candidate is generated. `in-game`: a screenshot or render from
+ * inside the named game, never a photograph of the real thing it was modelled
+ * on. Absent, the picture is a real photograph, as it always was.
+ */
+export interface MediaIntentPictureSubject {
+  realm: 'in-game';
+  /** The game or series, as players know it: "Call of Duty". */
+  title: string;
+  titleAr?: string;
+}
+
 export interface CandidateMediaIntent {
   /** The media slot this intent is for, as named in `MEDIA_REQUIREMENTS`. */
   slotKey: string;
@@ -34,6 +47,23 @@ export interface CandidateMediaIntent {
   /** Authentic source pictures, in display order, for a flattened composite. */
   parts?: string[];
   assemblyInstruction?: string;
+  /** Set for a Scope about a game: the picture is from inside the game. */
+  pictureSubject?: MediaIntentPictureSubject;
+}
+
+/** The realm a stored intent declares, read strictly; anything else is absent. */
+export function pictureSubjectOf(
+  value: unknown,
+): MediaIntentPictureSubject | undefined {
+  const record = value as
+    { realm?: unknown; title?: unknown; titleAr?: unknown } | null | undefined;
+  if (!record || typeof record !== 'object' || record.realm !== 'in-game')
+    return undefined;
+  const title = typeof record.title === 'string' ? record.title.trim() : '';
+  if (!title) return undefined;
+  const titleAr =
+    typeof record.titleAr === 'string' ? record.titleAr.trim() : '';
+  return { realm: 'in-game', title, ...(titleAr ? { titleAr } : {}) };
 }
 
 /** Exact original clip requested for a human-supplied audio evidence slot. */
@@ -111,6 +141,9 @@ export function mediaIntentOf(
     ...(typeof intent.assemblyInstruction === 'string' &&
     intent.assemblyInstruction.trim()
       ? { assemblyInstruction: intent.assemblyInstruction.trim() }
+      : {}),
+    ...(pictureSubjectOf(intent.pictureSubject)
+      ? { pictureSubject: pictureSubjectOf(intent.pictureSubject) }
       : {}),
   };
 }

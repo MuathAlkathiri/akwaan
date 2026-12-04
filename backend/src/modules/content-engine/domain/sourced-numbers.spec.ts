@@ -26,13 +26,13 @@ const dataset = JSON.parse(
 const usable = usableSourcedRecords(dataset);
 
 describe('GTA gameplay-numbers from the sourced dataset', () => {
-  it('uses verified records only: 82 store prices and 5 fixed facts', () => {
+  it('uses verified records only: 81 store prices and 5 fixed facts', () => {
     expect(usable.every((record) => record.confidence === 'verified')).toBe(
       true,
     );
     const by = (metric: string) =>
       usable.filter((record) => record.metric === metric).length;
-    expect(by('store_price')).toBe(82);
+    expect(by('store_price')).toBe(81);
     expect(by('max_wanted_stars')).toBe(4);
     expect(by('playable_protagonists')).toBe(1);
     // Single-source top speeds and the disputed Sultan never reach a player.
@@ -40,7 +40,7 @@ describe('GTA gameplay-numbers from the sourced dataset', () => {
     expect(usable.some((record) => record.subject_en.includes('Sultan'))).toBe(
       false,
     );
-    expect(usable).toHaveLength(87);
+    expect(usable).toHaveLength(86);
   });
 
   it('is only for مين أقرب, the mechanic whose answer is a number', () => {
@@ -79,7 +79,7 @@ describe('GTA gameplay-numbers from the sourced dataset', () => {
 
   it('asks a vehicle-price slot only about store prices, and never twice in a batch', () => {
     const taken = new Set<string>();
-    const plans = Array.from({ length: 82 }, (_, ordinal) =>
+    const plans = Array.from({ length: 81 }, (_, ordinal) =>
       planSourcedNumberItem({
         family: gta,
         variantKey: 'vehicle-price',
@@ -91,14 +91,14 @@ describe('GTA gameplay-numbers from the sourced dataset', () => {
     expect(plans.every((plan) => plan?.record.metric === 'store_price')).toBe(
       true,
     );
-    expect(new Set(plans.map((plan) => plan!.entityId)).size).toBe(82);
-    // The 83rd has nothing left: refused, never guessed.
+    expect(new Set(plans.map((plan) => plan!.entityId)).size).toBe(81);
+    // The 82nd has nothing left: refused, never guessed.
     expect(
       planSourcedNumberItem({
         family: gta,
         variantKey: 'vehicle-price',
         records: usable,
-        seed: 'job:82',
+        seed: 'job:81',
         taken,
       }),
     ).toBeNull();
