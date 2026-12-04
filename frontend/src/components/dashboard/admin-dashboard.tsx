@@ -238,7 +238,7 @@ function EngineCard({ overview, pending }: { overview?: AdminOverview; pending: 
   );
 }
 
-function StatCard({
+export function StatCard({
   label,
   value,
   pending,

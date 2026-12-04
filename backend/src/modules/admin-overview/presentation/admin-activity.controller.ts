@@ -1,4 +1,11 @@
-import { Controller, Get, Query, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  NotFoundException,
+  Param,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 import {
@@ -6,6 +13,7 @@ import {
   IsIn,
   IsInt,
   IsISO8601,
+  IsMongoId,
   IsOptional,
   Max,
   Min,
@@ -40,6 +48,11 @@ class PageDto {
   @Transform(({ value }) => value === true || value === 'true')
   @IsBoolean()
   includeAdmins?: boolean;
+
+  /** One account's rows only, for its profile. */
+  @IsOptional()
+  @IsMongoId()
+  accountId?: string;
 }
 
 export class PurchasesQueryDto extends PageDto {
@@ -58,6 +71,7 @@ const page = (dto: PageDto) => ({
   before: dto.before ? new Date(dto.before) : undefined,
   limit: dto.limit ?? ACTIVITY_PAGE_LIMIT,
   includeAdmins: dto.includeAdmins ?? false,
+  accountId: dto.accountId,
 });
 
 @ApiTags('Admin overview')
@@ -94,5 +108,16 @@ export class AdminActivityController {
         ...page(query),
       }),
     };
+  }
+
+  @Get('accounts/:accountId')
+  @ApiOperation({
+    operationId: 'adminAccountProfile',
+    summary: 'One account: who, since when, what it bought and played',
+  })
+  async account(@Param('accountId') accountId: string) {
+    const profile = await this.activity.accountProfile(accountId);
+    if (!profile) throw new NotFoundException('No such account');
+    return { data: profile };
   }
 }

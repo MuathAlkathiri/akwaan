@@ -96,7 +96,14 @@ export const adminNavigation: AdminNavigationItem[] = [
   },
 ];
 
+/** Pages with no sidebar item of their own, and the item they belong under. */
+const NAVIGATION_PARENT: Array<[prefix: string, href: string]> = [
+  ["/admin/accounts/", "/admin/subscriptions"],
+];
+
 export function isAdminNavigationActive(pathname: string, href: string) {
   if (href === "/admin") return pathname === href;
+  if (NAVIGATION_PARENT.some(([prefix, parent]) => parent === href && pathname.startsWith(prefix)))
+    return true;
   return pathname === href || pathname.startsWith(`${href}/`);
 }

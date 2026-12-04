@@ -1,4 +1,4 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 
 import apiClient from "@/lib/api/client";
 
@@ -51,22 +51,47 @@ interface Page<T> {
   nextBefore: string | null;
 }
 
-function useActivity<T, F extends string>(path: string, filter: F, includeAdmins: boolean) {
+function useActivity<T, F extends string>(
+  path: string,
+  filter: F,
+  includeAdmins: boolean,
+  accountId?: string,
+) {
   return useInfiniteQuery({
-    queryKey: ["admin", "activity", path, filter, includeAdmins],
+    queryKey: ["admin", "activity", path, filter, includeAdmins, accountId ?? null],
     initialPageParam: undefined as string | undefined,
     queryFn: async ({ pageParam }) =>
       (
         await apiClient.get<{ data: Page<T> }>(path, {
-          params: { filter, includeAdmins, ...(pageParam ? { before: pageParam } : {}) },
+          params: {
+            filter,
+            includeAdmins,
+            ...(accountId ? { accountId } : {}),
+            ...(pageParam ? { before: pageParam } : {}),
+          },
         })
       ).data.data,
     getNextPageParam: (last) => last.nextBefore ?? undefined,
   });
 }
 
-export const usePurchases = (filter: PurchaseFilter, includeAdmins: boolean) =>
-  useActivity<AdminPurchase, PurchaseFilter>("/admin/purchases", filter, includeAdmins);
+/** `accountId` narrows the list to one account's rows (its profile). */
+export const usePurchases = (filter: PurchaseFilter, includeAdmins: boolean, accountId?: string) =>
+  useActivity<AdminPurchase, PurchaseFilter>("/admin/purchases", filter, includeAdmins, accountId);
 
-export const useAdminMatches = (filter: MatchFilter, includeAdmins: boolean) =>
-  useActivity<AdminMatch, MatchFilter>("/admin/matches", filter, includeAdmins);
+export const useAdminMatches = (filter: MatchFilter, includeAdmins: boolean, accountId?: string) =>
+  useActivity<AdminMatch, MatchFilter>("/admin/matches", filter, includeAdmins, accountId);
+
+export interface AccountProfile {
+  account: ActivityAccount & { createdAt: string | null };
+  purchases: { paid: number; paidHalalas: number; lastPaidAt: string | null };
+  matches: { total: number; completed: number; active: number; lastStartedAt: string | null };
+}
+
+export const useAccountProfile = (accountId: string) =>
+  useQuery({
+    queryKey: ["admin", "account", accountId],
+    queryFn: async () =>
+      (await apiClient.get<{ data: AccountProfile }>(`/admin/accounts/${accountId}`)).data.data,
+    retry: false,
+  });

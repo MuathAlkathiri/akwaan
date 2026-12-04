@@ -48,6 +48,33 @@ export class UserStatsReader {
     );
   }
 
+  /** One account for its profile, with when it signed up; null if no such user. */
+  async profile(
+    id: string,
+  ): Promise<(ActivityAccount & { createdAt: string | null }) | null> {
+    if (!Types.ObjectId.isValid(id)) return null;
+    const row = await this.users
+      .findById(id, { fullName: 1, email: 1, phone: 1, role: 1, createdAt: 1 })
+      .lean<{
+        _id: Types.ObjectId;
+        fullName?: string;
+        email?: string;
+        phone?: string;
+        role?: string;
+        createdAt?: Date;
+      }>()
+      .exec();
+    if (!row) return null;
+    return {
+      accountId: String(row._id),
+      fullName: row.fullName ?? null,
+      email: row.email ?? null,
+      phone: row.phone ?? null,
+      isAdmin: row.role === UserRole.ADMIN,
+      createdAt: row.createdAt ? new Date(row.createdAt).toISOString() : null,
+    };
+  }
+
   async read(windows: OverviewWindows): Promise<PlayerStats> {
     const players = { role: { $ne: UserRole.ADMIN } };
     const [total, newToday, new7, daily] = await Promise.all([
