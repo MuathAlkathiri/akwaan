@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Readex_Pro } from "next/font/google";
 import localFont from "next/font/local";
 import { Providers } from "./providers";
 import { Layout } from "@/components/layout";
@@ -22,9 +21,9 @@ const displayFont = localFont({
   display: "swap",
 });
 
-const bodyFont = Readex_Pro({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
+const bodyFont = localFont({
+  src: "./fonts/ReadexPro/ReadexPro-Variable.ttf",
+  weight: "400 700",
   variable: "--font-body",
   display: "swap",
 });
