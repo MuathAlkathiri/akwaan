@@ -95,3 +95,36 @@ export const useAccountProfile = (accountId: string) =>
       (await apiClient.get<{ data: AccountProfile }>(`/admin/accounts/${accountId}`)).data.data,
     retry: false,
   });
+
+/** One account on the users list, with the four figures beside its name. */
+export interface AdminUserRow {
+  account: ActivityAccount & { createdAt: string | null };
+  balance: number;
+  matches: { completed: number; lastStartedAt: string | null };
+  purchases: { paid: number; paidHalalas: number };
+  /** Latest Match, payment or balance change; sign-up when none. */
+  lastActiveAt: string | null;
+}
+
+export const adminUsersKey = ["admin", "users"] as const;
+
+/** Newest sign-up first, 50 a page; `query` is searched by the server. */
+export const useAdminUsers = (query: string) =>
+  useInfiniteQuery({
+    queryKey: [...adminUsersKey, query],
+    initialPageParam: undefined as string | undefined,
+    queryFn: async ({ pageParam }) =>
+      (
+        await apiClient.get<{ data: { items: AdminUserRow[]; nextCursor: string | null } }>(
+          "/admin/users",
+          {
+            params: {
+              ...(query ? { q: query } : {}),
+              ...(pageParam ? { cursor: pageParam } : {}),
+            },
+          },
+        )
+      ).data.data,
+    getNextPageParam: (last) => last.nextCursor ?? undefined,
+    retry: false,
+  });
