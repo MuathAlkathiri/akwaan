@@ -23,7 +23,10 @@ import {
   ContentExposureService,
   MatchContentExhaustedError,
 } from './content-exposure.service';
-import { MatchContentSelector } from './match-content-selection.service';
+import {
+  MatchContentSelector,
+  TURNS_PER_SCOPE,
+} from './match-content-selection.service';
 import { MatchDomainError } from '../domain/match.errors';
 import {
   isMovingXoPlayableItem,
@@ -112,6 +115,12 @@ export class MovingXoQuestionSourceProvider
           usedContentItemIds: [...request.presentedContentItemIds, ...rejected],
           exposureScope,
           now: this.clock.now(),
+          // Two turns per Scope, then the next one: variety, and both teams
+          // meet the same Scope.
+          scopeTurn: {
+            turnNumber: request.turnNumber,
+            turnsPerScope: TURNS_PER_SCOPE,
+          },
         });
       } catch (error) {
         if (!this.isDepletion(error)) throw error;
@@ -216,7 +225,7 @@ export class MovingXoQuestionSourceProvider
       return { ok: false, code: 'MOVING_XO_ITEM_NO_LONGER_ELIGIBLE' };
     }
     const scope = await this.scopes.findById(scopeId);
-    return readMovingXoQuestion({
+    const read = readMovingXoQuestion({
       id: contentItemId,
       scopeId,
       scopeSlug: scope?.slug,
@@ -224,6 +233,12 @@ export class MovingXoQuestionSourceProvider
       answerPayload: item.answerPayload,
       media: item.media,
     });
+    // The badge's name travels with the question: it is drawn after launch,
+    // when the launch-time Scope naming has long run.
+    const scopeName = scope?.name ? String(scope.name).trim() : '';
+    return read.ok && scopeName
+      ? { ...read, question: { ...read.question, scopeName } }
+      : read;
   }
 
   private isDepletion(

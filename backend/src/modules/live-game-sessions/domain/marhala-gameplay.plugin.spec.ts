@@ -1368,3 +1368,30 @@ describe('المرحلة gameplay', () => {
     });
   });
 });
+
+/**
+ * المرحلة draws its question mid-challenge, after the launch named every
+ * Scope it could, so the drawn question carries its own Scope name.
+ */
+describe('المرحلة Scope badge', () => {
+  it('reads the Scope name off the open question', () => {
+    expect(
+      MARHALA_GAMEPLAY_PLUGIN.currentScopeName!(
+        {
+          questionJson: JSON.stringify({
+            contentItemId: 'q-1',
+            scopeId: 'scope-re',
+            scopeName: 'ريزدنت إيفل',
+          }),
+        },
+        {},
+      ),
+    ).toBe('ريزدنت إيفل');
+  });
+
+  it('names nothing without an open question', () => {
+    expect(
+      MARHALA_GAMEPLAY_PLUGIN.currentScopeName!({ questionJson: null }, {}),
+    ).toBeUndefined();
+  });
+});

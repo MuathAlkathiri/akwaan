@@ -86,6 +86,8 @@ export const MARHALA_COMMANDS = {
 export interface MarhalaRuntimeQuestion {
   contentItemId: string;
   scopeId: string;
+  /** The Scope's public name, for the badge. Absent on questions drawn before 2026-12-04. */
+  scopeName?: string;
   difficulty: MarhalaDifficulty;
   prompt: unknown;
   media?: MarhalaRuntimeMedia;
@@ -920,6 +922,21 @@ export const MARHALA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       return typeof id === 'string' && id ? [id] : [];
     } catch {
       return [];
+    }
+  },
+  currentScopeName: (runtimeState) => {
+    try {
+      const question: unknown =
+        typeof runtimeState.questionJson === 'string'
+          ? JSON.parse(runtimeState.questionJson)
+          : undefined;
+      const name =
+        question && typeof question === 'object' && !Array.isArray(question)
+          ? (question as { scopeName?: unknown }).scopeName
+          : undefined;
+      return typeof name === 'string' && name.trim() ? name.trim() : undefined;
+    } catch {
+      return undefined;
     }
   },
   currentContentItemId: (runtimeState, roundState) => {

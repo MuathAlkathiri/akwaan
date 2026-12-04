@@ -1108,3 +1108,20 @@ describe('Moving XO plugin — the turn holder', () => {
     ).toBe('placement');
   });
 });
+
+describe('Moving XO Scope badge', () => {
+  it('reads the Scope name off the drawn question', () => {
+    expect(
+      PLUGIN.currentScopeName!(
+        { question: { contentItemId: 'q-1', scopeName: 'فيفا' } } as never,
+        {},
+      ),
+    ).toBe('فيفا');
+  });
+
+  it('names nothing without a question', () => {
+    expect(
+      PLUGIN.currentScopeName!({ question: null } as never, {}),
+    ).toBeUndefined();
+  });
+});

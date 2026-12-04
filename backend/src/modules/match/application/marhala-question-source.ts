@@ -18,6 +18,7 @@ import {
   normalizeMarhalaMedia,
 } from '../../world-content/domain/marhala-content.policy';
 import { ContentItemRepository } from '../../world-content/persistence/content-item.repository';
+import { ScopeRepository } from '../../world-content/persistence/scope.repository';
 import { WorldChallengeConfigurationRepository } from '../../world-content/persistence/world-challenge-configuration.repository';
 import { MATCH_CLOCK, MatchClock } from './match-clock';
 import { buildAnswerGuard } from '../../../common/utils/answer-collision-guard.util';
@@ -45,7 +46,10 @@ import {
   MatchRepository,
 } from '../persistence/match.repository';
 import { ContentExposureService } from './content-exposure.service';
-import { MatchContentSelector } from './match-content-selection.service';
+import {
+  MatchContentSelector,
+  TURNS_PER_SCOPE,
+} from './match-content-selection.service';
 
 /**
  * Draws "المرحلة" questions, one at a time, when a team has chosen a difficulty.
@@ -76,6 +80,7 @@ export class MarhalaQuestionSourceProvider
     private readonly configurations: WorldChallengeConfigurationRepository,
     @Inject(MATCH_CLOCK) private readonly clock: MatchClock,
     private readonly guardCatalog: AnswerGuardCatalogReader,
+    private readonly scopes: ScopeRepository,
   ) {}
 
   onModuleInit(): void {
@@ -132,6 +137,12 @@ export class MarhalaQuestionSourceProvider
         matchId: context.matchId,
       },
       now: this.clock.now(),
+      // Two turns per Scope, then the next one: variety, and both teams meet
+      // the same Scope.
+      scopeTurn: {
+        turnNumber: request.turnNumber,
+        turnsPerScope: TURNS_PER_SCOPE,
+      },
     });
     // The pool said there was one and the selector disagreed. That is a
     // disagreement to retry, not a depletion to act on.
@@ -289,14 +300,29 @@ export class MarhalaQuestionSourceProvider
       .acceptedAnswers;
     if (!accepted?.length) return undefined;
     const media = normalizeMarhalaMedia(item.media);
+    const scopeName = await this.scopeNameOf(String(item.scopeId));
     return {
       contentItemId,
       scopeId: String(item.scopeId),
+      // The badge's name travels with the question: it is drawn after launch,
+      // when the launch-time Scope naming has long run.
+      ...(scopeName ? { scopeName } : {}),
       difficulty,
       prompt: item.prompt,
       ...(media.type !== 'none' ? { media } : {}),
       acceptedAnswers: accepted,
     };
+  }
+
+  /** A Scope's public name, or nothing: a missing name costs a badge, never a turn. */
+  private async scopeNameOf(scopeId: string): Promise<string | undefined> {
+    try {
+      const scope = await this.scopes.findById(scopeId);
+      const name = scope?.name ? String(scope.name).trim() : '';
+      return name || undefined;
+    } catch {
+      return undefined;
+    }
   }
 
   /** The Match, the occurrence and the owner this runtime belongs to. */

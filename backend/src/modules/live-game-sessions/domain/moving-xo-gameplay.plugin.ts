@@ -96,6 +96,8 @@ export type MovingXoAnswerMode = (typeof MOVING_XO_ANSWER_MODES)[number];
 export interface MovingXoQuestion {
   contentItemId: string;
   scopeId: string;
+  /** The Scope's public name, for the badge. */
+  scopeName?: string;
   answerMode: MovingXoAnswerMode;
   prompt: unknown;
   media?: unknown;
@@ -787,6 +789,18 @@ export const MOVING_XO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         ? (question as { contentItemId?: unknown }).contentItemId
         : undefined;
     return typeof id === 'string' && id ? [id] : [];
+  },
+  currentScopeName: (runtimeState) => {
+    try {
+      const question: unknown = runtimeState.question;
+      const name =
+        question && typeof question === 'object' && !Array.isArray(question)
+          ? (question as { scopeName?: unknown }).scopeName
+          : undefined;
+      return typeof name === 'string' && name.trim() ? name.trim() : undefined;
+    } catch {
+      return undefined;
+    }
   },
   currentContentItemId: (runtimeState, roundState) => {
     try {

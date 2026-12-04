@@ -56,6 +56,12 @@ export class MatchContentSelector {
      */
     exposureScope?: ContentExposureScope;
     now?: Date;
+    /**
+     * For a mechanic that draws one item per turn (المرحلة, Moving XO): which
+     * turn this is, and how many turns stay on one Scope. Without it, every such
+     * draw reuses the same seeded Scope order and keeps taking the first Scope.
+     */
+    scopeTurn?: ScopeTurn;
   }): Promise<string[]> {
     const required = input.requirements.contentItemCount;
     const [documents, scopes] = await Promise.all([
@@ -178,7 +184,10 @@ export class MatchContentSelector {
       refuse(minimumUsable, playable.length);
     }
 
-    return this.draw(playable, required, positionKey, input.matchId);
+    return this.draw(playable, required, positionKey, input.matchId, {
+      selectedScopeIds: input.selectedScopeIds,
+      scopeTurn: input.scopeTurn,
+    });
   }
 
   /**
@@ -192,6 +201,7 @@ export class MatchContentSelector {
     required: number,
     positionKey: string,
     matchId: string,
+    rotation?: { selectedScopeIds: string[]; scopeTurn?: ScopeTurn },
   ): string[] {
     const random = seededRandom(`${matchId}:${positionKey}`);
     const byScope = new Map<string, MatchSelectableContentItem[]>();
@@ -200,7 +210,14 @@ export class MatchContentSelector {
       bucket.push(item);
       byScope.set(item.scopeId, bucket);
     }
-    const scopes = shuffle([...byScope.keys()], random);
+    const shuffled = shuffle([...byScope.keys()], random);
+    const scopes = rotation?.scopeTurn
+      ? turnScopeOrder(
+          rotation.selectedScopeIds,
+          rotation.scopeTurn,
+          `${matchId}:${positionKey}`,
+        ).filter((scopeId) => byScope.has(scopeId))
+      : shuffled;
     for (const scopeId of scopes) {
       byScope.set(scopeId, shuffle(byScope.get(scopeId) ?? [], random));
     }
@@ -287,6 +304,46 @@ export class MatchContentSelector {
  * the same content, so a duplicate or retried launch request is indistinguishable
  * from the first one.
  */
+/**
+ * Turns that share one Scope in a one-question-per-turn mechanic: one per team,
+ * so both teams meet the same Scope before it changes (owner, 2026-12-04).
+ */
+export const TURNS_PER_SCOPE = 2;
+
+export interface ScopeTurn {
+  /** 1-based turn of the challenge this draw serves. */
+  turnNumber: number;
+  /** Consecutive turns that share one Scope: 2, one per team. */
+  turnsPerScope: number;
+}
+
+/**
+ * The Scopes in the order this turn should try them.
+ *
+ * One fixed lap per Match position — shuffled once from the occurrence's own
+ * Scopes, not from whichever still have items, so a Scope running dry never
+ * reshuffles the others — rotated so each block of `turnsPerScope` turns leads
+ * with the next Scope. The rest follow in lap order, which is where a turn
+ * whose Scope has nothing left falls to.
+ */
+export function turnScopeOrder(
+  selectedScopeIds: readonly string[],
+  scopeTurn: ScopeTurn,
+  seed: string,
+): string[] {
+  const lap = shuffle(
+    [...new Set(selectedScopeIds)].sort(),
+    seededRandom(`${seed}:scope-lap`),
+  );
+  if (!lap.length) return lap;
+  const block = Math.floor(
+    Math.max(0, scopeTurn.turnNumber - 1) /
+      Math.max(1, scopeTurn.turnsPerScope),
+  );
+  const start = block % lap.length;
+  return [...lap.slice(start), ...lap.slice(0, start)];
+}
+
 function seededRandom(seed: string): () => number {
   let hash = 2166136261;
   for (let index = 0; index < seed.length; index += 1) {

@@ -69,11 +69,10 @@ export class CreateGameplayRuntime {
    */
   private async attachScopeNames(
     runtime: GameplayRuntime,
-    worldId: string | undefined,
     plugin: { contentItemIds?: (state: GameplayModeState) => string[] },
   ): Promise<void> {
     const ids = plugin.contentItemIds?.(runtime.serialize().runtimeState) ?? [];
-    runtime.attachScopeNames(await this.scopeNaming.nameByItemId(ids, worldId));
+    runtime.attachScopeNames(await this.scopeNaming.nameByItemId(ids));
   }
 
   async execute(input: {
@@ -131,7 +130,6 @@ export class CreateGameplayRuntime {
     });
     await this.attachScopeNames(
       runtime,
-      (session.serialize() as { worldId?: string }).worldId,
       this.modes.resolve(
         input.modeKey ?? 'core-round-runtime',
         input.modeVersion ?? 1,

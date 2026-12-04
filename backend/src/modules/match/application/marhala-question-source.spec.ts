@@ -176,3 +176,36 @@ describe('MarhalaQuestionSourceProvider — answer guard at draw time', () => {
     expect((await attach(YUJI)).answerGuard).toBeUndefined();
   });
 });
+
+describe('MarhalaQuestionSourceProvider — Scope badge', () => {
+  it('carries the Scope name on the drawn question', async () => {
+    const args: unknown[] = new Array<unknown>(10).fill({});
+    args[5] = {
+      findById: () =>
+        Promise.resolve({
+          scopeId: 'scope-re',
+          prompt: { ar: 'من هذا؟' },
+          answerPayload: { acceptedAnswers: ['ليون'] },
+        }),
+    };
+    args[9] = {
+      findById: () => Promise.resolve({ _id: 'scope-re', name: 'ريزدنت إيفل' }),
+    };
+    const provider = new (
+      MarhalaQuestionSourceProvider as unknown as new (
+        ...a: unknown[]
+      ) => MarhalaQuestionSourceProvider
+    )(...args);
+    const question = await (
+      provider as unknown as {
+        hydrate: (id: string, d: string) => Promise<MarhalaRuntimeQuestion>;
+      }
+    ).hydrate('q-1', 'easy');
+
+    expect(question).toMatchObject({
+      contentItemId: 'q-1',
+      scopeId: 'scope-re',
+      scopeName: 'ريزدنت إيفل',
+    });
+  });
+});
