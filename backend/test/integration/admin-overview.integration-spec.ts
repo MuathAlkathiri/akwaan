@@ -377,4 +377,70 @@ describe('Admin overview HTTP integration', () => {
       .then((response) => response.body);
     expect(ledger.movements[0].at).toEqual(expect.any(String));
   });
+
+  it('says per World how many players are close to running out', async () => {
+    const token = await loginForToken(app, fixtureCredentials.admin);
+    const reading = (
+      accountId: string,
+      worldId: string,
+      remaining: number,
+    ) => ({
+      accountId,
+      worldId,
+      remaining,
+      totalReady: 100,
+      exhausted: 100 - remaining,
+      rebuiltAt: new Date(),
+    });
+    await database.db!.collection('world_remaining').insertMany([
+      reading(USER, 'w-a', 12),
+      reading(new Types.ObjectId().toHexString(), 'w-a', 0),
+      reading(new Types.ObjectId().toHexString(), 'w-a', 80),
+      reading(ADMIN, 'w-a', 1), // an admin: left out
+      reading(USER, 'w-b', 30), // exactly the threshold: not low
+    ]);
+    const body = await request(app.getHttpServer())
+      .get('/admin/players-left')
+      .set('Authorization', `Bearer ${token}`)
+      .expect(200)
+      .then((response) => response.body.data);
+    expect(body.threshold).toBe(30);
+    expect(body.worlds).toEqual([
+      {
+        worldId: 'w-a',
+        players: 3,
+        runningLow: 1,
+        outOfQuestions: 1,
+        lowestRemaining: 0,
+        totalReady: 100,
+      },
+      {
+        worldId: 'w-b',
+        players: 1,
+        runningLow: 0,
+        outOfQuestions: 0,
+        lowestRemaining: 30,
+        totalReady: 100,
+      },
+    ]);
+  });
+
+  it('says which code runs, that the database answers, and when a player last paid', async () => {
+    await request(app.getHttpServer()).get('/admin/system-health').expect(401);
+    const token = await loginForToken(app, fixtureCredentials.admin);
+    const body = await request(app.getHttpServer())
+      .get('/admin/system-health')
+      .set('Authorization', `Bearer ${token}`)
+      .expect(200)
+      .then((response) => response.body.data);
+    expect(body.database.ok).toBe(true);
+    expect(typeof body.database.pingMs).toBe('number');
+    expect(typeof body.payments.secretKeyConfigured).toBe('boolean');
+    expect(JSON.stringify(body)).not.toMatch(/sk_(test|live)_/);
+    // The player's sale, not the admin's test one at the same moment.
+    expect(body.payments.lastPaidAt).toBe(at(1000).toISOString());
+    expect(new Date(body.server.startedAt).getTime()).toBeLessThanOrEqual(
+      Date.now(),
+    );
+  });
 });

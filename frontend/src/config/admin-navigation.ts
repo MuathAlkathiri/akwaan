@@ -8,6 +8,8 @@ import {
   MessageSquareIcon,
   SpellCheck,
   Receipt,
+  History,
+  Activity,
 } from "lucide-react";
 import { LucideIcon } from "lucide-react";
 
@@ -93,6 +95,22 @@ export const adminNavigation: AdminNavigationItem[] = [
     showOnDashboard: true,
     dashboardTitle: "أكواد الخصم",
     dashboardDescription: "سوِّ أكواد خصم وأوقفها، وشوف كم استُخدم كل واحد.",
+  },
+  {
+    label: "سجل العمليات",
+    href: "/admin/audit-log",
+    icon: History,
+    showOnDashboard: true,
+    dashboardTitle: "سجل العمليات",
+    dashboardDescription: "كل تعديل سوّاه أدمن: مين، وش سوّى، ومتى، ونجح ولا لا.",
+  },
+  {
+    label: "حالة النظام",
+    href: "/admin/system-health",
+    icon: Activity,
+    showOnDashboard: true,
+    dashboardTitle: "حالة النظام",
+    dashboardDescription: "الخادم، والمحرك، والدفع، واللعب: شغّالة ولا فيها مشكلة.",
   },
 ];
 

@@ -767,6 +767,7 @@ export interface StoredFirstNoteTutorialScenario {
   prompt: string;
   title: string;
   clueLabel?: string;
+  audioUrl?: string;
   contextualClue: string;
   bids: Array<{ team: 'team-a' | 'team-b'; seconds: number }>;
   acceptedAnswers: string[];
@@ -782,9 +783,9 @@ export interface StoredFirstNoteTutorialScenario {
     firstAnswerFailed: true;
     stealTeam: 'team-b';
     stolen: true;
-    firstCorrectReward: 3;
-    stealReward: 1;
-    points: { 'team-a': 0; 'team-b': 1 };
+    firstCorrectReward: number;
+    stealReward: number;
+    points: { 'team-a': 0; 'team-b': number };
     reason: 'first-note.auction-steal';
   };
 }

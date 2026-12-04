@@ -23,6 +23,7 @@ import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../../../common/guards/roles.guard';
 import { UserRole } from '../../users/schemas/user.schema';
 import { AdminActivityService } from '../application/admin-activity.service';
+import { SystemHealthService } from '../application/system-health.service';
 import {
   ACTIVITY_PAGE_LIMIT,
   ACTIVITY_PAGE_MAX,
@@ -80,7 +81,10 @@ const page = (dto: PageDto) => ({
 @Roles(UserRole.ADMIN)
 @Controller('admin')
 export class AdminActivityController {
-  constructor(private readonly activity: AdminActivityService) {}
+  constructor(
+    private readonly activity: AdminActivityService,
+    private readonly health: SystemHealthService,
+  ) {}
 
   @Get('purchases')
   @ApiOperation({
@@ -119,5 +123,23 @@ export class AdminActivityController {
     const profile = await this.activity.accountProfile(accountId);
     if (!profile) throw new NotFoundException('No such account');
     return { data: profile };
+  }
+
+  @Get('players-left')
+  @ApiOperation({
+    operationId: 'adminPlayersLeft',
+    summary: 'Per World, players close to having seen every question',
+  })
+  async playersLeft() {
+    return { data: await this.activity.playersLeft() };
+  }
+
+  @Get('system-health')
+  @ApiOperation({
+    operationId: 'adminSystemHealth',
+    summary: 'Running commit, database, payment keys, last sale and Match',
+  })
+  async systemHealth() {
+    return { data: await this.health.read() };
   }
 }

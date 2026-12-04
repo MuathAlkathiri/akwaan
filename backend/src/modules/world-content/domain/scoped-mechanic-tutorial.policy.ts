@@ -133,6 +133,7 @@ export const SCOPED_TUTORIAL_FIELD_CLASSIFICATION: Record<
   },
   'first-note': {
     exampleEditable: [
+      'audioUrl',
       'prompt',
       'title',
       'clueLabel',

@@ -195,6 +195,7 @@ describe('Mechanic tutorial HTTP integration', () => {
       version: 1,
       prompt: 'تعرّفوا على الأغنية من مزاد ثوانٍ.',
       title: 'على بالي',
+      audioUrl: '/tutorial-media/first-note/ala-baly-intro-15s.m4a',
       clueLabel: 'السياق',
       contextualClue: 'أغنية عربية معاصرة بصوت نسائي من ألبوم واسع الانتشار.',
       bids: [
@@ -775,6 +776,12 @@ describe('Mechanic tutorial HTTP integration', () => {
         expect(publicRevisionOne.body.data.scenario.caption).toBe(
           input.caption,
         );
+      }
+      if (mechanic === 'first-note') {
+        expect(publicRevisionOne.body.data.scenario).toMatchObject({
+          audioUrl: input.audioUrl,
+          outcome: { stealReward: 11 },
+        });
       }
       expect(Object.keys(publicRevisionOne.body.data)).not.toContain('draft');
 

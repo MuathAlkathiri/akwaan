@@ -102,6 +102,8 @@ import { MediaRightsModule } from '../media-rights/media-rights.module';
 import { EnginePricingService } from './domain/engine-pricing.service';
 import { EngineJobAdminService } from './application/engine-job-admin.service';
 import { EngineInventoryService } from './application/engine-inventory.service';
+import { EngineOverviewReaderService } from './application/engine-overview.reader';
+import { ENGINE_OVERVIEW_READER } from '../admin-overview/domain/overview';
 import { ContentEngineInventoryController } from './presentation/content-engine-inventory.controller';
 import { ContentEngineJobsController } from './presentation/content-engine-jobs.controller';
 import { ContentEngineReviewController } from './presentation/content-engine-review.controller';
@@ -276,6 +278,7 @@ import {
     AnswerAliasAdminService,
     EngineJobAdminService,
     EngineInventoryService,
+    { provide: ENGINE_OVERVIEW_READER, useClass: EngineOverviewReaderService },
     AuthoringContextService,
     CandidateGeneratorService,
     DeterministicScreenService,
@@ -347,6 +350,7 @@ import {
     ContentEngineOrchestratorService,
     HistoricalCoverageService,
     GenerationPlannerService,
+    ENGINE_OVERVIEW_READER,
   ],
 })
 export class ContentEngineModule {}

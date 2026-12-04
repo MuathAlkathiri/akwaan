@@ -545,6 +545,8 @@ export interface EngineInventoryRow {
 
 export interface EngineInventory {
   worldKey: string | null;
+  /** The runtime World's id after alias resolution; null when it has none. */
+  worldId?: string | null;
   generatedAt: string;
   stallThresholdMinutes: number;
   engine: { submissionReady: boolean; problem: EngineExplanation | null };
@@ -560,6 +562,47 @@ export const getInventory = (query: { worldKey?: string } = {}) =>
     apiClient.get("/admin/content-engine/inventory", {
       params: query.worldKey ? { worldKey: query.worldKey } : undefined,
     }),
+  );
+
+/** This month's engine money, in micros (millionths of a riyal). */
+export interface EngineBudget {
+  periodKey: string;
+  capMicros: number;
+  spentMicros: number;
+  reservedMicros: number;
+}
+
+export const getEngineBudget = () => unwrap<EngineBudget>(apiClient.get("/admin/content-engine/budget"));
+
+/** One World's inventory in figures; cells split into empty / short / full / unreadable. */
+export interface EngineWorldSummary {
+  worldKey: string;
+  worldId: string | null;
+  worldName: string | null;
+  cells: number;
+  emptyCells: number;
+  belowTarget: number;
+  fullCells: number;
+  unreadableCells: number;
+  /** Approved questions still missing to bring every readable cell to target. */
+  shortfall: number;
+  approvedTotal: number;
+  awaitingReview: number;
+  runningJobs: number;
+  stalledJobs: number;
+  unreadableScopes: number;
+}
+
+export interface EngineInventorySummary {
+  generatedAt: string;
+  target: number;
+  /** Poorest first. */
+  worlds: EngineWorldSummary[];
+}
+
+export const getInventorySummary = (target: number) =>
+  unwrap<EngineInventorySummary>(
+    apiClient.get("/admin/content-engine/inventory/summary", { params: { target } }),
   );
 
 export const listScopeFamilies = (query: {

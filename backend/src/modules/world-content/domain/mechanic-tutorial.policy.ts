@@ -1,3 +1,4 @@
+import { firstNoteReward } from '../../live-game-sessions/domain/first-note-gameplay.plugin';
 import {
   RyoDecision,
   RyoPayoffMatrixRule,
@@ -256,6 +257,7 @@ export interface FirstNoteTutorialScenarioInput {
   prompt: string;
   title: string;
   clueLabel?: string;
+  audioUrl?: string;
   contextualClue: string;
   bids: FirstNoteTutorialBidInput[];
   acceptedAnswers: string[];
@@ -640,9 +642,9 @@ export interface FirstNoteTutorialOutcome {
   firstAnswerFailed: true;
   stealTeam: 'team-b';
   stolen: true;
-  firstCorrectReward: 3;
-  stealReward: 1;
-  points: { 'team-a': 0; 'team-b': 1 };
+  firstCorrectReward: number;
+  stealReward: number;
+  points: { 'team-a': 0; 'team-b': number };
   reason: 'first-note.auction-steal';
 }
 
@@ -831,9 +833,9 @@ export function deriveFirstNoteTutorialOutcome(
     firstAnswerFailed: true,
     stealTeam: 'team-b',
     stolen: true,
-    firstCorrectReward: 3,
-    stealReward: 1,
-    points: { 'team-a': 0, 'team-b': 1 },
+    firstCorrectReward: firstNoteReward(3),
+    stealReward: firstNoteReward(5),
+    points: { 'team-a': 0, 'team-b': firstNoteReward(5) },
     reason: 'first-note.auction-steal',
   };
 }
@@ -845,6 +847,12 @@ export function validateFirstNoteTutorialScenario(
   const add = (code: string, message: string) => issues.push({ code, message });
   if (input.version !== 1)
     add('TUTORIAL_VERSION_UNSUPPORTED', 'نسخة شرح من أول نغمة غير مدعومة.');
+  if (
+    input.audioUrl !== undefined &&
+    !/^\/tutorial-media\/first-note\/[a-z0-9-]+\.(m4a|mp3)$/.test(input.audioUrl)
+  ) {
+    add('TUTORIAL_FIRST_NOTE_AUDIO_INVALID', 'مسار مقطع الشرح غير صالح.');
+  }
   if (!input.prompt?.trim())
     add('TUTORIAL_PROMPT_REQUIRED', 'السؤال التوضيحي مطلوب.');
   if (!input.title?.trim())

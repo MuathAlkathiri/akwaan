@@ -25,7 +25,9 @@ import {
   type FillChoices,
   type FillTarget,
 } from "./inventory-fill";
+import { EngineOverview } from "./engine-overview";
 import { InventoryMatrix, InventorySummary, buildInventoryMatrix } from "./inventory-matrix";
+import { playersLeftLabel, usePlayersLeft } from "@/features/dashboard/players-left";
 import { DIFFICULTY_LABELS, extractApiError } from "./job-status-helpers";
 
 const ar = (value: number) => value.toLocaleString("ar-SA");
@@ -161,6 +163,8 @@ export function InventoryPanel({
         </div>
       </div>
 
+      <EngineOverview worldKey={worldKey} onChooseWorld={chooseWorld} />
+
       {(options.isLoading || inventory.isLoading) && (
         <div className="space-y-2" data-testid="inventory-loading">
           {[0, 1, 2].map((i) => (
@@ -204,6 +208,7 @@ export function InventoryPanel({
             summary={matrix.summary}
             onOpenReview={() => onOpenReview({ worldKey, scopeKey: "", jobId: "" })}
           />
+          <WorldPlayersLeft worldId={data.worldId ?? null} />
           <InventoryMatrix
             model={matrix}
             renderDetail={(row) => (
@@ -509,5 +514,19 @@ function InventoryRow({
         </div>
       </details>
     </li>
+  );
+}
+
+/** Under the World's summary: its players who are close to having seen it all. */
+function WorldPlayersLeft({ worldId }: { worldId: string | null }) {
+  const playersLeft = usePlayersLeft();
+  const label = worldId
+    ? playersLeftLabel(playersLeft.data?.worlds.find((row) => row.worldId === worldId))
+    : null;
+  if (!label) return null;
+  return (
+    <p className="text-small font-semibold text-brand-bronze" data-testid="inventory-players-left">
+      لاعبين هالعالم: {label}. ولّد له قبل ما تتكرر عليهم الأسئلة.
+    </p>
   );
 }
