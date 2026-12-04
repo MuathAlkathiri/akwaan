@@ -295,7 +295,7 @@ function AkwaanHero() {
     // `justify-between` on a 1440px container the headline and the logo sat
     // ~400px apart, and once the type scale shrank the headline the gap read
     // as a hole in the page.
-    <section className="relative z-10 mx-auto flex w-full max-w-[68rem] flex-wrap items-center justify-center gap-x-16 gap-y-12 px-4 pb-2 pt-10 sm:px-8 lg:pb-4 lg:pt-16">
+    <section className="relative z-10 mx-auto flex w-full max-w-[68rem] flex-wrap items-center justify-center gap-x-16 gap-y-12 px-4 pb-2 pt-6 sm:px-8 lg:pb-4">
       {/* Right column. Its inline padding lines the headline up with the header
           logo's edge above it, which is the one alignment the eye checks on a
           page this sparse. */}
