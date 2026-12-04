@@ -152,7 +152,8 @@ export function Top5ResultReveal({
   }, [revealedCount, total, stepMs]);
 
   // The card just turned face up gets the shared verdict's cue, once: a real
-  // entry is a celebration and a trap is a miss. Keyed by the entry, so a
+  // entry is a celebration and a trap is a miss. Keyed by the result and the
+  // entry, so a second Top 5 in the Match sounds its own cards, and a
   // re-render or a repeated snapshot never sounds the same card twice. A
   // preview with no step turns every card at once: that is a picture of the
   // result, not a reveal, so it neither sounds nor moves.
@@ -162,7 +163,7 @@ export function Top5ResultReveal({
   useRevealCue(
     turned && turnedAtMs !== undefined
       ? {
-          key: `top-5:${turned.id}`,
+          key: `top-5:${result.id}:${turned.id}`,
           resolvedAt: new Date(turnedAtMs).toISOString(),
           verdict: turned.rank !== null ? "correct" : "wrong",
         }

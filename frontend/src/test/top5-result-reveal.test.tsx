@@ -105,6 +105,36 @@ describe("Top 5 end reveal", () => {
     expect(card("real-1").className).toContain("animate-reveal-pop");
   });
 
+  it("top-5: a second Top 5 in the Match sounds its cards even when an entry id repeats", async () => {
+    const view = render(
+      <CountdownSurfaceProvider surface="stage">
+        <Top5ResultReveal result={result} snapshot={snapshot} stepMs={10} />
+      </CountdownSurfaceProvider>,
+    );
+    for (let step = 0; step < 4; step += 1) await turnOne();
+    expect(playCountdownCue).toHaveBeenCalledTimes(3);
+
+    // The next Top 5 deals first the very entry id the last one ended on.
+    const second = {
+      ...result,
+      id: "result-2",
+      details: {
+        ...result.details,
+        ownership: [
+          { entryId: "real-1", ownerTeamId: TEAM_B, actingTeamId: TEAM_B },
+        ],
+      },
+    } as unknown as MatchChallengeResult;
+    view.rerender(
+      <CountdownSurfaceProvider surface="stage">
+        <Top5ResultReveal result={second} snapshot={snapshot} stepMs={10} />
+      </CountdownSurfaceProvider>,
+    );
+    await turnOne();
+    expect(playCountdownCue).toHaveBeenCalledTimes(4);
+    expect(playCountdownCue).toHaveBeenLastCalledWith("answer-celebrate");
+  });
+
   it("top-5: a preview with no step turns every card silently and still", async () => {
     render(
       <CountdownSurfaceProvider surface="stage">
