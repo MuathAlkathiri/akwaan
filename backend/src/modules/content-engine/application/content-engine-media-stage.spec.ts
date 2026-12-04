@@ -1,5 +1,8 @@
 import { ContentEngineOrchestratorService } from './content-engine-orchestrator.service';
-import { ENGINE_PIPELINE_STAGES } from '../domain/content-engine.constants';
+import {
+  AmbiguousProviderOutcomeError,
+  ENGINE_PIPELINE_STAGES,
+} from '../domain/content-engine.constants';
 import { EffectiveRuleSet } from '../domain/effective-rules';
 
 /**
@@ -52,6 +55,7 @@ const build = (
   rows: Record<string, unknown>[],
   env: Record<string, string> = {},
   mechanicKey = 'read-your-opponent',
+  extra: { enrichment?: unknown; judge?: jest.Mock } = {},
 ) => {
   // Typed as plain mocks so a call can be read positionally: these assertions
   // are about what was written, not merely that something was.
@@ -71,6 +75,7 @@ const build = (
       checkpoint,
       awaitReview,
       releaseForRetry: jest.fn(async () => undefined),
+      renew: jest.fn(async () => undefined),
       isCancellationRequested: async () => false,
       holdsLease: async () => true,
     } as never,
@@ -88,9 +93,10 @@ const build = (
     } as never,
     { verify: jest.fn() } as never,
     { evaluate: jest.fn() } as never,
-    { judge: jest.fn() } as never,
+    { judge: extra.judge ?? jest.fn() } as never,
     undefined as never,
     { get: (key: string) => env[key] } as never,
+    extra.enrichment as never,
   );
   return { service, checkpoint, awaitReview, updateOne };
 };
@@ -163,9 +169,10 @@ describe('media planning stage', () => {
     ]);
   });
 
-  it('plans survivors only', async () => {
-    // Media is the expensive half of authoring. A candidate the free checks
-    // already rejected must never reach it, now or when it starts costing.
+  it('plans every row the review lists, and nothing the review hides', async () => {
+    // A row a person can open must carry its plan, or it reads "no media
+    // record yet" with no way forward. A rejected or unfinished row is not
+    // shown, so it is left untouched.
     const { service, updateOne } = build(
       [
         { _id: 'c1', status: 'screened_reject' },
@@ -173,6 +180,7 @@ describe('media planning stage', () => {
         { _id: 'c3', status: 'generation_failed' },
         { _id: 'c4', status: 'generated' },
         { _id: 'c5', status: 'awaiting_review' },
+        { _id: 'c6', status: 'screened_pass' },
       ],
       {},
       'ekshifni',
@@ -180,8 +188,11 @@ describe('media planning stage', () => {
     await (
       service as unknown as { planMedia: (j: unknown) => Promise<void> }
     ).planMedia(job({ mechanicKey: 'ekshifni' }));
-    expect(updateOne).toHaveBeenCalledTimes(1);
-    expect(updateOne.mock.calls[0][0]).toMatchObject({ _id: 'c5' });
+    expect(updateOne.mock.calls.map((call) => call[0]._id)).toEqual([
+      'c2',
+      'c5',
+      'c6',
+    ]);
   });
 
   it('reads the flags fail-closed, so the switch decides and nothing else', async () => {
@@ -269,6 +280,135 @@ describe('media planning stage', () => {
       'mediaPlan',
       'writeEpoch',
     ]);
+  });
+});
+
+/**
+ * Staging job 6b129ddda5c86bd1e5f64f14 (video-games/gta, القنبلة, place-and-map):
+ * the quality call came back ambiguous, the job parked for review with its five
+ * candidates still `screened_pass`, and the media stage never ran — every one
+ * showed MEDIA_REQUIRED_SLOT_MISSING ("لا يوجد سجل وسائط بعد") on item-image.
+ * A contradicted fact check (`fact_blocked`) lost its slot the same way.
+ */
+describe('a GTA place under القنبلة that reaches review outside the happy path', () => {
+  const LIVE = {
+    CONTENT_ENGINE_ENABLED: 'true',
+    ENGINE_MEDIA_ENRICHMENT_ENABLED: 'true',
+    ENGINE_MEDIA_VISION_CHECK_ENABLED: 'true',
+  };
+  const authoring = {
+    assignedSlot: {
+      slotIndex: 0,
+      familyKey: 'place-and-map',
+      familyModality: 'image',
+      evidenceType: 'image',
+      imageAcquisition: 'retrieve',
+    },
+    mediaIntent: {
+      slotKey: 'item-image',
+      subject: 'Vinewood Sign, GTA V',
+      kind: 'place',
+      mustNotShow: [],
+    },
+  };
+  const gta = (over: Record<string, unknown> = {}) =>
+    job({
+      mechanicKey: 'bomb',
+      worldKey: 'video-games',
+      scopeKey: 'gta',
+      ...over,
+    });
+  const enrichment = () => ({
+    isAvailable: () => true,
+    enrich: jest.fn(async () => ({ set: {}, resolved: [], unresolved: [] })),
+  });
+
+  it('is planned whatever review status it waits in, and searched for only as a survivor', async () => {
+    const finder = enrichment();
+    const { service, updateOne } = build(
+      [
+        { _id: 'blocked', status: 'fact_blocked', authoring },
+        { _id: 'parked', status: 'screened_pass', authoring },
+        { _id: 'survivor', status: 'awaiting_review', authoring },
+      ],
+      LIVE,
+      'bomb',
+      { enrichment: finder },
+    );
+    await (
+      service as unknown as { planMedia: (j: unknown) => Promise<void> }
+    ).planMedia(gta());
+
+    const written = Object.fromEntries(
+      updateOne.mock.calls.map((call) => [
+        call[0]._id,
+        call[1].$set.mediaPlan[0],
+      ]),
+    );
+    expect(Object.keys(written).sort()).toEqual([
+      'blocked',
+      'parked',
+      'survivor',
+    ]);
+    for (const id of ['blocked', 'parked']) {
+      expect(written[id]).toEqual({
+        slotKey: 'item-image',
+        purpose: 'gameplay',
+        required: true,
+        status: 'planned',
+        failureReason: 'MEDIA_ENRICHMENT_NOT_ATTEMPTED',
+      });
+    }
+    // Discovery spends searches and vision checks: survivors only.
+    expect(finder.enrich).toHaveBeenCalledTimes(1);
+    expect(written.survivor.slotKey).toBe('item-image');
+  });
+
+  it('still gets its plan when the quality call is ambiguous and the job parks', async () => {
+    const finder = enrichment();
+    const judge = jest.fn(async () => {
+      throw new AmbiguousProviderOutcomeError(
+        'quality',
+        'OpenRouter responded 404: No endpoints found that can handle the requested parameters',
+      );
+    });
+    const { service, updateOne, awaitReview, checkpoint } = build(
+      [
+        {
+          _id: 'c1',
+          candidateId: 'c1',
+          status: 'screened_pass',
+          authoring,
+          factVerification: { state: 'SUPPORTED', claims: [] },
+          compatibilityEvaluation: { preDraft: { blockers: [] } },
+        },
+      ],
+      LIVE,
+      'bomb',
+      { enrichment: finder, judge },
+    );
+    await service.run(gta() as never);
+
+    expect(judge).toHaveBeenCalledTimes(1);
+    expect(awaitReview).toHaveBeenCalledWith(
+      expect.objectContaining({ stage: 'provider_outcome_ambiguous' }),
+    );
+    const plan = updateOne.mock.calls
+      .map((call) => call[1].$set.mediaPlan)
+      .find(Boolean);
+    expect(plan).toEqual([
+      expect.objectContaining({
+        slotKey: 'item-image',
+        status: 'planned',
+        failureReason: 'MEDIA_ENRICHMENT_NOT_ATTEMPTED',
+      }),
+    ]);
+    // Plan only: no search while a provider outcome is unsettled, and the
+    // media stage is not marked done.
+    expect(finder.enrich).not.toHaveBeenCalled();
+    expect(checkpoint.mock.calls.map((call) => call[0].stage)).not.toContain(
+      'media_enriched',
+    );
   });
 });
 

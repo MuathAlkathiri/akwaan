@@ -7,6 +7,7 @@ import {
   LeaseLostError,
   PROVIDER_OUTPUT_TOKENS_EXHAUSTED,
   ProviderOutputTokensExhaustedError,
+  REVIEWABLE_PIPELINE_STATUSES,
 } from '../domain/content-engine.constants';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import {
@@ -55,6 +56,11 @@ import {
 } from './generation-planner.service';
 import { CreativePlannerError } from '../domain/creative-plan.types';
 import { evaluateFamilyCompliance } from '../domain/family-compliance.policy';
+
+/** The candidate statuses the review queue lists, and so must be planned. */
+const MEDIA_PLANNABLE_STATUSES: ReadonlySet<string> = new Set(
+  REVIEWABLE_PIPELINE_STATUSES,
+);
 
 /** Durable, one-job-at-a-time Phase 1c runner. It is not a scheduler or queue. */
 @Injectable()
@@ -682,6 +688,15 @@ export class ContentEngineOrchestratorService {
         return;
       }
       if (error instanceof AmbiguousProviderOutcomeError) {
+        // The job parks with its candidates in the review queue, so they are
+        // given the plan the media stage would have written — plan only: no
+        // search is spent while a provider outcome is still unsettled. A
+        // failure here must not hide the outcome that parked the job.
+        try {
+          await this.planMedia(job, { enrich: false });
+        } catch (planError) {
+          if (planError instanceof LeaseLostError) throw planError;
+        }
         await this.jobs.awaitReview({
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
@@ -757,10 +772,21 @@ export class ContentEngineOrchestratorService {
    * image discovery is switched on, the awaited image slots are then filled
    * with a found image, still awaiting a person's review.
    */
-  private async planMedia(job: LeasedJob): Promise<void> {
+  private async planMedia(
+    job: LeasedJob,
+    { enrich = true }: { enrich?: boolean } = {},
+  ): Promise<void> {
     const flags = resolveEngineMediaFlags(this.config);
     for (const row of await this.rows(job.jobId)) {
-      if (row.status !== 'awaiting_review') continue;
+      // Every status the review queue lists gets its plan. Planning is free,
+      // and a reviewable row without one reads "no media record yet" with no
+      // way forward: a contradicted fact check (`fact_blocked`) or a job that
+      // stopped before this stage (`screened_pass`) is still shown, and still
+      // needs its picture once a person overrules the block.
+      if (!MEDIA_PLANNABLE_STATUSES.has(String(row.status))) continue;
+      // Discovery costs searches and vision checks, so it stays with the
+      // survivors, exactly as before.
+      const mayEnrich = enrich && row.status === 'awaiting_review';
       const outcome = planCandidateMedia({
         mechanicKey: job.mechanicKey,
         scopeKey: job.scopeKey,
@@ -774,6 +800,7 @@ export class ContentEngineOrchestratorService {
         mediaPlan: (row.mediaPlan ?? null) as unknown as
           readonly CandidateMediaSlot[] | null,
         flags,
+        acquisitionHeld: !mayEnrich,
       });
       // Ungoverned candidates are left byte-identical: a plan entry is itself
       // what makes a candidate media-governed, so writing one would gate a text
@@ -789,7 +816,11 @@ export class ContentEngineOrchestratorService {
       // Finding the image. Off unless enrichment and a discovery provider are
       // both switched on; and whatever it finds arrives unreviewed, so the
       // candidate stays blocked on a person either way.
-      if (flags.enrichment && this.mediaEnrichment?.isAvailable()) {
+      if (
+        mayEnrich &&
+        flags.enrichment &&
+        this.mediaEnrichment?.isAvailable()
+      ) {
         // A search and a download per candidate is seconds, not milliseconds.
         await this.jobs.renew({
           jobId: job.jobId,
@@ -814,6 +845,8 @@ export class ContentEngineOrchestratorService {
       if (Object.keys(changes).length === 0) continue;
       await this.updateCandidate(job, String(row._id), changes);
     }
+    // A plan-only pass is not the media stage, and must not mark it done.
+    if (!enrich) return;
     await this.jobs.checkpoint({
       jobId: job.jobId,
       leaseEpoch: job.leaseEpoch,
