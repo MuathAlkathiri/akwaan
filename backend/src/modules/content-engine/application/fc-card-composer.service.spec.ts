@@ -5,6 +5,7 @@ import {
 } from './fc-card-composer.service';
 import {
   FC_PILL_STYLE,
+  FC_PILLS,
   FC_CARD_BOX,
   FC_STAT_ORDER,
   FC_MASK_SETS,
@@ -178,6 +179,17 @@ describe('FcCardComposer', () => {
       layers,
     });
     for (const position of ['CB', 'CDM', 'CM'])
+      expect(out).toContain(`>${position}<`);
+  });
+
+  it('fits five alternate-position pills above the skills panel (Bellingham, Raphinha)', () => {
+    const tag = FC_PILLS.altPosition;
+    expect(tag.y + 5 * tag.h).toBeLessThanOrEqual(FC_PILLS.statsPanel.y);
+    const out = composer.buildSvg({
+      card: { ...card, altPositions: ['CDM', 'CM', 'LM', 'ST', 'LW'] },
+      layers,
+    });
+    for (const position of ['CDM', 'CM', 'LM', 'ST', 'LW'])
       expect(out).toContain(`>${position}<`);
   });
 
