@@ -52,6 +52,9 @@ const RETRIEVE_PAUSED = new Set([
   // invented, unverified, with no icons.
   'overwatch/hero-perks',
   'overwatch/stadium-mode',
+  // Staging batch 6b133d53 (2026-12-05): all eight team-up slots came back
+  // as plain hero portraits, with no Team-Up ability or partner.
+  'marvel-rivals/team-up',
 ]);
 
 const RETRIEVE_OPENED = new Set([
@@ -74,7 +77,6 @@ const RETRIEVE_OPENED = new Set([
   'gta/cheat-codes',
   'marvel-rivals/place-and-map',
   'marvel-rivals/visual-recognition',
-  'marvel-rivals/team-up',
   'minecraft/place-and-map',
   'minecraft/visual-recognition',
   'minecraft/transformation-lab',
