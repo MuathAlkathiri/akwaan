@@ -18,7 +18,10 @@ import {
 } from '../domain/effective-rules';
 import { planCandidateMedia } from '../domain/candidate-media-planning';
 import { familyModalityOf } from './content-engine-review.service';
-import { familyImageAcquisitionOf } from '../domain/media-requirements';
+import {
+  expectsGameplayPicture,
+  familyImageAcquisitionOf,
+} from '../domain/media-requirements';
 import { CandidateMediaEnrichmentService } from './candidate-media-enrichment.service';
 import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import type { CandidateMediaSlot } from '../domain/candidate-media-plan';
@@ -681,6 +684,17 @@ export class ContentEngineOrchestratorService {
             draft: row.draft ?? {},
             context,
             ...(provenance.spec ? { generationSpec: provenance.spec } : {}),
+            // The judge runs before `planMedia` attaches the picture, so a
+            // picture question reaches it without one. Told so, it judges the
+            // card as it will be played instead of rejecting it as text-only.
+            media: {
+              picturePlanned:
+                expectsGameplayPicture({
+                  mechanicKey: job.mechanicKey,
+                  scopeKey: job.scopeKey,
+                  familyModality: familyModalityOf(row.authoring),
+                }) && !draftCarriesImage(row.draft),
+            },
           });
           await this.updateCandidate(job, String(row._id), {
             qualityEvaluation: result,
@@ -980,4 +994,18 @@ function acceptedAnswersOf(draft: unknown): string[] {
   return Array.isArray(answers)
     ? answers.filter((answer): answer is string => typeof answer === 'string')
     : [];
+}
+
+/** Whether the draft already carries an image asset (a re-judged candidate). */
+function draftCarriesImage(draft: unknown): boolean {
+  const assets = (draft as { media?: { assets?: unknown } } | null | undefined)
+    ?.media?.assets;
+  return (
+    Array.isArray(assets) &&
+    assets.some(
+      (asset) =>
+        typeof (asset as { url?: unknown } | null)?.url === 'string' &&
+        !!(asset as { url: string }).url.trim(),
+    )
+  );
 }
