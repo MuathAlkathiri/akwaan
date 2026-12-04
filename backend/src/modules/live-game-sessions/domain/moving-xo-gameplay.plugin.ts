@@ -8,6 +8,7 @@ import {
 } from './gameplay-mode.plugin';
 import { InteractionActorProjection } from './gameplay-interaction.plugin';
 import { LiveSessionDomainError } from './live-session.errors';
+import { resolutionRevealEndsAt } from './resolution-pacing';
 import {
   MOVING_XO_CELL_COUNT,
   MOVING_XO_MODE_KEY,
@@ -615,7 +616,13 @@ function handle(
             phase: 'placement',
             pendingMove: true,
             question: null,
-            deadlineAt: deadline(now, MOVING_XO_PLACEMENT_SECONDS),
+            // The placement window opens under the reveal card this answer
+            // just put up, so it starts when the card comes down: the room
+            // gets its full ten seconds of looking at the board.
+            deadlineAt: deadline(
+              resolutionRevealEndsAt(now),
+              MOVING_XO_PLACEMENT_SECONDS,
+            ),
             lastAnswerRevealJson,
           }),
         ),

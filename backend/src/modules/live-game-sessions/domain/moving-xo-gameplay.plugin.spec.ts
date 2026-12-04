@@ -11,6 +11,7 @@ import {
   MOVING_XO_TURN_ACTION,
   movingXoResult,
 } from './moving-xo-gameplay.plugin';
+import { RESOLUTION_REVEAL_MS } from './resolution-pacing';
 import {
   buildTeamRotations,
   createTeamActionAssignmentState,
@@ -128,7 +129,9 @@ describe('Moving XO plugin — answering', () => {
     expect(next.successfulMoveCount).toBe(0); // not until the placement commits
     expect(next.deadlineAt).toBe(
       new Date(
-        NOW.getTime() + MOVING_XO_PLACEMENT_SECONDS * 1000,
+        NOW.getTime() +
+          RESOLUTION_REVEAL_MS +
+          MOVING_XO_PLACEMENT_SECONDS * 1000,
       ).toISOString(),
     );
   });
@@ -621,6 +624,24 @@ describe('Moving XO plugin — both windows are server-owned', () => {
     expect(PLUGIN.command(MOVING_XO_COMMANDS.expirePlacement)).toBeDefined();
   });
 
+  it("moving-xo: the next question's deadline starts after the reveal beat", () => {
+    // A correct answer goes straight to the placement window, under the reveal
+    // card that answer put up. The ten seconds start when the card comes down.
+    const answered = state(
+      run(MOVING_XO_COMMANDS.answer, { answer: 'جورج قرداحي' }, runtime()),
+    );
+    const reveal = JSON.parse(String(answered.lastAnswerRevealJson)) as {
+      resolvedAt: string;
+    };
+    expect(answered.deadlineAt).toBe(
+      new Date(
+        Date.parse(reveal.resolvedAt) +
+          RESOLUTION_REVEAL_MS +
+          MOVING_XO_PLACEMENT_SECONDS * 1000,
+      ).toISOString(),
+    );
+  });
+
   it('arms the placement clock from the correct-answer commit, not a new checkpoint', () => {
     const answered = run(
       MOVING_XO_COMMANDS.answer,
@@ -630,7 +651,9 @@ describe('Moving XO plugin — both windows are server-owned', () => {
     expect(answered.phase).toBe('placement');
     expect(answered.deadlineAt).toBe(
       new Date(
-        NOW.getTime() + MOVING_XO_PLACEMENT_SECONDS * 1000,
+        NOW.getTime() +
+          RESOLUTION_REVEAL_MS +
+          MOVING_XO_PLACEMENT_SECONDS * 1000,
       ).toISOString(),
     );
     // No fresh Fair-Start checkpoint: the presentation is already activated.
