@@ -1,4 +1,6 @@
 import {
+  cardsFromImportFile,
+  importSummary,
   chooseGold,
   compareStored,
   parseImportOptions,
@@ -76,5 +78,46 @@ describe('FC card import plan', () => {
     expect(compareStored(original, { ...original, rating: 89 })).toBe(
       'changed',
     );
+  });
+
+  it('reads an import file written as a bare array', () => {
+    const one = card('1', 'fc27');
+    expect(cardsFromImportFile(JSON.stringify([one]))).toEqual([one]);
+  });
+
+  it('reads an import file that wraps its cards with provenance', () => {
+    // The Data role writes {edition, generated, note, cards, withheld} so the
+    // batch carries where it came from and what was deliberately left out.
+    const one = card('1', 'fc27');
+    const wrapped = JSON.stringify({
+      edition: 'fc27',
+      generated: '2026-12-03',
+      note: 'fut.gg-sourced (curl).',
+      cards: [one],
+      withheld: [{ cardId: 'fc27:9', reason: 'disputed rating' }],
+    });
+    expect(cardsFromImportFile(wrapped)).toEqual([one]);
+  });
+
+  it('refuses a file that carries no card list', () => {
+    expect(() => cardsFromImportFile(JSON.stringify({ edition: 'fc27' }))).toThrow(
+      'input file must contain an array',
+    );
+  });
+
+  it('counts the cards this run could not re-read, so the gap is on the record', () => {
+    const futwiz = card('1', 'fc27');
+    const futGg = {
+      ...card('2', 'fc27'),
+      source: 'https://www.fut.gg/players/241667-aitana-bonmati/27-241667/',
+    };
+
+    expect(importSummary([futwiz, futGg], [])).toEqual({
+      total: 2,
+      gold: 2,
+      icons: 0,
+      unaudited: 1,
+      blocked: [],
+    });
   });
 });

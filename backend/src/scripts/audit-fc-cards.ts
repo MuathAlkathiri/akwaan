@@ -147,13 +147,34 @@ export function readRenderedPlayerPage(
 }
 
 /** Re-fetches each selected player page; the audit never patches the input batch. */
+/**
+ * Whether this audit can re-read the page a card was taken from.
+ *
+ * The audit fetches the source and parses futwiz markup, so it speaks for
+ * futwiz pages only. A card recorded from elsewhere — fut.gg, for instance —
+ * is not a mismatch and not a fetch failure: it is outside what this check
+ * covers. Saying so is the point; a card silently counted as audited would
+ * claim a verification that never happened.
+ */
+export function isAuditableSource(source: string): boolean {
+  return /^https:\/\/www\.futwiz\.com\/fc2[67]\/player\//.test(source);
+}
+
+const auditableCard = (card: FcCardRecord): boolean =>
+  isAuditableSource(card.source);
+
+/** The cards this audit cannot speak for, so the caller can report them. */
+export function unauditableCards(cards: FcCardRecord[]): FcCardRecord[] {
+  return cards.filter((card) => !auditableCard(card));
+}
+
 export async function auditFcCards(
   cards: FcCardRecord[],
   reader: Pick<FutwizCardReader, 'playerPage'> = new FutwizCardReader(),
   size = 20,
 ): Promise<string[]> {
   const differences: string[] = [];
-  for (const card of auditSample(cards, size)) {
+  for (const card of auditSample(cards.filter(auditableCard), size)) {
     try {
       differences.push(
         ...auditDifferences(
