@@ -1,0 +1,3588 @@
+{
+ "edition": "fc27",
+ "generated": "2026-12-04",
+ "note": "Second import batch (first file fc27-gold-rare-import.json unchanged). cards = 55 missing 85+ golds (extra.origin=85plus-missing) + 17 golds withheld earlier for 4-5 alt positions, accepted as fut.gg shows them (extra.origin=alt-positions-accepted). Same shape/sources as batch 1. Sarriegi (2 versions) withheld; Kundananji x2 stays withheld in batch 1.",
+ "cards": [
+  {
+   "cardId": "fc27:202126",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "202126",
+   "nationId": "14",
+   "leagueId": "19",
+   "clubId": "21",
+   "name": "Kane",
+   "fullName": "Harry Kane",
+   "rating": 90,
+   "position": "ST",
+   "altPositions": [],
+   "stats": {
+    "pac": 62,
+    "sho": 94,
+    "pas": 83,
+    "dri": 82,
+    "def": 49,
+    "phy": 83
+   },
+   "playStyles": [
+    {
+     "key": "finesseshot",
+     "plus": true
+    }
+   ],
+   "skillMoves": 3,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/202126-harry-kane/27-202126/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/202126.png",
+    "flag": "fc27/flags/14.png",
+    "league": "fc27/leagues/19.png",
+    "club": "fc27/badges/21.png",
+    "playStyles": [
+     "fc25/playstyles/finesseshot.png"
+    ]
+   },
+   "extra": {
+    "club": "FC Bayern München",
+    "league": "Bundesliga",
+    "nation": "England",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:246219",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "246219",
+   "nationId": "82",
+   "leagueId": "2216",
+   "clubId": "10",
+   "name": "Shaw",
+   "fullName": "Khadija Shaw",
+   "rating": 90,
+   "position": "ST",
+   "altPositions": [],
+   "stats": {
+    "pac": 79,
+    "sho": 90,
+    "pas": 71,
+    "dri": 81,
+    "def": 42,
+    "phy": 88
+   },
+   "playStyles": [
+    {
+     "key": "enforcer",
+     "plus": true
+    }
+   ],
+   "skillMoves": 3,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/246219-khadija-shaw/27-246219/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/246219.png",
+    "flag": "fc27/flags/82.png",
+    "league": "fc27/leagues/2216.png",
+    "club": "fc27/badges/10.png",
+    "playStyles": [
+     "fc25/playstyles/enforcer.png"
+    ]
+   },
+   "extra": {
+    "club": "Manchester City",
+    "league": "Barclays Women’s Super League",
+    "nation": "Jamaica",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:232580",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "232580",
+   "nationId": "54",
+   "leagueId": "13",
+   "clubId": "1",
+   "name": "Gabriel",
+   "fullName": "Gabriel",
+   "rating": 89,
+   "position": "CB",
+   "altPositions": [],
+   "stats": {
+    "pac": 64,
+    "sho": 44,
+    "pas": 64,
+    "dri": 66,
+    "def": 91,
+    "phy": 84
+   },
+   "playStyles": [
+    {
+     "key": "block",
+     "plus": true
+    }
+   ],
+   "skillMoves": 2,
+   "weakFoot": 2,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/232580-gabriel/27-232580/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/232580.png",
+    "flag": "fc27/flags/54.png",
+    "league": "fc27/leagues/13.png",
+    "club": "fc27/badges/1.png",
+    "playStyles": [
+     "fc25/playstyles/block.png"
+    ]
+   },
+   "extra": {
+    "club": "Arsenal",
+    "league": "Premier League",
+    "nation": "Brazil",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:234378",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "234378",
+   "nationId": "14",
+   "leagueId": "13",
+   "clubId": "1",
+   "name": "Rice",
+   "fullName": "Declan Rice",
+   "rating": 88,
+   "position": "CDM",
+   "altPositions": [
+    "CM"
+   ],
+   "stats": {
+    "pac": 72,
+    "sho": 75,
+    "pas": 86,
+    "dri": 81,
+    "def": 85,
+    "phy": 84
+   },
+   "playStyles": [
+    {
+     "key": "relentless",
+     "plus": true
+    }
+   ],
+   "skillMoves": 3,
+   "weakFoot": 3,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/234378-declan-rice/27-234378/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/234378.png",
+    "flag": "fc27/flags/14.png",
+    "league": "fc27/leagues/13.png",
+    "club": "fc27/badges/1.png",
+    "playStyles": [
+     "fc25/playstyles/relentless.png"
+    ]
+   },
+   "extra": {
+    "club": "Arsenal",
+    "league": "Premier League",
+    "nation": "England",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:236479",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "236479",
+   "nationId": "45",
+   "leagueId": "2216",
+   "clubId": "132176",
+   "name": "Mapi Leon",
+   "fullName": "Mapi León",
+   "rating": 88,
+   "position": "CB",
+   "altPositions": [],
+   "stats": {
+    "pac": 77,
+    "sho": 68,
+    "pas": 80,
+    "dri": 77,
+    "def": 89,
+    "phy": 86
+   },
+   "playStyles": [
+    {
+     "key": "slidetackle",
+     "plus": true
+    }
+   ],
+   "skillMoves": 2,
+   "weakFoot": 3,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/236479-mapi-leon/27-236479/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/236479.png",
+    "flag": "fc27/flags/45.png",
+    "league": "fc27/leagues/2216.png",
+    "club": "fc27/badges/132176.png",
+    "playStyles": [
+     "fc25/playstyles/slidetackle.png"
+    ]
+   },
+   "extra": {
+    "club": "London City",
+    "league": "Barclays Women’s Super League",
+    "nation": "Spain",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:246669",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "246669",
+   "nationId": "14",
+   "leagueId": "13",
+   "clubId": "1",
+   "name": "Saka",
+   "fullName": "Bukayo Saka",
+   "rating": 87,
+   "position": "RW",
+   "altPositions": [
+    "RM"
+   ],
+   "stats": {
+    "pac": 79,
+    "sho": 82,
+    "pas": 85,
+    "dri": 87,
+    "def": 60,
+    "phy": 73
+   },
+   "playStyles": [
+    {
+     "key": "whippedpass",
+     "plus": true
+    }
+   ],
+   "skillMoves": 3,
+   "weakFoot": 4,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/246669-bukayo-saka/27-246669/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/246669.png",
+    "flag": "fc27/flags/14.png",
+    "league": "fc27/leagues/13.png",
+    "club": "fc27/badges/1.png",
+    "playStyles": [
+     "fc25/playstyles/whippedpass.png"
+    ]
+   },
+   "extra": {
+    "club": "Arsenal",
+    "league": "Premier League",
+    "nation": "England",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:213331",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "213331",
+   "nationId": "21",
+   "leagueId": "19",
+   "clubId": "21",
+   "name": "Tah",
+   "fullName": "Jonathan Tah",
+   "rating": 87,
+   "position": "CB",
+   "altPositions": [],
+   "stats": {
+    "pac": 62,
+    "sho": 38,
+    "pas": 60,
+    "dri": 63,
+    "def": 87,
+    "phy": 86
+   },
+   "playStyles": [],
+   "skillMoves": 2,
+   "weakFoot": 3,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/213331-jonathan-tah/27-213331/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/213331.png",
+    "flag": "fc27/flags/21.png",
+    "league": "fc27/leagues/19.png",
+    "club": "fc27/badges/21.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "FC Bayern München",
+    "league": "Bundesliga",
+    "nation": "Germany",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:239818",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "239818",
+   "nationId": "38",
+   "leagueId": "13",
+   "clubId": "10",
+   "name": "Ruben Dias",
+   "fullName": "Rúben Dias",
+   "rating": 87,
+   "position": "CB",
+   "altPositions": [],
+   "stats": {
+    "pac": 58,
+    "sho": 44,
+    "pas": 69,
+    "dri": 69,
+    "def": 87,
+    "phy": 83
+   },
+   "playStyles": [
+    {
+     "key": "bruiser",
+     "plus": true
+    }
+   ],
+   "skillMoves": 2,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/239818-ruben-dias/27-239818/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/239818.png",
+    "flag": "fc27/flags/38.png",
+    "league": "fc27/leagues/13.png",
+    "club": "fc27/badges/10.png",
+    "playStyles": [
+     "fc25/playstyles/bruiser.png"
+    ]
+   },
+   "extra": {
+    "club": "Manchester City",
+    "league": "Premier League",
+    "nation": "Portugal",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:237383",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "237383",
+   "nationId": "27",
+   "leagueId": "31",
+   "clubId": "131682",
+   "name": "Bastoni",
+   "fullName": "Alessandro Bastoni",
+   "rating": 86,
+   "position": "CB",
+   "altPositions": [],
+   "stats": {
+    "pac": 74,
+    "sho": 47,
+    "pas": 76,
+    "dri": 78,
+    "def": 86,
+    "phy": 82
+   },
+   "playStyles": [],
+   "skillMoves": 2,
+   "weakFoot": 2,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/237383-alessandro-bastoni/27-237383/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/237383.png",
+    "flag": "fc27/flags/27.png",
+    "league": "fc27/leagues/31.png",
+    "club": "fc27/badges/131682.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Lombardia FC",
+    "league": "Serie A Enilive",
+    "nation": "Italy",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:239580",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "239580",
+   "nationId": "54",
+   "leagueId": "31",
+   "clubId": "45",
+   "name": "Bremer",
+   "fullName": "Bremer",
+   "rating": 86,
+   "position": "CB",
+   "altPositions": [],
+   "stats": {
+    "pac": 85,
+    "sho": 52,
+    "pas": 59,
+    "dri": 68,
+    "def": 87,
+    "phy": 85
+   },
+   "playStyles": [
+    {
+     "key": "bruiser",
+     "plus": true
+    }
+   ],
+   "skillMoves": 2,
+   "weakFoot": 2,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/239580-bremer/27-239580/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/239580.png",
+    "flag": "fc27/flags/54.png",
+    "league": "fc27/leagues/31.png",
+    "club": "fc27/badges/45.png",
+    "playStyles": [
+     "fc25/playstyles/bruiser.png"
+    ]
+   },
+   "extra": {
+    "club": "Juventus FC",
+    "league": "Serie A Enilive",
+    "nation": "Brazil",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:247851",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "247851",
+   "nationId": "54",
+   "leagueId": "13",
+   "clubId": "1",
+   "name": "Bruno Guimaraes",
+   "fullName": "Bruno Guimarães",
+   "rating": 86,
+   "position": "CM",
+   "altPositions": [
+    "CDM"
+   ],
+   "stats": {
+    "pac": 59,
+    "sho": 75,
+    "pas": 85,
+    "dri": 84,
+    "def": 80,
+    "phy": 80
+   },
+   "playStyles": [],
+   "skillMoves": 3,
+   "weakFoot": 3,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/247851-bruno-guimaraes/27-247851/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/247851.png",
+    "flag": "fc27/flags/54.png",
+    "league": "fc27/leagues/13.png",
+    "club": "fc27/badges/1.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Arsenal",
+    "league": "Premier League",
+    "nation": "Brazil",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:239231",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "239231",
+   "nationId": "45",
+   "leagueId": "53",
+   "clubId": "243",
+   "name": "Cucurella",
+   "fullName": "Cucurella",
+   "rating": 86,
+   "position": "LB",
+   "altPositions": [],
+   "stats": {
+    "pac": 75,
+    "sho": 64,
+    "pas": 79,
+    "dri": 78,
+    "def": 84,
+    "phy": 78
+   },
+   "playStyles": [
+    {
+     "key": "jockey",
+     "plus": true
+    }
+   ],
+   "skillMoves": 3,
+   "weakFoot": 3,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/239231-cucurella/27-239231/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/239231.png",
+    "flag": "fc27/flags/45.png",
+    "league": "fc27/leagues/53.png",
+    "club": "fc27/badges/243.png",
+    "playStyles": [
+     "fc25/playstyles/jockey.png"
+    ]
+   },
+   "extra": {
+    "club": "Real Madrid",
+    "league": "LALIGA EA SPORTS",
+    "nation": "Spain",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:247090",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "247090",
+   "nationId": "52",
+   "leagueId": "13",
+   "clubId": "10",
+   "name": "Fernandez",
+   "fullName": "Enzo Fernández",
+   "rating": 86,
+   "position": "CM",
+   "altPositions": [
+    "CDM",
+    "CAM"
+   ],
+   "stats": {
+    "pac": 68,
+    "sho": 78,
+    "pas": 86,
+    "dri": 83,
+    "def": 74,
+    "phy": 76
+   },
+   "playStyles": [],
+   "skillMoves": 3,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/247090-enzo-fernandez/27-50578738/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/247090.png",
+    "flag": "fc27/flags/52.png",
+    "league": "fc27/leagues/13.png",
+    "club": "fc27/badges/10.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Manchester City",
+    "league": "Premier League",
+    "nation": "Argentina",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:226271",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "226271",
+   "nationId": "45",
+   "leagueId": "16",
+   "clubId": "73",
+   "name": "Fabian Ruiz",
+   "fullName": "Fabián Ruiz",
+   "rating": 86,
+   "position": "CM",
+   "altPositions": [
+    "CDM",
+    "CAM"
+   ],
+   "stats": {
+    "pac": 60,
+    "sho": 77,
+    "pas": 83,
+    "dri": 82,
+    "def": 77,
+    "phy": 73
+   },
+   "playStyles": [
+    {
+     "key": "tikitaka",
+     "plus": true
+    }
+   ],
+   "skillMoves": 3,
+   "weakFoot": 3,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/226271-fabian/27-226271/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/226271.png",
+    "flag": "fc27/flags/45.png",
+    "league": "fc27/leagues/16.png",
+    "club": "fc27/badges/73.png",
+    "playStyles": [
+     "fc25/playstyles/tikitaka.png"
+    ]
+   },
+   "extra": {
+    "club": "PSG",
+    "league": "Ligue 1 McDonald's",
+    "nation": "Spain",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:226268",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "226268",
+   "nationId": "27",
+   "leagueId": "31",
+   "clubId": "131682",
+   "name": "Dimarco",
+   "fullName": "Federico Dimarco",
+   "rating": 86,
+   "position": "LB",
+   "altPositions": [
+    "LM"
+   ],
+   "stats": {
+    "pac": 81,
+    "sho": 78,
+    "pas": 85,
+    "dri": 81,
+    "def": 80,
+    "phy": 74
+   },
+   "playStyles": [
+    {
+     "key": "whippedpass",
+     "plus": true
+    }
+   ],
+   "skillMoves": 3,
+   "weakFoot": 2,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/226268-federico-dimarco/27-226268/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/226268.png",
+    "flag": "fc27/flags/27.png",
+    "league": "fc27/leagues/31.png",
+    "club": "fc27/badges/131682.png",
+    "playStyles": [
+     "fc25/playstyles/whippedpass.png"
+    ]
+   },
+   "extra": {
+    "club": "Lombardia FC",
+    "league": "Serie A Enilive",
+    "nation": "Italy",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:265239",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "265239",
+   "nationId": "25",
+   "leagueId": "2216",
+   "clubId": "5",
+   "name": "McCabe",
+   "fullName": "Katie McCabe",
+   "rating": 86,
+   "position": "LB",
+   "altPositions": [
+    "LM"
+   ],
+   "stats": {
+    "pac": 79,
+    "sho": 81,
+    "pas": 82,
+    "dri": 83,
+    "def": 83,
+    "phy": 81
+   },
+   "playStyles": [],
+   "skillMoves": 4,
+   "weakFoot": 3,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/265239-katie-mccabe/27-265239/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/265239.png",
+    "flag": "fc27/flags/25.png",
+    "league": "fc27/leagues/2216.png",
+    "club": "fc27/badges/5.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Chelsea",
+    "league": "Barclays Women’s Super League",
+    "nation": "Republic of Ireland",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:231432",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "231432",
+   "nationId": "95",
+   "leagueId": "2221",
+   "clubId": "132698",
+   "name": "Heaps",
+   "fullName": "Lindsey Heaps",
+   "rating": 86,
+   "position": "CM",
+   "altPositions": [
+    "CDM",
+    "CAM",
+    "ST"
+   ],
+   "stats": {
+    "pac": 76,
+    "sho": 84,
+    "pas": 86,
+    "dri": 84,
+    "def": 64,
+    "phy": 80
+   },
+   "playStyles": [
+    {
+     "key": "tikitaka",
+     "plus": true
+    }
+   ],
+   "skillMoves": 4,
+   "weakFoot": 3,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/231432-lindsey-horan/27-231432/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/231432.png",
+    "flag": "fc27/flags/95.png",
+    "league": "fc27/leagues/2221.png",
+    "club": "fc27/badges/132698.png",
+    "playStyles": [
+     "fc25/playstyles/tikitaka.png"
+    ]
+   },
+   "extra": {
+    "club": "Denver Summit",
+    "league": "National Women's Soccer League",
+    "nation": "United States",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:246272",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "246272",
+   "nationId": "18",
+   "leagueId": "2218",
+   "clubId": "66",
+   "name": "Katoto",
+   "fullName": "Marie Katoto",
+   "rating": 86,
+   "position": "ST",
+   "altPositions": [
+    "CAM"
+   ],
+   "stats": {
+    "pac": 84,
+    "sho": 84,
+    "pas": 77,
+    "dri": 82,
+    "def": 39,
+    "phy": 75
+   },
+   "playStyles": [
+    {
+     "key": "finesseshot",
+     "plus": true
+    }
+   ],
+   "skillMoves": 4,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/246272-katoto/27-246272/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/246272.png",
+    "flag": "fc27/flags/18.png",
+    "league": "fc27/leagues/2218.png",
+    "club": "fc27/badges/66.png",
+    "playStyles": [
+     "fc25/playstyles/finesseshot.png"
+    ]
+   },
+   "extra": {
+    "club": "OL",
+    "league": "Arkema Première Ligue",
+    "nation": "France",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:222665",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "222665",
+   "nationId": "36",
+   "leagueId": "13",
+   "clubId": "1",
+   "name": "degaard",
+   "fullName": "Martin Ødegaard",
+   "rating": 86,
+   "position": "CM",
+   "altPositions": [
+    "CAM"
+   ],
+   "stats": {
+    "pac": 65,
+    "sho": 78,
+    "pas": 88,
+    "dri": 87,
+    "def": 66,
+    "phy": 63
+   },
+   "playStyles": [
+    {
+     "key": "incisivepass",
+     "plus": true
+    }
+   ],
+   "skillMoves": 5,
+   "weakFoot": 2,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/222665-martin-odegaard/27-222665/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/222665.png",
+    "flag": "fc27/flags/36.png",
+    "league": "fc27/leagues/13.png",
+    "club": "fc27/badges/1.png",
+    "playStyles": [
+     "fc25/playstyles/incisivepass.png"
+    ]
+   },
+   "extra": {
+    "club": "Arsenal",
+    "league": "Premier League",
+    "nation": "Norway",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:256079",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "256079",
+   "nationId": "57",
+   "leagueId": "13",
+   "clubId": "5",
+   "name": "Caicedo",
+   "fullName": "Moisés Caicedo",
+   "rating": 86,
+   "position": "CDM",
+   "altPositions": [
+    "CM"
+   ],
+   "stats": {
+    "pac": 69,
+    "sho": 68,
+    "pas": 77,
+    "dri": 81,
+    "def": 84,
+    "phy": 82
+   },
+   "playStyles": [
+    {
+     "key": "intercept",
+     "plus": true
+    }
+   ],
+   "skillMoves": 3,
+   "weakFoot": 3,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/256079-moises-caicedo/27-256079/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/256079.png",
+    "flag": "fc27/flags/57.png",
+    "league": "fc27/leagues/13.png",
+    "club": "fc27/badges/5.png",
+    "playStyles": [
+     "fc25/playstyles/intercept.png"
+    ]
+   },
+   "extra": {
+    "club": "Chelsea",
+    "league": "Premier League",
+    "nation": "Ecuador",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:278046",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "278046",
+   "nationId": "45",
+   "leagueId": "53",
+   "clubId": "241",
+   "name": "Pau Cubarsi",
+   "fullName": "Pau Cubarsí",
+   "rating": 86,
+   "position": "CB",
+   "altPositions": [],
+   "stats": {
+    "pac": 78,
+    "sho": 44,
+    "pas": 69,
+    "dri": 77,
+    "def": 85,
+    "phy": 81
+   },
+   "playStyles": [
+    {
+     "key": "pingedpass",
+     "plus": true
+    }
+   ],
+   "skillMoves": 2,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/278046-pau-cubarsi-paredes-pau-cubarsi/27-278046/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/278046.png",
+    "flag": "fc27/flags/45.png",
+    "league": "fc27/leagues/53.png",
+    "club": "fc27/badges/241.png",
+    "playStyles": [
+     "fc25/playstyles/pingedpass.png"
+    ]
+   },
+   "extra": {
+    "club": "FC Barcelona",
+    "league": "LALIGA EA SPORTS",
+    "nation": "Spain",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:237238",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "237238",
+   "nationId": "42",
+   "leagueId": "31",
+   "clubId": "48",
+   "name": "McTominay",
+   "fullName": "Scott McTominay",
+   "rating": 86,
+   "position": "CM",
+   "altPositions": [
+    "CDM",
+    "CAM"
+   ],
+   "stats": {
+    "pac": 80,
+    "sho": 83,
+    "pas": 77,
+    "dri": 82,
+    "def": 80,
+    "phy": 86
+   },
+   "playStyles": [],
+   "skillMoves": 3,
+   "weakFoot": 3,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/237238-scott-mctominay/27-237238/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/237238.png",
+    "flag": "fc27/flags/42.png",
+    "league": "fc27/leagues/31.png",
+    "club": "fc27/badges/48.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "SSC Napoli",
+    "league": "Serie A Enilive",
+    "nation": "Scotland",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:241651",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "241651",
+   "nationId": "46",
+   "leagueId": "13",
+   "clubId": "1",
+   "name": "Gyokeres",
+   "fullName": "Viktor Gyökeres",
+   "rating": 86,
+   "position": "ST",
+   "altPositions": [],
+   "stats": {
+    "pac": 81,
+    "sho": 87,
+    "pas": 72,
+    "dri": 78,
+    "def": 44,
+    "phy": 87
+   },
+   "playStyles": [],
+   "skillMoves": 3,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/241651-viktor-gyokeres/27-241651/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/241651.png",
+    "flag": "fc27/flags/46.png",
+    "league": "fc27/leagues/13.png",
+    "club": "fc27/badges/1.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Arsenal",
+    "league": "Premier League",
+    "nation": "Sweden",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:227310",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "227310",
+   "nationId": "36",
+   "leagueId": "2218",
+   "clubId": "66",
+   "name": "Hegerberg",
+   "fullName": "Ada Hegerberg",
+   "rating": 85,
+   "position": "ST",
+   "altPositions": [
+    "CAM"
+   ],
+   "stats": {
+    "pac": 71,
+    "sho": 85,
+    "pas": 76,
+    "dri": 82,
+    "def": 39,
+    "phy": 79
+   },
+   "playStyles": [
+    {
+     "key": "precisionheader",
+     "plus": true
+    }
+   ],
+   "skillMoves": 4,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/227310-ada-martine-stolsmo-hegerberg/27-227310/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/227310.png",
+    "flag": "fc27/flags/36.png",
+    "league": "fc27/leagues/2218.png",
+    "club": "fc27/badges/66.png",
+    "playStyles": [
+     "fc25/playstyles/precisionheader.png"
+    ]
+   },
+   "extra": {
+    "club": "OL",
+    "league": "Arkema Première Ligue",
+    "nation": "Norway",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:227254",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "227254",
+   "nationId": "14",
+   "leagueId": "2216",
+   "clubId": "10",
+   "name": "Greenwood",
+   "fullName": "Alex Greenwood",
+   "rating": 85,
+   "position": "LB",
+   "altPositions": [
+    "CB",
+    "CM"
+   ],
+   "stats": {
+    "pac": 72,
+    "sho": 65,
+    "pas": 79,
+    "dri": 73,
+    "def": 85,
+    "phy": 82
+   },
+   "playStyles": [],
+   "skillMoves": 2,
+   "weakFoot": 3,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/227254-alex-greenwood/27-227254/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/227254.png",
+    "flag": "fc27/flags/14.png",
+    "league": "fc27/leagues/2216.png",
+    "club": "fc27/badges/10.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Manchester City",
+    "league": "Barclays Women’s Super League",
+    "nation": "England",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:241236",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "241236",
+   "nationId": "117",
+   "leagueId": "13",
+   "clubId": "10",
+   "name": "Semenyo",
+   "fullName": "Antoine Semenyo",
+   "rating": 85,
+   "position": "RW",
+   "altPositions": [
+    "RM",
+    "LM",
+    "LW"
+   ],
+   "stats": {
+    "pac": 82,
+    "sho": 85,
+    "pas": 79,
+    "dri": 84,
+    "def": 46,
+    "phy": 80
+   },
+   "playStyles": [],
+   "skillMoves": 3,
+   "weakFoot": 5,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/241236-antoine-semenyo/27-241236/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/241236.png",
+    "flag": "fc27/flags/117.png",
+    "league": "fc27/leagues/13.png",
+    "club": "fc27/badges/10.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Manchester City",
+    "league": "Premier League",
+    "nation": "Ghana",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:227110",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "227110",
+   "nationId": "195",
+   "leagueId": "2216",
+   "clubId": "1",
+   "name": "Foord",
+   "fullName": "Caitlin Foord",
+   "rating": 85,
+   "position": "LM",
+   "altPositions": [
+    "LW"
+   ],
+   "stats": {
+    "pac": 87,
+    "sho": 77,
+    "pas": 79,
+    "dri": 84,
+    "def": 45,
+    "phy": 70
+   },
+   "playStyles": [],
+   "skillMoves": 4,
+   "weakFoot": 3,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/227110-caitlin-foord/27-227110/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/227110.png",
+    "flag": "fc27/flags/195.png",
+    "league": "fc27/leagues/2216.png",
+    "club": "fc27/badges/1.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Arsenal",
+    "league": "Barclays Women’s Super League",
+    "nation": "Australia",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:257534",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "257534",
+   "nationId": "14",
+   "leagueId": "13",
+   "clubId": "5",
+   "name": "Palmer",
+   "fullName": "Cole Palmer",
+   "rating": 85,
+   "position": "CAM",
+   "altPositions": [
+    "RM",
+    "CM",
+    "RW"
+   ],
+   "stats": {
+    "pac": 75,
+    "sho": 83,
+    "pas": 85,
+    "dri": 85,
+    "def": 50,
+    "phy": 64
+   },
+   "playStyles": [],
+   "skillMoves": 4,
+   "weakFoot": 3,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/257534-cole-palmer/27-257534/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/257534.png",
+    "flag": "fc27/flags/14.png",
+    "league": "fc27/leagues/13.png",
+    "club": "fc27/badges/5.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Chelsea",
+    "league": "Premier League",
+    "nation": "England",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:244176",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "244176",
+   "nationId": "21",
+   "leagueId": "19",
+   "clubId": "36",
+   "name": "Undav",
+   "fullName": "Deniz Undav",
+   "rating": 85,
+   "position": "ST",
+   "altPositions": [
+    "CAM"
+   ],
+   "stats": {
+    "pac": 67,
+    "sho": 86,
+    "pas": 76,
+    "dri": 83,
+    "def": 33,
+    "phy": 81
+   },
+   "playStyles": [],
+   "skillMoves": 3,
+   "weakFoot": 5,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/244176-deniz-undav/27-244176/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/244176.png",
+    "flag": "fc27/flags/21.png",
+    "league": "fc27/leagues/19.png",
+    "club": "fc27/badges/36.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "VfB Stuttgart",
+    "league": "Bundesliga",
+    "nation": "Germany",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:240030",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "240030",
+   "nationId": "195",
+   "leagueId": "2216",
+   "clubId": "5",
+   "name": "Carpenter",
+   "fullName": "Ellie Carpenter",
+   "rating": 85,
+   "position": "RB",
+   "altPositions": [
+    "RM"
+   ],
+   "stats": {
+    "pac": 85,
+    "sho": 51,
+    "pas": 79,
+    "dri": 77,
+    "def": 80,
+    "phy": 83
+   },
+   "playStyles": [],
+   "skillMoves": 3,
+   "weakFoot": 3,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/240030-ellie-carpenter/27-240030/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/240030.png",
+    "flag": "fc27/flags/195.png",
+    "league": "fc27/leagues/2216.png",
+    "club": "fc27/badges/5.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Chelsea",
+    "league": "Barclays Women’s Super League",
+    "nation": "Australia",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:248343",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "248343",
+   "nationId": "95",
+   "leagueId": "2216",
+   "clubId": "1",
+   "name": "Fox",
+   "fullName": "Emily Fox",
+   "rating": 85,
+   "position": "RB",
+   "altPositions": [
+    "RM"
+   ],
+   "stats": {
+    "pac": 80,
+    "sho": 47,
+    "pas": 71,
+    "dri": 79,
+    "def": 81,
+    "phy": 74
+   },
+   "playStyles": [],
+   "skillMoves": 3,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/248343-emily-fox/27-248343/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/248343.png",
+    "flag": "fc27/flags/95.png",
+    "league": "fc27/leagues/2216.png",
+    "club": "fc27/badges/1.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Arsenal",
+    "league": "Barclays Women’s Super League",
+    "nation": "United States",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:277179",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "277179",
+   "nationId": "45",
+   "leagueId": "53",
+   "clubId": "241",
+   "name": "Fermin",
+   "fullName": "Fermín",
+   "rating": 85,
+   "position": "CAM",
+   "altPositions": [
+    "CM",
+    "LM"
+   ],
+   "stats": {
+    "pac": 81,
+    "sho": 84,
+    "pas": 80,
+    "dri": 84,
+    "def": 63,
+    "phy": 72
+   },
+   "playStyles": [],
+   "skillMoves": 3,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/277179-fermin-lopez-marin-fermin/27-277179/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/277179.png",
+    "flag": "fc27/flags/45.png",
+    "league": "fc27/leagues/53.png",
+    "club": "fc27/badges/241.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "FC Barcelona",
+    "league": "LALIGA EA SPORTS",
+    "nation": "Spain",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:199503",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "199503",
+   "nationId": "47",
+   "leagueId": "13",
+   "clubId": "106",
+   "name": "Xhaka",
+   "fullName": "Granit Xhaka",
+   "rating": 85,
+   "position": "CDM",
+   "altPositions": [
+    "CM"
+   ],
+   "stats": {
+    "pac": 45,
+    "sho": 75,
+    "pas": 85,
+    "dri": 74,
+    "def": 78,
+    "phy": 81
+   },
+   "playStyles": [
+    {
+     "key": "longballpass",
+     "plus": true
+    }
+   ],
+   "skillMoves": 3,
+   "weakFoot": 3,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/199503-granit-xhaka/27-199503/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/199503.png",
+    "flag": "fc27/flags/47.png",
+    "league": "fc27/leagues/13.png",
+    "club": "fc27/badges/106.png",
+    "playStyles": [
+     "fc25/playstyles/longballpass.png"
+    ]
+   },
+   "extra": {
+    "club": "Sunderland",
+    "league": "Premier League",
+    "nation": "Switzerland",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:210035",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "210035",
+   "nationId": "45",
+   "leagueId": "53",
+   "clubId": "240",
+   "name": "Grimaldo",
+   "fullName": "Grimaldo",
+   "rating": 85,
+   "position": "LM",
+   "altPositions": [
+    "LB",
+    "CAM"
+   ],
+   "stats": {
+    "pac": 73,
+    "sho": 77,
+    "pas": 87,
+    "dri": 85,
+    "def": 72,
+    "phy": 65
+   },
+   "playStyles": [
+    {
+     "key": "deadball",
+     "plus": true
+    }
+   ],
+   "skillMoves": 4,
+   "weakFoot": 2,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/210035-grimaldo/27-210035/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/210035.png",
+    "flag": "fc27/flags/45.png",
+    "league": "fc27/leagues/53.png",
+    "club": "fc27/badges/240.png",
+    "playStyles": [
+     "fc25/playstyles/deadball.png"
+    ]
+   },
+   "extra": {
+    "club": "Atlético de Madrid",
+    "league": "LALIGA EA SPORTS",
+    "nation": "Spain",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:208128",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "208128",
+   "nationId": "48",
+   "leagueId": "31",
+   "clubId": "131682",
+   "name": "Calhanoglu",
+   "fullName": "Hakan Çalhanoğlu",
+   "rating": 85,
+   "position": "CDM",
+   "altPositions": [
+    "CM"
+   ],
+   "stats": {
+    "pac": 68,
+    "sho": 81,
+    "pas": 85,
+    "dri": 82,
+    "def": 81,
+    "phy": 68
+   },
+   "playStyles": [
+    {
+     "key": "tikitaka",
+     "plus": true
+    }
+   ],
+   "skillMoves": 3,
+   "weakFoot": 5,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/208128-hakan-calhanoglu/27-208128/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/208128.png",
+    "flag": "fc27/flags/48.png",
+    "league": "fc27/leagues/31.png",
+    "club": "fc27/badges/131682.png",
+    "playStyles": [
+     "fc25/playstyles/tikitaka.png"
+    ]
+   },
+   "extra": {
+    "club": "Lombardia FC",
+    "league": "Serie A Enilive",
+    "nation": "Türkiye",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:257289",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "257289",
+   "nationId": "18",
+   "leagueId": "13",
+   "clubId": "9",
+   "name": "Ekitike",
+   "fullName": "Hugo Ekitiké",
+   "rating": 85,
+   "position": "ST",
+   "altPositions": [
+    "CAM"
+   ],
+   "stats": {
+    "pac": 86,
+    "sho": 83,
+    "pas": 72,
+    "dri": 84,
+    "def": 33,
+    "phy": 73
+   },
+   "playStyles": [],
+   "skillMoves": 4,
+   "weakFoot": 3,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/257289-hugo-ekitike/27-257289/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/257289.png",
+    "flag": "fc27/flags/18.png",
+    "league": "fc27/leagues/13.png",
+    "club": "fc27/badges/9.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Liverpool",
+    "league": "Premier League",
+    "nation": "France",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:265340",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "265340",
+   "nationId": "14",
+   "leagueId": "2216",
+   "clubId": "11",
+   "name": "Park",
+   "fullName": "Jess Park",
+   "rating": 85,
+   "position": "RM",
+   "altPositions": [
+    "RW"
+   ],
+   "stats": {
+    "pac": 83,
+    "sho": 76,
+    "pas": 80,
+    "dri": 87,
+    "def": 64,
+    "phy": 65
+   },
+   "playStyles": [],
+   "skillMoves": 4,
+   "weakFoot": 3,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/265340-jess-park/27-265340/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/265340.png",
+    "flag": "fc27/flags/14.png",
+    "league": "fc27/leagues/2216.png",
+    "club": "fc27/badges/11.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Man Utd",
+    "league": "Barclays Women’s Super League",
+    "nation": "England",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:240714",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "240714",
+   "nationId": "34",
+   "leagueId": "2229",
+   "clubId": "1908",
+   "name": "Roord",
+   "fullName": "Jill Roord",
+   "rating": 85,
+   "position": "CM",
+   "altPositions": [
+    "CAM"
+   ],
+   "stats": {
+    "pac": 75,
+    "sho": 83,
+    "pas": 85,
+    "dri": 84,
+    "def": 65,
+    "phy": 74
+   },
+   "playStyles": [],
+   "skillMoves": 4,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/240714-jill-roord/27-240714/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/240714.png",
+    "flag": "fc27/flags/34.png",
+    "league": "fc27/leagues/2229.png",
+    "club": "fc27/badges/1908.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "FC Twente",
+    "league": "Nederland Vrouwen Liga",
+    "nation": "Netherlands",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:251517",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "251517",
+   "nationId": "10",
+   "leagueId": "13",
+   "clubId": "10",
+   "name": "Gvardiol",
+   "fullName": "Joško Gvardiol",
+   "rating": 85,
+   "position": "CB",
+   "altPositions": [
+    "LB"
+   ],
+   "stats": {
+    "pac": 78,
+    "sho": 70,
+    "pas": 76,
+    "dri": 77,
+    "def": 85,
+    "phy": 82
+   },
+   "playStyles": [],
+   "skillMoves": 3,
+   "weakFoot": 5,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/251517-josko-gvardiol/27-251517/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/251517.png",
+    "flag": "fc27/flags/10.png",
+    "league": "fc27/leagues/13.png",
+    "club": "fc27/badges/10.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Manchester City",
+    "league": "Premier League",
+    "nation": "Croatia",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:241486",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "241486",
+   "nationId": "18",
+   "leagueId": "53",
+   "clubId": "241",
+   "name": "Kounde",
+   "fullName": "Jules Koundé",
+   "rating": 85,
+   "position": "RB",
+   "altPositions": [
+    "CB",
+    "RM"
+   ],
+   "stats": {
+    "pac": 82,
+    "sho": 53,
+    "pas": 74,
+    "dri": 78,
+    "def": 83,
+    "phy": 83
+   },
+   "playStyles": [],
+   "skillMoves": 3,
+   "weakFoot": 3,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/241486-jules-kounde/27-241486/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/241486.png",
+    "flag": "fc27/flags/18.png",
+    "league": "fc27/leagues/53.png",
+    "club": "fc27/badges/241.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "FC Barcelona",
+    "league": "LALIGA EA SPORTS",
+    "nation": "France",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:242830",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "242830",
+   "nationId": "14",
+   "leagueId": "2216",
+   "clubId": "5",
+   "name": "Walsh",
+   "fullName": "Keira Walsh",
+   "rating": 85,
+   "position": "CDM",
+   "altPositions": [
+    "CM"
+   ],
+   "stats": {
+    "pac": 66,
+    "sho": 46,
+    "pas": 81,
+    "dri": 79,
+    "def": 79,
+    "phy": 76
+   },
+   "playStyles": [
+    {
+     "key": "pingedpass",
+     "plus": true
+    }
+   ],
+   "skillMoves": 3,
+   "weakFoot": 3,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/242830-keira-walsh/27-242830/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/242830.png",
+    "flag": "fc27/flags/14.png",
+    "league": "fc27/leagues/2216.png",
+    "club": "fc27/badges/5.png",
+    "playStyles": [
+     "fc25/playstyles/pingedpass.png"
+    ]
+   },
+   "extra": {
+    "club": "Chelsea",
+    "league": "Barclays Women’s Super League",
+    "nation": "England",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:267234",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "267234",
+   "nationId": "54",
+   "leagueId": "2222",
+   "clubId": "241",
+   "name": "Kerolin Nicoli",
+   "fullName": "Kerolin Nicoli",
+   "rating": 85,
+   "position": "RM",
+   "altPositions": [
+    "CAM",
+    "RW",
+    "ST"
+   ],
+   "stats": {
+    "pac": 85,
+    "sho": 78,
+    "pas": 81,
+    "dri": 84,
+    "def": 43,
+    "phy": 77
+   },
+   "playStyles": [],
+   "skillMoves": 4,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/267234-kerolin-nicoli/27-267234/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/267234.png",
+    "flag": "fc27/flags/54.png",
+    "league": "fc27/leagues/2222.png",
+    "club": "fc27/badges/241.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "FC Barcelona",
+    "league": "Liga F",
+    "nation": "Brazil",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:264875",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "264875",
+   "nationId": "34",
+   "leagueId": "2216",
+   "clubId": "10",
+   "name": "Casparij",
+   "fullName": "Kerstin Casparij",
+   "rating": 85,
+   "position": "RB",
+   "altPositions": [
+    "RM"
+   ],
+   "stats": {
+    "pac": 80,
+    "sho": 58,
+    "pas": 73,
+    "dri": 76,
+    "def": 83,
+    "phy": 71
+   },
+   "playStyles": [],
+   "skillMoves": 3,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/264875-kerstin-casparij/27-264875/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/264875.png",
+    "flag": "fc27/flags/34.png",
+    "league": "fc27/leagues/2216.png",
+    "club": "fc27/badges/10.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Manchester City",
+    "league": "Barclays Women’s Super League",
+    "nation": "Netherlands",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:192985",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "192985",
+   "nationId": "7",
+   "leagueId": "31",
+   "clubId": "48",
+   "name": "De Bruyne",
+   "fullName": "Kevin De Bruyne",
+   "rating": 85,
+   "position": "CAM",
+   "altPositions": [
+    "CM"
+   ],
+   "stats": {
+    "pac": 59,
+    "sho": 82,
+    "pas": 89,
+    "dri": 84,
+    "def": 66,
+    "phy": 67
+   },
+   "playStyles": [
+    {
+     "key": "incisivepass",
+     "plus": true
+    }
+   ],
+   "skillMoves": 4,
+   "weakFoot": 5,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/192985-kevin-de-bruyne/27-192985/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/192985.png",
+    "flag": "fc27/flags/7.png",
+    "league": "fc27/leagues/31.png",
+    "club": "fc27/badges/48.png",
+    "playStyles": [
+     "fc25/playstyles/incisivepass.png"
+    ]
+   },
+   "extra": {
+    "club": "SSC Napoli",
+    "league": "Serie A Enilive",
+    "nation": "Belgium",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:244302",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "244302",
+   "nationId": "21",
+   "leagueId": "2216",
+   "clubId": "11",
+   "name": "Schuller",
+   "fullName": "Lea Schüller",
+   "rating": 85,
+   "position": "ST",
+   "altPositions": [
+    "CAM"
+   ],
+   "stats": {
+    "pac": 88,
+    "sho": 82,
+    "pas": 71,
+    "dri": 82,
+    "def": 33,
+    "phy": 73
+   },
+   "playStyles": [],
+   "skillMoves": 3,
+   "weakFoot": 3,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/244302-lea-schuller/27-244302/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/244302.png",
+    "flag": "fc27/flags/21.png",
+    "league": "fc27/leagues/2216.png",
+    "club": "fc27/badges/11.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Man Utd",
+    "league": "Barclays Women’s Super League",
+    "nation": "Germany",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:246426",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "246426",
+   "nationId": "14",
+   "leagueId": "2216",
+   "clubId": "1",
+   "name": "Williamson",
+   "fullName": "Leah Williamson",
+   "rating": 85,
+   "position": "CB",
+   "altPositions": [],
+   "stats": {
+    "pac": 75,
+    "sho": 48,
+    "pas": 73,
+    "dri": 73,
+    "def": 86,
+    "phy": 78
+   },
+   "playStyles": [],
+   "skillMoves": 3,
+   "weakFoot": 3,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/246426-leah-cathrine-williamson/27-246426/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/246426.png",
+    "flag": "fc27/flags/14.png",
+    "league": "fc27/leagues/2216.png",
+    "club": "fc27/badges/1.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Arsenal",
+    "league": "Barclays Women’s Super League",
+    "nation": "England",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:227246",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "227246",
+   "nationId": "14",
+   "leagueId": "2216",
+   "clubId": "5",
+   "name": "Bronze",
+   "fullName": "Lucy Bronze",
+   "rating": 85,
+   "position": "RB",
+   "altPositions": [
+    "CB",
+    "RM"
+   ],
+   "stats": {
+    "pac": 71,
+    "sho": 68,
+    "pas": 81,
+    "dri": 80,
+    "def": 85,
+    "phy": 87
+   },
+   "playStyles": [
+    {
+     "key": "jockey",
+     "plus": true
+    }
+   ],
+   "skillMoves": 3,
+   "weakFoot": 3,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/227246-lucy-bronze/27-227246/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/227246.png",
+    "flag": "fc27/flags/14.png",
+    "league": "fc27/leagues/2216.png",
+    "club": "fc27/badges/5.png",
+    "playStyles": [
+     "fc25/playstyles/jockey.png"
+    ]
+   },
+   "extra": {
+    "club": "Chelsea",
+    "league": "Barclays Women’s Super League",
+    "nation": "England",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:177003",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "177003",
+   "nationId": "10",
+   "leagueId": "31",
+   "clubId": "131681",
+   "name": "Modric",
+   "fullName": "Luka Modrić",
+   "rating": 85,
+   "position": "CM",
+   "altPositions": [
+    "CDM",
+    "CAM"
+   ],
+   "stats": {
+    "pac": 65,
+    "sho": 75,
+    "pas": 87,
+    "dri": 86,
+    "def": 73,
+    "phy": 59
+   },
+   "playStyles": [
+    {
+     "key": "inventive",
+     "plus": true
+    }
+   ],
+   "skillMoves": 4,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/177003-luka-modric/27-177003/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/177003.png",
+    "flag": "fc27/flags/10.png",
+    "league": "fc27/leagues/31.png",
+    "club": "fc27/badges/131681.png",
+    "playStyles": [
+     "fc25/playstyles/inventive.png"
+    ]
+   },
+   "extra": {
+    "club": "Milano FC",
+    "league": "Serie A Enilive",
+    "nation": "Croatia",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:232073",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "232073",
+   "nationId": "95",
+   "leagueId": "2221",
+   "clubId": "116305",
+   "name": "Swanson",
+   "fullName": "Mallory Swanson",
+   "rating": 85,
+   "position": "LM",
+   "altPositions": [
+    "CAM",
+    "ST",
+    "LW"
+   ],
+   "stats": {
+    "pac": 84,
+    "sho": 80,
+    "pas": 82,
+    "dri": 83,
+    "def": 42,
+    "phy": 58
+   },
+   "playStyles": [],
+   "skillMoves": 4,
+   "weakFoot": 5,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/232073-mallory-swanson/27-232073/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/232073.png",
+    "flag": "fc27/flags/95.png",
+    "league": "fc27/leagues/2221.png",
+    "club": "fc27/badges/116305.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Chicago Stars FC",
+    "league": "National Women's Soccer League",
+    "nation": "United States",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:241159",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "241159",
+   "nationId": "14",
+   "leagueId": "13",
+   "clubId": "10",
+   "name": "Guehi",
+   "fullName": "Marc Guéhi",
+   "rating": 85,
+   "position": "CB",
+   "altPositions": [],
+   "stats": {
+    "pac": 69,
+    "sho": 46,
+    "pas": 70,
+    "dri": 72,
+    "def": 85,
+    "phy": 82
+   },
+   "playStyles": [
+    {
+     "key": "intercept",
+     "plus": true
+    }
+   ],
+   "skillMoves": 2,
+   "weakFoot": 5,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/241159-marc-guehi/27-241159/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/241159.png",
+    "flag": "fc27/flags/14.png",
+    "league": "fc27/leagues/13.png",
+    "club": "fc27/badges/10.png",
+    "playStyles": [
+     "fc25/playstyles/intercept.png"
+    ]
+   },
+   "extra": {
+    "club": "Manchester City",
+    "league": "Premier League",
+    "nation": "England",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:228093",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "228093",
+   "nationId": "18",
+   "leagueId": "31",
+   "clubId": "131682",
+   "name": "Thuram",
+   "fullName": "Marcus Thuram",
+   "rating": 85,
+   "position": "ST",
+   "altPositions": [],
+   "stats": {
+    "pac": 86,
+    "sho": 83,
+    "pas": 75,
+    "dri": 81,
+    "def": 50,
+    "phy": 81
+   },
+   "playStyles": [],
+   "skillMoves": 3,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/228093-marcus-thuram/27-228093/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/228093.png",
+    "flag": "fc27/flags/18.png",
+    "league": "fc27/leagues/31.png",
+    "club": "fc27/badges/131682.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Lombardia FC",
+    "league": "Serie A Enilive",
+    "nation": "France",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:227125",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "227125",
+   "nationId": "195",
+   "leagueId": "2221",
+   "clubId": "116310",
+   "name": "Kerr",
+   "fullName": "Sam Kerr",
+   "rating": 85,
+   "position": "ST",
+   "altPositions": [],
+   "stats": {
+    "pac": 79,
+    "sho": 85,
+    "pas": 74,
+    "dri": 86,
+    "def": 41,
+    "phy": 80
+   },
+   "playStyles": [
+    {
+     "key": "acrobatic",
+     "plus": true
+    }
+   ],
+   "skillMoves": 4,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/227125-samantha-may-kerr/27-227125/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/227125.png",
+    "flag": "fc27/flags/195.png",
+    "league": "fc27/leagues/2221.png",
+    "club": "fc27/badges/116310.png",
+    "playStyles": [
+     "fc25/playstyles/acrobatic.png"
+    ]
+   },
+   "extra": {
+    "club": "Gotham FC",
+    "league": "National Women's Soccer League",
+    "nation": "Australia",
+    "gender": "female",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:215441",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "215441",
+   "nationId": "118",
+   "leagueId": "19",
+   "clubId": "22",
+   "name": "Guirassy",
+   "fullName": "Serhou Guirassy",
+   "rating": 85,
+   "position": "ST",
+   "altPositions": [],
+   "stats": {
+    "pac": 72,
+    "sho": 85,
+    "pas": 75,
+    "dri": 81,
+    "def": 45,
+    "phy": 83
+   },
+   "playStyles": [
+    {
+     "key": "precisionheader",
+     "plus": true
+    }
+   ],
+   "skillMoves": 3,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/215441-serhou-guirassy/27-215441/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/215441.png",
+    "flag": "fc27/flags/118.png",
+    "league": "fc27/leagues/19.png",
+    "club": "fc27/badges/22.png",
+    "playStyles": [
+     "fc25/playstyles/precisionheader.png"
+    ]
+   },
+   "extra": {
+    "club": "Borussia Dortmund",
+    "league": "Bundesliga",
+    "nation": "Guinea",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:232293",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "232293",
+   "nationId": "133",
+   "leagueId": "68",
+   "clubId": "325",
+   "name": "Osimhen",
+   "fullName": "Victor Osimhen",
+   "rating": 85,
+   "position": "ST",
+   "altPositions": [],
+   "stats": {
+    "pac": 89,
+    "sho": 84,
+    "pas": 65,
+    "dri": 78,
+    "def": 51,
+    "phy": 86
+   },
+   "playStyles": [],
+   "skillMoves": 3,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/232293-victor-osimhen/27-232293/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/232293.png",
+    "flag": "fc27/flags/133.png",
+    "league": "fc27/leagues/68.png",
+    "club": "fc27/badges/325.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Galatasaray",
+    "league": "Trendyol Süper Lig",
+    "nation": "Nigeria",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:216393",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "216393",
+   "nationId": "7",
+   "leagueId": "13",
+   "clubId": "11",
+   "name": "Tielemans",
+   "fullName": "Youri Tielemans",
+   "rating": 85,
+   "position": "CM",
+   "altPositions": [
+    "CDM",
+    "CAM"
+   ],
+   "stats": {
+    "pac": 53,
+    "sho": 79,
+    "pas": 85,
+    "dri": 80,
+    "def": 76,
+    "phy": 70
+   },
+   "playStyles": [
+    {
+     "key": "pingedpass",
+     "plus": true
+    }
+   ],
+   "skillMoves": 4,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/216393-youri-tielemans/27-216393/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/216393.png",
+    "flag": "fc27/flags/7.png",
+    "league": "fc27/leagues/13.png",
+    "club": "fc27/badges/11.png",
+    "playStyles": [
+     "fc25/playstyles/pingedpass.png"
+    ]
+   },
+   "extra": {
+    "club": "Man Utd",
+    "league": "Premier League",
+    "nation": "Belgium",
+    "gender": "male",
+    "origin": "85plus-missing"
+   }
+  },
+  {
+   "cardId": "fc27:252371",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "252371",
+   "nationId": "14",
+   "leagueId": "53",
+   "clubId": "243",
+   "name": "Bellingham",
+   "fullName": "Jude Bellingham",
+   "rating": 90,
+   "position": "CAM",
+   "altPositions": [
+    "CDM",
+    "CM",
+    "LM",
+    "ST",
+    "LW"
+   ],
+   "stats": {
+    "pac": 79,
+    "sho": 86,
+    "pas": 83,
+    "dri": 88,
+    "def": 79,
+    "phy": 85
+   },
+   "playStyles": [
+    {
+     "key": "lowdrivenshot",
+     "plus": true
+    }
+   ],
+   "skillMoves": 4,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/252371-jude-bellingham/27-252371/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/252371.png",
+    "flag": "fc27/flags/14.png",
+    "league": "fc27/leagues/53.png",
+    "club": "fc27/badges/243.png",
+    "playStyles": [
+     "fc25/playstyles/lowdrivenshot.png"
+    ]
+   },
+   "extra": {
+    "club": "Real Madrid",
+    "league": "LALIGA EA SPORTS",
+    "nation": "England",
+    "gender": "male",
+    "origin": "alt-positions-accepted"
+   }
+  },
+  {
+   "cardId": "fc27:233419",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "233419",
+   "nationId": "54",
+   "leagueId": "53",
+   "clubId": "241",
+   "name": "Raphinha",
+   "fullName": "Raphinha",
+   "rating": 88,
+   "position": "LW",
+   "altPositions": [
+    "RM",
+    "LM",
+    "CAM",
+    "RW",
+    "ST"
+   ],
+   "stats": {
+    "pac": 91,
+    "sho": 86,
+    "pas": 85,
+    "dri": 87,
+    "def": 54,
+    "phy": 76
+   },
+   "playStyles": [
+    {
+     "key": "lowdrivenshot",
+     "plus": true
+    }
+   ],
+   "skillMoves": 4,
+   "weakFoot": 4,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/233419-raphinha/27-233419/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/233419.png",
+    "flag": "fc27/flags/54.png",
+    "league": "fc27/leagues/53.png",
+    "club": "fc27/badges/241.png",
+    "playStyles": [
+     "fc25/playstyles/lowdrivenshot.png"
+    ]
+   },
+   "extra": {
+    "club": "FC Barcelona",
+    "league": "LALIGA EA SPORTS",
+    "nation": "Brazil",
+    "gender": "male",
+    "origin": "alt-positions-accepted"
+   }
+  },
+  {
+   "cardId": "fc27:239053",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "239053",
+   "nationId": "60",
+   "leagueId": "53",
+   "clubId": "243",
+   "name": "Valverde",
+   "fullName": "Federico Valverde",
+   "rating": 87,
+   "position": "CM",
+   "altPositions": [
+    "RB",
+    "CDM",
+    "RM",
+    "RW"
+   ],
+   "stats": {
+    "pac": 90,
+    "sho": 84,
+    "pas": 83,
+    "dri": 81,
+    "def": 81,
+    "phy": 85
+   },
+   "playStyles": [
+    {
+     "key": "powershot",
+     "plus": true
+    }
+   ],
+   "skillMoves": 3,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/239053-federico-valverde/27-239053/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/239053.png",
+    "flag": "fc27/flags/60.png",
+    "league": "fc27/leagues/53.png",
+    "club": "fc27/badges/243.png",
+    "playStyles": [
+     "fc25/playstyles/powershot.png"
+    ]
+   },
+   "extra": {
+    "club": "Real Madrid",
+    "league": "LALIGA EA SPORTS",
+    "nation": "Uruguay",
+    "gender": "male",
+    "origin": "alt-positions-accepted"
+   }
+  },
+  {
+   "cardId": "fc27:233662",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "233662",
+   "nationId": "18",
+   "leagueId": "2218",
+   "clubId": "73",
+   "name": "Karchaoui",
+   "fullName": "Sakina Karchaoui",
+   "rating": 87,
+   "position": "CM",
+   "altPositions": [
+    "LB",
+    "CDM",
+    "LM",
+    "LW"
+   ],
+   "stats": {
+    "pac": 89,
+    "sho": 76,
+    "pas": 87,
+    "dri": 88,
+    "def": 79,
+    "phy": 72
+   },
+   "playStyles": [],
+   "skillMoves": 5,
+   "weakFoot": 4,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/233662-sakina-karchaoui/27-233662/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/233662.png",
+    "flag": "fc27/flags/18.png",
+    "league": "fc27/leagues/2218.png",
+    "club": "fc27/badges/73.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "PSG",
+    "league": "Arkema Première Ligue",
+    "nation": "France",
+    "gender": "female",
+    "origin": "alt-positions-accepted"
+   }
+  },
+  {
+   "cardId": "fc27:269404",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "269404",
+   "nationId": "45",
+   "leagueId": "2218",
+   "clubId": "66",
+   "name": "Salma Paralluelo",
+   "fullName": "Salma Paralluelo",
+   "rating": 87,
+   "position": "LW",
+   "altPositions": [
+    "RM",
+    "LM",
+    "CAM",
+    "RW",
+    "ST"
+   ],
+   "stats": {
+    "pac": 93,
+    "sho": 84,
+    "pas": 79,
+    "dri": 85,
+    "def": 46,
+    "phy": 78
+   },
+   "playStyles": [],
+   "skillMoves": 4,
+   "weakFoot": 4,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/269404-salma-paralluelo/27-269404/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/269404.png",
+    "flag": "fc27/flags/45.png",
+    "league": "fc27/leagues/2218.png",
+    "club": "fc27/badges/66.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "OL",
+    "league": "Arkema Première Ligue",
+    "nation": "Spain",
+    "gender": "female",
+    "origin": "alt-positions-accepted"
+   }
+  },
+  {
+   "cardId": "fc27:236772",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "236772",
+   "nationId": "23",
+   "leagueId": "13",
+   "clubId": "9",
+   "name": "Szoboszlai",
+   "fullName": "Dominik Szoboszlai",
+   "rating": 86,
+   "position": "CAM",
+   "altPositions": [
+    "RB",
+    "CDM",
+    "RM",
+    "CM"
+   ],
+   "stats": {
+    "pac": 82,
+    "sho": 83,
+    "pas": 86,
+    "dri": 84,
+    "def": 74,
+    "phy": 77
+   },
+   "playStyles": [
+    {
+     "key": "relentless",
+     "plus": true
+    }
+   ],
+   "skillMoves": 4,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/236772-dominik-szoboszlai/27-236772/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/236772.png",
+    "flag": "fc27/flags/23.png",
+    "league": "fc27/leagues/13.png",
+    "club": "fc27/badges/9.png",
+    "playStyles": [
+     "fc25/playstyles/relentless.png"
+    ]
+   },
+   "extra": {
+    "club": "Liverpool",
+    "league": "Premier League",
+    "nation": "Hungary",
+    "gender": "male",
+    "origin": "alt-positions-accepted"
+   }
+  },
+  {
+   "cardId": "fc27:271421",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "271421",
+   "nationId": "18",
+   "leagueId": "16",
+   "clubId": "73",
+   "name": "Doue",
+   "fullName": "Désiré Doué",
+   "rating": 86,
+   "position": "RW",
+   "altPositions": [
+    "RM",
+    "CM",
+    "LM",
+    "LW"
+   ],
+   "stats": {
+    "pac": 83,
+    "sho": 81,
+    "pas": 79,
+    "dri": 90,
+    "def": 55,
+    "phy": 80
+   },
+   "playStyles": [
+    {
+     "key": "trickster",
+     "plus": true
+    }
+   ],
+   "skillMoves": 5,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/271421-desire-doue/27-271421/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/271421.png",
+    "flag": "fc27/flags/18.png",
+    "league": "fc27/leagues/16.png",
+    "club": "fc27/badges/73.png",
+    "playStyles": [
+     "fc25/playstyles/trickster.png"
+    ]
+   },
+   "extra": {
+    "club": "PSG",
+    "league": "Ligue 1 McDonald's",
+    "nation": "France",
+    "gender": "male",
+    "origin": "alt-positions-accepted"
+   }
+  },
+  {
+   "cardId": "fc27:227337",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "227337",
+   "nationId": "21",
+   "leagueId": "2215",
+   "clubId": "175",
+   "name": "Huth",
+   "fullName": "Svenja Huth",
+   "rating": 85,
+   "position": "RM",
+   "altPositions": [
+    "CDM",
+    "CM",
+    "CAM",
+    "RW"
+   ],
+   "stats": {
+    "pac": 82,
+    "sho": 75,
+    "pas": 84,
+    "dri": 85,
+    "def": 58,
+    "phy": 67
+   },
+   "playStyles": [],
+   "skillMoves": 3,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/227337-svenja-huth/27-227337/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/227337.png",
+    "flag": "fc27/flags/21.png",
+    "league": "fc27/leagues/2215.png",
+    "club": "fc27/badges/175.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "VfL Wolfsburg",
+    "league": "Google Pixel Frauen-Bundesliga",
+    "nation": "Germany",
+    "gender": "female",
+    "origin": "alt-positions-accepted"
+   }
+  },
+  {
+   "cardId": "fc27:243812",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "243812",
+   "nationId": "54",
+   "leagueId": "53",
+   "clubId": "243",
+   "name": "Rodrygo",
+   "fullName": "Rodrygo",
+   "rating": 84,
+   "position": "LW",
+   "altPositions": [
+    "RM",
+    "LM",
+    "CAM",
+    "RW",
+    "ST"
+   ],
+   "stats": {
+    "pac": 87,
+    "sho": 77,
+    "pas": 79,
+    "dri": 87,
+    "def": 33,
+    "phy": 63
+   },
+   "playStyles": [],
+   "skillMoves": 4,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/243812-rodrygo/27-243812/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/243812.png",
+    "flag": "fc27/flags/54.png",
+    "league": "fc27/leagues/53.png",
+    "club": "fc27/badges/243.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Real Madrid",
+    "league": "LALIGA EA SPORTS",
+    "nation": "Brazil",
+    "gender": "male",
+    "origin": "alt-positions-accepted"
+   }
+  },
+  {
+   "cardId": "fc27:271446",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "271446",
+   "nationId": "45",
+   "leagueId": "2222",
+   "clubId": "241",
+   "name": "Vicky Lopez",
+   "fullName": "Vicky López",
+   "rating": 84,
+   "position": "RW",
+   "altPositions": [
+    "CDM",
+    "RM",
+    "CM",
+    "CAM",
+    "ST"
+   ],
+   "stats": {
+    "pac": 85,
+    "sho": 80,
+    "pas": 81,
+    "dri": 86,
+    "def": 47,
+    "phy": 60
+   },
+   "playStyles": [],
+   "skillMoves": 4,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/271446-vicky-lopez/27-271446/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/271446.png",
+    "flag": "fc27/flags/45.png",
+    "league": "fc27/leagues/2222.png",
+    "club": "fc27/badges/241.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "FC Barcelona",
+    "league": "Liga F",
+    "nation": "Spain",
+    "gender": "female",
+    "origin": "alt-positions-accepted"
+   }
+  },
+  {
+   "cardId": "fc27:246774",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "246774",
+   "nationId": "45",
+   "leagueId": "2236",
+   "clubId": "45",
+   "name": "Alba Redondo",
+   "fullName": "Alba Redondo",
+   "rating": 83,
+   "position": "ST",
+   "altPositions": [
+    "RM",
+    "LM",
+    "RW",
+    "LW"
+   ],
+   "stats": {
+    "pac": 85,
+    "sho": 84,
+    "pas": 70,
+    "dri": 81,
+    "def": 26,
+    "phy": 64
+   },
+   "playStyles": [],
+   "skillMoves": 4,
+   "weakFoot": 3,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/246774-alba-redondo/27-246774/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/246774.png",
+    "flag": "fc27/flags/45.png",
+    "league": "fc27/leagues/2236.png",
+    "club": "fc27/badges/45.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Juventus FC",
+    "league": "Calcio A Femminile",
+    "nation": "Spain",
+    "gender": "female",
+    "origin": "alt-positions-accepted"
+   }
+  },
+  {
+   "cardId": "fc27:240717",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "240717",
+   "nationId": "34",
+   "leagueId": "2222",
+   "clubId": "243",
+   "name": "Beerensteyn",
+   "fullName": "Lineth Beerensteyn",
+   "rating": 83,
+   "position": "ST",
+   "altPositions": [
+    "RM",
+    "LM",
+    "RW",
+    "LW"
+   ],
+   "stats": {
+    "pac": 90,
+    "sho": 82,
+    "pas": 73,
+    "dri": 86,
+    "def": 50,
+    "phy": 76
+   },
+   "playStyles": [],
+   "skillMoves": 4,
+   "weakFoot": 2,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/240717-lineth-beerensteyn/27-240717/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/240717.png",
+    "flag": "fc27/flags/34.png",
+    "league": "fc27/leagues/2222.png",
+    "club": "fc27/badges/243.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Real Madrid",
+    "league": "Liga F",
+    "nation": "Netherlands",
+    "gender": "female",
+    "origin": "alt-positions-accepted"
+   }
+  },
+  {
+   "cardId": "fc27:251852",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "251852",
+   "nationId": "21",
+   "leagueId": "53",
+   "clubId": "241",
+   "name": "Adeyemi",
+   "fullName": "Karim Adeyemi",
+   "rating": 82,
+   "position": "RM",
+   "altPositions": [
+    "LM",
+    "CAM",
+    "RW",
+    "ST",
+    "LW"
+   ],
+   "stats": {
+    "pac": 95,
+    "sho": 80,
+    "pas": 72,
+    "dri": 82,
+    "def": 36,
+    "phy": 69
+   },
+   "playStyles": [
+    {
+     "key": "quickstep",
+     "plus": true
+    }
+   ],
+   "skillMoves": 3,
+   "weakFoot": 3,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/251852-karim-adeyemi/27-251852/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/251852.png",
+    "flag": "fc27/flags/21.png",
+    "league": "fc27/leagues/53.png",
+    "club": "fc27/badges/241.png",
+    "playStyles": [
+     "fc25/playstyles/quickstep.png"
+    ]
+   },
+   "extra": {
+    "club": "FC Barcelona",
+    "league": "LALIGA EA SPORTS",
+    "nation": "Germany",
+    "gender": "male",
+    "origin": "alt-positions-accepted"
+   }
+  },
+  {
+   "cardId": "fc27:265861",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "265861",
+   "nationId": "18",
+   "leagueId": "2218",
+   "clubId": "219",
+   "name": "Garbino",
+   "fullName": "Maëlle Garbino",
+   "rating": 82,
+   "position": "RM",
+   "altPositions": [
+    "CM",
+    "LM",
+    "CAM",
+    "RW",
+    "LW"
+   ],
+   "stats": {
+    "pac": 87,
+    "sho": 79,
+    "pas": 78,
+    "dri": 83,
+    "def": 53,
+    "phy": 66
+   },
+   "playStyles": [],
+   "skillMoves": 4,
+   "weakFoot": 3,
+   "foot": "L",
+   "source": "https://www.fut.gg/players/265861-maelle-garbino/27-265861/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/265861.png",
+    "flag": "fc27/flags/18.png",
+    "league": "fc27/leagues/2218.png",
+    "club": "fc27/badges/219.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "OM",
+    "league": "Arkema Première Ligue",
+    "nation": "France",
+    "gender": "female",
+    "origin": "alt-positions-accepted"
+   }
+  },
+  {
+   "cardId": "fc27:208722",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "208722",
+   "nationId": "136",
+   "leagueId": "350",
+   "clubId": "112139",
+   "name": "Mane",
+   "fullName": "Sadio Mané",
+   "rating": 82,
+   "position": "LM",
+   "altPositions": [
+    "RM",
+    "CAM",
+    "RW",
+    "ST",
+    "LW"
+   ],
+   "stats": {
+    "pac": 81,
+    "sho": 81,
+    "pas": 78,
+    "dri": 85,
+    "def": 44,
+    "phy": 75
+   },
+   "playStyles": [],
+   "skillMoves": 4,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/208722-sadio-mane/27-208722/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/208722.png",
+    "flag": "fc27/flags/136.png",
+    "league": "fc27/leagues/350.png",
+    "club": "fc27/badges/112139.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Al Nassr",
+    "league": "ROSHN Saudi League",
+    "nation": "Senegal",
+    "gender": "male",
+    "origin": "alt-positions-accepted"
+   }
+  },
+  {
+   "cardId": "fc27:263205",
+   "edition": "fc27",
+   "rarity": "gold-rare",
+   "frameFile": "fc27/items/1_3.png",
+   "playerId": "263205",
+   "nationId": "48",
+   "leagueId": "68",
+   "clubId": "325",
+   "name": "Ylmaz",
+   "fullName": "Barış Alper Yılmaz",
+   "rating": 80,
+   "position": "LM",
+   "altPositions": [
+    "RM",
+    "CAM",
+    "RW",
+    "ST",
+    "LW"
+   ],
+   "stats": {
+    "pac": 93,
+    "sho": 75,
+    "pas": 72,
+    "dri": 80,
+    "def": 69,
+    "phy": 86
+   },
+   "playStyles": [],
+   "skillMoves": 4,
+   "weakFoot": 4,
+   "foot": "R",
+   "source": "https://www.fut.gg/players/263205-baris-alper-yilmaz/27-263205/",
+   "readAt": "2026-12-04",
+   "layerPaths": {
+    "frame": "fc27/items/1_3.png",
+    "face": "fc27/faces/263205.png",
+    "flag": "fc27/flags/48.png",
+    "league": "fc27/leagues/68.png",
+    "club": "fc27/badges/325.png",
+    "playStyles": []
+   },
+   "extra": {
+    "club": "Galatasaray",
+    "league": "Trendyol Süper Lig",
+    "nation": "Türkiye",
+    "gender": "male",
+    "origin": "alt-positions-accepted"
+   }
+  }
+ ],
+ "withheld": [
+  {
+   "playerId": "262545",
+   "fullName": "Amaiur Sarriegi",
+   "url": "https://www.fut.gg/players/262545-amaiur-sarriegi/27-262545/",
+   "rating": 80,
+   "reasons": [
+    "two fut.gg versions of one player share cardId fc27:262545 and disagree on club/league (Atlético de Madrid / Liga F); not guessed"
+   ],
+   "extra": {
+    "club": "Atlético de Madrid",
+    "league": "Liga F",
+    "nation": "Spain",
+    "gender": "female",
+    "origin": "alt-positions-accepted"
+   }
+  },
+  {
+   "playerId": "262545",
+   "fullName": "Amaiur Sarriegi",
+   "url": "https://www.fut.gg/players/262545-amaiur-sarriegi/27-50594193/",
+   "rating": 80,
+   "reasons": [
+    "two fut.gg versions of one player share cardId fc27:262545 and disagree on club/league (Juventus FC / Calcio A Femminile); not guessed"
+   ],
+   "extra": {
+    "club": "Juventus FC",
+    "league": "Calcio A Femminile",
+    "nation": "Spain",
+    "gender": "female",
+    "origin": "alt-positions-accepted"
+   }
+  }
+ ]
+}

@@ -3790,6 +3790,1211 @@
    "url": "https://www.fut.gg/players/233959-sebastian-villa/27-233959/",
    "readAt": "2026-12-04",
    "batch": "gold-rare-import"
+  },
+  {
+   "cardId": "fc27:202126",
+   "name": "Kane",
+   "fullName": "Harry Kane",
+   "playStylesPlus": [
+    "finesseshot"
+   ],
+   "playStylesOrdinary": [
+    "precisionheader",
+    "lowdrivenshot",
+    "gamechanger",
+    "longballpass",
+    "firsttouch",
+    "pressproven"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/202126-harry-kane/27-202126/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:246219",
+   "name": "Shaw",
+   "fullName": "Khadija Shaw",
+   "playStylesPlus": [
+    "enforcer"
+   ],
+   "playStylesOrdinary": [
+    "precisionheader",
+    "lowdrivenshot",
+    "pressproven"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/246219-khadija-shaw/27-246219/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:232580",
+   "name": "Gabriel",
+   "fullName": "Gabriel",
+   "playStylesPlus": [
+    "block"
+   ],
+   "playStylesOrdinary": [
+    "precisionheader",
+    "jockey",
+    "slidetackle",
+    "aerialfortress",
+    "bruiser"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/232580-gabriel/27-232580/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:234378",
+   "name": "Rice",
+   "fullName": "Declan Rice",
+   "playStylesPlus": [
+    "relentless"
+   ],
+   "playStylesOrdinary": [
+    "deadball",
+    "whippedpass",
+    "pressproven"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/234378-declan-rice/27-234378/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:236479",
+   "name": "Mapi Leon",
+   "fullName": "Mapi León",
+   "playStylesPlus": [
+    "slidetackle"
+   ],
+   "playStylesOrdinary": [
+    "deadball",
+    "longballpass",
+    "jockey"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/236479-mapi-leon/27-236479/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:246669",
+   "name": "Saka",
+   "fullName": "Bukayo Saka",
+   "playStylesPlus": [
+    "whippedpass"
+   ],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "lowdrivenshot",
+    "technical"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/246669-bukayo-saka/27-246669/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:213331",
+   "name": "Tah",
+   "fullName": "Jonathan Tah",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "precisionheader",
+    "aerialfortress"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/213331-jonathan-tah/27-213331/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:239818",
+   "name": "Ruben Dias",
+   "fullName": "Rúben Dias",
+   "playStylesPlus": [
+    "bruiser"
+   ],
+   "playStylesOrdinary": [
+    "jockey",
+    "block"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/239818-ruben-dias/27-239818/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:237383",
+   "name": "Bastoni",
+   "fullName": "Alessandro Bastoni",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "pingedpass",
+    "longballpass",
+    "aerialfortress",
+    "relentless",
+    "longthrow"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/237383-alessandro-bastoni/27-237383/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:239580",
+   "name": "Bremer",
+   "fullName": "Bremer",
+   "playStylesPlus": [
+    "bruiser"
+   ],
+   "playStylesOrdinary": [],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/239580-bremer/27-239580/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:247851",
+   "name": "Bruno Guimaraes",
+   "fullName": "Bruno Guimarães",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "gamechanger",
+    "incisivepass",
+    "longballpass",
+    "inventive",
+    "pressproven",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/247851-bruno-guimaraes/27-247851/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:239231",
+   "name": "Cucurella",
+   "fullName": "Cucurella",
+   "playStylesPlus": [
+    "jockey"
+   ],
+   "playStylesOrdinary": [
+    "block",
+    "pressproven",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/239231-cucurella/27-239231/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:247090",
+   "name": "Fernandez",
+   "fullName": "Enzo Fernández",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "incisivepass",
+    "longballpass",
+    "firsttouch",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/247090-enzo-fernandez/27-50578738/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:226271",
+   "name": "Fabian Ruiz",
+   "fullName": "Fabián Ruiz",
+   "playStylesPlus": [
+    "tikitaka"
+   ],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "firsttouch"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/226271-fabian/27-226271/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:226268",
+   "name": "Dimarco",
+   "fullName": "Federico Dimarco",
+   "playStylesPlus": [
+    "whippedpass"
+   ],
+   "playStylesOrdinary": [
+    "deadball",
+    "lowdrivenshot",
+    "rapid"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/226268-federico-dimarco/27-226268/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:265239",
+   "name": "McCabe",
+   "fullName": "Katie McCabe",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "whippedpass",
+    "slidetackle",
+    "rapid",
+    "longthrow",
+    "bruiser"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/265239-katie-mccabe/27-265239/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:231432",
+   "name": "Heaps",
+   "fullName": "Lindsey Heaps",
+   "playStylesPlus": [
+    "tikitaka"
+   ],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "powershot",
+    "precisionheader",
+    "incisivepass",
+    "inventive",
+    "aerialfortress"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/231432-lindsey-horan/27-231432/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:246272",
+   "name": "Katoto",
+   "fullName": "Marie Katoto",
+   "playStylesPlus": [
+    "finesseshot"
+   ],
+   "playStylesOrdinary": [
+    "precisionheader",
+    "acrobatic",
+    "aerialfortress",
+    "pressproven"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/246272-katoto/27-246272/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:222665",
+   "name": "degaard",
+   "fullName": "Martin Ødegaard",
+   "playStylesPlus": [
+    "incisivepass"
+   ],
+   "playStylesOrdinary": [
+    "pingedpass",
+    "inventive",
+    "technical",
+    "firsttouch"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/222665-martin-odegaard/27-222665/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:256079",
+   "name": "Caicedo",
+   "fullName": "Moisés Caicedo",
+   "playStylesPlus": [
+    "intercept"
+   ],
+   "playStylesOrdinary": [
+    "pingedpass",
+    "longballpass",
+    "anticipate",
+    "pressproven"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/256079-moises-caicedo/27-256079/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:278046",
+   "name": "Pau Cubarsi",
+   "fullName": "Pau Cubarsí",
+   "playStylesPlus": [
+    "pingedpass"
+   ],
+   "playStylesOrdinary": [
+    "longballpass",
+    "aerialfortress"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/278046-pau-cubarsi-paredes-pau-cubarsi/27-278046/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:237238",
+   "name": "McTominay",
+   "fullName": "Scott McTominay",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "precisionheader",
+    "enforcer"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/237238-scott-mctominay/27-237238/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:241651",
+   "name": "Gyokeres",
+   "fullName": "Viktor Gyökeres",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "powershot",
+    "acrobatic",
+    "lowdrivenshot",
+    "pressproven",
+    "enforcer"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/241651-viktor-gyokeres/27-241651/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:227310",
+   "name": "Hegerberg",
+   "fullName": "Ada Hegerberg",
+   "playStylesPlus": [
+    "precisionheader"
+   ],
+   "playStylesOrdinary": [
+    "acrobatic",
+    "technical",
+    "firsttouch",
+    "enforcer"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/227310-ada-martine-stolsmo-hegerberg/27-227310/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:227254",
+   "name": "Greenwood",
+   "fullName": "Alex Greenwood",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "jockey",
+    "block"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/227254-alex-greenwood/27-227254/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:241236",
+   "name": "Semenyo",
+   "fullName": "Antoine Semenyo",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "lowdrivenshot",
+    "aerialfortress",
+    "pressproven",
+    "longthrow",
+    "enforcer"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/241236-antoine-semenyo/27-241236/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:227110",
+   "name": "Foord",
+   "fullName": "Caitlin Foord",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "rapid",
+    "quickstep",
+    "enforcer"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/227110-caitlin-foord/27-227110/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:257534",
+   "name": "Palmer",
+   "fullName": "Cole Palmer",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "lowdrivenshot",
+    "incisivepass",
+    "inventive",
+    "technical",
+    "firsttouch",
+    "pressproven"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/257534-cole-palmer/27-257534/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:244176",
+   "name": "Undav",
+   "fullName": "Deniz Undav",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "chipshot",
+    "lowdrivenshot",
+    "gamechanger",
+    "incisivepass",
+    "enforcer"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/244176-deniz-undav/27-244176/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:240030",
+   "name": "Carpenter",
+   "fullName": "Ellie Carpenter",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "block",
+    "rapid",
+    "longthrow"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/240030-ellie-carpenter/27-240030/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:248343",
+   "name": "Fox",
+   "fullName": "Emily Fox",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "tikitaka",
+    "rapid",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/248343-emily-fox/27-248343/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:277179",
+   "name": "Fermin",
+   "fullName": "Fermín",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "precisionheader",
+    "incisivepass",
+    "pingedpass",
+    "firsttouch",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/277179-fermin-lopez-marin-fermin/27-277179/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:199503",
+   "name": "Xhaka",
+   "fullName": "Granit Xhaka",
+   "playStylesPlus": [
+    "longballpass"
+   ],
+   "playStylesOrdinary": [
+    "powershot",
+    "incisivepass",
+    "bruiser"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/199503-granit-xhaka/27-199503/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:210035",
+   "name": "Grimaldo",
+   "fullName": "Grimaldo",
+   "playStylesPlus": [
+    "deadball"
+   ],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "whippedpass",
+    "inventive",
+    "firsttouch"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/210035-grimaldo/27-210035/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:208128",
+   "name": "Calhanoglu",
+   "fullName": "Hakan Çalhanoğlu",
+   "playStylesPlus": [
+    "tikitaka"
+   ],
+   "playStylesOrdinary": [
+    "deadball",
+    "gamechanger",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/208128-hakan-calhanoglu/27-208128/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:257289",
+   "name": "Ekitike",
+   "fullName": "Hugo Ekitiké",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "chipshot",
+    "technical"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/257289-hugo-ekitike/27-257289/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:265340",
+   "name": "Park",
+   "fullName": "Jess Park",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "inventive",
+    "technical",
+    "firsttouch",
+    "trickster",
+    "quickstep"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/265340-jess-park/27-265340/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:240714",
+   "name": "Roord",
+   "fullName": "Jill Roord",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "precisionheader",
+    "technical",
+    "firsttouch"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/240714-jill-roord/27-240714/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:251517",
+   "name": "Gvardiol",
+   "fullName": "Joško Gvardiol",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "lowdrivenshot",
+    "pingedpass",
+    "jockey",
+    "block"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/251517-josko-gvardiol/27-251517/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:241486",
+   "name": "Kounde",
+   "fullName": "Jules Koundé",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "jockey",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/241486-jules-kounde/27-241486/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:242830",
+   "name": "Walsh",
+   "fullName": "Keira Walsh",
+   "playStylesPlus": [
+    "pingedpass"
+   ],
+   "playStylesOrdinary": [
+    "tikitaka",
+    "jockey",
+    "pressproven"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/242830-keira-walsh/27-242830/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:267234",
+   "name": "Kerolin Nicoli",
+   "fullName": "Kerolin Nicoli",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "inventive",
+    "jockey",
+    "technical"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/267234-kerolin-nicoli/27-267234/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:264875",
+   "name": "Casparij",
+   "fullName": "Kerstin Casparij",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "anticipate"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/264875-kerstin-casparij/27-264875/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:192985",
+   "name": "De Bruyne",
+   "fullName": "Kevin De Bruyne",
+   "playStylesPlus": [
+    "incisivepass"
+   ],
+   "playStylesOrdinary": [
+    "deadball",
+    "pingedpass",
+    "tikitaka",
+    "pressproven"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/192985-kevin-de-bruyne/27-192985/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:244302",
+   "name": "Schuller",
+   "fullName": "Lea Schüller",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "quickstep"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/244302-lea-schuller/27-244302/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:246426",
+   "name": "Williamson",
+   "fullName": "Leah Williamson",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "longballpass",
+    "jockey",
+    "anticipate",
+    "bruiser"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/246426-leah-cathrine-williamson/27-246426/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:227246",
+   "name": "Bronze",
+   "fullName": "Lucy Bronze",
+   "playStylesPlus": [
+    "jockey"
+   ],
+   "playStylesOrdinary": [
+    "block",
+    "intercept",
+    "aerialfortress",
+    "relentless",
+    "longthrow"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/227246-lucy-bronze/27-227246/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:177003",
+   "name": "Modric",
+   "fullName": "Luka Modrić",
+   "playStylesPlus": [
+    "inventive"
+   ],
+   "playStylesOrdinary": [
+    "longballpass",
+    "tikitaka",
+    "jockey",
+    "intercept",
+    "technical"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/177003-luka-modric/27-177003/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:232073",
+   "name": "Swanson",
+   "fullName": "Mallory Swanson",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "technical",
+    "firsttouch"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/232073-mallory-swanson/27-232073/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:241159",
+   "name": "Guehi",
+   "fullName": "Marc Guéhi",
+   "playStylesPlus": [
+    "intercept"
+   ],
+   "playStylesOrdinary": [
+    "longballpass",
+    "jockey",
+    "block",
+    "aerialfortress"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/241159-marc-guehi/27-241159/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:228093",
+   "name": "Thuram",
+   "fullName": "Marcus Thuram",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "precisionheader",
+    "aerialfortress",
+    "rapid",
+    "quickstep",
+    "enforcer"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/228093-marcus-thuram/27-228093/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:227125",
+   "name": "Kerr",
+   "fullName": "Sam Kerr",
+   "playStylesPlus": [
+    "acrobatic"
+   ],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "rapid",
+    "enforcer"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/227125-samantha-may-kerr/27-227125/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:215441",
+   "name": "Guirassy",
+   "fullName": "Serhou Guirassy",
+   "playStylesPlus": [
+    "precisionheader"
+   ],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "chipshot",
+    "acrobatic",
+    "lowdrivenshot",
+    "firsttouch"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/215441-serhou-guirassy/27-215441/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:232293",
+   "name": "Osimhen",
+   "fullName": "Victor Osimhen",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "chipshot",
+    "precisionheader",
+    "acrobatic",
+    "gamechanger",
+    "rapid"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/232293-victor-osimhen/27-232293/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:216393",
+   "name": "Tielemans",
+   "fullName": "Youri Tielemans",
+   "playStylesPlus": [
+    "pingedpass"
+   ],
+   "playStylesOrdinary": [
+    "powershot",
+    "incisivepass",
+    "tikitaka",
+    "pressproven"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/216393-youri-tielemans/27-216393/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:252371",
+   "name": "Bellingham",
+   "fullName": "Jude Bellingham",
+   "playStylesPlus": [
+    "lowdrivenshot"
+   ],
+   "playStylesOrdinary": [
+    "precisionheader",
+    "inventive",
+    "slidetackle",
+    "technical",
+    "firsttouch",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/252371-jude-bellingham/27-252371/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:233419",
+   "name": "Raphinha",
+   "fullName": "Raphinha",
+   "playStylesPlus": [
+    "lowdrivenshot"
+   ],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "powershot",
+    "rapid",
+    "trickster",
+    "quickstep",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/233419-raphinha/27-233419/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:239053",
+   "name": "Valverde",
+   "fullName": "Federico Valverde",
+   "playStylesPlus": [
+    "powershot"
+   ],
+   "playStylesOrdinary": [
+    "longballpass",
+    "intercept",
+    "rapid",
+    "quickstep",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/239053-federico-valverde/27-239053/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:233662",
+   "name": "Karchaoui",
+   "fullName": "Sakina Karchaoui",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "whippedpass",
+    "inventive",
+    "jockey",
+    "intercept",
+    "technical",
+    "quickstep",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/233662-sakina-karchaoui/27-233662/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:269404",
+   "name": "Salma Paralluelo",
+   "fullName": "Salma Paralluelo",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "gamechanger",
+    "technical",
+    "quickstep"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/269404-salma-paralluelo/27-269404/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:236772",
+   "name": "Szoboszlai",
+   "fullName": "Dominik Szoboszlai",
+   "playStylesPlus": [
+    "relentless"
+   ],
+   "playStylesOrdinary": [
+    "powershot",
+    "deadball",
+    "longballpass",
+    "whippedpass",
+    "technical"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/236772-dominik-szoboszlai/27-236772/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:271421",
+   "name": "Doue",
+   "fullName": "Désiré Doué",
+   "playStylesPlus": [
+    "trickster"
+   ],
+   "playStylesOrdinary": [
+    "gamechanger",
+    "inventive",
+    "firsttouch",
+    "pressproven",
+    "quickstep"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/271421-desire-doue/27-271421/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:227337",
+   "name": "Huth",
+   "fullName": "Svenja Huth",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "deadball",
+    "whippedpass",
+    "jockey",
+    "anticipate",
+    "firsttouch",
+    "quickstep",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/227337-svenja-huth/27-227337/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:243812",
+   "name": "Rodrygo",
+   "fullName": "Rodrygo",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "gamechanger",
+    "inventive",
+    "technical"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/243812-rodrygo/27-243812/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:271446",
+   "name": "Vicky Lopez",
+   "fullName": "Vicky López",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "tikitaka",
+    "inventive",
+    "technical",
+    "trickster"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/271446-vicky-lopez/27-271446/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:246774",
+   "name": "Alba Redondo",
+   "fullName": "Alba Redondo",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "precisionheader",
+    "lowdrivenshot",
+    "gamechanger",
+    "firsttouch",
+    "quickstep"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/246774-alba-redondo/27-246774/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:240717",
+   "name": "Beerensteyn",
+   "fullName": "Lineth Beerensteyn",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "finesseshot",
+    "precisionheader",
+    "gamechanger",
+    "technical",
+    "quickstep"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/240717-lineth-beerensteyn/27-240717/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:251852",
+   "name": "Adeyemi",
+   "fullName": "Karim Adeyemi",
+   "playStylesPlus": [
+    "quickstep"
+   ],
+   "playStylesOrdinary": [
+    "powershot",
+    "rapid"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/251852-karim-adeyemi/27-251852/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:265861",
+   "name": "Garbino",
+   "fullName": "Maëlle Garbino",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "gamechanger",
+    "tikitaka",
+    "inventive",
+    "technical",
+    "firsttouch",
+    "relentless"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/265861-maelle-garbino/27-265861/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:208722",
+   "name": "Mane",
+   "fullName": "Sadio Mané",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "lowdrivenshot",
+    "gamechanger",
+    "aerialfortress",
+    "rapid"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/208722-sadio-mane/27-208722/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
+  },
+  {
+   "cardId": "fc27:263205",
+   "name": "Ylmaz",
+   "fullName": "Barış Alper Yılmaz",
+   "playStylesPlus": [],
+   "playStylesOrdinary": [
+    "precisionheader",
+    "lowdrivenshot",
+    "aerialfortress",
+    "rapid",
+    "quickstep",
+    "enforcer"
+   ],
+   "plusMatchesFcCards": true,
+   "url": "https://www.fut.gg/players/263205-baris-alper-yilmaz/27-263205/",
+   "readAt": "2026-12-04",
+   "batch": "gold-rare-import-2"
   }
  ]
 }
