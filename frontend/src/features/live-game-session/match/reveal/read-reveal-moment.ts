@@ -5,6 +5,7 @@ import { firstNoteRevealAdapter } from "./adapters/first-note";
 import { laTahriqhaRevealAdapter } from "./adapters/la-tahriqha";
 import { laqathaRevealAdapter } from "./adapters/laqatha";
 import { marhalaRevealAdapter } from "./adapters/marhala";
+import { movingXoRevealAdapter } from "./adapters/moving-xo";
 import { oddPieceRevealAdapter } from "./adapters/odd-piece";
 import { oneClueRevealAdapter } from "./adapters/one-clue";
 import { ryoRevealAdapter } from "./adapters/ryo";
@@ -35,6 +36,7 @@ export const REVEAL_ADAPTERS: Partial<Record<string, RevealAdapter>> = {
   ekshifni: ekshifniRevealAdapter,
   "la-tahriqha": laTahriqhaRevealAdapter,
   "first-note": firstNoteRevealAdapter,
+  "moving-xo": movingXoRevealAdapter,
 };
 
 /**
@@ -52,11 +54,7 @@ export const REVEAL_EXCEPTIONS: Record<string, string> = {
  * This is a to-do list, not a place to park mechanics: the coverage test keeps
  * it honest, and Tasks 4 to 7 must shrink it to empty as each adapter lands.
  */
-export const REVEAL_PENDING: readonly string[] = [
-  "rakkibha",
-  "bomb",
-  "moving-xo",
-];
+export const REVEAL_PENDING: readonly string[] = ["rakkibha", "bomb"];
 
 export function readRevealMoment(
   modeKey: string,

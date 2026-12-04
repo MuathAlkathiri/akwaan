@@ -1125,3 +1125,117 @@ describe('Moving XO Scope badge', () => {
     ).toBeUndefined();
   });
 });
+
+describe('Moving XO plugin — the last answer reveal', () => {
+  const mcQuestion = {
+    contentItemId: 'item-mc',
+    scopeId: 'scope-1',
+    answerMode: 'multiple_choice' as const,
+    prompt: { text: 'أي شكل؟' },
+    options: [
+      { id: 'A', label: { ar: 'مثلث' } },
+      { id: 'B', label: { ar: 'مربع' } },
+    ],
+    correctOptionId: 'B',
+  };
+  const revealOf = (projected: unknown) => {
+    const json = (projected as { lastAnswerRevealJson?: string | null })
+      .lastAnswerRevealJson;
+    return typeof json === 'string' ? JSON.parse(json) : json;
+  };
+
+  it('projects the last answer only after it resolves', () => {
+    const open = runtime({ question: mcQuestion });
+    // While the question is open: no right option, and no reveal for it.
+    for (const projected of [
+      PLUGIN.projectRuntimeState(open),
+      PLUGIN.projectRuntimeStateForActor?.(open, { teamId: X } as never),
+    ]) {
+      expect(JSON.stringify(projected)).not.toContain('correctOptionId');
+      expect(revealOf(projected)).toBeNull();
+    }
+
+    const resolved = run(
+      MOVING_XO_COMMANDS.answer,
+      { optionId: 'A' },
+      open,
+    ).runtimeState;
+    const expected = {
+      teamId: X,
+      submittedAnswer: 'مثلث',
+      correct: false,
+      correctAnswer: 'مربع',
+      resolvedAt: NOW.toISOString(),
+    };
+    // Every surface reads the same field: screen, holder, teammate, other team.
+    for (const projected of [
+      PLUGIN.projectRuntimeState(resolved),
+      PLUGIN.projectRuntimeStateForActor?.(resolved, { teamId: X } as never),
+      PLUGIN.projectRuntimeStateForActor?.(resolved, { teamId: O } as never),
+      PLUGIN.projectRuntimeStateForActor?.(resolved, {} as never),
+    ]) {
+      expect(revealOf(projected)).toEqual(expected);
+      expect(JSON.stringify(projected)).not.toContain('correctOptionId');
+    }
+  });
+
+  it('a correct match answer reveals the first accepted answer', () => {
+    const resolved = run(
+      MOVING_XO_COMMANDS.answer,
+      { answer: 'جورج قرداحي' },
+      runtime(),
+    ).runtimeState;
+    expect(revealOf(PLUGIN.projectRuntimeState(resolved))).toEqual({
+      teamId: X,
+      submittedAnswer: 'جورج قرداحي',
+      correct: true,
+      correctAnswer: 'جورج قرداحي',
+      resolvedAt: NOW.toISOString(),
+    });
+  });
+
+  it('clears the reveal when the next question opens', () => {
+    const resolved = run(
+      MOVING_XO_COMMANDS.answer,
+      { answer: 'خطأ' },
+      runtime(),
+    ).runtimeState;
+    expect(revealOf(resolved)).not.toBeNull();
+    const reopened = run(
+      MOVING_XO_COMMANDS.openQuestion,
+      {
+        questionJson: JSON.stringify({
+          contentItemId: 'item-2',
+          scopeId: 'scope-1',
+          answerMode: 'match',
+          prompt: { text: 'كم؟' },
+          acceptedAnswers: ['٧'],
+        }),
+      },
+      resolved,
+    ).runtimeState;
+    expect(revealOf(PLUGIN.projectRuntimeState(reopened))).toBeNull();
+  });
+
+  it('a resolved question is never drawn again in the same match', () => {
+    const resolved = run(
+      MOVING_XO_COMMANDS.answer,
+      { answer: 'خطأ' },
+      runtime(),
+    ).runtimeState;
+    // The spent item stays in the presented set the supplier hands the source
+    // as its exclusion list, and the reducer refuses it if it is offered anyway.
+    expect(
+      PLUGIN.presentedContentItemIds?.({
+        runtimeState: resolved,
+      } as never),
+    ).toContain(QUESTION.contentItemId);
+    expect(() =>
+      run(
+        MOVING_XO_COMMANDS.openQuestion,
+        { questionJson: JSON.stringify(QUESTION) },
+        resolved,
+      ),
+    ).toThrow(/already presented/);
+  });
+});

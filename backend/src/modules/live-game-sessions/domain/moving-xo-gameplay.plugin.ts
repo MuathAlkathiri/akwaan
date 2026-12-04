@@ -157,6 +157,12 @@ interface MovingXoRuntime {
    * started before turns were assigned, which keeps the open-team rule.
    */
   teamActionJson?: string;
+  /**
+   * The answer that last resolved, JSON, public. Written only when an answer
+   * resolves — never while its question is open — and cleared when the next
+   * question opens. It is what lets the reveal card name the right answer.
+   */
+  lastAnswerRevealJson?: string | null;
 }
 
 const fail = (code: string, message: string): never => {
@@ -436,6 +442,42 @@ function parseQuestion(
   return parsed;
 }
 
+function labelOf(option: Record<string, unknown> | undefined): string {
+  const label = option?.label;
+  if (typeof label === 'string') return label;
+  const ar = (label as { ar?: unknown } | undefined)?.ar;
+  return typeof ar === 'string' ? ar : '';
+}
+
+/**
+ * What the reveal card shows once an answer resolved: the right answer's label
+ * (or the first accepted answer) and what the team sent. Safe to publish — the
+ * item is spent, and `presentedContentItemIds` keeps it from being drawn again.
+ */
+function revealOf(
+  question: MovingXoQuestion,
+  payload: GameplayCommandPayload,
+  teamId: string,
+  correct: boolean,
+  resolvedAt: Date,
+): string {
+  const options = question.options ?? [];
+  const isChoice = question.answerMode === 'multiple_choice';
+  const correctAnswer = isChoice
+    ? labelOf(options.find((o) => o.id === question.correctOptionId))
+    : (question.acceptedAnswers?.[0] ?? '');
+  const submittedAnswer = isChoice
+    ? labelOf(options.find((o) => o.id === payload.optionId))
+    : String(payload.answer ?? '');
+  return JSON.stringify({
+    teamId,
+    submittedAnswer,
+    correct,
+    correctAnswer,
+    resolvedAt: resolvedAt.toISOString(),
+  });
+}
+
 function handle(
   context: GameplayPluginContext,
   command: {
@@ -492,6 +534,7 @@ function handle(
             question.contentItemId,
           ],
           deadlineAt: null,
+          lastAnswerRevealJson: null,
         }),
       ),
       eventType: 'moving_xo_question_opened',
@@ -552,7 +595,15 @@ function handle(
     if (!question) {
       return fail('MOVING_XO_NO_QUESTION', 'No puzzle is currently presented');
     }
-    if (isCorrect(question, command.payload)) {
+    const correct = isCorrect(question, command.payload);
+    const lastAnswerRevealJson = revealOf(
+      question,
+      command.payload,
+      runtime.activeTeamId,
+      correct,
+      now,
+    );
+    if (correct) {
       // Correct earns the move; the board does not move until it is placed, and
       // the count does not rise until the placement commits. The puzzle leaves
       // state here: it has been answered, and keeping it would keep its answer.
@@ -565,6 +616,7 @@ function handle(
             pendingMove: true,
             question: null,
             deadlineAt: deadline(now, MOVING_XO_PLACEMENT_SECONDS),
+            lastAnswerRevealJson,
           }),
         ),
         eventType: 'moving_xo_answer_correct',
@@ -575,7 +627,9 @@ function handle(
     const passed = handoff(runtime, 'moving-xo-wrong-answer');
     return {
       ...base,
-      runtimeState: validateRuntime(asState(passed.runtime)),
+      runtimeState: validateRuntime(
+        asState({ ...passed.runtime, lastAnswerRevealJson }),
+      ),
       effects: passed.effects,
       eventType: 'moving_xo_answer_wrong',
       eventPayload: { teamId: runtime.activeTeamId } as GameplayModeState,
@@ -742,6 +796,7 @@ function projectPublic(state: GameplayModeState): GameplayModeState {
     outcome: runtime.outcome,
     winningTeamId: runtime.winningTeamId,
     questionsPresented: runtime.presentedContentItemIds.length,
+    lastAnswerRevealJson: runtime.lastAnswerRevealJson ?? null,
     // Prompt, media and the choice list; `acceptedAnswers` and `correctOptionId`
     // are dropped by construction rather than by a deny list.
     question: projectQuestion(runtime.question),

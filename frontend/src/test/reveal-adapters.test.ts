@@ -790,6 +790,59 @@ describe("read-your-opponent", () => {
   });
 });
 
+describe("moving-xo", () => {
+  const last = (over: Record<string, unknown> = {}) => ({
+    phase: "placement",
+    lastAnswerRevealJson: JSON.stringify({
+      teamId: B,
+      submittedAnswer: "مربع",
+      correct: true,
+      correctAnswer: "مربع",
+      resolvedAt: AT,
+      ...over,
+    }),
+  });
+
+  it("moving-xo: a correct answer names the team and what it sent", () => {
+    expect(read("moving-xo", last())).toEqual({
+      key: `moving-xo:${B}:${AT}`,
+      resolvedAt: AT,
+      verdict: "correct",
+      correctAnswer: "مربع",
+      teamId: B,
+      submittedAnswer: "مربع",
+    });
+  });
+
+  it("moving-xo: a wrong answer shows what the team sent beside the right one", () => {
+    const moment = read(
+      "moving-xo",
+      last({ correct: false, submittedAnswer: "مثلث" }),
+    );
+    expect(moment?.verdict).toBe("wrong");
+    expect(moment?.submittedAnswer).toBe("مثلث");
+    expect(moment?.correctAnswer).toBe("مربع");
+  });
+
+  it("moving-xo: two answers resolved at different instants are two moments", () => {
+    const later = "2026-01-01T00:00:40.000Z";
+    expect(read("moving-xo", last())?.key).not.toBe(
+      read("moving-xo", last({ resolvedAt: later }))?.key,
+    );
+  });
+
+  it("moving-xo: no answer yet, a cleared field or garbage reads nothing", () => {
+    expect(read("moving-xo", { phase: "answering" })).toBeUndefined();
+    expect(
+      read("moving-xo", { phase: "answering", lastAnswerRevealJson: null }),
+    ).toBeUndefined();
+    expect(
+      read("moving-xo", { lastAnswerRevealJson: "not json" }),
+    ).toBeUndefined();
+    expect(read("moving-xo", last({ resolvedAt: undefined }))).toBeUndefined();
+  });
+});
+
 describe("registry", () => {
   it("every Task 4 mechanic is registered, and only the server-blocked ones remain pending", () => {
     for (const key of [
@@ -803,11 +856,10 @@ describe("registry", () => {
       "odd-piece",
       "la-tahriqha",
       "read-your-opponent",
+      "moving-xo",
     ]) {
       expect(REVEAL_ADAPTERS[key], key).toBeTypeOf("function");
     }
-    expect([...REVEAL_PENDING].sort()).toEqual(
-      ["bomb", "moving-xo", "rakkibha"].sort(),
-    );
+    expect([...REVEAL_PENDING].sort()).toEqual(["bomb", "rakkibha"].sort());
   });
 });
