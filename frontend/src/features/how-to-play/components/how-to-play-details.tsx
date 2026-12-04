@@ -98,6 +98,23 @@ const CARD = cn("rounded-[20px] p-6", STICKER.base);
 const LINK =
   "font-bold text-[hsl(var(--brand-navy))] underline decoration-2 underline-offset-4 hover:text-brand-bronze";
 
+/**
+ * The rest of a long answer, one tap away. The first paragraph answers the
+ * question; the detail stays on the page (and in the markup) without making
+ * every visitor scroll past it.
+ */
+function Fold({ children }: { children: React.ReactNode }) {
+  return (
+    <details className="group">
+      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-bold text-[hsl(var(--brand-navy))] underline decoration-2 underline-offset-4 hover:text-brand-bronze [&::-webkit-details-marker]:hidden">
+        <span className="group-open:hidden">التفاصيل</span>
+        <span className="hidden group-open:inline">أخفِ التفاصيل</span>
+      </summary>
+      <div className="mt-3 flex flex-col gap-4">{children}</div>
+    </details>
+  );
+}
+
 function ChallengeCard({
   Icon,
   title,
@@ -174,6 +191,7 @@ export function HowToPlayDetails() {
               رمز QR. كل لاعب يمسح الرمز بكاميرا جواله، يكتب اسمه، يختار شخصيته
               وفريقه، ويطلع اسمه على الشاشة مباشرة قدام الجميع.
             </p>
+            <Fold>
             <p>
               المسح مرة وحدة بس لكل مباراة. بعدها جوال اللاعب يبقى مربوط طول
               الوقت، ولو سكّر الصفحة بالغلط أو انقطع عنه النت، يرجع لنفس فريقه
@@ -184,6 +202,7 @@ export function HowToPlayDetails() {
               اللاعبين وقت ما يفتح الانضمام — فتنفع للجلسة الصغيرة ولجلسة
               الأهل الكبيرة.
             </p>
+            </Fold>
           </div>
           {/* A drawing of a code, never a real one: there is no Match to join
               from this page. */}
@@ -291,6 +310,7 @@ export function HowToPlayDetails() {
             تلقائيًا، وما أحد يشوف إجابة غيره قبل الكشف — عشان كذا ما تحتاجون
             تتفقون على شيء ولا تتناقشون في النتيجة.
           </p>
+          <Fold>
           <p>
             في «اقرأ خصمك» النقطة معلّقة بقراءتك لخصمك مثل ما هي معلّقة
             بالإجابة: لو قرأته صح تكسب نقطة، ولو قرأته غلط تخسر نقطة. وإذا
@@ -306,6 +326,7 @@ export function HowToPlayDetails() {
             المجموع المعروض على الشاشة ما ينزل تحت 0، وبعد آخر تحدي تطلع
             شاشة النتيجة بمجموع الفريقين.
           </p>
+          </Fold>
         </div>
       </section>
 
