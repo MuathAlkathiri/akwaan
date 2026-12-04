@@ -5,7 +5,7 @@ import { AdminStatusChip } from "@/components/admin";
 import type { EngineAuthoringOptions, EngineInventoryRow } from "./api";
 import { MISSING_DISPLAY_NAME } from "./engine-names";
 
-const ar = (value: number) => value.toLocaleString("ar-SA");
+const ar = (value: number) => value.toLocaleString("en-US");
 
 export const cellId = (row: { worldKey: string; scopeKey: string; mechanicKey: string }) =>
   `${row.worldKey}/${row.scopeKey}/${row.mechanicKey}`;
@@ -126,7 +126,7 @@ function CellFace({ row }: { row: EngineInventoryRow }) {
   return (
     <>
       <span className="font-display text-h3 font-black leading-none">
-        {row.approved === null ? "؟" : row.approved === 0 ? "صفر" : ar(row.approved)}
+        {row.approved === null ? "؟" : ar(row.approved)}
       </span>
       {row.approved === null && <span className="text-caption font-bold text-brand-bronze">تعذّر العد</span>}
       {cellLevel(row.approved) === "short" && (

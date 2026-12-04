@@ -75,9 +75,9 @@ export function talliesSummary(tallies: SignalTally[]) {
   );
 }
 
-const relative = new Intl.RelativeTimeFormat("ar", { numeric: "auto" });
+const relative = new Intl.RelativeTimeFormat("ar-u-nu-latn", { numeric: "auto" });
 
-/** «قبل ٣ ساعات», «أمس». Absolute dates are noise for a daily sweep. */
+/** «قبل 3 ساعات», «أمس». Absolute dates are noise for a daily sweep. */
 export function sinceLabel(iso: string | null, now: Date = new Date()): string {
   if (!iso) return "—";
   const then = new Date(iso);

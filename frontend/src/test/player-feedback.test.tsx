@@ -75,7 +75,7 @@ describe("player feedback model", () => {
 
   it("says when in relative Arabic, and a dash when it cannot", () => {
     const now = new Date("2026-12-04T12:00:00Z");
-    expect(sinceLabel("2026-12-04T09:00:00Z", now)).toMatch(/٣|3/);
+    expect(sinceLabel("2026-12-04T09:00:00Z", now)).toMatch(/3/);
     expect(sinceLabel(null, now)).toBe("—");
     expect(sinceLabel("nonsense", now)).toBe("—");
   });
