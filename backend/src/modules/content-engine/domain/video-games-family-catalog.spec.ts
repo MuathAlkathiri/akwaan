@@ -52,6 +52,9 @@ const RETRIEVE_PAUSED = new Set([
   // invented, unverified, with no icons.
   'overwatch/hero-perks',
   'overwatch/stadium-mode',
+  // Staging batch 6b133d60 (2026-12-05): one usable callout of ten; pictures
+  // missing, edited, captioned or not showing the callout.
+  'valorant/place-and-map',
 ]);
 
 const RETRIEVE_OPENED = new Set([
@@ -85,7 +88,6 @@ const RETRIEVE_OPENED = new Set([
   'resident-evil/survival-recipes',
   'resident-evil/umbrella-files',
   'resident-evil/missing-symbol',
-  'valorant/place-and-map',
   'valorant/visual-recognition',
 ]);
 
@@ -278,7 +280,8 @@ describe('approved Video Games family catalogs', () => {
       gta: ['gameplay-numbers'],
       'god-of-war': ['gameplay-numbers'],
       'marvel-rivals': ['gameplay-numbers'],
-      valorant: ['gameplay-numbers'],
+      // valorant/gameplay-numbers is paused: no sourced dataset (Scope close
+      // 2026-12-05).
       minecraft: ['gameplay-numbers', 'enchantment-effects'],
     };
 

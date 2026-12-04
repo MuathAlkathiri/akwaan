@@ -36,7 +36,8 @@
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "دفعة staging 6b133d60 (2026-12-05): سؤال صالح واحد من 10. نصف الأسئلة بلا صورة، والصور: لقطة معدّلة من فكرة rework (Hookah)، وminimap يكتب الجواب (A Bath = Showers)، ولقطة علوية للماب كله (Garden)، وصور ترويجية أو كولاج لا تُظهر الـcallout، وصحن يكشف Dish. تعود مع صور callouts مرفوعة يدويًا أو من مكتبة الصور، أو بزاوية «اسم الماب» بدل الـcallout.",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
@@ -105,6 +106,8 @@
         "closest"
       ],
       "closestSliderMode": "numeric-range",
+      "status": "paused",
+      "pausedReason": "لا dataset موثّق تحت content-sources/video-games/valorant/ ولا سطر Valorant في sourced-numbers.ts؛ ممنوع التوليد من ذاكرة الموديل. تعود بعد dataset (أسعار الاقتصاد، ضرر الأسلحة، مدد القدرات) مثبّت على باتش محدد.",
       "variants": [
         {
           "key": "economy-cost",
