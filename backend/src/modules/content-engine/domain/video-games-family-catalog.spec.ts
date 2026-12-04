@@ -27,6 +27,13 @@ const SHARED = [
 
 const MECHANICS = ['marhala', 'read-your-opponent', 'bomb', 'closest'] as const;
 
+/**
+ * Image families opened on the `retrieve` path (DAY-PLAN.md step 0): the
+ * engine finds the picture itself, so no upload and no rights pause holds
+ * them. Their one home stays as the catalog's pausedFor sets it (D-114).
+ */
+const RETRIEVE_OPENED = new Set(['gta/place-and-map']);
+
 describe('approved Video Games family catalogs', () => {
   const manifest = JSON.parse(
     readFileSync(resolve(ROOT, 'ai/.opencode/authoring-manifest.json'), 'utf8'),
@@ -86,6 +93,13 @@ describe('approved Video Games family catalogs', () => {
         // they wait for no upload and no rights path (rights are the
         // owner's, never a blocker).
         const engineDrawn = scope === 'fifa' && isFcCardFamily(family.familyKey);
+        const retrieved = RETRIEVE_OPENED.has(`${scope}/${family.familyKey}`);
+        if (retrieved) {
+          expect(family.status).toBe('active');
+          expect(family.pausedReason).toBeUndefined();
+          expect(family.imageAcquisition).toBe('retrieve');
+          continue;
+        }
         if (
           !engineDrawn &&
           (family.modality?.includes('image') ||
@@ -127,6 +141,7 @@ describe('approved Video Games family catalogs', () => {
       'protagonist-to-title',
     );
     for (const family of families) {
+      if (RETRIEVE_OPENED.has(`gta/${family.familyKey}`)) continue;
       if (family.modality === 'image' || family.modality === 'audio') {
         expect(family.status).toBe('paused');
         expect(family.pausedReason).toBeTruthy();
