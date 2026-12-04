@@ -20,6 +20,12 @@ export type RevealMoment = {
   submittedAnswer?: string | null;
   points?: number;
   detail?: string;
+  /**
+   * Sound only: no card on any surface and no phone vibration, just the
+   * verdict's cue on the room's screen. Bomb sets it for a wrong attempt,
+   * whose phone already says so and whose question is still live.
+   */
+  cueOnly?: true;
 };
 
 /** A key unique per item, so a repeated snapshot of one moment is one moment. */

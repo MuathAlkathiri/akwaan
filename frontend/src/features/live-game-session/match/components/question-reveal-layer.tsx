@@ -67,7 +67,11 @@ export function QuestionRevealLayer({
   const resolvedMs = moment ? Date.parse(moment.resolvedAt) : Number.NaN;
   const flashOpen =
     flash && Number.isFinite(resolvedMs) && nowMs - resolvedMs < flashMs;
-  const open = moment !== undefined && (flash ? flashOpen : beatOpen);
+  // A cue-only moment is heard on the stage and never shown on any surface.
+  const open =
+    moment !== undefined &&
+    moment.cueOnly !== true &&
+    (flash ? flashOpen : beatOpen);
 
   useRevealCue(moment);
 

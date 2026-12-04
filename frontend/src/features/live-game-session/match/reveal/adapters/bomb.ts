@@ -36,6 +36,8 @@ const DETAIL: Partial<Record<BombOutcome, string>> = {
  * wrong attempt has none to show because the question is still live. The
  * answer is read only for `correct`, so a stray one on any other outcome never
  * reaches the room. Several misses on one item differ by their instant.
+ * A miss is cue-only (spec §6b): the mic re-listens, so misses are frequent,
+ * and the acting phone already shows its own message.
  */
 export const bombRevealAdapter: RevealAdapter = (state) => {
   const last = parseJsonField<BombLastOutcome>(state.lastOutcomeJson);
@@ -58,5 +60,6 @@ export const bombRevealAdapter: RevealAdapter = (state) => {
         : "",
     ...(typeof last.teamId === "string" ? { teamId: last.teamId } : {}),
     ...(detail ? { detail } : {}),
+    ...(last.outcome === "wrong" ? { cueOnly: true as const } : {}),
   };
 };

@@ -891,6 +891,15 @@ describe("bomb", () => {
     expect(moment?.teamId).toBe(A);
   });
 
+  it("bomb: a wrong attempt is cue-only; every other outcome shows its card", () => {
+    // Spec §6b: a miss keeps the phone-only message and gains only a sound on
+    // the stage, because the mic re-listens and misses come often.
+    expect(read("bomb", outcome({ outcome: "wrong" }))?.cueOnly).toBe(true);
+    for (const kind of ["correct", "skipped", "timeout"]) {
+      expect(read("bomb", outcome({ outcome: kind }))?.cueOnly).toBeUndefined();
+    }
+  });
+
   it("bomb: a skip is nobody, says تخطّي, and shows no answer", () => {
     const moment = read(
       "bomb",

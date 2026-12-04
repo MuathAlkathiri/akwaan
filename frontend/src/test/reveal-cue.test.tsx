@@ -25,7 +25,12 @@ vi.mock(
   }),
 );
 
-type Moment = { key: string; resolvedAt: string; verdict: RevealVerdict };
+type Moment = {
+  key: string;
+  resolvedAt: string;
+  verdict: RevealVerdict;
+  cueOnly?: boolean;
+};
 
 const fresh = (over: Partial<Moment> = {}): Moment => ({
   key: "item-1",
@@ -84,6 +89,14 @@ describe("useRevealCue", () => {
     mount("compact", fresh({ key: "item-2", verdict: "wrong" }));
     expect(vibrate).toHaveBeenLastCalledWith([60, 80, 60]);
     expect(playCountdownCue).not.toHaveBeenCalled();
+  });
+
+  it("a cue-only moment sounds on the stage and never vibrates a phone", () => {
+    mount("compact", fresh({ key: "miss-1", verdict: "wrong", cueOnly: true }));
+    expect(vibrate).not.toHaveBeenCalled();
+    mount("stage", fresh({ key: "miss-2", verdict: "wrong", cueOnly: true }));
+    expect(playCountdownCue).toHaveBeenCalledTimes(1);
+    expect(playCountdownCue).toHaveBeenCalledWith("answer-wrong");
   });
 
   it("wrong and nobody map to answer-wrong and answer-nobody", () => {

@@ -202,6 +202,37 @@ describe("QuestionRevealLayer", () => {
     expect(screen.queryByTestId("question-reveal-flash")).toBeNull();
   });
 
+  it("a bomb wrong attempt shows no card anywhere and only sounds on the stage", () => {
+    // Spec §6b: the mic re-listens, so misses are frequent; the phone keeps its
+    // own message and the room's screen only hears it.
+    const vibrate = vi.fn();
+    Object.defineProperty(navigator, "vibrate", {
+      value: vibrate,
+      configurable: true,
+    });
+    const snap = snapshot("bomb", {
+      phase: "ready",
+      lastOutcomeJson: JSON.stringify({
+        itemIndex: 0,
+        teamId: "team-alpha",
+        outcome: "wrong",
+        resolvedAt: RESOLVED_AT,
+      }),
+    });
+    clock.now = T0 + 300;
+    const stage = render(tree(snap, "shared-screen"));
+    expect(screen.queryByTestId("question-reveal")).toBeNull();
+    expect(screen.queryByTestId("question-reveal-flash")).toBeNull();
+    expect(cue.play).toHaveBeenCalledTimes(1);
+    expect(cue.play).toHaveBeenCalledWith("answer-wrong");
+    stage.unmount();
+
+    render(tree(snap, "participant"));
+    expect(screen.queryByTestId("question-reveal")).toBeNull();
+    expect(vibrate).not.toHaveBeenCalled();
+    Reflect.deleteProperty(navigator, "vibrate");
+  });
+
   it("leaves the mechanic a direct child of the stage, with no box interposed", () => {
     clock.now = T0 + 1_000;
     const { container } = render(

@@ -25,11 +25,18 @@ const CUE: Record<RevealVerdict, CountdownCue> = {
  * is announced only while it is fresh by the session clock: a reconnect or a
  * late snapshot that shows an old resolution must not replay its sound. The key
  * is remembered, so re-renders and repeated snapshots of the same moment stay
- * silent. It shares the countdown's opt-in and unlocked audio context.
+ * silent. It shares the countdown's opt-in and unlocked audio context. A
+ * cue-only moment sounds on the stage and leaves phones still.
  */
 export function useRevealCue(
   moment:
-    { key: string; resolvedAt: string; verdict: RevealVerdict } | undefined,
+    | {
+        key: string;
+        resolvedAt: string;
+        verdict: RevealVerdict;
+        cueOnly?: boolean;
+      }
+    | undefined,
 ) {
   const surface = useCountdownSurface();
   const nowMs = useLiveSessionClock();
@@ -37,6 +44,7 @@ export function useRevealCue(
 
   const key = moment?.key;
   const verdict = moment?.verdict;
+  const cueOnly = moment?.cueOnly === true;
   const resolvedAtMs = moment ? Date.parse(moment.resolvedAt) : NaN;
   const fresh =
     Number.isFinite(resolvedAtMs) && nowMs - resolvedAtMs < REVEAL_CUE_FRESH_MS;
@@ -49,9 +57,11 @@ export function useRevealCue(
       playCountdownCue(CUE[verdict]);
       return;
     }
+    // A cue-only moment belongs to the room's screen alone.
+    if (cueOnly) return;
     // Only phones that can vibrate do; everything else says nothing.
     if (typeof navigator !== "undefined" && "vibrate" in navigator) {
       navigator.vibrate(verdict === "wrong" ? [60, 80, 60] : 60);
     }
-  }, [key, verdict, fresh, surface]);
+  }, [key, verdict, cueOnly, fresh, surface]);
 }
