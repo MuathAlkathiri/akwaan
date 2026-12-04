@@ -1,0 +1,94 @@
+# STATUS — video-games / god-of-war
+
+- **الفرع:** `scope/video-games-god-of-war` (worktree `~/akwaan-god-of-war`) من `origin/staging` b1c305dc (PR #239).
+- **المهمة:** DAY-PLAN الخطوة 2 — إقفال سكوب واحد: دفعة 20 لكل تحدٍّ نشط، مراجعة كل سؤال، إقفال.
+- **البداية:** 2026-12-04 20:24 (توقيت الجهاز). **النهاية:** —
+- **آخر تحديث:** 2026-12-04 · المنسّق.
+
+## ما يوجد اليوم (من الكتالوج `ai/.opencode/skills/worlds/video-games/scopes/god-of-war/KNOWLEDGE.md`)
+
+`pictureSubject`: realm in-game، «God of War». لا قرارات خاصة بـGoW في `OWNER_CONTENT_DECISIONS.md`. لا PR مفتوح.
+
+| العائلة | الحالة | التحدي النشط (بعد `pausedFor`) | الوسيط |
+|---|---|---|---|
+| place-and-map | active | القنبلة | retrieve |
+| visual-recognition | active | القنبلة | retrieve |
+| hidden-boss (portrait / arena) | active | القنبلة | retrieve |
+| required-weapon (obstacle / environment) | active | **اقرأ خصمك** (موقوفة للمرحلة والقنبلة) | retrieve |
+| gameplay-numbers | **paused** | مين أقرب | رقمية — بلا dataset |
+| runic-attacks (video / icon) | **paused** | القنبلة | upload |
+| recognize-sound | **paused** | المرحلة | صوت |
+
+## الدفعات المطلوبة (20 لكل واحدة)
+
+| # | التحدي | العوائل | الحالة |
+|---|---|---|---|
+| A | القنبلة | place-and-map، visual-recognition، hidden-boss | ⏳ بانتظار التوليد من معاذ |
+| B | اقرأ خصمك | required-weapon | ⏳ بانتظار التوليد — أول دفعة صور على اقرأ خصمك (مسار غير مجرَّب) |
+| C | مين أقرب | gameplay-numbers | ⬜ مركونة حتى يتوفر dataset موثّق (Data يجمع) |
+
+## مراجعة A — القنبلة `6b12f9e8…` (الرقم = ordinal)
+
+| # | العائلة | الجواب | الحكم | السبب |
+|---|---|---|---|---|
+| 0 | hidden-boss | Poseidon | ✅ | لقطة GoW III الافتتاحية؛ شعار PlayStation في الزاوية لا يضر |
+| 1 | visual-recognition | Guardian Shield | ✅ | render للدرع، مطابق |
+| 2 | place-and-map | Vanaheim | ❌ | بلا صورة |
+| 3 | hidden-boss arena | Thor | ❌ | بلا صورة؛ والادعاء خاطئ: لا قتال Thor في GoW 2018 (في Ragnarök) |
+| 4 | visual-recognition | Mjölnir | ❌ | بلا صورة؛ والادعاء «سلاح في GoW 2018» خاطئ |
+| 5 | hidden-boss | Baldur | ✅ | قتال Kratos والغريب في الثلج |
+| 6 | place-and-map | Alfheim | ❌ | الصورة جذع شجرة وأزهار؛ لا معلم يُعرف به Alfheim، لا يمكن التحقق |
+| 7 | visual-recognition | Blade of Olympus | ✅ | render رسمي |
+| 8 | hidden-boss arena | Kronos | ❌ | بلا صورة |
+| 9 | hidden-boss | Hades | ❌ | الصورة عدو مظلم في عالم Hades، ليس Hades نفسه؛ وعلامة mahalo «God_of_War_3_Walkthrough» |
+| 10 | place-and-map | Midgard | ❌ | بلا صورة |
+| 11 | visual-recognition | Hermes Boots | ❌ | بلا صورة |
+| 12 | visual-recognition | Brok | ✅ | |
+| 13 | visual-recognition | Freya | ✅ | (لقطة Ragnarök؛ السؤال لا يذكر الجزء) |
+| 14 | place-and-map | Jotunheim | ❌ | الصورة قتال Baldur في الثلج (اسم BALDUR على الشريط)، ليست Jötunheim |
+| 15 | hidden-boss | Zeus | ✅ | |
+| 16 | visual-recognition | Odin | ✅ | render Ragnarök؛ الادعاء يقول 2018 خطأً لكن السؤال لا يذكر الجزء |
+| 17 | place-and-map | Svartalfheim | ❌ | بلا صورة |
+| 18 | visual-recognition | Athena | ❌ | fan art/صورة مولّدة، ليست من اللعبة |
+| 19 | place-and-map | Helheim | ❌ | بلا صورة |
+
+ملاحظة: place-and-map أضعف عائلة (6 أسئلة، صورتان، والاثنتان خاطئتان). الصور عمومًا 12/20. السبب: الموديل يطلب صورة «العالم» فيجد Brave خرائط عليها الاسم فيرفضها فحص التسريب (`MEDIA_ANSWER_VISIBLE_IN_ALL`). **الإصلاح (كتالوج GoW):** description/playerSolve تطلب لقطة لمعلم محدد بلا خريطة ولا اسم على الشاشة.
+
+## مراجعة B — اقرأ خصمك `6b12fedb…` (required-weapon): رفض الكل
+
+- **الأزواج (عائق → سلاح) من ذاكرة الموديل وكثير منها خاطئ أو غير قابل للتحقق:** Mjölnir سلاح لـKratos في GoW 2018 (#3)؛ Guardian Shield «يزيل حاجزًا متوهجًا» في 2018 (#16) و«يفتح ممرًا/يتجاوز جدارًا» في Ragnarök (#8، #14)؛ Blade of Olympus «يفكك برجًا» في GoW III (#15)؛ Leviathan Axe «يكسر الجليد/بوابة متجمدة» (#0، #9، #11، #19) — في Ragnarök الجليد يُذاب بـBlades of Chaos؛ #5 صورة صندوق Nornir بأقفال رونية لا «ختم يُكسر بالرمح».
+- **الصور لا تثبت الجواب:** 12/20 بصورة، وكلها لقطات ممرات وبوابات عامة (علامات mahalo وEurogamer، وسهم دليل أصفر في #14)؛ لا صورة تُظهر العائق المحدد الذي يقتضي سلاحًا واحدًا.
+- **مشتتات ضعيفة لاقرأ خصمك:** خيارات من عصر آخر (Leviathan Axe في سؤال GoW III) تُستبعد فورًا، فيبقى خياران.
+- **الحكم:** رفض #0–#19. العائلة تحتاج قائمة موثّقة عائق→أداة لكل جزء (Data) قبل أي دفعة.
+
+## مركونة
+
+- **required-weapon (اقرأ خصمك):** دفعة B رُفضت كاملة. تعود بعد dataset موثّق (مثلًا: Hel bramble، Sap، الأختام الرونية، نقاط الرمح، الجليد في Ragnarök) يحدد الأداة لكل عائق ولكل جزء، مع صور تُظهر العائق.
+
+- **recognize-sound:** صوت؛ مسار غير مفحوص (DAY-PLAN الخطوة 1 تستثني الصوت).
+- **runic-attacks:** `video` يبقى موقوفًا. `icon` يمكن فتحه بعد وصول إصلاح COD (قبول الأيقونات والـrenders كـin-game) إلى staging.
+- **gameplay-numbers:** لا dataset تحت `content-sources/video-games/god-of-war/` ولا سطر في `sourced-numbers.ts`. ممنوع التوليد من ذاكرة الموديل.
+
+## الخطوات
+
+| # | الخطوة | الحالة | ملاحظات |
+|---|---|---|---|
+| 1 | Intake | ✅ 20:24 | جرد الكتالوج أعلاه |
+| 2 | Data (gameplay-numbers) | ✅ | `gameplay-numbers.json`: 123 سجلًا، **111 verified** — collectible_total 20 (2018 + Ragnarök)، collectible_in_region 78 (2018، قيم 1–7 غالبًا)، release_year 8، trophy_count 5. single 7، disputed 5 (GoW III Gorgon/Phoenix/Minotaur، River Pass، Ascension trophies). تفاصيل في `DATA.md` |
+| 2b | Engine: سطر GoW في `sourced-numbers.ts` + فتح gameplay-numbers للـclosest + فتح `runic-attacks/icon` للقنبلة | ✅ commit محلي `9831f9ed` (غير مرفوع) | tsc نظيف، 127 suites / 3765 tests (حسب Engine). gameplay-numbers: variant واحد نشط `edition-total` = 25 سجلًا (20 مقتنيات + 5 تروفيات)؛ `collectible-in-region` و`release-year` موقوفان (قيم صغيرة / slider سنة 0–5000). runic-attacks: active، `icon` نشط و`video` موقوف. PR إلى staging بعد دفعة القنبلة وبموافقة معاذ |
+| 3a | دفعة A القنبلة | ✅ أُرسلت 20:35 | معاذ سمح بـChrome مباشرة. `6b12f9e8a5c86bd1e5053326` — 20، العوائل hidden-boss + place-and-map + visual-recognition، تقدير 0.13 ر.س |
+| 3a✓ | مراجعة A | ✅ ~21:00 | بدأت فعليًا 20:45 بعد `/run` (انظر يحتاج المحرك). 0.228 ر.س. 12/20 بصورة. **اعتماد 8، رفض 12** (الجدول أدناه) |
+| 3b | دفعة B اقرأ خصمك | ✅ 21:09 | `6b12fedba5c86bd1e5055834` — 20، required-weapon، 0.22 ر.س، 12/20 بصورة. **رفض 20/20، والعائلة مركونة** (أدناه) |
+| 3c | الاعتماد والرفض | ✅ 21:2x | معاذ فوّضني بالضغط. A: 8 اعتُمدت ونُشرت على staging (#0،1،5،7،12،13،15،16)، 12 مرفوضة. B: 20 مرفوضة (UNSUPPORTED_CLAIM، وFACTUAL_ERROR لـ#3،8،14،15،16) |
+| 4 | PR | 🚧 | [#243](https://github.com/MuathAlkathiri/akwaan/pull/243) → staging (9831f9ed + 5b4aa092)، MERGEABLE، فحص واحد pending. الدمج بموافقة معاذ ولا دفعة تعمل. بعده: دفعة C مين أقرب 20 + دفعة قنبلة runic icon |
+| 3 | الدفعتان A وB | — | معاذ أذن (عبر جلسة FIFA المنسّقة) أن أولّد بنفسي. **فتح تبويب Chrome جديد رفضه الـauto-mode classifier** («Unsanctioned Communication»)؛ لم أتحايل عليه. الفرع fast-forward إلى c8e2ad92 (PR #240 live: الأيقونات والـrenders مقبولة) |
+
+## يحتاج المحرك
+
+- **دفعة واحدة لكل حساب admin:** `engine-job-admin.service.ts` `runJob` يرجع `alreadyRunning: true` إذا `running.has('admin:<actorId>')`. كل الجلسات تستعمل حساب معاذ، فدفعة GoW `6b12f9e8…` بقيت `queued/pending` (attempts 0) بينما COD وMinecraft `leased`، والواجهة قالت «قيد التشغيل بالفعل». الدفعة المُرسلة لا تبدأ وحدها؛ تحتاج `/run` يدويًا بعد فراغ الحساب. ليس عائقًا، لكنه يسلسل الجلسات المتوازية.
+- **slider الأرقام الموثّقة:** `sourcedNumberSlider` يختار أكثر خطوة «مستديرة» تقسم القيمة، فالقيمة 10 تعطي 0–30 بخطوة 10 (3 مواضع) والقيمة 15 تعطي 7–9 مواضع، أقل من قاعدة الـ10 مواضع. يصيب 5 من 25 سجلًا لـGoW (Berserker Gravestones وRemnants of Asgard وBuried Treasures في Ragnarök؛ Favors 2018؛ Yggdrasil Rifts). الإصلاح مشترك: حد أدنى لعدد المواضع (width/step ≥ 10)، أو فلتر/override لكل سجل في `SourcedMetricSpec`. اختبار في `sourced-numbers.spec.ts` يثبّت هذه الخمسة ويُحذف بعد الإصلاح.
+- **قيود أخرى مشتركة:** لا فلتر قيمة لكل سجل (فالمناطق موقوفة)، لا slider للسنوات، لا حصة لكل variant في المخطط. و`SourcedNumberQuestionService.build` يكتب `playerReasoningStrategy` خاصًا بأسعار GTA في كل سؤال أرقام موثّقة.
+
+## يحتاج معاذ
+
+- توليد الدفعتين A وB على admin staging.
