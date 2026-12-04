@@ -27,7 +27,7 @@ const REASONS: Array<[string, string]> = [
   ["FACTUAL_ERROR", "معلومة خاطئة"],
   ["DUPLICATE", "مكرر"],
   ["UNSUPPORTED_CLAIM", "غير مدعومة"],
-  ["MECHANIC_MISMATCH", "ما تناسب الميكانيكية"],
+  ["MECHANIC_MISMATCH", "ما تناسب المكانيكا"],
   ["SCOPE_MISMATCH", "خارج السكوب"],
   ["UNSAFE_OR_INAPPROPRIATE", "غير لائقة"],
 ];
@@ -258,7 +258,7 @@ export function BatchQuickReview({
                 </div>
               ) : null}
               {isRepeat(candidate) && (
-                <p className="rounded bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-900">
+                <p className="rounded bg-brand-gold-tint px-2 py-1 text-xs font-semibold text-brand-bronze">
                   مكرر: هذا السؤال جا في دفعة سابقة وما اعتمدته
                 </p>
               )}
@@ -267,10 +267,10 @@ export function BatchQuickReview({
                 {answerOf(candidate)}
               </p>
               {!eligible && !isRejected && picture && reasons.length > 0 && (
-                <p className="text-xs text-amber-700">{reasons[0]}</p>
+                <p className="text-xs text-brand-bronze">{reasons[0]}</p>
               )}
               {result && (
-                <p className={`text-xs ${result.outcome === "failed" ? "text-destructive" : "text-emerald-700"}`}>
+                <p className={`text-xs ${result.outcome === "failed" ? "text-destructive" : "text-brand-navy"}`}>
                   {result.outcome === "approved" ? "تم الاعتماد والنشر" : result.outcome === "rejected" ? "تم الرفض" : `فشل: ${result.note}`}
                 </p>
               )}
