@@ -15,6 +15,8 @@ import {
   IsISO8601,
   IsMongoId,
   IsOptional,
+  IsString,
+  MaxLength,
   Max,
   Min,
 } from 'class-validator';
@@ -31,6 +33,7 @@ import {
   type MatchFilter,
   PURCHASE_FILTERS,
   type PurchaseFilter,
+  USERS_PAGE_LIMIT,
 } from '../domain/activity';
 
 class PageDto {
@@ -66,6 +69,27 @@ export class MatchesQueryDto extends PageDto {
   @IsOptional()
   @IsIn(MATCH_FILTERS)
   filter?: MatchFilter;
+}
+
+export class UsersQueryDto {
+  /** Name, email or phone, anywhere in it. */
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  q?: string;
+
+  /** The previous page's `nextCursor`. */
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  cursor?: string;
+
+  @IsOptional()
+  @Transform(({ value }) => Number(value))
+  @IsInt()
+  @Min(1)
+  @Max(ACTIVITY_PAGE_MAX)
+  limit?: number;
 }
 
 const page = (dto: PageDto) => ({
@@ -110,6 +134,22 @@ export class AdminActivityController {
       data: await this.activity.matchesPage({
         filter: query.filter ?? 'all',
         ...page(query),
+      }),
+    };
+  }
+
+  @Get('users')
+  @ApiOperation({
+    operationId: 'adminUsers',
+    summary:
+      'Accounts, newest sign-up first, with balance, Matches, purchases and last activity',
+  })
+  async users(@Query() query: UsersQueryDto) {
+    return {
+      data: await this.activity.usersPage({
+        query: query.q,
+        cursor: query.cursor,
+        limit: query.limit ?? USERS_PAGE_LIMIT,
       }),
     };
   }

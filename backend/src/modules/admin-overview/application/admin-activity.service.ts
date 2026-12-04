@@ -1,5 +1,6 @@
 import { Inject, Injectable, Optional } from '@nestjs/common';
 import { MatchStatsReader } from '../../match/persistence/match-stats.reader';
+import { TokenStatsReader } from '../../entitlements/persistence/token-stats.reader';
 import { PurchaseStatsReader } from '../../payments/persistence/purchase-stats.reader';
 import { UserStatsReader } from '../../users/persistence/user-stats.reader';
 import {
@@ -7,6 +8,7 @@ import {
   ActivityPage,
   AdminMatch,
   AdminPurchase,
+  latestOf,
   MatchFilter,
   matchIdle,
   nextBefore,
@@ -14,6 +16,7 @@ import {
   PurchaseFilter,
   purchaseState,
   unknownAccount,
+  UsersPage,
 } from '../domain/activity';
 import {
   STUCK_MATCH_MINUTES,
@@ -42,6 +45,7 @@ export class AdminActivityService {
     private readonly users: UserStatsReader,
     private readonly purchases: PurchaseStatsReader,
     private readonly matches: MatchStatsReader,
+    private readonly tokens: TokenStatsReader,
     @Optional()
     @Inject(OVERVIEW_CLOCK)
     private readonly clock: () => Date = () => new Date(),
@@ -104,6 +108,51 @@ export class AdminActivityService {
           : null,
       })),
       nextBefore: nextBefore(rows, query.limit),
+    };
+  }
+
+  /**
+   * The users list: a page of accounts with balance, Matches, purchases and
+   * last activity beside each. Admins are listed (and marked) like anyone.
+   * Four grouped reads for the whole page, never one per account.
+   */
+  async usersPage(query: {
+    query?: string;
+    cursor?: string;
+    limit: number;
+  }): Promise<UsersPage> {
+    const { rows, nextCursor } = await this.users.page(query);
+    const ids = rows.map((row) => row.accountId);
+    const [balances, purchases, matches] = await Promise.all([
+      this.tokens.accountsBalances(ids),
+      this.purchases.accountsTotals(ids),
+      this.matches.accountsTotals(ids),
+    ]);
+    return {
+      items: rows.map((account) => {
+        const balance = balances.get(account.accountId);
+        const paid = purchases.get(account.accountId);
+        const played = matches.get(account.accountId);
+        return {
+          account,
+          balance: balance?.balance ?? 0,
+          matches: {
+            completed: played?.completed ?? 0,
+            lastStartedAt: played?.lastStartedAt ?? null,
+          },
+          purchases: {
+            paid: paid?.paid ?? 0,
+            paidHalalas: paid?.paidHalalas ?? 0,
+          },
+          lastActiveAt:
+            latestOf(
+              played?.lastStartedAt,
+              paid?.lastPaidAt,
+              balance?.lastMovedAt,
+            ) ?? account.createdAt,
+        };
+      }),
+      nextCursor,
     };
   }
 

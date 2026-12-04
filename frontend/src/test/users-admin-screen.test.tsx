@@ -1,7 +1,7 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { User } from "@/types";
+import type { AdminUserRow } from "@/features/activity/api";
 
 const ADMIN_ID = "64b0c0ffee0000000000abcd";
 
@@ -9,9 +9,15 @@ const api = vi.hoisted(() => ({
   users: {
     isPending: false,
     isError: false,
-    data: [] as User[] | undefined,
+    data: { pages: [{ items: [] as AdminUserRow[], nextCursor: null as string | null }] } as
+      | { pages: Array<{ items: AdminUserRow[]; nextCursor: string | null }> }
+      | undefined,
+    hasNextPage: false,
+    isFetchingNextPage: false,
+    fetchNextPage: vi.fn(),
     refetch: vi.fn(),
   },
+  searched: vi.fn(),
   ledger: {
     isPending: false,
     isError: false,
@@ -30,7 +36,16 @@ vi.mock("@tanstack/react-query", async (original) => ({
 vi.mock("@/features/auth", () => ({
   useOptionalAuth: () => ({ user: { id: ADMIN_ID } }),
 }));
-vi.mock("@/features/users/hooks/use-users", () => ({ useUsers: () => api.users }));
+vi.mock("@/features/activity/api", () => ({
+  adminUsersKey: ["admin", "users"],
+  useAdminUsers: (query: string) => {
+    api.searched(query);
+    return api.users;
+  },
+}));
+vi.mock("@/features/dashboard/overview", () => ({
+  useAdminOverview: () => ({ data: { players: { total: 19, new7: 3 } } }),
+}));
 vi.mock("@/features/entitlements/admin/matches-admin.api", () => ({
   accountLedgerKey: (id: string) => ["admin", "token-account", id],
   useAccountLedger: (id?: string) => {
@@ -47,62 +62,120 @@ vi.mock("@/features/entitlements/admin/matches-admin.api", () => ({
 
 import { UserAdminScreen } from "@/features/users/components/user-admin-screen";
 
-const user = (index: number, over: Partial<User> = {}): User => ({
-  id: `user-${index}`,
-  fullName: `لاعب ${index}`,
-  email: `player${index}@example.com`,
-  role: "user",
-  freeGamesUsed: 0,
-  subscriptionStatus: "none",
-  createdAt: new Date(Date.UTC(2026, 10, index)).toISOString(),
+const user = (index: number, over: Partial<AdminUserRow> = {}): AdminUserRow => ({
+  account: {
+    accountId: `user-${index}`,
+    fullName: `لاعب ${index}`,
+    email: `player${index}@example.com`,
+    phone: null,
+    isAdmin: false,
+    createdAt: new Date(Date.UTC(2026, 10, index)).toISOString(),
+  },
+  balance: 0,
+  matches: { completed: 0, lastStartedAt: null },
+  purchases: { paid: 0, paidHalalas: 0 },
+  lastActiveAt: new Date(Date.UTC(2026, 10, index)).toISOString(),
   ...over,
+});
+
+const listOf = (rows: AdminUserRow[], nextCursor: string | null = null) => ({
+  pages: [{ items: rows, nextCursor }],
 });
 
 describe("users admin screen", () => {
   beforeEach(() => {
-    api.users = { isPending: false, isError: false, data: [], refetch: vi.fn() };
+    api.users = {
+      isPending: false,
+      isError: false,
+      data: listOf([]),
+      hasNextPage: false,
+      isFetchingNextPage: false,
+      fetchNextPage: vi.fn(),
+      refetch: vi.fn(),
+    };
+    api.searched.mockReset();
     api.ledger = { isPending: false, isError: false, data: undefined, refetch: vi.fn() };
     api.grant.mockReset();
     api.ledgerFor.mockReset();
   });
 
   it("shows no subscription and no raw values, only Arabic", () => {
-    api.users.data = [user(1, { role: "admin", subscriptionStatus: "active" })];
+    const admin = user(1);
+    admin.account.isAdmin = true;
+    api.users.data = listOf([admin]);
     render(<UserAdminScreen />);
     expect(screen.queryByText(/active|none|expired|User ID|subscription/i)).toBeNull();
     expect(screen.queryByText("الاشتراك")).toBeNull();
     expect(screen.getByText("أدمن")).toHaveAttribute("data-tone", "active");
     expect(screen.getByText("1 نوفمبر 2026")).toBeInTheDocument();
+    expect(screen.getByText("19 لاعب · 3 سجّلوا آخر 7 أيام")).toBeInTheDocument();
   });
 
-  it("pages twenty at a time, newest first, and searches by email", () => {
-    api.users.data = Array.from({ length: 25 }, (_, index) => user(index + 1));
+  it("puts balance, Matches, purchases and last activity beside each account", () => {
+    api.users.data = listOf([
+      user(2, {
+        balance: 3,
+        matches: { completed: 12, lastStartedAt: null },
+        purchases: { paid: 2, paidHalalas: 3000 },
+      }),
+      user(1),
+    ]);
     render(<UserAdminScreen />);
-
-    expect(screen.getByText("1 إلى 20 من 25")).toBeInTheDocument();
     const rows = screen.getAllByRole("row");
-    expect(within(rows[1]).getByText("لاعب 25")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "السابق" })).toBeDisabled();
+    expect(within(rows[0]).getByText("الرصيد")).toBeInTheDocument();
+    expect(within(rows[0]).getByText("آخر نشاط")).toBeInTheDocument();
+    expect(within(rows[1]).getByText("12 مباراة")).toBeInTheDocument();
+    expect(within(rows[1]).getByText("2 · 30 ر.س")).toBeInTheDocument();
+    expect(within(rows[2]).getByText("ما لعب")).toBeInTheDocument();
+    expect(within(rows[2]).getByText("ما دفع")).toBeInTheDocument();
+    expect(within(rows[1]).getByTestId("user-figures-line")).toHaveTextContent(
+      "رصيد 3 · 12 مباراة · دفع 30 ر.س",
+    );
+    expect(
+      within(rows[1]).getByRole("link", { name: "لاعب 2" }),
+    ).toHaveAttribute("href", "/admin/accounts/user-2");
+  });
 
-    fireEvent.click(screen.getByRole("button", { name: "التالي" }));
-    expect(screen.getByText("21 إلى 25 من 25")).toBeInTheDocument();
+  it("asks the server for older accounts and for a search", () => {
+    vi.useFakeTimers();
+    try {
+      api.users.data = listOf([user(1)], "cursor-1");
+      api.users.hasNextPage = true;
+      render(<UserAdminScreen />);
+      fireEvent.click(screen.getByRole("button", { name: "اعرض أقدم" }));
+      expect(api.users.fetchNextPage).toHaveBeenCalledTimes(1);
 
-    fireEvent.change(screen.getByRole("searchbox", { name: "ابحث بالاسم أو البريد" }), {
-      target: { value: "PLAYER7@" },
-    });
-    expect(screen.getByText("1 إلى 1 من 1")).toBeInTheDocument();
-    expect(screen.getByText("لاعب 7")).toBeInTheDocument();
+      expect(api.searched).toHaveBeenLastCalledWith("");
+      fireEvent.change(
+        screen.getByRole("searchbox", { name: "ابحث بالاسم أو البريد أو الجوال" }),
+        { target: { value: "  player7@ " } },
+      );
+      act(() => {
+        vi.advanceTimersByTime(300);
+      });
+      expect(api.searched).toHaveBeenLastCalledWith("player7@");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("shows the coral banner with a retry when the list fails", () => {
-    api.users = { isPending: false, isError: true, data: undefined, refetch: vi.fn() };
+    api.users = {
+      isPending: false,
+      isError: true,
+      data: undefined,
+      hasNextPage: false,
+      isFetchingNextPage: false,
+      fetchNextPage: vi.fn(),
+      refetch: vi.fn(),
+    };
     render(<UserAdminScreen />);
     fireEvent.click(screen.getByRole("button", { name: "حاول مرة ثانية" }));
     expect(api.users.refetch).toHaveBeenCalledTimes(1);
   });
 
   it("adds Matches from the drawer with the reason as the ledger note", () => {
-    api.users.data = [user(1)];
+    api.users.data = listOf([user(1)]);
     api.ledger.data = {
       balance: 0,
       movements: [
@@ -145,7 +218,7 @@ describe("users admin screen", () => {
   });
 
   it("will not save «سبب ثاني» without a note", () => {
-    api.users.data = [user(1)];
+    api.users.data = listOf([user(1)]);
     api.ledger.data = { balance: 3, movements: [] };
     render(<UserAdminScreen />);
     fireEvent.click(screen.getByRole("button", { name: "تعديل رصيد لاعب 1" }));

@@ -1,4 +1,7 @@
 import {
+  latestOf,
+  parseUserCursor,
+  userCursor,
   matchIdle,
   nextBefore,
   purchaseState,
@@ -53,5 +56,28 @@ describe('admin activity rows', () => {
     const rows = [{ createdAt: 'b' }, { createdAt: 'a' }];
     expect(nextBefore(rows, 2)).toBe('a');
     expect(nextBefore(rows, 3)).toBeNull();
+  });
+});
+
+describe('the users list', () => {
+  it('takes the latest instant and ignores the missing ones', () => {
+    expect(
+      latestOf(
+        null,
+        '2026-12-01T10:00:00.000Z',
+        undefined,
+        '2026-12-03T09:00:00.000Z',
+      ),
+    ).toBe('2026-12-03T09:00:00.000Z');
+    expect(latestOf(null, undefined)).toBeNull();
+  });
+
+  it('pages by sign-up time and id, and refuses a cursor it did not write', () => {
+    const at = new Date('2026-12-04T08:00:00.000Z');
+    const id = '700000000000000000000003';
+    expect(parseUserCursor(userCursor(at, id))).toEqual({ createdAt: at, id });
+    expect(parseUserCursor('nonsense')).toBeNull();
+    expect(parseUserCursor(`${at.toISOString()}_not-an-id`)).toBeNull();
+    expect(parseUserCursor(`yesterday_${id}`)).toBeNull();
   });
 });

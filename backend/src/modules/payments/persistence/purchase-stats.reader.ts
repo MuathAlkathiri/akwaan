@@ -125,6 +125,48 @@ export class PurchaseStatsReader {
     }));
   }
 
+  /** For a page of the users list: what each account has paid for, all time. */
+  async accountsTotals(
+    accountIds: string[],
+  ): Promise<Map<string, AccountPurchaseTotals>> {
+    if (!accountIds.length) return new Map();
+    const rows = await this.intents
+      .aggregate<{
+        _id: string;
+        paid: number;
+        paidHalalas: number;
+        lastPaidAt: Date;
+      }>([
+        {
+          $match: {
+            accountId: { $in: accountIds },
+            fulfilledAt: { $exists: true },
+          },
+        },
+        {
+          $group: {
+            _id: '$accountId',
+            paid: { $sum: 1 },
+            paidHalalas: { $sum: '$amountHalalas' },
+            lastPaidAt: { $max: '$fulfilledAt' },
+          },
+        },
+      ])
+      .exec();
+    return new Map(
+      rows.map((row) => [
+        row._id,
+        {
+          paid: row.paid,
+          paidHalalas: row.paidHalalas,
+          lastPaidAt: row.lastPaidAt
+            ? new Date(row.lastPaidAt).toISOString()
+            : null,
+        },
+      ]),
+    );
+  }
+
   /** What one account has paid for, all time. */
   async accountTotals(accountId: string): Promise<AccountPurchaseTotals> {
     const [row] = await this.intents

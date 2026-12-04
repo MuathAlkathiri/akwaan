@@ -163,3 +163,59 @@ export interface WorldPlayersLeft {
   /** Playable questions the World held at the latest reading. */
   totalReady: number;
 }
+
+/** The users list: a page of accounts, newest sign-up first (owner, 2026-12-05). */
+export const USERS_PAGE_LIMIT = 50;
+
+/** One account on the users list, with the four figures beside its name. */
+export interface AdminUserRow {
+  account: ActivityAccount & { createdAt: string | null };
+  /** Matches it can still start from its balance. */
+  balance: number;
+  /** Matches played to the end, and when it last started one. */
+  matches: { completed: number; lastStartedAt: string | null };
+  /** Paid purchases, all time. */
+  purchases: { paid: number; paidHalalas: number };
+  /**
+   * The latest of its last Match, last payment and last balance change; its
+   * sign-up when it has none. No sign-in time is recorded, so this is what
+   * the account did, not when it last opened the site.
+   */
+  lastActiveAt: string | null;
+}
+
+export interface UsersPage {
+  items: AdminUserRow[];
+  /** Pass as `cursor` for the next page; null on the last page. */
+  nextCursor: string | null;
+}
+
+/** The latest of the given instants, or null when none is set. */
+export function latestOf(
+  ...instants: Array<string | null | undefined>
+): string | null {
+  let latest: string | null = null;
+  for (const instant of instants) {
+    if (!instant) continue;
+    if (!latest || new Date(instant).getTime() > new Date(latest).getTime())
+      latest = instant;
+  }
+  return latest;
+}
+
+/**
+ * Sign-ups can share an instant (imports, fixtures), so the users list pages
+ * by sign-up time and id together: `<iso>_<id>`.
+ */
+export const userCursor = (createdAt: Date, id: string) =>
+  `${createdAt.toISOString()}_${id}`;
+
+export function parseUserCursor(
+  cursor: string,
+): { createdAt: Date; id: string } | null {
+  const [iso, id] = cursor.split('_');
+  const createdAt = new Date(iso ?? '');
+  if (!id || Number.isNaN(createdAt.getTime()) || !/^[a-f\d]{24}$/i.test(id))
+    return null;
+  return { createdAt, id };
+}

@@ -378,6 +378,89 @@ describe('Admin overview HTTP integration', () => {
     expect(ledger.movements[0].at).toEqual(expect.any(String));
   });
 
+  it('lists users newest first with balance, Matches, purchases and last activity', async () => {
+    await request(app.getHttpServer()).get('/admin/users').expect(401);
+    const userToken = await loginForToken(app, fixtureCredentials.user);
+    await request(app.getHttpServer())
+      .get('/admin/users')
+      .set('Authorization', `Bearer ${userToken}`)
+      .expect(403);
+
+    await database
+      .db!.collection('token_balances')
+      .insertOne({ accountId: USER, balance: 3 });
+    const token = await loginForToken(app, fixtureCredentials.admin);
+    const get = (path: string, status = 200) =>
+      request(app.getHttpServer())
+        .get(path)
+        .set('Authorization', `Bearer ${token}`)
+        .expect(status)
+        .then((response) => response.body.data);
+
+    type Row = {
+      account: {
+        accountId: string;
+        email: string;
+        isAdmin: boolean;
+        createdAt: string;
+      };
+      balance: number;
+      matches: { completed: number; lastStartedAt: string | null };
+      purchases: { paid: number; paidHalalas: number };
+      lastActiveAt: string | null;
+    };
+    const all = (await get('/admin/users')) as {
+      items: Row[];
+      nextCursor: string | null;
+    };
+    expect(all.nextCursor).toBeNull();
+    // The player who joined today is newest; nothing done yet, so its last
+    // activity is its sign-up.
+    const newest = all.items[0];
+    expect(newest.account.email).toBe('new-player@integration.invalid');
+    expect(newest).toMatchObject({
+      balance: 0,
+      matches: { completed: 0, lastStartedAt: null },
+      purchases: { paid: 0, paidHalalas: 0 },
+    });
+    expect(newest.lastActiveAt).toBe(newest.account.createdAt);
+
+    const user = all.items.find((row) => row.account.accountId === USER)!;
+    expect(user).toMatchObject({
+      balance: 3,
+      matches: { completed: 1 },
+      purchases: { paid: 1, paidHalalas: 2500 },
+    });
+    expect(new Date(user.lastActiveAt!).getTime()).toBeGreaterThan(
+      new Date(user.account.createdAt).getTime(),
+    );
+    // Admins are listed, and marked.
+    expect(
+      all.items.find((row) => row.account.accountId === ADMIN)?.account.isAdmin,
+    ).toBe(true);
+
+    // Search runs on the server, by email (or name, or phone).
+    const found = (await get('/admin/users?q=USER@integration')) as {
+      items: Row[];
+    };
+    expect(found.items.map((row) => row.account.accountId)).toEqual([USER]);
+    expect((await get('/admin/users?q=(')).items).toEqual([]);
+
+    // One at a time: every account once, though the fixtures share a sign-up instant.
+    const walked: string[] = [];
+    let cursor: string | null = null;
+    do {
+      const pageOf = (await get(
+        `/admin/users?limit=1${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`,
+      )) as { items: Row[]; nextCursor: string | null };
+      walked.push(...pageOf.items.map((row) => row.account.accountId));
+      cursor = pageOf.nextCursor;
+    } while (cursor && walked.length <= all.items.length);
+    expect(walked).toEqual(all.items.map((row) => row.account.accountId));
+
+    await get('/admin/users?limit=0', 400);
+  });
+
   it('says per World how many players are close to running out', async () => {
     const token = await loginForToken(app, fixtureCredentials.admin);
     const reading = (

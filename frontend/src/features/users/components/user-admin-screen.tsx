@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
@@ -22,7 +22,10 @@ import {
   adminInputClass,
 } from "@/components/admin";
 import { AdminTable } from "@/components/shared";
+import { accountContact, accountLabel } from "@/features/activity/model";
+import { adminUsersKey, useAdminUsers } from "@/features/activity/api";
 import { useOptionalAuth } from "@/features/auth";
+import { useAdminOverview } from "@/features/dashboard/overview";
 import {
   accountLedgerKey,
   useAccountLedger,
@@ -36,56 +39,68 @@ import {
   balanceAfter,
   describeMovement,
   EMPTY_BALANCE_DRAFT,
-  filterUsers,
   isBalanceDraftDirty,
   isBalanceDraftValid,
+  lastActiveLabel,
   matchesLabel,
   MAX_GRANT,
-  paginate,
+  paidLabel,
+  playedLabel,
   roleLabel,
   signupDate,
-  sortNewestFirst,
   toGrantNote,
-  usersSummary,
+  userFiguresLine,
   type BalanceDraft,
   type BalanceReason,
 } from "../admin/users-admin";
-import { useUsers } from "../hooks/use-users";
 
-const PAGE_SIZE = 20;
+/** How long the search box waits after the last key before asking the server. */
+const SEARCH_DELAY_MS = 300;
+
+function useDebounced(value: string, delay: number) {
+  const [settled, setSettled] = useState(value);
+  useEffect(() => {
+    const timer = setTimeout(() => setSettled(value), delay);
+    return () => clearTimeout(timer);
+  }, [value, delay]);
+  return settled;
+}
 
 /**
- * The people with accounts, and the one thing an operator does to them:
- * put Matches on a balance. The page used to be about subscriptions; the
- * product sells Matches now, so those columns and the manual id form are gone.
+ * The people with accounts, a page at a time, with what each has done:
+ * balance, Matches played, what they paid and when they were last active
+ * (owner, 2026-12-05). The one thing an operator does here is put Matches on
+ * a balance.
  */
 export function UserAdminScreen() {
-  const users = useUsers();
   const [query, setQuery] = useState("");
-  const [page, setPage] = useState(1);
-  const [editing, setEditing] = useState<User>();
+  const search = useDebounced(query.trim(), SEARCH_DELAY_MS);
+  const users = useAdminUsers(search);
+  const overview = useAdminOverview();
+  const [editing, setEditing] = useState<BalanceSubject>();
+  const now = new Date();
 
-  const all = useMemo(() => sortNewestFirst(users.data ?? []), [users.data]);
-  const visible = useMemo(() => filterUsers(all, query), [all, query]);
-  const current = paginate(visible, page, PAGE_SIZE);
+  const rows = users.data?.pages.flatMap((page) => page.items) ?? [];
+  const players = overview.data?.players;
 
   return (
     <div className="flex flex-col gap-6">
       <AdminPageHeader
         title="المستخدمين"
-        subtitle={users.data ? usersSummary(users.data, new Date()) : undefined}
+        subtitle={
+          players
+            ? `${players.total} لاعب · ${players.new7} سجّلوا آخر 7 أيام`
+            : "الأحدث تسجيلاً أول"
+        }
       />
 
       <AdminCard className="flex flex-col gap-3">
         <input
           type="search"
-          aria-label="ابحث بالاسم أو البريد"
-          placeholder="ابحث بالاسم أو البريد"
+          aria-label="ابحث بالاسم أو البريد أو الجوال"
+          placeholder="ابحث بالاسم أو البريد أو الجوال"
           value={query}
-          onChange={(event) => {
-            setQuery(event.target.value);
-            setPage(1);
-          }}
+          onChange={(event) => setQuery(event.target.value)}
           className={adminInputClass}
         />
 
@@ -99,57 +114,93 @@ export function UserAdminScreen() {
         ) : (
           <>
             <AdminTable
-              rows={current.rows}
-              getRowKey={(user) => user.id}
+              rows={rows}
+              getRowKey={(row) => row.account.accountId}
               caption="المستخدمين"
               empty={
                 <p className="py-8 text-center text-brand-slate">
-                  {query.trim() ? "ما فيه أحد بهالاسم أو البريد." : "ما فيه مستخدمين للحين."}
+                  {search ? "ما فيه أحد بهالاسم أو البريد أو الجوال." : "ما فيه مستخدمين للحين."}
                 </p>
               }
               columns={[
                 {
                   key: "user",
                   header: "المستخدم",
-                  cell: (user) => (
+                  cell: (row) => (
                     <div className="flex flex-col">
                       <span className="flex items-center gap-2 font-bold">
                         <Link
-                          href={`/admin/accounts/${user.id}`}
+                          href={`/admin/accounts/${row.account.accountId}`}
                           className="underline decoration-brand-dash underline-offset-4 hover:decoration-brand-navy"
                         >
-                          {user.fullName}
+                          {accountLabel(row.account)}
                         </Link>
-                        {user.role === "admin" && (
-                          <AdminStatusChip tone="active">{roleLabel(user.role)}</AdminStatusChip>
+                        {row.account.isAdmin && (
+                          <AdminStatusChip tone="active">{roleLabel("admin")}</AdminStatusChip>
                         )}
                       </span>
-                      <span dir="ltr" className="text-end text-caption text-brand-slate">
-                        {user.email}
-                      </span>
-                      {/* On a phone the date column folds in here, so the action stays on screen. */}
-                      <span className="text-caption text-brand-slate sm:hidden">
-                        سجّل في {signupDate(user)}
+                      {accountContact(row.account) && (
+                        <span dir="ltr" className="text-end text-caption text-brand-slate">
+                          {accountContact(row.account)}
+                        </span>
+                      )}
+                      {/* On a phone the figures fold into one line here, so the action stays on screen. */}
+                      <span
+                        className="text-caption text-brand-slate lg:hidden"
+                        data-testid="user-figures-line"
+                      >
+                        {userFiguresLine(row, now)}
                       </span>
                     </div>
                   ),
                 },
                 {
+                  key: "balance",
+                  header: "الرصيد",
+                  className: "hidden whitespace-nowrap lg:table-cell",
+                  cell: (row) => row.balance,
+                },
+                {
+                  key: "played",
+                  header: "لعب",
+                  className: "hidden whitespace-nowrap lg:table-cell",
+                  cell: (row) => playedLabel(row.matches.completed),
+                },
+                {
+                  key: "paid",
+                  header: "دفع",
+                  className: "hidden whitespace-nowrap lg:table-cell",
+                  cell: (row) => paidLabel(row.purchases.paid, row.purchases.paidHalalas),
+                },
+                {
+                  key: "active",
+                  header: "آخر نشاط",
+                  className: "hidden whitespace-nowrap lg:table-cell",
+                  cell: (row) => lastActiveLabel(row.lastActiveAt, now),
+                },
+                {
                   key: "signup",
                   header: "سجّل في",
-                  className: "hidden whitespace-nowrap sm:table-cell",
-                  cell: (user) => signupDate(user),
+                  // Below 1280 the table runs out of room; the date is on the account page.
+                  className: "hidden whitespace-nowrap xl:table-cell",
+                  cell: (row) => signupDate(row.account),
                 },
                 {
                   key: "actions",
                   header: <span className="sr-only">إجراءات</span>,
                   className: "w-px whitespace-nowrap text-end",
-                  cell: (user) => (
+                  cell: (row) => (
                     <AdminButton
                       size="sm"
                       variant="secondary"
-                      aria-label={`تعديل رصيد ${user.fullName}`}
-                      onClick={() => setEditing(user)}
+                      aria-label={`تعديل رصيد ${accountLabel(row.account)}`}
+                      onClick={() =>
+                        setEditing({
+                          id: row.account.accountId,
+                          fullName: accountLabel(row.account),
+                          email: row.account.email ?? "",
+                        })
+                      }
                     >
                       تعديل الرصيد
                     </AdminButton>
@@ -157,26 +208,15 @@ export function UserAdminScreen() {
                 },
               ]}
             />
-            {current.label && (
-              <div className="flex flex-wrap items-center justify-between gap-3 text-small text-brand-slate">
-                <span>{current.label}</span>
-                <div className="flex gap-2">
-                  <AdminButton
-                    variant="secondary"
-                    disabled={current.page <= 1}
-                    onClick={() => setPage(current.page - 1)}
-                  >
-                    السابق
-                  </AdminButton>
-                  <AdminButton
-                    variant="secondary"
-                    disabled={current.page >= current.pageCount}
-                    onClick={() => setPage(current.page + 1)}
-                  >
-                    التالي
-                  </AdminButton>
-                </div>
-              </div>
+            {users.hasNextPage && (
+              <AdminButton
+                variant="secondary"
+                className="self-center"
+                disabled={users.isFetchingNextPage}
+                onClick={() => void users.fetchNextPage()}
+              >
+                {users.isFetchingNextPage ? "جاري التحميل…" : "اعرض أقدم"}
+              </AdminButton>
             )}
           </>
         )}
@@ -222,6 +262,7 @@ export function BalanceDrawer({ user, onClose }: { user?: BalanceSubject; onClos
         onSuccess: (result) => {
           toast.success(`انضافت ${matchesLabel(count)}. رصيده صار ${result.balance}.`);
           void queryClient.invalidateQueries({ queryKey: accountLedgerKey(user.id) });
+          void queryClient.invalidateQueries({ queryKey: adminUsersKey });
           close(false);
         },
       },
