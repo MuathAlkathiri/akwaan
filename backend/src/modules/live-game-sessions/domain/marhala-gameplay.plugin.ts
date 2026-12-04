@@ -135,6 +135,13 @@ export interface MarhalaTurnResult {
   submittedAnswer?: string | null;
   /** The canonical answer, written only onto a turn that has already resolved. */
   correctAnswer?: string;
+  /**
+   * Multiple-choice turns only: the option the team tapped (`null` on a
+   * timeout) and the correct one, so the reveal can mark both. Written once the
+   * turn is over, like the answers; absent on a match question's turn.
+   */
+  submittedOptionId?: string | null;
+  correctOptionId?: string;
   /** Absent when the answer was wrong: no movement happened at all. */
   movement?: number;
   baseLanding?: number;
@@ -191,6 +198,25 @@ function questionOf(
   return typeof state.questionJson === 'string' && state.questionJson
     ? parse<MarhalaRuntimeQuestion>(state.questionJson, 'Marhala question')
     : undefined;
+}
+
+/**
+ * Whether a question is answered by tapping an option. A question drawn before
+ * the switch holds only `acceptedAnswers` and keeps the typed path.
+ */
+function isMultipleChoice(
+  question: MarhalaRuntimeQuestion,
+): question is MarhalaRuntimeQuestion & { options: MultipleChoiceOption[] } {
+  return Array.isArray(question.options) && question.options.length > 0;
+}
+
+function optionLabel(
+  question: MarhalaRuntimeQuestion,
+  optionId: string | null | undefined,
+): string | undefined {
+  const label = question.options?.find((option) => option.id === optionId)
+    ?.label?.ar;
+  return typeof label === 'string' ? label : undefined;
 }
 
 /** Which difficulties the server currently has unseen content for. */
@@ -430,7 +456,12 @@ function syncTurnAssignment(
  */
 function resolveCorrect(
   state: GameplayModeState,
-  input: { runtimeId: string; now: Date; submittedAnswer: string },
+  input: {
+    runtimeId: string;
+    now: Date;
+    submittedAnswer: string;
+    submittedOptionId?: string;
+  },
 ): GameplayModeState {
   const question = questionOf(state);
   if (!question) fail('Marhala has no question to resolve');
@@ -461,6 +492,9 @@ function resolveCorrect(
       correct: true,
       resolvedBy: 'answer',
       submittedAnswer: input.submittedAnswer,
+      ...(input.submittedOptionId !== undefined
+        ? { submittedOptionId: input.submittedOptionId }
+        : {}),
       movement,
       baseLanding: MARHALA_FINISH_POSITION,
       tile: 'finish',
@@ -489,6 +523,9 @@ function resolveCorrect(
     correct: true,
     resolvedBy: 'answer',
     submittedAnswer: input.submittedAnswer,
+    ...(input.submittedOptionId !== undefined
+      ? { submittedOptionId: input.submittedOptionId }
+      : {}),
     movement,
     baseLanding,
     tile,
@@ -514,6 +551,7 @@ function resolveFailure(
     resolvedBy: 'answer' | 'timeout';
     now: Date;
     submittedAnswer?: string | null;
+    submittedOptionId?: string;
   },
 ): GameplayModeState {
   const question = questionOf(state);
@@ -526,6 +564,9 @@ function resolveFailure(
     correct: false,
     resolvedBy: input.resolvedBy,
     submittedAnswer: input.submittedAnswer ?? null,
+    ...(input.submittedOptionId !== undefined
+      ? { submittedOptionId: input.submittedOptionId }
+      : {}),
     resolvedAt: input.now.toISOString(),
   });
   return passTurn(recorded);
@@ -544,11 +585,24 @@ function recordTurn(
   turn: MarhalaTurnResult,
 ): GameplayModeState {
   const question = questionOf(state);
+  // A multiple-choice turn names the correct option by label and by id, and the
+  // tapped one too — `null` when the clock ran out — so the reveal can mark
+  // both. A match turn keeps the first accepted answer, as it always has.
+  const choice = question && isMultipleChoice(question) ? question : undefined;
+  const correctAnswer = choice
+    ? optionLabel(choice, choice.correctOptionId)
+    : question?.acceptedAnswers?.[0];
   const resolved: MarhalaTurnResult = {
     ...turn,
     submittedAnswer: turn.submittedAnswer ?? null,
-    ...(question?.acceptedAnswers?.[0]
-      ? { correctAnswer: question.acceptedAnswers[0] }
+    ...(correctAnswer ? { correctAnswer } : {}),
+    ...(choice
+      ? {
+          submittedOptionId: turn.submittedOptionId ?? null,
+          ...(choice.correctOptionId
+            ? { correctOptionId: choice.correctOptionId }
+            : {}),
+        }
       : {}),
   };
   return {
@@ -684,6 +738,48 @@ function handle(
     const question = questionOf(state);
     if (!question) {
       reject('MARHALA_NO_OPEN_QUESTION', 'No المرحلة question is open');
+    }
+    if (isMultipleChoice(question)) {
+      // Judged by id, never by text. A typed answer has nothing to match here,
+      // and an id that is not one of the options is refused before it can be
+      // scored: it moves nobody and leaves the question open.
+      const optionId = command.payload.optionId;
+      if (typeof optionId !== 'string' || !optionId) {
+        reject(
+          'MARHALA_ANSWER_SHAPE_INVALID',
+          'This المرحلة question is answered by choosing an option',
+        );
+      }
+      const label = optionLabel(question, optionId);
+      if (label === undefined) {
+        reject('MARHALA_OPTION_UNKNOWN', 'That option is not on this question');
+      }
+      const correct = optionId === question.correctOptionId;
+      const next = correct
+        ? resolveCorrect(state, {
+            runtimeId: context.runtimeId,
+            now,
+            submittedAnswer: label,
+            submittedOptionId: optionId,
+          })
+        : resolveFailure(state, {
+            resolvedBy: 'answer',
+            now,
+            submittedAnswer: label,
+            submittedOptionId: optionId,
+          });
+      return settle(
+        next,
+        correct ? 'marhala-answer-correct' : 'marhala-answer-incorrect',
+        { correct, teamId: marhalaActiveTeamId(state) },
+      );
+    }
+    // A question drawn before the switch: typed, and only typed.
+    if (command.payload.optionId !== undefined) {
+      reject(
+        'MARHALA_ANSWER_SHAPE_INVALID',
+        'This المرحلة question is answered by typing',
+      );
     }
     const answer = String(command.payload.answer ?? '');
     // The shared matcher, over the canonical normalizer Bomb and Combo grade
@@ -862,6 +958,15 @@ function publicState(
           questionPrompt: JSON.stringify(question.prompt),
           questionScopeId: question.scopeId,
           questionContentItemId: question.contentItemId,
+          // The choices, in the server's shuffled order: id and label only. The
+          // correct id stays in the runtime until the turn has resolved.
+          ...(isMultipleChoice(question)
+            ? {
+                questionOptionsJson: JSON.stringify(
+                  question.options.map(({ id, label }) => ({ id, label })),
+                ),
+              }
+            : {}),
           ...(question.media && question.media.type !== 'none'
             ? {
                 questionMediaJson: JSON.stringify({

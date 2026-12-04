@@ -800,6 +800,163 @@ describe('المرحلة gameplay', () => {
     });
   });
 
+  describe('multiple-choice questions are judged by option id', () => {
+    /**
+     * A drawn multiple-choice question carries its options already shuffled and
+     * the correct id beside them. The team taps an option; the server compares
+     * ids, never text, and never tells anyone the correct id while it is open.
+     */
+    const choiceQuestion = (
+      difficulty: MarhalaDifficulty,
+    ): MarhalaRuntimeQuestion => ({
+      contentItemId: 'item-mc-1',
+      scopeId: 'scope-gta',
+      difficulty,
+      prompt: { ar: 'من طوّر GTA V؟' },
+      options: [
+        { id: 'opt-c', label: { ar: 'يوبيسوفت' } },
+        { id: 'opt-a', label: { ar: 'روكستار' } },
+        { id: 'opt-d', label: { ar: 'كابكوم' } },
+        { id: 'opt-b', label: { ar: 'سوني' } },
+      ],
+      correctOptionId: 'opt-a',
+    });
+
+    const openChoice = (
+      difficulty: MarhalaDifficulty,
+      state: GameplayModeState,
+    ) => {
+      const chosen = send(MARHALA_COMMANDS.chooseDifficulty, state, {
+        difficulty,
+      }).runtimeState;
+      return send(MARHALA_COMMANDS.openQuestion, chosen, {
+        questionJson: JSON.stringify(choiceQuestion(difficulty)),
+      }).runtimeState;
+    };
+
+    it('the correct option moves the team', () => {
+      const open = openChoice('easy', at(1));
+      const next = send(MARHALA_COMMANDS.submitAnswer, open, {
+        optionId: 'opt-a',
+      }).runtimeState;
+      const turn = turnsOf(next).at(-1)!;
+      expect(turn.correct).toBe(true);
+      expect(positionsOf(next)[TEAM_A]).toBeGreaterThan(1);
+      expect(marhalaActiveTeamId(next)).toBe(TEAM_B);
+    });
+
+    it('a wrong option moves nothing', () => {
+      const open = openChoice('easy', at(1));
+      const next = send(MARHALA_COMMANDS.submitAnswer, open, {
+        optionId: 'opt-b',
+      }).runtimeState;
+      const turn = turnsOf(next).at(-1)!;
+      expect(turn.correct).toBe(false);
+      expect(turn.movement).toBeUndefined();
+      expect(positionsOf(next)[TEAM_A]).toBe(1);
+      expect(marhalaActiveTeamId(next)).toBe(TEAM_B);
+    });
+
+    it('an unknown option is rejected, not scored', () => {
+      const open = openChoice('easy', at(1));
+      expect(() =>
+        send(MARHALA_COMMANDS.submitAnswer, open, { optionId: 'opt-z' }),
+      ).toThrow(expect.objectContaining({ code: 'MARHALA_OPTION_UNKNOWN' }));
+      // A typed answer is not an option either: the text path is closed here.
+      expect(() =>
+        send(MARHALA_COMMANDS.submitAnswer, open, { answer: 'روكستار' }),
+      ).toThrow(
+        expect.objectContaining({ code: 'MARHALA_ANSWER_SHAPE_INVALID' }),
+      );
+      // The state the rejections left behind is unchanged: still open, same
+      // team, nothing recorded, so the real tap still counts.
+      expect(open.phase).toBe('question');
+      expect(turnsOf(open)).toHaveLength(0);
+      const next = send(MARHALA_COMMANDS.submitAnswer, open, {
+        optionId: 'opt-a',
+      }).runtimeState;
+      expect(turnsOf(next)).toHaveLength(1);
+      expect(turnsOf(next)[0].correct).toBe(true);
+    });
+
+    it('the open question projects its options and never the correct id', () => {
+      const open = openChoice('easy', at(1));
+      const projections = [
+        MARHALA_GAMEPLAY_PLUGIN.projectRuntimeState(open),
+        MARHALA_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(open, {
+          controller: true,
+        }),
+        MARHALA_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(open, {
+          controller: false,
+          participantId: 'player-a',
+          teamId: TEAM_A,
+        }),
+        MARHALA_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(open, {
+          controller: false,
+          participantId: 'player-b',
+          teamId: TEAM_B,
+        }),
+      ];
+      for (const projected of projections) {
+        expect(JSON.parse(String(projected.questionOptionsJson))).toEqual(
+          choiceQuestion('easy').options,
+        );
+        const serialized = JSON.stringify(projected);
+        expect(serialized).not.toContain('correctOptionId');
+        expect(projected.correctOptionId).toBeUndefined();
+      }
+    });
+
+    it('the resolved turn names both labels and both ids', () => {
+      const wrong = send(
+        MARHALA_COMMANDS.submitAnswer,
+        openChoice('easy', at(1)),
+        { optionId: 'opt-d' },
+      ).runtimeState;
+      const turn = JSON.parse(String(wrong.lastTurnJson)) as MarhalaTurnResult;
+      expect(turn.submittedAnswer).toBe('كابكوم');
+      expect(turn.correctAnswer).toBe('روكستار');
+      expect(turn.submittedOptionId).toBe('opt-d');
+      expect(turn.correctOptionId).toBe('opt-a');
+      // Options leave the projection once the question is over.
+      expect(
+        MARHALA_GAMEPLAY_PLUGIN.projectRuntimeState(wrong).questionOptionsJson,
+      ).toBeUndefined();
+
+      const expired = send(
+        MARHALA_COMMANDS.expireQuestion,
+        openChoice('easy', at(1)),
+      ).runtimeState;
+      const timedOut = turnsOf(expired).at(-1)!;
+      expect(timedOut.submittedAnswer).toBeNull();
+      expect(timedOut.submittedOptionId).toBeNull();
+      expect(timedOut.correctAnswer).toBe('روكستار');
+      expect(timedOut.correctOptionId).toBe('opt-a');
+    });
+
+    it('a question drawn before the switch is still judged by text', () => {
+      const open = opened('easy', at(1));
+      expect(
+        MARHALA_GAMEPLAY_PLUGIN.projectRuntimeState(open).questionOptionsJson,
+      ).toBeUndefined();
+      // An option id means nothing to a match question.
+      expect(() =>
+        send(MARHALA_COMMANDS.submitAnswer, open, { optionId: 'opt-a' }),
+      ).toThrow(
+        expect.objectContaining({ code: 'MARHALA_ANSWER_SHAPE_INVALID' }),
+      );
+      const next = send(MARHALA_COMMANDS.submitAnswer, open, {
+        answer: 'روكستار',
+      }).runtimeState;
+      const turn = turnsOf(next).at(-1)!;
+      expect(turn.correct).toBe(true);
+      expect(turn.submittedAnswer).toBe('روكستار');
+      expect(turn.correctAnswer).toBe('روكستار');
+      expect(turn.submittedOptionId).toBeUndefined();
+      expect(turn.correctOptionId).toBeUndefined();
+    });
+  });
+
   describe('per-actor projection', () => {
     it('tells a team whether the board is waiting on it', () => {
       const open = opened('easy', runtime());
