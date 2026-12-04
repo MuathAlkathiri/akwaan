@@ -33,13 +33,13 @@ export function WorldHeader({
             <ContentThumbnail url={world.banner?.url} size="lg" />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-xl font-black">{world.name}</h2>
+                <h2 className="text-h3 font-black">{world.name}</h2>
                 <EntityStatusBadge status={world.status} />
               </div>
               <WorldStats
                 world={world}
                 variant="detailed"
-                className="mt-1 text-sm"
+                className="mt-1 text-small"
               />
             </div>
           </div>

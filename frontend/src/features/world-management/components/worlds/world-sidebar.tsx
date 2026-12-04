@@ -71,7 +71,7 @@ export function WorldSidebar({
             />
           ))}
           {!filteredWorlds.length && (
-            <p className="p-3 text-center text-sm text-muted-foreground">
+            <p className="p-3 text-center text-small text-muted-foreground">
               لا توجد عوالم مطابقة للبحث.
             </p>
           )}

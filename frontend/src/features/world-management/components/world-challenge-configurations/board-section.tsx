@@ -101,7 +101,7 @@ export function BoardSection({ worldId }: { worldId: string }) {
               >
                 <div>
                   <p className="font-medium">{SLOT_KEY_LABEL[slotKey]}</p>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-small text-muted-foreground">
                     لا توجد ميكانيكا
                   </p>
                 </div>

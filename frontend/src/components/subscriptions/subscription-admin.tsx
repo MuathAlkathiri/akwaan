@@ -68,17 +68,17 @@ export function SubscriptionAdmin() {
         <CardContent>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium mb-2">User ID</label>
+              <label className="block text-small font-medium mb-2">User ID</label>
               <Input {...register("userId")} />
               {errors.userId && (
-                <p className="text-sm text-foreground mt-1">
+                <p className="text-small text-foreground mt-1">
                   {errors.userId.message}
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-2">
+              <label className="block text-small font-medium mb-2">
                 حالة الاشتراك
               </label>
               <Select
@@ -102,14 +102,14 @@ export function SubscriptionAdmin() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-2">
+              <label className="block text-small font-medium mb-2">
                 تاريخ الانتهاء
               </label>
               <Input type="date" {...register("subscriptionExpiresAt")} />
             </div>
 
             {message && (
-              <p className="text-sm text-muted-foreground">{message}</p>
+              <p className="text-small text-muted-foreground">{message}</p>
             )}
 
             <Button type="submit" disabled={updateSubscription.isPending}>
@@ -128,7 +128,7 @@ export function SubscriptionAdmin() {
             <p className="text-muted-foreground">جاري تحميل المستخدمين...</p>
           )}
           {Boolean(usersError) && (
-            <p className="text-sm text-muted-foreground">
+            <p className="text-small text-muted-foreground">
               قائمة المستخدمين جاهزة في الواجهة، لكن endpoint المستخدمين غير
               متاح أو رفض الطلب.
             </p>
@@ -145,7 +145,7 @@ export function SubscriptionAdmin() {
                   cell: (user) => (
                     <div>
                       <p className="font-medium">{user.fullName}</p>
-                      <p className="text-xs text-muted-foreground">{user.email}</p>
+                      <p className="text-small text-muted-foreground">{user.email}</p>
                     </div>
                   ),
                 },
@@ -153,7 +153,7 @@ export function SubscriptionAdmin() {
                   key: "id",
                   header: "المعرّف",
                   cell: (user) => (
-                    <span className="text-xs text-muted-foreground">{user.id}</span>
+                    <span className="text-small text-muted-foreground">{user.id}</span>
                   ),
                 },
                 {

@@ -47,15 +47,15 @@ export function ConfigurationCard({
               <Badge variant="secondary">غير مفعّل</Badge>
             )}
           </div>
-          <p className="mt-0.5 text-xs text-muted-foreground">
+          <p className="mt-0.5 text-caption text-muted-foreground">
             المكانيكا: {challengeType.name} ·{" "}
             {ANSWER_MODE_LABEL[challengeType.answerMode]}
           </p>
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1 text-caption text-muted-foreground">
             {timer ? `${timer} ثانية لكل فقرة` : "إيقاع تحدده المكانيكا"}
           </p>
           {configuration.description && (
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className="mt-1 text-small text-muted-foreground">
               {configuration.description}
             </p>
           )}

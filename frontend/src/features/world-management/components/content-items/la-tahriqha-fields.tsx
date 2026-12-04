@@ -56,14 +56,14 @@ export function LaTahriqhaFields({
     >
       <div>
         <h3 className="font-bold">لا تحرقها</h3>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-caption text-muted-foreground">
           ثمانية مكوّنات لكل طبق: {LA_TAHRIQHA_CORRECT_COUNT} صحيحة و
           {LA_TAHRIQHA_DISTRACTOR_COUNT} محتملة غير صحيحة. الترتيب هنا للتحرير
           فقط — اللعبة تخلط المكوّنات قبل عرضها.
         </p>
       </div>
 
-      <label className="block space-y-1 text-sm">
+      <label className="block space-y-1 text-small">
         <span className="font-semibold">اسم الطبق</span>
         <Input
           value={value.dishName}
@@ -75,7 +75,7 @@ export function LaTahriqhaFields({
         />
       </label>
 
-      <label className="block space-y-1 text-sm">
+      <label className="block space-y-1 text-small">
         <span className="font-semibold">ملاحظة الطبق (اختيارية)</span>
         <Input
           value={value.dishNote}
@@ -87,7 +87,7 @@ export function LaTahriqhaFields({
         />
       </label>
 
-      <label className="block space-y-1 text-sm">
+      <label className="block space-y-1 text-small">
         <span className="font-semibold">وقت الطبق بالثواني (اختياري)</span>
         <Input
           inputMode="numeric"
@@ -102,10 +102,10 @@ export function LaTahriqhaFields({
 
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-sm font-semibold">المكوّنات</span>
+          <span className="text-small font-semibold">المكوّنات</span>
           <span
             className={cn(
-              "text-xs font-bold",
+              "text-caption font-bold",
               balanced ? "text-emerald-600" : "text-foreground",
             )}
             data-testid="la-tahriqha-balance"
@@ -154,7 +154,7 @@ export function LaTahriqhaFields({
             </li>
           ))}
         </ul>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-caption text-muted-foreground">
           المكوّن المحتمل هو الذي يظن اللاعبون أنه في الطبق وليس فيه — واحد منها
           يكفي ليحرق الطبق كاملًا.
         </p>

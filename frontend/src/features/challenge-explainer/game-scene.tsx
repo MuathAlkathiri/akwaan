@@ -182,14 +182,14 @@ function FirstNoteAudioDemo({
   return (
     <div className="flex flex-wrap items-center justify-center gap-2 p-2">
       <button
-        className="rounded-md border border-current px-3 py-1 text-sm font-bold"
+        className="rounded-md border border-current px-3 py-1 text-small font-bold"
         type="button"
         onClick={() => play(attemptSeconds)}
       >
         اسمع المحاولة ({attemptSeconds} ث)
       </button>
       <button
-        className="rounded-md border border-current px-3 py-1 text-sm font-bold"
+        className="rounded-md border border-current px-3 py-1 text-small font-bold"
         type="button"
         onClick={() => play(stealSeconds)}
       >

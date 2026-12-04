@@ -89,8 +89,8 @@ function LibraryEntries() {
   return (
     <section className="space-y-4 rounded-2xl border bg-card p-4" data-testid="media-library-panel">
       <header>
-        <h2 className="text-lg font-bold">مكتبة الصور</h2>
-        <p className="text-sm text-muted-foreground">
+        <h2 className="text-lead font-bold">مكتبة الصور</h2>
+        <p className="text-small text-muted-foreground">
           ارفع صورة الموضوع مرة وحدة، والمحرك يستخدمها تلقائيًا في أي سؤال عنه بدون بحث. مناسبة
           لشعارات الأندية خصوصًا. يفضّل الشعار اللي ما فيه اسم النادي مكتوب.
         </p>
@@ -103,7 +103,7 @@ function LibraryEntries() {
           if (name.trim() && file && !add.isPending) add.mutate();
         }}
       >
-        <label className="space-y-1 text-sm">
+        <label className="space-y-1 text-small">
           <span>الاسم بالإنجليزي (مثل ما يكتبه المحرك)</span>
           <Input
             dir="ltr"
@@ -112,7 +112,7 @@ function LibraryEntries() {
             onChange={(event) => setName(event.target.value)}
           />
         </label>
-        <label className="space-y-1 text-sm">
+        <label className="space-y-1 text-small">
           <span>الاسم بالعربي</span>
           <Input
             placeholder="ليستر سيتي"
@@ -120,7 +120,7 @@ function LibraryEntries() {
             onChange={(event) => setNameAr(event.target.value)}
           />
         </label>
-        <label className="space-y-1 text-sm">
+        <label className="space-y-1 text-small">
           <span>أسماء ثانية (اختياري، بينها فاصلة)</span>
           <Input
             dir="ltr"
@@ -129,10 +129,10 @@ function LibraryEntries() {
             onChange={(event) => setAliases(event.target.value)}
           />
         </label>
-        <label className="space-y-1 text-sm">
+        <label className="space-y-1 text-small">
           <span>النوع</span>
           <select
-            className="h-10 w-full rounded-md border bg-background px-3 text-sm"
+            className="h-10 w-full rounded-md border bg-background px-3 text-small"
             value={kind}
             onChange={(event) => setKind(event.target.value)}
           >
@@ -143,7 +143,7 @@ function LibraryEntries() {
             ))}
           </select>
         </label>
-        <label className="space-y-1 text-sm md:col-span-2">
+        <label className="space-y-1 text-small md:col-span-2">
           <span>الصورة</span>
           <Input
             key={fileInputKey}
@@ -158,7 +158,7 @@ function LibraryEntries() {
             {add.isPending ? "جارٍ الحفظ…" : "أضف للمكتبة"}
           </Button>
           {error && (
-            <p className="text-sm text-red-700" role="alert" data-testid="media-library-error">
+            <p className="text-small text-red-700" role="alert" data-testid="media-library-error">
               {error}
             </p>
           )}
@@ -166,9 +166,9 @@ function LibraryEntries() {
       </form>
 
       {library.isLoading ? (
-        <p className="text-sm text-muted-foreground">جارٍ التحميل…</p>
+        <p className="text-small text-muted-foreground">جارٍ التحميل…</p>
       ) : entries.length === 0 ? (
-        <p className="text-sm text-muted-foreground" data-testid="media-library-empty">
+        <p className="text-small text-muted-foreground" data-testid="media-library-empty">
           المكتبة فاضية. أول صورة ترفعها بتظهر هنا.
         </p>
       ) : (
@@ -186,13 +186,13 @@ function LibraryEntries() {
                 alt={entry.nameAr ?? entry.name}
                 className="mx-auto h-24 w-24 object-contain"
               />
-              <p className="truncate text-sm font-semibold" title={entry.name}>
+              <p className="truncate text-small font-semibold" title={entry.name}>
                 {entry.nameAr ?? entry.name}
               </p>
-              <p className="truncate text-xs text-muted-foreground" dir="ltr" title={entry.name}>
+              <p className="truncate text-caption text-muted-foreground" dir="ltr" title={entry.name}>
                 {entry.name}
               </p>
-              <p className="text-xs text-muted-foreground">{KIND_LABELS[entry.kind] ?? entry.kind}</p>
+              <p className="text-caption text-muted-foreground">{KIND_LABELS[entry.kind] ?? entry.kind}</p>
               <Button
                 type="button"
                 size="sm"

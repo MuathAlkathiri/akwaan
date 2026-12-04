@@ -88,7 +88,7 @@ export function AnswerPayloadFields({
   return (
     <div className="space-y-3 rounded-xl border p-3">
       <div>
-        <label className="mb-1.5 block text-sm font-medium">نمط الإجابة</label>
+        <label className="mb-1.5 block text-small font-medium">نمط الإجابة</label>
         <Select
           value={value.mode}
           onValueChange={(next: string) =>
@@ -106,14 +106,14 @@ export function AnswerPayloadFields({
             ))}
           </SelectContent>
         </Select>
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="mt-1 text-caption text-muted-foreground">
           لا توجد إجابات نصية مفتوحة يحكمها مقدّم — كل الأنماط تُحسم آلياً.
         </p>
       </div>
 
       {usesOptions && (
         <div className="space-y-2">
-          <p className="text-sm font-medium">الخيارات</p>
+          <p className="text-small font-medium">الخيارات</p>
           {value.options.map((option, index) => (
             <div key={option.id} className="flex items-center gap-2">
               <Input
@@ -170,7 +170,7 @@ export function AnswerPayloadFields({
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label
-              className="mb-1.5 block text-sm font-medium"
+              className="mb-1.5 block text-small font-medium"
               htmlFor="closest-correct-value"
             >
               {colourQuestion ? "اللون الصحيح" : "القيمة الصحيحة"}
@@ -194,7 +194,7 @@ export function AnswerPayloadFields({
                         set({ correctValue: String(hue) });
                     }}
                   />
-                  <span className="text-xs font-medium text-muted-foreground">
+                  <span className="text-caption font-medium text-muted-foreground">
                     {colourHue === undefined
                       ? "اختر لون القطعة المطلوبة من الصورة"
                       : `درجة اللون ${colourHue} من 360 — هذا اللون اللي بيشوفه اللاعبون`}
@@ -202,7 +202,7 @@ export function AnswerPayloadFields({
                 </div>
                 {colourUnusable && (
                   <p
-                    className="text-xs font-medium text-foreground"
+                    className="text-caption font-medium text-foreground"
                     data-testid="closest-colour-unusable"
                   >
                     الأبيض والأسود والرمادي ما لهم مكان على دائرة الألوان.
@@ -220,7 +220,7 @@ export function AnswerPayloadFields({
             )}
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-medium">
+            <label className="mb-1.5 block text-small font-medium">
               هامش القبول
             </label>
             <Input
@@ -241,7 +241,7 @@ export function AnswerPayloadFields({
           data-testid="closest-slider-fields"
         >
           <div>
-            <label className="mb-1.5 block text-sm font-medium">
+            <label className="mb-1.5 block text-small font-medium">
               طريقة التفاعل
             </label>
             <Select
@@ -300,7 +300,7 @@ export function AnswerPayloadFields({
             </Select>
             {isNewItem && !hasClosestSliderMode(value.closestInteraction) && (
               <p
-                className="mt-1.5 text-xs font-medium text-muted-foreground"
+                className="mt-1.5 text-caption font-medium text-muted-foreground"
                 data-testid="closest-mode-required-hint"
               >
                 المحتوى الجديد يختار مداه بنفسه — لا يوجد نطاق افتراضي.
@@ -308,7 +308,7 @@ export function AnswerPayloadFields({
             )}
             {!isNewItem && value.closestInteraction === "legacy" && (
               <p
-                className="mt-1.5 text-xs font-medium text-muted-foreground"
+                className="mt-1.5 text-caption font-medium text-muted-foreground"
                 data-testid="closest-legacy-badge"
               >
                 محتوى قديم (Legacy) — يظل قابلًا للعب والتحرير. اختر مدى فقط إذا
@@ -319,7 +319,7 @@ export function AnswerPayloadFields({
           {colourQuestion && (
             <div className="space-y-1.5">
               <label
-                className="block text-sm font-medium"
+                className="block text-small font-medium"
                 htmlFor="closest-reveal-seconds"
               >
                 كم ثانية تظهر الصورة ملوّنة؟
@@ -334,7 +334,7 @@ export function AnswerPayloadFields({
                 value={value.closestRevealSeconds}
                 onChange={(e) => set({ closestRevealSeconds: e.target.value })}
               />
-              <p className="text-xs font-medium text-muted-foreground">
+              <p className="text-caption font-medium text-muted-foreground">
                 بعدها تصير رمادي واللاعبون يختارون اللون من الذاكرة. ارفع
                 الصورة الملوّنة في خانة الصورة، واكتب في السؤال أي قطعة
                 تقصد («وش لون القميص؟»).
@@ -427,7 +427,7 @@ export function AnswerPayloadFields({
 
       {usesAcceptedAnswers && (
         <div>
-          <label className="mb-1.5 block text-sm font-medium">
+          <label className="mb-1.5 block text-small font-medium">
             الإجابات المقبولة (سطر لكل إجابة)
           </label>
           <Textarea
@@ -435,7 +435,7 @@ export function AnswerPayloadFields({
             rows={4}
             onChange={(event) => set({ acceptedAnswers: event.target.value })}
           />
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1 text-caption text-muted-foreground">
             تُقارن آلياً بعد تطبيع النص العربي، فلا حاجة لتكرار صيغ الألف
             والهمزة.
           </p>
@@ -444,7 +444,7 @@ export function AnswerPayloadFields({
 
       {value.mode === "vote" && (
         <div>
-          <label className="mb-1.5 block text-sm font-medium">
+          <label className="mb-1.5 block text-small font-medium">
             قاعدة التوافق
           </label>
           <Select
@@ -469,10 +469,10 @@ export function AnswerPayloadFields({
 
       {value.mode === "split" && (
         <div className="space-y-2">
-          <p className="text-sm font-medium">أجزاء المعلومة</p>
+          <p className="text-small font-medium">أجزاء المعلومة</p>
           {value.fragments.map((fragment, index) => (
             <div key={fragment.seat} className="flex items-center gap-2">
-              <span className="w-16 text-xs text-muted-foreground">
+              <span className="w-16 text-caption text-muted-foreground">
                 مقعد {fragment.seat}
               </span>
               <Input

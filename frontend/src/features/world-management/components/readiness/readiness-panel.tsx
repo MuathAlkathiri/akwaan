@@ -25,12 +25,12 @@ export function ReadinessPanel({
   return (
     <div className="space-y-2 rounded-xl border p-3">
       <div className="flex items-center gap-2">
-        <p className="text-sm font-semibold">{title}</p>
+        <p className="text-small font-semibold">{title}</p>
         <ReadinessBadge readiness={report.readiness} />
       </div>
 
       {!blockers.length && !warnings.length && (
-        <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+        <p className="flex items-center gap-1.5 text-small text-muted-foreground">
           <CheckCircle2 className="size-4 text-green-600" />
           {readyMessage}
         </p>
@@ -39,7 +39,7 @@ export function ReadinessPanel({
       {blockers.map((issue) => (
         <p
           key={`${issue.code}-${issue.message}`}
-          className="flex items-start gap-1.5 text-sm text-foreground"
+          className="flex items-start gap-1.5 text-small text-foreground"
         >
           <XCircle className="mt-0.5 size-4 shrink-0" />
           <span>{localizeReadinessIssue(issue)}</span>
@@ -49,7 +49,7 @@ export function ReadinessPanel({
       {warnings.map((issue) => (
         <p
           key={`${issue.code}-${issue.message}`}
-          className="flex items-start gap-1.5 text-sm text-amber-700 dark:text-amber-400"
+          className="flex items-start gap-1.5 text-small text-amber-700 dark:text-amber-400"
         >
           <AlertTriangle className="mt-0.5 size-4 shrink-0" />
           <span>{localizeReadinessIssue(issue)}</span>

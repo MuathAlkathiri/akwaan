@@ -48,11 +48,11 @@ export function WorldReadinessGuide({
         <div className="flex items-end justify-between gap-3">
           <div>
             <p className="font-black">جاهزية العالم</p>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className="mt-1 text-small text-muted-foreground">
               {view.complete} من {view.total} متطلبات مكتملة
             </p>
           </div>
-          <span className="text-2xl font-black akwaan-numeral">
+          <span className="text-h3 font-black akwaan-numeral">
             {view.percent}%
           </span>
         </div>
@@ -74,7 +74,7 @@ export function WorldReadinessGuide({
               key={item.label}
               className="rounded-lg border bg-background p-3"
             >
-              <p className="text-xs text-muted-foreground">{item.label}</p>
+              <p className="text-caption text-muted-foreground">{item.label}</p>
               <p className="mt-1 font-bold akwaan-numeral">
                 {item.value} / {item.total}
               </p>
@@ -107,10 +107,10 @@ export function WorldReadinessGuide({
                       <XCircle className="mt-0.5 size-5 shrink-0 text-foreground" />
                     )}
                     <div>
-                      <p className="text-sm font-semibold">
+                      <p className="text-small font-semibold">
                         {item.complete ? `${item.title} — تم` : item.title}
                       </p>
-                      <p className="mt-0.5 text-xs leading-5 text-muted-foreground">
+                      <p className="mt-0.5 text-caption leading-ui text-muted-foreground">
                         {item.explanation}
                       </p>
                     </div>
@@ -137,7 +137,7 @@ export function WorldReadinessGuide({
       })}
 
       {view.unknownProblems > 0 && (
-        <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
+        <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-small text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
           توجد ملاحظات إضافية تحتاج إلى مراجعة. افتح الأقسام أعلاه واتبع
           الإرشادات الظاهرة بجانب الحقول.
         </div>

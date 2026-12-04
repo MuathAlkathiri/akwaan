@@ -30,8 +30,8 @@ export function WorldManagementWorkspace() {
   return (
     <div dir="rtl" className="space-y-6">
       <div>
-        <h1 className="text-3xl font-black">إدارة العوالم</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="text-h2 font-black">إدارة العوالم</h1>
+        <p className="text-small text-muted-foreground">
           العالم ← النطاق ← نوع التحدي ← عنصر المحتوى
         </p>
       </div>
