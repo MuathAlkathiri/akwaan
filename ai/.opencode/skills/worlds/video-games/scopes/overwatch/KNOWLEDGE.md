@@ -69,6 +69,11 @@ needed.
 {
   "version": 1,
   "scope": "video-games.overwatch",
+  "pictureSubject": {
+    "realm": "in-game",
+    "title": "Overwatch",
+    "titleAr": "أوفرواتش"
+  },
   "families": [
     {
       "familyKey": "place-and-map",
@@ -85,10 +90,9 @@ needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
@@ -131,10 +135,9 @@ needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
@@ -177,10 +180,9 @@ needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
@@ -201,10 +203,9 @@ needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"

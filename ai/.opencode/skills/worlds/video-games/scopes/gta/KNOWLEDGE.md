@@ -138,10 +138,9 @@ franchise wikis when needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
@@ -199,10 +198,9 @@ franchise wikis when needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "read-your-opponent",
         "bomb"
@@ -223,10 +221,9 @@ franchise wikis when needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "read-your-opponent",
         "bomb"
@@ -247,10 +244,9 @@ franchise wikis when needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "read-your-opponent",
         "bomb"
@@ -271,10 +267,9 @@ franchise wikis when needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "marhala",
         "read-your-opponent"
@@ -295,10 +290,9 @@ franchise wikis when needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "read-your-opponent",
         "bomb"
@@ -341,10 +335,9 @@ franchise wikis when needed.
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "upload",
+      "imageAcquisition": "retrieve",
       "pausedFor": [
         "bomb"
       ]
