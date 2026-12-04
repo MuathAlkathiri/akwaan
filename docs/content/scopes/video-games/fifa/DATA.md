@@ -59,10 +59,17 @@
 
 ### أسماء عربية (arName)
 
+- `content-sources/video-games/fifa/fc27-gold-85plus-missing.json` (55 ذهبية 85+ ناقصة، قائمة فقط)
 - `content-sources/video-games/fifa/fc27-ar-names.json` مفتاحه `cardId`، لكل بطاقة **أيقونة أو تقييمها ≥85: 101 بطاقة**. `arName` = عنوان مقالة ويكيبيديا العربية (رابط اللغات من المقالة الإنجليزية المتحقَّق من هويتها)، و`arNameClean` بلا لاحقة الإيضاح بين قوسين. **95 لها اسم، 6 بلا (null، لم يُخمَّن):** Temwa Chawinga، Melchie Dumornay، Tabitha Chawinga، Alyssa Thompson، Clara Mateo، Manuela Giugliano (لا رابط عربي).
 - **تنبيه:** عناوين ويكيبيديا رسمية، فقد تختلف عن كتابة الجمهور (مثل «رود خوليت» لـGullit، وأحيانًا الاسم الكامل). تصلح مصدرًا للقبول/العرض بعد مراجعة Families، لا إملاءً نهائيًا.
 
 - **طبقة `arNameFan` (التعديل اليدوي):** الشكل الذي يكتبه جمهور السعودية/الخليج، مع `arNameFanBasis`. **11 بطاقة عُدّلت**: 3 بتوجيه المنسّق (Yamal → لامين يامال، Harder → بيرنيل هاردر، Sophia Wilson → صوفيا ويلسون لأن مقال ويكيبيديا تحت اسمها القديم Smith) و8 باجتهاد Data **غير موثّق بمصدر** (Kimmich، Saliba، Gullit، Xavi، Olise، Dembélé، Alvarez، Carlos Alberto؛ `arNameFanConfidence: judgement-unverified`). الـ84 الباقية مراجَعة وتبقى كعنوان ويكيبيديا. **الـ6 الفارغة بقيت null:** لا شكل عربي شائع أعرفه ولا مصدر (Chawinga ×2، Dumornay، Thompson، Mateo، Giugliano). تحتاج مراجعة Families قبل اعتمادها قبول إجابة.
+
+### فحص اكتمال ذهبيات 85+ (للتوائم)
+
+- **النتيجة: الـ226 لا تحتوي كل ذهبيات FC27 الميدانية 85+. ناقص منها 55 بطاقة** (35 رجال، 20 نساء)، منها Harry Kane 90 وKhadija Shaw 90 وGabriel 89 وDeclan Rice 88 وMapi León 88 وBukayo Saka 87 وRúben Dias 87 وBastoni وBremer وCucurella وEnzo Fernández (86). التقييمات: 85×32، 86×15، 87×3، 88×2، 89×1، 90×2. المراكز: ST 12، CB 10، CM 9، CDM 5، RB 5، LB 4، LM 3، CAM 3، RW 2، RM 2. ملاحظة: بعض أسماء الأندية مرئية كما في fut.gg (مثل «Lombardia FC»).
+- **الطريقة:** زحف كل صفحات `https://www.fut.gg/rarities/rare/` (334 صفحة، 9996 بطاقة «Rare»)، حفظ ما تقييمه ≥85 (164)، قراءة كل صفحة. من الـ164: 20 حارسًا (مستبعدون)، 89 ضمن مجموعتنا (منها 8 محجوبة في ملف الاستيراد لمراكزها البديلة؛ وهي موجودة فيه لا مفقودة)، **55 مفقودة**. الصفحات كلها مقروءة (0 أخطاء).
+- **الملف:** `content-sources/video-games/fifa/fc27-gold-85plus-missing.json` (playerId، الاسم، التقييم، المركز، النادي، الجنسية، الجنس، المصدر) — قائمة فقط، لم تُستورد. السبب: المرشحون جاءوا من أول 6 صفحات فقط.
 
 ### مقياس الشهرة والمحرك
 
