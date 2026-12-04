@@ -48,6 +48,10 @@ const RETRIEVE_PAUSED = new Set([
   // labelled maps or the wrong scene; runic names were invented, no icons.
   'god-of-war/place-and-map',
   'god-of-war/runic-attacks',
+  // Staging batch 6b132440 (2026-12-04): perk and Stadium names were
+  // invented, unverified, with no icons.
+  'overwatch/hero-perks',
+  'overwatch/stadium-mode',
 ]);
 
 const RETRIEVE_OPENED = new Set([
@@ -78,8 +82,6 @@ const RETRIEVE_OPENED = new Set([
   'minecraft/mob-drops',
   'overwatch/place-and-map',
   'overwatch/visual-recognition',
-  'overwatch/hero-perks',
-  'overwatch/stadium-mode',
   'resident-evil/survival-recipes',
   'resident-evil/umbrella-files',
   'resident-evil/missing-symbol',
