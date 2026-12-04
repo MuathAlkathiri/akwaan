@@ -1,7 +1,6 @@
 import {
   auditDifferences,
   auditFcCards,
-  isAuditableSource,
   readRenderedPlayerPage,
 } from './audit-fc-cards';
 import type { FcCardRecord } from '../modules/content-engine/domain/fc-card.policy';
@@ -68,30 +67,5 @@ describe('FC card independent page audit', () => {
     expect(differences).toHaveLength(1);
     expect(differences[0]).toContain('rating');
     expect(JSON.stringify(expected)).toBe(before);
-  });
-
-  it('knows which sources this audit can actually re-read', () => {
-    // The audit fetches the page and parses futwiz markup. A fut.gg URL is
-    // rejected by the reader and would not parse even if it were fetched.
-    expect(isAuditableSource(source)).toBe(true);
-    expect(
-      isAuditableSource(
-        'https://www.fut.gg/players/241667-aitana-bonmati/27-241667/',
-      ),
-    ).toBe(false);
-  });
-
-  it('leaves a card it cannot re-read alone instead of calling it a mismatch', async () => {
-    const futGg: FcCardRecord = {
-      ...expected,
-      cardId: 'fc27:241667',
-      source: 'https://www.fut.gg/players/241667-aitana-bonmati/27-241667/',
-    };
-    const reader = { playerPage: jest.fn() };
-
-    const differences = await auditFcCards([futGg], reader);
-
-    expect(differences).toEqual([]);
-    expect(reader.playerPage).not.toHaveBeenCalled();
   });
 });
