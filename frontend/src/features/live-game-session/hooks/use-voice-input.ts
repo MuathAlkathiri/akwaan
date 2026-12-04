@@ -223,6 +223,9 @@ export function useVoiceInput({
     // ends the session without ever marking a result final (Safari on iPhone
     // does): what they saw is what they said, so the end delivers it.
     let lastReading = "";
+    // Set by any error but no-speech: the end that follows an error must leave
+    // the error showing, not turn a half-heard reading into an answer.
+    let failed = false;
     const deliver = (finalTranscript: string, alternatives: string[]) => {
       finalHandledRef.current = true;
       setTranscript(finalTranscript);
@@ -285,6 +288,7 @@ export function useVoiceInput({
     recognition.onerror = (event) => {
       recognitionRef.current = undefined;
       finalHandledRef.current = false;
+      if (event.error !== "no-speech") failed = true;
       if (event.error === "no-speech") {
         setState("no-speech");
       } else if (
@@ -299,6 +303,7 @@ export function useVoiceInput({
 
     recognition.onend = () => {
       recognitionRef.current = undefined;
+      if (failed) return;
       if (!finalHandledRef.current && lastReading) {
         deliver(lastReading, []);
         return;
