@@ -366,6 +366,59 @@ export const FC_AR_NAMES: Readonly<Record<string, string>> = {
   'fc27:5003': 'كافو',
   'fc27:54050': 'روني',
   'fc27:78012': 'ديوماندي',
+  'fc27:166691': 'زيكو',
+  'fc27:167135': 'كارلوس ألبرتو',
+  'fc27:190048': 'غيرد مولر',
+  'fc27:192181': 'فان باستن',
+  'fc27:210008': 'رابيو',
+  'fc27:214100': 'خوليت',
+  'fc27:224232': 'باريلا',
+  'fc27:224293': 'روبن نيفيز',
+  'fc27:225375': 'لايمر',
+  'fc27:226301': 'أليكس مورغان',
+  'fc27:226359': 'سينكلير',
+  'fc27:226893': 'ديبينيا',
+  'fc27:227006': 'ساوا',
+  'fc27:227190': 'إيرين باريديس',
+  'fc27:227323': 'رايتن',
+  'fc27:227353': 'كنزة دالي',
+  'fc27:227361': 'دياني',
+  'fc27:228702': 'دي يونغ',
+  'fc27:230025': 'بوبي تشارلتون',
+  'fc27:232075': 'لافيل',
+  'fc27:232202': 'كاسكارينو',
+  'fc27:241096': 'تونالي',
+  'fc27:241667': 'بونماتي',
+  'fc27:241846': 'باجور',
+  'fc27:242519': 'أوزيبيو',
+  'fc27:243404': 'ستانواي',
+  'fc27:245037': 'إريك غارسيا',
+  'fc27:245697': 'كلارا ماتيو',
+  'fc27:245830': 'هاسيغاوا',
+  'fc27:246104': 'غرافنبيرخ',
+  'fc27:246863': 'نميشا',
+  'fc27:247819': 'شلوتربيك',
+  'fc27:248822': 'بول',
+  'fc27:253436': 'أونا باتي',
+  'fc27:254642': 'بوشكاش',
+  'fc27:255253': 'فيتينيا',
+  'fc27:257001': 'كلوي كيلي',
+  'fc27:257008': 'هيمب',
+  'fc27:258980': 'روسو',
+  'fc27:259287': 'هاردر',
+  'fc27:261733': 'بالتيمور',
+  'fc27:262531': 'كلاوديا بينا',
+  'fc27:264012': 'صوفيا ويلسون',
+  'fc27:265249': 'لورين جيمس',
+  'fc27:265293': 'لو تيسييه',
+  'fc27:265674': 'باشا',
+  'fc27:265898': 'دومورني',
+  'fc27:272834': 'جواو نيفيز',
+  'fc27:273153': 'كايسيدو',
+  'fc27:275276': 'برينز',
+  'fc27:276359': 'باندا',
+  'fc27:278219': 'تابيثا تشاوينغا',
+  'fc27:279799': 'تيموا تشاوينغا',
 };
 
 /** The Arabic name a slider end shows: Data's, else ours; undefined if neither. */
@@ -412,18 +465,15 @@ export type FcReferenceLists = Partial<
 >;
 
 /**
- * Who may stand on a slider end (ANGLES.md v2.2): household cards; for the
- * back line also Data's `known` tier with 1000+ daily English-Wikipedia
- * views — defenders draw fewer views, and four centre-backs would repeat.
+ * Who may stand on a slider end: a known card under the owner's sealed rule
+ * (Icon or 85+), in every group alike (OWNER_ANSWERS.md §3).
  */
 export function isReferenceFamous(
   card: FcCardRecord,
   group: FcPositionGroup,
 ): boolean {
-  if (isRecognisable(card)) return true;
-  if (group !== 'centre-back' && group !== 'full-back') return false;
-  const views = (card as { wikiAvgDailyViews?: unknown }).wikiAvgDailyViews;
-  return fcFame(card) === 'mid' && typeof views === 'number' && views >= 1000;
+  void group;
+  return isRecognisable(card);
 }
 
 const referenceCache = new WeakMap<readonly FcCardRecord[], FcReferenceLists>();
@@ -665,12 +715,13 @@ export function fcRecordedFame(card: FcCardRecord): FcFame | null {
 }
 
 /**
- * How well our players know the card: Data's fame tier
- * (fc27-card-meta.json, English-Wikipedia pageviews) and nothing else. A
- * card Data has not rated is niche — never the rating (REVIEW.md round 1).
+ * How well our players know the card. The owner's sealed rule
+ * (OWNER_ANSWERS.md §3, 2026-12-04): an Icon or a card rated 85+ is known,
+ * and no other card is used for an identity angle. Women follow the same
+ * rule. Data's fameTier is read (fcRecordedFame) and reported, not used.
  */
 export function fcFame(card: FcCardRecord): FcFame {
-  return fcRecordedFame(card) ?? 'obscure';
+  return card.rarity === 'icon' || card.rating >= 85 ? 'known' : 'obscure';
 }
 
 /**
@@ -790,9 +841,9 @@ const surnameOf = (card: FcCardRecord): string | undefined => {
 
 /**
  * The name a player would type, as a set of forms the engine guarantees.
- * Ambiguity is judged among the cards an identity question can use, not the
- * whole deck: Rico Henry (Gold 76) is never asked, so «Henry» names Thierry
- * Henry alone there (REVIEW.md round 1, D-102).
+ * A short form is kept only if no other card we hold answers to it: Rico
+ * Henry is a card too, so «Henry» alone names neither and the full name is
+ * the answer (OWNER_ANSWERS.md §1.2).
  */
 function nameForms(card: FcCardRecord, pool: readonly FcCardRecord[]) {
   const others = pool.filter((other) => other.cardId !== card.cardId);
@@ -822,10 +873,6 @@ function nameForms(card: FcCardRecord, pool: readonly FcCardRecord[]) {
   });
   return { required: required.length ? required : [card.name], ambiguous };
 }
-
-/** Cards an identity question may use: known, or medium for the hard band. */
-const identityPool = (deck: readonly FcCardRecord[]) =>
-  deck.filter((card) => fcFame(card) !== 'obscure');
 
 function pick<T>(pool: readonly T[], seed: string): T | undefined {
   return pool.length ? pool[hash(seed) % pool.length] : undefined;
@@ -939,7 +986,7 @@ export function planFcCardItem(
       cardId: card.cardId,
       card,
       hide: [...hide],
-      answer: { kind: 'name', ...nameForms(card, identityPool(input.deck)) },
+      answer: { kind: 'name', ...nameForms(card, input.deck) },
       factualClaims: [
         `${card.cardId} is the FC27 ${card.rarity} card of ${card.fullName ?? card.name}: ${card.position} ${card.rating}, ${statLine(card)} — ${source(card)}`,
       ],
@@ -947,7 +994,7 @@ export function planFcCardItem(
         fullNameRecorded: Boolean(card.fullName),
         gender: fcGender(card),
         fame: fcFame(card),
-        fameRecorded: Boolean(fcRecordedFame(card)),
+        dataFameTier: fcRecordedFame(card),
         twin: fit.twin,
         fingerprint: fit.fingerprint,
         // The full Icon list has flag, position and rating only: it joins
@@ -983,12 +1030,7 @@ export function planFcCardItem(
       hide: [...FC_MASK_SETS.walkout],
       answer: {
         kind: 'name',
-        ...nameForms(
-          card,
-          input.deck.filter(
-            (other) => other.rarity === 'gold-rare' && isRecognisable(other),
-          ),
-        ),
+        ...nameForms(card, input.deck),
       },
       factualClaims: [
         `${card.cardId} is the FC27 Gold Rare card of ${card.fullName ?? card.name}: ${card.position} ${card.rating}, nation ${card.nationId}, club ${card.clubId}, league ${card.leagueId} — ${source(card)}`,

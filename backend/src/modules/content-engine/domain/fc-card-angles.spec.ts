@@ -244,26 +244,26 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
       expect(fcCardBrief(woman)).toContain('THE PLAYER IS A WOMAN');
     });
 
-    it('reads Data’s fame tier over the stand-in (household / known / niche)', () => {
-      const card = byId('fc27:231747');
-      expect(fcFame(card)).toBe('known');
+    it('calls a card known by the owner’s rule only: Icon or 85+ (OWNER_ANSWERS §3)', () => {
+      expect(fcFame(byId('fc27:231747'))).toBe('known');
+      expect(fcFame(byId('fc27:227006'))).toBe('known'); // Sawa, Icon
+      const gold84 = { ...byId('fc27:231747'), rating: 84 };
+      expect(fcFame(gold84)).toBe('obscure');
+      // Data's tier is read and reported, never used.
       expect(
-        fcRecordedFame({ ...card, fameTier: 'niche' } as FcCardRecord),
-      ).toBe('obscure');
-      expect(fcFame({ ...card, fameTier: 'known' } as FcCardRecord)).toBe(
-        'mid',
-      );
-      expect(
-        fcFame({
-          ...byId('fc27:239085'),
-          fameTier: 'household',
-        } as FcCardRecord),
+        fcFame({ ...byId('fc27:231747'), fameTier: 'niche' } as FcCardRecord),
       ).toBe('known');
-      const [enriched] = enrichFcCards(
-        [card],
-        [{ cardId: card.cardId, fameTier: 'niche', gender: 'male' }],
+      expect(
+        fcRecordedFame({ ...gold84, fameTier: 'household' } as FcCardRecord),
+      ).toBe('known');
+      expect(fcFame({ ...gold84, fameTier: 'household' } as FcCardRecord)).toBe(
+        'obscure',
       );
-      expect(fcFame(enriched)).toBe('obscure');
+      // Women follow the same rule.
+      for (const card of fullDeck)
+        expect(fcFame(card)).toBe(
+          card.rarity === 'icon' || card.rating >= 85 ? 'known' : 'obscure',
+        );
     });
 
     it('keeps a card asked «who is this?» out of every other angle of the batch', () => {
@@ -338,9 +338,8 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
           ? { ...card, fullName: 'Ferenc Puskás' }
           : card,
       );
-      // Puskás is `known` to Data (ANGLES' mid): the hard band, flag shown.
       const p = plan('masked-player-card', 'marhala', 'card-profile', {
-        band: 'hard',
+        band: 'easy',
         cards: cards.filter(
           (card) => card.cardId === 'fc27:254642' || fcFame(card) === 'obscure',
         ),
@@ -800,7 +799,7 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
           expect(FC_PLAYSTYLES[style.key]).toBeDefined();
     });
     (data ? it : it.skip)(
-      'accepts «Henry» while only one askable card answers to it',
+      'takes the full name for Thierry Henry, not «Henry» alone',
       () => {
         const henry = enriched.find((c) => c.cardId === 'fc27:1625')!;
         expect(henry.fullName).toBe('Thierry Henry');
@@ -813,9 +812,11 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
         expect(settleFcAcceptedAnswers(p, ['Henry', 'هنري'], 10)[0]).toBe(
           'Thierry Henry',
         );
-        // Rico Henry (Gold 76) is never asked «who is this?», so «Henry»
-        // names Thierry alone among the askable cards (ANGLES.md v2, D-102).
-        expect(settleFcAcceptedAnswers(p, ['Henry'], 10)).toContain('Henry');
+        // Rico Henry is a card too: the full name is the answer, «Henry»
+        // alone is not (OWNER_ANSWERS.md §1.2).
+        expect(settleFcAcceptedAnswers(p, ['Henry'], 10)).not.toContain(
+          'Henry',
+        );
       },
     );
     (data ? it : it.skip)(
@@ -878,13 +879,17 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
     (golds.length ? it : it.skip)(
       'never asks a card whose flag, club, position and rating another card shares',
       () => {
-        for (const [a, b] of [
-          ['Bonmatí', 'Pedri'],
-          ['Bogle', 'Justin'],
-        ]) {
-          expect(walkoutIsUnique(name(a), wide)).toBe(false);
-          expect(walkoutIsUnique(name(b), wide)).toBe(false);
-        }
+        // OWNER_ANSWERS.md §1.6: the four collision pairs are never asked.
+        const pairs = [
+          ['fc27:275276', 'fc27:190048'], // Prinz / Müller
+          ['fc27:167135', 'fc27:5003'], // Carlos Alberto / Cafu
+          [name('Bogle').cardId, name('Justin').cardId],
+          ['fc27:241667', 'fc27:251854'], // Bonmatí / Pedri
+        ];
+        const byWide = (id: string) => wide.find((c) => c.cardId === id)!;
+        for (const pair of pairs)
+          for (const id of pair)
+            expect(walkoutIsUnique(byWide(id), wide)).toBe(false);
         const plans = Array.from({ length: 80 }, (_, i) =>
           plan('masked-player-card', 'bomb', 'walkout', {
             seed: `w${i}`,
@@ -892,6 +897,8 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
           }),
         ).filter((p): p is FcCardItemPlan => Boolean(p));
         expect(new Set(plans.map((p) => p.cardId)).size).toBeGreaterThan(30);
+        const banned = new Set(pairs.flat());
+        for (const p of plans) expect(banned.has(p.cardId)).toBe(false);
         for (const p of plans) {
           expect(p.card.rarity).toBe('gold-rare');
           expect(isRecognisable(p.card)).toBe(true);
