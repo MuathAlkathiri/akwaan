@@ -3,7 +3,9 @@ import { Types } from 'mongoose';
 import {
   COUNT_CACHE_MS,
   COUNT_CONCURRENCY,
+  DEFAULT_CELL_TARGET,
   EngineInventoryService,
+  summarize,
   STALL_THRESHOLD_MS,
   humanApprovedByMechanic,
   isStalled,
@@ -542,5 +544,173 @@ describe('EngineInventoryService speed', () => {
     expect(pipeline.findIndex((stage) => stage.$project)).toBeLessThan(
       pipeline.findIndex((stage) => stage.$group),
     );
+  });
+});
+
+describe('summarize', () => {
+  const row = (
+    worldKey: string,
+    scopeKey: string,
+    approved: number | null,
+    extra: Record<string, unknown> = {},
+  ) => ({
+    worldKey,
+    scopeKey,
+    scopeName: null,
+    mechanicKey: `m-${scopeKey}`,
+    mechanicName: null,
+    approved,
+    unreadableReason: approved === null ? 'boom' : null,
+    awaitingReview: 0,
+    latestJob: null,
+    ...extra,
+  });
+  const latest = (phase: string) => ({ latestJob: { phase } });
+
+  it('counts each readable cell as empty, below or at the target, and the shortfall', () => {
+    const result = summarize(
+      {
+        generatedAt: NOW.toISOString(),
+        rows: [
+          row('football', 'a', 0),
+          row('football', 'b', 59, { awaitingReview: 4, ...latest('running') }),
+          row('football', 'c', 60),
+          row('football', 'd', 200, latest('stalled')),
+        ] as never,
+        unreadable: [],
+      },
+      [{ worldKey: 'football', name: 'كرة القدم' }],
+      60,
+    );
+    expect(result).toEqual({
+      generatedAt: NOW.toISOString(),
+      target: 60,
+      worlds: [
+        {
+          worldKey: 'football',
+          worldName: 'كرة القدم',
+          cells: 4,
+          emptyCells: 1,
+          belowTarget: 1,
+          fullCells: 2,
+          unreadableCells: 0,
+          shortfall: 60 + 1,
+          approvedTotal: 319,
+          awaitingReview: 4,
+          runningJobs: 1,
+          stalledJobs: 1,
+          unreadableScopes: 0,
+        },
+      ],
+    });
+  });
+
+  it('keeps unreadable cells out of empty and below, and counts their Scopes', () => {
+    const [world] = summarize(
+      {
+        generatedAt: NOW.toISOString(),
+        rows: [
+          row('anime', 'x', null),
+          row('anime', 'x', null),
+          row('anime', 'y', 3),
+        ] as never,
+        unreadable: [{ worldKey: 'anime', scopeKey: 'x', reason: 'boom' }],
+      },
+      [{ worldKey: 'anime' }],
+      60,
+    ).worlds;
+    expect(world).toMatchObject({
+      worldName: null,
+      cells: 3,
+      unreadableCells: 2,
+      emptyCells: 0,
+      belowTarget: 1,
+      approvedTotal: 3,
+      shortfall: 57,
+      unreadableScopes: 1,
+    });
+  });
+
+  it('lists every World, poorest first, and a World nothing could be counted for last', () => {
+    const result = summarize(
+      {
+        generatedAt: NOW.toISOString(),
+        rows: [
+          row('rich', 'a', 100),
+          row('poor', 'a', 0),
+          row('poor', 'b', 10),
+          row('blind', 'a', null),
+          row('middling', 'a', 30),
+        ] as never,
+        unreadable: [{ worldKey: 'blind', scopeKey: 'a', reason: 'boom' }],
+      },
+      [
+        { worldKey: 'blind' },
+        { worldKey: 'rich' },
+        { worldKey: 'idle' },
+        { worldKey: 'middling' },
+        { worldKey: 'poor' },
+      ],
+      60,
+    );
+    expect(result.worlds.map((w) => [w.worldKey, w.shortfall])).toEqual([
+      ['poor', 110],
+      ['middling', 30],
+      ['idle', 0],
+      ['rich', 0],
+      ['blind', 0],
+    ]);
+    expect(result.worlds.find((w) => w.worldKey === 'idle')!.cells).toBe(0);
+  });
+});
+
+describe('EngineInventoryService.summary', () => {
+  it('summarises every World from one read of options and of each Scope', async () => {
+    const { service, coverage } = build({
+      coverage: ({ scopeKey }) =>
+        scopeKey === 'saudi-league'
+          ? {
+              families: { a: family({ 'read-your-opponent': 70, closest: 5 }) },
+              unclassified: family({}),
+            }
+          : { families: {}, unclassified: family({}) },
+    });
+    const result = await service.summary({ now: NOW });
+    expect(result.target).toBe(DEFAULT_CELL_TARGET);
+    expect(result.generatedAt).toBe(NOW.toISOString());
+    expect(
+      result.worlds.map((w) => [
+        w.worldKey,
+        w.cells,
+        w.emptyCells,
+        w.belowTarget,
+        w.fullCells,
+        w.approvedTotal,
+      ]),
+    ).toEqual([
+      ['football', 3, 1, 1, 1, 75],
+      ['anime', 1, 1, 0, 0, 0],
+    ]);
+    expect(coverage.getCoverage).toHaveBeenCalledTimes(3);
+  });
+
+  it('applies the requested target', async () => {
+    const { service } = build({
+      coverage: () => ({
+        families: { a: family({ 'read-your-opponent': 5, closest: 5 }) },
+        unclassified: family({}),
+      }),
+    });
+    const result = await service.summary({ now: NOW, target: 5 });
+    expect(result.target).toBe(5);
+    expect(result.worlds.every((w) => w.belowTarget === 0)).toBe(true);
+    expect(result.worlds.every((w) => w.fullCells === w.cells)).toBe(true);
+  });
+
+  it('shares the per-Scope count cache with the per-World inventory', async () => {
+    const { service, coverage } = build();
+    await service.summary({ now: NOW });
+    await service.inventory({ worldKey: 'football', now: NOW });
+    expect(coverage.getCoverage).toHaveBeenCalledTimes(3);
   });
 });
