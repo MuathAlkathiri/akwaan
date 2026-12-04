@@ -256,7 +256,7 @@ describe("the host is untouched", () => {
     renderHost();
     expect(screen.getByTestId("top5-panel")).toHaveTextContent("توب 5");
     expect(screen.getByTestId("top5-current-card").className).toContain(
-      "lg:text-[56px]",
+      "text-display",
     );
     expect(screen.getAllByTestId(/^top5-team-cards-/)).toHaveLength(2);
   });

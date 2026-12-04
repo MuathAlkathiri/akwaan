@@ -94,7 +94,7 @@ export function WorldMedia({
           {eyebrow && (
             <p
               className={cn(
-                "truncate text-[0.7rem] font-black uppercase tracking-wide",
+                "truncate text-small font-black uppercase tracking-wide",
                 source ? "text-white/75" : "text-muted-foreground",
               )}
             >

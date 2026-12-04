@@ -124,7 +124,7 @@ function IngredientCard({
     dense
       ? "min-h-[42px] text-sm"
       : compact
-        ? "min-h-[52px] text-[15px]"
+        ? "min-h-[52px] text-body"
         : "min-h-[92px] text-xl",
     truth === "right" && "bg-brand-mint-tint",
     truth === "wrong" && "bg-brand-coral-tint",
@@ -209,7 +209,7 @@ function TeamPressure({
               <span
                 className={cn(
                   "inline-flex items-center gap-2 font-display font-extrabold",
-                  compact ? "text-xs" : "text-[19px]",
+                  compact ? "text-xs" : "text-lead",
                 )}
               >
                 <TeamDot className={dotOf(teamId)} size={compact ? 10 : 16} />
@@ -319,7 +319,7 @@ function DishReveal({
         <p
           className={cn(
             "break-words font-display font-extrabold [overflow-wrap:anywhere]",
-            compact ? "text-[15px]" : "text-lg",
+            compact ? "text-body" : "text-lg",
           )}
         >
           {reveal.correctIngredientIds.map(labelOf).join(" · ")}
@@ -349,7 +349,7 @@ function DishReveal({
               <span
                 className={cn(
                   "inline-flex items-center gap-2 font-display font-extrabold",
-                  compact ? "text-base" : "text-[19px]",
+                  compact ? "text-base" : "text-lead",
                 )}
               >
                 <TeamDot className={dotOf(team.teamId)} />
@@ -640,7 +640,7 @@ export function LaTahriqhaGameplayPanel({
               <TeamDot className={dotOf(teamId)} />
               {teamName(teamId)}
             </p>
-            <p className="akwaan-numeral text-[56px] font-bold leading-none">
+            <p className="akwaan-numeral text-numeral font-bold">
               {view.result?.totals[teamId] ?? 0}
             </p>
           </div>
@@ -671,7 +671,7 @@ export function LaTahriqhaGameplayPanel({
           {...(context.eyebrow ? { eyebrow: context.eyebrow } : {})}
           title={context.title ?? LA_TAHRIQHA_CHALLENGE_NAME}
           aside={
-            <span className="inline-flex min-h-9 items-center whitespace-nowrap rounded-full bg-white px-4 text-[15px] font-bold text-[hsl(var(--brand-navy))]">
+            <span className="inline-flex min-h-9 items-center whitespace-nowrap rounded-full bg-white px-4 text-body font-bold text-[hsl(var(--brand-navy))]">
               {view.phase === "completed"
                 ? "نتيجة التحدي"
                 : revealed
@@ -707,7 +707,7 @@ export function LaTahriqhaGameplayPanel({
                   )}
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
                     <h2
-                      className="font-display text-[2rem] font-black leading-snug lg:text-[44px]"
+                      className="font-display text-display font-black leading-heading"
                       data-testid="la-tahriqha-dish-name"
                     >
                       {view.dish.dishName}
@@ -753,7 +753,7 @@ export function LaTahriqhaGameplayPanel({
                     dotOf={dotOf}
                     compact={false}
                   />
-                  <p className="text-center text-sm leading-[1.7] text-brand-slate">
+                  <p className="text-center text-sm leading-ui text-brand-slate">
                     قائد الطبق يختار من {view.minSelection} إلى{" "}
                     {view.maxSelection} مكوّنات من جواله، والاختيار سرّي لين
                     الكشف.

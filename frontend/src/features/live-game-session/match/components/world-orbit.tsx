@@ -216,7 +216,7 @@ function OrbitNode({
       </span>
       <span
         className={cn(
-          "text-sm font-bold whitespace-nowrap sm:text-base xl:text-[19px]",
+          "text-small font-bold whitespace-nowrap sm:text-body xl:text-lead",
           completed && "text-brand-slate",
           unplayable && "text-disabled-foreground",
         )}

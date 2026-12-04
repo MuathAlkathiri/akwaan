@@ -645,7 +645,7 @@ export function BombGameplayPanel({
             />
             <span
               className={cn(
-                "akwaan-numeral absolute inset-x-0 top-[36%] text-center text-[29px] font-bold leading-none text-white",
+                "akwaan-numeral absolute inset-x-0 top-[36%] text-center text-h2 font-bold leading-none text-white",
                 clockUrgency === "critical" && "akwaan-countdown-beat",
               )}
             >
@@ -656,7 +656,7 @@ export function BombGameplayPanel({
         className="flex min-h-0 flex-1 flex-col"
       >
         <div dir="rtl" className="flex min-h-0 flex-1 flex-col gap-3">
-          <p className="-mt-2 text-[13px] text-brand-slate">
+          <p className="-mt-2 text-small text-brand-slate">
             ساعتك تمشي
             {opponentTeamId && (
               <>
@@ -753,7 +753,7 @@ export function BombGameplayPanel({
                     disabled={!canSkip || sending || connection !== "connected"}
                     onClick={skip}
                     data-testid="bomb-phone-skip"
-                    className="min-h-[62px] shrink-0 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-[15px] font-bold disabled:opacity-60"
+                    className="min-h-[62px] shrink-0 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-body font-bold disabled:opacity-60"
                   >
                     تخطي <bdi dir="ltr">−5</bdi> ث
                   </button>
@@ -884,7 +884,7 @@ export function BombGameplayPanel({
                 <span
                   className={cn(
                     "akwaan-numeral absolute inset-x-0 top-[36%] text-center font-bold leading-none text-white",
-                    withPicture ? "text-[44px]" : "text-5xl lg:text-[66px]",
+                    withPicture ? "text-display" : "text-numeral",
                     clockUrgency === "critical" && "akwaan-countdown-beat",
                   )}
                 >
@@ -939,7 +939,7 @@ export function BombGameplayPanel({
       </div>
 
       {activePlayer && phase === "presenting" && !resolvingExpiration && (
-        <p className="text-[17px] font-semibold text-brand-slate">
+        <p className="text-body font-semibold text-brand-slate">
           {activePlayer} يجاوب من جواله…
         </p>
       )}
@@ -1142,7 +1142,7 @@ function BombSide({
       <span
         className={cn(
           "inline-flex items-center gap-2 font-bold",
-          playerName ? "text-[17px]" : "font-display text-2xl font-extrabold",
+          playerName ? "text-body" : "font-display text-2xl font-extrabold",
         )}
       >
         <span
@@ -1167,7 +1167,7 @@ function BombSide({
       >
         <span
           dir="ltr"
-          className="akwaan-numeral text-[54px] font-bold leading-[1.1]"
+          className="akwaan-numeral text-numeral font-bold"
         >
           {seconds}
         </span>
@@ -1180,7 +1180,7 @@ function BombSide({
           القنبلة عنده
         </span>
       ) : (
-        <span className="inline-flex min-h-10 items-center rounded-full border-2 border-dashed border-brand-dash bg-white px-[18px] text-[17px] font-semibold text-brand-plum">
+        <span className="inline-flex min-h-10 items-center rounded-full border-2 border-dashed border-brand-dash bg-white px-[18px] text-body font-semibold text-brand-plum">
           ينتظر دوره
         </span>
       )}

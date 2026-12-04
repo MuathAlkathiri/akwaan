@@ -52,11 +52,11 @@ export function ChallengeContextStrip({
     >
       <div className="flex min-w-0 flex-col gap-0.5">
         {eyebrow && (
-          <p className="truncate text-[15px] font-semibold text-[hsl(var(--brand-gold))]">
+          <p className="truncate text-body font-semibold text-[hsl(var(--brand-gold))]">
             {eyebrow}
           </p>
         )}
-        <h1 className="truncate font-display text-2xl font-extrabold leading-tight lg:text-[28px]">
+        <h1 className="truncate font-display text-h2 font-extrabold">
           {title}
         </h1>
       </div>

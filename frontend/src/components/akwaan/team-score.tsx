@@ -63,7 +63,7 @@ export function TeamScore({
         {label && (
           <p
             className={cn(
-              "text-[0.7rem] font-bold leading-tight",
+              "text-small font-bold leading-heading",
               identity.text,
             )}
           >

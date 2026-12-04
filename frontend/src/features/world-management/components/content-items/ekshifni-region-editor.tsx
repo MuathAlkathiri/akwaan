@@ -202,7 +202,7 @@ export function EkshifniRegionEditor({
                 {index + 1}
               </span>
               {active && (
-                <span className="pointer-events-none absolute -top-6 right-0 whitespace-nowrap rounded bg-foreground px-1.5 py-0.5 text-[11px] font-bold text-background">
+                <span className="pointer-events-none absolute -top-6 right-0 whitespace-nowrap rounded bg-foreground px-1.5 py-0.5 text-caption font-bold text-background">
                   {EKSHIFNI_ROLE_LABEL[region.role] ?? region.role}
                 </span>
               )}

@@ -126,7 +126,7 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
   const turnSticker = selectingTeamName ? (
     <h1
       data-testid="selecting-team-board"
-      className="font-display inline-flex min-h-12 -rotate-1 items-center gap-3 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-center text-lg font-extrabold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] sm:min-h-16 sm:px-7 sm:text-2xl xl:text-[30px]"
+      className="font-display inline-flex min-h-12 -rotate-1 items-center gap-3 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-center text-h2 font-extrabold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] sm:min-h-16 sm:px-7"
     >
       <span
         aria-hidden
@@ -273,7 +273,7 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
         <p
           aria-hidden
           data-testid="board-progress-pill"
-          className="mt-auto inline-flex min-h-10 shrink-0 items-center self-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-5 text-[17px] font-bold text-[hsl(var(--brand-navy))]"
+          className="mt-auto inline-flex min-h-10 shrink-0 items-center self-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-5 text-body font-bold text-[hsl(var(--brand-navy))]"
         >
           <span className="me-1.5 text-xl font-extrabold">
             {board.completedPositionCount}

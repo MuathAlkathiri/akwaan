@@ -48,8 +48,8 @@ export function MovingXoQuestion({
             : asset
               ? // With a picture the picture is the question; the sentence
                 // only explains it and must leave it the room.
-                "text-2xl leading-relaxed lg:text-[30px] lg:leading-[1.55]"
-              : "text-3xl leading-relaxed lg:text-[42px] lg:leading-[1.6]",
+                "text-h2 leading-heading"
+              : "text-display leading-heading",
         )}
         data-testid="moving-xo-prompt"
       >

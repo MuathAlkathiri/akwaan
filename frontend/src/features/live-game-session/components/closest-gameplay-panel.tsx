@@ -330,7 +330,7 @@ export function ClosestGameplayPanel({
           className={
             phone
               ? "text-center font-display text-xl font-extrabold leading-relaxed text-[hsl(var(--brand-navy))]"
-              : "font-display text-3xl font-extrabold leading-relaxed text-[hsl(var(--brand-navy))] lg:text-[44px] lg:leading-[1.55]"
+              : "font-display text-display font-extrabold leading-heading text-[hsl(var(--brand-navy))]"
           }
         >
           <BidiText>
@@ -488,7 +488,7 @@ export function ClosestGameplayPanel({
                         <div
                           dir="ltr"
                           className={cn(
-                            "flex items-start justify-between gap-3 text-[13px] font-semibold text-brand-slate",
+                            "flex items-start justify-between gap-3 text-small font-semibold text-brand-slate",
                             // A wheel has no ends to label: the track is the legend.
                             colourQuestion && "hidden",
                           )}

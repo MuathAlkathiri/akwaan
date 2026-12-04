@@ -228,7 +228,7 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
 
       <Card className="surface-card">
         <CardHeader className="pb-3 text-center">
-          <CardTitle className="font-display text-[26px] font-black text-brand-navy">
+          <CardTitle className="font-display text-h2 font-black text-brand-navy">
             اسمك طال عمرك
           </CardTitle>
           <p className="text-sm text-brand-slate">
@@ -428,7 +428,7 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
                                   {isSmaller && (
                                     <span
                                       data-smaller-team="true"
-                                      className="mt-1 inline-block rounded-full border-2 border-foreground bg-[hsl(var(--brand-gold))] px-2 py-0.5 text-[11px] font-black text-foreground"
+                                      className="mt-1 inline-block rounded-full border-2 border-foreground bg-[hsl(var(--brand-gold))] px-2 py-0.5 text-small font-black text-foreground"
                                     >
                                       ناقصهم
                                     </span>

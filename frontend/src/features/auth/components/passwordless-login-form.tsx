@@ -123,10 +123,10 @@ export function PasswordlessLoginForm({
       dir="rtl"
     >
       <CardHeader className="space-y-2 px-6 pb-[22px] pt-7 text-start sm:px-9 sm:pt-9">
-        <CardTitle className="font-display text-[30px] font-black leading-[1.4] text-brand-navy sm:text-[40px]">
+        <CardTitle className="font-display text-display font-black text-brand-navy">
           {step === "identifier" ? "ياهلا فيك، نورت أكوان" : "أرسلنا لك الرمز"}
         </CardTitle>
-        <CardDescription className="text-base leading-[1.8] text-brand-slate sm:text-lg">
+        <CardDescription className="text-lead text-brand-slate">
           {step === "identifier"
             ? "سجّل دخولك وكمل لعبك من حيث وقفت."
             : channel === "email"
@@ -157,7 +157,7 @@ export function PasswordlessLoginForm({
                     onClick={() => switchChannel(value)}
                     data-testid={`otp-channel-${value}`}
                     className={[
-                      "min-h-11 rounded-full px-2 text-[15px] font-bold text-brand-navy transition-colors",
+                      "min-h-11 rounded-full px-2 text-body font-bold text-brand-navy transition-colors",
                       channel === value
                         ? "bg-brand-gold"
                         : "text-brand-slate hover:bg-brand-lavender",
@@ -180,7 +180,7 @@ export function PasswordlessLoginForm({
                 <div className="space-y-2">
                   <label
                     htmlFor="otp-email"
-                    className="block text-base font-bold text-brand-navy"
+                    className="block text-body font-bold text-brand-navy"
                   >
                     البريد الإلكتروني
                   </label>
@@ -196,21 +196,21 @@ export function PasswordlessLoginForm({
                     data-testid="otp-email-input"
                     value={identifier}
                     onChange={(event) => setIdentifier(event.target.value)}
-                    className="h-[58px] rounded-2xl border-[3px] border-brand-navy bg-white px-[18px] text-lg text-brand-navy shadow-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))] focus-visible:ring-offset-0"
+                    className="h-[58px] rounded-2xl border-[3px] border-brand-navy bg-white px-[18px] text-lead text-brand-navy shadow-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))] focus-visible:ring-offset-0"
                   />
                 </div>
               ) : (
                 <div className="space-y-2">
                   <label
                     htmlFor="otp-phone"
-                    className="block text-base font-bold text-brand-navy"
+                    className="block text-body font-bold text-brand-navy"
                   >
                     رقم الجوال
                   </label>
                   <div className="flex items-center gap-2" dir="ltr">
                     {/* Saudi numbers are the only supported format, so the
                         country code is shown rather than asked for. */}
-                    <span className="grid h-[56px] place-items-center rounded-[14px] border-[3px] border-brand-navy bg-brand-lavender px-3.5 text-base font-bold text-brand-navy">
+                    <span className="grid h-[56px] place-items-center rounded-[14px] border-[3px] border-brand-navy bg-brand-lavender px-3.5 text-body font-bold text-brand-navy">
                       +966
                     </span>
                     <Input
@@ -227,7 +227,7 @@ export function PasswordlessLoginForm({
                       onChange={(event) =>
                         setIdentifier(normalizeDigits(event.target.value))
                       }
-                      className="h-[58px] rounded-2xl border-[3px] border-brand-navy bg-white px-[18px] text-lg text-brand-navy shadow-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))] focus-visible:ring-offset-0"
+                      className="h-[58px] rounded-2xl border-[3px] border-brand-navy bg-white px-[18px] text-lead text-brand-navy shadow-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))] focus-visible:ring-offset-0"
                     />
                   </div>
                 </div>
@@ -237,7 +237,7 @@ export function PasswordlessLoginForm({
                 <p
                   role="alert"
                   data-testid="otp-error"
-                  className="rounded-xl border-2 border-brand-navy bg-brand-lavender px-3 py-2 text-sm font-semibold text-brand-navy"
+                  className="rounded-xl border-2 border-brand-navy bg-brand-lavender px-3 py-2 text-small font-semibold text-brand-navy"
                 >
                   {error.message}
                 </p>
@@ -247,14 +247,14 @@ export function PasswordlessLoginForm({
                 // States what is true now and offers the way forward. No
                 // "coming soon": the repo bans placeholder promises for
                 // capabilities that are either available or not.
-                <p className="text-sm text-muted-foreground">
+                <p className="text-small text-muted-foreground">
                   استخدم البريد الإلكتروني لتسجيل الدخول.
                 </p>
               )}
 
               <Button
                 type="submit"
-                className="h-auto min-h-16 w-full rounded-full border-[3px] border-brand-navy bg-brand-gold font-display text-[21px] font-extrabold text-brand-navy shadow-[5px_6px_0_hsl(var(--brand-navy))] hover:bg-brand-gold disabled:cursor-not-allowed disabled:opacity-100"
+                className="h-auto min-h-16 w-full rounded-full border-[3px] border-brand-navy bg-brand-gold font-display text-h3 font-extrabold text-brand-navy shadow-[5px_6px_0_hsl(var(--brand-navy))] hover:bg-brand-gold disabled:cursor-not-allowed disabled:opacity-100"
                 disabled={busy || !identifier.trim()}
                 aria-busy={busy}
                 data-testid="otp-request-button"
@@ -277,7 +277,7 @@ export function PasswordlessLoginForm({
               <p
                 role="alert"
                 data-testid="otp-error"
-                className="text-center text-sm text-foreground"
+                className="text-center text-small text-foreground"
               >
                 {error.message}
               </p>
@@ -285,7 +285,7 @@ export function PasswordlessLoginForm({
 
             <Button
               type="button"
-              className="h-auto min-h-16 w-full rounded-full border-[3px] border-brand-navy bg-brand-gold font-display text-[21px] font-extrabold text-brand-navy shadow-[5px_6px_0_hsl(var(--brand-navy))] hover:bg-brand-gold disabled:cursor-not-allowed disabled:opacity-100"
+              className="h-auto min-h-16 w-full rounded-full border-[3px] border-brand-navy bg-brand-gold font-display text-h3 font-extrabold text-brand-navy shadow-[5px_6px_0_hsl(var(--brand-navy))] hover:bg-brand-gold disabled:cursor-not-allowed disabled:opacity-100"
               disabled={busy || code.length < OTP_LENGTH}
               aria-busy={busy}
               onClick={() => void verify(code)}
@@ -294,7 +294,7 @@ export function PasswordlessLoginForm({
               {busy ? "نتأكد…" : "تأكيد"}
             </Button>
 
-            <div className="space-y-3 text-sm">
+            <div className="space-y-3 text-small">
               <div className="flex flex-wrap items-center justify-center gap-2 text-[hsl(var(--brand-navy)/.58)]">
                 <span>ما وصلك الرمز؟</span>
                 {cooldown > 0 ? (
@@ -327,7 +327,7 @@ export function PasswordlessLoginForm({
           {step === "code" && (
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--brand-navy)/.62)] transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold)/.45)]"
+              className="inline-flex items-center gap-1.5 text-small font-semibold text-[hsl(var(--brand-navy)/.62)] transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold)/.45)]"
             >
               <ArrowRight className="size-3.5" aria-hidden />
               الرجوع للرئيسية
@@ -336,7 +336,7 @@ export function PasswordlessLoginForm({
           {step === "code" ? (
             <button
               type="button"
-              className="text-sm font-semibold text-[hsl(var(--brand-navy)/.56)] transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold)/.45)]"
+              className="text-small font-semibold text-[hsl(var(--brand-navy)/.56)] transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold)/.45)]"
               data-testid="otp-change-identifier"
               onClick={() => {
                 setStep("identifier");
@@ -351,7 +351,7 @@ export function PasswordlessLoginForm({
           ) : (
             <Link
               href="/"
-              className="inline-flex min-h-11 w-fit items-center text-[15px] font-bold text-brand-navy underline-offset-4 transition-colors hover:text-brand-bronze focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-purple))]"
+              className="inline-flex min-h-11 w-fit items-center text-body font-bold text-brand-navy underline-offset-4 transition-colors hover:text-brand-bronze focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-purple))]"
             >
               الرجوع للرئيسية
             </Link>

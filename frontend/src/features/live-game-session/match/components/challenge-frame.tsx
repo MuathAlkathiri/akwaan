@@ -179,7 +179,7 @@ export function ChallengeFrame({
         <header className="flex items-center justify-between gap-2.5">
           <div className="min-w-0">
             {eyebrow && (
-              <p className="truncate text-[13px] font-semibold text-brand-slate">
+              <p className="truncate text-small font-semibold text-brand-slate">
                 {eyebrow}
               </p>
             )}
@@ -242,7 +242,7 @@ export function ChallengeFrame({
         {(eyebrow || title || (progressLabel && !inStrip)) && (
           <header className="flex flex-col items-start gap-2">
             {eyebrow && (
-              <p className="inline-flex min-h-8 max-w-full items-center truncate rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3.5 text-[15px] font-semibold">
+              <p className="inline-flex min-h-8 max-w-full items-center truncate rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3.5 text-body font-semibold">
                 {eyebrow}
               </p>
             )}
@@ -252,7 +252,7 @@ export function ChallengeFrame({
                   // The full topic must stay readable: wrap naturally (RTL
                   // Arabic wraps by word) up to a three-line safety cap for
                   // extreme content, rather than ellipsizing a long topic.
-                  "font-display text-xl font-extrabold leading-snug [text-wrap:pretty] line-clamp-3 sm:text-2xl lg:text-[28px]",
+                  "font-display text-h2 font-extrabold leading-heading [text-wrap:pretty] line-clamp-3",
                 )}
               >
                 {title}

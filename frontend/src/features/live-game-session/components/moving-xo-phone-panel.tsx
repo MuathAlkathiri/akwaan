@@ -196,7 +196,7 @@ export function MovingXoPhonePanel({
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="moving-xo-answer"
-                    className="text-[15px] font-bold text-[hsl(var(--brand-navy))]"
+                    className="text-body font-bold text-[hsl(var(--brand-navy))]"
                   >
                     إجابتكم
                   </label>
@@ -401,7 +401,7 @@ function WaitingPhone({
       {decides && (
         <p
           data-testid="moving-xo-phone-decides"
-          className="rounded-[14px] border-2 border-dashed border-brand-dash bg-brand-lavender px-3.5 py-3 text-center text-[15px] font-bold text-brand-plum"
+          className="rounded-[14px] border-2 border-dashed border-brand-dash bg-brand-lavender px-3.5 py-3 text-center text-body font-bold text-brand-plum"
         >
           القرار عند <BidiText>{decides}</BidiText>
         </p>

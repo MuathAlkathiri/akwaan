@@ -51,7 +51,7 @@ export function MediaPreview({ url }: { url: string }) {
           className="max-h-48 max-w-xs object-contain"
           data-testid="media-slot-preview"
         />
-        <span className="absolute bottom-1 start-1 rounded bg-background/80 px-1.5 py-0.5 text-[11px]">
+        <span className="absolute bottom-1 start-1 rounded bg-background/80 px-1.5 py-0.5 text-caption">
           تكبير
         </span>
       </button>

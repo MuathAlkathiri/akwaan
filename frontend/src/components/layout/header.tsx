@@ -225,10 +225,10 @@ function SiteHeader({ merged }: { merged: boolean }) {
           }}
           aria-current={isActive ? "page" : undefined}
           className={cn(
-            "relative whitespace-nowrap text-[15px] transition-colors duration-200 after:origin-center after:transition-transform after:duration-200 before:transition-[opacity,transform] before:duration-200",
+            "relative whitespace-nowrap text-body transition-colors duration-200 after:origin-center after:transition-transform after:duration-200 before:transition-[opacity,transform] before:duration-200",
             isAdmin
               ? cn(
-                  "rounded-lg px-4 py-2 text-sm font-bold hover:bg-muted hover:text-primary",
+                  "rounded-lg px-4 py-2 text-small font-bold hover:bg-muted hover:text-primary",
                   isActive
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground",
@@ -314,7 +314,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
           ) : isLoginPage ? null : (
             <Link
               href="/login"
-              className="inline-flex items-center rounded-2xl bg-[hsl(var(--brand-navy))] px-3 py-2.5 text-xs font-bold text-white shadow-[0px_5px_12px_0px_#1A183D1A] outline outline-1 -outline-offset-1 outline-[hsl(var(--brand-navy))] transition-colors hover:bg-[hsl(var(--brand-navy)/.92)] sm:px-5 sm:text-sm"
+              className="inline-flex items-center rounded-2xl bg-[hsl(var(--brand-navy))] px-3 py-2.5 text-small font-bold text-white shadow-[0px_5px_12px_0px_#1A183D1A] outline outline-1 -outline-offset-1 outline-[hsl(var(--brand-navy))] transition-colors hover:bg-[hsl(var(--brand-navy)/.92)] sm:px-5 sm:text-sm"
             >
               تسجيل الدخول
             </Link>
@@ -334,7 +334,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
               <Link
                 href="/shop"
                 onClick={() => setMobileOpen(false)}
-                className="relative whitespace-nowrap px-1 py-2 text-[15px] font-bold text-[hsl(var(--brand-navy))]"
+                className="relative whitespace-nowrap px-1 py-2 text-body font-bold text-[hsl(var(--brand-navy))]"
               >
                 زد مبارياتك
               </Link>

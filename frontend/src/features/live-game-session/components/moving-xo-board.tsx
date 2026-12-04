@@ -150,7 +150,7 @@ export function MovingXoBoard({
               <span
                 className={cn(
                   "absolute inset-x-0 bottom-1.5 text-center font-bold text-brand-plum",
-                  compact ? "text-[11px]" : "text-[13px]",
+                  "text-small",
                 )}
               >
                 بتنتقل

@@ -49,7 +49,7 @@ export function ResolutionAnswerRow({
 }) {
   return (
     <div className="flex min-w-0 flex-col gap-0.5">
-      <p className="text-[13px] text-brand-slate sm:text-sm">{label}</p>
+      <p className="text-small text-brand-slate">{label}</p>
       <div className="break-words text-xl font-bold [overflow-wrap:anywhere] sm:text-2xl">
         {children}
       </div>

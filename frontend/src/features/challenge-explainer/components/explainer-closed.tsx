@@ -42,10 +42,10 @@ export function ExplainerClosed({
       >
         <Spark className="size-12" />
       </span>
-      <h2 className="font-display text-[34px] font-black leading-[1.3] text-brand-navy">
+      <h2 className="font-display text-h2 font-black text-brand-navy">
         {challengeName}
       </h2>
-      <p className="max-w-[46rem] text-lg font-semibold leading-[1.8] text-brand-slate">
+      <p className="max-w-[46rem] text-lead font-semibold text-brand-slate">
         {line ?? "جاهزين؟ اضغطوا «ابدأ التحدي» من الشاشة الرئيسية."}
       </p>
       {note && (

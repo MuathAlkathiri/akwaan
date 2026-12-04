@@ -103,7 +103,7 @@ function StageTrail({ run }: { run: ComboRunDetail }) {
           <span
             aria-hidden
             className={cn(
-              "grid size-5 place-items-center rounded-full border-2 border-brand-navy text-[0.65rem] font-black leading-none text-brand-navy",
+              "grid size-5 place-items-center rounded-full border-2 border-brand-navy text-small font-black leading-none text-brand-navy",
               mark === "cleared" && "bg-sem-success",
               mark === "lost" && "bg-sem-error",
               mark === "unplayed" && "bg-white opacity-45",

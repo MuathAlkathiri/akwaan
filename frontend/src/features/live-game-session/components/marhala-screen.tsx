@@ -260,7 +260,7 @@ export function MarhalaScreen({
       <p
         data-testid="marhala-status-line"
         role="status"
-        className="text-[17px] font-semibold text-brand-slate"
+        className="text-body font-semibold text-brand-slate"
       >
         {status}
       </p>
@@ -434,10 +434,10 @@ function DecisionPanel({ view }: { view: MarhalaView }) {
   return (
     <div className="flex flex-col gap-4" data-testid="marhala-decision">
       <div>
-        <h2 className="font-display text-2xl font-black text-[hsl(var(--brand-navy))] lg:text-[26px]">
+        <h2 className="font-display text-h2 font-black text-[hsl(var(--brand-navy))]">
           اختاروا مستوى السؤال
         </h2>
-        <p className="mt-1 text-[15px] leading-relaxed text-brand-slate">
+        <p className="mt-1 text-body leading-relaxed text-brand-slate">
           كل ما صعب السؤال كبر النرد. جاوبوا صح وارموا.
         </p>
       </div>
@@ -457,13 +457,13 @@ function DecisionPanel({ view }: { view: MarhalaView }) {
             <span className="font-display text-xl font-extrabold">
               {band.label}
             </span>
-            <span className="text-[13px] font-semibold">النرد</span>
-            <span dir="ltr" className="akwaan-numeral text-[22px] font-bold">
+            <span className="text-small font-semibold">النرد</span>
+            <span dir="ltr" className="akwaan-numeral text-h3 font-bold">
               {band.range.min} – {band.range.max}
             </span>
             {band.available ? (
               <span
-                className="text-center text-[11px] font-semibold leading-snug text-brand-slate"
+                className="text-center text-small font-semibold text-brand-slate"
                 data-testid={`marhala-band-${band.difficulty}-risk`}
                 data-band-risk={band.risk}
               >
@@ -471,7 +471,7 @@ function DecisionPanel({ view }: { view: MarhalaView }) {
               </span>
             ) : (
               <span
-                className="text-center text-[11px] font-bold"
+                className="text-center text-small font-bold"
                 data-testid={`marhala-band-${band.difficulty}-spent`}
               >
                 لا أسئلة جديدة
@@ -591,7 +591,7 @@ export function MarhalaQuestionImage({
                 setAttempt((current) => current + 1);
                 setState("loading");
               }}
-              className="inline-flex min-h-11 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 text-[15px] font-bold text-[hsl(var(--brand-navy))] hover:bg-brand-lavender"
+              className="inline-flex min-h-11 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 text-body font-bold text-[hsl(var(--brand-navy))] hover:bg-brand-lavender"
             >
               حاول مرة ثانية
             </button>

@@ -704,7 +704,7 @@ export function RyoGameplayPanel({
             )}
             {/* The question is the largest thing on screen, at a size that reads
                 from three metres on a television. */}
-            <h2 className="font-display text-3xl font-extrabold leading-relaxed text-[hsl(var(--brand-navy))] lg:text-[44px] lg:leading-[1.55]">
+            <h2 className="font-display text-display font-extrabold leading-heading text-[hsl(var(--brand-navy))]">
               <BidiText>{authoredText(item.prompt)}</BidiText>
             </h2>
 
@@ -1145,7 +1145,7 @@ function PhoneRyoController({
                     data-testid="ryo-phone-read-panel"
                     className="flex flex-1 flex-col items-center justify-center gap-2.5 rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender p-3 text-center"
                   >
-                    <p className="text-[13px] font-semibold text-brand-slate">
+                    <p className="text-small font-semibold text-brand-slate">
                       اللي يجاوب عنهم
                     </p>
                     {answererName ? (

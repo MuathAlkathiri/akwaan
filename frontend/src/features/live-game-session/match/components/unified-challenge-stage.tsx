@@ -147,7 +147,7 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
             variant="outline"
             disabled={aborting || !snapshot.gameplay}
             onClick={abort}
-            className="min-h-[46px] rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 text-[15px] font-bold text-[hsl(var(--brand-navy))] hover:bg-brand-lavender"
+            className="min-h-[46px] rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 text-body font-bold text-[hsl(var(--brand-navy))] hover:bg-brand-lavender"
           >
             {aborting ? (
               <RefreshCw className="size-4 animate-spin" aria-hidden />

@@ -82,14 +82,14 @@ export function HowToPlayHero() {
   return (
     <section className="flex flex-wrap items-center justify-between gap-x-14 gap-y-10 pb-2 pt-6 lg:pt-10">
       <div className="flex max-w-[620px] flex-[1_1_440px] flex-col items-start">
-        <h1 className="font-display text-[40px] font-black leading-[1.3] text-[hsl(var(--brand-navy))] sm:text-[62px]">
+        <h1 className="font-display text-display font-black text-[hsl(var(--brand-navy))]">
           كيف تلعب{" "}
           <span className="text-[hsl(var(--brand-purple))]">أكوان؟</span>
         </h1>
-        <p className="mt-5 text-lg leading-[1.8] text-brand-slate sm:text-[23px]">
+        <p className="mt-5 text-lead text-brand-slate">
           شاشة وحدة تجمعكم، وجوال كل لاعب يصير أداة اللعب
         </p>
-        <p className="mt-5 max-w-[560px] text-base leading-[1.9] text-brand-slate sm:text-[17px]">
+        <p className="mt-5 max-w-[560px] text-body text-brand-slate">
           أكوان لعبة جماعية تلعبونها وأنتم في نفس الجلسة: شاشة وحدة قدامكم، وكل
           لاعب يمسك جواله. فكرة اللعبة إن المعرفة وحدها ما تكفي — تحتاج تقرأ
           خصمك، وتعرف العالم اللي اخترتوه.
