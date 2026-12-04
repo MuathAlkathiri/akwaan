@@ -2,6 +2,7 @@ import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {
   DeleteObjectCommand,
+  GetObjectCommand,
   PutObjectCommand,
   S3Client,
 } from '@aws-sdk/client-s3';
@@ -21,10 +22,24 @@ export const MEDIA_OBJECT_STORAGE = Symbol('MEDIA_OBJECT_STORAGE');
  * MongoDB. Keeping them identical is what lets the BETA serve existing media
  * without rewriting a single document.
  */
+export interface StoredObject {
+  bytes: Buffer;
+  contentType?: string;
+}
+
 export interface MediaObjectStorage {
   readonly enabled: boolean;
   put(key: string, body: Buffer, contentType?: string): Promise<void>;
   remove(key: string): Promise<void>;
+  /**
+   * The bytes behind a key, or null when the bucket does not hold it.
+   *
+   * A composer inlines bytes, it cannot follow an address, so a picture
+   * ingested on one machine has to be readable on every other. Without this
+   * the bucket is write-only and a card imported from a laptop renders blank
+   * on the server that serves it.
+   */
+  get(key: string): Promise<StoredObject | null>;
   /** Absolute URL for a key, or undefined when no public base is configured. */
   publicUrl(key: string): string | undefined;
 }
@@ -33,6 +48,9 @@ export class DisabledMediaObjectStorage implements MediaObjectStorage {
   readonly enabled = false;
   async put(): Promise<void> {}
   async remove(): Promise<void> {}
+  async get(): Promise<null> {
+    return null;
+  }
   publicUrl(): undefined {
     return undefined;
   }
@@ -89,6 +107,30 @@ export class R2MediaObjectStorage implements MediaObjectStorage {
       this.logger.warn(
         `Failed to delete mirrored object ${key}: ${describe(error)}`,
       );
+    }
+  }
+
+  async get(key: string): Promise<StoredObject | null> {
+    try {
+      const result = await this.client.send(
+        new GetObjectCommand({
+          Bucket: this.options.bucket,
+          Key: normalizeKey(key),
+        }),
+      );
+      const bytes = await result.Body?.transformToByteArray();
+      if (!bytes?.length) return null;
+      return {
+        bytes: Buffer.from(bytes),
+        ...(result.ContentType ? { contentType: result.ContentType } : {}),
+      };
+    } catch (error) {
+      // A key the bucket does not hold is an ordinary answer, not a fault:
+      // the caller decides whether a missing picture is fatal.
+      this.logger.warn(
+        `Failed to read mirrored object ${key}: ${describe(error)}`,
+      );
+      return null;
     }
   }
 
