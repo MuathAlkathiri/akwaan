@@ -85,6 +85,7 @@ const ISSUE_COPY: Record<string, string> = {
   CHALLENGE_PRESENTATION_INVALID: "أكمل إعدادات العرض والتوقيت.",
   CHALLENGE_TIMER_REQUIRED: "حدّد مدة المؤقّت لهذا التحدي.",
   CHALLENGE_INPUT_TYPE_REQUIRED: "حدّد طريقة الإدخال على هاتف اللاعب.",
+  CHALLENGE_MECHANIC_RETIRED: "هذا التحدي موقوف حالياً. استبدله بتحدٍ آخر في اللوحة.",
   MATCH_WITHOUT_RELATIONAL_CHALLENGE:
     "مباراة النشر تحتاج تحدياً علائقياً واحداً على الأقل بين عوالمها.",
   RAKKIBHA_INSTRUCTION_REQUIRED: "اكتب تعليمات ركّبها المحايدة.",

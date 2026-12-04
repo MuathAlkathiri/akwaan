@@ -54,6 +54,7 @@ import { HowToPlayDetails } from "@/features/how-to-play/components/how-to-play-
 import WorldsIndexPage from "@/app/worlds/page";
 import { ContentItemForm } from "@/features/world-management/components/content-items/content-item-form";
 import { offeredToAuthors } from "@/features/world-management/services/world-content-forms";
+import { localizeReadinessIssue } from "@/features/world-management/utils/readiness.util";
 import type { ContentItem } from "@/features/world-management/types";
 
 const RAKKIBHA_NAME = /ركّبها|ركبها/;
@@ -211,6 +212,15 @@ describe("admin authoring", () => {
     expect(
       screen.queryByRole("checkbox", { name: /معلومات مقسمة/ }),
     ).toBeNull();
+  });
+
+  it("tells the author why a board holding it is not ready", () => {
+    expect(
+      localizeReadinessIssue({
+        code: "CHALLENGE_MECHANIC_RETIRED",
+        message: "This board position holds a mechanic that has been switched off.",
+      } as Parameters<typeof localizeReadinessIssue>[0]),
+    ).toBe("هذا التحدي موقوف حالياً. استبدله بتحدٍ آخر في اللوحة.");
   });
 
   it("does not offer a retired mechanic for a new board slot", () => {
