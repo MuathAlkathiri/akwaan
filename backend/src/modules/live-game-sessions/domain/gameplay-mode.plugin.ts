@@ -401,6 +401,15 @@ export interface GameplayModePlugin {
     roundState: GameplayModeState,
   ): string | undefined;
   /**
+   * The Scope name of the question on screen, for a mechanic that draws its
+   * questions after launch (المرحلة, Moving XO) and so carries the name on the
+   * drawn question itself. The launch-time map is asked first.
+   */
+  currentScopeName?(
+    runtimeState: GameplayModeState,
+    roundState: GameplayModeState,
+  ): string | undefined;
+  /**
    * Every content item this runtime will play, however its state holds them.
    *
    * Asked once at creation, so the Scope each question came from can be named

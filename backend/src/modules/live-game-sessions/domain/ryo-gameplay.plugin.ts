@@ -16,6 +16,7 @@ import {
   TeamActionAssignmentState,
 } from './team-action-assignment';
 import { toSafeQuestionMedia } from './safe-question-media';
+import { clockStartAfterReveal } from './resolution-pacing';
 import { ContentItemMedia } from '../../world-content/domain/world-content.types';
 
 export const RYO_MODE_KEY = 'read-your-opponent';
@@ -225,6 +226,26 @@ function parse<T>(value: unknown, label: string): T {
       'INVALID_RYO_STATE',
       `${label} is invalid`,
     );
+  }
+}
+
+/**
+ * When the last resolved item resolved, as the reveal card times itself.
+ *
+ * The outcome record carries no instant of its own; the score event minted in
+ * the same transaction does, and it is what every surface reads `resolvedAt`
+ * from. `undefined` when nothing has resolved yet or the record is unreadable.
+ */
+function ryoLastResolvedAt(state: GameplayModeState): string | undefined {
+  try {
+    const results = JSON.parse(String(state.resultsJson ?? '[]')) as unknown;
+    if (!Array.isArray(results) || results.length === 0) return undefined;
+    const latest = results[results.length - 1] as { scoreEventJson?: unknown };
+    if (typeof latest?.scoreEventJson !== 'string') return undefined;
+    const event = JSON.parse(latest.scoreEventJson) as { createdAt?: unknown };
+    return typeof event?.createdAt === 'string' ? event.createdAt : undefined;
+  } catch {
+    return undefined;
   }
 }
 
@@ -657,14 +678,19 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
    * runtime applies this in the same authoritative transaction as
    * `presentationActivatedAt`, so the playable window starts exactly at
    * activation.
+   *
+   * An audio item after the first is held the same way, and its surfaces can
+   * acknowledge while the previous item's reveal card is still up. Its window
+   * then starts when that card comes down, so the beat is never charged to it.
    */
   activatePresentation(_state, now) {
+    const start = clockStartAfterReveal(now, ryoLastResolvedAt(_state));
     return {
       runtimeState: _state,
       interaction: {
         status: 'open',
         visibleFrom: now,
-        deadlineAt: new Date(now.getTime() + RYO_TIMER_SECONDS * 1000),
+        deadlineAt: new Date(start.getTime() + RYO_TIMER_SECONDS * 1000),
       },
     };
   },
@@ -722,10 +748,22 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         // deadline to activation time, so a slow cold-start on any surface never
         // burns RYO's playable window. Once activated, subsequent items keep the
         // canonical deadline (now + RYO_TIMER_SECONDS).
+        //
+        // An item opened the moment the one before it resolved shares the
+        // screen with that item's reveal card for the beat, so its window starts
+        // when the card comes down rather than under it.
         visibleFrom: context.awaitingPresentationActivation ? undefined : now,
         deadlineAt: context.awaitingPresentationActivation
           ? undefined
-          : new Date(now.getTime() + RYO_TIMER_SECONDS * 1000),
+          : new Date(
+              clockStartAfterReveal(
+                now,
+                typeof input.previousResolvedAt === 'string'
+                  ? input.previousResolvedAt
+                  : null,
+              ).getTime() +
+                RYO_TIMER_SECONDS * 1000,
+            ),
       };
     },
     validatePrompt: (prompt) => prompt,

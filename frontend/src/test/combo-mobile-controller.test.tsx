@@ -408,25 +408,37 @@ describe("the question holder", () => {
     });
   });
 
-  it("gives a teammate the question to help with, but no answer box", () => {
-    renderPhone(runtimeWith(stateWith(teammate)));
+  it("shows a teammate the holder's question screen, locked", () => {
+    const { gameplayCommand } = renderPhone(runtimeWith(stateWith(teammate)));
     const card = screen.getByTestId("combo-phone-coaching");
-    expect(card).toHaveTextContent("دوركم — الجوال مع زميلكم");
+    expect(card).toHaveAttribute("data-watch-only", "true");
+    expect(card).toHaveTextContent("القرار عند");
     expect(card).toHaveTextContent("من هو الهوكاجي السابع؟");
-    expect(screen.queryByTestId("combo-answer-input")).toBeNull();
+    expect(screen.getByTestId("combo-answer-input")).toBeDisabled();
+    fireEvent.click(screen.getByTestId("combo-answer-submit"));
+    expect(gameplayCommand).not.toHaveBeenCalledWith(
+      "gameplay-command",
+      expect.objectContaining({ commandType: "submit-combo-answer" }),
+    );
   });
 
-  it("gives a teammate no Cash Out / Continue controls", () => {
-    renderPhone(
+  it("shows a teammate Cash Out / Continue, locked", () => {
+    const { gameplayCommand } = renderPhone(
       runtimeWith(
         stateWith({ ...teammate, phase: "decision", unbankedPoints: 1 }),
       ),
     );
-    expect(screen.getByTestId("combo-phone-coaching")).toHaveTextContent(
-      "القرار من جوال",
+    expect(screen.getByTestId("combo-phone-coaching")).toHaveAttribute(
+      "data-watch-only",
+      "true",
     );
-    expect(screen.queryByTestId("combo-phone-cash-out")).toBeNull();
-    expect(screen.queryByTestId("combo-phone-continue")).toBeNull();
+    expect(screen.getByTestId("combo-phone-cash-out")).toBeDisabled();
+    expect(screen.getByTestId("combo-phone-continue")).toBeDisabled();
+    fireEvent.click(screen.getByTestId("combo-phone-cash-out"));
+    expect(gameplayCommand).not.toHaveBeenCalledWith(
+      "gameplay-command",
+      expect.objectContaining({ commandType: "cash-out-combo" }),
+    );
   });
 
   it("keeps كسر الكومبو for any opponent, with no assignment attached", () => {

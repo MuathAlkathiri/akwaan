@@ -2,11 +2,13 @@ import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { ComboGameplayPanel } from "@/features/live-game-session/components/combo-gameplay-panel";
+import { QuestionRevealLayer } from "@/features/live-game-session/match/components/question-reveal-layer";
 import { RESOLUTION_REVEAL_MS } from "@/features/live-game-session/match/resolution-pacing";
 import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model";
 
 /**
- * The reveal beat, per mechanic.
+ * الكومبو's reveal beat: the shared reveal card says what the answer was, and
+ * the panel holds the run's consequence back until it has been read.
  *
  * Two rules are shared by every adapter and both are asserted here rather than
  * assumed. The canonical answer is only ever read from a record the server
@@ -112,16 +114,17 @@ describe("الكومبو reveals the answer before its consequence", () => {
   const tree = (modeState: Record<string, unknown>) => (
     <LiveSessionContext.Provider value={context()}>
       <ComboGameplayPanel runtime={comboRuntime(modeState)} />
+      <QuestionRevealLayer runtime={comboRuntime(modeState)} />
     </LiveSessionContext.Provider>
   );
 
   it("holds the Cash Out / Continue decision until the answer is read", () => {
     render(tree(comboState({ lastQuestionRevealJson: comboReveal() })));
 
-    const reveal = screen.getByTestId("combo-answer-reveal");
-    expect(reveal).toHaveAttribute("data-correct", "true");
+    const reveal = screen.getByTestId("question-reveal");
+    expect(reveal).toHaveAttribute("data-verdict", "correct");
     expect(reveal).toHaveTextContent("جدة");
-    expect(reveal).toHaveTextContent("إجابة صحيحة");
+    expect(reveal).toHaveTextContent("أسود الشمال");
     // The runtime is already in `decision`; only its presentation waits.
     expect(screen.queryByTestId("combo-decision")).toBeNull();
   });
@@ -130,7 +133,7 @@ describe("الكومبو reveals the answer before its consequence", () => {
     clock.now = Date.parse("2026-01-01T00:00:19.000Z") + RESOLUTION_REVEAL_MS + 1;
     render(tree(comboState({ lastQuestionRevealJson: comboReveal() })));
 
-    expect(screen.queryByTestId("combo-answer-reveal")).toBeNull();
+    expect(screen.queryByTestId("question-reveal")).toBeNull();
     expect(screen.getByTestId("combo-decision")).toBeInTheDocument();
   });
 
@@ -139,11 +142,11 @@ describe("الكومبو reveals the answer before its consequence", () => {
     // not a reveal replayed from the moment it happened to mount.
     clock.now = Date.parse("2026-01-01T00:05:00.000Z");
     render(tree(comboState({ lastQuestionRevealJson: comboReveal() })));
-    expect(screen.queryByTestId("combo-answer-reveal")).toBeNull();
+    expect(screen.queryByTestId("question-reveal")).toBeNull();
     expect(screen.getByTestId("combo-decision")).toBeInTheDocument();
   });
 
-  it("invents no submission for a timeout, and names the canonical answer", () => {
+  it("calls a timeout nobody's answer, and names the canonical answer", () => {
     render(
       tree(
         comboState({
@@ -157,10 +160,11 @@ describe("الكومبو reveals the answer before its consequence", () => {
         }),
       ),
     );
-    const reveal = screen.getByTestId("combo-answer-reveal");
-    expect(reveal).toHaveTextContent("ما تم إرسال إجابة");
-    expect(reveal).toHaveTextContent("انتهى الوقت");
+    const reveal = screen.getByTestId("question-reveal");
+    expect(reveal).toHaveAttribute("data-verdict", "nobody");
     expect(reveal).toHaveTextContent("جدة");
+    // The run's end waits behind the beat like any other consequence.
+    expect(screen.getByTestId("combo-reveal-hold")).toBeInTheDocument();
   });
 
   it("shows no reveal at all while a question is still open", () => {
@@ -174,7 +178,7 @@ describe("الكومبو reveals the answer before its consequence", () => {
         }),
       ),
     );
-    expect(screen.queryByTestId("combo-answer-reveal")).toBeNull();
+    expect(screen.queryByTestId("question-reveal")).toBeNull();
     expect(document.body.textContent).not.toContain("جدة");
   });
 });

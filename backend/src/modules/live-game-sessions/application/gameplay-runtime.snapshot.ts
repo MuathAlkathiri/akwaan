@@ -382,9 +382,11 @@ export class GameplayRuntimeSnapshotMapper {
     );
     // Named at launch and read here, because the snapshot is synchronous and
     // the badge has to follow the question rather than the challenge.
-    const scopeName = currentContentItemId
-      ? state.scopeNameByItemId?.[currentContentItemId]
-      : undefined;
+    const scopeName =
+      (currentContentItemId
+        ? state.scopeNameByItemId?.[currentContentItemId]
+        : undefined) ??
+      plugin.currentScopeName?.(state.runtimeState, projectedRound ?? {});
     const currentItem =
       state.modeKey === 'bomb' && projectedRound?.phase === 'presenting'
         ? {

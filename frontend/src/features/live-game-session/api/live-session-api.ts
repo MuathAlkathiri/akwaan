@@ -165,6 +165,20 @@ export async function setTeamCaptain(
   return response.data;
 }
 
+/** The host renaming a team. The server trims it and refuses a clash. */
+export async function renameTeam(
+  sessionId: string,
+  teamId: string,
+  name: string,
+  revision: number,
+) {
+  const response = await apiClient.patch<LiveSessionSnapshot>(
+    `/live-game-sessions/${sessionId}/teams/${teamId}/name`,
+    { name, expectedRevision: revision, commandId: crypto.randomUUID() },
+  );
+  return response.data;
+}
+
 export async function removeLiveParticipant(
   sessionId: string,
   participantId: string,

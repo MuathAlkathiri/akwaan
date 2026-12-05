@@ -6,6 +6,7 @@ import {
   QueryClientProvider,
 } from "@tanstack/react-query";
 import { useContext, useEffect, useMemo, useState } from "react";
+import { flushSync } from "react-dom";
 import { Top5ResultReveal } from "../live-game-session/match/components/top5-result-reveal";
 import styles from "./scene.module.css";
 import { LiveSessionContext } from "../live-game-session/hooks/live-session-context";
@@ -170,26 +171,27 @@ function FirstNoteAudioDemo({
   stealSeconds: number;
 }) {
   const [seconds, setSeconds] = useState<number>();
-  const player = useBoundedAudio({ src, seconds });
+  const player = useBoundedAudio({ src, seconds, autoStart: false });
+
   function play(duration: number) {
-    if (duration !== seconds || !player.current) {
-      setSeconds(duration);
-      return;
-    }
-    player.current.currentTime = 0;
-    void player.current.play().catch(() => {});
+    // Apply the new playback boundary before starting within the user's click.
+    flushSync(() => setSeconds(duration));
+    const audio = player.current;
+    if (!audio) return;
+    audio.currentTime = 0;
+    void audio.play().catch(() => {});
   }
   return (
     <div className="flex flex-wrap items-center justify-center gap-2 p-2">
       <button
-        className="rounded-md border border-current px-3 py-1 text-sm font-bold"
+        className="rounded-md border border-current px-3 py-1 text-small font-bold"
         type="button"
         onClick={() => play(attemptSeconds)}
       >
         اسمع المحاولة ({attemptSeconds} ث)
       </button>
       <button
-        className="rounded-md border border-current px-3 py-1 text-sm font-bold"
+        className="rounded-md border border-current px-3 py-1 text-small font-bold"
         type="button"
         onClick={() => play(stealSeconds)}
       >

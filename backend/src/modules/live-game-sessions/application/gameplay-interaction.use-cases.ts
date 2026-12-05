@@ -391,6 +391,10 @@ export class GameplayInteractionUseCases {
           opposingTeamId,
           answererParticipantId: opened.answererParticipantId,
           deciderParticipantId: opened.deciderParticipantId,
+          // The item before this one resolved in this transaction, and its
+          // reveal card is timed from this instant; the plugin starts the new
+          // window when that card comes down.
+          previousResolvedAt: now.toISOString(),
         },
         now,
       ),

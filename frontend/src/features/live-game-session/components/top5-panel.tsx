@@ -21,6 +21,7 @@ import { teamIdentityOf } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { useLiveSession } from "../hooks/live-session-context";
 import type { GameplayRuntimeSnapshot } from "../model";
+import { getMediaUrl } from "@/lib/api/media-url";
 
 interface Top5Card {
   id: string;
@@ -355,7 +356,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
                 {current.media?.url && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={current.media.url}
+                    src={getMediaUrl(current.media.url)}
                     alt={current.media.altText ?? current.label}
                     className="h-36 w-full rounded-[18px] object-contain"
                   />

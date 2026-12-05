@@ -15,8 +15,6 @@ import { loginForToken } from '../helpers/auth-helper';
 import {
   ChallengeAnswerMode,
   ContentItemStatus,
-  RAKKIBHA_TIMER_SECONDS,
-  RAKKIBHA_VARIANT,
   WorldChallengeSlotKey,
   WorldContentStatus,
 } from '../../src/modules/world-content/domain/world-content.constants';
@@ -28,15 +26,18 @@ import {
   MatchStage,
   MatchStatus,
 } from '../../src/modules/match/domain/match.constants';
-import { RAKKIBHA_MODE_KEY } from '../../src/modules/live-game-sessions/domain/rakkibha.plugin';
-import { RYO_MODE_KEY } from '../../src/modules/live-game-sessions/domain/ryo-gameplay.plugin';
+import {
+  RYO_MODE_KEY,
+  ryoAssignedParticipants,
+} from '../../src/modules/live-game-sessions/domain/ryo-gameplay.plugin';
+import { CLOSEST_MODE_KEY } from '../../src/modules/live-game-sessions/domain/closest-gameplay.plugin';
 import {
   JoinLiveSession,
   RemoveLiveParticipant,
 } from '../../src/modules/live-game-sessions/application/live-participant.use-cases';
 import { UpdateParticipantPresence } from '../../src/modules/live-game-sessions/application/update-participant-presence.use-case';
-import { GetGameplayRuntime } from '../../src/modules/live-game-sessions/application/gameplay-runtime.queries';
-import { SubmitGameplayCommand } from '../../src/modules/live-game-sessions/application/submit-gameplay-command.use-case';
+import { GameplayInteractionUseCases } from '../../src/modules/live-game-sessions/application/gameplay-interaction.use-cases';
+import { PresentationReady } from '../../src/modules/live-game-sessions/application/gameplay-runtime.lifecycle';
 import { LiveSessionActor } from '../../src/modules/live-game-sessions/application/live-session-actor';
 import { LiveGameSessionSnapshot } from '../../src/modules/live-game-sessions/application/live-game-session.snapshot';
 import {
@@ -52,9 +53,15 @@ import {
  * is *prepared*, the host is given the session's join code, phones pair, and only a
  * server-side readiness check lets the runtime start.
  *
- * It runs the real ركّبها race to completion so the whole loop is proven: prepare →
- * pair → launch → play → reconcile → board, with the same participants still
- * available for the next challenge.
+ * It plays a real اقرأ خصمك challenge to completion so the whole loop is proven:
+ * prepare → pair → launch → play → reconcile → board, with the same participants
+ * still available for the next challenge (مين أقرب).
+ *
+ * This suite used ركّبها until the owner switched it off on 2026-12-05
+ * (`RETIRED_MECHANIC_SLUGS`): its 2–3-phone range was the only one with a
+ * maximum, so the range assertions below are now RYO's one-phone minimum. The
+ * 2–3 range is still covered by `rakkibha.integration-spec`, skipped while the
+ * mechanic is retired.
  */
 type MatchSnapshot = LiveGameSessionSnapshot & {
   match: NonNullable<LiveGameSessionSnapshot['match']> & {
@@ -76,37 +83,6 @@ describe('Unified Match preflight integration', () => {
 
   const uuid = () =>
     `${Date.now().toString(16)}-${Math.random().toString(16).slice(2, 10)}`;
-
-  /** Three authored ركّبها puzzles, plus one spare so a draw has a choice. */
-  const puzzles = () => [
-    {
-      prompt: 'من هو اللاعب؟',
-      answer: { mode: ChallengeAnswerMode.MATCH, acceptedAnswers: ['ميسي'] },
-      segments: ['لعب في إسبانيا', 'كرة ذهبية', 'اعتزل 2019'],
-    },
-    {
-      prompt: 'كم هدفاً سجّل؟',
-      answer: { mode: ChallengeAnswerMode.CLOSEST, correctValue: 34 },
-      segments: ['في الدوري', 'موسم واحد', 'رقم قياسي'],
-    },
-    {
-      prompt: 'أي نادٍ؟',
-      answer: {
-        mode: ChallengeAnswerMode.MULTIPLE_CHOICE,
-        options: [
-          { id: 'a', label: { ar: 'الأول' } },
-          { id: 'b', label: { ar: 'الثاني' } },
-        ],
-        correctOptionId: 'b',
-      },
-      segments: ['مدينة ساحلية', 'قميص أزرق', 'تأسس 1899'],
-    },
-    {
-      prompt: 'أي مدينة؟',
-      answer: { mode: ChallengeAnswerMode.MATCH, acceptedAnswers: ['برشلونة'] },
-      segments: ['على البحر', 'معمار مميز', 'مهرجان صيفي'],
-    },
-  ];
 
   beforeAll(async () => {
     database = await connectTestDatabase('unified-preflight');
@@ -136,15 +112,14 @@ describe('Unified Match preflight integration', () => {
     (response.body?.data ?? response.body) as T;
 
   /**
-   * One active World: ركّبها in the first position, the canonical RYO mechanic in
-   * the second, two canonical fillers, and slot_3 then re-pointed at an
-   * unlaunchable mechanic to reproduce legacy production data. Four Scopes, each holding one ركّبها
-   * puzzle and one RYO item, so both mechanics can draw.
+   * One active World: the canonical RYO mechanic in the first position, مين أقرب
+   * in the second, and two canonical fillers. Four Scopes, each holding one RYO
+   * item and one مين أقرب item, so both mechanics can draw.
    */
   const seedWorld = async () => {
     const presentation = {
       inputType: 'phone-text',
-      timerSeconds: RAKKIBHA_TIMER_SECONDS,
+      timerSeconds: 60,
       soundPack: null,
       revealStyle: null,
     };
@@ -155,21 +130,21 @@ describe('Unified Match preflight integration', () => {
           .expect(201),
       );
 
-    const distributed = await challengeType({
-      ...productionMechanicFixture(RAKKIBHA_MODE_KEY),
-      status: WorldContentStatus.ACTIVE,
-    });
     const ryo = await challengeType({
       ...productionMechanicFixture(RYO_MODE_KEY),
+      status: WorldContentStatus.ACTIVE,
+    });
+    const closest = await challengeType({
+      ...productionMechanicFixture(CLOSEST_MODE_KEY),
       status: WorldContentStatus.ACTIVE,
     });
     // Real mechanics, not padding with invented slugs: this World must activate
     // for the suite to reach preflight at all, and readiness correctly refuses a
     // slot holding a mechanic no launcher answers to. Neither filler is seeded
-    // with content, so only ركّبها and RYO can draw — which is the point.
+    // with content, so only RYO and مين أقرب can draw — which is the point.
     const filler = await Promise.all(
       canonicalFillerFixtures({
-        exclude: [RAKKIBHA_MODE_KEY, RYO_MODE_KEY],
+        exclude: [RYO_MODE_KEY, CLOSEST_MODE_KEY],
         count: 2,
         overrides: { status: WorldContentStatus.ACTIVE },
       }).map((fixture) => challengeType(fixture)),
@@ -195,8 +170,8 @@ describe('Unified Match preflight integration', () => {
     }
 
     for (const [index, [challengeTypeId, slotKey]] of [
-      [distributed.id, WorldChallengeSlotKey.SLOT_1],
-      [ryo.id, WorldChallengeSlotKey.SLOT_2],
+      [ryo.id, WorldChallengeSlotKey.SLOT_1],
+      [closest.id, WorldChallengeSlotKey.SLOT_2],
       [filler[0].id, WorldChallengeSlotKey.SLOT_3],
       [filler[1].id, WorldChallengeSlotKey.SLOT_4],
     ].entries()) {
@@ -207,82 +182,26 @@ describe('Unified Match preflight integration', () => {
         .expect(201);
     }
 
-    // One ركّبها visual-assembly puzzle per Scope: a private reference and two
-    // candidate views, exactly one of which (`true-<index>`, local id `one`) owns
-    // the matching piece; the other view holds only distractors.
-    for (const [index, puzzle] of puzzles().entries()) {
+    // One مين أقرب item per Scope, so the second challenge can draw its three.
+    for (const [index, scopeId] of scopes.entries()) {
       await bearer(http().post('/admin/content-items'))
         .send({
-          scopeId: scopes[index],
-          prompt: { ar: puzzle.prompt },
-          compatibleChallengeTypeIds: [distributed.id],
+          scopeId,
+          prompt: { ar: `كم؟ ${index}` },
+          compatibleChallengeTypeIds: [closest.id],
           answerPayload: {
-            mode: ChallengeAnswerMode.MATCH,
-            acceptedAnswers: [`answer-${index}`],
+            mode: ChallengeAnswerMode.CLOSEST,
+            correctValue: 42,
           },
+          // Test-only filler: مين أقرب content has to name its continuum.
           mechanicPayload: {
-            variant: RAKKIBHA_VARIANT,
-            family: RAKKIBHA_VARIANT,
-            instruction: { ar: 'صفوا الشكل ثم اختاروا القطعة المطابقة' },
-            reference: {
-              media: {
-                type: 'image',
-                assets: [{ url: `/reference-${index}.png` }],
-              },
-            },
-            candidateViews: [
-              {
-                id: `true-${index}`,
-                candidates: [
-                  {
-                    localId: 'one',
-                    canonicalIdentity: `true-${index}`,
-                    media: {
-                      type: 'image',
-                      assets: [{ url: `/true-${index}.png` }],
-                    },
-                  },
-                  {
-                    localId: 'two',
-                    canonicalIdentity: `wrong-${index}-1`,
-                    media: {
-                      type: 'image',
-                      assets: [{ url: `/w-${index}-1.png` }],
-                    },
-                  },
-                ],
-              },
-              {
-                id: `distractor-${index}`,
-                candidates: [
-                  {
-                    localId: 'one',
-                    canonicalIdentity: `wrong-${index}-2`,
-                    media: {
-                      type: 'image',
-                      assets: [{ url: `/w-${index}-2.png` }],
-                    },
-                  },
-                  {
-                    localId: 'two',
-                    canonicalIdentity: `wrong-${index}-3`,
-                    media: {
-                      type: 'image',
-                      assets: [{ url: `/w-${index}-3.png` }],
-                    },
-                  },
-                ],
-              },
-            ],
-            correctCanonicalIdentity: `true-${index}`,
-            supportedTeamSizes: [2, 3],
-            authorSafetyConfirmation: true,
+            closestSlider: { mode: 'numeric-range', min: 0, max: 100, step: 1 },
           },
           status: ContentItemStatus.READY,
         })
         .expect(201);
     }
-    // One RYO item per Scope, so the second challenge can draw its three.
+    // One RYO item per Scope, so the first challenge can draw its three.
     for (const [index, scopeId] of scopes.entries()) {
       await bearer(http().post('/admin/content-items'))
         .send({
@@ -431,56 +350,74 @@ describe('Unified Match preflight integration', () => {
     };
   };
 
-  const viewOf = async (sessionId: string, actor: LiveSessionActor) =>
-    (await app.get(GetGameplayRuntime).execute(sessionId, actor)).gameplay!
-      .modeState as Record<string, string | number | boolean | null>;
-
   /**
-   * Plays one ركّبها puzzle for a team: reads the persisted plan to find the
-   * candidate holder who owns the matching piece (`true-*` view), then submits
-   * that holder's correct local candidate. Correctness is actor-aware, so this
-   * uses the server's own mapping rather than any client-visible signal.
+   * Plays one RYO item with the phones the runtime assigned: the answerer picks
+   * the right option and the decider trusts it.
+   *
+   * RYO holds a prepared interaction closed until the shared screen and both
+   * assigned phones acknowledge presentation, so that barrier is satisfied first.
    */
-  const solveOnePuzzle = async (sessionId: string, team: Phone[]) => {
-    const teamId = team[0].teamId;
+  const playRyoItem = async (sessionId: string, phones: Phone[]) => {
+    const interactions = app.get(GameplayInteractionUseCases);
+    const phoneOf = (participantId: string) =>
+      phones.find((phone) => phone.participantId === participantId)!;
+    const held = (await runtimes().findBySessionId(sessionId))!.serialize();
+    const assigned = ryoAssignedParticipants(held.runtimeState);
+    if (held.activeRound?.interaction?.status === 'prepared') {
+      const surfaces: Array<{ actor: LiveSessionActor; connectionId: string }> =
+        [
+          {
+            actor: { kind: 'user', actorId: controllerId },
+            connectionId: 'preflight-shared-screen',
+          },
+          ...[
+            assigned.answererParticipantId,
+            assigned.deciderParticipantId,
+          ].map((participantId) => {
+            const phone = phoneOf(String(participantId));
+            return { actor: phone, connectionId: phone.connectionId };
+          }),
+        ];
+      for (const surface of surfaces) {
+        const current = (await runtimes().findBySessionId(
+          sessionId,
+        ))!.serialize();
+        await app.get(PresentationReady).execute({
+          sessionId,
+          actor: surface.actor,
+          commandId: uuid(),
+          expectedSessionRevision: await sessionRevision(sessionId),
+          expectedRuntimeRevision: current.revision,
+          connectionId: surface.connectionId,
+        });
+      }
+    }
+
     const runtime = (await runtimes().findBySessionId(sessionId))!.serialize();
-    const state = runtime.runtimeState as Record<string, string>;
-    const plans = JSON.parse(String(state.plansJson)) as Array<{
-      teamId: string;
-      order: number[];
-      assignments: Array<
-        Array<{
-          participantId: string;
-          hasReference: boolean;
-          candidateViewId?: string;
-        }>
-      >;
-    }>;
-    const puzzleList = JSON.parse(String(state.puzzlesJson)) as Array<{
-      contentItemId: string;
-    }>;
-    const progress = JSON.parse(String(state.progressJson)) as Array<{
-      teamId: string;
-      solved: number;
-    }>;
-    const plan = plans.find((entry) => entry.teamId === teamId)!;
-    const solved = progress.find((entry) => entry.teamId === teamId)!.solved;
-    const puzzle = puzzleList[plan.order[solved]];
-    const trueHolder = plan.assignments[solved].find((entry) =>
-      entry.candidateViewId?.startsWith('true-'),
-    )!;
-    const actor = team.find(
-      (phone) => phone.participantId === trueHolder.participantId,
-    )!;
-    return app.get(SubmitGameplayCommand).execute({
+    const round = runtime.activeRound!;
+    await interactions.submit({
       sessionId,
-      actor,
+      roundId: round.id,
+      actor: phoneOf(String(assigned.answererParticipantId)),
       commandId: uuid(),
       expectedSessionRevision: await sessionRevision(sessionId),
       expectedRuntimeRevision: runtime.revision,
-      roundId: runtime.activeRound!.id,
-      commandType: 'submit-candidate',
-      payload: { contentItemId: puzzle.contentItemId, localCandidateId: 'one' },
+      expectedInteractionRevision: round.interaction!.revision,
+      payload: { kind: 'answer', mode: 'multiple_choice', optionId: 'right' },
+    });
+    const afterAnswer = (await runtimes().findBySessionId(
+      sessionId,
+    ))!.serialize();
+    await interactions.submit({
+      sessionId,
+      roundId: round.id,
+      actor: phoneOf(String(assigned.deciderParticipantId)),
+      commandId: uuid(),
+      expectedSessionRevision: await sessionRevision(sessionId),
+      expectedRuntimeRevision: afterAnswer.revision,
+      expectedInteractionRevision:
+        afterAnswer.activeRound!.interaction!.revision,
+      payload: { kind: 'decision', decision: 'trust' },
     });
   };
 
@@ -492,7 +429,7 @@ describe('Unified Match preflight integration', () => {
     // Nothing is on screen before a tile is chosen.
     expect(created.match.unified.preflight).toBeUndefined();
 
-    // ── Prepare ركّبها at occurrence 2 ─────────────────────────────────────────
+    // ── Prepare اقرأ خصمك at occurrence 2 ──────────────────────────────────────
     const prepared = await prepare(sessionId, 2, WorldChallengeSlotKey.SLOT_1);
     expect(prepared.match.stage.key).toBe(MatchStage.PREFLIGHT);
     // The defect this phase fixes: no runtime exists yet.
@@ -505,15 +442,14 @@ describe('Unified Match preflight integration', () => {
       positionKey: '2#slot_1',
       occurrenceIndex: 2,
       slotKey: WorldChallengeSlotKey.SLOT_1,
-      challengeKey: RAKKIBHA_MODE_KEY,
+      challengeKey: RYO_MODE_KEY,
       requiresPhones: true,
       readyToLaunch: false,
     });
-    // Its own Scope pool, and the range ركّبها actually needs.
+    // Its own Scope pool, and the phones RYO actually needs: one per team.
     expect(preflight.selectedScopes).toHaveLength(4);
     expect(preflight.requirement).toEqual({
-      minParticipantsPerTeam: 2,
-      maxParticipantsPerTeam: 3,
+      minParticipantsPerTeam: 1,
       requiresBothTeams: true,
     });
     // A join code the phones can use, and no private credential.
@@ -549,12 +485,12 @@ describe('Unified Match preflight integration', () => {
     expect(await runtimes().findBySessionId(sessionId)).toBeNull();
 
     // ── Pair two phones per team through the real join route ──────────────────
-    const alpha = [
+    const phones = [
       await pairPhone(sessionId, joinCode, teamIds[0], 0),
       await pairPhone(sessionId, joinCode, teamIds[0], 1),
+      await pairPhone(sessionId, joinCode, teamIds[1], 0),
+      await pairPhone(sessionId, joinCode, teamIds[1], 1),
     ];
-    await pairPhone(sessionId, joinCode, teamIds[1], 0);
-    await pairPhone(sessionId, joinCode, teamIds[1], 1);
 
     const ready = await snapshotOf(sessionId);
     const readyPreflight = ready.match.unified.preflight!;
@@ -579,73 +515,15 @@ describe('Unified Match preflight integration', () => {
     expect(launched.match.currentChallenge).toMatchObject({
       occurrenceIndex: 2,
       slotKey: WorldChallengeSlotKey.SLOT_1,
-      challengeKey: RAKKIBHA_MODE_KEY,
+      challengeKey: RYO_MODE_KEY,
     });
     // Exactly one runtime, and it is the bound one.
     const runtime = (await runtimes().findBySessionId(sessionId))!;
     expect(runtime.id).toBe(launched.match.currentChallenge!.runtimeId);
 
-    // Fair-start: acknowledge presentation so the private asymmetric roles are
-    // projected — Rakkibha reveals each holder's view only once a surface is ready.
-    await bearer(
-      http().post(
-        `/live-game-sessions/${sessionId}/runtime/presentation-ready`,
-      ),
-    )
-      .send({
-        commandId: crypto.randomUUID(),
-        expectedSessionRevision: await sessionRevision(sessionId),
-        expectedRuntimeRevision: runtime.revision,
-      })
-      .expect(201);
-
-    // Private asymmetric roles: exactly one reference holder and two candidate
-    // holders, and no phone can read another phone's private media.
-    const collectUrls = (view: Record<string, unknown>) =>
-      JSON.stringify(view).match(/\/[\w-]+\.png/g) ?? [];
-    const alphaViews = await Promise.all(
-      alpha.map((phone) => viewOf(sessionId, phone)),
-    );
-    const referenceHolders = alphaViews.filter(
-      (view) => view.hasReference === true,
-    );
-    const candidateHolders = alphaViews.filter((view) =>
-      Boolean(view.myCandidatesJson),
-    );
-    // Exactly one reference holder; every other teammate is a candidate holder.
-    expect(referenceHolders).toHaveLength(1);
-    expect(candidateHolders).toHaveLength(alpha.length - 1);
-    expect(referenceHolders.length + candidateHolders.length).toBe(
-      alpha.length,
-    );
-    // The reference holder is never handed candidates, and a candidate holder is
-    // never handed the reference.
-    expect(referenceHolders[0].myCandidatesJson).toBeUndefined();
-    expect(String(referenceHolders[0].myReferenceJson)).toContain(
-      '/reference-',
-    );
-    for (const holder of candidateHolders) {
-      expect(holder.myReferenceJson).toBeUndefined();
-    }
-    // The correct identity never leaves the server, and no phone's serialized view
-    // contains another phone's private media URLs.
-    for (const [index, view] of alphaViews.entries()) {
-      const serialized = JSON.stringify(view);
-      expect(serialized).not.toContain('correctCanonicalIdentity');
-      expect(serialized).not.toContain('canonicalIdentity');
-      const mine = collectUrls(view);
-      for (const [other, otherView] of alphaViews.entries()) {
-        if (other === index) continue;
-        for (const url of collectUrls(otherView)) {
-          if (mine.includes(url)) continue;
-          expect(serialized).not.toContain(url);
-        }
-      }
-    }
-
-    // ── Play the race to the end ─────────────────────────────────────────────
-    for (let puzzle = 0; puzzle < 3; puzzle += 1) {
-      await solveOnePuzzle(sessionId, alpha);
+    // ── Play the challenge to the end ────────────────────────────────────────
+    for (let item = 0; item < 3; item += 1) {
+      await playRyoItem(sessionId, phones);
     }
 
     // ── Stop on the result, then continue back to the board ──────────────────
@@ -684,12 +562,12 @@ describe('Unified Match preflight integration', () => {
     // ── A second challenge reuses them, with no rescanning ───────────────────
     const second = await prepare(sessionId, 0, WorldChallengeSlotKey.SLOT_2);
     const secondPreflight = second.match.unified.preflight!;
-    expect(secondPreflight.challengeKey).toBe(RYO_MODE_KEY);
+    expect(secondPreflight.challengeKey).toBe(CLOSEST_MODE_KEY);
     // Ready immediately: the players never left.
     expect(secondPreflight.readyToLaunch).toBe(true);
     // The same join code, so an existing phone is never invalidated.
     expect(secondPreflight.join!.joinCode).toBe(joinCode);
-    // RYO declares its own requirement, not ركّبها's.
+    // مين أقرب declares its own requirement, read from its own launcher.
     expect(secondPreflight.requirement).toEqual({
       minParticipantsPerTeam: 1,
       requiresBothTeams: true,
@@ -700,7 +578,7 @@ describe('Unified Match preflight integration', () => {
     expect(relaunched.match.currentChallenge).toMatchObject({
       occurrenceIndex: 0,
       slotKey: WorldChallengeSlotKey.SLOT_2,
-      challengeKey: RYO_MODE_KEY,
+      challengeKey: CLOSEST_MODE_KEY,
     });
   }, 120_000);
 
@@ -776,17 +654,14 @@ describe('Unified Match preflight integration', () => {
       );
       const joinCode = prepared.match.unified.preflight!.join!.joinCode;
 
-      const alpha = [
-        await pairPhone(sessionId, joinCode, teamIds[0], 0),
-        await pairPhone(sessionId, joinCode, teamIds[0], 1),
-      ];
+      // RYO needs one phone per team, so team one's only phone is required.
+      const alpha = [await pairPhone(sessionId, joinCode, teamIds[0], 0)];
       await pairPhone(sessionId, joinCode, teamIds[1], 0);
-      await pairPhone(sessionId, joinCode, teamIds[1], 1);
       expect(
         (await snapshotOf(sessionId)).match.unified.preflight!.readyToLaunch,
       ).toBe(true);
 
-      // One phone leaves the room.
+      // That phone leaves the room.
       await app
         .get(UpdateParticipantPresence)
         .disconnected(
@@ -797,11 +672,11 @@ describe('Unified Match preflight integration', () => {
 
       const dropped = (await snapshotOf(sessionId)).match.unified.preflight!;
       expect(dropped.readyToLaunch).toBe(false);
-      expect(dropped.teams[0].connectedCount).toBe(1);
+      expect(dropped.teams[0].connectedCount).toBe(0);
       expect(dropped.blockingReasons[0]).toMatchObject({
         code: 'TEAM_NEEDS_MORE_PLAYERS',
-        connectedCount: 1,
-        required: 2,
+        connectedCount: 0,
+        required: 1,
       });
       // The server refuses even though the host may still be looking at a stale page.
       const refused = await launch(
@@ -822,7 +697,7 @@ describe('Unified Match preflight integration', () => {
       const recovered = (await snapshotOf(sessionId)).match.unified.preflight!;
       expect(recovered.readyToLaunch).toBe(true);
       expect(recovered.teams.flatMap((team) => team.participants)).toHaveLength(
-        4,
+        2,
       );
     });
 
@@ -838,13 +713,11 @@ describe('Unified Match preflight integration', () => {
 
       const extra = await pairPhone(sessionId, joinCode, teamIds[0], 0);
       await pairPhone(sessionId, joinCode, teamIds[0], 1);
-      await pairPhone(sessionId, joinCode, teamIds[0], 2);
       await pairPhone(sessionId, joinCode, teamIds[1], 0);
-      await pairPhone(sessionId, joinCode, teamIds[1], 1);
 
       const before = (await snapshotOf(sessionId)).match.unified.preflight!;
-      // Three is inside ركّبها's range, and the host is not one of them.
-      expect(before.teams[0].connectedCount).toBe(3);
+      // Two phones, and the host is not one of them.
+      expect(before.teams[0].connectedCount).toBe(2);
       expect(before.readyToLaunch).toBe(true);
 
       await app.get(RemoveLiveParticipant).execute({
@@ -855,7 +728,7 @@ describe('Unified Match preflight integration', () => {
         commandId: uuid(),
       });
       const after = (await snapshotOf(sessionId)).match.unified.preflight!;
-      expect(after.teams[0].connectedCount).toBe(2);
+      expect(after.teams[0].connectedCount).toBe(1);
       expect(after.readyToLaunch).toBe(true);
     });
 

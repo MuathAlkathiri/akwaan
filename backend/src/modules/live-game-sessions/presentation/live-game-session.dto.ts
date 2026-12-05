@@ -14,6 +14,7 @@ import {
   ValidateIf,
 } from 'class-validator';
 import { PLAYER_AVATAR_KEYS } from '../domain/player-avatars';
+import { TEAM_NAME_WIRE_MAX_LENGTH } from '../domain/team-names';
 
 export class CreateLiveGameSessionDto {
   @IsString()
@@ -165,6 +166,17 @@ export class SetTeamCaptainDto extends LiveSessionMutationDto {
   @IsOptional()
   @IsUUID()
   participantId!: string | null;
+}
+
+/**
+ * The host renaming a team. Normalised and length-checked by the session, so
+ * an over-long name comes back as `INVALID_TEAM_NAME`; the bound here only
+ * refuses a payload that is not a name at all.
+ */
+export class RenameTeamDto extends LiveSessionMutationDto {
+  @IsString()
+  @MaxLength(TEAM_NAME_WIRE_MAX_LENGTH)
+  name!: string;
 }
 
 /** A player choosing their own side, as opposed to the host assigning it. */

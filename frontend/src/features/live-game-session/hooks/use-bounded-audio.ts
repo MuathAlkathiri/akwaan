@@ -18,25 +18,30 @@ import { useEffect, useRef } from "react";
  * The asset is never cut. One Master is loaded once and the element simply
  * stops at the authorised offset, so no runtime clipping happens anywhere.
  *
- * **Replay is deliberately left alone.** The shared screen keeps its native
- * controls, and seeking back and pressing play is existing behaviour; this only
- * bounds where playback ends, and never forces a pause below the boundary.
+ * **Replay restarts.** The shared screen keeps its native controls. Pressing
+ * play on a clip that already reached its boundary starts it again from 0;
+ * seeking anywhere below the boundary and pressing play plays from there.
  *
  * **One start per authorisation.** Auto-start is keyed on `src` + `seconds`, so
  * a re-render, a duplicate socket update or a reconnect that re-delivers the
  * same authoritative state does not restart the clip. A genuinely new
  * authorisation — the next song, or a different winning bid — is a new key.
  */
+/** How close to the boundary still counts as «finished». */
+const END_TOLERANCE_SECONDS = 0.01;
+
 export function useBoundedAudio({
   src,
   seconds,
   enabled = true,
+  autoStart = true,
 }: {
   /** The canonical Master URL, unchanged between bids and steals. */
   src?: string;
   /** The authorised prefix, which only ever comes from authoritative state. */
   seconds?: number;
   enabled?: boolean;
+  autoStart?: boolean;
 }) {
   const ref = useRef<HTMLAudioElement>(null);
   // What the element is currently authorised to play. A change here, and only a
@@ -92,6 +97,12 @@ export function useBoundedAudio({
       // re-arms the boundary rather than being blocked.
       stopped = false;
       clearWatchers();
+      // Play on a clip that already ran to its boundary means «play it again»,
+      // not «play the zero seconds that are left»: it starts over from the top,
+      // without anyone dragging the bar back (playtest, 2026-12-04).
+      if (element.currentTime >= seconds - END_TOLERANCE_SECONDS) {
+        element.currentTime = 0;
+      }
       const remaining = Math.max(0, seconds - element.currentTime);
       timer = setTimeout(stopAtBoundary, remaining * 1000 + 120);
       frame = requestAnimationFrame(watch);
@@ -100,7 +111,7 @@ export function useBoundedAudio({
     element.addEventListener("timeupdate", onTimeUpdate);
     element.addEventListener("play", onPlay);
 
-    if (startedFor.current !== key) {
+    if (autoStart && startedFor.current !== key) {
       startedFor.current = key;
       element.currentTime = 0;
       // jsdom and autoplay-blocking browsers both reject here; neither is an
@@ -120,7 +131,7 @@ export function useBoundedAudio({
       // audio running underneath the next screen.
       element.pause();
     };
-  }, [key, seconds]);
+  }, [autoStart, key, seconds]);
 
   return ref;
 }

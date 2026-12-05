@@ -94,7 +94,11 @@ function harness(
     } as never,
     {
       findById: () =>
-        Promise.resolve({ _id: 'scope-1', slug: 'wordplay-letters' }),
+        Promise.resolve({
+          _id: 'scope-1',
+          slug: 'wordplay-letters',
+          name: 'حروف',
+        }),
     } as never,
     {
       findByWorldAndSlot: () =>
@@ -134,11 +138,19 @@ describe('MovingXoQuestionSourceProvider', () => {
       question: {
         contentItemId: 'item-1',
         scopeId: 'scope-1',
+        scopeName: 'حروف',
         answerMode: 'match',
         prompt: { ar: 'ما الكلمة؟' },
         acceptedAnswers: ['مثلث'],
       },
     });
+  });
+
+  it('asks for the Scope of its turn: two turns per Scope', async () => {
+    const { provider, selected } = harness();
+    await provider.draw(request);
+
+    expect(selected[0].scopeTurn).toEqual({ turnNumber: 3, turnsPerScope: 2 });
   });
 
   it('is unknown before the Match binds Moving XO', async () => {

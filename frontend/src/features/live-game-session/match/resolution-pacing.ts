@@ -44,3 +44,20 @@ export function resolutionRevealMs(modeKey: string): number {
 export function hasPerItemReveal(modeKey: string): boolean {
   return resolutionRevealMs(modeKey) > 0;
 }
+
+/**
+ * The brief flash the two mechanics with no per-item reveal still show when an
+ * item resolves, in milliseconds.
+ *
+ * It is not a pause: القنبلة and ركّبها keep their continuous play, and the flash
+ * only confirms the verdict over it. Every other mechanic reveals for its full
+ * beat instead, so it has no flash.
+ */
+const MECHANIC_FLASH_MS: Readonly<Record<string, number>> = {
+  bomb: 1_200,
+  rakkibha: 1_200,
+};
+
+export function revealFlashMs(modeKey: string): number {
+  return MECHANIC_FLASH_MS[modeKey] ?? 0;
+}
