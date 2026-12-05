@@ -2,6 +2,7 @@ import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import {
   CRAFTING_DATASET_PATH,
+  CRAFTING_PROMPT,
   askableCells,
   craftingBrief,
   craftingSlots,
@@ -12,7 +13,7 @@ import {
   planCraftingItem,
   readCraftingDataset,
   settleCraftingAcceptedAnswers,
-  settleCraftingPrompt,
+  sharesWord,
   shownCells,
   type CraftingDataset,
   type CraftingItemPlan,
@@ -91,6 +92,21 @@ describe('which slot may be emptied', () => {
     expect(askedItems('golden_carrot')).toEqual([]);
     expect(askedItems('bucket')).toEqual([]);
     expect(askedItems('bread')).toEqual([]);
+  });
+
+  it('never asks an item whose name shares a word with the result', () => {
+    // The Iron Ingot of an Iron Pickaxe passed review on staging as a hint
+    // (2026-12-05); the Diamond of a Diamond Pickaxe was screened out.
+    expect(sharesWord('Iron Pickaxe', 'Iron Ingot')).toBe(true);
+    expect(sharesWord('Block of Iron', 'Iron Ingot')).toBe(true);
+    expect(sharesWord('Eye of Ender', 'Book of Spells')).toBe(false);
+    expect(sharesWord('Anvil', 'Block of Iron')).toBe(false);
+    expect(askedItems('iron_pickaxe')).not.toContain('minecraft:iron_ingot');
+    for (const r of dataset.recipes)
+      for (const item of askedItems(r.id))
+        expect(
+          sharesWord(dataset.items[r.result]!.name, dataset.items[item!]!.name),
+        ).toBe(false);
   });
 
   it('never asks an item the result is named after', () => {
@@ -213,59 +229,13 @@ describe('words and answers', () => {
     expect(isLatinVariantOf('Diamond', 'Blaze Rod')).toBe(false);
   });
 
-  it('keeps a natural question and replaces one that names the answer or asks the result', () => {
-    expect(
-      settleCraftingPrompt(plan, 'وش الناقص عشان تطلع Brewing Stand؟', 's'),
-    ).toEqual({
-      prompt: 'وش الناقص عشان تطلع Brewing Stand؟',
-      source: 'model',
-    });
-    expect(
-      settleCraftingPrompt(plan, 'حط Blaze Rod في الخانة؟', 's').reason,
-    ).toBe('PROMPT_STATES_ANSWER');
-    expect(
-      settleCraftingPrompt(plan, 'وش الناتج من هذا الترتيب؟', 's').reason,
-    ).toBe('PROMPT_ASKS_RESULT');
-    expect(settleCraftingPrompt(plan, '', 's').prompt).toMatch(/[؟]$/);
-  });
-
-  it('drops words the model wrote for another slot (staging, 2026-12-05)', () => {
-    const itemNames = Object.values(dataset.items).map((item) => item.name);
-    const settle = (prompt: string, writtenAnswers?: string[]) =>
-      settleCraftingPrompt(plan, prompt, 's', ['Blaze Rod'], {
-        itemNames,
-        writtenAnswers,
-      });
-    // The grid of a Note Block came back asking about a Spyglass.
-    expect(settle('وش الناقص عشان تطلع Spyglass؟').reason).toBe(
-      'PROMPT_NAMES_OTHER_ITEM',
-    );
-    // The grid of a Diamond Sword came back with a Furnace question.
-    expect(settle('وش يصير هذا إذا طبخته؟').reason).toBe(
-      'PROMPT_NOT_A_GRID_QUESTION',
-    );
-    // Beside it, the model had written another slot's answer.
-    expect(settle('وش يروح في الخانة الفاضية؟', ['Copper Ingot']).reason).toBe(
-      'PROMPT_FROM_OTHER_SLOT',
-    );
-    // The right words for this grid are kept.
-    expect(settle('وش الناقص عشان تطلع Brewing Stand؟', ['Blaze Rod'])).toEqual(
-      { prompt: 'وش الناقص عشان تطلع Brewing Stand؟', source: 'model' },
-    );
-    expect(
-      settle('وش يروح في الخانة الفاضية؟', ['blaze rods', 'بليز رود']).source,
-    ).toBe('model');
-    // The fallback names this grid's result.
-    expect(settle('وش الناقص عشان تطلع Spyglass؟').prompt).not.toContain(
-      'Spyglass',
-    );
-  });
-
-  it('briefs the model with the fixed answer and the wording rules', () => {
+  it('asks every grid the one fixed question, never naming the result (D-127 amendment)', () => {
+    // Muath, on the Repeater grid: «الريبيتر ممتاز ونخلي طريقة السؤال كذا».
+    expect(CRAFTING_PROMPT).toBe('كمّل الوصفة: وش الشي الناقص؟');
     const brief = craftingBrief(plan);
+    expect(brief).toContain(`«${CRAFTING_PROMPT}»`);
     expect(brief).toContain('"Blaze Rod"');
-    expect(brief).toContain('D-126');
-    expect(brief).toContain('Never ask what the recipe makes');
+    expect(brief).not.toContain('وش الناقص عشان تطلع');
   });
 
   it('gives the القنبلة image fields a subject, never "no picture"', () => {

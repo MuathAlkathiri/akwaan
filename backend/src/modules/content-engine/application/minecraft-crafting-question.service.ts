@@ -4,13 +4,13 @@ import { Injectable, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {
   CRAFTING_DATASET_PATH,
+  CRAFTING_PROMPT,
   craftingBrief,
   craftingClaim,
   isCraftingGridSlot,
   planCraftingItem,
   readCraftingDataset,
   settleCraftingAcceptedAnswers,
-  settleCraftingPrompt,
   type CraftingDataset,
   type CraftingItemPlan,
 } from '../domain/minecraft-crafting';
@@ -120,7 +120,7 @@ export class MinecraftCraftingQuestionService {
     seed: string;
     target: { mechanicKey: string; scopeKey: string };
   }): Promise<CraftingBuiltCandidate> {
-    const { plan, seed } = input;
+    const { plan } = input;
     const raw = (input.raw ?? {}) as Record<string, unknown>;
     const otherNames = Object.values(this.dataset()?.items ?? {}).map(
       (item) => item.name,
@@ -131,18 +131,11 @@ export class MinecraftCraftingQuestionService {
       otherNames,
       ANSWER_CAP,
     );
-    const settled = settleCraftingPrompt(
-      plan,
-      raw.prompt,
-      seed,
-      acceptedAnswers,
-      { itemNames: otherNames, writtenAnswers: raw.acceptedAnswers },
-    );
     const draft: Record<string, unknown> = {
-      prompt: { ar: settled.prompt },
+      prompt: { ar: CRAFTING_PROMPT },
       answerPayload: { mode: 'match', acceptedAnswers },
       metadata: {
-        notes: `Minecraft Java ${plan.gameVersion} recipe ${plan.recipe.id} drawn by the engine with slot ${plan.missingIndex} empty; question worded by the model (${settled.source}).`,
+        notes: `Minecraft Java ${plan.gameVersion} recipe ${plan.recipe.id} drawn by the engine with slot ${plan.missingIndex} empty; the question is the fixed D-127 sentence.`,
         entityId: plan.entityId,
       },
     };
@@ -160,10 +153,10 @@ export class MinecraftCraftingQuestionService {
         answerItem: plan.answerItem,
         gameVersion: plan.gameVersion,
         sources: plan.sources,
-        promptSource: settled.source,
-        ...(settled.reason ? { promptFallbackReason: settled.reason } : {}),
-        ...(settled.source === 'template' && typeof raw.prompt === 'string'
-          ? { modelPrompt: raw.prompt }
+        promptSource: 'fixed',
+        // Kept for review only: the model's own wording is never shown.
+        ...(typeof raw.prompt === 'string' && raw.prompt.trim()
+          ? { modelPrompt: raw.prompt.trim() }
           : {}),
       },
       // Read by the orchestrator and the screen: the picture is the
