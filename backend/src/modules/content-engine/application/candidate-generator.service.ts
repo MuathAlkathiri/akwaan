@@ -38,6 +38,7 @@ import {
 } from '../domain/generation-specification';
 import {
   BOMB_SLUG,
+  MARHALA_OPTION_COUNT,
   MARHALA_SLUG,
   MOVING_XO_SLUG,
 } from '../../world-content/domain/world-content.constants';
@@ -516,7 +517,7 @@ export const COMBO_TASK_GUIDANCE = [
   'Spread the batch across the four stages rather than clustering on one rung.',
 ].join('\n');
 /** D-123: المرحلة is answered by choosing one of exactly four options. */
-export const MARHALA_OPTION_COUNT = 4;
+export { MARHALA_OPTION_COUNT };
 export const MARHALA_OPTION_IDS = ['a', 'b', 'c', 'd'] as const;
 export const MARHALA_CANDIDATE_SCHEMA: Record<string, unknown> = {
   type: 'object',

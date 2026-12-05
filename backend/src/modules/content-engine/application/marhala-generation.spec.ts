@@ -21,9 +21,11 @@ import {
   ChallengeAnswerMode,
   ChallengeFamily,
   ContentItemStatus,
+  MARHALA_OPTION_COUNT,
   MARHALA_SLUG,
   WorldContentStatus,
 } from '../../world-content/domain/world-content.constants';
+import { readMultipleChoicePayload } from '../../world-content/domain/multiple-choice-payload';
 import {
   challengeType,
   scope,
@@ -457,6 +459,48 @@ describe('المرحلة generation', () => {
       slug: MARHALA_SLUG,
       family: ChallengeFamily.SIGNATURE,
       answerMode: ChallengeAnswerMode.MULTIPLE_CHOICE,
+      status: WorldContentStatus.ACTIVE,
+    });
+    const item = {
+      id: 'candidate-marhala',
+      scopeId: gta.id,
+      worldId: gta.worldId,
+      prompt: candidate.draft.prompt,
+      compatibleChallengeTypeIds: [marhala.id],
+      answerPayload: candidate.draft.answerPayload,
+      mechanicPayload: candidate.draft.mechanicPayload,
+      isReusableAcrossSessions: false,
+      status: ContentItemStatus.READY,
+    } as ContentItemView;
+    expect(
+      new ContentItemCompatibilityPolicy().evaluate({
+        item,
+        scope: gta,
+        worldStatus: WorldContentStatus.ACTIVE,
+        challengeTypes: new Map([[marhala.id, marhala]]),
+        authoring: { isNewItem: true },
+      }).blockers,
+    ).toEqual([]);
+  });
+
+  it('is read by the runtime while المرحلة still answers in match on staging', () => {
+    const candidate = parse();
+    expect(
+      readMultipleChoicePayload(candidate.draft.answerPayload, {
+        exactCount: MARHALA_OPTION_COUNT,
+      }).ok,
+    ).toBe(true);
+    const gta = scope({
+      id: 'scope-gta',
+      slug: 'gta',
+      worldId: 'world-video-games',
+      status: WorldContentStatus.ACTIVE,
+    });
+    const marhala = challengeType({
+      id: 'challenge-marhala',
+      slug: MARHALA_SLUG,
+      family: ChallengeFamily.SIGNATURE,
+      answerMode: ChallengeAnswerMode.MATCH,
       status: WorldContentStatus.ACTIVE,
     });
     const item = {

@@ -17,6 +17,8 @@ import { ScopeCompatibilityPolicy } from '../../world-content/domain/scope-compa
 import {
   ANSWER_MODE_COMPATIBLE_ITEM_MODES,
   ChallengeAnswerMode,
+  MARHALA_CONSUMABLE_ITEM_MODES,
+  MARHALA_SLUG,
   WorldContentStatus,
 } from '../../world-content/domain/world-content.constants';
 import { ChallengeTypeRepository } from '../../world-content/persistence/challenge-type.repository';
@@ -159,23 +161,18 @@ interface RuntimeCompatibilityCheck {
  */
 /**
  * The item modes a ChallengeType takes, as the engine's preflight reads them.
- *
- * المرحلة's ChallengeType answers in `match`, and its items are chosen from
- * four options (D-123): the runtime admits a multiple-choice المرحلة item by
- * a rule of its own for that one mechanic, not by widening `match` for every
- * other. The preflight mirrors that rule here, or it would refuse every
- * المرحلة job the runtime is ready to play.
+ * المرحلة keeps its ChallengeType in `match` while it consumes both typed and
+ * four-option items (D-123); the runtime's own rule says so, and the preflight
+ * reads that rule rather than a copy of it.
  */
 const engineCompatibleItemModes = (
   mechanicKey: string,
   challengeAnswerMode: ChallengeAnswerMode,
-): readonly ChallengeAnswerMode[] => {
-  const modes = ANSWER_MODE_COMPATIBLE_ITEM_MODES[challengeAnswerMode] ?? [];
-  return mechanicKey === 'marhala' &&
-    challengeAnswerMode === ChallengeAnswerMode.MATCH
-    ? [...modes, ChallengeAnswerMode.MULTIPLE_CHOICE]
-    : modes;
-};
+): readonly ChallengeAnswerMode[] =>
+  mechanicKey === MARHALA_SLUG &&
+  challengeAnswerMode === ChallengeAnswerMode.MATCH
+    ? MARHALA_CONSUMABLE_ITEM_MODES
+    : (ANSWER_MODE_COMPATIBLE_ITEM_MODES[challengeAnswerMode] ?? []);
 
 @Injectable()
 export class EngineJobAdminService {
