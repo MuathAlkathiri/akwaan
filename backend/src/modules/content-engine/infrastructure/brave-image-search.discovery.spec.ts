@@ -1,5 +1,6 @@
 import { MediaDiscoveryError } from '../domain/media-discovery';
 import { BraveImageSearchDiscoveryProvider } from './brave-image-search.discovery';
+import { BraveRateGate } from './brave-rate-gate';
 
 const result = (over: Record<string, unknown> = {}) => ({
   title: 'Leicester City crest',
@@ -25,6 +26,7 @@ const build = (body: unknown, status = 200) => {
   );
   const provider = new BraveImageSearchDiscoveryProvider('secret-key', {
     fetchImpl: fetchImpl as unknown as typeof fetch,
+    gate: new BraveRateGate({ minIntervalMs: 0 }),
   });
   return { provider, fetchImpl };
 };

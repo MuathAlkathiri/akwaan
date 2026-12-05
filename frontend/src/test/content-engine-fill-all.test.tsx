@@ -140,6 +140,40 @@ describe("pricing a press", () => {
     expect(plan.skipped[0].sentence).not.toMatch(/[A-Z_]{6,}/);
   });
 
+  it("fills a cell with the questions its families can still take, not with repeats", async () => {
+    const roomy = preflight(1);
+    const spy = vi
+      .spyOn(api, "preflightJob")
+      .mockResolvedValueOnce(
+        preflight(2, {
+          submissionReady: false,
+          planDigest: undefined,
+          blockedCode: "BATCH_EXCEEDS_FAMILY_ROOM",
+          maxTargetCount: 10,
+        }),
+      )
+      .mockResolvedValueOnce(roomy);
+    const plan = await planFillAll("football", [cell("a", 20)], 100);
+    expect(spy).toHaveBeenCalledTimes(2);
+    expect(spy.mock.calls[1][0]).toMatchObject({ targetCount: 10 });
+    expect(plan.cells.map((c) => c.count)).toEqual([10]);
+    expect(plan.questions).toBe(10);
+  });
+
+  it("says why when a cell's families have no answers left", async () => {
+    vi.spyOn(api, "preflightJob").mockResolvedValue(
+      preflight(2, {
+        submissionReady: false,
+        planDigest: undefined,
+        blockedCode: "BATCH_EXCEEDS_FAMILY_ROOM",
+        maxTargetCount: 0,
+      }),
+    );
+    const plan = await planFillAll("football", [cell("a", 20)], 100);
+    expect(plan.cells).toHaveLength(0);
+    expect(plan.skipped[0].sentence).toContain("بتتكرّر");
+  });
+
   it("says when nothing was short", async () => {
     expect((await planFillAll("football", [], 100)).stoppedBy).toBe("nothing-short");
   });

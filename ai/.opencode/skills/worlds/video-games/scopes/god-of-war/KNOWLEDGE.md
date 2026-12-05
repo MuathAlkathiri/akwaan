@@ -293,6 +293,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "status": "active",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
+      "capacity": 10,
       "pausedFor": [
         "marhala",
         "bomb"

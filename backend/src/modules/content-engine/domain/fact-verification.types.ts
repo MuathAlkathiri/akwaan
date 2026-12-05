@@ -37,6 +37,11 @@ export interface ClaimVerificationResult {
   evidence: RetrievedFactEvidence[];
   attempts: number;
   reason: string;
+  /**
+   * With RETRIEVAL_FAILED: what the search said, e.g. "Brave Search responded
+   * 429". Without it a failed search and a missing key look the same.
+   */
+  failure?: string;
 }
 
 export interface FactVerificationResult {

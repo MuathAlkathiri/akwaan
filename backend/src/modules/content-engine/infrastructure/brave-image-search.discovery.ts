@@ -3,7 +3,8 @@ import {
   MediaDiscoveryProvider,
   MediaDiscoverySearchOptions,
 } from '../domain/media-discovery';
-import { DiscoveryHttpOptions, discoveryJson } from './discovery-http';
+import { DiscoveryHttpOptions } from './discovery-http';
+import { BraveRateGate, braveGateFor, braveJson } from './brave-rate-gate';
 
 export const BRAVE_SEARCH_PROVIDER = 'brave-search';
 const API_URL = 'https://api.search.brave.com/res/v1/images/search';
@@ -45,10 +46,19 @@ export class BraveImageSearchDiscoveryProvider implements MediaDiscoveryProvider
   readonly name = BRAVE_SEARCH_PROVIDER;
   readonly tier = 'fallback' as const;
 
+  private readonly gate: BraveRateGate;
+
   constructor(
     private readonly apiKey: string,
-    private readonly options: DiscoveryHttpOptions = {},
-  ) {}
+    private readonly options: DiscoveryHttpOptions & {
+      /** Defaults to the key's shared queue (see `braveGateFor`). */
+      gate?: BraveRateGate;
+    } = {},
+  ) {
+    // The same key as the fact search: one queue, or the two together run
+    // past what the plan allows.
+    this.gate = options.gate ?? braveGateFor(apiKey);
+  }
 
   async search(
     phrase: string,
@@ -64,9 +74,9 @@ export class BraveImageSearchDiscoveryProvider implements MediaDiscoveryProvider
       spellcheck: 'false',
     }).toString();
 
-    const payload = await discoveryJson(
+    const payload = await braveJson(
+      this.gate,
       url,
-      'Brave Search',
       {
         ...this.options,
         headers: { 'x-subscription-token': this.apiKey },
