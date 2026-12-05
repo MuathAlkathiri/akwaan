@@ -123,7 +123,7 @@ describe('FcCardQuestionService', () => {
     expect(deck.every((card) => card.edition === 'fc27')).toBe(true);
   });
 
-  it('builds a marhala item: the engine’s band and answers, the model’s words', async () => {
+  it('builds a marhala item: the engine’s band and four options, the model’s words', async () => {
     const { fc, composer } = service();
     const { plans } = await fc.planBatch({
       jobId: 'm',
@@ -132,22 +132,34 @@ describe('FcCardQuestionService', () => {
       slots: [{ familyKey: 'masked-player-card', difficulty: 'easy' }],
     });
     const plan = plans.get(0)!;
+    if (plan.answer.kind !== 'choice') throw new Error('choice (D-123)');
     const built = await fc.build({
       plan,
       raw: {
         prompt: 'شالوا وجهه… مين هو؟',
-        acceptedAnswers: ['اسم عربي'],
+        options: [{ id: 'x', label: 'Pelé' }],
         marhalaDifficulty: 'hard',
+        difficultyJustification: 'known card, no twin',
       },
       seed: 'm:0',
       target: target('marhala'),
     });
     expect(built.draft.prompt).toEqual({ ar: 'شالوا وجهه… مين هو؟' });
     expect(built.draft.mechanicPayload).toEqual({ marhalaDifficulty: 'easy' });
-    const answers = (built.draft.answerPayload as { acceptedAnswers: string[] })
-      .acceptedAnswers;
-    expect(answers).toContain('اسم عربي');
-    expect(answers[0]).toBe(plan.card.fullName ?? plan.card.name);
+    expect(built.authoring.difficultyJustification).toBe('known card, no twin');
+    const payload = built.draft.answerPayload as {
+      mode: string;
+      options: Array<{ id: string; label: { ar: string } }>;
+      correctOptionId: string;
+    };
+    expect(payload.mode).toBe('multiple_choice');
+    expect(payload.options.map((o) => o.id)).toEqual(['a', 'b', 'c', 'd']);
+    expect(
+      payload.options.find((o) => o.id === payload.correctOptionId)?.label.ar,
+    ).toBe(plan.answer.correct);
+    // An invented name is replaced from the engine's close names.
+    expect(payload.options.map((o) => o.label.ar)).not.toContain('Pelé');
+    expect(built.draft.answerPayload).not.toHaveProperty('acceptedAnswers');
     expect(composer.compose).toHaveBeenCalledWith(
       expect.objectContaining({ hide: plan.hide, scale: 2 }),
     );
