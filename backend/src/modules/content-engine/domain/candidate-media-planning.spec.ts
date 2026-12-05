@@ -88,6 +88,31 @@ describe('candidate media planning', () => {
       ]);
     });
 
+    it('says nothing was tried when discovery was held back on purpose', () => {
+      const outcome = planCandidateMedia({
+        mechanicKey: 'bomb',
+        scopeKey: 'gta',
+        flags: on,
+        acquisitionHeld: true,
+      });
+      expect(outcome.mediaPlan).toEqual([
+        expect.objectContaining({
+          slotKey: 'item-image',
+          status: 'planned',
+          failureReason: 'MEDIA_ENRICHMENT_NOT_ATTEMPTED',
+        }),
+      ]);
+      // With the switch off that is still the reason, and it comes first.
+      expect(
+        planCandidateMedia({
+          mechanicKey: 'bomb',
+          scopeKey: 'gta',
+          flags: off,
+          acquisitionHeld: true,
+        }).mediaPlan?.[0].failureReason,
+      ).toBe('MEDIA_ENRICHMENT_DISABLED');
+    });
+
     it('turns the gate’s silence into an actionable sentence', () => {
       const withoutTheStage = evaluateCandidateMedia({
         mechanicKey: 'ekshifni',

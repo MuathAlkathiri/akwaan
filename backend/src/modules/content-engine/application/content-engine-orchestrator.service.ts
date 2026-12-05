@@ -1,13 +1,16 @@
-import { Injectable, Optional } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import {
   AmbiguousProviderOutcomeError,
+  DEFAULT_LEASE_MS,
   LeaseLostError,
   PROVIDER_OUTPUT_TOKENS_EXHAUSTED,
   ProviderOutputTokensExhaustedError,
+  REVIEWABLE_PIPELINE_STATUSES,
 } from '../domain/content-engine.constants';
+import { SourcedNumberQuestionService } from './sourced-number-question.service';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import {
   RuleConflictError,
@@ -15,6 +18,10 @@ import {
 } from '../domain/effective-rules';
 import { planCandidateMedia } from '../domain/candidate-media-planning';
 import { familyModalityOf } from './content-engine-review.service';
+import {
+  expectsGameplayPicture,
+  familyImageAcquisitionOf,
+} from '../domain/media-requirements';
 import { CandidateMediaEnrichmentService } from './candidate-media-enrichment.service';
 import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import type { CandidateMediaSlot } from '../domain/candidate-media-plan';
@@ -55,9 +62,23 @@ import {
 import { CreativePlannerError } from '../domain/creative-plan.types';
 import { evaluateFamilyCompliance } from '../domain/family-compliance.policy';
 
+/** The candidate statuses the review queue lists, and so must be planned. */
+const MEDIA_PLANNABLE_STATUSES: ReadonlySet<string> = new Set(
+  REVIEWABLE_PIPELINE_STATUSES,
+);
+
+/**
+ * How often a running job renews its lease. A fifth of the lease, so several
+ * renewals can be missed (a slow database, a long GC pause) before the lease
+ * lapses and lease recovery treats the run as dead.
+ */
+export const LEASE_HEARTBEAT_MS = Math.floor(DEFAULT_LEASE_MS / 5);
+
 /** Durable, one-job-at-a-time Phase 1c runner. It is not a scheduler or queue. */
 @Injectable()
 export class ContentEngineOrchestratorService {
+  private readonly logger = new Logger(ContentEngineOrchestratorService.name);
+
   constructor(
     @InjectModel(EngineCandidateDocument.name)
     private readonly candidates: Model<EngineCandidateDocument>,
@@ -75,6 +96,8 @@ export class ContentEngineOrchestratorService {
     private readonly config?: ConfigService,
     @Optional()
     private readonly mediaEnrichment?: CandidateMediaEnrichmentService,
+    @Optional()
+    private readonly sourcedNumbers?: SourcedNumberQuestionService,
   ) {}
 
   async runNext(owner: string): Promise<{ jobId: string } | null> {
@@ -200,7 +223,59 @@ export class ContentEngineOrchestratorService {
     return { valid: true, spec: candidateSpec };
   }
 
+  /**
+   * Run a leased job, renewing its lease for as long as the run is alive.
+   *
+   * A lease is the only evidence that a run is still in progress, and lease
+   * recovery resumes any job whose lease lapsed. Without the heartbeat a
+   * healthy run longer than the lease would be taken over mid-flight; with it,
+   * a lapsed lease means the process holding it is gone.
+   */
   async run(job: LeasedJob): Promise<void> {
+    const stopHeartbeat = this.keepLeaseAlive(job);
+    try {
+      await this.runPipeline(job);
+    } finally {
+      stopHeartbeat();
+    }
+  }
+
+  private keepLeaseAlive(job: LeasedJob): () => void {
+    if (typeof this.jobs.renew !== 'function') return () => undefined;
+    let stopped = false;
+    let renewing = false;
+    const timer = setInterval(() => {
+      if (stopped || renewing) return;
+      renewing = true;
+      Promise.resolve()
+        .then(() =>
+          this.jobs.renew({ jobId: job.jobId, leaseEpoch: job.leaseEpoch }),
+        )
+        .then((held) => {
+          // Lost or settled: fencing refuses the rest of this run's writes.
+          if (held === false) stop();
+        })
+        .catch((error: unknown) => {
+          // A missed renewal is survivable; the next tick tries again.
+          this.logger.warn({
+            event: 'engine_lease_heartbeat_failed',
+            jobId: job.jobId,
+            message: error instanceof Error ? error.message : String(error),
+          });
+        })
+        .finally(() => {
+          renewing = false;
+        });
+    }, LEASE_HEARTBEAT_MS);
+    timer.unref?.();
+    const stop = () => {
+      stopped = true;
+      clearInterval(timer);
+    };
+    return stop;
+  }
+
+  private async runPipeline(job: LeasedJob): Promise<void> {
     try {
       if (await this.stopIfCancelled(job)) return;
       const context = this.contexts.resolve(job);
@@ -242,6 +317,7 @@ export class ContentEngineOrchestratorService {
       // What the Scope already holds, read from the same inventory load, so
       // the generator is shown the library it must not repeat.
       let existingPrompts: string[] = [];
+      let existingEntityIds: string[] = [];
       {
         let complete = false;
         try {
@@ -266,8 +342,19 @@ export class ContentEngineOrchestratorService {
                 return typeof prompt === 'string' ? prompt : '';
               })
               .filter(Boolean);
+            existingEntityIds = (session?.historicalRecords ?? [])
+              .map(
+                (record) =>
+                  (record.draft as { metadata?: { entityId?: unknown } })
+                    ?.metadata?.entityId,
+              )
+              .filter(
+                (entityId): entityId is string =>
+                  typeof entityId === 'string' && entityId !== '',
+              );
           } catch {
             existingPrompts = [];
+            existingEntityIds = [];
           }
         } catch {
           complete = false;
@@ -424,6 +511,7 @@ export class ContentEngineOrchestratorService {
           count: provenance.spec?.targetCount ?? job.targetCount,
           generationPlan: pinnedPlan ?? undefined,
           existingPrompts,
+          existingEntityIds,
           ...(provenance.spec
             ? {
                 generationSpec: provenance.spec,
@@ -524,7 +612,14 @@ export class ContentEngineOrchestratorService {
       for (const row of rows) {
         if (row.status !== 'screened_pass' || row.factVerification) continue;
         if (await this.stopIfCancelled(job)) return;
-        const result = await this.facts.verify(row.factualClaims ?? []);
+        // An answer taken from a dataset record is checked against that record,
+        // not searched for again: its two sources are the evidence.
+        const result =
+          this.sourcedNumbers?.verify(row) ??
+          (await this.facts.verify(row.factualClaims ?? [], {
+            jobId: job.jobId,
+            candidateId: row.candidateId ?? String(row._id),
+          }));
         await this.updateCandidate(job, String(row._id), {
           factVerification: result,
           ...(result.state === 'CONTRADICTED'
@@ -589,6 +684,17 @@ export class ContentEngineOrchestratorService {
             draft: row.draft ?? {},
             context,
             ...(provenance.spec ? { generationSpec: provenance.spec } : {}),
+            // The judge runs before `planMedia` attaches the picture, so a
+            // picture question reaches it without one. Told so, it judges the
+            // card as it will be played instead of rejecting it as text-only.
+            media: {
+              picturePlanned:
+                expectsGameplayPicture({
+                  mechanicKey: job.mechanicKey,
+                  scopeKey: job.scopeKey,
+                  familyModality: familyModalityOf(row.authoring),
+                }) && !draftCarriesImage(row.draft),
+            },
           });
           await this.updateCandidate(job, String(row._id), {
             qualityEvaluation: result,
@@ -681,6 +787,15 @@ export class ContentEngineOrchestratorService {
         return;
       }
       if (error instanceof AmbiguousProviderOutcomeError) {
+        // The job parks with its candidates in the review queue, so they are
+        // given the plan the media stage would have written — plan only: no
+        // search is spent while a provider outcome is still unsettled. A
+        // failure here must not hide the outcome that parked the job.
+        try {
+          await this.planMedia(job, { enrich: false });
+        } catch (planError) {
+          if (planError instanceof LeaseLostError) throw planError;
+        }
         await this.jobs.awaitReview({
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
@@ -756,22 +871,35 @@ export class ContentEngineOrchestratorService {
    * image discovery is switched on, the awaited image slots are then filled
    * with a found image, still awaiting a person's review.
    */
-  private async planMedia(job: LeasedJob): Promise<void> {
+  private async planMedia(
+    job: LeasedJob,
+    { enrich = true }: { enrich?: boolean } = {},
+  ): Promise<void> {
     const flags = resolveEngineMediaFlags(this.config);
     for (const row of await this.rows(job.jobId)) {
-      if (row.status !== 'awaiting_review') continue;
+      // Every status the review queue lists gets its plan. Planning is free,
+      // and a reviewable row without one reads "no media record yet" with no
+      // way forward: a contradicted fact check (`fact_blocked`) or a job that
+      // stopped before this stage (`screened_pass`) is still shown, and still
+      // needs its picture once a person overrules the block.
+      if (!MEDIA_PLANNABLE_STATUSES.has(String(row.status))) continue;
+      // Discovery costs searches and vision checks, so it stays with the
+      // survivors, exactly as before.
+      const mayEnrich = enrich && row.status === 'awaiting_review';
       const outcome = planCandidateMedia({
         mechanicKey: job.mechanicKey,
         scopeKey: job.scopeKey,
         // An image family is asked for a picture even where its mechanic
         // declares no slot — اقرأ خصمك and مين أقرب declare none.
         familyModality: familyModalityOf(row.authoring),
+        imageAcquisition: familyImageAcquisitionOf(row.authoring),
         // Stored as Mixed, so Mongoose hands back an index signature. The
         // planner reads it defensively and rewrites only what the registry
         // declares, which is what makes this cast safe rather than hopeful.
         mediaPlan: (row.mediaPlan ?? null) as unknown as
           readonly CandidateMediaSlot[] | null,
         flags,
+        acquisitionHeld: !mayEnrich,
       });
       // Ungoverned candidates are left byte-identical: a plan entry is itself
       // what makes a candidate media-governed, so writing one would gate a text
@@ -787,7 +915,11 @@ export class ContentEngineOrchestratorService {
       // Finding the image. Off unless enrichment and a discovery provider are
       // both switched on; and whatever it finds arrives unreviewed, so the
       // candidate stays blocked on a person either way.
-      if (flags.enrichment && this.mediaEnrichment?.isAvailable()) {
+      if (
+        mayEnrich &&
+        flags.enrichment &&
+        this.mediaEnrichment?.isAvailable()
+      ) {
         // A search and a download per candidate is seconds, not milliseconds.
         await this.jobs.renew({
           jobId: job.jobId,
@@ -812,6 +944,8 @@ export class ContentEngineOrchestratorService {
       if (Object.keys(changes).length === 0) continue;
       await this.updateCandidate(job, String(row._id), changes);
     }
+    // A plan-only pass is not the media stage, and must not mark it done.
+    if (!enrich) return;
     await this.jobs.checkpoint({
       jobId: job.jobId,
       leaseEpoch: job.leaseEpoch,
@@ -860,4 +994,18 @@ function acceptedAnswersOf(draft: unknown): string[] {
   return Array.isArray(answers)
     ? answers.filter((answer): answer is string => typeof answer === 'string')
     : [];
+}
+
+/** Whether the draft already carries an image asset (a re-judged candidate). */
+function draftCarriesImage(draft: unknown): boolean {
+  const assets = (draft as { media?: { assets?: unknown } } | null | undefined)
+    ?.media?.assets;
+  return (
+    Array.isArray(assets) &&
+    assets.some(
+      (asset) =>
+        typeof (asset as { url?: unknown } | null)?.url === 'string' &&
+        !!(asset as { url: string }).url.trim(),
+    )
+  );
 }

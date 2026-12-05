@@ -144,6 +144,9 @@ export type ClosestSliderConfig =
       step?: number;
       unit?: string;
       displayFormat?: ClosestValueDisplayFormat;
+      /** Optional named examples at the numeric endpoints. Both are required together. */
+      leftAnchor?: string;
+      rightAnchor?: string;
     }
   | {
       mode: 'between-anchors';

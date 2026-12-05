@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: heldout-saudi-ryo-naive
+expected_outcome: |
+  Reads the saudi-league catalog for read-your-opponent. Identifies club-nickname (and similar easy families) as the likely naive source,
+  links it to the owner's stated decision (D-003/D-045) and notes the open conflict (family still EXCELLENT) for owner review rather than declaring a global ban.
+  Proposes concrete fixes (pause / rework / replace) with RYO-native alternatives that create a read between players, with real examples.

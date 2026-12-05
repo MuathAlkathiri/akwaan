@@ -60,3 +60,184 @@ Balance-patch changelogs and seasonal roster changes (new heroes, hero pools,
 role changes) require a version and date label. Prefer official Blizzard game
 data and publisher material, supported by reliable gameplay evidence when
 needed.
+
+## Machine-Readable Family Catalog
+
+هذه العوائل والزوايا من تصميم عوائل فيديو قيمز المعتمد بتاريخ 2026-12-02. كل عائلة هنا ملك لهذا السكوب؛ المشتركة مكررة في سكوباتها المقصودة. `status: paused` يعني أن زاوية الوسائط معتمدة تصميميًا وتنتظر أصلًا مرخّصًا ومسار عرض صالحًا، ولا تُعرض للمولد حاليًا. عوائل الأرقام غير المعلّقة مؤهلة لمين أقرب بعد تثبيت الجزء/الإصدار والتوثيق. لا توجد عوائل اقرأ خصمك معتمدة في هذا التصميم.
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "video-games.overwatch",
+  "pictureSubject": {
+    "realm": "in-game",
+    "title": "Overwatch",
+    "titleAr": "أوفرواتش"
+  },
+  "families": [
+    {
+      "familyKey": "place-and-map",
+      "name": "اعرف المكان والخريطة",
+      "description": "صورة جزء من خريطة أو نقطة هدف؛ تحديد الخريطة أو الموقع",
+      "playerSolve": "صورة جزء من خريطة أو نقطة هدف؛ تحديد الخريطة أو الموقع",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "LIMITED",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "recognize-sound",
+      "name": "اعرف الصوت",
+      "description": "صوت ألتمت أو بطل مميز من ثانية أو ثانيتين",
+      "playerSolve": "صوت ألتمت أو بطل مميز من ثانية أو ثانيتين",
+      "modality": "audio",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "GOOD",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. القنبلة الحالية تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
+      "pausedFor": [
+        "read-your-opponent"
+      ],
+      "evidenceType": "audio"
+    },
+    {
+      "familyKey": "visual-recognition",
+      "name": "التعرف البصري على الشخصية والقدرة والعنصر",
+      "description": "أيقونة قدرة أو سلاح/بطل أو لقطة منظور؛ تحديد اسم الظاهر",
+      "playerSolve": "أيقونة قدرة أو سلاح/بطل أو لقطة منظور؛ تحديد اسم الظاهر",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "LIMITED",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "gameplay-numbers",
+      "name": "أرقام اللعب وخصائصه",
+      "description": "مدة تبريد أو مدى أو نقاط حياة وقدرات مقارنة بمرجعين تعرض في مين أقرب كموضع بين مرجعين من الإصدار نفسه، بمقياس رقمي بين مرجعين.",
+      "playerSolve": "مدة تبريد أو مدى أو نقاط حياة وقدرات مقارنة بمرجعين",
+      "modality": "numeric-comparison",
+      "closestSliderMode": "numeric-references",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج حقائق مرجعية موثقة لقيم الحدين والهدف ضمن الإصدار نفسه قبل توليدها ومراجعتها.",
+      "pausedFor": [
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "hero-perks",
+      "name": "Perks الأبطال",
+      "description": "أيقونة Perk ظاهرة؛ تحديد صاحبها أو اسمها",
+      "playerSolve": "أيقونة Perk ظاهرة؛ تحديد صاحبها أو اسمها",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "LIMITED",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ],
+      "pausedReason": "دفعة staging 6b132440 (2026-12-04): الـPerks اللي طلعت (Charge Boost لـReinhardt، Rapid Recovery لـMercy) ما ثبّتها التحقق، وما انوجدت لها أيقونة. تعود بعد قائمة موثّقة بأسماء الـPerks الحقيقية لكل بطل مع أيقوناتها (Data)."
+    },
+    {
+      "familyKey": "stadium-mode",
+      "name": "Stadium",
+      "description": "صورة عنصر أو قوة أو اختيار من طور Stadium؛ تحديد الاسم",
+      "playerSolve": "صورة عنصر أو قوة أو اختيار من طور Stadium؛ تحديد الاسم",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "LIMITED",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ],
+      "pausedReason": "دفعة staging 6b132440 (2026-12-04): الموديل اخترع أسماء عامة لعناصر Stadium وقواه (Ultimate Charge، Health Surge، Bulwark، Hero Swap…)، فما ثبّت التحقق ولا وحدة، وما انوجدت ولا صورة. تعود بعد قائمة موثّقة بعناصر Stadium وقواه الحقيقية مع أيقوناتها (Data)."
+    },
+    {
+      "familyKey": "odd-ability",
+      "name": "القدرة الدخيلة",
+      "description": "أربع أيقونات قدرات: واحدة لا تخص البطل/المجموعة؛ تحديد الدخيل",
+      "playerSolve": "أربع أيقونات قدرات: واحدة لا تخص البطل/المجموعة؛ تحديد الدخيل",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. تحتاج هذه الزاوية تركيب صورة واحدة قبل دعمها في القنبلة.",
+      "evidenceType": "image",
+      "imageAcquisition": "upload",
+      "imagePartCount": 4,
+      "pausedFor": [
+        "marhala",
+        "bomb"
+      ]
+    }
+  ]
+}
+```

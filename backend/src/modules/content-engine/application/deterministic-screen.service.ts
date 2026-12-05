@@ -13,16 +13,23 @@ import { normalizeAnswer } from '../../../common/utils/answer-normalization.util
 import {
   BOMB_MAX_PROMPT_LENGTH,
   COMBO_MAX_ACCEPTED_ANSWERS,
+  MARHALA_OPTION_COUNT,
 } from './candidate-generator.service';
 import {
   BOMB_SLUG,
+  MARHALA_SLUG,
   MOVING_XO_SLUG,
 } from '../../world-content/domain/world-content.constants';
+import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
 import {
   composedFamilyDraws,
   isComposedFamily,
 } from '../domain/composed-visuals';
-import { mediaIntentOf } from '../domain/candidate-media-intent';
+import {
+  audioIntentOf,
+  mediaIntentOf,
+  unpicturableKindOf,
+} from '../domain/candidate-media-intent';
 import {
   BOMB_IMAGE_SLOT,
   expectsGameplayPicture,
@@ -106,10 +113,7 @@ export interface HistoricalContentRecord {
  * player can do on the screen.
  */
 export function statedYears(prompt: string): number[] {
-  const withoutSpans = prompt.replace(
-    /\d{4}\s*[-–—/]\s*\d{2,4}/g,
-    ' ',
-  );
+  const withoutSpans = prompt.replace(/\d{4}\s*[-–—/]\s*\d{2,4}/g, ' ');
   const years = withoutSpans.match(/\b(1[89]\d{2}|20\d{2})\b/g) ?? [];
   return [...new Set(years.map(Number))];
 }
@@ -1102,6 +1106,51 @@ export class DeterministicScreenService {
 
     // Whatever it is answered with, a composed item needs its picture.
     findings.push(...this.composedPictureFindings(draft, authoring));
+    const assignedImageParts = authoring?.assignedSlot as
+      { imagePartCount?: unknown; imageAcquisition?: unknown } | undefined;
+    const assemblyIntent = mediaIntentOf(authoring, 'item-image');
+    if (typeof assignedImageParts?.imagePartCount === 'number') {
+      const parts = assemblyIntent?.parts ?? [];
+      if (
+        assignedImageParts.imageAcquisition !== 'upload' ||
+        parts.length !== assignedImageParts.imagePartCount ||
+        new Set(parts.map((part) => normalizeAnswer(part))).size !==
+          parts.length ||
+        !assemblyIntent?.assemblyInstruction
+      ) {
+        findings.push(
+          blocking(
+            'IMAGE_ASSEMBLY_INTENT_INVALID',
+            'a multi-source image needs the assigned number of authentic parts, one assembly instruction and an upload-only slot',
+          ),
+        );
+      }
+    } else if (
+      assemblyIntent?.parts?.length ||
+      assemblyIntent?.assemblyInstruction
+    ) {
+      findings.push(
+        blocking(
+          'IMAGE_ASSEMBLY_UNASSIGNED',
+          'this slot has no multi-source image contract',
+        ),
+      );
+    }
+
+    // A picture slot about a kind of subject the Scope's game never shows
+    // without its name, or only as a thumbnail, cannot get a picture: staging
+    // job 6b12f977a5c86bd1e5052ac3 spent a vision look on every Perk-a-Cola
+    // machine the search found and attached none. Refused here, before any of
+    // that spending.
+    const barredKind = unpicturableKindOf(assemblyIntent, prompt);
+    if (barredKind) {
+      findings.push(
+        blocking(
+          'IN_GAME_PICTURE_SUBJECT_UNPICTURABLE',
+          `the picture is of a ${barredKind}, which this Scope's game never shows in a picture that does not give the answer away`,
+        ),
+      );
+    }
 
     // An answer that moves is the wrong answer in every mechanic, but this
     // rule (2026-10-21) was only ever called from inside the Closest screen,
@@ -1139,15 +1188,25 @@ export class DeterministicScreenService {
       findings.push(
         ...(screenOptions?.mechanicKey === BOMB_SLUG
           ? this.screenBomb(prompt, payload.acceptedAnswers, authoring)
-          : screenOptions?.mechanicKey === MOVING_XO_SLUG
-            ? // إكس أو takes a typed answer as it is: one text input on the
-              // phone, graded against the accepted answers. Nothing of
-              // الكومبو's stages applies.
+          : screenOptions?.mechanicKey === MARHALA_SLUG
+            ? // D-123: المرحلة is answered by choosing, never by typing.
               [
-                ...this.screenMatchAnswers(prompt, payload.acceptedAnswers),
+                blocking(
+                  'MARHALA_ITEM_CHOICES_INVALID',
+                  'المرحلة is answered by choosing one of exactly four options (D-123), not a typed answer',
+                ),
+                ...this.screenMarhalaBand(draft, authoring),
                 ...this.screenPromptHygiene(prompt),
               ]
-            : this.screenCombo(draft, prompt, payload.acceptedAnswers)),
+            : screenOptions?.mechanicKey === MOVING_XO_SLUG
+              ? // إكس أو takes a typed answer as it is: one text input on the
+                // phone, graded against the accepted answers. Nothing of
+                // الكومبو's stages applies.
+                [
+                  ...this.screenMatchAnswers(prompt, payload.acceptedAnswers),
+                  ...this.screenPromptHygiene(prompt),
+                ]
+              : this.screenCombo(draft, prompt, payload.acceptedAnswers)),
       );
       findings.push(...this.screenFamilyCompliance(draft, authoring));
       findings.push(...this.deferredNotes());
@@ -1326,6 +1385,14 @@ export class DeterministicScreenService {
       }
     }
 
+    if (screenOptions?.mechanicKey === MARHALA_SLUG) {
+      findings.push(
+        ...this.screenMarhalaChoices(options, payload.correctOptionId),
+        ...this.screenMarhalaBand(draft, authoring),
+        ...this.screenPromptHygiene(prompt),
+      );
+    }
+
     // --- what cannot be checked here --------------------------------------
     findings.push(
       ...this.ryoRationale(options, payload.correctOptionId, authoring),
@@ -1471,6 +1538,153 @@ export class DeterministicScreenService {
     }
 
     findings.push(...this.screenPromptHygiene(prompt));
+    return findings;
+  }
+
+  /**
+   * المرحلة's four options (D-123, D-124).
+   *
+   * Exactly four, read apart once normalized — the runtime's own rule, under
+   * the runtime's own code. Then the giveaways a player reads without knowing
+   * anything: the one option in another script, the one number among names,
+   * the one far longer or shorter than the rest.
+   */
+  private screenMarhalaChoices(
+    options: { id?: string; label?: { ar?: string } }[],
+    correctOptionId: string | undefined,
+  ): ScreenFinding[] {
+    const findings: ScreenFinding[] = [];
+    const labels = options.map((option) => (option.label?.ar ?? '').trim());
+    const keys = labels.map((label) => normalizeAnswer(label)).filter(Boolean);
+    if (
+      options.length !== MARHALA_OPTION_COUNT ||
+      keys.length !== MARHALA_OPTION_COUNT ||
+      new Set(keys).size !== MARHALA_OPTION_COUNT
+    ) {
+      findings.push(
+        blocking(
+          'MARHALA_ITEM_CHOICES_INVALID',
+          `المرحلة needs exactly ${MARHALA_OPTION_COUNT} options with distinct labels (${options.length} authored, ${new Set(keys).size} distinct)`,
+        ),
+      );
+      return findings;
+    }
+    const correctIndex = options.findIndex(
+      (option) =>
+        (option.id ?? '').trim() === (correctOptionId ?? '').trim(),
+    );
+    if (correctIndex < 0) return findings;
+    const correct = labels[correctIndex];
+    const others = labels.filter((_, index) => index !== correctIndex);
+    const scriptOf = (label: string) =>
+      /[\u0600-\u06FF]/.test(label)
+        ? 'arabic'
+        : /[A-Za-z\u00C0-\u024F]/.test(label)
+          ? 'latin'
+          : 'other';
+    const correctScript = scriptOf(correct);
+    const otherScripts = others.map(scriptOf);
+    if (otherScripts.every((script) => script !== correctScript)) {
+      findings.push(
+        blocking(
+          'MARHALA_CORRECT_OPTION_SCRIPT_STANDS_OUT',
+          'the correct option is the only one in its script; write all four in one language (D-124)',
+        ),
+      );
+    } else if (otherScripts.some((script) => script !== correctScript)) {
+      findings.push(
+        warning(
+          'MARHALA_OPTIONS_MIXED_SCRIPT',
+          'the options are not all in one script; distractors follow the correct option\'s language (D-124)',
+        ),
+      );
+    }
+    const numeric = (label: string) => /[0-9\u0660-\u0669]/.test(label);
+    if (others.every((label) => numeric(label) !== numeric(correct))) {
+      findings.push(
+        blocking(
+          'MARHALA_CORRECT_OPTION_NUMBER_STANDS_OUT',
+          numeric(correct)
+            ? 'the correct option is the only one with a number in it'
+            : 'every option but the correct one has a number in it',
+        ),
+      );
+    }
+    const lengths = others.map((label) => label.length);
+    const longest = Math.max(...lengths);
+    const shortest = Math.min(...lengths);
+    if (
+      (correct.length > longest &&
+        correct.length - longest >= 6 &&
+        correct.length >= longest * 1.5) ||
+      (correct.length < shortest &&
+        shortest - correct.length >= 6 &&
+        shortest >= correct.length * 1.5)
+    ) {
+      findings.push(
+        warning(
+          'MARHALA_CORRECT_OPTION_LENGTH_STANDS_OUT',
+          'the correct option is far longer or shorter than every other option',
+        ),
+      );
+    }
+    return findings;
+  }
+
+  /** المرحلة's band and its media intents, whatever the answer looks like. */
+  private screenMarhalaBand(
+    draft: Record<string, unknown>,
+    authoring?: Record<string, unknown> | null,
+  ): ScreenFinding[] {
+    const findings: ScreenFinding[] = [];
+    const band = (
+      draft.mechanicPayload as { marhalaDifficulty?: unknown } | undefined
+    )?.marhalaDifficulty;
+    if (!isMarhalaDifficulty(band)) {
+      findings.push(
+        blocking(
+          'MARHALA_DIFFICULTY_REQUIRED',
+          'mechanicPayload.marhalaDifficulty must be easy, medium or hard',
+        ),
+      );
+    }
+    const assignedEvidence = (
+      authoring?.assignedSlot as { evidenceType?: unknown } | undefined
+    )?.evidenceType;
+    if (
+      assignedEvidence === 'audio' &&
+      !audioIntentOf(authoring, 'item-audio')
+    ) {
+      findings.push(
+        blocking(
+          'MARHALA_AUDIO_INTENT_REQUIRED',
+          'an audio family needs an exact original clip identity and source context',
+        ),
+      );
+    }
+    if (
+      assignedEvidence === 'audio' &&
+      mediaIntentOf(authoring, 'item-image')
+    ) {
+      findings.push(
+        blocking(
+          'MARHALA_AUDIO_IMAGE_CONFLICT',
+          'an audio family cannot ask for a picture as its evidence',
+        ),
+      );
+    }
+    if (
+      assignedEvidence &&
+      assignedEvidence !== 'audio' &&
+      audioIntentOf(authoring, 'item-audio')
+    ) {
+      findings.push(
+        blocking(
+          'MARHALA_UNASSIGNED_AUDIO_INTENT',
+          'an audio clip was requested for a non-audio family',
+        ),
+      );
+    }
     return findings;
   }
 
@@ -1782,6 +1996,26 @@ export class DeterministicScreenService {
       draft.mechanicPayload as
         { closestSlider?: Record<string, unknown> } | undefined
     )?.closestSlider;
+    const assignedSliderMode = (
+      authoring?.assignedSlot as { closestSliderMode?: unknown } | undefined
+    )?.closestSliderMode;
+    if (
+      (assignedSliderMode === 'numeric-range' ||
+        assignedSliderMode === 'between-anchors' ||
+        assignedSliderMode === 'numeric-references') &&
+      (assignedSliderMode === 'numeric-references'
+        ? slider?.mode !== 'numeric-range' ||
+          !slider.leftAnchor ||
+          !slider.rightAnchor
+        : slider?.mode !== assignedSliderMode)
+    ) {
+      findings.push(
+        blocking(
+          'CLOSEST_ASSIGNED_SLIDER_MODE_MISMATCH',
+          `the assigned template requires ${assignedSliderMode}`,
+        ),
+      );
+    }
 
     const finite = (value: unknown): value is number =>
       typeof value === 'number' && Number.isFinite(value);
@@ -1952,6 +2186,43 @@ export class DeterministicScreenService {
           'unit must be at most 40 characters',
         ),
       );
+    }
+
+    if (mode === 'numeric-range') {
+      const left =
+        typeof slider.leftAnchor === 'string' ? slider.leftAnchor.trim() : '';
+      const right =
+        typeof slider.rightAnchor === 'string' ? slider.rightAnchor.trim() : '';
+      if (
+        (left || right) &&
+        (!left ||
+          !right ||
+          left === right ||
+          left.length > 80 ||
+          right.length > 80)
+      ) {
+        findings.push(
+          blocking(
+            'CLOSEST_SLIDER_ANCHORS_INVALID',
+            'numeric references need two distinct labels of at most 80 characters',
+          ),
+        );
+      }
+      if (
+        left &&
+        right &&
+        finite(min) &&
+        finite(max) &&
+        finite(target) &&
+        !(min < target && target < max)
+      ) {
+        findings.push(
+          blocking(
+            'CLOSEST_REFERENCE_TARGET_INVALID',
+            'the target must fall strictly between the two numeric references',
+          ),
+        );
+      }
     }
 
     // --- a position line: two labelled ends, and a target off the centre --
@@ -2692,7 +2963,12 @@ export class DeterministicScreenService {
     // cards on 2026-11-30. The composer already marks these `recordedFact`,
     // so the evidence was here and unread.
     if (composed?.recordedFact === true) return [];
-    if (family && !composedFamilyDraws(family)) return [];
+    // An FC card question is worded by the model and drawn by the engine:
+    // its family is not a composed one, but its picture is the engine's and
+    // the question is about it.
+    // So is a Minecraft crafting grid (D-127).
+    const fcDrawn = Boolean(authoring?.fcCard || authoring?.craftingGrid);
+    if (family && !composedFamilyDraws(family) && !fcDrawn) return [];
     if (!composed && !isComposedFamily(family)) {
       return [];
     }

@@ -65,13 +65,13 @@ describe("how a code reads in the list", () => {
     ).toBe("25.50 ريال");
   });
 
-  it("shows a bare count for an unlimited code", () => {
-    expect(usageLabel(code({ redeemedCount: 12 }))).toBe("12");
+  it("says an unlimited code has no cap", () => {
+    expect(usageLabel(code({ redeemedCount: 12 }))).toBe("12 · بلا حدود");
   });
 
   it("shows the allocation for a capped one", () => {
     expect(usageLabel(code({ redeemedCount: 12, maxRedemptions: 50 }))).toBe(
-      "12 / 50",
+      "12 من 50",
     );
   });
 });

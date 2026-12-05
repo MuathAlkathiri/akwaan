@@ -105,6 +105,9 @@ describe('World Content architecture', () => {
           // The Content Engine must reuse the canonical compatibility policy;
           // evaluating an in-memory candidate is a designed read-only edge.
           !path.includes(join('modules', 'content-engine')) &&
+          // The admin activity log reads the permanent-deletion log, and its
+          // catalogue test reads the admin controllers' route metadata.
+          !path.includes(join('modules', 'admin-audit')) &&
           !path.endsWith('app.module.ts') &&
           !path.includes(join('src', 'scripts')) &&
           readFileSync(path, 'utf8').includes('world-content/'),
@@ -153,6 +156,7 @@ describe('World Content architecture', () => {
       'modules/live-game-sessions/domain/laqatha-gameplay.plugin.spec.ts',
       'modules/live-game-sessions/domain/laqatha-gameplay.plugin.ts',
       'modules/live-game-sessions/domain/marhala-board.ts',
+      'modules/live-game-sessions/domain/marhala-gameplay.plugin.ts',
       // Moving XO shares its canonical persisted slug with the runtime key.
       'modules/live-game-sessions/domain/moving-xo-board.ts',
       'modules/live-game-sessions/domain/odd-piece-captain.spec.ts',

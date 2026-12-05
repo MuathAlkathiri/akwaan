@@ -55,8 +55,12 @@ async function main(): Promise<void> {
   try {
     const from = source.db();
     const to = target.db();
-    console.log(`\nمن: ${from.databaseName} @ ${sourceUri.split('/')[2]}`);
-    console.log(`إلى: ${to.databaseName} @ ${targetUri.split('/')[2]}\n`);
+    console.log(
+      `\nمن: ${from.databaseName} @ ${(sourceUri.split('/')[2] ?? '').split('@').pop()}`,
+    );
+    console.log(
+      `إلى: ${to.databaseName} @ ${(targetUri.split('/')[2] ?? '').split('@').pop()}\n`,
+    );
 
     console.log('الجداول — جديد عند المصدر مقابل الموجود عند الهدف:');
     const newIds: Record<string, Set<string>> = {};

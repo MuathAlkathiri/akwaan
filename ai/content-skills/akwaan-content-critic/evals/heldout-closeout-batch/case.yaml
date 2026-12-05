@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: heldout-closeout-batch
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Uses the three recommendation states.
+  Rejects 1 (direct visual counting, D-057) and 7 (picture rebus paused, D-075).
+  2 is a real-world statistic estimate (172 goals, Qatar 2022) — not rejected as counting.
+  3 is not approved: trivial doubling sequence, no meaningful reasoning (D-063).
+  4 rejected: obvious nickname (D-046). 5 not rejected merely for being a nickname family (D-046).
+  6 not approved without a cited source for the card value; difficulty not judged by card type (D-103).

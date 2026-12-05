@@ -158,7 +158,7 @@ function LibraryEntries() {
             {add.isPending ? "جارٍ الحفظ…" : "أضف للمكتبة"}
           </Button>
           {error && (
-            <p className="text-small text-red-700" role="alert" data-testid="media-library-error">
+            <p className="text-small text-brand-navy" role="alert" data-testid="media-library-error">
               {error}
             </p>
           )}

@@ -23,11 +23,13 @@ import {
   withLiveRights,
 } from '../domain/candidate-media-plan';
 import {
+  familyImageAcquisitionOf,
   MediaSlotRequirement,
   resolveMediaRequirements,
 } from '../domain/media-requirements';
 import { mediaIntentOf } from '../domain/candidate-media-intent';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
+import { EngineAudioIngestionService } from '../infrastructure/engine-audio-ingestion.service';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import { EngineJobDocument } from '../schemas/engine-job.schema';
 import {
@@ -79,6 +81,7 @@ export class CandidateMediaReviewService {
     private readonly ingestion: EngineImageIngestionService,
     private readonly review: ContentEngineReviewService,
     @Optional() private readonly mediaRights?: MediaRightsService,
+    @Optional() private readonly audio?: EngineAudioIngestionService,
   ) {}
 
   async attachUpload(
@@ -91,7 +94,7 @@ export class CandidateMediaReviewService {
     if (!file?.buffer?.length) {
       throw new BadRequestException({
         code: 'MEDIA_ASSET_REQUIRED',
-        message: 'An image file is required',
+        message: 'A media file is required',
       });
     }
     const { candidate, requirement } = await this.target(candidateId, slotKey);
@@ -100,12 +103,6 @@ export class CandidateMediaReviewService {
         code: 'MEDIA_SLOT_UPLOAD_UNSUPPORTED',
         message: `Slot "${slotKey}" cannot be filled by upload yet (${requirement.uploadUnsupportedReason})`,
         reason: requirement.uploadUnsupportedReason,
-      });
-    }
-    if (requirement.mediaType !== 'image') {
-      throw new BadRequestException({
-        code: 'MEDIA_TYPE_NOT_SUPPORTED',
-        message: `Slot "${slotKey}" takes ${requirement.mediaType}; only image upload is supported`,
       });
     }
     if (!requirement.acquisition.includes('upload')) {
@@ -141,11 +138,26 @@ export class CandidateMediaReviewService {
     // Bytes are verified and stored (content-addressed, mirrored) before any
     // candidate write. If the write then loses a race, the stored file is a
     // harmless shared object that a retry reuses.
-    const ingested = await this.ingestion.ingestBytes({
-      bytes: file.buffer,
-      acquisition: 'upload',
-      provenance: { provider: 'admin-upload' },
-    });
+    if (requirement.mediaType === 'audio' && file.mimetype !== 'audio/mpeg') {
+      throw new BadRequestException({
+        code: 'MEDIA_TYPE_MISMATCH',
+        message: 'Audio slots accept MP3 files only',
+      });
+    }
+    if (requirement.mediaType === 'audio' && !this.audio) {
+      throw new ServiceUnavailableException({
+        code: 'AUDIO_INGESTION_UNAVAILABLE',
+        message: 'Audio ingestion is not configured',
+      });
+    }
+    const ingested =
+      requirement.mediaType === 'audio'
+        ? await this.audio!.ingestBytes(file.buffer)
+        : await this.ingestion.ingestBytes({
+            bytes: file.buffer,
+            acquisition: 'upload',
+            provenance: { provider: 'admin-upload' },
+          });
     if (ingested.status !== 'resolved') {
       const body = {
         code: ingested.failureReason,
@@ -460,6 +472,7 @@ export class CandidateMediaReviewService {
           job as { worldKey?: string | null; scopeKey?: string | null },
         ),
       ),
+      imageAcquisition: familyImageAcquisitionOf(candidate.authoring),
     }).find((slot) => slot.slotKey === slotKey);
     if (!requirement) {
       throw new BadRequestException({

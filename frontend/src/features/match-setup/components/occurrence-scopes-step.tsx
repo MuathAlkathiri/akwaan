@@ -11,7 +11,10 @@ import {
   usePlayableScopes,
   usePlayableWorld,
 } from "@/features/worlds/hooks/use-player-catalog";
-import { isSelectableScope } from "@/features/worlds/utils/scopes";
+import {
+  isSelectableScope,
+  playableSlots,
+} from "@/features/worlds/utils/scopes";
 import type { PlayableScope } from "@/features/worlds/types";
 import {
   SCOPES_PER_OCCURRENCE,
@@ -226,7 +229,7 @@ function ScopeChoiceCard({
           </span>
           <span className="inline-flex items-center gap-1.5">
             <Swords className="h-4 w-4" aria-hidden />
-            <span className="akwaan-numeral">{scope.usableSlots.length}</span>
+            <span className="akwaan-numeral">{playableSlots(scope).length}</span>
             تحدٍ متاح
           </span>
         </span>

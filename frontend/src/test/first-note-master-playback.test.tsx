@@ -157,6 +157,39 @@ describe("bounded Master playback", () => {
     },
   );
 
+  it("starts again from 0 when play is pressed on a finished clip", () => {
+    render(
+      <FirstNoteGameplayPanel
+        runtime={runtime(state({ finalBidSeconds: 7, answerOwnerTeamId: "team-a" }))}
+        actor="shared-screen"
+      />,
+    );
+    advanceTo(7);
+    expect(paused).toEqual([7]);
+    act(() => {
+      void el().play();
+    });
+    expect(el().currentTime).toBe(0);
+    // And it is bounded again on the way through.
+    advanceTo(7);
+    expect(paused).toEqual([7, 7]);
+  });
+
+  it("plays on from a point the viewer seeked to below the boundary", () => {
+    render(
+      <FirstNoteGameplayPanel
+        runtime={runtime(state({ finalBidSeconds: 7, answerOwnerTeamId: "team-a" }))}
+        actor="shared-screen"
+      />,
+    );
+    advanceTo(7);
+    clock = 3;
+    act(() => {
+      void el().play();
+    });
+    expect(el().currentTime).toBe(3);
+  });
+
   it("plays only the first 15s of a Master that is physically longer", () => {
     render(
       <FirstNoteGameplayPanel

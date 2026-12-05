@@ -6,6 +6,7 @@ import {
   MOVING_XO_AUTHORING_ANSWER_MODES,
   VISUAL_PUZZLE_SCOPE_SLUGS,
 } from '../../world-content/domain/world-content.constants';
+import { readMultipleChoicePayload } from '../../world-content/domain/multiple-choice-payload';
 import { MatchSelectableContentItem } from './challenge-launcher.registry';
 
 export const MOVING_XO_DEFAULT_MIN_USABLE_ITEMS = 24;
@@ -106,24 +107,8 @@ export function readMovingXoQuestion(
     ...(media.value ? { media: media.value } : {}),
   };
   if (payload.mode === 'multiple_choice') {
-    if (!Array.isArray(payload.options) || payload.options.length < 2) {
-      return { ok: false, code: 'MOVING_XO_MULTIPLE_CHOICE_INVALID' };
-    }
-    const options = payload.options.map(asRecord);
-    const ids = options.map((option) =>
-      typeof option.id === 'string' ? option.id.trim() : '',
-    );
-    const labelsValid = options.every((option) => {
-      const label = asRecord(option.label);
-      return typeof label.ar === 'string' && Boolean(label.ar.trim());
-    });
-    if (
-      ids.some((id) => !id) ||
-      new Set(ids).size !== ids.length ||
-      !labelsValid ||
-      typeof payload.correctOptionId !== 'string' ||
-      !ids.includes(payload.correctOptionId)
-    ) {
+    const choices = readMultipleChoicePayload(payload);
+    if (!choices.ok) {
       return { ok: false, code: 'MOVING_XO_MULTIPLE_CHOICE_INVALID' };
     }
     return {
@@ -131,8 +116,8 @@ export function readMovingXoQuestion(
       question: {
         ...base,
         answerMode: 'multiple_choice',
-        options: payload.options as Array<Record<string, unknown>>,
-        correctOptionId: payload.correctOptionId,
+        options: choices.options as Array<Record<string, unknown>>,
+        correctOptionId: choices.correctOptionId,
       },
     };
   }

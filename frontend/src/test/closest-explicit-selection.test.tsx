@@ -321,3 +321,19 @@ describe("how a Closest number is written", () => {
     ).toBe("50");
   });
 });
+
+describe("a Closest teammate of the holder", () => {
+  it("sees the holder's slider, locked, and can send nothing", () => {
+    const { gameplayCommand } = renderPhone(
+      runtimeWith({ isAssignedActor: false }),
+    );
+    expect(screen.getByTestId("closest-phone-watching")).toHaveAttribute(
+      "data-watch-only",
+      "true",
+    );
+    expect(screen.getByTestId("closest-estimate-slider")).toBeInTheDocument();
+    expect(confirm()).toBeDisabled();
+    fireEvent.click(confirm());
+    expect(gameplayCommand).not.toHaveBeenCalled();
+  });
+});

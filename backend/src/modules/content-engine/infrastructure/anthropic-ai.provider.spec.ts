@@ -1,5 +1,8 @@
 import { ConfigService } from '@nestjs/config';
-import { AnthropicAiProvider } from './anthropic-ai.provider';
+import {
+  AnthropicAiProvider,
+  isLegacyClaudeModel,
+} from './anthropic-ai.provider';
 import {
   OpenRouterTimeoutError,
   OpenRouterUnavailableError,
@@ -10,7 +13,7 @@ const config = (over: Record<string, string> = {}): ConfigService =>
     get: (key: string) =>
       ({
         ANTHROPIC_API_KEY: 'test-key',
-        ENGINE_GENERATION_MODEL: 'claude-test',
+        ENGINE_GENERATION_MODEL: 'claude-sonnet-4-6',
         ...over,
       })[key],
   }) as unknown as ConfigService;
@@ -97,8 +100,9 @@ describe('the Anthropic provider', () => {
       prompt: 'p',
       images: ['data:image/png;base64,AAAA', 'https://example.org/a.jpg'],
     });
-    const blocks = (sent(f).messages as { content: Record<string, never>[] }[])[0]
-      .content as unknown as { type: string; source?: { type: string } }[];
+    const blocks = (
+      sent(f).messages as { content: Record<string, never>[] }[]
+    )[0].content as unknown as { type: string; source?: { type: string } }[];
     expect(blocks[1].source?.type).toBe('base64');
     expect(blocks[2].source?.type).toBe('url');
   });
@@ -169,5 +173,102 @@ describe('the Anthropic provider', () => {
         prompt: 'p',
       }),
     ).rejects.toThrow(/no content/);
+  });
+
+  it('offers the tool instead of forcing it when a legacy model thinks', async () => {
+    const f = answered(plain);
+    await new AnthropicAiProvider(config(), f as never).generateText({
+      prompt: 'p',
+      reasoningEffort: 'low',
+      maxOutputTokens: 8000,
+      responseSchema: { type: 'object' },
+    });
+    const body = sent(f);
+    expect(body.thinking).toEqual({ type: 'enabled', budget_tokens: 2048 });
+    expect(body.tool_choice).toEqual({ type: 'auto' });
+    expect(body.system).toContain('akwaan_structured_output');
+  });
+});
+
+describe('the Anthropic provider on current models', () => {
+  const current = config({ ENGINE_GENERATION_MODEL: 'claude-opus-5-5' });
+
+  it('tells the two generations apart by model name', () => {
+    for (const legacy of [
+      'claude-sonnet-4-6',
+      'claude-opus-4-6',
+      'claude-haiku-4-5',
+      'claude-sonnet-4-5-20250929',
+      'claude-opus-4-20250514',
+      'claude-3-5-sonnet-20241022',
+    ])
+      expect(isLegacyClaudeModel(legacy)).toBe(true);
+    for (const current of [
+      'claude-opus-5-5',
+      'claude-sonnet-5-5',
+      'claude-haiku-5-5',
+      'claude-opus-4-7',
+      'claude-opus-4-8',
+      'claude-fable-5-2',
+    ])
+      expect(isLegacyClaudeModel(current)).toBe(false);
+  });
+
+  it('asks for adaptive thinking with an effort, never a budget', async () => {
+    const f = answered(plain);
+    await new AnthropicAiProvider(current, f as never).generateText({
+      prompt: 'p',
+      reasoningEffort: 'minimal',
+      maxOutputTokens: 8000,
+    });
+    const body = sent(f);
+    expect(body.thinking).toEqual({ type: 'adaptive' });
+    expect(body.output_config).toEqual({ effort: 'low' });
+  });
+
+  it('never sends a temperature', async () => {
+    const f = answered(plain);
+    await new AnthropicAiProvider(current, f as never).generateText({
+      prompt: 'p',
+      temperature: 0.7,
+    });
+    const body = sent(f);
+    expect(body.temperature).toBeUndefined();
+    expect(body.thinking).toBeUndefined();
+    expect(body.output_config).toBeUndefined();
+  });
+
+  it('offers the schema tool with auto and asks for it in the system prompt', async () => {
+    const f = answered({
+      content: [
+        { type: 'thinking', thinking: '' },
+        { type: 'tool_use', input: { a: 1 } },
+      ],
+      usage: { input_tokens: 3, output_tokens: 2 },
+    });
+    const result = await new AnthropicAiProvider(
+      current,
+      f as never,
+    ).generateText({
+      prompt: 'p',
+      systemInstruction: 's',
+      responseSchema: { type: 'object' },
+    });
+    const body = sent(f);
+    expect(body.tool_choice).toEqual({ type: 'auto' });
+    expect(body.system).toMatch(/^s\n\n.*akwaan_structured_output/);
+    expect(result.text).toBe('{"a":1}');
+  });
+
+  it('still reads a JSON answer the model wrote as text', async () => {
+    const f = answered({
+      content: [{ type: 'text', text: '{"a":2}' }],
+      usage: { input_tokens: 3, output_tokens: 2 },
+    });
+    const result = await new AnthropicAiProvider(
+      current,
+      f as never,
+    ).generateText({ prompt: 'p', responseSchema: { type: 'object' } });
+    expect(JSON.parse(result.text)).toEqual({ a: 2 });
   });
 });

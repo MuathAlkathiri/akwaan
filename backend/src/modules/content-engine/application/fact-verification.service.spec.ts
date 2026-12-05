@@ -63,6 +63,104 @@ describe('FactVerificationService', () => {
     expect(result.automaticAdvance).toBe(false);
   });
 
+  // Staging job 6b12f977a5c86bd1e5052ac3: three wrong claims about which game
+  // and which kind went to review, because nothing read what was retrieved.
+  describe('with an assessor reading the sources', () => {
+    const assessorWith = (
+      relate: (url: string) => 'supports' | 'contradicts' | 'mentions',
+    ) => ({
+      isAvailable: () => true,
+      assess: jest.fn(async (input: { evidence: Array<{ url: string }> }) =>
+        input.evidence.map((row) => ({ ...row, relation: relate(row.url) })),
+      ),
+    });
+    const CLAIM =
+      'Stealth Chopper is a killstreak helicopter in Call of Duty: Modern Warfare 2.';
+
+    it('contradicts a claim the second search disproves, after a first search that only mentions it', async () => {
+      const retrieve = jest.fn(async ({ attempt }: { attempt: number }) =>
+        attempt === 1
+          ? [
+              evidence('mentions', {
+                url: 'https://example.test/mw2-killstreaks',
+              }),
+            ]
+          : [
+              // Seen already: not read again.
+              evidence('mentions', {
+                url: 'https://example.test/mw2-killstreaks',
+              }),
+              evidence('mentions', {
+                url: 'https://wiki.test/Stealth_Chopper',
+              }),
+            ],
+      );
+      const assessor = assessorWith((url) =>
+        url.includes('wiki.test') ? 'contradicts' : 'mentions',
+      );
+      const result = await new FactVerificationService(
+        config,
+        { retrieve },
+        assessor as never,
+      ).verify([CLAIM], { jobId: 'job-1', candidateId: 'cand-1' });
+      expect(result.state).toBe('CONTRADICTED');
+      expect(result.claims[0].attempts).toBe(2);
+      expect(result.claims[0].evidence.map((row) => row.url)).toEqual([
+        'https://example.test/mw2-killstreaks',
+        'https://wiki.test/Stealth_Chopper',
+      ]);
+      expect(assessor.assess).toHaveBeenNthCalledWith(
+        2,
+        expect.objectContaining({
+          jobId: 'job-1',
+          reservationKey: 'cand-1:0:2',
+          claim: CLAIM,
+          evidence: [
+            expect.objectContaining({
+              url: 'https://wiki.test/Stealth_Chopper',
+            }),
+          ],
+        }),
+      );
+    });
+
+    it('holds a claim the sources disagree on for a person, never SUPPORTED', async () => {
+      const assessor = assessorWith((url) =>
+        url.includes('cold-war') ? 'contradicts' : 'supports',
+      );
+      const result = await new FactVerificationService(
+        config,
+        {
+          retrieve: async () => [
+            evidence('mentions', { url: 'https://wiki.test/Stoner_63' }),
+            evidence('mentions', { url: 'https://guide.test/cold-war/stoner' }),
+          ],
+        },
+        assessor as never,
+      ).verify(
+        ['The Stoner 63 is a light machine gun in Call of Duty: Black Ops.'],
+        {
+          jobId: 'job-1',
+          candidateId: 'cand-2',
+        },
+      );
+      expect(result.state).toBe('UNRESOLVED');
+      expect(result.claims[0].reason).toBe('RETRIEVED_EVIDENCE_CONFLICTS');
+      expect(result.automaticAdvance).toBe(false);
+    });
+
+    it('does not pay to read without a candidate to charge it to', async () => {
+      const assessor = assessorWith(() => 'supports');
+      const result = await new FactVerificationService(
+        config,
+        { retrieve: async () => [evidence('mentions')] },
+        assessor as never,
+      ).verify([CLAIM]);
+      expect(assessor.assess).not.toHaveBeenCalled();
+      expect(result.state).toBe('UNSUPPORTED');
+    });
+  });
+
   it('does not treat an omitted answer-critical claim as verified', async () => {
     const result = await service(async () => [evidence('supports')]).verify([]);
     expect(result.state).toBe('UNRESOLVED');

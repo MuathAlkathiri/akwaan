@@ -8,6 +8,7 @@ import {
   WORLD_BOARD_SLOT_COUNT,
   WORLD_BOARD_SLOT_KEYS,
   WorldChallengeSlotKey,
+  isRetiredMechanic,
 } from './world-content.constants';
 import { issue } from './world-content.errors';
 import {
@@ -83,10 +84,27 @@ export class BoardDefinitionPolicy {
         );
         continue;
       }
-      // An enabled slot whose mechanic no runtime can launch is not a ready
-      // board, however complete its content is. Content readiness stays a
-      // separate judgement below: this one only answers "can a Match open it".
-      if (
+      // A retired mechanic keeps its launcher for runtimes already under way,
+      // but a board holding one is not ready: no new Match may open it. Always
+      // applied — it needs no runtime to answer — and reported instead of the
+      // launcher blocker, so the author reads one honest reason.
+      if (isRetiredMechanic(challengeType.slug)) {
+        blockers.push(
+          issue(
+            'CHALLENGE_MECHANIC_RETIRED',
+            'This board position holds a mechanic that has been switched off.',
+            {
+              configurationId: configuration.id,
+              challengeTypeId: challengeType.id,
+              challengeTypeSlug: challengeType.slug,
+              slotKey: configuration.slotKey,
+            },
+          ),
+        );
+      } else if (
+        // An enabled slot whose mechanic no runtime can launch is not a ready
+        // board, however complete its content is. Content readiness stays a
+        // separate judgement below: this one only answers "can a Match open it".
         this.launchability &&
         !this.launchability.supports(challengeType.slug)
       ) {

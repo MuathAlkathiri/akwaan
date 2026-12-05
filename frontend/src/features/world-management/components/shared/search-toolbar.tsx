@@ -2,7 +2,7 @@
 import type { ReactNode } from "react";
 import { Search } from "lucide-react";
 
-import { Input } from "@/components/ui/input";
+import { adminInputClass } from "@/components/admin";
 import { cn } from "@/lib/utils";
 
 interface SearchToolbarProps {
@@ -22,11 +22,16 @@ export function SearchToolbar({
 }: SearchToolbarProps) {
   return (
     <div className={cn("flex items-center gap-2", className)}>
-      <div className="relative flex-1">
-        <Search className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
+      <div className="relative min-w-0 flex-1">
+        <Search
+          aria-hidden
+          className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-brand-slate"
+        />
+        <input
+          type="search"
+          aria-label={placeholder}
           placeholder={placeholder}
-          className="pe-9"
+          className={cn(adminInputClass, "ps-10")}
           value={value}
           onChange={(event) => onChange(event.target.value)}
         />

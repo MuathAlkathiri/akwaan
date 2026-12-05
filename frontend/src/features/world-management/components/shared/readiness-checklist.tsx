@@ -1,6 +1,5 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2, XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   toReadinessChecklist,
@@ -8,13 +7,22 @@ import {
 } from "../../utils/readiness.util";
 import type { ReadinessReport } from "../../types";
 
+/** Fills, never coloured text: mint done, pale gold warning, coral missing. */
 const STATE_STYLE: Record<
   ReadinessCheckState,
-  { icon: typeof CheckCircle2; className: string; label: string }
+  { mark: string; className: string; label: string }
 > = {
-  ok: { icon: CheckCircle2, className: "text-[#15803D]", label: "مكتمل" },
-  warning: { icon: AlertTriangle, className: "text-amber-600", label: "تنبيه" },
-  blocker: { icon: XCircle, className: "text-foreground", label: "ناقص" },
+  ok: {
+    mark: "✓",
+    className: "bg-brand-mint shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]",
+    label: "مكتمل",
+  },
+  warning: { mark: "!", className: "bg-brand-gold-tint text-brand-bronze", label: "تنبيه" },
+  blocker: {
+    mark: "!",
+    className: "bg-brand-coral shadow-[inset_0_0_0_1.5px_hsl(var(--brand-navy))]",
+    label: "ناقص",
+  },
 };
 
 /**
@@ -43,20 +51,25 @@ export function ReadinessChecklist({
     >
       {checks.map((check) => {
         const style = STATE_STYLE[check.state];
-        const Icon = style.icon;
         return (
           <li
             key={check.code}
             data-check-state={check.state}
             className="flex items-start gap-1.5 text-caption leading-ui"
           >
-            <Icon
-              className={cn("mt-0.5 size-3.5 shrink-0", style.className)}
+            <span
+              role="img"
               aria-label={style.label}
-            />
+              className={cn(
+                "mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full text-caption font-bold text-brand-navy",
+                style.className,
+              )}
+            >
+              {style.mark}
+            </span>
             <span
               className={
-                check.state === "ok" ? "text-muted-foreground" : undefined
+                check.state === "ok" ? "text-brand-slate" : undefined
               }
             >
               {check.text}

@@ -1,4 +1,5 @@
 import {
+  CANONICAL_SCOPE_ALIASES,
   assertHistoricalJobAliasesUnambiguous,
   resolveHistoricalTarget,
 } from './authoring-target-resolver';
@@ -105,11 +106,29 @@ describe('historical target resolution', () => {
   });
 
   it('rejects a historical job whose alias is shared by multiple Scopes', () => {
-    expect(() =>
-      assertHistoricalJobAliasesUnambiguous([
-        { worldKey: 'video-games', scopeKey: 'scope-1785881026837' },
-      ]),
-    ).toThrow('ambiguous');
+    CANONICAL_SCOPE_ALIASES['shared-probe'] = ['shared-probe', 'scope-shared'];
+    CANONICAL_SCOPE_ALIASES['shared-probe-2'] = [
+      'shared-probe-2',
+      'scope-shared',
+    ];
+    try {
+      expect(() =>
+        assertHistoricalJobAliasesUnambiguous([
+          { worldKey: 'video-games', scopeKey: 'scope-shared' },
+        ]),
+      ).toThrow('ambiguous');
+    } finally {
+      delete CANONICAL_SCOPE_ALIASES['shared-probe'];
+      delete CANONICAL_SCOPE_ALIASES['shared-probe-2'];
+    }
+    // Overwatch's runtime slug belongs to Overwatch alone (owner, 2026-12-04),
+    // so old jobs written with it, or with `gta`, are attributable again.
+    for (const scopeKey of ['scope-1785881026837', 'gta', 'overwatch'])
+      expect(() =>
+        assertHistoricalJobAliasesUnambiguous([
+          { worldKey: 'video-games', scopeKey },
+        ]),
+      ).not.toThrow();
     expect(() =>
       assertHistoricalJobAliasesUnambiguous([
         { worldKey: 'football', scopeKey: 'scope-1785790447091' },

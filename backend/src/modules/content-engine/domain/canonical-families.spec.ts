@@ -1003,3 +1003,56 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
     });
   });
 });
+
+describe('a Scope that pictures a game', () => {
+  const ctx = { worldKey: 'video-games', scopeKey: 'example' };
+  const section = (pictureSubject?: unknown) => ({
+    slot: 'knowledge',
+    source: 'KNOWLEDGE.md',
+    text: block({
+      version: 1,
+      ...(pictureSubject === undefined ? {} : { pictureSubject }),
+      families: [VALID_FAMILY],
+    }),
+  });
+
+  it('carries its pictureSubject on the catalog, outside the families digest', () => {
+    const plain = resolveCanonicalFamilies([section()], ctx, {
+      skipParityCheck: true,
+    });
+    const game = resolveCanonicalFamilies(
+      [
+        section({
+          realm: 'in-game',
+          title: ' Example Quest ',
+          example: 'Crystal Tower, Example Quest II',
+        }),
+      ],
+      ctx,
+      { skipParityCheck: true },
+    );
+    expect(plain.pictureSubject).toBeUndefined();
+    expect(game.pictureSubject).toEqual({
+      realm: 'in-game',
+      title: 'Example Quest',
+      example: 'Crystal Tower, Example Quest II',
+    });
+    // Approved plans pin the families digest; this field must not move it.
+    expect(game.digest).toBe(plain.digest);
+  });
+
+  it('refuses a pictureSubject it cannot act on, rather than ignoring it', () => {
+    for (const bad of [
+      { realm: 'real-world', title: 'X' },
+      { realm: 'in-game' },
+      { realm: 'in-game', title: '   ' },
+      'in-game',
+    ]) {
+      expect(() =>
+        resolveCanonicalFamilies([section(bad)], ctx, {
+          skipParityCheck: true,
+        }),
+      ).toThrow('INVALID_PICTURE_SUBJECT');
+    }
+  });
+});

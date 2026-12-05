@@ -12,6 +12,8 @@ export interface AccountLedger {
     reason: string;
     reference?: string;
     balanceAfter: number;
+    /** When it happened; missing on very old entries. */
+    at?: string;
   }[];
 }
 
@@ -23,6 +25,26 @@ export const useLookupAccount = () =>
         await apiClient.get<AccountLedger>("/tokens/accounts/lookup", {
           params: { email },
         })
+      ).data,
+  });
+
+export const accountLedgerKey = (accountId: string) =>
+  ["admin", "token-account", accountId] as const;
+
+/**
+ * One account's balance and latest movements, by user id (the ledger keys
+ * accounts by the user's id). Same admin endpoint the lookup uses.
+ */
+export const useAccountLedger = (accountId: string | undefined, limit = 10) =>
+  useQuery({
+    queryKey: [...accountLedgerKey(accountId ?? "none"), limit],
+    enabled: Boolean(accountId),
+    queryFn: async () =>
+      (
+        await apiClient.get<Pick<AccountLedger, "balance" | "movements">>(
+          `/tokens/accounts/${accountId}`,
+          { params: { limit } },
+        )
       ).data,
   });
 

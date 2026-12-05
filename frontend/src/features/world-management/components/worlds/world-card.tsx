@@ -1,8 +1,8 @@
 "use client";
-import { Pencil, Trash2 } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { ContentThumbnail, EntityStatusBadge, ReadinessBadge } from "../shared";
+import { AdminListRow } from "@/components/admin";
+import { EntityStatusBadge, ReadinessBadge } from "../shared";
+import { WorldAvatar } from "./world-avatar";
 import { WorldStats } from "./world-stats";
 import type { World } from "../../types";
 
@@ -10,67 +10,29 @@ interface WorldCardProps {
   world: World;
   selected: boolean;
   onSelect: () => void;
-  onEdit: () => void;
-  onDelete: () => void;
 }
 
-export function WorldCard({
-  world,
-  selected,
-  onSelect,
-  onEdit,
-  onDelete,
-}: WorldCardProps) {
+/**
+ * One World in the list. Selecting is all a row does: editing and deleting
+ * live in the detail header, away from a stray click while scanning the list.
+ */
+export function WorldCard({ world, selected, onSelect }: WorldCardProps) {
   return (
-    <div
-      role="button"
-      tabIndex={0}
+    <AdminListRow
+      selected={selected}
+      aria-pressed={selected}
       onClick={onSelect}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onSelect();
-        }
-      }}
-      className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 outline-none transition focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
-        selected
-          ? "border-primary bg-primary/5"
-          : "border-border hover:bg-muted/50"
-      }`}
+      className="flex-row items-center gap-3"
     >
-      <ContentThumbnail url={world.banner?.url} size="sm" />
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <p className="truncate font-semibold">{world.name}</p>
+      <WorldAvatar world={world} />
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className="truncate text-body font-bold">{world.name}</span>
+        <span className="flex flex-wrap gap-1.5">
           <EntityStatusBadge status={world.status} />
           <ReadinessBadge readiness={world.readiness?.readiness} />
-        </div>
+        </span>
         <WorldStats world={world} variant="compact" className="truncate" />
-      </div>
-      <div className="flex shrink-0 items-center gap-1">
-        <Button
-          size="icon-sm"
-          variant="ghost"
-          aria-label="تعديل العالم"
-          onClick={(event) => {
-            event.stopPropagation();
-            onEdit();
-          }}
-        >
-          <Pencil className="size-3.5" />
-        </Button>
-        <Button
-          size="icon-sm"
-          variant="ghost"
-          aria-label="حذف العالم"
-          onClick={(event) => {
-            event.stopPropagation();
-            onDelete();
-          }}
-        >
-          <Trash2 className="size-3.5 text-foreground" />
-        </Button>
-      </div>
-    </div>
+      </span>
+    </AdminListRow>
   );
 }

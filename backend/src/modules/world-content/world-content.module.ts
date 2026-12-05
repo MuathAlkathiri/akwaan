@@ -56,6 +56,7 @@ import {
   ScopedMechanicTutorialSchema,
 } from './schemas/scoped-mechanic-tutorial.schema';
 import { ScopedMechanicTutorialRepository } from './persistence/scoped-mechanic-tutorial.repository';
+import { AdminDeletionLogReader } from './persistence/admin-deletion-log.reader';
 import { WorldContentDeletionService } from './application/permanent-deletion/world-content-deletion.service';
 import { WorldContentFenceService } from './application/permanent-deletion/world-content-fence.service';
 import {
@@ -120,6 +121,7 @@ import {
     ContentItemRepository,
     ProductionMechanicLifecycleRepository,
     ScopedMechanicTutorialRepository,
+    AdminDeletionLogReader,
     // application
     WorldService,
     ScopeService,
@@ -153,6 +155,8 @@ import {
     WorldChallengeConfigurationRepository,
     // The Match builds each World occurrence's content pool from Scopes.
     ScopeRepository,
+    // The admin activity log shows permanent deletions alongside other writes.
+    AdminDeletionLogReader,
   ],
 })
 export class WorldContentModule {}

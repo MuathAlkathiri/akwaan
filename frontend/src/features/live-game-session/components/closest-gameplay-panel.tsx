@@ -8,17 +8,23 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { teamIdentityOf } from "@/lib/team-identity";
-import { TeamStatusCard, TeamStatusRow } from "../match/components/team-status-card";
+import {
+  TeamStatusCard,
+  TeamStatusRow,
+} from "../match/components/team-status-card";
 import { ChallengeFrame } from "../match/components/challenge-frame";
 import { runtimeScopeName } from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useMobileSurface } from "../match/components/mobile-gameplay-shell";
 import { authoredText, type AuthoredText } from "../authored-text";
 import { CLOSEST_COLOUR_MODE, HUE_TRACK, hueColour } from "../closest-colour";
+import { formatClosestValue } from "../closest-value";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { MarhalaQuestionAudio } from "./marhala-screen";
+import { getMediaUrl } from "@/lib/api/media-url";
+import { WatchOnly } from "./watch-only";
 
 /**
  * `media` is already the server-narrowed safe shape (an explicit `type`, never
@@ -83,34 +89,9 @@ export function seedClosestEstimate(slider: {
   return Math.min(slider.max, slider.min + steps * slider.step);
 }
 
-/**
- * How one مين أقرب number is written, everywhere it is written.
- *
- * A calendar year is a value, not an amount: it takes no unit and no thousands
- * separator, because «1930 سنة» reads as a duration and «١٬٩٣٠» reads as a
- * quantity, and the question asked for neither. Ordinary quantities keep the
- * grouped locale formatting and their authored unit.
- *
- * The distinction is read from the item's authored `displayFormat` and never
- * guessed from magnitude: a count of 1930 and the year 1930 are the same number,
- * so nothing about the value itself can tell them apart. An item that authored
- * nothing is a quantity, which is what every item written before this field
- * existed meant.
- */
-export function formatClosestValue(
-  value: number,
-  slider?: ClosestItem["slider"],
-): string {
-  if (
-    slider?.mode === "numeric-range" &&
-    slider.displayFormat === "calendar-year"
-  )
-    return new Intl.NumberFormat("en-US", { useGrouping: false }).format(value);
-  const number = new Intl.NumberFormat("en-US", {
-    maximumFractionDigits: 4,
-  }).format(value);
-  return slider?.unit ? `${number} ${slider.unit}` : number;
-}
+// Moved beside the colour helpers so the reveal card writes a value the same
+// way; re-exported because callers already import it from here.
+export { formatClosestValue } from "../closest-value";
 
 function parsed<T>(value: unknown, fallback: T): T {
   if (typeof value !== "string") return fallback;
@@ -198,6 +179,13 @@ export function ClosestGameplayPanel({
     !revealed &&
     runtime.availableActions.includes("mode:submit-estimate") &&
     connection === "connected";
+  // A teammate of the holder sees the holder's own slider, locked, until the
+  // team's answer is in.
+  const watching =
+    state.isAssignedActor !== true &&
+    !ownSubmitted &&
+    !revealed &&
+    runtime.availableActions.includes("mode:submit-estimate");
   const nameOf = (id: string) =>
     snapshot?.participants.find((person) => person.id === id)?.displayName ??
     "لاعب الفريق";
@@ -249,7 +237,7 @@ export function ClosestGameplayPanel({
       ? formatValue(Number(estimate))
       : colourQuestion
         ? "لونكم"
-      : "موضع تقديركم";
+        : "موضع تقديركم";
   /** A slider item is answerable only once the player has moved it. */
   const hasEstimate = item?.slider
     ? chosen && estimate.trim() !== "" && Number.isFinite(Number(estimate))
@@ -306,7 +294,7 @@ export function ClosestGameplayPanel({
         {!phone && item?.media?.type === "image" && item.media.url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={item.media.url}
+            src={getMediaUrl(item.media.url)}
             alt={authoredText(item.media.altText, "صورة السؤال")}
             data-testid="closest-question-image"
             data-colour={
@@ -354,8 +342,13 @@ export function ClosestGameplayPanel({
           </TeamStatusRow>
         )}
 
-        {canAnswer &&
-          (phone ? (
+        {(canAnswer || watching) && (
+          <WatchOnly
+            when={watching}
+            holderName={nameOf(assigned[actorTeamId] ?? "")}
+            testId="closest-phone-watching"
+          >
+          {phone ? (
             // The controller: the number is the whole screen, and the send button
             // sits under a thumb. Nothing competes with either.
             <div
@@ -389,16 +382,16 @@ export function ClosestGameplayPanel({
                             : "text-h3",
                         )}
                       >
-                          {colourQuestion && (
-                            <span
-                              aria-hidden
-                              data-testid="closest-colour-swatch"
-                              className="me-2 inline-block size-5 rounded-full border-2 border-[hsl(var(--brand-navy))] align-middle"
-                              style={{
-                                background: hueColour(Number(estimate)),
-                              }}
-                            />
-                          )}
+                        {colourQuestion && (
+                          <span
+                            aria-hidden
+                            data-testid="closest-colour-swatch"
+                            className="me-2 inline-block size-5 rounded-full border-2 border-[hsl(var(--brand-navy))] align-middle"
+                            style={{
+                              background: hueColour(Number(estimate)),
+                            }}
+                          />
+                        )}
                         {bubbleText}
                       </output>
                     ) : (
@@ -408,10 +401,7 @@ export function ClosestGameplayPanel({
                           : "حرّكوا المؤشر"}
                       </p>
                     )}
-                    <div
-                      dir="ltr"
-                      className="flex w-full items-center gap-2.5"
-                    >
+                    <div dir="ltr" className="flex w-full items-center gap-2.5">
                       <button
                         type="button"
                         aria-label="نقّص"
@@ -494,14 +484,32 @@ export function ClosestGameplayPanel({
                           )}
                         >
                           <span className="max-w-[45%] text-start">
-                            {item.slider.mode === "numeric-range"
-                              ? formatValue(item.slider.min)
-                              : item.slider.leftAnchor}
+                            {item.slider.mode === "numeric-range" ? (
+                              <>
+                                {item.slider.leftAnchor && (
+                                  <span className="block">
+                                    {item.slider.leftAnchor}
+                                  </span>
+                                )}
+                                {formatValue(item.slider.min)}
+                              </>
+                            ) : (
+                              item.slider.leftAnchor
+                            )}
                           </span>
                           <span className="max-w-[45%] text-end">
-                            {item.slider.mode === "numeric-range"
-                              ? formatValue(item.slider.max)
-                              : item.slider.rightAnchor}
+                            {item.slider.mode === "numeric-range" ? (
+                              <>
+                                {item.slider.rightAnchor && (
+                                  <span className="block">
+                                    {item.slider.rightAnchor}
+                                  </span>
+                                )}
+                                {formatValue(item.slider.max)}
+                              </>
+                            ) : (
+                              item.slider.rightAnchor
+                            )}
                           </span>
                         </div>
                       </div>
@@ -569,8 +577,10 @@ export function ClosestGameplayPanel({
                 إرسال
               </Button>
             </div>
-          ))}
-        {!revealed && !canAnswer && actorTeamId && (
+          )}
+          </WatchOnly>
+        )}
+        {!revealed && !canAnswer && !watching && actorTeamId && (
           <div
             className={
               phone
@@ -648,8 +658,8 @@ export function ClosestGameplayPanel({
               {colourQuestion
                 ? "اللون الصحيح"
                 : item?.slider?.mode === "between-anchors"
-                ? "الموضع المرجعي"
-                : "الإجابة الصحيحة"}
+                  ? "الموضع المرجعي"
+                  : "الإجابة الصحيحة"}
             </p>
             {colourQuestion ? (
               <span
@@ -660,13 +670,13 @@ export function ClosestGameplayPanel({
                 style={{ background: hueColour(result.correctValue) }}
               />
             ) : (
-            <p className="akwaan-numeral text-display font-black text-foreground">
-              {item?.slider?.mode === "between-anchors"
-                ? "على المقياس"
-                : item?.slider
-                  ? formatValue(result.correctValue)
-                  : result.correctValue}
-            </p>
+              <p className="akwaan-numeral text-display font-black text-foreground">
+                {item?.slider?.mode === "between-anchors"
+                  ? "على المقياس"
+                  : item?.slider
+                    ? formatValue(result.correctValue)
+                    : result.correctValue}
+              </p>
             )}
             <p className="text-body font-black text-foreground">
               {result.tie
@@ -691,8 +701,8 @@ export function ClosestGameplayPanel({
                 {colourQuestion
                   ? "اللون الصحيح"
                   : item?.slider?.mode === "between-anchors"
-                  ? "الموضع المرجعي"
-                  : "الإجابة الصحيحة"}
+                    ? "الموضع المرجعي"
+                    : "الإجابة الصحيحة"}
               </p>
               {colourQuestion ? (
                 <span
@@ -703,13 +713,13 @@ export function ClosestGameplayPanel({
                   style={{ background: hueColour(result.correctValue) }}
                 />
               ) : (
-              <p className="akwaan-numeral text-h2 font-black">
-                {item?.slider?.mode === "between-anchors"
-                  ? "على المقياس"
-                  : item?.slider
-                    ? formatValue(result.correctValue)
-                    : result.correctValue}
-              </p>
+                <p className="akwaan-numeral text-h2 font-black">
+                  {item?.slider?.mode === "between-anchors"
+                    ? "على المقياس"
+                    : item?.slider
+                      ? formatValue(result.correctValue)
+                      : result.correctValue}
+                </p>
               )}
             </div>
             <p
@@ -855,7 +865,7 @@ export function ClosestGameplayPanel({
                           ? "لم تُرسل إجابة"
                           : colourQuestion
                             ? `بفارق ${Math.round(result.distances[teamId]!)} درجة لون`
-                          : `بفارق ${item?.slider ? formatValue(result.distances[teamId]!) : result.distances[teamId]}`}
+                            : `بفارق ${item?.slider ? formatValue(result.distances[teamId]!) : result.distances[teamId]}`}
                     </p>
                   </div>
                 );

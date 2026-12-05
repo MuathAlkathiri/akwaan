@@ -1,9 +1,9 @@
 "use client";
 
+import { EntityFormSubmit, useEntityFormId } from "../shared/entity-form-dialog";
 import { useEffect, useMemo, useState } from "react";
 import { Info } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import {
@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 
 import {
   useChallengeTypes,
@@ -23,12 +24,16 @@ import {
   useWorldContentMetadata,
 } from "../../hooks/use-world-content";
 import { useEntityFormSubmit } from "../../hooks/use-entity-form-submit";
-import { buildConfigurationPayload } from "../../services/world-content-forms";
+import {
+  buildConfigurationPayload,
+  offeredToAuthors,
+} from "../../services/world-content-forms";
 import { FormIssueList } from "../shared";
 import {
   ANSWER_MODE_LABEL,
   FAMILY_LABEL,
   SLOT_KEY_LABEL,
+  worldChallengeConfigurationName,
 } from "../../utils/world-content.labels";
 import type {
   ChallengeType,
@@ -56,6 +61,7 @@ export function ConfigurationForm({
   defaultSlotKey,
   onSuccess,
 }: ConfigurationFormProps) {
+  const formId = useEntityFormId();
   const { data: challengeTypes = [], isLoading: loadingChallengeTypes } =
     useChallengeTypes();
   const { data: metadata } = useWorldContentMetadata();
@@ -91,7 +97,11 @@ export function ConfigurationForm({
   const selectable = challengeTypes.filter(
     (challengeType) =>
       challengeType.status === "active" &&
-      !assignedChallengeTypeIds.has(challengeType.id),
+      !assignedChallengeTypeIds.has(challengeType.id) &&
+      offeredToAuthors(
+        challengeType,
+        configuration ? [configuration.challengeTypeId] : [],
+      ),
   );
   const occupiedSlots = useMemo(
     () => new Set(otherConfigurations.map((entry) => entry.slotKey)),
@@ -138,28 +148,44 @@ export function ConfigurationForm({
   };
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form id={formId} onSubmit={onSubmit} className="space-y-4">
       <div>
         <label className="mb-2 block text-small font-medium">
           <span className="akwaan-numeral">1</span>. الموضع
         </label>
-        <Select
-          value={slotKey}
-          onValueChange={(value: string) =>
-            setSlotKey(value as WorldChallengeSlotKey)
-          }
+        {/* Four buttons, not a dropdown: a taken slot shows what holds it and
+            cannot be picked, so the board's shape is visible while choosing. */}
+        <div
+          role="group"
+          aria-label="الموضع في اللوحة"
+          className="grid grid-cols-2 gap-2 sm:grid-cols-4"
         >
-          <SelectTrigger aria-label="الموضع في اللوحة">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {selectableSlots.map((slot) => (
-              <SelectItem key={slot.key} value={slot.key}>
+          {slots.map((slot) => {
+            const holder = otherConfigurations.find((entry) => entry.slotKey === slot.key);
+            const chosen = slotKey === slot.key;
+            return (
+              <button
+                key={slot.key}
+                type="button"
+                aria-pressed={chosen}
+                disabled={Boolean(holder)}
+                onClick={() => setSlotKey(slot.key)}
+                className={cn(
+                  "flex min-h-[46px] flex-col items-center justify-center rounded-[10px] border-2 border-brand-navy px-2 py-1.5 text-body font-bold text-brand-navy",
+                  chosen ? "bg-brand-gold" : "bg-white hover:bg-brand-lavender",
+                  holder && "cursor-not-allowed border-dashed border-brand-dash bg-brand-canvas font-semibold text-brand-slate hover:bg-brand-canvas",
+                )}
+              >
                 {SLOT_KEY_LABEL[slot.key]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+                {holder && (
+                  <span className="text-caption font-normal">
+                    {worldChallengeConfigurationName(holder)}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
         <p className="mt-1 text-caption text-muted-foreground">
           كل عالم يملك أربع خانات متساوية. نوع التحدي الذي تختاره هو ما يحدد
           طريقة اللعب.
@@ -246,13 +272,13 @@ export function ConfigurationForm({
         issues={[...localProblems, ...formSubmit.issues]}
       />
 
-      <Button type="submit" disabled={formSubmit.isPending} className="w-full">
+      <EntityFormSubmit disabled={formSubmit.isPending}>
         {formSubmit.isPending
           ? "جاري الحفظ..."
           : configuration
             ? "حفظ"
             : "إضافة إلى اللوحة"}
-      </Button>
+      </EntityFormSubmit>
     </form>
   );
 }

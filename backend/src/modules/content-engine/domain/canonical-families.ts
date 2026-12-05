@@ -2,6 +2,8 @@ import { createHash } from 'crypto';
 import {
   CanonicalFamily,
   CanonicalFamilyCatalog,
+  CatalogPictureSubject,
+  CatalogUnpicturableKind,
   FAMILY_GENERATION_STATUSES,
   FamilyGenerationStatus,
   ExtractedTableFamily,
@@ -11,6 +13,10 @@ import {
   MECHANIC_FIT_RATINGS,
   MechanicFitRating,
   FamilyVariant,
+  FAMILY_EVIDENCE_TYPES,
+  FamilyEvidenceType,
+  FAMILY_IMAGE_ACQUISITIONS,
+  FamilyImageAcquisition,
 } from './canonical-family.types';
 
 export * from './canonical-family.types';
@@ -42,7 +48,7 @@ const MECHANIC_HEADER_MAP: Record<string, string> = {
   'read your opponent': 'read-your-opponent',
   'اقرأ خصمك': 'read-your-opponent',
   bomb: 'bomb',
-  'القنبلة': 'bomb',
+  القنبلة: 'bomb',
   closest: 'closest',
   'مين أقرب': 'closest',
   // Signatures — one World each
@@ -53,16 +59,16 @@ const MECHANIC_HEADER_MAP: Record<string, string> = {
   'top-5': 'top-5',
   'أفضل 5': 'top-5',
   combo: 'combo',
-  'الكومبو': 'combo',
+  الكومبو: 'combo',
   marhala: 'marhala',
-  'المرحلة': 'marhala',
+  المرحلة: 'marhala',
   'odd piece': 'odd-piece',
   'odd-piece': 'odd-piece',
   'القطعة الدخيلة': 'odd-piece',
   laqatha: 'laqatha',
-  'القطها': 'laqatha',
+  القطها: 'laqatha',
   ekshifni: 'ekshifni',
-  'اكشفني': 'ekshifni',
+  اكشفني: 'ekshifni',
   'first note': 'first-note',
   'first-note': 'first-note',
   'من أول نغمة': 'first-note',
@@ -74,7 +80,7 @@ const MECHANIC_HEADER_MAP: Record<string, string> = {
   'one-clue': 'one-clue',
   'بدليل واحد': 'one-clue',
   rakkibha: 'rakkibha',
-  'ركّبها': 'rakkibha',
+  ركّبها: 'rakkibha',
 };
 
 const cleanCell = (cell: string): string => cell.replace(/[`*]/g, '').trim();
@@ -219,6 +225,55 @@ export function parseFamilyBlock(
       const modality = (
         typeof item.modality === 'string' ? item.modality : ''
       ).trim();
+      if (
+        item.evidenceType !== undefined &&
+        !FAMILY_EVIDENCE_TYPES.includes(item.evidenceType as FamilyEvidenceType)
+      ) {
+        throw new FamilyResolutionError(
+          'INVALID_FAMILY_EVIDENCE_TYPE',
+          source,
+          `evidenceType on family "${familyKey}" must be none, image or audio`,
+        );
+      }
+      if (
+        item.imageAcquisition !== undefined &&
+        !FAMILY_IMAGE_ACQUISITIONS.includes(
+          item.imageAcquisition as FamilyImageAcquisition,
+        )
+      ) {
+        throw new FamilyResolutionError(
+          'INVALID_FAMILY_IMAGE_ACQUISITION',
+          source,
+          `imageAcquisition on family "${familyKey}" must be retrieve or upload`,
+        );
+      }
+      if (
+        item.closestSliderMode !== undefined &&
+        !['numeric-range', 'between-anchors', 'numeric-references'].includes(
+          String(item.closestSliderMode),
+        )
+      ) {
+        throw new FamilyResolutionError(
+          'INVALID_FAMILY_SLIDER_MODE',
+          source,
+          `closestSliderMode on family "${familyKey}" must be numeric-range, between-anchors or numeric-references`,
+        );
+      }
+      if (
+        item.imagePartCount !== undefined &&
+        (typeof item.imagePartCount !== 'number' ||
+          !Number.isInteger(item.imagePartCount) ||
+          item.imagePartCount < 2 ||
+          item.imagePartCount > 9 ||
+          item.evidenceType !== 'image' ||
+          item.imageAcquisition !== 'upload')
+      ) {
+        throw new FamilyResolutionError(
+          'INVALID_FAMILY_IMAGE_PART_COUNT',
+          source,
+          `imagePartCount on family "${familyKey}" must be 2..9 and requires image evidence with imageAcquisition upload`,
+        );
+      }
 
       const scalability = (
         typeof item.scalability === 'string' ? item.scalability : ''
@@ -247,6 +302,29 @@ export function parseFamilyBlock(
             );
           }
           mechanicFit[mKey] = rating as MechanicFitRating;
+        }
+      }
+
+      let mechanicAngles: Record<string, string> | undefined;
+      if (item.mechanicAngles !== undefined) {
+        const angleRecord = asRecord(item.mechanicAngles);
+        if (!angleRecord) {
+          throw new FamilyResolutionError(
+            'INVALID_MECHANIC_ANGLES',
+            source,
+            `mechanicAngles on family "${familyKey}" must be an object`,
+          );
+        }
+        mechanicAngles = {};
+        for (const [mKey, angle] of Object.entries(angleRecord)) {
+          if (typeof angle !== 'string' || angle.trim().length === 0) {
+            throw new FamilyResolutionError(
+              'INVALID_MECHANIC_ANGLE',
+              source,
+              `mechanicAngles["${mKey}"] on family "${familyKey}" must be a non-empty string`,
+            );
+          }
+          mechanicAngles[mKey] = angle.trim();
         }
       }
 
@@ -322,7 +400,44 @@ export function parseFamilyBlock(
               Boolean((entry as FamilyVariant).brief.trim()) &&
               ((entry as FamilyVariant).prompt === undefined ||
                 (typeof (entry as FamilyVariant).prompt === 'string' &&
-                  Boolean((entry as FamilyVariant).prompt?.trim()))),
+                  Boolean((entry as FamilyVariant).prompt?.trim()))) &&
+              ((entry as FamilyVariant).evidenceType === undefined ||
+                FAMILY_EVIDENCE_TYPES.includes(
+                  (entry as FamilyVariant).evidenceType as FamilyEvidenceType,
+                )) &&
+              ((entry as FamilyVariant).imageAcquisition === undefined ||
+                FAMILY_IMAGE_ACQUISITIONS.includes(
+                  (entry as FamilyVariant)
+                    .imageAcquisition as FamilyImageAcquisition,
+                )) &&
+              ((entry as FamilyVariant).imagePartCount === undefined ||
+                (Number.isInteger((entry as FamilyVariant).imagePartCount) &&
+                  (entry as FamilyVariant).imagePartCount! >= 2 &&
+                  (entry as FamilyVariant).imagePartCount! <= 9 &&
+                  ((entry as FamilyVariant).evidenceType ??
+                    item.evidenceType) === 'image' &&
+                  ((entry as FamilyVariant).imageAcquisition ??
+                    item.imageAcquisition) === 'upload')) &&
+              ((entry as FamilyVariant).closestSliderMode === undefined ||
+                [
+                  'numeric-range',
+                  'between-anchors',
+                  'numeric-references',
+                ].includes(
+                  String((entry as FamilyVariant).closestSliderMode),
+                )) &&
+              ((entry as FamilyVariant).status === undefined ||
+                FAMILY_GENERATION_STATUSES.includes(
+                  (entry as FamilyVariant).status as FamilyGenerationStatus,
+                )) &&
+              ((entry as FamilyVariant).pausedReason === undefined ||
+                typeof (entry as FamilyVariant).pausedReason === 'string') &&
+              ((entry as FamilyVariant).pausedFor === undefined ||
+                (Array.isArray((entry as FamilyVariant).pausedFor) &&
+                  (entry as FamilyVariant).pausedFor?.every(
+                    (mechanic) =>
+                      typeof mechanic === 'string' && Boolean(mechanic.trim()),
+                  ))),
           );
         const keys = valid
           ? (raw as FamilyVariant[]).map((entry) => entry.key)
@@ -331,7 +446,7 @@ export function parseFamilyBlock(
           throw new FamilyResolutionError(
             'INVALID_FAMILY_VARIANTS',
             source,
-            `variants on family "${familyKey}" must be a list of { key, name, brief, prompt? } with unique kebab-case keys`,
+            `variants on family "${familyKey}" must have unique kebab-case keys and valid evidence, slider and pause fields`,
           );
         }
         variants = (raw as FamilyVariant[]).map((entry) => ({
@@ -339,6 +454,25 @@ export function parseFamilyBlock(
           name: entry.name.trim(),
           brief: entry.brief.trim(),
           ...(entry.prompt?.trim() ? { prompt: entry.prompt.trim() } : {}),
+          ...(entry.evidenceType ? { evidenceType: entry.evidenceType } : {}),
+          ...(entry.imageAcquisition
+            ? { imageAcquisition: entry.imageAcquisition }
+            : {}),
+          ...(entry.imagePartCount
+            ? { imagePartCount: entry.imagePartCount }
+            : {}),
+          ...(entry.closestSliderMode
+            ? { closestSliderMode: entry.closestSliderMode }
+            : {}),
+          ...(entry.status ? { status: entry.status } : {}),
+          ...(entry.pausedReason?.trim()
+            ? { pausedReason: entry.pausedReason.trim() }
+            : {}),
+          ...(entry.pausedFor?.length
+            ? {
+                pausedFor: [...entry.pausedFor].map((key) => key.trim()).sort(),
+              }
+            : {}),
         }));
       }
 
@@ -366,8 +500,26 @@ export function parseFamilyBlock(
         scopeKey: context.scopeKey,
         worldKey: context.worldKey,
         ...(modality ? { modality } : {}),
+        ...(item.evidenceType
+          ? { evidenceType: item.evidenceType as FamilyEvidenceType }
+          : {}),
+        ...(item.imageAcquisition
+          ? {
+              imageAcquisition: item.imageAcquisition as FamilyImageAcquisition,
+            }
+          : {}),
+        ...(item.imagePartCount
+          ? { imagePartCount: item.imagePartCount as number }
+          : {}),
+        ...(item.closestSliderMode
+          ? {
+              closestSliderMode: item.closestSliderMode as
+                'numeric-range' | 'between-anchors' | 'numeric-references',
+            }
+          : {}),
         ...(scalability ? { scalability } : {}),
         ...(mechanicFit ? { mechanicFit } : {}),
+        ...(mechanicAngles ? { mechanicAngles } : {}),
         ...(answerModes ? { answerModes } : {}),
         ...(status ? { status } : {}),
         ...(pausedReason ? { pausedReason } : {}),
@@ -396,6 +548,10 @@ export function computeFamilyCatalogDigest(
     scopeKey: f.scopeKey,
     worldKey: f.worldKey,
     modality: f.modality ?? null,
+    ...(f.evidenceType ? { evidenceType: f.evidenceType } : {}),
+    ...(f.imageAcquisition ? { imageAcquisition: f.imageAcquisition } : {}),
+    ...(f.imagePartCount ? { imagePartCount: f.imagePartCount } : {}),
+    ...(f.closestSliderMode ? { closestSliderMode: f.closestSliderMode } : {}),
     scalability: f.scalability ?? null,
     mechanicFit: f.mechanicFit ?? null,
     answerModes: f.answerModes ?? null,
@@ -740,6 +896,96 @@ export function assertFamilyCatalogParity(
 }
 
 /**
+ * The Scope's `pictureSubject`, if its family block declares one. Validated
+ * strictly: a misspelt realm would silently send a game Scope back to
+ * real-world photographs, which is the failure this field exists to stop.
+ */
+export function parsePictureSubject(
+  text: string,
+  source: string,
+): CatalogPictureSubject | undefined {
+  FAMILY_BLOCK.lastIndex = 0;
+  let found: CatalogPictureSubject | undefined;
+  for (const match of text.matchAll(FAMILY_BLOCK)) {
+    let record: Record<string, unknown> | undefined;
+    try {
+      record = asRecord(JSON.parse(match[1].trim()));
+    } catch {
+      // A malformed block is reported by parseFamilyBlock, with its detail.
+      continue;
+    }
+    const value = record?.pictureSubject;
+    if (value === undefined) continue;
+    const subject = asRecord(value);
+    const title =
+      typeof subject?.title === 'string' ? subject.title.trim() : '';
+    const text = (key: string) =>
+      typeof subject?.[key] === 'string' ? (subject[key] as string).trim() : '';
+    const titleAr = text('titleAr');
+    const example = text('example');
+    const realWorldExample = text('realWorldExample');
+    if (!subject || subject.realm !== 'in-game' || !title) {
+      throw new FamilyResolutionError(
+        'INVALID_PICTURE_SUBJECT',
+        source,
+        'pictureSubject must be { "realm": "in-game", "title": "<game>" }',
+      );
+    }
+    const unpicturable = parseUnpicturable(subject.unpicturable, source);
+    if (found) {
+      throw new FamilyResolutionError(
+        'DUPLICATE_PICTURE_SUBJECT',
+        source,
+        'pictureSubject is declared more than once',
+      );
+    }
+    found = {
+      realm: 'in-game',
+      title,
+      ...(titleAr ? { titleAr } : {}),
+      ...(example ? { example } : {}),
+      ...(realWorldExample ? { realWorldExample } : {}),
+      ...(unpicturable ? { unpicturable } : {}),
+    };
+  }
+  return found;
+}
+
+/**
+ * `pictureSubject.unpicturable`, read strictly: a bar the screen cannot match
+ * (no terms) or cannot explain (no reason) would be a silent no-op.
+ */
+function parseUnpicturable(
+  value: unknown,
+  source: string,
+): CatalogUnpicturableKind[] | undefined {
+  if (value === undefined) return undefined;
+  const invalid = () =>
+    new FamilyResolutionError(
+      'INVALID_PICTURE_SUBJECT',
+      source,
+      'pictureSubject.unpicturable must be a list of { "kind", "terms": [..], "reason", "instead"? }',
+    );
+  if (!Array.isArray(value) || value.length === 0) throw invalid();
+  return value.map((entry) => {
+    const record = asRecord(entry);
+    const str = (key: string) =>
+      typeof record?.[key] === 'string' ? (record[key] as string).trim() : '';
+    const terms = Array.isArray(record?.terms)
+      ? (record.terms as unknown[])
+          .filter((term): term is string => typeof term === 'string')
+          .map((term) => term.trim())
+          .filter(Boolean)
+      : [];
+    const kind = str('kind');
+    const reason = str('reason');
+    const instead = str('instead');
+    if (!record || !kind || !reason || !terms.length) throw invalid();
+    return { kind, terms, reason, ...(instead ? { instead } : {}) };
+  });
+}
+
+/**
  * Resolves the canonical family catalog across provided document sections.
  *
  * Scans Scope-layer sections (`scope`, `knowledge`) for structured blocks.
@@ -756,9 +1002,23 @@ export function resolveCanonicalFamilies(
   const structuredSources: string[] = [];
   const seenKeys = new Map<string, string>();
 
+  let pictureSubject: CatalogPictureSubject | undefined;
+
   for (const section of sections) {
     const parsed = parseFamilyBlock(section.text, section.source, context);
     if (!parsed.length) continue;
+
+    const declared = parsePictureSubject(section.text, section.source);
+    if (declared) {
+      if (pictureSubject) {
+        throw new FamilyResolutionError(
+          'DUPLICATE_PICTURE_SUBJECT',
+          section.source,
+          'pictureSubject is declared in more than one source',
+        );
+      }
+      pictureSubject = declared;
+    }
 
     structuredSources.push(section.source);
     for (const fam of parsed) {
@@ -787,6 +1047,7 @@ export function resolveCanonicalFamilies(
     families,
     digest,
     structuredSources,
+    ...(pictureSubject ? { pictureSubject } : {}),
   };
 
   if (!options?.skipParityCheck && catalog.families.length > 0) {

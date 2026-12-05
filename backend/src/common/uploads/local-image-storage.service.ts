@@ -36,8 +36,8 @@ export interface SaveContentAddressedImageOptions {
    * the delete guard protects, so a stored shared file can never be deleted.
    */
   filenamePrefix: ContentAddressedPrefix;
-  extension: '.jpg' | '.png' | '.webp';
-  mimetype: 'image/jpeg' | 'image/png' | 'image/webp';
+  extension: '.jpg' | '.png' | '.webp' | '.mp3';
+  mimetype: 'image/jpeg' | 'image/png' | 'image/webp' | 'audio/mpeg';
   /**
    * Refuse to store when the object-storage mirror is off. A host with an
    * ephemeral disk would otherwise hand back a URL that dies on restart.
@@ -86,11 +86,14 @@ export type ContentAddressedPrefix =
  * extension — so no legacy timestamped or UUID name can satisfy it.
  */
 const CONTENT_ADDRESSED_FILENAME = new RegExp(
-  `(^|[\\\\/])(${CONTENT_ADDRESSED_PREFIXES.join('|')})-[0-9a-f]{64}\\.(jpg|png|webp)$`,
+  `(^|[\\\\/])(${CONTENT_ADDRESSED_PREFIXES.join('|')})-[0-9a-f]{64}\\.(jpg|png|webp|mp3)$`,
 );
 
-export const isContentAddressedImagePath = (path: string): boolean =>
+export const isContentAddressedMediaPath = (path: string): boolean =>
   CONTENT_ADDRESSED_FILENAME.test(path);
+
+/** Kept for callers compiled against the former image-only helper. */
+export const isContentAddressedImagePath = isContentAddressedMediaPath;
 
 /** The content type of a stored asset, by the extension it was saved under. */
 const STORED_MIMETYPES: Record<string, string> = {
@@ -99,6 +102,7 @@ const STORED_MIMETYPES: Record<string, string> = {
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
+  '.mp3': 'audio/mpeg',
 };
 
 const mimetypeOf = (relativePath: string): string =>
@@ -280,7 +284,7 @@ export class LocalImageStorageService {
   async delete(file?: Pick<StoredLocalImage, 'path'>): Promise<void> {
     if (!file?.path) return;
     // Shared, content-addressed files outlive any one record that uses them.
-    if (isContentAddressedImagePath(file.path)) return;
+    if (isContentAddressedMediaPath(file.path)) return;
 
     const uploadsRoot = this.getUploadsRoot();
     const relativePath = file.path.replace(/^\/?uploads[\\/]/, '');
@@ -318,10 +322,12 @@ export class LocalImageStorageService {
    * built from URLs renders blank where its pictures should be. Only bytes
    * inlined into the drawing come out visible.
    *
-   * Local only, and null when the file is not on this instance. Object
-   * storage is write-only through `MediaObjectStorage`, and a picture that
-   * cannot be read here must leave the drawing in its no-picture form rather
-   * than fail the composition.
+   * This instance's disk first, then the bucket. A picture ingested on one
+   * machine — an import run from a laptop, or a previous deploy of this
+   * service — is not on the disk serving the request, so the bucket is what
+   * makes the bytes reachable at all. Null when neither holds it; the caller
+   * decides whether a missing picture leaves the drawing in its no-picture
+   * form or fails the composition.
    */
   async readByUrl(
     url: string,
@@ -342,8 +348,11 @@ export class LocalImageStorageService {
     // confirms the resolved path never leaves the uploads root.
     if (!resolve(absolute).startsWith(resolve(root))) return null;
     const bytes = await readFile(absolute).catch(() => null);
-    if (!bytes?.length) return null;
-    return { bytes, mimetype: mimetypeOf(relative) };
+    if (bytes?.length) return { bytes, mimetype: mimetypeOf(relative) };
+    if (!this.objectStorage.enabled) return null;
+    const mirrored = await this.objectStorage.get(relative);
+    if (!mirrored?.bytes?.length) return null;
+    return { bytes: mirrored.bytes, mimetype: mimetypeOf(relative) };
   }
 
   private getUploadsRoot(): string {

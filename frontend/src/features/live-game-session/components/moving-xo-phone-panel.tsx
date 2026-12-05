@@ -32,6 +32,7 @@ import {
 import type { GameplayRuntimeSnapshot } from "../model";
 import { MovingXoBoard } from "./moving-xo-board";
 import { MovingXoQuestion } from "./moving-xo-question";
+import { WatchOnly } from "./watch-only";
 
 const ANSWER_COMMAND = "submit-moving-xo-answer";
 const PLACE_COMMAND = "place-moving-xo-mark";
@@ -67,7 +68,7 @@ export function MovingXoPhonePanel({
     runtime.availableActions.includes(`mode:${command}`);
   // The server offers the commands to the whole active team; of those phones,
   // only the one holding the turn (lobby captain or rotation) acts. The rest
-  // of the team coaches it.
+  // of the team sees the same screen, locked (WatchOnly).
   const mayAnswer =
     phase === "answering" && can(ANSWER_COMMAND) && view.isAssignedActor;
   const mayPlace =
@@ -171,80 +172,81 @@ export function MovingXoPhonePanel({
       <ScopeTab name={scopeName} compact />
       {phase === "question-pending" && <PendingPhone />}
 
-      {phase === "answering" && view.question && mayAnswer && (
-        <div className="flex min-h-0 flex-1 flex-col gap-3.5">
-          <div className="flex items-center justify-between gap-2.5">
-            <span className="text-small font-bold text-brand-plum">
-              جاوبوا صح عشان تلعبون حركتكم
-            </span>
-            {timer}
-          </div>
-          <MovingXoQuestion
-            compact
-            question={view.question}
-            showOptions={false}
-          />
-          {sending === "answer" ? (
-            <SentState label="وصلت إجابتكم" />
-          ) : view.question.answerMode === "match" ? (
-            <form
-              onSubmit={submitText}
-              className="flex min-h-0 flex-1 flex-col"
-              data-testid="moving-xo-answer-form"
-            >
-              <MobileActionArea className="gap-3">
-                <div className="flex flex-col gap-1.5">
-                  <label
-                    htmlFor="moving-xo-answer"
-                    className="text-body font-bold text-[hsl(var(--brand-navy))]"
+      {phase === "answering" && view.question && (mayAnswer || coaching) && (
+        <WatchOnly
+          when={coaching}
+          holderName={holderName}
+          testId="moving-xo-phone-coaching"
+        >
+          <div className="flex min-h-0 flex-1 flex-col gap-3.5">
+            <div className="flex items-center justify-between gap-2.5">
+              <span className="text-small font-bold text-brand-plum">
+                جاوبوا صح عشان تلعبون حركتكم
+              </span>
+              {timer}
+            </div>
+            <MovingXoQuestion
+              compact
+              question={view.question}
+              showOptions={false}
+            />
+            {sending === "answer" ? (
+              <SentState label="وصلت إجابتكم" />
+            ) : view.question.answerMode === "match" ? (
+              <form
+                onSubmit={submitText}
+                className="flex min-h-0 flex-1 flex-col"
+                data-testid="moving-xo-answer-form"
+              >
+                <MobileActionArea className="gap-3">
+                  <div className="flex flex-col gap-1.5">
+                    <label
+                      htmlFor="moving-xo-answer"
+                      className="text-body font-bold text-[hsl(var(--brand-navy))]"
+                    >
+                      إجابتكم
+                    </label>
+                    <input
+                      id="moving-xo-answer"
+                      ref={answerInput}
+                      type="text"
+                      value={answer}
+                      onChange={(event) => setAnswer(event.target.value)}
+                      aria-label="الإجابة"
+                      autoComplete="off"
+                      enterKeyHint="send"
+                      className="min-h-[60px] rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-center text-h3 font-bold text-[hsl(var(--brand-navy))] outline-none focus-visible:border-[hsl(var(--brand-gold))] focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))]"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={!answer.trim() || !live || Boolean(sending)}
+                    className={GOLD_ACTION}
+                    data-testid="moving-xo-answer-submit"
                   >
-                    إجابتكم
-                  </label>
-                  <input
-                    id="moving-xo-answer"
-                    ref={answerInput}
-                    type="text"
-                    value={answer}
-                    onChange={(event) => setAnswer(event.target.value)}
-                    aria-label="الإجابة"
-                    autoComplete="off"
-                    enterKeyHint="send"
-                    className="min-h-[60px] rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-center text-h3 font-bold text-[hsl(var(--brand-navy))] outline-none focus-visible:border-[hsl(var(--brand-gold))] focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))]"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={!answer.trim() || !live || Boolean(sending)}
-                  className={GOLD_ACTION}
-                  data-testid="moving-xo-answer-submit"
-                >
-                  إرسال الإجابة
-                </button>
+                    إرسال الإجابة
+                  </button>
+                </MobileActionArea>
+              </form>
+            ) : (
+              <MobileActionArea className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {view.question.options.map((option) => (
+                  <AnswerOption
+                    key={option.id}
+                    disabled={!live || Boolean(sending)}
+                    onClick={() => submitOption(option.id)}
+                  >
+                    <BidiText>{authoredText(option.label)}</BidiText>
+                  </AnswerOption>
+                ))}
               </MobileActionArea>
-            </form>
-          ) : (
-            <MobileActionArea className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {view.question.options.map((option) => (
-                <AnswerOption
-                  key={option.id}
-                  disabled={!live || Boolean(sending)}
-                  onClick={() => submitOption(option.id)}
-                >
-                  <BidiText>{authoredText(option.label)}</BidiText>
-                </AnswerOption>
-              ))}
-            </MobileActionArea>
-          )}
-        </div>
+            )}
+          </div>
+        </WatchOnly>
       )}
 
-      {phase === "answering" && !mayAnswer && (
-        <WaitingPhone
-          testId={coaching ? "moving-xo-phone-coaching" : undefined}
-          title={coaching ? "دوركم، ساعدوا زميلكم" : `دور ${otherTeam}`}
-          body={coaching ? undefined : "شوفوا اللغز على الشاشة."}
-          {...(coaching ? { decides: holderName } : {})}
-        >
+      {phase === "answering" && !mayAnswer && !coaching && (
+        <WaitingPhone title={`دور ${otherTeam}`} body="شوفوا اللغز على الشاشة.">
           {view.question && (
             <MovingXoQuestion
               compact
@@ -255,59 +257,63 @@ export function MovingXoPhonePanel({
         </WaitingPhone>
       )}
 
-      {phase === "placement" && mayPlace && (
-        <div className="flex min-h-0 flex-1 flex-col items-center gap-3.5">
-          <div className="flex w-full items-center justify-between gap-2.5">
-            <span className="inline-flex min-h-8 -rotate-3 items-center rounded-[10px] border-[3px] border-brand-navy bg-sem-success px-3 text-small font-extrabold text-foreground">
-              جاوبتوا صح
-            </span>
-            {timer}
-          </div>
-          <h1 className="text-center font-display text-h3 font-black text-[hsl(var(--brand-navy))]">
-            اختاروا خانتكم
-          </h1>
-          <MovingXoBoard
-            compact
-            board={view.board}
-            teams={teams}
-            legalCells={view.legalCells}
-            {...(movingCell !== undefined ? { expiringCell: movingCell } : {})}
-            {...(chosen !== undefined ? { selectedCell: chosen } : {})}
-            {...(ownSymbol ? { selectedSymbol: ownSymbol } : {})}
-            // One tap is the move. A confirm step cost a placement window that
-            // is only seconds long, and playtests found nobody wanted it.
-            onPlace={(cell) => {
-              setPicked(cell);
-              place(cell);
-            }}
-            disabled={!live || Boolean(sending)}
-          />
-          <p className="text-center text-small leading-prose text-brand-plum">
-            {view.decisivePhase
-              ? "الحسم: كل علامة تحطونها تبقى في مكانها."
-              : movingCell !== undefined
-              ? "معكم 3 علامات، فالباهتة بتنتقل للخانة اللي تختارونها."
-              : "اضغطوا على خانة من الخانات الذهبية."}
-          </p>
-          {sending === "placement" && (
-            <p
-              role="status"
-              data-testid="moving-xo-placement-pending"
-              className="mt-auto flex min-h-[62px] items-center justify-center gap-2 text-small font-bold text-brand-slate"
-            >
-              <Loader2 className="size-4 animate-spin" aria-hidden />
-              نحط علامتكم…
+      {phase === "placement" && (mayPlace || coaching) && (
+        <WatchOnly
+          when={coaching}
+          holderName={holderName}
+          testId="moving-xo-phone-coaching"
+        >
+          <div className="flex min-h-0 flex-1 flex-col items-center gap-3.5">
+            <div className="flex w-full items-center justify-between gap-2.5">
+              <span className="inline-flex min-h-8 -rotate-3 items-center rounded-[10px] border-[3px] border-brand-navy bg-sem-success px-3 text-small font-extrabold text-foreground">
+                جاوبتوا صح
+              </span>
+              {timer}
+            </div>
+            <h1 className="text-center font-display text-h3 font-black text-[hsl(var(--brand-navy))]">
+              اختاروا خانتكم
+            </h1>
+            <MovingXoBoard
+              compact
+              board={view.board}
+              teams={teams}
+              legalCells={view.legalCells}
+              {...(movingCell !== undefined ? { expiringCell: movingCell } : {})}
+              {...(chosen !== undefined ? { selectedCell: chosen } : {})}
+              {...(ownSymbol ? { selectedSymbol: ownSymbol } : {})}
+              // One tap is the move. A confirm step cost a placement window that
+              // is only seconds long, and playtests found nobody wanted it.
+              onPlace={(cell) => {
+                setPicked(cell);
+                place(cell);
+              }}
+              disabled={!live || Boolean(sending)}
+            />
+            <p className="text-center text-small leading-prose text-brand-plum">
+              {view.decisivePhase
+                ? "الحسم: كل علامة تحطونها تبقى في مكانها."
+                : movingCell !== undefined
+                ? "معكم 3 علامات، فالباهتة بتنتقل للخانة اللي تختارونها."
+                : "اضغطوا على خانة من الخانات الذهبية."}
             </p>
-          )}
-        </div>
+            {sending === "placement" && (
+              <p
+                role="status"
+                data-testid="moving-xo-placement-pending"
+                className="mt-auto flex min-h-[62px] items-center justify-center gap-2 text-small font-bold text-brand-slate"
+              >
+                <Loader2 className="size-4 animate-spin" aria-hidden />
+                نحط علامتكم…
+              </p>
+            )}
+          </div>
+        </WatchOnly>
       )}
 
-      {phase === "placement" && !mayPlace && (
+      {phase === "placement" && !mayPlace && !coaching && (
         <WaitingPhone
-          testId={coaching ? "moving-xo-phone-coaching" : undefined}
-          title={coaching ? "اختاروا خانتكم" : `${otherTeam} يختار خانته`}
-          body={coaching ? undefined : "اللوحة تتحدث أول ما يختارون خانتهم."}
-          {...(coaching ? { decides: holderName } : {})}
+          title={`${otherTeam} يختار خانته`}
+          body="اللوحة تتحدث أول ما يختارون خانتهم."
         >
           <MovingXoBoard
             compact
@@ -373,14 +379,11 @@ function SentState({ label }: { label: string }) {
 function WaitingPhone({
   title,
   body,
-  decides,
   children,
   testId = "moving-xo-phone-waiting",
 }: {
   title: string;
   body?: string;
-  /** The teammate who decides this turn, on a teammate's read-only screen. */
-  decides?: string;
   children?: React.ReactNode;
   testId?: string;
 }) {
@@ -396,14 +399,6 @@ function WaitingPhone({
       {body && (
         <p className="text-center text-small font-semibold leading-prose text-brand-slate">
           {body}
-        </p>
-      )}
-      {decides && (
-        <p
-          data-testid="moving-xo-phone-decides"
-          className="rounded-[14px] border-2 border-dashed border-brand-dash bg-brand-lavender px-3.5 py-3 text-center text-body font-bold text-brand-plum"
-        >
-          القرار عند <BidiText>{decides}</BidiText>
         </p>
       )}
     </div>

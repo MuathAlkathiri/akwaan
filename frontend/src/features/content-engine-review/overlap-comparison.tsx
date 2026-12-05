@@ -197,7 +197,7 @@ export function OverlapComparison({
 
   return (
     <>
-      <p className="mb-3 text-caption leading-prose text-amber-950">
+      <p className="mb-3 text-caption leading-prose text-brand-bronze">
         {proven
           ? "رصد النظام تطابقاً مؤكداً؛ هذا التكرار يمنع الاعتماد."
           : requirement.reasonCode === "UNCERTAIN_FACTUAL_RELATIONSHIP"
@@ -215,7 +215,7 @@ export function OverlapComparison({
       </p>
       {!proven &&
         requirement.reasonCode !== "UNSUPPORTED_MECHANIC_COMPARISON" && (
-          <p className="mb-3 text-caption text-amber-950">
+          <p className="mb-3 text-caption text-brand-bronze">
             هذا تحذير يتطلب مراجعة بشرية، وليس تكراراً مؤكداً.
           </p>
         )}

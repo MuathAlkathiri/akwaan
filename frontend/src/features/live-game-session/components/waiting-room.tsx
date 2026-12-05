@@ -16,6 +16,7 @@ import {
   createJoinAccess,
   getJoinAccess,
   removeLiveParticipant,
+  renameTeam,
   setTeamCaptain,
 } from "../api/live-session-api";
 import {
@@ -23,6 +24,7 @@ import {
   useLiveSessionCommands,
 } from "../hooks/live-session-context";
 import { PlayerCharacterIcon } from "./player-characters";
+import { TeamNameEditor } from "./team-name-editor";
 
 /**
  * The room everybody sits in before the first challenge.
@@ -120,6 +122,17 @@ export function WaitingRoom() {
     onError: (error) =>
       setFailure(getApiErrorMessage(error, "ما قدرنا نغيّر القائد.")),
   });
+  const rename = useMutation({
+    mutationFn: (input: { teamId: string; name: string }) =>
+      renameTeam(
+        snapshot!.sessionId,
+        input.teamId,
+        input.name,
+        snapshot!.revision,
+      ),
+    onError: (error) =>
+      setFailure(getApiErrorMessage(error, "ما قدرنا نغيّر اسم الفريق.")),
+  });
   const remove = useMutation({
     mutationFn: (participantId: string) =>
       removeLiveParticipant(
@@ -150,6 +163,7 @@ export function WaitingRoom() {
     connection !== "connected" ||
     move.isPending ||
     captain.isPending ||
+    rename.isPending ||
     splitting;
   /** A captain who has since left the side reads as no captain. */
   const captainOf = (teamId: string) => {
@@ -320,15 +334,23 @@ export function WaitingRoom() {
                   <div className="flex items-center justify-between gap-4">
                     {/* The side's colour is a dot beside its name and nothing
                       else: never a band, a wash or a border. */}
-                    <h2 className="inline-flex items-center gap-3 font-display text-h2 font-extrabold text-[hsl(var(--brand-navy))]">
+                    <h2 className="inline-flex min-w-0 items-center gap-3 font-display text-h2 font-extrabold text-[hsl(var(--brand-navy))]">
                       <span
                         aria-hidden
                         className={cn(
-                          "size-[18px] rounded-full border-2 border-[hsl(var(--brand-navy))]",
+                          "size-[18px] shrink-0 rounded-full border-2 border-[hsl(var(--brand-navy))]",
                           team.identity.dot,
                         )}
                       />
-                      {team.name}
+                      <TeamNameEditor
+                        teamId={team.id}
+                        name={team.name}
+                        disabled={busy}
+                        onRename={(name) => {
+                          setFailure(undefined);
+                          rename.mutate({ teamId: team.id, name });
+                        }}
+                      />
                     </h2>
                     {side.length > 0 && (
                       <span className="text-lead font-bold text-brand-slate">

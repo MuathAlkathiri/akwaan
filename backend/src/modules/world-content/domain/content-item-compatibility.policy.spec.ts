@@ -1314,6 +1314,91 @@ describe('ContentItemCompatibilityPolicy (roadmap 12-15)', () => {
     });
   });
 
+  describe('المرحلة multiple-choice transition', () => {
+    const marhalaType = () =>
+      challengeType({
+        id: 'challenge-marhala',
+        slug: 'marhala',
+        family: ChallengeFamily.SIGNATURE,
+        answerMode: ChallengeAnswerMode.MATCH,
+      });
+    const bombType = () =>
+      challengeType({
+        id: 'challenge-bomb',
+        slug: 'bomb',
+        family: ChallengeFamily.COOP,
+        answerMode: ChallengeAnswerMode.MATCH,
+      });
+    const options = (count: number) =>
+      ['ليون', 'باريس', 'مدريد', 'روما', 'برلين']
+        .slice(0, count)
+        .map((ar, index) => ({ id: 'abcde'[index], label: { ar } }));
+    const mcItem = (typeId: string, count: number, extra = {}) =>
+      contentItem({
+        compatibleChallengeTypeIds: [typeId],
+        answerPayload: {
+          mode: ChallengeAnswerMode.MULTIPLE_CHOICE,
+          options: options(count),
+          correctOptionId: 'a',
+        },
+        mechanicPayload: { marhalaDifficulty: 'easy' },
+        ...extra,
+      });
+
+    it('المرحلة multiple-choice item with 3 options gives MARHALA_ITEM_CHOICES_INVALID', () => {
+      const result = codes({
+        item: mcItem('challenge-marhala', 3),
+        challengeTypes: typeMap(marhalaType()),
+      });
+      expect(result).toContain('MARHALA_ITEM_CHOICES_INVALID');
+      expect(result).not.toContain(
+        'ANSWER_PAYLOAD_INCOMPATIBLE_WITH_CHALLENGE',
+      );
+    });
+
+    it('accepts a المرحلة multiple-choice item with four options', () => {
+      expect(
+        codes({
+          item: mcItem('challenge-marhala', 4),
+          challengeTypes: typeMap(marhalaType()),
+        }),
+      ).toEqual([]);
+    });
+
+    it('refuses a المرحلة multiple-choice item with a duplicate label', () => {
+      const item = mcItem('challenge-marhala', 4);
+      (item.answerPayload as any).options[1].label.ar = 'ليـون ';
+      expect(codes({ item, challengeTypes: typeMap(marhalaType()) })).toContain(
+        'MARHALA_ITEM_CHOICES_INVALID',
+      );
+    });
+
+    it('المرحلة match item is still valid during the transition', () => {
+      expect(
+        codes({
+          item: contentItem({
+            compatibleChallengeTypeIds: ['challenge-marhala'],
+            answerPayload: {
+              mode: ChallengeAnswerMode.MATCH,
+              acceptedAnswers: ['ماريو'],
+            },
+            mechanicPayload: { marhalaDifficulty: 'easy' },
+          }),
+          challengeTypes: typeMap(marhalaType()),
+        }),
+      ).toEqual([]);
+    });
+
+    it('a Bomb challenge still refuses a multiple-choice item', () => {
+      expect(
+        codes({
+          item: mcItem('challenge-bomb', 4, { mechanicPayload: undefined }),
+          challengeTypes: typeMap(bombType()),
+        }),
+      ).toContain('ANSWER_PAYLOAD_INCOMPATIBLE_WITH_CHALLENGE');
+    });
+  });
+
   describe('First Note content', () => {
     const firstNoteType = () =>
       challengeType({

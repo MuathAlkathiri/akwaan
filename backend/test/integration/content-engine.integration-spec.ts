@@ -383,6 +383,125 @@ describe('Content Engine foundation (roadmap §30, Phase 1a)', () => {
     });
   });
 
+  describe('lease recovery after a dead instance', () => {
+    it('resumes a lapsed lease on exactly one of two racing instances, and never a queued or live job', async () => {
+      const dead = await jobs.submit(request());
+      const queued = await jobs.submit(request({ contextRevision: 'v2' }));
+      const live = await jobs.submit(request({ contextRevision: 'v3' }));
+      const deadLease = await jobs.leaseById({
+        jobId: dead.jobId,
+        owner: 'instance-gone',
+        leaseMs: -1,
+      });
+      await jobs.leaseById({ jobId: live.jobId, owner: 'instance-alive' });
+
+      const lapsed = await jobs.findExpiredLeases();
+      expect(lapsed.map((job) => job.jobId)).toEqual([dead.jobId]);
+
+      const [a, b] = await Promise.all([
+        jobs.leaseById({
+          jobId: dead.jobId,
+          owner: 'recovery:a',
+          requireExpiredLease: true,
+        }),
+        jobs.leaseById({
+          jobId: dead.jobId,
+          owner: 'recovery:b',
+          requireExpiredLease: true,
+        }),
+      ]);
+      const winners = [a, b].filter(Boolean);
+      expect(winners).toHaveLength(1);
+      expect(winners[0]!.leaseEpoch).toBeGreaterThan(deadLease!.leaseEpoch);
+      // The dead holder is fenced out of every write.
+      expect(await jobs.holdsLease(dead.jobId, deadLease!.leaseEpoch)).toBe(
+        false,
+      );
+
+      for (const jobId of [queued.jobId, live.jobId]) {
+        await expect(
+          jobs.leaseById({
+            jobId,
+            owner: 'recovery:a',
+            requireExpiredLease: true,
+          }),
+        ).resolves.toBeNull();
+      }
+      expect((await jobs.findById(queued.jobId))!.status).toBe('queued');
+    });
+
+    it('settles a lapsed lease once, and not one a holder renewed', async () => {
+      const { jobId } = await jobs.submit(request());
+      const held = await jobs.leaseById({
+        jobId,
+        owner: 'instance-gone',
+        leaseMs: -1,
+      });
+      const [first, second] = await Promise.all([
+        jobs.settleExpiredLease({
+          jobId,
+          leaseEpoch: held!.leaseEpoch,
+          status: 'failed',
+          lastError: 'gone',
+        }),
+        jobs.settleExpiredLease({
+          jobId,
+          leaseEpoch: held!.leaseEpoch,
+          status: 'failed',
+          lastError: 'gone',
+        }),
+      ]);
+      expect([first, second].filter(Boolean)).toHaveLength(1);
+      expect((await jobs.findById(jobId))!.status).toBe('failed');
+
+      const other = await jobs.submit(request({ contextRevision: 'v2' }));
+      const renewed = await jobs.leaseById({
+        jobId: other.jobId,
+        owner: 'instance-alive',
+      });
+      await expect(
+        jobs.settleExpiredLease({
+          jobId: other.jobId,
+          leaseEpoch: renewed!.leaseEpoch,
+          status: 'failed',
+        }),
+      ).resolves.toBe(false);
+    });
+
+    it('reclaims only the lapsed job’s stranded reservation', async () => {
+      const dead = await jobs.submit(request());
+      const live = await jobs.submit(request({ contextRevision: 'v2' }));
+      await jobs.leaseById({
+        jobId: dead.jobId,
+        owner: 'instance-gone',
+        leaseMs: -1,
+      });
+      await jobs.leaseById({ jobId: live.jobId, owner: 'instance-alive' });
+      for (const jobId of [dead.jobId, live.jobId]) {
+        await budget.reserve({
+          reservationId: `${jobId}:generation:1`,
+          jobId,
+          stage: 'generation',
+          provider: 'fake',
+          model: 'fake-model',
+          expected: { promptTokens: 1000, maxOutputTokens: 0 },
+        });
+      }
+
+      await expect(
+        budget.reclaimStaleReservations({ staleAfterMs: 0, jobId: dead.jobId }),
+      ).resolves.toBe(1);
+      const entries = await database
+        .collection('engine_cost_ledger')
+        .find({})
+        .toArray();
+      const statusOf = (jobId: string) =>
+        entries.find((entry) => entry.jobId === jobId)?.status;
+      expect(statusOf(dead.jobId)).toBe('orphaned');
+      expect(statusOf(live.jobId)).toBe('reserved');
+    });
+  });
+
   describe('cancellation', () => {
     it('stops an unclaimed job immediately', async () => {
       const { jobId } = await jobs.submit(request());

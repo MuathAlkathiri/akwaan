@@ -20,14 +20,12 @@ import {
   estimateGenerationPromptTokens,
 } from './candidate-generator.service';
 import { EngineJobAdminService } from './engine-job-admin.service';
+import { QUALITY_JUDGE_MAX_OUTPUT_TOKENS } from './quality-judge.service';
 
 // Other admin contract tests isolate authoring and budget behavior from MongoDB.
 beforeEach(() => {
   jest
-    .spyOn(
-      EngineJobAdminService.prototype as any,
-      'historicalInventoryGap',
-    )
+    .spyOn(EngineJobAdminService.prototype as any, 'historicalInventoryGap')
     .mockResolvedValue(null);
 });
 afterEach(() => jest.restoreAllMocks());
@@ -353,6 +351,105 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
   );
 
   describe('Authoring options discovery (options())', () => {
+    it('resolves aliased runtime Worlds and Scopes by the runtime alias rules', async () => {
+      const config = makeConfig();
+      const authoringContexts = new AuthoringContextService(config);
+      const runtimeWorlds = [
+        {
+          _id: 'w-anime',
+          slug: 'world-1785615381449',
+          name: 'عالم الانمي',
+          status: WorldContentStatus.ACTIVE,
+        },
+        {
+          _id: 'w-football',
+          slug: 'test',
+          name: 'كرة القدم',
+          status: WorldContentStatus.ACTIVE,
+        },
+        {
+          _id: 'w-vg',
+          slug: 'world-1785784447249',
+          name: 'الألعاب',
+          status: WorldContentStatus.ACTIVE,
+        },
+      ];
+      const scope = (
+        id: string,
+        worldId: string,
+        slug: string,
+        name: string,
+      ) => ({
+        _id: id,
+        worldId,
+        slug,
+        name,
+        status: WorldContentStatus.ACTIVE,
+        excludedChallengeTypeIds: [],
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
+      const runtimeScopes = [
+        scope('s-naruto', 'w-anime', 'scope-1785880972070', 'ناروتو'),
+        scope('s-saudi', 'w-football', 'scope-1785790461277', 'الدوري السعودي'),
+        // Overwatch's runtime slug; GTA has its own Scope with slug `gta`.
+        scope('s-ow', 'w-vg', 'scope-1785881026837', 'Overwatch'),
+        scope('s-gta', 'w-vg', 'gta', 'GTA'),
+      ];
+      const service = new EngineJobAdminService(
+        {} as never,
+        {} as never,
+        {
+          snapshot: jest.fn(async () => budgetSnapshot),
+          estimate: jest.fn(() => 1_000),
+        } as never,
+        authoringContexts,
+        {} as never,
+        config,
+        { list: jest.fn(async () => runtimeWorlds) } as never,
+        { list: jest.fn(async () => runtimeScopes) } as never,
+        { list: jest.fn(async () => []) } as never,
+        { list: jest.fn(async () => []) } as never,
+      );
+
+      const options = await service.options();
+      const world = (key: string) =>
+        options.worlds.find((w) => w.worldKey === key)!;
+      const scopeOf = (worldKey: string, scopeKey: string) =>
+        world(worldKey).scopes.find((s) => s.scopeKey === scopeKey)!;
+
+      expect(world('anime')).toMatchObject({
+        name: 'عالم الانمي',
+        runtimeWorldId: 'w-anime',
+        runtimeTargetResolved: true,
+      });
+      expect(world('football')).toMatchObject({
+        name: 'كرة القدم',
+        runtimeWorldId: 'w-football',
+        runtimeTargetResolved: true,
+      });
+      expect(scopeOf('anime', 'naruto')).toMatchObject({
+        name: 'ناروتو',
+        runtimeScopeId: 's-naruto',
+        runtimeTargetResolved: true,
+      });
+      expect(scopeOf('football', 'saudi-league')).toMatchObject({
+        name: 'الدوري السعودي',
+        runtimeScopeId: 's-saudi',
+        runtimeTargetResolved: true,
+      });
+      expect(scopeOf('video-games', 'gta')).toMatchObject({
+        name: 'GTA',
+        runtimeScopeId: 's-gta',
+        runtimeTargetResolved: true,
+      });
+      expect(scopeOf('video-games', 'overwatch')).toMatchObject({
+        name: 'Overwatch',
+        runtimeScopeId: 's-ow',
+        runtimeTargetResolved: true,
+      });
+    });
+
     it('derives eligible Worlds, Scopes, and Mechanics from canonical manifest, generator capability, and runtime compatibility', async () => {
       const config = makeConfig();
       const authoringContexts = new AuthoringContextService(config);
@@ -368,6 +465,12 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
           slug: 'cars',
           name: 'السيارات',
           status: WorldContentStatus.ARCHIVED,
+        },
+        {
+          _id: 'w-video-games',
+          slug: 'video-games',
+          name: 'فيديو قيمز',
+          status: WorldContentStatus.ACTIVE,
         },
       ];
       const runtimeChallengeTypes = [
@@ -392,6 +495,13 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
           status: WorldContentStatus.ACTIVE,
           answerMode: ChallengeAnswerMode.MOVING_XO,
         },
+        {
+          _id: 'ct-marhala',
+          slug: 'marhala',
+          name: 'المرحلة',
+          status: WorldContentStatus.ACTIVE,
+          answerMode: ChallengeAnswerMode.MATCH,
+        },
       ];
       const runtimeScopes = [
         {
@@ -414,6 +524,16 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
           createdAt: new Date(),
           updatedAt: new Date(),
         },
+        {
+          _id: 's-gta',
+          worldId: 'w-video-games',
+          slug: 'gta',
+          name: 'جي تي إيه',
+          status: WorldContentStatus.ACTIVE,
+          excludedChallengeTypeIds: [],
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        },
       ];
       const runtimeBoardConfigs = [
         {
@@ -421,6 +541,12 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
           worldId: 'w-puzzles',
           slotKey: WorldChallengeSlotKey.SLOT_2,
           challengeTypeId: 'ct-ryo',
+        },
+        {
+          _id: 'bc-marhala',
+          worldId: 'w-video-games',
+          slotKey: WorldChallengeSlotKey.SLOT_4,
+          challengeTypeId: 'ct-marhala',
         },
       ];
 
@@ -464,6 +590,24 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
           'medium',
           'relatively_difficult',
         ],
+        defaultDifficulty: 'mixed',
+      });
+      expect(
+        options.mechanics.find((m) => m.mechanicKey === 'marhala'),
+      ).toMatchObject({
+        experimentalDifficultyDistribution: null,
+      });
+      expect(
+        options.worlds
+          .find((w) => w.worldKey === 'video-games')
+          ?.scopes.find((s) => s.scopeKey === 'gta')
+          ?.mechanics.find((m) => m.mechanicKey === 'marhala'),
+      ).toMatchObject({
+        eligible: true,
+        onBoard: true,
+        generatorSupported: true,
+        supportsDifficultySelection: true,
+        supportedDifficulties: ['mixed', 'easy', 'medium', 'hard'],
         defaultDifficulty: 'mixed',
       });
 
@@ -1010,7 +1154,7 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
       );
 
       // Verify exact token ceiling: 4 candidates * 950 tokens = 3800 maxOutputTokens for generation
-      // and 4 candidates * 900 maxOutputTokens for quality judge pricing validation
+      // and 4 candidates * QUALITY_JUDGE_MAX_OUTPUT_TOKENS for quality judge pricing validation
       const genCall = estimateCalls.find(
         (c) =>
           c.model === 'fake-model' && c.expected.maxOutputTokens === 4 * 950,
@@ -1019,7 +1163,7 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
         (c) =>
           c.model === 'quality-judge-v1' &&
           c.callsExpected === 4 &&
-          c.expected.maxOutputTokens === 900,
+          c.expected.maxOutputTokens === QUALITY_JUDGE_MAX_OUTPUT_TOKENS,
       );
       expect(genCall).toBeDefined();
       expect(judgeCall).toBeDefined();

@@ -77,6 +77,13 @@ const config = {
           "mint-tint": "#DDF7EA",
           coral: "#FF7B6B",
           "coral-tint": "#FFE4DF",
+          // Admin only. The admin is a work tool, quieter than the sticker
+          // style: a lavender-grey room, a pale gold for "in progress" and
+          // review warnings, and the two tones of the navy sidebar.
+          canvas: "#F8F7FC",
+          "gold-tint": "#FFF4D6",
+          "sidebar-line": "#3A3468",
+          "sidebar-ink": "#D9D5EC",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

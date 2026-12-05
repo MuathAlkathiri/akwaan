@@ -38,16 +38,26 @@ import {
 } from '../domain/generation-specification';
 import {
   BOMB_SLUG,
+  MARHALA_OPTION_COUNT,
+  MARHALA_SLUG,
   MOVING_XO_SLUG,
 } from '../../world-content/domain/world-content.constants';
+import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
 import {
   BOMB_IMAGE_KINDS,
   BombImageKind,
   CandidateMediaIntent,
+  CandidateAudioIntent,
 } from '../domain/candidate-media-intent';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import { ResolvedAuthoringContext } from './authoring-context.service';
 import { ComposedVisualService } from './composed-visual.service';
+import { FcCardQuestionService } from './fc-card-question.service';
+import { SourcedNumberQuestionService } from './sourced-number-question.service';
+import { MinecraftCraftingQuestionService } from './minecraft-crafting-question.service';
+import { isCraftingGridSlot } from '../domain/minecraft-crafting';
+import { sourcedNumberFamilyOf } from '../domain/sourced-numbers';
+import { isFcCardFamily } from '../domain/fc-card-angles';
 import { isComposedFamily } from '../domain/composed-visuals';
 import { EngineBudgetService } from './engine-budget.service';
 import { GenerationJobService } from './generation-job.service';
@@ -158,7 +168,7 @@ export const IMAGE_INTENT_SCHEMA_PROPERTIES: Record<string, unknown> = {
   imageSubject: {
     type: 'string',
     description:
-      'ONLY when this slot\'s assigned family is an image family (its directive says Picture: REQUIRED): the one real thing the picture shows, as the exact name an encyclopedia files it under, in Latin script — "FC Barcelona", "Santiago Bernabéu Stadium", "Luka Modrić". A name to search for, never a description, a scene, or two subjects; a real photographed subject, because an existing photograph is found for it and nothing is drawn. EMPTY STRING for every other slot.',
+      'ONLY when the slot directive requires a picture: the precise identity of what it must show, in Latin script. Picture: REQUIRED uses one real photographed subject. Picture: UPLOAD REQUIRED uses an authentic asset or a flattened board of the assigned authentic parts. Never invent an image or combine unrelated subjects. EMPTY STRING for every text slot.',
   },
   imageSubjectAr: {
     type: 'string',
@@ -181,6 +191,17 @@ export const IMAGE_INTENT_SCHEMA_PROPERTIES: Record<string, unknown> = {
     type: 'string',
     description:
       'One short Arabic sentence describing the picture for a player who cannot see it, WITHOUT stating the answer. Empty string when `imageSubject` is empty.',
+  },
+  imageParts: {
+    type: 'array',
+    items: { type: 'string' },
+    description:
+      'For a slot assigned imagePartCount, one exact authentic source picture per part in display order, each with its role and game/edition context. Empty array for every other slot.',
+  },
+  imageAssemblyInstruction: {
+    type: 'string',
+    description:
+      'For a slot assigned imagePartCount, how a reviewer places and safely crops or masks the named parts into ONE final image without adding invented evidence. Empty for every other slot.',
   },
 };
 /** The field names above, in authoring order, for a schema\'s `required`. */
@@ -365,19 +386,19 @@ export const CLOSEST_CANDIDATE_SCHEMA: Record<string, unknown> = {
           },
           sliderMode: {
             type: 'string',
-            enum: ['numeric-range', 'between-anchors'],
+            enum: ['numeric-range', 'between-anchors', 'numeric-references'],
             description:
-              '"numeric-range": the player reads numbers on the slider. "between-anchors": the player sees only a line between two labelled ends and places a mark — use it ONLY when the slot asks for a position (its Task says position-estimation).',
+              '"numeric-range": numbers only. "numeric-references": a numeric slider with named examples at both numeric endpoints. "between-anchors": a bare position line without numbers. Follow the assigned SLIDER direction.',
           },
           leftAnchor: {
             type: 'string',
             description:
-              'between-anchors only: the Arabic label of the end where the scale starts (the thing at min). An empty string for numeric-range.',
+              'For between-anchors or numeric-references: the Arabic label of the example at min. Empty for numeric-range.',
           },
           rightAnchor: {
             type: 'string',
             description:
-              'between-anchors only: the Arabic label of the end where the scale finishes (the thing at max). An empty string for numeric-range.',
+              'For between-anchors or numeric-references: the Arabic label of the example at max. Empty for numeric-range.',
           },
           min: { type: 'number' },
           max: { type: 'number' },
@@ -497,6 +518,142 @@ export const COMBO_TASK_GUIDANCE = [
   'A number is a fine answer (owner, 2026-11-30): grading folds ٧ and 7 to one numeral, so the player may type either script. Write it once, in whichever script reads naturally, and do not spend a second accepted answer on the other one.',
   'Spread the batch across the four stages rather than clustering on one rung.',
 ].join('\n');
+/** D-123: المرحلة is answered by choosing one of exactly four options. */
+export { MARHALA_OPTION_COUNT };
+export const MARHALA_OPTION_IDS = ['a', 'b', 'c', 'd'] as const;
+export const MARHALA_CANDIDATE_SCHEMA: Record<string, unknown> = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['candidates'],
+  properties: {
+    candidates: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        // Authoring order: the band is chosen before any wording exists, and
+        // the wrong options are written after the right one, to sit beside it.
+        required: [
+          'concept',
+          'marhalaDifficulty',
+          'difficultyJustification',
+          ...IMAGE_INTENT_SCHEMA_FIELDS,
+          'audioSubject',
+          'audioSubjectAr',
+          'audioCue',
+          'audioSourceContext',
+          'prompt',
+          'options',
+          'correctOptionId',
+          'distractorRationale',
+          'factualClaims',
+        ],
+        properties: {
+          concept: { type: 'string' },
+          marhalaDifficulty: {
+            type: 'string',
+            enum: ['easy', 'medium', 'hard'],
+          },
+          difficultyJustification: {
+            type: 'string',
+            description:
+              'Why this risk band fits the depth of recognizable domain knowledge, never trick wording or unusual spelling.',
+          },
+          ...IMAGE_INTENT_SCHEMA_PROPERTIES,
+          audioSubject: {
+            type: 'string',
+            description:
+              'For an audio evidence slot: exact identity of the original game sound, voice line or event in Latin script. Empty for text and image slots.',
+          },
+          audioSubjectAr: {
+            type: 'string',
+            description:
+              'Common Arabic identity of that sound. Empty when audioSubject is empty.',
+          },
+          audioCue: {
+            type: 'string',
+            description:
+              'The short audible cue the reviewer must locate in the original. Describe the sound without putting the answer into the question. Empty outside audio slots.',
+          },
+          audioSourceContext: {
+            type: 'string',
+            description:
+              'The game, edition or patch and event where this exact sound occurs. Empty outside audio slots.',
+          },
+          prompt: {
+            type: 'string',
+            description: 'A short Arabic question without the answer in it.',
+          },
+          options: {
+            type: 'array',
+            minItems: MARHALA_OPTION_COUNT,
+            maxItems: MARHALA_OPTION_COUNT,
+            description:
+              'Exactly four options: the correct answer and three wrong ones of the same kind, all in the same language and script.',
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              required: ['id', 'label'],
+              properties: {
+                id: {
+                  type: 'string',
+                  enum: [...MARHALA_OPTION_IDS],
+                },
+                label: {
+                  type: 'string',
+                  description:
+                    'The name as players know it: in English as-is when it is known in English, in Arabic when it is commonly said in Arabic.',
+                },
+              },
+            },
+          },
+          correctOptionId: {
+            type: 'string',
+            enum: [...MARHALA_OPTION_IDS],
+          },
+          distractorRationale: {
+            type: 'array',
+            description:
+              'One entry per INCORRECT option, keyed by its id. Never include the correct option.',
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              required: ['optionId', 'why'],
+              properties: {
+                optionId: { type: 'string' },
+                why: {
+                  type: 'string',
+                  description:
+                    'Why an informed player could hesitate over this one: what it shares with the correct answer.',
+                },
+              },
+            },
+          },
+          factualClaims: {
+            type: 'array',
+            items: { type: 'string' },
+            description:
+              'The answer-critical claim(s) that make the correct option right and each other option wrong.',
+          },
+        },
+      },
+    },
+  },
+};
+export const MARHALA_TASK_GUIDANCE = [
+  '## MARHALA TASK',
+  'المرحلة is cooperative traversal with risk choice: the team chooses easy, medium or hard before seeing the question, and the chosen band determines its movement range.',
+  'The three bands are independent risk ranges, not an ordered Combo ladder. Set marhalaDifficulty from the depth of recognizable knowledge only, never ambiguity, obscure spelling or an undocumented detail.',
+  'The team answers by choosing ONE of EXACTLY FOUR options (owner decision D-123): one correct answer and three wrong ones. Options use ids "a", "b", "c", "d"; correctOptionId names the correct one. The engine reorders the options, so their order is not yours to vary.',
+  'The correct answer is one short, familiar name, term or number: not a sentence, not a list.',
+  'THE THREE WRONG OPTIONS ARE CLOSE TO THE ANSWER. Each is the same kind of thing as the correct one (a player for a player, a map for a map, a year for a year, an event for an event), from the same Scope, plausible to someone who half-knows the answer, and definitely wrong. Never a joke option, never a different category, never one nobody would pick.',
+  'The band sets how close they sit: easy — same kind, but a player who knows the answer separates it at once; medium — neighbours of the answer (same era, same series, same role, nearby numbers); hard — the near-misses an informed player genuinely confuses with it (the sibling edition, the teammate, the adjacent year).',
+  'No option may also be correct under any reasonable reading. Check each wrong option against the prompt and say in distractorRationale why it is tempting and why it is wrong.',
+  'LANGUAGE (owner decision D-124): write the correct option in the form players know. A name known in English stays in English as-is and is never translated (Future Stars, not «أبطال المستقبل»); a name commonly said in Arabic is written in Arabic (FUT Champions → «فوت شامبيونز»). Write all three wrong options in the same language and script as the correct one, so the script never gives the answer away.',
+  'The correct option must not stand out: similar length and shape to the others, numbers only if all four are numbers, the same level of detail, no extra qualifier only it carries.',
+  'Follow the requested difficulty and the per-slot difficulty in the generation plan. For a mixed batch, spread questions evenly across easy, medium and hard.',
+  'For an assigned audio family, the clip is original game audio supplied by a reviewer. Fill audioSubject, audioSubjectAr, audioCue and audioSourceContext to identify the exact short sound in its game and edition. The prompt must depend on hearing it, without spelling out the answer. For text and picture slots leave all four audio fields empty. Do not claim that a clip has already been found or cleared for use.',
+].join('\n');
 /** The Bomb Skill's own bound: a prompt a player reads in one glance. */
 export const BOMB_MAX_PROMPT_LENGTH = 70;
 /**
@@ -538,6 +695,8 @@ export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
           'imageKind',
           'imageMustNotShow',
           'imageAltText',
+          'imageParts',
+          'imageAssemblyInstruction',
           'prompt',
           'acceptedAnswers',
           'factualClaims',
@@ -562,7 +721,7 @@ export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
           imageSubject: {
             type: 'string',
             description:
-              'The one real thing the picture shows, as the exact name an encyclopedia files it under, in Latin script — "Luka Modrić", "Santiago Bernabéu Stadium", "Toyota Supra (A80)". A name to search for, never a description, a scene, or two subjects. It must be a real, specific, photographed subject: an existing photograph will be found for it, nothing is drawn or generated.',
+              'The precise identity of the picture in Latin script. For Picture: REQUIRED name one photographed subject — or, where the plan says the picture is from inside a game, the in-game subject followed by its game. For Picture: UPLOAD REQUIRED identify the authentic game asset or the flattened board of its assigned authentic parts. Nothing is invented.',
           },
           imageSubjectAr: {
             type: 'string',
@@ -585,6 +744,9 @@ export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
             description:
               'One short Arabic sentence describing the picture for a player who cannot see it, WITHOUT stating the answer.',
           },
+          imageParts: IMAGE_INTENT_SCHEMA_PROPERTIES.imageParts,
+          imageAssemblyInstruction:
+            IMAGE_INTENT_SCHEMA_PROPERTIES.imageAssemblyInstruction,
           prompt: {
             type: 'string',
             description: `Arabic question text, under ${BOMB_MAX_PROMPT_LENGTH} characters, read in one glance. It must not contain the answer, any accepted spelling of it, or a word that gives it away.`,
@@ -611,16 +773,16 @@ export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
 export const BOMB_TASK_GUIDANCE = [
   '## BOMB TASK',
   'القنبلة is a recognition race against a running clock. A player glances, knows, types. Anything that needs working out belongs to another mechanic.',
-  'EVERY item is about ONE real picture. Decide the picture first, then write the question for it.',
+  'EVERY item is about ONE final authentic picture. Decide the picture first, then write the question for it. A slot marked Picture: UPLOAD REQUIRED uses an original game image or a flattened board of its assigned original parts supplied by a reviewer; other slots use a real photograph.',
   'The picture always shows the subject; what changes is what you ask about it. Choose the `angle` before the wording, and only an angle this picture can carry. identify — name what the picture shows ("مين هذا اللاعب؟", "وش اسم هذا الملعب؟"). name-part — the prompt gives part of the name and asks for the rest ("وش الاسم الأول لمودريتش؟"). origin — where it is from; for a person this is the COUNTRY ("من أي بلد هذا اللاعب؟"), for a crest the country or city of the club ("من أي بلد هذا النادي؟"). home — for a place only, what is based there or where it stands ("وش النادي صاحب هذا الملعب؟", "في أي مدينة هذا الملعب؟"). known-for — the title, award, role or event it is famous for, with the moment named ("وش الجائزة اللي فاز فيها هذا اللاعب سنة 2018؟"). opponent — who it faced at a named event ("ضد مين سجل هذا اللاعب في نهائي 2014؟"). succession — who came right before or after it in the same role ("مين المدرب اللي جا بعده في مانشستر يونايتد؟"). affiliation and moved — what it belongs to, or where it came from and went next ("وش الشركة اللي تصنع هذي السيارة؟") — ONLY when the picture is NOT a person.',
   'NEVER ASK A PICTURED PERSON WHICH CLUB OR NATIONAL TEAM. A photograph of a player or a manager shows a kit and a badge: either it spells the answer out, or it shows a different club and makes the item look wrong. So for `imageKind` of "person" the only questions are their NAME, a PART of their name, and the COUNTRY they come from. Not their club, not their former club, not their next club, not their national team. This is not a preference: such an item is rejected before a human sees it.',
   'known-for, opponent, succession and moved ask the player to recall rather than recognise, so they are the slow ones (and moved is only for a picture that is not a person). Use at most ceil(N / 3) of them in a batch of N, and only where the fact is one a follower of this Scope actually remembers: a famous transfer, a final everyone watched, a succession people argued about.',
   'SPREAD THE ANGLES, WHERE THE ANGLE IS YOURS TO CHOOSE. A batch that asks the same thing five times is a drill, not a game. Counting only the slots whose wording you write — not the ones whose TEMPLATE fixes the question, where the angle comes with the sentence — use at least min(N, 4) different angles across N such slots, use no angle more than ceil(N / 3) times, and never give two of them the same prompt wording. `name-part` is one angle among nine, not the default: at most one item per batch. A slot with a fixed question is varied by its subject instead: do not return two of them about the same person, club or place.',
   'Spread the pictures too: players, managers, stadiums, kits, crests, and whatever else this Scope has that people know on sight. Not five photographs of five players.',
-  'NO TROPHY QUIZZES. Never make the picture a trophy, cup, medal, ball or other object and ask which competition or award it stands for. The picture is a person, a club or a place; a competition or an award may be the ANSWER about them, never the thing shown.',
+  'NO TROPHY QUIZZES for real-world photo slots. Never make the photograph a trophy, cup, medal, ball or other object and ask which competition or award it stands for. A game-native upload slot may show an authentic map, character, weapon or interface element when its family calls for one.',
   'ANSWERS THAT CAN CHANGE MUST BE PINNED TO A MOMENT IN THE PROMPT. Who someone plays for, who manages a club, who is captain, who holds a record — all of these change, and an item that was right when written becomes wrong in play. Either ask for something that cannot change (a name, a nationality, a birthplace, the city a stadium stands in, a finished event) or name the season, the year or the event inside the prompt itself: "مين درّب هذا النادي موسم 2015-16؟", "من درّب هذا الفريق في نهائي 2005؟". Put that same anchor in `timeAnchor`. Never write "currently", "now", "this season", "الحين", "حاليًا" or "هذا الموسم": an unpinned changeable answer is not allowed at all.',
   'The moment is not a clue about the subject: it says which fact is being asked, not who is pictured. What the prompt may never carry is anything that would answer it with the picture removed — an epithet, a nickname, a hint of the era or the club. Pin to seasons and events people remember, not to an arbitrary year.',
-  'The subject must be something a real photograph of already exists: a named person, club, stadium, vehicle, place, object or work. Give its exact encyclopedia name in `imageSubject`. Never describe an illustration to be drawn, never invent a scene, never ask for two subjects in one picture.',
+  'For a default picture slot, the subject must be something a real photograph of already exists: a named person, club, stadium, vehicle, place, object or work. Give its exact encyclopedia name in `imageSubject`. For Picture: UPLOAD REQUIRED, give the precise identity of the authentic game asset or scene to be supplied by a reviewer. Never invent a scene or ask the engine to draw one.',
   'The picture must not answer the question in writing. List in `imageMustNotShow` whatever would: for a completion item that is the answer itself appearing as readable text; for a recognition item it is the name on a shirt, a caption, a scoreboard, a spelled-out badge.',
   `The prompt is under ${BOMB_MAX_PROMPT_LENGTH} characters and is one plain spoken question. No scene-setting, no clauses, no "which of the following".`,
   'The answer is typed and graded by text match, so it must be ONE short canonical name — the shortest name people actually use for it. Not a sentence, not a list.',
@@ -1007,8 +1169,9 @@ export const CLOSEST_TASK_GUIDANCE = [
   'Prefer one shared span across comparable questions over a bespoke range per item.',
   'Numbers should be reasonable to reach on a phone slider: aim for a span the step divides into at least a few dozen positions, not three or four.',
   '',
-  'TWO SLIDERS. Set sliderMode for every item:',
+  'THREE AUTHORABLE SLIDERS. Set sliderMode for every item:',
   '  - numeric-range — the default. leftAnchor and rightAnchor are empty strings.',
+  '  - numeric-references — ONLY when Direction begins SLIDER: numeric-references. The player reads a numeric scale whose ends show named examples and their true values. min/max are those examples’ values, leftAnchor/rightAnchor name them. The target is a third comparable quantity in the same edition, patch or measurement context. The prompt names the target and measurement but does not state its value. Put all three measured facts in factualClaims for source review. The two references must be real, independently verifiable and distinct; never derive endpoints from the answer.',
   '  - between-anchors — ONLY for a slot whose Direction begins SLIDER: between-anchors. Use numeric-range for every other slot.',
   'A between-anchors item is a POSITION question. The player sees a bare line with a label at each end and NO numbers, and places a mark where the thing falls:',
   '  - the line is a complete order everybody knows (the days of the year, the letters of the alphabet), and min..max counts its positions in order (1..365, 1..28);',
@@ -1036,6 +1199,11 @@ export interface GenerateInput {
   generationPlan?: GenerationPlan | null;
   /** Prompts already in this Scope's library; see `formatExistingContent`. */
   existingPrompts?: readonly string[];
+  /**
+   * `metadata.entityId` of what the library already holds, so a number taken
+   * from a dataset is not asked again in a later batch.
+   */
+  existingEntityIds?: readonly string[];
 }
 export const EXISTING_CONTENT_MAX_ITEMS = 80;
 export const EXISTING_CONTENT_MAX_CHARS = 160;
@@ -1124,7 +1292,13 @@ export function composeGenerationPrompt(
     Partial<
       Pick<
         ResolvedAuthoringContext,
-        'global' | 'mechanic' | 'world' | 'scope' | 'knowledge' | 'exemplars'
+        | 'global'
+        | 'mechanic'
+        | 'world'
+        | 'scope'
+        | 'knowledge'
+        | 'exemplars'
+        | 'canonicalFamilies'
       >
     >,
   count: number,
@@ -1139,19 +1313,19 @@ export function composeGenerationPrompt(
     answerMode === 'closest'
       ? resolveRequestedDifficulty('closest', options?.difficulty)
       : answerMode === 'match'
-        ? // Neither match mechanic takes a difficulty selection: الكومبو
-          // carries its difficulty in the stage ladder, and القنبلة is a
-          // recognition race with no difficulty axis at all.
+        ? // Match mechanics have separate authoring difficulty contracts.
           resolveRequestedDifficulty(
             context.mechanicKey === BOMB_SLUG ? BOMB_SLUG : 'combo',
             options?.difficulty,
           )
-        : // Two mechanics author in options. Only اقرأ خصمك takes a
-          // difficulty mix; إكس أو المتحرك has one level.
+        : // Three mechanics author in options. اقرأ خصمك and المرحلة each
+          // take their own difficulty mix; إكس أو المتحرك has one level.
           resolveRequestedDifficulty(
             context.mechanicKey === MOVING_XO_SLUG
               ? MOVING_XO_SLUG
-              : 'read-your-opponent',
+              : context.mechanicKey === MARHALA_SLUG
+                ? MARHALA_SLUG
+                : 'read-your-opponent',
             options?.difficulty,
           );
   const normalizedGuidance = normalizeBatchGuidance(options?.batchGuidance);
@@ -1166,7 +1340,10 @@ export function composeGenerationPrompt(
       difficulty: resolvedDifficulty,
       batchGuidance: normalizedGuidance,
     });
-  const formattedPlan = planner.formatPlanForPrompt(generationPlan);
+  const formattedPlan = planner.formatPlanForPrompt(generationPlan, {
+    // A Scope about a game asks for its pictures from inside the game.
+    pictureSubject: context.canonicalFamilies?.pictureSubject,
+  });
   return [
     '# AKWAAN AUTHORING CONTEXT',
     '## 1. GLOBAL GOVERNANCE',
@@ -1193,12 +1370,14 @@ export function composeGenerationPrompt(
           : COMBO_TASK_GUIDANCE
         : context.mechanicKey === MOVING_XO_SLUG
           ? MOVING_XO_TASK_GUIDANCE
-          : context.worldKey === 'puzzles'
+          : context.mechanicKey === MARHALA_SLUG
+            ? MARHALA_TASK_GUIDANCE
+            : context.worldKey === 'puzzles'
             ? PUZZLES_RYO_TASK_GUIDANCE
             : [
                 RYO_TASK_GUIDANCE,
                 buildRyoDifficultyGuidance(
-                  resolvedDifficulty ?? 'mixed',
+                  (resolvedDifficulty ?? 'mixed') as RyoRequestedDifficulty,
                   options?.ryoDifficultyTargets,
                   fallbackTargetsResolver,
                 ),
@@ -1258,6 +1437,8 @@ export interface CandidateAuthoring {
   estimatedConfidence?: { band: string; why: string };
   /** الكومبو: why the item sits on the stage it claims. */
   stageJustification?: string;
+  /** المرحلة: why the elected risk band fits this knowledge depth. */
+  difficultyJustification?: string;
   /**
    * The real picture this item needs, for discovery and review.
    *
@@ -1266,6 +1447,8 @@ export interface CandidateAuthoring {
    * أقرب needs the shirt as much as under القنبلة.
    */
   mediaIntent?: CandidateMediaIntent;
+  /** Exact original clip a reviewer must upload for an audio family. */
+  audioIntent?: CandidateAudioIntent;
   /** Which Closest direction this item takes. Absent on pre-2g candidates. */
   answerBasis?: 'reasoning' | 'knowledge-anchored';
   playerReasoningStrategy?: string;
@@ -1278,6 +1461,8 @@ export interface CandidateAuthoring {
     familyNameAr?: string;
     /** What the catalogue calls this family's modality; 'image' needs one. */
     familyModality?: string;
+    imageAcquisition?: 'retrieve' | 'upload';
+    imagePartCount?: number;
     mode?: string;
     difficulty?: string;
     cognitiveTask?: string;
@@ -1307,6 +1492,8 @@ export interface AuthoredImageFields {
   imageKind?: unknown;
   imageMustNotShow?: unknown;
   imageAltText?: unknown;
+  imageParts?: unknown;
+  imageAssemblyInstruction?: unknown;
 }
 
 export function imageIntentFrom(
@@ -1325,13 +1512,22 @@ export function imageIntentFrom(
     kind: (BOMB_IMAGE_KINDS as readonly string[]).includes(kind ?? '')
       ? (kind as BombImageKind)
       : 'other',
-    mustNotShow: (
-      Array.isArray(value.imageMustNotShow) ? value.imageMustNotShow : []
+    mustNotShow: (Array.isArray(value.imageMustNotShow)
+      ? value.imageMustNotShow
+      : []
     )
       .map((entry) => text(entry))
       .filter((entry): entry is string => Boolean(entry)),
-    ...(text(value.imageAltText)
-      ? { altText: text(value.imageAltText) }
+    ...(text(value.imageAltText) ? { altText: text(value.imageAltText) } : {}),
+    ...(Array.isArray(value.imageParts)
+      ? {
+          parts: value.imageParts
+            .map((part) => text(part))
+            .filter((part): part is string => Boolean(part)),
+        }
+      : {}),
+    ...(text(value.imageAssemblyInstruction)
+      ? { assemblyInstruction: text(value.imageAssemblyInstruction) }
       : {}),
   };
 }
@@ -1351,6 +1547,11 @@ interface ParsedCandidate {
   draft: Record<string, unknown>;
   factualClaims: string[];
   authoring?: CandidateAuthoring;
+  /**
+   * The model's item as it came, for a slot whose draft the engine builds
+   * from the model's words and its own facts (an FC card question).
+   */
+  raw?: unknown;
 }
 /**
  * Turns an authoring context into structured candidates.
@@ -1374,6 +1575,9 @@ export class CandidateGeneratorService {
     @Inject(ENGINE_AI_PROVIDER)
     private readonly provider?: AiProvider,
     @Optional() private readonly composedVisuals?: ComposedVisualService,
+    @Optional() private readonly fcCards?: FcCardQuestionService,
+    @Optional() private readonly sourcedNumbers?: SourcedNumberQuestionService,
+    @Optional() private readonly craftingGrids?: MinecraftCraftingQuestionService,
   ) {}
   maxBatchSize(): number {
     return resolveMaxBatchSize(this.config);
@@ -1518,11 +1722,132 @@ export class CandidateGeneratorService {
       plannedSlots
         .slice(0, count)
         .every((slot) => isComposedFamily(slot.familyKey));
+    // FC card questions (video-games/fifa): the engine picks each slot's
+    // card and answer BEFORE the model is asked, so the model words a
+    // question about a card that exists, and nothing is spent on a batch
+    // whose cards cannot be found.
+    const fcSlots = plannedSlots.slice(0, count);
+    const hasFcSlots = fcSlots.some((slot) => isFcCardFamily(slot?.familyKey));
+    if (hasFcSlots && !this.fcCards) {
+      throw new CandidateParseError(
+        'FC_CARD_ENGINE_NOT_CONFIGURED',
+        'an FC card family was planned and no FC card service is bound',
+      );
+    }
+    const fc =
+      hasFcSlots && this.fcCards
+        ? await this.fcCards.planBatch({
+            jobId: input.jobId,
+            mechanicKey: input.context.mechanicKey,
+            scopeKey: input.context.scopeKey,
+            slots: fcSlots,
+          })
+        : { plans: new Map(), unplanned: [] as number[] };
+    if (fc.unplanned.length) {
+      throw new CandidateParseError(
+        'FC_CARD_PLAN_UNAVAILABLE',
+        `no FC27 card fits slot(s) ${fc.unplanned.join(', ')} — the deck is empty, its layers are not stored, or the angle is not approved to generate`,
+      );
+    }
+    // «مين أقرب» numbers from a sourced dataset (GTA prices): the engine
+    // picks the record and the answer before the model is asked, exactly as
+    // for an FC card, so no number is ever the model's.
+    const hasSourcedSlots = fcSlots.some((slot) =>
+      sourcedNumberFamilyOf(
+        input.context.scopeKey,
+        slot?.familyKey,
+        input.context.mechanicKey,
+      ),
+    );
+    if (hasSourcedSlots && !this.sourcedNumbers) {
+      throw new CandidateParseError(
+        'SOURCED_NUMBERS_NOT_CONFIGURED',
+        'a family whose numbers come from a dataset was planned and no sourced-number service is bound',
+      );
+    }
+    const sourced =
+      hasSourcedSlots && this.sourcedNumbers
+        ? this.sourcedNumbers.planBatch({
+            jobId: input.jobId,
+            mechanicKey: input.context.mechanicKey,
+            scopeKey: input.context.scopeKey,
+            slots: fcSlots,
+            usedEntityIds: input.existingEntityIds,
+          })
+        : { plans: new Map(), unplanned: [] as number[] };
+    if (sourced.unplanned.length) {
+      throw new CandidateParseError(
+        'SOURCED_NUMBERS_EXHAUSTED',
+        `no unused verified record fits slot(s) ${sourced.unplanned.join(', ')} — the dataset is missing, holds no verified record for the template, or every one is already in the library`,
+      );
+    }
+    // Minecraft crafting (D-127): the engine picks the recipe and the slot
+    // it empties before the model is asked, and draws the grid itself.
+    const hasCraftingSlots = fcSlots.some((slot) =>
+      isCraftingGridSlot(input.context.scopeKey, slot?.familyKey),
+    );
+    if (hasCraftingSlots && !this.craftingGrids) {
+      throw new CandidateParseError(
+        'CRAFTING_GRID_NOT_CONFIGURED',
+        'a crafting-grid slot was planned and no crafting service is bound',
+      );
+    }
+    const crafting =
+      hasCraftingSlots && this.craftingGrids
+        ? this.craftingGrids.planBatch({
+            jobId: input.jobId,
+            scopeKey: input.context.scopeKey,
+            slots: fcSlots,
+            usedEntityIds: input.existingEntityIds,
+          })
+        : { plans: new Map(), unplanned: [] as number[] };
+    if (crafting.unplanned.length) {
+      throw new CandidateParseError(
+        'CRAFTING_GRID_EXHAUSTED',
+        `no unused recipe fits slot(s) ${crafting.unplanned.join(', ')} — the dataset is missing or every askable slot is already in the library`,
+      );
+    }
+    const promptPlan =
+      (fc.plans.size || sourced.plans.size || crafting.plans.size) &&
+      input.generationPlan?.slots
+        ? {
+            ...input.generationPlan,
+            slots: input.generationPlan.slots.map((slot, ordinal) => {
+              const numbers = sourced.plans.get(ordinal);
+              if (numbers)
+                return {
+                  ...slot,
+                  creativeAngle: `${slot.creativeAngle}\n    ${this.sourcedNumbers!.brief(numbers)}`,
+                };
+              const grid = crafting.plans.get(ordinal);
+              if (grid) {
+                const { imageAcquisition: _drawn, ...kept } = slot;
+                void _drawn;
+                return {
+                  ...kept,
+                  evidenceType: 'none' as const,
+                  creativeAngle: `${slot.creativeAngle}\n    ${this.craftingGrids!.brief(grid)}`,
+                };
+              }
+              const plan = fc.plans.get(ordinal);
+              if (!plan) return slot;
+              // The card is drawn by the engine: no picture to name, so the
+              // slot reads as a text slot to the model.
+              const { imageAcquisition: _ignored, ...rest } = slot;
+              void _ignored;
+              return {
+                ...rest,
+                evidenceType: 'none' as const,
+                creativeAngle: `${slot.creativeAngle}\n    ${this.fcCards!.brief(plan)}`,
+              };
+            }),
+          }
+        : input.generationPlan;
     const prompt = this.buildPrompt(input.context, count, answerMode, {
       difficulty: resolvedDifficulty,
       ryoDifficultyTargets: spec?.ryoDifficultyTargets,
       batchGuidance: normalizedGuidance,
-      generationPlan: input.generationPlan,
+      generationPlan: promptPlan,
       existingPrompts: input.existingPrompts,
     });
     // Reserved *and* sent, so actual output cost cannot exceed what the cap
@@ -1579,7 +1904,9 @@ export class CandidateGeneratorService {
             : COMBO_CANDIDATE_SCHEMA
           : input.context.mechanicKey === MOVING_XO_SLUG
             ? MOVING_XO_CANDIDATE_SCHEMA
-            : RYO_CANDIDATE_SCHEMA;
+            : input.context.mechanicKey === MARHALA_SLUG
+              ? MARHALA_CANDIDATE_SCHEMA
+              : RYO_CANDIDATE_SCHEMA;
     const responseSchema = hasCreativeSlots
       ? schemaWithCreativeSlots(baseSchema)
       : baseSchema;
@@ -1684,9 +2011,72 @@ export class CandidateGeneratorService {
                   ? ordinal
                   : -1,
               )
-              .filter((ordinal) => ordinal >= 0),
+              .filter((ordinal) => ordinal >= 0)
+              .concat([...fc.plans.keys()])
+              .concat([...sourced.plans.keys()])
+              .concat([...crafting.plans.keys()]),
           ),
+          rawOrdinals: new Set([
+            ...fc.plans.keys(),
+            ...sourced.plans.keys(),
+            ...crafting.plans.keys(),
+          ]),
         });
+    if (input.context.mechanicKey === MARHALA_SLUG) {
+      const quotas =
+        resolvedDifficulty === 'mixed'
+          ? new GenerationPlannerService().plan({
+              worldKey: input.context.worldKey,
+              scopeKey: input.context.scopeKey,
+              mechanicKey: MARHALA_SLUG,
+              count,
+              difficulty: 'mixed',
+            }).difficultyQuotas
+          : null;
+      const actual: Record<string, number> = { easy: 0, medium: 0, hard: 0 };
+      parsed.forEach((candidate, ordinal) => {
+        // The engine set this band itself, from the slot's.
+        const fcPlan = fc.plans.get(ordinal);
+        if (fcPlan) {
+          actual[fcPlan.band] += 1;
+          return;
+        }
+        if (
+          fullyComposed ||
+          (this.composedVisuals &&
+            isComposedFamily(plannedSlots[ordinal]?.familyKey))
+        )
+          return;
+        const band = (
+          candidate.draft.mechanicPayload as { marhalaDifficulty?: string }
+        ).marhalaDifficulty;
+        const expected =
+          resolvedDifficulty === 'mixed'
+            ? plannedSlots[ordinal]?.difficulty
+            : resolvedDifficulty;
+        if (expected && band !== expected) {
+          throw new CandidateParseError(
+            'MARHALA_DIFFICULTY_MISMATCH',
+            `candidate ${ordinal} has ${band}; expected ${expected}`,
+          );
+        }
+        if (isMarhalaDifficulty(band)) {
+          actual[band] += 1;
+        }
+      });
+      if (
+        quotas &&
+        !fullyComposed &&
+        !Object.entries(quotas).every(
+          ([band, expected]) => actual[band] === expected,
+        )
+      ) {
+        throw new CandidateParseError(
+          'MARHALA_DIFFICULTY_DISTRIBUTION_INVALID',
+          'candidate bands do not match the planned mixed distribution',
+        );
+      }
+    }
     const saved: GeneratedCandidate[] = [];
     const effectiveContextHash = spec?.contextHash ?? input.context.contextHash;
     for (let ordinal = 0; ordinal < parsed.length; ordinal += 1) {
@@ -1727,6 +2117,58 @@ export class CandidateGeneratorService {
           };
         }
       }
+      const sourcedPlan = sourced.plans.get(ordinal);
+      if (sourcedPlan && this.sourcedNumbers) {
+        const built = this.sourcedNumbers.build({
+          plan: sourcedPlan,
+          raw: parsed[ordinal].raw,
+        });
+        draft = built.draft;
+        factualClaims = built.factualClaims;
+        authoring = built.authoring as CandidateAuthoring;
+      }
+      const craftingPlan = crafting.plans.get(ordinal);
+      if (craftingPlan && this.craftingGrids) {
+        const built = await this.craftingGrids.build({
+          plan: craftingPlan,
+          raw: parsed[ordinal].raw,
+          seed: `${input.jobId}:${ordinal}`,
+          target: {
+            mechanicKey: input.context.mechanicKey,
+            scopeKey: input.context.scopeKey,
+          },
+        });
+        draft = built.draft;
+        factualClaims = built.factualClaims;
+        authoring = built.authoring as CandidateAuthoring;
+        if (built.mediaPlan) {
+          composedMedia = {
+            mediaPlan: built.mediaPlan,
+            mediaReviewRevision: built.mediaReviewRevision ?? 1,
+          };
+        }
+      }
+      const fcPlan = fc.plans.get(ordinal);
+      if (fcPlan && this.fcCards) {
+        const built = await this.fcCards.build({
+          plan: fcPlan,
+          raw: parsed[ordinal].raw,
+          seed: `${input.jobId}:${ordinal}`,
+          target: {
+            mechanicKey: input.context.mechanicKey,
+            scopeKey: input.context.scopeKey,
+          },
+        });
+        draft = built.draft;
+        factualClaims = built.factualClaims;
+        authoring = built.authoring as CandidateAuthoring;
+        if (built.mediaPlan) {
+          composedMedia = {
+            mediaPlan: built.mediaPlan,
+            mediaReviewRevision: built.mediaReviewRevision ?? 1,
+          };
+        }
+      }
       const mergedAuthoring = {
         ...(authoring ?? {}),
         ...(assignedSlot
@@ -1740,6 +2182,18 @@ export class CandidateGeneratorService {
                 ...(assignedSlot.familyModality
                   ? { familyModality: assignedSlot.familyModality }
                   : {}),
+                ...(assignedSlot.evidenceType
+                  ? { evidenceType: assignedSlot.evidenceType }
+                  : {}),
+                ...(assignedSlot.imageAcquisition
+                  ? { imageAcquisition: assignedSlot.imageAcquisition }
+                  : {}),
+                ...(assignedSlot.imagePartCount
+                  ? { imagePartCount: assignedSlot.imagePartCount }
+                  : {}),
+                ...(assignedSlot.closestSliderMode
+                  ? { closestSliderMode: assignedSlot.closestSliderMode }
+                  : {}),
                 mode: assignedSlot.mode,
                 difficulty: assignedSlot.difficulty,
                 cognitiveTask: assignedSlot.cognitiveTask,
@@ -1750,13 +2204,48 @@ export class CandidateGeneratorService {
                   : {}),
                 // The sentence the template fixed, so the screen can tell a
                 // written question from the one it was asked for.
-                ...(assignedSlot.variantPrompt
-                  ? { variantPrompt: assignedSlot.variantPrompt }
+                // An FC walkout fixes its own question by the card's
+                // gender («مين هذي اللاعبة؟»), and the screen holds the
+                // item to that one.
+                ...(fcPlan?.fixedPrompt || assignedSlot.variantPrompt
+                  ? {
+                      variantPrompt:
+                        fcPlan?.fixedPrompt ?? assignedSlot.variantPrompt,
+                    }
                   : {}),
               },
             }
           : {}),
       };
+      // A Scope about a game wants its pictures from inside the game. The
+      // prompt already says so; the search and the vision check that run
+      // later read it from here, so a found real-world photograph of the
+      // thing the game modelled is refused rather than attached (staging job
+      // 6b12e5bea5c86bd1e5fef490: Call of Duty weapons came back as Commons
+      // photos of strangers, a tulip and a seascape).
+      const pictureSubject = input.context.canonicalFamilies?.pictureSubject;
+      const intent = (mergedAuthoring as { mediaIntent?: unknown }).mediaIntent;
+      if (pictureSubject && intent && typeof intent === 'object') {
+        (mergedAuthoring as { mediaIntent?: unknown }).mediaIntent = {
+          ...(intent as Record<string, unknown>),
+          pictureSubject: {
+            realm: pictureSubject.realm,
+            title: pictureSubject.title,
+            ...(pictureSubject.titleAr
+              ? { titleAr: pictureSubject.titleAr }
+              : {}),
+            // What the screen needs to refuse a subject with no usable
+            // picture; the reasons stay in the prompt.
+            ...(pictureSubject.unpicturable?.length
+              ? {
+                  unpicturable: pictureSubject.unpicturable.map(
+                    ({ kind, terms }) => ({ kind, terms }),
+                  ),
+                }
+              : {}),
+          },
+        };
+      }
       const candidateAuthoring =
         Object.keys(mergedAuthoring).length > 0 ? mergedAuthoring : null;
       // Upsert on (jobId, ordinal): a recovered job refills the same slots
@@ -1899,6 +2388,95 @@ export class CandidateGeneratorService {
       },
     };
   }
+  private parseMarhala(item: unknown): ParsedCandidate {
+    const value = item as AuthoredImageFields & {
+      audioSubject?: unknown;
+      audioSubjectAr?: unknown;
+      audioCue?: unknown;
+      audioSourceContext?: unknown;
+      concept?: unknown;
+      marhalaDifficulty?: unknown;
+      difficultyJustification?: unknown;
+      prompt?: unknown;
+      options?: unknown;
+      correctOptionId?: unknown;
+      distractorRationale?: unknown;
+      factualClaims?: unknown;
+    };
+    const factualClaims = Array.isArray(value.factualClaims)
+      ? value.factualClaims.filter(
+          (claim): claim is string =>
+            typeof claim === 'string' && Boolean(claim.trim()),
+        )
+      : [];
+    if (!factualClaims.length) {
+      throw new CandidateParseError(
+        'CANDIDATE_FACTUAL_CLAIMS_REQUIRED',
+        'every candidate must state its answer-critical claim',
+      );
+    }
+    if (!isMarhalaDifficulty(value.marhalaDifficulty)) {
+      throw new CandidateParseError(
+        'MARHALA_DIFFICULTY_INVALID',
+        'marhalaDifficulty must be easy, medium or hard',
+      );
+    }
+    const difficultyJustification = text(value.difficultyJustification);
+    if (!difficultyJustification) {
+      throw new CandidateParseError(
+        'MARHALA_DIFFICULTY_JUSTIFICATION_REQUIRED',
+        'difficultyJustification must explain the chosen risk band',
+      );
+    }
+    const audioSubject = text(value.audioSubject);
+    const audioSubjectAr = text(value.audioSubjectAr);
+    const audioCue = text(value.audioCue);
+    const audioSourceContext = text(value.audioSourceContext);
+    if (
+      (audioSubject || audioSubjectAr || audioCue || audioSourceContext) &&
+      (!audioSubject || !audioCue || !audioSourceContext)
+    ) {
+      throw new CandidateParseError(
+        'MARHALA_AUDIO_INTENT_INCOMPLETE',
+        'an audio clip needs its subject, audible cue and exact game context',
+      );
+    }
+    const audioIntent: CandidateAudioIntent | undefined =
+      audioSubject && audioCue && audioSourceContext
+        ? {
+            slotKey: 'item-audio',
+            subject: audioSubject,
+            cue: audioCue,
+            sourceContext: audioSourceContext,
+            ...(audioSubjectAr ? { subjectAr: audioSubjectAr } : {}),
+          }
+        : undefined;
+    const choices = settleMarhalaOptions(value);
+    return {
+      factualClaims,
+      draft: {
+        prompt: { ar: typeof value.prompt === 'string' ? value.prompt : '' },
+        answerPayload: {
+          mode: 'multiple_choice',
+          options: choices.options.map((option) => ({
+            id: option.id,
+            label: { ar: option.label },
+          })),
+          correctOptionId: choices.correctOptionId,
+        },
+        mechanicPayload: { marhalaDifficulty: value.marhalaDifficulty },
+      },
+      authoring: {
+        ...(text(value.concept) ? { concept: text(value.concept) } : {}),
+        difficultyJustification,
+        ...(choices.distractorRationale.length
+          ? { distractorRationale: choices.distractorRationale }
+          : {}),
+        ...(audioIntent ? { audioIntent } : {}),
+        ...imageIntentFields(value),
+      },
+    };
+  }
   /**
    * One القنبلة candidate, parsed strictly.
    *
@@ -1918,6 +2496,8 @@ export class CandidateGeneratorService {
       imageKind?: unknown;
       imageMustNotShow?: unknown;
       imageAltText?: unknown;
+      imageParts?: unknown;
+      imageAssemblyInstruction?: unknown;
       prompt?: unknown;
       acceptedAnswers?: unknown;
       factualClaims?: unknown;
@@ -1984,6 +2564,16 @@ export class CandidateGeneratorService {
       mustNotShow,
       ...(text(value.imageAltText)
         ? { altText: text(value.imageAltText) }
+        : {}),
+      ...(Array.isArray(value.imageParts)
+        ? {
+            parts: value.imageParts
+              .map((part) => text(part))
+              .filter((part): part is string => Boolean(part)),
+          }
+        : {}),
+      ...(text(value.imageAssemblyInstruction)
+        ? { assemblyInstruction: text(value.imageAssemblyInstruction) }
         : {}),
     };
     return {
@@ -2055,10 +2645,17 @@ export class CandidateGeneratorService {
     // Absent on replies shaped before the second slider existed: those are
     // ordinary numeric sliders.
     const betweenAnchors = value.sliderMode === 'between-anchors';
+    const numericReferences = value.sliderMode === 'numeric-references';
+    if (numericReferences && factualClaims.length < 3) {
+      throw new CandidateParseError(
+        'CLOSEST_REFERENCE_CLAIMS_REQUIRED',
+        'numeric references need separate reviewable claims for both anchors and the target',
+      );
+    }
     const leftAnchor = text(value.leftAnchor) ?? '';
     const rightAnchor = text(value.rightAnchor) ?? '';
     if (
-      betweenAnchors &&
+      (betweenAnchors || numericReferences) &&
       (!leftAnchor ||
         !rightAnchor ||
         leftAnchor === rightAnchor ||
@@ -2067,12 +2664,18 @@ export class CandidateGeneratorService {
     ) {
       throw new CandidateParseError(
         'CLOSEST_SLIDER_ANCHORS_INVALID',
-        'a between-anchors slider needs two distinct labels of at most 80 characters',
+        'a reference slider needs two distinct labels of at most 80 characters',
       );
     }
     const correctValue = num(value.correctValue, 'correctValue');
     const min = num(value.min, 'min');
     const max = num(value.max, 'max');
+    if (numericReferences && !(min < correctValue && correctValue < max)) {
+      throw new CandidateParseError(
+        'CLOSEST_REFERENCE_TARGET_INVALID',
+        'the target must fall strictly between the two numeric references',
+      );
+    }
     const statedStep = num(value.step, 'step');
     const statedStepsFromMin =
       typeof value.stepsFromMin === 'number' &&
@@ -2141,6 +2744,7 @@ export class CandidateGeneratorService {
                 // through.
                 ...(unit && displayFormat !== 'calendar-year' ? { unit } : {}),
                 ...(displayFormat === 'calendar-year' ? { displayFormat } : {}),
+                ...(numericReferences ? { leftAnchor, rightAnchor } : {}),
               },
         },
         metadata: {
@@ -2200,6 +2804,8 @@ export class CandidateGeneratorService {
        * (owner, 2026-12-01).
        */
       composedOrdinals?: ReadonlySet<number>;
+      /** Of those, the slots whose raw model item is kept for the engine. */
+      rawOrdinals?: ReadonlySet<number>;
     },
   ): ParsedCandidate[] {
     let payload: unknown;
@@ -2224,95 +2830,144 @@ export class CandidateGeneratorService {
         'no candidates returned',
       );
     }
-    if (candidates.length !== count) {
+    if (candidates.length < count) {
       throw new CandidateParseError(
         'CANDIDATE_COUNT_INVALID',
         `expected exactly ${count} candidate(s), received ${candidates.length}`,
       );
     }
     // Inspect for explicit slot indexing (slotIndex or slotNumber)
-    let orderedCandidates = candidates;
-    const explicitIndices: Array<number | null> = candidates.map(
-      (item, idx) => {
-        const itemObj =
-          item && typeof item === 'object'
-            ? (item as Record<string, unknown>)
-            : {};
-        const hasSlotIndex =
-          itemObj.slotIndex !== undefined && itemObj.slotIndex !== null;
-        const hasSlotNumber =
-          itemObj.slotNumber !== undefined && itemObj.slotNumber !== null;
-        if (!hasSlotIndex && !hasSlotNumber) {
-          if (options?.requireSlotIdentity) {
-            throw new CandidateParseError(
-              'SLOT_IDENTITY_MISSING',
-              `Candidate at index ${idx} is missing required slotIndex for pinned creative plan`,
-            );
-          }
-          return null;
-        }
-        let parsedSlotIndex: number | null = null;
-        if (hasSlotIndex) {
-          if (
-            typeof itemObj.slotIndex !== 'number' ||
-            !Number.isInteger(itemObj.slotIndex)
-          ) {
-            throw new CandidateParseError(
-              'SLOT_INDEX_OUT_OF_BOUNDS',
-              `slotIndex must be an integer, received ${itemObj.slotIndex}`,
-            );
-          }
-          parsedSlotIndex = itemObj.slotIndex;
-        }
-        let parsedSlotNumber: number | null = null;
-        if (hasSlotNumber) {
-          if (
-            typeof itemObj.slotNumber !== 'number' ||
-            !Number.isInteger(itemObj.slotNumber)
-          ) {
-            throw new CandidateParseError(
-              'SLOT_INDEX_OUT_OF_BOUNDS',
-              `slotNumber must be an integer, received ${itemObj.slotNumber}`,
-            );
-          }
-          parsedSlotNumber = itemObj.slotNumber;
-        }
-        if (parsedSlotIndex !== null && parsedSlotNumber !== null) {
-          const normNumber =
-            parsedSlotNumber >= 1 && parsedSlotNumber <= count
-              ? parsedSlotNumber - 1
-              : parsedSlotNumber;
-          if (parsedSlotIndex !== normNumber) {
-            throw new CandidateParseError(
-              'SLOT_INDEX_CONFLICT',
-              `Candidate has conflicting slotIndex (${parsedSlotIndex}) and slotNumber (${parsedSlotNumber})`,
-            );
-          }
-        }
-        if (parsedSlotIndex !== null) {
-          if (parsedSlotIndex >= 0 && parsedSlotIndex < count) {
-            return parsedSlotIndex;
-          }
+    const readSlot = (item: unknown, idx: number): number | null => {
+      const itemObj =
+        item && typeof item === 'object'
+          ? (item as Record<string, unknown>)
+          : {};
+      const hasSlotIndex =
+        itemObj.slotIndex !== undefined && itemObj.slotIndex !== null;
+      const hasSlotNumber =
+        itemObj.slotNumber !== undefined && itemObj.slotNumber !== null;
+      if (!hasSlotIndex && !hasSlotNumber) {
+        if (options?.requireSlotIdentity) {
           throw new CandidateParseError(
-            'SLOT_INDEX_OUT_OF_BOUNDS',
-            `slotIndex ${parsedSlotIndex} is out of bounds for batch size ${count}`,
-          );
-        }
-        if (parsedSlotNumber !== null) {
-          if (parsedSlotNumber >= 1 && parsedSlotNumber <= count) {
-            return parsedSlotNumber - 1;
-          }
-          if (parsedSlotNumber >= 0 && parsedSlotNumber < count) {
-            return parsedSlotNumber;
-          }
-          throw new CandidateParseError(
-            'SLOT_INDEX_OUT_OF_BOUNDS',
-            `slotNumber ${parsedSlotNumber} is out of bounds for batch size ${count}`,
+            'SLOT_IDENTITY_MISSING',
+            `Candidate at index ${idx} is missing required slotIndex for pinned creative plan`,
           );
         }
         return null;
-      },
-    );
+      }
+      let parsedSlotIndex: number | null = null;
+      if (hasSlotIndex) {
+        if (
+          typeof itemObj.slotIndex !== 'number' ||
+          !Number.isInteger(itemObj.slotIndex)
+        ) {
+          throw new CandidateParseError(
+            'SLOT_INDEX_OUT_OF_BOUNDS',
+            `slotIndex must be an integer, received ${itemObj.slotIndex}`,
+          );
+        }
+        parsedSlotIndex = itemObj.slotIndex;
+      }
+      let parsedSlotNumber: number | null = null;
+      if (hasSlotNumber) {
+        if (
+          typeof itemObj.slotNumber !== 'number' ||
+          !Number.isInteger(itemObj.slotNumber)
+        ) {
+          throw new CandidateParseError(
+            'SLOT_INDEX_OUT_OF_BOUNDS',
+            `slotNumber must be an integer, received ${itemObj.slotNumber}`,
+          );
+        }
+        parsedSlotNumber = itemObj.slotNumber;
+      }
+      if (parsedSlotIndex !== null && parsedSlotNumber !== null) {
+        const normNumber =
+          parsedSlotNumber >= 1 && parsedSlotNumber <= count
+            ? parsedSlotNumber - 1
+            : parsedSlotNumber;
+        if (parsedSlotIndex !== normNumber) {
+          throw new CandidateParseError(
+            'SLOT_INDEX_CONFLICT',
+            `Candidate has conflicting slotIndex (${parsedSlotIndex}) and slotNumber (${parsedSlotNumber})`,
+          );
+        }
+      }
+      if (parsedSlotIndex !== null) {
+        if (parsedSlotIndex >= 0 && parsedSlotIndex < count) {
+          return parsedSlotIndex;
+        }
+        throw new CandidateParseError(
+          'SLOT_INDEX_OUT_OF_BOUNDS',
+          `slotIndex ${parsedSlotIndex} is out of bounds for batch size ${count}`,
+        );
+      }
+      if (parsedSlotNumber !== null) {
+        if (parsedSlotNumber >= 1 && parsedSlotNumber <= count) {
+          return parsedSlotNumber - 1;
+        }
+        if (parsedSlotNumber >= 0 && parsedSlotNumber < count) {
+          return parsedSlotNumber;
+        }
+        throw new CandidateParseError(
+          'SLOT_INDEX_OUT_OF_BOUNDS',
+          `slotNumber ${parsedSlotNumber} is out of bounds for batch size ${count}`,
+        );
+      }
+      return null;
+    };
+    /**
+     * A reply longer than asked for (21 for 20) used to fail the whole paid
+     * batch: five batches died on it in a day (God of War, Overwatch,
+     * Minecraft…). It is repaired instead when it can be: the first
+     * candidate for each slot is kept, extras and unreadable slots dropped,
+     * and the batch goes on only if every slot 0…count-1 is then filled.
+     * Fewer candidates than asked, or a slot nobody answered, still fails.
+     */
+    let pool: unknown[] = candidates;
+    let explicitIndices: Array<number | null>;
+    if (candidates.length > count) {
+      const read = candidates.map((item, idx) => {
+        try {
+          return readSlot(item, idx);
+        } catch (error) {
+          if (error instanceof CandidateParseError) return -1;
+          throw error;
+        }
+      });
+      if (read.some((idx) => idx !== null && idx >= 0)) {
+        const seen = new Set<number>();
+        const keep: number[] = [];
+        read.forEach((idx, i) => {
+          if (idx === null || idx < 0 || seen.has(idx)) return;
+          seen.add(idx);
+          keep.push(i);
+        });
+        if (seen.size !== count) {
+          throw new CandidateParseError(
+            'CANDIDATE_COUNT_INVALID',
+            `expected exactly ${count} candidate(s), received ${candidates.length}, and their slots cover only ${seen.size} of ${count}`,
+          );
+        }
+        pool = keep.map((i) => candidates[i]);
+        explicitIndices = keep.map((i) => read[i]);
+      } else {
+        if (options?.requireSlotIdentity) {
+          throw new CandidateParseError(
+            'SLOT_IDENTITY_MISSING',
+            'Candidates are missing required slotIndex for pinned creative plan',
+          );
+        }
+        pool = candidates.slice(0, count);
+        explicitIndices = pool.map(() => null);
+      }
+      this.logger.warn(
+        `CANDIDATE_COUNT_OVERFLOW: asked for ${count}, received ${candidates.length}; kept ${count}, dropped ${candidates.length - count}`,
+      );
+    } else {
+      explicitIndices = candidates.map((item, idx) => readSlot(item, idx));
+    }
+    let orderedCandidates = pool;
     const hasExplicitIndices = explicitIndices.some((idx) => idx !== null);
     if (hasExplicitIndices) {
       if (explicitIndices.some((idx) => idx === null)) {
@@ -2329,8 +2984,8 @@ export class CandidateGeneratorService {
         );
       }
       orderedCandidates = new Array(count);
-      for (let i = 0; i < candidates.length; i++) {
-        orderedCandidates[explicitIndices[i] as number] = candidates[i];
+      for (let i = 0; i < pool.length; i++) {
+        orderedCandidates[explicitIndices[i] as number] = pool[i];
       }
     }
     const composedOrdinals = options?.composedOrdinals;
@@ -2338,14 +2993,19 @@ export class CandidateGeneratorService {
      * A slot the engine draws: everything here is replaced by the composed
      * item before it is stored, so nothing in it has to be valid.
      */
-    const discarded = (): ParsedCandidate => ({
+    const discarded = (item?: unknown, ordinal?: number): ParsedCandidate => ({
       factualClaims: [],
       draft: {},
+      ...(ordinal !== undefined && options?.rawOrdinals?.has(ordinal)
+        ? { raw: item }
+        : {}),
     });
 
     if (answerMode === 'closest') {
       return orderedCandidates.map((item, ordinal) =>
-        composedOrdinals?.has(ordinal) ? discarded() : this.parseClosest(item),
+        composedOrdinals?.has(ordinal)
+          ? discarded(item, ordinal)
+          : this.parseClosest(item),
       );
     }
     if (answerMode === 'match') {
@@ -2354,7 +3014,7 @@ export class CandidateGeneratorService {
           ? (item: unknown) => this.parseBomb(item)
           : (item: unknown) => this.parseCombo(item);
       return orderedCandidates.map((item, ordinal) =>
-        composedOrdinals?.has(ordinal) ? discarded() : parseOne(item),
+        composedOrdinals?.has(ordinal) ? discarded(item, ordinal) : parseOne(item),
       );
     }
     // توب ٥ has no authored shape: every family of it is composed from a
@@ -2362,6 +3022,13 @@ export class CandidateGeneratorService {
     // reaches here. Reaching here means a top-5 slot was planned for a family
     // the engine does not compose — and the fall-through below would read it
     // as multiple choice and quietly produce a card of the wrong mechanic.
+    if (options?.mechanicKey === MARHALA_SLUG) {
+      return orderedCandidates.map((item, ordinal) =>
+        composedOrdinals?.has(ordinal)
+          ? discarded(item, ordinal)
+          : this.parseMarhala(item),
+      );
+    }
     if (answerMode === 'top_5') {
       throw new CandidateParseError(
         'MECHANIC_NOT_AUTHORED_BY_MODEL',
@@ -2369,7 +3036,7 @@ export class CandidateGeneratorService {
       );
     }
     return orderedCandidates.map((item, ordinal) => {
-      if (composedOrdinals?.has(ordinal)) return discarded();
+      if (composedOrdinals?.has(ordinal)) return discarded(item, ordinal);
       const value = item as AuthoredImageFields & {
         concept?: unknown;
         prompt?: unknown;
@@ -2449,6 +3116,88 @@ export class CandidateGeneratorService {
       };
     });
   }
+}
+/**
+ * المرحلة's four options as the engine stores them (D-123).
+ *
+ * The ids are the engine's, never the model's: whatever the model called its
+ * options, they are laid out again as a, b, c, d by a shuffle seeded from the
+ * item itself, so a model that always writes the answer first does not put
+ * it under «a» on every phone, and the same reply always lands the same way.
+ * The correct id and the distractor rationale follow their options.
+ *
+ * Nothing is refused here. Too few or too many options, a duplicate label or
+ * a correct id that names no option is left for the screen to block on that
+ * one item — refusing at parse would throw away the rest of a paid batch.
+ */
+export function settleMarhalaOptions(value: {
+  prompt?: unknown;
+  options?: unknown;
+  correctOptionId?: unknown;
+  distractorRationale?: unknown;
+}): {
+  options: Array<{ id: string; label: string }>;
+  correctOptionId: string;
+  distractorRationale: Array<{ optionId: string; why: string }>;
+} {
+  const written = (Array.isArray(value.options) ? value.options : []).map(
+    (option) => ({
+      id: String((option as { id?: unknown })?.id ?? '').trim(),
+      label: String((option as { label?: unknown })?.label ?? '').trim(),
+    }),
+  );
+  const correctWritten = String(value.correctOptionId ?? '').trim();
+  const writtenIds = written.map((option) => option.id);
+  // A correct id that names no option, or names two, cannot be carried over.
+  const correctIndex =
+    correctWritten &&
+    writtenIds.filter((id) => id === correctWritten).length === 1
+      ? writtenIds.indexOf(correctWritten)
+      : -1;
+  const seed = [
+    typeof value.prompt === 'string' ? value.prompt : '',
+    ...written.map((option) => option.label),
+  ].join('\u241f');
+  const order = written
+    .map((_, index) => ({
+      index,
+      key: createHash('sha256').update(`${seed}:${index}`).digest('hex'),
+    }))
+    .sort((a, b) => a.key.localeCompare(b.key))
+    .map((entry) => entry.index);
+  const idFor = (position: number) =>
+    MARHALA_OPTION_IDS[position] ?? String.fromCharCode(97 + position);
+  const newIdOf = new Map<number, string>();
+  order.forEach((writtenIndex, position) =>
+    newIdOf.set(writtenIndex, idFor(position)),
+  );
+  const options = order.map((writtenIndex) => ({
+    id: newIdOf.get(writtenIndex)!,
+    label: written[writtenIndex].label,
+  }));
+  const correctOptionId =
+    correctIndex >= 0 ? newIdOf.get(correctIndex)! : '';
+  const distractorRationale = (
+    Array.isArray(value.distractorRationale) ? value.distractorRationale : []
+  )
+    .map((entry) => {
+      const writtenId = String(
+        (entry as { optionId?: unknown })?.optionId ?? '',
+      ).trim();
+      const why = text((entry as { why?: unknown })?.why) ?? '';
+      const index =
+        writtenIds.filter((id) => id === writtenId).length === 1
+          ? writtenIds.indexOf(writtenId)
+          : -1;
+      return {
+        // An entry naming no option keeps what it said, so the screen can
+        // report it rather than have it vanish.
+        optionId: index >= 0 ? newIdOf.get(index)! : writtenId,
+        why,
+      };
+    })
+    .filter((entry) => entry.optionId || entry.why);
+  return { options, correctOptionId, distractorRationale };
 }
 export class CandidateParseError extends Error {
   constructor(

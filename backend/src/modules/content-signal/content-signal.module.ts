@@ -9,6 +9,7 @@ import { ContentSignalService } from './application/content-signal.service';
 import { ContentSignalController } from './presentation/content-signal.controller';
 import { MatchModule } from '../match/match.module';
 import { LiveGameSessionsModule } from '../live-game-sessions/live-game-sessions.module';
+import { ContentSignalStatsReader } from './persistence/content-signal-stats.reader';
 
 /**
  * What players thought of the questions they were shown.
@@ -27,6 +28,11 @@ import { LiveGameSessionsModule } from '../live-game-sessions/live-game-sessions
     LiveGameSessionsModule,
   ],
   controllers: [ContentSignalController],
-  providers: [ContentSignalRepository, ContentSignalService],
+  providers: [
+    ContentSignalRepository,
+    ContentSignalService,
+    ContentSignalStatsReader,
+  ],
+  exports: [ContentSignalStatsReader],
 })
 export class ContentSignalModule {}

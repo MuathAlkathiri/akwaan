@@ -19,6 +19,15 @@ export function isJourneyPath(pathname: string) {
   );
 }
 
+/**
+ * The admin area brings its own frame (a navy sidebar in place of the site
+ * header), so the site shell steps aside there entirely: no header, no footer,
+ * no page container.
+ */
+export function isAdminPath(pathname: string) {
+  return pathname === "/admin" || pathname.startsWith("/admin/");
+}
+
 export function isAuthPath(pathname: string) {
   return pathname === "/login";
 }
@@ -87,10 +96,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const isPairedMatch = pathname.startsWith("/join/");
   const isAuth = isAuthPath(pathname);
   const isFullscreenTutorialPreview = isFullscreenTutorialPreviewPath(pathname);
+  const isAdmin = isAdminPath(pathname);
   // The retired identity painted a dark purple canvas behind every authenticated
   // player screen. Akwaan is one warm room: the surface comes from the tokens, and
   // nothing paints over it.
-  const bare = isJourney || isMatch || isAuth || isStoryPath(pathname);
+  const bare =
+    isJourney || isMatch || isAuth || isAdmin || isStoryPath(pathname);
   const hasBackground = hasCosmicBackground(pathname);
   const hasPageArtwork = hasBackground;
 
@@ -105,6 +116,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* The live Match renders its own header HUD from inside the session (so the
           score can reach it); the shell supplies the header everywhere else. */}
       {!isAuth &&
+        !isAdmin &&
         !isPairedMatch &&
         !isHostMatch &&
         !isFullscreenTutorialPreview && <Header merged={hasPageArtwork} />}
@@ -112,7 +124,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         data-testid="app-main"
         className={cn(
           "relative z-10 flex-1",
-          isAuth
+          isAuth || isAdmin
             ? "min-h-screen"
             : !isPairedMatch && "min-h-[calc(100vh-5.5rem)]",
         )}
@@ -127,6 +139,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           and a paired phone own their whole screen, and the login page is a
           single focused card. */}
       {!isAuth &&
+        !isAdmin &&
         !isPairedMatch &&
         !isHostMatch &&
         !isFullscreenTutorialPreview && <Footer />}

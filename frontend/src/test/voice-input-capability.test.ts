@@ -222,6 +222,29 @@ describe("failure modes never block play", () => {
     expect(result.current.state).toBe("permission-denied");
   });
 
+  it("does not deliver a half-heard reading when the engine ends after an error", () => {
+    // The engine fires onend after onerror. A permission refusal or a network
+    // failure must stay what it is, not become an answer from an interim guess.
+    const { result, onFinalTranscript } = setup();
+    act(() => result.current.start());
+    act(() => FakeRecognition.latest().emit("طو", false));
+    act(() => FakeRecognition.latest().fail("not-allowed"));
+    act(() => FakeRecognition.latest().onend?.());
+    act(() => vi.runAllTimers());
+    expect(onFinalTranscript).not.toHaveBeenCalled();
+    expect(result.current.state).toBe("permission-denied");
+  });
+
+  it("still delivers the last reading when the error was only no-speech", () => {
+    const { result, onFinalTranscript } = setup();
+    act(() => result.current.start());
+    act(() => FakeRecognition.latest().emit("طوكيو", false));
+    act(() => FakeRecognition.latest().fail("no-speech"));
+    act(() => FakeRecognition.latest().onend?.());
+    act(() => vi.runAllTimers());
+    expect(onFinalTranscript).toHaveBeenCalledWith("طوكيو", []);
+  });
+
   it("reports no-speech when the engine ends without a final result", () => {
     const { result } = setup();
     act(() => result.current.start());

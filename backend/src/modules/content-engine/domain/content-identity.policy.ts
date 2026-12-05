@@ -734,6 +734,43 @@ export function extractContentIdentity(
 /** How the composer marks an item's `metadata.entityId`. */
 export const COMPOSED_ENTITY_PREFIX = 'composed:';
 
+/**
+ * How an item whose answer is a dataset record is marked
+ * (`domain/sourced-numbers.ts`): `composed:numbers:<scope>:<game>:<metric>:<subject>`.
+ */
+export const SOURCED_NUMBER_ENTITY_PREFIX = `${COMPOSED_ENTITY_PREFIX}numbers:`;
+
+/** Latin names as the sourced entity id spells them: «PCJ 600» → `pcj-600`. */
+export const sourcedSlug = (value: string): string =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const sourcedEntityOf = (identity: ContentIdentity): string | null => {
+  const entityId = identity.metadata?.entityId;
+  return typeof entityId === 'string' &&
+    entityId.startsWith(SOURCED_NUMBER_ENTITY_PREFIX)
+    ? entityId
+    : null;
+};
+
+/** Whether an item's prompt names the subject of a sourced record. */
+const promptNamesSourcedSubject = (
+  identity: ContentIdentity,
+  sourcedEntityId: string,
+): boolean => {
+  const subject = sourcedEntityId.slice(sourcedEntityId.lastIndexOf(':') + 1);
+  if (!subject) return true;
+  const prompt =
+    (typeof identity.metadata?.rawPrompt === 'string'
+      ? identity.metadata.rawPrompt
+      : '') +
+    ' ' +
+    (identity.cognitiveTask?.normalizedStemPrompt ?? '');
+  return `-${sourcedSlug(prompt)}-`.includes(`-${subject}-`);
+};
+
 export function compareContentIdentities(
   a: ContentIdentity,
   b: ContentIdentity,
@@ -804,6 +841,55 @@ export function compareContentIdentities(
       },
       isCrossScope,
     };
+  }
+
+  // 1b. A number taken from a dataset record is that record. Twenty price
+  // questions written from one template ask about twenty records, and are
+  // twenty different questions; the same record twice is the same question,
+  // whatever the wording. Against an item written any other way, only one
+  // that names the record's subject can be asking the same thing.
+  const sourcedA = sourcedEntityOf(a);
+  const sourcedB = sourcedEntityOf(b);
+  if (sourcedA || sourcedB) {
+    const dimensions = {
+      semanticTarget: 'UNKNOWN' as const,
+      cognitiveTask:
+        a.cognitiveTask.taskType === b.cognitiveTask.taskType
+          ? ('MATCH' as const)
+          : ('MISMATCH' as const),
+      mechanicPayload: 'UNKNOWN' as const,
+    };
+    if (sourcedA && sourcedB) {
+      return sourcedA === sourcedB
+        ? {
+            result: 'DUPLICATE',
+            reasonCode: 'SAME_SOURCED_RECORD',
+            explanation:
+              'Both items take their answer from the same dataset record.',
+            dimensions,
+            isCrossScope,
+          }
+        : {
+            result: 'DISTINCT',
+            reasonCode: 'DISTINCT_SOURCED_RECORD',
+            explanation:
+              'Each item takes its answer from a different dataset record.',
+            dimensions,
+            isCrossScope,
+          };
+    }
+    const sourced = (sourcedA ?? sourcedB)!;
+    const other = sourcedA ? b : a;
+    if (!promptNamesSourcedSubject(other, sourced)) {
+      return {
+        result: 'DISTINCT',
+        reasonCode: 'DISTINCT_SOURCED_RECORD',
+        explanation:
+          'One item takes its answer from a dataset record whose subject the other item does not name.',
+        dimensions,
+        isCrossScope,
+      };
+    }
   }
 
   // 2. Missing or Ambiguous Information Checks

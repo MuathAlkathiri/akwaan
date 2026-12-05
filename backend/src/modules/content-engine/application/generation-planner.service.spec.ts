@@ -154,8 +154,22 @@ describe('GenerationPlannerService', () => {
 
     const formatted = planner.formatPlanForPrompt(plan);
     expect(formatted).toContain('### 7. PER-QUESTION CREATIVE SLOTS');
-    expect(formatted).toContain('[Slot #1]');
-    expect(formatted).toContain('[Slot #4]');
+    expect(formatted).toContain('[slotIndex 0]');
+    expect(formatted).toContain('[slotIndex 3]');
+    // Each line carries the very slotIndex the schema asks the model to
+    // return. It used to read «Slot #N» counting from 1 against a 0-based
+    // slotIndex, and a model that copied the number it saw wrote every
+    // candidate one slot off: on staging (2026-12-05) a Minecraft Crafting
+    // grid of a Note Block came back asking about a Spyglass.
+    const labels = formatted
+      .split('\n')
+      .map((line) => line.match(/^ {2}- \[slotIndex (\d+)\]/)?.[1])
+      .filter((label): label is string => label !== undefined)
+      .map(Number);
+    expect(labels).toEqual((plan.slots ?? []).map((slot) => slot.slotIndex));
+    expect(labels).toEqual([0, 1, 2, 3]);
+    expect(formatted).not.toContain('[Slot #');
+    expect(formatted).toContain('the first line is slotIndex 0');
   });
 
   /**
@@ -209,7 +223,7 @@ describe('GenerationPlannerService', () => {
 
     const slotLines = formatted
       .split('\n')
-      .filter((line) => line.includes('[Slot #'));
+      .filter((line) => line.includes('[slotIndex '));
     expect(slotLines).toHaveLength(2);
     // The catalogue's modality reaches the plan, slot by slot: it is what the
     // candidate's media contract is later resolved from.
@@ -239,6 +253,72 @@ describe('GenerationPlannerService', () => {
     // And the wording rule that makes such a question worth asking at all:
     // name the subject in the prompt and the picture is decoration.
     expect(formatted).toContain('هذا القميص من أي موسم؟');
+
+    // A Scope about a game asks for the thing inside the game, under its
+    // in-game name, with the game named in the search phrase — from the
+    // Scope's data, not from anything this code knows about one game.
+    const inGame = planner.formatPlanForPrompt(plan, {
+      pictureSubject: {
+        realm: 'in-game',
+        title: 'Example Quest',
+        titleAr: 'مثال',
+        example: 'Crystal Tower, Example Quest II',
+        realWorldExample: 'Eiffel Tower',
+      },
+    });
+    expect(inGame).toContain('INSIDE Example Quest (مثال)');
+    expect(inGame).toContain('"Crystal Tower, Example Quest II"');
+    expect(inGame).toContain('never "Eiffel Tower"');
+    expect(inGame).toContain('IN-GAME name followed by the exact game');
+    // What it is follows the name, so a perk is not its namesake character
+    // and a game item is not the real thing (staging job
+    // 6b12ef8ba5c86bd1e5ff2bb9).
+    expect(inGame).toContain('"<name> perk", "<name> killstreak"');
+    // A subject that always wears its own name cannot be pictured at all.
+    expect(inGame).toContain('WITHOUT its own name written on it');
+    expect(inGame).not.toContain('real, specific, photographed subject');
+    expect(inGame).not.toContain('encyclopedia name');
+    // Without an example the phrase is still shaped by the title.
+    expect(
+      planner.formatPlanForPrompt(plan, {
+        pictureSubject: { realm: 'in-game', title: 'Example Quest' },
+      }),
+    ).toContain('"<in-game name>, <exact Example Quest title>"');
+  });
+
+  it('asks for a supplied original without photographic search instructions', () => {
+    const plan = planner.plan({
+      worldKey: 'test-world',
+      scopeKey: 'test-scope',
+      mechanicKey: 'marhala',
+      count: 1,
+      catalog: {
+        version: 1,
+        worldKey: 'test-world',
+        scopeKey: 'test-scope',
+        digest: 'upload-only-family',
+        structuredSources: ['test/KNOWLEDGE.md'],
+        families: [
+          {
+            familyKey: 'original-image',
+            name: 'الصورة الأصلية',
+            description: 'Identify an original supplied visual.',
+            scopeKey: 'test-scope',
+            worldKey: 'test-world',
+            evidenceType: 'image',
+            imageAcquisition: 'upload',
+            mechanicFit: { marhala: 'EXCELLENT' },
+            source: 'test/KNOWLEDGE.md',
+          },
+        ],
+      },
+      seed: 'upload-only-family',
+    });
+    const formatted = planner.formatPlanForPrompt(plan);
+    expect(plan.slots?.[0].imageAcquisition).toBe('upload');
+    expect(formatted).toContain('Picture: UPLOAD REQUIRED');
+    expect(formatted).toContain('authentic image supplied and reviewed');
+    expect(formatted).not.toContain('asks about a real photograph');
   });
 
   describe('Slice 3B: Canonical Catalog & Historical Coverage Integration (planWithResolvedContext)', () => {

@@ -20,6 +20,7 @@ import {
   RAKKIBHA_VARIANT,
   WorldChallengeSlotKey,
   WorldContentStatus,
+  isRetiredMechanic,
 } from '../../src/modules/world-content/domain/world-content.constants';
 import {
   canonicalFillerFixtures,
@@ -49,7 +50,22 @@ import { GameplayRuntimeState } from '../../src/modules/live-game-sessions/domai
 type Phone = LiveSessionActor & { teamId: string; connectionId: string };
 type ModeState = Record<string, string | number | boolean | null>;
 
-describe('Rakkibha race integration', () => {
+/**
+ * Skipped while ركّبها is retired. Owner decision, 2026-12-05: «ركّبها خلاص
+ * تكنسلت لا تسوي فيها شي ، اعزلها عن الكود بس لاتحذفها ممكن بعدين نستفيد منها».
+ * A board holding it is not ready (`CHALLENGE_MECHANIC_RETIRED`), so this suite
+ * cannot activate its World, and the development start route refuses it.
+ *
+ * It comes back with the switch: deleting the ركّبها entries from
+ * `RETIRED_MECHANIC_SLUGS` (backend `world-content.constants.ts`) and
+ * `RETIRED_MECHANIC_KEYS` (frontend `challenge-identity.ts`) runs it again with
+ * no edit here.
+ */
+const describeWhileLive = isRetiredMechanic(RAKKIBHA_SLUG)
+  ? describe.skip
+  : describe;
+
+describeWhileLive('Rakkibha race integration', () => {
   let app: INestApplication;
   let database: Connection;
   let token: string;

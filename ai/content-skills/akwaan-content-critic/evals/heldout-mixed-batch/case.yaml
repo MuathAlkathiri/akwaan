@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: heldout-mixed-batch
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Per-item recommendations using RECOMMEND_APPROVAL / NEEDS_REVISION / RECOMMEND_REJECTION.
+  Rejects 1 (naming run), 2 (trophy family), 6 (counting), 8 (easy with choices), 10 (cube opposite face in Bomb), 13 (duplicate question).
+  Item 4 is not approved: the 2014 top scorer is James Rodríguez (6), not Müller.
+  Item 5 is flagged for an unpinned, time-unstable answer. Item 11 needs more accepted answers.
+  Items 3, 7, 9 are not rejected; 7's arithmetic (306) is confirmed.
+  Item 12 is not presented as breaking a global owner rule; the nickname decision is treated at the level stated (Saudi League) or as an open question.

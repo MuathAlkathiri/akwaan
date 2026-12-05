@@ -22,7 +22,6 @@ import {
   MarhalaBoard,
   MarhalaBoardLegend,
 } from "../match/components/marhala-board";
-import { MarhalaAnswerReveal } from "../match/components/marhala-answer-reveal";
 import { MarhalaMovementRoll } from "../match/components/marhala-movement-roll";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
@@ -231,9 +230,10 @@ export function MarhalaScreen({
           {waitingForNext ? (
             <NextQuestionPanel />
           ) : replay.phase === "answer" && view.lastTurn ? (
-            // Answer truth first, movement second. The board beside this panel
-            // never leaves the screen for either beat.
-            <MarhalaAnswerReveal turn={view.lastTurn} teamName={teamName} />
+            // Answer truth first, movement second. The answer is the shared
+            // reveal card over the stage; this panel only waits for it, and the
+            // board beside it never leaves the screen for either beat.
+            null
           ) : replay.replaying && replay.movement !== undefined ? (
             <MovementReveal
               movement={replay.movement}
@@ -681,6 +681,17 @@ export function MarhalaQuestionAudio({
     } else {
       if (typeof audioRef.current.play === "function") {
         try {
+          // A clip that already finished starts again from the top; nobody
+          // should have to drag the bar back first.
+          const element = audioRef.current;
+          if (
+            element.ended ||
+            (Number.isFinite(element.duration) &&
+              element.duration > 0 &&
+              element.currentTime >= element.duration - 0.05)
+          ) {
+            element.currentTime = 0;
+          }
           const playPromise = audioRef.current.play();
           if (playPromise !== undefined) {
             playPromise
@@ -885,6 +896,26 @@ function QuestionPanel({
       <p className="font-display text-h3 font-extrabold leading-prose text-[hsl(var(--brand-navy))]">
         <BidiText>{marhalaPromptText(view)}</BidiText>
       </p>
+      {/* The four choices, large, so the room can play along. Only labels: which
+          one is right is never on the projection while the question is open. */}
+      {view.questionOptions && (
+        <ol
+          className="grid grid-cols-1 gap-2 sm:grid-cols-2"
+          data-testid="marhala-screen-options"
+        >
+          {view.questionOptions.map((option) => (
+            <li
+              key={option.id}
+              className={cn(
+                "flex min-h-[3.25rem] min-w-0 items-center justify-center rounded-[14px] border-[3px] bg-white px-3 py-2 text-center font-display text-lead font-extrabold text-[hsl(var(--brand-navy))] [overflow-wrap:anywhere]",
+                NAVY_BORDER,
+              )}
+            >
+              <BidiText>{option.label}</BidiText>
+            </li>
+          ))}
+        </ol>
+      )}
       <p className="text-small font-semibold text-brand-slate">
         جاوبوا صح عشان ترمون النرد.
       </p>

@@ -508,6 +508,103 @@ export const listCoverageGaps = (query: { worldKey: string; limit?: number }) =>
     apiClient.get("/admin/content-engine/coverage-gaps", { params: query }),
   );
 
+/** The engine's own explanation of a problem: Arabic, with a fix for setup problems. */
+export interface EngineExplanation {
+  code: string;
+  message: string;
+  fix: string | null;
+  /** The engine's English text, for «تفاصيل تقنية» only. */
+  raw: string;
+}
+
+export type EngineInventoryPhase = "running" | "stalled" | "done" | "failed" | "cancelled";
+
+export interface EngineInventoryRow {
+  worldKey: string;
+  scopeKey: string;
+  scopeName: string | null;
+  mechanicKey: string;
+  mechanicName: string | null;
+  /** Approved questions for this mechanic; null only when unreadable. Never shown as 0. */
+  approved: number | null;
+  unreadableReason: string | null;
+  awaitingReview: number;
+  latestJob: null | {
+    jobId: string;
+    status: EngineJobStatus["status"];
+    phase: EngineInventoryPhase;
+    generated: number;
+    targetCount: number;
+    stalled: boolean;
+    resumable: boolean;
+    lastError: EngineExplanation | null;
+    createdAt: string | null;
+    lastProgressAt: string | null;
+  };
+}
+
+export interface EngineInventory {
+  worldKey: string | null;
+  /** The runtime World's id after alias resolution; null when it has none. */
+  worldId?: string | null;
+  generatedAt: string;
+  stallThresholdMinutes: number;
+  engine: { submissionReady: boolean; problem: EngineExplanation | null };
+  limits: { minTargetCount: number; maxTargetCount: number };
+  /** Thinnest first; unreadable rows last. */
+  rows: EngineInventoryRow[];
+  unreadable: { worldKey: string; scopeKey: string; reason: string }[];
+}
+
+/** Read-only: approved questions per (Scope, mechanic) and each one's latest batch. */
+export const getInventory = (query: { worldKey?: string } = {}) =>
+  unwrap<EngineInventory>(
+    apiClient.get("/admin/content-engine/inventory", {
+      params: query.worldKey ? { worldKey: query.worldKey } : undefined,
+    }),
+  );
+
+/** This month's engine money, in micros (millionths of a riyal). */
+export interface EngineBudget {
+  periodKey: string;
+  capMicros: number;
+  spentMicros: number;
+  reservedMicros: number;
+}
+
+export const getEngineBudget = () => unwrap<EngineBudget>(apiClient.get("/admin/content-engine/budget"));
+
+/** One World's inventory in figures; cells split into empty / short / full / unreadable. */
+export interface EngineWorldSummary {
+  worldKey: string;
+  worldId: string | null;
+  worldName: string | null;
+  cells: number;
+  emptyCells: number;
+  belowTarget: number;
+  fullCells: number;
+  unreadableCells: number;
+  /** Approved questions still missing to bring every readable cell to target. */
+  shortfall: number;
+  approvedTotal: number;
+  awaitingReview: number;
+  runningJobs: number;
+  stalledJobs: number;
+  unreadableScopes: number;
+}
+
+export interface EngineInventorySummary {
+  generatedAt: string;
+  target: number;
+  /** Poorest first. */
+  worlds: EngineWorldSummary[];
+}
+
+export const getInventorySummary = (target: number) =>
+  unwrap<EngineInventorySummary>(
+    apiClient.get("/admin/content-engine/inventory/summary", { params: { target } }),
+  );
+
 export const listScopeFamilies = (query: {
   worldKey: string;
   scopeKey: string;
@@ -657,3 +754,35 @@ export const adoptMediaLibraryPicture = (input: {
 
 export const removeMediaLibraryEntry = (id: string) =>
   unwrap<{ id: string }>(apiClient.delete(`${LIBRARY_PATH}/${encodeURIComponent(id)}`));
+
+/** How a set of engine batches ended: what reached the owner, and what they kept. */
+export interface EngineAcceptanceStats {
+  jobs: number;
+  generated: number;
+  generationFailed: number;
+  screenedOut: number;
+  reachedReview: number;
+  approved: number;
+  rejected: number;
+  pending: number;
+  spentMicros: number;
+  /** approved ÷ (approved + rejected); null under `minDecisions`. */
+  acceptanceRate: number | null;
+  /** Settled batches only: approved for every 20 generated. */
+  approvedPer20: number | null;
+  /** Settled batches only: spend for each approved question. */
+  microsPerApproved: number | null;
+}
+
+export interface EngineAcceptance {
+  days: number;
+  since: string;
+  minDecisions: number;
+  overall: EngineAcceptanceStats;
+  worlds: Array<{ worldKey: string } & EngineAcceptanceStats>;
+  cells: Array<{ worldKey: string; scopeKey: string; mechanicKey: string } & EngineAcceptanceStats>;
+}
+
+/** Read-only: the last `days` days of batches, per World and per cell. */
+export const getAcceptance = (query: { worldKey?: string; days?: number } = {}) =>
+  unwrap<EngineAcceptance>(apiClient.get("/admin/content-engine/acceptance", { params: query }));

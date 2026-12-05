@@ -2,7 +2,12 @@
 
 import { ReactNode } from "react";
 import { RequireAdmin } from "@/components/auth/require-admin";
+import { AdminShell } from "@/components/admin";
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
-  return <RequireAdmin>{children}</RequireAdmin>;
+  return (
+    <RequireAdmin>
+      <AdminShell>{children}</AdminShell>
+    </RequireAdmin>
+  );
 }

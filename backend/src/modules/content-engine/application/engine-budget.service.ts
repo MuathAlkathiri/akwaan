@@ -634,11 +634,17 @@ export class EngineBudgetService {
     staleAfterMs: number;
     now?: Date;
     limit?: number;
+    /** Only this job's reservations — lease recovery reclaims one job at a time. */
+    jobId?: string;
   }): Promise<number> {
     const now = input.now ?? new Date();
     const cutoff = new Date(now.getTime() - input.staleAfterMs);
     const stale = await this.ledger
-      .find({ status: 'reserved', createdAt: { $lt: cutoff } })
+      .find({
+        status: 'reserved',
+        createdAt: { $lt: cutoff },
+        ...(input.jobId ? { jobId: input.jobId } : {}),
+      })
       .limit(input.limit ?? 100)
       .lean()
       .exec();

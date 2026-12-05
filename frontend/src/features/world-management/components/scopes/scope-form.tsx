@@ -1,8 +1,8 @@
 "use client";
 
+import { EntityFormSubmit, useEntityFormId } from "../shared/entity-form-dialog";
 import { useState } from "react";
 
-import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -32,6 +32,7 @@ interface ScopeFormProps {
 }
 
 export function ScopeForm({ worldId, scope, onSuccess }: ScopeFormProps) {
+  const formId = useEntityFormId();
   const [assetFile, setAssetFile] = useState<File | null>(null);
   const [name, setName] = useState(scope?.name ?? "");
   const [description, setDescription] = useState(scope?.description ?? "");
@@ -84,7 +85,7 @@ export function ScopeForm({ worldId, scope, onSuccess }: ScopeFormProps) {
   };
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form id={formId} onSubmit={onSubmit} className="space-y-4">
       <div>
         <label className="mb-2 block text-small font-medium">اسم النطاق</label>
         <Input
@@ -165,9 +166,9 @@ export function ScopeForm({ worldId, scope, onSuccess }: ScopeFormProps) {
 
       <FormIssueList error={formSubmit.error} issues={formSubmit.issues} />
 
-      <Button type="submit" disabled={formSubmit.isPending} className="w-full">
+      <EntityFormSubmit disabled={formSubmit.isPending}>
         {formSubmit.isPending ? "جاري الحفظ..." : scope ? "حفظ النطاق" : "إضافة نطاق"}
-      </Button>
+      </EntityFormSubmit>
     </form>
   );
 }

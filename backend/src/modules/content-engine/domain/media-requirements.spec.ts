@@ -78,22 +78,21 @@ describe('media requirements registry', () => {
   it('versions the Bomb prompt apart from the other match mechanic', () => {
     // Two mechanics on one revision string would make a change to either look
     // like a change to both in every request hash and pinned plan.
-    expect(promptVersionFor('bomb')).toBe('bomb-v3');
+    expect(promptVersionFor('bomb')).toBe('bomb-v5');
     expect(promptVersionFor('combo')).toBe(PROMPT_VERSIONS.match);
-    expect(promptVersionFor('combo')).toBe('combo-v1');
-    expect(promptVersionFor('read-your-opponent')).toBe('mc-v2');
-    expect(promptVersionFor('closest')).toBe('closest-v3');
+    expect(promptVersionFor('combo')).toBe('combo-v3');
+    expect(promptVersionFor('read-your-opponent')).toBe('mc-v4');
+    expect(promptVersionFor('closest')).toBe('closest-v6');
     // Generatable since 2026-11-30, and composed rather than authored: the
     // version is what makes the request hash move when the composition does.
     expect(promptVersionFor('top-5')).toBe('top5-v1');
   });
 
-  it('leaves generator prompt versions untouched (queued jobs keep their provenance)', () => {
-    // A queued job carries the prompt version it was hashed with, so changing
-    // either of these two silently invalidates its provenance. Authoring a new
-    // mechanic adds a key; it must never rewrite one of these.
-    expect(PROMPT_VERSIONS.multiple_choice).toBe('mc-v2');
-    expect(PROMPT_VERSIONS.closest).toBe('closest-v3');
+  it('versions new image guidance without rewriting pinned jobs', () => {
+    // Existing jobs retain their stored specification; newly planned jobs
+    // identify the revised image-acquisition instructions by this version.
+    expect(PROMPT_VERSIONS.multiple_choice).toBe('mc-v4');
+    expect(PROMPT_VERSIONS.closest).toBe('closest-v6');
   });
 
   it('gives every authorable mechanic a prompt version', () => {
@@ -201,8 +200,8 @@ describe('media requirements registry', () => {
     ]);
     expect(describe('first-note')[0]).toMatchObject({
       mediaType: 'audio',
-      uploadSupported: false,
-      uploadUnsupportedReason: 'AUDIO_UPLOAD_NOT_SUPPORTED',
+      uploadSupported: true,
+      uploadUnsupportedReason: null,
     });
     expect(
       describe('odd-piece').map((slot) => slot.uploadUnsupportedReason),

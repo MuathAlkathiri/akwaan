@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { RyoGameplayPanel } from "@/features/live-game-session/components/ryo-gameplay-panel";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
+import { QuestionRevealLayer } from "@/features/live-game-session/match/components/question-reveal-layer";
 import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model";
 
 vi.mock(
@@ -198,10 +199,12 @@ describe("اقرأ خصمك phone controller", () => {
     expect(screen.getByText("جارٍ تثبيت اختيارك…")).toBeInTheDocument();
   });
 
-  it("gives teammates and spectators no participant-owned controls", () => {
+  it("shows teammates the holder's controls locked, and spectators none", () => {
     const { rerender } = renderPhone(runtimeWith({ assigned: false }));
-    expect(screen.queryByTestId("ryo-phone-answer-controls")).toBeNull();
-    expect(screen.getByText(/لاعب ألفا هو صاحب القرار/)).toBeInTheDocument();
+    const watch = screen.getByTestId("ryo-phone-watching");
+    expect(watch).toHaveAttribute("data-watch-only", "true");
+    expect(watch).toHaveTextContent("لاعب ألفا");
+    expect(screen.getByTestId("ryo-phone-answer-controls")).toBeInTheDocument();
     rerender(
       <LiveSessionContext.Provider value={context()}>
         <MobileGameplayShell participantId="p-answerer">
@@ -221,21 +224,41 @@ describe("اقرأ خصمك phone controller", () => {
     );
     expect(document.body).not.toHaveTextContent("eight");
     expect(document.body).not.toHaveTextContent("steal");
+    const resolved = runtimeWith({
+      role: "opposing",
+      outcome: { correct: false, decision: "steal", failedSteal: true },
+    });
+    // The item record the server appends when the outcome lands, which is
+    // what the shared reveal card reads.
+    resolved.modeState.resultsJson = JSON.stringify([
+      {
+        itemIndex: 0,
+        selectedAnswer: "تسعة",
+        correctAnswer: "ثمانية",
+        correct: false,
+        decision: "steal",
+        answeringTeamId: "team-a",
+        opposingTeamId: "team-b",
+        scoreEventJson: JSON.stringify({
+          teamId: "team-b",
+          delta: 1,
+          createdAt: "2026-09-05T12:00:00.000Z",
+        }),
+      },
+    ]);
     rerender(
       <LiveSessionContext.Provider value={context()}>
         <MobileGameplayShell participantId="p-answerer">
-          <RyoGameplayPanel
-            runtime={runtimeWith({
-              role: "opposing",
-              outcome: { correct: false, decision: "steal", failedSteal: true },
-            })}
-          />
+          <RyoGameplayPanel runtime={resolved} />
+          <QuestionRevealLayer runtime={resolved} />
         </MobileGameplayShell>
       </LiveSessionContext.Provider>,
     );
-    expect(screen.getByTestId("ryo-phone-reveal")).toHaveTextContent(
-      "إجابة غير صحيحة",
-    );
+    // The answer's verdict is the shared reveal card; the phone keeps the read.
+    const reveal = screen.getByTestId("question-reveal");
+    expect(reveal).toHaveAttribute("data-verdict", "wrong");
+    expect(reveal).toHaveTextContent("ثمانية");
+    expect(screen.getByTestId("ryo-phone-reveal-read")).toBeInTheDocument();
     expect(screen.queryByTestId("ryo-phone-decision-controls")).toBeNull();
   });
 

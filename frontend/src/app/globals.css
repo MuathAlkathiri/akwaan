@@ -6,6 +6,30 @@
 @tailwind utilities;
 
 @layer components {
+  /*
+   * Forms inside the admin side drawer (HQ-70). The world-management forms
+   * still use the shared shadcn fields; inside the drawer they take the admin
+   * field look — navy 2px frame, 46px tall, 10px radius — without each form
+   * being rewritten. Scoped to `.admin-form`, so nothing outside changes.
+   */
+  .admin-form [data-slot="input"]:not([type="checkbox"]):not([type="file"]),
+  .admin-form [data-slot="textarea"],
+  .admin-form [data-slot="select-trigger"] {
+    min-height: 46px;
+    border-width: 2px;
+    border-color: hsl(var(--brand-navy));
+    border-radius: 10px;
+    background-color: #fff;
+    font-size: 1rem; /* `text-body`: admin 15px mapped to body like the rest of admin */
+    box-shadow: none;
+  }
+  .admin-form [data-slot="select-trigger"] {
+    width: 100%;
+  }
+  .admin-form label {
+    font-weight: 700;
+  }
+
   /* ---- World portal soft glow ------------------------------------------- */
   .akwaan-portal::before {
     content: "";
@@ -688,6 +712,85 @@
 }
 .akwaan-countdown-beat {
   animation: akwaan-countdown-beat 1s ease-out infinite;
+}
+
+/* The per-question reveal card. Plain classes, like the other akwaan motion,
+   named after the utilities the card uses. Under reduced motion every variant
+   collapses to the same plain fade, so the card still arrives but never moves. */
+@keyframes reveal-pop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes reveal-shake {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  45%,
+  75% {
+    transform: translateX(-7px);
+    opacity: 1;
+  }
+  30%,
+  60%,
+  90% {
+    transform: translateX(7px);
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes reveal-burst {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--burst-angle, 0deg))
+      translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--burst-angle, 0deg))
+      translateY(-120px) scale(0.3);
+    opacity: 0;
+  }
+}
+.animate-reveal-pop {
+  animation: reveal-pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.animate-reveal-shake {
+  animation: reveal-shake 0.55s ease-out both;
+}
+.animate-reveal-fade {
+  animation: reveal-fade 0.3s ease-out both;
+}
+.animate-reveal-burst {
+  animation: reveal-burst 0.9s ease-out 0.25s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal-pop,
+  .animate-reveal-shake,
+  .animate-reveal-fade {
+    animation: reveal-fade 0.3s ease-out both;
+  }
+  .animate-reveal-burst {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
