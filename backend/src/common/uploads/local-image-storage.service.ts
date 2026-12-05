@@ -103,6 +103,10 @@ const STORED_MIMETYPES: Record<string, string> = {
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
   '.mp3': 'audio/mpeg',
+  '.m4a': 'audio/mp4',
+  '.wav': 'audio/wav',
+  '.ogg': 'audio/ogg',
+  '.webm': 'audio/webm',
 };
 
 const mimetypeOf = (relativePath: string): string =>
@@ -125,6 +129,15 @@ export class LocalImageStorageService {
     'image/webp',
   ];
 
+  private static readonly MAX_AUDIO_SIZE_BYTES = 10 * 1024 * 1024;
+  private static readonly AUDIO_MIME_BY_EXTENSION: Record<string, string[]> = {
+    '.mp3': ['audio/mpeg', 'audio/mp3'],
+    '.m4a': ['audio/mp4', 'audio/x-m4a', 'audio/m4a', 'audio/aac'],
+    '.wav': ['audio/wav', 'audio/x-wav', 'audio/wave', 'audio/vnd.wave'],
+    '.ogg': ['audio/ogg', 'application/ogg'],
+    '.webm': ['audio/webm', 'video/webm'],
+  };
+
   constructor(
     private readonly configService: ConfigService,
     // Nest always injects this; the default only serves direct construction in
@@ -138,7 +151,26 @@ export class LocalImageStorageService {
     options: SaveLocalImageOptions,
   ): Promise<StoredLocalImage> {
     this.validate(file);
+    return this.store(file, options);
+  }
 
+  /**
+   * A short reference clip for an audio question (e.g. «تقليد الصوت»). Stored
+   * and mirrored exactly like an image, so its `/uploads/...` URL resolves the
+   * same way for players and for the server-side judge.
+   */
+  async saveAudio(
+    file: UploadedImageFile,
+    options: SaveLocalImageOptions,
+  ): Promise<StoredLocalImage> {
+    this.validateAudio(file);
+    return this.store(file, options);
+  }
+
+  private async store(
+    file: UploadedImageFile,
+    options: SaveLocalImageOptions,
+  ): Promise<StoredLocalImage> {
     const uploadsRoot = this.getUploadsRoot();
     const relativeDir = join(...options.directory);
     const absoluteDir = join(uploadsRoot, relativeDir);
@@ -292,6 +324,22 @@ export class LocalImageStorageService {
 
     await rm(absolutePath, { force: true }).catch(() => undefined);
     await this.objectStorage.remove(relativePath);
+  }
+
+  validateAudio(file: UploadedImageFile): void {
+    const extension = extname(file.originalname).toLowerCase();
+    const allowed = LocalImageStorageService.AUDIO_MIME_BY_EXTENSION[extension];
+    if (!allowed) {
+      throw new BadRequestException(
+        'Audio must be an mp3, m4a, wav, ogg, or webm file',
+      );
+    }
+    if (!allowed.includes(file.mimetype)) {
+      throw new BadRequestException('Audio file type does not match its extension');
+    }
+    if (file.size > LocalImageStorageService.MAX_AUDIO_SIZE_BYTES) {
+      throw new BadRequestException('Audio must be 10MB or smaller');
+    }
   }
 
   validate(file: UploadedImageFile): void {
