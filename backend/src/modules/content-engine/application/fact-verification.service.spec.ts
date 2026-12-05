@@ -47,6 +47,11 @@ describe('FactVerificationService', () => {
     expect(result.state).toBe('UNRESOLVED');
     expect(result.claims[0].attempts).toBe(2);
     expect(retrieve).toHaveBeenCalledTimes(2);
+    // What the search said is kept, so a rate limit is told from a missing key.
+    expect(result.claims[0]).toMatchObject({
+      reason: 'RETRIEVAL_FAILED',
+      failure: 'network unavailable',
+    });
   });
 
   it('rejects fabricated or malformed citations instead of trusting them', async () => {

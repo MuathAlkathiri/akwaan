@@ -945,3 +945,113 @@ describe('a batch held to the families the owner chose', () => {
     );
   });
 });
+
+/**
+ * A family that declares its `capacity` is saying how many different answers
+ * it has. From a live production batch (2026-12-05): God of War «اقرأ خصمك»
+ * had one family of about ten weapons, was asked for twenty questions, and
+ * returned the same weapons again — 18 repeats of earlier candidates and 10
+ * inside the batch.
+ */
+describe('never asking a family for more answers than it has left', () => {
+  const family = (familyKey: string, extra: Record<string, unknown> = {}) => ({
+    familyKey,
+    name: familyKey,
+    description: familyKey,
+    playerSolve: 'يحدد السلاح',
+    scopeKey: 'god-of-war',
+    worldKey: 'video-games',
+    modality: 'text',
+    source: 'profiles/video-games/god-of-war.md',
+    mechanicFit: { 'read-your-opponent': 'EXCELLENT' as const },
+    ...extra,
+  });
+  const catalog = (
+    families: ReturnType<typeof family>[],
+  ): CanonicalFamilyCatalog => ({
+    version: 1,
+    worldKey: 'video-games',
+    scopeKey: 'god-of-war',
+    digest: 'catalog-room',
+    structuredSources: ['profiles/video-games/god-of-war.md'],
+    families,
+  });
+  const allocate = (
+    families: ReturnType<typeof family>[],
+    count: number,
+    approved: Record<string, number> = {},
+  ) =>
+    allocateCreativeSlots({
+      worldKey: 'video-games',
+      scopeKey: 'god-of-war',
+      mechanicKey: 'read-your-opponent',
+      count,
+      difficultyQuotas: { medium: count },
+      catalog: catalog(families),
+      coverage: {
+        worldKey: 'video-games',
+        scopeKey: 'god-of-war',
+        totals: { humanApproved: 0, operationalApproved: 0 },
+        families: Object.fromEntries(
+          Object.entries(approved).map(([key, humanApprovedCount]) => [
+            key,
+            { humanApprovedCount },
+          ]),
+        ),
+      } as unknown as ScopeHistoricalCoverageReport,
+      seed: 'room',
+    });
+
+  it('refuses a batch larger than a lone family has answers, and says how many fit', () => {
+    let error: unknown;
+    try {
+      allocate([family('required-weapon', { capacity: 10 })], 20);
+    } catch (caught) {
+      error = caught;
+    }
+    expect(error).toBeInstanceOf(CreativePlannerError);
+    expect((error as CreativePlannerError).code).toBe(
+      'BATCH_EXCEEDS_FAMILY_ROOM',
+    );
+    expect((error as CreativePlannerError).details).toMatchObject({
+      maxTargetCount: 10,
+      requestedCount: 20,
+      familyRoom: { 'required-weapon': 10 },
+    });
+  });
+
+  it('counts what the library already approved against the family', () => {
+    expect(() =>
+      allocate([family('required-weapon', { capacity: 10 })], 8, {
+        'required-weapon': 4,
+      }),
+    ).toThrow(/Only 6 more question/);
+    expect(
+      allocate([family('required-weapon', { capacity: 10 })], 6, {
+        'required-weapon': 4,
+      }).slots,
+    ).toHaveLength(6);
+  });
+
+  it('spills the rest onto families with room instead of repeating', () => {
+    const slots = allocate(
+      [family('required-weapon', { capacity: 3 }), family('hidden-boss')],
+      10,
+    ).slots;
+    expect(slots).toHaveLength(10);
+    expect(
+      slots.filter((slot) => slot.familyKey === 'required-weapon').length,
+    ).toBeLessThanOrEqual(3);
+  });
+
+  it('leaves a family without a declared capacity as it was', () => {
+    // One numeric template can carry twenty different answers: the
+    // per-template default is an estimate, not a pool, and stays soft.
+    expect(
+      allocate(
+        [family('gameplay-numbers', { variants: [{ key: 'a', name: 'a', brief: 'a' }] })],
+        20,
+      ).slots,
+    ).toHaveLength(20);
+  });
+});

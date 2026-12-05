@@ -1,3 +1,4 @@
+import { CreativePlannerError } from '../domain/creative-plan.types';
 import { ConfigService } from '@nestjs/config';
 import { TOP5_SLUG } from '../../world-content/domain/world-content.constants';
 import {
@@ -123,6 +124,44 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
       expect(screen.loadHistoricalScope).toHaveBeenCalledTimes(2);
     },
   );
+
+  it('says how many questions fit when the families have fewer answers left than asked', async () => {
+    jest.restoreAllMocks();
+    const { service } = build('read-your-opponent');
+    (service as any).historicalScreen = {
+      createSession: () => ({}),
+      loadHistoricalScope: jest.fn().mockResolvedValue({ status: 'COMPLETE' }),
+    };
+    const fallback = jest.fn();
+    (service as any).planner = {
+      planWithResolvedContext: jest.fn(async () => {
+        throw new CreativePlannerError(
+          'BATCH_EXCEEDS_FAMILY_ROOM',
+          'Only 10 more question(s) fit',
+          { maxTargetCount: 10 },
+        );
+      }),
+      // An unslotted fallback would price a batch the runtime then refuses.
+      plan: fallback,
+    };
+    const submit = jest.fn();
+    (service as any).jobs = { submit };
+
+    expect(
+      await service.preflight(request('read-your-opponent')),
+    ).toMatchObject({
+      submissionReady: false,
+      blockedCode: 'BATCH_EXCEEDS_FAMILY_ROOM',
+      maxTargetCount: 10,
+    });
+    await expect(
+      service.submit(request('read-your-opponent')),
+    ).rejects.toMatchObject({
+      response: { code: 'BATCH_EXCEEDS_FAMILY_ROOM', maxTargetCount: 10 },
+    });
+    expect(fallback).not.toHaveBeenCalled();
+    expect(submit).not.toHaveBeenCalled();
+  });
 
   it('fails closed when inventory lookup throws or is not wired', async () => {
     jest.restoreAllMocks();
