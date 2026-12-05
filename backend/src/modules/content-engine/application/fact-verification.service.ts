@@ -1,4 +1,4 @@
-import { Inject, Injectable, Optional } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {
   FACT_EVIDENCE_RETRIEVER,
@@ -19,6 +19,8 @@ export interface FactVerificationContext {
 /** Factual verification is retrieval-backed and independent from quality. */
 @Injectable()
 export class FactVerificationService {
+  private readonly logger = new Logger(FactVerificationService.name);
+
   constructor(
     private readonly config: ConfigService,
     @Optional()
@@ -83,6 +85,7 @@ export class FactVerificationService {
     const evidence: RetrievedFactEvidence[] = [];
     let attempts = 0;
     let retrievalFailed = false;
+    let failure: string | undefined;
     for (let attempt = 1; attempt <= this.maxAttempts(); attempt += 1) {
       attempts = attempt;
       try {
@@ -117,8 +120,20 @@ export class FactVerificationService {
         ) {
           break;
         }
-      } catch {
+      } catch (error) {
+        // Recorded, not swallowed: on 2026-12-05 forty Call of Duty claims
+        // failed here with nothing in the logs to say why.
         retrievalFailed = true;
+        failure = (error instanceof Error ? error.message : String(error))
+          .replace(/\s+/g, ' ')
+          .slice(0, 200);
+        this.logger.warn({
+          event: 'engine_fact_retrieval_failed',
+          jobId: context?.jobId,
+          candidateId: context?.candidateId,
+          attempt,
+          failure,
+        });
       }
     }
     const contradicts = evidence.filter(
@@ -163,6 +178,7 @@ export class FactVerificationService {
         evidence: [],
         attempts,
         reason: 'RETRIEVAL_FAILED',
+        ...(failure ? { failure } : {}),
       };
     }
     return {

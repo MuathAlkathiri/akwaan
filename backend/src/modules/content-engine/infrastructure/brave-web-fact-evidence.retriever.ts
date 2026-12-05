@@ -2,7 +2,8 @@ import {
   FactEvidenceRetriever,
   RetrievedFactEvidence,
 } from '../domain/fact-verification.types';
-import { DiscoveryHttpOptions, discoveryJson } from './discovery-http';
+import { DiscoveryHttpOptions } from './discovery-http';
+import { BraveRateGate, braveGateFor, braveJson } from './brave-rate-gate';
 
 const API_URL = 'https://api.search.brave.com/res/v1/web/search';
 
@@ -56,7 +57,7 @@ export function subjectQuery(claim: string): string {
  * Ops II and Call of Duty: Mobile." for the first.
  */
 export class BraveWebFactEvidenceRetriever implements FactEvidenceRetriever {
-  private lastCallAt = 0;
+  private readonly gate: BraveRateGate;
 
   constructor(
     private readonly apiKey: string,
@@ -65,8 +66,18 @@ export class BraveWebFactEvidenceRetriever implements FactEvidenceRetriever {
       minIntervalMs?: number;
       now?: () => number;
       sleep?: (ms: number) => Promise<void>;
+      /** Defaults to the key's shared queue (see `braveGateFor`). */
+      gate?: BraveRateGate;
     } = {},
-  ) {}
+  ) {
+    // A caller that brings its own clock gets its own queue; everyone else
+    // queues with every other client of the same key.
+    this.gate =
+      options.gate ??
+      (options.now || options.sleep || options.minIntervalMs !== undefined
+        ? new BraveRateGate(options)
+        : braveGateFor(apiKey));
+  }
 
   async retrieve(input: {
     claim: string;
@@ -87,8 +98,7 @@ export class BraveWebFactEvidenceRetriever implements FactEvidenceRetriever {
       text_decorations: 'false',
     }).toString();
 
-    await this.space();
-    const payload = await discoveryJson(url, 'Brave Search', {
+    const payload = await braveJson(this.gate, url, {
       ...this.options,
       headers: { 'x-subscription-token': this.apiKey },
     });
@@ -99,19 +109,6 @@ export class BraveWebFactEvidenceRetriever implements FactEvidenceRetriever {
       .map((row, index) => this.toEvidence(row, index, retrievedAt))
       .filter((row): row is RetrievedFactEvidence => Boolean(row))
       .slice(0, input.maxResults);
-  }
-
-  private async space(): Promise<void> {
-    const now = this.options.now ?? Date.now;
-    const wait =
-      this.lastCallAt + (this.options.minIntervalMs ?? 1_100) - now();
-    if (wait > 0) {
-      await (
-        this.options.sleep ??
-        ((ms: number) => new Promise((done) => setTimeout(done, ms)))
-      )(wait);
-    }
-    this.lastCallAt = now();
   }
 
   private toEvidence(
