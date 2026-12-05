@@ -1,10 +1,15 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { Check, Layers, Swords } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PendingButtonContent } from "@/components/ui/pending-button-content";
 import { cn } from "@/lib/utils";
 import { ScopeCardMedia } from "@/features/worlds/components/scope-card-media";
+import {
+  ScopeOrbit,
+  useMediaQuery,
+} from "@/features/worlds/components/scope-orbit";
 import { JourneySection } from "@/features/worlds/components/journey-shell";
 import { JourneyError } from "@/features/worlds/components/journey-error";
 import {
@@ -67,6 +72,18 @@ export function OccurrenceScopesStep({
     .sort((left, right) => left.sortOrder - right.sortOrder);
   const complete = selectedScopeIds.length === SCOPES_PER_OCCURRENCE;
 
+  // The orbit is the default; the list is for whoever already knows what they
+  // want. Below tablet width the full circle does not fit (the phone arc is not
+  // designed yet), so the list is all a phone sees.
+  const [view, setView] = useState<"orbit" | "list">("orbit");
+  const wide = useMediaQuery("(min-width: 768px)", true);
+  const shown = wide ? view : "list";
+  // The opening spin plays the first time the orbit appears on this step only.
+  const orbitSeen = useRef(false);
+  useEffect(() => {
+    if (shown === "orbit") orbitSeen.current = true;
+  }, [shown]);
+
   return (
     <JourneySection
       id="occurrence-scopes"
@@ -74,6 +91,7 @@ export function OccurrenceScopesStep({
       description={`${occurrenceLabel(occurrenceIndex)} — ${world.data?.name ?? "العالم"}. كل تحديات هذه المحطة تُسحب من هذه النطاقات وحدها.`}
       action={
         <div className="flex flex-wrap items-center gap-2">
+          {wide && <ViewSwitch view={view} onChange={setView} />}
           <span
             data-testid="scope-count"
             className={cn(
@@ -120,6 +138,15 @@ export function OccurrenceScopesStep({
             description="تأكد من اتصالك وجرّب مرة ثانية."
             onRetry={() => void query.refetch()}
             retrying={query.isFetching}
+          />
+        ) : scopes.length && shown === "orbit" ? (
+          <ScopeOrbit
+            world={world.data}
+            scopes={scopes}
+            selectedScopeIds={selectedScopeIds}
+            complete={complete}
+            onToggle={onToggle}
+            animateOpen={!orbitSeen.current}
           />
         ) : scopes.length ? (
           <ul className="grid list-none gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -175,6 +202,43 @@ export function OccurrenceScopesStep({
         </StepFooter>
       </div>
     </JourneySection>
+  );
+}
+
+function ViewSwitch({
+  view,
+  onChange,
+}: {
+  view: "orbit" | "list";
+  onChange: (view: "orbit" | "list") => void;
+}) {
+  const options = [
+    { value: "orbit", label: "مدار" },
+    { value: "list", label: "قائمة" },
+  ] as const;
+  return (
+    <div
+      role="group"
+      aria-label="طريقة العرض"
+      className="flex overflow-hidden rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white font-display text-small font-black"
+    >
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          aria-pressed={view === option.value}
+          onClick={() => onChange(option.value)}
+          className={cn(
+            "px-4 py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[hsl(var(--brand-purple))]",
+            view === option.value
+              ? "bg-[hsl(var(--brand-navy))] text-white"
+              : "text-muted-foreground hover:text-foreground",
+          )}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
   );
 }
 

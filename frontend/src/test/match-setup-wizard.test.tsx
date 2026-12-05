@@ -250,6 +250,9 @@ describe("pre-match setup wizard", () => {
     expect(
       screen.getByRole("heading", { name: "اختر 4 نطاقات لهذا العالم" }),
     ).toBeTruthy();
+    // The orbit is the default view.
+    expect(screen.getAllByTestId("scope-capsule")).toHaveLength(8);
+    await userEvent.setup().click(screen.getByRole("button", { name: "قائمة" }));
     expect(screen.getAllByTestId("scope-card-media")).toHaveLength(8);
     expect(screen.getByTestId("scope-count")).toHaveTextContent("0/4");
     expect(serverCalls()).toBe(0);
@@ -264,6 +267,8 @@ describe("pre-match setup wizard", () => {
         "scopes",
       ),
     );
+    // The counts live on the list's cards, not on the orbit's capsules.
+    await userEvent.setup().click(screen.getByRole("button", { name: "قائمة" }));
     const counts = screen.getAllByText(/تحدٍ متاح/, { selector: "span" });
     expect(counts.length).toBeGreaterThan(0);
     for (const count of counts) {
@@ -279,6 +284,7 @@ describe("pre-match setup wizard", () => {
     expect(
       screen.getByRole("heading", { name: "اختر 4 نطاقات لهذا العالم" }),
     ).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "قائمة" }));
     expect(screen.getAllByTestId("scope-card-media")).toHaveLength(8);
     expect(screen.getAllByTestId("scope-artwork-pending")).toHaveLength(8);
     expect(screen.getAllByTestId("scope-card-media")[0]).toHaveClass(

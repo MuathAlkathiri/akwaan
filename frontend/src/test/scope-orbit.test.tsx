@@ -1,0 +1,212 @@
+import { useState } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+
+import {
+  ScopeOrbit,
+  capsulePlacement,
+} from "@/features/worlds/components/scope-orbit";
+import { SCOPE_TINTS, scopeTint } from "@/features/worlds/components/scope-tint";
+import type { PlayableScope } from "@/features/worlds/types";
+
+/**
+ * The Scope orbit (2026-12-05): the World in the middle, its Scopes as capsules
+ * around it, no artwork per Scope. It inherits the step's law unchanged:
+ * exactly four, and a fifth is refused rather than queued.
+ */
+
+const scope = (index: number): PlayableScope => ({
+  id: `scope-${index}`,
+  worldId: "world-1",
+  name: `نطاق ${index}`,
+  slug: `scope-${index}`,
+  sortOrder: index,
+  readyContentItemCount: 10,
+  usableSlots: [],
+});
+
+const many = (count: number) => Array.from({ length: count }, (_, i) => scope(i));
+
+function Harness({ scopes }: { scopes: PlayableScope[] }) {
+  const [selected, setSelected] = useState<string[]>([]);
+  return (
+    <ScopeOrbit
+      scopes={scopes}
+      selectedScopeIds={selected}
+      complete={selected.length === 4}
+      onToggle={(id) =>
+        setSelected((now) =>
+          now.includes(id) ? now.filter((x) => x !== id) : [...now, id],
+        )
+      }
+      animateOpen={false}
+    />
+  );
+}
+
+const visibleNames = () =>
+  screen
+    .getAllByTestId("scope-orbit-slot")
+    .filter((slot) => slot.dataset.visible === "true")
+    .map((slot) => within(slot).getByRole("button").getAttribute("aria-label"));
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("scopeTint", () => {
+  it("gives the first twelve Scopes of a World twelve different colours", () => {
+    const first = Array.from({ length: 12 }, (_, i) => scopeTint(i));
+    expect(new Set(first).size).toBe(12);
+    expect(first).toEqual([...SCOPE_TINTS]);
+  });
+
+  it("repeats from the thirteenth", () => {
+    expect(scopeTint(12)).toBe(scopeTint(0));
+    expect(scopeTint(19)).toBe(scopeTint(7));
+  });
+});
+
+describe("capsulePlacement", () => {
+  it("stands eight in full view whenever the ring is at rest", () => {
+    for (const offset of [0, 45, 90, -45, 900, 855]) {
+      const placed = Array.from({ length: 20 }, (_, i) =>
+        capsulePlacement(i, 20, offset),
+      );
+      expect(placed.filter((p) => p.opacity === 1)).toHaveLength(8);
+      expect(placed.filter((p) => p.opacity > 0)).toHaveLength(8);
+    }
+  });
+
+  it("never shows more than eight while it turns", () => {
+    for (const offset of [7, 22.5, 31, 200, -13]) {
+      const placed = Array.from({ length: 20 }, (_, i) =>
+        capsulePlacement(i, 20, offset),
+      );
+      expect(placed.filter((p) => p.opacity > 0).length).toBeLessThanOrEqual(8);
+    }
+  });
+
+  it("sets a small World as a still circle, evenly spaced", () => {
+    const angles = Array.from({ length: 5 }, (_, i) => capsulePlacement(i, 5, 123));
+    expect(angles.map((a) => a.theta)).toEqual([0, 72, 144, 216, 288]);
+    expect(angles.every((a) => a.opacity === 1)).toBe(true);
+  });
+});
+
+describe("ScopeOrbit", () => {
+  it("takes exactly four and refuses the fifth, visibly and to assistive tech", () => {
+    render(<Harness scopes={many(6)} />);
+    for (const i of [0, 1, 2, 3]) {
+      fireEvent.click(screen.getByRole("button", { name: `نطاق ${i}` }));
+    }
+    const fifth = screen.getByRole("button", { name: "نطاق 4" });
+    expect(fifth).toBeDisabled();
+    expect(fifth).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(fifth);
+    expect(screen.getByRole("button", { name: "نطاق 4" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+  });
+
+  it("keeps the chosen in the tray, where each can be removed", () => {
+    render(<Harness scopes={many(6)} />);
+    fireEvent.click(screen.getByRole("button", { name: "نطاق 2" }));
+    fireEvent.click(screen.getByRole("button", { name: "نطاق 5" }));
+
+    const tray = screen.getByTestId("scope-orbit-tray");
+    expect(tray).toHaveTextContent("نطاق 2");
+    expect(tray).toHaveTextContent("نطاق 5");
+
+    fireEvent.click(within(tray).getByRole("button", { name: "إزالة نطاق 2" }));
+    expect(tray).not.toHaveTextContent("نطاق 2");
+    expect(screen.getByRole("button", { name: "نطاق 2" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+  });
+
+  it("colours a World's capsules by their order, each one different", () => {
+    render(<Harness scopes={many(12)} />);
+    const tints = screen
+      .getAllByTestId("scope-star-disc")
+      .map((disc) => disc.getAttribute("data-tint"));
+    expect(tints).toEqual([...SCOPE_TINTS]);
+  });
+
+  it("shows a World of five as a still circle with no turning controls", () => {
+    render(<Harness scopes={many(5)} />);
+    expect(visibleNames()).toHaveLength(5);
+    expect(screen.queryByTestId("scope-orbit-window")).toBeNull();
+    expect(screen.queryByRole("button", { name: "النطاقات التالية" })).toBeNull();
+  });
+
+  it("turns a World of twenty through all of them, eight at a time", () => {
+    // Reduced motion makes each step land at once instead of easing.
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: query.includes("reduce"),
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    render(<Harness scopes={many(20)} />);
+
+    expect(screen.getByTestId("scope-orbit-window")).toHaveTextContent("8 من 20");
+    expect(visibleNames()).toHaveLength(8);
+
+    const seen = new Set(visibleNames());
+    for (let turn = 0; turn < 20; turn += 1) {
+      act(() => {
+        fireEvent.click(screen.getByRole("button", { name: "النطاقات التالية" }));
+      });
+      for (const name of visibleNames()) seen.add(name);
+    }
+    expect(seen.size).toBe(20);
+  });
+
+  it("keeps a chosen Scope in the tray after it turns out of view", () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: query.includes("reduce"),
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    render(<Harness scopes={many(20)} />);
+    const name = visibleNames()[0]!;
+    fireEvent.click(screen.getByRole("button", { name }));
+    for (let turn = 0; turn < 8; turn += 1) {
+      act(() => {
+        fireEvent.click(screen.getByRole("button", { name: "النطاقات التالية" }));
+      });
+      if (!visibleNames().includes(name)) break;
+    }
+    expect(visibleNames()).not.toContain(name);
+    expect(screen.getByTestId("scope-orbit-tray")).toHaveTextContent(name);
+  });
+
+  it("orders focus by sortOrder, not by place on the ring", () => {
+    render(<Harness scopes={many(20)} />);
+    const capsules = screen.getAllByTestId("scope-capsule");
+    expect(capsules.map((c) => c.getAttribute("aria-label"))).toEqual(
+      many(20).map((s) => s.name),
+    );
+    // Every capsule is a real, reachable button, in view or not.
+    for (const capsule of capsules) {
+      expect(capsule.tagName).toBe("BUTTON");
+      expect(capsule).not.toHaveAttribute("tabindex", "-1");
+    }
+  });
+
+  it("brings a capsule that is out of view to the top when it takes focus", () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: query.includes("reduce"),
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    render(<Harness scopes={many(20)} />);
+    expect(visibleNames()).not.toContain("نطاق 15");
+    act(() => {
+      screen.getByRole("button", { name: "نطاق 15" }).focus();
+    });
+    expect(visibleNames()).toContain("نطاق 15");
+  });
+});
