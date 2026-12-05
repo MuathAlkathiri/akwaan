@@ -204,7 +204,8 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
       "answerModes": [
         "match"
       ],
-      "status": "active",
+      "status": "paused",
+      "pausedReason": "دفعة staging 6b133b1d (2026-12-05، اقرأ خصمك): الموديل اخترع 20 لغز رموز مجردًا (تناوب، تماثل، عدّ نقاط) بلا لغز حقيقي من أي جزء، والخيارات أوصاف قواعد لا رموز؛ 4/20 بصورة ولا صورة تُظهر اللغز والخانة الناقصة. تعود بقائمة موثّقة لألغاز الرموز الحقيقية لكل جزء مع لقطة لكل لغز تُخفى فيها خانة واحدة (upload).",
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [

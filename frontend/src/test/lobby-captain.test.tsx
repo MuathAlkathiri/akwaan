@@ -12,6 +12,7 @@ const api = vi.hoisted(() => ({
   assignParticipantTeam: vi.fn(),
   removeLiveParticipant: vi.fn(),
   setTeamCaptain: vi.fn(),
+  renameTeam: vi.fn(),
 }));
 vi.mock("@/features/live-game-session/api/live-session-api", async (load) => ({
   ...(await load<
@@ -135,5 +136,52 @@ describe("the lobby captain", () => {
       (screen.getByTestId("waiting-room-captain-team-red") as HTMLSelectElement).value,
     ).toBe("");
     expect(screen.queryByTestId("waiting-room-captain-badge")).toBeNull();
+  });
+});
+
+describe("renaming a team", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    api.getJoinAccess.mockResolvedValue({
+      joinCode: "YQ6WBTN",
+      enabled: true,
+      assignmentPolicy: "explicit",
+      createdAt: "2026-01-01T00:00:00.000Z",
+      expiresAt: "2026-01-01T02:00:00.000Z",
+    });
+    api.renameTeam.mockResolvedValue(snapshot());
+  });
+
+  it("opens a field from the pencil and sends the trimmed name", async () => {
+    const user = userEvent.setup();
+    mount();
+    expect(screen.getByTestId("team-name-team-blue").textContent).toBe("الأزرق");
+    await user.click(screen.getByTestId("team-name-edit-team-blue"));
+    const field = screen.getByTestId("team-name-input-team-blue");
+    await user.clear(field);
+    await user.type(field, "  النمور  {Enter}");
+    await waitFor(() =>
+      expect(api.renameTeam).toHaveBeenCalledWith("s1", "team-blue", "النمور", 7),
+    );
+    expect(screen.queryByTestId("team-name-input-team-blue")).toBeNull();
+  });
+
+  it("sends nothing for an unchanged name or on Escape", async () => {
+    const user = userEvent.setup();
+    mount();
+    await user.click(screen.getByTestId("team-name-edit-team-red"));
+    await user.type(screen.getByTestId("team-name-input-team-red"), "{Enter}");
+    await user.click(screen.getByTestId("team-name-edit-team-red"));
+    await user.type(screen.getByTestId("team-name-input-team-red"), "x{Escape}");
+    expect(api.renameTeam).not.toHaveBeenCalled();
+    expect(screen.getByTestId("team-name-team-red").textContent).toBe("الأحمر");
+  });
+
+  it("cannot save an empty name", async () => {
+    const user = userEvent.setup();
+    mount();
+    await user.click(screen.getByTestId("team-name-edit-team-blue"));
+    await user.clear(screen.getByTestId("team-name-input-team-blue"));
+    expect(screen.getByTestId("team-name-save-team-blue")).toBeDisabled();
   });
 });

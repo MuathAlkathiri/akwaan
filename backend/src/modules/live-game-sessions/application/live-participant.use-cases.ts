@@ -575,6 +575,39 @@ export class SetTeamCaptain extends HostParticipantMutation {
   }
 }
 
+/**
+ * The host renaming a team (the pencil next to its name in the lobby). Published
+ * as a team change, which every client already refreshes on.
+ */
+@Injectable()
+export class RenameTeam extends HostParticipantMutation {
+  constructor(
+    @Inject(LIVE_GAME_SESSION_REPOSITORY) sessions: LiveGameSessionRepository,
+    @Inject(LIVE_SESSION_CLOCK) clock: LiveSessionClock,
+    snapshots: LiveGameSessionSnapshotMapper,
+    @Inject(LIVE_SESSION_TRANSITION_PUBLISHER)
+    publisher: LiveSessionTransitionPublisher,
+  ) {
+    super(sessions, clock, snapshots, publisher);
+  }
+
+  execute(input: {
+    sessionId: string;
+    actorId: string;
+    teamId: string;
+    name: string;
+    expectedRevision: number;
+    commandId: string;
+  }) {
+    return this.mutate({
+      ...input,
+      event: 'live-session:participant-team-changed',
+      action: (session, now) =>
+        session.renameTeam(input.teamId, input.name, now),
+    });
+  }
+}
+
 @Injectable()
 export class RemoveLiveParticipant extends HostParticipantMutation {
   constructor(

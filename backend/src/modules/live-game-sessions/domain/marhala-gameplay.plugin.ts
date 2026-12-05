@@ -1,3 +1,4 @@
+import type { MultipleChoiceOption } from '../../world-content/domain/multiple-choice-payload';
 import {
   C4_GUARDED_V1,
   EXACT_ANSWER_MATCH,
@@ -15,6 +16,7 @@ import {
 } from './gameplay-mode.plugin';
 import { InteractionActorProjection } from './gameplay-interaction.plugin';
 import { LiveSessionDomainError } from './live-session.errors';
+import { clockStartAfterReveal } from './resolution-pacing';
 import {
   MARHALA_DIFFICULTIES,
   MARHALA_FINISH_POSITION,
@@ -86,10 +88,16 @@ export const MARHALA_COMMANDS = {
 export interface MarhalaRuntimeQuestion {
   contentItemId: string;
   scopeId: string;
+  /** The Scope's public name, for the badge. Absent on questions drawn before 2026-12-04. */
+  scopeName?: string;
   difficulty: MarhalaDifficulty;
   prompt: unknown;
   media?: MarhalaRuntimeMedia;
-  acceptedAnswers: string[];
+  /** Present on match items only: the transition path, and questions already in play. */
+  acceptedAnswers?: string[];
+  /** Present on multiple-choice items: already shuffled, so authored order never reaches a client. */
+  options?: MultipleChoiceOption[];
+  correctOptionId?: string;
   /**
    * The collision guard built when the question was drawn, only while typo
    * tolerance is switched on. Private like the answers: never projected.
@@ -127,6 +135,13 @@ export interface MarhalaTurnResult {
   submittedAnswer?: string | null;
   /** The canonical answer, written only onto a turn that has already resolved. */
   correctAnswer?: string;
+  /**
+   * Multiple-choice turns only: the option the team tapped (`null` on a
+   * timeout) and the correct one, so the reveal can mark both. Written once the
+   * turn is over, like the answers; absent on a match question's turn.
+   */
+  submittedOptionId?: string | null;
+  correctOptionId?: string;
   /** Absent when the answer was wrong: no movement happened at all. */
   movement?: number;
   baseLanding?: number;
@@ -183,6 +198,25 @@ function questionOf(
   return typeof state.questionJson === 'string' && state.questionJson
     ? parse<MarhalaRuntimeQuestion>(state.questionJson, 'Marhala question')
     : undefined;
+}
+
+/**
+ * Whether a question is answered by tapping an option. A question drawn before
+ * the switch holds only `acceptedAnswers` and keeps the typed path.
+ */
+function isMultipleChoice(
+  question: MarhalaRuntimeQuestion,
+): question is MarhalaRuntimeQuestion & { options: MultipleChoiceOption[] } {
+  return Array.isArray(question.options) && question.options.length > 0;
+}
+
+function optionLabel(
+  question: MarhalaRuntimeQuestion,
+  optionId: string | null | undefined,
+): string | undefined {
+  const label = question.options?.find((option) => option.id === optionId)
+    ?.label?.ar;
+  return typeof label === 'string' ? label : undefined;
 }
 
 /** Which difficulties the server currently has unseen content for. */
@@ -422,7 +456,12 @@ function syncTurnAssignment(
  */
 function resolveCorrect(
   state: GameplayModeState,
-  input: { runtimeId: string; now: Date; submittedAnswer: string },
+  input: {
+    runtimeId: string;
+    now: Date;
+    submittedAnswer: string;
+    submittedOptionId?: string;
+  },
 ): GameplayModeState {
   const question = questionOf(state);
   if (!question) fail('Marhala has no question to resolve');
@@ -453,6 +492,9 @@ function resolveCorrect(
       correct: true,
       resolvedBy: 'answer',
       submittedAnswer: input.submittedAnswer,
+      ...(input.submittedOptionId !== undefined
+        ? { submittedOptionId: input.submittedOptionId }
+        : {}),
       movement,
       baseLanding: MARHALA_FINISH_POSITION,
       tile: 'finish',
@@ -481,6 +523,9 @@ function resolveCorrect(
     correct: true,
     resolvedBy: 'answer',
     submittedAnswer: input.submittedAnswer,
+    ...(input.submittedOptionId !== undefined
+      ? { submittedOptionId: input.submittedOptionId }
+      : {}),
     movement,
     baseLanding,
     tile,
@@ -506,6 +551,7 @@ function resolveFailure(
     resolvedBy: 'answer' | 'timeout';
     now: Date;
     submittedAnswer?: string | null;
+    submittedOptionId?: string;
   },
 ): GameplayModeState {
   const question = questionOf(state);
@@ -518,6 +564,9 @@ function resolveFailure(
     correct: false,
     resolvedBy: input.resolvedBy,
     submittedAnswer: input.submittedAnswer ?? null,
+    ...(input.submittedOptionId !== undefined
+      ? { submittedOptionId: input.submittedOptionId }
+      : {}),
     resolvedAt: input.now.toISOString(),
   });
   return passTurn(recorded);
@@ -536,11 +585,24 @@ function recordTurn(
   turn: MarhalaTurnResult,
 ): GameplayModeState {
   const question = questionOf(state);
+  // A multiple-choice turn names the correct option by label and by id, and the
+  // tapped one too — `null` when the clock ran out — so the reveal can mark
+  // both. A match turn keeps the first accepted answer, as it always has.
+  const choice = question && isMultipleChoice(question) ? question : undefined;
+  const correctAnswer = choice
+    ? optionLabel(choice, choice.correctOptionId)
+    : question?.acceptedAnswers?.[0];
   const resolved: MarhalaTurnResult = {
     ...turn,
     submittedAnswer: turn.submittedAnswer ?? null,
-    ...(question?.acceptedAnswers?.[0]
-      ? { correctAnswer: question.acceptedAnswers[0] }
+    ...(correctAnswer ? { correctAnswer } : {}),
+    ...(choice
+      ? {
+          submittedOptionId: turn.submittedOptionId ?? null,
+          ...(choice.correctOptionId
+            ? { correctOptionId: choice.correctOptionId }
+            : {}),
+        }
       : {}),
   };
   return {
@@ -677,13 +739,55 @@ function handle(
     if (!question) {
       reject('MARHALA_NO_OPEN_QUESTION', 'No المرحلة question is open');
     }
+    if (isMultipleChoice(question)) {
+      // Judged by id, never by text. A typed answer has nothing to match here,
+      // and an id that is not one of the options is refused before it can be
+      // scored: it moves nobody and leaves the question open.
+      const optionId = command.payload.optionId;
+      if (typeof optionId !== 'string' || !optionId) {
+        reject(
+          'MARHALA_ANSWER_SHAPE_INVALID',
+          'This المرحلة question is answered by choosing an option',
+        );
+      }
+      const label = optionLabel(question, optionId);
+      if (label === undefined) {
+        reject('MARHALA_OPTION_UNKNOWN', 'That option is not on this question');
+      }
+      const correct = optionId === question.correctOptionId;
+      const next = correct
+        ? resolveCorrect(state, {
+            runtimeId: context.runtimeId,
+            now,
+            submittedAnswer: label,
+            submittedOptionId: optionId,
+          })
+        : resolveFailure(state, {
+            resolvedBy: 'answer',
+            now,
+            submittedAnswer: label,
+            submittedOptionId: optionId,
+          });
+      return settle(
+        next,
+        correct ? 'marhala-answer-correct' : 'marhala-answer-incorrect',
+        { correct, teamId: marhalaActiveTeamId(state) },
+      );
+    }
+    // A question drawn before the switch: typed, and only typed.
+    if (command.payload.optionId !== undefined) {
+      reject(
+        'MARHALA_ANSWER_SHAPE_INVALID',
+        'This المرحلة question is answered by typing',
+      );
+    }
     const answer = String(command.payload.answer ?? '');
     // The shared matcher, over the canonical normalizer Bomb and Combo grade
     // through, so two spellings of one Arabic answer are one answer everywhere.
     // Exact unless tolerance is switched on and the question's guard is current.
     const correct = matchAcceptedAnswer(
       answer,
-      question.acceptedAnswers,
+      question.acceptedAnswers ?? [],
       answerMatchPolicy(question),
     ).matched;
     const next = correct
@@ -854,6 +958,15 @@ function publicState(
           questionPrompt: JSON.stringify(question.prompt),
           questionScopeId: question.scopeId,
           questionContentItemId: question.contentItemId,
+          // The choices, in the server's shuffled order: id and label only. The
+          // correct id stays in the runtime until the turn has resolved.
+          ...(isMultipleChoice(question)
+            ? {
+                questionOptionsJson: JSON.stringify(
+                  question.options.map(({ id, label }) => ({ id, label })),
+                ),
+              }
+            : {}),
           ...(question.media && question.media.type !== 'none'
             ? {
                 questionMediaJson: JSON.stringify({
@@ -922,6 +1035,21 @@ export const MARHALA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       return [];
     }
   },
+  currentScopeName: (runtimeState) => {
+    try {
+      const question: unknown =
+        typeof runtimeState.questionJson === 'string'
+          ? JSON.parse(runtimeState.questionJson)
+          : undefined;
+      const name =
+        question && typeof question === 'object' && !Array.isArray(question)
+          ? (question as { scopeName?: unknown }).scopeName
+          : undefined;
+      return typeof name === 'string' && name.trim() ? name.trim() : undefined;
+    } catch {
+      return undefined;
+    }
+  },
   currentContentItemId: (runtimeState, roundState) => {
     try {
       if (typeof runtimeState.questionJson !== 'string') return undefined;
@@ -985,7 +1113,10 @@ export const MARHALA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     runtimeState.phase === 'question' ? [{ capability: 'shared' }] : undefined,
   activatePresentation: (state, now) => {
     if (state.phase !== 'question' || state.deadlineAt) return state;
-    return validateRuntime({ ...state, deadlineAt: deadlineFor(now) });
+    // The previous turn's reveal is still up on the room's screen for a beat,
+    // so the next clock starts when it comes down, never under it.
+    const start = clockStartAfterReveal(now, turnsOf(state).at(-1)?.resolvedAt);
+    return validateRuntime({ ...state, deadlineAt: deadlineFor(start) });
   },
   /**
    * Only the questions actually put in front of a team.

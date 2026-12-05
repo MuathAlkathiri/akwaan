@@ -473,8 +473,8 @@ function FacePlanet({
 const HOW_TO_PLAY = [
   {
     tone: "gold" as const,
-    title: "افتح أكوان على الشاشة",
-    body: "على التلفزيون أو اللابتوب، واختر 3 عوالم.",
+    title: "اختاروا 3 عوالم",
+    body: "والأحلى على شاشة كبيرة يشوفها الكل.",
   },
   {
     tone: "purple" as const,

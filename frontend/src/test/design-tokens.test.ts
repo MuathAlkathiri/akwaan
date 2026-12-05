@@ -82,7 +82,10 @@ describe("the semantic typography experiment", () => {
     // lands on a real 800 or is silently clamped to 700 — which looks like
     // nothing is broken, only lighter than the design on every screen at once.
     expect(layout).toContain('weight: "600 900"');
-    expect(layout).toContain("Readex_Pro");
+    // The body face is bundled too, so the assertion is the file, same as the
+    // display face above: a Google-font import name would pass while the build
+    // fetches nothing.
+    expect(layout).toContain("ReadexPro-Variable.ttf");
     expect(layout).toContain('variable: "--font-display"');
     expect(layout).toContain('variable: "--font-body"');
   });

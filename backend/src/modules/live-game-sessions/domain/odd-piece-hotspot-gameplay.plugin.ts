@@ -58,6 +58,11 @@ export interface OddPieceHotspotResult {
   contentItemId: string;
   winnerTeamId: string | null;
   attempts: OddPieceHotspotAttempt[];
+  /**
+   * The server instant the puzzle resolved. The per-question reveal times its
+   * beat from it, so a reconnect shows the rest of the beat, never a replay.
+   */
+  resolvedAt: string;
 }
 
 export interface OddPieceHotspotChallengeResult {
@@ -629,6 +634,7 @@ function reduceOddPieceHotspot(
           contentItemId: current.id,
           winnerTeamId: correct ? teamId : null,
           attempts: nextAttempts,
+          resolvedAt: now.toISOString(),
         };
         return commandResult(
           {
@@ -667,6 +673,7 @@ function reduceOddPieceHotspot(
         contentItemId: current.id,
         winnerTeamId: null,
         attempts,
+        resolvedAt: now.toISOString(),
       };
       return commandResult(
         {
@@ -702,6 +709,7 @@ function reduceOddPieceHotspot(
           contentItemId: current.id,
           winnerTeamId: null,
           attempts: nextAttempts,
+          resolvedAt: now.toISOString(),
         };
         return commandResult(
           {

@@ -1308,6 +1308,37 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 
+  it("asks what was wrong before a quality rejection, and records it in the explanation", async () => {
+    renderWorkspace();
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    await screen.findByTestId("decision-bar");
+    const reject = vi.spyOn(api, "rejectCandidate").mockResolvedValue(QUEUE[0]);
+    fireEvent.click(screen.getByTestId("button-reject-candidate"));
+    fireEvent.click(screen.getByRole("button", { name: "جودة السؤال سيئة أو غامض أو صعوبته غير مناسبة" }));
+    expect(reject).not.toHaveBeenCalled();
+    const details = screen.getByTestId("reject-quality-details");
+    expect(within(details).getAllByRole("button").map((b) => b.textContent)).toEqual([
+      "بدون صورة", "سهل ينحل", "غامض", "ممل", "الفكرة مكررة", "رفض بدون تحديد",
+    ]);
+    fireEvent.click(within(details).getByRole("button", { name: "بدون صورة" }));
+    await waitFor(() =>
+      expect(reject).toHaveBeenCalledWith("cid-1", { expectedRevision: 1, reasonCode: "LOW_QUALITY", explanation: "بدون صورة" }),
+    );
+  });
+
+  it("still rejects for quality in two presses when no detail fits", async () => {
+    renderWorkspace();
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    await screen.findByTestId("decision-bar");
+    const reject = vi.spyOn(api, "rejectCandidate").mockResolvedValue(QUEUE[0]);
+    fireEvent.click(screen.getByTestId("button-reject-candidate"));
+    fireEvent.click(screen.getByRole("button", { name: "جودة السؤال سيئة أو غامض أو صعوبته غير مناسبة" }));
+    fireEvent.click(screen.getByRole("button", { name: "رفض بدون تحديد" }));
+    await waitFor(() => expect(reject).toHaveBeenCalledWith("cid-1", { expectedRevision: 1, reasonCode: "LOW_QUALITY" }));
+  });
+
   it("requires an explanation for another rejection reason", async () => {
     renderWorkspace();
     await openReview();

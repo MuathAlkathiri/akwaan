@@ -219,6 +219,28 @@ export function useVoiceInput({
     setTranscript("");
     setState("listening");
 
+    // The last reading the player has seen on screen, kept for an engine that
+    // ends the session without ever marking a result final (Safari on iPhone
+    // does): what they saw is what they said, so the end delivers it.
+    let lastReading = "";
+    // Set by any error but no-speech: the end that follows an error must leave
+    // the error showing, not turn a half-heard reading into an answer.
+    let failed = false;
+    const deliver = (finalTranscript: string, alternatives: string[]) => {
+      finalHandledRef.current = true;
+      setTranscript(finalTranscript);
+      setState("processing");
+      clearTimerRef.current = window.setTimeout(() => {
+        setState("recognized");
+        callbackRef.current(finalTranscript, alternatives);
+        clearTimerRef.current = window.setTimeout(() => {
+          setTranscript("");
+          setState("idle");
+          clearTimerRef.current = undefined;
+        }, RESET_DELAY_MS);
+      }, RECOGNISED_DELAY_MS);
+    };
+
     recognition.onresult = (event) => {
       let latestTranscript = "";
       let finalTranscript = "";
@@ -253,27 +275,20 @@ export function useVoiceInput({
           }
         }
       }
-      if (latestTranscript) setTranscript(latestTranscript);
+      if (latestTranscript) {
+        lastReading = latestTranscript;
+        setTranscript(latestTranscript);
+      }
       if (!finalTranscript || finalHandledRef.current) return;
 
-      finalHandledRef.current = true;
-      setTranscript(finalTranscript);
-      setState("processing");
+      deliver(finalTranscript, finalAlternatives);
       recognition.stop();
-      clearTimerRef.current = window.setTimeout(() => {
-        setState("recognized");
-        callbackRef.current(finalTranscript, finalAlternatives);
-        clearTimerRef.current = window.setTimeout(() => {
-          setTranscript("");
-          setState("idle");
-          clearTimerRef.current = undefined;
-        }, RESET_DELAY_MS);
-      }, RECOGNISED_DELAY_MS);
     };
 
     recognition.onerror = (event) => {
       recognitionRef.current = undefined;
       finalHandledRef.current = false;
+      if (event.error !== "no-speech") failed = true;
       if (event.error === "no-speech") {
         setState("no-speech");
       } else if (
@@ -288,6 +303,11 @@ export function useVoiceInput({
 
     recognition.onend = () => {
       recognitionRef.current = undefined;
+      if (failed) return;
+      if (!finalHandledRef.current && lastReading) {
+        deliver(lastReading, []);
+        return;
+      }
       if (!finalHandledRef.current) {
         setState((current) =>
           current === "listening" ? "no-speech" : current,

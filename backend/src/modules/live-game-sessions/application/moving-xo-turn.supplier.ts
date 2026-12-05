@@ -109,6 +109,8 @@ export class MovingXoTurnSupplier implements OnModuleInit {
     const presented = this.presentedIn(runtimeState);
     // The turn a draw belongs to. Guards a late answer from opening a puzzle for
     // a turn that has already resolved.
+    // Scope pairing (TURNS_PER_SCOPE) assumes one question per team turn; a
+    // steal or extra-question rule would break the pairing.
     const turnNumber = presented.length + 1;
     const key = `${runtimeState.id}:${turnNumber}`;
     if (this.inFlight.has(key)) return { outcome: 'already-in-flight' };

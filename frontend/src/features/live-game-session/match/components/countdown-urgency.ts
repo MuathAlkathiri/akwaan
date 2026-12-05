@@ -74,7 +74,9 @@ export type CountdownCue =
    * own unlock would mean a player who switched sound on still heard nothing.
    */
   | "answer-correct"
-  | "answer-wrong";
+  | "answer-wrong"
+  | "answer-celebrate"
+  | "answer-nobody";
 
 /**
  * The cue for one observed step of the countdown, or none.

@@ -36,6 +36,7 @@ import {
   hasEkshifniMechanic,
   hasLaTahriqhaMechanic,
 } from "../../services/content-item-form.service";
+import { offeredToAuthors } from "../../services/world-content-forms";
 import { FormIssueList } from "../shared";
 import { UploadField } from "../shared/upload-field";
 import { uploadContentItemAsset } from "../../api/world-content.api";
@@ -114,11 +115,16 @@ export function ContentItemForm({
     setValues((current) => ({ ...current, ...patch }));
 
   const selectedScope = scopes.find((scope) => scope.id === values.scopeId);
-  // Mechanics the Scope excludes are not offered at all (roadmap 5.2).
+  // Mechanics the Scope excludes are not offered at all (roadmap 5.2), and
+  // neither is a retired one, unless this item already holds it.
   const boardChallengeTypes = (board?.configurations ?? []).filter(
     (configuration) =>
       !selectedScope?.excludedChallengeTypeIds.includes(
         configuration.challengeTypeId,
+      ) &&
+      offeredToAuthors(
+        configuration.challengeType,
+        contentItem?.compatibleChallengeTypeIds,
       ),
   );
   // Off-board authoring: a candidate generated for an active World/Scope/Mechanic

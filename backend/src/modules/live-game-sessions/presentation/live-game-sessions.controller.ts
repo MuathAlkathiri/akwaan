@@ -30,6 +30,7 @@ import {
   ReconnectLiveSessionDto,
   AssignParticipantTeamDto,
   SetTeamCaptainDto,
+  RenameTeamDto,
   CreateJoinAccessDto,
   LiveSessionMutationDto as ParticipantMutationDto,
 } from './live-game-session.dto';
@@ -43,6 +44,7 @@ import {
 import {
   AssignParticipantTeam,
   SetTeamCaptain,
+  RenameTeam,
   RemoveLiveParticipant,
   RevokeParticipantCredential,
 } from '../application/live-participant.use-cases';
@@ -67,6 +69,7 @@ export class LiveGameSessionsController {
     private readonly revokeJoinAccess: RevokeSessionJoinAccess,
     private readonly assignParticipant: AssignParticipantTeam,
     private readonly setCaptain: SetTeamCaptain,
+    private readonly renameTeamCommand: RenameTeam,
     private readonly removeParticipant: RemoveLiveParticipant,
     private readonly revokeParticipant: RevokeParticipantCredential,
   ) {}
@@ -235,6 +238,23 @@ export class LiveGameSessionsController {
       teamId,
       actorId: user.id,
       participantId: body.participantId ?? null,
+      expectedRevision: body.expectedRevision,
+      commandId: body.commandId,
+    });
+  }
+
+  @Patch(':sessionId/teams/:teamId/name')
+  renameTeam(
+    @Param('sessionId') sessionId: string,
+    @Param('teamId') teamId: string,
+    @Body() body: RenameTeamDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.renameTeamCommand.execute({
+      sessionId,
+      teamId,
+      actorId: user.id,
+      name: body.name,
       expectedRevision: body.expectedRevision,
       commandId: body.commandId,
     });

@@ -18,12 +18,19 @@ import {
   remainingRaceSeconds,
   type RakkibhaMedia,
 } from "../match/rakkibha.presentation";
+import { getMediaUrl } from "@/lib/api/media-url";
 
 function MediaView({ media }: { media: RakkibhaMedia }) {
   if (media.type === "image")
     return <MarhalaQuestionImage url={media.url} altText={media.altText} />;
   if (media.type === "audio") return <MarhalaQuestionAudio url={media.url} />;
-  return <video controls src={media.url} className="w-full rounded-lg" />;
+  return (
+    <video
+      controls
+      src={getMediaUrl(media.url)}
+      className="w-full rounded-lg"
+    />
+  );
 }
 
 export function RakkibhaPanel({

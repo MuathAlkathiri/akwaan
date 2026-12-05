@@ -28,6 +28,7 @@ import {
   type LaTahriqhaRevealView,
   type LaTahriqhaView,
 } from "../match/la-tahriqha.presentation";
+import { getMediaUrl } from "@/lib/api/media-url";
 
 /**
  * "لا تحرقها" — one dish, eight cards, and one person per team who may touch
@@ -699,7 +700,7 @@ export function LaTahriqhaGameplayPanel({
                   {media?.type === "image" && media.url && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={media.url}
+                      src={getMediaUrl(media.url)}
                       alt={media.altText ?? view.dish.dishName}
                       data-testid="la-tahriqha-dish-image"
                       className="h-32 w-44 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] object-cover"

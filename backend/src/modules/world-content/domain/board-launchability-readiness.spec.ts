@@ -4,7 +4,11 @@ import { ChallengeLaunchabilityRegistry } from './challenge-launchability.regist
 import { ChallengePresentationPolicy } from './challenge-presentation.policy';
 import { ChallengeTypePolicy } from './challenge-type.policy';
 import { validBoard } from './world-content.fixtures';
-import { MARHALA_SLUG, ODD_PIECE_SLUG } from './world-content.constants';
+import {
+  MARHALA_SLUG,
+  ODD_PIECE_SLUG,
+  RAKKIBHA_SLUG,
+} from './world-content.constants';
 
 /**
  * A board is only ready if the game can actually open every enabled position.
@@ -149,6 +153,77 @@ describe('board launchability readiness', () => {
     // launchability blocker must not appear alongside it or replace it.
     const codes = codesFor(runtimeSupporting(...boardSlugs()));
     expect(codes).not.toContain('CHALLENGE_LAUNCHER_NOT_IMPLEMENTED');
+  });
+});
+
+describe('board readiness with a retired mechanic', () => {
+  const buildPolicy = (launchability?: ChallengeLaunchabilityRegistry) =>
+    new BoardDefinitionPolicy(
+      new ChallengeTypePolicy(
+        new ChallengePresentationPolicy(),
+        new ScoringRuleRegistry(),
+      ),
+      launchability,
+    );
+
+  /** A runtime that still has the retired launcher registered. */
+  const runtimeSupportingEverything = () => {
+    const registry = new ChallengeLaunchabilityRegistry();
+    registry.publish(() => true);
+    return registry;
+  };
+
+  const boardHolding = (slug: string) => {
+    const input = validBoard();
+    const [first] = [...input.challengeTypes.values()];
+    input.challengeTypes.set(first.id, { ...first, slug });
+    return { input, challengeTypeId: first.id };
+  };
+
+  it.each([RAKKIBHA_SLUG, 'distributed-information'])(
+    'is not ready while an enabled slot holds %s, even with its launcher registered',
+    (slug) => {
+      const policy = buildPolicy(runtimeSupportingEverything());
+      const { input, challengeTypeId } = boardHolding(slug);
+      const definition = policy.build(input);
+
+      expect(policy.isBoardReady(definition)).toBe(false);
+      const blocker = definition.blockers.find(
+        (problem) => problem.code === 'CHALLENGE_MECHANIC_RETIRED',
+      );
+      expect(blocker?.details).toMatchObject({
+        challengeTypeId,
+        challengeTypeSlug: slug,
+      });
+      expect(blocker?.details).toHaveProperty('slotKey');
+      // One honest reason, not two.
+      expect(definition.blockers.map((problem) => problem.code)).not.toContain(
+        'CHALLENGE_LAUNCHER_NOT_IMPLEMENTED',
+      );
+    },
+  );
+
+  it('blocks a retired slot even when no runtime has been wired', () => {
+    const { input } = boardHolding(RAKKIBHA_SLUG);
+    const codes = buildPolicy(undefined)
+      .build(input)
+      .blockers.map((problem) => problem.code);
+
+    expect(codes).toContain('CHALLENGE_MECHANIC_RETIRED');
+  });
+
+  it('ignores a retired mechanic in a disabled slot', () => {
+    const { input, challengeTypeId } = boardHolding(RAKKIBHA_SLUG);
+    input.configurations = input.configurations.map((configuration) =>
+      configuration.challengeTypeId === challengeTypeId
+        ? { ...configuration, isEnabled: false }
+        : configuration,
+    );
+    const codes = buildPolicy(runtimeSupportingEverything())
+      .build(input)
+      .blockers.map((problem) => problem.code);
+
+    expect(codes).not.toContain('CHALLENGE_MECHANIC_RETIRED');
   });
 });
 

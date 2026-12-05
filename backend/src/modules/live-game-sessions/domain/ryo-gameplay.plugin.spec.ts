@@ -3,8 +3,10 @@ import type { GameplayCommandPayload } from './gameplay-mode.plugin';
 import {
   advanceRyoChallengeState,
   RYO_GAMEPLAY_PLUGIN,
+  RYO_TIMER_SECONDS,
   ryoAnsweringTeam,
 } from './ryo-gameplay.plugin';
+import { RESOLUTION_REVEAL_MS } from './resolution-pacing';
 import { ContentMediaType } from '../../world-content/domain/world-content.constants';
 
 describe('RYO gameplay plugin', () => {
@@ -599,6 +601,91 @@ describe('RYO gameplay plugin', () => {
       }
       // The privacy contract itself (per-role labelling, no grading truth) is
       // unaffected — still covered by the existing role/authority tests above.
+    });
+  });
+
+  describe('the reveal beat', () => {
+    const itemJson = JSON.stringify({
+      id: 'i2',
+      itemIndex: 1,
+      prompt: 'سؤال',
+      answerMode: 'multiple_choice',
+      options: [{ id: 'x', label: 'أ' }],
+      correctOptionId: 'x',
+    });
+    const roles = {
+      opposingTeamId: 'b',
+      answererParticipantId: 'p',
+      deciderParticipantId: 'q',
+    };
+    const activation = { sessionId: 's', runtimeId: 'r' };
+    // A runtime whose last item resolved at `resolvedAt`, as the score event the
+    // reveal card times itself from records it.
+    const resolvedRuntime = (resolvedAt: Date) => ({
+      resultsJson: JSON.stringify([
+        {
+          itemIndex: 0,
+          scoreEventJson: JSON.stringify({
+            teamId: 'a',
+            delta: 1,
+            createdAt: resolvedAt.toISOString(),
+          }),
+        },
+      ]),
+    });
+
+    it("read-your-opponent: the next question's deadline starts after the reveal beat", () => {
+      // A text item opens in the transaction that resolved the item before it,
+      // so its window starts after the card that resolution put up comes down.
+      const next = interaction.preparePrompt(
+        { sessionId: 's', runtimeId: 'r', activeTeamId: 'b' },
+        { ...roles, itemJson, previousResolvedAt: now.toISOString() },
+        now,
+      );
+      expect(next.deadlineAt?.getTime()).toBe(
+        now.getTime() + RESOLUTION_REVEAL_MS + RYO_TIMER_SECONDS * 1000,
+      );
+
+      // An audio item activates on its surfaces' acknowledgement instead; one
+      // that lands inside the beat still waits for the card to come down.
+      const activatedAt = new Date(now.getTime() + 1_000);
+      const activated = RYO_GAMEPLAY_PLUGIN.activatePresentation!(
+        resolvedRuntime(now),
+        activatedAt,
+        activation,
+      ) as { interaction?: { deadlineAt?: Date } };
+      expect(activated.interaction?.deadlineAt?.getTime()).toBe(
+        now.getTime() + RESOLUTION_REVEAL_MS + RYO_TIMER_SECONDS * 1000,
+      );
+    });
+
+    it('starts the window at once when no reveal is up', () => {
+      // The first item, and an item whose surfaces took longer than the beat.
+      const first = interaction.preparePrompt(
+        { sessionId: 's', runtimeId: 'r', activeTeamId: 'a' },
+        { ...roles, itemJson },
+        now,
+      );
+      expect(first.deadlineAt?.getTime()).toBe(
+        now.getTime() + RYO_TIMER_SECONDS * 1000,
+      );
+      const late = new Date(now.getTime() + RESOLUTION_REVEAL_MS + 5_000);
+      const activated = RYO_GAMEPLAY_PLUGIN.activatePresentation!(
+        resolvedRuntime(now),
+        late,
+        activation,
+      ) as { interaction?: { deadlineAt?: Date } };
+      expect(activated.interaction?.deadlineAt?.getTime()).toBe(
+        late.getTime() + RYO_TIMER_SECONDS * 1000,
+      );
+      const opening = RYO_GAMEPLAY_PLUGIN.activatePresentation!(
+        { resultsJson: '[]' },
+        late,
+        activation,
+      ) as { interaction?: { deadlineAt?: Date } };
+      expect(opening.interaction?.deadlineAt?.getTime()).toBe(
+        late.getTime() + RYO_TIMER_SECONDS * 1000,
+      );
     });
   });
 });

@@ -17,6 +17,7 @@ import { authoredText, type AuthoredText } from "../authored-text";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
 import type { GameplayRuntimeSnapshot } from "../model";
+import { WatchOnly } from "./watch-only";
 
 interface OneClueItem {
   id: string;
@@ -84,6 +85,13 @@ export function OneClueGameplayPanel({
     !revealed &&
     runtime.availableActions.includes("mode:submit-one-clue-answer") &&
     connection === "connected";
+  // A teammate of the holder sees the holder's own answer box, locked.
+  const watching =
+    state.isAssignedActor !== true &&
+    state.ownAnswerLocked !== true &&
+    !eliminated.includes(actorTeamId) &&
+    !revealed &&
+    runtime.availableActions.includes("mode:submit-one-clue-answer");
   const nameOf = (id: string) =>
     snapshot?.participants.find((person) => person.id === id)?.displayName ??
     "لاعب الفريق";
@@ -223,8 +231,13 @@ export function OneClueGameplayPanel({
           </div>
         )}
 
-        {canAnswer &&
-          (phone ? (
+        {(canAnswer || watching) && (
+          <WatchOnly
+            when={watching}
+            holderName={nameOf(assigned[actorTeamId] ?? "")}
+            testId="one-clue-phone-watching"
+          >
+          {phone ? (
             <div className="shrink-0" data-testid="one-clue-answer-controls">
               <Input
                 autoComplete="off"
@@ -271,9 +284,11 @@ export function OneClueGameplayPanel({
                 قفل الإجابة
               </Button>
             </div>
-          ))}
+          )}
+          </WatchOnly>
+        )}
 
-        {!revealed && actorTeamId && !canAnswer && (
+        {!revealed && actorTeamId && !canAnswer && !watching && (
           <div
             className={
               phone

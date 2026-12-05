@@ -272,6 +272,10 @@ describe('Odd Piece V2 hotspot gameplay', () => {
     ).runtimeState;
     expect(resolved.phase).toBe('revealed');
     expect(JSON.parse(String(resolved.resultsJson))[0].winnerTeamId).toBe('t1');
+    // The reveal card times its beat from the instant the server resolved it.
+    expect(JSON.parse(String(resolved.resultsJson))[0].resolvedAt).toBe(
+      '2026-01-01T00:00:00.000Z',
+    );
     expect(JSON.stringify(resolved)).not.toContain('0.5');
   });
 
@@ -299,6 +303,9 @@ describe('Odd Piece V2 hotspot gameplay', () => {
     ).runtimeState;
     expect(resolved.phase).toBe('revealed');
     expect(JSON.parse(String(resolved.resultsJson))[0].winnerTeamId).toBeNull();
+    expect(JSON.parse(String(resolved.resultsJson))[0].resolvedAt).toBe(
+      '2026-01-01T00:00:00.000Z',
+    );
     expect(JSON.parse(String(resolved.attemptsJson))).toEqual([
       { teamId: 't1', correct: false, outcome: 'wrong' },
       { teamId: 't2', correct: false, outcome: 'wrong' },
@@ -341,6 +348,9 @@ describe('Odd Piece V2 hotspot gameplay', () => {
       new Date('2026-01-01T00:00:30.001Z'),
     ).runtimeState;
     expect(JSON.parse(String(noClaim.resultsJson))[0].attempts).toEqual([]);
+    expect(JSON.parse(String(noClaim.resultsJson))[0].resolvedAt).toBe(
+      '2026-01-01T00:00:30.001Z',
+    );
     const claimed = command(open, 'claim-odd-piece-hotspot').runtimeState;
     const handed = command(
       claimed,
@@ -352,6 +362,19 @@ describe('Odd Piece V2 hotspot gameplay', () => {
     expect(handed.phase).toBe('answering');
     expect(handed.answerOwnerTeamId).toBe('t2');
     expect(handed.deadlineAt).toBe('2026-01-01T00:00:10.001Z');
+    // The second team's window running out resolves the item; the reveal card
+    // times its beat from that instant.
+    const bothExpired = command(
+      handed,
+      'expire-odd-piece-hotspot-answer',
+      {},
+      'pb',
+      new Date('2026-01-01T00:00:10.002Z'),
+    ).runtimeState;
+    expect(bothExpired.phase).toBe('revealed');
+    expect(JSON.parse(String(bothExpired.resultsJson))[0].resolvedAt).toBe(
+      '2026-01-01T00:00:10.002Z',
+    );
   });
 
   it('keeps the hotspot, original and identities private until reveal and never stores wrong coordinates', () => {
