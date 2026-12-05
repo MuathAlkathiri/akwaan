@@ -1,11 +1,9 @@
 import Link from "next/link";
 import {
-  ArrowLeftRight,
   Bomb,
   Eye,
   Globe,
   Monitor,
-  QrCode,
   Smartphone,
   Sparkles,
   Target,
@@ -20,10 +18,13 @@ import { SectionTag, STICKER } from "@/components/akwaan/sticker";
  *
  * The steps above show the four moves in pictures; this is the part a
  * first-time visitor — or a search engine — can actually read. It answers the
- * questions in the order someone new asks them: what do we need, how do we get
- * in, what happens then, and who gets the point.
+ * questions in the order someone new asks them: what do we need and how do we
+ * get in, what a Match is made of, what we play, and who gets the point.
  *
- * The copy is the live page's copy, unchanged. Only the shapes are new.
+ * Each answer is one short block with the rest folded under «التفاصيل»: the
+ * page used to give every question its own full section, which made it run to
+ * almost seven screens. Nothing was cut; the detail is one tap away and stays
+ * in the markup.
  */
 
 const NEEDS: { Icon: LucideIcon; title: string; copy: string }[] = [
@@ -153,76 +154,60 @@ function ChallengeCard({
 export function HowToPlayDetails() {
   return (
     <>
-      <section aria-labelledby="needs-title" className="flex flex-col gap-[30px]">
-        <SectionTag tone="white" tilt={1} className={TAG}>
-          <h2 id="needs-title">وش تحتاجون قبل ما تبدأون؟</h2>
-        </SectionTag>
-        <ul className="grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
-          {NEEDS.map(({ Icon, title, copy }) => (
-            <li key={title} className={cn(CARD, "flex flex-col gap-2.5 bg-brand-paper")}>
-              <span
-                aria-hidden
-                className="grid size-14 shrink-0 place-items-center rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender"
-              >
-                <Icon className="size-7 text-[hsl(var(--brand-navy))]" strokeWidth={2} />
-              </span>
-              <h3 className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
-                {title}
-              </h3>
-              <p className="text-body text-brand-slate">{copy}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="join-title" className="flex flex-col gap-[30px]">
-        <SectionTag tone="purple" tilt={-1.5} className={TAG}>
-          <h2 id="join-title">كيف ينضم اللاعبون؟</h2>
-        </SectionTag>
-        <div
-          className={cn(
-            "flex flex-wrap items-center gap-x-10 gap-y-8 rounded-3xl bg-brand-lavender p-6 sm:p-8",
-            STICKER.base,
-          )}
+      <section
+        aria-labelledby="needs-title"
+        className={cn(
+          "flex flex-col gap-3 rounded-3xl bg-brand-lavender px-6 py-7 sm:px-8",
+          STICKER.base,
+        )}
+      >
+        <h2
+          id="needs-title"
+          className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]"
         >
-          <div className="flex flex-[1_1_420px] flex-col gap-4 text-body text-brand-slate">
-            <p className="text-[hsl(var(--brand-navy))]">
-              المضيف يفتح المباراة على الشاشة المشتركة، وتظهر غرفة انتظار فيها
-              رمز QR. كل لاعب يمسح الرمز بكاميرا جواله، يكتب اسمه، يختار شخصيته
-              وفريقه، ويطلع اسمه على الشاشة مباشرة قدام الجميع.
-            </p>
-            <Fold>
-            <p>
-              المسح مرة وحدة بس لكل مباراة. بعدها جوال اللاعب يبقى مربوط طول
-              الوقت، ولو سكّر الصفحة بالغلط أو انقطع عنه النت، يرجع لنفس فريقه
-              ونفس اللحظة من غير ما يمسح الرمز من جديد.
-            </p>
-            <p>
-              أكوان تلعب بفريقين، والمضيف هو اللي يحدد سعة كل فريق وعدد
-              اللاعبين وقت ما يفتح الانضمام — فتنفع للجلسة الصغيرة ولجلسة
-              الأهل الكبيرة.
-            </p>
-            </Fold>
-          </div>
-          {/* A drawing of a code, never a real one: there is no Match to join
-              from this page. */}
-          <div
-            aria-hidden
-            className="mx-auto flex size-[200px] shrink-0 -rotate-3 flex-col items-center justify-center gap-2.5 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-white shadow-[5px_6px_0_hsl(var(--brand-navy))]"
-          >
-            <QrCode className="size-24 text-[hsl(var(--brand-navy))]" strokeWidth={1.8} />
-            <span className="text-small font-bold text-[hsl(var(--brand-navy))]">
-              امسحوا الرمز للانضمام
-            </span>
-          </div>
-        </div>
+          وش تحتاجون، وكيف ينضم اللاعبون؟
+        </h2>
+        <p className="text-body text-[hsl(var(--brand-navy))]">
+          شاشة يشوفها الجميع، وجوال لكل لاعب فيه متصفح — ما فيه تطبيق تحمّله.
+          المضيف يفتح المباراة على الشاشة وتظهر غرفة انتظار فيها رمز QR، وكل
+          لاعب يمسحه بجواله، يكتب اسمه ويختار فريقه.
+        </p>
+        <Fold>
+          <ul className="grid list-none gap-x-8 gap-y-4 p-0 sm:grid-cols-2">
+            {NEEDS.map(({ Icon, title, copy }) => (
+              <li key={title} className="flex items-start gap-3">
+                <span
+                  aria-hidden
+                  className="grid size-11 shrink-0 place-items-center rounded-xl border-[3px] border-[hsl(var(--brand-navy))] bg-white"
+                >
+                  <Icon className="size-5 text-[hsl(var(--brand-navy))]" strokeWidth={2} />
+                </span>
+                <div className="flex flex-col gap-1">
+                  <h3 className="font-display text-body font-extrabold text-[hsl(var(--brand-navy))]">
+                    {title}
+                  </h3>
+                  <p className="text-body text-brand-slate">{copy}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="text-body text-brand-slate">
+            المسح مرة وحدة بس لكل مباراة. بعدها جوال اللاعب يبقى مربوط طول
+            الوقت، ولو سكّر الصفحة بالغلط أو انقطع عنه النت، يرجع لنفس فريقه
+            ونفس اللحظة من غير ما يمسح الرمز من جديد.
+          </p>
+          <p className="text-body text-brand-slate">
+            أكوان تلعب بفريقين، والمضيف هو اللي يحدد سعة كل فريق وعدد اللاعبين
+            وقت ما يفتح الانضمام — فتنفع للجلسة الصغيرة ولجلسة الأهل الكبيرة.
+          </p>
+        </Fold>
       </section>
 
-      <section aria-labelledby="structure-title" className="flex flex-col gap-[30px]">
+      <section aria-labelledby="structure-title" className="flex flex-col gap-6">
         <SectionTag tone="gold" tilt={1.5} className={TAG}>
           <h2 id="structure-title">كيف تتكوّن المباراة؟</h2>
         </SectionTag>
-        <ul className="grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid list-none gap-6 p-0 sm:grid-cols-3">
           {STRUCTURE.map(({ figure, title, copy }, index) => (
             <li
               key={title}
@@ -248,36 +233,19 @@ export function HowToPlayDetails() {
               </p>
             </li>
           ))}
-          <li className={cn(CARD, "flex flex-col gap-2.5 bg-brand-paper")}>
-            <ArrowLeftRight
-              aria-hidden
-              className="size-14 text-[hsl(var(--brand-navy))]"
-              strokeWidth={1.9}
-            />
-            <h3 className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
-              الترتيب على النظام
-            </h3>
-            <p className="text-body text-brand-slate">
-              ما تختارون التحديات بنفسكم — أكوان هو اللي يركّب اللوحة ويغيّر
-              ترتيب العرض من مباراة لمباراة.
-            </p>
-          </li>
         </ul>
         <p className="max-w-[760px] self-center text-center text-lead text-[hsl(var(--brand-navy))]">
           المباراة الكاملة تأخذ منكم حوالي{" "}
           <b className="font-extrabold">40 إلى 45 دقيقة</b> مع النقاش والضحك،
-          وتنتهي بشاشة نتيجة تبيّن الفريق الفايز.
+          وتنتهي بشاشة نتيجة تبيّن الفريق الفايز. وما تختارون التحديات بنفسكم:
+          أكوان هو اللي يركّب اللوحة ويغيّر ترتيبها من مباراة لمباراة.
         </p>
       </section>
 
-      <section aria-labelledby="challenges-title" className="flex flex-col gap-[30px]">
+      <section aria-labelledby="challenges-title" className="flex flex-col gap-6">
         <SectionTag tone="purple" tilt={-1} className={TAG}>
           <h2 id="challenges-title">التحديات اللي تلعبونها</h2>
         </SectionTag>
-        <p className="max-w-[720px] self-center text-center text-lead text-brand-slate">
-          3 تحديات مشتركة تلقونها في كل العوالم، ويضاف لها تحدي خاص يميّز كل
-          عالم عن الثاني:
-        </p>
         <dl className="m-0 grid gap-7 lg:grid-cols-2">
           {CHALLENGES.map(({ copy, ...card }) => (
             <ChallengeCard key={card.title} {...card}>
@@ -298,13 +266,13 @@ export function HowToPlayDetails() {
             .
           </ChallengeCard>
         </dl>
-      </section>
-
-      <section aria-labelledby="scoring-title" className="flex flex-col gap-[30px]">
-        <SectionTag tone="white" tilt={1.5} className={TAG}>
-          <h2 id="scoring-title">كيف تُحسب النقاط؟</h2>
-        </SectionTag>
         <div className="flex flex-col gap-4 rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper px-6 py-7 text-body text-brand-slate shadow-[6px_7px_0_hsl(var(--brand-gold))] sm:px-9 sm:py-8">
+          <h3
+            id="scoring-title"
+            className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]"
+          >
+            وكيف تُحسب النقاط؟
+          </h3>
           <p className="text-[hsl(var(--brand-navy))]">
             ما فيه حكم ولا شخص يوقف عن اللعب عشان يصحّح. كل إجابة تتحسب
             تلقائيًا، وما أحد يشوف إجابة غيره قبل الكشف — عشان كذا ما تحتاجون
@@ -327,32 +295,19 @@ export function HowToPlayDetails() {
             شاشة النتيجة بمجموع الفريقين.
           </p>
           </Fold>
+          <p className="border-t-2 border-dashed border-brand-dash pt-4 text-[hsl(var(--brand-navy))]">
+            <b className="font-extrabold">ولا سؤال يتكرر عليك:</b> أي محتوى
+            لعبته في تحدي معيّن ما يرجع لك في نفس التحدي مرة ثانية على نفس
+            الحساب. عندك سؤال ثاني؟ جوابه موجود في{" "}
+            <Link href="/faq" className={LINK}>
+              الأسئلة الشائعة
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
-      <section
-        aria-labelledby="repeat-title"
-        className={cn(
-          "flex flex-col gap-2.5 rounded-3xl bg-[hsl(var(--brand-gold))] px-6 py-7 sm:px-8",
-          STICKER.base,
-        )}
-      >
-        <h2
-          id="repeat-title"
-          className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]"
-        >
-          ولا سؤال يتكرر عليك
-        </h2>
-        <p className="text-body text-[hsl(var(--brand-navy))]">
-          أي محتوى لعبته في تحدي معيّن ما يرجع لك في نفس التحدي مرة ثانية على
-          نفس الحساب. يعني المباراة الجديدة تجيب لكم شيء جديد، لا إعادة لنفس
-          الأسئلة. عندك سؤال ثاني؟ جوابه موجود في{" "}
-          <Link href="/faq" className={LINK}>
-            الأسئلة الشائعة
-          </Link>
-          .
-        </p>
-      </section>
+
     </>
   );
 }
