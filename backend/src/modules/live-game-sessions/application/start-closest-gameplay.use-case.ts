@@ -11,7 +11,6 @@ import {
 import {
   CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
   CLOSEST_VOICE_MIMIC_MAX_SCORE,
-  CLOSEST_VOICE_MIMIC_TIMER_SECONDS,
   ClosestSliderConfig,
 } from '../../world-content/domain/world-content.types';
 import {
@@ -26,8 +25,8 @@ import { LiveSessionDomainError } from '../domain/live-session.errors';
 import {
   CLOSEST_ITEM_COUNT,
   CLOSEST_MODE_KEY,
-  CLOSEST_TIMER_SECONDS,
   closestAnswerAction,
+  closestItemTimerSeconds,
 } from '../domain/closest-gameplay.plugin';
 import {
   assignNextTeamActionOrHold,
@@ -65,6 +64,9 @@ function normalizeRuntimeSlider(
         slider.maxRecordSeconds ??
         CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
       ...(trimmedTranscript ? { targetTranscript: trimmedTranscript } : {}),
+      ...(typeof slider.clipSeconds === 'number'
+        ? { clipSeconds: slider.clipSeconds }
+        : {}),
     };
   }
   return slider;
@@ -200,10 +202,7 @@ export class StartClosestGameplay {
         ...(slider ? { slider } : {}),
       };
     });
-    const firstItemTimerSeconds =
-      runtimeItems[0]?.slider?.mode === 'voice-mimic'
-        ? CLOSEST_VOICE_MIMIC_TIMER_SECONDS
-        : CLOSEST_TIMER_SECONDS;
+    const firstItemTimerSeconds = closestItemTimerSeconds(runtimeItems[0]);
     await this.createRuntime.execute({
       sessionId: input.sessionId,
       actor,

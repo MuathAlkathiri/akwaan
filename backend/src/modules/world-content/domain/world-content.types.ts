@@ -185,6 +185,11 @@ export type ClosestSliderConfig =
       clipKind: 'speech' | 'sound-effect';
       maxRecordSeconds?: number;
       targetTranscript?: string;
+      /**
+       * Length of the reference clip in seconds, measured when it is uploaded.
+       * The recording window opens only after the room has heard it.
+       */
+      clipSeconds?: number;
     };
 
 export const CLOSEST_COLOUR_HUE_MAX = 360;
@@ -196,6 +201,25 @@ export const CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS = 8;
 export const CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS = 3;
 export const CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS = 10;
 export const CLOSEST_VOICE_MIMIC_TIMER_SECONDS = 20;
+/** Listening time assumed for a clip whose length was never measured. */
+export const CLOSEST_VOICE_MIMIC_DEFAULT_CLIP_SECONDS = 8;
+export const CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS = 30;
+/** Slack after the clip for the screen to load and start it. */
+export const CLOSEST_VOICE_MIMIC_LISTEN_BUFFER_SECONDS = 1;
+
+/**
+ * Seconds the room listens before the recording window opens: the clip's own
+ * length, rounded up, plus a second to load it.
+ */
+export function closestVoiceMimicListenSeconds(clipSeconds?: number): number {
+  const length =
+    typeof clipSeconds === 'number' &&
+    Number.isFinite(clipSeconds) &&
+    clipSeconds > 0
+      ? Math.min(CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS, clipSeconds)
+      : CLOSEST_VOICE_MIMIC_DEFAULT_CLIP_SECONDS;
+  return Math.ceil(length) + CLOSEST_VOICE_MIMIC_LISTEN_BUFFER_SECONDS;
+}
 export const CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS = 2;
 export const CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE = 1;
 

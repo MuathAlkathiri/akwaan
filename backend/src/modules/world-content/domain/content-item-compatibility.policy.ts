@@ -67,6 +67,7 @@ import {
   CLOSEST_VOICE_MIMIC_MAX_SCORE,
   CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS,
   CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS,
+  CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS,
   CLOSEST_VALUE_DISPLAY_FORMATS,
   ClosestValueDisplayFormat,
 } from './world-content.types';
@@ -1280,6 +1281,20 @@ export class ContentItemCompatibilityPolicy {
           issue(
             'CLOSEST_VOICE_RECORD_SECONDS_INVALID',
             `A voice-mimic maxRecordSeconds must be a whole number of seconds from ${CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS} to ${CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS}`,
+          ),
+        );
+      const clipSeconds = slider.clipSeconds;
+      if (
+        clipSeconds !== undefined &&
+        (typeof clipSeconds !== 'number' ||
+          !Number.isFinite(clipSeconds) ||
+          clipSeconds <= 0 ||
+          clipSeconds > CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS)
+      )
+        issues.push(
+          issue(
+            'CLOSEST_VOICE_CLIP_SECONDS_INVALID',
+            `A voice-mimic clipSeconds must be above 0 and at most ${CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS}`,
           ),
         );
       const hasAudioAsset =

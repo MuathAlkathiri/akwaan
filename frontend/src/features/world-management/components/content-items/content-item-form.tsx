@@ -731,6 +731,18 @@ export function ContentItemForm({
             }
           }}
           onClear={() => set({ mediaUrls: [] })}
+          onDuration={(seconds) => {
+            // The game listens to the clip before recording opens; its length
+            // decides how long that is.
+            if (values.answer.closestVoiceClipSeconds !== String(seconds)) {
+              set({
+                answer: {
+                  ...values.answer,
+                  closestVoiceClipSeconds: String(seconds),
+                },
+              });
+            }
+          }}
         />
       )}
       {values.mediaType !== "none" && values.mediaType !== "image" && (
