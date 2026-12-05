@@ -244,8 +244,10 @@ export const RYO_CANDIDATE_SCHEMA: Record<string, unknown> = {
           prompt: { type: 'string' },
           options: {
             type: 'array',
-            minItems: 2,
+            minItems: 4,
             maxItems: 4,
+            description:
+              'Exactly 4 plausible Arabic options (D-043: 1 correct answer + 3 close distractors). Never 2 or 3 options.',
             items: {
               type: 'object',
               additionalProperties: false,
@@ -301,7 +303,7 @@ export const RYO_CANDIDATE_SCHEMA: Record<string, unknown> = {
             minItems: 1,
             items: { type: 'string' },
             description:
-              'The answer-critical factual or logical claim(s) that justify why the correct answer is true. For knowledge questions, state the verifiable real-world fact. For self-contained puzzles, state the core mathematical, lexical, or logical rule/derivation proving the answer.',
+              'The answer-critical factual or logical claim(s) that justify why the correct answer is true. Write each knowledge claim in concise English using canonical Latin-script entity names (never shown to players) so automated web fact-verification can reliably retrieve evidence. For self-contained puzzles, state the core mathematical, lexical, or logical rule/derivation proving the answer.',
           },
         },
       },
@@ -435,7 +437,7 @@ export const CLOSEST_CANDIDATE_SCHEMA: Record<string, unknown> = {
             type: 'array',
             items: { type: 'string' },
             description:
-              'The answer-critical factual or logical claim(s) that justify why the correct value is true. For knowledge questions, state the verifiable real-world fact. For self-contained puzzles, state the core mathematical or estimation rule/derivation proving the value.',
+              'The answer-critical factual or logical claim(s) that justify why the correct value is true. Write each knowledge claim in concise English using canonical Latin-script entity names (never shown to players) so automated web fact-verification can reliably retrieve evidence. For self-contained puzzles, state the core mathematical or estimation rule/derivation proving the value.',
           },
         },
       },
@@ -500,7 +502,7 @@ export const COMBO_CANDIDATE_SCHEMA: Record<string, unknown> = {
             type: 'array',
             items: { type: 'string' },
             description:
-              'The answer-critical claim(s) that make the accepted answer the correct one.',
+              'The answer-critical claim(s) that make the accepted answer the correct one. Write each knowledge claim in concise English using canonical Latin-script entity names (never shown to players) so automated web fact-verification can reliably retrieve evidence.',
           },
         },
       },
@@ -2233,6 +2235,9 @@ export class CandidateGeneratorService {
             title: pictureSubject.title,
             ...(pictureSubject.titleAr
               ? { titleAr: pictureSubject.titleAr }
+              : {}),
+            ...(pictureSubject.fandomWiki
+              ? { fandomWiki: pictureSubject.fandomWiki }
               : {}),
             // What the screen needs to refuse a subject with no usable
             // picture; the reasons stay in the prompt.

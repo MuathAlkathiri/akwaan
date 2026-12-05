@@ -102,6 +102,14 @@ The supernatural dark fantasy animated by MAPPA. Focuses on Jujutsu sorcerers, c
 {
   "version": 1,
   "scope": "anime.jujutsu-kaisen",
+  "pictureSubject": {
+    "realm": "in-anime",
+    "title": "Jujutsu Kaisen",
+    "titleAr": "جوجوتسو كايسن",
+    "fandomWiki": "jujutsu-kaisen",
+    "example": "Satoru Gojo, Jujutsu Kaisen",
+    "realWorldExample": "Satoru Gojo cosplayer or merchandise"
+  },
   "families": [
     {
       "familyKey": "epithet-to-character",

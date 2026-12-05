@@ -91,6 +91,14 @@ reference material, recording the precise spoiler endpoint.
 {
   "version": 1,
   "scope": "anime.attack-on-titan",
+  "pictureSubject": {
+    "realm": "in-anime",
+    "title": "Attack on Titan",
+    "titleAr": "هجوم العمالقة",
+    "fandomWiki": "attackontitan",
+    "example": "Levi Ackerman, Attack on Titan",
+    "realWorldExample": "Levi Ackerman cosplayer or fan art"
+  },
   "families": [
     {
       "familyKey": "epithet-to-character",

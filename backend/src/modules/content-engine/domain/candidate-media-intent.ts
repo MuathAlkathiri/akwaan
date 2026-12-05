@@ -20,17 +20,24 @@ export const BOMB_IMAGE_KINDS = [
 
 export type BombImageKind = (typeof BOMB_IMAGE_KINDS)[number];
 
+import type { PictureSubjectRealm } from './canonical-family.types';
+
+export const FANDOM_WIKI_SUBDOMAIN_PATTERN = /^[a-z0-9][a-z0-9-]*$/i;
+
 /**
  * Where the picture must come from, copied from the Scope's `pictureSubject`
- * when the candidate is generated. `in-game`: a screenshot or render from
- * inside the named game, never a photograph of the real thing it was modelled
- * on. Absent, the picture is a real photograph, as it always was.
+ * when the candidate is generated. `in-game` / `in-anime`: a screenshot or
+ * official artwork from inside the named game or anime, never a real-world
+ * photograph, cosplayer, or stat chart. Absent, the picture is a real
+ * photograph, as it always was.
  */
 export interface MediaIntentPictureSubject {
-  realm: 'in-game';
-  /** The game or series, as players know it: "Call of Duty". */
+  realm: PictureSubjectRealm;
+  /** The game or anime, as players know it: "Call of Duty", "Naruto". */
   title: string;
   titleAr?: string;
+  /** Optional Fandom wiki subdomain (e.g. "naruto", "onepiece"). */
+  fandomWiki?: string;
   /**
    * The Scope's kinds of subject with no usable picture, with the words that
    * name them. Carried so the screen can refuse a picture slot about one.
@@ -61,13 +68,28 @@ export function pictureSubjectOf(
   value: unknown,
 ): MediaIntentPictureSubject | undefined {
   const record = value as
-    { realm?: unknown; title?: unknown; titleAr?: unknown } | null | undefined;
-  if (!record || typeof record !== 'object' || record.realm !== 'in-game')
+    {
+      realm?: unknown;
+      title?: unknown;
+      titleAr?: unknown;
+      fandomWiki?: unknown;
+    } | null | undefined;
+  if (
+    !record ||
+    typeof record !== 'object' ||
+    (record.realm !== 'in-game' && record.realm !== 'in-anime')
+  )
     return undefined;
   const title = typeof record.title === 'string' ? record.title.trim() : '';
   if (!title) return undefined;
   const titleAr =
     typeof record.titleAr === 'string' ? record.titleAr.trim() : '';
+  const rawWiki =
+    typeof record.fandomWiki === 'string'
+      ? record.fandomWiki.trim().toLowerCase()
+      : '';
+  const fandomWiki =
+    rawWiki && FANDOM_WIKI_SUBDOMAIN_PATTERN.test(rawWiki) ? rawWiki : '';
   const unpicturable = Array.isArray(
     (record as { unpicturable?: unknown }).unpicturable,
   )
@@ -86,9 +108,10 @@ export function pictureSubjectOf(
         .filter(Boolean) as Array<{ kind: string; terms: string[] }>)
     : [];
   return {
-    realm: 'in-game',
+    realm: record.realm,
     title,
     ...(titleAr ? { titleAr } : {}),
+    ...(fandomWiki ? { fandomWiki } : {}),
     ...(unpicturable.length ? { unpicturable } : {}),
   };
 }

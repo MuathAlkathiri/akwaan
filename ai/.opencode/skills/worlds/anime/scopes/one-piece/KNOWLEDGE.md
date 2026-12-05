@@ -105,6 +105,14 @@ record the spoiler endpoint and source date with every unstable claim.
 {
   "version": 1,
   "scope": "anime.one-piece",
+  "pictureSubject": {
+    "realm": "in-anime",
+    "title": "One Piece",
+    "titleAr": "ون بيس",
+    "fandomWiki": "onepiece",
+    "example": "Roronoa Zoro, One Piece",
+    "realWorldExample": "Roronoa Zoro cosplayer or wanted poster text"
+  },
   "families": [
     {
       "familyKey": "epithet-to-character",

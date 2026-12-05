@@ -152,18 +152,22 @@ export function isFamilyPausedFor(
   );
 }
 
+export type PictureSubjectRealm = 'in-game' | 'in-anime';
+
 /**
  * What a picture the engine finds for this Scope must show. A Scope about a
- * game sets `realm: "in-game"`: the subject is a place, vehicle, character or
- * item as it exists inside the game, by its in-game name — Vinewood, not
- * Hollywood — never the real-world thing it was modelled on. Absent, a found
- * picture is a real photograph, as it always was.
+ * game sets `realm: "in-game"`, and a Scope about an anime sets
+ * `realm: "in-anime"`: the subject is a character, place, weapon, or item as
+ * it appears inside that work — never a real-world photograph, cosplayer, or
+ * stat chart. Absent, a found picture is a real photograph, as it always was.
  */
 export interface CatalogPictureSubject {
-  realm: 'in-game';
-  /** The game or series, as players know it: "Grand Theft Auto". */
+  realm: PictureSubjectRealm;
+  /** The game or anime, as players know it: "Grand Theft Auto", "Naruto". */
   title: string;
   titleAr?: string;
+  /** Optional Fandom wiki subdomain for anime/work screenshots, e.g. "naruto". */
+  fandomWiki?: string;
   /** One well-formed `imageSubject` for this Scope. */
   example?: string;
   /** The real-world counterpart that must not be asked for instead. */
