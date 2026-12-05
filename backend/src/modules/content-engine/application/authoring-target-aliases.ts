@@ -44,8 +44,8 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
   ],
   'world-cup': ['world-cup', 'scope-1785788790909', 'كأس العالم'],
   'saudi-league': ['saudi-league', 'scope-1785790461277', 'الدوري السعودي'],
-  naruto: ['naruto', 'scope-1785880972070', 'ناروتو'],
-  'one-piece': ['one-piece', 'scope-1785795316988', 'ون بيس'],
+  naruto: ['naruto', 'scope-1785795316988', 'ناروتو'],
+  'one-piece': ['one-piece', 'scope-1785880972070', 'ون بيس'],
   'attack-on-titan': [
     'attack-on-titan',
     'scope-1785880979981',
