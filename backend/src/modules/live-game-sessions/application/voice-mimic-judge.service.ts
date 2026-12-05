@@ -17,24 +17,54 @@ export interface VoiceMimicJudgeInput {
 
 export interface VoiceMimicJudgeResult {
   score: number; // integer 0..100
-  commentAr: string; // concise funny Saudi Arabic 1-liner (<= 140 chars)
+  commentAr: string; // concise Saudi Arabic 1-liner (<= 140 chars)
+  /**
+   * `ai` when the audio model judged the take; `dsp-fallback` when the take
+   * was refused on its measured signal alone (silence, noise, too short).
+   */
   source: 'ai' | 'dsp-fallback';
+}
+
+/**
+ * No audio model could judge the take. The caller must not record a score:
+ * a number invented without listening is exactly the bug this replaces (every
+ * loud take used to score up to 92 when the model was unreachable).
+ */
+export class VoiceMimicJudgeUnavailableError extends Error {
+  constructor() {
+    super('No voice-mimic judge is reachable');
+    this.name = 'VoiceMimicJudgeUnavailableError';
+  }
 }
 
 type SupportedOpenRouterAudioFormat = 'wav' | 'mp3' | 'webm' | 'mp4' | 'ogg';
 
-const JUDGE_TIMEOUT_MS = 12_000;
+const JUDGE_TIMEOUT_MS = 15_000;
 const REFERENCE_FETCH_TIMEOUT_MS = 4_000;
 const REFERENCE_MAX_BYTES = 2 * 1024 * 1024;
 const MAX_COMMENT_LENGTH = 140;
-const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
-const DEFAULT_OPENROUTER_MODEL = 'google/gemini-2.5-flash';
+/**
+ * Measured on 2026-12-06 against generated reference/imitation clips:
+ * separates a close imitation (≈80) from a flat one (≈50), wrong words (≤20)
+ * and noise. `google/gemini-2.5-flash` is retired on OpenRouter (HTTP 404).
+ */
+const DEFAULT_OPENROUTER_MODELS = [
+  'google/gemini-3.8-flash',
+  '~google/gemini-flash-latest',
+];
+const DEFAULT_GEMINI_MODEL = 'gemini-flash-latest';
 
-function normalizeMimeType(mimeType?: string | null): string {
-  const base = (mimeType ?? '').split(';')[0].trim().toLowerCase();
-  if (base.startsWith('audio/')) return base;
-  return 'audio/webm';
-}
+/** A take with less real voice than this is not an attempt. */
+export const VOICE_MIMIC_MIN_VOICED_MS = 500;
+/** Below this the words were wrong, whatever the tone: the take is capped. */
+const WORD_MATCH_GATE = 0.5;
+const WRONG_WORDS_SCORE_CAP = 30;
+const NOT_AN_ATTEMPT_SCORE_CAP = 20;
+const NO_VOICE_SCORE_CAP = 5;
+
+const COMMENT_NO_VOICE = 'ما وصلنا صوت! قرّب المايك وارفع صوتك.';
+const COMMENT_WRONG_WORDS = 'الكلام مو نفس المقطع! ركّز على الكلمات.';
+const COMMENT_NOT_ATTEMPT = 'هذا مو تقليد للمقطع، جرّب تقلده صح!';
 
 function mimeFromExtension(filePath: string): string {
   switch (extname(filePath).toLowerCase()) {
@@ -52,6 +82,12 @@ function mimeFromExtension(filePath: string): string {
     default:
       return 'audio/webm';
   }
+}
+
+function normalizeMimeType(mimeType?: string | null): string {
+  const base = (mimeType ?? '').split(';')[0].trim().toLowerCase();
+  if (base.startsWith('audio/')) return base;
+  return 'audio/webm';
 }
 
 export function audioFormatFromMime(
@@ -72,20 +108,18 @@ function clampScore(value: number): number {
   return Math.max(0, Math.min(100, Math.round(value)));
 }
 
+function clampTen(value: unknown): number {
+  const n = typeof value === 'number' ? value : Number(value);
+  if (!Number.isFinite(n)) return 0;
+  return Math.max(0, Math.min(10, n));
+}
+
 function fallbackCommentForScore(score: number): string {
-  if (score <= 15) {
-    return 'الصوت كان هادي بزيادة، المايك ما لقطك زين!';
-  }
-  if (score <= 40) {
-    return 'محاولة لطيفة بس يبيلها شوي حماس أكثر!';
-  }
-  if (score <= 65) {
-    return 'والله قريب! النبرة حلوة وتحتاج لمسة أخيرة!';
-  }
-  if (score <= 85) {
-    return 'أداء رهيب! جبت الجو والنبرة صح!';
-  }
-  return 'إبداع مو طبيعي! كأنك الأصل بالضبط!';
+  if (score <= 20) return 'بعيد عن الأصل، جرّب مرة ثانية!';
+  if (score <= 45) return 'فيه شبه بسيط، تحتاج تركيز أكثر على النبرة.';
+  if (score <= 65) return 'قريب! النبرة تحتاج لمسة أخيرة.';
+  if (score <= 85) return 'أداء قوي! جبت الجو والنبرة.';
+  return 'إبداع! كأنه الأصل.';
 }
 
 function sanitizeComment(comment: unknown, score: number): string {
@@ -96,10 +130,10 @@ function sanitizeComment(comment: unknown, score: number): string {
   return `${cleaned.slice(0, MAX_COMMENT_LENGTH - 1).trimEnd()}…`;
 }
 
-function parseJudgeJson(
+export function parseJsonObject(
   rawText: string,
-): { score: number; commentAr: string } | null {
-  const trimmed = rawText.trim();
+): Record<string, unknown> | null {
+  const trimmed = (rawText ?? '').trim();
   if (!trimmed) return null;
   const unfenced = trimmed
     .replace(/^```(?:json)?\s*/i, '')
@@ -113,28 +147,20 @@ function parseJudgeJson(
   }
   for (const candidate of candidates) {
     try {
-      const parsed = JSON.parse(candidate) as {
-        score?: unknown;
-        commentAr?: unknown;
-      };
-      const numericScore =
-        typeof parsed.score === 'number'
-          ? parsed.score
-          : typeof parsed.score === 'string'
-            ? Number(parsed.score)
-            : Number.NaN;
-      if (!Number.isFinite(numericScore)) continue;
-      const score = clampScore(numericScore);
-      return {
-        score,
-        commentAr: sanitizeComment(parsed.commentAr, score),
-      };
+      const parsed = JSON.parse(candidate) as unknown;
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        return parsed as Record<string, unknown>;
+      }
     } catch {
       // Try next candidate.
     }
   }
   return null;
 }
+
+/* ------------------------------------------------------------------------ */
+/* Signal: what the microphone actually captured, measured, not judged.      */
+/* ------------------------------------------------------------------------ */
 
 function isWavBuffer(buffer: Buffer): boolean {
   return (
@@ -144,21 +170,33 @@ function isWavBuffer(buffer: Buffer): boolean {
   );
 }
 
-function analyzeWavSignal(buffer: Buffer): {
-  rms: number;
-  activeRatio: number;
-  durationMs: number | null;
-} {
-  let dataOffset = 44;
-  let dataSize = buffer.length - 44;
-  let byteRate = 0;
+export interface VoiceActivity {
+  durationMs: number;
+  voicedMs: number;
+  peakDb: number;
+}
 
+/**
+ * Voice activity of a 16-bit PCM WAV take: 20 ms frames whose loudness stands
+ * clearly above the take's own noise floor. Steady hiss raises the floor with
+ * it, so noise alone is not voice; digital silence has no frames at all.
+ * Null when the buffer is not a PCM16 WAV this can read.
+ */
+export function measureVoiceActivity(buffer: Buffer): VoiceActivity | null {
+  if (!isWavBuffer(buffer)) return null;
   let offset = 12;
+  let sampleRate = 0;
+  let channels = 1;
+  let bitsPerSample = 0;
+  let dataOffset = -1;
+  let dataSize = 0;
   while (offset + 8 <= buffer.length) {
     const chunkId = buffer.subarray(offset, offset + 4).toString('ascii');
     const chunkSize = buffer.readUInt32LE(offset + 4);
-    if (chunkId === 'fmt ' && offset + 8 + 12 <= buffer.length) {
-      byteRate = buffer.readUInt32LE(offset + 8 + 8);
+    if (chunkId === 'fmt ' && offset + 24 <= buffer.length) {
+      channels = buffer.readUInt16LE(offset + 10) || 1;
+      sampleRate = buffer.readUInt32LE(offset + 12);
+      bitsPerSample = buffer.readUInt16LE(offset + 22);
     } else if (chunkId === 'data') {
       dataOffset = offset + 8;
       dataSize = Math.min(chunkSize, buffer.length - dataOffset);
@@ -166,202 +204,211 @@ function analyzeWavSignal(buffer: Buffer): {
     }
     offset += 8 + chunkSize + (chunkSize % 2);
   }
+  if (dataOffset < 0 || bitsPerSample !== 16 || sampleRate <= 0) return null;
 
-  const sampleCount = Math.floor(Math.max(0, dataSize) / 2);
-  if (sampleCount === 0) {
-    return { rms: 0, activeRatio: 0, durationMs: null };
+  const frameStride = channels * 2;
+  const totalFrames = Math.floor(dataSize / frameStride);
+  const durationMs = Math.round((totalFrames / sampleRate) * 1000);
+  const windowSize = Math.max(1, Math.round(sampleRate * 0.02));
+  const levels: number[] = [];
+  let peak = 0;
+  for (let start = 0; start + windowSize <= totalFrames; start += windowSize) {
+    let sumSq = 0;
+    for (let i = start; i < start + windowSize; i += 1) {
+      const sample = buffer.readInt16LE(dataOffset + i * frameStride) / 32768;
+      sumSq += sample * sample;
+      const magnitude = Math.abs(sample);
+      if (magnitude > peak) peak = magnitude;
+    }
+    const rms = Math.sqrt(sumSq / windowSize);
+    levels.push(rms > 0 ? 20 * Math.log10(rms) : -120);
   }
+  const peakDb = peak > 0 ? 20 * Math.log10(peak) : -120;
+  if (levels.length === 0) return { durationMs, voicedMs: 0, peakDb };
 
-  const stride = Math.max(1, Math.floor(sampleCount / 8000));
-  let sumSq = 0;
-  let active = 0;
-  let counted = 0;
-  for (let i = 0; i < sampleCount; i += stride) {
-    const sample = buffer.readInt16LE(dataOffset + i * 2) / 32768;
-    sumSq += sample * sample;
-    if (Math.abs(sample) > 0.015) active += 1;
-    counted += 1;
-  }
-
-  const rms = counted > 0 ? Math.sqrt(sumSq / counted) : 0;
-  const activeRatio = counted > 0 ? active / counted : 0;
-  const durationMs =
-    byteRate > 0 ? Math.round((dataSize / byteRate) * 1000) : null;
-  return { rms, activeRatio, durationMs };
+  const sorted = [...levels].sort((a, b) => a - b);
+  const noiseFloor = sorted[Math.floor(sorted.length * 0.15)];
+  const threshold = Math.max(-50, noiseFloor + 12);
+  const voicedFrames = levels.filter((level) => level >= threshold).length;
+  // A take that never rises meaningfully above quiet is not a voice.
+  const voicedMs = peakDb < -38 ? 0 : voicedFrames * 20;
+  return { durationMs, voicedMs, peakDb };
 }
 
-function analyzeGenericBytes(buffer: Buffer): {
-  entropy: number;
-  normalizedStdDev: number;
-  nonZeroRatio: number;
-} {
-  const len = buffer.length;
-  if (len === 0) {
-    return { entropy: 0, normalizedStdDev: 0, nonZeroRatio: 0 };
-  }
-  const stride = Math.max(1, Math.floor(len / 8192));
-  const counts = new Uint32Array(256);
-  let sum = 0;
-  let nonZero = 0;
-  let n = 0;
-  for (let i = 0; i < len; i += stride) {
-    const byte = buffer[i];
-    counts[byte] += 1;
-    sum += byte;
-    if (byte !== 0) nonZero += 1;
-    n += 1;
-  }
-  const mean = sum / n;
-  let varianceSum = 0;
-  let entropy = 0;
-  for (let b = 0; b < 256; b += 1) {
-    const c = counts[b];
-    if (c === 0) continue;
-    const p = c / n;
-    entropy -= p * Math.log2(p);
-    const diff = b - mean;
-    varianceSum += c * diff * diff;
-  }
-  const stdDev = Math.sqrt(varianceSum / n);
-  return {
-    entropy,
-    normalizedStdDev: stdDev / 128,
-    nonZeroRatio: nonZero / n,
-  };
+/* ------------------------------------------------------------------------ */
+/* Words: compared in code, never left to the model's impression.           */
+/* ------------------------------------------------------------------------ */
+
+export function normalizeTranscript(text: string): string {
+  return (text ?? '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[ً-ٰٟـ]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/[^\p{L}\p{N}]+/gu, '');
 }
 
-/**
- * Deterministic local DSP fallback scorer used when no AI provider key is
- * configured or when the upstream AI call times out / fails. Never throws.
- */
-export function scoreFallbackDsp(
-  attemptBuffer: Buffer,
-  referenceBuffer?: Buffer,
-  attemptDurationMs?: number,
-): VoiceMimicJudgeResult {
-  if (!Buffer.isBuffer(attemptBuffer) || attemptBuffer.length < 64) {
-    return {
-      score: 0,
-      commentAr: fallbackCommentForScore(0),
-      source: 'dsp-fallback',
-    };
-  }
-
-  let activityScore = 0;
-  let isSilent = false;
-  let inferredDurationMs: number | null = null;
-
-  if (isWavBuffer(attemptBuffer)) {
-    const wav = analyzeWavSignal(attemptBuffer);
-    inferredDurationMs = wav.durationMs;
-    if (wav.rms < 0.005 || wav.activeRatio < 0.02) {
-      isSilent = true;
-      activityScore = Math.round(wav.rms * 1000);
-    } else {
-      const energyPart = Math.min(1, wav.rms / 0.18) * 35;
-      const activityPart = Math.min(1, wav.activeRatio / 0.55) * 30;
-      activityScore = Math.round(energyPart + activityPart);
-    }
-  } else {
-    const stats = analyzeGenericBytes(attemptBuffer);
-    if (
-      stats.entropy < 1.2 ||
-      stats.normalizedStdDev < 0.02 ||
-      stats.nonZeroRatio < 0.05
-    ) {
-      isSilent = true;
-      activityScore = Math.round(stats.entropy * 4);
-    } else {
-      const entropyPart = Math.min(1, stats.entropy / 7.5) * 35;
-      const spreadPart = Math.min(1, stats.normalizedStdDev / 0.55) * 20;
-      const densityPart = Math.min(1, attemptBuffer.length / 24_000) * 10;
-      activityScore = Math.round(entropyPart + spreadPart + densityPart);
-    }
-  }
-
-  const durationMs =
-    typeof attemptDurationMs === 'number' &&
-    Number.isFinite(attemptDurationMs) &&
-    attemptDurationMs > 0
-      ? attemptDurationMs
-      : (inferredDurationMs ??
-        Math.round((attemptBuffer.length / 6_000) * 1000));
-
-  let durationScore = 0;
-  if (durationMs < 400) {
-    durationScore = Math.round((durationMs / 400) * 8);
-  } else if (referenceBuffer && referenceBuffer.length >= 64) {
-    let refDurationMs: number | null = null;
-    if (isWavBuffer(referenceBuffer)) {
-      refDurationMs = analyzeWavSignal(referenceBuffer).durationMs;
-    }
-    if (!refDurationMs || refDurationMs <= 0) {
-      refDurationMs = Math.max(
-        1000,
-        Math.min(10_000, Math.round((referenceBuffer.length / 6_000) * 1000)),
+function levenshtein(a: string, b: string): number {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  let previous = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i += 1) {
+    const current = [i];
+    for (let j = 1; j <= b.length; j += 1) {
+      current[j] = Math.min(
+        previous[j] + 1,
+        current[j - 1] + 1,
+        previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
       );
     }
-    const ratio =
-      Math.min(durationMs, refDurationMs) / Math.max(durationMs, refDurationMs);
-    durationScore = Math.round(10 + ratio * 25);
-  } else {
-    // Ideal 2–6s performance window when reference duration is unknown.
-    if (durationMs >= 2000 && durationMs <= 6000) {
-      durationScore = 32;
-    } else {
-      const distanceMs =
-        durationMs < 2000 ? 2000 - durationMs : durationMs - 6000;
-      durationScore = Math.max(8, Math.round(32 - (distanceMs / 4000) * 24));
+    previous = current;
+  }
+  return previous[b.length];
+}
+
+/** 0..1 similarity of two transcripts, by characters after normalisation. */
+export function transcriptSimilarity(attempt: string, target: string): number {
+  const a = normalizeTranscript(attempt);
+  const b = normalizeTranscript(target);
+  if (!a || !b) return 0;
+  return 1 - levenshtein(a, b) / Math.max(a.length, b.length);
+}
+
+/* ------------------------------------------------------------------------ */
+/* Prompts                                                                    */
+/* ------------------------------------------------------------------------ */
+
+const SCRIPT_RULE =
+  'Write words in the script of the language spoken; write Japanese in Latin romaji.';
+
+export function buildTranscribePrompt(): string {
+  return [
+    'You will hear ONE short recording made on a phone microphone. Report only what is actually audible in it.',
+    'Return ONLY JSON: {"hasHumanVoice": boolean, "transcript": "<exact words spoken, empty string if none>"}',
+    'If the recording is silent, hiss, static or background noise with no human voice, hasHumanVoice must be false and transcript must be "".',
+    'Never guess words that are not clearly audible. Vocal sounds that are not words (laughs, screams, effects) count as human voice with an empty transcript.',
+    SCRIPT_RULE,
+  ].join('\n');
+}
+
+export function buildComparePrompt(input: {
+  clipKind: 'speech' | 'sound-effect';
+  promptAr?: string;
+  hasReferenceAudio: boolean;
+}): string {
+  return [
+    'You are a strict, impartial judge for a voice-imitation party game.',
+    input.hasReferenceAudio
+      ? 'You receive two audio clips: first the ORIGINAL reference clip, then the PLAYER attempt to imitate it.'
+      : 'You receive the PLAYER attempt only; judge it against the challenge description.',
+    ...(input.promptAr
+      ? [`Challenge description (Arabic): "${input.promptAr}"`]
+      : []),
+    input.clipKind === 'speech'
+      ? 'The clip is SPEECH: the player must say the same words in the same voice and manner.'
+      : 'The clip is a SOUND EFFECT: the player must reproduce the same sound with their voice.',
+    'Players are amateurs and most attempts are mediocre. Do not be generous.',
+    '',
+    'Return ONLY JSON with these fields:',
+    '- "referenceTranscript": exact words spoken in the ORIGINAL ("" if no words).',
+    '- "isGenuineAttempt": true only if the player audibly tried to reproduce THIS clip. false for silence, noise, music, unrelated talk, or a different sound.',
+    '- "voice": 0-10, how close the voice character is (pitch, timbre, gender/age impression, character voice).',
+    '- "delivery": 0-10, how close the emotion, energy, emphasis and intonation contour are.',
+    '- "rhythm": 0-10, how close the pacing, timing, pauses and length are.',
+    '- "commentAr": one short playful Saudi-dialect Arabic line (max 100 chars) that honestly reflects how close it was. No insults.',
+    '',
+    'Scale: 0-2 nothing alike; 3-4 weak; 5-6 recognisable but clearly different; 7-8 close; 9-10 nearly indistinguishable (rare).',
+    SCRIPT_RULE,
+  ].join('\n');
+}
+
+/* ------------------------------------------------------------------------ */
+/* Scoring: one formula, in code                                             */
+/* ------------------------------------------------------------------------ */
+
+export interface VoiceMimicVerdictParts {
+  clipKind: 'speech' | 'sound-effect';
+  hasHumanVoice: boolean;
+  attemptTranscript: string;
+  referenceTranscript: string;
+  targetTranscript?: string;
+  isGenuineAttempt: boolean;
+  voice: number;
+  delivery: number;
+  rhythm: number;
+  commentAr?: string;
+}
+
+export function scoreVoiceMimic(parts: VoiceMimicVerdictParts): {
+  score: number;
+  commentAr: string;
+  wordMatch: number | null;
+} {
+  const performance =
+    (clampTen(parts.voice) * 0.4 +
+      clampTen(parts.delivery) * 0.35 +
+      clampTen(parts.rhythm) * 0.25) /
+    10;
+
+  let wordMatch: number | null = null;
+  let score: number;
+  let gateComment: string | null = null;
+
+  if (parts.clipKind === 'speech') {
+    const targets = [parts.targetTranscript, parts.referenceTranscript].filter(
+      (value): value is string => Boolean(value && normalizeTranscript(value)),
+    );
+    wordMatch = targets.length
+      ? Math.max(
+          ...targets.map((target) =>
+            transcriptSimilarity(parts.attemptTranscript, target),
+          ),
+        )
+      : null;
+    // Without any known words the clip is judged on performance alone.
+    score =
+      wordMatch === null
+        ? 100 * performance
+        : 100 * (0.6 * performance + 0.4 * wordMatch);
+    if (wordMatch !== null && wordMatch < WORD_MATCH_GATE) {
+      if (score > WRONG_WORDS_SCORE_CAP) gateComment = COMMENT_WRONG_WORDS;
+      score = Math.min(score, WRONG_WORDS_SCORE_CAP);
     }
+  } else {
+    score = 100 * performance;
   }
 
-  const rawTotal = isSilent
-    ? Math.min(12, activityScore)
-    : Math.min(92, activityScore + durationScore);
-  const score = clampScore(rawTotal);
+  if (!parts.isGenuineAttempt) {
+    if (score > NOT_AN_ATTEMPT_SCORE_CAP) gateComment = COMMENT_NOT_ATTEMPT;
+    score = Math.min(score, NOT_AN_ATTEMPT_SCORE_CAP);
+  }
+  if (!parts.hasHumanVoice) {
+    gateComment = COMMENT_NO_VOICE;
+    score = Math.min(score, NO_VOICE_SCORE_CAP);
+  }
 
+  const finalScore = clampScore(score);
   return {
-    score,
-    commentAr: fallbackCommentForScore(score),
-    source: 'dsp-fallback',
+    score: finalScore,
+    commentAr: gateComment ?? sanitizeComment(parts.commentAr, finalScore),
+    wordMatch,
   };
 }
 
-export function buildVoiceMimicPrompt(input: {
-  clipKind: 'speech' | 'sound-effect';
-  promptAr?: string;
-  targetTranscript?: string;
-  hasReferenceAudio: boolean;
-}): string {
-  const rubric =
-    input.clipKind === 'speech'
-      ? [
-          'معيار التقييم (كلام / عبارة صوتية — speech):',
-          '- 60% على النبرة والأداء والحماس وتقليد أسلوب الصوت.',
-          '- 40% على وضوح الكلمات والنطق مقارنة بالعبارة المستهدفة.',
-          ...(input.targetTranscript
-            ? [`- العبارة المستهدفة: "${input.targetTranscript}"`]
-            : []),
-        ].join('\n')
-      : [
-          'معيار التقييم (مؤثر صوتي — sound-effect):',
-          '- 100% على النبرة وطبقة الصوت والطاقة والإيقاع ومدى الشبه بالمؤثر الصوتي الأصلي.',
-        ].join('\n');
+type AudioPart = { buffer: Buffer; mimeType: string };
 
-  const lines = [
-    'أنت حكم ممتع وعادل في لعبة جماعية سعودية اسمها «تقليد الصوت».',
-    input.hasReferenceAudio
-      ? 'سيصلك المقطع المرجعي الأصلي ثم تسجيل محاولة اللاعب. قارن محاولة اللاعب بالمقطع المرجعي.'
-      : 'سيصلك تسجيل محاولة اللاعب لتقليد الصوت المطلوب بناءً على الوصف.',
-    ...(input.promptAr ? [`وصف التحدي: "${input.promptAr}"`] : []),
-    rubric,
-    'قواعد مهمة:',
-    '- إذا كان التسجيل صامتاً أو فارغاً أو مجرد ضوضاء بدون محاولة حقيقية، أعطِ درجة منخفضة (0 إلى 15).',
-    '- اكتب تعليقاً واحداً خفيف دم وودود باللهجة السعودية (commentAr) بحد أقصى 120 حرفاً بدون أي إساءة أو تجريح.',
-    '- أعد النتيجة بصيغة JSON فقط بدون أي نص إضافي: {"score": <integer 0..100>, "commentAr": "<string>"}',
-  ];
-
-  return lines.join('\n');
+interface JudgeProvider {
+  name: string;
+  ask(
+    prompt: string,
+    clips: Array<{ label: string; audio: AudioPart }>,
+  ): Promise<Record<string, unknown> | null>;
 }
 
 @Injectable()
@@ -370,239 +417,253 @@ export class VoiceMimicJudgeService {
 
   constructor(private readonly config: ConfigService) {}
 
+  /**
+   * Judge one take. Throws `VoiceMimicJudgeUnavailableError` when no audio
+   * model answered: a take is never scored without being listened to.
+   */
   async judge(input: VoiceMimicJudgeInput): Promise<VoiceMimicJudgeResult> {
-    if (!Buffer.isBuffer(input.attemptBuffer) || input.attemptBuffer.length === 0) {
-      return scoreFallbackDsp(
-        input.attemptBuffer,
-        input.referenceAudioBuffer,
-        input.attemptDurationMs,
-      );
+    if (
+      !Buffer.isBuffer(input.attemptBuffer) ||
+      input.attemptBuffer.length === 0
+    ) {
+      return { score: 0, commentAr: COMMENT_NO_VOICE, source: 'dsp-fallback' };
+    }
+
+    const activity = measureVoiceActivity(input.attemptBuffer);
+    if (activity && activity.voicedMs < VOICE_MIMIC_MIN_VOICED_MS) {
+      return { score: 0, commentAr: COMMENT_NO_VOICE, source: 'dsp-fallback' };
     }
 
     const referenceAudio = await this.resolveReferenceAudio(input);
-    const geminiKey = this.config.get<string>('GEMINI_API_KEY')?.trim();
-    const openRouterKey = this.config.get<string>('OPENROUTER_API_KEY')?.trim();
+    const attempt: AudioPart = {
+      buffer: input.attemptBuffer,
+      mimeType: input.attemptMimeType,
+    };
 
-    if (geminiKey) {
-      const geminiResult = await this.judgeWithGemini(
-        geminiKey,
-        input,
-        referenceAudio,
+    const comparePrompt = buildComparePrompt({
+      clipKind: input.clipKind,
+      promptAr: input.promptAr,
+      hasReferenceAudio: Boolean(referenceAudio),
+    });
+    const compareClips = [
+      ...(referenceAudio
+        ? [{ label: 'ORIGINAL reference clip:', audio: referenceAudio }]
+        : []),
+      { label: 'PLAYER attempt:', audio: attempt },
+    ];
+    // A model occasionally answers with broken JSON; one retry of the call
+    // that failed is cheaper than dropping to the next model.
+    const askTwice = async (
+      provider: JudgeProvider,
+      prompt: string,
+      clips: Array<{ label: string; audio: AudioPart }>,
+    ) => (await provider.ask(prompt, clips)) ?? provider.ask(prompt, clips);
+
+    for (const provider of this.providers()) {
+      const [heard, compared] = await Promise.all([
+        askTwice(provider, buildTranscribePrompt(), [
+          { label: 'Recording:', audio: attempt },
+        ]),
+        askTwice(provider, comparePrompt, compareClips),
+      ]);
+      if (!heard || !compared) continue;
+
+      const verdict = scoreVoiceMimic({
+        clipKind: input.clipKind,
+        // The measured signal outranks the model's hearing: a model shown
+        // silence has been seen to "hear" words in it.
+        hasHumanVoice: activity ? true : heard.hasHumanVoice === true,
+        attemptTranscript:
+          typeof heard.transcript === 'string' ? heard.transcript : '',
+        referenceTranscript:
+          typeof compared.referenceTranscript === 'string'
+            ? compared.referenceTranscript
+            : '',
+        targetTranscript: input.targetTranscript,
+        isGenuineAttempt: compared.isGenuineAttempt === true,
+        voice: clampTen(compared.voice),
+        delivery: clampTen(compared.delivery),
+        rhythm: clampTen(compared.rhythm),
+        commentAr:
+          typeof compared.commentAr === 'string'
+            ? compared.commentAr
+            : undefined,
+      });
+      this.logger.log(
+        `voice-mimic judged by ${provider.name}: score=${verdict.score} words=${verdict.wordMatch === null ? '-' : verdict.wordMatch.toFixed(2)} genuine=${compared.isGenuineAttempt === true} v/d/r=${clampTen(compared.voice)}/${clampTen(compared.delivery)}/${clampTen(compared.rhythm)} voicedMs=${activity?.voicedMs ?? '-'}`,
       );
-      if (geminiResult) return geminiResult;
+      return {
+        score: verdict.score,
+        commentAr: verdict.commentAr,
+        source: 'ai',
+      };
     }
 
-    if (openRouterKey) {
-      const openRouterResult = await this.judgeWithOpenRouter(
-        openRouterKey,
-        input,
-        referenceAudio,
-      );
-      if (openRouterResult) return openRouterResult;
-    }
-
-    return scoreFallbackDsp(
-      input.attemptBuffer,
-      referenceAudio?.buffer,
-      input.attemptDurationMs,
-    );
+    this.logger.error('voice-mimic judge unavailable: every provider failed');
+    throw new VoiceMimicJudgeUnavailableError();
   }
 
-  private async judgeWithGemini(
-    apiKey: string,
-    input: VoiceMimicJudgeInput,
-    referenceAudio: { buffer: Buffer; mimeType: string } | null,
-  ): Promise<VoiceMimicJudgeResult | null> {
-    const configuredModel = this.config
+  private providers(): JudgeProvider[] {
+    const providers: JudgeProvider[] = [];
+    const openRouterKey = this.config.get<string>('OPENROUTER_API_KEY')?.trim();
+    const geminiKey = this.config.get<string>('GEMINI_API_KEY')?.trim();
+    const configured = this.config
       .get<string>('VOICE_MIMIC_JUDGE_MODEL')
       ?.trim();
-    const model = configuredModel
-      ? configuredModel.replace(/^google\//, '')
-      : DEFAULT_GEMINI_MODEL;
-
-    const prompt = buildVoiceMimicPrompt({
-      clipKind: input.clipKind,
-      promptAr: input.promptAr,
-      targetTranscript: input.targetTranscript,
-      hasReferenceAudio: Boolean(referenceAudio),
-    });
-
-    const parts: Array<Record<string, unknown>> = [{ text: prompt }];
-    if (referenceAudio) {
-      parts.push({ text: 'المقطع المرجعي الأصلي:' });
-      parts.push({
-        inlineData: {
-          mimeType: normalizeMimeType(referenceAudio.mimeType),
-          data: referenceAudio.buffer.toString('base64'),
-        },
+    if (openRouterKey) {
+      const models = configured
+        ? [
+            configured,
+            ...DEFAULT_OPENROUTER_MODELS.filter((m) => m !== configured),
+          ]
+        : DEFAULT_OPENROUTER_MODELS;
+      for (const model of models) {
+        providers.push({
+          name: `openrouter:${model}`,
+          ask: (prompt, clips) =>
+            this.askOpenRouter(openRouterKey, model, prompt, clips),
+        });
+      }
+    }
+    if (geminiKey) {
+      const model = configured?.startsWith('google/')
+        ? configured.replace(/^google\//, '')
+        : DEFAULT_GEMINI_MODEL;
+      providers.push({
+        name: `gemini:${model}`,
+        ask: (prompt, clips) => this.askGemini(geminiKey, model, prompt, clips),
       });
     }
-    parts.push({ text: 'تسجيل محاولة اللاعب:' });
-    parts.push({
-      inlineData: {
-        mimeType: normalizeMimeType(input.attemptMimeType),
-        data: input.attemptBuffer.toString('base64'),
-      },
-    });
-
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), JUDGE_TIMEOUT_MS);
-
-    try {
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey,
-        },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts }],
-          generationConfig: {
-            temperature: 0.3,
-            maxOutputTokens: 256,
-            responseMimeType: 'application/json',
-            responseSchema: {
-              type: 'OBJECT',
-              properties: {
-                score: { type: 'INTEGER' },
-                commentAr: { type: 'STRING' },
-              },
-              required: ['score', 'commentAr'],
-            },
-          },
-        }),
-        signal: controller.signal,
-      });
-
-      if (!response.ok) {
-        this.logger.warn(
-          `Gemini voice-mimic judge returned HTTP ${response.status}`,
-        );
-        return null;
-      }
-
-      const data = (await response.json()) as {
-        candidates?: Array<{
-          content?: { parts?: Array<{ text?: string }> };
-        }>;
-      };
-      const rawText = (data.candidates?.[0]?.content?.parts ?? [])
-        .map((part) => (typeof part.text === 'string' ? part.text : ''))
-        .join('\n');
-      const parsed = parseJudgeJson(rawText);
-      if (!parsed) {
-        this.logger.warn('Gemini voice-mimic judge returned unparseable JSON');
-        return null;
-      }
-      return { ...parsed, source: 'ai' };
-    } catch (error) {
-      this.logger.warn(
-        `Gemini voice-mimic judge failed: ${error instanceof Error ? error.message : String(error)}`,
-      );
-      return null;
-    } finally {
-      clearTimeout(timer);
-    }
+    return providers;
   }
 
-  private async judgeWithOpenRouter(
+  private async askOpenRouter(
     apiKey: string,
-    input: VoiceMimicJudgeInput,
-    referenceAudio: { buffer: Buffer; mimeType: string } | null,
-  ): Promise<VoiceMimicJudgeResult | null> {
-    const model =
-      this.config.get<string>('VOICE_MIMIC_JUDGE_MODEL')?.trim() ||
-      DEFAULT_OPENROUTER_MODEL;
-
-    const prompt = buildVoiceMimicPrompt({
-      clipKind: input.clipKind,
-      promptAr: input.promptAr,
-      targetTranscript: input.targetTranscript,
-      hasReferenceAudio: Boolean(referenceAudio),
-    });
-
+    model: string,
+    prompt: string,
+    clips: Array<{ label: string; audio: AudioPart }>,
+  ): Promise<Record<string, unknown> | null> {
     const content: Array<Record<string, unknown>> = [
       { type: 'text', text: prompt },
     ];
-    if (referenceAudio) {
-      content.push({ type: 'text', text: 'المقطع المرجعي الأصلي:' });
+    for (const clip of clips) {
+      content.push({ type: 'text', text: clip.label });
       content.push({
         type: 'input_audio',
         input_audio: {
-          data: referenceAudio.buffer.toString('base64'),
-          format: audioFormatFromMime(referenceAudio.mimeType),
+          data: clip.audio.buffer.toString('base64'),
+          format: audioFormatFromMime(clip.audio.mimeType),
         },
       });
     }
-    content.push({ type: 'text', text: 'تسجيل محاولة اللاعب:' });
-    content.push({
-      type: 'input_audio',
-      input_audio: {
-        data: input.attemptBuffer.toString('base64'),
-        format: audioFormatFromMime(input.attemptMimeType),
+    return this.postJson(
+      `OpenRouter ${model}`,
+      'https://openrouter.ai/api/v1/chat/completions',
+      {
+        Authorization: `Bearer ${apiKey}`,
+        'HTTP-Referer': 'https://playakwaan.com',
+        'X-Title': 'Akwaan Voice Mimic Judge',
       },
-    });
+      {
+        model,
+        temperature: 0,
+        max_tokens: 600,
+        response_format: { type: 'json_object' },
+        messages: [{ role: 'user', content }],
+      },
+      (data) => {
+        const message = (
+          data as {
+            choices?: Array<{
+              message?: { content?: string | Array<{ text?: string }> };
+            }>;
+          }
+        ).choices?.[0]?.message?.content;
+        return typeof message === 'string'
+          ? message
+          : Array.isArray(message)
+            ? message.map((part) => part.text ?? '').join('\n')
+            : '';
+      },
+    );
+  }
 
+  private async askGemini(
+    apiKey: string,
+    model: string,
+    prompt: string,
+    clips: Array<{ label: string; audio: AudioPart }>,
+  ): Promise<Record<string, unknown> | null> {
+    const parts: Array<Record<string, unknown>> = [{ text: prompt }];
+    for (const clip of clips) {
+      parts.push({ text: clip.label });
+      parts.push({
+        inlineData: {
+          mimeType: normalizeMimeType(clip.audio.mimeType),
+          data: clip.audio.buffer.toString('base64'),
+        },
+      });
+    }
+    return this.postJson(
+      `Gemini ${model}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      { 'x-goog-api-key': apiKey },
+      {
+        contents: [{ role: 'user', parts }],
+        generationConfig: {
+          temperature: 0,
+          maxOutputTokens: 600,
+          responseMimeType: 'application/json',
+        },
+      },
+      (data) =>
+        (
+          (
+            data as {
+              candidates?: Array<{
+                content?: { parts?: Array<{ text?: string }> };
+              }>;
+            }
+          ).candidates?.[0]?.content?.parts ?? []
+        )
+          .map((part) => part.text ?? '')
+          .join('\n'),
+    );
+  }
+
+  private async postJson(
+    label: string,
+    url: string,
+    headers: Record<string, string>,
+    body: unknown,
+    extractText: (data: unknown) => string,
+  ): Promise<Record<string, unknown> | null> {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), JUDGE_TIMEOUT_MS);
-
     try {
-      const response = await fetch(
-        'https://openrouter.ai/api/v1/chat/completions',
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${apiKey}`,
-            'Content-Type': 'application/json',
-            'HTTP-Referer': 'https://akwaan.app',
-            'X-Title': 'Akwaan Voice Mimic Judge',
-          },
-          body: JSON.stringify({
-            model,
-            temperature: 0.3,
-            max_tokens: 256,
-            response_format: { type: 'json_object' },
-            messages: [{ role: 'user', content }],
-          }),
-          signal: controller.signal,
-        },
-      );
-
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...headers },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
       if (!response.ok) {
+        const detail = await response.text().catch(() => '');
         this.logger.warn(
-          `OpenRouter voice-mimic judge returned HTTP ${response.status}`,
+          `${label} voice-mimic judge returned HTTP ${response.status}: ${detail.slice(0, 200)}`,
         );
         return null;
       }
-
-      const data = (await response.json()) as {
-        choices?: Array<{
-          message?: {
-            content?: string | Array<{ type?: string; text?: string }>;
-          };
-        }>;
-      };
-      const messageContent = data.choices?.[0]?.message?.content;
-      const rawText =
-        typeof messageContent === 'string'
-          ? messageContent
-          : Array.isArray(messageContent)
-            ? messageContent
-                .map((part) => (typeof part.text === 'string' ? part.text : ''))
-                .join('\n')
-            : '';
-      const parsed = parseJudgeJson(rawText);
+      const parsed = parseJsonObject(extractText(await response.json()));
       if (!parsed) {
         this.logger.warn(
-          'OpenRouter voice-mimic judge returned unparseable JSON',
+          `${label} voice-mimic judge returned unparseable JSON`,
         );
-        return null;
       }
-      return { ...parsed, source: 'ai' };
+      return parsed;
     } catch (error) {
       this.logger.warn(
-        `OpenRouter voice-mimic judge failed: ${error instanceof Error ? error.message : String(error)}`,
+        `${label} voice-mimic judge failed: ${error instanceof Error ? error.message : String(error)}`,
       );
       return null;
     } finally {
@@ -652,7 +713,8 @@ export class VoiceMimicJudgeService {
   ): Promise<{ buffer: Buffer; mimeType: string } | null> {
     try {
       const uploadsRoot = resolve(
-        this.config.get<string>('UPLOADS_DIR') ?? join(process.cwd(), 'uploads'),
+        this.config.get<string>('UPLOADS_DIR') ??
+          join(process.cwd(), 'uploads'),
       );
       const subPath = decodeURIComponent(relativeUrl.slice('/uploads/'.length));
       const targetPath = resolve(uploadsRoot, subPath);

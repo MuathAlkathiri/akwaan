@@ -1,8 +1,10 @@
 import { ConfigService } from '@nestjs/config';
 import {
-  buildVoiceMimicPrompt,
-  scoreFallbackDsp,
+  measureVoiceActivity,
+  scoreVoiceMimic,
+  transcriptSimilarity,
   VoiceMimicJudgeService,
+  VoiceMimicJudgeUnavailableError,
 } from './voice-mimic-judge.service';
 
 function makeConfig(values: Record<string, string | undefined>): ConfigService {
@@ -12,33 +14,192 @@ function makeConfig(values: Record<string, string | undefined>): ConfigService {
   } as unknown as ConfigService;
 }
 
-function makeRichAudioBuffer(size = 8192): Buffer {
-  const buf = Buffer.alloc(size);
-  for (let i = 0; i < size; i += 1) {
-    // Deterministic high-entropy pseudo-audio bytes.
-    buf[i] = (i * 73 + ((i * i) % 251) + 19) & 0xff;
-  }
-  return buf;
-}
+const SAMPLE_RATE = 16000;
 
-function makeSilentWavBuffer(sampleCount = 8000): Buffer {
-  const dataSize = sampleCount * 2;
+/** 16-bit mono PCM WAV from a per-sample generator in [-1, 1]. */
+function makeWav(seconds: number, sample: (i: number) => number): Buffer {
+  const count = Math.round(seconds * SAMPLE_RATE);
+  const dataSize = count * 2;
   const buf = Buffer.alloc(44 + dataSize);
   buf.write('RIFF', 0, 'ascii');
   buf.writeUInt32LE(36 + dataSize, 4);
   buf.write('WAVE', 8, 'ascii');
   buf.write('fmt ', 12, 'ascii');
   buf.writeUInt32LE(16, 16);
-  buf.writeUInt16LE(1, 20); // PCM
-  buf.writeUInt16LE(1, 22); // mono
-  buf.writeUInt32LE(8000, 24); // sampleRate
-  buf.writeUInt32LE(16000, 28); // byteRate
-  buf.writeUInt16LE(2, 32); // blockAlign
-  buf.writeUInt16LE(16, 34); // bitsPerSample
+  buf.writeUInt16LE(1, 20);
+  buf.writeUInt16LE(1, 22);
+  buf.writeUInt32LE(SAMPLE_RATE, 24);
+  buf.writeUInt32LE(SAMPLE_RATE * 2, 28);
+  buf.writeUInt16LE(2, 32);
+  buf.writeUInt16LE(16, 34);
   buf.write('data', 36, 'ascii');
   buf.writeUInt32LE(dataSize, 40);
+  for (let i = 0; i < count; i += 1) {
+    const value = Math.max(-1, Math.min(1, sample(i)));
+    buf.writeInt16LE(Math.round(value * 32767), 44 + i * 2);
+  }
   return buf;
 }
+
+let seed = 7;
+const noise = () => {
+  seed = (seed * 16807) % 2147483647;
+  return seed / 2147483647 - 0.5;
+};
+
+/** Quiet room tone with 1.5 s of loud, pitched "voice" in the middle. */
+const voicedTake = () =>
+  makeWav(3, (i) => {
+    const t = i / SAMPLE_RATE;
+    const room = noise() * 0.004;
+    return t > 0.7 && t < 2.2
+      ? room + 0.35 * Math.sin(2 * Math.PI * 220 * t)
+      : room;
+  });
+const silentTake = () => makeWav(3, () => 0);
+const hissTake = () => makeWav(3, () => noise() * 0.6);
+
+function openRouterReply(payload: Record<string, unknown>) {
+  return {
+    ok: true,
+    json: async () => ({
+      choices: [{ message: { content: JSON.stringify(payload) } }],
+    }),
+  };
+}
+
+/** Answers the transcription call and the comparison call by their prompt. */
+function routeByPrompt(
+  transcribe: Record<string, unknown>,
+  compare: Record<string, unknown>,
+) {
+  return jest.fn(async (_url: string, init: { body: string }) => {
+    const body = JSON.parse(init.body) as {
+      messages: Array<{ content: Array<{ type: string; text?: string }> }>;
+    };
+    const prompt = body.messages[0].content[0].text ?? '';
+    return openRouterReply(
+      prompt.includes('ONE short recording') ? transcribe : compare,
+    );
+  });
+}
+
+describe('measureVoiceActivity', () => {
+  it('finds the voiced stretch of a take', () => {
+    const activity = measureVoiceActivity(voicedTake())!;
+    expect(activity.durationMs).toBe(3000);
+    expect(activity.voicedMs).toBeGreaterThan(1200);
+    expect(activity.voicedMs).toBeLessThan(1800);
+  });
+
+  it('finds no voice in digital silence', () => {
+    expect(measureVoiceActivity(silentTake())!.voicedMs).toBe(0);
+  });
+
+  it('does not mistake steady hiss for a voice', () => {
+    expect(measureVoiceActivity(hissTake())!.voicedMs).toBeLessThan(500);
+  });
+
+  it('returns null for audio it cannot read', () => {
+    expect(measureVoiceActivity(Buffer.from('not a wav at all'))).toBeNull();
+  });
+});
+
+describe('transcriptSimilarity', () => {
+  it('ignores case, punctuation and Arabic spelling variants', () => {
+    expect(
+      transcriptSimilarity(
+        'Believe it, I am going to be Hokage',
+        'believe it! i am going to be hokage.',
+      ),
+    ).toBe(1);
+    expect(
+      transcriptSimilarity('أنا راح أصير هوكاجي', 'انا راح اصير هوكاجي'),
+    ).toBe(1);
+  });
+
+  it('scores different words low', () => {
+    expect(
+      transcriptSimilarity(
+        'I really like pizza with cold water',
+        'Believe it, I am going to be Hokage',
+      ),
+    ).toBeLessThan(0.5);
+  });
+});
+
+describe('scoreVoiceMimic', () => {
+  const base = {
+    clipKind: 'speech' as const,
+    hasHumanVoice: true,
+    attemptTranscript: 'Believe it, I am going to be Hokage',
+    referenceTranscript: 'Believe it! I am going to be Hokage!',
+    isGenuineAttempt: true,
+    commentAr: 'تعليق',
+  };
+
+  it('ranks a close imitation well above a flat one with the same words', () => {
+    const close = scoreVoiceMimic({
+      ...base,
+      voice: 6,
+      delivery: 7,
+      rhythm: 8,
+    });
+    const flat = scoreVoiceMimic({ ...base, voice: 1, delivery: 2, rhythm: 3 });
+    expect(close.score).toBeGreaterThanOrEqual(75);
+    expect(flat.score).toBeLessThanOrEqual(55);
+    expect(close.score - flat.score).toBeGreaterThanOrEqual(25);
+  });
+
+  it('caps wrong words, however good the tone', () => {
+    const result = scoreVoiceMimic({
+      ...base,
+      attemptTranscript: 'I really like pizza with cold water today',
+      voice: 9,
+      delivery: 9,
+      rhythm: 9,
+    });
+    expect(result.score).toBeLessThanOrEqual(30);
+    expect(result.commentAr).toContain('الكلام');
+  });
+
+  it('accepts the authored target words as well as the heard reference', () => {
+    const result = scoreVoiceMimic({
+      ...base,
+      referenceTranscript: 'dattebayo',
+      targetTranscript: 'Believe it, I am going to be Hokage',
+      voice: 7,
+      delivery: 7,
+      rhythm: 7,
+    });
+    expect(result.wordMatch).toBe(1);
+  });
+
+  it('caps a take that is not an attempt at this clip', () => {
+    const result = scoreVoiceMimic({
+      ...base,
+      isGenuineAttempt: false,
+      voice: 8,
+      delivery: 8,
+      rhythm: 8,
+    });
+    expect(result.score).toBeLessThanOrEqual(20);
+  });
+
+  it('scores a sound effect on performance alone', () => {
+    const result = scoreVoiceMimic({
+      ...base,
+      clipKind: 'sound-effect',
+      attemptTranscript: '',
+      referenceTranscript: '',
+      voice: 7,
+      delivery: 7,
+      rhythm: 7,
+    });
+    expect(result.score).toBe(70);
+    expect(result.wordMatch).toBeNull();
+  });
+});
 
 describe('VoiceMimicJudgeService', () => {
   const originalFetch = global.fetch;
@@ -48,207 +209,155 @@ describe('VoiceMimicJudgeService', () => {
     jest.restoreAllMocks();
   });
 
-  it('uses Gemini direct REST API when GEMINI_API_KEY is configured', async () => {
-    const fetchMock = jest.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({
-        candidates: [
-          {
-            content: {
-              parts: [
-                {
-                  text: JSON.stringify({
-                    score: 88,
-                    commentAr: 'يا ساتر! جبت نبرة المعلّق بالحرف!',
-                  }),
-                },
-              ],
+  const input = (attemptBuffer: Buffer) => ({
+    attemptBuffer,
+    attemptMimeType: 'audio/wav',
+    clipKind: 'speech' as const,
+    referenceAudioBuffer: Buffer.alloc(2048, 1),
+    referenceMimeType: 'audio/mpeg',
+  });
+
+  it('scores silence 0 without asking any model', async () => {
+    const fetchMock = jest.fn();
+    global.fetch = fetchMock as never;
+    const service = new VoiceMimicJudgeService(
+      makeConfig({ OPENROUTER_API_KEY: 'k' }),
+    );
+    const result = await service.judge(input(silentTake()));
+    expect(result).toEqual(
+      expect.objectContaining({ score: 0, source: 'dsp-fallback' }),
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('transcribes the take alone and compares it with the reference', async () => {
+    const fetchMock = routeByPrompt(
+      {
+        hasHumanVoice: true,
+        transcript: 'Believe it, I am going to be Hokage',
+      },
+      {
+        referenceTranscript: 'Believe it! I am going to be Hokage!',
+        isGenuineAttempt: true,
+        voice: 6,
+        delivery: 7,
+        rhythm: 8,
+        commentAr: 'قريب مرة!',
+      },
+    );
+    global.fetch = fetchMock as never;
+    const service = new VoiceMimicJudgeService(
+      makeConfig({ OPENROUTER_API_KEY: 'k' }),
+    );
+
+    const result = await service.judge(input(voicedTake()));
+
+    expect(result.source).toBe('ai');
+    expect(result.score).toBeGreaterThanOrEqual(75);
+    expect(result.commentAr).toBe('قريب مرة!');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const bodies = fetchMock.mock.calls.map(
+      ([, init]) =>
+        JSON.parse((init as { body: string }).body) as {
+          model: string;
+          messages: Array<{ content: Array<{ type: string }> }>;
+        },
+    );
+    const audioCounts = bodies
+      .map(
+        (body) =>
+          body.messages[0].content.filter((p) => p.type === 'input_audio')
+            .length,
+      )
+      .sort();
+    // The transcription never sees the reference; the comparison sees both.
+    expect(audioCounts).toEqual([1, 2]);
+    expect(bodies[0].model).toBe('google/gemini-3.8-flash');
+  });
+
+  it('falls through to the next model when one is unavailable', async () => {
+    const fetchMock = jest.fn(async (_url: string, init: { body: string }) => {
+      const body = JSON.parse(init.body) as {
+        model: string;
+        messages: Array<{ content: Array<{ text?: string }> }>;
+      };
+      if (body.model === 'google/gemini-3.8-flash') {
+        return { ok: false, status: 404, text: async () => 'gone' };
+      }
+      return openRouterReply(
+        (body.messages[0].content[0].text ?? '').includes('ONE short recording')
+          ? { hasHumanVoice: true, transcript: 'Believe it' }
+          : {
+              referenceTranscript: 'Believe it',
+              isGenuineAttempt: true,
+              voice: 5,
+              delivery: 5,
+              rhythm: 5,
             },
-          },
-        ],
-      }),
+      );
     });
-    global.fetch = fetchMock as unknown as typeof fetch;
-
+    global.fetch = fetchMock as never;
     const service = new VoiceMimicJudgeService(
-      makeConfig({
-        GEMINI_API_KEY: 'gem-test-key',
-        OPENROUTER_API_KEY: 'or-should-not-be-used',
-      }),
+      makeConfig({ OPENROUTER_API_KEY: 'k' }),
     );
-
-    const result = await service.judge({
-      referenceAudioBuffer: makeRichAudioBuffer(2048),
-      referenceMimeType: 'audio/mpeg',
-      attemptBuffer: makeRichAudioBuffer(4096),
-      attemptMimeType: 'audio/webm;codecs=opus',
-      clipKind: 'speech',
-      promptAr: 'قلّد صوت المعلّق',
-      targetTranscript: 'جووول عالمي!',
-      attemptDurationMs: 3200,
-    });
-
-    expect(result).toEqual({
-      score: 88,
-      commentAr: 'يا ساتر! جبت نبرة المعلّق بالحرف!',
-      source: 'ai',
-    });
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(url).toContain(
-      'generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
-    );
-    expect((init.headers as Record<string, string>)['x-goog-api-key']).toBe(
-      'gem-test-key',
-    );
-    const parsedBody = JSON.parse(String(init.body)) as {
-      contents: Array<{ parts: Array<Record<string, unknown>> }>;
-      generationConfig: { responseSchema: unknown };
-    };
-    const inlineParts = parsedBody.contents[0].parts.filter(
-      (part) => 'inlineData' in part,
-    );
-    expect(inlineParts).toHaveLength(2);
-    expect(parsedBody.generationConfig.responseSchema).toBeDefined();
+    const result = await service.judge(input(voicedTake()));
+    expect(result.source).toBe('ai');
+    expect(result.score).toBe(70);
   });
 
-  it('uses OpenRouter with input_audio blocks when only OPENROUTER_API_KEY is set', async () => {
-    const fetchMock = jest.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({
-        choices: [
-          {
-            message: {
-              content:
-                '```json\n{"score": 76, "commentAr": "والله قريب جداً من المؤثر!"}\n```',
-            },
-          },
-        ],
-      }),
-    });
-    global.fetch = fetchMock as unknown as typeof fetch;
-
+  it('refuses to invent a score when no model answers', async () => {
+    global.fetch = jest.fn(async () => ({
+      ok: false,
+      status: 404,
+      text: async () => 'gone',
+    })) as never;
     const service = new VoiceMimicJudgeService(
-      makeConfig({
-        OPENROUTER_API_KEY: 'or-test-key',
-        VOICE_MIMIC_JUDGE_MODEL: 'google/gemini-2.5-flash',
-      }),
+      makeConfig({ OPENROUTER_API_KEY: 'k' }),
     );
-
-    const result = await service.judge({
-      referenceAudioBuffer: makeRichAudioBuffer(1024),
-      referenceMimeType: 'audio/mpeg',
-      attemptBuffer: makeRichAudioBuffer(4096),
-      attemptMimeType: 'audio/webm;codecs=opus',
-      clipKind: 'sound-effect',
-      promptAr: 'قلّد صوت صفارة الحكم',
-      attemptDurationMs: 2500,
-    });
-
-    expect(result).toEqual({
-      score: 76,
-      commentAr: 'والله قريب جداً من المؤثر!',
-      source: 'ai',
-    });
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe('https://openrouter.ai/api/v1/chat/completions');
-    expect((init.headers as Record<string, string>).Authorization).toBe(
-      'Bearer or-test-key',
+    await expect(service.judge(input(voicedTake()))).rejects.toBeInstanceOf(
+      VoiceMimicJudgeUnavailableError,
     );
-    const body = JSON.parse(String(init.body)) as {
-      model: string;
-      messages: Array<{ content: Array<Record<string, unknown>> }>;
-    };
-    expect(body.model).toBe('google/gemini-2.5-flash');
-    const audioBlocks = body.messages[0].content.filter(
-      (block) => block.type === 'input_audio',
-    ) as Array<{ input_audio: { format: string; data: string } }>;
-    expect(audioBlocks).toHaveLength(2);
-    expect(audioBlocks[0].input_audio.format).toBe('mp3');
-    expect(audioBlocks[1].input_audio.format).toBe('webm');
   });
 
-  it('builds distinct rubrics for speech vs sound-effect prompts', () => {
-    const speechPrompt = buildVoiceMimicPrompt({
-      clipKind: 'speech',
-      promptAr: 'قلّد جملة الكابتن',
-      targetTranscript: 'هيا بنا نلعب!',
-      hasReferenceAudio: true,
-    });
-    expect(speechPrompt).toContain('60%');
-    expect(speechPrompt).toContain('40%');
-    expect(speechPrompt).toContain('هيا بنا نلعب!');
-
-    const sfxPrompt = buildVoiceMimicPrompt({
-      clipKind: 'sound-effect',
-      promptAr: 'قلّد صوت المحرك',
-      hasReferenceAudio: true,
-    });
-    expect(sfxPrompt).toContain('100%');
-    expect(sfxPrompt).not.toContain('40%');
+  it('refuses to invent a score when no key is configured', async () => {
+    const service = new VoiceMimicJudgeService(makeConfig({}));
+    await expect(service.judge(input(voicedTake()))).rejects.toBeInstanceOf(
+      VoiceMimicJudgeUnavailableError,
+    );
   });
 
-  it('falls back cleanly to deterministic DSP scorer on API timeout, HTTP error, or malformed JSON', async () => {
-    const attempt = makeRichAudioBuffer(10_000);
-
-    // 1. Network error / timeout
-    global.fetch = jest
-      .fn()
-      .mockRejectedValue(new DOMException('Aborted', 'AbortError')) as unknown as typeof fetch;
+  it('uses the Gemini API when only GEMINI_API_KEY is set', async () => {
+    const fetchMock = jest.fn(async (_url: string, init: { body: string }) => {
+      const body = JSON.parse(init.body) as {
+        contents: Array<{ parts: Array<{ text?: string }> }>;
+      };
+      const prompt = body.contents[0].parts[0].text ?? '';
+      const payload = prompt.includes('ONE short recording')
+        ? { hasHumanVoice: true, transcript: 'Believe it' }
+        : {
+            referenceTranscript: 'Believe it',
+            isGenuineAttempt: true,
+            voice: 8,
+            delivery: 8,
+            rhythm: 8,
+          };
+      return {
+        ok: true,
+        json: async () => ({
+          candidates: [
+            { content: { parts: [{ text: JSON.stringify(payload) }] } },
+          ],
+        }),
+      };
+    });
+    global.fetch = fetchMock as never;
     const service = new VoiceMimicJudgeService(
-      makeConfig({ OPENROUTER_API_KEY: 'or-key' }),
+      makeConfig({ GEMINI_API_KEY: 'g' }),
     );
-    const onTimeout = await service.judge({
-      attemptBuffer: attempt,
-      attemptMimeType: 'audio/webm',
-      clipKind: 'speech',
-      attemptDurationMs: 3500,
-    });
-    expect(onTimeout.source).toBe('dsp-fallback');
-    expect(Number.isInteger(onTimeout.score)).toBe(true);
-    expect(onTimeout.score).toBeGreaterThan(20);
-    expect(onTimeout.score).toBeLessThanOrEqual(100);
-    expect(onTimeout.commentAr.length).toBeGreaterThan(0);
-
-    // 2. Unparseable JSON response -> identical deterministic fallback score
-    global.fetch = jest.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({
-        choices: [{ message: { content: 'not valid json at all' } }],
-      }),
-    }) as unknown as typeof fetch;
-    const onMalformed = await service.judge({
-      attemptBuffer: attempt,
-      attemptMimeType: 'audio/webm',
-      clipKind: 'speech',
-      attemptDurationMs: 3500,
-    });
-    expect(onMalformed).toEqual(onTimeout);
-
-    // 3. No keys configured at all -> identical deterministic fallback score
-    const noKeyService = new VoiceMimicJudgeService(makeConfig({}));
-    const onNoKey = await noKeyService.judge({
-      attemptBuffer: attempt,
-      attemptMimeType: 'audio/webm',
-      clipKind: 'speech',
-      attemptDurationMs: 3500,
-    });
-    expect(onNoKey).toEqual(onTimeout);
-  });
-
-  it('scores silent / zeroed buffers very low in local DSP fallback', () => {
-    const silentRaw = Buffer.alloc(8192, 0);
-    const silentRawResult = scoreFallbackDsp(silentRaw, undefined, 3000);
-    expect(silentRawResult.source).toBe('dsp-fallback');
-    expect(silentRawResult.score).toBeLessThanOrEqual(15);
-
-    const silentWav = makeSilentWavBuffer(8000);
-    const silentWavResult = scoreFallbackDsp(silentWav, undefined, 1000);
-    expect(silentWavResult.source).toBe('dsp-fallback');
-    expect(silentWavResult.score).toBeLessThanOrEqual(15);
-
-    const emptyResult = scoreFallbackDsp(Buffer.alloc(0), undefined, 0);
-    expect(emptyResult.score).toBe(0);
+    const result = await service.judge(input(voicedTake()));
+    expect(result.score).toBe(88);
+    expect(String(fetchMock.mock.calls[0][0])).toContain(
+      'generativelanguage.googleapis.com',
+    );
   });
 });

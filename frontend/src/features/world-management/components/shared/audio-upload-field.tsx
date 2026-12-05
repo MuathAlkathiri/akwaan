@@ -15,6 +15,8 @@ interface AudioUploadFieldProps {
   existingUrl?: string;
   onUpload: (file: File) => Promise<void>;
   onClear?: () => void;
+  /** The clip's length in seconds, once the browser has read it. */
+  onDuration?: (seconds: number) => void;
   disabled?: boolean;
 }
 
@@ -28,6 +30,7 @@ export function AudioUploadField({
   existingUrl,
   onUpload,
   onClear,
+  onDuration,
   disabled = false,
 }: AudioUploadFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -54,7 +57,18 @@ export function AudioUploadField({
       <label className="mb-1.5 block text-small font-medium">{label}</label>
       <div className="flex flex-col gap-3 rounded-xl border p-3">
         {src ? (
-          <audio controls preload="metadata" src={src} className="w-full" />
+          <audio
+            controls
+            preload="metadata"
+            src={src}
+            className="w-full"
+            onLoadedMetadata={(event) => {
+              const seconds = event.currentTarget.duration;
+              if (Number.isFinite(seconds) && seconds > 0) {
+                onDuration?.(Math.round(seconds * 10) / 10);
+              }
+            }}
+          />
         ) : (
           <div className="flex items-center gap-2 text-small text-muted-foreground">
             <Music className="size-4" aria-hidden />

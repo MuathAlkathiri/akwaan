@@ -126,9 +126,12 @@ const STEP_BUTTON =
 function VoiceMimicReferenceAudio({
   url,
   stopped,
+  listeningMs,
 }: {
   url: string;
   stopped: boolean;
+  /** ms until recording opens; null while not armed; 0 once open. */
+  listeningMs: number | null;
 }) {
   const resolvedUrl = getMediaUrl(url);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -231,6 +234,23 @@ function VoiceMimicReferenceAudio({
         <Volume2 className="size-5" aria-hidden />
         <span>المقطع الصوتي المطلوب تقليده</span>
       </div>
+      {!stopped && (
+        <p
+          data-testid="voice-mimic-listen-status"
+          className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]"
+        >
+          {listeningMs === 0 ? (
+            "سجّلوا الحين!"
+          ) : (
+            <>
+              اسمعوا زين… التسجيل يبدأ بعد{" "}
+              <span className="akwaan-numeral">
+                {Math.max(1, Math.ceil((listeningMs ?? 0) / 1000))}
+              </span>
+            </>
+          )}
+        </p>
+      )}
       {hasError ? (
         <p className="text-small font-bold text-red-600">
           تعذّر تشغيل المقطع المرجعي
@@ -427,6 +447,16 @@ export function ClosestGameplayPanel({
   const voiceMimicQuestion =
     item?.slider?.mode === CLOSEST_VOICE_MIMIC_MODE ||
     result?.sliderMode === CLOSEST_VOICE_MIMIC_MODE;
+  // «تقليد الصوت»: recording opens only after the clip has played, at the
+  // server's own moment. No moment yet means locked.
+  const recordOpensInMs = useInteractionDeadline(
+    typeof state.recordOpensAt === "string" ? state.recordOpensAt : undefined,
+    revealed,
+  );
+  const voiceListening =
+    voiceMimicQuestion &&
+    !revealed &&
+    (recordOpensInMs === undefined || recordOpensInMs > 0);
   const colourRemainingMs = useInteractionDeadline(
     typeof state.mediaGreyAt === "string" ? state.mediaGreyAt : undefined,
     revealed,
@@ -623,8 +653,14 @@ export function ClosestGameplayPanel({
           commentAr: response.commentAr,
         });
         resync?.();
-      } catch {
-        setVoiceError("تعذّر إرسال التقليد. جرّب مرة ثانية أو تخطّ الجولة.");
+      } catch (error) {
+        const code = (error as { response?: { data?: { code?: unknown } } })
+          ?.response?.data?.code;
+        setVoiceError(
+          code === "VOICE_MIMIC_JUDGE_UNAVAILABLE"
+            ? "الحكم ما ردّ هالمرة — اضغط «إرسال التقليد» مرة ثانية."
+            : "تعذّر إرسال التقليد. جرّب مرة ثانية أو تخطّ الجولة.",
+        );
         setSending(false);
       }
     },
@@ -695,7 +731,7 @@ export function ClosestGameplayPanel({
       progressLabel={`السؤال ${itemIndex + 1} من 3`}
       compact={phone}
       aside={
-        remainingMs !== undefined && !revealed ? (
+        remainingMs !== undefined && !revealed && !voiceListening ? (
           <ChallengeCountdown
             remainingMs={remainingMs}
             // Countdown cues never talk over an audio question.
@@ -744,7 +780,11 @@ export function ClosestGameplayPanel({
         ) : null}
         {!phone && item?.media?.type === "audio" && item.media.url ? (
           voiceMimicQuestion ? (
-            <VoiceMimicReferenceAudio url={item.media.url} stopped={revealed} />
+            <VoiceMimicReferenceAudio
+              url={item.media.url}
+              stopped={revealed}
+              listeningMs={voiceListening ? (recordOpensInMs ?? null) : 0}
+            />
           ) : (
             <MarhalaQuestionAudio url={item.media.url} />
           )
@@ -829,6 +869,7 @@ export function ClosestGameplayPanel({
                     : null
                 }
                 remainingMs={remainingMs}
+                listeningMs={voiceListening ? (recordOpensInMs ?? null) : 0}
                 disabled={!canAnswer}
                 submitting={sending}
                 errorMessage={voiceError}

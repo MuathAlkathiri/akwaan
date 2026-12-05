@@ -9,6 +9,7 @@ import { LiveSessionDomainError } from '../domain/live-session.errors';
 
 const statuses: Record<string, HttpStatus> = {
   SESSION_NOT_FOUND: HttpStatus.NOT_FOUND,
+  VOICE_MIMIC_JUDGE_UNAVAILABLE: HttpStatus.SERVICE_UNAVAILABLE,
   SESSION_FORBIDDEN: HttpStatus.FORBIDDEN,
   STALE_REVISION: HttpStatus.CONFLICT,
   CONCURRENT_UPDATE: HttpStatus.CONFLICT,

@@ -293,12 +293,23 @@ score to `100` wins the item.
   - `'sound-effect'`: **100%** tone, energy, and rhythm similarity.
 - **Reference audio required:** `media.type` must be `'audio'` with at least one
   asset carrying a non-empty `url`.
+- **Listening before recording:** the room hears the reference clip first.
+  The server opens recording `ceil(clipSeconds) + 1` seconds after the item
+  starts (8 s assumed when `clipSeconds` is absent), then the 20 s window runs.
+  `clipSeconds` is measured automatically when the clip is uploaded in Admin.
 - **Ephemeral recordings & scoring pipeline:** player voice recordings are
-  ephemeral (never persisted to long-term storage). Server-side scoring tries
-  `OPENROUTER_API_KEY` first, then `GEMINI_API_KEY`, and falls back to local
-  DSP acoustic similarity if no LLM audio key is configured or reachable.
+  ephemeral (never persisted to long-term storage). The phone sends the take
+  as 16 kHz WAV; the server measures its real voice first and scores silence,
+  noise or under 0.5 s of voice 0 without a model. Otherwise an audio model
+  (OpenRouter `google/gemini-3.8-flash`, then fallbacks; `GEMINI_API_KEY`
+  direct last) transcribes the take on its own and separately rates voice,
+  delivery and rhythm against the reference. The score is computed in code;
+  wrong words cap a speech take at 30. When no model answers, nothing is
+  scored and the player is asked to send again — a take is never scored
+  without being heard.
 
 Blockers: `CLOSEST_VOICE_RANGE_INVALID`, `CLOSEST_VOICE_TARGET_INVALID`,
+`CLOSEST_VOICE_CLIP_SECONDS_INVALID`,
 `CLOSEST_VOICE_CLIP_KIND_INVALID`, `CLOSEST_VOICE_RECORD_SECONDS_INVALID`,
 `CLOSEST_VOICE_AUDIO_REQUIRED`.
 
