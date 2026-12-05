@@ -193,6 +193,14 @@ describe("home is a dashboard of Worlds", () => {
       screen.getByText("حدد النطاقات اللي تبغون تدخل في المباراة."),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "نطاق 1" })).toBeInTheDocument();
+    // The orbit is the default view; the cards are «قائمة».
+    expect(screen.getByTestId("scope-orbit")).toBeInTheDocument();
+    expect(screen.getAllByTestId("scope-capsule")[0]).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "قائمة" }));
+    expect(screen.queryByTestId("scope-orbit")).not.toBeInTheDocument();
     expect(screen.getAllByTestId("scope-choice-card")[0]).toHaveAttribute(
       "aria-pressed",
       "false",

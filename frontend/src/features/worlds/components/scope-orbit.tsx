@@ -117,8 +117,14 @@ export function ScopeOrbit({
   complete,
   onToggle,
   animateOpen,
+  worldTransitionName,
 }: {
   world?: PlayableWorld;
+  /**
+   * The home card's World disc morphs into this one when the page supports
+   * view transitions, so it needs the same name the card's disc carries.
+   */
+  worldTransitionName?: string;
   /** Already filtered to the selectable ones and sorted by `sortOrder`. */
   scopes: PlayableScope[];
   selectedScopeIds: string[];
@@ -312,6 +318,7 @@ export function ScopeOrbit({
             style={{
               width: 200 * DISC_SCALE,
               height: 250 * DISC_SCALE,
+              viewTransitionName: worldTransitionName,
             }}
           >
             {/* Scaled rather than resized: the disc is drawn in fixed units. */}
@@ -448,6 +455,47 @@ export function ScopeOrbit({
           ))}
         </ul>
       </div>
+    </div>
+  );
+}
+
+/**
+ * «مدار / قائمة»: the orbit for browsing, the list for whoever already knows
+ * what they want. Shown only where the orbit fits (tablet width and up).
+ */
+export function ScopeViewSwitch({
+  view,
+  onChange,
+}: {
+  view: "orbit" | "list";
+  onChange: (view: "orbit" | "list") => void;
+}) {
+  const options = [
+    { value: "orbit", label: "مدار" },
+    { value: "list", label: "قائمة" },
+  ] as const;
+  return (
+    <div
+      role="group"
+      aria-label="طريقة العرض"
+      className="flex overflow-hidden rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white font-display text-small font-black"
+    >
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          aria-pressed={view === option.value}
+          onClick={() => onChange(option.value)}
+          className={cn(
+            "px-4 py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[hsl(var(--brand-purple))]",
+            view === option.value
+              ? "bg-[hsl(var(--brand-navy))] text-white"
+              : "text-muted-foreground hover:text-foreground",
+          )}
+        >
+          {option.label}
+        </button>
+      ))}
     </div>
   );
 }

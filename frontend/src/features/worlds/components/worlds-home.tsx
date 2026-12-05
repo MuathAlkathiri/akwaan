@@ -16,6 +16,7 @@ import { JourneyError } from "./journey-error";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { ResumeMatchCard } from "./resume-match-card";
 import { ScopeCardMedia } from "./scope-card-media";
+import { ScopeOrbit, ScopeViewSwitch, useMediaQuery } from "./scope-orbit";
 import {
   usePlayableScopes,
   usePlayableWorlds,
@@ -865,6 +866,18 @@ function WorldScopeFocusMode({
   const complete = selectedScopeIds.length === SCOPES_PER_OCCURRENCE;
   const signature = worldSignatureLabel(state.world);
 
+  // The orbit is the default; the cards stay as «قائمة». Below tablet width the
+  // full circle does not fit (the phone arc is not designed yet), so a phone
+  // sees the cards only.
+  const [view, setView] = useState<"orbit" | "list">("orbit");
+  const wide = useMediaQuery("(min-width: 768px)", true);
+  const showOrbit = wide && view === "orbit";
+  // The opening spin plays the first time the orbit appears for this World.
+  const orbitSeen = useRef(false);
+  useEffect(() => {
+    if (showOrbit) orbitSeen.current = true;
+  }, [showOrbit]);
+
   useEffect(() => {
     headingRef.current?.focus();
   }, []);
@@ -903,6 +916,7 @@ function WorldScopeFocusMode({
             <p className="text-lead text-brand-slate">
               حدد النطاقات اللي تبغون تدخل في المباراة.
             </p>
+            {wide && <ScopeViewSwitch view={view} onChange={setView} />}
           </header>
 
           {query.isLoading ? (
@@ -913,6 +927,19 @@ function WorldScopeFocusMode({
               description="تأكد من اتصالك وجرّب مرة ثانية."
               onRetry={() => void query.refetch()}
               retrying={query.isFetching}
+            />
+          ) : scopes.length && showOrbit ? (
+            <ScopeOrbit
+              world={state.world}
+              scopes={scopes}
+              selectedScopeIds={selectedScopeIds}
+              complete={complete}
+              onToggle={(scopeId) => {
+                const scope = scopes.find((item) => item.id === scopeId);
+                if (scope) toggle(scope);
+              }}
+              animateOpen={!orbitSeen.current}
+              worldTransitionName={`akwaan-world-${state.world.id}`}
             />
           ) : scopes.length ? (
             <ul className="grid list-none gap-x-[26px] gap-y-[30px] p-0 sm:grid-cols-2">
@@ -996,8 +1023,17 @@ function WorldScopeFocusMode({
           )}
         >
           <div
-            className="relative hidden w-[220px] lg:block"
-            style={{ viewTransitionName: `akwaan-world-${state.world.id}` }}
+            className={cn(
+              "relative hidden w-[220px]",
+              // The orbit already has the World in its middle; one is enough.
+              !showOrbit && "lg:block",
+            )}
+            style={
+              // Only one element may carry the name: the orbit takes it when shown.
+              showOrbit
+                ? undefined
+                : { viewTransitionName: `akwaan-world-${state.world.id}` }
+            }
           >
             <svg
               aria-hidden

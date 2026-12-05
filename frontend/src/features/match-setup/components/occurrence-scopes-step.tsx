@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { ScopeCardMedia } from "@/features/worlds/components/scope-card-media";
 import {
   ScopeOrbit,
+  ScopeViewSwitch,
   useMediaQuery,
 } from "@/features/worlds/components/scope-orbit";
 import { JourneySection } from "@/features/worlds/components/journey-shell";
@@ -91,7 +92,7 @@ export function OccurrenceScopesStep({
       description={`${occurrenceLabel(occurrenceIndex)} — ${world.data?.name ?? "العالم"}. كل تحديات هذه المحطة تُسحب من هذه النطاقات وحدها.`}
       action={
         <div className="flex flex-wrap items-center gap-2">
-          {wide && <ViewSwitch view={view} onChange={setView} />}
+          {wide && <ScopeViewSwitch view={view} onChange={setView} />}
           <span
             data-testid="scope-count"
             className={cn(
@@ -202,43 +203,6 @@ export function OccurrenceScopesStep({
         </StepFooter>
       </div>
     </JourneySection>
-  );
-}
-
-function ViewSwitch({
-  view,
-  onChange,
-}: {
-  view: "orbit" | "list";
-  onChange: (view: "orbit" | "list") => void;
-}) {
-  const options = [
-    { value: "orbit", label: "مدار" },
-    { value: "list", label: "قائمة" },
-  ] as const;
-  return (
-    <div
-      role="group"
-      aria-label="طريقة العرض"
-      className="flex overflow-hidden rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white font-display text-small font-black"
-    >
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          aria-pressed={view === option.value}
-          onClick={() => onChange(option.value)}
-          className={cn(
-            "px-4 py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[hsl(var(--brand-purple))]",
-            view === option.value
-              ? "bg-[hsl(var(--brand-navy))] text-white"
-              : "text-muted-foreground hover:text-foreground",
-          )}
-        >
-          {option.label}
-        </button>
-      ))}
-    </div>
   );
 }
 
