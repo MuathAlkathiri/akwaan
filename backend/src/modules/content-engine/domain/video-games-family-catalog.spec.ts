@@ -5,6 +5,7 @@ import { allocateCreativeSlots } from './creative-slot-allocator';
 import { computeFamilyCatalogDigest } from './canonical-families';
 import { isFcCardFamily } from './fc-card-angles';
 import { isComposedFamily } from './composed-visuals';
+import { isCraftingGridSlot } from './minecraft-crafting';
 
 const ROOT = resolve(__dirname, '../../../../..');
 const BASE = 'ai/.opencode/skills/worlds/video-games/scopes';
@@ -43,7 +44,6 @@ const MECHANICS = ['marhala', 'read-your-opponent', 'bomb', 'closest'] as const;
 // Opened for retrieval, then paused after review: the retrieved picture
 // leaks the answer. Acquisition stays `retrieve` for when a composer lands.
 const RETRIEVE_PAUSED = new Set([
-  'minecraft/crafting-grid',
   // Staging batches 6b12f9e8 and 6b130b55 (2026-12-04): place pictures were
   // labelled maps or the wrong scene; runic names were invented, no icons.
   'god-of-war/place-and-map',
@@ -153,7 +153,11 @@ describe('approved Video Games family catalogs', () => {
         // FC card families are drawn by the engine's composer (D-112), so
         // they wait for no upload and no rights path (rights are the
         // owner's, never a blocker).
-        const engineDrawn = scope === 'fifa' && isFcCardFamily(family.familyKey);
+        // So is the Minecraft crafting grid (D-127): a real recipe with one
+        // slot emptied, drawn from the game's own data.
+        const engineDrawn =
+          (scope === 'fifa' && isFcCardFamily(family.familyKey)) ||
+          isCraftingGridSlot(scope, family.familyKey);
         const retrieved = RETRIEVE_OPENED.has(`${scope}/${family.familyKey}`);
         if (RETRIEVE_PAUSED.has(`${scope}/${family.familyKey}`)) {
           expect(family.status).toBe('paused');
@@ -192,6 +196,42 @@ describe('approved Video Games family catalogs', () => {
     }
     expect(total).toBe(67);
     expect(sharedUses).toBe(28);
+  });
+
+  it('holds Minecraft to the owner review of 2026-12-05 (D-126…D-128)', () => {
+    const source = `${BASE}/minecraft/KNOWLEDGE.md`;
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'minecraft' },
+    );
+    const byKey = new Map(families.map((family) => [family.familyKey, family]));
+    // D-127: drawn by the engine, home in القنبلة, no picture to search for.
+    const grid = byKey.get('crafting-grid')!;
+    expect(grid.status).toBe('active');
+    expect(grid.imageAcquisition).toBeUndefined();
+    expect(grid.pausedFor).not.toContain('bomb');
+    // D-128: no mob that drops more than one thing is offered.
+    const drops = byKey.get('mob-drops')!;
+    for (const multi of [
+      'Ghast →',
+      'Wither Skeleton →',
+      'Evoker →',
+      'Elder Guardian →',
+      'Cow →',
+      'Chicken →',
+    ])
+      expect(drops.playerSolve).not.toContain(multi);
+    expect(drops.playerSolve).toContain('Blaze → Blaze Rod');
+    // Smelting goes Wet Sponge → Sponge, never the other way.
+    const lab = byKey.get('transformation-lab')!;
+    expect(lab.playerSolve).toContain('Wet Sponge → Sponge');
+    expect(lab.playerSolve).not.toMatch(/(^|[^t] )Sponge → Wet Sponge/);
+    // D-124 / D-126 reach every active family the model writes.
+    for (const family of families.filter(
+      (f) => f.status !== 'paused' && f.modality === 'image',
+    ))
+      expect(family.playerSolve).toContain('D-126');
   });
 
   it('replaces the old GTA catalog and keeps unsupported media paused', () => {
@@ -408,9 +448,9 @@ describe('approved Video Games family catalogs', () => {
       expect(new Set(result.slots.map((slot) => slot.familyKey))).toEqual(
         new Set([home.family]),
       );
-      expect(
-        new Set(result.slots.map((slot) => slot.variantKey)),
-      ).toEqual(new Set(home.variants));
+      expect(new Set(result.slots.map((slot) => slot.variantKey))).toEqual(
+        new Set(home.variants),
+      );
     }
     // The approved Bomb share (D-114), open since the FC27 Golds (D-119).
     const bomb = allocateCreativeSlots({
@@ -432,8 +472,7 @@ describe('approved Video Games family catalogs', () => {
     const masked = families.find((f) => f.familyKey === 'masked-player-card');
     expect(masked?.mechanicAngles?.bomb).toBeTruthy();
     expect(
-      masked?.variants?.find((variant) => variant.key === 'walkout')
-        ?.pausedFor,
+      masked?.variants?.find((variant) => variant.key === 'walkout')?.pausedFor,
     ).toEqual(['marhala']);
     // Not approved: kept, not generated, and never paused for rights.
     for (const key of ['same-player-two-cards', 'igs-total']) {

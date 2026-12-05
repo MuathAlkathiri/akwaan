@@ -18,6 +18,9 @@ Where to find the best IMAGE / AUDIO / TEXT for minecraft.
 ## Terminology / Aliases
 Canonical names and acceptable variants for minecraft.
 
+- **Names are English (D-124, Muath 2026-12-05: «الترجمة ما تضبط»).** Blocks, items, mobs, biomes and structures are written by their English in-game name, exactly as the game writes it: Blaze Rod, Wet Sponge, Woodland Mansion. Never an Arabic translation («قضيب البليز»، «إسفنجة»), and never «Blaze Rod · قضيب البليز». Accepted answers may add the English name spelled in Arabic letters («بليز رود») for fair typing (D-102), never a translation.
+- **Wording is gamer speech (D-126).** Write what a Saudi player would say, not a translation: «وش يطيح هذا الموب؟» not «وش الغنيمة المميزة اللي يسقط من هذا الموب؟». Game terms players say in English stay English: Crafting, Mob, Furnace, Drop, Biome, Block, Spawn.
+
 ## Ambiguity Traps
 Common pitfalls (e.g., remakes, reboots, localized names) specific to minecraft.
 
@@ -50,9 +53,10 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
   - Utility Blocks: Crafting Table (3x3 grid), Furnace / Blast Furnace / Smoker, Anvil, Enchantment Table (surrounded by 15 bookshelves), Brewing Stand, Beacon.
 
 ## Ambiguity Traps & Normalization
-- The strongest material: Netherite (نيثرايت / نيزيرايت) replaced Diamond in Update 1.16.
-- Nether Star is dropped by The Wither (الويذر) and used to craft a Beacon (منارة / بيكون).
-- Elytra (اليترا / أجنحة الإليترا) found in End Ships.
+- The strongest material: Netherite replaced Diamond in Update 1.16.
+- Nether Star is dropped by The Wither and used to craft a Beacon.
+- Elytra found in End Ships.
+- Smelting goes one way: Wet Sponge → Sponge (a dry Sponge does not smelt), Cobblestone → Stone. Facts in the catalog below are checked against the game's own smelting recipes and loot tables (Minecraft Java 26.3, misode/mcmeta).
 
 ## Machine-Readable Family Catalog
 
@@ -73,7 +77,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "familyKey": "place-and-map",
       "name": "اعرف المكان والخريطة",
       "description": "صورة Biome أو Dimension أو بنية معروفة؛ تحديد الاسم",
-      "playerSolve": "صورة Biome أو Dimension أو بنية معروفة؛ تحديد الاسم",
+      "playerSolve": "صورة Biome أو Dimension أو بنية معروفة؛ تحديد الاسم. Ask it the way players say it: «وين هذا المكان؟», «وش هذا الـBiome؟», «وش اسم هذا الـStructure؟». Answer = the English in-game name (\"Woodland Mansion\", \"Nether Fortress\"). Wording (D-126): natural Saudi gamer speech, the way players talk, never a literal translation of English; keep the game terms players say in English (Mob, Crafting, Furnace, Drop, Biome, Block). Names (D-124): the answer is the English in-game name exactly as the game writes it (\"Blaze Rod\"), never an Arabic translation and never «English · Arabic»; acceptedAnswers may add Arabic-letter spellings of the English name («بليز رود») but never a translation («قضيب البليز»).",
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
@@ -118,7 +122,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "familyKey": "visual-recognition",
       "name": "التعرف البصري على الشخصية والقدرة والعنصر",
       "description": "لقطة Block أو Item أو Mob؛ تحديد الاسم",
-      "playerSolve": "لقطة Block أو Item أو Mob؛ تحديد الاسم",
+      "playerSolve": "لقطة Block أو Item أو Mob؛ تحديد الاسم. Ask it the way players say it: «وش هذا الـBlock؟», «وش اسم هذا الموب؟», «وش هذا الآيتم؟». Answer = the English in-game name (\"Enderman\", \"Totem of Undying\"). Wording (D-126): natural Saudi gamer speech, the way players talk, never a literal translation of English; keep the game terms players say in English (Mob, Crafting, Furnace, Drop, Biome, Block). Names (D-124): the answer is the English in-game name exactly as the game writes it (\"Blaze Rod\"), never an Arabic translation and never «English · Arabic»; acceptedAnswers may add Arabic-letter spellings of the English name («بليز رود») but never a translation («قضيب البليز»).",
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
@@ -177,11 +181,11 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
     {
       "familyKey": "crafting-grid",
       "name": "طاولة التصنيع",
-      "description": "مكونات ظاهرة على شبكة Crafting؛ تحديد الناتج",
-      "playerSolve": "مكونات ظاهرة على شبكة Crafting؛ تحديد الناتج",
+      "description": "المحرك يرسم شبكة Crafting 3×3 لوصفة حقيقية من اللعبة، وخانة الناتج ظاهرة، ومكوّن واحد ناقص (D-127)؛ اللاعب يحدد المكوّن الناقص. الخانة الناقصة ما يناسبها إلا عنصر واحد.",
+      "playerSolve": "The engine draws a real Minecraft Java recipe on the Crafting grid with the result showing and ONE ingredient slot empty and marked; the player names the missing ingredient (Enchanting Table without its Book, a Bow missing a Stick). The engine picks the recipe and the answer from content-sources/video-games/minecraft/crafting-recipes.json; the model only words the question, e.g. «وش الناقص عشان تطلع Enchanting Table؟». Never ask «وش الناتج من هذا الترتيب؟». Wording (D-126): natural Saudi gamer speech, the way players talk, never a literal translation of English; keep the game terms players say in English (Mob, Crafting, Furnace, Drop, Biome, Block). Names (D-124): the answer is the English in-game name exactly as the game writes it (\"Blaze Rod\"), never an Arabic translation and never «English · Arabic»; acceptedAnswers may add Arabic-letter spellings of the English name («بليز رود») but never a translation («قضيب البليز»).",
       "modality": "image",
       "mechanicFit": {
-        "marhala": "EXCELLENT",
+        "marhala": "DO_NOT_FORCE",
         "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
@@ -189,35 +193,33 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "صور الوصفات المجلوبة تعرض خانة الناتج فتكشف الإجابة؛ تحتاج composer يرسم الشبكة بلا ناتج.",
+      "status": "active",
       "evidenceType": "image",
-      "imageAcquisition": "retrieve",
       "pausedFor": [
-        "read-your-opponent",
-        "bomb"
+        "marhala",
+        "read-your-opponent"
       ]
     },
     {
       "familyKey": "transformation-lab",
       "name": "مختبر التحويل",
-      "description": "الصورة تعرض المادة الداخلة قبل الصهر أو التحويل (مثل Raw Gold أو Gold Ore أو Wet Sponge أو Clay Ball أو Kelp أو Sand أو Cobblestone)؛ اللاعب يحدد المادة الناتجة. الصورة لا تعرض الناتج أبدًا.",
-      "playerSolve": "The picture shows the INPUT material as it is BEFORE smelting or transformation (e.g. Raw Gold or Gold Ore, Wet Sponge, Clay Ball, Kelp, Sand, Cobblestone); the player names the PRODUCT it becomes (Gold Ingot, Sponge, Brick, Dried Kelp, Glass, Stone). `imageSubject` is always the input item by its in-game name, never the product; the product must not appear anywhere in the picture, so put the product's name and its item icon in `imageMustNotShow`. Use only inputs whose product is single and unambiguous, and whose input looks clearly different from the product.",
+      "description": "الصورة تعرض المادة قبل ما تدخل الـFurnace (Raw Gold، Wet Sponge، Clay Ball، Kelp، Sand…)؛ اللاعب يحدد وش يطلع منها. الأزواج كلها من وصفات الصهر في بيانات اللعبة نفسها، والصورة ما تعرض الناتج أبدًا. Sponge الجاف ما ينصهر: الصحيح Wet Sponge → Sponge.",
+      "playerSolve": "The picture shows the INPUT as it is before the Furnace; the player names what comes out. Use ONLY these pairs, each a smelting recipe in the Minecraft Java 26.3 game data: Raw Iron → Iron Ingot, Raw Gold → Gold Ingot, Raw Copper → Copper Ingot, Gold Ore → Gold Ingot, Iron Ore → Iron Ingot, Ancient Debris → Netherite Scrap, Wet Sponge → Sponge, Clay Ball → Brick, Clay → Terracotta, Kelp → Dried Kelp, Sand → Glass, Cobblestone → Stone, Cactus → Green Dye, Sea Pickle → Lime Dye, Netherrack → Nether Brick, Oak Log → Charcoal, Chorus Fruit → Popped Chorus Fruit, Potato → Baked Potato, Raw Beef → Steak, Stone Bricks → Cracked Stone Bricks. The direction matters: Wet Sponge → Sponge (a dry Sponge does not smelt), Cobblestone → Stone (not Stone → Cobblestone). Ask it the way players say it: «لو حطيت هذا في الـFurnace، وش يطلع لك؟», «وش يصير هذا إذا طبخته؟». `imageSubject` is the input item by its in-game name, never the product; put the product's name and its icon in `imageMustNotShow`. Wording (D-126): natural Saudi gamer speech, the way players talk, never a literal translation of English; keep the game terms players say in English (Mob, Crafting, Furnace, Drop, Biome, Block). Names (D-124): the answer is the English in-game name exactly as the game writes it (\"Blaze Rod\"), never an Arabic translation and never «English · Arabic»; acceptedAnswers may add Arabic-letter spellings of the English name («بليز رود») but never a translation («قضيب البليز»).",
       "variants": [
         {
           "key": "ores-and-raw-metals",
           "name": "خامات ومعادن خام",
-          "brief": "Picture = the raw input: Raw Iron, Raw Gold, Raw Copper, Ancient Debris, or an ore block (Iron Ore, Gold Ore, Copper Ore). Answer = what the furnace gives (Iron Ingot, Gold Ingot, Copper Ingot, Netherite Scrap). `imageSubject` is the input item, e.g. \"Raw Gold\"; `imageMustNotShow` lists the product, e.g. [\"Gold Ingot\"]. Never picture the ingot or scrap."
+          "brief": "Choose one of: Raw Iron → Iron Ingot, Raw Gold → Gold Ingot, Raw Copper → Copper Ingot, Iron Ore → Iron Ingot, Gold Ore → Gold Ingot, Ancient Debris → Netherite Scrap. Picture = the raw input (`imageSubject` e.g. \"Raw Gold\"); `imageMustNotShow` lists the product. Raw Copper is the orange raw item, not an oxidised Copper block."
         },
         {
           "key": "everyday-materials",
           "name": "مواد يومية",
-          "brief": "Picture = a non-metal input before the furnace or the change: Wet Sponge, Clay Ball, Kelp, Sand, Cobblestone, Cactus, Netherrack, Oak Log. Answer = its product (Sponge, Brick, Dried Kelp, Glass, Stone, Green Dye, Nether Brick, Charcoal). `imageSubject` is the input, e.g. \"Wet Sponge\" (not \"Sponge\"); `imageMustNotShow` lists the product, e.g. [\"dry Sponge\"]. Never picture the product."
+          "brief": "Choose one of: Wet Sponge → Sponge, Clay Ball → Brick, Clay → Terracotta, Kelp → Dried Kelp, Sand → Glass, Cobblestone → Stone, Cactus → Green Dye, Sea Pickle → Lime Dye, Netherrack → Nether Brick, Oak Log → Charcoal, Chorus Fruit → Popped Chorus Fruit, Potato → Baked Potato, Raw Beef → Steak, Stone Bricks → Cracked Stone Bricks. Picture = the input (`imageSubject` e.g. \"Wet Sponge\", not \"Sponge\"); `imageMustNotShow` lists the product."
         }
       ],
       "modality": "image",
       "mechanicFit": {
-        "marhala": "EXCELLENT",
+        "marhala": "DO_NOT_FORCE",
         "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
@@ -229,15 +231,15 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
-        "read-your-opponent",
-        "bomb"
+        "marhala",
+        "read-your-opponent"
       ]
     },
     {
       "familyKey": "deceptive-block",
       "name": "البلوك المخادع",
       "description": "صور Block textures متشابهة؛ التعرف على البلوك الصحيح من تفصيل صغير",
-      "playerSolve": "صور Block textures متشابهة؛ التعرف على البلوك الصحيح من تفصيل صغير",
+      "playerSolve": "صور Block textures متشابهة؛ التعرف على البلوك الصحيح من تفصيل صغير. Ask it the way players say it: «أي Block هذا بالضبط؟». Options and answer are English in-game names (\"Polished Andesite\", \"Diorite\"). Wording (D-126): natural Saudi gamer speech, the way players talk, never a literal translation of English; keep the game terms players say in English (Mob, Crafting, Furnace, Drop, Biome, Block). Names (D-124): the answer is the English in-game name exactly as the game writes it (\"Blaze Rod\"), never an Arabic translation and never «English · Arabic»; acceptedAnswers may add Arabic-letter spellings of the English name («بليز رود») but never a translation («قضيب البليز»).",
       "modality": "image",
       "mechanicFit": {
         "marhala": "EXCELLENT",
@@ -284,23 +286,23 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
     {
       "familyKey": "mob-drops",
       "name": "غنائم الموبات",
-      "description": "صورة Mob داخل اللعبة له غنيمة مميزة واحدة لا يشاركه فيها غيره؛ اللاعب يحدد تلك الغنيمة. الصورة تعرض الموب فقط ولا تعرض الغنيمة أبدًا. لا تُستخدم موبات تُسقط أكثر من غنيمة معروفة (Cow، Chicken، Pig، Sheep، Zombie، Skeleton، Spider).",
-      "playerSolve": "The picture shows a mob in-game; the player names its ONE signature drop. Use only mobs whose signature drop is unique and unambiguous: Blaze → Blaze Rod, Squid → Ink Sac, Slime → Slimeball, Ghast → Ghast Tear, Creeper → Gunpowder, Enderman → Ender Pearl, Wither Skeleton → Wither Skeleton Skull, Shulker → Shulker Shell, Phantom → Phantom Membrane, Evoker → Totem of Undying, Elder Guardian → Wet Sponge. Never use Cow, Chicken, Pig, Sheep, Zombie, Skeleton or Spider: each drops more than one well-known item, so the answer is ambiguous. `imageSubject` is the mob by its in-game name, never the drop; put the drop's name and its item icon in `imageMustNotShow`.",
+      "description": "صورة Mob داخل اللعبة يطيح شيئًا واحدًا فقط (D-128)؛ اللاعب يحدد وش يطيح. الصورة تعرض الموب فقط ولا تعرض الدروب. الموب اللي يطيح أكثر من شي مستبعد (Cow، Chicken، Ghast، Wither Skeleton، Evoker، Elder Guardian…).",
+      "playerSolve": "The picture shows a mob in-game; the player names what it drops. Use ONLY these mobs, whose only drop in Minecraft Java 26.3 is one item (D-128; checked against the game's loot tables, the Wither's Nether Star is dropped by the game code): Blaze → Blaze Rod, Breeze → Breeze Rod, Squid → Ink Sac, Glow Squid → Glow Ink Sac, Slime → Slimeball, Magma Cube → Magma Cream, Creeper → Gunpowder, Enderman → Ender Pearl, Shulker → Shulker Shell, Phantom → Phantom Membrane, Snow Golem → Snowball, Strider → String, Warden → Sculk Catalyst, Ravager → Saddle, Wither → Nether Star. Never any other mob: Cow (Leather + Raw Beef), Chicken (Feather + Raw Chicken), Ghast (Ghast Tear + Gunpowder), Wither Skeleton (Coal + Bone + Skull), Evoker (Totem + Emerald), Elder Guardian (Wet Sponge + Prismarine + Cod), Spider, Skeleton, Zombie, Iron Golem and Witch all drop more than one thing. Ask it the way players say it: «وش يطيح هذا الموب؟», «إذا قتلت هذا، وش يطيح لك؟» — not «وش الغنيمة المميزة اللي يسقط من هذا الموب؟». `imageSubject` is the mob by its in-game name, never the drop; put the drop's name and its item icon in `imageMustNotShow`. Wording (D-126): natural Saudi gamer speech, the way players talk, never a literal translation of English; keep the game terms players say in English (Mob, Crafting, Furnace, Drop, Biome, Block). Names (D-124): the answer is the English in-game name exactly as the game writes it (\"Blaze Rod\"), never an Arabic translation and never «English · Arabic»; acceptedAnswers may add Arabic-letter spellings of the English name («بليز رود») but never a translation («قضيب البليز»).",
       "variants": [
         {
           "key": "overworld-mobs",
           "name": "موبات العالم العلوي",
-          "brief": "Choose one of: Squid → Ink Sac, Slime → Slimeball, Creeper → Gunpowder, Phantom → Phantom Membrane, Evoker → Totem of Undying, Elder Guardian → Wet Sponge. Picture = the mob in-game (`imageSubject` e.g. \"Creeper\"); `imageMustNotShow` lists the drop (e.g. [\"Gunpowder\"]). Never picture the drop, never use Cow, Chicken, Pig, Sheep, Zombie, Skeleton or Spider."
+          "brief": "Choose one of: Squid → Ink Sac, Glow Squid → Glow Ink Sac, Slime → Slimeball, Creeper → Gunpowder, Enderman → Ender Pearl, Phantom → Phantom Membrane, Snow Golem → Snowball, Breeze → Breeze Rod, Warden → Sculk Catalyst, Ravager → Saddle. Picture = the mob in-game (`imageSubject` e.g. \"Creeper\"); `imageMustNotShow` lists the drop (e.g. [\"Gunpowder\"]). Answer = the drop's English name."
         },
         {
           "key": "nether-and-end-mobs",
           "name": "موبات النذر والإند",
-          "brief": "Choose one of: Blaze → Blaze Rod, Ghast → Ghast Tear, Wither Skeleton → Wither Skeleton Skull, Enderman → Ender Pearl, Shulker → Shulker Shell. Picture = the mob in-game (`imageSubject` e.g. \"Blaze\"); `imageMustNotShow` lists the drop (e.g. [\"Blaze Rod\"]). Never picture the drop."
+          "brief": "Choose one of: Blaze → Blaze Rod, Magma Cube → Magma Cream, Strider → String, Shulker → Shulker Shell, Wither → Nether Star. Picture = the mob in-game (`imageSubject` e.g. \"Blaze\"); `imageMustNotShow` lists the drop (e.g. [\"Blaze Rod\"]). Answer = the drop's English name."
         }
       ],
       "modality": "image",
       "mechanicFit": {
-        "marhala": "EXCELLENT",
+        "marhala": "DO_NOT_FORCE",
         "read-your-opponent": "LIMITED",
         "bomb": "EXCELLENT",
         "closest": "DO_NOT_FORCE"
@@ -312,8 +314,8 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "evidenceType": "image",
       "imageAcquisition": "retrieve",
       "pausedFor": [
-        "read-your-opponent",
-        "bomb"
+        "marhala",
+        "read-your-opponent"
       ]
     },
     {

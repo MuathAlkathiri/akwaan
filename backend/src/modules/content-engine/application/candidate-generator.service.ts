@@ -53,6 +53,8 @@ import { ResolvedAuthoringContext } from './authoring-context.service';
 import { ComposedVisualService } from './composed-visual.service';
 import { FcCardQuestionService } from './fc-card-question.service';
 import { SourcedNumberQuestionService } from './sourced-number-question.service';
+import { MinecraftCraftingQuestionService } from './minecraft-crafting-question.service';
+import { isCraftingGridSlot } from '../domain/minecraft-crafting';
 import { sourcedNumberFamilyOf } from '../domain/sourced-numbers';
 import { isFcCardFamily } from '../domain/fc-card-angles';
 import { isComposedFamily } from '../domain/composed-visuals';
@@ -1521,6 +1523,7 @@ export class CandidateGeneratorService {
     @Optional() private readonly composedVisuals?: ComposedVisualService,
     @Optional() private readonly fcCards?: FcCardQuestionService,
     @Optional() private readonly sourcedNumbers?: SourcedNumberQuestionService,
+    @Optional() private readonly craftingGrids?: MinecraftCraftingQuestionService,
   ) {}
   maxBatchSize(): number {
     return resolveMaxBatchSize(this.config);
@@ -1724,8 +1727,35 @@ export class CandidateGeneratorService {
         `no unused verified record fits slot(s) ${sourced.unplanned.join(', ')} — the dataset is missing, holds no verified record for the template, or every one is already in the library`,
       );
     }
+    // Minecraft crafting (D-127): the engine picks the recipe and the slot
+    // it empties before the model is asked, and draws the grid itself.
+    const hasCraftingSlots = fcSlots.some((slot) =>
+      isCraftingGridSlot(input.context.scopeKey, slot?.familyKey),
+    );
+    if (hasCraftingSlots && !this.craftingGrids) {
+      throw new CandidateParseError(
+        'CRAFTING_GRID_NOT_CONFIGURED',
+        'a crafting-grid slot was planned and no crafting service is bound',
+      );
+    }
+    const crafting =
+      hasCraftingSlots && this.craftingGrids
+        ? this.craftingGrids.planBatch({
+            jobId: input.jobId,
+            scopeKey: input.context.scopeKey,
+            slots: fcSlots,
+            usedEntityIds: input.existingEntityIds,
+          })
+        : { plans: new Map(), unplanned: [] as number[] };
+    if (crafting.unplanned.length) {
+      throw new CandidateParseError(
+        'CRAFTING_GRID_EXHAUSTED',
+        `no unused recipe fits slot(s) ${crafting.unplanned.join(', ')} — the dataset is missing or every askable slot is already in the library`,
+      );
+    }
     const promptPlan =
-      (fc.plans.size || sourced.plans.size) && input.generationPlan?.slots
+      (fc.plans.size || sourced.plans.size || crafting.plans.size) &&
+      input.generationPlan?.slots
         ? {
             ...input.generationPlan,
             slots: input.generationPlan.slots.map((slot, ordinal) => {
@@ -1735,6 +1765,16 @@ export class CandidateGeneratorService {
                   ...slot,
                   creativeAngle: `${slot.creativeAngle}\n    ${this.sourcedNumbers!.brief(numbers)}`,
                 };
+              const grid = crafting.plans.get(ordinal);
+              if (grid) {
+                const { imageAcquisition: _drawn, ...kept } = slot;
+                void _drawn;
+                return {
+                  ...kept,
+                  evidenceType: 'none' as const,
+                  creativeAngle: `${slot.creativeAngle}\n    ${this.craftingGrids!.brief(grid)}`,
+                };
+              }
               const plan = fc.plans.get(ordinal);
               if (!plan) return slot;
               // The card is drawn by the engine: no picture to name, so the
@@ -1919,9 +1959,14 @@ export class CandidateGeneratorService {
               )
               .filter((ordinal) => ordinal >= 0)
               .concat([...fc.plans.keys()])
-              .concat([...sourced.plans.keys()]),
+              .concat([...sourced.plans.keys()])
+              .concat([...crafting.plans.keys()]),
           ),
-          rawOrdinals: new Set([...fc.plans.keys(), ...sourced.plans.keys()]),
+          rawOrdinals: new Set([
+            ...fc.plans.keys(),
+            ...sourced.plans.keys(),
+            ...crafting.plans.keys(),
+          ]),
         });
     if (input.context.mechanicKey === MARHALA_SLUG) {
       const quotas =
@@ -2027,6 +2072,27 @@ export class CandidateGeneratorService {
         draft = built.draft;
         factualClaims = built.factualClaims;
         authoring = built.authoring as CandidateAuthoring;
+      }
+      const craftingPlan = crafting.plans.get(ordinal);
+      if (craftingPlan && this.craftingGrids) {
+        const built = await this.craftingGrids.build({
+          plan: craftingPlan,
+          raw: parsed[ordinal].raw,
+          seed: `${input.jobId}:${ordinal}`,
+          target: {
+            mechanicKey: input.context.mechanicKey,
+            scopeKey: input.context.scopeKey,
+          },
+        });
+        draft = built.draft;
+        factualClaims = built.factualClaims;
+        authoring = built.authoring as CandidateAuthoring;
+        if (built.mediaPlan) {
+          composedMedia = {
+            mediaPlan: built.mediaPlan,
+            mediaReviewRevision: built.mediaReviewRevision ?? 1,
+          };
+        }
       }
       const fcPlan = fc.plans.get(ordinal);
       if (fcPlan && this.fcCards) {
