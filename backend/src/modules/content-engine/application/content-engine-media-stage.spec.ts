@@ -364,6 +364,45 @@ describe('a GTA place under القنبلة that reaches review outside the happy
     expect(written.survivor.slotKey).toBe('item-image');
   });
 
+  it('spends no search on a question the judge recommends rejecting', async () => {
+    const finder = enrichment();
+    const { service, updateOne } = build(
+      [
+        {
+          _id: 'judged-out',
+          status: 'awaiting_review',
+          authoring,
+          qualityEvaluation: { recommendation: 'REJECT' },
+        },
+        {
+          _id: 'judged-ok',
+          status: 'awaiting_review',
+          authoring,
+          qualityEvaluation: { recommendation: 'REVIEW' },
+        },
+      ],
+      LIVE,
+      'bomb',
+      { enrichment: finder },
+    );
+    await (
+      service as unknown as { planMedia: (j: unknown) => Promise<void> }
+    ).planMedia(gta());
+
+    expect(finder.enrich).toHaveBeenCalledTimes(1);
+    const written = Object.fromEntries(
+      updateOne.mock.calls.map((call) => [
+        call[0]._id,
+        call[1].$set.mediaPlan?.[0],
+      ]),
+    );
+    // Still planned, so a person can upload one if they overrule the judge.
+    expect(written['judged-out']).toMatchObject({
+      status: 'planned',
+      failureReason: 'MEDIA_ENRICHMENT_NOT_ATTEMPTED',
+    });
+  });
+
   it('still gets its plan when the quality call is ambiguous and the job parks', async () => {
     const finder = enrichment();
     const judge = jest.fn(async () => {

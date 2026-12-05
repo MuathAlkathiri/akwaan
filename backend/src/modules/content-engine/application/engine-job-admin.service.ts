@@ -95,6 +95,9 @@ import { GenerationJobService } from './generation-job.service';
 import { DeterministicScreenService } from './deterministic-screen.service';
 import { ComposedVisualService } from './composed-visual.service';
 import { CreativePlannerError } from '../domain/creative-plan.types';
+import { ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY } from '../domain/content-engine.constants';
+import { braveCreditsExhausted } from '../infrastructure/brave-rate-gate';
+import { SEARCH_CREDITS_EXHAUSTED } from '../domain/search-request-budget';
 import {
   composedSlotCount,
   isComposedFamily,
@@ -1590,22 +1593,34 @@ export class EngineJobAdminService {
         generationPlanDigest: generationPlan.digest,
       });
 
+      // The runtime refuses such a batch before generating; saying so here
+      // keeps fill-all from queueing batches that would only be parked.
+      const searchCreditsSpent = braveCreditsExhausted(
+        this.config.get<string>(ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY),
+      );
       const submissionReady =
-        readiness.submissionReady && withinBatchCap && withinMonthlyBudget;
+        readiness.submissionReady &&
+        withinBatchCap &&
+        withinMonthlyBudget &&
+        !searchCreditsSpent;
       const blockedCode = !readiness.submissionReady
         ? (readiness.blockedCode ?? undefined)
         : !withinBatchCap
           ? 'BATCH_CAP_EXCEEDED'
           : !withinMonthlyBudget
             ? 'MONTHLY_BUDGET_EXCEEDED'
-            : undefined;
+            : searchCreditsSpent
+              ? SEARCH_CREDITS_EXHAUSTED
+              : undefined;
       const blockedReason = !readiness.submissionReady
         ? (readiness.blockedReason ?? undefined)
         : !withinBatchCap
           ? `BATCH_CAP_EXCEEDED: estimated total job cost ${totalEstimatedMicros} micros exceeds batch cap ${batchCapMicros} micros`
           : !withinMonthlyBudget
             ? `MONTHLY_BUDGET_EXCEEDED: estimated total job cost ${totalEstimatedMicros} micros exceeds available monthly budget ${budget.availableMicros} micros`
-            : undefined;
+            : searchCreditsSpent
+              ? `${SEARCH_CREDITS_EXHAUSTED}: Brave Search answered 402; top up its balance, then wait up to five minutes`
+              : undefined;
 
       return {
         resolvable: true,
@@ -1655,7 +1670,10 @@ export class EngineJobAdminService {
           boardSlotKeys: runtimeCheck.boardSlotKeys,
           budget,
           generatorSupported: true,
-          diagnostic: { code: BATCH_EXCEEDS_FAMILY_ROOM, message: error.message },
+          diagnostic: {
+            code: BATCH_EXCEEDS_FAMILY_ROOM,
+            message: error.message,
+          },
           blockedCode: BATCH_EXCEEDS_FAMILY_ROOM,
           blockedReason: error.message,
           maxTargetCount: error.maxTargetCount,

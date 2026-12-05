@@ -42,6 +42,7 @@ const BLOCKER_SENTENCES: Record<string, string> = {
   RYO_DIFFICULTY_TARGETS_INVALID: "توزيع صعوبات «اقرأ خصمك» غير صالح — راجعه في إعدادات المكانيكا.",
   DIFFICULTY_SELECTION_NOT_SUPPORTED: "هذي المكانيكا ما تدعم اختيار الصعوبة — شيل اختيار الصعوبة.",
   FAMILY_KEYS_NOT_IN_SCOPE: "فيه عائلة مختارة مو من هذا النطاق — شيلها من الخيارات.",
+  SEARCH_CREDITS_EXHAUSTED: "رصيد Brave خلص، فالأسئلة بتطلع بدون تحقق ولا صور — اشحن الرصيد من لوحة Brave وانتظر خمس دقايق.",
   BATCH_EXCEEDS_FAMILY_ROOM: "العدد أكبر من الأجوبة اللي باقية في عائلات هذي الخانة، فبتتكرّر الأسئلة — قلّل العدد.",
   CANDIDATE_COUNT_EXCEEDS_CAPACITY: "العدد المطلوب أكبر من اللي تتحمله العائلات المختارة — قلّل العدد أو زِد العائلات.",
   JOB_NOT_RUNNABLE: "الدفعة ما تقدر تشتغل بحالتها الحالية — ابدأ دفعة جديدة.",
