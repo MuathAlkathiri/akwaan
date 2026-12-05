@@ -218,6 +218,16 @@ export function askableCells(
     if (!options || options.length !== 1) return;
     const answer = options[0];
     if (!dataset.items[answer]?.name) return;
+    // The question names the result, so a result that names the answer
+    // gives it away: the Diamond of a Diamond Pickaxe (screened out as
+    // ANSWER_LEAKAGE on staging, 2026-12-05).
+    const resultName = dataset.items[recipe.result]?.name ?? recipe.result;
+    if (
+      normalizeAnswer(resultName).includes(
+        normalizeAnswer(dataset.items[answer].name),
+      )
+    )
+      return;
     if (!shown.every((item, i) => i === index || drawable(item))) return;
     // A give-away is not a question: one Gold Nugget missing from eight, or
     // a grid left holding nothing but the answer's own copies.
@@ -303,6 +313,9 @@ export function craftingBrief(plan: CraftingItemPlan): string {
   ].join('\n    ');
 }
 
+const escapeRegExp = (value: string): string =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 const TEMPLATES = [
   'وش الناقص عشان تطلع {result}؟',
   'وش يروح في الخانة الفاضية؟',
@@ -319,6 +332,19 @@ export function settleCraftingPrompt(
   written: unknown,
   seed: string,
   acceptedAnswers: readonly string[] = [plan.answerName],
+  /**
+   * What tells a question written for ANOTHER slot. The model labels its
+   * items by slot, and a batch on staging (2026-12-05) came back one slot
+   * off: the grid of a Note Block asked about a Spyglass, the grid of a
+   * Diamond Sword asked what a Furnace makes. The grid and the answer are the
+   * engine's and stayed right; only the words moved.
+   */
+  context: {
+    /** Every item name of the dataset. */
+    itemNames?: readonly string[];
+    /** The acceptedAnswers the model wrote beside this prompt. */
+    writtenAnswers?: unknown;
+  } = {},
 ): { prompt: string; source: 'model' | 'template'; reason?: string } {
   const fallback = (reason: string) => ({
     prompt: TEMPLATES[hash(seed) % TEMPLATES.length].replace(
@@ -342,6 +368,35 @@ export function settleCraftingPrompt(
   // «وش الناتج» is the question D-127 retired.
   if (/الناتج|وش يطلع|وش تسوي هذ/.test(prompt))
     return fallback('PROMPT_ASKS_RESULT');
+  // The answer the model wrote beside it is another slot's answer.
+  const written0 = Array.isArray(context.writtenAnswers)
+    ? text(context.writtenAnswers[0])
+    : '';
+  if (
+    written0 &&
+    /[A-Za-z]/.test(written0) &&
+    normalizeAnswer(written0) !== normalizeAnswer(plan.answerName) &&
+    !isLatinVariantOf(written0, plan.answerName)
+  )
+    return fallback('PROMPT_FROM_OTHER_SLOT');
+  // It names an item that is not this recipe's result.
+  const result = normalizeAnswer(plan.resultName);
+  const namesOther = (context.itemNames ?? []).some((name) => {
+    const other = normalizeAnswer(name);
+    return (
+      other.length >= 3 &&
+      other !== result &&
+      !result.includes(other) &&
+      new RegExp(`(^|[^a-z])${escapeRegExp(other)}($|[^a-z])`).test(folded)
+    );
+  });
+  if (namesOther) return fallback('PROMPT_NAMES_OTHER_ITEM');
+  // A missing-slot question names the result or the empty slot.
+  if (
+    !folded.includes(result) &&
+    !/ناقص|الخانه|الخانة|الفاضي|الوصفه|الوصفة|crafting/i.test(prompt)
+  )
+    return fallback('PROMPT_NOT_A_GRID_QUESTION');
   return { prompt, source: 'model' };
 }
 

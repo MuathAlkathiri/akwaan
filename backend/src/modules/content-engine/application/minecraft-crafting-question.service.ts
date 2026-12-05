@@ -136,6 +136,7 @@ export class MinecraftCraftingQuestionService {
       raw.prompt,
       seed,
       acceptedAnswers,
+      { itemNames: otherNames, writtenAnswers: raw.acceptedAnswers },
     );
     const draft: Record<string, unknown> = {
       prompt: { ar: settled.prompt },

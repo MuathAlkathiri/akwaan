@@ -86,9 +86,21 @@ describe('which slot may be emptied', () => {
   });
 
   it('refuses give-aways: one of many copies, or a grid of nothing else', () => {
-    expect(askedItems('golden_carrot')).toEqual(['minecraft:carrot']);
+    // Golden Carrot: eight Gold Nuggets is a give-away, and the Carrot is
+    // in its name.
+    expect(askedItems('golden_carrot')).toEqual([]);
     expect(askedItems('bucket')).toEqual([]);
     expect(askedItems('bread')).toEqual([]);
+  });
+
+  it('never asks an item the result is named after', () => {
+    // «وش الناقص عشان تطلع Diamond Pickaxe؟» answers itself.
+    for (const r of dataset.recipes) {
+      const result = dataset.items[r.result]!.name.toLowerCase();
+      for (const item of askedItems(r.id))
+        expect(result).not.toContain(dataset.items[item!]!.name.toLowerCase());
+    }
+    expect(askedItems('diamond_pickaxe')).not.toContain('minecraft:diamond');
   });
 
   it('refuses a slot another recipe for the same result fills differently', () => {
@@ -215,6 +227,38 @@ describe('words and answers', () => {
       settleCraftingPrompt(plan, 'وش الناتج من هذا الترتيب؟', 's').reason,
     ).toBe('PROMPT_ASKS_RESULT');
     expect(settleCraftingPrompt(plan, '', 's').prompt).toMatch(/[؟]$/);
+  });
+
+  it('drops words the model wrote for another slot (staging, 2026-12-05)', () => {
+    const itemNames = Object.values(dataset.items).map((item) => item.name);
+    const settle = (prompt: string, writtenAnswers?: string[]) =>
+      settleCraftingPrompt(plan, prompt, 's', ['Blaze Rod'], {
+        itemNames,
+        writtenAnswers,
+      });
+    // The grid of a Note Block came back asking about a Spyglass.
+    expect(settle('وش الناقص عشان تطلع Spyglass؟').reason).toBe(
+      'PROMPT_NAMES_OTHER_ITEM',
+    );
+    // The grid of a Diamond Sword came back with a Furnace question.
+    expect(settle('وش يصير هذا إذا طبخته؟').reason).toBe(
+      'PROMPT_NOT_A_GRID_QUESTION',
+    );
+    // Beside it, the model had written another slot's answer.
+    expect(settle('وش يروح في الخانة الفاضية؟', ['Copper Ingot']).reason).toBe(
+      'PROMPT_FROM_OTHER_SLOT',
+    );
+    // The right words for this grid are kept.
+    expect(settle('وش الناقص عشان تطلع Brewing Stand؟', ['Blaze Rod'])).toEqual(
+      { prompt: 'وش الناقص عشان تطلع Brewing Stand؟', source: 'model' },
+    );
+    expect(
+      settle('وش يروح في الخانة الفاضية؟', ['blaze rods', 'بليز رود']).source,
+    ).toBe('model');
+    // The fallback names this grid's result.
+    expect(settle('وش الناقص عشان تطلع Spyglass؟').prompt).not.toContain(
+      'Spyglass',
+    );
   });
 
   it('briefs the model with the fixed answer and the wording rules', () => {
