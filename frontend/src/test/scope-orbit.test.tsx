@@ -152,6 +152,28 @@ describe("ScopeOrbit", () => {
     expect(tints).toEqual([...SCOPE_TINTS]);
   });
 
+  it("floats every capsule on its own timing, on a ring that stands still", () => {
+    render(<Harness scopes={many(8)} />);
+    const floats = screen
+      .getAllByTestId("scope-orbit-slot")
+      .map((slot) => slot.querySelector<HTMLElement>(".akwaan-float-x"));
+    expect(floats.every(Boolean)).toBe(true);
+    const timings = floats.map((el) => el!.style.getPropertyValue("--float-delay"));
+    expect(new Set(timings).size).toBe(8);
+    // The ring does not drift: placements stay as they were drawn.
+    const before = screen
+      .getAllByTestId("scope-orbit-slot")
+      .map((slot) => slot.style.transform);
+    return new Promise<void>((resolve) =>
+      setTimeout(() => {
+        expect(
+          screen.getAllByTestId("scope-orbit-slot").map((slot) => slot.style.transform),
+        ).toEqual(before);
+        resolve();
+      }, 250),
+    );
+  });
+
   it("shows all of a World of five, with no arrows to step through", () => {
     render(<Harness scopes={many(5)} />);
     expect(visibleNames()).toHaveLength(5);
