@@ -80,7 +80,7 @@ describe('media requirements registry', () => {
     // like a change to both in every request hash and pinned plan.
     expect(promptVersionFor('bomb')).toBe('bomb-v5');
     expect(promptVersionFor('combo')).toBe(PROMPT_VERSIONS.match);
-    expect(promptVersionFor('combo')).toBe('combo-v3');
+    expect(promptVersionFor('combo')).toBe('combo-v4');
     expect(promptVersionFor('read-your-opponent')).toBe('mc-v4');
     expect(promptVersionFor('closest')).toBe('closest-v6');
     // Generatable since 2026-11-30, and composed rather than authored: the

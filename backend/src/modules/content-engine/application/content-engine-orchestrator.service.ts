@@ -61,6 +61,8 @@ import {
   computeGenerationPlanDigest,
 } from './generation-planner.service';
 import { CreativePlannerError } from '../domain/creative-plan.types';
+import { answerChoiceLabel } from '../../world-content/domain/answer-autocomplete.policy';
+import type { AnswerLibraryPromptEntry } from './candidate-generator.service';
 import { evaluateFamilyCompliance } from '../domain/family-compliance.policy';
 import {
   DEFAULT_SEARCH_REQUESTS_PER_QUESTION,
@@ -363,6 +365,9 @@ export class ContentEngineOrchestratorService {
       // the generator is shown the library it must not repeat.
       let existingPrompts: string[] = [];
       let existingEntityIds: string[] = [];
+      // The Scope's answer-library names, read with the same inventory load,
+      // so a Combo candidate can name its answer's key.
+      let answerLibrary: AnswerLibraryPromptEntry[] = [];
       {
         let complete = false;
         try {
@@ -397,9 +402,15 @@ export class ContentEngineOrchestratorService {
                 (entityId): entityId is string =>
                   typeof entityId === 'string' && entityId !== '',
               );
+            answerLibrary = (session?.answerLibrary ?? []).map((entry) => ({
+              key: entry.canonicalKey,
+              label: answerChoiceLabel(entry.forms),
+              ...(entry.kind ? { kind: entry.kind } : {}),
+            }));
           } catch {
             existingPrompts = [];
             existingEntityIds = [];
+            answerLibrary = [];
           }
         } catch {
           complete = false;
@@ -557,6 +568,7 @@ export class ContentEngineOrchestratorService {
           generationPlan: pinnedPlan ?? undefined,
           existingPrompts,
           existingEntityIds,
+          ...(answerLibrary.length ? { answerLibrary } : {}),
           ...(provenance.spec
             ? {
                 generationSpec: provenance.spec,
