@@ -296,7 +296,8 @@ export function planCraftingItem(input: {
 /** What the model is told: the facts are fixed, only the words are its. */
 export function craftingBrief(plan: CraftingItemPlan): string {
   return [
-    `ENGINE-DRAWN CRAFTING GRID (D-127). The engine draws the real Minecraft Java ${plan.gameVersion} recipe for "${plan.resultName}" on a 3×3 Crafting grid, with the result slot showing ${plan.resultName} and ONE ingredient slot left empty. The missing ingredient is "${plan.answerName}". Do not choose or describe a picture; do not change the answer.`,
+    `ENGINE-DRAWN CRAFTING GRID (D-127). This slot is ONE candidate about ONE picture, like every other: the engine draws the real Minecraft Java ${plan.gameVersion} recipe for "${plan.resultName}" on a 3×3 Crafting grid, with the result slot showing ${plan.resultName} and ONE ingredient slot left empty. The missing ingredient is "${plan.answerName}". Do not change the recipe or the answer.`,
+    `The picture is that drawn grid, so fill the image fields with it exactly: imageSubject "Minecraft Crafting grid: ${plan.resultName}", imageSubjectAr «شبكة Crafting لـ${plan.resultName}», imageKind "other", imageMustNotShow ["${plan.answerName}"], imageAltText «شبكة Crafting لـ${plan.resultName} وفيها خانة ناقصة».`,
     `Write ONE short question in natural Saudi gamer speech (D-126), the way players talk, not a translation: e.g. «وش الناقص عشان تطلع ${plan.resultName}؟» or «وش يروح في الخانة الفاضية؟». Item names stay in English (D-124). Never write "${plan.answerName}" or a hint to it in the question. Never ask what the recipe makes.`,
     `acceptedAnswers: first exactly "${plan.answerName}", then only Arabic-letter spellings of that English name as players type it (e.g. «بليز رود» for Blaze Rod). Never an Arabic translation (not «قضيب البليز», not «عصا»).`,
   ].join('\n    ');

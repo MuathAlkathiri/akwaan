@@ -224,6 +224,20 @@ describe('words and answers', () => {
     expect(brief).toContain('Never ask what the recipe makes');
   });
 
+  it('gives the القنبلة image fields a subject, never "no picture"', () => {
+    // Every القنبلة item names one picture (the schema requires
+    // imageSubject). A brief that said "do not describe a picture" left the
+    // model torn on these slots: three staging batches of 20 failed with
+    // 21 items or an empty imageSubject (2026-12-05).
+    const brief = craftingBrief(plan);
+    expect(brief).toContain(
+      'imageSubject "Minecraft Crafting grid: Brewing Stand"',
+    );
+    expect(brief).toContain('imageMustNotShow ["Blaze Rod"]');
+    expect(brief).toContain('ONE candidate about ONE picture');
+    expect(brief).not.toMatch(/do not (choose|describe) a picture/i);
+  });
+
   it('serves the Minecraft crafting-grid family only', () => {
     expect(isCraftingGridSlot('minecraft', 'crafting-grid')).toBe(true);
     expect(isCraftingGridSlot('gta', 'crafting-grid')).toBe(false);
