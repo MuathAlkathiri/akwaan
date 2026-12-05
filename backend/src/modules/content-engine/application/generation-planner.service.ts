@@ -713,6 +713,23 @@ export const retrievedInGamePictureInstruction = (
     (bar) =>
       `NEVER choose a ${bar.kind} as the subject of a picture slot in ${subject.title}, even where the slot's family direction mentions one: ${bar.reason}${bar.instead ? ` Choose instead: ${bar.instead}` : ''}`,
   );
+  if (subject.realm === 'in-anime') {
+    const animeExample = subject.example
+      ? `: "${subject.example}"`
+      : `, as "<character/place/object name>, ${subject.title}"`;
+    const animeNotThis = subject.realWorldExample
+      ? ` — never "${subject.realWorldExample}"`
+      : '';
+    return [
+      `A slot marked \`Picture: REQUIRED\` asks about an authentic anime frame or official artwork from INSIDE the anime ${game}. For that slot, and ONLY that slot, fill \`imageSubject\`, \`imageSubjectAr\`, \`imageKind\`, \`imageMustNotShow\` and \`imageAltText\`.`,
+      `\`imageSubject\` is the canonical Latin-script name of the character, place, weapon, or organization followed by the anime title${animeExample}${animeNotThis}.`,
+      'Match the prompt strictly to what the answer names: ask «مين هذي الشخصية؟» only when the answer is a character name, «وش اسم هذا المكان؟» only for a place, and «وش اسم هذي المنظمة؟» only for an organization. Never ask «وش هذا المشهد؟» when the expected answer is a character or organization name.',
+      'Choose a visually iconic, unmistakably recognizable subject from the adapted anime (no unadapted manga characters, no cosplayers, no stat charts or text-only emblems).',
+      ...unpicturable,
+      `In \`factualClaims\`, write one concise verifiable English sentence using canonical names: "<answer> is a <character | place | organization | weapon> in ${subject.title} anime".`,
+      'Write the question so it CANNOT be answered without seeing the picture, and never name the subject in the prompt. Every other slot leaves `imageSubject` and `imageAltText` as empty strings, `imageKind` as an empty string, and `imageMustNotShow` as an empty array.',
+    ].join(' ');
+  }
   return [
     `A slot marked \`Picture: REQUIRED\` asks about a picture from INSIDE ${game}: a screenshot of one place, vehicle, character or item as it appears in the game. For that slot, and ONLY that slot, fill \`imageSubject\`, \`imageSubjectAr\`, \`imageKind\`, \`imageMustNotShow\` and \`imageAltText\`.`,
     `\`imageSubject\` is the subject's IN-GAME name followed by the exact game it appears in, in Latin script, so the picture search finds the game and not the real world${example}${notThis}.`,

@@ -23,6 +23,7 @@ import {
   resolveMediaRequirements,
 } from '../domain/media-requirements';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
+import { FandomWikiDiscoveryProvider } from '../infrastructure/fandom-wiki.discovery';
 import { MediaDiscoveryService } from './media-discovery.service';
 import {
   MEDIA_LIBRARY_PROVIDER,
@@ -93,11 +94,12 @@ export class CandidateMediaEnrichmentService {
     private readonly ingestion: EngineImageIngestionService,
     @Optional() private readonly visual?: MediaVisualCheckService,
     @Optional() private readonly library?: MediaLibraryService,
+    @Optional() private readonly fandom?: FandomWikiDiscoveryProvider,
   ) {}
 
   /** False when no discovery provider is switched on. */
   isAvailable(): boolean {
-    return this.discovery.isAvailable();
+    return this.discovery.isAvailable() || Boolean(this.fandom);
   }
 
   async enrich(input: MediaEnrichmentInput): Promise<MediaEnrichmentOutcome> {
@@ -184,6 +186,7 @@ export class CandidateMediaEnrichmentService {
           ...(inGame
             ? {
                 inGameSubject: {
+                  realm: inGame.realm,
                   name: intent.subject,
                   ...(intent.subjectAr ? { nameAr: intent.subjectAr } : {}),
                   title: inGame.title,
@@ -283,11 +286,23 @@ export class CandidateMediaEnrichmentService {
       let found: DiscoveredMedia[];
       let webAsked = false;
       if (inGame) {
-        found = await this.webSearch(intent);
+        const fandomFound =
+          inGame.realm === 'in-anime' && inGame.fandomWiki && this.fandom
+            ? await this.fandomSearch(intent, inGame.fandomWiki, inGame.title)
+            : [];
+        const webFound =
+          fandomFound.length < WEB_SUGGESTION_LIMIT
+            ? await this.webSearch(intent)
+            : [];
+        const seenUrls = new Set(fandomFound.map((item) => item.downloadUrl));
+        found = [
+          ...fandomFound,
+          ...webFound.filter((item) => !seenUrls.has(item.downloadUrl)),
+        ].slice(0, WEB_SUGGESTION_LIMIT);
         webAsked = true;
         if (found.length === 0) {
           wait(
-            this.discovery.hasFallback()
+            this.discovery.hasFallback() || Boolean(inGame.fandomWiki && this.fandom)
               ? 'MEDIA_DISCOVERY_NO_RESULT'
               : 'MEDIA_DISCOVERY_UNAVAILABLE',
           );
@@ -473,6 +488,22 @@ export class CandidateMediaEnrichmentService {
     };
   }
 
+  private async fandomSearch(
+    intent: CandidateMediaIntent,
+    fandomWiki: string,
+    title: string,
+  ): Promise<DiscoveredMedia[]> {
+    if (!this.fandom) return [];
+    try {
+      return await this.fandom.searchOnWiki(fandomWiki, intent.subject, {
+        limit: WEB_SUGGESTION_LIMIT,
+        title,
+      });
+    } catch {
+      return [];
+    }
+  }
+
   /**
    * Last resort: whatever a general web search shows. A failure is simply no
    * suggestions. Since 2026-11-28 a result a model found clear of the answer
@@ -483,10 +514,16 @@ export class CandidateMediaEnrichmentService {
   ): Promise<DiscoveredMedia[]> {
     if (!this.discovery.hasFallback()) return [];
     try {
+      const basePhrase = intent.pictureSubject
+        ? inGamePhrase(intent.subject, intent.pictureSubject.title)
+        : intent.subject;
+      const subject =
+        intent.pictureSubject?.realm === 'in-anime' &&
+        !/\banime\b/i.test(basePhrase)
+          ? `${basePhrase} anime`
+          : basePhrase;
       const result = await this.discovery.discover({
-        subject: intent.pictureSubject
-          ? inGamePhrase(intent.subject, intent.pictureSubject.title)
-          : intent.subject,
+        subject,
         kind: intent.kind,
         tier: 'fallback',
         limit: WEB_SUGGESTION_LIMIT,

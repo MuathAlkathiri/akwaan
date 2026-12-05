@@ -87,6 +87,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
 | 24 | `village-symbol` | رمز القرية | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 25 | `hokage-order` | ترتيب الهوكاجي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 26 | `clan-member` | العشيرة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 
 ---
 
@@ -98,6 +99,14 @@ material and licensed guides; retain Arabic and romanized accepted forms.
 {
   "version": 1,
   "scope": "anime.naruto",
+  "pictureSubject": {
+    "realm": "in-anime",
+    "title": "Naruto",
+    "titleAr": "ناروتو",
+    "fandomWiki": "naruto",
+    "example": "Minato Namikaze, Naruto",
+    "realWorldExample": "Minato Namikaze cosplayer or stat hexagon chart"
+  },
   "families": [
     {
       "familyKey": "epithet-to-character",
@@ -557,9 +566,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "character-frame",
       "name": "مين هذي الشخصية؟",
-      "status": "paused",
-      "pausedReason": "نجح 1/13 فقط في الدفعة 6b146529 لأن المحرك يستعلم Wikimedia قبل Brave (تجلب كوزبلاي ومخططات)؛ تُفعَّل بعد دعم pictureSubject لعالم الأنمي.",
-      "description": "لقطة لشخصية، والسؤال سطر مجرّد: إيش اسمها. الصورة وحدها هي السؤال.",
+      "description": "لقطة أنمي أصلية لشخصية من ناروتو، والسؤال سطر مجرّد: مين هذي الشخصية؟ الصورة وحدها هي السؤال.",
       "playerSolve": "اعرفها من الشكل فورًا؛ ما فيه تلميح في النص.",
       "modality": "image",
       "scalability": "HIGH",
@@ -977,11 +984,10 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "order-position",
       "name": "موضعه في التسلسل",
-      "status": "paused",
-      "pausedReason": "تحتاج بيانات تسلسل ومراسي موثّقة وتجنّب تريفيا أرقام الحلقات.",
-      "description": "موضع حدث أو شخصية على خط العمل، بين مرساتين.",
-      "playerSolve": "ثبّت الطرفين ثم قدّر الموضع بينهما.",
-      "modality": "text",
+      "description": "موضع حدث أو قتال أو تحوّل شهير على خط قصة ناروتو بين مرساتين معروفتين (بدون أرقام وبدون سؤال رقم حلقة).",
+      "playerSolve": "ثبّت الحدثين في الطرفين ثم قدّر وين صار الحدث المطلوب بينهما على خط القصة.",
+      "modality": "position-estimation",
+      "closestSliderMode": "between-anchors",
       "scalability": "HIGH",
       "mechanicFit": {
         "combo": "DO_NOT_FORCE",
@@ -996,22 +1002,26 @@ material and licensed guides; retain Arabic and romanized accepted forms.
         {
           "key": "arc",
           "name": "بين قوسين",
-          "brief": "موضع قوس في القصة"
+          "brief": "موضع حدث أو قوس شهير بين قوسين معروفين في القصة (بدون ذكر رقم حلقة)",
+          "closestSliderMode": "between-anchors"
         },
         {
           "key": "debut",
           "name": "بين ظهورين",
-          "brief": "موضع ظهور شخصية"
+          "brief": "موضع ظهور شخصية أو تقنية شهيرة بين حدثين معروفين في القصة",
+          "closestSliderMode": "between-anchors"
         },
         {
           "key": "power-up",
           "name": "بين تطورين",
-          "brief": "موضع تطور قدرة"
+          "brief": "موضع تحوّل أو تطور قدرة شهيرة بين لحظتين معروفتين",
+          "closestSliderMode": "between-anchors"
         },
         {
-          "key": "loss",
-          "name": "بين خسارتين",
-          "brief": "موضع هزيمة"
+          "key": "battle",
+          "name": "بين مواجهتين",
+          "brief": "موضع معركة شهيرة بين معركتين معروفتين في ناروتو أو شيبودن",
+          "closestSliderMode": "between-anchors"
         }
       ],
       "capacity": 200
@@ -1179,6 +1189,51 @@ material and licensed guides; retain Arabic and romanized accepted forms.
           "key": "outsider",
           "name": "من خارجها",
           "brief": "من يتقن أسلوبها بلا نسب"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "anime-estimation",
+      "name": "تقديرات من عالم الأنمي",
+      "description": "أرقام تقديرية ممتعة وموثّقة من ناروتو وشيبودن (نسب الفيلر، أعداد جيوش أو مقاتلين، طول أقواس رئيسية، أرقام قياسية) بمؤشر يحمل أمثلة مرجعية عند الطرفين — ممنوع الأعداد الصغيرة أقل من 15 أو أعمار وأطوال غامضة.",
+      "playerSolve": "استعن بالمرجعين على طرفي المؤشر وتقديرك لحجم الأنمي أو القوس.",
+      "modality": "text",
+      "closestSliderMode": "numeric-references",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "filler-percent",
+          "name": "نسبة الفيلر",
+          "brief": "نسبة مئوية موثّقة مثل نسبة حلقات الفيلر في ناروتو أو شيبودن",
+          "closestSliderMode": "numeric-references"
+        },
+        {
+          "key": "arc-length",
+          "name": "طول قوس أو مسلسل",
+          "brief": "عدد حلقات قوس كبير معروف (مثل حرب النينجا الرابعة أو ناروتو الجزء الأول 220 أو شيبودن 500)",
+          "closestSliderMode": "numeric-references"
+        },
+        {
+          "key": "battle-scale",
+          "name": "حجم معركة أو جيش",
+          "brief": "أعداد كبيرة مذكورة صراحة في الأنمي (مثل 80,000 في جيش التحالف الشينوبي أو 100,000 زيتسو أبيض أو 100 دمية لساسوري)",
+          "closestSliderMode": "numeric-references"
+        },
+        {
+          "key": "milestones",
+          "name": "محطات كبرى",
+          "brief": "أرقام كبرى قابلة للتقدير مثل عدد شارات البداية في شيبودن (20) أو عدد الأفلام أو الشينوبي",
+          "closestSliderMode": "numeric-references"
         }
       ],
       "capacity": 200

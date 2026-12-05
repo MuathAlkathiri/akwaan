@@ -93,6 +93,14 @@ The global phenomenon animated by Ufotable. Content focuses on the Demon Slayer 
 {
   "version": 1,
   "scope": "anime.demon-slayer",
+  "pictureSubject": {
+    "realm": "in-anime",
+    "title": "Demon Slayer",
+    "titleAr": "قاتل الشياطين",
+    "fandomWiki": "kimetsu-no-yaiba",
+    "example": "Tanjiro Kamado, Demon Slayer",
+    "realWorldExample": "Tanjiro Kamado cosplayer or replica sword"
+  },
   "families": [
     {
       "familyKey": "epithet-to-character",

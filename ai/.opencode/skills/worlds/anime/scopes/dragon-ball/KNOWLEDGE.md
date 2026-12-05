@@ -84,6 +84,14 @@ The quintessential martial arts Shonen franchise created by Akira Toriyama. Cont
 {
   "version": 1,
   "scope": "anime.dragon-ball",
+  "pictureSubject": {
+    "realm": "in-anime",
+    "title": "Dragon Ball",
+    "titleAr": "دراغون بول",
+    "fandomWiki": "dragonball",
+    "example": "Vegeta, Dragon Ball",
+    "realWorldExample": "Vegeta cosplayer or action figure"
+  },
   "families": [
     {
       "familyKey": "epithet-to-character",

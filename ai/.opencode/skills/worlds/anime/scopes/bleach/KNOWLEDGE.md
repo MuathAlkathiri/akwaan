@@ -110,6 +110,14 @@ spoilers must never leak through media, prompts, or metadata.
 {
   "version": 1,
   "scope": "anime.bleach",
+  "pictureSubject": {
+    "realm": "in-anime",
+    "title": "Bleach",
+    "titleAr": "بليتش",
+    "fandomWiki": "bleach",
+    "example": "Ichigo Kurosaki, Bleach",
+    "realWorldExample": "Ichigo Kurosaki cosplayer or replica sword"
+  },
   "families": [
     {
       "familyKey": "epithet-to-character",

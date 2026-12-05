@@ -41,3 +41,4 @@
 | 24 | `village-symbol` | رمز القرية | Text Layout | `multiple_choice, match` |
 | 25 | `hokage-order` | ترتيب الهوكاجي | Text only | `closest` |
 | 26 | `clan-member` | العشيرة | Text Layout | `multiple_choice, match` |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي | Text only | `closest` |

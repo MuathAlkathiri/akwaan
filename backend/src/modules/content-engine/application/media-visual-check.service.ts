@@ -2,6 +2,7 @@ import { Inject, Injectable, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { AiProvider } from '../../ai-agent/domain/ai-provider.interface';
 import { MediaVisualCheck } from '../domain/candidate-media-plan';
+import type { PictureSubjectRealm } from '../domain/canonical-family.types';
 import {
   ENGINE_AI_PROVIDER,
   ENGINE_MEDIA_VISION_MODEL,
@@ -61,9 +62,10 @@ export interface MediaVisualCheckInput {
    * Call of Duty pistol, because nothing in it was written.
    */
   inGameSubject?: {
+    realm?: PictureSubjectRealm;
     name: string;
     nameAr?: string;
-    /** The game or series: "Call of Duty". */
+    /** The game or anime: "Call of Duty", "Naruto". */
     title: string;
     /**
      * What the author said the picture shows (its alt text). It tells apart
@@ -229,17 +231,29 @@ export class MediaVisualCheckService {
       'Then set "leaks" to true only if that writing, or an explicit label in the picture, states an accepted answer (or an obvious part or spelling of it) or shows something from the must-not-show list.',
       'Recognising the subject from how it looks is NOT a leak: a famous face, a stadium, or a crest with no name on it is exactly what the question wants. Writing that does not reveal the answer (a sponsor, a shirt number, another name) is not a leak either.',
       ...(input.inGameSubject
-        ? [
-            `This picture must be from INSIDE the video game ${input.inGameSubject.title}: a screenshot, in-game render, icon or official game artwork of ${input.inGameSubject.name}${input.inGameSubject.nameAr ? ` (${input.inGameSubject.nameAr})` : ''}.`,
-            ...(input.inGameSubject.description
-              ? [
-                  `The question is about this, as its author described the picture: ${input.inGameSubject.description}`,
-                ]
-              : []),
-            `Set "depictsSubject" to true only if the picture clearly shows ${input.inGameSubject.name} as its main subject${input.inGameSubject.description ? ', as described above' : ''}. A different weapon, vehicle, place, item or character, a person's portrait, an animal, a plant, a landscape, or a picture where you cannot tell is false. So is something else the game gives the same name: a character when the question is about a perk, killstreak or item of that name, or the other way round.`,
-            `Set "inGame" to true if the picture is the game's own graphics, in any form: a gameplay screenshot; a menu, loadout or HUD screen; a perk, killstreak, equipment or item icon; a weapon or vehicle render cut out on a plain background; official key art. A clean render with no game UI around it is still the game's — do not mark it false only because it looks realistic or has no interface.`,
-            `Set "inGame" to false only for a picture that is clearly NOT the game's graphics: a real-world photograph (a real place, real people, a real object in hands or on a table, a box, a shop listing, engraved maker's markings), a physical replica, toy, model or merchandise, real-life cosplay, fan art in a different style, or another game's graphics.`,
-          ]
+        ? input.inGameSubject.realm === 'in-anime'
+          ? [
+              `This picture must be from INSIDE the anime ${input.inGameSubject.title}: an authentic episode screenshot, anime still, or official anime character/scene artwork of ${input.inGameSubject.name}${input.inGameSubject.nameAr ? ` (${input.inGameSubject.nameAr})` : ''}.`,
+              ...(input.inGameSubject.description
+                ? [
+                    `The question is about this, as its author described the picture: ${input.inGameSubject.description}`,
+                  ]
+                : []),
+              `Set "depictsSubject" to true only if the picture clearly shows ${input.inGameSubject.name} as its main subject${input.inGameSubject.description ? ', as described above' : ''}. A different character, place, or organization, a group shot where the target character is not clearly the focus, a kanji/symbol alone, a stat chart, or a picture where you cannot tell is false.`,
+              `Set "inGame" to true only if the picture is authentic ${input.inGameSubject.title} anime imagery: an episode frame/screenshot, official anime character render/portrait, or official anime key art.`,
+              `Set "inGame" to false for anything that is NOT authentic anime imagery: real-life cosplay (a real human wearing a costume at a convention or photoshoot), a stat chart or radar hexagon infographic, an isolated kanji/emblem SVG, a real-world photograph (vehicles, statues, people, buildings), traditional woodblock/historical paintings, physical toys/figures/merchandise, fan art in a noticeably different style, or a frame from another anime.`,
+            ]
+          : [
+              `This picture must be from INSIDE the video game ${input.inGameSubject.title}: a screenshot, in-game render, icon or official game artwork of ${input.inGameSubject.name}${input.inGameSubject.nameAr ? ` (${input.inGameSubject.nameAr})` : ''}.`,
+              ...(input.inGameSubject.description
+                ? [
+                    `The question is about this, as its author described the picture: ${input.inGameSubject.description}`,
+                  ]
+                : []),
+              `Set "depictsSubject" to true only if the picture clearly shows ${input.inGameSubject.name} as its main subject${input.inGameSubject.description ? ', as described above' : ''}. A different weapon, vehicle, place, item or character, a person's portrait, an animal, a plant, a landscape, or a picture where you cannot tell is false. So is something else the game gives the same name: a character when the question is about a perk, killstreak or item of that name, or the other way round.`,
+              `Set "inGame" to true if the picture is the game's own graphics, in any form: a gameplay screenshot; a menu, loadout or HUD screen; a perk, killstreak, equipment or item icon; a weapon or vehicle render cut out on a plain background; official key art. A clean render with no game UI around it is still the game's — do not mark it false only because it looks realistic or has no interface.`,
+              `Set "inGame" to false only for a picture that is clearly NOT the game's graphics: a real-world photograph (a real place, real people, a real object in hands or on a table, a box, a shop listing, engraved maker's markings), a physical replica, toy, model or merchandise, real-life cosplay, fan art in a different style, or another game's graphics.`,
+            ]
         : []),
       'Give the deciding fact in "reason", in one short sentence.',
     ]
