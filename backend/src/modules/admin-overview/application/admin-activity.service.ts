@@ -1,0 +1,134 @@
+import { Inject, Injectable, Optional } from '@nestjs/common';
+import { MatchStatsReader } from '../../match/persistence/match-stats.reader';
+import { PurchaseStatsReader } from '../../payments/persistence/purchase-stats.reader';
+import { UserStatsReader } from '../../users/persistence/user-stats.reader';
+import {
+  AccountProfile,
+  ActivityPage,
+  AdminMatch,
+  AdminPurchase,
+  MatchFilter,
+  matchIdle,
+  nextBefore,
+  PLAYERS_LEFT_THRESHOLD,
+  PurchaseFilter,
+  purchaseState,
+  unknownAccount,
+} from '../domain/activity';
+import {
+  STUCK_MATCH_MINUTES,
+  UNFINISHED_PURCHASE_MINUTES,
+} from '../domain/overview';
+import { OVERVIEW_CLOCK } from './admin-overview.service';
+
+export interface ActivityQuery<F> {
+  filter: F;
+  before?: Date;
+  limit: number;
+  /** Admin accounts are left out unless asked for, as on the dashboard. */
+  includeAdmins: boolean;
+  /** One account's rows only; its own rows show even if it is an admin. */
+  accountId?: string;
+}
+
+/**
+ * The purchases and Matches behind the dashboard's figures, with the account
+ * on each row named. Read-only and uncached: a list is opened to look at one
+ * thing now, not glanced at.
+ */
+@Injectable()
+export class AdminActivityService {
+  constructor(
+    private readonly users: UserStatsReader,
+    private readonly purchases: PurchaseStatsReader,
+    private readonly matches: MatchStatsReader,
+    @Optional()
+    @Inject(OVERVIEW_CLOCK)
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
+
+  async purchasesPage(
+    query: ActivityQuery<PurchaseFilter>,
+  ): Promise<ActivityPage<AdminPurchase>> {
+    const now = this.clock();
+    const rows = await this.purchases.list(
+      query.filter,
+      {
+        before: query.before,
+        limit: query.limit,
+        accountId: query.accountId,
+        excludeAccountIds: query.accountId
+          ? []
+          : await this.excluded(query.includeAdmins),
+      },
+      new Date(now.getTime() - UNFINISHED_PURCHASE_MINUTES * 60_000),
+    );
+    const accounts = await this.users.accounts(
+      rows.map((row) => row.accountId),
+    );
+    return {
+      items: rows.map(({ accountId, ...row }) => ({
+        ...row,
+        state: purchaseState({ accountId, ...row }, now),
+        account: accounts.get(accountId) ?? unknownAccount(accountId),
+      })),
+      nextBefore: nextBefore(rows, query.limit),
+    };
+  }
+
+  async matchesPage(
+    query: ActivityQuery<MatchFilter>,
+  ): Promise<ActivityPage<AdminMatch>> {
+    const now = this.clock();
+    const rows = await this.matches.list(
+      query.filter,
+      {
+        before: query.before,
+        limit: query.limit,
+        accountId: query.accountId,
+        excludeAccountIds: query.accountId
+          ? []
+          : await this.excluded(query.includeAdmins),
+      },
+      new Date(now.getTime() - STUCK_MATCH_MINUTES * 60_000),
+    );
+    const accounts = await this.users.accounts(
+      rows.flatMap((row) => (row.ownerAccountId ? [row.ownerAccountId] : [])),
+    );
+    return {
+      items: rows.map(({ ownerAccountId, ...row }) => ({
+        ...row,
+        ...matchIdle({ ownerAccountId, ...row }, now),
+        account: ownerAccountId
+          ? (accounts.get(ownerAccountId) ?? unknownAccount(ownerAccountId))
+          : null,
+      })),
+      nextBefore: nextBefore(rows, query.limit),
+    };
+  }
+
+  /** One account at a glance; null when there is no such user. */
+  async accountProfile(accountId: string): Promise<AccountProfile | null> {
+    const account = await this.users.profile(accountId);
+    if (!account) return null;
+    const [purchases, matches] = await Promise.all([
+      this.purchases.accountTotals(accountId),
+      this.matches.accountTotals(accountId),
+    ]);
+    return { account, purchases, matches };
+  }
+
+  /** Players close to running out, per World; admin accounts left out. */
+  async playersLeft() {
+    return {
+      threshold: PLAYERS_LEFT_THRESHOLD,
+      worlds: await this.matches.playersLeft(
+        await this.users.adminAccountIds(),
+      ),
+    };
+  }
+
+  private async excluded(includeAdmins: boolean): Promise<string[]> {
+    return includeAdmins ? [] : this.users.adminAccountIds();
+  }
+}

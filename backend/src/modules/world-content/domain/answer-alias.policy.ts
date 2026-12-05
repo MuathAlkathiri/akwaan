@@ -1,0 +1,68 @@
+import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import type { ReviewedEquivalence } from '../../../common/utils/answer-collision-guard.util';
+
+export const ANSWER_ALIAS_MAX_FORMS = 12;
+
+export interface AnswerAliasEntry {
+  canonicalKey: string;
+  forms: readonly string[];
+  reviewedEquivalences?: readonly ReviewedEquivalence[];
+}
+
+export function validateAliasEntry(entry: AnswerAliasEntry): string[] {
+  const problems: string[] = [];
+  if (
+    !Array.isArray(entry.forms) ||
+    entry.forms.length < 1 ||
+    entry.forms.length > ANSWER_ALIAS_MAX_FORMS
+  ) {
+    problems.push('forms must contain 1..12 answers');
+    return problems;
+  }
+  if (
+    entry.forms.some(
+      (form) => typeof form !== 'string' || !normalizeAnswer(form),
+    )
+  ) {
+    problems.push('forms must contain nonempty answers');
+  }
+  const normalized = entry.forms.map((form) =>
+    typeof form === 'string' ? normalizeAnswer(form) : '',
+  );
+  if (new Set(normalized).size !== normalized.length) {
+    problems.push('forms must be distinct after normalization');
+  }
+  if (
+    typeof entry.canonicalKey !== 'string' ||
+    !entry.canonicalKey ||
+    entry.canonicalKey !== normalizeAnswer(entry.canonicalKey) ||
+    !normalized.includes(entry.canonicalKey)
+  ) {
+    problems.push('canonicalKey must be a normalized form');
+  }
+  return problems;
+}
+
+export function expandAcceptedAnswers(
+  accepted: readonly string[],
+  entries: readonly AnswerAliasEntry[],
+): { expanded: string[]; applied: string[] } {
+  const originalKeys = new Set(accepted.map(normalizeAnswer).filter(Boolean));
+  const acceptedKeys = new Set(originalKeys);
+  const expanded = [...accepted];
+  const applied: string[] = [];
+  for (const entry of entries) {
+    if (validateAliasEntry(entry).length) continue;
+    const forms = entry.forms.map(normalizeAnswer);
+    if (!forms.some((form) => originalKeys.has(form))) continue;
+    applied.push(entry.canonicalKey);
+    for (const form of entry.forms) {
+      const key = normalizeAnswer(form);
+      if (!acceptedKeys.has(key)) {
+        acceptedKeys.add(key);
+        expanded.push(form);
+      }
+    }
+  }
+  return { expanded, applied };
+}

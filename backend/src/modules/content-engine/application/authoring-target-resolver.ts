@@ -430,3 +430,100 @@ export async function resolveCanonicalChallengeType(
 
   return null;
 }
+
+/** A record a knowledge key can resolve to: what alias matching reads. */
+interface AliasResolvable {
+  _id: unknown;
+  slug?: string | null;
+  name?: string | null;
+  status?: string | null;
+}
+
+/**
+ * Resolves a knowledge key against records already in memory, by the same
+ * rules as `resolveCanonicalWorld` / `resolveCanonicalScope`: a direct slug
+ * first, then the key's alias slugs, then slug or name against every alias.
+ * Several matches resolve only when exactly one is active (or all are one
+ * record). In addition, as `resolveHistoricalTarget` does, a key or a matched
+ * record that belongs to more than one alias group is ambiguous and stays
+ * unresolved — two knowledge keys must never claim one runtime record.
+ */
+function resolveInList<T extends AliasResolvable>(
+  records: readonly T[],
+  key: string,
+  groups: Record<string, readonly string[]>,
+  expand: (key: string) => string[],
+): T | null {
+  const trimmed = (key ?? '').trim();
+  if (!trimmed) return null;
+  const groupsOf = (value: string | null | undefined) => {
+    const v = (value ?? '').trim();
+    if (!v) return [];
+    return Object.entries(groups)
+      .filter(([canonical, aliases]) => canonical === v || aliases.includes(v))
+      .map(([canonical]) => canonical);
+  };
+  if (groupsOf(trimmed).length > 1) return null;
+
+  const pick = (matches: T[]): T | null | undefined => {
+    if (!matches.length) return undefined;
+    const unique = [
+      ...new Map(matches.map((r) => [String(r._id), r])).values(),
+    ];
+    if (unique.length === 1) return unique[0];
+    const active = unique.filter(
+      (r) => r.status !== WorldContentStatus.ARCHIVED,
+    );
+    return active.length === 1 ? active[0] : null;
+  };
+  const candidates = expand(trimmed);
+  const slugOf = (r: T) => (r.slug ?? '').trim();
+  const nameOf = (r: T) => (r.name ?? '').trim();
+
+  let found = pick(records.filter((r) => slugOf(r) === trimmed));
+  if (found === undefined)
+    found = pick(
+      records.filter(
+        (r) => slugOf(r) !== trimmed && candidates.includes(slugOf(r)),
+      ),
+    );
+  if (found === undefined)
+    found = pick(
+      records.filter(
+        (r) => candidates.includes(slugOf(r)) || candidates.includes(nameOf(r)),
+      ),
+    );
+  if (!found) return null;
+  const claimed = new Set([
+    ...groupsOf(trimmed),
+    ...groupsOf(found.slug),
+    ...groupsOf(found.name),
+  ]);
+  return claimed.size > 1 ? null : found;
+}
+
+/** `resolveCanonicalWorld`, against a list already loaded. */
+export function resolveWorldInList<T extends AliasResolvable>(
+  worlds: readonly T[],
+  worldKey: string,
+): T | null {
+  return resolveInList(
+    worlds,
+    worldKey,
+    CANONICAL_WORLD_ALIASES,
+    getCandidateWorldAliases,
+  );
+}
+
+/** `resolveCanonicalScope`, against one World's Scopes already loaded. */
+export function resolveScopeInList<T extends AliasResolvable>(
+  worldScopes: readonly T[],
+  scopeKey: string,
+): T | null {
+  return resolveInList(
+    worldScopes,
+    scopeKey,
+    CANONICAL_SCOPE_ALIASES,
+    getCandidateScopeAliases,
+  );
+}

@@ -29,10 +29,26 @@ export interface CanonicalFamily {
   worldKey: string;
   /** Linguistic/cognitive modality (e.g. 'morphology-lexical', 'letter-permutation', 'orthography-dots'). */
   modality?: string;
+  /** Required gameplay evidence. Separate from the cognitive modality above. */
+  evidenceType?: FamilyEvidenceType;
+  /** How an image is supplied; absent preserves the existing photo search. */
+  imageAcquisition?: FamilyImageAcquisition;
+  /** Fixed number of authentic source pictures flattened into one reviewed gameplay image. */
+  imagePartCount?: number;
+  /** Default Closest interaction; a template can override it. */
+  closestSliderMode?:
+    'numeric-range' | 'between-anchors' | 'numeric-references';
   /** Generation scalability tier (e.g. 'HIGH', 'MEDIUM', 'SPECIALIZED'). */
   scalability?: string;
   /** Canonical ratings per mechanic key. */
   mechanicFit?: Record<string, MechanicFitRating>;
+  /**
+   * D-114 — what this family's angle is in each mechanic it is drawn for.
+   * A family drawn for more than one mechanic must carry an entry per
+   * mechanic: the angles must differ in the solve, not in the wording.
+   * Absent means the family belongs to a single challenge.
+   */
+  mechanicAngles?: Record<string, string>;
   /** Supported runtime answer modes (e.g. ['multiple_choice']). */
   answerModes?: string[];
   /**
@@ -91,6 +107,35 @@ export interface FamilyVariant {
    * subject to choose, so the rejected question has nowhere to be written.
    */
   prompt?: string;
+  /** Overrides the family's evidence for this particular template. */
+  evidenceType?: FamilyEvidenceType;
+  /** Overrides the family's image acquisition for this template. */
+  imageAcquisition?: FamilyImageAcquisition;
+  /** Overrides the family's fixed source-picture count. */
+  imagePartCount?: number;
+  /** Closest presentation requested by this template; independent of evidence. */
+  closestSliderMode?:
+    'numeric-range' | 'between-anchors' | 'numeric-references';
+  /** A blocked template need not pause the other templates of its family. */
+  status?: FamilyGenerationStatus;
+  pausedReason?: string;
+  pausedFor?: string[];
+}
+
+export const FAMILY_EVIDENCE_TYPES = ['none', 'image', 'audio'] as const;
+export type FamilyEvidenceType = (typeof FAMILY_EVIDENCE_TYPES)[number];
+
+export const FAMILY_IMAGE_ACQUISITIONS = ['retrieve', 'upload'] as const;
+export type FamilyImageAcquisition = (typeof FAMILY_IMAGE_ACQUISITIONS)[number];
+
+export function isVariantPausedFor(
+  variant: Pick<FamilyVariant, 'status' | 'pausedFor'>,
+  mechanicKey: string,
+): boolean {
+  return (
+    variant.status === 'paused' ||
+    (variant.pausedFor ?? []).includes(mechanicKey)
+  );
 }
 
 export const FAMILY_GENERATION_STATUSES = ['active', 'paused'] as const;
@@ -107,11 +152,53 @@ export function isFamilyPausedFor(
   );
 }
 
+/**
+ * What a picture the engine finds for this Scope must show. A Scope about a
+ * game sets `realm: "in-game"`: the subject is a place, vehicle, character or
+ * item as it exists inside the game, by its in-game name — Vinewood, not
+ * Hollywood — never the real-world thing it was modelled on. Absent, a found
+ * picture is a real photograph, as it always was.
+ */
+export interface CatalogPictureSubject {
+  realm: 'in-game';
+  /** The game or series, as players know it: "Grand Theft Auto". */
+  title: string;
+  titleAr?: string;
+  /** One well-formed `imageSubject` for this Scope. */
+  example?: string;
+  /** The real-world counterpart that must not be asked for instead. */
+  realWorldExample?: string;
+  /**
+   * Kinds of subject this game never shows in a usable picture: every look
+   * at one prints its name, or the only clean look is a thumbnail too small
+   * to show. The generator is told not to choose one, and the screen refuses
+   * a picture slot that did (staging job 6b12f977a5c86bd1e5052ac3: 8 of 20
+   * Call of Duty items were perks, and none got a picture).
+   */
+  unpicturable?: CatalogUnpicturableKind[];
+}
+
+export interface CatalogUnpicturableKind {
+  /** What the thing is in the game, as the generator writes it: "perk". */
+  kind: string;
+  /**
+   * Words that name the kind in a subject or a question, any language:
+   * "perk", "Perk-a-Cola", "بيرك". Matched as whole words, case-blind.
+   */
+  terms: string[];
+  /** Why no picture of one works, said to the generator. */
+  reason: string;
+  /** What the Scope's picture slots choose instead. */
+  instead?: string;
+}
+
 export interface CanonicalFamilyCatalog {
   version: 1;
   worldKey: string;
   scopeKey: string;
   families: CanonicalFamily[];
+  /** Read from the block's `pictureSubject`; outside the families digest. */
+  pictureSubject?: CatalogPictureSubject;
   /** SHA-256 digest over the canonical normalized representation of families. */
   digest: string;
   /** Canonical repo-relative sources that contributed structured family blocks. */

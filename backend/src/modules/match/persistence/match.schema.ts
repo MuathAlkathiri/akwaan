@@ -114,3 +114,7 @@ MatchSchema.index(
     partialFilterExpression: { status: { $in: ['draft', 'active'] } },
   },
 );
+
+// For the admin overview: Matches started per day, and active ones that stalled.
+MatchSchema.index({ createdAt: 1 });
+MatchSchema.index({ status: 1, stageEnteredAt: 1 });

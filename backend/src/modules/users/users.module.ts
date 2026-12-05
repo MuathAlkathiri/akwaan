@@ -1,3 +1,4 @@
+import { UserStatsReader } from './persistence/user-stats.reader';
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { User, UserSchema } from './schemas/user.schema';
@@ -10,7 +11,7 @@ import { UsersController } from './users.controller';
     MongooseModule.forFeature([{ name: User.name, schema: UserSchema }]),
   ],
   controllers: [UsersController],
-  providers: [UsersService, UserRepository],
-  exports: [UsersService, UserRepository],
+  providers: [UsersService, UserRepository, UserStatsReader],
+  exports: [UsersService, UserRepository, UserStatsReader],
 })
 export class UsersModule {}

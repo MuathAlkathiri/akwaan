@@ -46,6 +46,7 @@ import {
   GenerationSpecification,
   GeneratorAnswerMode,
   MAX_BATCH_GUIDANCE_LENGTH,
+  MARHALA_REQUESTED_DIFFICULTIES,
   RYO_REQUESTED_DIFFICULTIES,
   RyoDifficultyTargets,
   RyoRequestedDifficulty,
@@ -67,6 +68,8 @@ import {
   resolveCanonicalWorld,
   resolveCanonicalScope,
   resolveCanonicalChallengeType,
+  resolveScopeInList,
+  resolveWorldInList,
 } from './authoring-target-resolver';
 import {
   GenerationPlannerService,
@@ -758,10 +761,7 @@ export class EngineJobAdminService {
    * Read-only and generates nothing. The owner picks a row and the studio
    * opens on it.
    */
-  async coverageGaps(input: {
-    worldKey: string;
-    limit?: number;
-  }): Promise<{
+  async coverageGaps(input: { worldKey: string; limit?: number }): Promise<{
     worldKey: string;
     scopesRead: number;
     gaps: {
@@ -933,7 +933,6 @@ export class EngineJobAdminService {
         : Promise.resolve([]),
     ]);
 
-    const worldBySlug = new Map(runtimeWorlds.map((w) => [w.slug, w]));
     const challengeTypeBySlug = new Map(
       runtimeChallengeTypes.map((ct) => [ct.slug, ct]),
     );
@@ -941,12 +940,14 @@ export class EngineJobAdminService {
       runtimeChallengeTypes.map((ct) => [String(ct._id), ct]),
     );
 
-    const scopeByWorldIdAndSlug = new Map<string, (typeof runtimeScopes)[0]>();
+    // Knowledge keys reach runtime records through the same alias rules the
+    // runtime resolver uses (`world-1785615381449` is anime), in memory
+    // against the lists already loaded.
+    const scopesByWorldId = new Map<string, typeof runtimeScopes>();
     for (const scope of runtimeScopes) {
-      scopeByWorldIdAndSlug.set(
-        `${String(scope.worldId)}/${scope.slug}`,
-        scope,
-      );
+      const list = scopesByWorldId.get(String(scope.worldId)) ?? [];
+      list.push(scope);
+      scopesByWorldId.set(String(scope.worldId), list);
     }
 
     const boardSlotsByWorldAndChallenge = new Map<string, string[]>();
@@ -1006,6 +1007,7 @@ export class EngineJobAdminService {
       }
 
       const isRyo = mechanic.mechanicKey === 'read-your-opponent';
+      const isMarhala = mechanic.mechanicKey === 'marhala';
       const isClosest = mechanic.mechanicKey === 'closest';
 
       return {
@@ -1024,9 +1026,13 @@ export class EngineJobAdminService {
         runtimeStatus,
         runtimeTargetResolved: Boolean(runtimeCt),
         eligible: blockedCode === null,
-        supportsDifficultySelection: isRyo,
-        supportedDifficulties: isRyo ? [...RYO_REQUESTED_DIFFICULTIES] : [],
-        defaultDifficulty: isRyo ? ('mixed' as const) : null,
+        supportsDifficultySelection: isRyo || isMarhala,
+        supportedDifficulties: isRyo
+          ? [...RYO_REQUESTED_DIFFICULTIES]
+          : isMarhala
+            ? [...MARHALA_REQUESTED_DIFFICULTIES]
+            : [],
+        defaultDifficulty: isRyo || isMarhala ? ('mixed' as const) : null,
         difficultyDeferredReason: isClosest
           ? 'CLOSEST_DIFFICULTY_DEFERRED'
           : null,
@@ -1046,7 +1052,7 @@ export class EngineJobAdminService {
     }
 
     const worlds = catalog.worlds.map((world) => {
-      const runtimeWorld = worldBySlug.get(world.worldKey) ?? null;
+      const runtimeWorld = resolveWorldInList(runtimeWorlds, world.worldKey);
       let worldBlockedCode: string | null = null;
       let worldBlockedReason: string | null = null;
 
@@ -1065,9 +1071,10 @@ export class EngineJobAdminService {
       const worldScopes = (scopesByWorldKey.get(world.worldKey) ?? []).map(
         (scope) => {
           const runtimeScope = runtimeWorld
-            ? (scopeByWorldIdAndSlug.get(
-                `${String(runtimeWorld._id)}/${scope.scopeKey}`,
-              ) ?? null)
+            ? resolveScopeInList(
+                scopesByWorldId.get(String(runtimeWorld._id)) ?? [],
+                scope.scopeKey,
+              )
             : null;
 
           const excludedMechanicKeys = (

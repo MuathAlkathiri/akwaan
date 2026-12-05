@@ -1,5 +1,6 @@
 "use client";
 
+import { EntityFormSubmit, useEntityFormId } from "../shared/entity-form-dialog";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -28,6 +29,7 @@ interface WorldFormProps {
 }
 
 export function WorldForm({ world, onSuccess }: WorldFormProps) {
+  const formId = useEntityFormId();
   const [assetFile, setAssetFile] = useState<File | null>(null);
   const [fallbackFile, setFallbackFile] = useState<File | null>(null);
   const [name, setName] = useState(world?.name ?? "");
@@ -67,7 +69,7 @@ export function WorldForm({ world, onSuccess }: WorldFormProps) {
   };
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form id={formId} onSubmit={onSubmit} className="space-y-4">
       <div>
         <label className="mb-2 block text-small font-medium">اسم العالم</label>
         <Input
@@ -176,9 +178,9 @@ export function WorldForm({ world, onSuccess }: WorldFormProps) {
 
       <FormIssueList error={formSubmit.error} issues={formSubmit.issues} />
 
-      <Button type="submit" disabled={formSubmit.isPending} className="w-full">
+      <EntityFormSubmit disabled={formSubmit.isPending}>
         {formSubmit.isPending ? "جاري الحفظ..." : world ? "حفظ العالم" : "إضافة عالم"}
-      </Button>
+      </EntityFormSubmit>
     </form>
   );
 }

@@ -14,10 +14,14 @@ import {
   markPhrasesWithoutText,
   DiscoveredMedia,
   licenceNoteOf,
+  subjectTokens,
   titleNamesSubject,
 } from '../domain/media-discovery';
 import { familyModalityOf } from './content-engine-review.service';
-import { resolveMediaRequirements } from '../domain/media-requirements';
+import {
+  familyImageAcquisitionOf,
+  resolveMediaRequirements,
+} from '../domain/media-requirements';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
 import { MediaDiscoveryService } from './media-discovery.service';
 import {
@@ -103,6 +107,7 @@ export class CandidateMediaEnrichmentService {
       // Without this an image family under اقرأ خصمك resolves no slot, and
       // discovery never looks for the picture its question is about.
       familyModality: familyModalityOf(input.authoring),
+      imageAcquisition: familyImageAcquisitionOf(input.authoring),
     });
     let plan: CandidateMediaSlot[] = input.mediaPlan.map((slot) => ({
       ...slot,
@@ -145,6 +150,16 @@ export class CandidateMediaEnrichmentService {
         continue;
       }
 
+      // A Scope about a game: the picture must come from inside the game.
+      // The catalogued sources (Wikidata, Commons) hold photographs of the
+      // real world, and their full-text search matches words like "World at
+      // War" or "Ghost" in archive captions — staging job
+      // 6b12e5bea5c86bd1e5fef490 attached a 1950s portrait as a Call of Duty
+      // pistol and a tulip as a UAV. So only the web search is asked, and
+      // nothing is attached unless a model has looked and confirmed it shows
+      // this subject inside this game.
+      const inGame = intent.pictureSubject;
+
       // What a model saw written in each image it was shown. Empty when the
       // check is off; a missing entry always means "nobody looked".
       const looks = new Map<string, MediaVisualCheck>();
@@ -166,6 +181,16 @@ export class CandidateMediaEnrichmentService {
           question: input.check.question,
           acceptedAnswers: input.check.acceptedAnswers,
           mustNotShow: intent.mustNotShow,
+          ...(inGame
+            ? {
+                inGameSubject: {
+                  name: intent.subject,
+                  ...(intent.subjectAr ? { nameAr: intent.subjectAr } : {}),
+                  title: inGame.title,
+                  ...(intent.altText ? { description: intent.altText } : {}),
+                },
+              }
+            : {}),
         });
         looks.set(imageUrl, verdict);
         return verdict;
@@ -179,13 +204,17 @@ export class CandidateMediaEnrichmentService {
         // One at a time: each look is a budget reservation on the same job,
         // and concurrent reservations contend for the same ledger row.
         for (const media of offered) await look(media);
-        return offered.map((media) => {
-          const seen = looks.get(shown(media));
-          return {
-            ...toSuggestion(media),
-            ...(seen ? { visualCheck: seen } : {}),
-          };
-        });
+        // A picture a model judged to be something else — a real-world photo
+        // offered for a game Scope — is not a choice worth showing.
+        return offered
+          .filter((media) => looks.get(shown(media))?.status !== 'off-subject')
+          .map((media) => {
+            const seen = looks.get(shown(media));
+            return {
+              ...toSuggestion(media),
+              ...(seen ? { visualCheck: seen } : {}),
+            };
+          });
       };
       /** Nothing attached: record why, and offer everything that was found. */
       const offer = async (
@@ -253,43 +282,57 @@ export class CandidateMediaEnrichmentService {
 
       let found: DiscoveredMedia[];
       let webAsked = false;
-      try {
-        const result = await this.discovery.discover({
-          subject: intent.subject,
-          alternatives: intent.subjectAr ? [intent.subjectAr] : [],
-          // A crest with the club's name written on it is refused by the leak
-          // screen, so searching the plain club name first spends the whole
-          // limit on pictures that cannot be used. Leading with phrasings
-          // that favour the mark alone costs nothing extra — the same limit,
-          // the same vision checks — and changes what is offered first.
-          ...(intent.kind === 'club-or-brand-mark' && intent.mustNotShow.length
-            ? { leadPhrases: markPhrasesWithoutText(intent.subject) }
-            : {}),
-          kind: intent.kind,
-          limit: ENRICHMENT_DISCOVERY_LIMIT,
-        });
-        found = result.candidates;
+      if (inGame) {
+        found = await this.webSearch(intent);
+        webAsked = true;
         if (found.length === 0) {
-          const fromWeb = await this.webSearch(intent);
-          webAsked = true;
-          found = fromWeb;
-          // "Nobody could be asked" and "nothing exists" need different
-          // actions from a reviewer, so they are different reasons.
-          if (found.length === 0) {
-            const everyProviderFailed =
-              result.reports.length > 0 &&
-              result.reports.every((report) => report.status === 'failed');
-            wait(
-              everyProviderFailed
-                ? 'MEDIA_DISCOVERY_UNAVAILABLE'
-                : 'MEDIA_DISCOVERY_NO_RESULT',
-            );
-            continue;
-          }
+          wait(
+            this.discovery.hasFallback()
+              ? 'MEDIA_DISCOVERY_NO_RESULT'
+              : 'MEDIA_DISCOVERY_UNAVAILABLE',
+          );
+          continue;
         }
-      } catch {
-        wait('MEDIA_DISCOVERY_UNAVAILABLE');
-        continue;
+      } else {
+        try {
+          const result = await this.discovery.discover({
+            subject: intent.subject,
+            alternatives: intent.subjectAr ? [intent.subjectAr] : [],
+            // A crest with the club's name written on it is refused by the leak
+            // screen, so searching the plain club name first spends the whole
+            // limit on pictures that cannot be used. Leading with phrasings
+            // that favour the mark alone costs nothing extra — the same limit,
+            // the same vision checks — and changes what is offered first.
+            ...(intent.kind === 'club-or-brand-mark' &&
+            intent.mustNotShow.length
+              ? { leadPhrases: markPhrasesWithoutText(intent.subject) }
+              : {}),
+            kind: intent.kind,
+            limit: ENRICHMENT_DISCOVERY_LIMIT,
+          });
+          found = result.candidates;
+          if (found.length === 0) {
+            const fromWeb = await this.webSearch(intent);
+            webAsked = true;
+            found = fromWeb;
+            // "Nobody could be asked" and "nothing exists" need different
+            // actions from a reviewer, so they are different reasons.
+            if (found.length === 0) {
+              const everyProviderFailed =
+                result.reports.length > 0 &&
+                result.reports.every((report) => report.status === 'failed');
+              wait(
+                everyProviderFailed
+                  ? 'MEDIA_DISCOVERY_UNAVAILABLE'
+                  : 'MEDIA_DISCOVERY_NO_RESULT',
+              );
+              continue;
+            }
+          }
+        } catch {
+          wait('MEDIA_DISCOVERY_UNAVAILABLE');
+          continue;
+        }
       }
 
       // A mark is one specific drawing. A file named after the club is far
@@ -298,11 +341,17 @@ export class CandidateMediaEnrichmentService {
       const nameIsEnough = intent.kind !== 'club-or-brand-mark';
       // Only a file tied to the subject may be attached unseen. The rest stay
       // on the slot as suggestions for the reviewer to choose from.
+      // In a game Scope nothing is tied to the subject by its name alone: a
+      // web page titled after a gun shows the real gun as often as the game's.
       const confident = found.filter(
         (media) =>
-          media.subjectVerified === true ||
-          (nameIsEnough &&
-            titleNamesSubject(media.title, [intent.subject, intent.subjectAr])),
+          !inGame &&
+          (media.subjectVerified === true ||
+            (nameIsEnough &&
+              titleNamesSubject(media.title, [
+                intent.subject,
+                intent.subjectAr,
+              ]))),
       );
       // Owner, 2026-11-28: with nothing tied to the subject, the engine takes
       // its best guess rather than leaving the slot empty — the first picture
@@ -435,7 +484,9 @@ export class CandidateMediaEnrichmentService {
     if (!this.discovery.hasFallback()) return [];
     try {
       const result = await this.discovery.discover({
-        subject: intent.subject,
+        subject: intent.pictureSubject
+          ? inGamePhrase(intent.subject, intent.pictureSubject.title)
+          : intent.subject,
         kind: intent.kind,
         tier: 'fallback',
         limit: WEB_SUGGESTION_LIMIT,
@@ -445,6 +496,20 @@ export class CandidateMediaEnrichmentService {
       return [];
     }
   }
+}
+
+/**
+ * The search phrase for a subject inside a game: the subject as authored, with
+ * the game's name added when the author left it out — "Pave Low" alone finds
+ * the real helicopter. The prompt asks for "<in-game name>, <game>", so this
+ * is usually the phrase unchanged.
+ */
+export function inGamePhrase(subject: string, title: string): string {
+  const named = new Set(subjectTokens(subject));
+  const wanted = subjectTokens(title);
+  return wanted.length > 0 && !wanted.every((token) => named.has(token))
+    ? `${subject} ${title}`
+    : subject;
 }
 
 const toSuggestion = (media: DiscoveredMedia): CandidateMediaSuggestion => ({

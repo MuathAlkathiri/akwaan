@@ -105,6 +105,9 @@ describe('World Content architecture', () => {
           // The Content Engine must reuse the canonical compatibility policy;
           // evaluating an in-memory candidate is a designed read-only edge.
           !path.includes(join('modules', 'content-engine')) &&
+          // The admin activity log reads the permanent-deletion log, and its
+          // catalogue test reads the admin controllers' route metadata.
+          !path.includes(join('modules', 'admin-audit')) &&
           !path.endsWith('app.module.ts') &&
           !path.includes(join('src', 'scripts')) &&
           readFileSync(path, 'utf8').includes('world-content/'),

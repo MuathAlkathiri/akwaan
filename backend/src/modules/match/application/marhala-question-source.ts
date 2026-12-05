@@ -23,8 +23,17 @@ import { WorldChallengeConfigurationRepository } from '../../world-content/persi
 import { MATCH_CLOCK, MatchClock } from './match-clock';
 import { buildAnswerGuard } from '../../../common/utils/answer-collision-guard.util';
 import { C4_GUARDED_V1 } from '../../../common/utils/answer-matching.util';
-import { isTolerantAnswerMatchingEnabled } from '../../../common/utils/answer-matching-activation';
+import {
+  isAliasExpansionEnabled,
+  isTolerantAnswerMatchingEnabled,
+} from '../../../common/utils/answer-matching-activation';
 import { AnswerGuardCatalogReader } from '../persistence/answer-guard-catalog.reader';
+import { AnswerAliasCatalogReader } from '../persistence/answer-alias-catalog.reader';
+import {
+  expandAcceptedAnswers,
+  validateAliasEntry,
+} from '../../world-content/domain/answer-alias.policy';
+import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 
 /**
  * The longest a draw waits for its guard. Past it the question opens without
@@ -122,6 +131,7 @@ export class MarhalaQuestionSourceProvider
     private readonly configurations: WorldChallengeConfigurationRepository,
     @Inject(MATCH_CLOCK) private readonly clock: MatchClock,
     private readonly guardCatalog: AnswerGuardCatalogReader,
+    private readonly aliasCatalog: AnswerAliasCatalogReader,
     private readonly scopes: ScopeRepository,
   ) {}
 
@@ -296,35 +306,73 @@ export class MarhalaQuestionSourceProvider
   }
 
   /**
-   * Attach the question's collision guard, only while typo tolerance is on for
-   * المرحلة. Built now, from the World's live READY catalog, so it reflects the
-   * content as it stands when the question is drawn — new, edited and retired
-   * items included — and is read once per question, never per answer. Any
-   * reason it cannot be built leaves the question without one, which the
-   * matcher treats as exact-only.
+   * Expand reviewed aliases and build the collision guard at draw time. Both
+   * catalogs are World-scoped and read under one budget. Missing or incomplete
+   * reads keep the authored answers; the typo guard is attached only when its
+   * separate server switch is enabled.
    */
   private async withAnswerGuard(
     question: MarhalaRuntimeQuestion,
     worldId: string,
   ): Promise<MarhalaRuntimeQuestion> {
-    if (!isTolerantAnswerMatchingEnabled(MARHALA_MODE_KEY)) return question;
+    const tolerant = isTolerantAnswerMatchingEnabled(MARHALA_MODE_KEY);
+    const aliases = isAliasExpansionEnabled(MARHALA_MODE_KEY);
+    if (!tolerant && !aliases) return question;
     // Multiple choice is judged by option id: there is no typed answer to guard.
     if (question.options || !question.acceptedAnswers) return question;
     try {
-      const domain = await withinBudget(
-        this.guardCatalog.readyMatchAnswers(worldId),
+      const reads = await withinBudget(
+        Promise.all([
+          this.guardCatalog.readyMatchAnswers(worldId),
+          aliases
+            ? this.aliasCatalog.forWorld(worldId)
+            : Promise.resolve(undefined),
+        ]),
         ANSWER_GUARD_BUILD_BUDGET_MS,
       );
-      // Over the ceiling, or not back in time: exact-only for this question.
-      if (!domain) return question;
+      // An incomplete collision domain cannot safely expand an answer.
+      if (!reads || !reads[0] || (aliases && !reads[1])) return question;
+      const [domain, entries] = reads;
+      if (entries?.some((entry) => validateAliasEntry(entry).length))
+        return question;
+      const expanded = aliases
+        ? expandAcceptedAnswers(question.acceptedAnswers, entries ?? [])
+        : { expanded: [...question.acceptedAnswers], applied: [] };
+      // Explicit human aliases may include numbers or uppercase abbreviations.
+      // isProtectedAnswer restricts inferred typo tolerance, never this expansion.
+      const authoredKeys = new Set(
+        question.acceptedAnswers.map(normalizeAnswer),
+      );
+      const additions = expanded.expanded.filter(
+        (form) => !authoredKeys.has(normalizeAnswer(form)),
+      );
       const built = buildAnswerGuard({
         itemId: question.contentItemId,
         acceptedAnswers: question.acceptedAnswers,
+        expandedAnswers: additions,
         domain,
+        reviewedEquivalences: entries?.flatMap(
+          (entry) => entry.reviewedEquivalences ?? [],
+        ),
         config: C4_GUARDED_V1,
       });
       if (built.status !== 'ready') return question;
-      return { ...question, answerGuard: built.guard };
+      if (
+        aliases &&
+        built.reviewPairs.some((pair) => pair.answer === pair.otherAnswer)
+      )
+        this.logger.warn({
+          event: 'marhala_answer_alias_review_pairs',
+          contentItemId: question.contentItemId,
+          pairs: built.reviewPairs.filter(
+            (pair) => pair.answer === pair.otherAnswer,
+          ),
+        });
+      return {
+        ...question,
+        acceptedAnswers: [...built.acceptedAnswers],
+        ...(tolerant ? { answerGuard: built.guard } : {}),
+      };
     } catch (error) {
       // A guard is an allowance, never a requirement: without one the question
       // is still played, exactly.

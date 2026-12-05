@@ -224,10 +224,62 @@ describe('settling the grid of a derived مين أقرب answer', () => {
     });
 
     it('tells the model when to use it and to stay off the centre', () => {
-      expect(CLOSEST_TASK_GUIDANCE).toMatch(/TWO SLIDERS/);
+      expect(CLOSEST_TASK_GUIDANCE).toMatch(/THREE AUTHORABLE SLIDERS/);
       expect(CLOSEST_TASK_GUIDANCE).toMatch(/SLIDER: between-anchors/);
       expect(CLOSEST_TASK_GUIDANCE).toMatch(/middle fifth/);
     });
+  });
+
+  it('authors named numeric references without turning them into a position line', () => {
+    const item = parsed({
+      sliderMode: 'numeric-references',
+      leftAnchor: 'سلاح منخفض الضرر',
+      rightAnchor: 'سلاح مرتفع الضرر',
+      min: 20,
+      max: 80,
+      step: 1,
+      correctValue: 53,
+      unit: 'ضرر',
+      factualClaims: [
+        'المرجع الأدنى قيمته 20',
+        'المرجع الأعلى قيمته 80',
+        'الهدف قيمته 53',
+      ],
+    });
+    expect(item.draft.mechanicPayload.closestSlider).toEqual({
+      mode: 'numeric-range',
+      min: 20,
+      max: 80,
+      step: 1,
+      unit: 'ضرر',
+      leftAnchor: 'سلاح منخفض الضرر',
+      rightAnchor: 'سلاح مرتفع الضرر',
+    });
+    expect(() =>
+      parsed({
+        sliderMode: 'numeric-references',
+        leftAnchor: '',
+        rightAnchor: 'سلاح آخر',
+        factualClaims: ['الأول', 'الثاني', 'الثالث'],
+      }),
+    ).toThrow(/two distinct labels/);
+    expect(() =>
+      parsed({
+        sliderMode: 'numeric-references',
+        leftAnchor: 'الأول',
+        rightAnchor: 'الثاني',
+      }),
+    ).toThrow(/separate reviewable claims/);
+    expect(() =>
+      parsed({
+        sliderMode: 'numeric-references',
+        leftAnchor: 'الأول',
+        rightAnchor: 'الثاني',
+        min: 20,
+        correctValue: 20,
+        factualClaims: ['الأول', 'الثاني', 'الثالث'],
+      }),
+    ).toThrow(/strictly between/);
   });
 
   it('leaves what it cannot settle for the screen to judge', () => {
@@ -704,8 +756,8 @@ describe('originality guidance reaches every mechanic', () => {
     });
 
     it('has its own prompt contract', () => {
-      expect(promptVersionFor('moving-xo')).toBe('moving-xo-v1');
-      expect(promptVersionFor('read-your-opponent')).toBe('mc-v2');
+      expect(promptVersionFor('moving-xo')).toBe('moving-xo-v3');
+      expect(promptVersionFor('read-your-opponent')).toBe('mc-v4');
     });
   });
 
@@ -810,9 +862,9 @@ describe('buildPrompt', () => {
     // Exact, not a superset: a new mechanic has to arrive with its own prompt
     // version, and an existing one cannot change contract without bumping.
     expect(PROMPT_VERSIONS).toEqual({
-      multiple_choice: 'mc-v2',
-      closest: 'closest-v3',
-      match: 'combo-v1',
+      multiple_choice: 'mc-v4',
+      closest: 'closest-v6',
+      match: 'combo-v3',
       // توب ٥ has a version and no schema, which is the point of it: every
       // family of it is composed from a ranked table, the batch is fully
       // composed, and the model is never called. The version exists only so
@@ -1255,7 +1307,7 @@ describe('Phase A generation contract in CandidateGeneratorService', () => {
         relativelyDifficult: 100,
       },
       batchGuidance: 'Pinned guidance: focus on historical milestones.',
-      promptVersion: 'mc-v2',
+      promptVersion: 'mc-v4',
       provider: 'pinned-provider',
       generationModel: 'pinned-gen-model',
       qualityModel: 'pinned-quality-model',
@@ -1290,7 +1342,7 @@ describe('Phase A generation contract in CandidateGeneratorService', () => {
     expect(generateText).toHaveBeenCalledWith(
       expect.objectContaining({
         model: 'pinned-gen-model',
-        promptVersion: 'mc-v2',
+        promptVersion: 'mc-v4',
         omitTemperature: false,
         temperature: 0.45,
         reasoningEffort: 'low',
@@ -1316,7 +1368,7 @@ describe('Phase A generation contract in CandidateGeneratorService', () => {
       expect.objectContaining({
         $set: expect.objectContaining({
           contextHash: pinnedContextHash,
-          promptVersion: 'mc-v2',
+          promptVersion: 'mc-v4',
           provider: 'pinned-provider',
           model: 'pinned-gen-model',
         }),
@@ -1522,12 +1574,25 @@ describe('the image a non-Bomb candidate is about', () => {
     });
   });
 
+  it('keeps a flattened image request with its ordered authentic parts', () => {
+    expect(imageIntentFrom({
+      imageSubject: 'Two ability icons from one game edition',
+      imageKind: 'work-or-scene',
+      imageParts: [' first ability icon ', 'second ability icon'],
+      imageAssemblyInstruction: 'Place both original icons side by side.',
+    })).toMatchObject({
+      slotKey: 'item-image',
+      parts: ['first ability icon', 'second ability icon'],
+      assemblyInstruction: 'Place both original icons side by side.',
+    });
+  });
+
   it('keeps an item whose kind is unrecognised, as "other"', () => {
     // A kind only tunes the search. Losing a good question over it would be a
     // worse trade than searching a little less well.
-    expect(imageIntentFrom({ imageSubject: 'Ajax', imageKind: 'crest' })?.kind).toBe(
-      'other',
-    );
+    expect(
+      imageIntentFrom({ imageSubject: 'Ajax', imageKind: 'crest' })?.kind,
+    ).toBe('other');
   });
 
   const parseAs = (mode: string, items: unknown[], mechanicKey?: string) =>
@@ -1571,7 +1636,9 @@ describe('the image a non-Bomb candidate is about', () => {
       { id: 'b', label: '2010-11' },
     ],
     correctOptionId: 'a',
-    distractorRationale: [{ optionId: 'b', why: 'The treble season is louder in memory.' }],
+    distractorRationale: [
+      { optionId: 'b', why: 'The treble season is louder in memory.' },
+    ],
     estimatedConfidence: { band: 'even', why: 'Two shirts look alike.' },
     factualClaims: ['Barcelona wore this shirt in 2008-09.'],
   });

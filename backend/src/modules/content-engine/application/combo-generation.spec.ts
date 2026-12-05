@@ -378,7 +378,7 @@ describe('الكومبو generation (combo → match)', () => {
         targetCount: 8,
       });
       expect(spec.answerMode).toBe('match');
-      expect(spec.promptVersion).toBe('combo-v1');
+      expect(spec.promptVersion).toBe('combo-v3');
       // الكومبو takes no difficulty selection: the stage ladder is its difficulty.
       expect(spec.difficulty).toBeNull();
       expect(isGenerationSpecificationComplete(spec)).toBe(true);
@@ -399,10 +399,9 @@ describe('الكومبو generation (combo → match)', () => {
       );
     });
 
-    it('leaves the established prompt versions untouched', () => {
-      // Changing either would change every request hash and pinned plan.
-      expect(DOMAIN_PROMPT_VERSIONS.multiple_choice).toBe('mc-v2');
-      expect(DOMAIN_PROMPT_VERSIONS.closest).toBe('closest-v3');
+    it('uses revised prompt versions for newly built specifications', () => {
+      expect(DOMAIN_PROMPT_VERSIONS.multiple_choice).toBe('mc-v4');
+      expect(DOMAIN_PROMPT_VERSIONS.closest).toBe('closest-v6');
     });
   });
 });

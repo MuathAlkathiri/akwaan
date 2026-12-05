@@ -23,6 +23,12 @@ import {
   WorldChallengeConfigurationSchema,
 } from '../world-content/schemas/world-challenge-configuration.schema';
 import { World, WorldSchema } from '../world-content/schemas/world.schema';
+import {
+  AnswerAlias,
+  AnswerAliasSchema,
+} from '../world-content/schemas/answer-alias.schema';
+import { AnswerAliasAdminService } from './application/answer-alias-admin.service';
+import { ContentEngineAnswerAliasController } from './presentation/content-engine-answer-alias.controller';
 import { AuthoringContextService } from './application/authoring-context.service';
 import { CandidateGeneratorService } from './application/candidate-generator.service';
 import { DeterministicScreenService } from './application/deterministic-screen.service';
@@ -30,6 +36,7 @@ import { FactVerificationService } from './application/fact-verification.service
 import { QualityJudgeService } from './application/quality-judge.service';
 import { CandidateCompatibilityService } from './application/candidate-compatibility.service';
 import { ContentEngineOrchestratorService } from './application/content-engine-orchestrator.service';
+import { EngineLeaseRecoverySweeper } from './application/engine-lease-recovery.sweeper';
 import { ContentEngineReviewService } from './application/content-engine-review.service';
 import { HistoricalCoverageService } from './application/historical-coverage.service';
 import { GenerationPlannerService } from './application/generation-planner.service';
@@ -40,7 +47,6 @@ import {
   CONTENT_ENGINE_ENABLED,
   ENGINE_AI_PROVIDER,
   ENGINE_IMAGE_PROVIDER,
-  ENGINE_EVIDENCE_RETRIEVAL_ENABLED,
   ENGINE_LIVE_PROVIDER_ENABLED,
 } from './domain/content-engine.constants';
 import { AnthropicAiProvider } from './infrastructure/anthropic-ai.provider';
@@ -50,10 +56,16 @@ import {
   FACT_EVIDENCE_RETRIEVER,
   FactEvidenceRetriever,
 } from './domain/fact-verification.types';
-import { WigoloFactEvidenceRetriever } from './infrastructure/wigolo-fact-evidence.retriever';
+import { factEvidenceRetrieverFor } from './infrastructure/fact-evidence-retriever.factory';
+import { FactEvidenceAssessorService } from './application/fact-evidence-assessor.service';
 import { EngineImageIngestionService } from './infrastructure/engine-image-ingestion.service';
+import { EngineAudioIngestionService } from './infrastructure/engine-audio-ingestion.service';
 import { SvgRasterizer } from './infrastructure/svg-rasterizer';
 import { ComposedVisualService } from './application/composed-visual.service';
+import { FcCardComposer } from './application/fc-card-composer.service';
+import { FcCardQuestionService } from './application/fc-card-question.service';
+import { SourcedNumberQuestionService } from './application/sourced-number-question.service';
+import { FcCard, FcCardSchema } from '../world-content/schemas/fc-card.schema';
 import { DifferenceSceneService } from './application/difference-scene.service';
 import { DifferenceSceneStore } from './infrastructure/difference-scene.store';
 import {
@@ -89,6 +101,11 @@ import { BraveImageSearchDiscoveryProvider } from './infrastructure/brave-image-
 import { MediaRightsModule } from '../media-rights/media-rights.module';
 import { EnginePricingService } from './domain/engine-pricing.service';
 import { EngineJobAdminService } from './application/engine-job-admin.service';
+import { EngineInventoryService } from './application/engine-inventory.service';
+import { EngineAcceptanceService } from './application/engine-acceptance.service';
+import { EngineOverviewReaderService } from './application/engine-overview.reader';
+import { ENGINE_OVERVIEW_READER } from '../admin-overview/domain/overview';
+import { ContentEngineInventoryController } from './presentation/content-engine-inventory.controller';
 import { ContentEngineJobsController } from './presentation/content-engine-jobs.controller';
 import { ContentEngineReviewController } from './presentation/content-engine-review.controller';
 import {
@@ -133,6 +150,7 @@ import {
   imports: [
     MongooseModule.forFeature([
       { name: World.name, schema: WorldSchema },
+      { name: AnswerAlias.name, schema: AnswerAliasSchema },
       { name: Scope.name, schema: ScopeSchema },
       { name: ChallengeType.name, schema: ChallengeTypeSchema },
       {
@@ -157,6 +175,8 @@ import {
         name: EngineDifferenceSceneDocument.name,
         schema: EngineDifferenceSceneSchema,
       },
+      // FC27 cards and their stored layers, read for FC card questions.
+      { name: FcCard.name, schema: FcCardSchema },
     ]),
     // Explicit, though global in the app: the engine's media ingestion needs
     // the R2 mirror token even where the module is compiled on its own.
@@ -167,7 +187,9 @@ import {
   controllers: [
     ContentEngineReviewController,
     ContentEngineJobsController,
+    ContentEngineInventoryController,
     ContentEngineMediaLibraryController,
+    ContentEngineAnswerAliasController,
   ],
   providers: [
     ContentEngineDeletionParticipant,
@@ -229,19 +251,8 @@ import {
       useFactory: (
         config: ConfigService,
         wigolo: WigoloClient,
-      ): FactEvidenceRetriever | undefined => {
-        const truthy = (key: string) =>
-          ['true', '1', 'yes', 'on'].includes(
-            config.get<string>(key)?.trim().toLowerCase() ?? '',
-          );
-        // Same shape as the provider slot: engine on, retrieval explicitly on,
-        // and the underlying Wigolo stack enabled. Anything else leaves the
-        // slot unbound, and every claim stays UNRESOLVED.
-        if (!truthy(CONTENT_ENGINE_ENABLED)) return undefined;
-        if (!truthy(ENGINE_EVIDENCE_RETRIEVAL_ENABLED)) return undefined;
-        if (!truthy('WIGOLO_ENABLED')) return undefined;
-        return new WigoloFactEvidenceRetriever(wigolo, config);
-      },
+      ): FactEvidenceRetriever | undefined =>
+        factEvidenceRetrieverFor(config, wigolo),
     },
     WigoloClient,
     EnginePricingService,
@@ -254,14 +265,21 @@ import {
     ContentItemRepository,
     ContentItemCompatibilityPolicy,
     ContentItemService,
+    AnswerAliasAdminService,
     EngineJobAdminService,
+    EngineInventoryService,
+    EngineAcceptanceService,
+    { provide: ENGINE_OVERVIEW_READER, useClass: EngineOverviewReaderService },
     AuthoringContextService,
     CandidateGeneratorService,
     DeterministicScreenService,
     CandidateCompatibilityService,
     FactVerificationService,
+    FactEvidenceAssessorService,
     QualityJudgeService,
     ContentEngineOrchestratorService,
+    // Resumes a run whose server died (a deploy mid-batch).
+    EngineLeaseRecoverySweeper,
     ContentEngineReviewService,
     HistoricalCoverageService,
     GenerationPlannerService,
@@ -269,9 +287,13 @@ import {
     ImageDownloadService,
     LocalImageStorageService,
     EngineImageIngestionService,
+    EngineAudioIngestionService,
     // مركّب الصور: pictures the engine draws itself.
     SvgRasterizer,
     ComposedVisualService,
+    FcCardComposer,
+    FcCardQuestionService,
+    SourcedNumberQuestionService,
     DifferenceSceneStore,
     DifferenceSceneService,
     CandidateMediaReviewService,
@@ -320,6 +342,7 @@ import {
     ContentEngineOrchestratorService,
     HistoricalCoverageService,
     GenerationPlannerService,
+    ENGINE_OVERVIEW_READER,
   ],
 })
 export class ContentEngineModule {}

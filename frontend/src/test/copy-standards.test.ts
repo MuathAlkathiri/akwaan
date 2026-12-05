@@ -57,6 +57,17 @@ describe("one numeral system, everywhere", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("never formats a number or date in Arabic-Indic digits", () => {
+    // The literal check above cannot see `toLocaleString("ar-SA")`: it prints
+    // ١٢٣ at run time. An Arabic locale is fine only with `-nu-latn`.
+    const offenders = FILES.flatMap((path) =>
+      copyLines(readFileSync(path, "utf8"))
+        .filter(({ text }) => /(toLocale\w*String|Intl\.\w+Format)\(\s*["']ar(-[A-Za-z]{2})?["']/.test(text))
+        .map(({ number }) => `${relative(path)}:${number}`),
+    );
+    expect(offenders).toEqual([]);
+  });
+
   it("routes numerals through the one shared utility rather than per-component CSS", () => {
     // `.akwaan-numeral` is tabular *and* LTR-isolated. A component that sets
     // `tabular-nums` itself gets the figures right and the direction wrong.

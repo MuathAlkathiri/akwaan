@@ -38,7 +38,7 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
           <div className="flex items-center gap-2">
             <Layers className="size-4 text-slate-500 shrink-0" />
             <span className="font-semibold text-slate-800">
-              العائلة الإبداعية وتوجيه التوليد (Creative Plan)
+              العائلة الإبداعية وتوجيه التوليد
             </span>
             <span
               data-testid="creative-slot-legacy-badge"
@@ -89,15 +89,15 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
 
   const getContainerStyles = () => {
     if (isStructuralMismatch) {
-      return "border-rose-300 bg-rose-50/40";
+      return "border-brand-navy bg-brand-coral-tint";
     }
     if (isUnverifiedPending) {
-      return "border-amber-300 bg-amber-50/40";
+      return "border-brand-gold bg-brand-gold-tint";
     }
     if (isManuallyResolved) {
-      return "border-emerald-300 bg-emerald-50/40";
+      return "border-brand-navy bg-brand-mint-tint";
     }
-    return "border-emerald-200 bg-emerald-50/30";
+    return "border-brand-navy bg-brand-mint-tint";
   };
 
   const getModeBadge = () => {
@@ -105,20 +105,20 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
       return (
         <span
           data-testid="creative-slot-mode-badge"
-          className="inline-flex items-center gap-1 rounded-full border border-purple-200 bg-purple-50 px-2.5 py-0.5 text-caption font-semibold text-purple-700"
+          className="inline-flex items-center gap-1 rounded-full border border-brand-mist bg-brand-lavender px-2.5 py-0.5 text-caption font-semibold text-brand-plum"
         >
           <Compass className="size-3" />
-          <span>استكشاف (Exploration)</span>
+          <span>استكشاف</span>
         </span>
       );
     }
     return (
       <span
         data-testid="creative-slot-mode-badge"
-        className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-caption font-semibold text-blue-700"
+        className="inline-flex items-center gap-1 rounded-full border border-brand-mist bg-brand-lavender px-2.5 py-0.5 text-caption font-semibold text-brand-plum"
       >
         <Sparkles className="size-3" />
-        <span>استغلال (Exploitation)</span>
+        <span>استغلال</span>
       </span>
     );
   };
@@ -128,10 +128,10 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
       return (
         <span
           data-testid="creative-slot-compliance-badge"
-          className="inline-flex items-center gap-1 rounded-full border border-rose-300 bg-rose-100 px-2.5 py-0.5 text-caption font-bold text-rose-800"
+          className="inline-flex items-center gap-1 rounded-full border border-brand-navy bg-brand-coral-tint px-2.5 py-0.5 text-caption font-bold text-brand-navy"
         >
           <ShieldAlert className="size-3" />
-          <span>تعارض مع العائلة (Approval Blocked)</span>
+          <span>تعارض مع العائلة</span>
         </span>
       );
     }
@@ -139,10 +139,10 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
       return (
         <span
           data-testid="creative-slot-compliance-badge"
-          className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-100 px-2.5 py-0.5 text-caption font-bold text-emerald-800"
+          className="inline-flex items-center gap-1 rounded-full border border-brand-navy bg-brand-mint-tint px-2.5 py-0.5 text-caption font-bold text-brand-navy"
         >
           <CheckCircle2 className="size-3" />
-          <span>معتمد بقرار بشري (Manually Approved)</span>
+          <span>معتمد بقرار بشري</span>
         </span>
       );
     }
@@ -150,20 +150,20 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
       return (
         <span
           data-testid="creative-slot-compliance-badge"
-          className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-2.5 py-0.5 text-caption font-bold text-amber-800"
+          className="inline-flex items-center gap-1 rounded-full border border-brand-gold bg-brand-gold-tint px-2.5 py-0.5 text-caption font-bold text-brand-bronze"
         >
           <AlertTriangle className="size-3" />
-          <span>بانتظار التحقق البشري (Pending Explanation)</span>
+          <span>بانتظار التحقق البشري</span>
         </span>
       );
     }
     return (
       <span
         data-testid="creative-slot-compliance-badge"
-        className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-100 px-2.5 py-0.5 text-caption font-semibold text-emerald-800"
+        className="inline-flex items-center gap-1 rounded-full border border-brand-navy bg-brand-mint-tint px-2.5 py-0.5 text-caption font-semibold text-brand-navy"
       >
         <CheckCircle2 className="size-3" />
-        <span>عائلة مطابقة (Rule Evaluated)</span>
+        <span>عائلة مطابقة</span>
       </span>
     );
   };
@@ -240,21 +240,21 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
       {isStructuralMismatch && (
         <div
           data-testid="creative-slot-mismatch-alert"
-          className="mt-3 rounded-lg border border-rose-300 bg-rose-100/80 p-3 text-rose-950"
+          className="mt-3 rounded-lg border border-brand-navy bg-brand-coral-tint p-3 text-brand-navy"
         >
           <div className="flex items-start gap-2">
-            <AlertCircle className="size-4 text-rose-600 shrink-0 mt-0.5" />
+            <AlertCircle className="size-4 text-brand-navy shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <p className="font-bold text-caption text-rose-900">
-                تعارض مؤكد مع شروط العائلة (FAMILY_COMPLIANCE_MISMATCH):
+              <p className="font-bold text-caption text-brand-navy">
+                تعارض مؤكد مع شروط العائلة:
               </p>
-              <p className="text-caption text-rose-800 leading-prose">
+              <p className="text-caption text-brand-navy leading-prose">
                 {familyCompliance?.mismatchReason ||
                   findings.find((f) => f.code === "FAMILY_COMPLIANCE_MISMATCH")
                     ?.message ||
                   "محتوى السؤال لا يتطابق مع متطلبات العائلة المخصصة."}
               </p>
-              <p className="text-caption font-semibold text-rose-900 mt-1">
+              <p className="text-caption font-semibold text-brand-navy mt-1">
                 ⛔ الاعتماد وإنشاء المسودة محظوران؛ يلزم تعديل محتوى السؤال ليتطابق مع العائلة قبل الاعتماد.
               </p>
             </div>
@@ -265,15 +265,15 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
       {isUnverifiedPending && (
         <div
           data-testid="creative-slot-unverified-alert"
-          className="mt-3 rounded-lg border border-amber-300 bg-amber-100/70 p-3 text-amber-950"
+          className="mt-3 rounded-lg border border-brand-gold bg-brand-gold-tint p-3 text-brand-bronze"
         >
           <div className="flex items-start gap-2">
-            <HelpCircle className="size-4 text-amber-600 shrink-0 mt-0.5" />
+            <HelpCircle className="size-4 text-brand-bronze shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <p className="font-bold text-caption text-amber-900">
-                ما فيه فحص آلي لهذا النوع (FAMILY_COMPLIANCE_UNVERIFIED):
+              <p className="font-bold text-caption text-brand-bronze">
+                ما فيه فحص آلي لهذا النوع:
               </p>
-              <p className="text-caption text-amber-800 leading-prose">
+              <p className="text-caption text-brand-bronze leading-prose">
                 المحرك ما يقدر يتأكد لحاله إن السؤال من هذا النوع، فالحكم لك: لو شايفه يطابق النوع، اعتماده هو المراجعة.
               </p>
             </div>
@@ -284,17 +284,17 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
       {isManuallyResolved && (
         <div
           data-testid="creative-slot-resolution-box"
-          className="mt-3 rounded-lg border border-emerald-300 bg-emerald-100/60 p-3 text-emerald-950"
+          className="mt-3 rounded-lg border border-brand-navy bg-brand-mint-tint p-3 text-brand-navy"
         >
           <div className="flex items-start gap-2">
-            <CheckCircle2 className="size-4 text-emerald-600 shrink-0 mt-0.5" />
+            <CheckCircle2 className="size-4 text-brand-navy shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <p className="font-bold text-caption text-emerald-900">
+              <p className="font-bold text-caption text-brand-navy">
                 تم توثيق الامتثال بقرار بشري معتمد:
               </p>
-              <p className="text-caption text-emerald-800 leading-prose">
+              <p className="text-caption text-brand-navy leading-prose">
                 شرح المراجع:{" "}
-                <span className="font-medium text-emerald-950">
+                <span className="font-medium text-brand-navy">
                   {reviewDecision?.familyComplianceResolution
                     ?.reviewerExplanation ||
                     reviewDecision?.explanation ||
@@ -302,7 +302,7 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
                 </span>
               </p>
               {reviewDecision?.familyComplianceResolution?.resolvedAt && (
-                <p className="text-caption text-emerald-700">
+                <p className="text-caption text-brand-navy">
                   تاريخ التوثيق:{" "}
                   {String(
                     reviewDecision.familyComplianceResolution.resolvedAt,
@@ -315,7 +315,7 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
       )}
 
       {isCompliant && !isManuallyResolved && (
-        <p className="mt-2 text-caption text-emerald-800 font-medium">
+        <p className="mt-2 text-caption text-brand-navy font-medium">
           ✓ تم التحقق آليًا من تطابق السؤال مع قواعد العائلة القانونية المخصصة بنجاح.
         </p>
       )}
@@ -334,7 +334,7 @@ export function CreativeSlotInspector({ candidate }: CreativeSlotInspectorProps)
               </p>
             </div>
             <div>
-              <span className="text-muted-foreground">ملاءمة الميكانيكا:</span>
+              <span className="text-muted-foreground">ملاءمة المكانيكا:</span>
               <p
                 data-testid="creative-slot-mechanic-fit"
                 className="font-medium text-foreground mt-0.5"

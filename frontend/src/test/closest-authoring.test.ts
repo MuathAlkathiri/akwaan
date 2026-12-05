@@ -94,13 +94,14 @@ describe("the interaction mode new Closest content must choose", () => {
     expect(hasClosestSliderMode("")).toBe(false);
     expect(hasClosestSliderMode("legacy")).toBe(false);
     expect(hasClosestSliderMode("numeric-range")).toBe(true);
+    expect(hasClosestSliderMode("numeric-references")).toBe(true);
     expect(hasClosestSliderMode("between-anchors")).toBe(true);
   });
 
   it("refuses a new item with no mode, and one still calling itself legacy", () => {
-    expect(
-      findLocalFormProblems(newClosest(), { isNewItem: true }),
-    ).toContain(MODE_REQUIRED);
+    expect(findLocalFormProblems(newClosest(), { isNewItem: true })).toContain(
+      MODE_REQUIRED,
+    );
     const legacy = newClosest();
     legacy.answer.closestInteraction = "legacy";
     expect(findLocalFormProblems(legacy, { isNewItem: true })).toContain(
@@ -170,7 +171,11 @@ describe("the interaction mode new Closest content must choose", () => {
       worldId: "world-1",
       prompt: { ar: "كم عدد الأهداف؟" },
       compatibleChallengeTypeIds: ["closest-type"],
-      answerPayload: { mode: "closest", correctValue: 50, acceptedTolerance: 0 },
+      answerPayload: {
+        mode: "closest",
+        correctValue: 50,
+        acceptedTolerance: 0,
+      },
       status: "ready",
       isReusableAcrossSessions: false,
       readiness: { readiness: "ready", blockers: [], warnings: [] },
@@ -237,9 +242,8 @@ describe("the interaction mode new Closest content must choose", () => {
  */
 describe("the value a Closest slider starts on", () => {
   it("lands on the authored step grid, not on the raw midpoint", async () => {
-    const { seedClosestEstimate } = await import(
-      "@/features/live-game-session/components/closest-gameplay-panel"
-    );
+    const { seedClosestEstimate } =
+      await import("@/features/live-game-session/components/closest-gameplay-panel");
     const onStep = (value: number, slider: { min: number; step?: number }) => {
       if (!slider.step) return true;
       const steps = (value - slider.min) / slider.step;
@@ -263,9 +267,8 @@ describe("the value a Closest slider starts on", () => {
   });
 
   it("leaves an unstepped range on its exact midpoint", async () => {
-    const { seedClosestEstimate } = await import(
-      "@/features/live-game-session/components/closest-gameplay-panel"
-    );
+    const { seedClosestEstimate } =
+      await import("@/features/live-game-session/components/closest-gameplay-panel");
     expect(seedClosestEstimate({ min: 0, max: 1 })).toBe(0.5);
     // And a stepped range whose midpoint is already legal is left alone.
     expect(seedClosestEstimate({ min: 0, max: 100, step: 5 })).toBe(50);

@@ -9,6 +9,8 @@ import { useLiveSession } from "../../hooks/live-session-context";
 import { MatchStageRouter } from "../match-stage-router";
 import { matchErrorCopy } from "../match-error-copy";
 import { MatchShell } from "./match-shell";
+import { ConfirmationDialog } from "@/components/shared/confirmation-dialog";
+import { useExitGuard } from "../use-exit-guard";
 
 /**
  * The host's Match screen.
@@ -24,6 +26,9 @@ import { MatchShell } from "./match-shell";
  */
 export function MatchHostScreen() {
   const { snapshot, error, resync } = useLiveSession();
+  // Guarded while the Match is on screen. The error screen below offers its own
+  // way home, so Back is left alone there.
+  const exit = useExitGuard(!(error && !snapshot));
 
   if (!snapshot && error) {
     // The server's message names ids and is written in English for a log reader.
@@ -72,6 +77,17 @@ export function MatchHostScreen() {
 
   return (
     <MatchShell actor="controller">
+      {/* Back asks before it takes the shared screen away. */}
+      <ConfirmationDialog
+        open={exit.asking}
+        onOpenChange={(open) => (open ? undefined : exit.stay())}
+        title="تطلع من المباراة؟"
+        description="المباراة بتكمل، بس هالشاشة بتقفل وبتحتاج الرابط عشان ترجع لها."
+        confirmLabel="اطلع"
+        cancelLabel="ابقى"
+        destructive
+        onConfirm={exit.leave}
+      />
       {snapshot ? (
         <MatchStageRouter actor="controller" />
       ) : (

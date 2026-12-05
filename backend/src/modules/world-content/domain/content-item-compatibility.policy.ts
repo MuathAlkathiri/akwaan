@@ -1102,6 +1102,38 @@ export class ContentItemCompatibilityPolicy {
       );
     }
     if (slider.mode === 'numeric-range') {
+      const left =
+        typeof slider.leftAnchor === 'string' ? slider.leftAnchor.trim() : '';
+      const right =
+        typeof slider.rightAnchor === 'string' ? slider.rightAnchor.trim() : '';
+      if (
+        (left || right) &&
+        (!left ||
+          !right ||
+          left === right ||
+          left.length > 80 ||
+          right.length > 80)
+      )
+        issues.push(
+          issue(
+            'CLOSEST_SLIDER_ANCHORS_INVALID',
+            'Numeric references need two distinct labels of at most 80 characters',
+          ),
+        );
+      if (
+        left &&
+        right &&
+        typeof min === 'number' &&
+        typeof max === 'number' &&
+        typeof target === 'number' &&
+        !(min < target && target < max)
+      )
+        issues.push(
+          issue(
+            'CLOSEST_REFERENCE_TARGET_INVALID',
+            'The target must fall strictly between the two numeric references',
+          ),
+        );
       const displayFormat = slider.displayFormat;
       if (
         displayFormat !== undefined &&

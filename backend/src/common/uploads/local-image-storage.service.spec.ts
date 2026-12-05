@@ -79,6 +79,97 @@ describe('reading a stored asset back by its url', () => {
     ).toBeNull();
   });
 
+  it('reads a picture another instance wrote, from object storage', async () => {
+    // The composer needs bytes, not an address. A picture ingested on one
+    // machine and mirrored to the bucket must be readable on every instance,
+    // or a card imported from a laptop renders blank on the server.
+    const asked: string[] = [];
+    const service = new LocalImageStorageService(
+      { get: (key: string) => (key === 'UPLOADS_DIR' ? build().root : undefined) } as never,
+      {
+        enabled: true,
+        put: async () => undefined,
+        remove: async () => undefined,
+        publicUrl: () => undefined,
+        get: async (key: string) => {
+          asked.push(key);
+          return { bytes: Buffer.from('mirrored-bytes'), contentType: 'image/webp' };
+        },
+      } as never,
+    );
+
+    const read = await service.readByUrl(
+      '/uploads/engine-assets/fc-cards/engine-xyz.webp',
+    );
+
+    expect(read?.bytes.toString()).toBe('mirrored-bytes');
+    expect(asked).toEqual(['engine-assets/fc-cards/engine-xyz.webp']);
+  });
+
+  it('keeps the local file as the first answer and leaves the bucket alone', async () => {
+    const { root } = build();
+    let asked = 0;
+    const service = new LocalImageStorageService(
+      { get: (key: string) => (key === 'UPLOADS_DIR' ? root : undefined) } as never,
+      {
+        enabled: true,
+        put: async () => undefined,
+        remove: async () => undefined,
+        publicUrl: () => undefined,
+        get: async () => {
+          asked += 1;
+          return { bytes: Buffer.from('mirrored-bytes') };
+        },
+      } as never,
+    );
+
+    const read = await service.readByUrl(
+      '/uploads/engine-assets/content-items/engine-abc.png',
+    );
+
+    expect(read?.bytes.toString()).toBe('png-bytes');
+    expect(asked).toBe(0);
+  });
+
+  it('answers null when neither this instance nor the bucket has it', async () => {
+    const { root } = build();
+    const service = new LocalImageStorageService(
+      { get: (key: string) => (key === 'UPLOADS_DIR' ? root : undefined) } as never,
+      {
+        enabled: true,
+        put: async () => undefined,
+        remove: async () => undefined,
+        publicUrl: () => undefined,
+        get: async () => null,
+      } as never,
+    );
+    expect(
+      await service.readByUrl('/uploads/engine-assets/content-items/gone.png'),
+    ).toBeNull();
+  });
+
+  it('refuses a traversal path before the bucket is ever asked', async () => {
+    const { root } = build();
+    let asked = 0;
+    const service = new LocalImageStorageService(
+      { get: (key: string) => (key === 'UPLOADS_DIR' ? root : undefined) } as never,
+      {
+        enabled: true,
+        put: async () => undefined,
+        remove: async () => undefined,
+        publicUrl: () => undefined,
+        get: async () => {
+          asked += 1;
+          return { bytes: Buffer.from('never') };
+        },
+      } as never,
+    );
+
+    expect(await service.readByUrl('/uploads/../../etc/passwd')).toBeNull();
+    expect(await service.readByUrl('https://cdn.example.test/a.png')).toBeNull();
+    expect(asked).toBe(0);
+  });
+
   it('refuses anything that is not a stored asset path', async () => {
     const { service } = build();
     for (const url of [

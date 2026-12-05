@@ -254,6 +254,7 @@ export class TokensController {
       reason: movement.entry.reason,
       reference: movement.entry.reference,
       balanceAfter: movement.balanceAfter,
+      ...(movement.at ? { at: new Date(movement.at).toISOString() } : {}),
     }));
   }
 }

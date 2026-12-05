@@ -17,6 +17,8 @@ import { MediaRightsModule } from './modules/media-rights/media-rights.module';
 import { ContentEngineModule } from './modules/content-engine/content-engine.module';
 import { ScoringModule } from './modules/scoring/scoring.module';
 import { MatchModule } from './modules/match/match.module';
+import { AdminOverviewModule } from './modules/admin-overview/admin-overview.module';
+import { AdminAuditModule } from './modules/admin-audit/admin-audit.module';
 
 @Module({
   imports: [
@@ -39,6 +41,8 @@ import { MatchModule } from './modules/match/match.module';
     PaymentsModule,
     LiveGameSessionsModule,
     MatchModule,
+    AdminOverviewModule,
+    AdminAuditModule,
   ],
   controllers: [HealthController, ProxyDiagnosticsController],
 })

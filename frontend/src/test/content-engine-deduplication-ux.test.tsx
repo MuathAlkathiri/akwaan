@@ -179,7 +179,7 @@ describe("Content Engine Review Studio — Deduplication UX (Slice 2D)", () => {
 
     const evidenceContainer = await screen.findByTestId("deduplication-evidence-container");
     expect(evidenceContainer.textContent).toContain("item-cairo");
-    expect(evidenceContainer.textContent).toContain("محتوى جاهز معتمد (READY)");
+    expect(evidenceContainer.textContent).toContain("محتوى جاهز معتمد");
     expect(evidenceContainer.textContent).toContain("تطابق تام في المهمة المعرفية والإجابة الصحيحة");
     expect(evidenceContainer.textContent).toContain("رصد النظام تطابقاً مؤكداً");
   });

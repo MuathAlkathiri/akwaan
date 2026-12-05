@@ -8,6 +8,13 @@ import {
   FactVerificationResult,
   RetrievedFactEvidence,
 } from '../domain/fact-verification.types';
+import { FactEvidenceAssessorService } from './fact-evidence-assessor.service';
+
+/** Which candidate a verification is for: names its paid reads. */
+export interface FactVerificationContext {
+  jobId: string;
+  candidateId: string;
+}
 
 /** Factual verification is retrieval-backed and independent from quality. */
 @Injectable()
@@ -17,9 +24,19 @@ export class FactVerificationService {
     @Optional()
     @Inject(FACT_EVIDENCE_RETRIEVER)
     private readonly retriever?: FactEvidenceRetriever,
+    @Optional()
+    private readonly assessor?: FactEvidenceAssessorService,
   ) {}
 
-  async verify(claims: string[]): Promise<FactVerificationResult> {
+  /**
+   * With a context and an assessor, every retrieved source is read against
+   * the claim before it counts; without them sources stay `mentions`, and a
+   * claim can be UNSUPPORTED at best, as before.
+   */
+  async verify(
+    claims: string[],
+    context?: FactVerificationContext,
+  ): Promise<FactVerificationResult> {
     const normalized = [...new Set(claims.map((claim) => claim.trim()))].filter(
       Boolean,
     );
@@ -27,8 +44,10 @@ export class FactVerificationService {
       return { state: 'UNRESOLVED', claims: [], automaticAdvance: false };
     }
     const results: ClaimVerificationResult[] = [];
-    for (const claim of normalized.slice(0, this.maxClaims())) {
-      results.push(await this.verifyClaim(claim));
+    for (const [index, claim] of normalized
+      .slice(0, this.maxClaims())
+      .entries()) {
+      results.push(await this.verifyClaim(claim, context, index));
     }
     if (normalized.length > this.maxClaims()) {
       results.push({
@@ -47,7 +66,11 @@ export class FactVerificationService {
     };
   }
 
-  private async verifyClaim(claim: string): Promise<ClaimVerificationResult> {
+  private async verifyClaim(
+    claim: string,
+    context?: FactVerificationContext,
+    claimIndex = 0,
+  ): Promise<ClaimVerificationResult> {
     if (!this.retriever) {
       return {
         claim,
@@ -68,10 +91,23 @@ export class FactVerificationService {
           attempt,
           maxResults: this.maxResults(),
         });
+        // Each attempt may add up to maxResults sources it has not seen: a
+        // second search in other words is only worth making if what it finds
+        // can count (a first search of "X in <wrong game>" fills the cap with
+        // pages about the wrong game).
+        const seen = new Set(evidence.map((row) => row.url));
+        const fresh = rows
+          .filter((row) => this.isRetrievedEvidence(row) && !seen.has(row.url))
+          .slice(0, this.maxResults());
         evidence.push(
-          ...rows
-            .filter((row) => this.isRetrievedEvidence(row))
-            .slice(0, this.maxResults() - evidence.length),
+          ...(context && this.assessor?.isAvailable() && fresh.length
+            ? await this.assessor.assess({
+                jobId: context.jobId,
+                reservationKey: `${context.candidateId}:${claimIndex}:${attempt}`,
+                claim,
+                evidence: fresh,
+              })
+            : fresh),
         );
         if (
           evidence.some(
@@ -88,6 +124,19 @@ export class FactVerificationService {
     const contradicts = evidence.filter(
       (row) => row.relation === 'contradicts',
     );
+    const supporting = evidence.some((row) => row.relation === 'supports');
+    // Sources that disagree are a question for a person, not a verdict: a
+    // Black Ops Cold War weapon page "contradicted" that the Stoner 63 is in
+    // Black Ops while the Call of Duty Wiki said it is.
+    if (contradicts.length && supporting) {
+      return {
+        claim,
+        state: 'UNRESOLVED',
+        evidence,
+        attempts,
+        reason: 'RETRIEVED_EVIDENCE_CONFLICTS',
+      };
+    }
     if (contradicts.length) {
       return {
         claim,

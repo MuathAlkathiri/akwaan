@@ -51,6 +51,23 @@ export const ENGINE_LIVE_PROVIDER_ENABLED = 'ENGINE_LIVE_PROVIDER_ENABLED';
 export const ENGINE_EVIDENCE_RETRIEVAL_ENABLED =
   'ENGINE_EVIDENCE_RETRIEVAL_ENABLED';
 
+/**
+ * Which search the fact stage retrieves from, once retrieval is on: `wigolo`
+ * (the default, as before) or `brave` (the Brave web search, with the key the
+ * image search already uses). Measured 2026-12-04 on five Call of Duty claims:
+ * Wigolo returned Microsoft DirectX pages, an Apple forum and Google's home
+ * page, or nothing; Brave returned the Call of Duty Wiki and IGN pages that
+ * decide each claim.
+ */
+export const ENGINE_EVIDENCE_RETRIEVAL_PROVIDER =
+  'ENGINE_EVIDENCE_RETRIEVAL_PROVIDER';
+
+/**
+ * The model that reads retrieved sources against a claim. Falls back to the
+ * quality model; with neither, sources stay `mentions` and no claim advances.
+ */
+export const ENGINE_FACT_ASSESSMENT_MODEL = 'ENGINE_FACT_ASSESSMENT_MODEL';
+
 /** Feature flag. Absent or falsy means the engine is off. */
 export const CONTENT_ENGINE_ENABLED = 'CONTENT_ENGINE_ENABLED';
 
@@ -353,3 +370,14 @@ export class AmbiguousProviderOutcomeError extends Error {
     super(`Ambiguous provider outcome during ${stage}: ${causeMessage}`);
   }
 }
+
+/**
+ * The candidate statuses the review queue lists and a person can decide on.
+ * The media stage plans every one of them, so none reaches a reviewer without
+ * a media record.
+ */
+export const REVIEWABLE_PIPELINE_STATUSES = [
+  'awaiting_review',
+  'fact_blocked',
+  'screened_pass',
+] as const;

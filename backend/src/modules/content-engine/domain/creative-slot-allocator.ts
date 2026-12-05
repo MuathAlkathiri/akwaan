@@ -1,10 +1,13 @@
 import { createHash } from 'crypto';
 import { isComposedFamily } from './composed-visuals';
+import { canAuthorFamilyEvidence } from './media-requirements';
 import {
   CanonicalFamily,
   FamilyVariant,
+  FamilyEvidenceType,
   MechanicFitRating,
   isFamilyPausedFor,
+  isVariantPausedFor,
 } from './canonical-family.types';
 import {
   CreativePlannerError,
@@ -15,6 +18,17 @@ import {
   SlotAllocationInput,
   SlotGenerationMode,
 } from './creative-plan.types';
+
+function effectiveEvidenceType(
+  family: Partial<Pick<CanonicalFamily, 'evidenceType' | 'modality'>>,
+  variant?: FamilyVariant,
+): FamilyEvidenceType | undefined {
+  const declared = variant?.evidenceType ?? family.evidenceType;
+  if (declared) return declared;
+  return family.modality === 'image' || family.modality === 'audio'
+    ? family.modality
+    : undefined;
+}
 
 /**
  * Returns a deterministic pseudo-random number generator (sfc32)
@@ -373,6 +387,7 @@ export function allocateCreativeSlots(
   const eligibleFamilies: CanonicalFamily[] = [];
   const diagnostics: string[] = [];
   const pausedFamilyKeys: string[] = [];
+  const unsupportedEvidenceFamilyKeys: string[] = [];
   const fullFamilyKeys: string[] = [];
 
   for (const fam of allFamilies) {
@@ -386,6 +401,36 @@ export function allocateCreativeSlots(
     // Paused by product decision: still in the library, not drawn from.
     if (isFamilyPausedFor(fam, input.mechanicKey)) {
       pausedFamilyKeys.push(fam.familyKey);
+      continue;
+    }
+    if (
+      !fam.variants?.length &&
+      !canAuthorFamilyEvidence(effectiveEvidenceType(fam), input.mechanicKey)
+    ) {
+      unsupportedEvidenceFamilyKeys.push(fam.familyKey);
+      continue;
+    }
+    if (
+      fam.variants?.length &&
+      fam.variants.every((variant) =>
+        isVariantPausedFor(variant, input.mechanicKey),
+      )
+    ) {
+      pausedFamilyKeys.push(fam.familyKey);
+      continue;
+    }
+    if (
+      fam.variants?.length &&
+      fam.variants.every(
+        (variant) =>
+          isVariantPausedFor(variant, input.mechanicKey) ||
+          !canAuthorFamilyEvidence(
+            effectiveEvidenceType(fam, variant),
+            input.mechanicKey,
+          ),
+      )
+    ) {
+      unsupportedEvidenceFamilyKeys.push(fam.familyKey);
       continue;
     }
 
@@ -408,7 +453,7 @@ export function allocateCreativeSlots(
       input.coverage?.families?.[fam.familyKey]?.capacityIndicator
         ?.humanApprovedCount ??
       0;
-    if (approved >= familyCapacity(fam, config)) {
+    if (approved >= familyCapacity(fam, config, input.mechanicKey)) {
       fullFamilyKeys.push(fam.familyKey);
       continue;
     }
@@ -433,9 +478,12 @@ export function allocateCreativeSlots(
       'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC',
       pausedFamilyKeys.length
         ? `Every canonical family that fits mechanic "${input.mechanicKey}" in scope "${input.scopeKey}" is paused (${pausedFamilyKeys.join(', ')})`
-        : `No compatible canonical families found for mechanic "${input.mechanicKey}" in scope "${input.scopeKey}"`,
+        : unsupportedEvidenceFamilyKeys.length
+          ? `No compatible family has authorable evidence for mechanic "${input.mechanicKey}" in scope "${input.scopeKey}" (${unsupportedEvidenceFamilyKeys.join(', ')})`
+          : `No compatible canonical families found for mechanic "${input.mechanicKey}" in scope "${input.scopeKey}"`,
       {
         pausedFamilyKeys,
+        unsupportedEvidenceFamilyKeys,
         totalCatalogFamilies: input.catalog.families.length,
         mechanicKey: input.mechanicKey,
         scopeKey: input.scopeKey,
@@ -654,6 +702,7 @@ export function allocateCreativeSlots(
       variantsUsedInBatch[selectedWf.family.familyKey] ?? [],
       input.recent?.variantKeys?.[selectedWf.family.familyKey] ?? [],
       rng,
+      input.mechanicKey,
     );
     if (variant) {
       (variantsUsedInBatch[selectedWf.family.familyKey] ??= []).push(
@@ -666,6 +715,33 @@ export function allocateCreativeSlots(
       selectedWf.family.playerSolve?.trim() ||
       `Solve ${selectedWf.family.name} via ${selectedWf.family.modality || 'deductive reasoning'}`;
 
+    // Keep legacy slots byte-for-byte stable: only an explicit new contract is
+    // stamped. The existing familyModality fallback still governs old catalogs.
+    const evidenceType: FamilyEvidenceType | undefined =
+      variant?.evidenceType ?? selectedWf.family.evidenceType;
+    const imageAcquisition =
+      effectiveEvidenceType(selectedWf.family, variant) === 'image'
+        ? (variant?.imageAcquisition ?? selectedWf.family.imageAcquisition)
+        : undefined;
+    const imagePartCount =
+      effectiveEvidenceType(selectedWf.family, variant) === 'image'
+        ? (variant?.imagePartCount ?? selectedWf.family.imagePartCount)
+        : undefined;
+    const closestSliderMode =
+      input.mechanicKey === 'closest'
+        ? (variant?.closestSliderMode ?? selectedWf.family.closestSliderMode)
+        : undefined;
+    const sliderDirective =
+      closestSliderMode === 'numeric-references'
+        ? 'SLIDER: numeric-references. '
+        : input.mechanicKey === 'closest' &&
+            (closestSliderMode === 'between-anchors' ||
+              (closestSliderMode === undefined &&
+                variant &&
+                selectedWf.family.modality === 'position-estimation'))
+          ? 'SLIDER: between-anchors. '
+          : '';
+
     const creativeAngle = isComposedFamily(selectedWf.family.familyKey)
       ? 'DRAWN BY THE ENGINE — return the shortest valid placeholder for this slot; it is discarded.'
       : variant
@@ -674,14 +750,14 @@ export function allocateCreativeSlots(
             // the sentence is given, the subject is the only choice, and the
             // exploration nudge is withheld because there is nothing to stretch.
             `TEMPLATE «${variant.name}» [${variant.key}] — ${variant.brief} THE QUESTION IS FIXED. Write \`prompt\` as exactly «${variant.prompt}», word for word, with nothing added or removed. Your choice is the SUBJECT of the picture and the answer about it, never the wording.`
-          : `${selectedWf.family.modality === 'position-estimation' ? 'SLIDER: between-anchors. ' : ''}TEMPLATE «${variant.name}» [${variant.key}] — ${variant.brief}${
+          : `${sliderDirective}TEMPLATE «${variant.name}» [${variant.key}] — ${variant.brief}${
               mode === 'exploration'
                 ? ' Stretch it: a framing this template has not had yet.'
                 : ''
             }`
         : mode === 'exploitation'
-          ? `Core execution: Standard ${input.mechanicKey} interaction pattern emphasizing ${selectedWf.family.name} mechanics.`
-          : `Exploratory variation: Cognitive stretch within ${selectedWf.family.name}; introduce novel lateral framing or nuanced challenge.`;
+          ? `${sliderDirective}Core execution: Standard ${input.mechanicKey} interaction pattern emphasizing ${selectedWf.family.name} mechanics.`
+          : `${sliderDirective}Exploratory variation: Cognitive stretch within ${selectedWf.family.name}; introduce novel lateral framing or nuanced challenge.`;
 
     const selectionReason =
       mode === 'exploitation'
@@ -695,6 +771,10 @@ export function allocateCreativeSlots(
       ...(selectedWf.family.modality
         ? { familyModality: selectedWf.family.modality }
         : {}),
+      ...(evidenceType ? { evidenceType } : {}),
+      ...(imageAcquisition ? { imageAcquisition } : {}),
+      ...(imagePartCount ? { imagePartCount } : {}),
+      ...(closestSliderMode ? { closestSliderMode } : {}),
       mode,
       difficulty,
       cognitiveTask,
@@ -724,6 +804,11 @@ export function allocateCreativeSlots(
   if (pausedFamilyKeys.length > 0) {
     diagnostics.push(
       `FAMILIES_PAUSED: ${pausedFamilyKeys.length} fitting family(ies) not drawn from by product decision: ${pausedFamilyKeys.join(', ')}`,
+    );
+  }
+  if (unsupportedEvidenceFamilyKeys.length > 0) {
+    diagnostics.push(
+      `FAMILIES_UNSUPPORTED_EVIDENCE: ${unsupportedEvidenceFamilyKeys.join(', ')}`,
     );
   }
 
@@ -778,11 +863,22 @@ export function allocateCreativeSlots(
  * declares neither is drawn as it always was.
  */
 export function familyCapacity(
-  family: Pick<CanonicalFamily, 'capacity' | 'variants'>,
+  family: Pick<CanonicalFamily, 'capacity' | 'variants'> &
+    Partial<Pick<CanonicalFamily, 'evidenceType' | 'modality'>>,
   config: Pick<PlannerDiversityConfig, 'familyCapacityPerVariant'>,
+  mechanicKey?: string,
 ): number {
   if (family.capacity !== undefined) return family.capacity;
-  const variants = family.variants?.length ?? 0;
+  const variants = mechanicKey
+    ? (family.variants?.filter(
+        (variant) =>
+          !isVariantPausedFor(variant, mechanicKey) &&
+          canAuthorFamilyEvidence(
+            effectiveEvidenceType(family, variant),
+            mechanicKey,
+          ),
+      ).length ?? 0)
+    : (family.variants?.length ?? 0);
   return variants > 0
     ? variants * config.familyCapacityPerVariant
     : Number.POSITIVE_INFINITY;
@@ -797,8 +893,16 @@ function pickVariant(
   usedInBatch: readonly string[],
   usedRecently: readonly string[],
   rng: () => number,
+  mechanicKey: string,
 ): FamilyVariant | undefined {
-  const variants = family.variants ?? [];
+  const variants = (family.variants ?? []).filter(
+    (variant) =>
+      !isVariantPausedFor(variant, mechanicKey) &&
+      canAuthorFamilyEvidence(
+        effectiveEvidenceType(family, variant),
+        mechanicKey,
+      ),
+  );
   if (variants.length === 0) return undefined;
   const unusedHere = variants.filter(
     (variant) => !usedInBatch.includes(variant.key),

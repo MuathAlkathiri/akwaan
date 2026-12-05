@@ -1,0 +1,2976 @@
+{
+  "generated": "2026-12-04",
+  "note": "playStyles holds only PlayStyle+ entries (plus=true): EA card faces do not display normal PlayStyles, so an empty list is a fact about the card, not a missing field.",
+  "count": 95,
+  "cards": [
+    {
+      "cardId": "fc27:54050",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "54050",
+      "nationId": "14",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Rooney",
+      "rating": 90,
+      "position": "ST",
+      "altPositions": [
+        "CAM"
+      ],
+      "stats": {
+        "pac": 89,
+        "sho": 91,
+        "pas": 84,
+        "dri": 88,
+        "def": 59,
+        "phy": 88
+      },
+      "playStyles": [
+        {
+          "key": "lowdrivenshot",
+          "plus": true
+        }
+      ],
+      "skillMoves": 3,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:226359",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "226359",
+      "nationId": "70",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Sinclair",
+      "rating": 92,
+      "position": "ST",
+      "altPositions": [
+        "CAM"
+      ],
+      "stats": {
+        "pac": 83,
+        "sho": 93,
+        "pas": 86,
+        "dri": 90,
+        "def": 54,
+        "phy": 85
+      },
+      "playStyles": [
+        {
+          "key": "finesseshot",
+          "plus": true
+        }
+      ],
+      "skillMoves": 4,
+      "weakFoot": 5,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:275276",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "275276",
+      "nationId": "21",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Prinz",
+      "rating": 92,
+      "position": "ST",
+      "altPositions": [],
+      "stats": {
+        "pac": 84,
+        "sho": 92,
+        "pas": 80,
+        "dri": 85,
+        "def": 52,
+        "phy": 88
+      },
+      "playStyles": [
+        {
+          "key": "enforcer",
+          "plus": true
+        }
+      ],
+      "skillMoves": 3,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:254642",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "254642",
+      "nationId": "23",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Puskas",
+      "rating": 92,
+      "position": "ST",
+      "altPositions": [],
+      "stats": {
+        "pac": 90,
+        "sho": 94,
+        "pas": 89,
+        "dri": 91,
+        "def": 45,
+        "phy": 74
+      },
+      "playStyles": [
+        {
+          "key": "powershot",
+          "plus": true
+        }
+      ],
+      "skillMoves": 4,
+      "weakFoot": 3,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:190048",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "190048",
+      "nationId": "21",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Muller",
+      "rating": 92,
+      "position": "ST",
+      "altPositions": [],
+      "stats": {
+        "pac": 87,
+        "sho": 92,
+        "pas": 76,
+        "dri": 85,
+        "def": 44,
+        "phy": 74
+      },
+      "playStyles": [
+        {
+          "key": "finesseshot",
+          "plus": true
+        }
+      ],
+      "skillMoves": 4,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:41",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "41",
+      "nationId": "45",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Iniesta",
+      "rating": 92,
+      "position": "CM",
+      "altPositions": [
+        "LM",
+        "CAM",
+        "LW"
+      ],
+      "stats": {
+        "pac": 83,
+        "sho": 80,
+        "pas": 91,
+        "dri": 92,
+        "def": 62,
+        "phy": 68
+      },
+      "playStyles": [
+        {
+          "key": "incisivepass",
+          "plus": true
+        }
+      ],
+      "skillMoves": 4,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:230025",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "230025",
+      "nationId": "14",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Charlton",
+      "rating": 92,
+      "position": "CAM",
+      "altPositions": [
+        "CM",
+        "LM",
+        "LW"
+      ],
+      "stats": {
+        "pac": 90,
+        "sho": 91,
+        "pas": 87,
+        "dri": 91,
+        "def": 50,
+        "phy": 74
+      },
+      "playStyles": [
+        {
+          "key": "quickstep",
+          "plus": true
+        }
+      ],
+      "skillMoves": 4,
+      "weakFoot": 5,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:192181",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "192181",
+      "nationId": "34",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "van Basten",
+      "rating": 91,
+      "position": "ST",
+      "altPositions": [],
+      "stats": {
+        "pac": 85,
+        "sho": 93,
+        "pas": 76,
+        "dri": 89,
+        "def": 37,
+        "phy": 74
+      },
+      "playStyles": [
+        {
+          "key": "acrobatic",
+          "plus": true
+        }
+      ],
+      "skillMoves": 3,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:167135",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "167135",
+      "nationId": "54",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Carlos Alberto",
+      "rating": 91,
+      "position": "RB",
+      "altPositions": [
+        "CB"
+      ],
+      "stats": {
+        "pac": 89,
+        "sho": 64,
+        "pas": 82,
+        "dri": 84,
+        "def": 88,
+        "phy": 85
+      },
+      "playStyles": [
+        {
+          "key": "intercept",
+          "plus": true
+        }
+      ],
+      "skillMoves": 3,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:1625",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "1625",
+      "nationId": "18",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Henry",
+      "rating": 91,
+      "position": "ST",
+      "altPositions": [
+        "LM",
+        "LW"
+      ],
+      "stats": {
+        "pac": 93,
+        "sho": 90,
+        "pas": 84,
+        "dri": 90,
+        "def": 51,
+        "phy": 78
+      },
+      "playStyles": [
+        {
+          "key": "finesseshot",
+          "plus": true
+        }
+      ],
+      "skillMoves": 4,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:166691",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "166691",
+      "nationId": "54",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Zico",
+      "rating": 91,
+      "position": "CAM",
+      "altPositions": [
+        "CM"
+      ],
+      "stats": {
+        "pac": 89,
+        "sho": 92,
+        "pas": 91,
+        "dri": 91,
+        "def": 62,
+        "phy": 71
+      },
+      "playStyles": [
+        {
+          "key": "incisivepass",
+          "plus": true
+        }
+      ],
+      "skillMoves": 5,
+      "weakFoot": 5,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:227006",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "227006",
+      "nationId": "163",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Sawa",
+      "rating": 91,
+      "position": "CM",
+      "altPositions": [
+        "CAM"
+      ],
+      "stats": {
+        "pac": 84,
+        "sho": 87,
+        "pas": 91,
+        "dri": 91,
+        "def": 83,
+        "phy": 76
+      },
+      "playStyles": [
+        {
+          "key": "longballpass",
+          "plus": true
+        }
+      ],
+      "skillMoves": 4,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:41236",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "41236",
+      "nationId": "46",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Ibrahimovic",
+      "rating": 91,
+      "position": "ST",
+      "altPositions": [],
+      "stats": {
+        "pac": 84,
+        "sho": 93,
+        "pas": 82,
+        "dri": 90,
+        "def": 46,
+        "phy": 89
+      },
+      "playStyles": [
+        {
+          "key": "powershot",
+          "plus": true
+        }
+      ],
+      "skillMoves": 5,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:214100",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "214100",
+      "nationId": "34",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Gullit",
+      "rating": 91,
+      "position": "CAM",
+      "altPositions": [
+        "CB",
+        "CDM",
+        "CM"
+      ],
+      "stats": {
+        "pac": 86,
+        "sho": 88,
+        "pas": 89,
+        "dri": 87,
+        "def": 80,
+        "phy": 88
+      },
+      "playStyles": [
+        {
+          "key": "quickstep",
+          "plus": true
+        }
+      ],
+      "skillMoves": 4,
+      "weakFoot": 5,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:1114",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "1114",
+      "nationId": "27",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Baggio",
+      "rating": 91,
+      "position": "CAM",
+      "altPositions": [
+        "ST"
+      ],
+      "stats": {
+        "pac": 85,
+        "sho": 86,
+        "pas": 90,
+        "dri": 91,
+        "def": 38,
+        "phy": 65
+      },
+      "playStyles": [
+        {
+          "key": "technical",
+          "plus": true
+        }
+      ],
+      "skillMoves": 5,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:166906",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "166906",
+      "nationId": "27",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Baresi",
+      "rating": 91,
+      "position": "CB",
+      "altPositions": [],
+      "stats": {
+        "pac": 75,
+        "sho": 48,
+        "pas": 75,
+        "dri": 74,
+        "def": 94,
+        "phy": 83
+      },
+      "playStyles": [
+        {
+          "key": "intercept",
+          "plus": true
+        }
+      ],
+      "skillMoves": 2,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:226301",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "226301",
+      "nationId": "95",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Morgan",
+      "rating": 91,
+      "position": "ST",
+      "altPositions": [],
+      "stats": {
+        "pac": 93,
+        "sho": 90,
+        "pas": 80,
+        "dri": 90,
+        "def": 48,
+        "phy": 77
+      },
+      "playStyles": [
+        {
+          "key": "finesseshot",
+          "plus": true
+        }
+      ],
+      "skillMoves": 4,
+      "weakFoot": 4,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:242519",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "242519",
+      "nationId": "38",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Eusebio",
+      "rating": 91,
+      "position": "ST",
+      "altPositions": [],
+      "stats": {
+        "pac": 92,
+        "sho": 92,
+        "pas": 84,
+        "dri": 91,
+        "def": 44,
+        "phy": 77
+      },
+      "playStyles": [
+        {
+          "key": "lowdrivenshot",
+          "plus": true
+        }
+      ],
+      "skillMoves": 4,
+      "weakFoot": 5,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:5003",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "5003",
+      "nationId": "54",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Cafu",
+      "rating": 91,
+      "position": "RB",
+      "altPositions": [
+        "RM"
+      ],
+      "stats": {
+        "pac": 90,
+        "sho": 56,
+        "pas": 84,
+        "dri": 85,
+        "def": 88,
+        "phy": 83
+      },
+      "playStyles": [
+        {
+          "key": "relentless",
+          "plus": true
+        }
+      ],
+      "skillMoves": 4,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:10535",
+      "edition": "fc27",
+      "rarity": "icon",
+      "frameFile": "fc27/items/12.png",
+      "playerId": "10535",
+      "nationId": "45",
+      "leagueId": "2118",
+      "clubId": "112658",
+      "name": "Xavi",
+      "rating": 91,
+      "position": "CM",
+      "altPositions": [
+        "CDM",
+        "CAM"
+      ],
+      "stats": {
+        "pac": 80,
+        "sho": 78,
+        "pas": 92,
+        "dri": 91,
+        "def": 69,
+        "phy": 70
+      },
+      "playStyles": [
+        {
+          "key": "tikitaka",
+          "plus": true
+        }
+      ],
+      "skillMoves": 4,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:227203",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "227203",
+      "nationId": "45",
+      "leagueId": "2216",
+      "clubId": "132176",
+      "name": "Alexia Putellas",
+      "rating": 91,
+      "position": "CM",
+      "altPositions": [
+        "CAM",
+        "ST"
+      ],
+      "stats": {
+        "pac": 80,
+        "sho": 90,
+        "pas": 91,
+        "dri": 92,
+        "def": 72,
+        "phy": 75
+      },
+      "playStyles": [
+        {
+          "key": "incisivepass",
+          "plus": true
+        }
+      ],
+      "skillMoves": 5,
+      "weakFoot": 5,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:231747",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "231747",
+      "nationId": "18",
+      "leagueId": "53",
+      "clubId": "243",
+      "name": "Mbappe",
+      "rating": 91,
+      "position": "ST",
+      "altPositions": [
+        "LW"
+      ],
+      "stats": {
+        "pac": 96,
+        "sho": 91,
+        "pas": 80,
+        "dri": 92,
+        "def": 29,
+        "phy": 76
+      },
+      "playStyles": [
+        {
+          "key": "quickstep",
+          "plus": true
+        }
+      ],
+      "skillMoves": 5,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:239085",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "239085",
+      "nationId": "36",
+      "leagueId": "13",
+      "clubId": "10",
+      "name": "Haaland",
+      "rating": 91,
+      "position": "ST",
+      "altPositions": [],
+      "stats": {
+        "pac": 87,
+        "sho": 92,
+        "pas": 71,
+        "dri": 80,
+        "def": 47,
+        "phy": 89
+      },
+      "playStyles": [
+        {
+          "key": "lowdrivenshot",
+          "plus": true
+        }
+      ],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:250789",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "250789",
+      "nationId": "18",
+      "leagueId": "16",
+      "clubId": "65",
+      "name": "Bakwa",
+      "rating": 76,
+      "position": "RM",
+      "altPositions": [
+        "RW"
+      ],
+      "stats": {
+        "pac": 87,
+        "sho": 72,
+        "pas": 72,
+        "dri": 77,
+        "def": 30,
+        "phy": 64
+      },
+      "playStyles": [],
+      "skillMoves": 4,
+      "weakFoot": 2,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:247361",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "247361",
+      "nationId": "95",
+      "leagueId": "13",
+      "clubId": "8",
+      "name": "Aaronson",
+      "rating": 76,
+      "position": "RW",
+      "altPositions": [
+        "RM",
+        "CM",
+        "CAM"
+      ],
+      "stats": {
+        "pac": 78,
+        "sho": 71,
+        "pas": 74,
+        "dri": 77,
+        "def": 60,
+        "phy": 62
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:246791",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "246791",
+      "nationId": "26",
+      "leagueId": "14",
+      "clubId": "19",
+      "name": "Solomon",
+      "rating": 76,
+      "position": "LM",
+      "altPositions": [
+        "LW"
+      ],
+      "stats": {
+        "pac": 84,
+        "sho": 72,
+        "pas": 72,
+        "dri": 79,
+        "def": 43,
+        "phy": 41
+      },
+      "playStyles": [],
+      "skillMoves": 4,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:244591",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "244591",
+      "nationId": "14",
+      "leagueId": "13",
+      "clubId": "8",
+      "name": "Bogle",
+      "rating": 76,
+      "position": "RB",
+      "altPositions": [
+        "RM"
+      ],
+      "stats": {
+        "pac": 77,
+        "sho": 56,
+        "pas": 70,
+        "dri": 75,
+        "def": 71,
+        "phy": 72
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:243669",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "243669",
+      "nationId": "14",
+      "leagueId": "13",
+      "clubId": "1925",
+      "name": "Anthony",
+      "rating": 76,
+      "position": "LM",
+      "altPositions": [
+        "RM",
+        "RW",
+        "LW"
+      ],
+      "stats": {
+        "pac": 78,
+        "sho": 72,
+        "pas": 70,
+        "dri": 76,
+        "def": 39,
+        "phy": 67
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:243282",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "243282",
+      "nationId": "14",
+      "leagueId": "13",
+      "clubId": "1799",
+      "name": "McNeil",
+      "rating": 76,
+      "position": "RM",
+      "altPositions": [
+        "LM",
+        "CAM"
+      ],
+      "stats": {
+        "pac": 67,
+        "sho": 76,
+        "pas": 77,
+        "dri": 77,
+        "def": 55,
+        "phy": 65
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 2,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:243134",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "243134",
+      "nationId": "7",
+      "leagueId": "14",
+      "clubId": "1796",
+      "name": "Ramazani",
+      "rating": 76,
+      "position": "LW",
+      "altPositions": [
+        "RM",
+        "LM",
+        "RW"
+      ],
+      "stats": {
+        "pac": 91,
+        "sho": 70,
+        "pas": 69,
+        "dri": 79,
+        "def": 41,
+        "phy": 65
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:242619",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "242619",
+      "nationId": "126",
+      "leagueId": "13",
+      "clubId": "1799",
+      "name": "Doucoure",
+      "rating": 76,
+      "position": "CDM",
+      "altPositions": [
+        "CM"
+      ],
+      "stats": {
+        "pac": 54,
+        "sho": 55,
+        "pas": 72,
+        "dri": 74,
+        "def": 74,
+        "phy": 70
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:242578",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "242578",
+      "nationId": "18",
+      "leagueId": "31",
+      "clubId": "48",
+      "name": "Badiashile",
+      "rating": 76,
+      "position": "CB",
+      "altPositions": [],
+      "stats": {
+        "pac": 59,
+        "sho": 45,
+        "pas": 64,
+        "dri": 62,
+        "def": 76,
+        "phy": 74
+      },
+      "playStyles": [],
+      "skillMoves": 2,
+      "weakFoot": 2,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:239360",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "239360",
+      "nationId": "34",
+      "leagueId": "13",
+      "clubId": "1808",
+      "name": "Struijk",
+      "rating": 76,
+      "position": "CB",
+      "altPositions": [],
+      "stats": {
+        "pac": 60,
+        "sho": 46,
+        "pas": 61,
+        "dri": 64,
+        "def": 76,
+        "phy": 79
+      },
+      "playStyles": [],
+      "skillMoves": 2,
+      "weakFoot": 4,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:237522",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "237522",
+      "nationId": "45",
+      "leagueId": "13",
+      "clubId": "144",
+      "name": "Jorge Cuenca",
+      "rating": 76,
+      "position": "CB",
+      "altPositions": [],
+      "stats": {
+        "pac": 60,
+        "sho": 37,
+        "pas": 60,
+        "dri": 60,
+        "def": 77,
+        "phy": 73
+      },
+      "playStyles": [],
+      "skillMoves": 2,
+      "weakFoot": 3,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:237329",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "237329",
+      "nationId": "14",
+      "leagueId": "13",
+      "clubId": "13",
+      "name": "Willock",
+      "rating": 76,
+      "position": "CM",
+      "altPositions": [
+        "CAM"
+      ],
+      "stats": {
+        "pac": 75,
+        "sho": 72,
+        "pas": 74,
+        "dri": 78,
+        "def": 72,
+        "phy": 68
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:237161",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "237161",
+      "nationId": "14",
+      "leagueId": "13",
+      "clubId": "8",
+      "name": "Longstaff",
+      "rating": 76,
+      "position": "CM",
+      "altPositions": [
+        "CDM"
+      ],
+      "stats": {
+        "pac": 55,
+        "sho": 69,
+        "pas": 77,
+        "dri": 73,
+        "def": 72,
+        "phy": 67
+      },
+      "playStyles": [],
+      "skillMoves": 2,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:236764",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "236764",
+      "nationId": "163",
+      "leagueId": "13",
+      "clubId": "8",
+      "name": "Tanaka",
+      "rating": 76,
+      "position": "CM",
+      "altPositions": [
+        "CDM"
+      ],
+      "stats": {
+        "pac": 67,
+        "sho": 70,
+        "pas": 74,
+        "dri": 77,
+        "def": 72,
+        "phy": 68
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:232223",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "232223",
+      "nationId": "22",
+      "leagueId": "13",
+      "clubId": "9",
+      "name": "Tsimikas",
+      "rating": 76,
+      "position": "LB",
+      "altPositions": [
+        "LM"
+      ],
+      "stats": {
+        "pac": 78,
+        "sho": 56,
+        "pas": 73,
+        "dri": 73,
+        "def": 74,
+        "phy": 72
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:231554",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "231554",
+      "nationId": "14",
+      "leagueId": "13",
+      "clubId": "8",
+      "name": "Justin",
+      "rating": 76,
+      "position": "RB",
+      "altPositions": [
+        "CB",
+        "LB"
+      ],
+      "stats": {
+        "pac": 75,
+        "sho": 53,
+        "pas": 70,
+        "dri": 72,
+        "def": 73,
+        "phy": 72
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:230084",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "230084",
+      "nationId": "21",
+      "leagueId": "13",
+      "clubId": "8",
+      "name": "Nmecha",
+      "rating": 76,
+      "position": "ST",
+      "altPositions": [],
+      "stats": {
+        "pac": 77,
+        "sho": 76,
+        "pas": 66,
+        "dri": 73,
+        "def": 40,
+        "phy": 74
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:224494",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "224494",
+      "nationId": "82",
+      "leagueId": "13",
+      "clubId": "1925",
+      "name": "Henry",
+      "rating": 76,
+      "position": "LB",
+      "altPositions": [
+        "LM"
+      ],
+      "stats": {
+        "pac": 80,
+        "sho": 45,
+        "pas": 66,
+        "dri": 75,
+        "def": 74,
+        "phy": 62
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 2,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:220196",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "220196",
+      "nationId": "50",
+      "leagueId": "13",
+      "clubId": "1943",
+      "name": "Brooks",
+      "rating": 76,
+      "position": "RM",
+      "altPositions": [
+        "RW"
+      ],
+      "stats": {
+        "pac": 70,
+        "sho": 71,
+        "pas": 77,
+        "dri": 78,
+        "def": 49,
+        "phy": 57
+      },
+      "playStyles": [],
+      "skillMoves": 4,
+      "weakFoot": 3,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:213991",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "213991",
+      "nationId": "56",
+      "leagueId": "13",
+      "clubId": "1799",
+      "name": "Lerma",
+      "rating": 76,
+      "position": "CDM",
+      "altPositions": [
+        "CB",
+        "CM"
+      ],
+      "stats": {
+        "pac": 66,
+        "sho": 70,
+        "pas": 69,
+        "dri": 73,
+        "def": 76,
+        "phy": 76
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:212118",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "212118",
+      "nationId": "14",
+      "leagueId": "13",
+      "clubId": "1800",
+      "name": "Grimes",
+      "rating": 76,
+      "position": "CDM",
+      "altPositions": [
+        "CM"
+      ],
+      "stats": {
+        "pac": 56,
+        "sho": 61,
+        "pas": 77,
+        "dri": 75,
+        "def": 70,
+        "phy": 71
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 4,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:207599",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "207599",
+      "nationId": "14",
+      "leagueId": "13",
+      "clubId": "7",
+      "name": "Keane",
+      "rating": 76,
+      "position": "CB",
+      "altPositions": [],
+      "stats": {
+        "pac": 42,
+        "sho": 58,
+        "pas": 62,
+        "dri": 59,
+        "def": 77,
+        "phy": 76
+      },
+      "playStyles": [],
+      "skillMoves": 2,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:196978",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "196978",
+      "nationId": "14",
+      "leagueId": "13",
+      "clubId": "1925",
+      "name": "Wilson",
+      "rating": 76,
+      "position": "ST",
+      "altPositions": [],
+      "stats": {
+        "pac": 65,
+        "sho": 78,
+        "pas": 66,
+        "dri": 75,
+        "def": 42,
+        "phy": 62
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:76624",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "76624",
+      "nationId": "54",
+      "leagueId": "13",
+      "clubId": "10",
+      "name": "Vitor Reis",
+      "rating": 76,
+      "position": "CB",
+      "altPositions": [],
+      "stats": {
+        "pac": 73,
+        "sho": 33,
+        "pas": 60,
+        "dri": 68,
+        "def": 76,
+        "phy": 75
+      },
+      "playStyles": [],
+      "skillMoves": 2,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:74133",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "74133",
+      "nationId": "18",
+      "leagueId": "13",
+      "clubId": "1799",
+      "name": "Canvot",
+      "rating": 76,
+      "position": "CB",
+      "altPositions": [],
+      "stats": {
+        "pac": 75,
+        "sho": 32,
+        "pas": 62,
+        "dri": 68,
+        "def": 76,
+        "phy": 76
+      },
+      "playStyles": [],
+      "skillMoves": 2,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:70571",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "70571",
+      "nationId": "54",
+      "leagueId": "13",
+      "clubId": "144",
+      "name": "Kevin",
+      "rating": 76,
+      "position": "LM",
+      "altPositions": [
+        "LW"
+      ],
+      "stats": {
+        "pac": 82,
+        "sho": 70,
+        "pas": 70,
+        "dri": 82,
+        "def": 33,
+        "phy": 58
+      },
+      "playStyles": [],
+      "skillMoves": 4,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:271266",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "271266",
+      "nationId": "34",
+      "leagueId": "10",
+      "clubId": "246",
+      "name": "Read",
+      "rating": 76,
+      "position": "RB",
+      "altPositions": [
+        "RM"
+      ],
+      "stats": {
+        "pac": 79,
+        "sho": 56,
+        "pas": 70,
+        "dri": 73,
+        "def": 71,
+        "phy": 75
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:270633",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "270633",
+      "nationId": "34",
+      "leagueId": "10",
+      "clubId": "247",
+      "name": "Flamingo",
+      "rating": 76,
+      "position": "CB",
+      "altPositions": [],
+      "stats": {
+        "pac": 61,
+        "sho": 63,
+        "pas": 66,
+        "dri": 67,
+        "def": 75,
+        "phy": 78
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:266237",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "266237",
+      "nationId": "4",
+      "leagueId": "10",
+      "clubId": "247",
+      "name": "Wanner",
+      "rating": 76,
+      "position": "CAM",
+      "altPositions": [
+        "CDM",
+        "RM",
+        "CM"
+      ],
+      "stats": {
+        "pac": 72,
+        "sho": 66,
+        "pas": 74,
+        "dri": 77,
+        "def": 57,
+        "phy": 66
+      },
+      "playStyles": [],
+      "skillMoves": 4,
+      "weakFoot": 3,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:263603",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "263603",
+      "nationId": "129",
+      "leagueId": "10",
+      "clubId": "246",
+      "name": "Targhalline",
+      "rating": 76,
+      "position": "CDM",
+      "altPositions": [
+        "CM"
+      ],
+      "stats": {
+        "pac": 64,
+        "sho": 64,
+        "pas": 72,
+        "dri": 76,
+        "def": 74,
+        "phy": 68
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:262580",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "262580",
+      "nationId": "10",
+      "leagueId": "10",
+      "clubId": "1910",
+      "name": "Nejasmic",
+      "rating": 76,
+      "position": "CDM",
+      "altPositions": [
+        "CM"
+      ],
+      "stats": {
+        "pac": 60,
+        "sho": 49,
+        "pas": 65,
+        "dri": 69,
+        "def": 71,
+        "phy": 78
+      },
+      "playStyles": [],
+      "skillMoves": 2,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:262311",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "262311",
+      "nationId": "34",
+      "leagueId": "10",
+      "clubId": "1908",
+      "name": "van Rooij",
+      "rating": 76,
+      "position": "RB",
+      "altPositions": [
+        "CM"
+      ],
+      "stats": {
+        "pac": 87,
+        "sho": 51,
+        "pas": 68,
+        "dri": 71,
+        "def": 69,
+        "phy": 77
+      },
+      "playStyles": [],
+      "skillMoves": 2,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:260521",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "260521",
+      "nationId": "195",
+      "leagueId": "10",
+      "clubId": "246",
+      "name": "Bos",
+      "rating": 76,
+      "position": "LB",
+      "altPositions": [
+        "LM",
+        "LW"
+      ],
+      "stats": {
+        "pac": 90,
+        "sho": 65,
+        "pas": 68,
+        "dri": 75,
+        "def": 69,
+        "phy": 80
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 4,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:256325",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "256325",
+      "nationId": "10",
+      "leagueId": "31",
+      "clubId": "115841",
+      "name": "Sutalo",
+      "rating": 76,
+      "position": "CB",
+      "altPositions": [],
+      "stats": {
+        "pac": 72,
+        "sho": 32,
+        "pas": 63,
+        "dri": 71,
+        "def": 75,
+        "phy": 78
+      },
+      "playStyles": [],
+      "skillMoves": 2,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:241854",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "241854",
+      "nationId": "34",
+      "leagueId": "10",
+      "clubId": "1910",
+      "name": "Schuurs",
+      "rating": 76,
+      "position": "CB",
+      "altPositions": [],
+      "stats": {
+        "pac": 68,
+        "sho": 64,
+        "pas": 71,
+        "dri": 66,
+        "def": 78,
+        "phy": 68
+      },
+      "playStyles": [],
+      "skillMoves": 2,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:236593",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "236593",
+      "nationId": "34",
+      "leagueId": "10",
+      "clubId": "1906",
+      "name": "Stengs",
+      "rating": 76,
+      "position": "CAM",
+      "altPositions": [
+        "CDM",
+        "RM",
+        "CM"
+      ],
+      "stats": {
+        "pac": 64,
+        "sho": 68,
+        "pas": 77,
+        "dri": 77,
+        "def": 50,
+        "phy": 67
+      },
+      "playStyles": [],
+      "skillMoves": 4,
+      "weakFoot": 3,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:233152",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "233152",
+      "nationId": "163",
+      "leagueId": "19",
+      "clubId": "23",
+      "name": "Itakura",
+      "rating": 76,
+      "position": "CB",
+      "altPositions": [
+        "CDM",
+        "CM"
+      ],
+      "stats": {
+        "pac": 65,
+        "sho": 56,
+        "pas": 62,
+        "dri": 73,
+        "def": 76,
+        "phy": 75
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:203483",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "203483",
+      "nationId": "34",
+      "leagueId": "10",
+      "clubId": "245",
+      "name": "Klaassen",
+      "rating": 76,
+      "position": "CM",
+      "altPositions": [
+        "CDM"
+      ],
+      "stats": {
+        "pac": 41,
+        "sho": 77,
+        "pas": 72,
+        "dri": 70,
+        "def": 74,
+        "phy": 75
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:200260",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "200260",
+      "nationId": "34",
+      "leagueId": "10",
+      "clubId": "245",
+      "name": "Berghuis",
+      "rating": 76,
+      "position": "RW",
+      "altPositions": [
+        "RM",
+        "CM",
+        "CAM"
+      ],
+      "stats": {
+        "pac": 62,
+        "sho": 75,
+        "pas": 84,
+        "dri": 76,
+        "def": 42,
+        "phy": 66
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 2,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:271032",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "271032",
+      "nationId": "7",
+      "leagueId": "4",
+      "clubId": "673",
+      "name": "Smets",
+      "rating": 76,
+      "position": "CB",
+      "altPositions": [],
+      "stats": {
+        "pac": 63,
+        "sho": 33,
+        "pas": 69,
+        "dri": 67,
+        "def": 77,
+        "phy": 75
+      },
+      "playStyles": [],
+      "skillMoves": 2,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:268611",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "268611",
+      "nationId": "57",
+      "leagueId": "4",
+      "clubId": "231",
+      "name": "Ordonez",
+      "rating": 76,
+      "position": "CB",
+      "altPositions": [],
+      "stats": {
+        "pac": 72,
+        "sho": 26,
+        "pas": 55,
+        "dri": 57,
+        "def": 75,
+        "phy": 80
+      },
+      "playStyles": [],
+      "skillMoves": 2,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:260570",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "260570",
+      "nationId": "7",
+      "leagueId": "20",
+      "clubId": "160",
+      "name": "Steuckers",
+      "rating": 76,
+      "position": "RM",
+      "altPositions": [
+        "RW"
+      ],
+      "stats": {
+        "pac": 68,
+        "sho": 74,
+        "pas": 77,
+        "dri": 75,
+        "def": 40,
+        "phy": 67
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:235661",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "235661",
+      "nationId": "48",
+      "leagueId": "4",
+      "clubId": "681",
+      "name": "Haspolat",
+      "rating": 76,
+      "position": "CDM",
+      "altPositions": [
+        "CM"
+      ],
+      "stats": {
+        "pac": 60,
+        "sho": 56,
+        "pas": 73,
+        "dri": 72,
+        "def": 70,
+        "phy": 71
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:232905",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "232905",
+      "nationId": "163",
+      "leagueId": "4",
+      "clubId": "673",
+      "name": "Ito",
+      "rating": 76,
+      "position": "RM",
+      "altPositions": [
+        "LM",
+        "RW",
+        "LW"
+      ],
+      "stats": {
+        "pac": 86,
+        "sho": 69,
+        "pas": 72,
+        "dri": 76,
+        "def": 58,
+        "phy": 70
+      },
+      "playStyles": [],
+      "skillMoves": 4,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:224252",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "224252",
+      "nationId": "21",
+      "leagueId": "4",
+      "clubId": "670",
+      "name": "Pflucke",
+      "rating": 76,
+      "position": "RM",
+      "altPositions": [
+        "CM",
+        "LM",
+        "CAM"
+      ],
+      "stats": {
+        "pac": 78,
+        "sho": 67,
+        "pas": 74,
+        "dri": 78,
+        "def": 51,
+        "phy": 54
+      },
+      "playStyles": [],
+      "skillMoves": 4,
+      "weakFoot": 3,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc27:205369",
+      "edition": "fc27",
+      "rarity": "gold-rare",
+      "frameFile": "fc27/items/1_3.png",
+      "playerId": "205369",
+      "nationId": "7",
+      "leagueId": "4",
+      "clubId": "2014",
+      "name": "Schoofs",
+      "rating": 76,
+      "position": "CM",
+      "altPositions": [
+        "CDM",
+        "CAM"
+      ],
+      "stats": {
+        "pac": 47,
+        "sho": 72,
+        "pas": 76,
+        "dri": 74,
+        "def": 67,
+        "phy": 69
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 4,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc27/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:188545",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "188545",
+      "nationId": "37",
+      "leagueId": "53",
+      "clubId": "241",
+      "name": "Lewandowski",
+      "rating": 88,
+      "position": "ST",
+      "altPositions": [],
+      "stats": {
+        "pac": 74,
+        "sho": 89,
+        "pas": 79,
+        "dri": 85,
+        "def": 44,
+        "phy": 84
+      },
+      "playStyles": [
+        {
+          "key": "chipshot",
+          "plus": true
+        }
+      ],
+      "skillMoves": 4,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:231478",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "231478",
+      "nationId": "52",
+      "leagueId": "31",
+      "clubId": "131682",
+      "name": "Martinez",
+      "rating": 88,
+      "position": "ST",
+      "altPositions": [],
+      "stats": {
+        "pac": 81,
+        "sho": 88,
+        "pas": 75,
+        "dri": 84,
+        "def": 51,
+        "phy": 83
+      },
+      "playStyles": [
+        {
+          "key": "gamechanger",
+          "plus": true
+        }
+      ],
+      "skillMoves": 4,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:233731",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "233731",
+      "nationId": "46",
+      "leagueId": "13",
+      "clubId": "9",
+      "name": "Isak",
+      "rating": 88,
+      "position": "ST",
+      "altPositions": [],
+      "stats": {
+        "pac": 83,
+        "sho": 89,
+        "pas": 73,
+        "dri": 85,
+        "def": 39,
+        "phy": 76
+      },
+      "playStyles": [
+        {
+          "key": "finesseshot",
+          "plus": true
+        }
+      ],
+      "skillMoves": 4,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:232999",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "232999",
+      "nationId": "95",
+      "leagueId": "13",
+      "clubId": "1943",
+      "name": "Adams",
+      "rating": 79,
+      "position": "CDM",
+      "altPositions": [
+        "CM"
+      ],
+      "stats": {
+        "pac": 79,
+        "sho": 56,
+        "pas": 71,
+        "dri": 75,
+        "def": 79,
+        "phy": 75
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:248695",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "248695",
+      "nationId": "18",
+      "leagueId": "13",
+      "clubId": "5",
+      "name": "Fofana",
+      "rating": 79,
+      "position": "CB",
+      "altPositions": [],
+      "stats": {
+        "pac": 74,
+        "sho": 41,
+        "pas": 62,
+        "dri": 71,
+        "def": 80,
+        "phy": 78
+      },
+      "playStyles": [],
+      "skillMoves": 2,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:259307",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "259307",
+      "nationId": "18",
+      "leagueId": "13",
+      "clubId": "5",
+      "name": "Gusto",
+      "rating": 79,
+      "position": "RB",
+      "altPositions": [
+        "RM"
+      ],
+      "stats": {
+        "pac": 84,
+        "sho": 45,
+        "pas": 75,
+        "dri": 78,
+        "def": 73,
+        "phy": 74
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:248799",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "248799",
+      "nationId": "195",
+      "leagueId": "2216",
+      "clubId": "10",
+      "name": "Fowler",
+      "rating": 79,
+      "position": "RW",
+      "altPositions": [
+        "RM",
+        "ST",
+        "LW"
+      ],
+      "stats": {
+        "pac": 80,
+        "sho": 77,
+        "pas": 73,
+        "dri": 81,
+        "def": 47,
+        "phy": 62
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 5,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:246606",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "246606",
+      "nationId": "45",
+      "leagueId": "53",
+      "clubId": "243",
+      "name": "Fran Garcia",
+      "rating": 79,
+      "position": "LB",
+      "altPositions": [
+        "LM"
+      ],
+      "stats": {
+        "pac": 89,
+        "sho": 50,
+        "pas": 70,
+        "dri": 78,
+        "def": 72,
+        "phy": 71
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:176580",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "176580",
+      "nationId": "60",
+      "leagueId": "39",
+      "clubId": "112893",
+      "name": "Suarez",
+      "rating": 79,
+      "position": "ST",
+      "altPositions": [
+        "CAM"
+      ],
+      "stats": {
+        "pac": 53,
+        "sho": 82,
+        "pas": 74,
+        "dri": 76,
+        "def": 41,
+        "phy": 75
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:210021",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "210021",
+      "nationId": "21",
+      "leagueId": "39",
+      "clubId": "114162",
+      "name": "Mukhtar",
+      "rating": 79,
+      "position": "CAM",
+      "altPositions": [
+        "ST"
+      ],
+      "stats": {
+        "pac": 82,
+        "sho": 73,
+        "pas": 77,
+        "dri": 80,
+        "def": 44,
+        "phy": 62
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 5,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:233084",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "233084",
+      "nationId": "52",
+      "leagueId": "53",
+      "clubId": "240",
+      "name": "Molina",
+      "rating": 79,
+      "position": "RB",
+      "altPositions": [
+        "RM"
+      ],
+      "stats": {
+        "pac": 82,
+        "sho": 67,
+        "pas": 73,
+        "dri": 76,
+        "def": 75,
+        "phy": 71
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:251421",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "251421",
+      "nationId": "50",
+      "leagueId": "13",
+      "clubId": "1799",
+      "name": "Johnson",
+      "rating": 79,
+      "position": "RW",
+      "altPositions": [
+        "RM"
+      ],
+      "stats": {
+        "pac": 86,
+        "sho": 76,
+        "pas": 72,
+        "dri": 78,
+        "def": 43,
+        "phy": 59
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:273018",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "273018",
+      "nationId": "54",
+      "leagueId": "13",
+      "clubId": "5",
+      "name": "Andrey Santos",
+      "rating": 80,
+      "position": "CM",
+      "altPositions": [
+        "CDM"
+      ],
+      "stats": {
+        "pac": 74,
+        "sho": 69,
+        "pas": 74,
+        "dri": 78,
+        "def": 77,
+        "phy": 80
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:246420",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "246420",
+      "nationId": "7",
+      "leagueId": "13",
+      "clubId": "10",
+      "name": "Doku",
+      "rating": 80,
+      "position": "LW",
+      "altPositions": [
+        "LM",
+        "RW"
+      ],
+      "stats": {
+        "pac": 91,
+        "sho": 71,
+        "pas": 72,
+        "dri": 87,
+        "def": 32,
+        "phy": 68
+      },
+      "playStyles": [
+        {
+          "key": "rapid",
+          "plus": true
+        }
+      ],
+      "skillMoves": 4,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:238616",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "238616",
+      "nationId": "38",
+      "leagueId": "13",
+      "clubId": "5",
+      "name": "Pedro Neto",
+      "rating": 80,
+      "position": "RM",
+      "altPositions": [
+        "LM",
+        "RW",
+        "ST"
+      ],
+      "stats": {
+        "pac": 91,
+        "sho": 76,
+        "pas": 74,
+        "dri": 82,
+        "def": 40,
+        "phy": 68
+      },
+      "playStyles": [],
+      "skillMoves": 4,
+      "weakFoot": 4,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:247791",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "247791",
+      "nationId": "21",
+      "leagueId": "2216",
+      "clubId": "10",
+      "name": "Lohmann",
+      "rating": 80,
+      "position": "RM",
+      "altPositions": [
+        "CAM",
+        "RW"
+      ],
+      "stats": {
+        "pac": 74,
+        "sho": 76,
+        "pas": 78,
+        "dri": 82,
+        "def": 70,
+        "phy": 81
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:267234",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "267234",
+      "nationId": "54",
+      "leagueId": "2216",
+      "clubId": "10",
+      "name": "Kerolin Nicoli",
+      "rating": 80,
+      "position": "RM",
+      "altPositions": [
+        "RW",
+        "ST"
+      ],
+      "stats": {
+        "pac": 81,
+        "sho": 74,
+        "pas": 76,
+        "dri": 81,
+        "def": 42,
+        "phy": 75
+      },
+      "playStyles": [],
+      "skillMoves": 4,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:268889",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "268889",
+      "nationId": "45",
+      "leagueId": "53",
+      "clubId": "243",
+      "name": "Alvaro Carreras",
+      "rating": 80,
+      "position": "LB",
+      "altPositions": [
+        "LM"
+      ],
+      "stats": {
+        "pac": 85,
+        "sho": 65,
+        "pas": 75,
+        "dri": 79,
+        "def": 73,
+        "phy": 80
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 4,
+      "foot": "L",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:227067",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "227067",
+      "nationId": "27",
+      "leagueId": "2236",
+      "clubId": "45",
+      "name": "Rosucci",
+      "rating": 79,
+      "position": "CB",
+      "altPositions": [
+        "CM"
+      ],
+      "stats": {
+        "pac": 71,
+        "sho": 68,
+        "pas": 79,
+        "dri": 78,
+        "def": 80,
+        "phy": 76
+      },
+      "playStyles": [],
+      "skillMoves": 2,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:262092",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "262092",
+      "nationId": "21",
+      "leagueId": "2236",
+      "clubId": "45",
+      "name": "Krumbiegel",
+      "rating": 79,
+      "position": "LM",
+      "altPositions": [
+        "RM",
+        "LW"
+      ],
+      "stats": {
+        "pac": 84,
+        "sho": 72,
+        "pas": 74,
+        "dri": 78,
+        "def": 61,
+        "phy": 72
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:266937",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "266937",
+      "nationId": "27",
+      "leagueId": "2236",
+      "clubId": "45",
+      "name": "Lenzini",
+      "rating": 79,
+      "position": "CB",
+      "altPositions": [],
+      "stats": {
+        "pac": 74,
+        "sho": 47,
+        "pas": 71,
+        "dri": 68,
+        "def": 79,
+        "phy": 77
+      },
+      "playStyles": [],
+      "skillMoves": 2,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:272010",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "272010",
+      "nationId": "47",
+      "leagueId": "2236",
+      "clubId": "45",
+      "name": "Calligaris",
+      "rating": 79,
+      "position": "CB",
+      "altPositions": [],
+      "stats": {
+        "pac": 79,
+        "sho": 59,
+        "pas": 72,
+        "dri": 75,
+        "def": 80,
+        "phy": 80
+      },
+      "playStyles": [],
+      "skillMoves": 2,
+      "weakFoot": 4,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:250723",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "250723",
+      "nationId": "18",
+      "leagueId": "31",
+      "clubId": "52",
+      "name": "Kone",
+      "rating": 79,
+      "position": "CM",
+      "altPositions": [],
+      "stats": {
+        "pac": 74,
+        "sho": 74,
+        "pas": 75,
+        "dri": 81,
+        "def": 74,
+        "phy": 82
+      },
+      "playStyles": [],
+      "skillMoves": 4,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:277954",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "277954",
+      "nationId": "48",
+      "leagueId": "31",
+      "clubId": "45",
+      "name": "Yildiz",
+      "rating": 79,
+      "position": "CAM",
+      "altPositions": [
+        "CM",
+        "LM",
+        "LW"
+      ],
+      "stats": {
+        "pac": 84,
+        "sho": 78,
+        "pas": 74,
+        "dri": 83,
+        "def": 35,
+        "phy": 66
+      },
+      "playStyles": [],
+      "skillMoves": 4,
+      "weakFoot": 5,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:253124",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "253124",
+      "nationId": "38",
+      "leagueId": "13",
+      "clubId": "10",
+      "name": "Matheus Nunes",
+      "rating": 79,
+      "position": "RB",
+      "altPositions": [
+        "RM",
+        "CM"
+      ],
+      "stats": {
+        "pac": 85,
+        "sho": 70,
+        "pas": 76,
+        "dri": 79,
+        "def": 73,
+        "phy": 76
+      },
+      "playStyles": [],
+      "skillMoves": 3,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    },
+    {
+      "cardId": "fc26:254022",
+      "edition": "fc26",
+      "rarity": "gold-rare",
+      "frameFile": "fc26/items/gold-rare.png",
+      "playerId": "254022",
+      "nationId": "21",
+      "leagueId": "13",
+      "clubId": "13",
+      "name": "Woltemade",
+      "rating": 79,
+      "position": "ST",
+      "altPositions": [
+        "CAM"
+      ],
+      "stats": {
+        "pac": 67,
+        "sho": 78,
+        "pas": 65,
+        "dri": 79,
+        "def": 41,
+        "phy": 74
+      },
+      "playStyles": [],
+      "skillMoves": 4,
+      "weakFoot": 3,
+      "foot": "R",
+      "source": "https://www.futwiz.com/en/fc26/players",
+      "readAt": "2026-12-04"
+    }
+  ]
+}

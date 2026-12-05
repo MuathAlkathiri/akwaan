@@ -82,7 +82,7 @@ async function main(): Promise<void> {
         })
       : [];
 
-    console.log(`\nالخادم: ${uri.split('/')[2] ?? '—'}`);
+    console.log(`\nالخادم: ${(uri.split('/')[2] ?? '—').split('@').pop()}`);
     console.log(`القاعدة: ${db.databaseName}`);
     console.log(`\n«مين أقرب» بلا مدى سلايدر: ${doomed.length}`);
     console.log(`  منها ظهر في مباراة: ${exposed.length}`);

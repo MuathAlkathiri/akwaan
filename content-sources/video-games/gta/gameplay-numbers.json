@@ -1,0 +1,3806 @@
+{
+ "dataset": "gameplay-numbers",
+ "scope": "video-games/gta",
+ "family": "مين أقرب (gameplay-numbers)",
+ "variants": [
+  "vehicle-price",
+  "vehicle-performance",
+  "world-measure"
+ ],
+ "generated": "2026-12-04",
+ "note": "Prices are base GTA Online store prices as listed on the retrieval date (Rockstar changes prices and sales; re-check before long-term use). verified = two independent sources agree on value (and store where both name one); single = one source; disputed = sources disagree. Only verified records are usable as answers. subject_ar is null where no common Arabic form is known to the Data role (not guessed).",
+ "counts": [
+  {
+   "game": "GTA III",
+   "metric": "max_wanted_stars",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "GTA III",
+   "metric": "radio_stations",
+   "confidence": "single",
+   "n": 1
+  },
+  {
+   "game": "GTA III",
+   "metric": "story_missions",
+   "confidence": "single",
+   "n": 1
+  },
+  {
+   "game": "GTA IV",
+   "metric": "max_wanted_stars",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "GTA IV",
+   "metric": "story_missions",
+   "confidence": "single",
+   "n": 1
+  },
+  {
+   "game": "GTA Online",
+   "metric": "max_wanted_stars",
+   "confidence": "single",
+   "n": 1
+  },
+  {
+   "game": "GTA Online",
+   "metric": "store_price",
+   "confidence": "disputed",
+   "n": 1
+  },
+  {
+   "game": "GTA Online",
+   "metric": "store_price",
+   "confidence": "verified",
+   "n": 81
+  },
+  {
+   "game": "GTA Online",
+   "metric": "top_speed_measured",
+   "confidence": "single",
+   "n": 79
+  },
+  {
+   "game": "GTA San Andreas",
+   "metric": "story_missions",
+   "confidence": "single",
+   "n": 1
+  },
+  {
+   "game": "GTA V",
+   "metric": "max_wanted_stars",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "GTA V",
+   "metric": "playable_protagonists",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "GTA V",
+   "metric": "story_missions",
+   "confidence": "single",
+   "n": 1
+  },
+  {
+   "game": "GTA Vice City",
+   "metric": "max_wanted_stars",
+   "confidence": "verified",
+   "n": 1
+  },
+  {
+   "game": "GTA Vice City",
+   "metric": "radio_stations",
+   "confidence": "single",
+   "n": 1
+  },
+  {
+   "game": "GTA Vice City",
+   "metric": "story_missions",
+   "confidence": "single",
+   "n": 1
+  }
+ ],
+ "records": [
+  {
+   "game": "GTA Online",
+   "subject_en": "Pariah",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 1420000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); wiki also lists other prices (other game / trade / variant) which are ignored",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Pariah"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/ocelot-pariah"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Pariah",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 136.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Pariah: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/ocelot-pariah"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Tempesta",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 1329000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Tempesta"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-tempesta"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Tempesta",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 121.5,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Tempesta: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-tempesta"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Comet S2",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 1878000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Comet_S2"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/comet-s2"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Comet S2",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 122.5,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Comet S2: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/comet-s2"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Emerus",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 2750000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Emerus"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/emerus"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Emerus",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 126.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Emerus: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/emerus"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Krieger",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 2875000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Krieger"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/krieger"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Krieger",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 128.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Krieger: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/krieger"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Torero",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 998000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Torero"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-torero"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Torero",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 116.5,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Torero: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-torero"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Ignus",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 2765000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Ignus"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/ignus"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Ignus",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 125.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Ignus: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/ignus"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Zorrusso",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 1925000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Zorrusso"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/zorrusso"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Zorrusso",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 125.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Zorrusso: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/zorrusso"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Penetrator",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 880000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Penetrator"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/ocelot-penetrator"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Penetrator",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 123.25,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Penetrator: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/ocelot-penetrator"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "9F",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 120000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); wiki also lists other prices (other game / trade / variant) which are ignored",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/9F"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/obey-9f"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "9F",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 121.25,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. 9F: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/obey-9f"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Rapid GT",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 132000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Rapid_GT"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dewbauchee-rapid-gt"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Rapid GT",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 120.5,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Rapid GT: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dewbauchee-rapid-gt"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Pigalle",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 400000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Currently unavailable»); GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Pigalle"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/lampadati-pigalle"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Pigalle",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 121.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Pigalle: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/lampadati-pigalle"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Lectro",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 997500,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Lectro"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/principe-lectro"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Lectro",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 109.25,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Lectro: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/principe-lectro"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "PCJ 600",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 9000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Can be stolen / found»); wiki also lists other prices (other game / trade / variant) which are ignored; GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/PCJ_600"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/shitzu-pcj-600"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "PCJ 600",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 106.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. PCJ 600: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/shitzu-pcj-600"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Double T",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 12000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Double_T"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dinka-double-t"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Double T",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 118.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Double-T: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dinka-double-t"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Esskey",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 264000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Currently unavailable»); GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Esskey"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-esskey"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Esskey",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 112.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Esskey: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-esskey"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Thrust",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 75000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Currently unavailable»)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Thrust"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dinka-thrust"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Thrust",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 118.25,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Thrust: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dinka-thrust"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Vindicator",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 630000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Vindicator"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dinka-vindicator"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Vindicator",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 121.25,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Vindicator: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dinka-vindicator"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Shotaro",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 2225000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Shotaro"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/nagasaki-shotaro"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Shotaro",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 123.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Shotaro: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/nagasaki-shotaro"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Granger",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 35000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Can be stolen / found»); GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Granger"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/declasse-granger"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Granger",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 102.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Granger: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/declasse-granger"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Rebel",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 22000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Can be stolen / found»); GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Rebel"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/karin-rebel"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Rebel",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 101.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Rebel: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/karin-rebel"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Bodhi",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 25000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Can be stolen / found»)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Bodhi"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/canis-bodhi"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Bodhi",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 99.5,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Bodhi: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/canis-bodhi"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Sandking XL",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 45000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Can be stolen / found»)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Sandking_XL"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/vapid-sandking-xl"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Sandking XL",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 99.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Sandking XL: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/vapid-sandking-xl"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Bison",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 30000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Can be stolen / found»)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Bison"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/bravado-bison"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Bison",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 99.5,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Bison: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/bravado-bison"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Caracara",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 1775000,
+   "unit": "USD (in-game $)",
+   "store": "Warstock Cache & Carry",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Caracara"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/vapid-caracara"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Caracara",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 100.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Caracara: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/vapid-caracara"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Jackal",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 60000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Can be stolen / found»); GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Jackal"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/ocelot-jackal"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Jackal",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 114.5,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Jackal: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/ocelot-jackal"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Windsor",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 845000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); wiki also lists other prices (other game / trade / variant) which are ignored",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Windsor"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/enus-windsor"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Windsor",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 118.5,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Windsor: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/enus-windsor"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Felon",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 90000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Can be stolen / found»); wiki also lists other prices (other game / trade / variant) which are ignored; GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Felon"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/lampadati-felon"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Felon",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 114.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Felon: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/lampadati-felon"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "F620",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 80000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Can be stolen / found»); GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/F620"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/ocelot-f620"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "F620",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 118.25,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. F620: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/ocelot-f620"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Exemplar",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 205000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Currently unavailable»); wiki also lists other prices (other game / trade / variant) which are ignored; GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Exemplar"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dewbauchee-exemplar"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Exemplar",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 117.5,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Exemplar: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dewbauchee-exemplar"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Cognoscenti Cabrio",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 185000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Currently unavailable»); wiki also lists other prices (other game / trade / variant) which are ignored; GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Cognoscenti_Cabrio"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/enus-cognoscenti-cabrio"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Cognoscenti Cabrio",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 112.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Cognoscenti Cabrio: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/enus-cognoscenti-cabrio"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Prairie",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 25000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Can be stolen / found»); GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Prairie"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/bollokan-prairie"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Prairie",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 104.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Prairie: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/bollokan-prairie"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Chino",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 225000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); wiki also lists other prices (other game / trade / variant) which are ignored",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Chino"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/vapid-chino"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Chino",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 94.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Chino: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/vapid-chino"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Hermes",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 535000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Hermes"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/albany-hermes"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Hermes",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 115.5,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Hermes: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/albany-hermes"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Hustler",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 625000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Currently unavailable»); GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Hustler"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/vapid-hustler"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Hustler",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 120.5,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Hustler: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/vapid-hustler"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Rat-Truck",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 37500,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Rat-Truck"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/bravado-rat-truck"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Rat-Truck",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 106.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Rat-Truck: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/bravado-rat-truck"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Coquette",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 138000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Coquette"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/invetero-coquette"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Coquette",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 120.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Coquette: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/invetero-coquette"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Adder",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 1000000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Adder"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/truffade-adder"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Adder",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 126.25,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Adder: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/truffade-adder"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Zentorno",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 725000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Zentorno"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-zentorno"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Zentorno",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 122.25,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Zentorno: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-zentorno"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "T20",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 2200000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/T20"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/progen-t20"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "T20",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 122.5,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. T20: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/progen-t20"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Osiris",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 1950000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Osiris"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-osiris"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Osiris",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 122.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Osiris: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-osiris"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Infernus",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 440000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); wiki also lists other prices (other game / trade / variant) which are ignored",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Infernus"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-infernus"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Infernus",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 118.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Infernus: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-infernus"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Elegy RH8",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 95000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Elegy_RH8"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/annis-elegy-rh8"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Elegy RH8",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 118.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Elegy RH8: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/annis-elegy-rh8"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Jester",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 240000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Currently unavailable»); wiki also lists other prices (other game / trade / variant) which are ignored; GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Jester"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dinka-jester"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Jester",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 119.5,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Jester: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dinka-jester"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Oppressor",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 2750000,
+   "unit": "USD (in-game $)",
+   "store": "Warstock Cache & Carry",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Oppressor"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-oppressor"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Oppressor",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 140.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Oppressor: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-oppressor"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Hydra",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 3990000,
+   "unit": "USD (in-game $)",
+   "store": "Warstock Cache & Carry",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); wiki also lists other prices (other game / trade / variant) which are ignored",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Hydra"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/mammoth-hydra"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Hydra",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 209.25,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Hydra: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/mammoth-hydra"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Insurgent",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 897750,
+   "unit": "USD (in-game $)",
+   "store": "Warstock Cache & Carry",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Insurgent"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/hvy-insurgent"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Insurgent",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 98.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Insurgent: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/hvy-insurgent"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Savage",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 2593500,
+   "unit": "USD (in-game $)",
+   "store": "Warstock Cache & Carry",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Savage"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/savage"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Savage",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 144.5,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Savage: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/savage"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Annihilator",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 1825000,
+   "unit": "USD (in-game $)",
+   "store": "Elitás Travel",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Annihilator"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/western-company-annihilator"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Annihilator",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 115.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Annihilator: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/western-company-annihilator"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Seashark",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 16899,
+   "unit": "USD (in-game $)",
+   "store": "DockTease",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Seashark"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/speedophile-seashark"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Seashark",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 67.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Seashark: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/speedophile-seashark"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Luxor",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 1625000,
+   "unit": "USD (in-game $)",
+   "store": "Elitás Travel",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); wiki also lists other prices (other game / trade / variant) which are ignored",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Luxor"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/buckingham-luxor"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Luxor",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 159.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Luxor: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/buckingham-luxor"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Shamal",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 1150000,
+   "unit": "USD (in-game $)",
+   "store": "Elitás Travel",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Shamal"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/buckingham-shamal"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Shamal",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 159.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Shamal: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/buckingham-shamal"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Vestra",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 950000,
+   "unit": "USD (in-game $)",
+   "store": "Elitás Travel",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Vestra"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/buckingham-vestra"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Vestra",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 163.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Vestra: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/buckingham-vestra"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Hakuchou",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 82000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Hakuchou"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/shitzu-hakuchou"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Hakuchou",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 134.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Hakuchou: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/shitzu-hakuchou"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Akuma",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 9000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Akuma"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dinka-akuma"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Akuma",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 121.25,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Akuma: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dinka-akuma"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Dominator",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 35000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Can be stolen / found»); wiki also lists other prices (other game / trade / variant) which are ignored",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Dominator"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/vapid-dominator"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Dominator",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 120.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Dominator: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/vapid-dominator"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Gauntlet",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 32000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Can be stolen / found»); wiki also lists other prices (other game / trade / variant) which are ignored",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Gauntlet"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/bravado-gauntlet"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Gauntlet",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 114.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Gauntlet: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/bravado-gauntlet"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Bullet",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 155000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); wiki also lists other prices (other game / trade / variant) which are ignored",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Bullet"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/vapid-bullet"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Bullet",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 119.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Bullet: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/vapid-bullet"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Vacca",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 240000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); wiki also lists other prices (other game / trade / variant) which are ignored",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Vacca"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-vacca"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Vacca",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 120.5,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Vacca: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-vacca"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Voltic",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 150000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Currently unavailable»); GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Voltic"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/coil-voltic"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Voltic",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 106.25,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Voltic: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/coil-voltic"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Massacro",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 275000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Massacro"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dewbauchee-massacro"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Massacro",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 122.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Massacro: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dewbauchee-massacro"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Futo",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 9000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Can be stolen / found»)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Futo"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/karin-futo"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Futo",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 119.5,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Futo: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/karin-futo"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "P-996 LAZER",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 6500000,
+   "unit": "USD (in-game $)",
+   "store": "Warstock Cache & Carry",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/P-996_LAZER"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/jobuilt-p-996-lazer"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "P-996 LAZER",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 195.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. P-996 LAZER: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/jobuilt-p-996-lazer"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Duster",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 275000,
+   "unit": "USD (in-game $)",
+   "store": "Elitás Travel",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Duster"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/western-company-duster"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Duster",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 144.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Duster: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/western-company-duster"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Tampa",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 375000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Tampa"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/declasse-tampa"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Tampa",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 105.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Tampa: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/declasse-tampa"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Panto",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 85000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Panto"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/benefactor-panto"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Panto",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 100.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Panto: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/benefactor-panto"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Issi",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 18000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Can be stolen / found»); wiki also lists other prices (other game / trade / variant) which are ignored",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Issi"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/weeny-issi"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Issi",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 105.5,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Issi: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/weeny-issi"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Monroe",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 490000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Monroe"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-monroe"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Monroe",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 123.25,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Monroe: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-monroe"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Seven-70",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 695000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Seven-70"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dewbauchee-seven-70"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Seven-70",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 124.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Seven-70: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dewbauchee-seven-70"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Reaper",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 1595000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Reaper"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-reaper"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Reaper",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 122.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Reaper: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/pegassi-reaper"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "FMJ",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 1750000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/FMJ"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/vapid-fmj"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "FMJ",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 125.5,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. FMJ: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/vapid-fmj"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Feltzer",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 145000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); wiki also lists other prices (other game / trade / variant) which are ignored; GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Feltzer"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/benefactor-feltzer"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Feltzer",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 120.25,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Feltzer: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/benefactor-feltzer"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Carbon RS",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 40000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Carbon_RS"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/nagasaki-carbon-rs"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Carbon RS",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 124.25,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Carbon RS: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/nagasaki-carbon-rs"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Vader",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 9000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Can be stolen / found»); wiki also lists other prices (other game / trade / variant) which are ignored; GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Vader"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/shitzu-vader"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Vader",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 107.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Vader: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/shitzu-vader"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Marquis",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 413990,
+   "unit": "USD (in-game $)",
+   "store": "DockTease",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); wiki also lists other prices (other game / trade / variant) which are ignored",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Marquis"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dinka-marquis"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Marquis",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 26.25,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Marquis: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/dinka-marquis"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Dune Buggy",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 20000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Can be stolen / found»); GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Dune_Buggy"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/bf-dune-buggy"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Dune Buggy",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 101.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Dune Buggy: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/bf-dune-buggy"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Bifta",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 75000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); store named by GTA Wiki only (GTABase lists «Currently unavailable»); wiki also lists other prices (other game / trade / variant) which are ignored; GTA Wiki says no longer available at this store",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Bifta"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/bf-bifta"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Bifta",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 107.75,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Bifta: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/bf-bifta"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Valkyrie",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 3790500,
+   "unit": "USD (in-game $)",
+   "store": "Warstock Cache & Carry",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Valkyrie"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/buckingham-valkyrie"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Valkyrie",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 145.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Valkyrie: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/buckingham-valkyrie"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Buzzard Attack Chopper",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 1750000,
+   "unit": "USD (in-game $)",
+   "store": "Warstock Cache & Carry",
+   "note": "Base store price in GTA Online (not trade price, sale or upgrade); wiki also lists other prices (other game / trade / variant) which are ignored; GTABase lists it as «Nagasaki Buzzard Attack Chopper» (same vehicle, one record)",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Buzzard_Attack_Chopper"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/nagasaki-buzzard-attack-chopper"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Buzzard Attack Chopper",
+   "subject_ar": null,
+   "metric": "top_speed_measured",
+   "value": 145.0,
+   "unit": "mph",
+   "store": null,
+   "note": "Measured in-game, fully upgraded, per GTABase (The actual Top Speed & Lap Time have been accurately tested by Broughy with the vehicle fully upgraded. Buzzard Attack Chopper: GTA V Statistics). Not the stat-bar or game-file figure.",
+   "sources": [
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/nagasaki-buzzard-attack-chopper"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Bravado Banshee (hardtop)",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 105000,
+   "unit": "USD (in-game $)",
+   "store": "Legendary Motorsport",
+   "note": "Base store price in GTA Online for the hardtop Banshee. The topless variant is $126,000 per GTA Wiki; ask for the hardtop only.",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Banshee_(HD_Universe)"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/bravado-banshee"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Maibatsu Sanchez",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 8000,
+   "unit": "USD (in-game $)",
+   "store": "Southern San Andreas Super Autos",
+   "note": "Both sources give $8,000 for GTA Online; the store name comes from GTA Wiki only (GTABase lists «Can be stolen / found»). The GTA San Andreas export price is also $8,000 — do not mix games.",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Sanchez"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/maibatsu-sanchez"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "Karin Sultan",
+   "subject_ar": null,
+   "metric": "store_price",
+   "value": 12000,
+   "unit": "USD (in-game $)",
+   "store": null,
+   "note": "Both sources give $12,000 but disagree on where: GTA Wiki ties it to Benny's Original Motor Works (Enhanced Edition), GTABase says «Can be stolen / found». No store can be named, so not usable for a question that names a store.",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom) infobox",
+     "url": "https://gta.fandom.com/wiki/Sultan_(HD_Universe)"
+    },
+    {
+     "name": "GTABase",
+     "url": "https://www.gtabase.com/grand-theft-auto-v/vehicles/karin-sultan"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "disputed"
+  },
+  {
+   "game": "GTA III",
+   "subject_en": "GTA III",
+   "subject_ar": null,
+   "metric": "max_wanted_stars",
+   "value": 6,
+   "unit": "stars",
+   "store": null,
+   "note": "Maximum wanted level in the star scale; both sources state it explicitly.",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom)",
+     "url": "https://gta.fandom.com/wiki/Wanted_Level_in_GTA_III"
+    },
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_III"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Vice City",
+   "subject_en": "GTA Vice City",
+   "subject_ar": null,
+   "metric": "max_wanted_stars",
+   "value": 6,
+   "unit": "stars",
+   "store": null,
+   "note": "Maximum wanted level in the star scale; both sources state it explicitly.",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom)",
+     "url": "https://gta.fandom.com/wiki/Wanted_Level_in_GTA_Vice_City"
+    },
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Vice_City"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA IV",
+   "subject_en": "GTA IV",
+   "subject_ar": null,
+   "metric": "max_wanted_stars",
+   "value": 6,
+   "unit": "stars",
+   "store": null,
+   "note": "Maximum wanted level in the star scale; both sources state it explicitly.",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom)",
+     "url": "https://gta.fandom.com/wiki/Wanted_Level_in_GTA_IV"
+    },
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA V",
+   "subject_en": "GTA V",
+   "subject_ar": null,
+   "metric": "max_wanted_stars",
+   "value": 5,
+   "unit": "stars",
+   "store": null,
+   "note": "Maximum wanted level in the star scale; both sources state it explicitly.",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom)",
+     "url": "https://gta.fandom.com/wiki/Wanted_Level_in_GTA_V"
+    },
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA Online",
+   "subject_en": "GTA Online",
+   "subject_ar": null,
+   "metric": "max_wanted_stars",
+   "value": 5,
+   "unit": "stars",
+   "store": null,
+   "note": "Wikipedia does not state it for Online.",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom)",
+     "url": "https://gta.fandom.com/wiki/Wanted_Level_in_GTA_Online"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA V",
+   "subject_en": "GTA V",
+   "subject_ar": null,
+   "metric": "playable_protagonists",
+   "value": 3,
+   "unit": "protagonists",
+   "store": null,
+   "note": "Michael De Santa, Trevor Philips, Franklin Clinton.",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom)",
+     "url": "https://gta.fandom.com/wiki/Grand_Theft_Auto_V"
+    },
+    {
+     "name": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "verified"
+  },
+  {
+   "game": "GTA III",
+   "subject_en": "GTA III",
+   "subject_ar": null,
+   "metric": "story_missions",
+   "value": 50,
+   "unit": "missions",
+   "store": null,
+   "note": "Only the GTA Wiki mission list states a total; no independent second source found (Wikipedia does not give one). Not usable as verified. Counting conventions differ (e.g. whether cutscene-only or opening entries count).",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom)",
+     "url": "https://gta.fandom.com/wiki/Missions_in_GTA_III"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Vice City",
+   "subject_en": "GTA Vice City",
+   "subject_ar": null,
+   "metric": "story_missions",
+   "value": 38,
+   "unit": "missions",
+   "store": null,
+   "note": "Only the GTA Wiki mission list states a total; no independent second source found (Wikipedia does not give one). Not usable as verified. Counting conventions differ (e.g. whether cutscene-only or opening entries count).",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom)",
+     "url": "https://gta.fandom.com/wiki/Missions_in_GTA_Vice_City"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA San Andreas",
+   "subject_en": "GTA San Andreas",
+   "subject_ar": null,
+   "metric": "story_missions",
+   "value": 101,
+   "unit": "missions",
+   "store": null,
+   "note": "Only the GTA Wiki mission list states a total; no independent second source found (Wikipedia does not give one). Not usable as verified. Counting conventions differ (e.g. whether cutscene-only or opening entries count).",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom)",
+     "url": "https://gta.fandom.com/wiki/Missions_in_GTA_San_Andreas"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA IV",
+   "subject_en": "GTA IV",
+   "subject_ar": null,
+   "metric": "story_missions",
+   "value": 88,
+   "unit": "missions",
+   "store": null,
+   "note": "Only the GTA Wiki mission list states a total; no independent second source found (Wikipedia does not give one). Not usable as verified. Counting conventions differ (e.g. whether cutscene-only or opening entries count).",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom)",
+     "url": "https://gta.fandom.com/wiki/Missions_in_GTA_IV"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA V",
+   "subject_en": "GTA V",
+   "subject_ar": null,
+   "metric": "story_missions",
+   "value": 69,
+   "unit": "missions",
+   "store": null,
+   "note": "Only the GTA Wiki mission list states a total; no independent second source found (Wikipedia does not give one). Not usable as verified. Counting conventions differ (e.g. whether cutscene-only or opening entries count).",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom)",
+     "url": "https://gta.fandom.com/wiki/Missions_in_GTA_V"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA III",
+   "subject_en": "GTA III",
+   "subject_ar": null,
+   "metric": "radio_stations",
+   "value": 9,
+   "unit": "stations",
+   "store": null,
+   "note": "Nine in-game stations plus the custom-track station; Wikipedia gives no count.",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom)",
+     "url": "https://gta.fandom.com/wiki/Radio_Stations_in_GTA_III"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  },
+  {
+   "game": "GTA Vice City",
+   "subject_en": "GTA Vice City",
+   "subject_ar": null,
+   "metric": "radio_stations",
+   "value": 10,
+   "unit": "stations",
+   "store": null,
+   "note": "Ten in-game stations per GTA Wiki (no version stated); Wikipedia gives no count.",
+   "sources": [
+    {
+     "name": "GTA Wiki (Fandom)",
+     "url": "https://gta.fandom.com/wiki/Radio_Stations_in_GTA_Vice_City"
+    }
+   ],
+   "retrieved": "2026-12-04",
+   "confidence": "single"
+  }
+ ],
+ "excluded": [
+  {
+   "subject": "Deluxo",
+   "reason": "fandom price not attributable to GTA Online"
+  },
+  {
+   "subject": "Tyrant",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Neon",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Raiden",
+   "reason": "DISPUTED price: gta.fandom 1375000 vs gtabase 975000"
+  },
+  {
+   "subject": "Cyclone",
+   "reason": "DISPUTED price: gta.fandom 1890000 vs gtabase 1034000"
+  },
+  {
+   "subject": "Nero",
+   "reason": "price agrees (1440000) but no store named in the wiki and GTABase says «Benny's Original Motor Works»"
+  },
+  {
+   "subject": "Autarch",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Sentinel",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Specter",
+   "reason": "price agrees (599000) but no store named in the wiki and GTABase says «Benny's Original Motor Works»"
+  },
+  {
+   "subject": "Manana",
+   "reason": "price agrees (10000) but no store named in the wiki and GTABase says «Can be stolen / found»"
+  },
+  {
+   "subject": "Nightshade",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Bagger",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Ruffian",
+   "reason": "DISPUTED price: gta.fandom 9000 vs gtabase 10000"
+  },
+  {
+   "subject": "Gargoyle",
+   "reason": "fandom price not attributable to GTA Online"
+  },
+  {
+   "subject": "Sovereign",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Diabolus",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Habanero",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Huntley",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Tanker",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Brickade",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Zion",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Oracle",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Peyote",
+   "reason": "price agrees (38000) but no store named in the wiki and GTABase says «Can be stolen / found»"
+  },
+  {
+   "subject": "Tornado",
+   "reason": "price agrees (30000) but no store named in the wiki and GTABase says «Can be stolen / found»"
+  },
+  {
+   "subject": "Stallion",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Ruiner 2000",
+   "reason": "fandom price not attributable to GTA Online"
+  },
+  {
+   "subject": "Sanchez",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Turismo R",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Comet",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Akula",
+   "reason": "fandom price not attributable to GTA Online"
+  },
+  {
+   "subject": "Frogger",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Bati 801",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Entity XF",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Mule",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Ruiner",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Stinger",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Visione",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Sultan RS",
+   "reason": "price agrees (795000) but no store named in the wiki and GTABase says «Benny's Original Motor Works»"
+  },
+  {
+   "subject": "Nightblade",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Hexer",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Scorcher",
+   "reason": "price agrees (2000) but no store named in the wiki and GTABase says «Can be stolen / found»"
+  },
+  {
+   "subject": "Jetmax",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Technical",
+   "reason": "fandom price not attributable to GTA Online"
+  },
+  {
+   "subject": "Barracks",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "Insurgent Pick-Up",
+   "reason": "DISPUTED price: gta.fandom 1795000 vs gtabase 1795500"
+  },
+  {
+   "subject": "Hunter",
+   "reason": "no GTABase page found for cross-check: single source only"
+  },
+  {
+   "subject": "GTA San Andreas max wanted stars",
+   "reason": "DISPUTED: Wikipedia says maximum six-star level; GTA Wiki says the HUD scale is six stars but the maximum attainable in normal play is four (five only in no-fly zones). No single answer."
+  },
+  {
+   "subject": "GTA San Andreas radio stations",
+   "reason": "DISPUTED: Wikipedia «eleven radio stations» vs GTA Wiki «twelve in-game radio stations»."
+  },
+  {
+   "subject": "GTA V radio stations at launch",
+   "reason": "DISPUTED: Wikipedia «fifteen radio stations plus two talk» (17) vs GTA Wiki «18 stations available since launch (19 on PC)»."
+  },
+  {
+   "subject": "GTA IV radio stations",
+   "reason": "GTA Wiki only gives a combined GTA IV + EFLC total (23); no launch-version count found."
+  },
+  {
+   "subject": "Protagonist counts for GTA III / VC / SA / IV",
+   "reason": "No source in this pass states a count; IV also depends on whether the episodes (TLAD/TBoGT) are counted."
+  },
+  {
+   "subject": "Map areas (all games)",
+   "reason": "Not collected: no two agreeing sources found in this pass."
+  },
+  {
+   "subject": "Top speed from stat bars or game files",
+   "reason": "Excluded by rule: only the GTABase measured figure (tested in-game, fully upgraded) is recorded, and only as confidence=single."
+  }
+ ]
+}

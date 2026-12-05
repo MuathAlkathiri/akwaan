@@ -1,8 +1,8 @@
 "use client";
 
+import { EntityFormSubmit, useEntityFormId } from "../shared/entity-form-dialog";
 import { useEffect, useState } from "react";
 
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -73,6 +73,7 @@ export function ChallengeTypeForm({
   challengeType,
   onSuccess,
 }: ChallengeTypeFormProps) {
+  const formId = useEntityFormId();
   const metadata = useWorldContentMetadata();
   const [assetFile, setAssetFile] = useState<File | null>(null);
   const [name, setName] = useState(challengeType?.name ?? "");
@@ -182,7 +183,7 @@ export function ChallengeTypeForm({
   };
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form id={formId} onSubmit={onSubmit} className="space-y-4">
       <div>
         <label className="mb-2 block text-small font-medium">اسم المكانيكا</label>
         <Input
@@ -345,13 +346,13 @@ export function ChallengeTypeForm({
 
       <FormIssueList error={formSubmit.error} issues={formSubmit.issues} />
 
-      <Button type="submit" disabled={formSubmit.isPending} className="w-full">
+      <EntityFormSubmit disabled={formSubmit.isPending}>
         {formSubmit.isPending
           ? "جاري الحفظ..."
           : challengeType
             ? "حفظ المكانيكا"
             : "إضافة مكانيكا"}
-      </Button>
+      </EntityFormSubmit>
     </form>
   );
 }

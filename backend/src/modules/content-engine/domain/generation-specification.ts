@@ -28,6 +28,9 @@ export const MECHANIC_ANSWER_MODES = {
   closest: 'closest',
   // الكومبو: one typed answer graded by text match, on a four-stage ladder.
   combo: 'match',
+  // المرحلة uses a chosen risk band, stored in marhalaDifficulty rather than
+  // Combo's four-stage progression.
+  marhala: 'match',
   // القنبلة: one typed answer graded by text match, about one picture. Same
   // answer mode as الكومبو and a different authoring contract — the mechanic
   // key, not the answer mode, is what selects its prompt, schema and screen.
@@ -60,9 +63,9 @@ export const generatorAnswerModeFor = (
  * request hash and pinned plan is computed from it.
  */
 export const PROMPT_VERSIONS: Record<GeneratorAnswerMode, string> = {
-  multiple_choice: 'mc-v2',
-  closest: 'closest-v3',
-  match: 'combo-v1',
+  multiple_choice: 'mc-v4',
+  closest: 'closest-v6',
+  match: 'combo-v3',
   top_5: 'top5-v1',
 };
 
@@ -73,8 +76,9 @@ export const PROMPT_VERSIONS: Record<GeneratorAnswerMode, string> = {
  */
 const MECHANIC_PROMPT_VERSIONS: Partial<Record<GeneratorMechanicKey, string>> =
   {
-    bomb: 'bomb-v3',
-    'moving-xo': 'moving-xo-v1',
+    bomb: 'bomb-v5',
+    marhala: 'marhala-v5',
+    'moving-xo': 'moving-xo-v3',
   };
 
 /** The prompt/schema revision a mechanic is generated with, if it can be. */
@@ -96,6 +100,15 @@ export const RYO_REQUESTED_DIFFICULTIES = [
 
 export type RyoRequestedDifficulty =
   (typeof RYO_REQUESTED_DIFFICULTIES)[number];
+
+export const MARHALA_REQUESTED_DIFFICULTIES = [
+  'mixed',
+  'easy',
+  'medium',
+  'hard',
+] as const;
+export type MarhalaRequestedDifficulty =
+  (typeof MARHALA_REQUESTED_DIFFICULTIES)[number];
 
 export const DEFAULT_RYO_DIFFICULTY_TARGETS = {
   easy: 25,
@@ -137,7 +150,8 @@ export interface GenerationSpecification {
   readonly mechanicKey: string;
   readonly answerMode: GeneratorAnswerMode;
   readonly targetCount: number;
-  readonly difficulty: RyoRequestedDifficulty | null;
+  readonly difficulty:
+    RyoRequestedDifficulty | MarhalaRequestedDifficulty | null;
   readonly ryoDifficultyTargets: Readonly<RyoDifficultyTargets> | null;
   readonly batchGuidance: string | null;
   readonly contextHash: string;
@@ -283,7 +297,30 @@ export const normalizeBatchGuidance = (guidance?: unknown): string | null => {
 export const resolveRequestedDifficulty = (
   mechanicKey: string,
   difficulty?: unknown,
-): RyoRequestedDifficulty | null => {
+): RyoRequestedDifficulty | MarhalaRequestedDifficulty | null => {
+  if (mechanicKey === 'marhala') {
+    if (
+      difficulty === undefined ||
+      difficulty === null ||
+      (typeof difficulty === 'string' && difficulty.trim() === '')
+    ) {
+      return 'mixed';
+    }
+    if (typeof difficulty === 'string') {
+      const normalized = difficulty.trim();
+      if (
+        MARHALA_REQUESTED_DIFFICULTIES.includes(
+          normalized as MarhalaRequestedDifficulty,
+        )
+      ) {
+        return normalized as MarhalaRequestedDifficulty;
+      }
+    }
+    throw new GenerationSpecValidationError(
+      'INVALID_DIFFICULTY_SELECTION',
+      `difficulty must be one of ${MARHALA_REQUESTED_DIFFICULTIES.join(', ')}`,
+    );
+  }
   if (mechanicKey === 'read-your-opponent') {
     if (
       difficulty === undefined ||
@@ -502,10 +539,13 @@ export const buildGenerationSpecification = (input: {
   );
   const batchGuidance = normalizeBatchGuidance(input.batchGuidance);
   const batchIntentId = normalizeBatchIntentId(input.batchIntentId);
-  const ryoDifficultyTargets = resolveEffectiveRyoDifficultyTargets(
-    difficulty,
-    input.config,
-  );
+  const ryoDifficultyTargets =
+    input.context.mechanicKey === 'read-your-opponent'
+      ? resolveEffectiveRyoDifficultyTargets(
+          difficulty as RyoRequestedDifficulty,
+          input.config,
+        )
+      : null;
   const omitTemperature = resolveOmitTemperature(input.config);
   const temperature = resolveGenerationTemperature(input.config);
   const reasoningEffort = resolveReasoningEffort(input.config);
@@ -592,6 +632,16 @@ export const isGenerationSpecificationComplete = (
       Math.abs(
         targets.easy + targets.medium + targets.relativelyDifficult - 100,
       ) > 1e-6
+    ) {
+      return false;
+    }
+  } else if (spec.mechanicKey === 'marhala') {
+    if (
+      typeof spec.difficulty !== 'string' ||
+      !MARHALA_REQUESTED_DIFFICULTIES.includes(
+        spec.difficulty as MarhalaRequestedDifficulty,
+      ) ||
+      spec.ryoDifficultyTargets !== null
     ) {
       return false;
     }

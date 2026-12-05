@@ -1,0 +1,446 @@
+import { readFileSync } from 'fs';
+import { resolve } from 'path';
+import { parseFamilyBlock, parsePictureSubject } from './canonical-families';
+import { allocateCreativeSlots } from './creative-slot-allocator';
+import { computeFamilyCatalogDigest } from './canonical-families';
+import { isFcCardFamily } from './fc-card-angles';
+import { isComposedFamily } from './composed-visuals';
+
+const ROOT = resolve(__dirname, '../../../../..');
+const BASE = 'ai/.opencode/skills/worlds/video-games/scopes';
+const COUNTS: Record<string, number> = {
+  'marvel-rivals': 7,
+  valorant: 7,
+  'call-of-duty': 8,
+  minecraft: 11,
+  gta: 11,
+  overwatch: 7,
+  fifa: 5,
+  'god-of-war': 7,
+  'resident-evil': 4,
+};
+const SHARED = [
+  'place-and-map',
+  'recognize-sound',
+  'visual-recognition',
+  'gameplay-numbers',
+];
+
+const MECHANICS = ['marhala', 'read-your-opponent', 'bomb', 'closest'] as const;
+
+/**
+ * Image families opened on the `retrieve` path (DAY-PLAN.md steps 0 and 1):
+ * the engine finds the picture itself, so no upload and no rights pause holds
+ * them. Their one home stays as the catalog's pausedFor sets it (D-114).
+ *
+ * Every other image family stays paused, and the assertions below hold it
+ * there: a sound family, a board assembled from several authentic parts
+ * (one search finds one picture), a family paused for a reason other than
+ * rights or media (FC families Gate 1 refused), and the FC cards the engine
+ * draws itself. runic-attacks opens on its icon angle alone: the engine takes
+ * a game's icons as in-game pictures, and its video angle stays paused.
+ */
+// Opened for retrieval, then paused after review: the retrieved picture
+// leaks the answer. Acquisition stays `retrieve` for when a composer lands.
+const RETRIEVE_PAUSED = new Set([
+  'minecraft/crafting-grid',
+  // Staging batches 6b12f9e8 and 6b130b55 (2026-12-04): place pictures were
+  // labelled maps or the wrong scene; runic names were invented, no icons.
+  'god-of-war/place-and-map',
+  'god-of-war/runic-attacks',
+  // Staging batch 6b132440 (2026-12-04): perk and Stadium names were
+  // invented, unverified, with no icons.
+  'overwatch/hero-perks',
+  'overwatch/stadium-mode',
+  // Staging batch 6b133d60 (2026-12-05): one usable callout of ten; pictures
+  // missing, edited, captioned or not showing the callout.
+  'valorant/place-and-map',
+  // Staging batch 6b133d53 (2026-12-05): all eight team-up slots came back
+  // as plain hero portraits, with no Team-Up ability or partner.
+  'marvel-rivals/team-up',
+  // Staging batch 6b133b1d (2026-12-05): 20 invented abstract symbol
+  // puzzles, none from a real game; 4/20 pictures, none showing the puzzle.
+  'resident-evil/missing-symbol',
+]);
+
+const RETRIEVE_OPENED = new Set([
+  'call-of-duty/place-and-map',
+  'call-of-duty/visual-recognition',
+  'call-of-duty/weapon-from-image',
+  'call-of-duty/killstreak-recognition',
+  'call-of-duty/warzone-buy-station',
+  'call-of-duty/zombies-lab',
+  'god-of-war/visual-recognition',
+  'god-of-war/hidden-boss',
+  'god-of-war/required-weapon',
+  'gta/place-and-map',
+  'gta/visual-recognition',
+  'gta/mission-memory',
+  'gta/gangs-and-neighborhoods',
+  'gta/heists',
+  'gta/city-stores',
+  'gta/niko-phone',
+  'gta/cheat-codes',
+  'marvel-rivals/place-and-map',
+  'marvel-rivals/visual-recognition',
+  'minecraft/place-and-map',
+  'minecraft/visual-recognition',
+  'minecraft/transformation-lab',
+  'minecraft/deceptive-block',
+  'minecraft/mob-drops',
+  'overwatch/place-and-map',
+  'overwatch/visual-recognition',
+  'resident-evil/survival-recipes',
+  'resident-evil/umbrella-files',
+  'valorant/visual-recognition',
+]);
+
+describe('approved Video Games family catalogs', () => {
+  const manifest = JSON.parse(
+    readFileSync(resolve(ROOT, 'ai/.opencode/authoring-manifest.json'), 'utf8'),
+  ) as {
+    worlds: Record<string, { scopes: string[] }>;
+    scopes: Record<string, unknown>;
+  };
+
+  it('registers exactly the nine approved scopes and 67 scoped families', () => {
+    expect(manifest.worlds['video-games'].scopes).toEqual(
+      Object.keys(COUNTS).sort(),
+    );
+
+    let total = 0;
+    let sharedUses = 0;
+    for (const [scope, count] of Object.entries(COUNTS)) {
+      expect(manifest.scopes[`video-games/${scope}`]).toBeDefined();
+      const source = `${BASE}/${scope}/KNOWLEDGE.md`;
+      const families = parseFamilyBlock(
+        readFileSync(resolve(ROOT, source), 'utf8'),
+        source,
+        { worldKey: 'video-games', scopeKey: scope },
+      );
+      expect(families).toHaveLength(count);
+      total += families.length;
+      const shared = families.filter((family) =>
+        SHARED.includes(family.familyKey),
+      );
+      expect(shared.map((family) => family.familyKey)).toEqual(
+        scope === 'fifa' || scope === 'resident-evil' ? [] : SHARED,
+      );
+      sharedUses += shared.length;
+      for (const family of families) {
+        // D-114: one family, one home challenge. A family drawn for more than
+        // one mechanic must say what its angle is in each. The rule is locked
+        // here; WHICH challenge owns a family is not, so a family can be moved
+        // by editing the catalog alone.
+        const drawable = MECHANICS.filter(
+          (mechanic) =>
+            family.mechanicFit?.[mechanic] !== undefined &&
+            family.mechanicFit[mechanic] !== 'DO_NOT_FORCE' &&
+            !(family.pausedFor ?? []).includes(mechanic),
+        );
+        expect(drawable.length).toBeGreaterThan(0);
+        if (drawable.length > 1) {
+          for (const mechanic of drawable) {
+            expect(
+              (family as { mechanicAngles?: Record<string, string> })
+                .mechanicAngles?.[mechanic],
+            ).toBeTruthy();
+          }
+        }
+        if (family.modality === 'audio' || family.modality === 'image/audio') {
+          expect(family.mechanicFit?.bomb).toBe('DO_NOT_FORCE');
+        }
+        // FC card families are drawn by the engine's composer (D-112), so
+        // they wait for no upload and no rights path (rights are the
+        // owner's, never a blocker).
+        const engineDrawn = scope === 'fifa' && isFcCardFamily(family.familyKey);
+        const retrieved = RETRIEVE_OPENED.has(`${scope}/${family.familyKey}`);
+        if (RETRIEVE_PAUSED.has(`${scope}/${family.familyKey}`)) {
+          expect(family.status).toBe('paused');
+          expect(family.pausedReason).toBeTruthy();
+          expect(family.imageAcquisition).toBe('retrieve');
+          continue;
+        }
+        if (retrieved) {
+          expect(family.status).toBe('active');
+          expect(family.pausedReason).toBeUndefined();
+          expect(family.imageAcquisition).toBe('retrieve');
+          continue;
+        }
+        if (
+          !engineDrawn &&
+          (family.modality?.includes('image') ||
+            family.modality?.includes('audio'))
+        ) {
+          expect(family.status).toBe('paused');
+          expect(family.pausedReason).toBeTruthy();
+        }
+        if (family.evidenceType === 'image' && !engineDrawn) {
+          expect(family.imageAcquisition).toBe('upload');
+        }
+        for (const variant of family.variants ?? []) {
+          if (variant.evidenceType === 'image') {
+            expect(variant.imageAcquisition).toBe('upload');
+          }
+        }
+        if (family.modality === 'numeric-comparison') {
+          expect(family.mechanicFit?.closest).toBe('EXCELLENT');
+          expect(family.closestSliderMode).toBe('numeric-references');
+          expect(family.status).toBe('paused');
+        }
+      }
+    }
+    expect(total).toBe(67);
+    expect(sharedUses).toBe(28);
+  });
+
+  it('replaces the old GTA catalog and keeps unsupported media paused', () => {
+    const source = `${BASE}/gta/KNOWLEDGE.md`;
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'gta' },
+    );
+    expect(families.map((family) => family.familyKey)).toContain(
+      'mission-memory',
+    );
+    expect(families.map((family) => family.familyKey)).not.toContain(
+      'protagonist-to-title',
+    );
+    for (const family of families) {
+      if (RETRIEVE_OPENED.has(`gta/${family.familyKey}`)) continue;
+      if (family.modality === 'image' || family.modality === 'audio') {
+        expect(family.status).toBe('paused');
+        expect(family.pausedReason).toBeTruthy();
+      }
+    }
+  });
+
+  it('asks every Scope whose engine finds its pictures for in-game subjects', () => {
+    // Staging job 6b129ddda5c86bd1e5f64f14: without this, place-and-map in GTA
+    // came back as Lombard Street and the Golden Gate Bridge. A Scope with an
+    // image family on the retrieve path declares which game it pictures.
+    for (const scope of Object.keys(COUNTS)) {
+      const source = `${BASE}/${scope}/KNOWLEDGE.md`;
+      const text = readFileSync(resolve(ROOT, source), 'utf8');
+      const retrieves = parseFamilyBlock(text, source, {
+        worldKey: 'video-games',
+        scopeKey: scope,
+      }).some(
+        (family) =>
+          family.status !== 'paused' &&
+          (family.evidenceType ?? family.modality) === 'image' &&
+          family.imageAcquisition !== 'upload' &&
+          // The engine draws these itself; nothing is searched for.
+          !isFcCardFamily(family.familyKey) &&
+          !isComposedFamily(family.familyKey),
+      );
+      if (!retrieves) continue;
+      expect([scope, parsePictureSubject(text, source)?.realm]).toEqual([
+        scope,
+        'in-game',
+      ]);
+    }
+    const source = `${BASE}/gta/KNOWLEDGE.md`;
+    expect(
+      parsePictureSubject(readFileSync(resolve(ROOT, source), 'utf8'), source),
+    ).toEqual(
+      expect.objectContaining({ realm: 'in-game', title: 'Grand Theft Auto' }),
+    );
+  });
+
+  it('keeps unsupported slider angles paused without hiding a supported angle', () => {
+    for (const [scope, familyKey] of [
+      ['call-of-duty', 'gameplay-numbers'],
+      ['fifa', 'igs-total'],
+      // Scope close 2026-12-05: no sourced dataset; balance values change
+      // every Season, so the model would answer from memory.
+      ['marvel-rivals', 'gameplay-numbers'],
+    ]) {
+      const source = `${BASE}/${scope}/KNOWLEDGE.md`;
+      const families = parseFamilyBlock(
+        readFileSync(resolve(ROOT, source), 'utf8'),
+        source,
+        { worldKey: 'video-games', scopeKey: scope },
+      );
+      const family = families.find((row) => row.familyKey === familyKey);
+      if (scope === 'call-of-duty') {
+        expect(family?.status).toBeUndefined();
+        expect(
+          family?.variants?.find((variant) => variant.key === 'ordinary-number')
+            ?.status,
+        ).toBeUndefined();
+        expect(
+          family?.variants?.find(
+            (variant) => variant.key === 'reference-comparison',
+          )?.status,
+        ).toBe('paused');
+      } else {
+        expect(family?.status).toBe('paused');
+      }
+    }
+  });
+
+  it('allocates only the approved numeric angles with an explicit numeric slider', () => {
+    const expected: Record<string, string[]> = {
+      'call-of-duty': ['gameplay-numbers'],
+      gta: ['gameplay-numbers'],
+      'god-of-war': ['gameplay-numbers'],
+      // marvel-rivals and valorant gameplay-numbers are paused: no sourced
+      // dataset (Scope closes 2026-12-05).
+      minecraft: ['gameplay-numbers', 'enchantment-effects'],
+    };
+
+    for (const [scope, familyKeys] of Object.entries(expected)) {
+      const source = `${BASE}/${scope}/KNOWLEDGE.md`;
+      const families = parseFamilyBlock(
+        readFileSync(resolve(ROOT, source), 'utf8'),
+        source,
+        { worldKey: 'video-games', scopeKey: scope },
+      );
+      const result = allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: scope,
+        mechanicKey: 'closest',
+        count: 12,
+        difficultyQuotas: { medium: 12 },
+        catalog: {
+          version: 1,
+          worldKey: 'video-games',
+          scopeKey: scope,
+          families,
+          digest: computeFamilyCatalogDigest(families),
+          structuredSources: [source],
+        },
+        seed: `approved-angles-${scope}`,
+      });
+
+      expect(new Set(result.slots.map((slot) => slot.familyKey))).toEqual(
+        new Set(familyKeys),
+      );
+      if (familyKeys.length === 1) {
+        // GTA and God of War run one template until Data verifies more
+        // (sourced numbers: the other templates are paused).
+        expect(
+          new Set(result.slots.slice(0, 3).map((slot) => slot.variantKey)).size,
+        ).toBe(scope === 'gta' || scope === 'god-of-war' ? 1 : 3);
+      }
+      for (const slot of result.slots) {
+        const family = families.find(
+          (item) => item.familyKey === slot.familyKey,
+        );
+        const variant = family?.variants?.find(
+          (item) => item.key === slot.variantKey,
+        );
+        expect(variant).toBeDefined();
+        expect(variant?.status).not.toBe('paused');
+        expect(slot.closestSliderMode).toBe('numeric-range');
+        expect(slot.creativeAngle).toContain('TEMPLATE');
+      }
+    }
+  });
+
+  it('keeps runic-attacks out of the bomb until its names are sourced', () => {
+    const source = `${BASE}/god-of-war/KNOWLEDGE.md`;
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'god-of-war' },
+    );
+    const runic = families.filter(
+      (family) => family.familyKey === 'runic-attacks',
+    );
+    expect(() =>
+      allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: 'god-of-war',
+        mechanicKey: 'bomb',
+        count: 6,
+        difficultyQuotas: { medium: 6 },
+        catalog: {
+          version: 1,
+          worldKey: 'video-games',
+          scopeKey: 'god-of-war',
+          families: runic,
+          digest: computeFamilyCatalogDigest(runic),
+          structuredSources: [source],
+        },
+      } as Parameters<typeof allocateCreativeSlots>[0]),
+    ).toThrow(/NO_COMPATIBLE_FAMILIES_FOR_MECHANIC/);
+  });
+
+  it('opens the three FC families Gate 1 approved, one home each (D-114)', () => {
+    const source = `${BASE}/fifa/KNOWLEDGE.md`;
+    const text = readFileSync(resolve(ROOT, source), 'utf8');
+    const families = parseFamilyBlock(text, source, {
+      worldKey: 'video-games',
+      scopeKey: 'fifa',
+    });
+    const catalog = {
+      version: 1 as const,
+      worldKey: 'video-games',
+      scopeKey: 'fifa',
+      families,
+      digest: computeFamilyCatalogDigest(families),
+      structuredSources: [source],
+    };
+    const homes: Record<string, { family: string; variants: string[] }> = {
+      marhala: { family: 'masked-player-card', variants: ['card-profile'] },
+      'read-your-opponent': {
+        family: 'card-secrets',
+        variants: ['hidden-playstyle', 'hidden-stars', 'hidden-position'],
+      },
+      closest: {
+        family: 'card-ratings',
+        variants: ['hidden-stat', 'between-cards'],
+      },
+    };
+    for (const [mechanicKey, home] of Object.entries(homes)) {
+      const result = allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: 'fifa',
+        mechanicKey,
+        count: 8,
+        difficultyQuotas: { medium: 8 },
+        catalog,
+        seed: `fc-gate-1-${mechanicKey}`,
+      });
+      expect(new Set(result.slots.map((slot) => slot.familyKey))).toEqual(
+        new Set([home.family]),
+      );
+      expect(
+        new Set(result.slots.map((slot) => slot.variantKey)),
+      ).toEqual(new Set(home.variants));
+    }
+    // The approved Bomb share (D-114), open since the FC27 Golds (D-119).
+    const bomb = allocateCreativeSlots({
+      worldKey: 'video-games',
+      scopeKey: 'fifa',
+      mechanicKey: 'bomb',
+      count: 3,
+      difficultyQuotas: { medium: 3 },
+      catalog,
+      seed: 'fc-gate-1-bomb',
+    });
+    expect(new Set(bomb.slots.map((slot) => slot.familyKey))).toEqual(
+      new Set(['masked-player-card']),
+    );
+    for (const slot of bomb.slots) {
+      expect(slot.variantKey).toBe('walkout');
+      expect(slot.variantPrompt).toBe('مين هذا اللاعب؟');
+    }
+    const masked = families.find((f) => f.familyKey === 'masked-player-card');
+    expect(masked?.mechanicAngles?.bomb).toBeTruthy();
+    expect(
+      masked?.variants?.find((variant) => variant.key === 'walkout')
+        ?.pausedFor,
+    ).toEqual(['marhala']);
+    // Not approved: kept, not generated, and never paused for rights.
+    for (const key of ['same-player-two-cards', 'igs-total']) {
+      expect(families.find((f) => f.familyKey === key)?.status).toBe('paused');
+    }
+    for (const family of families) {
+      expect(family.pausedReason ?? '').not.toMatch(/حقوق|مرخّص|licen/i);
+    }
+  });
+});

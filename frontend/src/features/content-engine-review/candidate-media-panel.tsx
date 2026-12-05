@@ -31,12 +31,13 @@ import type {
  */
 
 const ACCEPTED_IMAGE_TYPES = "image/jpeg,image/png,image/webp";
+const ACCEPTED_AUDIO_TYPES = "audio/mpeg,.mp3";
 
 const REJECTION_REASONS: Array<{ code: string; label: string }> = [
-  { code: "WRONG_SUBJECT", label: "الصورة لا تطابق السؤال" },
+  { code: "WRONG_SUBJECT", label: "الوسيط لا يطابق السؤال" },
   { code: "ANSWER_LEAKAGE", label: "تكشف الإجابة" },
   { code: "LOW_QUALITY", label: "جودة منخفضة" },
-  { code: "WRONG_FRAMING", label: "تأطير غير مناسب" },
+  { code: "WRONG_FRAMING", label: "قص أو تأطير غير مناسب" },
   { code: "UNSAFE_OR_INAPPROPRIATE", label: "غير لائقة" },
   { code: "OTHER", label: "سبب آخر" },
 ];
@@ -58,6 +59,8 @@ const RIGHTS_LABELS: Record<string, string> = {
 };
 
 const FAILURE_REASON_LABELS: Record<string, string> = {
+  MEDIA_UPLOAD_REQUIRED:
+    "الوسيط الأصلي مطلوب. ارفعه ثم راجعه قبل اعتماد السؤال.",
   MEDIA_DISCOVERY_NO_CONFIDENT_MATCH:
     "ما لقينا صورة نتأكد إنها للموضوع نفسه. اختر من المقترحات تحت أو ارفع صورة.",
   MEDIA_DISCOVERY_NO_RESULT: "البحث ما لقى أي صورة. ارفع صورة من عندك.",
@@ -65,13 +68,14 @@ const FAILURE_REASON_LABELS: Record<string, string> = {
     "مصادر الصور ما ردّت وقت البحث. ارفع صورة أو جرّب دفعة ثانية.",
   MEDIA_ANSWER_VISIBLE_IN_ALL:
     "كل الصور اللي لقيناها مكتوب فيها شي يكشف الإجابة. ارفع صورة بدون كتابة، أو اختر من المقترحات لو تشوف إنها تمشي.",
-  MEDIA_INTENT_MISSING: "السؤال ما حدد وش لازم يظهر في الصورة. ارفع صورة من عندك.",
+  MEDIA_INTENT_MISSING:
+    "السؤال ما حدد وش لازم يظهر في الصورة. ارفع صورة من عندك.",
 };
 
 const PROVIDER_LABELS: Record<string, string> = {
   wikidata: "ويكي بيانات",
   "wikimedia-commons": "ويكيميديا كومنز",
-  "brave-search": "بحث الويب (Brave)",
+  "brave-search": "بحث الويب",
 };
 
 const CONFLICT_NOTICE =
@@ -99,7 +103,8 @@ function toActionError(err: unknown): ActionError {
   return {
     message,
     conflict: response?.status === 409,
-    code: typeof response?.data?.code === "string" ? response.data.code : undefined,
+    code:
+      typeof response?.data?.code === "string" ? response.data.code : undefined,
   };
 }
 
@@ -131,7 +136,11 @@ function slotRows(
     })),
     ...plan
       .filter((entry) => !known.has(entry.slotKey))
-      .map((entry) => ({ slotKey: entry.slotKey, descriptor: null, slot: entry })),
+      .map((entry) => ({
+        slotKey: entry.slotKey,
+        descriptor: null,
+        slot: entry,
+      })),
   ];
 }
 
@@ -196,7 +205,7 @@ export function CandidateMediaPanel({
       {conflictNotice && (
         <p
           role="alert"
-          className="mb-3 rounded-md bg-amber-500/10 p-2 text-small"
+          className="mb-3 rounded-md bg-brand-gold p-2 text-small"
           data-testid="media-conflict-notice"
         >
           {conflictNotice}
@@ -258,7 +267,7 @@ function VisualCheckNote({
   if (check.status === "leaks") {
     return (
       <p
-        className="mt-1 rounded bg-red-50 p-1 text-caption font-semibold text-red-700"
+        className="mt-1 rounded bg-brand-coral-tint p-1 text-caption font-semibold text-brand-navy"
         data-testid="media-visual-leak"
       >
         تكشف الإجابة{check.evidence ? `: ${check.evidence}` : ""}
@@ -266,7 +275,10 @@ function VisualCheckNote({
     );
   }
   return attached ? (
-    <p className="mt-1 text-caption text-emerald-700" data-testid="media-visual-clear">
+    <p
+      className="mt-1 text-caption text-brand-navy"
+      data-testid="media-visual-clear"
+    >
       فحصناها: ما فيها كتابة تكشف الإجابة. القرار الأخير لك.
     </p>
   ) : null;
@@ -321,7 +333,8 @@ function MediaSlotCard({
       return;
     }
     setError(failure);
-    if (failure.conflict) void client.invalidateQueries({ queryKey: detailKey });
+    if (failure.conflict)
+      void client.invalidateQueries({ queryKey: detailKey });
   };
 
   const mutation = useMutation({
@@ -428,18 +441,61 @@ function MediaSlotCard({
         )}
       </header>
 
+      {descriptor?.mediaType === "audio" &&
+        candidate.authoring?.audioIntent?.slotKey === slotKey && (
+          <div
+            className="mb-2 rounded-md bg-muted p-2 text-small"
+            data-testid="audio-upload-intent"
+          >
+            <p className="font-semibold">
+              المقطع المطلوب:{" "}
+              {candidate.authoring.audioIntent.subjectAr ||
+                candidate.authoring.audioIntent.subject}
+            </p>
+            <p>{candidate.authoring.audioIntent.cue}</p>
+            <p className="text-caption text-muted-foreground">
+              {candidate.authoring.audioIntent.sourceContext}
+            </p>
+          </div>
+        )}
+      {descriptor?.mediaType === "image" &&
+        candidate.authoring?.mediaIntent?.slotKey === slotKey &&
+        Boolean(candidate.authoring.mediaIntent.parts?.length) && (
+          <div
+            className="mb-2 rounded-md bg-muted p-2 text-small"
+            data-testid="image-assembly-intent"
+          >
+            <p className="font-semibold">أجزاء الصورة المركّبة المطلوبة</p>
+            <ol className="list-decimal ps-5">
+              {candidate.authoring.mediaIntent.parts?.map((part, index) => (
+                <li key={`${index}-${part}`}>{part}</li>
+              ))}
+            </ol>
+            <p>{candidate.authoring.mediaIntent.assemblyInstruction}</p>
+            <p className="text-caption text-muted-foreground">
+              ارفع صورة نهائية واحدة بعد مطابقة كل جزء ومراجعة حقوق مصادره.
+            </p>
+          </div>
+        )}
+
       {!slot ? (
-        <p className="text-small text-muted-foreground" data-testid="media-slot-missing">
+        <p
+          className="text-small text-muted-foreground"
+          data-testid="media-slot-missing"
+        >
           لا توجد وسائط لهذه الخانة بعد.
         </p>
       ) : !assetUrl ? (
-        <p className="text-small text-muted-foreground" data-testid="media-slot-waiting">
+        <p
+          className="text-small text-muted-foreground"
+          data-testid="media-slot-waiting"
+        >
           {FAILURE_REASON_LABELS[slot.failureReason ?? ""] ??
             `الحالة: ${slot.status}${slot.failureReason ? ` (${slot.failureReason})` : ""}`}
         </p>
       ) : (
         <div className="flex flex-wrap gap-3">
-          <MediaPreview url={assetUrl} />
+          <MediaPreview url={assetUrl} mediaType={descriptor?.mediaType} />
           <dl className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5 text-caption">
             <dt className="text-muted-foreground">المصدر</dt>
             <dd data-testid="media-slot-provenance">
@@ -449,7 +505,9 @@ function MediaSlotCard({
             {slot.provenance?.sourceUrl && (
               <>
                 <dt className="text-muted-foreground">الرابط الأصلي</dt>
-                <dd className="break-all font-mono">{slot.provenance.sourceUrl}</dd>
+                <dd className="break-all font-mono">
+                  {slot.provenance.sourceUrl}
+                </dd>
               </>
             )}
             {slot.provenance?.retrievedAt && (
@@ -508,7 +566,7 @@ function MediaSlotCard({
       )}
       {rightsWarning && (
         <p
-          className="mt-2 rounded-md bg-amber-500/10 p-2 text-small"
+          className="mt-2 rounded-md bg-brand-gold p-2 text-small"
           data-testid="media-rights-warning"
         >
           {rightsWarning.acknowledged
@@ -559,13 +617,17 @@ function MediaSlotCard({
                   {suggestion.title}
                 </p>
                 <p className="text-caption text-muted-foreground">
-                  {PROVIDER_LABELS[suggestion.provider] ?? suggestion.provider} ·{" "}
-                  {suggestion.width}×{suggestion.height}
+                  {PROVIDER_LABELS[suggestion.provider] ?? suggestion.provider}{" "}
+                  · {suggestion.width}×{suggestion.height}
                 </p>
                 <VisualCheckNote check={suggestion.visualCheck} />
                 {suggestion.provider === "brave-search" && (
-                  <p className="text-caption text-amber-700" data-testid="media-suggestion-web">
-                    من بحث الويب: الترخيص غير معروف، تأكد من المصدر قبل ما تعتمدها.
+                  <p
+                    className="text-caption text-brand-bronze"
+                    data-testid="media-suggestion-web"
+                  >
+                    من بحث الويب: الترخيص غير معروف، تأكد من المصدر قبل ما
+                    تعتمدها.
                   </p>
                 )}
                 <div className="flex flex-wrap items-center gap-2">
@@ -603,8 +665,9 @@ function MediaSlotCard({
           className="mt-2 rounded-md bg-muted p-2 text-small"
           data-testid="media-slot-unsupported"
         >
-          {UNSUPPORTED_REASON_LABELS[descriptor.uploadUnsupportedReason ?? ""] ??
-            "تعبئة هذه الخانة غير مدعومة بعد."}
+          {UNSUPPORTED_REASON_LABELS[
+            descriptor.uploadUnsupportedReason ?? ""
+          ] ?? "تعبئة هذه الخانة غير مدعومة بعد."}
         </p>
       )}
 
@@ -613,8 +676,12 @@ function MediaSlotCard({
           <div className="flex flex-wrap items-center gap-2">
             <Input
               type="file"
-              accept={ACCEPTED_IMAGE_TYPES}
-              aria-label={`ملف صورة للخانة ${slotKey}`}
+              accept={
+                descriptor.mediaType === "audio"
+                  ? ACCEPTED_AUDIO_TYPES
+                  : ACCEPTED_IMAGE_TYPES
+              }
+              aria-label={`ملف ${descriptor.mediaType === "audio" ? "صوت" : "صورة"} للخانة ${slotKey}`}
               className="max-w-xs"
               disabled={busy}
               onChange={(event) => setFile(event.target.files?.[0] ?? null)}
@@ -625,7 +692,13 @@ function MediaSlotCard({
               disabled={!file || busy}
               onClick={() => file && mutation.mutate({ kind: "attach", file })}
             >
-              {assetUrl ? "استبدال الصورة" : "رفع الصورة"}
+              {assetUrl
+                ? descriptor.mediaType === "audio"
+                  ? "استبدال الصوت"
+                  : "استبدال الصورة"
+                : descriptor.mediaType === "audio"
+                  ? "رفع الصوت"
+                  : "رفع الصورة"}
             </Button>
             {assetUrl && (
               <span className="text-caption text-muted-foreground">
@@ -647,50 +720,52 @@ function MediaSlotCard({
             </div>
           )}
 
-          {assetUrl && !(reviewIsCurrent && slot?.review?.status === "rejected") && (
-            <fieldset className="space-y-2" disabled={busy}>
-              <legend className="text-small font-medium">رفض الوسائط</legend>
-              <select
-                aria-label="سبب الرفض"
-                className="rounded-md border bg-background px-2 py-1 text-small"
-                value={reasonCode}
-                onChange={(event) => setReasonCode(event.target.value)}
-              >
-                {REJECTION_REASONS.map((reason) => (
-                  <option key={reason.code} value={reason.code}>
-                    {reason.label}
-                  </option>
-                ))}
-              </select>
-              <Textarea
-                aria-label="شرح رفض الوسائط"
-                value={explanation}
-                onChange={(event) => setExplanation(event.target.value)}
-              />
-              <Button
-                type="button"
-                size="sm"
-                variant="destructive"
-                disabled={!explanation.trim() || busy}
-                onClick={() =>
-                  mutation.mutate({
-                    kind: "reject",
-                    reasonCode,
-                    explanation: explanation.trim(),
-                  })
-                }
-              >
-                رفض الوسائط
-              </Button>
-            </fieldset>
-          )}
-
+          {assetUrl &&
+            !(reviewIsCurrent && slot?.review?.status === "rejected") && (
+              <fieldset className="space-y-2" disabled={busy}>
+                <legend className="text-small font-medium">رفض الوسائط</legend>
+                <select
+                  aria-label="سبب الرفض"
+                  className="rounded-md border bg-background px-2 py-1 text-small"
+                  value={reasonCode}
+                  onChange={(event) => setReasonCode(event.target.value)}
+                >
+                  {REJECTION_REASONS.map((reason) => (
+                    <option key={reason.code} value={reason.code}>
+                      {reason.label}
+                    </option>
+                  ))}
+                </select>
+                <Textarea
+                  aria-label="شرح رفض الوسائط"
+                  value={explanation}
+                  onChange={(event) => setExplanation(event.target.value)}
+                />
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="destructive"
+                  disabled={!explanation.trim() || busy}
+                  onClick={() =>
+                    mutation.mutate({
+                      kind: "reject",
+                      reasonCode,
+                      explanation: explanation.trim(),
+                    })
+                  }
+                >
+                  رفض الوسائط
+                </Button>
+              </fieldset>
+            )}
         </div>
       )}
 
       {rightsAckOpen && descriptor && rightsAckRequired && (
         <fieldset className="mt-3 space-y-2" disabled={busy}>
-          <legend className="text-small font-medium">الإقرار بتحذير الحقوق (اختياري)</legend>
+          <legend className="text-small font-medium">
+            الإقرار بتحذير الحقوق (اختياري)
+          </legend>
           <Textarea
             aria-label="ملاحظة الإقرار بالحقوق"
             value={ackNote}

@@ -1,16 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+  AdminButton,
+  AdminCard,
+  AdminErrorBanner,
+  AdminField,
+  AdminInput,
+  AdminMono,
+  AdminPageHeader,
+  AdminResultLine,
+  AdminStatusChip,
+  type AdminStatusTone,
+} from "@/components/admin";
+import { AdminTable } from "@/components/shared";
+import { useOptionalAuth } from "@/features/auth";
+import { describeMovement } from "@/features/users/admin/users-admin";
 import { getApiErrorMessage } from "@/lib/utils";
 import {
   useCampaignSettings,
@@ -21,21 +27,11 @@ import {
   useSetGiftCodeActive,
   useSetWeeklyLimit,
   type AccountLedger,
+  type GiftCode,
 } from "./matches-admin.api";
 
-const CARD = "space-y-4 rounded-2xl border-2 border-brand-navy bg-white p-5";
-const LABEL = "mb-1.5 block text-small font-bold";
-const HELP = "mt-1 text-caption text-muted-foreground";
-
-/** Why a balance moved, in the words of the person reading the list. */
-const REASON: Record<string, string> = {
-  "admin.grant": "إضافة يدوية",
-  "gift-code": "كود هدية",
-  purchase: "شراء",
-  "match.start": "بدء مباراة",
-  "match.refund": "إرجاع مباراة",
-  "campaign.launch-month": "حملة الإطلاق (قديم)",
-};
+const ALERT =
+  "rounded-xl border-2 border-brand-navy bg-brand-coral-tint px-4 py-3 text-body font-bold";
 
 /**
  * Matches, by hand.
@@ -44,15 +40,15 @@ const REASON: Record<string, string> = {
  * Matches on an account that asked for more, change how many are free each
  * week, and issue a code that gives Matches to whoever types it.
  */
-export function MatchesAdminScreen() {
+export function MatchesAdminScreen({ withHeader = true }: { withHeader?: boolean }) {
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-h2 font-bold">المباريات والحملة</h1>
-        <p className="mt-1 text-small text-muted-foreground">
-          أضف مباريات لحساب، غيّر العدد المجاني الأسبوعي، وسوِّ أكواد هدايا.
-        </p>
-      </div>
+    <div className="flex flex-col gap-6">
+      {withHeader && (
+        <AdminPageHeader
+          title="المباريات والحملة"
+          subtitle="أضف مباريات لحساب، غيّر العدد المجاني الأسبوعي، وسوِّ أكواد هدايا."
+        />
+      )}
       <GrantCard />
       <WeeklyLimitCard />
       <GiftCodesCard />
@@ -60,7 +56,12 @@ export function MatchesAdminScreen() {
   );
 }
 
+function CardTitle({ children }: { children: React.ReactNode }) {
+  return <h2 className="font-display text-h3 font-extrabold">{children}</h2>;
+}
+
 function GrantCard() {
+  const viewerId = useOptionalAuth()?.user?.id;
   const lookup = useLookupAccount();
   const grant = useGrantMatches();
   const [email, setEmail] = useState("");
@@ -84,8 +85,8 @@ function GrantCard() {
     account && Number.isInteger(count) && count >= 1 && count <= 500 && note.trim();
 
   return (
-    <section className={CARD} data-testid="admin-grant-matches">
-      <h2 className="text-h3 font-bold">أضف مباريات لحساب</h2>
+    <AdminCard className="flex flex-col gap-4" data-testid="admin-grant-matches">
+      <CardTitle>أضف مباريات لحساب</CardTitle>
       <form
         className="flex flex-wrap items-end gap-3"
         onSubmit={(event) => {
@@ -93,32 +94,31 @@ function GrantCard() {
           find();
         }}
       >
-        <div className="min-w-[16rem] flex-1">
-          <label htmlFor="grant-email" className={LABEL}>
-            إيميل الحساب
-          </label>
-          <Input
-            id="grant-email"
-            type="email"
-            dir="ltr"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            placeholder="name@example.com"
-          />
-        </div>
-        <Button type="submit" disabled={!email.trim() || lookup.isPending}>
+        <AdminField label="إيميل الحساب" className="min-w-[16rem] flex-1">
+          {({ id }) => (
+            <AdminInput
+              id={id}
+              type="email"
+              dir="ltr"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="name@example.com"
+            />
+          )}
+        </AdminField>
+        <AdminButton type="submit" disabled={!email.trim() || lookup.isPending}>
           {lookup.isPending ? "ندوّر…" : "دوّر"}
-        </Button>
+        </AdminButton>
       </form>
       {lookup.isError ? (
-        <p role="alert" className="text-small font-bold text-foreground">
+        <p role="alert" className={ALERT}>
           {getApiErrorMessage(lookup.error, "ما قدرنا ندوّر على الحساب.")}
         </p>
       ) : null}
 
       {account ? (
-        <div className="space-y-4 rounded-xl border-2 border-dashed border-brand-dash bg-brand-lavender p-4">
-          <p className="text-small">
+        <div className="flex flex-col gap-4 rounded-xl border border-dashed border-brand-plum bg-brand-lavender p-4">
+          <p className="text-body">
             <b dir="ltr">{account.email}</b> · رصيده الحين{" "}
             <b className="akwaan-numeral">{account.balance}</b>
             {account.weekly ? (
@@ -145,9 +145,7 @@ function GrantCard() {
                 },
                 {
                   onSuccess: (result) => {
-                    setDone(
-                      `انضافت ${count}. رصيده صار ${result.balance}.`,
-                    );
+                    setDone(`انضافت ${count}. رصيده صار ${result.balance}.`);
                     setAccount({ ...account, balance: result.balance });
                     setNote("");
                     setKey(crypto.randomUUID());
@@ -156,47 +154,41 @@ function GrantCard() {
               );
             }}
           >
-            <div>
-              <label htmlFor="grant-amount" className={LABEL}>
-                كم مباراة
-              </label>
-              <Input
-                id="grant-amount"
-                type="number"
-                min={1}
-                max={500}
-                dir="ltr"
-                value={amount}
-                onChange={(event) => setAmount(event.target.value)}
-              />
-            </div>
-            <div>
-              <label htmlFor="grant-note" className={LABEL}>
-                السبب
-              </label>
-              <Input
-                id="grant-note"
-                value={note}
-                maxLength={280}
-                onChange={(event) => setNote(event.target.value)}
-                placeholder="طلب من زر «كلمنا»، تعويض عن خلل…"
-              />
-            </div>
-            <Button type="submit" disabled={!valid || grant.isPending}>
+            <AdminField label="كم مباراة">
+              {({ id }) => (
+                <AdminInput
+                  id={id}
+                  type="number"
+                  min={1}
+                  max={500}
+                  dir="ltr"
+                  value={amount}
+                  onChange={(event) => setAmount(event.target.value)}
+                />
+              )}
+            </AdminField>
+            <AdminField label="السبب">
+              {({ id }) => (
+                <AdminInput
+                  id={id}
+                  value={note}
+                  maxLength={280}
+                  onChange={(event) => setNote(event.target.value)}
+                  placeholder="طلب من زر «كلمنا»، تعويض عن خلل…"
+                />
+              )}
+            </AdminField>
+            <AdminButton type="submit" variant="primary" disabled={!valid || grant.isPending}>
               {grant.isPending ? "نضيف…" : "أضف"}
-            </Button>
+            </AdminButton>
           </form>
-          <p className={HELP}>
+          <p className="text-caption text-brand-slate">
             تنضاف لرصيده العادي: تنسحب بعد ما تخلص المجانية، وتبقى معه بعد
             نهاية الحملة. العملية تتسجل باسمك مع السبب.
           </p>
-          {done ? (
-            <p role="status" className="text-small font-bold text-brand-navy">
-              {done}
-            </p>
-          ) : null}
+          {done ? <AdminResultLine>{done}</AdminResultLine> : null}
           {grant.isError ? (
-            <p role="alert" className="text-small font-bold text-foreground">
+            <p role="alert" className={ALERT}>
               {getApiErrorMessage(grant.error, "ما قدرنا نضيف المباريات.")}
             </p>
           ) : null}
@@ -206,26 +198,32 @@ function GrantCard() {
               <summary className="cursor-pointer text-small font-bold">
                 آخر الحركات على رصيده
               </summary>
-              <ul className="mt-2 space-y-1 text-small">
-                {account.movements.map((movement, index) => (
-                  <li key={index} className="flex flex-wrap gap-x-3">
-                    <b className="akwaan-numeral" dir="ltr">
-                      {movement.delta > 0 ? `+${movement.delta}` : movement.delta}
-                    </b>
-                    <span>{REASON[movement.reason] ?? movement.reason}</span>
-                    {movement.reference ? (
-                      <span className="text-muted-foreground" dir="auto">
-                        {movement.reference}
-                      </span>
-                    ) : null}
-                  </li>
-                ))}
+              <ul className="mt-2 flex flex-col gap-1 text-small">
+                {account.movements.map((raw, index) => {
+                  const movement = describeMovement(raw, viewerId);
+                  return (
+                    <li key={index} className="flex flex-wrap gap-x-3">
+                      <b className="akwaan-numeral" dir="ltr">
+                        {movement.delta}
+                      </b>
+                      <span>{movement.reason}</span>
+                      {movement.by ? (
+                        <span className="text-brand-slate">{movement.by}</span>
+                      ) : null}
+                      {movement.note ? (
+                        <span className="text-brand-slate" dir="auto">
+                          {movement.note}
+                        </span>
+                      ) : null}
+                    </li>
+                  );
+                })}
               </ul>
             </details>
           ) : null}
         </div>
       ) : null}
-    </section>
+    </AdminCard>
   );
 }
 
@@ -239,22 +237,27 @@ function WeeklyLimitCard() {
   const valid = shown !== "" && Number.isInteger(next) && next >= 0 && next <= 10;
 
   return (
-    <section className={CARD} data-testid="admin-weekly-limit">
-      <h2 className="text-h3 font-bold">المباريات المجانية في الأسبوع</h2>
+    <AdminCard className="flex flex-col gap-4" data-testid="admin-weekly-limit">
+      <CardTitle>المباريات المجانية في الأسبوع</CardTitle>
       {settings.isPending ? (
-        <p className="text-muted-foreground">جاري التحميل…</p>
+        <p className="text-brand-slate">جاري التحميل…</p>
       ) : settings.isError ? (
-        <p role="alert" className="text-foreground">
-          ما قدرنا نجيب إعدادات الحملة. حدّث الصفحة.
-        </p>
+        <AdminErrorBanner
+          message="ما قدرنا نجيب إعدادات الحملة."
+          onRetry={() => void settings.refetch()}
+        />
       ) : (
         <>
-          <p className="text-small">
-            الحملة{" "}
-            <b>{settings.data.open ? "شغالة" : "منتهية"}</b>
-            {" · "}
-            الشراء <b>{settings.data.salesOpen ? "مفتوح" : "مقفل"}</b>
-          </p>
+          <div className="flex flex-wrap items-center gap-2 text-body">
+            <span>الحملة</span>
+            <AdminStatusChip tone={settings.data.open ? "active" : "neutral"}>
+              {settings.data.open ? "شغالة" : "منتهية"}
+            </AdminStatusChip>
+            <span className="ms-2">الشراء</span>
+            <AdminStatusChip tone={settings.data.salesOpen ? "active" : "neutral"}>
+              {settings.data.salesOpen ? "مفتوح" : "مقفل"}
+            </AdminStatusChip>
+          </div>
           <form
             className="flex flex-wrap items-end gap-3"
             onSubmit={(event) => {
@@ -263,40 +266,46 @@ function WeeklyLimitCard() {
               save.mutate(next, { onSuccess: () => setValue(undefined) });
             }}
           >
-            <div className="w-32">
-              <label htmlFor="weekly-limit" className={LABEL}>
-                العدد لكل حساب
-              </label>
-              <Input
-                id="weekly-limit"
-                type="number"
-                min={0}
-                max={10}
-                dir="ltr"
-                value={shown}
-                onChange={(event) => setValue(event.target.value)}
-              />
-            </div>
-            <Button
+            <AdminField label="العدد لكل حساب" className="w-36">
+              {({ id }) => (
+                <AdminInput
+                  id={id}
+                  type="number"
+                  min={0}
+                  max={10}
+                  dir="ltr"
+                  value={shown}
+                  onChange={(event) => setValue(event.target.value)}
+                />
+              )}
+            </AdminField>
+            <AdminButton
               type="submit"
+              variant="primary"
               disabled={!valid || next === current || save.isPending}
             >
               {save.isPending ? "نحفظ…" : "احفظ"}
-            </Button>
+            </AdminButton>
           </form>
-          <p className={HELP}>
+          <p className="text-caption text-brand-slate">
             يتغير على طول بدون نشر. نزّله لـ2 لو المحتوى ينحرق، أو ارفعه لـ4 لو
             كثر الطلب. يتجدد كل خميس وما يتجمع.
           </p>
           {save.isError ? (
-            <p role="alert" className="text-small font-bold text-foreground">
+            <p role="alert" className={ALERT}>
               {getApiErrorMessage(save.error, "ما انحفظ. جرّب مرة ثانية.")}
             </p>
           ) : null}
         </>
       )}
-    </section>
+    </AdminCard>
   );
+}
+
+function giftStatus(gift: GiftCode): { label: string; tone: AdminStatusTone } {
+  if (!gift.active) return { label: "موقوف", tone: "neutral" };
+  if (gift.redemptionCount >= gift.maxRedemptions) return { label: "خلص", tone: "failed" };
+  return { label: "شغال", tone: "ready" };
 }
 
 function GiftCodesCard() {
@@ -319,14 +328,16 @@ function GiftCodesCard() {
     cap >= 1;
 
   return (
-    <section className={CARD} data-testid="admin-gift-codes">
-      <h2 className="text-h3 font-bold">أكواد الهدايا</h2>
-      <p className="text-small text-muted-foreground">
-        الكود يعطي مباريات لرصيد اللي يدخله، مرة وحدة لكل حساب. غير أكواد
-        الخصم: هذي ما لها علاقة بالشراء.
-      </p>
+    <AdminCard className="flex flex-col gap-4" data-testid="admin-gift-codes">
+      <div>
+        <CardTitle>أكواد الهدايا</CardTitle>
+        <p className="mt-1 text-body text-brand-slate">
+          الكود يعطي مباريات لرصيد اللي يدخله، مرة وحدة لكل حساب. غير أكواد
+          الخصم: هذي ما لها علاقة بالشراء.
+        </p>
+      </div>
       <form
-        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_8rem_8rem_1fr_auto] lg:items-end"
+        className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[1fr_9rem_9rem_1fr_auto] xl:items-end"
         onSubmit={(event) => {
           event.preventDefault();
           if (!valid) return;
@@ -346,124 +357,129 @@ function GiftCodesCard() {
           );
         }}
       >
-        <div>
-          <label htmlFor="gift-new-code" className={LABEL}>
-            الكود
-          </label>
-          <Input
-            id="gift-new-code"
-            dir="ltr"
-            value={code}
-            onChange={(event) => setCode(event.target.value.toUpperCase())}
-            placeholder="FEEDBACK"
-          />
-        </div>
-        <div>
-          <label htmlFor="gift-new-tokens" className={LABEL}>
-            مباريات لكل حساب
-          </label>
-          <Input
-            id="gift-new-tokens"
-            type="number"
-            min={1}
-            max={50}
-            dir="ltr"
-            value={tokens}
-            onChange={(event) => setTokens(event.target.value)}
-          />
-        </div>
-        <div>
-          <label htmlFor="gift-new-uses" className={LABEL}>
-            عدد الاستخدامات
-          </label>
-          <Input
-            id="gift-new-uses"
-            type="number"
-            min={1}
-            dir="ltr"
-            value={uses}
-            onChange={(event) => setUses(event.target.value)}
-          />
-        </div>
-        <div>
-          <label htmlFor="gift-new-note" className={LABEL}>
-            ملاحظة (اختياري)
-          </label>
-          <Input
-            id="gift-new-note"
-            value={note}
-            maxLength={280}
-            onChange={(event) => setNote(event.target.value)}
-            placeholder="كود الفيدباك"
-          />
-        </div>
-        <Button type="submit" disabled={!valid || create.isPending}>
+        <AdminField label="الكود">
+          {({ id }) => (
+            <AdminInput
+              id={id}
+              dir="ltr"
+              value={code}
+              onChange={(event) => setCode(event.target.value.toUpperCase())}
+              placeholder="FEEDBACK"
+            />
+          )}
+        </AdminField>
+        <AdminField label="مباريات لكل حساب">
+          {({ id }) => (
+            <AdminInput
+              id={id}
+              type="number"
+              min={1}
+              max={50}
+              dir="ltr"
+              value={tokens}
+              onChange={(event) => setTokens(event.target.value)}
+            />
+          )}
+        </AdminField>
+        <AdminField label="عدد الاستخدامات">
+          {({ id }) => (
+            <AdminInput
+              id={id}
+              type="number"
+              min={1}
+              dir="ltr"
+              value={uses}
+              onChange={(event) => setUses(event.target.value)}
+            />
+          )}
+        </AdminField>
+        <AdminField label="ملاحظة (اختياري)">
+          {({ id }) => (
+            <AdminInput
+              id={id}
+              value={note}
+              maxLength={280}
+              onChange={(event) => setNote(event.target.value)}
+              placeholder="كود الفيدباك"
+            />
+          )}
+        </AdminField>
+        <AdminButton type="submit" variant="primary" disabled={!valid || create.isPending}>
           {create.isPending ? "نسوّيه…" : "سوِّ الكود"}
-        </Button>
+        </AdminButton>
       </form>
       {create.isError ? (
-        <p role="alert" className="text-small font-bold text-foreground">
+        <p role="alert" className={ALERT}>
           {getApiErrorMessage(create.error, "ما قدرنا نسوّي الكود.")}
         </p>
       ) : null}
 
       {codes.isPending ? (
-        <p className="text-muted-foreground">جاري التحميل…</p>
+        <p className="text-brand-slate">جاري التحميل…</p>
       ) : codes.isError ? (
-        <p role="alert" className="text-foreground">
-          ما قدرنا نجيب الأكواد. حدّث الصفحة.
-        </p>
-      ) : codes.data.length === 0 ? (
-        <p className="text-muted-foreground">ما فيه أكواد هدايا للحين.</p>
+        <AdminErrorBanner
+          message="ما قدرنا نجيب الأكواد."
+          onRetry={() => void codes.refetch()}
+        />
       ) : (
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="text-right">الكود</TableHead>
-              <TableHead className="text-right">المباريات</TableHead>
-              <TableHead className="text-right">الاستخدام</TableHead>
-              <TableHead className="text-right">الحالة</TableHead>
-              <TableHead className="text-right">ملاحظة</TableHead>
-              <TableHead />
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {codes.data.map((gift) => {
-              const usedUp = gift.redemptionCount >= gift.maxRedemptions;
-              return (
-                <TableRow key={gift.code}>
-                  <TableCell className="font-mono font-bold" dir="ltr">
-                    {gift.code}
-                  </TableCell>
-                  <TableCell className="akwaan-numeral">{gift.tokens}</TableCell>
-                  <TableCell className="akwaan-numeral">
-                    {gift.redemptionCount} من {gift.maxRedemptions}
-                  </TableCell>
-                  <TableCell>
-                    {!gift.active ? "موقوف" : usedUp ? "خلص" : "شغال"}
-                  </TableCell>
-                  <TableCell>{gift.note ?? "—"}</TableCell>
-                  <TableCell>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      disabled={setActive.isPending}
-                      onClick={() =>
-                        setActive.mutate({
-                          code: gift.code,
-                          active: !gift.active,
-                        })
-                      }
-                    >
-                      {gift.active ? "أوقفه" : "شغّله"}
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
+        <AdminTable
+          rows={codes.data}
+          getRowKey={(gift) => gift.code}
+          caption="أكواد الهدايا"
+          empty={<p className="py-6 text-center text-brand-slate">ما فيه أكواد هدايا للحين.</p>}
+          columns={[
+            {
+              key: "code",
+              header: "الكود",
+              className: "whitespace-nowrap",
+              cell: (gift) => <AdminMono className="font-bold">{gift.code}</AdminMono>,
+            },
+            {
+              key: "tokens",
+              header: "المباريات",
+              cell: (gift) => <span className="akwaan-numeral">{gift.tokens}</span>,
+            },
+            {
+              key: "usage",
+              header: "الاستخدام",
+              className: "whitespace-nowrap",
+              cell: (gift) => (
+                // Each figure isolated on its own: the numeral class is LTR, and
+                // wrapping the whole phrase in it printed «من 50 17».
+                <span>
+                  <span className="akwaan-numeral">{gift.redemptionCount}</span> من{" "}
+                  <span className="akwaan-numeral">{gift.maxRedemptions}</span>
+                </span>
+              ),
+            },
+            {
+              key: "status",
+              header: "الحالة",
+              cell: (gift) => {
+                const status = giftStatus(gift);
+                return <AdminStatusChip tone={status.tone}>{status.label}</AdminStatusChip>;
+              },
+            },
+            { key: "note", header: "ملاحظة", cell: (gift) => gift.note ?? "—" },
+            {
+              key: "actions",
+              header: <span className="sr-only">إجراءات</span>,
+              className: "w-px whitespace-nowrap text-end",
+              cell: (gift) => (
+                <AdminButton
+                  size="sm"
+                  variant="secondary"
+                  aria-label={`${gift.active ? "أوقف" : "شغّل"} ${gift.code}`}
+                  disabled={setActive.isPending}
+                  onClick={() => setActive.mutate({ code: gift.code, active: !gift.active })}
+                >
+                  {gift.active ? "أوقفه" : "شغّله"}
+                </AdminButton>
+              ),
+            },
+          ]}
+        />
       )}
-    </section>
+    </AdminCard>
   );
 }

@@ -2,15 +2,10 @@ import type { ContentItem } from "@/features/world-management/types";
 
 export type ReviewStatus = "pending" | "approved" | "rejected";
 export type FactualState =
-  | "SUPPORTED"
-  | "UNSUPPORTED"
-  | "CONTRADICTED"
-  | "UNRESOLVED";
+  "SUPPORTED" | "UNSUPPORTED" | "CONTRADICTED" | "UNRESOLVED";
 
 export type FactualOverrideCode =
-  | "ACCEPTED_WITH_EVIDENCE"
-  | "CLAIM_NOT_ANSWER_CRITICAL"
-  | "CLAIM_CORRECTED";
+  "ACCEPTED_WITH_EVIDENCE" | "CLAIM_NOT_ANSWER_CRITICAL" | "CLAIM_CORRECTED";
 
 export interface ReviewEligibility {
   assessmentCurrent: boolean;
@@ -26,7 +21,18 @@ export interface ReviewEligibility {
     reasons: string[];
     /** Quick approval is possible once these media actions are taken with it. */
     eligibleWithMediaSteps?: boolean;
-    mediaSteps?: Array<{ slotKey: string; review: boolean; acknowledgeRights: boolean }>;
+    mediaSteps?: Array<{
+      slotKey: string;
+      review: boolean;
+      acknowledgeRights: boolean;
+    }>;
+    /**
+     * «مو مكرر»: quick approval is possible once the reviewer says the
+     * overlapping question below is not a repeat. Send every step's
+     * fingerprint back as `overlapAcknowledgments`.
+     */
+    eligibleWithNotDuplicate?: boolean;
+    notDuplicateSteps?: NotDuplicateStep[];
   };
   /** Server-reported reasons a DRAFT cannot be created (stale/untrusted approval). */
   draftBlockers?: string[];
@@ -34,13 +40,27 @@ export interface ReviewEligibility {
   mediaReadiness?: CandidateMediaReadiness;
 }
 
+/** One overlapping question the reviewer can wave through as «مو مكرر». */
+export interface NotDuplicateStep {
+  fingerprint: string;
+  code:
+    | "POTENTIAL_OVERLAP_HISTORICAL_CONTENT"
+    | "POTENTIAL_OVERLAP_HISTORICAL_DRAFT"
+    | "POTENTIAL_OVERLAP_APPROVED_CANDIDATE"
+    | "POTENTIAL_OVERLAP_IN_BATCH";
+  reasonCode: string | null;
+  reference: {
+    kind: "CANONICAL_READY" | "CANONICAL_DRAFT" | "APPROVED_CANDIDATE" | "BATCH_CANDIDATE";
+    id: string;
+  };
+  /** The overlapping question's text; the button is never offered without it. */
+  prompt: string | null;
+  answer: string | null;
+}
+
 /** Rights as the server reads them; EXPIRED is derived, never stored. */
 export type MediaRightsStatus =
-  | "UNKNOWN"
-  | "PENDING"
-  | "CLEARED"
-  | "BLOCKED"
-  | "EXPIRED";
+  "UNKNOWN" | "PENDING" | "CLEARED" | "BLOCKED" | "EXPIRED";
 
 export interface CandidateMediaSlot {
   slotKey: string;
@@ -168,7 +188,11 @@ export type OverlapReferenceKind =
 export interface OverlapEvidence {
   candidateContentHash: string;
   reasonCode: string | null;
-  reference: { kind: OverlapReferenceKind | string; id: string; contentHash: string };
+  reference: {
+    kind: OverlapReferenceKind | string;
+    id: string;
+    contentHash: string;
+  };
 }
 
 export interface ScreenFinding {
@@ -185,7 +209,11 @@ export interface ServerOverlapRequirement {
   fingerprint: string;
   code: string;
   reasonCode: string | null;
-  reference: { kind: OverlapReferenceKind | string; id: string; contentHash: string };
+  reference: {
+    kind: OverlapReferenceKind | string;
+    id: string;
+    contentHash: string;
+  };
 }
 
 export interface InvalidatedAssessmentSnapshot {
@@ -250,6 +278,24 @@ export interface ReviewCandidate {
     concept?: string;
     answerBasis?: "reasoning" | "knowledge-anchored";
     playerReasoningStrategy?: string;
+    difficultyJustification?: string;
+    audioIntent?: {
+      slotKey: string;
+      subject: string;
+      subjectAr?: string;
+      cue: string;
+      sourceContext: string;
+    };
+    mediaIntent?: {
+      slotKey: string;
+      subject: string;
+      subjectAr?: string;
+      kind: string;
+      mustNotShow: string[];
+      altText?: string;
+      parts?: string[];
+      assemblyInstruction?: string;
+    };
     domainDescription?: string;
     stepsFromMin?: number;
     /** RYO: why each incorrect option is plausible, keyed by option id. */
@@ -363,7 +409,13 @@ export interface MediaLibraryEntry {
   nameAr: string | null;
   aliases: string[];
   kind: string;
-  asset: { url: string; mimetype: string; width: number; height: number; sha256: string };
+  asset: {
+    url: string;
+    mimetype: string;
+    width: number;
+    height: number;
+    sha256: string;
+  };
   createdByEmail: string;
   createdAt: string | null;
 }

@@ -20,6 +20,24 @@ export const BOMB_IMAGE_KINDS = [
 
 export type BombImageKind = (typeof BOMB_IMAGE_KINDS)[number];
 
+/**
+ * Where the picture must come from, copied from the Scope's `pictureSubject`
+ * when the candidate is generated. `in-game`: a screenshot or render from
+ * inside the named game, never a photograph of the real thing it was modelled
+ * on. Absent, the picture is a real photograph, as it always was.
+ */
+export interface MediaIntentPictureSubject {
+  realm: 'in-game';
+  /** The game or series, as players know it: "Call of Duty". */
+  title: string;
+  titleAr?: string;
+  /**
+   * The Scope's kinds of subject with no usable picture, with the words that
+   * name them. Carried so the screen can refuse a picture slot about one.
+   */
+  unpicturable?: Array<{ kind: string; terms: string[] }>;
+}
+
 export interface CandidateMediaIntent {
   /** The media slot this intent is for, as named in `MEDIA_REQUIREMENTS`. */
   slotKey: string;
@@ -31,6 +49,113 @@ export interface CandidateMediaIntent {
   mustNotShow: string[];
   /** A description that does not state the answer. */
   altText?: string;
+  /** Authentic source pictures, in display order, for a flattened composite. */
+  parts?: string[];
+  assemblyInstruction?: string;
+  /** Set for a Scope about a game: the picture is from inside the game. */
+  pictureSubject?: MediaIntentPictureSubject;
+}
+
+/** The realm a stored intent declares, read strictly; anything else is absent. */
+export function pictureSubjectOf(
+  value: unknown,
+): MediaIntentPictureSubject | undefined {
+  const record = value as
+    { realm?: unknown; title?: unknown; titleAr?: unknown } | null | undefined;
+  if (!record || typeof record !== 'object' || record.realm !== 'in-game')
+    return undefined;
+  const title = typeof record.title === 'string' ? record.title.trim() : '';
+  if (!title) return undefined;
+  const titleAr =
+    typeof record.titleAr === 'string' ? record.titleAr.trim() : '';
+  const unpicturable = Array.isArray(
+    (record as { unpicturable?: unknown }).unpicturable,
+  )
+    ? ((record as { unpicturable: unknown[] }).unpicturable
+        .map((entry) => {
+          const row = entry as { kind?: unknown; terms?: unknown } | null;
+          const kind = typeof row?.kind === 'string' ? row.kind.trim() : '';
+          const terms = Array.isArray(row?.terms)
+            ? row.terms
+                .filter((term): term is string => typeof term === 'string')
+                .map((term) => term.trim())
+                .filter(Boolean)
+            : [];
+          return kind && terms.length ? { kind, terms } : null;
+        })
+        .filter(Boolean) as Array<{ kind: string; terms: string[] }>)
+    : [];
+  return {
+    realm: 'in-game',
+    title,
+    ...(titleAr ? { titleAr } : {}),
+    ...(unpicturable.length ? { unpicturable } : {}),
+  };
+}
+
+/**
+ * The barred kind a picture intent or its question names, if any: "perk" for
+ * a subject "Stamin-Up perk, Call of Duty: Black Ops" or a question
+ * «وش اسم هذا البيرك؟». Whole words only, case-blind, so "Perk-a-Cola" and
+ * "perks" match and "Superkick" does not.
+ */
+export function unpicturableKindOf(
+  intent: CandidateMediaIntent | null,
+  prompt = '',
+): string | undefined {
+  const bars = intent?.pictureSubject?.unpicturable ?? [];
+  if (!bars.length) return undefined;
+  const text = [intent?.subject, intent?.subjectAr, prompt]
+    .filter(Boolean)
+    .join(' \n ')
+    .toLowerCase();
+  const escape = (value: string) =>
+    value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const bar of bars) {
+    for (const term of bar.terms) {
+      // \b does not see Arabic letters; bound on anything not a letter/digit.
+      const pattern = new RegExp(
+        `(?:^|[^\\p{L}\\p{N}])(?:ال)?${escape(term.toLowerCase())}(?:s|ات)?(?=$|[^\\p{L}\\p{N}])`,
+        'u',
+      );
+      if (pattern.test(text)) return bar.kind;
+    }
+  }
+  return undefined;
+}
+
+/** Exact original clip requested for a human-supplied audio evidence slot. */
+export interface CandidateAudioIntent {
+  slotKey: string;
+  subject: string;
+  subjectAr?: string;
+  cue: string;
+  sourceContext: string;
+}
+
+export function audioIntentOf(
+  authoring: unknown,
+  slotKey: string,
+): CandidateAudioIntent | null {
+  const intent = (authoring as { audioIntent?: unknown } | null | undefined)
+    ?.audioIntent as Partial<CandidateAudioIntent> | undefined;
+  if (!intent || typeof intent !== 'object' || intent.slotKey !== slotKey)
+    return null;
+  const subject =
+    typeof intent.subject === 'string' ? intent.subject.trim() : '';
+  const cue = typeof intent.cue === 'string' ? intent.cue.trim() : '';
+  const sourceContext =
+    typeof intent.sourceContext === 'string' ? intent.sourceContext.trim() : '';
+  if (!subject || !cue || !sourceContext) return null;
+  return {
+    slotKey,
+    subject,
+    cue,
+    sourceContext,
+    ...(typeof intent.subjectAr === 'string' && intent.subjectAr.trim()
+      ? { subjectAr: intent.subjectAr.trim() }
+      : {}),
+  };
 }
 
 /** The intent recorded for a slot, if the authoring metadata carries one. */
@@ -60,6 +185,23 @@ export function mediaIntentOf(
       : [],
     ...(typeof intent.altText === 'string' && intent.altText.trim()
       ? { altText: intent.altText.trim() }
+      : {}),
+    ...(Array.isArray(intent.parts)
+      ? {
+          parts: intent.parts
+            .filter(
+              (part): part is string =>
+                typeof part === 'string' && Boolean(part.trim()),
+            )
+            .map((part) => part.trim()),
+        }
+      : {}),
+    ...(typeof intent.assemblyInstruction === 'string' &&
+    intent.assemblyInstruction.trim()
+      ? { assemblyInstruction: intent.assemblyInstruction.trim() }
+      : {}),
+    ...(pictureSubjectOf(intent.pictureSubject)
+      ? { pictureSubject: pictureSubjectOf(intent.pictureSubject) }
       : {}),
   };
 }

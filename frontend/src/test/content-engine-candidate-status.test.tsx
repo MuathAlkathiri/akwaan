@@ -234,7 +234,7 @@ describe("Content Engine Review Studio — Candidate Status Presentation", () =>
     fireEvent.click(await screen.findByTestId("surface-tab-review"));
 
     const statusSelect = await screen.findByRole("combobox", {
-      name: /status/i,
+      name: "الحالة",
     });
 
     // Change filter to screened_reject

@@ -3,7 +3,9 @@ import { mkdtemp, readdir, rm } from 'fs/promises';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { LocalImageStorageService } from '../../../common/uploads/local-image-storage.service';
-import { MediaObjectStorage } from '../../../common/uploads/media-object-storage';
+import { MediaObjectStorage,
+  type StoredObject,
+} from '../../../common/uploads/media-object-storage';
 import {
   ImageFetchResponse,
   ImageFetchTransport,
@@ -76,6 +78,7 @@ describe('EngineImageIngestionService', () => {
         async () => undefined,
       ),
       remove: jest.fn<Promise<void>, [string]>(async () => undefined),
+      get: jest.fn<Promise<StoredObject | null>, [string]>(async () => null),
       publicUrl: jest.fn<string | undefined, [string]>(() => undefined),
     };
   });
