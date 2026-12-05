@@ -5,6 +5,10 @@ import { BidiText } from "@/components/akwaan/bidi-text";
 import { cn } from "@/lib/utils";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { AnswerEntry } from "../match/components/answer-entry";
+import {
+  type AnswerChoice,
+  AnswerAutocompleteInput,
+} from "@/features/answer-autocomplete";
 import { ChallengeCountdown } from "../match/components/challenge-countdown";
 import {
   ChallengeContextStrip,
@@ -88,6 +92,8 @@ export function ComboGameplayPanel({
   const { snapshot, gameplayCommand, connection } = useLiveSession();
   const context = useChallengeContext();
   const [answer, setAnswer] = useState("");
+  // Answer autocomplete: the name picked from the question's pool.
+  const [chosen, setChosen] = useState<AnswerChoice>();
   const [sending, setSending] = useState<Sending>();
   const round = runtime.activeRound;
   const view = useMemo(
@@ -123,6 +129,7 @@ export function ComboGameplayPanel({
   // run without remounting.
   useEffect(() => {
     setAnswer("");
+    setChosen(undefined);
     setSending(undefined);
   }, [
     runtime.runtimeId,
@@ -154,10 +161,17 @@ export function ComboGameplayPanel({
       (participant) => participant.id === view.assignedParticipantId,
     )?.displayName ?? "زميلكم";
 
+  // A question with a suggestion pool takes the picked name's key; any other
+  // question takes typed text, exactly as before.
+  const picking = Boolean(view.answerChoices);
+  const ready = picking ? Boolean(chosen) : Boolean(answer.trim());
   const submit = () => {
-    if (!answer.trim() || !live || sending) return;
+    if (!ready || !live || sending) return;
     setSending("answer");
-    send("submit-combo-answer", { answer: answer.trim() });
+    send(
+      "submit-combo-answer",
+      picking && chosen ? { answerKey: chosen.key } : { answer: answer.trim() },
+    );
     setAnswer("");
   };
 
@@ -180,6 +194,9 @@ export function ComboGameplayPanel({
         scope={runtimeScopeName(runtime)}
         answer={answer}
         setAnswer={setAnswer}
+        chosen={chosen}
+        setChosen={setChosen}
+        ready={ready}
         sending={sending}
         live={live}
         remainingMs={remainingMs}
@@ -289,21 +306,28 @@ export function ComboGameplayPanel({
                 className="flex max-w-xl items-center gap-3"
                 data-testid="combo-answer-controls"
               >
-                <AnswerEntry
-                  key={`${runtime.runtimeId}:${view.runIndex}:${view.questionNumber}`}
-                  value={answer}
-                  onChange={setAnswer}
-                  className="flex-1"
-                />
+                {view.answerChoices ? (
+                  <AnswerAutocompleteInput
+                    key={`${runtime.runtimeId}:${view.runIndex}:${view.questionNumber}`}
+                    choices={view.answerChoices}
+                    selected={chosen}
+                    onSelect={setChosen}
+                    className="flex-1"
+                  />
+                ) : (
+                  <AnswerEntry
+                    key={`${runtime.runtimeId}:${view.runIndex}:${view.questionNumber}`}
+                    value={answer}
+                    onChange={setAnswer}
+                    className="flex-1"
+                  />
+                )}
                 <button
                   type="button"
-                  disabled={!answer.trim() || !live}
+                  disabled={!ready || !live}
                   onClick={submit}
                   onKeyDown={(event) => event.key === "Enter" && submit()}
-                  className={cn(
-                    GOLD_PILL,
-                    !answer.trim() && "bg-brand-lavender",
-                  )}
+                  className={cn(GOLD_PILL, !ready && "bg-brand-lavender")}
                 >
                   إرسال
                 </button>
@@ -617,6 +641,9 @@ function PhoneComboController({
   scope,
   answer,
   setAnswer,
+  chosen,
+  setChosen,
+  ready,
   sending,
   live,
   remainingMs,
@@ -633,6 +660,11 @@ function PhoneComboController({
   view: ComboView;
   answer: string;
   setAnswer: (value: string) => void;
+  /** Answer autocomplete: the picked name, when the question has a pool. */
+  chosen: AnswerChoice | undefined;
+  setChosen: (choice: AnswerChoice | undefined) => void;
+  /** Whether there is something to send: a typed answer or a picked name. */
+  ready: boolean;
   sending: Sending;
   live: boolean;
   remainingMs?: number;
@@ -728,23 +760,33 @@ function PhoneComboController({
                     submit();
                   }}
                 >
-                  <AnswerEntry
-                    key={`${view.runIndex}:${view.questionNumber}`}
-                    value={answer}
-                    onChange={setAnswer}
-                    inputTestId="combo-answer-input"
-                  />
+                  {view.answerChoices ? (
+                    <AnswerAutocompleteInput
+                      key={`${view.runIndex}:${view.questionNumber}`}
+                      choices={view.answerChoices}
+                      selected={chosen}
+                      onSelect={setChosen}
+                      inputTestId="combo-answer-input"
+                    />
+                  ) : (
+                    <AnswerEntry
+                      key={`${view.runIndex}:${view.questionNumber}`}
+                      value={answer}
+                      onChange={setAnswer}
+                      inputTestId="combo-answer-input"
+                    />
+                  )}
                 </form>
               </div>
               <MobileActionArea>
                 <button
                   type="button"
-                  disabled={!answer.trim() || !live || Boolean(sending)}
+                  disabled={!ready || !live || Boolean(sending)}
                   onClick={submit}
                   className={cn(
                     GOLD_PILL,
                     "min-h-[66px] w-full",
-                    !answer.trim() && !sending && "bg-brand-lavender",
+                    !ready && !sending && "bg-brand-lavender",
                   )}
                   data-testid="combo-answer-submit"
                 >

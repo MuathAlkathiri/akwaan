@@ -15,6 +15,10 @@
  */
 
 import { authoredText, type AuthoredText } from "../authored-text";
+import {
+  type AnswerChoice,
+  readAnswerChoices,
+} from "@/features/answer-autocomplete/match-answer-choices";
 
 export const COMBO_MODE_KEY = "combo";
 export const COMBO_CHALLENGE_NAME = "الكومبو";
@@ -51,6 +55,12 @@ export interface ComboResult {
  */
 export interface ComboView {
   phase: ComboPhase;
+  /**
+   * The open question's suggestion pool when it is answered by picking a name
+   * (answer autocomplete). Absent: free text, as before. Never marks the
+   * correct name — the server judges the chosen key.
+   */
+  answerChoices?: AnswerChoice[];
   runIndex: number;
   questionNumber: number;
   questionsPerRun: number;
@@ -174,6 +184,9 @@ export function readComboView(state: Record<string, unknown>): ComboView {
       state.lastQuestionRevealJson,
       undefined,
     ),
+    ...(readAnswerChoices(state)
+      ? { answerChoices: readAnswerChoices(state) }
+      : {}),
   };
 }
 
