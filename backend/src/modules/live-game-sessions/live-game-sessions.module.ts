@@ -152,6 +152,9 @@ import { StartLaqathaGameplay } from './application/start-laqatha-gameplay.use-c
 import { StartFirstNoteGameplay } from './application/start-first-note-gameplay.use-case';
 import { StartEkshifniGameplay } from './application/start-ekshifni-gameplay.use-case';
 import { StartLaTahriqhaGameplay } from './application/start-la-tahriqha-gameplay.use-case';
+import { VoiceMimicClipStore } from './application/voice-mimic-clip.store';
+import { VoiceMimicJudgeService } from './application/voice-mimic-judge.service';
+import { ClosestVoiceMimicController } from './presentation/closest-voice-mimic.controller';
 
 const applicationProviders = [
   StartFirstNoteGameplay,
@@ -222,6 +225,8 @@ const applicationProviders = [
   StartLaqathaGameplay,
   StartEkshifniGameplay,
   StartLaTahriqhaGameplay,
+  VoiceMimicClipStore,
+  VoiceMimicJudgeService,
 ];
 
 @Module({
@@ -260,6 +265,7 @@ const applicationProviders = [
     GameplayRuntimeController,
     GameplayInteractionController,
     GameplayParticipantInteractionController,
+    ClosestVoiceMimicController,
   ],
   providers: [
     StartMarhalaGameplay,

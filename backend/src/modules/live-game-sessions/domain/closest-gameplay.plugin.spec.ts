@@ -1,7 +1,10 @@
 import {
   CLOSEST_GAMEPLAY_PLUGIN,
+  CLOSEST_TIMER_SECONDS,
+  CLOSEST_VOICE_MIMIC_TIMER_SECONDS,
   closestAnswerAction,
   closestDistance,
+  closestItemTimerSeconds,
   gradeClosestItem,
 } from './closest-gameplay.plugin';
 import {
@@ -557,6 +560,340 @@ describe('Closest gameplay', () => {
         ),
       ) as { media: unknown };
       expect(first.media).toEqual(second.media);
+    });
+  });
+
+  describe('voice-mimic («تقليد الصوت»)', () => {
+    const voiceItem = (id = 'voice-1') => ({
+      id,
+      prompt: 'قلّد صوت المعلّق لحظة الهدف!',
+      correctValue: 100,
+      media: {
+        type: ContentMediaType.AUDIO,
+        assets: [{ url: 'https://cdn/commentator-goal.mp3' }],
+      },
+      slider: {
+        mode: 'voice-mimic' as const,
+        min: 0,
+        max: 100,
+        step: 1,
+        clipKind: 'speech' as const,
+        maxRecordSeconds: 8,
+        targetTranscript: 'جووول عالمي يا سلام!',
+      },
+    });
+
+    const buildAssignedRuntime = (items: unknown[], currentItemIndex = 0) => {
+      let assignments = createTeamActionAssignmentState([
+        { teamId: 'a', order: ['a1'], cursor: 0 },
+        { teamId: 'b', order: ['b1'], cursor: 0 },
+      ]);
+      for (const [teamId, participantId] of [
+        ['a', 'a1'],
+        ['b', 'b1'],
+      ] as const) {
+        assignments = assignNextTeamAction(assignments, {
+          teamId,
+          action: closestAnswerAction(teamId),
+          participants: [{ participantId, teamId, connected: true }],
+          now: new Date('2026-01-01T00:00:00.000Z'),
+        }).state;
+      }
+      return {
+        itemsJson: JSON.stringify(items),
+        teamIdsJson: '["a","b"]',
+        currentItemIndex,
+        phase: 'collecting',
+        answersJson: '{}',
+        resultsJson: '[]',
+        teamActionJson: serializeTeamActionAssignments(assignments),
+        deadlineAt: '2026-01-01T00:00:20.000Z',
+      };
+    };
+
+    it('uses a 20-second deadline for voice-mimic on activatePresentation and advance-closest-item', () => {
+      expect(closestItemTimerSeconds(voiceItem())).toBe(
+        CLOSEST_VOICE_MIMIC_TIMER_SECONDS,
+      );
+      expect(closestItemTimerSeconds(item)).toBe(CLOSEST_TIMER_SECONDS);
+
+      const activateAt = new Date('2026-01-01T00:01:00.000Z');
+      const voiceFirstState = buildAssignedRuntime([
+        voiceItem('voice-0'),
+        { ...item, id: 'item-2' },
+        { ...item, id: 'item-3' },
+      ]);
+      const activated = CLOSEST_GAMEPLAY_PLUGIN.activatePresentation!(
+        voiceFirstState,
+        activateAt,
+        {} as never,
+      ) as Record<string, unknown>;
+      expect(activated.deadlineAt).toBe('2026-01-01T00:01:20.000Z');
+
+      // Advancing from a numeric item (index 0) into a voice-mimic item (index 1) arms 20s.
+      const revealedNumeric = {
+        ...buildAssignedRuntime(
+          [{ ...item, id: 'item-1' }, voiceItem('voice-1'), { ...item, id: 'item-3' }],
+          0,
+        ),
+        phase: 'revealed',
+        deadlineAt: null,
+      };
+      const advancedToVoice = CLOSEST_GAMEPLAY_PLUGIN.handleCommand!(
+        {
+          now: new Date('2026-01-01T00:02:00.000Z'),
+          eligibleParticipants: [
+            { participantId: 'a1', teamId: 'a', connected: true },
+            { participantId: 'b1', teamId: 'b', connected: true },
+          ],
+        } as never,
+        {
+          type: 'advance-closest-item',
+          payload: {},
+          runtimeState: revealedNumeric,
+          roundState: { phase: 'revealed', itemIndex: 0 },
+        },
+      );
+      expect(advancedToVoice.runtimeState.deadlineAt).toBe(
+        '2026-01-01T00:02:20.000Z',
+      );
+
+      // Advancing from the voice-mimic item (index 1) back to a numeric item (index 2) arms 45s.
+      const revealedVoice = {
+        ...advancedToVoice.runtimeState,
+        phase: 'revealed',
+        deadlineAt: null,
+      };
+      const advancedToNumeric = CLOSEST_GAMEPLAY_PLUGIN.handleCommand!(
+        {
+          now: new Date('2026-01-01T00:03:00.000Z'),
+          eligibleParticipants: [
+            { participantId: 'a1', teamId: 'a', connected: true },
+            { participantId: 'b1', teamId: 'b', connected: true },
+          ],
+        } as never,
+        {
+          type: 'advance-closest-item',
+          payload: {},
+          runtimeState: revealedVoice,
+          roundState: { phase: 'revealed', itemIndex: 1 },
+        },
+      );
+      expect(advancedToNumeric.runtimeState.deadlineAt).toBe(
+        '2026-01-01T00:03:45.000Z',
+      );
+    });
+
+    it('keeps voice metadata private before reveal and exposes it on resolution', () => {
+      const base = buildAssignedRuntime([
+        voiceItem(),
+        { ...item, id: 'item-2' },
+        { ...item, id: 'item-3' },
+      ]);
+
+      const afterTeamA = CLOSEST_GAMEPLAY_PLUGIN.handleCommand!(
+        {
+          now: new Date('2026-01-01T00:00:08.000Z'),
+          submitterParticipantId: 'a1',
+        } as never,
+        {
+          type: 'submit-estimate',
+          payload: {
+            value: 84,
+            voiceClipId: 'clip-team-a-secret',
+            voiceCommentAr: 'والله جبت النبرة صح!',
+            voiceJudgeSource: 'ai',
+          },
+          runtimeState: base,
+          roundState: { phase: 'collecting', itemIndex: 0 },
+        },
+      );
+
+      // Neither opposing team nor public view sees Team A's score, clipId, comment, or source before reveal.
+      const opponentProjection =
+        CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(
+          afterTeamA.runtimeState,
+          { kind: 'participant', participantId: 'b1', teamId: 'b' } as never,
+        );
+      const publicProjection = CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeState(
+        afterTeamA.runtimeState,
+      );
+      for (const view of [opponentProjection, publicProjection]) {
+        const serialized = JSON.stringify(view);
+        expect(serialized).not.toContain('clip-team-a-secret');
+        expect(serialized).not.toContain('والله جبت النبرة صح!');
+        expect(serialized).not.toContain('voiceMetaJson');
+        expect(serialized).not.toContain(':84');
+      }
+      expect(JSON.parse(String(opponentProjection.submissionStatusJson))).toEqual(
+        { a: true, b: false },
+      );
+
+      // Team B submits lower score -> Team A wins (closer to 100) and full voice metadata is revealed.
+      const resolved = CLOSEST_GAMEPLAY_PLUGIN.handleCommand!(
+        {
+          now: new Date('2026-01-01T00:00:14.000Z'),
+          submitterParticipantId: 'b1',
+        } as never,
+        {
+          type: 'submit-estimate',
+          payload: {
+            value: 62,
+            voiceClipId: 'clip-team-b',
+            voiceCommentAr: 'حماس حلو بس النبرة راحت شوي!',
+            voiceJudgeSource: 'dsp-fallback',
+          },
+          runtimeState: afterTeamA.runtimeState,
+          roundState: { phase: 'collecting', itemIndex: 0 },
+        },
+      );
+
+      expect(resolved.eventType).toBe('closest-item-resolved');
+      const result = JSON.parse(String(resolved.runtimeState.resultsJson))[0];
+      expect(result).toMatchObject({
+        sliderMode: 'voice-mimic',
+        correctValue: 100,
+        answers: { a: 84, b: 62 },
+        distances: { a: 16, b: 38 },
+        winnerTeamId: 'a',
+        tie: false,
+        voiceClips: { a: 'clip-team-a-secret', b: 'clip-team-b' },
+        voiceComments: {
+          a: 'والله جبت النبرة صح!',
+          b: 'حماس حلو بس النبرة راحت شوي!',
+        },
+        voiceJudgeSources: { a: 'ai', b: 'dsp-fallback' },
+      });
+
+      const revealedProjection = CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeState(
+        resolved.runtimeState,
+      );
+      expect(
+        JSON.parse(String(revealedProjection.revealedResultJson)),
+      ).toMatchObject({
+        sliderMode: 'voice-mimic',
+        voiceClips: { a: 'clip-team-a-secret', b: 'clip-team-b' },
+        voiceComments: {
+          a: 'والله جبت النبرة صح!',
+          b: 'حماس حلو بس النبرة راحت شوي!',
+        },
+        voiceJudgeSources: { a: 'ai', b: 'dsp-fallback' },
+      });
+    });
+
+    it('breaks equal voice-mimic scores in favor of the team that submitted first', () => {
+      const base = buildAssignedRuntime([
+        voiceItem(),
+        { ...item, id: 'item-2' },
+        { ...item, id: 'item-3' },
+      ]);
+      const afterB = CLOSEST_GAMEPLAY_PLUGIN.handleCommand!(
+        {
+          now: new Date('2026-01-01T00:00:07.000Z'),
+          submitterParticipantId: 'b1',
+        } as never,
+        {
+          type: 'submit-estimate',
+          payload: {
+            value: 78,
+            voiceClipId: 'clip-b',
+            voiceCommentAr: 'ممتاز يا بطل!',
+            voiceJudgeSource: 'ai',
+          },
+          runtimeState: base,
+          roundState: { phase: 'collecting', itemIndex: 0 },
+        },
+      );
+      const resolved = CLOSEST_GAMEPLAY_PLUGIN.handleCommand!(
+        {
+          now: new Date('2026-01-01T00:00:12.000Z'),
+          submitterParticipantId: 'a1',
+        } as never,
+        {
+          type: 'submit-estimate',
+          payload: {
+            value: 78,
+            voiceClipId: 'clip-a',
+            voiceCommentAr: 'نفس الدقة تقريباً!',
+            voiceJudgeSource: 'ai',
+          },
+          runtimeState: afterB.runtimeState,
+          roundState: { phase: 'collecting', itemIndex: 0 },
+        },
+      );
+      const result = JSON.parse(String(resolved.runtimeState.resultsJson))[0];
+      expect(result).toMatchObject({
+        sliderMode: 'voice-mimic',
+        distances: { a: 22, b: 22 },
+        winnerTeamId: 'b',
+        tie: false,
+        decidedBy: 'first-answer',
+      });
+    });
+
+    it('fills null voice metadata for an unsubmitted team when the deadline expires', () => {
+      const base = buildAssignedRuntime([
+        voiceItem(),
+        { ...item, id: 'item-2' },
+        { ...item, id: 'item-3' },
+      ]);
+      const afterA = CLOSEST_GAMEPLAY_PLUGIN.handleCommand!(
+        {
+          now: new Date('2026-01-01T00:00:09.000Z'),
+          submitterParticipantId: 'a1',
+        } as never,
+        {
+          type: 'submit-estimate',
+          payload: {
+            value: 71,
+            voiceClipId: 'clip-a-only',
+            voiceCommentAr: 'محاولة حلوة!',
+            voiceJudgeSource: 'ai',
+          },
+          runtimeState: base,
+          roundState: { phase: 'collecting', itemIndex: 0 },
+        },
+      );
+      const expired = CLOSEST_GAMEPLAY_PLUGIN.handleCommand!(
+        { now: new Date('2026-01-01T00:00:21.000Z') } as never,
+        {
+          type: 'expire-closest-item',
+          payload: {},
+          runtimeState: afterA.runtimeState,
+          roundState: { phase: 'collecting', itemIndex: 0 },
+        },
+      );
+      const result = JSON.parse(String(expired.runtimeState.resultsJson))[0];
+      expect(result).toMatchObject({
+        sliderMode: 'voice-mimic',
+        winnerTeamId: 'a',
+        resolutionReason: 'deadline',
+        voiceClips: { a: 'clip-a-only', b: null },
+        voiceComments: { a: 'محاولة حلوة!', b: null },
+        voiceJudgeSources: { a: 'ai', b: null },
+      });
+    });
+
+    it('rejects malformed optional voice metadata on submit-estimate payload', () => {
+      const validate =
+        CLOSEST_GAMEPLAY_PLUGIN.command('submit-estimate')!.validatePayload;
+      expect(() =>
+        validate({ value: 50, voiceJudgeSource: 'unknown' } as never),
+      ).toThrow('finite numeric estimate');
+      expect(() =>
+        validate({ value: 50, voiceClipId: 12345 } as never),
+      ).toThrow('finite numeric estimate');
+      expect(() =>
+        validate({ value: 50, voiceCommentAr: 'أ'.repeat(201) } as never),
+      ).toThrow('finite numeric estimate');
+      expect(
+        validate({
+          value: 80,
+          voiceClipId: 'clip-1',
+          voiceCommentAr: 'رهيب!',
+          voiceJudgeSource: 'ai',
+        }),
+      ).toMatchObject({ value: 80, voiceClipId: 'clip-1' });
     });
   });
 });

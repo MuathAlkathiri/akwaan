@@ -63,6 +63,9 @@ import {
   LaTahriqhaPayload,
   CLOSEST_COLOUR_HUE_MAX,
   CLOSEST_COLOUR_REVEAL_MAX_SECONDS,
+  CLOSEST_VOICE_MIMIC_MAX_SCORE,
+  CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS,
+  CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS,
   CLOSEST_VALUE_DISPLAY_FORMATS,
   ClosestValueDisplayFormat,
 } from './world-content.types';
@@ -1039,7 +1042,7 @@ export class ContentItemCompatibilityPolicy {
     return [
       issue(
         'CLOSEST_SLIDER_MODE_REQUIRED',
-        'A new مين أقرب item must choose numeric-range, between-anchors or colour-hue; the legacy number input is kept only for content authored before the slider',
+        'A new مين أقرب item must choose numeric-range, between-anchors, colour-hue or voice-mimic; the legacy number input is kept only for content authored before the slider',
       ),
     ];
   }
@@ -1224,11 +1227,63 @@ export class ContentItemCompatibilityPolicy {
             'A colour question needs the picture whose colour is being remembered',
           ),
         );
+    } else if (slider.mode === 'voice-mimic') {
+      // «تقليد الصوت» (D-129): similarity is scored on a fixed 0–100 scale
+      // where 100 is an exact match, so both bounds and target are fixed.
+      if (min !== 0 || max !== CLOSEST_VOICE_MIMIC_MAX_SCORE)
+        issues.push(
+          issue(
+            'CLOSEST_VOICE_RANGE_INVALID',
+            `A voice-mimic question uses a 0 to ${CLOSEST_VOICE_MIMIC_MAX_SCORE} similarity score: min 0 and max ${CLOSEST_VOICE_MIMIC_MAX_SCORE}`,
+          ),
+        );
+      if (target !== CLOSEST_VOICE_MIMIC_MAX_SCORE)
+        issues.push(
+          issue(
+            'CLOSEST_VOICE_TARGET_INVALID',
+            `A voice-mimic target must be ${CLOSEST_VOICE_MIMIC_MAX_SCORE}`,
+          ),
+        );
+      if (slider.clipKind !== 'speech' && slider.clipKind !== 'sound-effect')
+        issues.push(
+          issue(
+            'CLOSEST_VOICE_CLIP_KIND_INVALID',
+            'A voice-mimic clipKind must be speech or sound-effect',
+          ),
+        );
+      const maxRecordSeconds = slider.maxRecordSeconds;
+      if (
+        maxRecordSeconds !== undefined &&
+        (typeof maxRecordSeconds !== 'number' ||
+          !Number.isInteger(maxRecordSeconds) ||
+          maxRecordSeconds < CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS ||
+          maxRecordSeconds > CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS)
+      )
+        issues.push(
+          issue(
+            'CLOSEST_VOICE_RECORD_SECONDS_INVALID',
+            `A voice-mimic maxRecordSeconds must be a whole number of seconds from ${CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS} to ${CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS}`,
+          ),
+        );
+      const hasAudioAsset =
+        item.media?.type === ContentMediaType.AUDIO &&
+        Array.isArray(item.media.assets) &&
+        item.media.assets.some(
+          (asset) =>
+            typeof asset?.url === 'string' && asset.url.trim().length > 0,
+        );
+      if (!hasAudioAsset)
+        issues.push(
+          issue(
+            'CLOSEST_VOICE_AUDIO_REQUIRED',
+            'A voice-mimic question needs an audio reference clip',
+          ),
+        );
     } else {
       issues.push(
         issue(
           'CLOSEST_SLIDER_MODE_INVALID',
-          'Closest slider mode must be numeric-range, between-anchors or colour-hue',
+          'Closest slider mode must be numeric-range, between-anchors, colour-hue or voice-mimic',
         ),
       );
     }

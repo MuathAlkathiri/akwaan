@@ -169,11 +169,35 @@ export type ClosestSliderConfig =
       max: 360;
       step?: number;
       revealSeconds?: number;
+    }
+  | {
+      /**
+       * «تقليد الصوت» (D-129): a short reference audio clip plays and each
+       * team's assigned player records up to 2 takes within 20 seconds
+       * simultaneously. The server scores similarity 0–100 (tone/delivery +
+       * words when `clipKind === 'speech'`, tone/energy/rhythm when
+       * `clipKind === 'sound-effect'`) and `correctValue` is 100.
+       */
+      mode: 'voice-mimic';
+      min: 0;
+      max: 100;
+      step?: number;
+      clipKind: 'speech' | 'sound-effect';
+      maxRecordSeconds?: number;
+      targetTranscript?: string;
     };
 
 export const CLOSEST_COLOUR_HUE_MAX = 360;
 export const CLOSEST_COLOUR_REVEAL_DEFAULT_SECONDS = 4;
 export const CLOSEST_COLOUR_REVEAL_MAX_SECONDS = 10;
+
+export const CLOSEST_VOICE_MIMIC_MAX_SCORE = 100;
+export const CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS = 8;
+export const CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS = 3;
+export const CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS = 10;
+export const CLOSEST_VOICE_MIMIC_TIMER_SECONDS = 20;
+export const CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS = 2;
+export const CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE = 1;
 
 export interface ClosestMechanicPayload extends Record<string, unknown> {
   closestSlider?: ClosestSliderConfig;

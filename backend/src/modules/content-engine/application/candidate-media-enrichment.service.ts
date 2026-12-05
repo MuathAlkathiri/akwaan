@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { Injectable, Optional } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import {
   CandidateMediaIntent,
   mediaIntentOf,
@@ -85,6 +85,8 @@ export interface MediaEnrichmentOutcome {
  */
 @Injectable()
 export class CandidateMediaEnrichmentService {
+  private readonly logger = new Logger(CandidateMediaEnrichmentService.name);
+
   /** Replaced in tests; production waits for real. */
   pause: (ms: number) => Promise<void> = (ms) =>
     new Promise((done) => setTimeout(done, ms));
@@ -529,7 +531,16 @@ export class CandidateMediaEnrichmentService {
         limit: WEB_SUGGESTION_LIMIT,
       });
       return result.candidates;
-    } catch {
+    } catch (error) {
+      // "Nothing found" and "the search refused us" end the same way for the
+      // candidate; only the log can tell them apart.
+      this.logger.warn({
+        event: 'engine_media_web_search_failed',
+        subject: intent.subject,
+        failure: (error instanceof Error ? error.message : String(error))
+          .replace(/\s+/g, ' ')
+          .slice(0, 200),
+      });
       return [];
     }
   }

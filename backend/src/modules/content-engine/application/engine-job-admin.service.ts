@@ -95,6 +95,9 @@ import { GenerationJobService } from './generation-job.service';
 import { DeterministicScreenService } from './deterministic-screen.service';
 import { ComposedVisualService } from './composed-visual.service';
 import { CreativePlannerError } from '../domain/creative-plan.types';
+import { ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY } from '../domain/content-engine.constants';
+import { braveCreditsExhausted } from '../infrastructure/brave-rate-gate';
+import { SEARCH_CREDITS_EXHAUSTED } from '../domain/search-request-budget';
 import {
   composedSlotCount,
   isComposedFamily,
@@ -134,6 +137,19 @@ export interface PreflightRequest {
 
 export interface SubmitJobRequest extends PreflightRequest {
   planDigest?: string | null;
+}
+
+const BATCH_EXCEEDS_FAMILY_ROOM = 'BATCH_EXCEEDS_FAMILY_ROOM';
+
+/** More questions were asked for than the Scope's families have answers left. */
+class BatchExceedsFamilyRoomError extends Error {
+  constructor(
+    message: string,
+    readonly maxTargetCount: number,
+  ) {
+    super(message);
+    this.name = 'BatchExceedsFamilyRoomError';
+  }
 }
 
 export interface PreflightDiagnostic {
@@ -289,6 +305,19 @@ export class EngineJobAdminService {
         resolved: true,
       };
     } catch (error) {
+      // Too many questions for what the families have left is an answer with
+      // a number in it, not a planning failure: falling back to an unslotted
+      // plan would price a batch the runtime then refuses for free, and the
+      // cell would never be filled with the questions that do fit.
+      if (
+        error instanceof CreativePlannerError &&
+        error.code === 'BATCH_EXCEEDS_FAMILY_ROOM'
+      ) {
+        throw new BatchExceedsFamilyRoomError(
+          error.message,
+          Number(error.details?.maxTargetCount ?? 0),
+        );
+      }
       // A named family the Scope does not carry is a mistake worth naming.
       // Left to the fallback it becomes an empty plan or a 500, and the owner
       // is told nothing about which of their choices was wrong.
@@ -1317,6 +1346,8 @@ export class EngineJobAdminService {
     diagnostic?: PreflightDiagnostic;
     blockedCode?: string;
     blockedReason?: string;
+    /** With BATCH_EXCEEDS_FAMILY_ROOM: the most questions that fit now. */
+    maxTargetCount?: number;
     ruleConflicts?: RuleConflict[];
   }> {
     const budget = await this.budget.snapshot();
@@ -1562,22 +1593,34 @@ export class EngineJobAdminService {
         generationPlanDigest: generationPlan.digest,
       });
 
+      // The runtime refuses such a batch before generating; saying so here
+      // keeps fill-all from queueing batches that would only be parked.
+      const searchCreditsSpent = braveCreditsExhausted(
+        this.config.get<string>(ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY),
+      );
       const submissionReady =
-        readiness.submissionReady && withinBatchCap && withinMonthlyBudget;
+        readiness.submissionReady &&
+        withinBatchCap &&
+        withinMonthlyBudget &&
+        !searchCreditsSpent;
       const blockedCode = !readiness.submissionReady
         ? (readiness.blockedCode ?? undefined)
         : !withinBatchCap
           ? 'BATCH_CAP_EXCEEDED'
           : !withinMonthlyBudget
             ? 'MONTHLY_BUDGET_EXCEEDED'
-            : undefined;
+            : searchCreditsSpent
+              ? SEARCH_CREDITS_EXHAUSTED
+              : undefined;
       const blockedReason = !readiness.submissionReady
         ? (readiness.blockedReason ?? undefined)
         : !withinBatchCap
           ? `BATCH_CAP_EXCEEDED: estimated total job cost ${totalEstimatedMicros} micros exceeds batch cap ${batchCapMicros} micros`
           : !withinMonthlyBudget
             ? `MONTHLY_BUDGET_EXCEEDED: estimated total job cost ${totalEstimatedMicros} micros exceeds available monthly budget ${budget.availableMicros} micros`
-            : undefined;
+            : searchCreditsSpent
+              ? `${SEARCH_CREDITS_EXHAUSTED}: Brave Search answered 402; top up its balance, then wait up to five minutes`
+              : undefined;
 
       return {
         resolvable: true,
@@ -1610,6 +1653,32 @@ export class EngineJobAdminService {
         ...(blockedCode ? { blockedCode, blockedReason } : {}),
       };
     } catch (error) {
+      if (error instanceof BatchExceedsFamilyRoomError) {
+        return {
+          resolvable: true,
+          submissionReady: false,
+          generationSpec,
+          contextHash,
+          ruleSetDigest,
+          pricingConfigured: true,
+          liveProviderEnabled,
+          engineEnabled,
+          providerConfigured: readiness.providerConfigured,
+          providerReady: readiness.providerReady,
+          onBoard: runtimeCheck.onBoard,
+          offBoardAuthoringAllowed: runtimeCheck.offBoardAuthoringAllowed,
+          boardSlotKeys: runtimeCheck.boardSlotKeys,
+          budget,
+          generatorSupported: true,
+          diagnostic: {
+            code: BATCH_EXCEEDS_FAMILY_ROOM,
+            message: error.message,
+          },
+          blockedCode: BATCH_EXCEEDS_FAMILY_ROOM,
+          blockedReason: error.message,
+          maxTargetCount: error.maxTargetCount,
+        };
+      }
       if (error instanceof PricingUnavailableError) {
         // Not an error state for a preflight — it is the answer. No price, no
         // estimate, and the engine will refuse to reserve later for the same
@@ -1801,7 +1870,16 @@ export class EngineJobAdminService {
       }
 
       const { plan: generationPlan, resolved: planResolved } =
-        await this.resolveGenerationPlan(generationSpec);
+        await this.resolveGenerationPlan(generationSpec).catch((error) => {
+          if (error instanceof BatchExceedsFamilyRoomError) {
+            throw new BadRequestException({
+              code: BATCH_EXCEEDS_FAMILY_ROOM,
+              message: error.message,
+              maxTargetCount: error.maxTargetCount,
+            });
+          }
+          throw error;
+        });
       const costPlan = this.estimateBatchCost(
         resolvedContext,
         generationSpec,

@@ -139,6 +139,7 @@ interaction on `mechanicPayload.closestSlider`.
 | `numeric-range` | `{ mode, min, max, step, unit?, displayFormat? }` |
 | `between-anchors` | `{ mode, min, max, leftAnchor, rightAnchor, step? }` |
 | `colour-hue` | `{ mode, min: 0, max: 360, step?, revealSeconds? }` |
+| `voice-mimic` | `{ mode, min: 0, max: 100, step?, clipKind, maxRecordSeconds?, targetTranscript? }` |
 
 **Never author:** `legacy`, an unset mode, or a fabricated default continuum.
 `legacy` — a Closest item carrying no `closestSlider` — exists only as backward
@@ -269,6 +270,37 @@ colour wheel to the colour it remembers, and the nearer colour wins.
 
 Blockers: `CLOSEST_COLOUR_RANGE_INVALID`, `CLOSEST_COLOUR_TARGET_INVALID`,
 `CLOSEST_COLOUR_REVEAL_INVALID`, `CLOSEST_COLOUR_IMAGE_REQUIRED`.
+
+## voice-mimic — «تقليد الصوت»
+
+Simultaneous voice mimicry across all Worlds (D-129 — an explicit exception to
+the slider-only rule D-050 alongside `colour-hue`). A short reference audio clip
+plays on the shared screen, and each team's assigned player (Captain / assigned
+turn answerer) records their mimicry at the same time; the closer similarity
+score to `100` wins the item.
+
+- **Timing & attempts:** **20 seconds** (`CLOSEST_VOICE_MIMIC_TIMER_SECONDS`),
+  up to **2 takes** (`CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS`) per team. Each take is
+  capped at `maxRecordSeconds` (whole seconds `3..10`, default `8`).
+- **Per-challenge cap:** **at most 1 `voice-mimic` item out of the 3 items** in
+  a `closest` challenge (`CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE = 1`), enforced
+  during Match content selection (`maxMatchingItems`).
+- **Fixed range & target:** `min: 0`, `max: 100`, `correctValue: 100` (and
+  `step: 1` at runtime).
+- **`clipKind` scoring weights:**
+  - `'speech'`: **60%** tone/delivery + **40%** words/transcript accuracy
+    (optional `targetTranscript` may be authored for speech grading).
+  - `'sound-effect'`: **100%** tone, energy, and rhythm similarity.
+- **Reference audio required:** `media.type` must be `'audio'` with at least one
+  asset carrying a non-empty `url`.
+- **Ephemeral recordings & scoring pipeline:** player voice recordings are
+  ephemeral (never persisted to long-term storage). Server-side scoring tries
+  `OPENROUTER_API_KEY` first, then `GEMINI_API_KEY`, and falls back to local
+  DSP acoustic similarity if no LLM audio key is configured or reachable.
+
+Blockers: `CLOSEST_VOICE_RANGE_INVALID`, `CLOSEST_VOICE_TARGET_INVALID`,
+`CLOSEST_VOICE_CLIP_KIND_INVALID`, `CLOSEST_VOICE_RECORD_SECONDS_INVALID`,
+`CLOSEST_VOICE_AUDIO_REQUIRED`.
 
 ## Midpoint — a QA signal, never a rejection
 
