@@ -1,6 +1,7 @@
 import { resolve } from 'path';
 import type { ConfigService } from '@nestjs/config';
 import { MinecraftCraftingQuestionService } from './minecraft-crafting-question.service';
+import { CRAFTING_PROMPT } from '../domain/minecraft-crafting';
 import {
   CRAFTING_LAYOUT,
   MinecraftCraftingComposer,
@@ -71,7 +72,10 @@ describe('MinecraftCraftingQuestionService', () => {
       mode: 'match',
       acceptedAnswers: [plan.answerName],
     });
-    expect((built.draft.prompt as { ar: string }).ar).toContain(
+    // The model's wording is never used (D-127 amendment): the fixed
+    // sentence, which never names the result the picture already shows.
+    expect((built.draft.prompt as { ar: string }).ar).toBe(CRAFTING_PROMPT);
+    expect((built.draft.prompt as { ar: string }).ar).not.toContain(
       plan.resultName,
     );
     expect(built.draft.media).toEqual({
@@ -82,7 +86,7 @@ describe('MinecraftCraftingQuestionService', () => {
       expect.objectContaining({
         recipeId: plan.recipe.id,
         missingIndex: plan.missingIndex,
-        promptSource: 'model',
+        promptSource: 'fixed',
       }),
     );
     expect(built.authoring.composedVisual).toEqual(

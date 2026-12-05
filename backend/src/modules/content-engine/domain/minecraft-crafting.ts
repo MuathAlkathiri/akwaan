@@ -201,6 +201,20 @@ export const MAX_ANSWER_COPIES = 3;
  *  - the grid without it is not already a recipe for the same result.
  * Every other cell and the result must be drawable.
  */
+/** Words too common in item names to count as a hint. */
+const FILLER_WORDS = new Set(['of', 'the', 'a', 'an', 'and', 'on', 'with']);
+
+const nameWords = (name: string): string[] =>
+  normalizeAnswer(name)
+    .split(/[^a-z0-9]+/)
+    .filter((word) => word.length >= 2 && !FILLER_WORDS.has(word));
+
+/** Whether two item names share a meaningful word (Iron Pickaxe / Iron Ingot). */
+export function sharesWord(a: string, b: string): boolean {
+  const words = new Set(nameWords(a));
+  return nameWords(b).some((word) => words.has(word));
+}
+
 export function askableCells(
   recipe: CraftingRecipe,
   dataset: CraftingDataset,
@@ -218,14 +232,15 @@ export function askableCells(
     if (!options || options.length !== 1) return;
     const answer = options[0];
     if (!dataset.items[answer]?.name) return;
-    // The question names the result, so a result that names the answer
-    // gives it away: the Diamond of a Diamond Pickaxe (screened out as
-    // ANSWER_LEAKAGE on staging, 2026-12-05).
+    // The picture shows the result, so a result that shares a word with the
+    // answer, or holds its name, hints at it: the Diamond of a Diamond
+    // Pickaxe (screened out as ANSWER_LEAKAGE on staging), the Iron Ingot of
+    // an Iron Pickaxe (2026-12-05), the Book of a Bookshelf.
     const resultName = dataset.items[recipe.result]?.name ?? recipe.result;
+    const answerName = dataset.items[answer].name;
     if (
-      normalizeAnswer(resultName).includes(
-        normalizeAnswer(dataset.items[answer].name),
-      )
+      sharesWord(resultName, answerName) ||
+      normalizeAnswer(resultName).includes(normalizeAnswer(answerName))
     )
       return;
     if (!shown.every((item, i) => i === index || drawable(item))) return;
@@ -303,102 +318,28 @@ export function planCraftingItem(input: {
   };
 }
 
-/** What the model is told: the facts are fixed, only the words are its. */
+/** What the model is told: the recipe, the answer and the question are fixed. */
 export function craftingBrief(plan: CraftingItemPlan): string {
   return [
     `ENGINE-DRAWN CRAFTING GRID (D-127). This slot is ONE candidate about ONE picture, like every other: the engine draws the real Minecraft Java ${plan.gameVersion} recipe for "${plan.resultName}" on a 3×3 Crafting grid, with the result slot showing ${plan.resultName} and ONE ingredient slot left empty. The missing ingredient is "${plan.answerName}". Do not change the recipe or the answer.`,
     `The picture is that drawn grid, so fill the image fields with it exactly: imageSubject "Minecraft Crafting grid: ${plan.resultName}", imageSubjectAr «شبكة Crafting لـ${plan.resultName}», imageKind "other", imageMustNotShow ["${plan.answerName}"], imageAltText «شبكة Crafting لـ${plan.resultName} وفيها خانة ناقصة».`,
-    `Write ONE short question in natural Saudi gamer speech (D-126), the way players talk, not a translation: e.g. «وش الناقص عشان تطلع ${plan.resultName}؟» or «وش يروح في الخانة الفاضية؟». Item names stay in English (D-124). Never write "${plan.answerName}" or a hint to it in the question. Never ask what the recipe makes.`,
+    `The question is fixed (D-127): prompt is exactly «${CRAFTING_PROMPT}», word for word. Do not name ${plan.resultName} or "${plan.answerName}" in it: the picture shows the result.`,
     `acceptedAnswers: first exactly "${plan.answerName}", then only Arabic-letter spellings of that English name as players type it (e.g. «بليز رود» for Blaze Rod). Never an Arabic translation (not «قضيب البليز», not «عصا»).`,
   ].join('\n    ');
 }
 
-const escapeRegExp = (value: string): string =>
-  value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-const TEMPLATES = [
-  'وش الناقص عشان تطلع {result}؟',
-  'وش يروح في الخانة الفاضية؟',
-  'كمّل الوصفة: وش الشي الناقص؟',
-  'وش ناقصك في الـCrafting عشان تسوي {result}؟',
-];
+/**
+ * The question of every Crafting grid, word for word (D-127 amendment,
+ * owner, 2026-12-05). The picture shows the result, so the text never names
+ * it; and the model never words it. On staging the model's words had landed
+ * on the wrong grids («Spyglass» on a Note Block, «Cake» on a Spyglass),
+ * while the one grid that carried this fixed sentence was the one Muath
+ * kept: «الريبيتر ممتاز ونخلي طريقة السؤال كذا».
+ */
+export const CRAFTING_PROMPT = 'كمّل الوصفة: وش الشي الناقص؟';
 
 const text = (value: unknown): string =>
   typeof value === 'string' ? value.trim() : '';
-
-/** The model's question where it holds, else a fixed natural one. */
-export function settleCraftingPrompt(
-  plan: CraftingItemPlan,
-  written: unknown,
-  seed: string,
-  acceptedAnswers: readonly string[] = [plan.answerName],
-  /**
-   * What tells a question written for ANOTHER slot. The model labels its
-   * items by slot, and a batch on staging (2026-12-05) came back one slot
-   * off: the grid of a Note Block asked about a Spyglass, the grid of a
-   * Diamond Sword asked what a Furnace makes. The grid and the answer are the
-   * engine's and stayed right; only the words moved.
-   */
-  context: {
-    /** Every item name of the dataset. */
-    itemNames?: readonly string[];
-    /** The acceptedAnswers the model wrote beside this prompt. */
-    writtenAnswers?: unknown;
-  } = {},
-): { prompt: string; source: 'model' | 'template'; reason?: string } {
-  const fallback = (reason: string) => ({
-    prompt: TEMPLATES[hash(seed) % TEMPLATES.length].replace(
-      '{result}',
-      plan.resultName,
-    ),
-    source: 'template' as const,
-    reason,
-  });
-  const prompt = text(written);
-  if (!prompt) return fallback('PROMPT_EMPTY');
-  if (prompt.length > 120) return fallback('PROMPT_TOO_LONG');
-  if (!/[؀-ۿ]/.test(prompt)) return fallback('PROMPT_NOT_ARABIC');
-  const folded = normalizeAnswer(prompt);
-  if (
-    acceptedAnswers
-      .map((answer) => normalizeAnswer(answer))
-      .some((answer) => answer.length >= 2 && folded.includes(answer))
-  )
-    return fallback('PROMPT_STATES_ANSWER');
-  // «وش الناتج» is the question D-127 retired.
-  if (/الناتج|وش يطلع|وش تسوي هذ/.test(prompt))
-    return fallback('PROMPT_ASKS_RESULT');
-  // The answer the model wrote beside it is another slot's answer.
-  const written0 = Array.isArray(context.writtenAnswers)
-    ? text(context.writtenAnswers[0])
-    : '';
-  if (
-    written0 &&
-    /[A-Za-z]/.test(written0) &&
-    normalizeAnswer(written0) !== normalizeAnswer(plan.answerName) &&
-    !isLatinVariantOf(written0, plan.answerName)
-  )
-    return fallback('PROMPT_FROM_OTHER_SLOT');
-  // It names an item that is not this recipe's result.
-  const result = normalizeAnswer(plan.resultName);
-  const namesOther = (context.itemNames ?? []).some((name) => {
-    const other = normalizeAnswer(name);
-    return (
-      other.length >= 3 &&
-      other !== result &&
-      !result.includes(other) &&
-      new RegExp(`(^|[^a-z])${escapeRegExp(other)}($|[^a-z])`).test(folded)
-    );
-  });
-  if (namesOther) return fallback('PROMPT_NAMES_OTHER_ITEM');
-  // A missing-slot question names the result or the empty slot.
-  if (
-    !folded.includes(result) &&
-    !/ناقص|الخانه|الخانة|الفاضي|الوصفه|الوصفة|crafting/i.test(prompt)
-  )
-    return fallback('PROMPT_NOT_A_GRID_QUESTION');
-  return { prompt, source: 'model' };
-}
 
 /*
  * Accepted answers (D-102 fairness, D-124 English names): the English name,

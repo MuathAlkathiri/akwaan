@@ -120,7 +120,7 @@ def main() -> None:
             print(f"{e['id']} [{e.get('type')}/{e.get('status')}] {e['title']} — {e.get('applies','')}")
             continue
         print(f"{e['id']} · {e['title']}")
-        for k in ("date", "applies", "type", "status", "supersedes", "enforced", "decision", "rationale"):
+        for k in ("date", "applies", "type", "status", "supersedes", "enforced", "decision", "amendment", "rationale"):
             if e.get(k):
                 print(f"  {k}: {e[k]}")
         print()
