@@ -176,14 +176,15 @@ describe("the auction controller", () => {
     );
   });
 
-  it("gives a teammate the bid to watch, and nothing to press", () => {
-    renderPhone(phoneState({ isAssignedActor: false }));
-    expect(screen.getByTestId("first-note-auction-teammate")).toHaveTextContent(
-      "المزايدة عند",
-    );
-    expect(screen.queryByTestId("first-note-bid-slider")).toBeNull();
-    expect(screen.queryByTestId("first-note-submit-bid")).toBeNull();
-    expect(screen.queryByTestId("first-note-pass")).toBeNull();
+  it("shows a teammate the holder's own bid screen, locked", () => {
+    const { cmd } = renderPhone(phoneState({ isAssignedActor: false }));
+    const watch = screen.getByTestId("first-note-auction-teammate");
+    expect(watch).toHaveAttribute("data-watch-only", "true");
+    expect(watch).toHaveTextContent("القرار عند");
+    expect(screen.getByTestId("first-note-bid-slider")).toBeDisabled();
+    expect(screen.getByTestId("first-note-submit-bid")).toBeDisabled();
+    fireEvent.click(screen.getByTestId("first-note-submit-bid"));
+    expect(cmd).not.toHaveBeenCalled();
   });
 
   it("prevents a duplicate bid in one window", () => {

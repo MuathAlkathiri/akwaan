@@ -1,10 +1,12 @@
 "use client";
 
 import { ChallengeWinnerBanner } from "./challenge-result-banner";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
+import { useLiveSessionClock } from "../../hooks/live-session-clock-context";
 import { teamName } from "../presentation";
+import { useRevealCue } from "./use-reveal-cue";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
 
@@ -95,6 +97,13 @@ export function Top5ResultReveal({
     [result.details],
   );
   const [revealedCount, setRevealedCount] = useState(0);
+  // When the latest card turned, by the session clock the cue measures
+  // freshness against. A turn is a client moment, not a server one: the
+  // ownership was settled long before, and only its showing happens now.
+  const nowMs = useLiveSessionClock();
+  const clock = useRef(nowMs);
+  clock.current = nowMs;
+  const [turnedAtMs, setTurnedAtMs] = useState<number | undefined>(undefined);
 
   // The cards in the order they were dealt. A record without a turn keeps the
   // position the server listed it in, which is the same order.
@@ -131,15 +140,35 @@ export function Top5ResultReveal({
     // Restart whenever a different challenge's result arrives, so a second
     // Top 5 in the same Match replays from the first card.
     setRevealedCount(0);
+    setTurnedAtMs(undefined);
   }, [result.id]);
   useEffect(() => {
     if (revealedCount >= total) return;
-    const timer = setTimeout(
-      () => setRevealedCount((count) => count + 1),
-      stepMs,
-    );
+    const timer = setTimeout(() => {
+      setRevealedCount((count) => count + 1);
+      setTurnedAtMs(clock.current);
+    }, stepMs);
     return () => clearTimeout(timer);
   }, [revealedCount, total, stepMs]);
+
+  // The card just turned face up gets the shared verdict's cue, once: a real
+  // entry is a celebration and a trap is a miss. Keyed by the result and the
+  // entry, so a second Top 5 in the Match sounds its own cards, and a
+  // re-render or a repeated snapshot never sounds the same card twice. A
+  // preview with no step turns every card at once: that is a picture of the
+  // result, not a reveal, so it neither sounds nor moves.
+  const paced = stepMs > 0;
+  const turned =
+    paced && revealedCount > 0 ? dealt[revealedCount - 1] : undefined;
+  useRevealCue(
+    turned && turnedAtMs !== undefined
+      ? {
+          key: `top-5:${result.id}:${turned.id}`,
+          resolvedAt: new Date(turnedAtMs).toISOString(),
+          verdict: turned.rank !== null ? "correct" : "wrong",
+        }
+      : undefined,
+  );
 
   if (!details) {
     return (
@@ -202,8 +231,8 @@ export function Top5ResultReveal({
               <ul className="flex list-none flex-col gap-[7px]">
                 {cards.map((card) => {
                   const revealed = card.cardNumber <= revealedCount;
-                  const turning =
-                    card.cardNumber === revealedCount && !complete;
+                  const justTurned = paced && card.cardNumber === revealedCount;
+                  const turning = justTurned && !complete;
                   const inTop5 = card.rank !== null;
                   return (
                     <li
@@ -223,8 +252,13 @@ export function Top5ResultReveal({
                             ? "bg-brand-mint-tint"
                             : "bg-brand-coral-tint"),
                         // The card being turned over right now.
-                        turning &&
-                          "-rotate-1 shadow-[5px_6px_0_hsl(var(--brand-navy))]",
+                        turning && "shadow-[5px_6px_0_hsl(var(--brand-navy))]",
+                        // Its verdict, in the shared reveal's motion. The
+                        // motion owns the transform, so it replaces the tilt.
+                        justTurned &&
+                          (inTop5
+                            ? "animate-reveal-pop"
+                            : "animate-reveal-shake"),
                       )}
                     >
                       <div className="flex items-center gap-2.5">

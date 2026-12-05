@@ -1,3 +1,4 @@
+import { isRetiredMechanic } from "@/features/live-game-session/match/challenge-identity";
 import type {
   ChallengePresentation,
   ChallengeType,
@@ -112,4 +113,20 @@ export function buildConfigurationPayload(
     sortOrder: values.sortOrder,
     isEnabled: values.isEnabled,
   };
+}
+
+/**
+ * Whether an author may pick this mechanic — for a board slot or a ContentItem.
+ *
+ * A retired mechanic is not offered for anything new. Whatever an existing
+ * record already holds (`keptIds`) stays offered, so the record still reads
+ * truthfully and its author can untick it.
+ */
+export function offeredToAuthors(
+  challengeType: Pick<ChallengeType, "id" | "slug">,
+  keptIds: readonly string[] = [],
+): boolean {
+  return (
+    !isRetiredMechanic(challengeType.slug) || keptIds.includes(challengeType.id)
+  );
 }

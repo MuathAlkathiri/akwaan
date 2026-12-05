@@ -90,8 +90,8 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
     <div
       className={
         phone
-          ? "flex min-h-0 flex-1 flex-col"
-          : `stage-center flex flex-col gap-[18px]${backdropUrl ? " relative isolate" : ""}`
+          ? "relative flex min-h-0 flex-1 flex-col"
+          : `stage-center relative flex flex-col gap-[18px]${backdropUrl ? " isolate" : ""}`
       }
       data-testid="unified-challenge"
       data-challenge-surface={phone ? "phone" : "screen"}

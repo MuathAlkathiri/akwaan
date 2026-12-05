@@ -3,6 +3,10 @@ import {
   BOMB_MODE_KEY,
   bombTerminalSummary,
 } from './bomb-gameplay.plugin';
+import type {
+  GameplayCommandPayload,
+  GameplayModeState,
+} from './gameplay-mode.plugin';
 
 /**
  * Bomb's rules, pinned exactly as the legacy implementation defined them, plus
@@ -112,9 +116,11 @@ describe('Bomb gameplay rules', () => {
     expect(
       bombTerminalSummary({ ...answered.runtimeState, resultJson: '{}' }),
     ).toHaveLength(1);
-    expect(run('submit-answer', { answer: 'wrong' }).runtimeState).toEqual(
-      runtimeState,
-    );
+    // A miss publishes only its verdict (see "the public last outcome").
+    expect({
+      ...run('submit-answer', { answer: 'wrong' }).runtimeState,
+      lastOutcomeJson: undefined,
+    }).toEqual(runtimeState);
   });
 
   it('requires the shared surface for its one initial Fair-Start', () => {
@@ -177,7 +183,9 @@ describe('Bomb gameplay rules', () => {
       expect(result.roundState.imageUrl).toBe(items[1].imageUrl);
       expect(result.roundState.prompt).toBe(items[1].prompt);
       const { outcomeHistoryJson, ...unchanged } = result.runtimeState;
-      expect(unchanged).toEqual(runtimeState);
+      expect({ ...unchanged, lastOutcomeJson: undefined }).toEqual(
+        runtimeState,
+      );
       expect(JSON.parse(String(outcomeHistoryJson))).toMatchObject([
         { itemIndex: 0, outcome: 'skipped', submittedAnswer: null },
       ]);
@@ -253,6 +261,103 @@ describe('Bomb gameplay rules', () => {
 
       expect(projected).not.toHaveProperty('questionsJson');
       expect(JSON.stringify(projected)).not.toContain('رونالدو');
+    });
+  });
+
+  describe('the public last outcome', () => {
+    const NOW = new Date('2026-01-01T00:00:10.000Z');
+    const runAt = (type: string, payload: GameplayCommandPayload = {}) =>
+      BOMB_GAMEPLAY_PLUGIN.handleCommand(
+        { sessionId: 's', runtimeId: 'r', activeTeamId: 'team-a', now: NOW },
+        { type, payload, runtimeState, roundState: round() },
+      );
+    const projected = (state: GameplayModeState) =>
+      BOMB_GAMEPLAY_PLUGIN.projectRuntimeState(state);
+    const outcomeOf = (state: GameplayModeState) => {
+      const json = projected(state).lastOutcomeJson;
+      return typeof json === 'string' ? JSON.parse(json) : json;
+    };
+
+    it('publishes nothing before any outcome', () => {
+      expect(outcomeOf(runtimeState)).toBeNull();
+    });
+
+    it('a correct answer publishes its answer', () => {
+      // The team has just said it aloud to the room, so nothing new leaks.
+      const result = runAt('submit-answer', { answer: '  ميسي  ' });
+      expect(outcomeOf(result.runtimeState)).toEqual({
+        itemIndex: 0,
+        teamId: 'team-a',
+        outcome: 'correct',
+        correctAnswer: 'ميسي',
+        resolvedAt: NOW.toISOString(),
+      });
+    });
+
+    it('a wrong attempt publishes the verdict without an answer', () => {
+      const result = runAt('submit-answer', { answer: 'خطأ' });
+      expect(outcomeOf(result.runtimeState)).toEqual({
+        itemIndex: 0,
+        teamId: 'team-a',
+        outcome: 'wrong',
+        resolvedAt: NOW.toISOString(),
+      });
+      expect(JSON.stringify(projected(result.runtimeState))).not.toContain(
+        'ميسي',
+      );
+      // The question is still live, so the private log records nothing.
+      expect(result.runtimeState.outcomeHistoryJson).toBeUndefined();
+    });
+
+    it('skip and timeout never publish an answer', () => {
+      // Questions come back: `questionIndex` wraps around the list, so an
+      // answer shown on a skip or a timeout could be read before it returns.
+      for (const [type, outcome] of [
+        ['skip', 'skipped'],
+        ['expire-team', 'timeout'],
+      ] as const) {
+        const result = runAt(type);
+        const view = projected(result.runtimeState);
+        expect(outcomeOf(result.runtimeState)).toEqual({
+          itemIndex: 0,
+          teamId: 'team-a',
+          outcome,
+          resolvedAt: NOW.toISOString(),
+        });
+        expect(view).not.toHaveProperty('outcomeHistoryJson');
+        expect(JSON.stringify(view)).not.toContain('ميسي');
+        expect(JSON.stringify(view)).not.toContain('رونالدو');
+      }
+    });
+
+    it('the team clock is not paused by any of them', () => {
+      // The flash is presentation only: each outcome keeps exactly the clock
+      // effects it had, and none of them stops or offsets the team clock.
+      expect(runAt('submit-answer', { answer: 'ميسي' }).effects).toEqual([
+        {
+          type: 'switch-active-team',
+          teamId: '',
+          reason: 'bomb-answer-correct',
+        },
+      ]);
+      expect(runAt('submit-answer', { answer: 'خطأ' }).effects).toEqual([
+        { type: 'emit-runtime-event', eventType: 'bomb-answer-incorrect' },
+      ]);
+      expect(runAt('skip').effects).toEqual([
+        { type: 'adjust-active-team-time', deltaMs: -5_000 },
+        { type: 'emit-runtime-event', eventType: 'bomb-item-skipped' },
+      ]);
+      expect(runAt('expire-team').effects).toEqual([
+        { type: 'emit-runtime-event', eventType: 'bomb-clock-expired' },
+      ]);
+    });
+
+    it('the outcome survives runtime validation', () => {
+      const result = runAt('skip');
+      expect(
+        BOMB_GAMEPLAY_PLUGIN.validateRuntimeState(result.runtimeState)
+          .lastOutcomeJson,
+      ).toBe(result.runtimeState.lastOutcomeJson);
     });
   });
 

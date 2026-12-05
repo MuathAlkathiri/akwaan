@@ -8,9 +8,10 @@ import type { CountdownCue } from "./countdown-urgency";
  *
  * The same technique the classic game's answer feedback uses (an oscillator
  * through a gain envelope), so no asset, CDN or media pipeline is involved. It
- * is the room's instrument only — phones never sound it — and it is *opt-in per
- * device*: switching it on is the user gesture browsers require before any
- * audio may play, and the choice is remembered on that device only.
+ * is the room's instrument only — phones never sound it — and it is *on by
+ * default* and remembered per device: a device that never chose counts as on,
+ * the first gesture on the page unlocks audio for it (browsers require one),
+ * and an explicit "off" is honoured and never overridden.
  *
  * Nothing here can affect gameplay. A cue that cannot play (no Web Audio, a
  * suspended context, a hidden tab) is simply skipped.
@@ -45,6 +46,23 @@ const TONES: Record<CountdownCue, Tone> = {
     to: 240,
     peak: 0.06,
     seconds: 0.22,
+  },
+  // The reveal's own cues. Celebrate climbs further than answer-correct and
+  // lingers a little longer, so a room that got it right hears a payoff; nobody
+  // is a soft, flat sine that marks the moment without judging anyone.
+  "answer-celebrate": {
+    wave: "sine",
+    from: 523,
+    to: 1046,
+    peak: 0.08,
+    seconds: 0.42,
+  },
+  "answer-nobody": {
+    wave: "sine",
+    from: 330,
+    to: 330,
+    peak: 0.04,
+    seconds: 0.3,
   },
   "final-tick": {
     wave: "triangle",
@@ -142,9 +160,10 @@ const listeners = new Set<() => void>();
 function readStoredChoice(): boolean {
   if (memoryChoice !== undefined) return memoryChoice;
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === "on";
+    // Missing means the device never chose, which reads as on.
+    return window.localStorage.getItem(STORAGE_KEY) !== "off";
   } catch {
-    return false;
+    return true;
   }
 }
 
@@ -156,6 +175,44 @@ function readEnabled(): boolean {
 function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => listeners.delete(listener);
+}
+
+function notify() {
+  for (const listener of listeners) listener();
+}
+
+/**
+ * Unlock audio on the first gesture anywhere on the page, unless this device
+ * chose off. Sound is on by default, but browsers only allow it after a
+ * gesture; waiting for the switch to be pressed would leave a room that never
+ * touched it silent. Returns a cleanup for the listeners.
+ */
+export function primeCountdownSoundOnFirstGesture(): () => void {
+  if (typeof window === "undefined") return () => {};
+  const remove = () => {
+    window.removeEventListener("pointerdown", onGesture);
+    window.removeEventListener("keydown", onGesture);
+  };
+  function onGesture() {
+    remove();
+    if (!readStoredChoice()) return;
+    if (primeCountdownSound()) notify();
+  }
+  window.addEventListener("pointerdown", onGesture);
+  window.addEventListener("keydown", onGesture);
+  return remove;
+}
+
+/**
+ * True while the device wants sound but audio is not yet unlocked, so the room
+ * can show a hint that a tap is needed. False once unlocked or chosen off.
+ */
+export function useAudioLocked(): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => !unlocked && readStoredChoice(),
+    () => false,
+  );
 }
 
 /** Whether this device wants countdown sound, and a way to change it. */

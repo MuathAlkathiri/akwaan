@@ -31,6 +31,7 @@ import {
   readEkshifniView,
   type EkshifniRegionView,
 } from "../match/ekshifni.presentation";
+import { WatchOnly } from "./watch-only";
 
 const GOLD_ACTION =
   "inline-flex min-h-[62px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-7 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] disabled:shadow-none";
@@ -377,14 +378,13 @@ export function EkshifniGameplayPanel({
                 </p>
               </div>
 
-              {view.canAnswer && !mayAnswer ? (
-                <p
-                  className="mt-auto rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender p-4 text-center text-body font-bold"
-                  data-testid="ekshifni-answer-teammate"
+              {view.canAnswer && (mayAnswer ? can("submit-ekshifni") : true) ? (
+                <WatchOnly
+                  when={!mayAnswer}
+                  holderName={holderName}
+                  testId="ekshifni-answer-teammate"
+                  className="mt-auto flex-none"
                 >
-                  الإجابة من جوال <bdi>{holderName}</bdi>. عرفتوه؟ قولوا له.
-                </p>
-              ) : view.canAnswer && can("submit-ekshifni") ? (
                 <form
                   className="flex min-h-0 flex-1 flex-col gap-2.5"
                   onSubmit={(event) => {
@@ -423,6 +423,7 @@ export function EkshifniGameplayPanel({
                     </button>
                   </MobileActionArea>
                 </form>
+                </WatchOnly>
               ) : (
                 /* Temporary, and worded as temporary: the team is waiting for
                    one move by the opponent, not out of the picture. */

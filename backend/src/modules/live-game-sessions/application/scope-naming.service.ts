@@ -34,14 +34,20 @@ export class ScopeNamingService {
    */
   async nameByItemId(
     itemIds: readonly string[],
-    worldId: string | undefined,
   ): Promise<Record<string, string>> {
-    if (!itemIds.length || !worldId) return {};
+    if (!itemIds.length) return {};
     try {
-      const [items, scopes] = await Promise.all([
-        this.items.findByIds([...new Set(itemIds)]),
-        this.scopes.listByWorld(worldId),
-      ]);
+      // From each item's own Scope. A live session carries no World — a Match
+      // spans several — and asking for one named nothing, ever (2026-12-04).
+      const items = await this.items.findByIds([...new Set(itemIds)]);
+      const scopeIds = [
+        ...new Set(
+          items
+            .map((item) => (item.scopeId ? String(item.scopeId) : ''))
+            .filter(Boolean),
+        ),
+      ];
+      const scopes = await this.scopes.findByIds(scopeIds);
       const nameByScope = new Map<string, string>(
         scopes.map((scope) => [String(scope._id), String(scope.name)]),
       );

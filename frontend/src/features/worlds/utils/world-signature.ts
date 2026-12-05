@@ -1,3 +1,4 @@
+import { isRetiredMechanic } from "@/features/live-game-session/match/challenge-identity";
 import type { PlayableWorld } from "../types";
 
 /**
@@ -8,19 +9,27 @@ import type { PlayableWorld } from "../types";
  * shows no subtitle rather than a wrong one.
  */
 const WORLD_SIGNATURES: ReadonlyArray<{
+  /** The mechanic's key, so a retired one drops out without its entry being lost. */
+  key: string;
   label: string;
   aliases: readonly string[];
 }> = [
-  { label: "أفضل 5", aliases: ["football", "soccer", "كرة-القدم", "كورة", "كرة"] },
   {
+    key: "top-5",
+    label: "أفضل 5",
+    aliases: ["football", "soccer", "كرة-القدم", "كورة", "كرة"],
+  },
+  {
+    key: "marhala",
     label: "المرحلة",
     aliases: ["video-games", "videogames", "games", "gaming", "العاب", "ألعاب", "فيديو"],
   },
   {
+    key: "rakkibha",
     label: "ركّبها",
     aliases: ["puzzles", "puzzle", "alghaz", "الغاز", "ألغاز", "لغز"],
   },
-  { label: "الكومبو", aliases: ["anime", "animé", "انمي", "أنمي"] },
+  { key: "combo", label: "الكومبو", aliases: ["anime", "animé", "انمي", "أنمي"] },
 ];
 
 const normalize = (value: string) =>
@@ -34,7 +43,8 @@ const normalize = (value: string) =>
 export function worldSignatureLabel(world: PlayableWorld): string | undefined {
   const slug = normalize(world.slug);
   const name = normalize(world.name);
-  return WORLD_SIGNATURES.find(({ aliases }) =>
+  // A retired signature shows no subtitle rather than a mechanic nobody can play.
+  return WORLD_SIGNATURES.filter(({ key }) => !isRetiredMechanic(key)).find(({ aliases }) =>
     aliases.some((alias) => {
       const target = normalize(alias);
       return (

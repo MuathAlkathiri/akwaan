@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { readMultipleChoicePayload } from './multiple-choice-payload';
 import { ScopeCompatibilityPolicy } from './scope-compatibility.policy';
 import {
   RAKKIBHA_TEAM_SIZES,
@@ -18,6 +19,8 @@ import {
   ONE_CLUE_SLUG,
   COMBO_SLUG,
   BOMB_SLUG,
+  MARHALA_CONSUMABLE_ITEM_MODES,
+  MARHALA_OPTION_COUNT,
   MARHALA_SLUG,
   ODD_PIECE_SLUG,
   EKSHIFNI_SLUG,
@@ -235,8 +238,24 @@ export class ContentItemCompatibilityPolicy {
     const raw = (
       item.mechanicPayload as { marhalaDifficulty?: unknown } | undefined
     )?.marhalaDifficulty;
+    const issues: WorldContentIssue[] = [];
+    if (item.answerPayload?.mode === ChallengeAnswerMode.MULTIPLE_CHOICE) {
+      const choices = readMultipleChoicePayload(item.answerPayload, {
+        exactCount: MARHALA_OPTION_COUNT,
+      });
+      if (!choices.ok) {
+        issues.push(
+          issue(
+            'MARHALA_ITEM_CHOICES_INVALID',
+            `المرحلة multiple-choice needs exactly ${MARHALA_OPTION_COUNT} distinct options and one correct option (${choices.reason})`,
+            { contentItemId: item.id, reason: choices.reason },
+          ),
+        );
+      }
+    }
     if (!isMarhalaDifficulty(raw)) {
       return [
+        ...issues,
         issue(
           'MARHALA_ITEM_DIFFICULTY_INVALID',
           `المرحلة requires mechanicPayload.marhalaDifficulty to be one of ${Object.keys(
@@ -246,7 +265,7 @@ export class ContentItemCompatibilityPolicy {
         ),
       ];
     }
-    return [];
+    return issues;
   }
 
   private validateOddPiecePayload(
@@ -818,7 +837,9 @@ export class ContentItemCompatibilityPolicy {
         );
       }
       const supported =
-        ANSWER_MODE_COMPATIBLE_ITEM_MODES[challengeType.answerMode] ?? [];
+        challengeType.slug === MARHALA_SLUG
+          ? MARHALA_CONSUMABLE_ITEM_MODES
+          : (ANSWER_MODE_COMPATIBLE_ITEM_MODES[challengeType.answerMode] ?? []);
       if (itemMode && !supported.includes(itemMode)) {
         issues.push(
           issue(

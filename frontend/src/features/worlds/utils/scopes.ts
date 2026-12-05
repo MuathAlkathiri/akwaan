@@ -1,4 +1,17 @@
-import type { PlayableScope } from "../types";
+import { isRetiredMechanic } from "@/features/live-game-session/match/challenge-identity";
+import type { PlayableBoardSlot, PlayableScope } from "../types";
+
+/**
+ * The board positions a Scope can actually supply a challenge to.
+ *
+ * A retired mechanic is never one of them: the backend already refuses a board
+ * that holds one, and this keeps a stale catalogue from counting it.
+ */
+export function playableSlots(scope: PlayableScope): PlayableBoardSlot[] {
+  return scope.usableSlots.filter(
+    (slot) => !isRetiredMechanic(slot.challengeTypeSlug),
+  );
+}
 
 /**
  * Whether a Scope has anything a board could be built from.
@@ -9,5 +22,5 @@ import type { PlayableScope } from "../types";
  * answer to give, never this module's.
  */
 export function isSelectableScope(scope: PlayableScope): boolean {
-  return scope.usableSlots.length > 0;
+  return playableSlots(scope).length > 0;
 }

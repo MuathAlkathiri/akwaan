@@ -46,6 +46,7 @@ import {
 import {
   AssignParticipantTeam,
   SetTeamCaptain,
+  RenameTeam,
   JoinLiveSession,
   ReconnectLiveParticipant,
   RemoveLiveParticipant,
@@ -183,6 +184,7 @@ const applicationProviders = [
   SetParticipantReadiness,
   AssignParticipantTeam,
   SetTeamCaptain,
+  RenameTeam,
   RemoveLiveParticipant,
   RevokeParticipantCredential,
   ParticipantCredentialService,

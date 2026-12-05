@@ -8,8 +8,10 @@ import {
   RAKKIBHA_ITEM_COUNT,
   RAKKIBHA_TEAM_SIZES,
   RAKKIBHA_TIMER_SECONDS,
+  RAKKIBHA_SLUG,
   RAKKIBHA_VARIANT,
   WorldChallengeSlotKey,
+  isRetiredMechanic,
 } from '../../world-content/domain/world-content.constants';
 import {
   ContentItemMedia,
@@ -88,6 +90,15 @@ export class StartRakkibha {
     slotKey: WorldChallengeSlotKey;
     contentItemIds: string[];
   }) {
+    // Retired (owner decision, 2026-12-05): no new race starts, whichever way
+    // in — the Match launcher or the development route. A race already running
+    // never comes back through here, so it still resolves.
+    if (isRetiredMechanic(RAKKIBHA_SLUG)) {
+      throw new LiveSessionDomainError(
+        'MECHANIC_RETIRED',
+        'ركّبها is switched off and cannot be started',
+      );
+    }
     if (
       input.contentItemIds.length !== RAKKIBHA_ITEM_COUNT ||
       new Set(input.contentItemIds).size !== RAKKIBHA_ITEM_COUNT

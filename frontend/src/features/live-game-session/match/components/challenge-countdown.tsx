@@ -285,8 +285,8 @@ function UrgencyIcon({
 }
 
 /**
- * The room's sound switch, beside the timer it belongs to. Off until someone in
- * the room turns it on — which is also the gesture the browser needs. Exported
+ * The room's sound switch, beside the timer it belongs to. On by default; the first
+ * tap anywhere unlocks it, and someone can switch it off here. Exported
  * so a mechanic with its own room clock (Bomb) offers the same switch.
  */
 export function CountdownSoundToggle() {
@@ -296,8 +296,8 @@ export function CountdownSoundToggle() {
       type="button"
       data-testid="countdown-sound-toggle"
       aria-pressed={enabled}
-      aria-label={enabled ? "إيقاف أصوات المؤقت" : "تشغيل أصوات المؤقت"}
-      title={enabled ? "إيقاف أصوات المؤقت" : "تشغيل أصوات المؤقت"}
+      aria-label={enabled ? "إيقاف الأصوات" : "تشغيل الأصوات"}
+      title={enabled ? "إيقاف الأصوات" : "تشغيل الأصوات"}
       onClick={() => setEnabled(!enabled)}
       className="grid size-10 shrink-0 place-items-center self-end rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white text-[hsl(var(--brand-navy))] transition-colors hover:bg-brand-lavender focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >

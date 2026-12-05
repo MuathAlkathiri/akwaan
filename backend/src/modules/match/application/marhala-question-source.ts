@@ -18,6 +18,7 @@ import {
   normalizeMarhalaMedia,
 } from '../../world-content/domain/marhala-content.policy';
 import { ContentItemRepository } from '../../world-content/persistence/content-item.repository';
+import { ScopeRepository } from '../../world-content/persistence/scope.repository';
 import { WorldChallengeConfigurationRepository } from '../../world-content/persistence/world-challenge-configuration.repository';
 import { MATCH_CLOCK, MatchClock } from './match-clock';
 import { buildAnswerGuard } from '../../../common/utils/answer-collision-guard.util';
@@ -54,7 +55,52 @@ import {
   MatchRepository,
 } from '../persistence/match.repository';
 import { ContentExposureService } from './content-exposure.service';
-import { MatchContentSelector } from './match-content-selection.service';
+import {
+  MatchContentSelector,
+  TURNS_PER_SCOPE,
+  seededRandom,
+  shuffle,
+} from './match-content-selection.service';
+import {
+  MultipleChoiceOption,
+  readMultipleChoicePayload,
+} from '../../world-content/domain/multiple-choice-payload';
+import {
+  ChallengeAnswerMode,
+  MARHALA_OPTION_COUNT,
+} from '../../world-content/domain/world-content.constants';
+
+/**
+ * The options in an order only this Match and item produce. Seeded, so a retried
+ * draw shows the same order; done on the server so authored order never leaves it.
+ */
+export function shuffleOptions(
+  options: MultipleChoiceOption[],
+  seed: string,
+): MultipleChoiceOption[] {
+  return shuffle(options, seededRandom(seed));
+}
+
+/**
+ * The options as a client sees them: shuffled, then renamed by position
+ * ('o1'..'o4'), with the correct id renamed the same way. Authored ids are
+ * written by people and tools and can follow a pattern (the correct one always
+ * 'a'); an id by shuffled position carries nothing of the authored order. The
+ * seed keeps the projection stable, so a reconnect or a redraw lines up.
+ */
+export function projectOptions(
+  options: MultipleChoiceOption[],
+  correctOptionId: string,
+  seed: string,
+): { options: MultipleChoiceOption[]; correctOptionId: string } {
+  const shuffled = shuffleOptions(options, seed);
+  const projected = shuffled.map((option, index) => ({
+    ...option,
+    id: `o${index + 1}`,
+  }));
+  const at = shuffled.findIndex((option) => option.id === correctOptionId);
+  return { options: projected, correctOptionId: projected[at].id };
+}
 
 /**
  * Draws "المرحلة" questions, one at a time, when a team has chosen a difficulty.
@@ -86,6 +132,7 @@ export class MarhalaQuestionSourceProvider
     @Inject(MATCH_CLOCK) private readonly clock: MatchClock,
     private readonly guardCatalog: AnswerGuardCatalogReader,
     private readonly aliasCatalog: AnswerAliasCatalogReader,
+    private readonly scopes: ScopeRepository,
   ) {}
 
   onModuleInit(): void {
@@ -142,6 +189,12 @@ export class MarhalaQuestionSourceProvider
         matchId: context.matchId,
       },
       now: this.clock.now(),
+      // Two turns per Scope, then the next one: variety, and both teams meet
+      // the same Scope.
+      scopeTurn: {
+        turnNumber: request.turnNumber,
+        turnsPerScope: TURNS_PER_SCOPE,
+      },
     });
     // The pool said there was one and the selector disagreed. That is a
     // disagreement to retry, not a depletion to act on.
@@ -168,7 +221,11 @@ export class MarhalaQuestionSourceProvider
         : { kind: 'exhausted' };
     }
 
-    const hydrated = await this.hydrate(chosen, request.difficulty);
+    const hydrated = await this.hydrate(
+      chosen,
+      request.difficulty,
+      context.matchId,
+    );
     // An item that cannot be reduced to a playable question is a data defect;
     // the turn stays visibly pending rather than ending the race over it.
     if (!hydrated) return { kind: 'unknown' };
@@ -261,6 +318,8 @@ export class MarhalaQuestionSourceProvider
     const tolerant = isTolerantAnswerMatchingEnabled(MARHALA_MODE_KEY);
     const aliases = isAliasExpansionEnabled(MARHALA_MODE_KEY);
     if (!tolerant && !aliases) return question;
+    // Multiple choice is judged by option id: there is no typed answer to guard.
+    if (question.options || !question.acceptedAnswers) return question;
     try {
       const reads = await withinBudget(
         Promise.all([
@@ -330,21 +389,63 @@ export class MarhalaQuestionSourceProvider
   private async hydrate(
     contentItemId: string,
     difficulty: MarhalaDifficulty,
+    matchId: string,
   ): Promise<MarhalaRuntimeQuestion | undefined> {
     const item = await this.items.findById(contentItemId);
     if (!item) return undefined;
+    if (
+      (item.answerPayload as { mode?: string } | undefined)?.mode ===
+      ChallengeAnswerMode.MULTIPLE_CHOICE
+    ) {
+      const choices = readMultipleChoicePayload(item.answerPayload, {
+        exactCount: MARHALA_OPTION_COUNT,
+      });
+      if (!choices.ok) return undefined;
+      const media = normalizeMarhalaMedia(item.media);
+      const scopeName = await this.scopeNameOf(String(item.scopeId));
+      return {
+        contentItemId,
+        scopeId: String(item.scopeId),
+        ...(scopeName ? { scopeName } : {}),
+        difficulty,
+        prompt: item.prompt,
+        ...(media.type !== 'none' ? { media } : {}),
+        // Shuffled and renamed by position: neither authored order nor
+        // authored ids reach a client.
+        ...projectOptions(
+          choices.options,
+          choices.correctOptionId,
+          `${matchId}:${contentItemId}:options`,
+        ),
+      };
+    }
     const accepted = (item.answerPayload as { acceptedAnswers?: string[] })
       .acceptedAnswers;
     if (!accepted?.length) return undefined;
     const media = normalizeMarhalaMedia(item.media);
+    const scopeName = await this.scopeNameOf(String(item.scopeId));
     return {
       contentItemId,
       scopeId: String(item.scopeId),
+      // The badge's name travels with the question: it is drawn after launch,
+      // when the launch-time Scope naming has long run.
+      ...(scopeName ? { scopeName } : {}),
       difficulty,
       prompt: item.prompt,
       ...(media.type !== 'none' ? { media } : {}),
       acceptedAnswers: accepted,
     };
+  }
+
+  /** A Scope's public name, or nothing: a missing name costs a badge, never a turn. */
+  private async scopeNameOf(scopeId: string): Promise<string | undefined> {
+    try {
+      const scope = await this.scopes.findById(scopeId);
+      const name = scope?.name ? String(scope.name).trim() : '';
+      return name || undefined;
+    } catch {
+      return undefined;
+    }
   }
 
   /** The Match, the occurrence and the owner this runtime belongs to. */
