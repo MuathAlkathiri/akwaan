@@ -557,6 +557,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "character-frame",
       "name": "مين هذي الشخصية؟",
+      "status": "paused",
+      "pausedReason": "نجح 1/13 فقط في الدفعة 6b146529 لأن المحرك يستعلم Wikimedia قبل Brave (تجلب كوزبلاي ومخططات)؛ تُفعَّل بعد دعم pictureSubject لعالم الأنمي.",
       "description": "لقطة لشخصية، والسؤال سطر مجرّد: إيش اسمها. الصورة وحدها هي السؤال.",
       "playerSolve": "اعرفها من الشكل فورًا؛ ما فيه تلميح في النص.",
       "modality": "image",
@@ -597,6 +599,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "scene-recall",
       "name": "وش هذا المشهد؟",
+      "status": "paused",
+      "pausedReason": "0/7 صالحة في الدفعة 6b146529: صيغة «وش هذا المشهد؟» لا تطابق إجابة اسم شخصية/منظمة/مكان في القنبلة، إضافةً لمشكلة صور Wikimedia.",
       "description": "لقطة من مشهد، والسؤال سطر مجرّد. اللاعب يسمّي الحدث أو مكانه.",
       "playerSolve": "المكان والألوان يدلان على القوس.",
       "modality": "image",
@@ -763,6 +767,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "character-age",
       "name": "عمر الشخصية",
+      "status": "paused",
+      "pausedReason": "2/7 صالحة فقط في الدفعة 6b146f42: الموديل يخطئ في أعمار الـ Databook بـ 1–2 سنة (مثل جيرايا 52 بدل 54) بلا dataset موثّق.",
       "description": "عمر شخصية في لحظة معروفة من العمل.",
       "playerSolve": "قارنها بشخصية تعرف عمرها في نفس القوس.",
       "modality": "text",
@@ -803,6 +809,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "count-in-world",
       "name": "كم عددهم",
+      "status": "paused",
+      "pausedReason": "0/8 صالحة في الدفعة 6b146f42: يولّد أعدادًا صغيرة بديهية (3–9) ومؤشرات ضيّقة وأخطاء حقائق (بوابات لي 8 بدل 6)؛ تحتاج dataset أعداد موثّقة ≥ 10.",
       "description": "عدد عناصر معروفة داخل العالم.",
       "playerSolve": "العدد غالبًا ثابت ومذكور؛ قرّبه من نظام العمل.",
       "modality": "text",
@@ -885,6 +893,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "size-or-height",
       "name": "الحجم أو الطول",
+      "status": "paused",
+      "pausedReason": "0/5 صالحة في الدفعة 6b146f42: أرقام مخترعة (نصب الهوكاجي، كوراما) وخطأ فادح (غامابونتا 4م بدل 17م) وتقريب للمنتصف؛ تحتاج dataset موثّق في sourced-numbers.ts.",
       "description": "طول أو حجم شخصية أو كائن أو بناء.",
       "playerSolve": "قِسه على شيء تعرف حجمه في نفس المشهد.",
       "modality": "text",
