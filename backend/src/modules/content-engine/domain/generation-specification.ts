@@ -67,7 +67,7 @@ export const generatorAnswerModeFor = (
 export const PROMPT_VERSIONS: Record<GeneratorAnswerMode, string> = {
   multiple_choice: 'mc-v4',
   closest: 'closest-v6',
-  match: 'combo-v3',
+  match: 'combo-v4',
   top_5: 'top5-v1',
 };
 

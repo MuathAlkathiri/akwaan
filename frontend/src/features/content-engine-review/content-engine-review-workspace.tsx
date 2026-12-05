@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { aliasKindLabel } from "@/features/answer-aliases/model";
 import { InventoryPanel } from "./inventory-panel";
 import { BatchSubmissionPanel } from "./batch-submission-panel";
 import { JobsHistoryPanel } from "./jobs-history-panel";
@@ -3367,6 +3368,13 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
 
   if (mode === "match") {
     const accepted = answerPayload?.acceptedAnswers ?? [];
+    // Answer autocomplete: the library name this answer is linked to, when the
+    // generator named one. The screen holds a key the library lacks.
+    const link = candidate.draft?.mechanicPayload as
+      | { answerKey?: unknown; answerKind?: unknown }
+      | undefined;
+    const answerKey =
+      typeof link?.answerKey === "string" ? link.answerKey : undefined;
     return (
       <div className="space-y-1" data-testid="match-answer-summary">
         <p className="text-caption font-semibold text-muted-foreground">
@@ -3382,6 +3390,17 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
             </span>
           ))}
         </div>
+        {answerKey && (
+          <p
+            className="text-caption text-muted-foreground"
+            data-testid="match-answer-library-key"
+          >
+            مربوطة بالإجابات البديلة: <bdi className="font-bold">{answerKey}</bdi>
+            {typeof link?.answerKind === "string" && link.answerKind
+              ? ` · ${aliasKindLabel(link.answerKind) ?? link.answerKind}`
+              : ""}
+          </p>
+        )}
       </div>
     );
   }

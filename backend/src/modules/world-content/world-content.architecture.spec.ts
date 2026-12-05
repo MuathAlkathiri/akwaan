@@ -127,6 +127,8 @@ describe('World Content architecture', () => {
       'modules/live-game-sessions/application/scope-naming.service.ts',
       'modules/live-game-sessions/application/start-bomb-from-content.use-case.ts',
       'modules/live-game-sessions/application/start-closest-gameplay.use-case.ts',
+      // Proves answer autocomplete attaches to a real Combo plan at launch.
+      'modules/live-game-sessions/application/start-combo-answer-autocomplete.spec.ts',
       'modules/live-game-sessions/application/start-combo-gameplay.use-case.ts',
       'modules/live-game-sessions/application/start-ekshifni-gameplay.use-case.ts',
       'modules/live-game-sessions/application/start-first-note-gameplay.use-case.ts',

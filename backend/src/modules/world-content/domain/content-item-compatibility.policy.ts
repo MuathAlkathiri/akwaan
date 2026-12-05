@@ -38,6 +38,7 @@ import {
 } from './world-content.constants';
 import { issue } from './world-content.errors';
 import { COMBO_STAGES, isComboStage } from './combo-content.policy';
+import { answerKeyPayloadProblems } from './answer-autocomplete.policy';
 import { readBombItem } from './bomb-content.policy';
 import {
   isMarhalaDifficulty,
@@ -143,6 +144,7 @@ export class ContentItemCompatibilityPolicy {
     blockers.push(...this.validateLaqathaPayload(input.item, referenced));
     blockers.push(...this.validateFirstNotePayload(input.item, referenced));
     blockers.push(...this.validateComboPayload(input.item, referenced));
+    blockers.push(...this.validateAnswerKeyPayload(input.item));
     blockers.push(...this.validateBombItem(input.item, referenced));
     blockers.push(...this.validateMarhalaPayload(input.item, referenced));
     blockers.push(...this.validateOddPiecePayload(input.item, referenced));
@@ -180,6 +182,21 @@ export class ContentItemCompatibilityPolicy {
       ];
     }
     return [];
+  }
+
+  /**
+   * The optional explicit link to the answer library used by answer
+   * autocomplete. Generic: any mechanic's item may carry it, and an item
+   * without it keeps playing exactly as before.
+   */
+  private validateAnswerKeyPayload(item: ContentItemView): WorldContentIssue[] {
+    return answerKeyPayloadProblems(
+      item.mechanicPayload as Record<string, unknown> | undefined,
+    ).map((message) =>
+      issue('ANSWER_KEY_INVALID', message, {
+        contentItemId: item.id,
+      }),
+    );
   }
 
   /**

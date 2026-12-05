@@ -465,6 +465,8 @@ export const COMBO_CANDIDATE_SCHEMA: Record<string, unknown> = {
           ...IMAGE_INTENT_SCHEMA_FIELDS,
           'prompt',
           'acceptedAnswers',
+          'answerKey',
+          'answerKind',
           'factualClaims',
         ],
         properties: {
@@ -497,6 +499,16 @@ export const COMBO_CANDIDATE_SCHEMA: Record<string, unknown> = {
             items: { type: 'string' },
             description:
               'The typed answer, graded by text match. The canonical short name first, then only genuinely DIFFERENT forms a correct player would type: a well-known nickname or short form, the full name beside the common one, a widely used Latin transliteration. Do NOT list spelling variants that differ only in أ/إ/آ, ة/ه, ى/ي, diacritics, punctuation, letter case, or a leading ال — grading already folds those, so they add nothing. Never a different entity, a broader category, or a near-miss that should be wrong.',
+          },
+          answerKey: {
+            type: 'string',
+            description:
+              'When the answer is a name listed under ANSWER LIBRARY, its key exactly as listed there. An empty string when the answer is not in that list or no list is given. Never invent a key.',
+          },
+          answerKind: {
+            type: 'string',
+            description:
+              'The kind shown beside that key in ANSWER LIBRARY (character, place, ability, item, player, team, other). An empty string when answerKey is empty.',
           },
           factualClaims: {
             type: 'array',
@@ -1201,6 +1213,8 @@ export interface GenerateInput {
   generationPlan?: GenerationPlan | null;
   /** Prompts already in this Scope's library; see `formatExistingContent`. */
   existingPrompts?: readonly string[];
+  /** The Scope's answer-library names; see `formatAnswerLibrary`. */
+  answerLibrary?: readonly AnswerLibraryPromptEntry[];
   /**
    * `metadata.entityId` of what the library already holds, so a number taken
    * from a dataset is not asked again in a later batch.
@@ -1251,8 +1265,38 @@ export function formatExistingContent(
     ...lines.slice(-EXISTING_CONTENT_MAX_ITEMS).map((line) => `  - ${line}`),
   ].join('\n');
 }
+/** One answer-library name as the generator is shown it. */
+export interface AnswerLibraryPromptEntry {
+  key: string;
+  label: string;
+  kind?: string;
+}
+export const ANSWER_LIBRARY_PROMPT_MAX_ITEMS = 400;
+/**
+ * The Scope's answer-library names, compactly, so a Combo candidate whose
+ * answer is one of them names its key (answer autocomplete, 2026-12-05).
+ * One line per name: `key | label | kind`.
+ */
+export function formatAnswerLibrary(
+  entries: readonly AnswerLibraryPromptEntry[] | undefined,
+): string | undefined {
+  if (!entries?.length) return undefined;
+  const lines = entries
+    .slice(0, ANSWER_LIBRARY_PROMPT_MAX_ITEMS)
+    .map(
+      (entry) =>
+        `  - ${entry.key} | ${entry.label}${entry.kind ? ` | ${entry.kind}` : ''}`,
+    );
+  return [
+    '## ANSWER LIBRARY (key | name | kind)',
+    'Players answer by picking a name from this list. When your answer is one of these names, set answerKey to its key exactly as written and answerKind to its kind. When it is not in the list, leave both empty. Never invent a key.',
+    ...lines,
+  ].join('\n');
+}
 export interface BuildPromptOptions {
   existingPrompts?: readonly string[];
+  /** Combo only: the Scope's answer-library names; see `formatAnswerLibrary`. */
+  answerLibrary?: readonly AnswerLibraryPromptEntry[];
   difficulty?: RyoRequestedDifficulty | string | null;
   ryoDifficultyTargets?: Readonly<RyoDifficultyTargets> | null;
   batchGuidance?: string | null;
@@ -1397,6 +1441,15 @@ export function composeGenerationPrompt(
       : []),
     ...(formatExistingContent(options?.existingPrompts)
       ? [formatExistingContent(options?.existingPrompts) as string]
+      : []),
+    // Combo only: the names a player can pick from, so the answer is linked to
+    // its library key at authoring time.
+    ...(answerMode === 'match' &&
+    context.mechanicKey !== BOMB_SLUG &&
+    context.mechanicKey !== MARHALA_SLUG &&
+    context.mechanicKey !== MOVING_XO_SLUG &&
+    formatAnswerLibrary(options?.answerLibrary)
+      ? [formatAnswerLibrary(options?.answerLibrary) as string]
       : []),
     // Last, deliberately: the instruction a generator is most likely to act
     // on is the one it read most recently.
@@ -1851,6 +1904,7 @@ export class CandidateGeneratorService {
       batchGuidance: normalizedGuidance,
       generationPlan: promptPlan,
       existingPrompts: input.existingPrompts,
+      answerLibrary: input.answerLibrary,
     });
     // Reserved *and* sent, so actual output cost cannot exceed what the cap
     // approved. Sized with headroom: a bound tight enough to truncate the JSON
@@ -2322,6 +2376,8 @@ export class CandidateGeneratorService {
       stageJustification?: unknown;
       prompt?: unknown;
       acceptedAnswers?: unknown;
+      answerKey?: unknown;
+      answerKind?: unknown;
       factualClaims?: unknown;
     };
     const factualClaims = Array.isArray(value.factualClaims)
@@ -2379,7 +2435,20 @@ export class CandidateGeneratorService {
       draft: {
         prompt: { ar: typeof value.prompt === 'string' ? value.prompt : '' },
         answerPayload: { mode: 'match', acceptedAnswers },
-        mechanicPayload: { comboStage: stage },
+        mechanicPayload: {
+          comboStage: stage,
+          // The answer's library link, when the generator named one. Kept
+          // normalized so it compares with library keys; whether it exists in
+          // the library is the screen's question, not the parser's.
+          ...(text(value.answerKey) && normalizeAnswer(text(value.answerKey)!)
+            ? {
+                answerKey: normalizeAnswer(text(value.answerKey)!),
+                ...(text(value.answerKind)
+                  ? { answerKind: text(value.answerKind) }
+                  : {}),
+              }
+            : {}),
+        },
       },
       authoring: {
         ...(text(value.concept) ? { concept: text(value.concept) } : {}),

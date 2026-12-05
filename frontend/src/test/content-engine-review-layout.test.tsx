@@ -851,6 +851,27 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     });
   });
 
+  it("shows the answer-library key a Combo candidate is linked to", async () => {
+    renderWorkspace([
+      mockCandidate("cid-1", "من قتل عشيرة أوتشيها؟", {
+        draft: {
+          prompt: { ar: "من قتل عشيرة أوتشيها؟" },
+          answerPayload: { mode: "match", acceptedAnswers: ["إيتاتشي"] },
+          mechanicPayload: { comboStage: 2, answerKey: "ايتاتشي", answerKind: "character" },
+        } as never,
+      }),
+      mockCandidate("cid-2", "وش عكس الكرم؟", {
+        draft: { prompt: { ar: "وش عكس الكرم؟" }, answerPayload: { mode: "match", acceptedAnswers: ["البخل"] } } as never,
+      }),
+    ]);
+    await openReview(); fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const link = await screen.findByTestId("match-answer-library-key");
+    expect(link.textContent).toContain("ايتاتشي");
+    expect(link.textContent).toContain("شخصية");
+    fireEvent.click(screen.getByTestId("candidate-row-cid-2"));
+    await waitFor(() => expect(screen.queryByTestId("match-answer-library-key")).toBeNull());
+  });
+
   /**
    * توب ٥ keeps its answer in `mechanicPayload`, so until 2026-11-30 the
    * review body fell past every branch and returned null: a reviewer saw the
