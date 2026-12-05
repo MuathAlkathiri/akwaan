@@ -27,10 +27,13 @@ import { discTint } from "./world-disc";
  * capsule are the same size; a World with more Scopes only fills more of the
  * ring. Past eight, the ring holds eight at a time and the rest come round.
  *
- * The ring always turns, slowly (about four minutes a revolution), so it feels
- * alive without anyone having to chase a capsule. It holds still while the
- * pointer rests on a capsule or keyboard focus is inside, and it can be dragged
- * or, past eight, stepped with the arrows.
+ * The ring itself stands still. Each capsule floats instead, tracing a small
+ * upright circle about its own place (3 × 2 px, seven to eight seconds round,
+ * each on its own timing), so the screen feels alive while every Scope stays
+ * where the player saw it. The owner picked this over a turning ring and over
+ * a plain bob, from a side-by-side comparison (2026-12-05). A capsule stops
+ * floating under the pointer or with focus. Past eight, the ring turns only
+ * when dragged or stepped with the arrows.
  *
  * Focus order follows `sortOrder`, not where a capsule happens to be on the
  * ring. Tabbing to a capsule that has turned out of view brings it to the top.
@@ -39,8 +42,6 @@ import { discTint } from "./world-disc";
 const RADIUS = 280;
 const MAX_VISIBLE = 8;
 const STEP = 360 / MAX_VISIBLE;
-/** Degrees per second: one revolution in four minutes. */
-const DRIFT_DEG_PER_SEC = 1.5;
 /** The capsule, from `ScopeCapsule`: 188 × 96. */
 const CAPSULE_W = 188;
 const CAPSULE_H = 96;
@@ -83,12 +84,17 @@ export function useMediaQuery(query: string, fallback: boolean): boolean {
   );
 }
 
-function isFocusVisible(element: Element): boolean {
-  try {
-    return element.matches(":focus-visible");
-  } catch {
-    return true;
-  }
+/**
+ * One capsule's float timing: half a circle in 3.6 to 4 seconds, and a start
+ * part-way round. Fixed per position, so capsules never move in step.
+ */
+function floatTiming(index: number): CSSProperties {
+  const half = 3.6 + ((index * 0.37) % 0.4);
+  const start = -((index * 0.73) % half);
+  return {
+    "--float-half": `${half.toFixed(2)}s`,
+    "--float-delay": `${start.toFixed(2)}s`,
+  } as CSSProperties;
 }
 
 function mod(value: number, by: number): number {
@@ -158,8 +164,6 @@ export function ScopeOrbit({
   offsetRef.current = offset;
   /** An offset the ring is easing towards (arrows, focus), or null. */
   const targetRef = useRef<number | null>(null);
-  const hoverRef = useRef(false);
-  const focusRef = useRef(false);
   const dragRef = useRef<{
     lastAngle: number;
     startX: number;
@@ -191,7 +195,8 @@ export function ScopeOrbit({
     return () => observer.disconnect();
   }, [fit, stageH]);
 
-  // One frame loop for the drift and for easing towards a target.
+  // One frame loop, for easing towards a target (arrows, focus). The ring does
+  // not move on its own.
   useEffect(() => {
     if (!count || typeof window.requestAnimationFrame !== "function") return;
     let frame = 0;
@@ -209,18 +214,13 @@ export function ScopeOrbit({
           }
           return previous + gap * Math.min(1, seconds * 7);
         }
-        const still =
-          reduceMotion ||
-          hoverRef.current ||
-          focusRef.current ||
-          dragRef.current?.moved;
-        return still ? previous : previous + DRIFT_DEG_PER_SEC * seconds;
+        return previous;
       });
       frame = window.requestAnimationFrame(tick);
     };
     frame = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(frame);
-  }, [count, reduceMotion]);
+  }, [count]);
 
   const turnTo = useCallback(
     (next: number) => {
@@ -315,16 +315,6 @@ export function ScopeOrbit({
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        onFocus={(event) => {
-          // Keyboard focus holds the ring still. A click's leftover focus
-          // must not freeze it for good.
-          focusRef.current = isFocusVisible(event.target);
-        }}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-            focusRef.current = false;
-          }
-        }}
         onClickCapture={(event) => {
           // A drag that ends anywhere is a turn: not a pick, and not a click
           // on the background either.
@@ -365,15 +355,9 @@ export function ScopeOrbit({
           return (
             <div
               key={scope.id}
-              className="absolute"
+              className="akwaan-float-slot absolute"
               data-testid="scope-orbit-slot"
               data-visible={opacity > 0 ? "true" : "false"}
-              onPointerEnter={() => {
-                hoverRef.current = true;
-              }}
-              onPointerLeave={() => {
-                hoverRef.current = false;
-              }}
               style={{
                 left: CX - CAPSULE_W / 2,
                 top: CY - CAPSULE_H / 2,
@@ -396,16 +380,20 @@ export function ScopeOrbit({
                   } as CSSProperties
                 }
               >
-                <ScopeCapsule
-                  scope={scope}
-                  tint={scopeTint(index)}
-                  selected={selected}
-                  disabled={complete && !selected}
-                  onToggle={onToggle}
-                  onFocus={() => {
-                    if (turns && opacity < 1) bringToTop(index);
-                  }}
-                />
+                <div className="akwaan-float-x" style={floatTiming(index)}>
+                  <div className="akwaan-float-y">
+                    <ScopeCapsule
+                      scope={scope}
+                      tint={scopeTint(index)}
+                      selected={selected}
+                      disabled={complete && !selected}
+                      onToggle={onToggle}
+                      onFocus={() => {
+                        if (turns && opacity < 1) bringToTop(index);
+                      }}
+                    />
+                  </div>
+                </div>
               </div>
             </div>
           );

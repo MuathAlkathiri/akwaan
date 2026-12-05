@@ -801,7 +801,9 @@
   .akwaan-orbit-world-in,
   .akwaan-orbit-world-out,
   .akwaan-orbit-fade-in,
-  .akwaan-orbit-fade-out {
+  .akwaan-orbit-fade-out,
+  .akwaan-float-x,
+  .akwaan-float-y {
     animation: none;
   }
   .akwaan-countdown-beat,
@@ -939,26 +941,71 @@ html[dir="ltr"] {
   }
 }
 
-.akwaan-orbit-open {
-  animation: akwaan-orbit-open 800ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+/* A Scope capsule floating about its place on the orbit: x and y swing a
+   quarter-cycle apart, which traces a small upright circle (3 × 2 px). Each
+   capsule sets its own --float-half and --float-delay so none move in step.
+   Held still under the pointer or with focus; off under reduced motion. */
+@keyframes akwaan-float-x {
+  from {
+    transform: translateX(-3px);
+  }
+  to {
+    transform: translateX(3px);
+  }
 }
 
-.akwaan-orbit-close {
-  animation: akwaan-orbit-close 320ms cubic-bezier(0.5, 0, 0.75, 0) both;
+@keyframes akwaan-float-y {
+  from {
+    transform: translateY(-2px);
+  }
+  to {
+    transform: translateY(2px);
+  }
 }
 
-.akwaan-orbit-world-in {
-  animation: akwaan-orbit-world-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Played only where motion is welcome. Placed after the shared reduced-motion
+   block, so these must not apply under reduced motion at all rather than
+   rely on that block to switch them off. */
+@media (prefers-reduced-motion: no-preference) {
+  .akwaan-orbit-open {
+    animation: akwaan-orbit-open 800ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  }
+
+  .akwaan-orbit-close {
+    animation: akwaan-orbit-close 320ms cubic-bezier(0.5, 0, 0.75, 0) both;
+  }
+
+  .akwaan-orbit-world-in {
+    animation: akwaan-orbit-world-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .akwaan-orbit-world-out {
+    animation: akwaan-orbit-world-out 320ms ease-in both;
+  }
+
+  .akwaan-orbit-fade-in {
+    animation: akwaan-orbit-fade-in 300ms ease-out both;
+  }
+
+  .akwaan-orbit-fade-out {
+    animation: akwaan-orbit-fade-out 320ms ease-in both;
+  }
+
+  .akwaan-float-x {
+    animation: akwaan-float-x var(--float-half, 3.8s) ease-in-out
+      var(--float-delay, 0s) infinite alternate;
+  }
+
+  .akwaan-float-y {
+    animation: akwaan-float-y var(--float-half, 3.8s) ease-in-out
+      calc(var(--float-delay, 0s) - var(--float-half, 3.8s) / 2) infinite
+      alternate;
+  }
 }
 
-.akwaan-orbit-world-out {
-  animation: akwaan-orbit-world-out 320ms ease-in both;
-}
-
-.akwaan-orbit-fade-in {
-  animation: akwaan-orbit-fade-in 300ms ease-out both;
-}
-
-.akwaan-orbit-fade-out {
-  animation: akwaan-orbit-fade-out 320ms ease-in both;
+.akwaan-float-slot:hover .akwaan-float-x,
+.akwaan-float-slot:hover .akwaan-float-y,
+.akwaan-float-slot:focus-within .akwaan-float-x,
+.akwaan-float-slot:focus-within .akwaan-float-y {
+  animation-play-state: paused;
 }
