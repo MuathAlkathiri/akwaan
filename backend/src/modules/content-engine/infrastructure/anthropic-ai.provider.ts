@@ -28,6 +28,14 @@ import {
  * 4. Extended thinking replaces `reasoning.effort`, and it fixes the
  *    sampling temperature, so temperature is dropped when thinking is on.
  *
+ * Two generations of Claude want different requests. Up to 4.6 the request
+ * names a thinking budget and may force the tool. From 4.7 on (and every
+ * Claude 5 model) a budget, a temperature and — on 5.5 — a forced tool are
+ * all refused with a 400, so those models get adaptive thinking with an
+ * `effort`, no temperature, and the tool offered with `auto` plus a plain
+ * instruction to use it. Thinking never travelled with a forced tool on any
+ * model, so a legacy request that thinks offers the tool the same way.
+ *
  * Claude does not draw. A request asking for a picture is refused here rather
  * than returning empty — image work stays with the drawing provider.
  */
@@ -43,6 +51,26 @@ const THINKING_BUDGET: Record<string, number> = {
   medium: 6144,
   high: 12288,
 };
+
+/** Effort names the Messages API accepts, for the efforts the engine asks for. */
+const EFFORT: Record<string, 'low' | 'medium' | 'high'> = {
+  minimal: 'low',
+  low: 'low',
+  medium: 'medium',
+  high: 'high',
+};
+
+const TOOL_INSTRUCTION = `Answer only by calling the ${SCHEMA_TOOL} tool, once, with every field filled.`;
+
+/**
+ * Claude 3.x and Claude 4 up to 4.6, which still take a thinking budget, a
+ * temperature and a forced tool. Every other model, including names this file
+ * has never seen, gets the current request shape.
+ */
+export const isLegacyClaudeModel = (model: string): boolean =>
+  /^claude-(?:3|(?:opus|sonnet|haiku)-4(?:-[0-6])?(?:-\d{8})?$)/.test(
+    model.trim().toLowerCase(),
+  );
 
 type Fetch = typeof fetch;
 
@@ -77,24 +105,44 @@ export class AnthropicAiProvider implements AiProvider {
       request.model?.trim() ||
       this.config.get<string>('ENGINE_GENERATION_MODEL')?.trim();
     if (!apiKey)
-      throw new OpenRouterUnavailableError('ANTHROPIC_API_KEY is not set', true);
+      throw new OpenRouterUnavailableError(
+        'ANTHROPIC_API_KEY is not set',
+        true,
+      );
     if (!model)
       throw new OpenRouterUnavailableError(
         'ENGINE_GENERATION_MODEL is not set',
         true,
       );
 
+    const legacy = isLegacyClaudeModel(model);
     const effort =
       request.reasoningEffort === null ? undefined : request.reasoningEffort;
-    const budget = effort ? THINKING_BUDGET[effort] : undefined;
     const maxOutputTokens =
       request.maxOutputTokens ?? DEFAULT_MAX_OUTPUT_TOKENS;
+    const budget = legacy && effort ? THINKING_BUDGET[effort] : undefined;
     // Thinking is paid out of the same ceiling as the answer, so a budget at
     // or above the ceiling would leave no room to reply.
-    const thinking =
-      budget && budget < maxOutputTokens
+    const thinking = legacy
+      ? budget && budget < maxOutputTokens
         ? { type: 'enabled' as const, budget_tokens: budget }
+        : undefined
+      : effort
+        ? { type: 'adaptive' as const }
         : undefined;
+    const outputConfig =
+      !legacy && effort && EFFORT[effort]
+        ? { effort: EFFORT[effort] }
+        : undefined;
+    // Forcing the tool is refused with thinking on every model, and refused
+    // outright from Claude 5.5 on; there the tool is offered and asked for.
+    const forceTool = legacy && !thinking;
+    const system =
+      request.responseSchema && !forceTool
+        ? [request.systemInstruction, TOOL_INSTRUCTION]
+            .filter(Boolean)
+            .join('\n\n')
+        : request.systemInstruction;
 
     const content: Record<string, unknown>[] = [
       { type: 'text', text: request.prompt },
@@ -113,17 +161,18 @@ export class AnthropicAiProvider implements AiProvider {
     const body = JSON.stringify({
       model,
       max_tokens: maxOutputTokens,
-      ...(request.systemInstruction
-        ? { system: request.systemInstruction }
-        : {}),
+      ...(system ? { system } : {}),
       messages: [{ role: 'user', content }],
       // Extended thinking fixes the temperature, so the two never travel
-      // together.
+      // together; current models refuse a temperature altogether.
       ...(thinking
         ? { thinking }
-        : request.temperature !== undefined && !request.omitTemperature
+        : legacy &&
+            request.temperature !== undefined &&
+            !request.omitTemperature
           ? { temperature: request.temperature }
           : {}),
+      ...(outputConfig ? { output_config: outputConfig } : {}),
       ...(request.responseSchema
         ? {
             tools: [
@@ -134,10 +183,12 @@ export class AnthropicAiProvider implements AiProvider {
                 input_schema: request.responseSchema,
               },
             ],
-            // Forced, not offered: prose where an object was asked for is a
-            // failed generation, and the force is what makes it impossible
-            // rather than merely detectable.
-            tool_choice: { type: 'tool', name: SCHEMA_TOOL },
+            // Forced where the model allows it: prose where an object was
+            // asked for is a failed generation. Where it cannot be forced, a
+            // prose answer still reaches the JSON parsers above as text.
+            tool_choice: forceTool
+              ? { type: 'tool', name: SCHEMA_TOOL }
+              : { type: 'auto' },
           }
         : {}),
     });
