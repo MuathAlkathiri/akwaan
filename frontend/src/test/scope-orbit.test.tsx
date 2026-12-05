@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 
 import {
   ScopeOrbit,
+  ScopeTray,
   capsulePlacement,
 } from "@/features/worlds/components/scope-orbit";
 import { SCOPE_TINTS, scopeTint } from "@/features/worlds/components/scope-tint";
@@ -29,18 +30,21 @@ const many = (count: number) => Array.from({ length: count }, (_, i) => scope(i)
 
 function Harness({ scopes }: { scopes: PlayableScope[] }) {
   const [selected, setSelected] = useState<string[]>([]);
+  const toggle = (id: string) =>
+    setSelected((now) =>
+      now.includes(id) ? now.filter((x) => x !== id) : [...now, id],
+    );
   return (
-    <ScopeOrbit
-      scopes={scopes}
-      selectedScopeIds={selected}
-      complete={selected.length === 4}
-      onToggle={(id) =>
-        setSelected((now) =>
-          now.includes(id) ? now.filter((x) => x !== id) : [...now, id],
-        )
-      }
-      animateOpen={false}
-    />
+    <>
+      <ScopeOrbit
+        scopes={scopes}
+        selectedScopeIds={selected}
+        complete={selected.length === 4}
+        onToggle={toggle}
+        animateOpen={false}
+      />
+      <ScopeTray scopes={scopes} selectedScopeIds={selected} onToggle={toggle} />
+    </>
   );
 }
 
@@ -87,10 +91,23 @@ describe("capsulePlacement", () => {
     }
   });
 
-  it("sets a small World as a still circle, evenly spaced", () => {
-    const angles = Array.from({ length: 5 }, (_, i) => capsulePlacement(i, 5, 123));
-    expect(angles.map((a) => a.theta)).toEqual([0, 72, 144, 216, 288]);
-    expect(angles.every((a) => a.opacity === 1)).toBe(true);
+  it("spaces four or eight evenly and turns them as one ring", () => {
+    for (const count of [4, 5, 8]) {
+      const atRest = Array.from({ length: count }, (_, i) =>
+        capsulePlacement(i, count, 0),
+      );
+      expect(atRest.map((a) => a.theta)).toEqual(
+        Array.from({ length: count }, (_, i) => (i * 360) / count),
+      );
+      // Turned, every capsule moves by the same angle and none fades.
+      const turned = Array.from({ length: count }, (_, i) =>
+        capsulePlacement(i, count, 30),
+      );
+      turned.forEach((placed, i) => {
+        expect((atRest[i].theta - placed.theta + 360) % 360).toBeCloseTo(30);
+        expect(placed.opacity).toBe(1);
+      });
+    }
   });
 });
 
@@ -135,7 +152,7 @@ describe("ScopeOrbit", () => {
     expect(tints).toEqual([...SCOPE_TINTS]);
   });
 
-  it("shows a World of five as a still circle with no turning controls", () => {
+  it("shows all of a World of five, with no arrows to step through", () => {
     render(<Harness scopes={many(5)} />);
     expect(visibleNames()).toHaveLength(5);
     expect(screen.queryByTestId("scope-orbit-window")).toBeNull();

@@ -1,15 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Check, Layers, Swords } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PendingButtonContent } from "@/components/ui/pending-button-content";
 import { cn } from "@/lib/utils";
-import { ScopeCardMedia } from "@/features/worlds/components/scope-card-media";
 import {
   ScopeOrbit,
-  ScopeViewSwitch,
-  useMediaQuery,
+  ScopeTray,
 } from "@/features/worlds/components/scope-orbit";
 import { JourneySection } from "@/features/worlds/components/journey-shell";
 import { JourneyError } from "@/features/worlds/components/journey-error";
@@ -17,11 +13,7 @@ import {
   usePlayableScopes,
   usePlayableWorld,
 } from "@/features/worlds/hooks/use-player-catalog";
-import {
-  isSelectableScope,
-  playableSlots,
-} from "@/features/worlds/utils/scopes";
-import type { PlayableScope } from "@/features/worlds/types";
+import { isSelectableScope } from "@/features/worlds/utils/scopes";
 import {
   SCOPES_PER_OCCURRENCE,
   occurrenceLabel,
@@ -73,18 +65,6 @@ export function OccurrenceScopesStep({
     .sort((left, right) => left.sortOrder - right.sortOrder);
   const complete = selectedScopeIds.length === SCOPES_PER_OCCURRENCE;
 
-  // The orbit is the default; the list is for whoever already knows what they
-  // want. Below tablet width the full circle does not fit (the phone arc is not
-  // designed yet), so the list is all a phone sees.
-  const [view, setView] = useState<"orbit" | "list">("orbit");
-  const wide = useMediaQuery("(min-width: 768px)", true);
-  const shown = wide ? view : "list";
-  // The opening spin plays the first time the orbit appears on this step only.
-  const orbitSeen = useRef(false);
-  useEffect(() => {
-    if (shown === "orbit") orbitSeen.current = true;
-  }, [shown]);
-
   return (
     <JourneySection
       id="occurrence-scopes"
@@ -92,7 +72,6 @@ export function OccurrenceScopesStep({
       description={`${occurrenceLabel(occurrenceIndex)} — ${world.data?.name ?? "العالم"}. كل تحديات هذه المحطة تُسحب من هذه النطاقات وحدها.`}
       action={
         <div className="flex flex-wrap items-center gap-2">
-          {wide && <ScopeViewSwitch view={view} onChange={setView} />}
           <span
             data-testid="scope-count"
             className={cn(
@@ -140,29 +119,21 @@ export function OccurrenceScopesStep({
             onRetry={() => void query.refetch()}
             retrying={query.isFetching}
           />
-        ) : scopes.length && shown === "orbit" ? (
-          <ScopeOrbit
-            world={world.data}
-            scopes={scopes}
-            selectedScopeIds={selectedScopeIds}
-            complete={complete}
-            onToggle={onToggle}
-            animateOpen={!orbitSeen.current}
-          />
         ) : scopes.length ? (
-          <ul className="grid list-none gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {scopes.map((scope) => (
-              <li key={scope.id}>
-                <ScopeChoiceCard
-                  scope={scope}
-                  selected={selectedScopeIds.includes(scope.id)}
-                  // The fifth pick is refused, not queued.
-                  disabled={complete && !selectedScopeIds.includes(scope.id)}
-                  onToggle={onToggle}
-                />
-              </li>
-            ))}
-          </ul>
+          <>
+            <ScopeOrbit
+              world={world.data}
+              scopes={scopes}
+              selectedScopeIds={selectedScopeIds}
+              complete={complete}
+              onToggle={onToggle}
+            />
+            <ScopeTray
+              scopes={scopes}
+              selectedScopeIds={selectedScopeIds}
+              onToggle={onToggle}
+            />
+          </>
         ) : (
           <p className="rounded-3xl border border-border bg-card p-10 text-center text-small leading-ui text-muted-foreground">
             لا توجد نطاقات جاهزة في هذا العالم بعد. اختر عالماً آخر لهذه المحطة.
@@ -203,65 +174,5 @@ export function OccurrenceScopesStep({
         </StepFooter>
       </div>
     </JourneySection>
-  );
-}
-
-function ScopeChoiceCard({
-  scope,
-  selected,
-  disabled,
-  onToggle,
-}: {
-  scope: PlayableScope;
-  selected: boolean;
-  disabled: boolean;
-  onToggle: (scopeId: string) => void;
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={selected}
-      aria-label={scope.name}
-      disabled={disabled}
-      onClick={() => onToggle(scope.id)}
-      className={cn(
-        "group relative flex h-full min-h-[15rem] w-full flex-col overflow-hidden rounded-3xl border bg-card text-right shadow-[0_10px_30px_rgba(24,16,54,.06)] transition-[transform,box-shadow,border-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-45 motion-reduce:transform-none motion-reduce:transition-none",
-        selected
-          ? "border-[hsl(var(--brand-gold))] shadow-[0_12px_30px_-16px_hsl(var(--brand-gold)/.65)] ring-1 ring-[hsl(var(--brand-gold)/.24)]"
-          : "border-border hover:-translate-y-0.5 hover:border-[hsl(var(--brand-gold)/.4)] hover:shadow-[0_14px_32px_-18px_hsl(var(--brand-navy)/.35)]",
-      )}
-    >
-      <ScopeCardMedia scope={scope}>
-        {selected && (
-          <span className="akwaan-soft-pop absolute left-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-[hsl(var(--brand-gold))] text-[hsl(var(--brand-navy))]">
-            <Check className="h-5 w-5" aria-hidden />
-          </span>
-        )}
-      </ScopeCardMedia>
-      <span className="relative -mt-3 flex flex-1 flex-col gap-2 px-5 pb-4">
-        <span className="block text-h3 font-black tracking-tight text-foreground">
-          {scope.name}
-        </span>
-        {scope.description && (
-          <span className="line-clamp-2 text-small leading-ui text-muted-foreground">
-            {scope.description}
-          </span>
-        )}
-        <span className="mt-auto flex flex-wrap gap-3 pt-1 text-small font-bold text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5 text-foreground">
-            <Layers className="h-4 w-4" aria-hidden />
-            <span className="akwaan-numeral">
-              {scope.readyContentItemCount}
-            </span>
-            عنصر جاهز
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Swords className="h-4 w-4" aria-hidden />
-            <span className="akwaan-numeral">{playableSlots(scope).length}</span>
-            تحدٍ متاح
-          </span>
-        </span>
-      </span>
-    </button>
   );
 }

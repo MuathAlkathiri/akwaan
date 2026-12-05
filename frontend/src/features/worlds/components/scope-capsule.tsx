@@ -1,6 +1,12 @@
 "use client";
 
-import type { CSSProperties, FocusEvent } from "react";
+import {
+  useLayoutEffect,
+  useRef,
+  type CSSProperties,
+  type FocusEvent,
+  type RefObject,
+} from "react";
 import { cn } from "@/lib/utils";
 import type { PlayableScope } from "../types";
 
@@ -35,6 +41,8 @@ export function ScopeCapsule({
   className?: string;
   style?: CSSProperties;
 }) {
+  const nameRef = useRef<HTMLSpanElement>(null);
+  useFitText(nameRef, scope.name);
   return (
     <button
       type="button"
@@ -47,7 +55,7 @@ export function ScopeCapsule({
       onClick={() => onToggle(scope.id)}
       onFocus={onFocus}
       className={cn(
-        "relative flex h-[5.5rem] w-36 flex-col items-center justify-center gap-1 rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform duration-150 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-45 enabled:hover:-translate-y-0.5 enabled:active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:transform-none",
+        "relative flex h-24 w-[11.75rem] flex-col items-center justify-center gap-1 rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform duration-150 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-45 enabled:hover:-translate-y-0.5 enabled:active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:transform-none",
         selected ? "bg-[#F6E3B4]" : "bg-white",
         className,
       )}
@@ -71,11 +79,36 @@ export function ScopeCapsule({
         </span>
       )}
       <StarDisc color={tint} />
-      <span className="line-clamp-1 max-w-full px-2 font-display text-small font-black leading-snug">
+      {/* One line, always whole: sized for three words, and stepped down
+          only for a name longer than that. Never cut off with an ellipsis. */}
+      <span
+        ref={nameRef}
+        className="block w-full overflow-hidden whitespace-nowrap px-2.5 text-center font-display text-body font-black leading-snug"
+      >
         {scope.name}
       </span>
     </button>
   );
+}
+
+/**
+ * Steps the font down until the text fits its box on one line. A no-op where
+ * nothing is laid out (tests) and for any name that already fits.
+ */
+function useFitText(
+  ref: RefObject<HTMLElement | null>,
+  text: string,
+) {
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    element.style.fontSize = "";
+    let size = parseFloat(getComputedStyle(element).fontSize) || 16;
+    while (element.scrollWidth > element.clientWidth && size > 11) {
+      size -= 0.5;
+      element.style.fontSize = `${size}px`;
+    }
+  }, [ref, text]);
 }
 
 /** The Akwaan four-point star on a coloured disc, with its solid shadow. */

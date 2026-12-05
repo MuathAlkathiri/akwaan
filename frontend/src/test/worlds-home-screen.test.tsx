@@ -180,35 +180,60 @@ describe("home is a dashboard of Worlds", () => {
     expect(screen.getAllByText("الكومبو").length).toBeGreaterThan(0);
   });
 
-  it("enters inline Scope Focus Mode instead of a modal or navigation", () => {
+  it("opens a World over the home page, which stays behind out of reach", () => {
     renderHome();
     fireEvent.click(screen.getByRole("button", { name: "كرة القدم" }));
-    expect(screen.getByTestId("scope-focus-mode")).toBeInTheDocument();
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "كرة القدم" })).toBeInTheDocument();
+
+    const overlay = screen.getByRole("dialog");
+    expect(overlay).toBe(screen.getByTestId("scope-focus-mode"));
+    expect(overlay).toHaveAttribute("aria-modal", "true");
     expect(
       screen.getByRole("heading", { name: "اختر نطاقات كرة القدم" }),
     ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "كرة القدم" })).toBeInTheDocument();
     expect(
       screen.getByText("حدد النطاقات اللي تبغون تدخل في المباراة."),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "نطاق 1" })).toBeInTheDocument();
-    // The orbit is the default view; the cards are «قائمة».
+    // The orbit is the only view.
     expect(screen.getByTestId("scope-orbit")).toBeInTheDocument();
     expect(screen.getAllByTestId("scope-capsule")[0]).toHaveAttribute(
       "aria-pressed",
       "false",
     );
-    fireEvent.click(screen.getByRole("button", { name: "قائمة" }));
-    expect(screen.queryByTestId("scope-orbit")).not.toBeInTheDocument();
-    expect(screen.getAllByTestId("scope-choice-card")[0]).toHaveAttribute(
+    expect(screen.queryByRole("button", { name: "قائمة" })).toBeNull();
+    // The home is still drawn behind, hidden from assistive tech and inert.
+    expect(screen.getByTestId("world-selection-sidebar")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("world-selection-sidebar").closest("[inert]"),
+    ).not.toBeNull();
+    expect(mocks.push).not.toHaveBeenCalled();
+  });
+
+  it("goes back on a press anywhere that is not a Scope or a control", () => {
+    renderHome();
+    fireEvent.click(screen.getByRole("button", { name: "كرة القدم" }));
+    fireEvent.click(screen.getByRole("button", { name: "نطاق 1" }));
+    // A Scope is a pick, not a way out.
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    // The tray and the World in the middle are not background either.
+    fireEvent.click(screen.getByTestId("scope-orbit-tray"));
+    fireEvent.click(screen.getByTestId("scope-orbit-world"));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId("scope-orbit"));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    // Nothing unconfirmed was kept.
+    expect(screen.getByRole("button", { name: "كرة القدم" })).toHaveAttribute(
       "aria-pressed",
       "false",
     );
-    expect(screen.getAllByTestId("scope-name-overlay")[0]).toHaveTextContent(
-      "نطاق 1",
-    );
-    expect(mocks.push).not.toHaveBeenCalled();
+  });
+
+  it("goes back on Escape", () => {
+    renderHome();
+    fireEvent.click(screen.getByRole("button", { name: "كرة القدم" }));
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("builds a guest selection locally and updates the selected Worlds rail", () => {

@@ -2,7 +2,7 @@
 
 import { LaunchAllowance } from "@/features/entitlements/components/launch-allowance";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { flushSync } from "react-dom";
+import { createPortal } from "react-dom";
 import { ArrowLeft, Trash2 } from "lucide-react";
 import {
   OCCURRENCE_COUNT,
@@ -15,8 +15,7 @@ import { JourneyShell } from "./journey-shell";
 import { JourneyError } from "./journey-error";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { ResumeMatchCard } from "./resume-match-card";
-import { ScopeCardMedia } from "./scope-card-media";
-import { ScopeOrbit, ScopeViewSwitch, useMediaQuery } from "./scope-orbit";
+import { ScopeOrbit, ScopeTray } from "./scope-orbit";
 import {
   usePlayableScopes,
   usePlayableWorlds,
@@ -24,7 +23,7 @@ import {
 import { playableWorlds, upcomingWorlds } from "../utils/featured-worlds";
 import { isSelectableScope } from "../utils/scopes";
 import { worldSignatureLabel } from "../utils/world-signature";
-import type { PlayableScope, PlayableWorld } from "../types";
+import type { PlayableWorld } from "../types";
 import { ChallengePill, STICKER } from "@/components/akwaan/sticker";
 import { WorldDisc, WorldShadow } from "./world-disc";
 import { useAuth } from "@/components/auth/auth-provider";
@@ -32,22 +31,19 @@ import { useWorldRemaining } from "../api/world-remaining";
 import { GoldPill, Spark } from "@/components/akwaan/sticker";
 import { SectionTag } from "@/components/akwaan/sticker";
 
-function withViewTransition(update: () => void) {
-  const startViewTransition = (
-    document as Document & {
-      startViewTransition?: (callback: () => void) => void;
-    }
-  ).startViewTransition;
-  const reduceMotion = window.matchMedia?.(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
+/** How long the orbit takes to fall back into its World before the overlay leaves. */
+const ORBIT_CLOSE_MS = 320;
 
-  if (!startViewTransition || reduceMotion) {
-    update();
-    return;
-  }
-
-  startViewTransition.call(document, () => flushSync(update));
+/**
+ * Whether to animate at all: not under reduced motion, and not where there is
+ * no `matchMedia` to ask (tests), so nothing waits on an animation that never
+ * plays.
+ */
+function motionAllowed(): boolean {
+  return Boolean(
+    typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches,
+  );
 }
 
 export function WorldsHome() {
@@ -77,7 +73,19 @@ export function WorldsHome() {
     occurrenceIndex: number;
   }>();
   const [pendingScopeIds, setPendingScopeIds] = useState<string[]>([]);
+  // The orbit closes with an animation; the overlay leaves once it has played.
+  const [closing, setClosing] = useState(false);
+  const closeTimer = useRef<number | undefined>(undefined);
   const returnFocusWorldId = useRef<string | undefined>(undefined);
+  // While a World is open the page behind it is still drawn, out of reach.
+  const pageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const page = pageRef.current;
+    if (!page) return;
+    if (focusedWorld) page.setAttribute("inert", "");
+    else page.removeAttribute("inert");
+  }, [focusedWorld]);
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
   useEffect(() => {
     if (focusedWorld || !returnFocusWorldId.current) return;
@@ -100,12 +108,25 @@ export function WorldsHome() {
     const target = existing ?? draft.occurrences.find((item) => !item.worldId);
     if (!target) return;
     returnFocusWorldId.current = world.id;
-    withViewTransition(() => {
-      setPendingScopeIds(
-        target.worldId === world.id ? target.selectedScopeIds : [],
-      );
-      setFocusedWorld({ world, occurrenceIndex: target.occurrenceIndex });
-    });
+    window.clearTimeout(closeTimer.current);
+    setClosing(false);
+    setPendingScopeIds(
+      target.worldId === world.id ? target.selectedScopeIds : [],
+    );
+    setFocusedWorld({ world, occurrenceIndex: target.occurrenceIndex });
+  };
+
+  const closeWorld = () => {
+    if (!focusedWorld || closing) return;
+    if (!motionAllowed()) {
+      setFocusedWorld(undefined);
+      return;
+    }
+    setClosing(true);
+    closeTimer.current = window.setTimeout(() => {
+      setFocusedWorld(undefined);
+      setClosing(false);
+    }, ORBIT_CLOSE_MS);
   };
 
   const confirmScopes = () => {
@@ -138,7 +159,7 @@ export function WorldsHome() {
         }),
       );
     dispatch({ type: "confirm-scopes" });
-    withViewTransition(() => setFocusedWorld(undefined));
+    closeWorld();
   };
 
   const selected = draft.occurrences.flatMap((occurrence) => {
@@ -147,23 +168,23 @@ export function WorldsHome() {
   });
   const selectedCount = selected.length;
 
-  if (focusedWorld) {
-    return (
-      <JourneyShell className="max-w-[1440px]">
-        <WorldScopeFocusMode
+  return (
+    <JourneyShell className="max-w-[1440px]">
+      {focusedWorld && (
+        <WorldScopeOverlay
           state={focusedWorld}
           selectedScopeIds={pendingScopeIds}
           onSelectedScopeIdsChange={setPendingScopeIds}
-          onBack={() => withViewTransition(() => setFocusedWorld(undefined))}
+          onBack={closeWorld}
           onConfirm={confirmScopes}
+          closing={closing}
         />
-      </JourneyShell>
-    );
-  }
-
-  return (
-    <JourneyShell className="max-w-[1440px]">
-      <div className="relative space-y-10 lg:space-y-12">
+      )}
+      <div
+        ref={pageRef}
+        aria-hidden={focusedWorld ? true : undefined}
+        className="relative space-y-10 lg:space-y-12"
+      >
         <AkwaanHero />
         <LaunchAllowance className="mx-auto max-w-3xl" />
         <ResumeMatchCard />
@@ -832,18 +853,28 @@ function WorldSelectionSidebar({
   );
 }
 
-function WorldScopeFocusMode({
+/**
+ * A World opened over the home page: the page stays where it is, dimmed and
+ * out of reach behind, and the World's orbit takes the middle of the screen.
+ *
+ * It closes the way it opened, the capsules falling back into the World, from
+ * the back button, Escape, or a press anywhere that is not a Scope or one of
+ * the controls.
+ */
+function WorldScopeOverlay({
   state,
   selectedScopeIds,
   onSelectedScopeIdsChange,
   onBack,
   onConfirm,
+  closing,
 }: {
   state: { world: PlayableWorld; occurrenceIndex: number };
   selectedScopeIds: string[];
   onSelectedScopeIdsChange: (ids: string[]) => void;
   onBack: () => void;
   onConfirm: () => void;
+  closing: boolean;
 }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const query = usePlayableScopes(state.world.id);
@@ -855,263 +886,162 @@ function WorldScopeFocusMode({
         .sort((a, b) => a.sortOrder - b.sortOrder),
     [query.data],
   );
-  const toggle = (scope: PlayableScope) =>
+  const toggle = (scopeId: string) =>
     onSelectedScopeIdsChange(
-      selectedScopeIds.includes(scope.id)
-        ? selectedScopeIds.filter((id) => id !== scope.id)
+      selectedScopeIds.includes(scopeId)
+        ? selectedScopeIds.filter((id) => id !== scopeId)
         : selectedScopeIds.length < SCOPES_PER_OCCURRENCE
-          ? [...selectedScopeIds, scope.id]
+          ? [...selectedScopeIds, scopeId]
           : selectedScopeIds,
     );
   const complete = selectedScopeIds.length === SCOPES_PER_OCCURRENCE;
   const signature = worldSignatureLabel(state.world);
 
-  // The orbit is the default; the cards stay as «قائمة». Below tablet width the
-  // full circle does not fit (the phone arc is not designed yet), so a phone
-  // sees the cards only.
-  const [view, setView] = useState<"orbit" | "list">("orbit");
-  const wide = useMediaQuery("(min-width: 768px)", true);
-  const showOrbit = wide && view === "orbit";
-  // The opening spin plays the first time the orbit appears for this World.
-  const orbitSeen = useRef(false);
-  useEffect(() => {
-    if (showOrbit) orbitSeen.current = true;
-  }, [showOrbit]);
-
   useEffect(() => {
     headingRef.current?.focus();
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = overflow;
+    };
   }, []);
 
-  return (
+  // On the body, so nothing on the page (the site header included) can sit
+  // above it or clip it.
+  return createPortal(
     <section
+      role="dialog"
+      aria-modal="true"
       aria-labelledby="scope-focus-title"
       data-testid="scope-focus-mode"
-      className="animate-in fade-in slide-in-from-bottom-2 py-5 duration-300 motion-reduce:animate-none lg:py-8"
+      className="fixed inset-0 z-[100] flex flex-col"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") onBack();
+      }}
+      onClick={(event) => {
+        // Anywhere that is not a Scope or a control takes you back.
+        const target = event.target as Element;
+        if (target.closest("button, a, input, [data-orbit-keep]")) return;
+        onBack();
+      }}
     >
-      <div className="flex flex-col items-stretch gap-8 lg:flex-row lg:items-start lg:gap-12">
-        <div className="min-w-0 flex-[3]">
-          <header className="mb-7 flex flex-col items-start gap-4">
-            <button
-              type="button"
-              onClick={onBack}
-              className={cn(
-                "inline-flex min-h-11 items-center gap-2 rounded-[14px] bg-white px-4 text-body font-bold text-[hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))]",
-                STICKER.small,
-              )}
-            >
-              <ArrowLeft className="size-[18px] rotate-180" aria-hidden />
-              رجوع للعوالم
-            </button>
-            <h1
-              ref={headingRef}
-              id="scope-focus-title"
-              tabIndex={-1}
-              className="font-display text-h2 font-black text-[hsl(var(--brand-navy))] outline-none"
-            >
-              اختر نطاقات{" "}
-              <span className="text-[hsl(var(--brand-purple))]">
-                {state.world.name}
-              </span>
-            </h1>
-            <p className="text-lead text-brand-slate">
-              حدد النطاقات اللي تبغون تدخل في المباراة.
-            </p>
-            {wide && <ScopeViewSwitch view={view} onChange={setView} />}
-          </header>
+      <div
+        aria-hidden="true"
+        className={cn(
+          "absolute inset-0 bg-[hsl(var(--brand-navy)/.62)] backdrop-blur-[4px]",
+          closing ? "akwaan-orbit-fade-out" : "akwaan-orbit-fade-in",
+        )}
+      />
 
-          {query.isLoading ? (
-            <ScopeCardSkeletons count={SCOPES_PER_OCCURRENCE} />
-          ) : query.isError ? (
+      <header
+        className={cn(
+          "relative mx-auto flex w-full max-w-[1440px] flex-wrap items-start justify-between gap-4 px-5 pt-5 sm:px-8",
+          closing ? "akwaan-orbit-fade-out" : "akwaan-orbit-fade-in",
+        )}
+      >
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <h1
+            ref={headingRef}
+            id="scope-focus-title"
+            tabIndex={-1}
+            className="font-display text-h2 font-black text-white outline-none"
+          >
+            اختر نطاقات{" "}
+            <span className="text-[hsl(var(--brand-gold))]">
+              {state.world.name}
+            </span>
+          </h1>
+          <p className="text-body text-white/80">
+            حدد النطاقات اللي تبغون تدخل في المباراة.
+          </p>
+          {signature && (
+            <span data-orbit-keep className="self-start">
+              <ChallengePill>{signature}</ChallengePill>
+            </span>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={onBack}
+          className={cn(
+            "inline-flex min-h-11 items-center gap-2 rounded-[14px] bg-white px-4 text-body font-bold text-[hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-gold))]",
+            STICKER.small,
+          )}
+        >
+          <ArrowLeft className="size-[18px] rotate-180" aria-hidden />
+          رجوع للعوالم
+        </button>
+      </header>
+
+      <div className="relative min-h-0 flex-1 px-3 py-2">
+        {query.isLoading ? (
+          <p className="grid h-full place-items-center text-body font-bold text-white">
+            نجهز النطاقات...
+          </p>
+        ) : query.isError ? (
+          <div data-orbit-keep className="mx-auto mt-10 max-w-md">
             <JourneyError
               title="تعذر تحميل النطاقات"
               description="تأكد من اتصالك وجرّب مرة ثانية."
               onRetry={() => void query.refetch()}
               retrying={query.isFetching}
             />
-          ) : scopes.length && showOrbit ? (
-            <ScopeOrbit
-              world={state.world}
-              scopes={scopes}
-              selectedScopeIds={selectedScopeIds}
-              complete={complete}
-              onToggle={(scopeId) => {
-                const scope = scopes.find((item) => item.id === scopeId);
-                if (scope) toggle(scope);
-              }}
-              animateOpen={!orbitSeen.current}
-              worldTransitionName={`akwaan-world-${state.world.id}`}
-            />
-          ) : scopes.length ? (
-            <ul className="grid list-none gap-x-[26px] gap-y-[30px] p-0 sm:grid-cols-2">
-              {scopes.map((scope, index) => {
-                const order = selectedScopeIds.indexOf(scope.id) + 1;
-                const selected = order > 0;
-                return (
-                  <li
-                    key={scope.id}
-                    className="akwaan-rise"
-                    style={{ animationDelay: `${Math.min(index, 3) * 40}ms` }}
-                  >
-                    <button
-                      type="button"
-                      aria-pressed={selected}
-                      aria-label={scope.name}
-                      disabled={complete && !selected}
-                      onClick={() => toggle(scope)}
-                      data-testid="scope-choice-card"
-                      className={cn(
-                        "group relative flex w-full flex-col rounded-[22px] bg-white text-start text-[hsl(var(--brand-navy))] transition-transform duration-150 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none",
-                        STICKER.base,
-                        // Selection is the gold outline plus the order sticker;
-                        // the card itself never changes colour.
-                        selected
-                          ? "outline outline-4 outline-[hsl(var(--brand-gold))]"
-                          : "hover:-translate-y-0.5",
-                      )}
-                    >
-                      <ScopeCardMedia
-                        scope={scope}
-                        className="m-0 h-[150px] w-full rounded-t-[18px] border-b-[3px] border-[hsl(var(--brand-navy))] bg-[#F1DCEC] sm:h-[190px]"
-                      />
-                      <span className="flex items-center justify-between gap-3 px-[18px] py-3.5">
-                        <span
-                          dir="auto"
-                          data-testid="scope-name-overlay"
-                          className="font-display text-h3 font-extrabold"
-                        >
-                          {scope.name}
-                        </span>
-                        {scope.readyContentItemCount > 0 && (
-                          <span className="whitespace-nowrap text-small font-semibold text-brand-slate">
-                            <span className="font-extrabold text-[hsl(var(--brand-navy))]">
-                              {scope.readyContentItemCount}
-                            </span>{" "}
-                            سؤال
-                          </span>
-                        )}
-                      </span>
-                      {selected && (
-                        <span
-                          aria-hidden
-                          className={cn(
-                            "akwaan-soft-pop absolute -left-3.5 -top-3.5 grid size-[46px] -rotate-[8deg] place-items-center rounded-full bg-[hsl(var(--brand-gold))] text-h3 font-extrabold",
-                            STICKER.small,
-                          )}
-                        >
-                          {order}
-                        </span>
-                      )}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <p className="rounded-[22px] border-2 border-dashed border-brand-dash bg-white p-10 text-center text-small text-brand-slate">
-              ما فيه نطاقات جاهزة في هالعالم للحين.
-            </p>
-          )}
-        </div>
-
-        {/* On a phone the panel loses the planet and rides the bottom edge, so
-            the count and the confirm button stay in reach while the list
-            scrolls. */}
-        <aside
-          className={cn(
-            "sticky bottom-3 z-10 flex flex-col items-center gap-3 rounded-[26px] bg-brand-lavender px-5 py-4 text-center lg:top-28 lg:bottom-auto lg:w-[340px] lg:shrink-0 lg:gap-3.5 lg:px-6 lg:pb-7 lg:pt-6",
-            STICKER.base,
-          )}
-        >
-          <div
-            className={cn(
-              "relative hidden w-[220px]",
-              // The orbit already has the World in its middle; one is enough.
-              !showOrbit && "lg:block",
-            )}
-            style={
-              // Only one element may carry the name: the orbit takes it when shown.
-              showOrbit
-                ? undefined
-                : { viewTransitionName: `akwaan-world-${state.world.id}` }
-            }
-          >
-            <svg
-              aria-hidden
-              viewBox="0 0 280 150"
-              className="absolute -inset-x-10 top-[28%] w-[calc(100%+5rem)]"
-            >
-              <ellipse
-                cx="140"
-                cy="75"
-                rx="134"
-                ry="46"
-                fill="none"
-                stroke="hsl(var(--brand-gold))"
-                strokeWidth="2.5"
-                transform="rotate(-14 140 75)"
-              />
-              <circle
-                cx="18"
-                cy="100"
-                r="7"
-                fill="hsl(var(--brand-gold))"
-                stroke="hsl(var(--brand-navy))"
-                strokeWidth="2"
-              />
-            </svg>
-            <WorldDisc world={state.world} className="relative w-full" />
           </div>
-          <h2 className="font-display text-h2 font-extrabold text-[hsl(var(--brand-navy))]">
-            {state.world.name}
-          </h2>
-          {signature && <ChallengePill>{signature}</ChallengePill>}
-          <div className="flex flex-col items-center gap-2.5 lg:mt-2">
+        ) : scopes.length ? (
+          <ScopeOrbit
+            world={state.world}
+            scopes={scopes}
+            selectedScopeIds={selectedScopeIds}
+            complete={complete}
+            onToggle={toggle}
+            closing={closing}
+            fit="box"
+            tone="dark"
+          />
+        ) : (
+          <p
+            data-orbit-keep
+            className="mx-auto mt-10 max-w-md rounded-[22px] border-2 border-dashed border-brand-dash bg-white p-10 text-center text-small text-brand-slate"
+          >
+            ما فيه نطاقات جاهزة في هالعالم للحين.
+          </p>
+        )}
+      </div>
+
+      <div
+        className={cn(
+          "relative mx-auto w-full max-w-5xl px-4 pb-5",
+          closing ? "akwaan-orbit-fade-out" : "akwaan-orbit-fade-in",
+        )}
+      >
+        <ScopeTray
+          scopes={scopes}
+          selectedScopeIds={selectedScopeIds}
+          onToggle={toggle}
+          status={
             <span
               data-testid="scope-count"
               className="text-body font-bold text-[hsl(var(--brand-navy))]"
             >
-              <span className="text-h3 font-extrabold">
+              <span className="akwaan-numeral text-h3 font-extrabold">
                 {selectedScopeIds.length}
               </span>{" "}
               من {SCOPES_PER_OCCURRENCE} مختارة
             </span>
-            <span aria-hidden className="flex gap-1.5">
-              {Array.from({ length: SCOPES_PER_OCCURRENCE }, (_, i) => (
-                <span
-                  key={i}
-                  className={cn(
-                    "h-3 w-[34px] rounded-full border-2 border-[hsl(var(--brand-navy))]",
-                    i < selectedScopeIds.length
-                      ? "bg-[hsl(var(--brand-gold))]"
-                      : "bg-brand-mist",
-                  )}
-                />
-              ))}
-            </span>
-          </div>
-          <GoldPill
-            disabled={!complete}
-            onClick={onConfirm}
-            className="w-full px-4 shadow-[5px_6px_0_hsl(var(--brand-navy))] sm:min-h-[62px] lg:mt-2"
-          >
-            تأكيد النطاقات
-          </GoldPill>
-        </aside>
-      </div>
-    </section>
-  );
-}
-
-function ScopeCardSkeletons({ count }: { count: number }) {
-  return (
-    <div className="grid gap-x-[26px] gap-y-[30px] sm:grid-cols-2" aria-hidden>
-      {Array.from({ length: count }, (_, index) => (
-        <div
-          key={index}
-          className="h-[250px] animate-pulse rounded-[22px] border-2 border-dashed border-brand-dash bg-brand-lavender"
+          }
+          action={
+            <GoldPill
+              disabled={!complete}
+              onClick={onConfirm}
+              className="min-h-12 px-6 text-body shadow-[4px_5px_0_hsl(var(--brand-navy))] sm:min-h-12"
+            >
+              تأكيد النطاقات
+            </GoldPill>
+          }
         />
-      ))}
-    </div>
+      </div>
+    </section>,
+    document.body,
   );
 }
 
