@@ -33,4 +33,35 @@ describe('AnswerAliasCatalogReader', () => {
     );
     expect(await reader.forWorld(worldId)).toBeUndefined();
   });
+
+  it('reads the autocomplete library with Scopes and kind as strings', async () => {
+    const scopeId = new Types.ObjectId();
+    exec.mockResolvedValueOnce([
+      {
+        canonicalKey: 'ايتاتشي',
+        forms: ['إيتاتشي'],
+        scopeIds: [scopeId],
+        kind: 'character',
+      },
+      { canonicalKey: 'hunter', forms: ['hunter'], scopeIds: [] },
+    ]);
+    expect(await reader.autocompleteLibrary(worldId)).toEqual([
+      {
+        canonicalKey: 'ايتاتشي',
+        forms: ['إيتاتشي'],
+        scopeIds: [scopeId.toHexString()],
+        kind: 'character',
+      },
+      { canonicalKey: 'hunter', forms: ['hunter'] },
+    ]);
+    expect(find).toHaveBeenCalledWith(
+      { worldId: new Types.ObjectId(worldId) },
+      { canonicalKey: 1, forms: 1, scopeIds: 1, kind: 1 },
+    );
+  });
+
+  it('never blocks a launch: a failed read means free text', async () => {
+    exec.mockRejectedValueOnce(new Error('timeout'));
+    expect(await reader.autocompleteLibrary(worldId)).toBeUndefined();
+  });
 });

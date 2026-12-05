@@ -14,6 +14,10 @@ import {
   buildComboQuestionPlan,
 } from '../../world-content/domain/combo-content.policy';
 import {
+  AnswerLibraryEntry,
+  buildAnswerAutocomplete,
+} from '../../world-content/domain/answer-autocomplete.policy';
+import {
   GAMEPLAY_RUNTIME_REPOSITORY,
   GameplayRuntimeRepository,
 } from '../domain/gameplay-runtime.repository';
@@ -25,6 +29,7 @@ import { LiveSessionDomainError } from '../domain/live-session.errors';
 import {
   COMBO_MODE_KEY,
   COMBO_QUESTION_SECONDS,
+  ComboPlannedQuestion,
 } from '../domain/combo-gameplay.plugin';
 import {
   CreateGameplayRuntime,
@@ -77,6 +82,11 @@ export class StartComboGameplay {
     worldId: string;
     slotKey: WorldChallengeSlotKey;
     contentItemIds: string[];
+    /**
+     * The World's answer library, read by the launcher. Absent means every
+     * question is free text, exactly as before answer autocomplete existed.
+     */
+    answerLibrary?: readonly AnswerLibraryEntry[];
   }) {
     if (
       input.contentItemIds.length !== COMBO_ITEM_COUNT ||
@@ -148,7 +158,11 @@ export class StartComboGameplay {
     });
     // Stage coverage, answer contract and Scope spread are all decided by the
     // one policy that owns Combo's content shape.
-    const plan = buildComboQuestionPlan(candidates, { worldId: input.worldId });
+    const plan = withAnswerAutocomplete(
+      buildComboQuestionPlan(candidates, { worldId: input.worldId }),
+      candidates,
+      input.answerLibrary,
+    );
     const teams = sessionState.teams
       .filter((team) => team.active)
       .map((team) => team.id);
@@ -239,4 +253,33 @@ export class StartComboGameplay {
     });
     return this.getRuntime.execute(input.sessionId, actor);
   }
+}
+
+/**
+ * Attach answer autocomplete to each planned question whose answer resolves to
+ * exactly one library name with a large enough pool. Resolution reads the
+ * item's explicit `mechanicPayload.answerKey` when present, else its authored
+ * accepted answers, so existing items need no edit. Any other question keeps
+ * free text.
+ */
+export function withAnswerAutocomplete(
+  plan: ReturnType<typeof buildComboQuestionPlan>,
+  candidates: readonly ComboCandidateItem[],
+  library: readonly AnswerLibraryEntry[] | undefined,
+): ComboPlannedQuestion[][] {
+  if (!library?.length) return plan;
+  const byId = new Map(candidates.map((item) => [item.id, item]));
+  return plan.map((run) =>
+    run.map((question) => {
+      const item = byId.get(question.contentItemId);
+      const autocomplete = buildAnswerAutocomplete({
+        answerKey: item?.mechanicPayload?.answerKey,
+        answerKind: item?.mechanicPayload?.answerKind,
+        acceptedAnswers: item?.acceptedAnswers ?? question.acceptedAnswers,
+        scopeId: question.scopeId,
+        library,
+      });
+      return autocomplete ? { ...question, autocomplete } : question;
+    }),
+  );
 }

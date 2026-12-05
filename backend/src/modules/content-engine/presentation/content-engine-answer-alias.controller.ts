@@ -6,6 +6,7 @@ import {
   Param,
   Post,
   Put,
+  Query,
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
@@ -33,8 +34,17 @@ export class ContentEngineAnswerAliasController {
   constructor(private readonly aliases: AnswerAliasAdminService) {}
 
   @Get(':worldId')
-  async list(@Param('worldId') worldId: string) {
-    return envelope(await this.aliases.list(worldId));
+  async list(
+    @Param('worldId') worldId: string,
+    @Query('scopeId') scopeId?: string,
+    @Query('kind') kind?: string,
+  ) {
+    return envelope(
+      await this.aliases.list(worldId, {
+        ...(scopeId ? { scopeId } : {}),
+        ...(kind ? { kind } : {}),
+      }),
+    );
   }
 
   @Post(':worldId')

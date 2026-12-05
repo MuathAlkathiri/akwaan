@@ -1082,6 +1082,29 @@ describe('ContentItemCompatibilityPolicy (roadmap 12-15)', () => {
       },
     );
 
+    it('accepts an optional answer-library link and rejects a malformed one', () => {
+      const linked = (mechanicPayload: Record<string, unknown>) =>
+        codes({
+          item: contentItem({
+            compatibleChallengeTypeIds: ['challenge-combo'],
+            answerPayload: {
+              mode: ChallengeAnswerMode.MATCH,
+              acceptedAnswers: ['ناروتو'],
+            },
+            mechanicPayload: { comboStage: 1, ...mechanicPayload },
+          }),
+          challengeTypes: typeMap(comboType()),
+        });
+      expect(
+        linked({ answerKey: 'ناروتو', answerKind: 'character' }),
+      ).not.toContain('ANSWER_KEY_INVALID');
+      expect(linked({})).not.toContain('ANSWER_KEY_INVALID');
+      expect(linked({ answerKey: 'إيتاتشي' })).toContain('ANSWER_KEY_INVALID');
+      expect(linked({ answerKey: 'ناروتو', answerKind: 'planet' })).toContain(
+        'ANSWER_KEY_INVALID',
+      );
+    });
+
     it('leaves other mechanics alone', () => {
       // An RYO item has no business carrying a Combo stage, and must not be
       // asked for one.
