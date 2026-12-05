@@ -796,7 +796,12 @@
 @media (prefers-reduced-motion: reduce) {
   .akwaan-bob,
   .akwaan-dot,
-  .akwaan-orbit-open {
+  .akwaan-orbit-open,
+  .akwaan-orbit-close,
+  .akwaan-orbit-world-in,
+  .akwaan-orbit-world-out,
+  .akwaan-orbit-fade-in,
+  .akwaan-orbit-fade-out {
     animation: none;
   }
   .akwaan-countdown-beat,
@@ -882,10 +887,11 @@ html[dir="ltr"] {
   animation: akwaan-dot 1.2s ease-in-out infinite;
 }
 
-/* The Scope orbit opening: each capsule flies out of the World with a short
-   turn. Its start point is the capsule's own way back to the centre, set per
-   capsule as --orbit-from-x/y. Once per visit; stilled by the reduced-motion
-   block above. */
+/* The Scope orbit. Opening: each capsule flies out of the World with a short
+   turn, its start point being its own way back to the centre, set per capsule
+   as --orbit-from-x/y. Closing plays it in reverse, faster. The World disc
+   pops in and shrinks away; the ring and the backdrop fade. All of it is
+   stilled by the reduced-motion block above. */
 @keyframes akwaan-orbit-open {
   from {
     transform: translate(var(--orbit-from-x, 0), var(--orbit-from-y, 0))
@@ -899,6 +905,60 @@ html[dir="ltr"] {
   }
 }
 
+@keyframes akwaan-orbit-close {
+  to {
+    transform: translate(var(--orbit-from-x, 0), var(--orbit-from-y, 0))
+      scale(0) rotate(-70deg);
+    opacity: 0;
+  }
+}
+
+@keyframes akwaan-orbit-world-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes akwaan-orbit-world-out {
+  to {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes akwaan-orbit-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes akwaan-orbit-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
 .akwaan-orbit-open {
   animation: akwaan-orbit-open 800ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.akwaan-orbit-close {
+  animation: akwaan-orbit-close 320ms cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+
+.akwaan-orbit-world-in {
+  animation: akwaan-orbit-world-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.akwaan-orbit-world-out {
+  animation: akwaan-orbit-world-out 320ms ease-in both;
+}
+
+.akwaan-orbit-fade-in {
+  animation: akwaan-orbit-fade-in 300ms ease-out both;
+}
+
+.akwaan-orbit-fade-out {
+  animation: akwaan-orbit-fade-out 320ms ease-in both;
 }
