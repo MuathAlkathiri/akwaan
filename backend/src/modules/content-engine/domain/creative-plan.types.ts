@@ -157,7 +157,9 @@ export type CreativePlannerErrorCode =
   | 'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC'
   | 'INVALID_ALLOCATION_PARAMETERS'
   | 'SCOPE_CONSTRAINTS_UNSATISFIABLE'
-  | 'HISTORICAL_COVERAGE_INCOMPLETE';
+  | 'HISTORICAL_COVERAGE_INCOMPLETE'
+  /** More questions asked for than the eligible families can hold; details.maxTargetCount says how many fit. */
+  | 'BATCH_EXCEEDS_FAMILY_ROOM';
 
 export class CreativePlannerError extends Error {
   constructor(

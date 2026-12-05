@@ -539,6 +539,8 @@ export function allocateCreativeSlots(
     saturationWeight: number;
     compositeWeight: number;
     maxAllowedSlots: number;
+    /** Approved items the family can still take; Infinity when uncapped. */
+    room: number;
   }
 
   const weightedFamilies: WeightedFamily[] = eligibleFamilies.map((fam) => {
@@ -586,6 +588,21 @@ export function allocateCreativeSlots(
       maxAllowedSlots = input.count;
     }
 
+    // A family that declares its own `capacity` is saying how many different
+    // answers it has. A batch never asks it for more than are left: the God
+    // of War «اقرأ خصمك» batch of 2026-12-05 asked one family of about ten
+    // weapons for twenty questions and got the same weapons back (18 repeats,
+    // 10 inside the batch). The per-template default is only an estimate of
+    // saturation — one numeric template can carry twenty different answers —
+    // so it stays a soft limit, as before.
+    const room =
+      fam.capacity !== undefined
+        ? Math.max(0, fam.capacity - humanApprovedCount)
+        : Number.POSITIVE_INFINITY;
+    if (!input.scopeConstraints?.exactFamilyDistribution) {
+      maxAllowedSlots = Math.min(maxAllowedSlots, room);
+    }
+
     return {
       family: fam,
       fitRating,
@@ -594,6 +611,7 @@ export function allocateCreativeSlots(
       saturationWeight,
       compositeWeight,
       maxAllowedSlots,
+      room,
     };
   });
 
@@ -608,8 +626,29 @@ export function allocateCreativeSlots(
         `CAPS_EXPANDED: Available family slot caps (${totalCapacity}) were less than batch count (${input.count}); caps expanded gracefully`,
       );
       for (const wf of weightedFamilies) {
-        wf.maxAllowedSlots = input.count;
+        wf.maxAllowedSlots = Math.min(input.count, wf.room);
       }
+    }
+    // Expanding a diversity cap is fine; expanding past what a family can
+    // hold is how a batch fills with repeats. Say how many fit instead.
+    const totalRoom = weightedFamilies.reduce(
+      (sum, wf) => sum + wf.maxAllowedSlots,
+      0,
+    );
+    if (totalRoom < input.count) {
+      throw new CreativePlannerError(
+        'BATCH_EXCEEDS_FAMILY_ROOM',
+        `Only ${totalRoom} more question(s) fit mechanic "${input.mechanicKey}" in scope "${input.scopeKey}" without repeating an answer (${weightedFamilies.map((wf) => `${wf.family.familyKey}: ${wf.room}`).join(', ')}); ${input.count} were asked for`,
+        {
+          maxTargetCount: totalRoom,
+          requestedCount: input.count,
+          familyRoom: Object.fromEntries(
+            weightedFamilies.map((wf) => [wf.family.familyKey, wf.room]),
+          ),
+          mechanicKey: input.mechanicKey,
+          scopeKey: input.scopeKey,
+        },
+      );
     }
   }
 

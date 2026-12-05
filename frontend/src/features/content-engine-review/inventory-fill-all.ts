@@ -112,10 +112,17 @@ export async function planFillAll(
   let sar = 0;
   let stoppedBy: FillAllPlan["stoppedBy"] = cells.length ? null : "nothing-short";
 
-  for (const cell of cells) {
+  for (let cell of cells) {
     const batchIntentId = rowIntent(cell.target);
     try {
-      const preflight = await preflightJob(fillRequest(cell.target, cell.count, {}, batchIntentId));
+      let preflight = await preflightJob(fillRequest(cell.target, cell.count, {}, batchIntentId));
+      // The families have fewer answers left than the cell is short of: fill
+      // it with the questions that fit rather than with repeats, or not at all.
+      const fits = preflight.maxTargetCount ?? 0;
+      if (preflight.blockedCode === "BATCH_EXCEEDS_FAMILY_ROOM" && fits >= 1 && fits < cell.count) {
+        cell = { ...cell, count: fits };
+        preflight = await preflightJob(fillRequest(cell.target, cell.count, {}, batchIntentId));
+      }
       const blocker = preflightBlocker(preflight);
       if (blocker) {
         skipped.push({ ...cell, sentence: engineBlockerSentence(blocker.code, blocker.raw) });
