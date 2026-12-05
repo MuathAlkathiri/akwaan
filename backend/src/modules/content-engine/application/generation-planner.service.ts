@@ -412,7 +412,7 @@ export class GenerationPlannerService {
 
     const slotLines = (plan.slots ?? []).map(
       (s) =>
-        `  - [Slot #${s.slotIndex + 1}] (${s.mode.toUpperCase()}) ${s.familyNameAr} [${s.familyKey}] | Tier: ${s.difficulty} | Task: ${s.cognitiveTask} | Direction: ${s.creativeAngle}${
+        `  - [slotIndex ${s.slotIndex}] (${s.mode.toUpperCase()}) ${s.familyNameAr} [${s.familyKey}] | Tier: ${s.difficulty} | Task: ${s.cognitiveTask} | Direction: ${s.creativeAngle}${
           // The one thing the family directive cannot say in its own name: that
           // this slot's question is ABOUT a picture. Marked here because the
           // image fields are filled per slot, and a batch mixes picture slots
@@ -460,7 +460,8 @@ export class GenerationPlannerService {
       sections.push(
         '',
         '### 7. PER-QUESTION CREATIVE SLOTS (SLOT ALLOCATOR SPECIFICATION)',
-        'Each candidate in the batch MUST correspond strictly to its assigned slot index and canonical family directive:',
+        "Each candidate in the batch MUST correspond strictly to its assigned slot index and canonical family directive. A candidate's `slotIndex` is the number in its own line below, counted from 0: the first line is slotIndex 0 and the last is slotIndex " +
+          `${(plan.slots ?? []).length - 1}. Write exactly one candidate per line, no more.`,
         ...slotLines,
         ...((plan.slots ?? []).some(
           (slot) =>

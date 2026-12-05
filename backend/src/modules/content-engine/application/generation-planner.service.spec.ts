@@ -154,8 +154,22 @@ describe('GenerationPlannerService', () => {
 
     const formatted = planner.formatPlanForPrompt(plan);
     expect(formatted).toContain('### 7. PER-QUESTION CREATIVE SLOTS');
-    expect(formatted).toContain('[Slot #1]');
-    expect(formatted).toContain('[Slot #4]');
+    expect(formatted).toContain('[slotIndex 0]');
+    expect(formatted).toContain('[slotIndex 3]');
+    // Each line carries the very slotIndex the schema asks the model to
+    // return. It used to read «Slot #N» counting from 1 against a 0-based
+    // slotIndex, and a model that copied the number it saw wrote every
+    // candidate one slot off: on staging (2026-12-05) a Minecraft Crafting
+    // grid of a Note Block came back asking about a Spyglass.
+    const labels = formatted
+      .split('\n')
+      .map((line) => line.match(/^ {2}- \[slotIndex (\d+)\]/)?.[1])
+      .filter((label): label is string => label !== undefined)
+      .map(Number);
+    expect(labels).toEqual((plan.slots ?? []).map((slot) => slot.slotIndex));
+    expect(labels).toEqual([0, 1, 2, 3]);
+    expect(formatted).not.toContain('[Slot #');
+    expect(formatted).toContain('the first line is slotIndex 0');
   });
 
   /**
@@ -209,7 +223,7 @@ describe('GenerationPlannerService', () => {
 
     const slotLines = formatted
       .split('\n')
-      .filter((line) => line.includes('[Slot #'));
+      .filter((line) => line.includes('[slotIndex '));
     expect(slotLines).toHaveLength(2);
     // The catalogue's modality reaches the plan, slot by slot: it is what the
     // candidate's media contract is later resolved from.

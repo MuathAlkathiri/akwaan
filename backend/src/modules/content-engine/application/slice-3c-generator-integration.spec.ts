@@ -865,10 +865,10 @@ describe('Slice 3C — Generator Integration, Pinned Plans & Family Compliance',
       )[0];
       expect(callArg.prompt).toContain('### 7. PER-QUESTION CREATIVE SLOTS');
       expect(callArg.prompt).toContain(
-        '[Slot #1] (EXPLOITATION) إعادة ترتيب الحروف [anagram-rearrange]',
+        '[slotIndex 0] (EXPLOITATION) إعادة ترتيب الحروف [anagram-rearrange]',
       );
       expect(callArg.prompt).toContain(
-        '[Slot #2] (EXPLOITATION) صيغ الجمع والمفرد [plural-form]',
+        '[slotIndex 1] (EXPLOITATION) صيغ الجمع والمفرد [plural-form]',
       );
 
       // Verify candidate ordinal 0 has slot 0 authoring
@@ -1367,7 +1367,7 @@ describe('Slice 3C — Generator Integration, Pinned Plans & Family Compliance',
       );
     });
 
-    it('throws CANDIDATE_COUNT_INVALID when model generates fewer or extra candidates than requested', () => {
+    it('throws CANDIDATE_COUNT_INVALID when the model returns fewer candidates, and keeps the first N when it returns more', () => {
       const generator = new CandidateGeneratorService(
         {} as never,
         {} as never,
@@ -1391,6 +1391,7 @@ describe('Slice 3C — Generator Integration, Pinned Plans & Family Compliance',
               { id: '2', label: 'o2' },
             ],
             correctOptionId: '1',
+            factualClaims: [`claim-${i}`],
           })),
         });
 
@@ -1399,9 +1400,81 @@ describe('Slice 3C — Generator Integration, Pinned Plans & Family Compliance',
         expect.objectContaining({ code: 'CANDIDATE_COUNT_INVALID' }),
       );
 
-      // Requested 2, but received 3
-      expect(() => generator.parse(makePayload(3), 2)).toThrow(
-        expect.objectContaining({ code: 'CANDIDATE_COUNT_INVALID' }),
+      // Requested 2, but received 3: the extra one is dropped, not the batch.
+      expect(
+        generator.parse(makePayload(3), 2).map((c) => c.authoring.concept),
+      ).toEqual(['c-0', 'c-1']);
+    });
+
+    it('repairs an overflowing reply by slot: first candidate per slot, extras and unreadable slots dropped', () => {
+      // 21 for 20 failed five paid batches in a day (God of War, Overwatch,
+      // Minecraft ×2…). The reply is repaired when every slot is still
+      // answered, and fails only when a slot is not.
+      const generator = new CandidateGeneratorService(
+        {} as never,
+        {} as never,
+        {} as never,
+        { get: () => undefined } as never,
+      ) as unknown as {
+        parse: (
+          raw: string,
+          count: number,
+          mode?: 'closest' | 'multiple_choice',
+          options?: { requireSlotIdentity?: boolean },
+        ) => Array<{ authoring: { concept: string } }>;
+      };
+      const item = (slotIndex: unknown, concept: string) => ({
+        ...(slotIndex === undefined ? {} : { slotIndex }),
+        concept,
+        prompt: `q-${concept}`,
+        options: [
+          { id: '1', label: 'o1' },
+          { id: '2', label: 'o2' },
+        ],
+        correctOptionId: '1',
+        factualClaims: [`claim-${concept}`],
+      });
+      const reply = (...items: unknown[]) =>
+        JSON.stringify({ candidates: items });
+      const concepts = (raw: string, count: number) =>
+        generator
+          .parse(raw, count, 'multiple_choice', { requireSlotIdentity: true })
+          .map((c) => c.authoring.concept);
+
+      // A slot answered twice: the first answer is kept, in slot order.
+      expect(
+        concepts(reply(item(1, 'b'), item(0, 'a'), item(1, 'b-again')), 2),
+      ).toEqual(['a', 'b']);
+      // An extra past the last slot, and one with no readable slot.
+      expect(
+        concepts(
+          reply(
+            item(0, 'a'),
+            item(2, 'beyond'),
+            item('x', 'bad'),
+            item(1, 'b'),
+          ),
+          2,
+        ),
+      ).toEqual(['a', 'b']);
+      // More candidates than asked, yet a slot nobody answered: still fails.
+      expect(() =>
+        concepts(reply(item(0, 'a'), item(0, 'a2'), item(0, 'a3')), 2),
+      ).toThrow(expect.objectContaining({ code: 'CANDIDATE_COUNT_INVALID' }));
+      // A pinned plan with no slot on any candidate cannot be repaired.
+      expect(() =>
+        concepts(
+          reply(
+            item(undefined, 'a'),
+            item(undefined, 'b'),
+            item(undefined, 'c'),
+          ),
+          2,
+        ),
+      ).toThrow(expect.objectContaining({ code: 'SLOT_IDENTITY_MISSING' }));
+      // Exactly as many as asked keeps the strict rules: a duplicate fails.
+      expect(() => concepts(reply(item(0, 'a'), item(0, 'b')), 2)).toThrow(
+        expect.objectContaining({ code: 'DUPLICATE_SLOT_INDEX' }),
       );
     });
 
