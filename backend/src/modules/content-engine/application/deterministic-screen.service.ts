@@ -13,6 +13,7 @@ import { normalizeAnswer } from '../../../common/utils/answer-normalization.util
 import {
   BOMB_MAX_PROMPT_LENGTH,
   COMBO_MAX_ACCEPTED_ANSWERS,
+  MARHALA_OPTION_COUNT,
 } from './candidate-generator.service';
 import {
   BOMB_SLUG,
@@ -1188,12 +1189,15 @@ export class DeterministicScreenService {
         ...(screenOptions?.mechanicKey === BOMB_SLUG
           ? this.screenBomb(prompt, payload.acceptedAnswers, authoring)
           : screenOptions?.mechanicKey === MARHALA_SLUG
-            ? this.screenMarhala(
-                draft,
-                prompt,
-                payload.acceptedAnswers,
-                authoring,
-              )
+            ? // D-123: المرحلة is answered by choosing, never by typing.
+              [
+                blocking(
+                  'MARHALA_ITEM_CHOICES_INVALID',
+                  'المرحلة is answered by choosing one of exactly four options (D-123), not a typed answer',
+                ),
+                ...this.screenMarhalaBand(draft, authoring),
+                ...this.screenPromptHygiene(prompt),
+              ]
             : screenOptions?.mechanicKey === MOVING_XO_SLUG
               ? // إكس أو takes a typed answer as it is: one text input on the
                 // phone, graded against the accepted answers. Nothing of
@@ -1381,6 +1385,14 @@ export class DeterministicScreenService {
       }
     }
 
+    if (screenOptions?.mechanicKey === MARHALA_SLUG) {
+      findings.push(
+        ...this.screenMarhalaChoices(options, payload.correctOptionId),
+        ...this.screenMarhalaBand(draft, authoring),
+        ...this.screenPromptHygiene(prompt),
+      );
+    }
+
     // --- what cannot be checked here --------------------------------------
     findings.push(
       ...this.ryoRationale(options, payload.correctOptionId, authoring),
@@ -1529,13 +1541,102 @@ export class DeterministicScreenService {
     return findings;
   }
 
-  private screenMarhala(
+  /**
+   * المرحلة's four options (D-123, D-124).
+   *
+   * Exactly four, read apart once normalized — the runtime's own rule, under
+   * the runtime's own code. Then the giveaways a player reads without knowing
+   * anything: the one option in another script, the one number among names,
+   * the one far longer or shorter than the rest.
+   */
+  private screenMarhalaChoices(
+    options: { id?: string; label?: { ar?: string } }[],
+    correctOptionId: string | undefined,
+  ): ScreenFinding[] {
+    const findings: ScreenFinding[] = [];
+    const labels = options.map((option) => (option.label?.ar ?? '').trim());
+    const keys = labels.map((label) => normalizeAnswer(label)).filter(Boolean);
+    if (
+      options.length !== MARHALA_OPTION_COUNT ||
+      keys.length !== MARHALA_OPTION_COUNT ||
+      new Set(keys).size !== MARHALA_OPTION_COUNT
+    ) {
+      findings.push(
+        blocking(
+          'MARHALA_ITEM_CHOICES_INVALID',
+          `المرحلة needs exactly ${MARHALA_OPTION_COUNT} options with distinct labels (${options.length} authored, ${new Set(keys).size} distinct)`,
+        ),
+      );
+      return findings;
+    }
+    const correctIndex = options.findIndex(
+      (option) =>
+        (option.id ?? '').trim() === (correctOptionId ?? '').trim(),
+    );
+    if (correctIndex < 0) return findings;
+    const correct = labels[correctIndex];
+    const others = labels.filter((_, index) => index !== correctIndex);
+    const scriptOf = (label: string) =>
+      /[\u0600-\u06FF]/.test(label)
+        ? 'arabic'
+        : /[A-Za-z\u00C0-\u024F]/.test(label)
+          ? 'latin'
+          : 'other';
+    const correctScript = scriptOf(correct);
+    const otherScripts = others.map(scriptOf);
+    if (otherScripts.every((script) => script !== correctScript)) {
+      findings.push(
+        blocking(
+          'MARHALA_CORRECT_OPTION_SCRIPT_STANDS_OUT',
+          'the correct option is the only one in its script; write all four in one language (D-124)',
+        ),
+      );
+    } else if (otherScripts.some((script) => script !== correctScript)) {
+      findings.push(
+        warning(
+          'MARHALA_OPTIONS_MIXED_SCRIPT',
+          'the options are not all in one script; distractors follow the correct option\'s language (D-124)',
+        ),
+      );
+    }
+    const numeric = (label: string) => /[0-9\u0660-\u0669]/.test(label);
+    if (others.every((label) => numeric(label) !== numeric(correct))) {
+      findings.push(
+        blocking(
+          'MARHALA_CORRECT_OPTION_NUMBER_STANDS_OUT',
+          numeric(correct)
+            ? 'the correct option is the only one with a number in it'
+            : 'every option but the correct one has a number in it',
+        ),
+      );
+    }
+    const lengths = others.map((label) => label.length);
+    const longest = Math.max(...lengths);
+    const shortest = Math.min(...lengths);
+    if (
+      (correct.length > longest &&
+        correct.length - longest >= 6 &&
+        correct.length >= longest * 1.5) ||
+      (correct.length < shortest &&
+        shortest - correct.length >= 6 &&
+        shortest >= correct.length * 1.5)
+    ) {
+      findings.push(
+        warning(
+          'MARHALA_CORRECT_OPTION_LENGTH_STANDS_OUT',
+          'the correct option is far longer or shorter than every other option',
+        ),
+      );
+    }
+    return findings;
+  }
+
+  /** المرحلة's band and its media intents, whatever the answer looks like. */
+  private screenMarhalaBand(
     draft: Record<string, unknown>,
-    prompt: string,
-    rawAnswers: unknown,
     authoring?: Record<string, unknown> | null,
   ): ScreenFinding[] {
-    const findings = this.screenMatchAnswers(prompt, rawAnswers);
+    const findings: ScreenFinding[] = [];
     const band = (
       draft.mechanicPayload as { marhalaDifficulty?: unknown } | undefined
     )?.marhalaDifficulty;
@@ -1584,7 +1685,6 @@ export class DeterministicScreenService {
         ),
       );
     }
-    findings.push(...this.screenPromptHygiene(prompt));
     return findings;
   }
 

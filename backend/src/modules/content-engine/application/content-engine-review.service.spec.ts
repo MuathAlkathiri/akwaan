@@ -274,7 +274,16 @@ describe('ContentEngineReviewService enforcement characterization', () => {
       candidate({
         draft: {
           prompt: { ar: 'من بطل قصة سان أندرياس؟' },
-          answerPayload: { mode: 'match', acceptedAnswers: ['سي جي'] },
+          answerPayload: {
+            mode: 'multiple_choice',
+            options: [
+              { id: 'a', label: { ar: 'CJ' } },
+              { id: 'b', label: { ar: 'Tommy Vercetti' } },
+              { id: 'c', label: { ar: 'Niko Bellic' } },
+              { id: 'd', label: { ar: 'Claude' } },
+            ],
+            correctOptionId: 'a',
+          },
           mechanicPayload: { marhalaDifficulty },
         },
       });
@@ -285,6 +294,38 @@ describe('ContentEngineReviewService enforcement characterization', () => {
           jobOverride: marhalaJob,
         }).service.detail('candidate-1')
       ).reviewEligibility;
+
+    it('refuses a typed answer and anything but four distinct options (D-123)', async () => {
+      const reasonsFor = async (answerPayload: unknown) =>
+        (
+          await build({
+            current: candidate({
+              draft: {
+                prompt: { ar: 'من بطل قصة سان أندرياس؟' },
+                answerPayload,
+                mechanicPayload: { marhalaDifficulty: 'easy' },
+              },
+            }),
+            jobOverride: marhalaJob,
+          }).service.detail('candidate-1')
+        ).reviewEligibility.quickReview.reasons;
+      expect(
+        await reasonsFor({ mode: 'match', acceptedAnswers: ['سي جي'] }),
+      ).toContain('خيارات الإجابة أو الإجابة الصحيحة غير مكتملة.');
+      expect(
+        await reasonsFor({
+          mode: 'multiple_choice',
+          options: [
+            { id: 'a', label: { ar: 'CJ' } },
+            { id: 'b', label: { ar: 'Claude' } },
+          ],
+          correctOptionId: 'a',
+        }),
+      ).toContain('المرحلة تحتاج أربعة خيارات مختلفة بالضبط.');
+      expect(
+        await reasonsFor(item('easy').draft.answerPayload),
+      ).not.toContain('المرحلة تحتاج أربعة خيارات مختلفة بالضبط.');
+    });
 
     it('allows a valid band and refuses missing or invalid bands', async () => {
       expect((await eligibility('easy')).quickReview.reasons).not.toContain(

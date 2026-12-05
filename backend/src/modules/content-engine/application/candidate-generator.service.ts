@@ -38,6 +38,7 @@ import {
 } from '../domain/generation-specification';
 import {
   BOMB_SLUG,
+  MARHALA_OPTION_COUNT,
   MARHALA_SLUG,
   MOVING_XO_SLUG,
 } from '../../world-content/domain/world-content.constants';
@@ -515,6 +516,9 @@ export const COMBO_TASK_GUIDANCE = [
   'A number is a fine answer (owner, 2026-11-30): grading folds ٧ and 7 to one numeral, so the player may type either script. Write it once, in whichever script reads naturally, and do not spend a second accepted answer on the other one.',
   'Spread the batch across the four stages rather than clustering on one rung.',
 ].join('\n');
+/** D-123: المرحلة is answered by choosing one of exactly four options. */
+export { MARHALA_OPTION_COUNT };
+export const MARHALA_OPTION_IDS = ['a', 'b', 'c', 'd'] as const;
 export const MARHALA_CANDIDATE_SCHEMA: Record<string, unknown> = {
   type: 'object',
   additionalProperties: false,
@@ -525,6 +529,8 @@ export const MARHALA_CANDIDATE_SCHEMA: Record<string, unknown> = {
       items: {
         type: 'object',
         additionalProperties: false,
+        // Authoring order: the band is chosen before any wording exists, and
+        // the wrong options are written after the right one, to sit beside it.
         required: [
           'concept',
           'marhalaDifficulty',
@@ -535,7 +541,9 @@ export const MARHALA_CANDIDATE_SCHEMA: Record<string, unknown> = {
           'audioCue',
           'audioSourceContext',
           'prompt',
-          'acceptedAnswers',
+          'options',
+          'correctOptionId',
+          'distractorRationale',
           'factualClaims',
         ],
         properties: {
@@ -574,13 +582,57 @@ export const MARHALA_CANDIDATE_SCHEMA: Record<string, unknown> = {
             type: 'string',
             description: 'A short Arabic question without the answer in it.',
           },
-          acceptedAnswers: {
+          options: {
             type: 'array',
-            minItems: 1,
-            maxItems: COMBO_MAX_ACCEPTED_ANSWERS,
-            items: { type: 'string' },
+            minItems: MARHALA_OPTION_COUNT,
+            maxItems: MARHALA_OPTION_COUNT,
+            description:
+              'Exactly four options: the correct answer and three wrong ones of the same kind, all in the same language and script.',
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              required: ['id', 'label'],
+              properties: {
+                id: {
+                  type: 'string',
+                  enum: [...MARHALA_OPTION_IDS],
+                },
+                label: {
+                  type: 'string',
+                  description:
+                    'The name as players know it: in English as-is when it is known in English, in Arabic when it is commonly said in Arabic.',
+                },
+              },
+            },
           },
-          factualClaims: { type: 'array', items: { type: 'string' } },
+          correctOptionId: {
+            type: 'string',
+            enum: [...MARHALA_OPTION_IDS],
+          },
+          distractorRationale: {
+            type: 'array',
+            description:
+              'One entry per INCORRECT option, keyed by its id. Never include the correct option.',
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              required: ['optionId', 'why'],
+              properties: {
+                optionId: { type: 'string' },
+                why: {
+                  type: 'string',
+                  description:
+                    'Why an informed player could hesitate over this one: what it shares with the correct answer.',
+                },
+              },
+            },
+          },
+          factualClaims: {
+            type: 'array',
+            items: { type: 'string' },
+            description:
+              'The answer-critical claim(s) that make the correct option right and each other option wrong.',
+          },
         },
       },
     },
@@ -590,9 +642,13 @@ export const MARHALA_TASK_GUIDANCE = [
   '## MARHALA TASK',
   'المرحلة is cooperative traversal with risk choice: the team chooses easy, medium or hard before seeing the question, and the chosen band determines its movement range.',
   'The three bands are independent risk ranges, not an ordered Combo ladder. Set marhalaDifficulty from the depth of recognizable knowledge only, never ambiguity, obscure spelling or an undocumented detail.',
-  'The answer is typed and graded by text match: one short, familiar name or phrase, not a sentence, list or spelled-out number. If two informed players would type genuinely different words, replace the question.',
-  'Grading folds أ/إ/آ, ة/ه, ى/ي, diacritics, punctuation, a leading ال, and Arabic/Western digits. Do not list equivalent spellings as separate accepted answers.',
-  'If the answer is a foreign term, include its original Latin spelling, common Arabic transliteration, and a common Arabic translation when one exists in acceptedAnswers. Do not invent translations or exceed ten accepted answers.',
+  'The team answers by choosing ONE of EXACTLY FOUR options (owner decision D-123): one correct answer and three wrong ones. Options use ids "a", "b", "c", "d"; correctOptionId names the correct one. The engine reorders the options, so their order is not yours to vary.',
+  'The correct answer is one short, familiar name, term or number: not a sentence, not a list.',
+  'THE THREE WRONG OPTIONS ARE CLOSE TO THE ANSWER. Each is the same kind of thing as the correct one (a player for a player, a map for a map, a year for a year, an event for an event), from the same Scope, plausible to someone who half-knows the answer, and definitely wrong. Never a joke option, never a different category, never one nobody would pick.',
+  'The band sets how close they sit: easy — same kind, but a player who knows the answer separates it at once; medium — neighbours of the answer (same era, same series, same role, nearby numbers); hard — the near-misses an informed player genuinely confuses with it (the sibling edition, the teammate, the adjacent year).',
+  'No option may also be correct under any reasonable reading. Check each wrong option against the prompt and say in distractorRationale why it is tempting and why it is wrong.',
+  'LANGUAGE (owner decision D-124): write the correct option in the form players know. A name known in English stays in English as-is and is never translated (Future Stars, not «أبطال المستقبل»); a name commonly said in Arabic is written in Arabic (FUT Champions → «فوت شامبيونز»). Write all three wrong options in the same language and script as the correct one, so the script never gives the answer away.',
+  'The correct option must not stand out: similar length and shape to the others, numbers only if all four are numbers, the same level of detail, no extra qualifier only it carries.',
   'Follow the requested difficulty and the per-slot difficulty in the generation plan. For a mixed batch, spread questions evenly across easy, medium and hard.',
   'For an assigned audio family, the clip is original game audio supplied by a reviewer. Fill audioSubject, audioSubjectAr, audioCue and audioSourceContext to identify the exact short sound in its game and edition. The prompt must depend on hearing it, without spelling out the answer. For text and picture slots leave all four audio fields empty. Do not claim that a clip has already been found or cleared for use.',
 ].join('\n');
@@ -1257,19 +1313,17 @@ export function composeGenerationPrompt(
       : answerMode === 'match'
         ? // Match mechanics have separate authoring difficulty contracts.
           resolveRequestedDifficulty(
-            context.mechanicKey === MARHALA_SLUG
-              ? MARHALA_SLUG
-              : context.mechanicKey === BOMB_SLUG
-                ? BOMB_SLUG
-                : 'combo',
+            context.mechanicKey === BOMB_SLUG ? BOMB_SLUG : 'combo',
             options?.difficulty,
           )
-        : // Two mechanics author in options. Only اقرأ خصمك takes a
-          // difficulty mix; إكس أو المتحرك has one level.
+        : // Three mechanics author in options. اقرأ خصمك and المرحلة each
+          // take their own difficulty mix; إكس أو المتحرك has one level.
           resolveRequestedDifficulty(
             context.mechanicKey === MOVING_XO_SLUG
               ? MOVING_XO_SLUG
-              : 'read-your-opponent',
+              : context.mechanicKey === MARHALA_SLUG
+                ? MARHALA_SLUG
+                : 'read-your-opponent',
             options?.difficulty,
           );
   const normalizedGuidance = normalizeBatchGuidance(options?.batchGuidance);
@@ -1311,12 +1365,12 @@ export function composeGenerationPrompt(
       : answerMode === 'match'
         ? context.mechanicKey === BOMB_SLUG
           ? BOMB_TASK_GUIDANCE
-          : context.mechanicKey === MARHALA_SLUG
-            ? MARHALA_TASK_GUIDANCE
-            : COMBO_TASK_GUIDANCE
+          : COMBO_TASK_GUIDANCE
         : context.mechanicKey === MOVING_XO_SLUG
           ? MOVING_XO_TASK_GUIDANCE
-          : context.worldKey === 'puzzles'
+          : context.mechanicKey === MARHALA_SLUG
+            ? MARHALA_TASK_GUIDANCE
+            : context.worldKey === 'puzzles'
             ? PUZZLES_RYO_TASK_GUIDANCE
             : [
                 RYO_TASK_GUIDANCE,
@@ -1807,12 +1861,12 @@ export class CandidateGeneratorService {
         : answerMode === 'match'
           ? input.context.mechanicKey === BOMB_SLUG
             ? BOMB_CANDIDATE_SCHEMA
-            : input.context.mechanicKey === MARHALA_SLUG
-              ? MARHALA_CANDIDATE_SCHEMA
-              : COMBO_CANDIDATE_SCHEMA
+            : COMBO_CANDIDATE_SCHEMA
           : input.context.mechanicKey === MOVING_XO_SLUG
             ? MOVING_XO_CANDIDATE_SCHEMA
-            : RYO_CANDIDATE_SCHEMA;
+            : input.context.mechanicKey === MARHALA_SLUG
+              ? MARHALA_CANDIDATE_SCHEMA
+              : RYO_CANDIDATE_SCHEMA;
     const responseSchema = hasCreativeSlots
       ? schemaWithCreativeSlots(baseSchema)
       : baseSchema;
@@ -2278,7 +2332,9 @@ export class CandidateGeneratorService {
       marhalaDifficulty?: unknown;
       difficultyJustification?: unknown;
       prompt?: unknown;
-      acceptedAnswers?: unknown;
+      options?: unknown;
+      correctOptionId?: unknown;
+      distractorRationale?: unknown;
       factualClaims?: unknown;
     };
     const factualClaims = Array.isArray(value.factualClaims)
@@ -2329,37 +2385,27 @@ export class CandidateGeneratorService {
             ...(audioSubjectAr ? { subjectAr: audioSubjectAr } : {}),
           }
         : undefined;
-    const seen = new Set<string>();
-    const acceptedAnswers: string[] = [];
-    for (const raw of Array.isArray(value.acceptedAnswers)
-      ? value.acceptedAnswers
-      : []) {
-      const answer = text(raw);
-      if (!answer) continue;
-      const key = normalizeAnswer(answer);
-      if (!key || seen.has(key)) continue;
-      seen.add(key);
-      acceptedAnswers.push(answer);
-    }
-    if (
-      !acceptedAnswers.length ||
-      acceptedAnswers.length > COMBO_MAX_ACCEPTED_ANSWERS
-    ) {
-      throw new CandidateParseError(
-        'MARHALA_ACCEPTED_ANSWERS_INVALID',
-        `acceptedAnswers must hold 1 to ${COMBO_MAX_ACCEPTED_ANSWERS} distinct non-empty answers`,
-      );
-    }
+    const choices = settleMarhalaOptions(value);
     return {
       factualClaims,
       draft: {
         prompt: { ar: typeof value.prompt === 'string' ? value.prompt : '' },
-        answerPayload: { mode: 'match', acceptedAnswers },
+        answerPayload: {
+          mode: 'multiple_choice',
+          options: choices.options.map((option) => ({
+            id: option.id,
+            label: { ar: option.label },
+          })),
+          correctOptionId: choices.correctOptionId,
+        },
         mechanicPayload: { marhalaDifficulty: value.marhalaDifficulty },
       },
       authoring: {
         ...(text(value.concept) ? { concept: text(value.concept) } : {}),
         difficultyJustification,
+        ...(choices.distractorRationale.length
+          ? { distractorRationale: choices.distractorRationale }
+          : {}),
         ...(audioIntent ? { audioIntent } : {}),
         ...imageIntentFields(value),
       },
@@ -2851,9 +2897,7 @@ export class CandidateGeneratorService {
       const parseOne =
         options?.mechanicKey === BOMB_SLUG
           ? (item: unknown) => this.parseBomb(item)
-          : options?.mechanicKey === MARHALA_SLUG
-            ? (item: unknown) => this.parseMarhala(item)
-            : (item: unknown) => this.parseCombo(item);
+          : (item: unknown) => this.parseCombo(item);
       return orderedCandidates.map((item, ordinal) =>
         composedOrdinals?.has(ordinal) ? discarded(item, ordinal) : parseOne(item),
       );
@@ -2863,6 +2907,13 @@ export class CandidateGeneratorService {
     // reaches here. Reaching here means a top-5 slot was planned for a family
     // the engine does not compose — and the fall-through below would read it
     // as multiple choice and quietly produce a card of the wrong mechanic.
+    if (options?.mechanicKey === MARHALA_SLUG) {
+      return orderedCandidates.map((item, ordinal) =>
+        composedOrdinals?.has(ordinal)
+          ? discarded(item, ordinal)
+          : this.parseMarhala(item),
+      );
+    }
     if (answerMode === 'top_5') {
       throw new CandidateParseError(
         'MECHANIC_NOT_AUTHORED_BY_MODEL',
@@ -2950,6 +3001,88 @@ export class CandidateGeneratorService {
       };
     });
   }
+}
+/**
+ * المرحلة's four options as the engine stores them (D-123).
+ *
+ * The ids are the engine's, never the model's: whatever the model called its
+ * options, they are laid out again as a, b, c, d by a shuffle seeded from the
+ * item itself, so a model that always writes the answer first does not put
+ * it under «a» on every phone, and the same reply always lands the same way.
+ * The correct id and the distractor rationale follow their options.
+ *
+ * Nothing is refused here. Too few or too many options, a duplicate label or
+ * a correct id that names no option is left for the screen to block on that
+ * one item — refusing at parse would throw away the rest of a paid batch.
+ */
+export function settleMarhalaOptions(value: {
+  prompt?: unknown;
+  options?: unknown;
+  correctOptionId?: unknown;
+  distractorRationale?: unknown;
+}): {
+  options: Array<{ id: string; label: string }>;
+  correctOptionId: string;
+  distractorRationale: Array<{ optionId: string; why: string }>;
+} {
+  const written = (Array.isArray(value.options) ? value.options : []).map(
+    (option) => ({
+      id: String((option as { id?: unknown })?.id ?? '').trim(),
+      label: String((option as { label?: unknown })?.label ?? '').trim(),
+    }),
+  );
+  const correctWritten = String(value.correctOptionId ?? '').trim();
+  const writtenIds = written.map((option) => option.id);
+  // A correct id that names no option, or names two, cannot be carried over.
+  const correctIndex =
+    correctWritten &&
+    writtenIds.filter((id) => id === correctWritten).length === 1
+      ? writtenIds.indexOf(correctWritten)
+      : -1;
+  const seed = [
+    typeof value.prompt === 'string' ? value.prompt : '',
+    ...written.map((option) => option.label),
+  ].join('\u241f');
+  const order = written
+    .map((_, index) => ({
+      index,
+      key: createHash('sha256').update(`${seed}:${index}`).digest('hex'),
+    }))
+    .sort((a, b) => a.key.localeCompare(b.key))
+    .map((entry) => entry.index);
+  const idFor = (position: number) =>
+    MARHALA_OPTION_IDS[position] ?? String.fromCharCode(97 + position);
+  const newIdOf = new Map<number, string>();
+  order.forEach((writtenIndex, position) =>
+    newIdOf.set(writtenIndex, idFor(position)),
+  );
+  const options = order.map((writtenIndex) => ({
+    id: newIdOf.get(writtenIndex)!,
+    label: written[writtenIndex].label,
+  }));
+  const correctOptionId =
+    correctIndex >= 0 ? newIdOf.get(correctIndex)! : '';
+  const distractorRationale = (
+    Array.isArray(value.distractorRationale) ? value.distractorRationale : []
+  )
+    .map((entry) => {
+      const writtenId = String(
+        (entry as { optionId?: unknown })?.optionId ?? '',
+      ).trim();
+      const why = text((entry as { why?: unknown })?.why) ?? '';
+      const index =
+        writtenIds.filter((id) => id === writtenId).length === 1
+          ? writtenIds.indexOf(writtenId)
+          : -1;
+      return {
+        // An entry naming no option keeps what it said, so the screen can
+        // report it rather than have it vanish.
+        optionId: index >= 0 ? newIdOf.get(index)! : writtenId,
+        why,
+      };
+    })
+    .filter((entry) => entry.optionId || entry.why);
+  return { options, correctOptionId, distractorRationale };
 }
 export class CandidateParseError extends Error {
   constructor(
