@@ -955,6 +955,50 @@ describe('المرحلة gameplay', () => {
       expect(turn.submittedOptionId).toBeUndefined();
       expect(turn.correctOptionId).toBeUndefined();
     });
+
+    it('judges by the ids the draw projected, never the authored ones', () => {
+      // The draw renames options by shuffled position: authored 'a' (correct)
+      // reaches the room as 'o3'. The plugin judges the projected id, shows the
+      // projected ids, and does not know the authored one at all.
+      const projectedQuestion: MarhalaRuntimeQuestion = {
+        ...choiceQuestion('easy'),
+        options: [
+          { id: 'o1', label: { ar: 'يوبيسوفت' } },
+          { id: 'o2', label: { ar: 'كابكوم' } },
+          { id: 'o3', label: { ar: 'روكستار' } },
+          { id: 'o4', label: { ar: 'سوني' } },
+        ],
+        correctOptionId: 'o3',
+      };
+      const chosen = send(MARHALA_COMMANDS.chooseDifficulty, at(1), {
+        difficulty: 'easy',
+      }).runtimeState;
+      const open = send(MARHALA_COMMANDS.openQuestion, chosen, {
+        questionJson: JSON.stringify(projectedQuestion),
+      }).runtimeState;
+      const shown = JSON.parse(
+        String(
+          MARHALA_GAMEPLAY_PLUGIN.projectRuntimeState(open).questionOptionsJson,
+        ),
+      ) as Array<{ id: string }>;
+      expect(shown.map((option) => option.id)).toEqual([
+        'o1',
+        'o2',
+        'o3',
+        'o4',
+      ]);
+      expect(() =>
+        send(MARHALA_COMMANDS.submitAnswer, open, { optionId: 'a' }),
+      ).toThrow(expect.objectContaining({ code: 'MARHALA_OPTION_UNKNOWN' }));
+      const next = send(MARHALA_COMMANDS.submitAnswer, open, {
+        optionId: 'o3',
+      }).runtimeState;
+      const turn = turnsOf(next).at(-1)!;
+      expect(turn.correct).toBe(true);
+      expect(turn.submittedOptionId).toBe('o3');
+      expect(turn.correctOptionId).toBe('o3');
+      expect(turn.correctAnswer).toBe('روكستار');
+    });
   });
 
   describe('per-actor projection', () => {

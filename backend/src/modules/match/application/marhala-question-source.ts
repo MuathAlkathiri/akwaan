@@ -73,6 +73,27 @@ export function shuffleOptions(
 }
 
 /**
+ * The options as a client sees them: shuffled, then renamed by position
+ * ('o1'..'o4'), with the correct id renamed the same way. Authored ids are
+ * written by people and tools and can follow a pattern (the correct one always
+ * 'a'); an id by shuffled position carries nothing of the authored order. The
+ * seed keeps the projection stable, so a reconnect or a redraw lines up.
+ */
+export function projectOptions(
+  options: MultipleChoiceOption[],
+  correctOptionId: string,
+  seed: string,
+): { options: MultipleChoiceOption[]; correctOptionId: string } {
+  const shuffled = shuffleOptions(options, seed);
+  const projected = shuffled.map((option, index) => ({
+    ...option,
+    id: `o${index + 1}`,
+  }));
+  const at = shuffled.findIndex((option) => option.id === correctOptionId);
+  return { options: projected, correctOptionId: projected[at].id };
+}
+
+/**
  * Draws "المرحلة" questions, one at a time, when a team has chosen a difficulty.
  *
  * Lives on the Match side because everything the draw needs lives here: the
@@ -341,11 +362,13 @@ export class MarhalaQuestionSourceProvider
         difficulty,
         prompt: item.prompt,
         ...(media.type !== 'none' ? { media } : {}),
-        options: shuffleOptions(
+        // Shuffled and renamed by position: neither authored order nor
+        // authored ids reach a client.
+        ...projectOptions(
           choices.options,
+          choices.correctOptionId,
           `${matchId}:${contentItemId}:options`,
         ),
-        correctOptionId: choices.correctOptionId,
       };
     }
     const accepted = (item.answerPayload as { acceptedAnswers?: string[] })

@@ -250,13 +250,50 @@ describe('MarhalaQuestionSourceProvider — multiple-choice options', () => {
     const question = await hydrateWith(choiceItem('q-1', 2))('match-1');
     expect(question?.options).toHaveLength(4);
     expect(question?.options?.map((o) => o.id).sort()).toEqual([
-      'a',
-      'b',
-      'c',
-      'd',
+      'o1',
+      'o2',
+      'o3',
+      'o4',
     ]);
-    expect(question?.correctOptionId).toBe('c');
+    // The correct id is the projected one, and it still names the authored
+    // correct option.
+    const correct = question?.options?.find(
+      (o) => o.id === question?.correctOptionId,
+    );
+    expect(correct?.label).toEqual({ ar: 'خيار c' });
     expect(question?.acceptedAnswers).toBeUndefined();
+  });
+
+  it('projected ids carry no authored order', async () => {
+    // Every item is authored with the correct option as 'a'. What reaches a
+    // client is an id by shuffled position, so the correct id moves around and
+    // no authored id survives.
+    const correctIds = new Set<string>();
+    for (const matchId of ['match-1', 'match-2', 'match-3']) {
+      for (let n = 0; n < 10; n += 1) {
+        const question = await hydrateWith(choiceItem(`q-${n}`, 0))(
+          matchId,
+          `q-${n}`,
+        );
+        const ids = question!.options!.map((o) => o.id);
+        expect(ids).toEqual(['o1', 'o2', 'o3', 'o4']);
+        expect(ids).toContain(question!.correctOptionId);
+        expect(
+          question!.options!.find((o) => o.id === question!.correctOptionId)
+            ?.label,
+        ).toEqual({ ar: 'خيار a' });
+        correctIds.add(question!.correctOptionId!);
+      }
+    }
+    expect(correctIds.size).toBeGreaterThanOrEqual(3);
+  });
+
+  it('projects the same ids for the same match and item, so a reconnect lines up', async () => {
+    const hydrate = hydrateWith(choiceItem('q-1', 1));
+    const first = await hydrate('match-1');
+    const second = await hydrate('match-1');
+    expect(second?.options).toEqual(first?.options);
+    expect(second?.correctOptionId).toBe(first?.correctOptionId);
   });
 
   it('keeps the same order for the same match and item', async () => {
