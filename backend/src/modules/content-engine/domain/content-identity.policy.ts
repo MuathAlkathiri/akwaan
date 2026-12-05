@@ -771,6 +771,42 @@ const promptNamesSourcedSubject = (
   return `-${sourcedSlug(prompt)}-`.includes(`-${subject}-`);
 };
 
+/** Words of a question that say what it is about: no short particles. */
+const questionWords = (identity: ContentIdentity): Set<string> =>
+  new Set(
+    (identity.cognitiveTask.normalizedStemPrompt ?? '')
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter((word) => word.length >= 3),
+  );
+
+/** Shared words, as a share of the shorter question, that make two alike. */
+const SHARED_WORDING_RATIO = 0.5;
+
+/**
+ * What two items without a resolvable target visibly share. `NONE` needs
+ * evidence on both sides — words to compare — so an item that cannot be read
+ * at all still goes to a person rather than being called distinct.
+ */
+function sharedEvidence(
+  a: ContentIdentity,
+  b: ContentIdentity,
+): 'ANSWER' | 'WORDING' | 'NONE' | 'UNREADABLE' {
+  const answers = (identity: ContentIdentity) =>
+    (identity.semanticTarget.acceptedAnswers ?? [])
+      .map((answer) => normalizeAnswer(answer))
+      .filter(Boolean);
+  const answersB = new Set(answers(b));
+  if (answers(a).some((answer) => answersB.has(answer))) return 'ANSWER';
+  const wordsA = questionWords(a);
+  const wordsB = questionWords(b);
+  if (wordsA.size < 3 || wordsB.size < 3) return 'UNREADABLE';
+  let shared = 0;
+  for (const word of wordsA) if (wordsB.has(word)) shared += 1;
+  return shared / Math.min(wordsA.size, wordsB.size) >= SHARED_WORDING_RATIO
+    ? 'WORDING'
+    : 'NONE';
+}
+
 export function compareContentIdentities(
   a: ContentIdentity,
   b: ContentIdentity,
@@ -901,6 +937,30 @@ export function compareContentIdentities(
     !b.semanticTarget.normalizedValue;
 
   if (isTargetMissingA || isTargetMissingB) {
+    // A missing target is a reason to look at what the two items do share,
+    // not a verdict. Flagging every pair made one published item with no
+    // resolvable target «similar» to every new question in its Scope: a
+    // question on the P90's magazine in Modern Warfare 2 was held as a
+    // possible repeat of three «اجمعوا نصفي الدليل» items about Nuketown,
+    // Black Ops and Captain Price (owner, 2026-12-05).
+    const evidence = sharedEvidence(a, b);
+    if (evidence === 'NONE') {
+      return {
+        result: 'DISTINCT',
+        reasonCode: 'NO_SHARED_EVIDENCE',
+        explanation:
+          'One item has no resolvable semantic target, and the two share neither an accepted answer nor the wording of their question.',
+        dimensions: {
+          semanticTarget: 'UNKNOWN',
+          cognitiveTask:
+            a.cognitiveTask.taskType === b.cognitiveTask.taskType
+              ? 'MATCH'
+              : 'MISMATCH',
+          mechanicPayload: 'UNKNOWN',
+        },
+        isCrossScope,
+      };
+    }
     return {
       result: 'POTENTIAL_OVERLAP',
       reasonCode: 'MISSING_SEMANTIC_TARGET',

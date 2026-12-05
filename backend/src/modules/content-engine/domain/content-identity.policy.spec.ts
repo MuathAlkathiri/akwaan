@@ -682,6 +682,52 @@ describe('ContentIdentityPolicy (Slice 2B Hardening)', () => {
     expect(compOdd.reasonCode).toBe('DISTINCT_SEMANTIC_TARGET');
   });
 
+  // 13b. A missing target is not a match by itself (owner, 2026-12-05)
+  describe('an item with no resolvable target', () => {
+    const halfClue = (prompt: string): RawContentItemInput => ({
+      prompt,
+      answerPayload: { mode: ChallengeAnswerMode.MULTIPLE_CHOICE, options: [] },
+      scopeKey: 'call-of-duty',
+    });
+    const asked = (prompt: string, answer: string): RawContentItemInput => ({
+      prompt,
+      answerPayload: {
+        mode: ChallengeAnswerMode.MULTIPLE_CHOICE,
+        options: [{ id: '1', label: answer }],
+        correctOptionId: '1',
+      },
+      scopeKey: 'call-of-duty',
+    });
+    const compare = (a: RawContentItemInput, b: RawContentItemInput) =>
+      compareContentIdentities(
+        extractContentIdentity(a),
+        extractContentIdentity(b),
+      );
+
+    it('is distinct from a question that shares neither its words nor its answer', () => {
+      const result = compare(
+        halfClue(
+          'اجمعوا نصفي الدليل لمعرفة الخريطة الشهيرة التي نقصدها من سلسلة كول أوف ديوتي',
+        ),
+        asked(
+          'في Modern Warfare 2 الأصلية (2009)، كم طلقة تتسع في مخزن رشاش P90 الافتراضي قبل إعادة التعبئة؟',
+          '50',
+        ),
+      );
+      expect(result.result).toBe('DISTINCT');
+      expect(result.reasonCode).toBe('NO_SHARED_EVIDENCE');
+    });
+
+    it('still goes to a person when the wording is largely the same', () => {
+      const result = compare(
+        halfClue('اجمعوا نصفي الدليل لمعرفة الخريطة الشهيرة في سلسلة كول أوف ديوتي'),
+        asked('اجمعوا الدليل لمعرفة الخريطة الشهيرة في سلسلة كول أوف ديوتي', 'نيوكتاون'),
+      );
+      expect(result.result).toBe('POTENTIAL_OVERLAP');
+      expect(result.reasonCode).toBe('MISSING_SEMANTIC_TARGET');
+    });
+  });
+
   // 14. Missing identity evidence never defaults to DISTINCT
   it('14. never defaults missing evidence or unsupported mechanics to DISTINCT', () => {
     // Missing semantic target -> POTENTIAL_OVERLAP
