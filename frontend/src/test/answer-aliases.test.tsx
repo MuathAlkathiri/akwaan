@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -23,6 +23,7 @@ const api = vi.hoisted(() => ({
   save: vi.fn(),
   remove: vi.fn(),
   aliases: { isPending: false, isError: false, refetch: vi.fn(), data: [] as AnswerAlias[] },
+  lastFilter: undefined as unknown,
 }));
 
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
@@ -34,9 +35,18 @@ vi.mock("@/features/world-management/hooks/use-world-content", () => ({
       { id: "w2", name: "قديم", status: "archived" },
     ],
   }),
+  useScopes: () => ({
+    data: [
+      { id: "s1", name: "الدوري السعودي" },
+      { id: "s2", name: "كأس العالم" },
+    ],
+  }),
 }));
 vi.mock("@/features/answer-aliases/api", () => ({
-  useAnswerAliases: () => api.aliases,
+  useAnswerAliases: (_worldId: string, filter: unknown) => {
+    api.lastFilter = filter;
+    return api.aliases;
+  },
   useSaveAnswerAlias: () => ({ mutate: api.save, isPending: false }),
   useDeleteAnswerAlias: () => ({ mutate: api.remove, isPending: false }),
 }));
@@ -95,7 +105,10 @@ describe("AnswerAliasesScreen", () => {
     fireEvent.change(screen.getByTestId("alias-forms"), { target: { value: "ميسي\nليونيل ميسي" } });
     fireEvent.click(screen.getByText("احفظ"));
     expect(api.save).toHaveBeenCalledWith(
-      { aliasId: undefined, input: { canonicalKey: "ميسي", forms: ["ميسي", "ليونيل ميسي"] } },
+      {
+        aliasId: undefined,
+        input: { canonicalKey: "ميسي", forms: ["ميسي", "ليونيل ميسي"], kind: "", scopeIds: [] },
+      },
       expect.anything(),
     );
   });
@@ -114,5 +127,55 @@ describe("AnswerAliasesScreen", () => {
     fireEvent.click(screen.getByText("تعديل"));
     fireEvent.click(screen.getByText("احفظ"));
     expect(api.save.mock.calls[0][0].aliasId).toBe("a1");
+  });
+
+  it("saves a one-spelling name with its kind and Scopes for answer suggestions", () => {
+    render(<AnswerAliasesScreen />);
+    fireEvent.click(screen.getByText("+ إجابة جديدة"));
+    fireEvent.change(screen.getByTestId("alias-forms"), { target: { value: "سالم الدوسري" } });
+    fireEvent.change(screen.getByTestId("alias-kind"), { target: { value: "player" } });
+    fireEvent.click(within(screen.getByTestId("alias-scopes")).getByLabelText("الدوري السعودي"));
+    fireEvent.click(screen.getByText("احفظ"));
+    expect(api.save).toHaveBeenCalledWith(
+      {
+        aliasId: undefined,
+        input: {
+          canonicalKey: "سالم الدوسري",
+          forms: ["سالم الدوسري"],
+          kind: "player",
+          scopeIds: ["s1"],
+        },
+      },
+      expect.anything(),
+    );
+  });
+
+  it("shows kind and Scopes in the list, World-wide when none", () => {
+    api.aliases.data = [ronaldo, { ...ronaldo, _id: "a2", kind: "player", scopeIds: ["s2"] }];
+    render(<AnswerAliasesScreen />);
+    expect(screen.getByTestId("alias-classification-a1").textContent).toContain("كل العالم");
+    expect(screen.getByTestId("alias-classification-a2").textContent).toContain("لاعب");
+    expect(screen.getByTestId("alias-classification-a2").textContent).toContain("كأس العالم");
+  });
+
+  it("filters the list by Scope and kind", () => {
+    render(<AnswerAliasesScreen />);
+    fireEvent.change(screen.getByTestId("aliases-scope-filter"), { target: { value: "s1" } });
+    fireEvent.change(screen.getByTestId("aliases-kind-filter"), { target: { value: "player" } });
+    expect(api.lastFilter).toEqual({ scopeId: "s1", kind: "player" });
+  });
+});
+
+describe("answer alias model — kinds", () => {
+  it("allows one spelling only for a classified name", () => {
+    expect(draftProblems({ forms: "رونالدو", note: "", kind: "player" })).toEqual([]);
+    expect(draftProblems({ forms: "", note: "", kind: "player" })[0]).toContain("اكتب الاسم");
+  });
+
+  it("keeps an old row's draft unclassified and round-trips kind and Scopes", () => {
+    expect(aliasToDraft(ronaldo)).toMatchObject({ kind: "", scopeIds: [] });
+    expect(
+      toAliasInput(aliasToDraft({ ...ronaldo, kind: "team", scopeIds: ["s1"] })),
+    ).toMatchObject({ kind: "team", scopeIds: ["s1"] });
   });
 });
