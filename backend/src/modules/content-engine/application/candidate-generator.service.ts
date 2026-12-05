@@ -2830,95 +2830,144 @@ export class CandidateGeneratorService {
         'no candidates returned',
       );
     }
-    if (candidates.length !== count) {
+    if (candidates.length < count) {
       throw new CandidateParseError(
         'CANDIDATE_COUNT_INVALID',
         `expected exactly ${count} candidate(s), received ${candidates.length}`,
       );
     }
     // Inspect for explicit slot indexing (slotIndex or slotNumber)
-    let orderedCandidates = candidates;
-    const explicitIndices: Array<number | null> = candidates.map(
-      (item, idx) => {
-        const itemObj =
-          item && typeof item === 'object'
-            ? (item as Record<string, unknown>)
-            : {};
-        const hasSlotIndex =
-          itemObj.slotIndex !== undefined && itemObj.slotIndex !== null;
-        const hasSlotNumber =
-          itemObj.slotNumber !== undefined && itemObj.slotNumber !== null;
-        if (!hasSlotIndex && !hasSlotNumber) {
-          if (options?.requireSlotIdentity) {
-            throw new CandidateParseError(
-              'SLOT_IDENTITY_MISSING',
-              `Candidate at index ${idx} is missing required slotIndex for pinned creative plan`,
-            );
-          }
-          return null;
-        }
-        let parsedSlotIndex: number | null = null;
-        if (hasSlotIndex) {
-          if (
-            typeof itemObj.slotIndex !== 'number' ||
-            !Number.isInteger(itemObj.slotIndex)
-          ) {
-            throw new CandidateParseError(
-              'SLOT_INDEX_OUT_OF_BOUNDS',
-              `slotIndex must be an integer, received ${itemObj.slotIndex}`,
-            );
-          }
-          parsedSlotIndex = itemObj.slotIndex;
-        }
-        let parsedSlotNumber: number | null = null;
-        if (hasSlotNumber) {
-          if (
-            typeof itemObj.slotNumber !== 'number' ||
-            !Number.isInteger(itemObj.slotNumber)
-          ) {
-            throw new CandidateParseError(
-              'SLOT_INDEX_OUT_OF_BOUNDS',
-              `slotNumber must be an integer, received ${itemObj.slotNumber}`,
-            );
-          }
-          parsedSlotNumber = itemObj.slotNumber;
-        }
-        if (parsedSlotIndex !== null && parsedSlotNumber !== null) {
-          const normNumber =
-            parsedSlotNumber >= 1 && parsedSlotNumber <= count
-              ? parsedSlotNumber - 1
-              : parsedSlotNumber;
-          if (parsedSlotIndex !== normNumber) {
-            throw new CandidateParseError(
-              'SLOT_INDEX_CONFLICT',
-              `Candidate has conflicting slotIndex (${parsedSlotIndex}) and slotNumber (${parsedSlotNumber})`,
-            );
-          }
-        }
-        if (parsedSlotIndex !== null) {
-          if (parsedSlotIndex >= 0 && parsedSlotIndex < count) {
-            return parsedSlotIndex;
-          }
+    const readSlot = (item: unknown, idx: number): number | null => {
+      const itemObj =
+        item && typeof item === 'object'
+          ? (item as Record<string, unknown>)
+          : {};
+      const hasSlotIndex =
+        itemObj.slotIndex !== undefined && itemObj.slotIndex !== null;
+      const hasSlotNumber =
+        itemObj.slotNumber !== undefined && itemObj.slotNumber !== null;
+      if (!hasSlotIndex && !hasSlotNumber) {
+        if (options?.requireSlotIdentity) {
           throw new CandidateParseError(
-            'SLOT_INDEX_OUT_OF_BOUNDS',
-            `slotIndex ${parsedSlotIndex} is out of bounds for batch size ${count}`,
-          );
-        }
-        if (parsedSlotNumber !== null) {
-          if (parsedSlotNumber >= 1 && parsedSlotNumber <= count) {
-            return parsedSlotNumber - 1;
-          }
-          if (parsedSlotNumber >= 0 && parsedSlotNumber < count) {
-            return parsedSlotNumber;
-          }
-          throw new CandidateParseError(
-            'SLOT_INDEX_OUT_OF_BOUNDS',
-            `slotNumber ${parsedSlotNumber} is out of bounds for batch size ${count}`,
+            'SLOT_IDENTITY_MISSING',
+            `Candidate at index ${idx} is missing required slotIndex for pinned creative plan`,
           );
         }
         return null;
-      },
-    );
+      }
+      let parsedSlotIndex: number | null = null;
+      if (hasSlotIndex) {
+        if (
+          typeof itemObj.slotIndex !== 'number' ||
+          !Number.isInteger(itemObj.slotIndex)
+        ) {
+          throw new CandidateParseError(
+            'SLOT_INDEX_OUT_OF_BOUNDS',
+            `slotIndex must be an integer, received ${itemObj.slotIndex}`,
+          );
+        }
+        parsedSlotIndex = itemObj.slotIndex;
+      }
+      let parsedSlotNumber: number | null = null;
+      if (hasSlotNumber) {
+        if (
+          typeof itemObj.slotNumber !== 'number' ||
+          !Number.isInteger(itemObj.slotNumber)
+        ) {
+          throw new CandidateParseError(
+            'SLOT_INDEX_OUT_OF_BOUNDS',
+            `slotNumber must be an integer, received ${itemObj.slotNumber}`,
+          );
+        }
+        parsedSlotNumber = itemObj.slotNumber;
+      }
+      if (parsedSlotIndex !== null && parsedSlotNumber !== null) {
+        const normNumber =
+          parsedSlotNumber >= 1 && parsedSlotNumber <= count
+            ? parsedSlotNumber - 1
+            : parsedSlotNumber;
+        if (parsedSlotIndex !== normNumber) {
+          throw new CandidateParseError(
+            'SLOT_INDEX_CONFLICT',
+            `Candidate has conflicting slotIndex (${parsedSlotIndex}) and slotNumber (${parsedSlotNumber})`,
+          );
+        }
+      }
+      if (parsedSlotIndex !== null) {
+        if (parsedSlotIndex >= 0 && parsedSlotIndex < count) {
+          return parsedSlotIndex;
+        }
+        throw new CandidateParseError(
+          'SLOT_INDEX_OUT_OF_BOUNDS',
+          `slotIndex ${parsedSlotIndex} is out of bounds for batch size ${count}`,
+        );
+      }
+      if (parsedSlotNumber !== null) {
+        if (parsedSlotNumber >= 1 && parsedSlotNumber <= count) {
+          return parsedSlotNumber - 1;
+        }
+        if (parsedSlotNumber >= 0 && parsedSlotNumber < count) {
+          return parsedSlotNumber;
+        }
+        throw new CandidateParseError(
+          'SLOT_INDEX_OUT_OF_BOUNDS',
+          `slotNumber ${parsedSlotNumber} is out of bounds for batch size ${count}`,
+        );
+      }
+      return null;
+    };
+    /**
+     * A reply longer than asked for (21 for 20) used to fail the whole paid
+     * batch: five batches died on it in a day (God of War, Overwatch,
+     * Minecraft…). It is repaired instead when it can be: the first
+     * candidate for each slot is kept, extras and unreadable slots dropped,
+     * and the batch goes on only if every slot 0…count-1 is then filled.
+     * Fewer candidates than asked, or a slot nobody answered, still fails.
+     */
+    let pool: unknown[] = candidates;
+    let explicitIndices: Array<number | null>;
+    if (candidates.length > count) {
+      const read = candidates.map((item, idx) => {
+        try {
+          return readSlot(item, idx);
+        } catch (error) {
+          if (error instanceof CandidateParseError) return -1;
+          throw error;
+        }
+      });
+      if (read.some((idx) => idx !== null && idx >= 0)) {
+        const seen = new Set<number>();
+        const keep: number[] = [];
+        read.forEach((idx, i) => {
+          if (idx === null || idx < 0 || seen.has(idx)) return;
+          seen.add(idx);
+          keep.push(i);
+        });
+        if (seen.size !== count) {
+          throw new CandidateParseError(
+            'CANDIDATE_COUNT_INVALID',
+            `expected exactly ${count} candidate(s), received ${candidates.length}, and their slots cover only ${seen.size} of ${count}`,
+          );
+        }
+        pool = keep.map((i) => candidates[i]);
+        explicitIndices = keep.map((i) => read[i]);
+      } else {
+        if (options?.requireSlotIdentity) {
+          throw new CandidateParseError(
+            'SLOT_IDENTITY_MISSING',
+            'Candidates are missing required slotIndex for pinned creative plan',
+          );
+        }
+        pool = candidates.slice(0, count);
+        explicitIndices = pool.map(() => null);
+      }
+      this.logger.warn(
+        `CANDIDATE_COUNT_OVERFLOW: asked for ${count}, received ${candidates.length}; kept ${count}, dropped ${candidates.length - count}`,
+      );
+    } else {
+      explicitIndices = candidates.map((item, idx) => readSlot(item, idx));
+    }
+    let orderedCandidates = pool;
     const hasExplicitIndices = explicitIndices.some((idx) => idx !== null);
     if (hasExplicitIndices) {
       if (explicitIndices.some((idx) => idx === null)) {
@@ -2935,8 +2984,8 @@ export class CandidateGeneratorService {
         );
       }
       orderedCandidates = new Array(count);
-      for (let i = 0; i < candidates.length; i++) {
-        orderedCandidates[explicitIndices[i] as number] = candidates[i];
+      for (let i = 0; i < pool.length; i++) {
+        orderedCandidates[explicitIndices[i] as number] = pool[i];
       }
     }
     const composedOrdinals = options?.composedOrdinals;
