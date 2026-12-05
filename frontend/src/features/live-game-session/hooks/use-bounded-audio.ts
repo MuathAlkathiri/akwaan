@@ -34,12 +34,14 @@ export function useBoundedAudio({
   src,
   seconds,
   enabled = true,
+  autoStart = true,
 }: {
   /** The canonical Master URL, unchanged between bids and steals. */
   src?: string;
   /** The authorised prefix, which only ever comes from authoritative state. */
   seconds?: number;
   enabled?: boolean;
+  autoStart?: boolean;
 }) {
   const ref = useRef<HTMLAudioElement>(null);
   // What the element is currently authorised to play. A change here, and only a
@@ -109,7 +111,7 @@ export function useBoundedAudio({
     element.addEventListener("timeupdate", onTimeUpdate);
     element.addEventListener("play", onPlay);
 
-    if (startedFor.current !== key) {
+    if (autoStart && startedFor.current !== key) {
       startedFor.current = key;
       element.currentTime = 0;
       // jsdom and autoplay-blocking browsers both reject here; neither is an
@@ -129,7 +131,7 @@ export function useBoundedAudio({
       // audio running underneath the next screen.
       element.pause();
     };
-  }, [key, seconds]);
+  }, [autoStart, key, seconds]);
 
   return ref;
 }
