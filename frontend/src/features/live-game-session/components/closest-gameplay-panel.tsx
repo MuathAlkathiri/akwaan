@@ -1,7 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { Check } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
+import { Check, Mic, Pause, Play, RotateCcw, Volume2 } from "lucide-react";
 import { ChallengeCountdown } from "../match/components/challenge-countdown";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { Button } from "@/components/ui/button";
@@ -18,11 +25,24 @@ import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useMobileSurface } from "../match/components/mobile-gameplay-shell";
 import { authoredText, type AuthoredText } from "../authored-text";
 import { CLOSEST_COLOUR_MODE, HUE_TRACK, hueColour } from "../closest-colour";
-import { formatClosestValue } from "../closest-value";
+import {
+  CLOSEST_VOICE_MIMIC_MODE,
+  formatClosestValue,
+  type ClosestSlider,
+} from "../closest-value";
+import {
+  fetchVoiceMimicClipBlobUrl,
+  resolveLiveSessionAuthToken,
+  submitClosestVoiceMimic,
+} from "../api/live-session-api";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { MarhalaQuestionAudio } from "./marhala-screen";
+import {
+  VoiceMimicRecorder,
+  type VoiceMimicSubmissionPayload,
+} from "./voice-mimic-recorder";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { WatchOnly } from "./watch-only";
 
@@ -39,27 +59,21 @@ interface ClosestItem {
     url: string;
     altText?: AuthoredText;
   } | null;
-  slider?: {
-    mode: "numeric-range" | "between-anchors" | "colour-hue";
-    min: number;
-    max: number;
-    step?: number;
-    unit?: string;
-    /** Authored reading of the number; absent means an ordinary quantity. */
-    displayFormat?: "number" | "calendar-year";
-    leftAnchor?: string;
-    rightAnchor?: string;
-  };
+  slider?: ClosestSlider;
 }
 
 interface ClosestResult {
   correctValue: number;
+  sliderMode?: "colour-hue" | "voice-mimic";
   answers: Record<string, number | null>;
   distances: Record<string, number | null>;
   winnerTeamId: string | null;
   tie: boolean;
   /** Equal distance, and the point went to the team that answered first. */
   decidedBy?: "first-answer";
+  voiceClips?: Record<string, string | null>;
+  voiceComments?: Record<string, string | null>;
+  voiceJudgeSources?: Record<string, "ai" | "dsp-fallback" | null>;
 }
 
 /**
@@ -105,12 +119,259 @@ function parsed<T>(value: unknown, fallback: T): T {
 const STEP_BUTTON =
   "grid size-12 flex-none place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white text-h3 font-bold text-[hsl(var(--brand-navy))] active:bg-brand-lavender";
 
+/**
+ * Shared-screen reference audio player for «تقليد الصوت»: attempts auto-play
+ * once when the question opens and offers a prominent replay button for the room.
+ */
+function VoiceMimicReferenceAudio({
+  url,
+  stopped,
+}: {
+  url: string;
+  stopped: boolean;
+}) {
+  const resolvedUrl = getMediaUrl(url);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+    setIsPlaying(false);
+    if (stopped || !resolvedUrl) return;
+    const el = audioRef.current;
+    if (!el || typeof el.play !== "function") return;
+    try {
+      el.currentTime = 0;
+      const playPromise = el.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => setIsPlaying(true))
+          .catch(() => setIsPlaying(false));
+      }
+    } catch {
+      setIsPlaying(false);
+    }
+  }, [resolvedUrl, stopped]);
+
+  useEffect(() => {
+    if (!stopped) return;
+    const el = audioRef.current;
+    if (!el) return;
+    try {
+      el.pause();
+    } catch {
+      // Playback unavailable in this environment.
+    }
+    setIsPlaying(false);
+  }, [stopped]);
+
+  useEffect(() => {
+    const el = audioRef.current;
+    return () => {
+      try {
+        el?.pause();
+      } catch {
+        // Ignore cleanup errors.
+      }
+    };
+  }, []);
+
+  const replay = () => {
+    const el = audioRef.current;
+    if (!el || hasError) return;
+    try {
+      el.currentTime = 0;
+      const playPromise = el.play?.();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => setIsPlaying(true))
+          .catch(() => setIsPlaying(false));
+      } else {
+        setIsPlaying(true);
+      }
+    } catch {
+      setIsPlaying(false);
+    }
+  };
+
+  const togglePlay = () => {
+    const el = audioRef.current;
+    if (!el || hasError) return;
+    if (isPlaying) {
+      try {
+        el.pause();
+      } catch {
+        // Ignore.
+      }
+      setIsPlaying(false);
+    } else {
+      replay();
+    }
+  };
+
+  return (
+    <div
+      data-testid="voice-mimic-reference-audio"
+      className="mx-auto flex w-full max-w-xl flex-col items-center justify-center gap-3 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-5 py-4 text-center"
+    >
+      <audio
+        ref={audioRef}
+        src={resolvedUrl}
+        preload="auto"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onEnded={() => setIsPlaying(false)}
+        onError={() => {
+          setHasError(true);
+          setIsPlaying(false);
+        }}
+      />
+      <div className="flex items-center gap-2 font-display text-body font-extrabold text-[hsl(var(--brand-navy))]">
+        <Volume2 className="size-5" aria-hidden />
+        <span>المقطع الصوتي المطلوب تقليده</span>
+      </div>
+      {hasError ? (
+        <p className="text-small font-bold text-red-600">
+          تعذّر تشغيل المقطع المرجعي
+        </p>
+      ) : (
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={replay}
+            data-testid="voice-mimic-reference-replay-shared"
+            className="flex items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-extrabold text-[hsl(var(--brand-navy))] hover:bg-[hsl(var(--brand-gold))]/90"
+          >
+            <RotateCcw className="size-4" aria-hidden />
+            إعادة تشغيل الصوت
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={togglePlay}
+            data-testid="voice-mimic-reference-toggle-shared"
+            className="flex items-center gap-1.5 font-bold text-[hsl(var(--brand-navy))]"
+          >
+            {isPlaying ? (
+              <>
+                <Pause className="size-4" aria-hidden />
+                إيقاف مؤقت
+              </>
+            ) : (
+              <>
+                <Play className="size-4" aria-hidden />
+                تشغيل
+              </>
+            )}
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Fetches ephemeral reveal voice-mimic clips via Bearer auth and revokes every
+ * created ObjectURL cleanly on unmount or when clips change.
+ */
+function useVoiceMimicRevealClips({
+  sessionId,
+  voiceClips,
+  authToken,
+  enabled,
+}: {
+  sessionId: string;
+  voiceClips?: Record<string, string | null>;
+  authToken?: string;
+  enabled: boolean;
+}) {
+  const [urls, setUrls] = useState<Record<string, string>>({});
+  const [failed, setFailed] = useState<Record<string, boolean>>({});
+  const [loading, setLoading] = useState(false);
+
+  const clipsSignature = useMemo(() => {
+    if (!enabled || !voiceClips) return "";
+    return Object.entries(voiceClips)
+      .filter(([, clipId]) => typeof clipId === "string" && clipId.length > 0)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([teamId, clipId]) => `${teamId}:${clipId}`)
+      .join("|");
+  }, [enabled, voiceClips]);
+
+  useEffect(() => {
+    if (!enabled || !clipsSignature || !sessionId) {
+      setUrls({});
+      setFailed({});
+      setLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    const createdUrls: string[] = [];
+    const entries = clipsSignature.split("|").map((pair) => {
+      const idx = pair.indexOf(":");
+      return [pair.slice(0, idx), pair.slice(idx + 1)] as const;
+    });
+
+    setLoading(true);
+    setFailed({});
+
+    Promise.all(
+      entries.map(async ([teamId, clipId]) => {
+        try {
+          const objectUrl = await fetchVoiceMimicClipBlobUrl(
+            sessionId,
+            clipId,
+            authToken,
+          );
+          if (cancelled) {
+            URL.revokeObjectURL(objectUrl);
+            return [teamId, null, false] as const;
+          }
+          createdUrls.push(objectUrl);
+          return [teamId, objectUrl, false] as const;
+        } catch {
+          return [teamId, null, true] as const;
+        }
+      }),
+    ).then((results) => {
+      if (cancelled) return;
+      const nextUrls: Record<string, string> = {};
+      const nextFailed: Record<string, boolean> = {};
+      for (const [teamId, objectUrl, didFail] of results) {
+        if (objectUrl) nextUrls[teamId] = objectUrl;
+        if (didFail) nextFailed[teamId] = true;
+      }
+      setUrls(nextUrls);
+      setFailed(nextFailed);
+      setLoading(false);
+    });
+
+    return () => {
+      cancelled = true;
+      for (const objectUrl of createdUrls) {
+        try {
+          URL.revokeObjectURL(objectUrl);
+        } catch {
+          // Ignore revoke errors.
+        }
+      }
+    };
+  }, [authToken, clipsSignature, enabled, sessionId]);
+
+  return { urls, failed, loading };
+}
+
 export function ClosestGameplayPanel({
   runtime,
 }: {
   runtime: GameplayRuntimeSnapshot;
 }) {
-  const { snapshot, gameplayCommand, connection } = useLiveSession();
+  const { snapshot, gameplayCommand, connection, resync } = useLiveSession();
   // Which surface is rendering this, from the shell that mounted it — never from
   // a viewport width. The host and the shared screen read `false` and keep the
   // presentation they already had.
@@ -121,6 +382,11 @@ export function ClosestGameplayPanel({
   // second tap could queue a second command, and is released by the server's own
   // submission status.
   const [sending, setSending] = useState(false);
+  const [voiceError, setVoiceError] = useState<string | null>(null);
+  const [localVoiceSubmitted, setLocalVoiceSubmitted] = useState<{
+    score: number;
+    commentAr: string;
+  } | null>(null);
   /**
    * Whether the player has actually chosen, as opposed to merely being shown a
    * slider.
@@ -158,6 +424,9 @@ export function ClosestGameplayPanel({
   // passes, read off the same corrected clock as the countdown. No moment yet
   // means grey — a screen that has not been told may not show the answer.
   const colourQuestion = item?.slider?.mode === CLOSEST_COLOUR_MODE;
+  const voiceMimicQuestion =
+    item?.slider?.mode === CLOSEST_VOICE_MIMIC_MODE ||
+    result?.sliderMode === CLOSEST_VOICE_MIMIC_MODE;
   const colourRemainingMs = useInteractionDeadline(
     typeof state.mediaGreyAt === "string" ? state.mediaGreyAt : undefined,
     revealed,
@@ -169,34 +438,138 @@ export function ClosestGameplayPanel({
   const actorTeamId =
     typeof state.actorTeamId === "string" ? state.actorTeamId : "";
   const ownSubmitted = actorTeamId ? submitted[actorTeamId] : false;
+  const effectiveOwnSubmitted = ownSubmitted || localVoiceSubmitted !== null;
   const ownSubmittedValue =
     typeof state.ownSubmittedValue === "number"
       ? state.ownSubmittedValue
-      : undefined;
+      : localVoiceSubmitted?.score;
+  const canSubmitAction =
+    runtime.availableActions.includes("mode:submit-estimate") ||
+    runtime.availableActions.includes("mode:submit-voice-mimic");
   const canAnswer =
     state.isAssignedActor === true &&
-    !ownSubmitted &&
+    !effectiveOwnSubmitted &&
     !revealed &&
-    runtime.availableActions.includes("mode:submit-estimate") &&
+    canSubmitAction &&
     connection === "connected";
   // A teammate of the holder sees the holder's own slider, locked, until the
   // team's answer is in.
   const watching =
     state.isAssignedActor !== true &&
-    !ownSubmitted &&
+    !effectiveOwnSubmitted &&
     !revealed &&
-    runtime.availableActions.includes("mode:submit-estimate");
+    canSubmitAction;
   const nameOf = (id: string) =>
     snapshot?.participants.find((person) => person.id === id)?.displayName ??
     "لاعب الفريق";
   const teamName = (id: string) =>
     snapshot?.teams.find((team) => team.id === id)?.name ?? "الفريق";
 
+  // Reveal clip fetching and sequential playback state for «تقليد الصوت».
+  const revealAuthToken = useMemo(
+    () =>
+      voiceMimicQuestion && result
+        ? resolveLiveSessionAuthToken(runtime.sessionId, phone)
+        : undefined,
+    [phone, result, runtime.sessionId, voiceMimicQuestion],
+  );
+  const {
+    urls: revealClipUrls,
+    failed: revealClipFailed,
+    loading: revealClipsLoading,
+  } = useVoiceMimicRevealClips({
+    sessionId: runtime.sessionId,
+    voiceClips: result?.voiceClips,
+    authToken: revealAuthToken,
+    enabled: Boolean(voiceMimicQuestion && result && !phone),
+  });
+  const revealAudioRef = useRef<HTMLAudioElement | null>(null);
+  const revealQueueRef = useRef<string[]>([]);
+  const [playingRevealTeamId, setPlayingRevealTeamId] = useState<string | null>(
+    null,
+  );
+
+  const stopRevealAudio = useCallback(() => {
+    revealQueueRef.current = [];
+    const el = revealAudioRef.current;
+    if (el) {
+      try {
+        el.pause();
+      } catch {
+        // Ignore.
+      }
+    }
+    setPlayingRevealTeamId(null);
+  }, []);
+
+  const playRevealClipForTeam = useCallback(
+    (teamId: string, queueTail: string[] = []) => {
+      const url = revealClipUrls[teamId];
+      const el = revealAudioRef.current;
+      if (!url || !el) return;
+      revealQueueRef.current = queueTail;
+      try {
+        el.pause();
+        el.src = url;
+        el.currentTime = 0;
+        const playPromise = el.play?.();
+        setPlayingRevealTeamId(teamId);
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise.catch(() => {
+            setPlayingRevealTeamId(null);
+            revealQueueRef.current = [];
+          });
+        }
+      } catch {
+        setPlayingRevealTeamId(null);
+        revealQueueRef.current = [];
+      }
+    },
+    [revealClipUrls],
+  );
+
+  const playBothRevealClips = useCallback(() => {
+    const playableTeams = teams.filter((teamId) =>
+      Boolean(revealClipUrls[teamId]),
+    );
+    if (playableTeams.length === 0) return;
+    if (playingRevealTeamId !== null) {
+      stopRevealAudio();
+      return;
+    }
+    const [first, ...rest] = playableTeams;
+    playRevealClipForTeam(first, rest);
+  }, [
+    playRevealClipForTeam,
+    playingRevealTeamId,
+    revealClipUrls,
+    stopRevealAudio,
+    teams,
+  ]);
+
+  const handleRevealAudioEnded = useCallback(() => {
+    const [nextTeamId, ...rest] = revealQueueRef.current;
+    if (nextTeamId && revealClipUrls[nextTeamId]) {
+      playRevealClipForTeam(nextTeamId, rest);
+    } else {
+      revealQueueRef.current = [];
+      setPlayingRevealTeamId(null);
+    }
+  }, [playRevealClipForTeam, revealClipUrls]);
+
+  useEffect(() => {
+    return () => {
+      stopRevealAudio();
+    };
+  }, [stopRevealAudio, item?.id, itemIndex]);
+
   // The same panel instance serves all three questions. Never carry a previous
   // estimate into the next item, even when the server advances without remounting.
   useEffect(() => {
     setEstimate(item?.slider ? String(seedClosestEstimate(item.slider)) : "");
     setSending(false);
+    setVoiceError(null);
+    setLocalVoiceSubmitted(null);
     // A new question is unanswered, and so is a reconnect that lands before
     // Confirm: neither may arrive already holding a commitment.
     setChosen(false);
@@ -219,8 +592,53 @@ export function ClosestGameplayPanel({
     });
     setEstimate("");
   };
+
+  const submitVoiceMimic = useCallback(
+    async (payload: VoiceMimicSubmissionPayload) => {
+      if (sending) return;
+      setSending(true);
+      setVoiceError(null);
+      try {
+        const credential = resolveLiveSessionAuthToken(runtime.sessionId, true);
+        if (!credential) {
+          setVoiceError("انتهت جلسة اللاعب — حدّث الصفحة وحاول مرة ثانية.");
+          setSending(false);
+          return;
+        }
+        const assignmentSequence =
+          typeof state.assignmentSequence === "number"
+            ? state.assignmentSequence
+            : undefined;
+        const response = await submitClosestVoiceMimic(
+          runtime.sessionId,
+          credential,
+          {
+            roundId: round?.id ?? "",
+            ...payload,
+            ...(assignmentSequence !== undefined ? { assignmentSequence } : {}),
+          },
+        );
+        setLocalVoiceSubmitted({
+          score: response.score,
+          commentAr: response.commentAr,
+        });
+        resync?.();
+      } catch {
+        setVoiceError("تعذّر إرسال التقليد. جرّب مرة ثانية أو تخطّ الجولة.");
+        setSending(false);
+      }
+    },
+    [resync, round?.id, runtime.sessionId, sending, state.assignmentSequence],
+  );
+
   const formatValue = (value: number) =>
-    formatClosestValue(value, item?.slider);
+    formatClosestValue(
+      value,
+      item?.slider ??
+        (voiceMimicQuestion
+          ? { mode: CLOSEST_VOICE_MIMIC_MODE, min: 0, max: 100 }
+          : undefined),
+    );
   const sliderProgress = item?.slider
     ? Math.max(
         0,
@@ -291,6 +709,22 @@ export function ClosestGameplayPanel({
         className={phone ? "flex min-h-0 flex-1 flex-col gap-3" : "space-y-5"}
         dir="rtl"
       >
+        {!phone && voiceMimicQuestion && (
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span
+              data-testid="closest-voice-mimic-badge"
+              className="inline-flex items-center gap-1.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-4 py-1 font-display text-small font-extrabold text-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))]"
+            >
+              <Mic className="size-4" aria-hidden />
+              تقليد الصوت
+            </span>
+            <span className="inline-flex items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 py-1 text-small font-bold text-[hsl(var(--brand-navy))]">
+              {item?.slider?.clipKind === "sound-effect"
+                ? "النبرة والصوت"
+                : "النبرة + الكلمات"}
+            </span>
+          </div>
+        )}
         {!phone && item?.media?.type === "image" && item.media.url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -309,7 +743,11 @@ export function ClosestGameplayPanel({
           />
         ) : null}
         {!phone && item?.media?.type === "audio" && item.media.url ? (
-          <MarhalaQuestionAudio url={item.media.url} />
+          voiceMimicQuestion ? (
+            <VoiceMimicReferenceAudio url={item.media.url} stopped={revealed} />
+          ) : (
+            <MarhalaQuestionAudio url={item.media.url} />
+          )
         ) : null}
         {/* The room reads the question off the shared screen. The phone keeps one
             quiet line of it so a player typing a number still knows what they are
@@ -326,17 +764,40 @@ export function ClosestGameplayPanel({
           </BidiText>
         </h2>
 
+        {!phone &&
+          voiceMimicQuestion &&
+          !revealed &&
+          item?.slider?.targetTranscript && (
+            <div
+              data-testid="closest-voice-mimic-transcript"
+              className="mx-auto max-w-2xl rounded-[18px] border-2 border-dashed border-brand-dash bg-white px-5 py-3 text-center"
+            >
+              <p className="text-xs font-bold text-brand-slate">
+                الجملة المطلوبة
+              </p>
+              <p className="mt-1 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
+                <BidiText>{`«${item.slider.targetTranscript}»`}</BidiText>
+              </p>
+            </div>
+          )}
+
         {!revealed && !phone && (
           <TeamStatusRow data-testid="closest-submission-status">
             {teams.map((teamId) => (
               <TeamStatusCard
                 key={teamId}
-                role="يقدّر"
+                role={voiceMimicQuestion ? "يقلّد الصوت" : "يقدّر"}
                 name={teamName(teamId)}
                 dotClass={teamIdentityOf(teamId, snapshot?.teams ?? []).dot}
                 done={Boolean(submitted[teamId])}
-                doneLabel="ثبّتوا تقديرهم"
-                pendingLabel={`ننتظر ${nameOf(assigned[teamId])}…`}
+                doneLabel={
+                  voiceMimicQuestion ? "أرسل التقليد" : "ثبّتوا تقديرهم"
+                }
+                pendingLabel={
+                  voiceMimicQuestion
+                    ? `يسجّل ${nameOf(assigned[teamId])}…`
+                    : `ننتظر ${nameOf(assigned[teamId])}…`
+                }
               />
             ))}
           </TeamStatusRow>
@@ -348,7 +809,33 @@ export function ClosestGameplayPanel({
             holderName={nameOf(assigned[actorTeamId] ?? "")}
             testId="closest-phone-watching"
           >
-          {phone ? (
+          {voiceMimicQuestion ? (
+            <div
+              className={
+                phone
+                  ? "flex min-h-0 flex-1 flex-col"
+                  : "mx-auto flex w-full max-w-md flex-col"
+              }
+              data-testid="closest-answer-controls"
+            >
+              <VoiceMimicRecorder
+                key={`${runtime.runtimeId}:${round?.id ?? "round"}:${item?.id ?? itemIndex}`}
+                clipKind={item?.slider?.clipKind ?? "speech"}
+                maxRecordSeconds={item?.slider?.maxRecordSeconds}
+                targetTranscript={item?.slider?.targetTranscript}
+                referenceAudioUrl={
+                  item?.media?.type === "audio" && item.media.url
+                    ? getMediaUrl(item.media.url)
+                    : null
+                }
+                remainingMs={remainingMs}
+                disabled={!canAnswer}
+                submitting={sending}
+                errorMessage={voiceError}
+                onSubmit={submitVoiceMimic}
+              />
+            </div>
+          ) : phone ? (
             // The controller: the number is the whole screen, and the send button
             // sits under a thumb. Nothing competes with either.
             <div
@@ -589,7 +1076,7 @@ export function ClosestGameplayPanel({
             }
             data-testid="closest-phone-status"
           >
-            {phone && ownSubmitted && (
+            {phone && effectiveOwnSubmitted && (
               <span
                 aria-hidden
                 className="grid size-14 place-items-center rounded-full border border-brand-gold/40 bg-brand-gold/10"
@@ -597,32 +1084,48 @@ export function ClosestGameplayPanel({
                 <Check className="size-7 text-brand-gold" />
               </span>
             )}
-            {phone && ownSubmittedValue !== undefined && item?.slider && (
-              <div className="w-full max-w-sm space-y-2 rounded-[var(--radius)] bg-[#fff6df] p-4 text-[#10253f]">
-                {item.slider.mode === "numeric-range" && (
-                  <p className="akwaan-numeral text-center text-h3 font-black">
+            {phone &&
+              ownSubmittedValue !== undefined &&
+              item?.slider &&
+              (voiceMimicQuestion ? (
+                <div className="w-full max-w-sm space-y-2 rounded-[var(--radius)] border-2 border-[hsl(var(--brand-navy))] bg-[#fff6df] p-4 text-[#10253f]">
+                  <p className="akwaan-numeral text-center text-h2 font-black">
                     {formatValue(ownSubmittedValue)}
                   </p>
-                )}
-                <div
-                  className="relative h-3 rounded-full bg-[#10253f]/20"
-                  style={colourQuestion ? { background: HUE_TRACK } : undefined}
-                >
-                  <span
-                    className="absolute top-1/2 size-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-brand-gold/60 bg-[#10253f] shadow-sm"
-                    style={{
-                      left: `${((ownSubmittedValue - item.slider.min) / (item.slider.max - item.slider.min)) * 100}%`,
-                      ...(colourQuestion
-                        ? {
-                            background: hueColour(ownSubmittedValue),
-                            borderColor: "#ffffff",
-                          }
-                        : {}),
-                    }}
-                  />
+                  {localVoiceSubmitted?.commentAr && (
+                    <p className="text-center text-small font-bold text-brand-plum">
+                      {localVoiceSubmitted.commentAr}
+                    </p>
+                  )}
                 </div>
-              </div>
-            )}
+              ) : (
+                <div className="w-full max-w-sm space-y-2 rounded-[var(--radius)] bg-[#fff6df] p-4 text-[#10253f]">
+                  {item.slider.mode === "numeric-range" && (
+                    <p className="akwaan-numeral text-center text-h3 font-black">
+                      {formatValue(ownSubmittedValue)}
+                    </p>
+                  )}
+                  <div
+                    className="relative h-3 rounded-full bg-[#10253f]/20"
+                    style={
+                      colourQuestion ? { background: HUE_TRACK } : undefined
+                    }
+                  >
+                    <span
+                      className="absolute top-1/2 size-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-brand-gold/60 bg-[#10253f] shadow-sm"
+                      style={{
+                        left: `${((ownSubmittedValue - item.slider.min) / (item.slider.max - item.slider.min)) * 100}%`,
+                        ...(colourQuestion
+                          ? {
+                              background: hueColour(ownSubmittedValue),
+                              borderColor: "#ffffff",
+                            }
+                          : {}),
+                      }}
+                    />
+                  </div>
+                </div>
+              ))}
             <p
               className={
                 phone
@@ -630,15 +1133,19 @@ export function ClosestGameplayPanel({
                   : "rounded-[var(--radius)] bg-muted p-4 text-center font-bold text-muted-foreground"
               }
             >
-              {ownSubmitted
+              {effectiveOwnSubmitted
                 ? phone
-                  ? item?.slider
-                    ? "تم تأكيد إجابتكم"
-                    : "تم إرسال إجابتكم"
+                  ? voiceMimicQuestion
+                    ? "تم إرسال تقليدكم"
+                    : item?.slider
+                      ? "تم تأكيد إجابتكم"
+                      : "تم إرسال إجابتكم"
                   : "انرسلت إجابتكم. ننتظر الفريق الثاني…"
-                : `${nameOf(assigned[actorTeamId])} يرسل إجابة الفريق`}
+                : voiceMimicQuestion
+                  ? `${nameOf(assigned[actorTeamId])} يسجّل تقليد الفريق`
+                  : `${nameOf(assigned[actorTeamId])} يرسل إجابة الفريق`}
             </p>
-            {phone && ownSubmitted && (
+            {phone && effectiveOwnSubmitted && (
               <p className="text-small font-bold text-muted-foreground">
                 بانتظار الفريق الثاني…
               </p>
@@ -657,9 +1164,11 @@ export function ClosestGameplayPanel({
             <p className="text-small font-black text-muted-foreground">
               {colourQuestion
                 ? "اللون الصحيح"
-                : item?.slider?.mode === "between-anchors"
-                  ? "الموضع المرجعي"
-                  : "الإجابة الصحيحة"}
+                : voiceMimicQuestion
+                  ? "نتيجة تقليد الصوت"
+                  : item?.slider?.mode === "between-anchors"
+                    ? "الموضع المرجعي"
+                    : "الإجابة الصحيحة"}
             </p>
             {colourQuestion ? (
               <span
@@ -671,19 +1180,37 @@ export function ClosestGameplayPanel({
               />
             ) : (
               <p className="akwaan-numeral text-display font-black text-foreground">
-                {item?.slider?.mode === "between-anchors"
-                  ? "على المقياس"
-                  : item?.slider
-                    ? formatValue(result.correctValue)
-                    : result.correctValue}
+                {voiceMimicQuestion
+                  ? actorTeamId && typeof result.answers[actorTeamId] === "number"
+                    ? formatValue(result.answers[actorTeamId]!)
+                    : formatValue(result.correctValue)
+                  : item?.slider?.mode === "between-anchors"
+                    ? "على المقياس"
+                    : item?.slider
+                      ? formatValue(result.correctValue)
+                      : result.correctValue}
               </p>
             )}
+            {voiceMimicQuestion &&
+              actorTeamId &&
+              result.voiceComments?.[actorTeamId] && (
+                <p
+                  data-testid={`closest-phone-voice-comment-${actorTeamId}`}
+                  className="max-w-xs rounded-[14px] border-2 border-dashed border-brand-dash bg-white px-3 py-1.5 text-small font-bold text-brand-plum"
+                >
+                  {result.voiceComments[actorTeamId]}
+                </p>
+              )}
             <p className="text-body font-black text-foreground">
               {result.tie
                 ? "تعادل"
                 : result.decidedBy === "first-answer"
-                  ? `نفس المسافة، و${teamName(result.winnerTeamId!)} جاوب أسرع`
-                  : `${teamName(result.winnerTeamId!)} كان الأقرب`}
+                  ? voiceMimicQuestion
+                    ? `نفس النسبة، و${teamName(result.winnerTeamId!)} أرسل أسرع`
+                    : `نفس المسافة، و${teamName(result.winnerTeamId!)} جاوب أسرع`
+                  : voiceMimicQuestion
+                    ? `${teamName(result.winnerTeamId!)} كان الأقرب في التقليد`
+                    : `${teamName(result.winnerTeamId!)} كان الأقرب`}
             </p>
             <p className="text-small font-bold text-muted-foreground">
               التفاصيل على الشاشة.
@@ -696,13 +1223,25 @@ export function ClosestGameplayPanel({
             className="akwaan-rise space-y-4 text-center"
             data-testid="closest-item-reveal"
           >
+            {voiceMimicQuestion && (
+              <audio
+                ref={revealAudioRef}
+                onEnded={handleRevealAudioEnded}
+                onError={() => {
+                  revealQueueRef.current = [];
+                  setPlayingRevealTeamId(null);
+                }}
+              />
+            )}
             <div className="rounded-[var(--radius)] bg-primary px-5 py-4 text-primary-foreground">
               <p className="text-small font-bold opacity-80">
                 {colourQuestion
                   ? "اللون الصحيح"
-                  : item?.slider?.mode === "between-anchors"
-                    ? "الموضع المرجعي"
-                    : "الإجابة الصحيحة"}
+                  : voiceMimicQuestion
+                    ? "التطابق الكامل"
+                    : item?.slider?.mode === "between-anchors"
+                      ? "الموضع المرجعي"
+                      : "الإجابة الصحيحة"}
               </p>
               {colourQuestion ? (
                 <span
@@ -716,7 +1255,7 @@ export function ClosestGameplayPanel({
                 <p className="akwaan-numeral text-h2 font-black">
                   {item?.slider?.mode === "between-anchors"
                     ? "على المقياس"
-                    : item?.slider
+                    : item?.slider || voiceMimicQuestion
                       ? formatValue(result.correctValue)
                       : result.correctValue}
                 </p>
@@ -729,9 +1268,41 @@ export function ClosestGameplayPanel({
               {result.tie
                 ? "الجولة تعادل"
                 : result.decidedBy === "first-answer"
-                  ? `نفس المسافة! بس ${teamName(result.winnerTeamId!)} جاوب أسرع`
-                  : `${teamName(result.winnerTeamId!)} كان الأقرب!`}
+                  ? voiceMimicQuestion
+                    ? `نفس النسبة! بس ${teamName(result.winnerTeamId!)} أرسل أسرع`
+                    : `نفس المسافة! بس ${teamName(result.winnerTeamId!)} جاوب أسرع`
+                  : voiceMimicQuestion
+                    ? `${teamName(result.winnerTeamId!)} كان الأقرب في التقليد!`
+                    : `${teamName(result.winnerTeamId!)} كان الأقرب!`}
             </p>
+            {voiceMimicQuestion &&
+              teams.some((teamId) => Boolean(result.voiceClips?.[teamId])) && (
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <Button
+                    type="button"
+                    size="sm"
+                    disabled={
+                      revealClipsLoading ||
+                      teams.every((teamId) => !revealClipUrls[teamId])
+                    }
+                    onClick={playBothRevealClips}
+                    data-testid="closest-voice-play-both"
+                    className="inline-flex items-center gap-2 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 font-display text-body font-extrabold text-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))] hover:bg-[hsl(var(--brand-gold))]/90"
+                  >
+                    {playingRevealTeamId !== null ? (
+                      <>
+                        <Pause className="size-4" aria-hidden />
+                        إيقاف التشغيل
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="size-4" aria-hidden />
+                        اسمع تقليد الفريقين
+                      </>
+                    )}
+                  </Button>
+                </div>
+              )}
             {item?.slider && (
               <div
                 className="rounded-[var(--radius)] border bg-[#fff6df] px-6 py-8 text-[#10253f]"
@@ -793,12 +1364,14 @@ export function ClosestGameplayPanel({
                   )}
                 >
                   <span>
-                    {item.slider.mode === "numeric-range"
+                    {item.slider.mode === "numeric-range" ||
+                    item.slider.mode === CLOSEST_VOICE_MIMIC_MODE
                       ? formatValue(item.slider.min)
                       : item.slider.leftAnchor}
                   </span>
                   <span>
-                    {item.slider.mode === "numeric-range"
+                    {item.slider.mode === "numeric-range" ||
+                    item.slider.mode === CLOSEST_VOICE_MIMIC_MODE
                       ? formatValue(item.slider.max)
                       : item.slider.rightAnchor}
                   </span>
@@ -808,6 +1381,11 @@ export function ClosestGameplayPanel({
             <div className="grid gap-3 sm:grid-cols-2">
               {teams.map((teamId) => {
                 const identity = teamIdentityOf(teamId, snapshot?.teams ?? []);
+                const voiceComment = result.voiceComments?.[teamId];
+                const hasClip = Boolean(result.voiceClips?.[teamId]);
+                const clipUrl = revealClipUrls[teamId];
+                const clipFailed = Boolean(revealClipFailed[teamId]);
+                const isThisTeamPlaying = playingRevealTeamId === teamId;
                 return (
                   <div
                     key={teamId}
@@ -852,21 +1430,70 @@ export function ClosestGameplayPanel({
                         />
                       ) : item?.slider?.mode === "between-anchors" ? (
                         "موضع الفريق"
-                      ) : item?.slider ? (
+                      ) : item?.slider || voiceMimicQuestion ? (
                         formatValue(result.answers[teamId])
                       ) : (
                         result.answers[teamId]
                       )}
                     </p>
-                    <p className="text-small font-bold text-brand-plum">
-                      {item?.slider?.mode === "between-anchors"
-                        ? "على المقياس المشترك"
-                        : result.distances[teamId] === null
-                          ? "لم تُرسل إجابة"
-                          : colourQuestion
-                            ? `بفارق ${Math.round(result.distances[teamId]!)} درجة لون`
-                            : `بفارق ${item?.slider ? formatValue(result.distances[teamId]!) : result.distances[teamId]}`}
-                    </p>
+                    {voiceMimicQuestion ? (
+                      <div className="mt-2 flex flex-col items-center gap-2">
+                        {voiceComment ? (
+                          <p
+                            data-testid={`closest-voice-comment-${teamId}`}
+                            className="rounded-[12px] border-2 border-dashed border-brand-dash bg-white/85 px-3 py-1.5 text-small font-bold text-brand-plum"
+                          >
+                            {voiceComment}
+                          </p>
+                        ) : (
+                          <p className="text-small font-bold text-brand-plum">
+                            {result.answers[teamId] === null
+                              ? "لم يُرسل تقليد"
+                              : `نسبة التطابق ${formatValue(result.answers[teamId]!)}`}
+                          </p>
+                        )}
+                        {hasClip && (
+                          <button
+                            type="button"
+                            disabled={!clipUrl || revealClipsLoading}
+                            onClick={() =>
+                              isThisTeamPlaying
+                                ? stopRevealAudio()
+                                : playRevealClipForTeam(teamId)
+                            }
+                            data-testid={`closest-voice-play-${teamId}`}
+                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-3.5 text-small font-extrabold text-[hsl(var(--brand-navy))] transition-colors active:bg-brand-lavender disabled:opacity-50"
+                          >
+                            {isThisTeamPlaying ? (
+                              <>
+                                <Pause className="size-3.5" aria-hidden />
+                                إيقاف
+                              </>
+                            ) : (
+                              <>
+                                <Play className="size-3.5" aria-hidden />
+                                اسمع تقليد {teamName(teamId)}
+                              </>
+                            )}
+                          </button>
+                        )}
+                        {hasClip && clipFailed && (
+                          <p className="text-xs font-semibold text-brand-slate">
+                            التسجيل غير متاح
+                          </p>
+                        )}
+                      </div>
+                    ) : (
+                      <p className="text-small font-bold text-brand-plum">
+                        {item?.slider?.mode === "between-anchors"
+                          ? "على المقياس المشترك"
+                          : result.distances[teamId] === null
+                            ? "لم تُرسل إجابة"
+                            : colourQuestion
+                              ? `بفارق ${Math.round(result.distances[teamId]!)} درجة لون`
+                              : `بفارق ${item?.slider ? formatValue(result.distances[teamId]!) : result.distances[teamId]}`}
+                      </p>
+                    )}
                   </div>
                 );
               })}

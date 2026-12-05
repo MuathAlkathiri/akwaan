@@ -18,10 +18,12 @@ export interface PreviewRyoRecapItem {
 
 export interface PreviewClosestRecapItem {
   correctValue: number;
+  sliderMode?: "colour-hue" | "voice-mimic";
   answers: Record<string, number | null>;
   distances: Record<string, number | null>;
   winnerTeamId: string | null;
   tie: boolean;
+  voiceComments?: Record<string, string | null>;
 }
 
 export interface PreviewBombRecapItem {
@@ -82,7 +84,7 @@ const tutorialMediaUrl = (url?: string) =>
     : (url ?? null);
 
 interface ClosestSliderSpec {
-  mode: "numeric-range" | "between-anchors" | "colour-hue";
+  mode: "numeric-range" | "between-anchors" | "colour-hue" | "voice-mimic";
   min: number;
   max: number;
   step?: number;
@@ -90,6 +92,9 @@ interface ClosestSliderSpec {
   displayFormat?: "number" | "calendar-year";
   leftAnchor?: string;
   rightAnchor?: string;
+  clipKind?: "speech" | "sound-effect";
+  maxRecordSeconds?: number;
+  targetTranscript?: string;
 }
 
 const NICE_STEP_BASES = [1, 5, 10] as const;
@@ -304,6 +309,12 @@ function buildChallengeResult(
     case "closest": {
       const customItems = example.previewRecapItems as
         PreviewClosestRecapItem[] | undefined;
+      const derivedSlider = deriveClosestSlider(example);
+      const sliderMode =
+        derivedSlider.mode === "colour-hue" ||
+        derivedSlider.mode === "voice-mimic"
+          ? derivedSlider.mode
+          : undefined;
       const singleWinner = example.outcome.tie
         ? null
         : example.outcome.winnerTeam;
@@ -315,6 +326,7 @@ function buildChallengeResult(
               {
                 itemIndex: 0,
                 correctValue: example.correctValue,
+                ...(sliderMode ? { sliderMode } : {}),
                 answers: {
                   [a]: example.teamAEstimate,
                   [b]: example.teamBEstimate,
@@ -848,6 +860,10 @@ export function sceneProjection(
     case "closest": {
       const { outcome } = example;
       const slider = deriveClosestSlider(example);
+      const sliderMode =
+        slider.mode === "colour-hue" || slider.mode === "voice-mimic"
+          ? slider.mode
+          : undefined;
       Object.assign(state, {
         phase: step ? "revealed" : "collecting",
         currentItemJson: json({
@@ -861,6 +877,7 @@ export function sceneProjection(
         revealedResultJson: step
           ? json({
               correctValue: example.correctValue,
+              ...(sliderMode ? { sliderMode } : {}),
               answers: {
                 [a]: example.teamAEstimate,
                 [b]: example.teamBEstimate,

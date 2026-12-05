@@ -560,6 +560,163 @@ describe('ContentItemCompatibilityPolicy (roadmap 12-15)', () => {
       });
     });
 
+    describe('voice-mimic («تقليد الصوت»)', () => {
+      const audioClip = {
+        type: ContentMediaType.AUDIO,
+        assets: [{ url: 'https://cdn/voice-clip.mp3' }],
+      };
+      const voiceItem = (
+        slider: Record<string, unknown> = {},
+        overrides: Record<string, unknown> = {},
+      ) =>
+        contentItem({
+          compatibleChallengeTypeIds: ['closest'],
+          answerPayload: {
+            mode: ChallengeAnswerMode.CLOSEST,
+            correctValue: 100,
+          } as const,
+          media: audioClip,
+          mechanicPayload: {
+            closestSlider: {
+              mode: 'voice-mimic',
+              min: 0,
+              max: 100,
+              clipKind: 'speech',
+              ...slider,
+            },
+          },
+          ...overrides,
+        });
+      const voiceCodes = (item: ReturnType<typeof voiceItem>) =>
+        codes({
+          item,
+          challengeTypes: typeMap(closest),
+          authoring: { isNewItem: true },
+        });
+
+      it('accepts valid speech and sound-effect items with audio media', () => {
+        expect(voiceCodes(voiceItem())).toEqual([]);
+        expect(
+          voiceCodes(
+            voiceItem({
+              clipKind: 'speech',
+              step: 1,
+              maxRecordSeconds: 8,
+              targetTranscript: 'يا هلا والله',
+            }),
+          ),
+        ).toEqual([]);
+        expect(
+          voiceCodes(
+            voiceItem({
+              clipKind: 'sound-effect',
+              maxRecordSeconds: 3,
+            }),
+          ),
+        ).toEqual([]);
+        expect(
+          voiceCodes(
+            voiceItem({
+              clipKind: 'sound-effect',
+              maxRecordSeconds: 10,
+            }),
+          ),
+        ).toEqual([]);
+      });
+
+      it.each([
+        { min: 10, max: 100 },
+        { min: 0, max: 90 },
+        { min: 0, max: 360 },
+      ])('refuses a non-0..100 range %p', (rangeOverride) => {
+        expect(voiceCodes(voiceItem(rangeOverride))).toContain(
+          'CLOSEST_VOICE_RANGE_INVALID',
+        );
+      });
+
+      it.each([0, 50, 99])(
+        'refuses correctValue %p when target must be 100',
+        (correctValue) => {
+          expect(
+            voiceCodes(
+              voiceItem(
+                {},
+                {
+                  answerPayload: {
+                    mode: ChallengeAnswerMode.CLOSEST,
+                    correctValue,
+                  } as const,
+                },
+              ),
+            ),
+          ).toContain('CLOSEST_VOICE_TARGET_INVALID');
+        },
+      );
+
+      it.each([undefined, '', 'music', 'voice', 123])(
+        'refuses invalid clipKind %p',
+        (clipKind) => {
+          expect(voiceCodes(voiceItem({ clipKind }))).toContain(
+            'CLOSEST_VOICE_CLIP_KIND_INVALID',
+          );
+        },
+      );
+
+      it.each([0, 2, 11, 4.5, '8'])(
+        'refuses invalid maxRecordSeconds %p',
+        (maxRecordSeconds) => {
+          expect(voiceCodes(voiceItem({ maxRecordSeconds }))).toContain(
+            'CLOSEST_VOICE_RECORD_SECONDS_INVALID',
+          );
+        },
+      );
+
+      it('refuses missing, non-audio, or empty audio media', () => {
+        expect(voiceCodes(voiceItem({}, { media: undefined }))).toContain(
+          'CLOSEST_VOICE_AUDIO_REQUIRED',
+        );
+        expect(
+          voiceCodes(
+            voiceItem(
+              {},
+              {
+                media: {
+                  type: ContentMediaType.IMAGE,
+                  assets: [{ url: 'https://cdn/pic.webp' }],
+                },
+              },
+            ),
+          ),
+        ).toContain('CLOSEST_VOICE_AUDIO_REQUIRED');
+        expect(
+          voiceCodes(
+            voiceItem(
+              {},
+              {
+                media: {
+                  type: ContentMediaType.AUDIO,
+                  assets: [],
+                },
+              },
+            ),
+          ),
+        ).toContain('CLOSEST_VOICE_AUDIO_REQUIRED');
+        expect(
+          voiceCodes(
+            voiceItem(
+              {},
+              {
+                media: {
+                  type: ContentMediaType.AUDIO,
+                  assets: [{ url: '   ' }],
+                },
+              },
+            ),
+          ),
+        ).toContain('CLOSEST_VOICE_AUDIO_REQUIRED');
+      });
+    });
+
     /**
      * The whole point of the rule being an authoring rule: content written
      * before the slider existed is still correct content, and asking to edit its

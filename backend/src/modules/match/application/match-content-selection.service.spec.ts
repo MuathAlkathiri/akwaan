@@ -13,6 +13,8 @@ import {
 } from './content-exposure.service';
 import { isMovingXoPlayableItem } from './moving-xo-content.policy';
 import { ODD_PIECE_LAUNCHER_REQUIREMENTS } from './odd-piece-challenge.launcher';
+import { ClosestChallengeLauncher } from './closest-challenge.launcher';
+import { CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE } from '../../world-content/domain/world-content.types';
 
 const ANIME = 'world-anime';
 const MATCH_ID = 'match-1';
@@ -949,5 +951,92 @@ describe('Moving XO usable inventory gate', () => {
     await expect(gate([...usable, ...noise])).rejects.toBeInstanceOf(
       MatchDomainError,
     );
+  });
+});
+
+describe('maxMatchingItems — Closest voice-mimic cap (D-129)', () => {
+  const closestLauncher = new ClosestChallengeLauncher(
+    {} as never,
+    {} as never,
+    {} as never,
+  );
+  const voiceItem = (id: string, scopeId: string): FakeItem =>
+    item(id, scopeId, {
+      answerPayload: { mode: ChallengeAnswerMode.CLOSEST },
+      mechanicPayload: {
+        closestSlider: {
+          mode: 'voice-mimic',
+          min: 0,
+          max: 100,
+          clipKind: 'speech',
+        },
+      },
+    });
+  const numericClosestItem = (id: string, scopeId: string): FakeItem =>
+    item(id, scopeId, {
+      answerPayload: { mode: ChallengeAnswerMode.CLOSEST },
+      mechanicPayload: {
+        closestSlider: {
+          mode: 'numeric-range',
+          min: 0,
+          max: 100,
+          step: 5,
+        },
+      },
+    });
+
+  it('picks at most 1 voice-mimic item and fills the rest with numeric items across any seed', async () => {
+    const pool = [
+      voiceItem('voice-1', 's0'),
+      voiceItem('voice-2', 's1'),
+      voiceItem('voice-3', 's2'),
+      numericClosestItem('num-1', 's0'),
+      numericClosestItem('num-2', 's3'),
+    ];
+
+    for (let index = 0; index < 25; index += 1) {
+      const selected = await select(pool, {
+        matchId: `match-voice-${index}`,
+        requirements: closestLauncher.launchRequirements,
+      }).result;
+
+      expect(selected).toHaveLength(3);
+      expect(new Set(selected).size).toBe(3);
+      const voiceSelected = selected.filter((id) => id.startsWith('voice-'));
+      const numericSelected = selected.filter((id) => id.startsWith('num-'));
+      expect(voiceSelected.length).toBeLessThanOrEqual(
+        CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE,
+      );
+      expect(voiceSelected.length).toBe(1);
+      expect(numericSelected.sort()).toEqual(['num-1', 'num-2']);
+    }
+  });
+
+  it('fails cleanly when non-voice items are insufficient to satisfy the cap', async () => {
+    const pool = [
+      voiceItem('voice-1', 's0'),
+      voiceItem('voice-2', 's1'),
+      voiceItem('voice-3', 's2'),
+      numericClosestItem('num-1', 's3'),
+    ];
+
+    await expect(
+      select(pool, { requirements: closestLauncher.launchRequirements }).result,
+    ).rejects.toMatchObject({
+      response: { code: 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT' },
+    });
+  });
+
+  it('still selects 3 normal Closest items when no voice-mimic items are in the pool', async () => {
+    const pool = [
+      numericClosestItem('num-1', 's0'),
+      numericClosestItem('num-2', 's1'),
+      numericClosestItem('num-3', 's2'),
+    ];
+
+    const selected = await select(pool, {
+      requirements: closestLauncher.launchRequirements,
+    }).result;
+    expect(selected.sort()).toEqual(['num-1', 'num-2', 'num-3']);
   });
 });

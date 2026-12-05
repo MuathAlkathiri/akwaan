@@ -1,4 +1,5 @@
 import apiClient from "@/lib/api/client";
+import { authStorage } from "@/features/auth/storage/auth-storage";
 import type {
   LiveSessionJoinAccess,
   LiveSessionJoinMetadata,
@@ -264,4 +265,130 @@ export async function getLiveSession(
     `/live-game-sessions/${sessionId}`,
   );
   return response.data;
+}
+
+export interface ClosestVoiceMimicSubmitInput {
+  roundId: string;
+  audioBase64?: string;
+  mimeType?: string;
+  durationMs?: number;
+  assignmentSequence?: number;
+  skip?: boolean;
+}
+
+export interface ClosestVoiceMimicSubmitResponse {
+  score: number;
+  commentAr: string;
+  judgeSource: "ai" | "dsp-fallback";
+  clipId?: string | null;
+}
+
+const PARTICIPANT_CREDENTIAL_PREFIXES = [
+  "akwaan.live-participant.",
+  "lammah.live-participant.",
+] as const;
+
+/**
+ * Finds the active participant Bearer credential stored for `sessionId` on this
+ * device, checking localStorage first and sessionStorage second.
+ */
+export function findParticipantCredentialForSession(
+  sessionId: string,
+): string | undefined {
+  if (typeof window === "undefined" || !sessionId) return undefined;
+  const stores: Array<Storage | undefined> = [
+    window.localStorage,
+    window.sessionStorage,
+  ];
+  for (const store of stores) {
+    if (!store) continue;
+    for (let i = 0; i < store.length; i += 1) {
+      const storageKey = store.key(i);
+      if (
+        !storageKey ||
+        !PARTICIPANT_CREDENTIAL_PREFIXES.some((prefix) =>
+          storageKey.startsWith(prefix),
+        )
+      ) {
+        continue;
+      }
+      const raw = store.getItem(storageKey);
+      if (!raw) continue;
+      try {
+        const parsed = JSON.parse(raw) as Partial<ParticipantCredential>;
+        if (
+          parsed.sessionId === sessionId &&
+          typeof parsed.credential === "string" &&
+          parsed.credential.length > 0 &&
+          (!parsed.credentialExpiresAt ||
+            Date.parse(parsed.credentialExpiresAt) > Date.now())
+        ) {
+          return parsed.credential;
+        }
+      } catch {
+        // Ignore malformed entries.
+      }
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Resolves the appropriate Bearer token for live-session voice-mimic endpoints:
+ * participant credential on phones, host JWT on the shared screen.
+ */
+export function resolveLiveSessionAuthToken(
+  sessionId: string,
+  preferParticipant: boolean,
+): string | undefined {
+  const participantToken = findParticipantCredentialForSession(sessionId);
+  const hostToken = authStorage.getToken() ?? undefined;
+  return preferParticipant
+    ? (participantToken ?? hostToken)
+    : (hostToken ?? participantToken);
+}
+
+/**
+ * Submits a team's «تقليد الصوت» recording (or skip fallback) for AI / DSP
+ * judging and authoritative score commit.
+ */
+export async function submitClosestVoiceMimic(
+  sessionId: string,
+  credential: string,
+  body: ClosestVoiceMimicSubmitInput,
+): Promise<ClosestVoiceMimicSubmitResponse> {
+  const response = await apiClient.post<ClosestVoiceMimicSubmitResponse>(
+    `/live-game-sessions/${sessionId}/closest/voice-mimic`,
+    body,
+    {
+      headers: {
+        Authorization: `Bearer ${credential}`,
+        "Content-Type": "application/json",
+      },
+      skipAuthRedirect: true,
+    },
+  );
+  return response.data;
+}
+
+/**
+ * Fetches an ephemeral reveal audio clip with Bearer authentication and returns
+ * a browser ObjectURL. Callers MUST revoke the returned URL on unmount/cleanup.
+ */
+export async function fetchVoiceMimicClipBlobUrl(
+  sessionId: string,
+  clipId: string,
+  authToken?: string,
+): Promise<string> {
+  const response = await apiClient.get<Blob>(
+    `/live-game-sessions/${sessionId}/closest/voice-mimic-clips/${encodeURIComponent(clipId)}`,
+    {
+      responseType: "blob",
+      ...(authToken
+        ? { headers: { Authorization: `Bearer ${authToken}` } }
+        : {}),
+      skipAuthRedirect: true,
+    },
+  );
+  return URL.createObjectURL(response.data);
 }

@@ -1041,6 +1041,20 @@ whole file into a prompt.
 
 ---
 
+### D-129 · مين أقرب بالصوت (voice-mimic): تقليد صوتي متزامن في كل العوالم
+
+- date: 2026-12-06
+- provenance: owner, chat (Closest `voice-mimic` feature design approval)
+- applies: world=*; scope=*; mechanic=closest; family=*
+- type: hard-rule
+- status: active
+- enforced: `ContentItemCompatibilityPolicy` (`CLOSEST_VOICE_*`), `MatchContentSelector` (`maxMatchingItems`), `ClosestChallengeLauncher`, Closest gameplay runtime
+- decision: وضع «تقليد الصوت» (`voice-mimic`) مفعّل داخل تحدي «مين أقرب» في كل العوالم، ويُعد استثناءً صريحًا من قاعدة السلايدر فقط (D-050) إلى جانب «تذكّر اللون» (`colour-hue`). يشتغل مقطع صوتي مرجعي، ويسجّل اللاعب المكلّف (الكابتن/صاحب الدور) في كل فريق **بالتزامن** خلال **20 ثانية** وبحد أقصى **2 محاولات** (مدة التسجيل `maxRecordSeconds` بين 3 و10 ثوانٍ، افتراضيًا 8). النطاق ثابت `0..100` و`correctValue: 100` والأقرب إلى 100 يفوز. نوع المقطع `clipKind` يحدد التقييم: في `'speech'` الوزن 60% للنبرة والأداء و40% للكلمات (`targetTranscript` اختياري)، وفي `'sound-effect'` الوزن 100% للنبرة والطاقة والإيقاع. **الحد الأقصى 1 سؤال `voice-mimic` فقط من أصل 3 أسئلة** في تحدي «مين أقرب» الواحد. التسجيلات الصوتية مؤقتة (ephemeral) ولا تُحفظ دائمًا، ويُقيَّم الأداء عبر `OPENROUTER_API_KEY` ثم `GEMINI_API_KEY` مع fallback تحليلي (DSP).
+- rationale: تنويع حيّ وممتع في «مين أقرب» يعمل عبر كل العوالم مع الحفاظ على هوية السلايدر كأصل للتحدي عبر سقف سؤال صوتي واحد لكل جولة من 3 أسئلة.
+- note: استثناء صريح لـD-050 إلى جانب `colour-hue`، ولا يلغي D-050 لأسئلة التقدير الرقمي. يشترط إرفاق وسائط صوتية مرجعية صالحة (`media.type = 'audio'`).
+
+---
+
 ## Open questions for the owner
 
 Collected by `python3 decisions.py --status open,conflict`. As of v2 (2026-12-03): none open. Decisions whose enforcement lags the repo are listed in `ai/content-skills/FOLLOW_UPS.md`.
