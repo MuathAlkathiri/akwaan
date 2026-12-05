@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -26,6 +27,7 @@ import {
   envelope,
   UploadedWorldContentAsset,
   worldContentAssetInterceptor,
+  worldContentAudioInterceptor,
 } from './world-content.http';
 import { CurrentUser } from '../../../common/decorators/current-user.decorator';
 import type { AuthenticatedUser } from '../../auth/auth.types';
@@ -53,6 +55,14 @@ export class ContentItemsController {
   uploadAsset(@UploadedFile() asset?: UploadedWorldContentAsset) {
     if (!asset) throw new Error('Asset is required');
     return envelope(this.assets.uploadContentItemAsset(asset));
+  }
+
+  @Post('upload-audio')
+  @UseInterceptors(worldContentAudioInterceptor)
+  @ApiConsumes('multipart/form-data')
+  uploadAudio(@UploadedFile() asset?: UploadedWorldContentAsset) {
+    if (!asset) throw new BadRequestException('Audio file is required');
+    return envelope(this.assets.uploadContentItemAudio(asset));
   }
 
   @Get()
