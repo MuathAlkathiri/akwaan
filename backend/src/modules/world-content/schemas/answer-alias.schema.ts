@@ -1,6 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document, Types } from 'mongoose';
 import { World } from './world.schema';
+import { ANSWER_ALIAS_KINDS } from '../domain/answer-alias.policy';
 
 const ReviewedEquivalenceSchema = {
   itemIds: {
@@ -41,6 +42,18 @@ export class AnswerAlias extends Document {
 
   @Prop({ trim: true })
   note?: string;
+
+  /**
+   * Scopes the name belongs to, for Combo's answer suggestions. Absent or empty
+   * means the name applies to the whole World. Optional, so every row written
+   * before Combo autocomplete keeps meaning exactly what it meant.
+   */
+  @Prop({ type: [Types.ObjectId], default: undefined })
+  scopeIds?: Types.ObjectId[];
+
+  /** What the name names (character, place…); suggestions only mix one kind. */
+  @Prop({ type: String, enum: ANSWER_ALIAS_KINDS })
+  kind?: string;
 
   /** Human-reviewed item equivalences, bound to both authored-answer fingerprints. */
   @Prop({ type: [ReviewedEquivalenceSchema], default: [] })

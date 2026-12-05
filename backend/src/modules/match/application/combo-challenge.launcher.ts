@@ -18,6 +18,7 @@ import {
 } from '../../world-content/domain/combo-content.policy';
 import { ChallengeAnswerMode } from '../../world-content/domain/world-content.constants';
 import { MatchDomainError } from '../domain/match.errors';
+import { AnswerAliasCatalogReader } from '../persistence/answer-alias-catalog.reader';
 import {
   ChallengeLauncherRegistry,
   MatchChallengeCompletionSummary,
@@ -75,6 +76,7 @@ export class ComboChallengeLauncher
     private readonly startCombo: StartComboGameplay,
     @Inject(GAMEPLAY_RUNTIME_REPOSITORY)
     private readonly runtimes: GameplayRuntimeRepository,
+    private readonly answerLibrary: AnswerAliasCatalogReader,
   ) {}
 
   onModuleInit(): void {
@@ -109,6 +111,11 @@ export class ComboChallengeLauncher
       worldId: context.worldId,
       slotKey: context.slotKey,
       contentItemIds: context.contentItemIds,
+      // Answer autocomplete for questions whose answer is a library name. A
+      // failed or oversized read only means free text, never a failed launch.
+      answerLibrary: await this.answerLibrary.autocompleteLibrary(
+        context.worldId,
+      ),
     });
     const runtime = await this.runtimes.findBySessionId(context.sessionId);
     if (!runtime) {
