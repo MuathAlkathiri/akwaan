@@ -390,7 +390,8 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
         updatedAt: new Date(),
       });
       const runtimeScopes = [
-        scope('s-naruto', 'w-anime', 'scope-1785880972070', 'ناروتو'),
+        scope('s-naruto', 'w-anime', 'scope-1785795316988', 'ناروتو'),
+        scope('s-one-piece', 'w-anime', 'scope-1785880972070', 'ون بيس'),
         scope('s-saudi', 'w-football', 'scope-1785790461277', 'الدوري السعودي'),
         // Overwatch's runtime slug; GTA has its own Scope with slug `gta`.
         scope('s-ow', 'w-vg', 'scope-1785881026837', 'Overwatch'),
@@ -431,6 +432,11 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
       expect(scopeOf('anime', 'naruto')).toMatchObject({
         name: 'ناروتو',
         runtimeScopeId: 's-naruto',
+        runtimeTargetResolved: true,
+      });
+      expect(scopeOf('anime', 'one-piece')).toMatchObject({
+        name: 'ون بيس',
+        runtimeScopeId: 's-one-piece',
         runtimeTargetResolved: true,
       });
       expect(scopeOf('football', 'saudi-league')).toMatchObject({

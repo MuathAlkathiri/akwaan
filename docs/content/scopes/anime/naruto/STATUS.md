@@ -3,7 +3,7 @@
 - **الفرع:** `scope/anime-naruto` من `origin/staging` (`429c0388`).
 - **المهمة:** خطة عالم الأنمي (`docs/content/scopes/anime/GEMINI-PLAN.md`) — إقفال سكوب `naruto` على `staging` (بدون `combo` مؤقتًا بقرار معاذ 2026-12-05 أثناء نقاش `Autocomplete / Type-to-Pick`).
 - **البداية:** 2026-12-05 21:54 (توقيت الرياض).
-- **الحالة الحالية:** 🚧 **جاهز لتدقيق الكتالوج — متوقّف على §4.2** (السكوب غير مضاف في قاعدة بيانات `staging` + بانتظار دمج PR تنظيف الكتالوج قبل أي إنفاق).
+- **الحالة الحالية:** 🚧 **جاهز للدمج على staging** — تم تدقيق الكتالوج (§4.3) وإصلاح عكس الـ slugs في المحرك بموافقة معاذ، بانتظار دمج PR #280 ونشره قبل تشغيل الدفعات.
 - **الإنفاق حتى الآن:** `0.0000 ر.س`.
 
 ---
@@ -52,16 +52,17 @@
 
 ---
 
-## فحص قاعدة بيانات staging (§4.2)
+## فحص قاعدة بيانات staging (§4.2) واكتشاف سبب `NOT_CONFIGURED`
 
-تم الفحص بالقراءة فقط على `https://stg.playakwaan.com/admin/content-engine` بتاريخ **2026-12-05 ~21:57 (+03)** (بلا إنشاء دفعات وبلا أي إنفاق):
-- **`naruto`:** يظهر في قائمة النطاقات كـ **`⚠️ بلا اسم معروض`**، وفي جدول المخزون `؟ تعذّر العد` لكل التحديات الأربعة.
-- **نتيجة الفحص المسبق (`preflight`) لـ `naruto` / `bomb` / 20:**
-  - `HISTORICAL_INVENTORY_INCOMPLETE` — `NOT_CONFIGURED: World or Scope "anime/naruto" missing or ambiguous in database catalog; resolve inventory issues before generation.`
-  - زر «توليد 20 أسئلة» معطّل (`السياق قابل للحل لكن التسجيل محجوب`).
-- **حالة بقية سكوبات الأنمي على `staging`:**
-  - موجودة ومعرّفة بأسمائها العربية (0 أسئلة في كل تحدٍّ): `dragon-ball` (دراغون بول)، `attack-on-titan` (هجوم العمالقة)، `demon-slayer` (قاتل الشياطين)، `jujutsu-kaisen` (جوجوتسو كايسن)، `bleach` (بليتش).
-  - غير معرّف مثل ناروتو: **`one-piece`** (`⚠️ بلا اسم معروض` · `؟ تعذّر العد`).
+تم الفحص بالقراءة فقط على `https://stg.playakwaan.com/admin/content-engine` و`GET https://akwaan-api-staging.onrender.com/worlds/6a6e54159e10fe3b881da006/scopes` بتاريخ **2026-12-05 ~21:57–22:05 (+03)** (بلا إنشاء دفعات وبلا أي إنفاق):
+- **في واجهة محرك المحتوى قبل الإصلاح:** ظهر `naruto` و`one-piece` كـ **`⚠️ بلا اسم معروض`** (`؟ تعذّر العد`)، وأعاد الـ preflight:
+  `HISTORICAL_INVENTORY_INCOMPLETE` — `NOT_CONFIGURED: World or Scope "anime/naruto" missing or ambiguous in database catalog`.
+- **السبب الجذري (عطل في كود المحرك لا نقص في DB):** النطاقان موجودان ونشطان في قاعدة بيانات `staging` (`عالم الانمي` `6a6e54159e10fe3b881da006`):
+  - `ناروتو` (`6a7112f94d411d708f981a5c`): `slug = "scope-1785795316988"` (8 عناصر جاهزة)
+  - `ون بيس` (`6a72618d4c19c862fcb4c4d6`): `slug = "scope-1785880972070"` (8 عناصر جاهزة)
+  - لكن في `backend/src/modules/content-engine/application/authoring-target-aliases.ts` (وكذلك `ai/scripts/promote_approved_content.py`) كانت الـ slugs **معكوسة** بين `naruto` و`one-piece`، فاصطدم `slug` السجل بـ `name` السجل في `hasConflictingGroups` وأعاد `null` لكليهما!
+- **الإصلاح (بموافقة معاذ 22:16):** تصحيح الـ slugs في `authoring-target-aliases.ts` و`engine-job-admin.service.spec.ts` و`promote_approved_content.py`.
+- **حالة بقية سكوبات الأنمي على `staging`:** `dragon-ball`, `attack-on-titan`, `demon-slayer`, `jujutsu-kaisen`, `bleach` كلها موجودة ومعرّفة وسليمة.
 - **طابور التشغيل:** 0 دفعات قيد التشغيل (`قيد التشغيل`: لا توجد دفعات مطابقة). الرصيد المتبقي على `staging`: `16.2549 ر.س` من `25.0000 ر.س`.
 
 ---
@@ -77,9 +78,11 @@
 ## السجل
 
 - **21:54:** فتح فرع `scope/anime-naruto` من `origin/staging` (`429c0388`) وبداية الاستلام (§4.1).
-- **21:57:** فحص `staging` (§4.2) بالقراءة فقط: كُشف أن `naruto` (وكذلك `one-piece`) غير مضاف في قاعدة بيانات `staging` (`NOT_CONFIGURED` / `⚠️ بلا اسم معروض`). لم أُنشئه بنفسي (§2.6 و§4.2).
+- **21:57:** فحص `staging` (§4.2) بالقراءة فقط: ظهر `naruto` و`one-piece` كـ `⚠️ بلا اسم معروض` (`NOT_CONFIGURED`).
 - **21:57:** تدقيق الكتالوج (§4.3): إيقاف 10 عوائل غير صالحة/مكرّرة + إيقاف variant `work` في `odd-one-out` داخل `ai/.opencode/skills/worlds/anime/scopes/naruto/KNOWLEDGE.md`.
-- **21:58:** التحقق باختبارات الدومين (`cd backend && npx jest src/modules/content-engine/domain`): **54/54 suites passed · 1908/1908 tests passed** (`19.661 s`).
+- **21:58:** التحقق باختبارات الدومين (`cd backend && npx jest src/modules/content-engine/domain`): **54/54 suites passed · 1908/1908 tests passed** (`19.661 s`). فتح PR #280 (`733653c1`).
+- **22:05:** التحقق من `/worlds/6a6e54159e10fe3b881da006/scopes` كشف أن النطاقين موجودان في DB لكن الـ slugs معكوسة في `authoring-target-aliases.ts` و`promote_approved_content.py`.
+- **22:16:** بموافقة معاذ، تم تصحيح الـ slugs المعكوسة لـ `naruto` و`one-piece` في المحرك والسكربت والاختبار.
 
 ---
 
@@ -103,6 +106,5 @@
 
 ## يحتاج معاذ
 
-1. **إنشاء نطاق `naruto` (و`one-piece` بالمرة) في قاعدة بيانات `staging` (§4.2):** الإدارة ← العوالم ← عالم الأنمي ← إضافة نطاق (`naruto` / «ناروتو»، و`one-piece` / «ون بيس»). بدون هذا يبقى التوليد محجوبًا بـ `NOT_CONFIGURED`.
-2. **دمج PR هذا الفرع (تنظيف كتالوج `naruto` + `STATUS.md`) إلى `staging`** قبل تشغيل أول دفعة، حتى لا يصرف المحرك على العوائل العشر الموقوفة.
-3. **حسم قرار `combo` (`Autocomplete / Type-to-Pick`):** مؤجّل حاليًا؛ سنولّد فور جاهزية النقطتين (1) و(2) دفعات **القنبلة + اقرأ خصمك + مين أقرب** فقط (20 لكل تحدٍّ، واحدة تلو الأخرى).
+1. **مراجعة ودمج PR #280 إلى `staging`** (يحتوي تنظيف كتالوج `naruto` + إصلاح عكس الـ slugs لـ `naruto` و`one-piece` في المحرك). بمجرد دمجه ونشره على Render staging، يشتغل `naruto` و`one-piece` فورًا بدون أي تعديل في قاعدة البيانات.
+2. **حسم قرار `combo` (`Autocomplete / Type-to-Pick`):** مؤجّل حاليًا؛ سنولّد فور دمج PR #280 ونشره دفعات **القنبلة + اقرأ خصمك + مين أقرب** لـ `naruto` (20 لكل تحدٍّ، واحدة تلو الأخرى).
