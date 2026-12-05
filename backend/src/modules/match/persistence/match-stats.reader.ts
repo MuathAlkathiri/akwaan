@@ -259,6 +259,67 @@ export class MatchStatsReader {
   }
 
   /**
+   * For a page of the users list: per account, Matches played to the end and
+   * when it last started one. Owners are found through their sessions, as in
+   * `accountTotals`, but for the whole page at once.
+   */
+  async accountsTotals(
+    accountIds: string[],
+  ): Promise<Map<string, { completed: number; lastStartedAt: string | null }>> {
+    if (!accountIds.length) return new Map();
+    const sessions = await this.matches.db
+      .collection<{ sessionId: string; controllerActorId: string }>(
+        LIVE_SESSIONS,
+      )
+      .find(
+        { controllerActorId: { $in: accountIds } },
+        { projection: { _id: 0, sessionId: 1, controllerActorId: 1 } },
+      )
+      .toArray();
+    if (!sessions.length) return new Map();
+    const ownerOf = new Map(
+      sessions.map((s) => [s.sessionId, s.controllerActorId]),
+    );
+    const rows = await this.matches
+      .aggregate<{ _id: string; completed: number; last: Date | null }>([
+        { $match: { liveSessionId: { $in: [...ownerOf.keys()] } } },
+        {
+          $group: {
+            _id: '$liveSessionId',
+            completed: {
+              $sum: {
+                $cond: [{ $eq: ['$status', MatchStatus.COMPLETED] }, 1, 0],
+              },
+            },
+            last: { $max: { $ifNull: ['$startedAt', '$createdAt'] } },
+          },
+        },
+      ])
+      .exec();
+    const totals = new Map<
+      string,
+      { completed: number; lastStartedAt: string | null }
+    >();
+    for (const row of rows) {
+      const owner = ownerOf.get(row._id);
+      if (!owner) continue;
+      const current = totals.get(owner) ?? {
+        completed: 0,
+        lastStartedAt: null,
+      };
+      const last = row.last ? new Date(row.last).toISOString() : null;
+      totals.set(owner, {
+        completed: current.completed + row.completed,
+        lastStartedAt:
+          last && (!current.lastStartedAt || last > current.lastStartedAt)
+            ? last
+            : current.lastStartedAt,
+      });
+    }
+    return totals;
+  }
+
+  /**
    * The live sessions an account ran. A Match's owner is its session's
    * controller, and `controllerActorId` is indexed, so this stays cheap.
    */

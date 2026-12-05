@@ -6,16 +6,16 @@ import {
   balanceAfter,
   describeMovement,
   EMPTY_BALANCE_DRAFT,
-  filterUsers,
   isBalanceDraftDirty,
   isBalanceDraftValid,
+  lastActiveLabel,
   matchesLabel,
-  paginate,
+  paidLabel,
+  playedLabel,
   roleLabel,
   signupDate,
-  sortNewestFirst,
   toGrantNote,
-  usersSummary,
+  userFiguresLine,
 } from "./users-admin";
 
 const NOW = new Date("2026-12-04T12:00:00.000Z");
@@ -39,52 +39,50 @@ describe("the users list", () => {
     expect(roleLabel("something-new")).toBe("لاعب");
   });
 
-  it("summarises the list with what the data can actually say", () => {
+  it("says Matches and purchases in words, zero included", () => {
+    expect(playedLabel(0)).toBe("ما لعب");
+    expect(playedLabel(1)).toBe("مباراة واحدة");
+    expect(playedLabel(12)).toBe("12 مباراة");
+    expect(paidLabel(0, 0)).toBe("ما دفع");
+    expect(paidLabel(2, 3000)).toBe("2 · 30 ر.س");
+    expect(paidLabel(1, 1250)).toBe("1 · 12.5 ر.س");
+  });
+
+  it("says last activity relative to Riyadh's day within a week, then the date", () => {
+    // NOW is 15:00 in Riyadh on 4 December.
+    expect(lastActiveLabel("2026-12-04T06:00:00.000Z", NOW)).toBe("اليوم");
+    // 23:30 on 3 December in Riyadh, though it is the 3rd in UTC as well.
+    expect(lastActiveLabel("2026-12-03T20:30:00.000Z", NOW)).toBe("أمس");
+    // 00:30 on 4 December in Riyadh, still the 3rd in UTC: today.
+    expect(lastActiveLabel("2026-12-03T21:30:00.000Z", NOW)).toBe("اليوم");
+    expect(lastActiveLabel("2026-12-01T09:00:00.000Z", NOW)).toBe("قبل 3 أيام");
+    expect(lastActiveLabel("2026-11-20T09:00:00.000Z", NOW)).toBe("20 نوفمبر");
+    expect(lastActiveLabel(null, NOW)).toBe("—");
+  });
+
+  it("folds the four figures into one line for a phone", () => {
     expect(
-      usersSummary(
-        [
-          user(),
-          user({ id: "u2", createdAt: "2026-12-02T09:00:00.000Z" }),
-          user({ id: "u3", createdAt: undefined }),
-        ],
+      userFiguresLine(
+        {
+          balance: 3,
+          matches: { completed: 12 },
+          purchases: { paid: 2, paidHalalas: 3000 },
+          lastActiveAt: "2026-12-03T10:00:00.000Z",
+        },
         NOW,
       ),
-    ).toBe("3 مستخدم · 1 سجّلوا آخر 7 أيام");
-    expect(usersSummary([user()], NOW)).toBe("مستخدم واحد · 0 سجّلوا آخر 7 أيام");
-  });
-
-  it("searches name and email, ignoring case", () => {
-    const list = [
-      user(),
-      user({ id: "u2", fullName: "سارة", email: "Sara@Example.com" }),
-    ];
-    expect(filterUsers(list, "sara").map((u) => u.id)).toEqual(["u2"]);
-    expect(filterUsers(list, "سار").map((u) => u.id)).toEqual(["u2"]);
-    expect(filterUsers(list, "  ")).toHaveLength(2);
-  });
-
-  it("puts the newest signup first, and undated accounts last", () => {
-    const list = [
-      user({ id: "old", createdAt: "2026-10-01T00:00:00.000Z" }),
-      user({ id: "none", createdAt: undefined }),
-      user({ id: "new", createdAt: "2026-12-01T00:00:00.000Z" }),
-    ];
-    expect(sortNewestFirst(list).map((u) => u.id)).toEqual(["new", "old", "none"]);
-  });
-
-  it("pages the list and says where you are in it", () => {
-    const list = Array.from({ length: 45 }, (_, index) => index);
-    expect(paginate(list, 1, 20)).toMatchObject({
-      page: 1,
-      pageCount: 3,
-      label: "1 إلى 20 من 45",
-    });
-    const last = paginate(list, 3, 20);
-    expect(last.rows).toEqual([40, 41, 42, 43, 44]);
-    expect(last.label).toBe("41 إلى 45 من 45");
-    // A search that shrinks the list never leaves you on an empty page.
-    expect(paginate(list.slice(0, 5), 3, 20).page).toBe(1);
-    expect(paginate([], 1, 20)).toMatchObject({ pageCount: 1, label: null });
+    ).toBe("رصيد 3 · 12 مباراة · دفع 30\u00A0ر.س · آخر نشاط أمس");
+    expect(
+      userFiguresLine(
+        {
+          balance: 0,
+          matches: { completed: 0 },
+          purchases: { paid: 0, paidHalalas: 0 },
+          lastActiveAt: null,
+        },
+        NOW,
+      ),
+    ).toBe("رصيد 0 · ما لعب · ما دفع · آخر نشاط —");
   });
 
   it("writes the signup date in Gregorian Arabic", () => {

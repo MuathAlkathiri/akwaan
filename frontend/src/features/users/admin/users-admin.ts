@@ -1,12 +1,10 @@
-import type { User } from "@/types";
-
 /**
  * The users list and the balance drawer, as plain functions so the screen
  * stays a layout and the arithmetic can be tested on its own.
  *
- * The list endpoint returns name, email, role and signup date — nothing about
- * Matches. Balance lives in the token ledger, one account at a time, so it is
- * read when the drawer opens rather than for every row.
+ * The list comes a page at a time from `GET /admin/users`, with balance,
+ * Matches, purchases and last activity beside each account (owner,
+ * 2026-12-05). The drawer still reads the ledger itself, for the movements.
  */
 
 export const ROLE_LABEL: Record<string, string> = {
@@ -16,64 +14,63 @@ export const ROLE_LABEL: Record<string, string> = {
 
 export const roleLabel = (role: string) => ROLE_LABEL[role] ?? "لاعب";
 
+/* ------------------------------------------------------------ list columns */
+
+/** «ما لعب», «مباراة واحدة», «12 مباراة»: Matches played to the end. */
+export function playedLabel(completed: number) {
+  if (completed <= 0) return "ما لعب";
+  return completed === 1 ? "مباراة واحدة" : `${completed} مباراة`;
+}
+
+const riyals = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+
+/** «ما دفع», or how many times and how much: «2 · 30 ر.س». */
+export function paidLabel(paid: number, halalas: number) {
+  if (paid <= 0) return "ما دفع";
+  return `${paid} · ${riyals.format(halalas / 100)} ر.س`;
+}
+
+const relative = new Intl.RelativeTimeFormat("ar-u-nu-latn", { numeric: "auto" });
+const shortDate = new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", {
+  day: "numeric",
+  month: "long",
+  timeZone: "Asia/Riyadh",
+});
 const DAY = 24 * 60 * 60 * 1000;
 
-const signedUpWithin = (user: User, now: Date, days: number) => {
-  if (!user.createdAt) return false;
-  const at = new Date(user.createdAt).getTime();
-  return Number.isFinite(at) && now.getTime() - at <= days * DAY;
-};
-
-/** «19 مستخدم · 3 سجّلوا هذا الأسبوع». */
-export function usersSummary(users: User[], now: Date) {
-  const total = users.length;
-  const head = total === 1 ? "مستخدم واحد" : `${total} مستخدم`;
-  const recent = users.filter((user) => signedUpWithin(user, now, 7)).length;
-  return `${head} · ${recent} سجّلوا آخر 7 أيام`;
+/**
+ * «اليوم», «أمس», «قبل 3 أيام» within a week; the date after that, since
+ * «قبل 40 يوم» makes the reader do arithmetic.
+ */
+export function lastActiveLabel(iso: string | null, now: Date = new Date()) {
+  if (!iso) return "—";
+  const at = new Date(iso);
+  if (Number.isNaN(at.getTime())) return "—";
+  const riyadhDay = (d: Date) => Math.floor((d.getTime() + 3 * 60 * 60 * 1000) / DAY);
+  const days = riyadhDay(now) - riyadhDay(at);
+  if (days <= 0) return "اليوم";
+  if (days < 7) return relative.format(-days, "day");
+  return shortDate.format(at);
 }
 
-/** Name or email, any case, any part. */
-export function filterUsers(users: User[], query: string) {
-  const wanted = query.trim().toLowerCase();
-  if (!wanted) return users;
-  return users.filter(
-    (user) =>
-      user.fullName.toLowerCase().includes(wanted) ||
-      user.email.toLowerCase().includes(wanted),
-  );
-}
-
-/** Newest first: the person who just wrote in is usually the one you want. */
-export function sortNewestFirst(users: User[]) {
-  return [...users].sort((a, b) => {
-    const at = a.createdAt ? new Date(a.createdAt).getTime() : 0;
-    const bt = b.createdAt ? new Date(b.createdAt).getTime() : 0;
-    return bt - at;
-  });
-}
-
-export interface Page<Row> {
-  rows: Row[];
-  page: number;
-  pageCount: number;
-  /** «1 إلى 20 من 45», or nothing when the list is empty. */
-  label: string | null;
-}
-
-export function paginate<Row>(list: Row[], page: number, size: number): Page<Row> {
-  const pageCount = Math.max(1, Math.ceil(list.length / size));
-  const current = Math.min(Math.max(1, page), pageCount);
-  const start = (current - 1) * size;
-  const rows = list.slice(start, start + size);
-  return {
-    rows,
-    page: current,
-    pageCount,
-    label:
-      list.length === 0
-        ? null
-        : `${start + 1} إلى ${start + rows.length} من ${list.length}`,
-  };
+/** The phone's one line under the name: «رصيد 3 · 12 مباراة · دفع 30 ر.س · آخر نشاط أمس». */
+export function userFiguresLine(
+  row: {
+    balance: number;
+    matches: { completed: number };
+    purchases: { paid: number; paidHalalas: number };
+    lastActiveAt: string | null;
+  },
+  now: Date = new Date(),
+) {
+  return [
+    `رصيد ${row.balance}`,
+    playedLabel(row.matches.completed),
+    row.purchases.paid > 0
+      ? `دفع ${riyals.format(row.purchases.paidHalalas / 100)}\u00A0ر.س`
+      : paidLabel(0, 0),
+    `آخر نشاط ${lastActiveLabel(row.lastActiveAt, now)}`,
+  ].join(" · ");
 }
 
 const dateFormat = new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", {
@@ -81,7 +78,7 @@ const dateFormat = new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", {
   timeZone: "Asia/Riyadh",
 });
 
-export function signupDate(user: User) {
+export function signupDate(user: { createdAt?: string | null }) {
   if (!user.createdAt) return "—";
   const at = new Date(user.createdAt);
   return Number.isNaN(at.getTime()) ? "—" : dateFormat.format(at);

@@ -6,7 +6,11 @@ import {
   RIYADH_UTC_OFFSET,
   type OverviewWindows,
 } from '../../admin-overview/domain/overview';
-import type { ActivityAccount } from '../../admin-overview/domain/activity';
+import {
+  parseUserCursor,
+  userCursor,
+  type ActivityAccount,
+} from '../../admin-overview/domain/activity';
 import { User, UserRole } from '../schemas/user.schema';
 
 /** Who signed up, for the admin overview. Read-only; admins are not players. */
@@ -46,6 +50,77 @@ export class UserStatsReader {
         },
       ]),
     );
+  }
+
+  /**
+   * One page of accounts for the users list, newest sign-up first, admins
+   * included. `query` matches the name, email or phone anywhere, case ignored.
+   */
+  async page(options: {
+    query?: string;
+    cursor?: string;
+    limit: number;
+  }): Promise<{
+    rows: Array<ActivityAccount & { createdAt: string | null }>;
+    nextCursor: string | null;
+  }> {
+    const filter: Record<string, unknown>[] = [];
+    const text = options.query?.trim();
+    if (text) {
+      const pattern = new RegExp(
+        text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+        'i',
+      );
+      filter.push({
+        $or: [{ fullName: pattern }, { email: pattern }, { phone: pattern }],
+      });
+    }
+    const after = options.cursor ? parseUserCursor(options.cursor) : null;
+    if (after) {
+      const id = new Types.ObjectId(after.id);
+      filter.push({
+        $or: [
+          { createdAt: { $lt: after.createdAt } },
+          { createdAt: after.createdAt, _id: { $lt: id } },
+        ],
+      });
+    }
+    const docs = await this.users
+      .find(filter.length ? { $and: filter } : {}, {
+        fullName: 1,
+        email: 1,
+        phone: 1,
+        role: 1,
+        createdAt: 1,
+      })
+      .sort({ createdAt: -1, _id: -1 })
+      .limit(options.limit)
+      .lean<
+        Array<{
+          _id: Types.ObjectId;
+          fullName?: string;
+          email?: string;
+          phone?: string;
+          role?: string;
+          createdAt?: Date;
+        }>
+      >()
+      .exec();
+    const last = docs[docs.length - 1];
+    return {
+      rows: docs.map((row) => ({
+        accountId: String(row._id),
+        fullName: row.fullName ?? null,
+        email: row.email ?? null,
+        phone: row.phone ?? null,
+        isAdmin: row.role === UserRole.ADMIN,
+        createdAt: row.createdAt ? new Date(row.createdAt).toISOString() : null,
+      })),
+      nextCursor:
+        docs.length === options.limit && last
+          ? userCursor(new Date(last.createdAt ?? 0), String(last._id))
+          : null,
+    };
   }
 
   /** One account for its profile, with when it signed up; null if no such user. */
