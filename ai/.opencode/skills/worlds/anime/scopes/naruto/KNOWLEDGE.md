@@ -143,6 +143,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "technique-owner",
       "name": "صاحب التقنية",
+      "status": "paused",
+      "pausedReason": "مكرّرة مع jutsu-owner في سكوب ناروتو (D-114).",
       "description": "اسم تقنية أو قدرة، واللاعب يسمّي صاحبها.",
       "playerSolve": "التقنية تحمل أسلوب صاحبها؛ ابدأ من العنصر فيها.",
       "modality": "text",
@@ -389,6 +391,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "character-to-work",
       "name": "الشخصية لأي عمل",
+      "status": "paused",
+      "pausedReason": "لا معنى لها داخل سكوب عمل واحد (anime.naruto).",
       "description": "شخصية، واللاعب يحدد العمل الذي تنتمي له.",
       "playerSolve": "المظهر والأسلوب يدلان على العمل حتى بلا اسم.",
       "modality": "text",
@@ -462,7 +466,9 @@ material and licensed guides; retain Arabic and romanized accepted forms.
         {
           "key": "work",
           "name": "العمل",
-          "brief": "من ينتمي لعمل آخر"
+          "brief": "من ينتمي لعمل آخر",
+          "status": "paused",
+          "pausedReason": "سكوب ناروتو عمل واحد، لا يوجد عمل آخر."
         }
       ],
       "capacity": 200
@@ -631,6 +637,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "card-quote",
       "name": "بطاقة الجملة",
+      "status": "paused",
+      "pausedReason": "معرّفة composed-visual ولا يوجد لها composer في المحرك حاليًا.",
       "description": "بطاقة يرسمها المحرك فيها جملة واحدة، واللاعب يسمّي قائلها. بلا صورة من العمل.",
       "playerSolve": "نبرة الجملة تدل على صاحبها.",
       "modality": "composed-visual",
@@ -671,6 +679,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "card-technique",
       "name": "بطاقة التقنية",
+      "status": "paused",
+      "pausedReason": "معرّفة composed-visual ولا يوجد لها composer في المحرك حاليًا.",
       "description": "بطاقة يرسمها المحرك فيها اسم تقنية، واللاعب يسمّي صاحبها. بلا صورة من العمل.",
       "playerSolve": "اسم التقنية يحمل أسلوب صاحبها.",
       "modality": "composed-visual",
@@ -711,6 +721,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "card-epithet",
       "name": "بطاقة اللقب",
+      "status": "paused",
+      "pausedReason": "معرّفة composed-visual ولا يوجد لها composer في المحرك حاليًا.",
       "description": "بطاقة يرسمها المحرك فيها لقب، واللاعب يسمّي صاحبه. بلا صورة من العمل.",
       "playerSolve": "اللقب يصف قدرة أو مظهرًا.",
       "modality": "composed-visual",
@@ -831,6 +843,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "power-number",
       "name": "رقم من العالم",
+      "status": "paused",
+      "pausedReason": "ناروتو لا يعتمد على نظام أرقام قوة ثابتة، فاحتمال اختراع الأرقام عالٍ.",
       "description": "رقم يذكره العمل نفسه عن قوة أو قيمة.",
       "playerSolve": "قارنه برقم شخصية أخرى تعرفه.",
       "modality": "text",
@@ -911,6 +925,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "release-year",
       "name": "سنة الصدور",
+      "status": "paused",
+      "pausedReason": "تواريخ البث لعمل واحد ضعيفة حسب WORLD.md ونطاقها محدود جدًا.",
       "description": "سنة صدور العمل أو أحد مواسمه.",
       "playerSolve": "ثبّت الحقبة أولًا ثم ضيّق داخلها.",
       "modality": "text",
@@ -951,6 +967,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "order-position",
       "name": "موضعه في التسلسل",
+      "status": "paused",
+      "pausedReason": "تحتاج بيانات تسلسل ومراسي موثّقة وتجنّب تريفيا أرقام الحلقات.",
       "description": "موضع حدث أو شخصية على خط العمل، بين مرساتين.",
       "playerSolve": "ثبّت الطرفين ثم قدّر الموضع بينهما.",
       "modality": "text",
@@ -1032,6 +1050,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "village-symbol",
       "name": "رمز القرية",
+      "status": "paused",
+      "pausedReason": "سؤال بصري عن رمز العصابة معرّف خطأً كـ text؛ يحتاج تحويلًا إلى image مع أصول رموز القرى.",
       "description": "رمز قرية على عصابة الرأس، واللاعب يحدد القرية.",
       "playerSolve": "كل رمز خط بسيط مميز.",
       "modality": "text",
@@ -1073,6 +1093,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "hokage-order",
       "name": "ترتيب الهوكاجي",
+      "status": "paused",
+      "pausedReason": "نطاقها 1–7 فقط (ضيق جدًا للمؤشر) وبقية variants غير موثّقة.",
       "description": "موضع هوكاجي في التسلسل.",
       "playerSolve": "ثبّت الأول والأخير ثم قدّر بينهما.",
       "modality": "text",
