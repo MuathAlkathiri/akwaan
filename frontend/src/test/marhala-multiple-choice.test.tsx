@@ -294,6 +294,12 @@ describe("the multiple-choice refusals", () => {
       expect(matchErrorMessage(code)).toBeTruthy();
     },
   );
+
+  it("an unknown choice asks for a refresh, not a re-pick: the phone stays locked", () => {
+    const message = matchErrorMessage("MARHALA_OPTION_UNKNOWN");
+    expect(message).toContain("حدّثوا الشاشة");
+    expect(message).not.toContain("اختاروا مرة ثانية");
+  });
 });
 
 describe("the shared reveal after a multiple-choice turn", () => {

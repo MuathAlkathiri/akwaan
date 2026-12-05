@@ -104,7 +104,7 @@ const messages: Record<string, string> = {
   // المرحلة multiple choice: a choice the question does not offer, or an
   // answer sent in the wrong shape (a typed answer to a four-choice question).
   MARHALA_OPTION_UNKNOWN:
-    "هذا الاختيار مو من خيارات السؤال. اختاروا مرة ثانية.",
+    "هذا الاختيار مو من خيارات السؤال. حدّثوا الشاشة وجرّبوا مرة ثانية.",
   MARHALA_ANSWER_SHAPE_INVALID:
     "طريقة الإجابة ما تناسب هذا السؤال. حدّثوا الشاشة وجرّبوا مرة ثانية.",
 
