@@ -106,6 +106,47 @@ describe('Moving XO runtime content policy', () => {
     });
   });
 
+  /**
+   * Accepted behaviour change (المرحلة multiple choice, 2026-12-04): Moving XO
+   * now reads its choices through the shared multiple-choice reader, which
+   * compares labels through the answer normaliser. An item whose labels are the
+   * same word to a player is refused when it is drawn, where it used to play.
+   */
+  it.each([
+    ['tatweel and a trailing space', 'ليون', 'ليـون '],
+    ['Latin case', 'BMW', 'bmw'],
+  ])(
+    'refuses at draw time choices whose labels collide after normalisation (%s)',
+    (_label, first, second) => {
+      const choices = (a: string, b: string) =>
+        candidate({
+          answerPayload: {
+            mode: 'multiple_choice',
+            options: [
+              { id: 'a', label: { ar: a } },
+              { id: 'b', label: { ar: b } },
+              { id: 'c', label: { ar: 'مرسيليا' } },
+            ],
+            correctOptionId: 'a',
+          },
+        });
+      expect(readMovingXoQuestion(choices(first, second))).toEqual({
+        ok: false,
+        code: 'MOVING_XO_MULTIPLE_CHOICE_INVALID',
+      });
+      // The same item with distinct labels still plays, ids untouched.
+      const read = readMovingXoQuestion(choices(first, 'باريس'));
+      expect(read.ok).toBe(true);
+      expect(read).toMatchObject({
+        question: {
+          answerMode: 'multiple_choice',
+          correctOptionId: 'a',
+          options: [{ id: 'a' }, { id: 'b' }, { id: 'c' }],
+        },
+      });
+    },
+  );
+
   it.each(['observation-illusions', 'assembly-rotation', 'paths-motion'])(
     'requires resolved media for visual scope %s',
     (scopeSlug) => {
