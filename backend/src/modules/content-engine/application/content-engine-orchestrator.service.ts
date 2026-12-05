@@ -61,6 +61,14 @@ import {
 } from './generation-planner.service';
 import { CreativePlannerError } from '../domain/creative-plan.types';
 import { evaluateFamilyCompliance } from '../domain/family-compliance.policy';
+import {
+  DEFAULT_SEARCH_REQUESTS_PER_QUESTION,
+  ENGINE_SEARCH_REQUESTS_PER_QUESTION,
+  SEARCH_CREDITS_EXHAUSTED,
+  searchRequestBudget,
+} from '../domain/search-request-budget';
+import { braveCreditsExhausted } from '../infrastructure/brave-rate-gate';
+import { ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY } from '../domain/content-engine.constants';
 
 /** The candidate statuses the review queue lists, and so must be planned. */
 const MEDIA_PLANNABLE_STATUSES: ReadonlySet<string> = new Set(
@@ -75,6 +83,7 @@ const MEDIA_PLANNABLE_STATUSES: ReadonlySet<string> = new Set(
 export const LEASE_HEARTBEAT_MS = Math.floor(DEFAULT_LEASE_MS / 5);
 
 /** Durable, one-job-at-a-time Phase 1c runner. It is not a scheduler or queue. */
+
 @Injectable()
 export class ContentEngineOrchestratorService {
   private readonly logger = new Logger(ContentEngineOrchestratorService.name);
@@ -234,10 +243,26 @@ export class ContentEngineOrchestratorService {
   async run(job: LeasedJob): Promise<void> {
     const stopHeartbeat = this.keepLeaseAlive(job);
     try {
-      await this.runPipeline(job);
+      // Every paid web search this run makes counts against its own limit.
+      await searchRequestBudget.run(
+        { used: 0, max: this.searchRequestLimit(job) },
+        () => this.runPipeline(job),
+      );
     } finally {
       stopHeartbeat();
     }
+  }
+
+  private searchRequestLimit(job: LeasedJob): number {
+    const perQuestion = Number(
+      this.config?.get<string>(ENGINE_SEARCH_REQUESTS_PER_QUESTION),
+    );
+    return (
+      Math.max(1, job.targetCount ?? 1) *
+      (Number.isFinite(perQuestion) && perQuestion > 0
+        ? perQuestion
+        : DEFAULT_SEARCH_REQUESTS_PER_QUESTION)
+    );
   }
 
   private keepLeaseAlive(job: LeasedJob): () => void {
@@ -295,6 +320,23 @@ export class ContentEngineOrchestratorService {
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
           reason: provenance.reason!,
+        });
+        return;
+      }
+
+      // A spent search balance would leave every question of the batch
+      // without a fact check, a judgement or a picture: refuse before the
+      // paid generation rather than after it (2026-12-05, Brave 402).
+      if (
+        !rows.length &&
+        braveCreditsExhausted(
+          this.config?.get<string>(ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY),
+        )
+      ) {
+        await this.jobs.awaitReview({
+          jobId: job.jobId,
+          leaseEpoch: job.leaseEpoch,
+          reason: SEARCH_CREDITS_EXHAUSTED,
         });
         return;
       }
@@ -885,7 +927,14 @@ export class ContentEngineOrchestratorService {
       if (!MEDIA_PLANNABLE_STATUSES.has(String(row.status))) continue;
       // Discovery costs searches and vision checks, so it stays with the
       // survivors, exactly as before.
-      const mayEnrich = enrich && row.status === 'awaiting_review';
+      // A question the judge already recommends rejecting is not worth a
+      // paid search: on 2026-12-05 the searches for questions the owner then
+      // rejected spent the Brave balance. A person can still upload one.
+      const judgeRejected =
+        (row.qualityEvaluation as { recommendation?: unknown } | null)
+          ?.recommendation === 'REJECT';
+      const mayEnrich =
+        enrich && row.status === 'awaiting_review' && !judgeRejected;
       const outcome = planCandidateMedia({
         mechanicKey: job.mechanicKey,
         scopeKey: job.scopeKey,

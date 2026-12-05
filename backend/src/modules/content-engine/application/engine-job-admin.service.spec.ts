@@ -1,3 +1,4 @@
+import { braveGateFor } from '../infrastructure/brave-rate-gate';
 import { CreativePlannerError } from '../domain/creative-plan.types';
 import { ConfigService } from '@nestjs/config';
 import { TOP5_SLUG } from '../../world-content/domain/world-content.constants';
@@ -161,6 +162,24 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
     });
     expect(fallback).not.toHaveBeenCalled();
     expect(submit).not.toHaveBeenCalled();
+  });
+
+  it('refuses a batch while the Brave balance is known to be spent', async () => {
+    jest.restoreAllMocks();
+    braveGateFor('spent-key').markCreditsExhausted();
+    const { service } = build('read-your-opponent', {
+      ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY: 'spent-key',
+    });
+    (service as any).historicalScreen = {
+      createSession: () => ({}),
+      loadHistoricalScope: jest.fn().mockResolvedValue({ status: 'COMPLETE' }),
+    };
+    expect(
+      await service.preflight(request('read-your-opponent')),
+    ).toMatchObject({
+      submissionReady: false,
+      blockedCode: 'SEARCH_CREDITS_EXHAUSTED',
+    });
   });
 
   it('fails closed when inventory lookup throws or is not wired', async () => {

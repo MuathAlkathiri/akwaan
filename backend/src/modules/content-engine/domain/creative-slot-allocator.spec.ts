@@ -1049,7 +1049,11 @@ describe('never asking a family for more answers than it has left', () => {
     // per-template default is an estimate, not a pool, and stays soft.
     expect(
       allocate(
-        [family('gameplay-numbers', { variants: [{ key: 'a', name: 'a', brief: 'a' }] })],
+        [
+          family('gameplay-numbers', {
+            variants: [{ key: 'a', name: 'a', brief: 'a' }],
+          }),
+        ],
         20,
       ).slots,
     ).toHaveLength(20);

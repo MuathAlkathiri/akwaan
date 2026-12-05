@@ -1,5 +1,7 @@
 import { MediaDiscoveryError } from '../domain/media-discovery';
+import { searchRequestBudget } from '../domain/search-request-budget';
 import {
+  BRAVE_CREDITS_COOLDOWN_MS,
   BRAVE_RATE_LIMIT_RETRIES,
   BraveRateGate,
   braveGateFor,
@@ -67,5 +69,48 @@ describe('braveJson', () => {
       braveJson(gate, url, { fetchImpl: refused as unknown as typeof fetch }),
     ).rejects.toMatchObject({ status: 401 });
     expect(refused).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('spending guards', () => {
+  const url = new URL('https://api.search.brave.com/res/v1/web/search?q=x');
+
+  it('stops asking after a 402 until the cooldown passes, and says so', async () => {
+    // 2026-12-05: the balance ran out and every later request was refused;
+    // each refusal still left the question without a check or a picture.
+    let now = 0;
+    const gate = new BraveRateGate({ minIntervalMs: 0, now: () => now });
+    const spent = jest.fn().mockResolvedValue(response(402));
+    await expect(
+      braveJson(gate, url, { fetchImpl: spent as unknown as typeof fetch }),
+    ).rejects.toMatchObject({ code: 'DISCOVERY_CREDITS_EXHAUSTED' });
+    await expect(
+      braveJson(gate, url, { fetchImpl: spent as unknown as typeof fetch }),
+    ).rejects.toMatchObject({ code: 'DISCOVERY_CREDITS_EXHAUSTED' });
+    expect(spent).toHaveBeenCalledTimes(1);
+    expect(gate.creditsExhausted()).toBe(true);
+
+    now += BRAVE_CREDITS_COOLDOWN_MS;
+    const topped = jest.fn().mockResolvedValue(response(200, { ok: true }));
+    await expect(
+      braveJson(gate, url, { fetchImpl: topped as unknown as typeof fetch }),
+    ).resolves.toEqual({ ok: true });
+  });
+
+  it('keeps a batch to its own number of paid searches', async () => {
+    const gate = new BraveRateGate({ minIntervalMs: 0 });
+    const fetchImpl = jest.fn().mockResolvedValue(response(200, {}));
+    const options = { fetchImpl: fetchImpl as unknown as typeof fetch };
+    await searchRequestBudget.run({ used: 0, max: 2 }, async () => {
+      await braveJson(gate, url, options);
+      await braveJson(gate, url, options);
+      await expect(braveJson(gate, url, options)).rejects.toMatchObject({
+        code: 'DISCOVERY_BATCH_LIMIT',
+      });
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    // Outside a batch nothing is counted.
+    await braveJson(gate, url, options);
+    expect(fetchImpl).toHaveBeenCalledTimes(3);
   });
 });

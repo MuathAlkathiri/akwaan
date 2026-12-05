@@ -89,7 +89,11 @@ export type MediaDiscoveryErrorCode =
   | 'DISCOVERY_TIMEOUT'
   | 'DISCOVERY_HTTP_STATUS'
   | 'DISCOVERY_BAD_RESPONSE'
-  | 'DISCOVERY_FAILED';
+  | 'DISCOVERY_FAILED'
+  /** The search provider's paid balance is spent (Brave answers 402). */
+  | 'DISCOVERY_CREDITS_EXHAUSTED'
+  /** This batch has made all the paid searches it may make. */
+  | 'DISCOVERY_BATCH_LIMIT';
 
 export class MediaDiscoveryError extends Error {
   constructor(

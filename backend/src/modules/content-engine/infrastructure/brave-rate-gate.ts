@@ -1,10 +1,16 @@
 import { MediaDiscoveryError } from '../domain/media-discovery';
+import { searchRequestBudget } from '../domain/search-request-budget';
 import { DiscoveryHttpOptions, discoveryJson } from './discovery-http';
 
 /** The Brave key's plan allows about one request a second. */
 export const BRAVE_MIN_INTERVAL_MS = 1_100;
 /** A 429 is waited out and asked again this many times before it counts. */
 export const BRAVE_RATE_LIMIT_RETRIES = 2;
+/**
+ * After a 402 nobody asks again for this long: every request would be refused
+ * the same way. Short, so a balance topped up is used within minutes.
+ */
+export const BRAVE_CREDITS_COOLDOWN_MS = 5 * 60_000;
 
 export interface BraveRateGateOptions {
   minIntervalMs?: number;
@@ -28,6 +34,7 @@ export interface BraveRateGateOptions {
  */
 export class BraveRateGate {
   private nextSlotAt = 0;
+  private creditsExhaustedAt: number | null = null;
 
   constructor(private readonly options: BraveRateGateOptions = {}) {}
 
@@ -41,6 +48,20 @@ export class BraveRateGate {
     this.nextSlotAt = slot + this.interval;
     const wait = slot - now;
     if (wait > 0) await this.sleep(wait);
+  }
+
+  /** Brave answered 402: its paid balance is spent. */
+  markCreditsExhausted(): void {
+    this.creditsExhaustedAt = (this.options.now ?? Date.now)();
+  }
+
+  /** Whether a 402 came recently enough that asking again would be wasted. */
+  creditsExhausted(): boolean {
+    if (this.creditsExhaustedAt === null) return false;
+    const now = (this.options.now ?? Date.now)();
+    if (now - this.creditsExhaustedAt < BRAVE_CREDITS_COOLDOWN_MS) return true;
+    this.creditsExhaustedAt = null;
+    return false;
   }
 
   /** Brave said slow down: everyone behind this caller waits a little more. */
@@ -77,10 +98,35 @@ export async function braveJson(
   signal?: AbortSignal,
 ): Promise<unknown> {
   for (let retry = 0; ; retry++) {
+    // Neither refusal costs a request: the balance is known to be spent, or
+    // this batch has made every search it may.
+    if (gate.creditsExhausted()) {
+      throw new MediaDiscoveryError(
+        'DISCOVERY_CREDITS_EXHAUSTED',
+        'Brave Search balance is spent (402); top it up in the Brave dashboard',
+        402,
+      );
+    }
+    const budget = searchRequestBudget.getStore();
+    if (budget && budget.used >= budget.max) {
+      throw new MediaDiscoveryError(
+        'DISCOVERY_BATCH_LIMIT',
+        `this batch has made its ${budget.max} paid searches`,
+      );
+    }
     await gate.acquire();
+    if (budget) budget.used += 1;
     try {
       return await discoveryJson(url, 'Brave Search', options, signal);
     } catch (error) {
+      if (error instanceof MediaDiscoveryError && error.status === 402) {
+        gate.markCreditsExhausted();
+        throw new MediaDiscoveryError(
+          'DISCOVERY_CREDITS_EXHAUSTED',
+          'Brave Search balance is spent (402); top it up in the Brave dashboard',
+          402,
+        );
+      }
       if (
         error instanceof MediaDiscoveryError &&
         error.status === 429 &&
@@ -92,4 +138,10 @@ export async function braveJson(
       throw error;
     }
   }
+}
+
+/** Whether the Brave key's balance was found spent within the cooldown. */
+export function braveCreditsExhausted(apiKey: string | undefined): boolean {
+  const key = apiKey?.trim();
+  return Boolean(key) && braveGateFor(key!).creditsExhausted();
 }
