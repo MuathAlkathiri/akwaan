@@ -118,6 +118,19 @@ describe("QuestionReveal", () => {
     ).toHaveTextContent("Red Lions");
   });
 
+  it("keeps a Latin or numeric run in the correct answer in its own order", () => {
+    render(
+      <QuestionReveal
+        moment={moment({ correctAnswer: "موسم 2003-04" })}
+        teams={teams}
+        size="stage"
+      />,
+    );
+    const answer = screen.getByTestId("question-reveal-answer");
+    expect(answer.querySelector('[dir="ltr"]')).toHaveTextContent("2003-04");
+    expect(answer).toHaveClass("[overflow-wrap:anywhere]");
+  });
+
   it("hides the answer row when there is no answer, and points when 0", () => {
     render(
       <QuestionReveal

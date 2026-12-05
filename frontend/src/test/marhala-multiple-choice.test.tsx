@@ -332,7 +332,9 @@ describe("the shared reveal after a multiple-choice turn", () => {
       submittedOptionId: "opt-b",
     });
     const line = screen.getByTestId("question-reveal-submitted");
-    expect(line).toHaveTextContent("اختياركم");
+    // «إجابتكم», not «اختياركم»: the same line follows a typed answer too.
+    expect(line).toHaveTextContent("إجابتكم");
+    expect(line).not.toHaveTextContent("اختياركم");
     expect(line).toHaveTextContent("CJ");
     expect(line).toHaveTextContent("✗");
     expect(line).toHaveClass("bg-brand-coral");

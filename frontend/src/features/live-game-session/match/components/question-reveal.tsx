@@ -111,19 +111,20 @@ export function QuestionReveal({
                 stage ? "text-h2" : "text-h3",
               )}
             >
-              {moment.correctAnswer}
+              <BidiText>{moment.correctAnswer}</BidiText>
             </p>
           </div>
         </div>
       )}
-      {/* A wrong turn also says what was picked, so the room and the team see
-          the miss itself, not only the right answer. */}
+      {/* A wrong turn also says what was picked or typed, so the room and the
+          team see the miss itself, not only the right answer. «إجابتكم» fits
+          both a tapped choice and a typed answer. */}
       {moment.verdict === "wrong" && moment.submittedAnswer && (
         <p
           data-testid="question-reveal-submitted"
           className="flex min-w-0 items-center gap-2 self-start rounded-[12px] border-2 border-brand-navy bg-brand-coral px-3 py-1.5 text-body font-bold text-brand-navy"
         >
-          <span className="shrink-0 text-small">اختياركم</span>
+          <span className="shrink-0 text-small">إجابتكم</span>
           <span className="min-w-0 break-words [overflow-wrap:anywhere]">
             <BidiText>{moment.submittedAnswer}</BidiText>
           </span>
