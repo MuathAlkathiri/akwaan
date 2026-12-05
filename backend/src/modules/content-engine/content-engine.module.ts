@@ -64,6 +64,8 @@ import { SvgRasterizer } from './infrastructure/svg-rasterizer';
 import { ComposedVisualService } from './application/composed-visual.service';
 import { FcCardComposer } from './application/fc-card-composer.service';
 import { FcCardQuestionService } from './application/fc-card-question.service';
+import { MinecraftCraftingComposer } from './application/minecraft-crafting-composer.service';
+import { MinecraftCraftingQuestionService } from './application/minecraft-crafting-question.service';
 import { SourcedNumberQuestionService } from './application/sourced-number-question.service';
 import { FcCard, FcCardSchema } from '../world-content/schemas/fc-card.schema';
 import { DifferenceSceneService } from './application/difference-scene.service';
@@ -293,6 +295,8 @@ import {
     ComposedVisualService,
     FcCardComposer,
     FcCardQuestionService,
+    MinecraftCraftingComposer,
+    MinecraftCraftingQuestionService,
     SourcedNumberQuestionService,
     DifferenceSceneStore,
     DifferenceSceneService,

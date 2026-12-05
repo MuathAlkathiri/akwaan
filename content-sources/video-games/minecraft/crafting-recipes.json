@@ -1,0 +1,2931 @@
+{
+ "version": 1,
+ "game": "Minecraft Java Edition",
+ "gameVersion": "26.3",
+ "retrieved": "2026-12-05",
+ "sources": [
+  {
+   "name": "Minecraft game data (misode/mcmeta)",
+   "url": "https://github.com/misode/mcmeta/tree/26.3-data/data/minecraft/recipe"
+  },
+  {
+   "name": "Minecraft en_us language file (misode/mcmeta)",
+   "url": "https://github.com/misode/mcmeta/blob/26.3-assets/assets/minecraft/lang/en_us.json"
+  },
+  {
+   "name": "minecraft.wiki inventory icons",
+   "url": "https://minecraft.wiki/w/Category:Inventory_icons"
+  }
+ ],
+ "missingIcons": [],
+ "items": {
+  "minecraft:acacia_log": {
+   "name": "Acacia Log"
+  },
+  "minecraft:acacia_planks": {
+   "name": "Acacia Planks"
+  },
+  "minecraft:acacia_slab": {
+   "name": "Acacia Slab"
+  },
+  "minecraft:acacia_wood": {
+   "name": "Acacia Wood"
+  },
+  "minecraft:activator_rail": {
+   "name": "Activator Rail",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Activator_Rail.png",
+   "icon": "crafting-icons/activator_rail.png"
+  },
+  "minecraft:amethyst_shard": {
+   "name": "Amethyst Shard",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Amethyst_Shard.png",
+   "icon": "crafting-icons/amethyst_shard.png"
+  },
+  "minecraft:anvil": {
+   "name": "Anvil",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Anvil.png",
+   "icon": "crafting-icons/anvil.png"
+  },
+  "minecraft:apple": {
+   "name": "Apple",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Apple.png",
+   "icon": "crafting-icons/apple.png"
+  },
+  "minecraft:armor_stand": {
+   "name": "Armor Stand",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Armor_Stand.png",
+   "icon": "crafting-icons/armor_stand.png"
+  },
+  "minecraft:bamboo": {
+   "name": "Bamboo",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Bamboo.png",
+   "icon": "crafting-icons/bamboo.png"
+  },
+  "minecraft:bamboo_planks": {
+   "name": "Bamboo Planks"
+  },
+  "minecraft:bamboo_slab": {
+   "name": "Bamboo Slab"
+  },
+  "minecraft:beacon": {
+   "name": "Beacon",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Beacon.png",
+   "icon": "crafting-icons/beacon.png"
+  },
+  "minecraft:beehive": {
+   "name": "Beehive",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Beehive.png",
+   "icon": "crafting-icons/beehive.png"
+  },
+  "minecraft:birch_log": {
+   "name": "Birch Log"
+  },
+  "minecraft:birch_planks": {
+   "name": "Birch Planks"
+  },
+  "minecraft:birch_slab": {
+   "name": "Birch Slab"
+  },
+  "minecraft:birch_wood": {
+   "name": "Birch Wood"
+  },
+  "minecraft:black_wool": {
+   "name": "Black Wool"
+  },
+  "minecraft:blackstone": {
+   "name": "Blackstone"
+  },
+  "minecraft:blast_furnace": {
+   "name": "Blast Furnace",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Blast_Furnace.png",
+   "icon": "crafting-icons/blast_furnace.png"
+  },
+  "minecraft:blaze_powder": {
+   "name": "Blaze Powder",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Blaze_Powder.png",
+   "icon": "crafting-icons/blaze_powder.png"
+  },
+  "minecraft:blaze_rod": {
+   "name": "Blaze Rod",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Blaze_Rod.png",
+   "icon": "crafting-icons/blaze_rod.png"
+  },
+  "minecraft:blue_egg": {
+   "name": "Blue Egg"
+  },
+  "minecraft:blue_wool": {
+   "name": "Blue Wool"
+  },
+  "minecraft:bone_block": {
+   "name": "Bone Block",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Bone_Block.png",
+   "icon": "crafting-icons/bone_block.png"
+  },
+  "minecraft:bone_meal": {
+   "name": "Bone Meal",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Bone_Meal.png",
+   "icon": "crafting-icons/bone_meal.png"
+  },
+  "minecraft:book": {
+   "name": "Book",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Book.png",
+   "icon": "crafting-icons/book.png"
+  },
+  "minecraft:bookshelf": {
+   "name": "Bookshelf",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Bookshelf.png",
+   "icon": "crafting-icons/bookshelf.png"
+  },
+  "minecraft:bow": {
+   "name": "Bow",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Bow.png",
+   "icon": "crafting-icons/bow.png"
+  },
+  "minecraft:bowl": {
+   "name": "Bowl",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Bowl.png",
+   "icon": "crafting-icons/bowl.png"
+  },
+  "minecraft:bread": {
+   "name": "Bread",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Bread.png",
+   "icon": "crafting-icons/bread.png"
+  },
+  "minecraft:brewing_stand": {
+   "name": "Brewing Stand",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Brewing_Stand.png",
+   "icon": "crafting-icons/brewing_stand.png"
+  },
+  "minecraft:brown_egg": {
+   "name": "Brown Egg"
+  },
+  "minecraft:brown_mushroom": {
+   "name": "Brown Mushroom",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Brown_Mushroom.png",
+   "icon": "crafting-icons/brown_mushroom.png"
+  },
+  "minecraft:brown_wool": {
+   "name": "Brown Wool"
+  },
+  "minecraft:bucket": {
+   "name": "Bucket",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Bucket.png",
+   "icon": "crafting-icons/bucket.png"
+  },
+  "minecraft:cake": {
+   "name": "Cake",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Cake.png",
+   "icon": "crafting-icons/cake.png"
+  },
+  "minecraft:carrot": {
+   "name": "Carrot",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Carrot.png",
+   "icon": "crafting-icons/carrot.png"
+  },
+  "minecraft:cartography_table": {
+   "name": "Cartography Table",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Cartography_Table.png",
+   "icon": "crafting-icons/cartography_table.png"
+  },
+  "minecraft:carved_pumpkin": {
+   "name": "Carved Pumpkin",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Carved_Pumpkin.png",
+   "icon": "crafting-icons/carved_pumpkin.png"
+  },
+  "minecraft:cauldron": {
+   "name": "Cauldron",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Cauldron.png",
+   "icon": "crafting-icons/cauldron.png"
+  },
+  "minecraft:charcoal": {
+   "name": "Charcoal"
+  },
+  "minecraft:cherry_log": {
+   "name": "Cherry Log"
+  },
+  "minecraft:cherry_planks": {
+   "name": "Cherry Planks"
+  },
+  "minecraft:cherry_slab": {
+   "name": "Cherry Slab"
+  },
+  "minecraft:cherry_wood": {
+   "name": "Cherry Wood"
+  },
+  "minecraft:chest": {
+   "name": "Chest",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Chest.png",
+   "icon": "crafting-icons/chest.png"
+  },
+  "minecraft:chest_minecart": {
+   "name": "Minecart with Chest",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Minecart_with_Chest.png",
+   "icon": "crafting-icons/chest_minecart.png"
+  },
+  "minecraft:clock": {
+   "name": "Clock",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Clock.gif",
+   "icon": "crafting-icons/clock.png"
+  },
+  "minecraft:coal": {
+   "name": "Coal",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Coal.png",
+   "icon": "crafting-icons/coal.png"
+  },
+  "minecraft:cobbled_deepslate": {
+   "name": "Cobbled Deepslate"
+  },
+  "minecraft:cobblestone": {
+   "name": "Cobblestone",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Cobblestone.png",
+   "icon": "crafting-icons/cobblestone.png"
+  },
+  "minecraft:cocoa_beans": {
+   "name": "Cocoa Beans",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Cocoa_Beans.png",
+   "icon": "crafting-icons/cocoa_beans.png"
+  },
+  "minecraft:comparator": {
+   "name": "Redstone Comparator",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Redstone_Comparator.png",
+   "icon": "crafting-icons/comparator.png"
+  },
+  "minecraft:compass": {
+   "name": "Compass",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Compass.gif",
+   "icon": "crafting-icons/compass.png"
+  },
+  "minecraft:conduit": {
+   "name": "Conduit",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Conduit.png",
+   "icon": "crafting-icons/conduit.png"
+  },
+  "minecraft:cookie": {
+   "name": "Cookie",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Cookie.png",
+   "icon": "crafting-icons/cookie.png"
+  },
+  "minecraft:copper_ingot": {
+   "name": "Copper Ingot",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Copper_Ingot.png",
+   "icon": "crafting-icons/copper_ingot.png"
+  },
+  "minecraft:crimson_hyphae": {
+   "name": "Crimson Hyphae"
+  },
+  "minecraft:crimson_planks": {
+   "name": "Crimson Planks"
+  },
+  "minecraft:crimson_slab": {
+   "name": "Crimson Slab"
+  },
+  "minecraft:crimson_stem": {
+   "name": "Crimson Stem"
+  },
+  "minecraft:crossbow": {
+   "name": "Crossbow",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Crossbow.png",
+   "icon": "crafting-icons/crossbow.png"
+  },
+  "minecraft:crying_obsidian": {
+   "name": "Crying Obsidian",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Crying_Obsidian.png",
+   "icon": "crafting-icons/crying_obsidian.png"
+  },
+  "minecraft:cyan_wool": {
+   "name": "Cyan Wool"
+  },
+  "minecraft:dark_oak_log": {
+   "name": "Dark Oak Log"
+  },
+  "minecraft:dark_oak_planks": {
+   "name": "Dark Oak Planks"
+  },
+  "minecraft:dark_oak_slab": {
+   "name": "Dark Oak Slab"
+  },
+  "minecraft:dark_oak_wood": {
+   "name": "Dark Oak Wood"
+  },
+  "minecraft:daylight_detector": {
+   "name": "Daylight Detector",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Daylight_Detector.png",
+   "icon": "crafting-icons/daylight_detector.png"
+  },
+  "minecraft:detector_rail": {
+   "name": "Detector Rail",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Detector_Rail.png",
+   "icon": "crafting-icons/detector_rail.png"
+  },
+  "minecraft:diamond": {
+   "name": "Diamond",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Diamond.png",
+   "icon": "crafting-icons/diamond.png"
+  },
+  "minecraft:diamond_pickaxe": {
+   "name": "Diamond Pickaxe",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Diamond_Pickaxe.png",
+   "icon": "crafting-icons/diamond_pickaxe.png"
+  },
+  "minecraft:diamond_sword": {
+   "name": "Diamond Sword",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Diamond_Sword.png",
+   "icon": "crafting-icons/diamond_sword.png"
+  },
+  "minecraft:dispenser": {
+   "name": "Dispenser",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Dispenser.png",
+   "icon": "crafting-icons/dispenser.png"
+  },
+  "minecraft:dropper": {
+   "name": "Dropper",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Dropper.png",
+   "icon": "crafting-icons/dropper.png"
+  },
+  "minecraft:echo_shard": {
+   "name": "Echo Shard",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Echo_Shard.png",
+   "icon": "crafting-icons/echo_shard.png"
+  },
+  "minecraft:egg": {
+   "name": "Egg",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Egg.png",
+   "icon": "crafting-icons/egg.png"
+  },
+  "minecraft:enchanting_table": {
+   "name": "Enchanting Table",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Enchanting_Table.png",
+   "icon": "crafting-icons/enchanting_table.png"
+  },
+  "minecraft:end_crystal": {
+   "name": "End Crystal",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_End_Crystal.gif",
+   "icon": "crafting-icons/end_crystal.png"
+  },
+  "minecraft:ender_chest": {
+   "name": "Ender Chest",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Ender_Chest.png",
+   "icon": "crafting-icons/ender_chest.png"
+  },
+  "minecraft:ender_eye": {
+   "name": "Eye of Ender",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Eye_of_Ender.png",
+   "icon": "crafting-icons/ender_eye.png"
+  },
+  "minecraft:ender_pearl": {
+   "name": "Ender Pearl",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Ender_Pearl.png",
+   "icon": "crafting-icons/ender_pearl.png"
+  },
+  "minecraft:fire_charge": {
+   "name": "Fire Charge",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Fire_Charge.png",
+   "icon": "crafting-icons/fire_charge.png"
+  },
+  "minecraft:fishing_rod": {
+   "name": "Fishing Rod",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Fishing_Rod.png",
+   "icon": "crafting-icons/fishing_rod.png"
+  },
+  "minecraft:fletching_table": {
+   "name": "Fletching Table",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Fletching_Table.png",
+   "icon": "crafting-icons/fletching_table.png"
+  },
+  "minecraft:flint": {
+   "name": "Flint",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Flint.png",
+   "icon": "crafting-icons/flint.png"
+  },
+  "minecraft:flint_and_steel": {
+   "name": "Flint and Steel",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Flint_and_Steel.png",
+   "icon": "crafting-icons/flint_and_steel.png"
+  },
+  "minecraft:furnace": {
+   "name": "Furnace",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Furnace.png",
+   "icon": "crafting-icons/furnace.png"
+  },
+  "minecraft:furnace_minecart": {
+   "name": "Minecart with Furnace",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Minecart_with_Furnace.png",
+   "icon": "crafting-icons/furnace_minecart.png"
+  },
+  "minecraft:ghast_tear": {
+   "name": "Ghast Tear",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Ghast_Tear.png",
+   "icon": "crafting-icons/ghast_tear.png"
+  },
+  "minecraft:glass": {
+   "name": "Glass",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Glass.png",
+   "icon": "crafting-icons/glass.png"
+  },
+  "minecraft:glass_bottle": {
+   "name": "Glass Bottle",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Glass_Bottle.png",
+   "icon": "crafting-icons/glass_bottle.png"
+  },
+  "minecraft:glistering_melon_slice": {
+   "name": "Glistering Melon Slice",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Glistering_Melon_Slice.png",
+   "icon": "crafting-icons/glistering_melon_slice.png"
+  },
+  "minecraft:glowstone": {
+   "name": "Glowstone",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Glowstone.png",
+   "icon": "crafting-icons/glowstone.png"
+  },
+  "minecraft:gold_ingot": {
+   "name": "Gold Ingot",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Gold_Ingot.png",
+   "icon": "crafting-icons/gold_ingot.png"
+  },
+  "minecraft:gold_nugget": {
+   "name": "Gold Nugget",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Gold_Nugget.png",
+   "icon": "crafting-icons/gold_nugget.png"
+  },
+  "minecraft:golden_apple": {
+   "name": "Golden Apple",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Golden_Apple.png",
+   "icon": "crafting-icons/golden_apple.png"
+  },
+  "minecraft:golden_carrot": {
+   "name": "Golden Carrot",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Golden_Carrot.png",
+   "icon": "crafting-icons/golden_carrot.png"
+  },
+  "minecraft:gray_wool": {
+   "name": "Gray Wool"
+  },
+  "minecraft:green_wool": {
+   "name": "Green Wool"
+  },
+  "minecraft:grindstone": {
+   "name": "Grindstone",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Grindstone.png",
+   "icon": "crafting-icons/grindstone.png"
+  },
+  "minecraft:gunpowder": {
+   "name": "Gunpowder",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Gunpowder.png",
+   "icon": "crafting-icons/gunpowder.png"
+  },
+  "minecraft:hay_block": {
+   "name": "Hay Bale",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Hay_Bale.png",
+   "icon": "crafting-icons/hay_block.png"
+  },
+  "minecraft:heart_of_the_sea": {
+   "name": "Heart of the Sea",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Heart_of_the_Sea.png",
+   "icon": "crafting-icons/heart_of_the_sea.png"
+  },
+  "minecraft:honey_block": {
+   "name": "Honey Block",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Honey_Block.png",
+   "icon": "crafting-icons/honey_block.png"
+  },
+  "minecraft:honey_bottle": {
+   "name": "Honey Bottle",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Honey_Bottle.png",
+   "icon": "crafting-icons/honey_bottle.png"
+  },
+  "minecraft:honeycomb": {
+   "name": "Honeycomb",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Honeycomb.png",
+   "icon": "crafting-icons/honeycomb.png"
+  },
+  "minecraft:hopper": {
+   "name": "Hopper",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Hopper.png",
+   "icon": "crafting-icons/hopper.png"
+  },
+  "minecraft:hopper_minecart": {
+   "name": "Minecart with Hopper",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Minecart_with_Hopper.png",
+   "icon": "crafting-icons/hopper_minecart.png"
+  },
+  "minecraft:iron_block": {
+   "name": "Block of Iron",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Block_of_Iron.png",
+   "icon": "crafting-icons/iron_block.png"
+  },
+  "minecraft:iron_ingot": {
+   "name": "Iron Ingot",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Iron_Ingot.png",
+   "icon": "crafting-icons/iron_ingot.png"
+  },
+  "minecraft:iron_nugget": {
+   "name": "Iron Nugget",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Iron_Nugget.png",
+   "icon": "crafting-icons/iron_nugget.png"
+  },
+  "minecraft:iron_pickaxe": {
+   "name": "Iron Pickaxe",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Iron_Pickaxe.png",
+   "icon": "crafting-icons/iron_pickaxe.png"
+  },
+  "minecraft:iron_sword": {
+   "name": "Iron Sword",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Iron_Sword.png",
+   "icon": "crafting-icons/iron_sword.png"
+  },
+  "minecraft:item_frame": {
+   "name": "Item Frame",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Item_Frame.png",
+   "icon": "crafting-icons/item_frame.png"
+  },
+  "minecraft:jack_o_lantern": {
+   "name": "Jack o'Lantern",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Jack_o%27Lantern.png",
+   "icon": "crafting-icons/jack_o_lantern.png"
+  },
+  "minecraft:jukebox": {
+   "name": "Jukebox",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Jukebox.png",
+   "icon": "crafting-icons/jukebox.png"
+  },
+  "minecraft:jungle_log": {
+   "name": "Jungle Log"
+  },
+  "minecraft:jungle_planks": {
+   "name": "Jungle Planks"
+  },
+  "minecraft:jungle_slab": {
+   "name": "Jungle Slab"
+  },
+  "minecraft:jungle_wood": {
+   "name": "Jungle Wood"
+  },
+  "minecraft:lantern": {
+   "name": "Lantern",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Lantern.png",
+   "icon": "crafting-icons/lantern.png"
+  },
+  "minecraft:lead": {
+   "name": "Lead",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Lead.png",
+   "icon": "crafting-icons/lead.png"
+  },
+  "minecraft:leather": {
+   "name": "Leather",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Leather.png",
+   "icon": "crafting-icons/leather.png"
+  },
+  "minecraft:light_blue_wool": {
+   "name": "Light Blue Wool"
+  },
+  "minecraft:light_gray_wool": {
+   "name": "Light Gray Wool"
+  },
+  "minecraft:lightning_rod": {
+   "name": "Lightning Rod",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Lightning_Rod.png",
+   "icon": "crafting-icons/lightning_rod.png"
+  },
+  "minecraft:lime_wool": {
+   "name": "Lime Wool"
+  },
+  "minecraft:loom": {
+   "name": "Loom",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Loom.png",
+   "icon": "crafting-icons/loom.png"
+  },
+  "minecraft:magenta_wool": {
+   "name": "Magenta Wool"
+  },
+  "minecraft:magma_block": {
+   "name": "Magma Block",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Magma_Block.gif",
+   "icon": "crafting-icons/magma_block.png"
+  },
+  "minecraft:magma_cream": {
+   "name": "Magma Cream",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Magma_Cream.png",
+   "icon": "crafting-icons/magma_cream.png"
+  },
+  "minecraft:mangrove_log": {
+   "name": "Mangrove Log"
+  },
+  "minecraft:mangrove_planks": {
+   "name": "Mangrove Planks"
+  },
+  "minecraft:mangrove_slab": {
+   "name": "Mangrove Slab"
+  },
+  "minecraft:mangrove_wood": {
+   "name": "Mangrove Wood"
+  },
+  "minecraft:map": {
+   "name": "Empty Map",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Empty_Map.png",
+   "icon": "crafting-icons/map.png"
+  },
+  "minecraft:melon_slice": {
+   "name": "Melon Slice",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Melon_Slice.png",
+   "icon": "crafting-icons/melon_slice.png"
+  },
+  "minecraft:milk_bucket": {
+   "name": "Milk Bucket",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Milk_Bucket.png",
+   "icon": "crafting-icons/milk_bucket.png"
+  },
+  "minecraft:minecart": {
+   "name": "Minecart",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Minecart.png",
+   "icon": "crafting-icons/minecart.png"
+  },
+  "minecraft:mushroom_stew": {
+   "name": "Mushroom Stew",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Mushroom_Stew.png",
+   "icon": "crafting-icons/mushroom_stew.png"
+  },
+  "minecraft:nautilus_shell": {
+   "name": "Nautilus Shell",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Nautilus_Shell.png",
+   "icon": "crafting-icons/nautilus_shell.png"
+  },
+  "minecraft:nether_star": {
+   "name": "Nether Star",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Nether_Star.gif",
+   "icon": "crafting-icons/nether_star.png"
+  },
+  "minecraft:netherite_block": {
+   "name": "Block of Netherite",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Block_of_Netherite.png",
+   "icon": "crafting-icons/netherite_block.png"
+  },
+  "minecraft:netherite_ingot": {
+   "name": "Netherite Ingot",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Netherite_Ingot.png",
+   "icon": "crafting-icons/netherite_ingot.png"
+  },
+  "minecraft:netherite_scrap": {
+   "name": "Netherite Scrap",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Netherite_Scrap.png",
+   "icon": "crafting-icons/netherite_scrap.png"
+  },
+  "minecraft:note_block": {
+   "name": "Note Block",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Note_Block.png",
+   "icon": "crafting-icons/note_block.png"
+  },
+  "minecraft:oak_log": {
+   "name": "Oak Log",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Oak_Log.png",
+   "icon": "crafting-icons/oak_log.png"
+  },
+  "minecraft:oak_planks": {
+   "name": "Oak Planks",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Oak_Planks.png",
+   "icon": "crafting-icons/oak_planks.png"
+  },
+  "minecraft:oak_slab": {
+   "name": "Oak Slab",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Oak_Slab.png",
+   "icon": "crafting-icons/oak_slab.png"
+  },
+  "minecraft:oak_wood": {
+   "name": "Oak Wood"
+  },
+  "minecraft:observer": {
+   "name": "Observer",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Observer.png",
+   "icon": "crafting-icons/observer.png"
+  },
+  "minecraft:obsidian": {
+   "name": "Obsidian",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Obsidian.png",
+   "icon": "crafting-icons/obsidian.png"
+  },
+  "minecraft:orange_wool": {
+   "name": "Orange Wool"
+  },
+  "minecraft:painting": {
+   "name": "Painting",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Painting.png",
+   "icon": "crafting-icons/painting.png"
+  },
+  "minecraft:pale_oak_log": {
+   "name": "Pale Oak Log"
+  },
+  "minecraft:pale_oak_planks": {
+   "name": "Pale Oak Planks"
+  },
+  "minecraft:pale_oak_slab": {
+   "name": "Pale Oak Slab"
+  },
+  "minecraft:pale_oak_wood": {
+   "name": "Pale Oak Wood"
+  },
+  "minecraft:paper": {
+   "name": "Paper",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Paper.png",
+   "icon": "crafting-icons/paper.png"
+  },
+  "minecraft:pink_wool": {
+   "name": "Pink Wool"
+  },
+  "minecraft:piston": {
+   "name": "Piston",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Piston.png",
+   "icon": "crafting-icons/piston.png"
+  },
+  "minecraft:poplar_log": {
+   "name": "Poplar Log"
+  },
+  "minecraft:poplar_planks": {
+   "name": "Poplar Planks"
+  },
+  "minecraft:poplar_slab": {
+   "name": "Poplar Slab"
+  },
+  "minecraft:poplar_wood": {
+   "name": "Poplar Wood"
+  },
+  "minecraft:powered_rail": {
+   "name": "Powered Rail",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Powered_Rail.png",
+   "icon": "crafting-icons/powered_rail.png"
+  },
+  "minecraft:prismarine_crystals": {
+   "name": "Prismarine Crystals",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Prismarine_Crystals.png",
+   "icon": "crafting-icons/prismarine_crystals.png"
+  },
+  "minecraft:prismarine_shard": {
+   "name": "Prismarine Shard",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Prismarine_Shard.png",
+   "icon": "crafting-icons/prismarine_shard.png"
+  },
+  "minecraft:pumpkin": {
+   "name": "Pumpkin",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Pumpkin.png",
+   "icon": "crafting-icons/pumpkin.png"
+  },
+  "minecraft:pumpkin_pie": {
+   "name": "Pumpkin Pie",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Pumpkin_Pie.png",
+   "icon": "crafting-icons/pumpkin_pie.png"
+  },
+  "minecraft:purple_wool": {
+   "name": "Purple Wool"
+  },
+  "minecraft:quartz": {
+   "name": "Nether Quartz",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Nether_Quartz.png",
+   "icon": "crafting-icons/quartz.png"
+  },
+  "minecraft:rail": {
+   "name": "Rail",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Rail.png",
+   "icon": "crafting-icons/rail.png"
+  },
+  "minecraft:recovery_compass": {
+   "name": "Recovery Compass",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Recovery_Compass.gif",
+   "icon": "crafting-icons/recovery_compass.png"
+  },
+  "minecraft:red_mushroom": {
+   "name": "Red Mushroom"
+  },
+  "minecraft:red_sand": {
+   "name": "Red Sand"
+  },
+  "minecraft:red_wool": {
+   "name": "Red Wool"
+  },
+  "minecraft:redstone": {
+   "name": "Redstone Dust",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Redstone.png",
+   "icon": "crafting-icons/redstone.png"
+  },
+  "minecraft:redstone_torch": {
+   "name": "Redstone Torch",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Redstone_Torch.png",
+   "icon": "crafting-icons/redstone_torch.png"
+  },
+  "minecraft:repeater": {
+   "name": "Redstone Repeater",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Redstone_Repeater.png",
+   "icon": "crafting-icons/repeater.png"
+  },
+  "minecraft:respawn_anchor": {
+   "name": "Respawn Anchor",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Respawn_Anchor.png",
+   "icon": "crafting-icons/respawn_anchor.png"
+  },
+  "minecraft:sand": {
+   "name": "Sand",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Sand.png",
+   "icon": "crafting-icons/sand.png"
+  },
+  "minecraft:scaffolding": {
+   "name": "Scaffolding",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Scaffolding.png",
+   "icon": "crafting-icons/scaffolding.png"
+  },
+  "minecraft:sea_lantern": {
+   "name": "Sea Lantern",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Sea_Lantern.gif",
+   "icon": "crafting-icons/sea_lantern.png"
+  },
+  "minecraft:shears": {
+   "name": "Shears",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Shears.png",
+   "icon": "crafting-icons/shears.png"
+  },
+  "minecraft:shelf_mushroom": {
+   "name": "Shelf Mushroom"
+  },
+  "minecraft:shield": {
+   "name": "Shield",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Shield.png",
+   "icon": "crafting-icons/shield.png"
+  },
+  "minecraft:slime_ball": {
+   "name": "Slimeball",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Slimeball.png",
+   "icon": "crafting-icons/slime_ball.png"
+  },
+  "minecraft:slime_block": {
+   "name": "Slime Block",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Slime_Block.png",
+   "icon": "crafting-icons/slime_block.png"
+  },
+  "minecraft:smithing_table": {
+   "name": "Smithing Table",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Smithing_Table.png",
+   "icon": "crafting-icons/smithing_table.png"
+  },
+  "minecraft:smoker": {
+   "name": "Smoker",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Smoker.png",
+   "icon": "crafting-icons/smoker.png"
+  },
+  "minecraft:smooth_stone": {
+   "name": "Smooth Stone",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Smooth_Stone.png",
+   "icon": "crafting-icons/smooth_stone.png"
+  },
+  "minecraft:smooth_stone_slab": {
+   "name": "Smooth Stone Slab",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Smooth_Stone_Slab.png",
+   "icon": "crafting-icons/smooth_stone_slab.png"
+  },
+  "minecraft:soul_lantern": {
+   "name": "Soul Lantern",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Soul_Lantern.png",
+   "icon": "crafting-icons/soul_lantern.png"
+  },
+  "minecraft:soul_torch": {
+   "name": "Soul Torch",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Soul_Torch.png",
+   "icon": "crafting-icons/soul_torch.png"
+  },
+  "minecraft:spruce_log": {
+   "name": "Spruce Log"
+  },
+  "minecraft:spruce_planks": {
+   "name": "Spruce Planks"
+  },
+  "minecraft:spruce_slab": {
+   "name": "Spruce Slab"
+  },
+  "minecraft:spruce_wood": {
+   "name": "Spruce Wood"
+  },
+  "minecraft:spyglass": {
+   "name": "Spyglass",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Spyglass.png",
+   "icon": "crafting-icons/spyglass.png"
+  },
+  "minecraft:stick": {
+   "name": "Stick",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Stick.png",
+   "icon": "crafting-icons/stick.png"
+  },
+  "minecraft:sticky_piston": {
+   "name": "Sticky Piston",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Sticky_Piston.png",
+   "icon": "crafting-icons/sticky_piston.png"
+  },
+  "minecraft:stone": {
+   "name": "Stone",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Stone.png",
+   "icon": "crafting-icons/stone.png"
+  },
+  "minecraft:stone_pressure_plate": {
+   "name": "Stone Pressure Plate",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Stone_Pressure_Plate.png",
+   "icon": "crafting-icons/stone_pressure_plate.png"
+  },
+  "minecraft:stone_slab": {
+   "name": "Stone Slab",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Stone_Slab.png",
+   "icon": "crafting-icons/stone_slab.png"
+  },
+  "minecraft:stonecutter": {
+   "name": "Stonecutter",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Stonecutter.gif",
+   "icon": "crafting-icons/stonecutter.png"
+  },
+  "minecraft:string": {
+   "name": "String",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_String.png",
+   "icon": "crafting-icons/string.png"
+  },
+  "minecraft:stripped_acacia_log": {
+   "name": "Stripped Acacia Log"
+  },
+  "minecraft:stripped_acacia_wood": {
+   "name": "Stripped Acacia Wood"
+  },
+  "minecraft:stripped_birch_log": {
+   "name": "Stripped Birch Log"
+  },
+  "minecraft:stripped_birch_wood": {
+   "name": "Stripped Birch Wood"
+  },
+  "minecraft:stripped_cherry_log": {
+   "name": "Stripped Cherry Log"
+  },
+  "minecraft:stripped_cherry_wood": {
+   "name": "Stripped Cherry Wood"
+  },
+  "minecraft:stripped_crimson_hyphae": {
+   "name": "Stripped Crimson Hyphae"
+  },
+  "minecraft:stripped_crimson_stem": {
+   "name": "Stripped Crimson Stem"
+  },
+  "minecraft:stripped_dark_oak_log": {
+   "name": "Stripped Dark Oak Log"
+  },
+  "minecraft:stripped_dark_oak_wood": {
+   "name": "Stripped Dark Oak Wood"
+  },
+  "minecraft:stripped_jungle_log": {
+   "name": "Stripped Jungle Log"
+  },
+  "minecraft:stripped_jungle_wood": {
+   "name": "Stripped Jungle Wood"
+  },
+  "minecraft:stripped_mangrove_log": {
+   "name": "Stripped Mangrove Log"
+  },
+  "minecraft:stripped_mangrove_wood": {
+   "name": "Stripped Mangrove Wood"
+  },
+  "minecraft:stripped_oak_log": {
+   "name": "Stripped Oak Log"
+  },
+  "minecraft:stripped_oak_wood": {
+   "name": "Stripped Oak Wood"
+  },
+  "minecraft:stripped_pale_oak_log": {
+   "name": "Stripped Pale Oak Log"
+  },
+  "minecraft:stripped_pale_oak_wood": {
+   "name": "Stripped Pale Oak Wood"
+  },
+  "minecraft:stripped_poplar_log": {
+   "name": "Stripped Poplar Log"
+  },
+  "minecraft:stripped_poplar_wood": {
+   "name": "Stripped Poplar Wood"
+  },
+  "minecraft:stripped_spruce_log": {
+   "name": "Stripped Spruce Log"
+  },
+  "minecraft:stripped_spruce_wood": {
+   "name": "Stripped Spruce Wood"
+  },
+  "minecraft:stripped_warped_hyphae": {
+   "name": "Stripped Warped Hyphae"
+  },
+  "minecraft:stripped_warped_stem": {
+   "name": "Stripped Warped Stem"
+  },
+  "minecraft:sugar": {
+   "name": "Sugar",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Sugar.png",
+   "icon": "crafting-icons/sugar.png"
+  },
+  "minecraft:target": {
+   "name": "Target",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Target.png",
+   "icon": "crafting-icons/target.png"
+  },
+  "minecraft:tnt": {
+   "name": "TNT",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_TNT.png",
+   "icon": "crafting-icons/tnt.png"
+  },
+  "minecraft:tnt_minecart": {
+   "name": "Minecart with TNT",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Minecart_with_TNT.png",
+   "icon": "crafting-icons/tnt_minecart.png"
+  },
+  "minecraft:torch": {
+   "name": "Torch",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Torch.png",
+   "icon": "crafting-icons/torch.png"
+  },
+  "minecraft:tripwire_hook": {
+   "name": "Tripwire Hook",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Tripwire_Hook.png",
+   "icon": "crafting-icons/tripwire_hook.png"
+  },
+  "minecraft:warped_hyphae": {
+   "name": "Warped Hyphae"
+  },
+  "minecraft:warped_planks": {
+   "name": "Warped Planks"
+  },
+  "minecraft:warped_slab": {
+   "name": "Warped Slab"
+  },
+  "minecraft:warped_stem": {
+   "name": "Warped Stem"
+  },
+  "minecraft:wheat": {
+   "name": "Wheat",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_Wheat.png",
+   "icon": "crafting-icons/wheat.png"
+  },
+  "minecraft:white_wool": {
+   "name": "White Wool",
+   "iconSource": "https://minecraft.wiki/w/File:Invicon_White_Wool.png",
+   "icon": "crafting-icons/white_wool.png"
+  },
+  "minecraft:yellow_wool": {
+   "name": "Yellow Wool"
+  }
+ },
+ "recipes": [
+  {
+   "id": "activator_rail",
+   "result": "minecraft:activator_rail",
+   "count": 6,
+   "type": "shaped",
+   "pattern": [
+    "XSX",
+    "X#X",
+    "XSX"
+   ],
+   "key": {
+    "#": [
+     "minecraft:redstone_torch"
+    ],
+    "S": [
+     "minecraft:stick"
+    ],
+    "X": [
+     "minecraft:iron_ingot"
+    ]
+   }
+  },
+  {
+   "id": "anvil",
+   "result": "minecraft:anvil",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "III",
+    " i ",
+    "iii"
+   ],
+   "key": {
+    "I": [
+     "minecraft:iron_block"
+    ],
+    "i": [
+     "minecraft:iron_ingot"
+    ]
+   }
+  },
+  {
+   "id": "armor_stand",
+   "result": "minecraft:armor_stand",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "///",
+    " / ",
+    "/_/"
+   ],
+   "key": {
+    "/": [
+     "minecraft:stick"
+    ],
+    "_": [
+     "minecraft:smooth_stone_slab"
+    ]
+   }
+  },
+  {
+   "id": "beacon",
+   "result": "minecraft:beacon",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "GGG",
+    "GSG",
+    "OOO"
+   ],
+   "key": {
+    "G": [
+     "minecraft:glass"
+    ],
+    "O": [
+     "minecraft:obsidian"
+    ],
+    "S": [
+     "minecraft:nether_star"
+    ]
+   }
+  },
+  {
+   "id": "beehive",
+   "result": "minecraft:beehive",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "PPP",
+    "HHH",
+    "PPP"
+   ],
+   "key": {
+    "H": [
+     "minecraft:honeycomb"
+    ],
+    "P": [
+     "minecraft:oak_planks",
+     "minecraft:spruce_planks",
+     "minecraft:birch_planks",
+     "minecraft:jungle_planks",
+     "minecraft:acacia_planks",
+     "minecraft:dark_oak_planks",
+     "minecraft:pale_oak_planks",
+     "minecraft:crimson_planks",
+     "minecraft:warped_planks",
+     "minecraft:mangrove_planks",
+     "minecraft:bamboo_planks",
+     "minecraft:cherry_planks",
+     "minecraft:poplar_planks"
+    ]
+   }
+  },
+  {
+   "id": "blast_furnace",
+   "result": "minecraft:blast_furnace",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "III",
+    "IXI",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:smooth_stone"
+    ],
+    "I": [
+     "minecraft:iron_ingot"
+    ],
+    "X": [
+     "minecraft:furnace"
+    ]
+   }
+  },
+  {
+   "id": "bone_block",
+   "result": "minecraft:bone_block",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "###",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:bone_meal"
+    ]
+   }
+  },
+  {
+   "id": "book",
+   "result": "minecraft:book",
+   "count": 1,
+   "type": "shapeless",
+   "ingredients": [
+    [
+     "minecraft:paper"
+    ],
+    [
+     "minecraft:paper"
+    ],
+    [
+     "minecraft:paper"
+    ],
+    [
+     "minecraft:leather"
+    ]
+   ]
+  },
+  {
+   "id": "bookshelf",
+   "result": "minecraft:bookshelf",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "###",
+    "XXX",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:oak_planks",
+     "minecraft:spruce_planks",
+     "minecraft:birch_planks",
+     "minecraft:jungle_planks",
+     "minecraft:acacia_planks",
+     "minecraft:dark_oak_planks",
+     "minecraft:pale_oak_planks",
+     "minecraft:crimson_planks",
+     "minecraft:warped_planks",
+     "minecraft:mangrove_planks",
+     "minecraft:bamboo_planks",
+     "minecraft:cherry_planks",
+     "minecraft:poplar_planks"
+    ],
+    "X": [
+     "minecraft:book"
+    ]
+   }
+  },
+  {
+   "id": "bow",
+   "result": "minecraft:bow",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    " #X",
+    "# X",
+    " #X"
+   ],
+   "key": {
+    "#": [
+     "minecraft:stick"
+    ],
+    "X": [
+     "minecraft:string"
+    ]
+   }
+  },
+  {
+   "id": "bread",
+   "result": "minecraft:bread",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:wheat"
+    ]
+   }
+  },
+  {
+   "id": "brewing_stand",
+   "result": "minecraft:brewing_stand",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    " B ",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:cobblestone",
+     "minecraft:blackstone",
+     "minecraft:cobbled_deepslate"
+    ],
+    "B": [
+     "minecraft:blaze_rod"
+    ]
+   }
+  },
+  {
+   "id": "bucket",
+   "result": "minecraft:bucket",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "# #",
+    " # "
+   ],
+   "key": {
+    "#": [
+     "minecraft:iron_ingot"
+    ]
+   }
+  },
+  {
+   "id": "cake",
+   "result": "minecraft:cake",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "AAA",
+    "BEB",
+    "CCC"
+   ],
+   "key": {
+    "A": [
+     "minecraft:milk_bucket"
+    ],
+    "B": [
+     "minecraft:sugar"
+    ],
+    "C": [
+     "minecraft:wheat"
+    ],
+    "E": [
+     "minecraft:egg",
+     "minecraft:blue_egg",
+     "minecraft:brown_egg"
+    ]
+   }
+  },
+  {
+   "id": "cartography_table",
+   "result": "minecraft:cartography_table",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "@@",
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": [
+     "minecraft:oak_planks",
+     "minecraft:spruce_planks",
+     "minecraft:birch_planks",
+     "minecraft:jungle_planks",
+     "minecraft:acacia_planks",
+     "minecraft:dark_oak_planks",
+     "minecraft:pale_oak_planks",
+     "minecraft:crimson_planks",
+     "minecraft:warped_planks",
+     "minecraft:mangrove_planks",
+     "minecraft:bamboo_planks",
+     "minecraft:cherry_planks",
+     "minecraft:poplar_planks"
+    ],
+    "@": [
+     "minecraft:paper"
+    ]
+   }
+  },
+  {
+   "id": "cauldron",
+   "result": "minecraft:cauldron",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "# #",
+    "# #",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:iron_ingot"
+    ]
+   }
+  },
+  {
+   "id": "chest_minecart",
+   "result": "minecraft:chest_minecart",
+   "count": 1,
+   "type": "shapeless",
+   "ingredients": [
+    [
+     "minecraft:chest"
+    ],
+    [
+     "minecraft:minecart"
+    ]
+   ]
+  },
+  {
+   "id": "clock",
+   "result": "minecraft:clock",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    " # ",
+    "#X#",
+    " # "
+   ],
+   "key": {
+    "#": [
+     "minecraft:gold_ingot"
+    ],
+    "X": [
+     "minecraft:redstone"
+    ]
+   }
+  },
+  {
+   "id": "comparator",
+   "result": "minecraft:comparator",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    " # ",
+    "#X#",
+    "III"
+   ],
+   "key": {
+    "#": [
+     "minecraft:redstone_torch"
+    ],
+    "I": [
+     "minecraft:stone"
+    ],
+    "X": [
+     "minecraft:quartz"
+    ]
+   }
+  },
+  {
+   "id": "compass",
+   "result": "minecraft:compass",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    " # ",
+    "#X#",
+    " # "
+   ],
+   "key": {
+    "#": [
+     "minecraft:iron_ingot"
+    ],
+    "X": [
+     "minecraft:redstone"
+    ]
+   }
+  },
+  {
+   "id": "conduit",
+   "result": "minecraft:conduit",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "###",
+    "#X#",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:nautilus_shell"
+    ],
+    "X": [
+     "minecraft:heart_of_the_sea"
+    ]
+   }
+  },
+  {
+   "id": "cookie",
+   "result": "minecraft:cookie",
+   "count": 8,
+   "type": "shaped",
+   "pattern": [
+    "#X#"
+   ],
+   "key": {
+    "#": [
+     "minecraft:wheat"
+    ],
+    "X": [
+     "minecraft:cocoa_beans"
+    ]
+   }
+  },
+  {
+   "id": "crossbow",
+   "result": "minecraft:crossbow",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "#&#",
+    "~$~",
+    " # "
+   ],
+   "key": {
+    "#": [
+     "minecraft:stick"
+    ],
+    "$": [
+     "minecraft:tripwire_hook"
+    ],
+    "&": [
+     "minecraft:iron_ingot"
+    ],
+    "~": [
+     "minecraft:string"
+    ]
+   }
+  },
+  {
+   "id": "daylight_detector",
+   "result": "minecraft:daylight_detector",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "GGG",
+    "QQQ",
+    "WWW"
+   ],
+   "key": {
+    "G": [
+     "minecraft:glass"
+    ],
+    "Q": [
+     "minecraft:quartz"
+    ],
+    "W": [
+     "minecraft:oak_slab",
+     "minecraft:spruce_slab",
+     "minecraft:birch_slab",
+     "minecraft:jungle_slab",
+     "minecraft:acacia_slab",
+     "minecraft:dark_oak_slab",
+     "minecraft:pale_oak_slab",
+     "minecraft:crimson_slab",
+     "minecraft:warped_slab",
+     "minecraft:mangrove_slab",
+     "minecraft:bamboo_slab",
+     "minecraft:cherry_slab",
+     "minecraft:poplar_slab"
+    ]
+   }
+  },
+  {
+   "id": "detector_rail",
+   "result": "minecraft:detector_rail",
+   "count": 6,
+   "type": "shaped",
+   "pattern": [
+    "X X",
+    "X#X",
+    "XRX"
+   ],
+   "key": {
+    "#": [
+     "minecraft:stone_pressure_plate"
+    ],
+    "R": [
+     "minecraft:redstone"
+    ],
+    "X": [
+     "minecraft:iron_ingot"
+    ]
+   }
+  },
+  {
+   "id": "diamond_pickaxe",
+   "result": "minecraft:diamond_pickaxe",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "XXX",
+    " # ",
+    " # "
+   ],
+   "key": {
+    "#": [
+     "minecraft:stick"
+    ],
+    "X": [
+     "minecraft:diamond"
+    ]
+   }
+  },
+  {
+   "id": "diamond_sword",
+   "result": "minecraft:diamond_sword",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "X",
+    "X",
+    "#"
+   ],
+   "key": {
+    "#": [
+     "minecraft:stick"
+    ],
+    "X": [
+     "minecraft:diamond"
+    ]
+   }
+  },
+  {
+   "id": "dispenser",
+   "result": "minecraft:dispenser",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "###",
+    "#X#",
+    "#R#"
+   ],
+   "key": {
+    "#": [
+     "minecraft:cobblestone"
+    ],
+    "R": [
+     "minecraft:redstone"
+    ],
+    "X": [
+     "minecraft:bow"
+    ]
+   }
+  },
+  {
+   "id": "dropper",
+   "result": "minecraft:dropper",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "###",
+    "# #",
+    "#R#"
+   ],
+   "key": {
+    "#": [
+     "minecraft:cobblestone"
+    ],
+    "R": [
+     "minecraft:redstone"
+    ]
+   }
+  },
+  {
+   "id": "enchanting_table",
+   "result": "minecraft:enchanting_table",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    " B ",
+    "D#D",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:obsidian"
+    ],
+    "B": [
+     "minecraft:book"
+    ],
+    "D": [
+     "minecraft:diamond"
+    ]
+   }
+  },
+  {
+   "id": "end_crystal",
+   "result": "minecraft:end_crystal",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "GGG",
+    "GEG",
+    "GTG"
+   ],
+   "key": {
+    "E": [
+     "minecraft:ender_eye"
+    ],
+    "G": [
+     "minecraft:glass"
+    ],
+    "T": [
+     "minecraft:ghast_tear"
+    ]
+   }
+  },
+  {
+   "id": "ender_chest",
+   "result": "minecraft:ender_chest",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "###",
+    "#E#",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:obsidian"
+    ],
+    "E": [
+     "minecraft:ender_eye"
+    ]
+   }
+  },
+  {
+   "id": "ender_eye",
+   "result": "minecraft:ender_eye",
+   "count": 1,
+   "type": "shapeless",
+   "ingredients": [
+    [
+     "minecraft:ender_pearl"
+    ],
+    [
+     "minecraft:blaze_powder"
+    ]
+   ]
+  },
+  {
+   "id": "fire_charge",
+   "result": "minecraft:fire_charge",
+   "count": 3,
+   "type": "shapeless",
+   "ingredients": [
+    [
+     "minecraft:gunpowder"
+    ],
+    [
+     "minecraft:blaze_powder"
+    ],
+    [
+     "minecraft:coal",
+     "minecraft:charcoal"
+    ]
+   ]
+  },
+  {
+   "id": "fishing_rod",
+   "result": "minecraft:fishing_rod",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "  #",
+    " #X",
+    "# X"
+   ],
+   "key": {
+    "#": [
+     "minecraft:stick"
+    ],
+    "X": [
+     "minecraft:string"
+    ]
+   }
+  },
+  {
+   "id": "fletching_table",
+   "result": "minecraft:fletching_table",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "@@",
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": [
+     "minecraft:oak_planks",
+     "minecraft:spruce_planks",
+     "minecraft:birch_planks",
+     "minecraft:jungle_planks",
+     "minecraft:acacia_planks",
+     "minecraft:dark_oak_planks",
+     "minecraft:pale_oak_planks",
+     "minecraft:crimson_planks",
+     "minecraft:warped_planks",
+     "minecraft:mangrove_planks",
+     "minecraft:bamboo_planks",
+     "minecraft:cherry_planks",
+     "minecraft:poplar_planks"
+    ],
+    "@": [
+     "minecraft:flint"
+    ]
+   }
+  },
+  {
+   "id": "flint_and_steel",
+   "result": "minecraft:flint_and_steel",
+   "count": 1,
+   "type": "shapeless",
+   "ingredients": [
+    [
+     "minecraft:iron_ingot"
+    ],
+    [
+     "minecraft:flint"
+    ]
+   ]
+  },
+  {
+   "id": "furnace_minecart",
+   "result": "minecraft:furnace_minecart",
+   "count": 1,
+   "type": "shapeless",
+   "ingredients": [
+    [
+     "minecraft:furnace"
+    ],
+    [
+     "minecraft:minecart"
+    ]
+   ]
+  },
+  {
+   "id": "glass_bottle",
+   "result": "minecraft:glass_bottle",
+   "count": 3,
+   "type": "shaped",
+   "pattern": [
+    "# #",
+    " # "
+   ],
+   "key": {
+    "#": [
+     "minecraft:glass"
+    ]
+   }
+  },
+  {
+   "id": "glistering_melon_slice",
+   "result": "minecraft:glistering_melon_slice",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "###",
+    "#X#",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:gold_nugget"
+    ],
+    "X": [
+     "minecraft:melon_slice"
+    ]
+   }
+  },
+  {
+   "id": "golden_apple",
+   "result": "minecraft:golden_apple",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "###",
+    "#X#",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:gold_ingot"
+    ],
+    "X": [
+     "minecraft:apple"
+    ]
+   }
+  },
+  {
+   "id": "golden_carrot",
+   "result": "minecraft:golden_carrot",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "###",
+    "#X#",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:gold_nugget"
+    ],
+    "X": [
+     "minecraft:carrot"
+    ]
+   }
+  },
+  {
+   "id": "grindstone",
+   "result": "minecraft:grindstone",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "I-I",
+    "# #"
+   ],
+   "key": {
+    "#": [
+     "minecraft:oak_planks",
+     "minecraft:spruce_planks",
+     "minecraft:birch_planks",
+     "minecraft:jungle_planks",
+     "minecraft:acacia_planks",
+     "minecraft:dark_oak_planks",
+     "minecraft:pale_oak_planks",
+     "minecraft:crimson_planks",
+     "minecraft:warped_planks",
+     "minecraft:mangrove_planks",
+     "minecraft:bamboo_planks",
+     "minecraft:cherry_planks",
+     "minecraft:poplar_planks"
+    ],
+    "-": [
+     "minecraft:stone_slab"
+    ],
+    "I": [
+     "minecraft:stick"
+    ]
+   }
+  },
+  {
+   "id": "honey_block",
+   "result": "minecraft:honey_block",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": [
+     "minecraft:honey_bottle"
+    ]
+   }
+  },
+  {
+   "id": "hopper",
+   "result": "minecraft:hopper",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "I I",
+    "ICI",
+    " I "
+   ],
+   "key": {
+    "C": [
+     "minecraft:chest"
+    ],
+    "I": [
+     "minecraft:iron_ingot"
+    ]
+   }
+  },
+  {
+   "id": "hopper_minecart",
+   "result": "minecraft:hopper_minecart",
+   "count": 1,
+   "type": "shapeless",
+   "ingredients": [
+    [
+     "minecraft:hopper"
+    ],
+    [
+     "minecraft:minecart"
+    ]
+   ]
+  },
+  {
+   "id": "iron_pickaxe",
+   "result": "minecraft:iron_pickaxe",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "XXX",
+    " # ",
+    " # "
+   ],
+   "key": {
+    "#": [
+     "minecraft:stick"
+    ],
+    "X": [
+     "minecraft:iron_ingot"
+    ]
+   }
+  },
+  {
+   "id": "iron_sword",
+   "result": "minecraft:iron_sword",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "X",
+    "X",
+    "#"
+   ],
+   "key": {
+    "#": [
+     "minecraft:stick"
+    ],
+    "X": [
+     "minecraft:iron_ingot"
+    ]
+   }
+  },
+  {
+   "id": "item_frame",
+   "result": "minecraft:item_frame",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "###",
+    "#X#",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:stick"
+    ],
+    "X": [
+     "minecraft:leather"
+    ]
+   }
+  },
+  {
+   "id": "jack_o_lantern",
+   "result": "minecraft:jack_o_lantern",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "A",
+    "B"
+   ],
+   "key": {
+    "A": [
+     "minecraft:carved_pumpkin"
+    ],
+    "B": [
+     "minecraft:torch"
+    ]
+   }
+  },
+  {
+   "id": "jukebox",
+   "result": "minecraft:jukebox",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "###",
+    "#X#",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:oak_planks",
+     "minecraft:spruce_planks",
+     "minecraft:birch_planks",
+     "minecraft:jungle_planks",
+     "minecraft:acacia_planks",
+     "minecraft:dark_oak_planks",
+     "minecraft:pale_oak_planks",
+     "minecraft:crimson_planks",
+     "minecraft:warped_planks",
+     "minecraft:mangrove_planks",
+     "minecraft:bamboo_planks",
+     "minecraft:cherry_planks",
+     "minecraft:poplar_planks"
+    ],
+    "X": [
+     "minecraft:diamond"
+    ]
+   }
+  },
+  {
+   "id": "lantern",
+   "result": "minecraft:lantern",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "XXX",
+    "X#X",
+    "XXX"
+   ],
+   "key": {
+    "#": [
+     "minecraft:torch"
+    ],
+    "X": [
+     "minecraft:iron_nugget"
+    ]
+   }
+  },
+  {
+   "id": "lead",
+   "result": "minecraft:lead",
+   "count": 2,
+   "type": "shaped",
+   "pattern": [
+    "~~ ",
+    "~~ ",
+    "  ~"
+   ],
+   "key": {
+    "~": [
+     "minecraft:string"
+    ]
+   }
+  },
+  {
+   "id": "lightning_rod",
+   "result": "minecraft:lightning_rod",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "#",
+    "#",
+    "#"
+   ],
+   "key": {
+    "#": [
+     "minecraft:copper_ingot"
+    ]
+   }
+  },
+  {
+   "id": "loom",
+   "result": "minecraft:loom",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "@@",
+    "##"
+   ],
+   "key": {
+    "#": [
+     "minecraft:oak_planks",
+     "minecraft:spruce_planks",
+     "minecraft:birch_planks",
+     "minecraft:jungle_planks",
+     "minecraft:acacia_planks",
+     "minecraft:dark_oak_planks",
+     "minecraft:pale_oak_planks",
+     "minecraft:crimson_planks",
+     "minecraft:warped_planks",
+     "minecraft:mangrove_planks",
+     "minecraft:bamboo_planks",
+     "minecraft:cherry_planks",
+     "minecraft:poplar_planks"
+    ],
+    "@": [
+     "minecraft:string"
+    ]
+   }
+  },
+  {
+   "id": "magma_block",
+   "result": "minecraft:magma_block",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": [
+     "minecraft:magma_cream"
+    ]
+   }
+  },
+  {
+   "id": "map",
+   "result": "minecraft:map",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "###",
+    "#X#",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:paper"
+    ],
+    "X": [
+     "minecraft:compass"
+    ]
+   }
+  },
+  {
+   "id": "minecart",
+   "result": "minecraft:minecart",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "# #",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:iron_ingot"
+    ]
+   }
+  },
+  {
+   "id": "mushroom_stew",
+   "result": "minecraft:mushroom_stew",
+   "count": 1,
+   "type": "shapeless",
+   "ingredients": [
+    [
+     "minecraft:brown_mushroom",
+     "minecraft:red_mushroom",
+     "minecraft:shelf_mushroom"
+    ],
+    [
+     "minecraft:brown_mushroom",
+     "minecraft:red_mushroom",
+     "minecraft:shelf_mushroom"
+    ],
+    [
+     "minecraft:bowl"
+    ]
+   ]
+  },
+  {
+   "id": "netherite_ingot",
+   "result": "minecraft:netherite_ingot",
+   "count": 1,
+   "type": "shapeless",
+   "ingredients": [
+    [
+     "minecraft:netherite_scrap"
+    ],
+    [
+     "minecraft:netherite_scrap"
+    ],
+    [
+     "minecraft:netherite_scrap"
+    ],
+    [
+     "minecraft:netherite_scrap"
+    ],
+    [
+     "minecraft:gold_ingot"
+    ],
+    [
+     "minecraft:gold_ingot"
+    ],
+    [
+     "minecraft:gold_ingot"
+    ],
+    [
+     "minecraft:gold_ingot"
+    ]
+   ]
+  },
+  {
+   "id": "netherite_ingot_from_netherite_block",
+   "result": "minecraft:netherite_ingot",
+   "count": 9,
+   "type": "shapeless",
+   "ingredients": [
+    [
+     "minecraft:netherite_block"
+    ]
+   ]
+  },
+  {
+   "id": "note_block",
+   "result": "minecraft:note_block",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "###",
+    "#X#",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:oak_planks",
+     "minecraft:spruce_planks",
+     "minecraft:birch_planks",
+     "minecraft:jungle_planks",
+     "minecraft:acacia_planks",
+     "minecraft:dark_oak_planks",
+     "minecraft:pale_oak_planks",
+     "minecraft:crimson_planks",
+     "minecraft:warped_planks",
+     "minecraft:mangrove_planks",
+     "minecraft:bamboo_planks",
+     "minecraft:cherry_planks",
+     "minecraft:poplar_planks"
+    ],
+    "X": [
+     "minecraft:redstone"
+    ]
+   }
+  },
+  {
+   "id": "observer",
+   "result": "minecraft:observer",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "###",
+    "RRQ",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:cobblestone"
+    ],
+    "Q": [
+     "minecraft:quartz"
+    ],
+    "R": [
+     "minecraft:redstone"
+    ]
+   }
+  },
+  {
+   "id": "painting",
+   "result": "minecraft:painting",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "###",
+    "#X#",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:stick"
+    ],
+    "X": [
+     "minecraft:white_wool",
+     "minecraft:orange_wool",
+     "minecraft:magenta_wool",
+     "minecraft:light_blue_wool",
+     "minecraft:yellow_wool",
+     "minecraft:lime_wool",
+     "minecraft:pink_wool",
+     "minecraft:gray_wool",
+     "minecraft:light_gray_wool",
+     "minecraft:cyan_wool",
+     "minecraft:purple_wool",
+     "minecraft:blue_wool",
+     "minecraft:brown_wool",
+     "minecraft:green_wool",
+     "minecraft:red_wool",
+     "minecraft:black_wool"
+    ]
+   }
+  },
+  {
+   "id": "piston",
+   "result": "minecraft:piston",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "TTT",
+    "#X#",
+    "#R#"
+   ],
+   "key": {
+    "#": [
+     "minecraft:cobblestone"
+    ],
+    "R": [
+     "minecraft:redstone"
+    ],
+    "T": [
+     "minecraft:oak_planks",
+     "minecraft:spruce_planks",
+     "minecraft:birch_planks",
+     "minecraft:jungle_planks",
+     "minecraft:acacia_planks",
+     "minecraft:dark_oak_planks",
+     "minecraft:pale_oak_planks",
+     "minecraft:crimson_planks",
+     "minecraft:warped_planks",
+     "minecraft:mangrove_planks",
+     "minecraft:bamboo_planks",
+     "minecraft:cherry_planks",
+     "minecraft:poplar_planks"
+    ],
+    "X": [
+     "minecraft:iron_ingot"
+    ]
+   }
+  },
+  {
+   "id": "powered_rail",
+   "result": "minecraft:powered_rail",
+   "count": 6,
+   "type": "shaped",
+   "pattern": [
+    "X X",
+    "X#X",
+    "XRX"
+   ],
+   "key": {
+    "#": [
+     "minecraft:stick"
+    ],
+    "R": [
+     "minecraft:redstone"
+    ],
+    "X": [
+     "minecraft:gold_ingot"
+    ]
+   }
+  },
+  {
+   "id": "pumpkin_pie",
+   "result": "minecraft:pumpkin_pie",
+   "count": 1,
+   "type": "shapeless",
+   "ingredients": [
+    [
+     "minecraft:pumpkin"
+    ],
+    [
+     "minecraft:sugar"
+    ],
+    [
+     "minecraft:egg",
+     "minecraft:blue_egg",
+     "minecraft:brown_egg"
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "result": "minecraft:rail",
+   "count": 16,
+   "type": "shaped",
+   "pattern": [
+    "X X",
+    "X#X",
+    "X X"
+   ],
+   "key": {
+    "#": [
+     "minecraft:stick"
+    ],
+    "X": [
+     "minecraft:iron_ingot"
+    ]
+   }
+  },
+  {
+   "id": "recovery_compass",
+   "result": "minecraft:recovery_compass",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "SSS",
+    "SCS",
+    "SSS"
+   ],
+   "key": {
+    "C": [
+     "minecraft:compass"
+    ],
+    "S": [
+     "minecraft:echo_shard"
+    ]
+   }
+  },
+  {
+   "id": "redstone_torch",
+   "result": "minecraft:redstone_torch",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "X",
+    "#"
+   ],
+   "key": {
+    "#": [
+     "minecraft:stick"
+    ],
+    "X": [
+     "minecraft:redstone"
+    ]
+   }
+  },
+  {
+   "id": "repeater",
+   "result": "minecraft:repeater",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "#X#",
+    "III"
+   ],
+   "key": {
+    "#": [
+     "minecraft:redstone_torch"
+    ],
+    "I": [
+     "minecraft:stone"
+    ],
+    "X": [
+     "minecraft:redstone"
+    ]
+   }
+  },
+  {
+   "id": "respawn_anchor",
+   "result": "minecraft:respawn_anchor",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "OOO",
+    "GGG",
+    "OOO"
+   ],
+   "key": {
+    "G": [
+     "minecraft:glowstone"
+    ],
+    "O": [
+     "minecraft:crying_obsidian"
+    ]
+   }
+  },
+  {
+   "id": "scaffolding",
+   "result": "minecraft:scaffolding",
+   "count": 6,
+   "type": "shaped",
+   "pattern": [
+    "I~I",
+    "I I",
+    "I I"
+   ],
+   "key": {
+    "I": [
+     "minecraft:bamboo"
+    ],
+    "~": [
+     "minecraft:string"
+    ]
+   }
+  },
+  {
+   "id": "sea_lantern",
+   "result": "minecraft:sea_lantern",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "SCS",
+    "CCC",
+    "SCS"
+   ],
+   "key": {
+    "C": [
+     "minecraft:prismarine_crystals"
+    ],
+    "S": [
+     "minecraft:prismarine_shard"
+    ]
+   }
+  },
+  {
+   "id": "shears",
+   "result": "minecraft:shears",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    " #",
+    "# "
+   ],
+   "key": {
+    "#": [
+     "minecraft:iron_ingot"
+    ]
+   }
+  },
+  {
+   "id": "shield",
+   "result": "minecraft:shield",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "WoW",
+    "WWW",
+    " W "
+   ],
+   "key": {
+    "W": [
+     "minecraft:oak_planks",
+     "minecraft:spruce_planks",
+     "minecraft:birch_planks",
+     "minecraft:jungle_planks",
+     "minecraft:acacia_planks",
+     "minecraft:dark_oak_planks",
+     "minecraft:pale_oak_planks",
+     "minecraft:crimson_planks",
+     "minecraft:warped_planks",
+     "minecraft:mangrove_planks",
+     "minecraft:bamboo_planks",
+     "minecraft:cherry_planks",
+     "minecraft:poplar_planks"
+    ],
+    "o": [
+     "minecraft:iron_ingot"
+    ]
+   }
+  },
+  {
+   "id": "slime_block",
+   "result": "minecraft:slime_block",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "###",
+    "###",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:slime_ball"
+    ]
+   }
+  },
+  {
+   "id": "smithing_table",
+   "result": "minecraft:smithing_table",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "@@",
+    "##",
+    "##"
+   ],
+   "key": {
+    "#": [
+     "minecraft:oak_planks",
+     "minecraft:spruce_planks",
+     "minecraft:birch_planks",
+     "minecraft:jungle_planks",
+     "minecraft:acacia_planks",
+     "minecraft:dark_oak_planks",
+     "minecraft:pale_oak_planks",
+     "minecraft:crimson_planks",
+     "minecraft:warped_planks",
+     "minecraft:mangrove_planks",
+     "minecraft:bamboo_planks",
+     "minecraft:cherry_planks",
+     "minecraft:poplar_planks"
+    ],
+    "@": [
+     "minecraft:iron_ingot"
+    ]
+   }
+  },
+  {
+   "id": "smoker",
+   "result": "minecraft:smoker",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    " # ",
+    "#X#",
+    " # "
+   ],
+   "key": {
+    "#": [
+     "minecraft:oak_log",
+     "minecraft:dark_oak_log",
+     "minecraft:dark_oak_wood",
+     "minecraft:stripped_dark_oak_log",
+     "minecraft:stripped_dark_oak_wood",
+     "minecraft:pale_oak_log",
+     "minecraft:pale_oak_wood",
+     "minecraft:stripped_pale_oak_log",
+     "minecraft:stripped_pale_oak_wood",
+     "minecraft:oak_wood",
+     "minecraft:stripped_oak_log",
+     "minecraft:stripped_oak_wood",
+     "minecraft:acacia_log",
+     "minecraft:acacia_wood",
+     "minecraft:stripped_acacia_log",
+     "minecraft:stripped_acacia_wood",
+     "minecraft:birch_log",
+     "minecraft:birch_wood",
+     "minecraft:stripped_birch_log",
+     "minecraft:stripped_birch_wood",
+     "minecraft:jungle_log",
+     "minecraft:jungle_wood",
+     "minecraft:stripped_jungle_log",
+     "minecraft:stripped_jungle_wood",
+     "minecraft:spruce_log",
+     "minecraft:spruce_wood",
+     "minecraft:stripped_spruce_log",
+     "minecraft:stripped_spruce_wood",
+     "minecraft:mangrove_log",
+     "minecraft:mangrove_wood",
+     "minecraft:stripped_mangrove_log",
+     "minecraft:stripped_mangrove_wood",
+     "minecraft:cherry_log",
+     "minecraft:cherry_wood",
+     "minecraft:stripped_cherry_log",
+     "minecraft:stripped_cherry_wood",
+     "minecraft:poplar_log",
+     "minecraft:poplar_wood",
+     "minecraft:stripped_poplar_log",
+     "minecraft:stripped_poplar_wood",
+     "minecraft:crimson_stem",
+     "minecraft:stripped_crimson_stem",
+     "minecraft:crimson_hyphae",
+     "minecraft:stripped_crimson_hyphae",
+     "minecraft:warped_stem",
+     "minecraft:stripped_warped_stem",
+     "minecraft:warped_hyphae",
+     "minecraft:stripped_warped_hyphae"
+    ],
+    "X": [
+     "minecraft:furnace"
+    ]
+   }
+  },
+  {
+   "id": "soul_lantern",
+   "result": "minecraft:soul_lantern",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "XXX",
+    "X#X",
+    "XXX"
+   ],
+   "key": {
+    "#": [
+     "minecraft:soul_torch"
+    ],
+    "X": [
+     "minecraft:iron_nugget"
+    ]
+   }
+  },
+  {
+   "id": "spyglass",
+   "result": "minecraft:spyglass",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    " # ",
+    " X ",
+    " X "
+   ],
+   "key": {
+    "#": [
+     "minecraft:amethyst_shard"
+    ],
+    "X": [
+     "minecraft:copper_ingot"
+    ]
+   }
+  },
+  {
+   "id": "sticky_piston",
+   "result": "minecraft:sticky_piston",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "S",
+    "P"
+   ],
+   "key": {
+    "P": [
+     "minecraft:piston"
+    ],
+    "S": [
+     "minecraft:slime_ball"
+    ]
+   }
+  },
+  {
+   "id": "stonecutter",
+   "result": "minecraft:stonecutter",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    " I ",
+    "###"
+   ],
+   "key": {
+    "#": [
+     "minecraft:stone"
+    ],
+    "I": [
+     "minecraft:iron_ingot"
+    ]
+   }
+  },
+  {
+   "id": "target",
+   "result": "minecraft:target",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    " R ",
+    "RHR",
+    " R "
+   ],
+   "key": {
+    "H": [
+     "minecraft:hay_block"
+    ],
+    "R": [
+     "minecraft:redstone"
+    ]
+   }
+  },
+  {
+   "id": "tnt",
+   "result": "minecraft:tnt",
+   "count": 1,
+   "type": "shaped",
+   "pattern": [
+    "X#X",
+    "#X#",
+    "X#X"
+   ],
+   "key": {
+    "#": [
+     "minecraft:sand",
+     "minecraft:red_sand"
+    ],
+    "X": [
+     "minecraft:gunpowder"
+    ]
+   }
+  },
+  {
+   "id": "tnt_minecart",
+   "result": "minecraft:tnt_minecart",
+   "count": 1,
+   "type": "shapeless",
+   "ingredients": [
+    [
+     "minecraft:tnt"
+    ],
+    [
+     "minecraft:minecart"
+    ]
+   ]
+  },
+  {
+   "id": "tripwire_hook",
+   "result": "minecraft:tripwire_hook",
+   "count": 2,
+   "type": "shaped",
+   "pattern": [
+    "I",
+    "S",
+    "#"
+   ],
+   "key": {
+    "#": [
+     "minecraft:oak_planks",
+     "minecraft:spruce_planks",
+     "minecraft:birch_planks",
+     "minecraft:jungle_planks",
+     "minecraft:acacia_planks",
+     "minecraft:dark_oak_planks",
+     "minecraft:pale_oak_planks",
+     "minecraft:crimson_planks",
+     "minecraft:warped_planks",
+     "minecraft:mangrove_planks",
+     "minecraft:bamboo_planks",
+     "minecraft:cherry_planks",
+     "minecraft:poplar_planks"
+    ],
+    "I": [
+     "minecraft:iron_ingot"
+    ],
+    "S": [
+     "minecraft:stick"
+    ]
+   }
+  }
+ ]
+}

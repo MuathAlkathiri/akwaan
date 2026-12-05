@@ -2,7 +2,7 @@
 
 - **الفرع:** `scope/video-games-minecraft` (worktree `~/akwaan-minecraft`، من `origin/staging` b1c305dc).
 - **DAY-PLAN:** الخطوة 2 (إقفال سكوب). البداية **20:22**، الإقفال على staging **22:43** (+03، 2026-12-04) = **141 دقيقة**. (أوقات السجل بعد 21:00 كُتبت تقديريًا ومتأخرة عن الساعة الفعلية؛ الترتيب صحيح.)
-- **المرحلة الحالية:** مقفل على staging لعوائل الصور. مين أقرب ينتظر إصلاح الـslider في المحرك.
+- **المرحلة الحالية (2026-12-05):** **أُعيد فتحه** بمراجعة معاذ للدفعات (أسماء مترجمة، صياغة حرفية، «وش الناتج»، موبات بأكثر من دروب). فرع `scope/video-games-minecraft-fixes` (worktree `minecraft-fixes-746ee4`). مين أقرب ما زال ينتظر إصلاح الـslider.
 
 ## العوائل (من `KNOWLEDGE.md` على staging)
 
@@ -24,6 +24,10 @@
 
 | الوقت | الخطوة | الحالة | ملاحظة |
 |---|---|---|---|
+| 2026-12-05 03:20 | إعادة فتح | ✅ | مراجعة معاذ: الأسماء بالإنجليزي (D-124)، صياغة القيمرز (D-126)، الـCrafting بخانة ناقصة مرسومة (D-127)، موب بدروب واحد (D-128). الثلاثة الجديدة في الـledger. |
+| 2026-12-05 04:30 | Data | ✅ | `crafting-recipes.json` + 153 أيقونة (بيانات اللعبة 26.3 + minecraft.wiki). الدروب والصهر تحقّقت من loot tables ووصفات الصهر في بيانات اللعبة. انظر `DATA.md`. |
+| 2026-12-05 05:10 | Engine | ✅ محلي | رسّام شبكة الـCrafting (`minecraft-crafting*`) على نمط بطاقات FC: المحرك يختار الوصفة والخانة الناقصة قبل الموديل ويرسم الشبكة. crafting-grid → active في القنبلة؛ mob-drops وtransformation-lab نُقلتا من المرحلة إلى القنبلة (المرحلة صارت خيارات D-123 وغير متاحة على staging). content-engine 134 suites / 3923 tests، tsc نظيف. |
+| 2026-12-05 05:20 | Dry run محلي | ✅ | 20 خانة قنبلة: place-and-map 6، visual-recognition 4، transformation-lab 4، mob-drops 3، crafting-grid 3 (Anvil بلا Block of Iron، Fishing Rod بلا Stick، Crossbow بلا Iron Ingot). بلا موديل ولا إنفاق. |
 | 20:22 | Intake | ✅ | worktree + STATUS. لا PR مفتوح لماينكرافت. لا dataset في `content-sources/video-games/minecraft/`. |
 | 20:30 | Data (أرقام) | ✅ | `gameplay-numbers.json`: 105 سجلًا، 104 verified (minecraft.wiki + Fandom، **استقلالهما جزئي**). health 46 · enchant max level 30 · duration 15 · distance/height/count 13. انظر `DATA.md`. |
 | 20:45 | Engine (أرقام) | ✅ محلي | commit `0a3a8cc9` (غير مدفوع): صفّا Minecraft في `sourced-numbers.ts` (gameplay-numbers: health/distance/duration؛ enchantment-effects: variant واحد `max-level`). spec 25/25، content-engine 128 suites / 3788 tests، tsc نظيف (حسب Engine). **لا يولَّد بعد:** عطل الـslider تحت «يحتاج المحرك». |
@@ -38,6 +42,8 @@
 | 21:10 | توليد (بأمر معاذ المباشر «ولدها انت») | 🚧 | المرحلة `6b12fbb8…` (0.11 ر.س) واقرأ خصمك `6b12fbcf…` (0.14 ر.س)، 20 لكل منهما. «في الانتظار» يعني لا تعمل؛ ضغطت «تشغيل هذه الدفعة» للاثنتين ~21:25 (الصفحة ردّت «قيد التشغيل بالفعل»). |
 
 ## يحتاج معاذ
+
+0. **(2026-12-05) نقل mob-drops وtransformation-lab من المرحلة إلى القنبلة.** كانتا للمرحلة وحدها (D-114)؛ المرحلة صارت خيارات (D-123) ولم تصل staging، والسؤالان «اكتب الاسم» يناسبان القنبلة. نُقلتا لتجربة دفعة القنبلة. إن أردتهما للمرحلة بخيارات، يُرجَع `pausedFor` في الكتالوج.
 
 1. **لا تولّد مين أقرب** لماينكرافت الآن (عطل الـslider).
 2. القنبلة `6b12f7ca`: اعتماد 17 ورفض 3 (Trident، Chorus Fruit: بلا صورة؛ Bee Nest: صورة ملتبسة).

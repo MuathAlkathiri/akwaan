@@ -5,6 +5,7 @@ through `decisions.py`, which returns only the entries that apply to a request. 
 whole file into a prompt.
 
 - **Snapshot:** ledger v2 · 2026-12-04 · repo commit 9dbe324b (`feat/new-identity`)
+- **2026-12-05 additions:** D-126…D-128 (Minecraft: صياغة القيمرز، شبكة Crafting بخانة ناقصة، موب بدروب واحد).
 - **2026-12-04 additions:** D-111…D-120 (بطاقات FC: العقد، الخط البديل، إصدار واحد، تعليقاتنا، ذهبيات FC27 المضافة بلا حراس؛ وعائلة لكل تحدي؛ والموديل المؤلِّف يجيب الوسيط؛ ومسارا البرومو D-120). **وحُسم تعارضان:** D-100 نسخه D-113، و D-117/D-118 صُحّح عالمهما إلى `video-games`.
 - **v2 changes (2026-12-03):** owner resolved D-045, D-056, D-062, D-074, D-101 → new entries D-046, D-057, D-063, D-075, D-103.
 - **Initial sources:** the owner's own statements recorded in Claude project memory (each tagged
@@ -995,6 +996,47 @@ whole file into a prompt.
 - decision: في أسئلة بطاقات FC بالمرحلة، الخيارات الأربعة تُكتب باسم اللاعب اللاتيني كما هو مكتوب على البطاقة، لا بالعربي. الاسم القصير اللي يشترك فيه أكثر من لاعب يُكتب كاملًا.
 - rationale: معاذ اختار «Latin as on card» لما خُيّر بين العربي واللاتيني لأسماء اللاعبين في الخيارات.
 - note: تطبيق لـD-124 على بطاقات FC.
+
+---
+
+### D-126 · صياغة ماينكرافت بكلام القيمرز، لا ترجمة حرفية
+
+- date: 2026-12-05
+- provenance: owner, review of the Minecraft batches on staging (via the coordinating session)
+- applies: world=video-games; scope=minecraft; mechanic=*; family=*
+- type: hard-rule
+- status: active
+- enforced: catalog prose (`minecraft/KNOWLEDGE.md`, every active family); human
+- decision: كل أسئلة ماينكرافت تُكتب بلهجة سعودية طبيعية بالطريقة اللي يتكلم فيها اللاعبون، لا ترجمة حرفية من الإنجليزي. والمصطلحات اللي يقولها اللاعبون بالإنجليزي تبقى بالإنجليزي (Crafting، Mob، Furnace، Drop، Biome…). أسماء البلوكات والأدوات والموبات بالإنجليزي حسب D-124.
+- rationale: معاذ رفض «وش الغنيمة المميزة اللي يسقط من هذا الموب؟» لأنها ترجمة حرفية؛ اللاعب يقول «وش يطيح هذا الموب؟». ورفض الأسماء المترجمة مثل «قضيب البليز»: «الترجمة ما تضبط».
+- note: يطبّق D-001 وD-124 على ماينكرافت ولا يعدّلهما. القبول العادل (D-102) يسمح بكتابة الاسم الإنجليزي بحروف عربية («بليز رود») كإجابة مقبولة، لا بالترجمة.
+
+---
+
+### D-127 · سؤال التصنيع: شبكة Crafting يرسمها المحرك وفيها خانة ناقصة
+
+- date: 2026-12-05
+- provenance: owner, review of the Minecraft batches on staging (via the coordinating session)
+- applies: world=video-games; scope=minecraft; mechanic=*; family=crafting-grid
+- type: hard-rule
+- status: active
+- enforced: engine composer (`minecraft-crafting` in content-engine) + dataset `content-sources/video-games/minecraft/crafting-recipes.json`; human
+- decision: لا يُسأل «وش الناتج من هذا الترتيب؟». المحرك يرسم شبكة Crafting 3×3 بوصفة حقيقية وخانة الناتج ظاهرة، **ومكوّن واحد ناقص**، واللاعب يحدد المكوّن الناقص (Enchanting Table بلا Book، أو Bow ناقصه Stick). والخانة الناقصة لازم ما يناسبها إلا عنصر واحد: لا خانة تقبل بدائل (Coal/Charcoal، أنواع الخشب)، ولا وصفة ثانية لنفس الناتج تقبل عنصرًا آخر، ولا يكون الترتيب بدون الخانة وصفة صحيحة بحد ذاته.
+- rationale: معاذ: صور الوصفات الجاهزة تكشف الناتج، و«وش الناتج» سؤال ضعيف. اختار بناء رسّام للشبكة على نمط مركّب بطاقات FC (D-116: المحرك يركّب الوسيط حيث يستطيع).
+- note: الوصفات من بيانات اللعبة (misode/mcmeta، Java 26.3) والأيقونات من minecraft.wiki (Invicon). الحقوق مسؤولية المالك.
+
+---
+
+### D-128 · غنائم الموبات: فقط موب له Drop مميز واحد
+
+- date: 2026-12-05
+- provenance: owner, review of the Minecraft batches on staging (via the coordinating session)
+- applies: world=video-games; scope=minecraft; mechanic=*; family=mob-drops
+- type: hard-rule
+- status: active
+- enforced: catalog prose (`mob-drops` in `minecraft/KNOWLEDGE.md`); human
+- decision: عائلة غنائم الموبات تستعمل فقط الموبات اللي لها Drop مميز واحد (Blaze → Blaze Rod). الموب اللي يطيح أكثر من شي معروف مستبعد: Cow (Leather + Raw Beef)، Chicken (Feather + Raw Chicken)، وأمثالها.
+- rationale: معاذ رفض أسئلة فيها موب يطيح أكثر من شي، لأن السؤال يقبل أكثر من جواب صحيح.
 
 ---
 

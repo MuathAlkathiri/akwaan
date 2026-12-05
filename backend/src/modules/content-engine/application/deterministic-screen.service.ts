@@ -2966,7 +2966,8 @@ export class DeterministicScreenService {
     // An FC card question is worded by the model and drawn by the engine:
     // its family is not a composed one, but its picture is the engine's and
     // the question is about it.
-    const fcDrawn = Boolean(authoring?.fcCard);
+    // So is a Minecraft crafting grid (D-127).
+    const fcDrawn = Boolean(authoring?.fcCard || authoring?.craftingGrid);
     if (family && !composedFamilyDraws(family) && !fcDrawn) return [];
     if (!composed && !isComposedFamily(family)) {
       return [];

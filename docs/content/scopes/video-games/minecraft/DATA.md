@@ -36,3 +36,28 @@
 
 ## ملفات العمل (غير محفوظة في git)
 `ai/workbench/scripts/mc_fetch.sh`, `mc_build_numbers.py`; dumps في `ai/workbench/artifacts/mc/`.
+
+---
+
+# DATA — crafting-grid · mob-drops · transformation-lab (القنبلة)
+
+تاريخ القراءة: 2026-12-05. اللعبة = **Minecraft Java Edition 26.3** (آخر إصدار مستقر في 2026-12-05).
+
+## الوصفات والأيقونات (crafting-grid، D-127)
+- الملف: `content-sources/video-games/minecraft/crafting-recipes.json` + `crafting-icons/*.png` (153 أيقونة، 64×64).
+- يُبنى بـ`ai/scripts/build_minecraft_crafting_dataset.py --version 26.3 --work <مجلد خارج الريبو>` (اختباره `test_build_minecraft_crafting_dataset.py`).
+- **الوصفات والـtags** من بيانات اللعبة نفسها (misode/mcmeta، tag `26.3-data`، المستخرجة من jar اللعبة) — أدق من نسخها من صفحات الويكي. **الأسماء الإنجليزية** من `en_us.json` (mcmeta `26.3-assets`). **الأيقونات** من minecraft.wiki (`Invicon_<Name>`)، مكبّرة 4× بلا تنعيم، ومصدر كل أيقونة في `items[*].iconSource`.
+- 87 وصفة لـ86 ناتجًا معروفًا. كل وصفات الناتج الواحد محفوظة، لأن المحرك يحتاجها ليثبت أن الخانة الناقصة ما يناسبها إلا عنصر واحد.
+- **المستبعد عمدًا:** Lodestone (تغيّرت وصفته في 1.21.5 من Netherite Ingot إلى Iron Ingot، واللاعبون يتذكرون القديمة).
+- المحرك (`domain/minecraft-crafting.ts`) يرفض: خانة تقبل بدائل (Coal/Charcoal، أنواع الخشب، الحجر بأنواعه، البيض بألوانه)، أو خانة يملؤها عنصر آخر في وصفة ثانية لنفس الناتج، أو شبكة تبقى وصفة صحيحة بدون الخانة، أو عنصر يتكرر أكثر من 3 مرات في الوصفة (حبة Gold Nugget من 8 = هدية)، أو شبكة ما يبقى فيها إلا نسخ الجواب. **173 خانة صالحة** في 70 وصفة.
+
+## غنائم الموبات (mob-drops، D-128)
+من loot tables اللعبة (`data/minecraft/loot_table/entities/*.json`، 26.3). موب واحد = دروب واحد:
+Blaze → Blaze Rod · Breeze → Breeze Rod · Squid → Ink Sac · Glow Squid → Glow Ink Sac · Slime → Slimeball · Magma Cube → Magma Cream (الـFroglights فقط لو أكله Frog) · Creeper → Gunpowder · Enderman → Ender Pearl · Shulker → Shulker Shell · Phantom → Phantom Membrane · Snow Golem → Snowball · Strider → String · Warden → Sculk Catalyst · Ravager → Saddle · Wither → Nether Star (من كود اللعبة لا loot table؛ الويكي يؤكده).
+**مستبعد لأنه يطيح أكثر من شي:** Ghast (Ghast Tear + Gunpowder) · Wither Skeleton (Coal + Bone + Skull) · Evoker (Totem + Emerald) · Elder Guardian (Wet Sponge + Prismarine + Cod) · Cow · Chicken · Spider · Skeleton · Zombie · Iron Golem · Witch · Rabbit · Hoglin.
+**تصحيح:** جولة 2 اعتمدت Wither Skeleton Skull وTotem of Undying بصيغة «المميزة»؛ تحت D-128 الموبان مستبعدان.
+
+## الصهر (transformation-lab)
+من وصفات `smelting` في بيانات اللعبة (26.3). الاتجاه مهم: **Wet Sponge → Sponge** (Sponge الجاف ما ينصهر)، Cobblestone → Stone.
+الأزواج المعتمدة: Raw Iron/Iron Ore → Iron Ingot · Raw Gold/Gold Ore → Gold Ingot · Raw Copper → Copper Ingot · Ancient Debris → Netherite Scrap · Wet Sponge → Sponge · Clay Ball → Brick · Clay → Terracotta · Kelp → Dried Kelp · Sand → Glass · Cobblestone → Stone · Cactus → Green Dye · Sea Pickle → Lime Dye · Netherrack → Nether Brick · Oak Log → Charcoal · Chorus Fruit → Popped Chorus Fruit · Potato → Baked Potato · Raw Beef → Steak · Stone Bricks → Cracked Stone Bricks.
+**مستبعد:** Stone → Smooth Stone وSandstone → Smooth Sandstone (المدخل والناتج متشابهان في الصورة؛ Smooth Stone رُفض في جولة 2).
