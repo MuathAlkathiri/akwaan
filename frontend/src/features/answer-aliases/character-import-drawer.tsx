@@ -58,7 +58,7 @@ export function CharacterImportDrawer({ worldId, worldName, onClose }: {
               ANSWER_ALIAS_IMPORT_COLLISION: "الاسم أو إحدى طرق كتابته تتعارض مع مجموعة ثانية. راجع الملف أو عدّل المجموعة الموجودة.",
               ANSWER_ALIAS_IMPORT_ROW: "راجع الاسم وطرق كتابته والنطاق.",
               ANSWER_ALIAS_IMPORT_SCOPE: "أحد النطاقات غير متاح في هذا العالم.",
-              ANSWER_ALIAS_IMPORT_CAPACITY: "الاستيراد يتجاوز حد مكتبة العالم البالغ ٢٠٠٠ مجموعة.",
+              ANSWER_ALIAS_IMPORT_CAPACITY: "الاستيراد يتجاوز حد مكتبة العالم البالغ 2000 مجموعة.",
             };
             setError(prefix + (messages[data?.code] ?? "تعذّر استيراد الملف. جرّب مرة ثانية."));
           },
