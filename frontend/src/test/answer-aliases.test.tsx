@@ -120,6 +120,24 @@ describe("AnswerAliasesScreen", () => {
     );
   });
 
+  it("lets an unknown Scope in the file be chosen once for all its rows", async () => {
+    render(<AnswerAliasesScreen />);
+    fireEvent.click(screen.getByRole("button", { name: "استيراد شخصيات" }));
+    const text = "| الاسم | النطاق |\n| --- | --- |\n| إيرين | attack-on-titan |\n| ميكاسا | attack-on-titan |";
+    const file = new File([text], "characters.md");
+    Object.defineProperty(file, "text", { value: async () => text });
+    fireEvent.change(screen.getByLabelText("اختر الملف"), { target: { files: [file] } });
+    const pick = await screen.findByLabelText("النطاق للأسماء المكتوب لها «attack-on-titan»");
+    const confirm = screen.getByRole("button", { name: "تأكيد الاستيراد" });
+    expect(confirm).toBeDisabled();
+    fireEvent.change(pick, { target: { value: "s1" } });
+    fireEvent.click(confirm);
+    expect(api.importCharacters).toHaveBeenCalledWith(
+      [{ forms: ["إيرين"], scopeId: "s1" }, { forms: ["ميكاسا"], scopeId: "s1" }],
+      expect.anything(),
+    );
+  });
+
   it("creates an alias from lines", () => {
     render(<AnswerAliasesScreen />);
     fireEvent.click(screen.getByText("+ إجابة جديدة"));
