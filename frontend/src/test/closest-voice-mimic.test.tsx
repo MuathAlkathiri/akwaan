@@ -282,6 +282,25 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
       ).toBeTruthy();
     });
 
+    it("does not repeat the brief a surface already shows", () => {
+      render(
+        <VoiceMimicRecorder
+          clipKind="speech"
+          maxRecordSeconds={8}
+          targetTranscript="يا هلا والله!"
+          referenceAudioUrl="https://cdn.example/clip.mp3"
+          briefShown
+          onSubmit={vi.fn()}
+        />,
+      );
+      expect(screen.queryByTestId("voice-mimic-clip-kind")).toBeNull();
+      expect(screen.queryByTestId("voice-mimic-transcript")).toBeNull();
+      expect(screen.queryByTestId("voice-mimic-reference-replay")).toBeNull();
+      // Which take this is still belongs to the recorder.
+      expect(screen.getByTestId("voice-mimic-attempt-counter")).toBeTruthy();
+      expect(screen.getByTestId("voice-mimic-record-button")).toBeTruthy();
+    });
+
     it("locks recording while the room is still hearing the clip", () => {
       render(
         <VoiceMimicRecorder
