@@ -7,7 +7,10 @@ import {
   VOICE_MIMIC_CLIP_MAX_BYTES,
   VoiceMimicClipStore,
 } from '../application/voice-mimic-clip.store';
-import { VoiceMimicJudgeService } from '../application/voice-mimic-judge.service';
+import {
+  VoiceMimicJudgeService,
+  VoiceMimicJudgeUnavailableError,
+} from '../application/voice-mimic-judge.service';
 import {
   CLOSEST_MODE_KEY,
   closestAnswerAction,
@@ -334,6 +337,8 @@ describe('ClosestVoiceMimicController', () => {
   it('retries once on STALE_RUNTIME_REVISION if opponent committed while judging', async () => {
     const { controller, submitCommand } = makeFixture();
     (submitCommand.execute as jest.Mock)
+      // receive-voice-take
+      .mockResolvedValueOnce({ sessionId: 'session-1', revision: 4 })
       .mockRejectedValueOnce(
         new LiveSessionDomainError('STALE_RUNTIME_REVISION', 'stale'),
       )
@@ -348,8 +353,39 @@ describe('ClosestVoiceMimicController', () => {
       { actor: actorA1 },
     );
 
-    expect(submitCommand.execute).toHaveBeenCalledTimes(2);
+    expect(submitCommand.execute).toHaveBeenCalledTimes(3);
     expect(response.score).toBe(86);
+  });
+
+  it('stops the clock before judging, and gives the time back if the judge fails', async () => {
+    const { controller, judge, submitCommand } = makeFixture();
+    const order: string[] = [];
+    (submitCommand.execute as jest.Mock).mockImplementation(
+      async (input: { commandType: string }) => {
+        order.push(input.commandType);
+        return { sessionId: 'session-1', revision: 4 };
+      },
+    );
+    (judge.judge as jest.Mock).mockImplementationOnce(async () => {
+      order.push('judge');
+      throw new VoiceMimicJudgeUnavailableError();
+    });
+
+    await expect(
+      controller.submitVoiceMimic(
+        'session-1',
+        {
+          roundId: 'round-1',
+          audioBase64: Buffer.from('voice').toString('base64'),
+        },
+        { actor: actorA1 },
+      ),
+    ).rejects.toMatchObject({ code: 'VOICE_MIMIC_JUDGE_UNAVAILABLE' });
+    expect(order).toEqual([
+      'receive-voice-take',
+      'judge',
+      'release-voice-take',
+    ]);
   });
 
   describe('GET voice-mimic-clips/:clipId', () => {

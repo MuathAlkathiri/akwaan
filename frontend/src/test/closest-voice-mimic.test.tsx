@@ -498,6 +498,66 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
       ).toContain("يسجّل معاذ");
     });
 
+    it("keeps the other team's phone waiting while one team records", () => {
+      mocks.phone = true;
+      render(
+        <ClosestGameplayPanel
+          runtime={makeRuntime({
+            actorTeamId: "team-2",
+            voiceTurnTeamId: "team-1",
+            voiceJudgingTeamId: null,
+          })}
+        />,
+      );
+      expect(screen.queryByTestId("voice-mimic-recorder")).toBeNull();
+      expect(
+        screen.getByTestId("closest-voice-wait-turn").textContent,
+      ).toContain("دور الفريق الأول يسجّل الحين");
+    });
+
+    it("shows whose turn it is and stops the clock while a take is judged", () => {
+      mocks.phone = false;
+      mocks.remaining[DEADLINE] = 40_000;
+      // Recording is open: the clip has played.
+      mocks.remaining["2020-01-01T00:00:00.000Z"] = 0;
+      const { rerender } = render(
+        <ClosestGameplayPanel
+          runtime={makeRuntime({
+            isAssignedActor: false,
+            voiceTurnTeamId: "team-1",
+            voiceJudgingTeamId: null,
+          })}
+        />,
+      );
+      expect(
+        screen.getByTestId("voice-mimic-listen-status").textContent,
+      ).toContain("دور الفريق الأول");
+      const status = screen.getByTestId("closest-submission-status");
+      expect(status.textContent).toContain("يسجّل معاذ");
+      expect(status.textContent).toContain("ينتظر دوره");
+      expect(screen.getByRole("timer")).toBeTruthy();
+
+      rerender(
+        <ClosestGameplayPanel
+          runtime={makeRuntime({
+            isAssignedActor: false,
+            voiceTurnTeamId: "team-1",
+            voiceJudgingTeamId: "team-1",
+            recordOpensAt: null,
+          })}
+        />,
+      );
+      expect(screen.queryByRole("timer")).toBeNull();
+      expect(
+        screen.getByTestId("voice-mimic-listen-status").textContent,
+      ).toContain("جاري تحكيم تقليد الفريق الأول");
+      expect(
+        screen.getByTestId("closest-submission-status").textContent,
+      ).toContain("جاري التحكيم");
+      delete mocks.remaining[DEADLINE];
+      delete mocks.remaining["2020-01-01T00:00:00.000Z"];
+    });
+
     it("renders VoiceMimicRecorder on the assigned player's phone and submits via HTTP API", async () => {
       mocks.phone = true;
       mocks.submitClosestVoiceMimic.mockResolvedValueOnce({

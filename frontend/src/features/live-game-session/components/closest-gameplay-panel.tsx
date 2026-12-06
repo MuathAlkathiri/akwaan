@@ -127,11 +127,17 @@ function VoiceMimicReferenceAudio({
   url,
   stopped,
   listeningMs,
+  turnTeamName,
+  judgingTeamName,
 }: {
   url: string;
   stopped: boolean;
   /** ms until recording opens; null while not armed; 0 once open. */
   listeningMs: number | null;
+  /** The team recording now; teams take turns. */
+  turnTeamName?: string | null;
+  /** Set while that team's take is with the judge. */
+  judgingTeamName?: string | null;
 }) {
   const resolvedUrl = getMediaUrl(url);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -239,7 +245,12 @@ function VoiceMimicReferenceAudio({
           data-testid="voice-mimic-listen-status"
           className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]"
         >
-          {listeningMs === 0 ? (
+          {turnTeamName && !judgingTeamName && (
+            <span className="me-1.5">دور {turnTeamName}:</span>
+          )}
+          {judgingTeamName ? (
+            `جاري تحكيم تقليد ${judgingTeamName}…`
+          ) : listeningMs === 0 ? (
             "سجّلوا الحين!"
           ) : (
             <>
@@ -453,9 +464,20 @@ export function ClosestGameplayPanel({
     typeof state.recordOpensAt === "string" ? state.recordOpensAt : undefined,
     revealed,
   );
+  // «تقليد الصوت» is played one team at a time; while a take is with the
+  // judge, that team's clock is stopped.
+  const voiceTurnTeamId =
+    typeof state.voiceTurnTeamId === "string" ? state.voiceTurnTeamId : null;
+  const voiceJudgingTeamId =
+    typeof state.voiceJudgingTeamId === "string"
+      ? state.voiceJudgingTeamId
+      : null;
+  const voiceJudging =
+    voiceMimicQuestion && !revealed && voiceJudgingTeamId !== null;
   const voiceListening =
     voiceMimicQuestion &&
     !revealed &&
+    !voiceJudging &&
     (recordOpensInMs === undefined || recordOpensInMs > 0);
   const colourRemainingMs = useInteractionDeadline(
     typeof state.mediaGreyAt === "string" ? state.mediaGreyAt : undefined,
@@ -468,6 +490,10 @@ export function ClosestGameplayPanel({
   const actorTeamId =
     typeof state.actorTeamId === "string" ? state.actorTeamId : "";
   const ownSubmitted = actorTeamId ? submitted[actorTeamId] : false;
+  const myVoiceTurn =
+    !voiceMimicQuestion ||
+    voiceTurnTeamId === null ||
+    voiceTurnTeamId === actorTeamId;
   const effectiveOwnSubmitted = ownSubmitted || localVoiceSubmitted !== null;
   const ownSubmittedValue =
     typeof state.ownSubmittedValue === "number"
@@ -477,6 +503,7 @@ export function ClosestGameplayPanel({
     runtime.availableActions.includes("mode:submit-estimate") ||
     runtime.availableActions.includes("mode:submit-voice-mimic");
   const canAnswer =
+    myVoiceTurn &&
     state.isAssignedActor === true &&
     !effectiveOwnSubmitted &&
     !revealed &&
@@ -485,6 +512,7 @@ export function ClosestGameplayPanel({
   // A teammate of the holder sees the holder's own slider, locked, until the
   // team's answer is in.
   const watching =
+    myVoiceTurn &&
     state.isAssignedActor !== true &&
     !effectiveOwnSubmitted &&
     !revealed &&
@@ -731,7 +759,10 @@ export function ClosestGameplayPanel({
       progressLabel={`السؤال ${itemIndex + 1} من 3`}
       compact={phone}
       aside={
-        remainingMs !== undefined && !revealed && !voiceListening ? (
+        remainingMs !== undefined &&
+        !revealed &&
+        !voiceListening &&
+        !voiceJudging ? (
           <ChallengeCountdown
             remainingMs={remainingMs}
             // Countdown cues never talk over an audio question.
@@ -781,9 +812,15 @@ export function ClosestGameplayPanel({
         {!phone && item?.media?.type === "audio" && item.media.url ? (
           voiceMimicQuestion ? (
             <VoiceMimicReferenceAudio
+              // A new turn plays the clip again for the team about to record.
+              key={voiceTurnTeamId ?? "first"}
               url={item.media.url}
               stopped={revealed}
               listeningMs={voiceListening ? (recordOpensInMs ?? null) : 0}
+              turnTeamName={voiceTurnTeamId ? teamName(voiceTurnTeamId) : null}
+              judgingTeamName={
+                voiceJudgingTeamId ? teamName(voiceJudgingTeamId) : null
+              }
             />
           ) : (
             <MarhalaQuestionAudio url={item.media.url} />
@@ -834,14 +871,46 @@ export function ClosestGameplayPanel({
                   voiceMimicQuestion ? "أرسل التقليد" : "ثبّتوا تقديرهم"
                 }
                 pendingLabel={
-                  voiceMimicQuestion
-                    ? `يسجّل ${nameOf(assigned[teamId])}…`
-                    : `ننتظر ${nameOf(assigned[teamId])}…`
+                  !voiceMimicQuestion
+                    ? `ننتظر ${nameOf(assigned[teamId])}…`
+                    : voiceJudgingTeamId === teamId
+                      ? "جاري التحكيم…"
+                      : voiceTurnTeamId === null || voiceTurnTeamId === teamId
+                        ? `يسجّل ${nameOf(assigned[teamId])}…`
+                        : "ينتظر دوره"
                 }
               />
             ))}
           </TeamStatusRow>
         )}
+
+        {voiceMimicQuestion &&
+          !revealed &&
+          !myVoiceTurn &&
+          actorTeamId &&
+          !effectiveOwnSubmitted && (
+            <div
+              role="status"
+              data-testid="closest-voice-wait-turn"
+              className={cn(
+                "flex w-full flex-col items-center justify-center gap-2 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-5 py-5 text-center",
+                phone ? "flex-1" : "mx-auto max-w-md",
+              )}
+            >
+              <Mic
+                className="size-8 text-[hsl(var(--brand-navy))]"
+                aria-hidden
+              />
+              <p className="font-display text-lead font-extrabold text-[hsl(var(--brand-navy))]">
+                {voiceJudgingTeamId
+                  ? `جاري تحكيم تقليد ${teamName(voiceJudgingTeamId)}…`
+                  : `دور ${teamName(voiceTurnTeamId ?? "")} يسجّل الحين`}
+              </p>
+              <p className="text-small font-bold text-brand-slate">
+                خلّكم هاديين عشان ما يتداخل الصوت مع تسجيلهم.
+              </p>
+            </div>
+          )}
 
         {(canAnswer || watching) && (
           <WatchOnly

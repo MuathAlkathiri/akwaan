@@ -320,6 +320,19 @@ export class ClosestVoiceMimicController {
       };
     }
 
+    // Stop this team's clock the moment its take is in: judging can take
+    // longer than the seconds the team had left.
+    await this.executeWithRetry({
+      sessionId,
+      roundId,
+      actor: participant.actor,
+      commandType: 'receive-voice-take',
+      payload:
+        typeof body.assignmentSequence === 'number'
+          ? { assignmentSequence: body.assignmentSequence }
+          : {},
+    });
+
     let judged;
     try {
       judged = await this.judge.judge({
@@ -332,7 +345,18 @@ export class ClosestVoiceMimicController {
         attemptDurationMs: body.durationMs,
       });
     } catch (error) {
-      // Nothing is recorded: the team keeps its take and can send it again.
+      // Nothing is recorded: the team gets its remaining time back and can
+      // send the same take again.
+      await this.executeWithRetry({
+        sessionId,
+        roundId,
+        actor: participant.actor,
+        commandType: 'release-voice-take',
+        payload:
+          typeof body.assignmentSequence === 'number'
+            ? { assignmentSequence: body.assignmentSequence }
+            : {},
+      }).catch(() => undefined);
       if (error instanceof VoiceMimicJudgeUnavailableError) {
         throw new LiveSessionDomainError(
           'VOICE_MIMIC_JUDGE_UNAVAILABLE',
@@ -423,7 +447,7 @@ export class ClosestVoiceMimicController {
     throw new LiveSessionForbiddenError();
   }
 
-  private async submitEstimateWithRetry(input: {
+  private submitEstimateWithRetry(input: {
     sessionId: string;
     roundId: string;
     actor: LiveSessionActor;
@@ -432,6 +456,30 @@ export class ClosestVoiceMimicController {
     voiceClipId?: string;
     voiceCommentAr: string;
     voiceJudgeSource: VoiceMimicJudgeSource;
+  }) {
+    return this.executeWithRetry({
+      sessionId: input.sessionId,
+      roundId: input.roundId,
+      actor: input.actor,
+      commandType: 'submit-estimate',
+      payload: {
+        value: input.value,
+        ...(typeof input.assignmentSequence === 'number'
+          ? { assignmentSequence: input.assignmentSequence }
+          : {}),
+        ...(input.voiceClipId ? { voiceClipId: input.voiceClipId } : {}),
+        voiceCommentAr: input.voiceCommentAr,
+        voiceJudgeSource: input.voiceJudgeSource,
+      },
+    });
+  }
+
+  private async executeWithRetry(input: {
+    sessionId: string;
+    roundId: string;
+    actor: LiveSessionActor;
+    commandType: string;
+    payload: Record<string, string | number>;
   }) {
     for (let attempt = 0; attempt < 2; attempt += 1) {
       const freshSession = await this.sessions.findById(input.sessionId);
@@ -449,16 +497,8 @@ export class ClosestVoiceMimicController {
           commandId: randomUUID(),
           expectedSessionRevision: freshSession.revision,
           expectedRuntimeRevision: freshRuntime.revision,
-          commandType: 'submit-estimate',
-          payload: {
-            value: input.value,
-            ...(typeof input.assignmentSequence === 'number'
-              ? { assignmentSequence: input.assignmentSequence }
-              : {}),
-            ...(input.voiceClipId ? { voiceClipId: input.voiceClipId } : {}),
-            voiceCommentAr: input.voiceCommentAr,
-            voiceJudgeSource: input.voiceJudgeSource,
-          },
+          commandType: input.commandType,
+          payload: input.payload,
         });
       } catch (error) {
         if (
@@ -473,7 +513,7 @@ export class ClosestVoiceMimicController {
     }
     throw new LiveSessionDomainError(
       'CONCURRENT_UPDATE',
-      'Unable to commit voice-mimic submission due to concurrent update',
+      'Unable to commit voice-mimic command due to concurrent update',
     );
   }
 }
