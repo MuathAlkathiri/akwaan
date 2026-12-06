@@ -1053,6 +1053,18 @@ whole file into a prompt.
 - rationale: معاذ: «اسئلة وش اسم هذي القدرة ابغاها ماتبحث عن صورة، تبحث عن صوتية لان غالبًا الصور بيكون فيها اسم القدرة، وبدال مانسأل وش اسم القدرة نسأل القدرة هذي لأي شخصيه». «ممكن نجيب فويس لاين لشخصيه بس يكون مكتوب بالنص ونسأل من القائل». «نختار في البدايه صوتيات الشخصيات اول ماترسبن عشان ماتكون جدًا صعبه». لما خُيّر بين المرحلة بس والقنبلة والمرحلة، اختار المرحلة بس.
 - note: المحرك ما يدوّر على صوت؛ يكتب أي مقطع مطلوب (audioSubject/audioCue) والمراجع يرفع الـMP3 من صفحة المراجعة. **تحديث 2026-12-06 (معاذ: «Build audio search»):** المحرك صار يدوّر على المقطع في ويكي السكوب (`pictureSubject.fandomWiki`) ويعرض الأصوات على خانة الصوت، والمراجع يسمعها ويضغط «استخدم هذا الصوت». المتصفح هو اللي يجيب الملف ويحوّله WAV ويرفعه، لأن Fandom يحجب Render. عن باقي دفعة القنبلة قال معاذ: «باقي الدفعه الاسئلة ممتازه».
 
+### D-131 · مارفل رايفلز: نفس عائلات الصوت حق أوفرواتش (D-130)
+
+- date: 2026-12-06
+- provenance: owner, chat
+- applies: world=video-games; scope=marvel-rivals; mechanic=marhala; family=recognize-sound,who-said-it
+- type: design
+- status: active
+- enforced: catalog prose (`marvel-rivals/KNOWLEDGE.md`: recognize-sound وwho-said-it و`pictureSubject.fandomWiki: "marvelrivals"`)؛ `video-games-family-catalog.spec.ts`؛ بحث الصوت في الويكي (`FandomWikiDiscoveryProvider.searchAudioOnWiki`)؛ human (المراجع يختار المقطع ويعتمده)
+- decision: مارفل رايفلز تاخذ عائلتي D-130 كما هي: (1) `recognize-sound` مفتوحة للمرحلة: نسمع صرخة الألتمت ونسأل «الألتمت هذا لأي بطل؟»، والإجابة اسم البطل بالإنجليزي (D-124). (2) `who-said-it` جديدة للمرحلة: جملة اختيار البطل أو بداية الماتش مكتوبة حرفيًا، والسؤال من القائل. القنبلة ما تاخذ صوت ولا جملة (§23.4).
+- rationale: معاذ: «مارفل رايفلز ماسوينا لها نفس العائلة حق صوت الالتمت؟»، ولما انعرضت عليه التعديلات (تشغيل اعرف الصوت، عائلة من القائل، ربط الويكي) قال: سوّها.
+- note: ويكي اللعبة `marvelrivals.fandom.com` فيه ملف صرخة ألتمت لكل بطل تقريبًا (69 ملف وقت الفحص 2026-12-06) باسم «<Hero> - Ultimate Self and Enemy.ogg»، فـaudioSubject يُكتب بهالصيغة. بعض الأبطال اسمهم في الويكي مختلف: «Hulk Hero»، «CD Cloak»، «CD Dagger». البحث بهالصيغة يجيب الملف الصحيح أول نتيجة.
+
 ---
 
 ## Open questions for the owner

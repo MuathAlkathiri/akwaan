@@ -10,7 +10,7 @@ import { isCraftingGridSlot } from './minecraft-crafting';
 const ROOT = resolve(__dirname, '../../../../..');
 const BASE = 'ai/.opencode/skills/worlds/video-games/scopes';
 const COUNTS: Record<string, number> = {
-  'marvel-rivals': 7,
+  'marvel-rivals': 8,
   valorant: 7,
   'call-of-duty': 8,
   minecraft: 11,
@@ -100,7 +100,10 @@ const RETRIEVE_OPENED = new Set([
  * clip the question needs and the reviewer uploads the MP3, so no search finds
  * the sound. القنبلة never carries audio (roadmap §23.4).
  */
-const AUDIO_UPLOAD_OPENED = new Set(['overwatch/recognize-sound']);
+const AUDIO_UPLOAD_OPENED = new Set([
+  'overwatch/recognize-sound',
+  'marvel-rivals/recognize-sound',
+]);
 
 describe('approved Video Games family catalogs', () => {
   const manifest = JSON.parse(
@@ -110,7 +113,7 @@ describe('approved Video Games family catalogs', () => {
     scopes: Record<string, unknown>;
   };
 
-  it('registers exactly the nine approved scopes and 68 scoped families', () => {
+  it('registers exactly the nine approved scopes and 69 scoped families', () => {
     expect(manifest.worlds['video-games'].scopes).toEqual(
       Object.keys(COUNTS).sort(),
     );
@@ -208,7 +211,7 @@ describe('approved Video Games family catalogs', () => {
         }
       }
     }
-    expect(total).toBe(68);
+    expect(total).toBe(69);
     expect(sharedUses).toBe(28);
   });
 
@@ -297,6 +300,53 @@ describe('approved Video Games family catalogs', () => {
     expect(drawn('bomb')).toEqual(
       new Set(['place-and-map', 'visual-recognition']),
     );
+  });
+
+  it('gives Marvel Rivals the Overwatch sound families (D-131)', () => {
+    const source = `${BASE}/marvel-rivals/KNOWLEDGE.md`;
+    const text = readFileSync(resolve(ROOT, source), 'utf8');
+    const families = parseFamilyBlock(text, source, {
+      worldKey: 'video-games',
+      scopeKey: 'marvel-rivals',
+    });
+    const byKey = new Map(families.map((family) => [family.familyKey, family]));
+    // The engine searches this wiki for the clip the slot names.
+    expect(text).toContain('"fandomWiki": "marvelrivals"');
+    const sound = byKey.get('recognize-sound')!;
+    expect(sound.status).toBe('active');
+    expect(sound.playerSolve).toContain('لأي بطل');
+    expect(sound.playerSolve).toContain('Ultimate Self and Enemy');
+    const quote = byKey.get('who-said-it')!;
+    expect(quote.status).toBe('active');
+    expect(quote.modality).toBe('text');
+    expect(quote.evidenceType).toBe('none');
+    expect(quote.mechanicFit?.bomb).toBe('DO_NOT_FORCE');
+    expect(quote.pausedFor).toEqual(['read-your-opponent']);
+    const catalog = {
+      version: 1 as const,
+      worldKey: 'video-games',
+      scopeKey: 'marvel-rivals',
+      families,
+      digest: computeFamilyCatalogDigest(families),
+      structuredSources: [source],
+    };
+    const drawn = (mechanicKey: string) =>
+      new Set(
+        allocateCreativeSlots({
+          worldKey: 'video-games',
+          scopeKey: 'marvel-rivals',
+          mechanicKey,
+          count: 12,
+          difficultyQuotas: { medium: 12 },
+          catalog,
+          seed: `d-131-${mechanicKey}`,
+        }).slots.map((slot) => slot.familyKey),
+      );
+    expect(drawn('marhala')).toContain('recognize-sound');
+    expect(drawn('marhala')).toContain('who-said-it');
+    // القنبلة never carries sound or a written voice line (roadmap §23.4).
+    expect(drawn('bomb').has('recognize-sound')).toBe(false);
+    expect(drawn('bomb').has('who-said-it')).toBe(false);
   });
 
   it('replaces the old GTA catalog and keeps unsupported media paused', () => {
