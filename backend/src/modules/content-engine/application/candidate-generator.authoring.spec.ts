@@ -23,9 +23,11 @@ import {
   OUTPUT_TOKENS_PER_CANDIDATE,
   estimateGenerationPromptTokens,
   filterKnowledgeToAssignedFamilies,
+  parseCandidateJsonObject,
   IMAGE_INTENT_SCHEMA_FIELDS,
   imageIntentFrom,
 } from './candidate-generator.service';
+import { ProviderOutputTokensExhaustedError } from '../domain/content-engine.constants';
 import { ResolvedAuthoringContext } from './authoring-context.service';
 import { promptVersionFor } from '../domain/generation-specification';
 
@@ -1862,5 +1864,72 @@ describe('the image a non-Bomb candidate is about', () => {
       slotKey: 'item-image',
       kind: 'club-or-brand-mark',
     });
+  });
+});
+
+describe('parseCandidateJsonObject and truncation diagnostics', () => {
+  it('parses fenced JSON and JSON with trailing prose, while rejecting truncated JSON', () => {
+    expect(parseCandidateJsonObject('{"candidates":[1]}')).toEqual({
+      candidates: [1],
+    });
+    expect(
+      parseCandidateJsonObject('```json\n{"candidates":[{"a":"x}y"}]}\n```'),
+    ).toEqual({ candidates: [{ a: 'x}y' }] });
+    expect(
+      parseCandidateJsonObject(
+        'Here is the batch:\n{"candidates":[{"a":"ok"}]}\nDone!',
+      ),
+    ).toEqual({ candidates: [{ a: 'ok' }] });
+    expect(() =>
+      parseCandidateJsonObject('{"candidates":[{"prompt":"cut off'),
+    ).toThrow();
+  });
+
+  it('throws ProviderOutputTokensExhaustedError when partial JSON ended on finishReason=length', () => {
+    const svc = new CandidateGeneratorService(
+      {} as never,
+      {} as never,
+      {} as never,
+      { get: () => undefined } as never,
+    );
+    expect(() =>
+      (
+        svc as unknown as {
+          parse: (
+            raw: string,
+            count: number,
+            mode: string,
+            options: Record<string, unknown>,
+          ) => unknown;
+        }
+      ).parse('{"candidates":[{"slotIndex":0,"prompt":"cut off', 10, 'match', {
+        providerDiagnostics: { finishReason: 'length', reasoningTokens: 4000 },
+        providerUsage: { promptTokens: 12000, completionTokens: 8192 },
+      }),
+    ).toThrow(ProviderOutputTokensExhaustedError);
+  });
+
+  it('includes parseError, length, finishReason, and tail on CANDIDATE_JSON_INVALID', () => {
+    const svc = new CandidateGeneratorService(
+      {} as never,
+      {} as never,
+      {} as never,
+      { get: () => undefined } as never,
+    );
+    expect(() =>
+      (
+        svc as unknown as {
+          parse: (
+            raw: string,
+            count: number,
+            mode: string,
+            options: Record<string, unknown>,
+          ) => unknown;
+        }
+      ).parse('{"candidates":[{"prompt":"broken tail marker', 1, 'match', {
+        providerDiagnostics: { finishReason: 'stop' },
+        providerUsage: { completionTokens: 320 },
+      }),
+    ).toThrow(/len=44 \| finish=stop \| completion=320 \| tail=.*broken tail marker/);
   });
 });
