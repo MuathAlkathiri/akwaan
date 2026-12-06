@@ -194,19 +194,57 @@ export function BatchQuickReview({
     await onChanged();
   };
 
-  /** The wiki's CDN refuses the server; this browser fetches the clip and uploads it as WAV. */
-  const chooseAudio = async (candidate: ReviewCandidate, downloadUrl: string, title: string) => {
+  /**
+   * Attaches a suggested audio clip: MyInstants MP3s are fetched server-side
+   * (zero browser CORS issue); Fandom wiki Ogg clips are decoded to WAV in the
+   * browser because Fandom's CDN refuses Render's datacenter IPs (D-130).
+   */
+  const chooseAudio = async (
+    candidate: ReviewCandidate,
+    downloadUrl: string,
+    title: string,
+    provider?: string,
+  ) => {
     const slot = gameplaySlot(candidate);
     if (!slot) return;
     setChoosing(candidate.candidateId);
     try {
-      const wav = await audioClipToWav(downloadUrl, title);
+      if (provider === "myinstants") {
+        await api.chooseCandidateMediaSuggestion(candidate.candidateId, slot.slotKey, {
+          expectedMediaReviewRevision: candidate.mediaReviewRevision ?? 0,
+          downloadUrl,
+        });
+      } else {
+        const wav = await audioClipToWav(downloadUrl, title);
+        await api.attachCandidateMedia(
+          candidate.candidateId,
+          slot.slotKey,
+          candidate.mediaReviewRevision ?? 0,
+          wav,
+          downloadUrl,
+        );
+      }
+      await onChanged();
+    } catch (error) {
+      setOutcomes((current) => ({
+        ...current,
+        [candidate.candidateId]: { outcome: "failed", note: messageOf(error) },
+      }));
+    } finally {
+      setChoosing(null);
+    }
+  };
+
+  const uploadAudioFile = async (candidate: ReviewCandidate, file: File) => {
+    const slot = gameplaySlot(candidate);
+    if (!slot) return;
+    setChoosing(candidate.candidateId);
+    try {
       await api.attachCandidateMedia(
         candidate.candidateId,
         slot.slotKey,
         candidate.mediaReviewRevision ?? 0,
-        wav,
-        downloadUrl,
+        file,
       );
       await onChanged();
     } catch (error) {
@@ -325,7 +363,14 @@ export function BatchQuickReview({
                               size="sm"
                               variant="outline"
                               disabled={busy || choosing === candidate.candidateId}
-                              onClick={() => void chooseAudio(candidate, suggestion.downloadUrl, suggestion.title)}
+                              onClick={() =>
+                                void chooseAudio(
+                                  candidate,
+                                  suggestion.downloadUrl,
+                                  suggestion.title,
+                                  suggestion.provider,
+                                )
+                              }
                             >
                               {choosing === candidate.candidateId ? "جارٍ الرفع…" : "استخدم هذا الصوت"}
                             </Button>
@@ -334,8 +379,22 @@ export function BatchQuickReview({
                       </ul>
                     </>
                   ) : (
-                    <p className="text-caption text-destructive">ما فيه صوت مرفق؛ افتح «تفاصيل» وارفع ملف صوتي.</p>
+                    <p className="text-caption text-destructive">ما فيه صوت مرفق؛ ارفع ملف MP3 أو WAV مباشرة.</p>
                   )}
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded border px-2.5 py-1 text-caption font-medium hover:bg-muted">
+                    <input
+                      type="file"
+                      accept="audio/mpeg,.mp3,audio/wav,.wav"
+                      className="sr-only"
+                      disabled={busy || choosing === candidate.candidateId}
+                      onChange={(event) => {
+                        const file = event.target.files?.[0];
+                        event.target.value = "";
+                        if (file) void uploadAudioFile(candidate, file);
+                      }}
+                    />
+                    {choosing === candidate.candidateId ? "جارٍ الرفع…" : "رفع ملف صوتي (MP3/WAV)"}
+                  </label>
                 </div>
               ) : picture ? (
                 // eslint-disable-next-line @next/next/no-img-element

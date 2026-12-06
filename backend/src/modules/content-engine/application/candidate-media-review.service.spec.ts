@@ -139,6 +139,9 @@ const build = (
       },
     })),
   };
+  const myInstants = {
+    fetchAudioBytes: jest.fn(async () => Buffer.from('mp3-bytes')),
+  };
   const service = new CandidateMediaReviewService(
     candidates as never,
     jobs as never,
@@ -146,8 +149,17 @@ const build = (
     review as never,
     mediaRights as never,
     audio as never,
+    myInstants as never,
   );
-  return { service, candidates, ingestion, review, mediaRights, audio };
+  return {
+    service,
+    candidates,
+    ingestion,
+    review,
+    mediaRights,
+    audio,
+    myInstants,
+  };
 };
 
 const file = {
@@ -982,6 +994,66 @@ describe('CandidateMediaReviewService', () => {
         choose(service, 'https://img.example/two.jpg'),
       ).rejects.toBeInstanceOf(UnprocessableEntityException);
       expect(candidates.updateOne).not.toHaveBeenCalled();
+    });
+
+    it('fetches and ingests a MyInstants audio suggestion server-side for voice-mimic', async () => {
+      const clipUrl = 'https://www.myinstants.com/media/sounds/zoro-onigiri.mp3';
+      const { service, candidates, audio, myInstants } = build({
+        mechanicKey: 'closest',
+        scopeKey: 'one-piece',
+        current: candidate({
+          authoring: {
+            assignedSlot: {
+              familyKey: 'voice-mimic',
+              evidenceType: 'audio',
+              closestSliderMode: 'voice-mimic',
+            },
+          },
+          mediaPlan: [
+            {
+              slotKey: 'item-audio',
+              purpose: 'gameplay',
+              required: true,
+              status: 'planned',
+              suggestions: [
+                {
+                  provider: 'myinstants',
+                  title: 'Zoro Oni Giri',
+                  downloadUrl: clipUrl,
+                  pageUrl: 'https://www.myinstants.com/en/instant/zoro-onigiri/',
+                  width: 0,
+                  height: 0,
+                  licenceNote: 'myinstants.com',
+                  mediaType: 'audio',
+                  mimetype: 'audio/mpeg',
+                },
+              ],
+            },
+          ],
+        }),
+      });
+
+      await service.attachSuggestion(
+        'cand-1',
+        'item-audio',
+        { expectedMediaReviewRevision: 1, downloadUrl: clipUrl },
+        actor,
+      );
+
+      expect(myInstants.fetchAudioBytes).toHaveBeenCalledWith(clipUrl);
+      expect(audio.ingestBytes).toHaveBeenCalledTimes(1);
+      const [, update] = writeOf(candidates);
+      expect(update.$set['draft.media']).toEqual({
+        type: 'audio',
+        assets: [{ url: URL_MP3 }],
+      });
+      const slot = (update.$set.mediaPlan as Array<Record<string, any>>)[0];
+      expect(slot.status).toBe('resolved');
+      expect(slot.provenance).toMatchObject({
+        acquisition: 'retrieve',
+        provider: 'myinstants',
+        sourceUrl: clipUrl,
+      });
     });
   });
 });
