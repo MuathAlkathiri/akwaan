@@ -9,6 +9,7 @@ import * as api from "./api";
 import { audioClipToWav } from "./audio-clip-to-wav";
 import { QUALITY_DETAILS, rejectionBody } from "./reject-reasons";
 import type { CandidateMediaSlot, ReviewCandidate } from "./types";
+import { RemoteAudioPlayer } from "@/features/content-engine-review/remote-audio-player";
 
 /**
  * The whole batch on one screen (owner, 2026-11-28): picture, question and
@@ -297,10 +298,9 @@ export function BatchQuickReview({
                         <p className="truncate text-caption" title={suggestion.title}>
                           {suggestion.title}
                         </p>
-                        <audio
-                          controls
-                          preload="none"
+                        <RemoteAudioPlayer
                           src={suggestion.previewUrl ?? suggestion.downloadUrl}
+                          title={suggestion.title}
                           className="w-full"
                         />
                         <Button
