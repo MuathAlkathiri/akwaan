@@ -25,12 +25,18 @@ import {
 } from '../domain/media-requirements';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
 import {
+  EngineAudioIngestionService,
+  isMp3Bytes,
+} from '../infrastructure/engine-audio-ingestion.service';
+import {
   FANDOM_WIKI_PROVIDER,
   FandomAudioFile,
   FandomWikiDiscoveryProvider,
 } from '../infrastructure/fandom-wiki.discovery';
 import {
   MYINSTANTS_AUDIO_PROVIDER,
+  MYINSTANTS_MAX_AUDITION_BYTES,
+  MYINSTANTS_MIN_CLIP_BYTES,
   MyInstantsAudioDiscoveryProvider,
 } from '../infrastructure/myinstants-audio.discovery';
 import { MediaDiscoveryService } from './media-discovery.service';
@@ -39,11 +45,15 @@ import {
   MediaLibraryService,
 } from './media-library.service';
 import { MediaVisualCheckService } from './media-visual-check.service';
+import { MediaAudioCheckService } from './media-audio-check.service';
 
 /** One image attached and up to three more to choose from. */
 export const ENRICHMENT_DISCOVERY_LIMIT = 4;
 /** Wiki clips offered to an audio slot for the reviewer to listen to. */
 const AUDIO_SUGGESTION_LIMIT = 6;
+/** Max MyInstants clips fetched & auditioned with Gemini Audio per candidate. */
+const AUDIO_AUDITION_FETCH_LIMIT = 8;
+const AUDIO_AUDITION_MAX_CHECKS = 5;
 /** Web results offered when nothing trustworthy was found. One paid request. */
 const WEB_SUGGESTION_LIMIT = 6;
 /** Between download attempts, so a batch is never a burst at one host. */
@@ -64,6 +74,11 @@ export interface MediaEnrichmentInput {
     candidateId: string;
     question: string;
     acceptedAnswers: string[];
+    voiceMimic?: {
+      clipKind: 'speech' | 'sound-effect';
+      characterOrSource: string;
+      referenceTranscript?: string;
+    };
   };
 }
 
@@ -109,6 +124,8 @@ export class CandidateMediaEnrichmentService {
     @Optional() private readonly library?: MediaLibraryService,
     @Optional() private readonly fandom?: FandomWikiDiscoveryProvider,
     @Optional() private readonly myInstants?: MyInstantsAudioDiscoveryProvider,
+    @Optional() private readonly audioCheck?: MediaAudioCheckService,
+    @Optional() private readonly audioIngestion?: EngineAudioIngestionService,
   ) {}
 
   /** False when no discovery provider is switched on. */
@@ -150,8 +167,24 @@ export class CandidateMediaEnrichmentService {
       // or an acknowledgment belongs to whoever put it there.
       if (!slot || slot.status !== 'planned' || slot.asset?.url) continue;
       if (requirement.mediaType === 'audio') {
-        const offered = await this.offerAudio(input.authoring, requirement.slotKey);
+        const offered = await this.offerAudio(
+          input,
+          requirement,
+          plan,
+          revision,
+        );
         if (!offered) continue;
+        if (offered.attached) {
+          plan = offered.attached.mediaPlan;
+          revision = offered.attached.mediaReviewRevision;
+          set[`draft.${requirement.targetPath}`] = {
+            type: requirement.mediaType,
+            assets: [{ url: offered.attached.assetUrl }],
+          };
+          touched = true;
+          resolved.push(requirement.slotKey);
+          continue;
+        }
         if (
           slot.failureReason !== offered.failureReason ||
           JSON.stringify(slot.suggestions ?? []) !==
@@ -561,13 +594,20 @@ export class CandidateMediaEnrichmentService {
    * choose. Null when the slot has nothing to look for, leaving it untouched.
    */
   private async offerAudio(
-    authoring: unknown,
-    slotKey: string,
+    input: MediaEnrichmentInput,
+    requirement: ReturnType<typeof resolveMediaRequirements>[number],
+    plan: CandidateMediaSlot[],
+    revision: number,
   ): Promise<{
     suggestions: CandidateMediaSuggestion[];
     failureReason: string;
+    attached?: {
+      mediaPlan: CandidateMediaSlot[];
+      mediaReviewRevision: number;
+      assetUrl: string;
+    };
   } | null> {
-    const intent = audioIntentOf(authoring, slotKey);
+    const intent = audioIntentOf(input.authoring, requirement.slotKey);
     if (!intent) return null;
     if (!this.fandom && !this.myInstants) return null;
 
@@ -607,27 +647,130 @@ export class CandidateMediaEnrichmentService {
 
     if (this.myInstants) {
       try {
+        const auditionEnabled = Boolean(this.audioCheck?.isAvailable());
         const clips = await this.myInstants.searchAudio(
           { subject: intent.subject, cue: intent.cue },
-          { limit: AUDIO_SUGGESTION_LIMIT },
+          {
+            limit: auditionEnabled
+              ? AUDIO_AUDITION_FETCH_LIMIT
+              : AUDIO_SUGGESTION_LIMIT,
+          },
         );
-        if (clips.length > 0) {
+        if (clips.length === 0) {
           return {
-            suggestions: clips.map((clip) => ({
-              provider: MYINSTANTS_AUDIO_PROVIDER,
-              title: clip.title,
-              downloadUrl: clip.url,
-              pageUrl: clip.pageUrl,
-              width: 0,
-              height: 0,
-              licenceNote: 'myinstants.com',
-              previewUrl: clip.url,
-              mediaType: 'audio' as const,
-              mimetype: clip.mimetype,
-            })),
+            suggestions: [],
+            failureReason: fandomFailed
+              ? 'AUDIO_SEARCH_FAILED'
+              : 'AUDIO_NOT_FOUND',
+          };
+        }
+
+        const toAudioSuggestion = (
+          clip: (typeof clips)[number],
+        ): CandidateMediaSuggestion => ({
+          provider: MYINSTANTS_AUDIO_PROVIDER,
+          title: clip.title,
+          downloadUrl: clip.url,
+          pageUrl: clip.pageUrl,
+          width: 0,
+          height: 0,
+          licenceNote: 'myinstants.com',
+          previewUrl: clip.url,
+          mediaType: 'audio' as const,
+          mimetype: clip.mimetype,
+        });
+
+        if (!auditionEnabled) {
+          return {
+            suggestions: clips.slice(0, AUDIO_SUGGESTION_LIMIT).map(toAudioSuggestion),
             failureReason: 'AUDIO_PICK_REQUIRED',
           };
         }
+
+        // Audition candidate MP3s with Gemini Audio: auto-attach the first
+        // verified authentic match and drop every rejected dub/meme/wrong-character clip.
+        const verifiedSuggestions: CandidateMediaSuggestion[] = [];
+        const uncheckedSuggestions: CandidateMediaSuggestion[] = [];
+        let checked = 0;
+
+        for (const clip of clips) {
+          if (checked >= AUDIO_AUDITION_MAX_CHECKS) break;
+          let bytes: Buffer;
+          try {
+            bytes = await this.myInstants.fetchAudioBytes(clip.url, {
+              maxBytes: MYINSTANTS_MAX_AUDITION_BYTES,
+            });
+          } catch {
+            continue;
+          }
+          if (bytes.length < MYINSTANTS_MIN_CLIP_BYTES || !isMp3Bytes(bytes)) {
+            continue;
+          }
+          checked += 1;
+          const verdict = await this.audioCheck!.check({
+            jobId: input.check?.jobId,
+            reservationKey: `${input.check?.candidateId ?? 'cand'}:${requirement.slotKey}:${createHash('sha256').update(clip.url).digest('hex').slice(0, 12)}`,
+            audioBytes: bytes,
+            mimetype: 'audio/mpeg',
+            clipTitle: clip.title,
+            promptAr: input.check?.question ?? '',
+            characterOrSource:
+              input.check?.voiceMimic?.characterOrSource ||
+              intent.subjectAr ||
+              intent.subject,
+            referenceTranscript: input.check?.voiceMimic?.referenceTranscript,
+            clipKind: input.check?.voiceMimic?.clipKind ?? 'speech',
+            audioCue: intent.cue,
+            sourceContext: intent.sourceContext,
+          });
+
+          if (verdict.status === 'matched') {
+            if (this.audioIngestion) {
+              const ingested = await this.audioIngestion.ingestBytes(bytes);
+              if (ingested.status === 'resolved') {
+                const next = replaceMediaSlotAsset(
+                  { mediaPlan: plan, mediaReviewRevision: revision },
+                  {
+                    requirement,
+                    expectedMediaReviewRevision: revision,
+                    asset: ingested.asset,
+                    provenance: {
+                      ...ingested.provenance,
+                      acquisition: 'retrieve',
+                      provider: MYINSTANTS_AUDIO_PROVIDER,
+                      sourceUrl: clip.url,
+                      licenceNote: 'myinstants.com',
+                    },
+                    rights: ingested.rights,
+                  },
+                );
+                return {
+                  suggestions: [],
+                  failureReason: '',
+                  attached: {
+                    mediaPlan: next.mediaPlan,
+                    mediaReviewRevision: next.mediaReviewRevision,
+                    assetUrl: ingested.asset.url,
+                  },
+                };
+              }
+            }
+            verifiedSuggestions.push(toAudioSuggestion(clip));
+          } else if (verdict.status === 'unchecked') {
+            uncheckedSuggestions.push(toAudioSuggestion(clip));
+          }
+        }
+
+        const survivors =
+          verifiedSuggestions.length > 0
+            ? verifiedSuggestions
+            : uncheckedSuggestions;
+        return {
+          suggestions: survivors,
+          failureReason: survivors.length
+            ? 'AUDIO_PICK_REQUIRED'
+            : 'AUDIO_NOT_FOUND',
+        };
       } catch (error) {
         this.logger.warn(
           `audio search on myinstants failed: ${error instanceof Error ? error.message : String(error)}`,

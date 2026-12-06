@@ -2,6 +2,7 @@ import {
   MyInstantsAudioDiscoveryProvider,
   buildMyInstantsQueries,
   isMyInstantsAudioUrl,
+  isRelevantMyInstantsFile,
   parseMyInstantsSearchHtml,
 } from './myinstants-audio.discovery';
 
@@ -13,6 +14,14 @@ const SAMPLE_HTML = `
 <div class="instant">
   <button class="small-button" onclick="play('/media/sounds/one-piece-ringtone.mp3', 'loader-2', 'ringtone')"></button>
   <a href="/en/instant/ringtone/" class="instant-link link-secondary">One Piece Ringtone Remix</a>
+</div>
+<div class="instant">
+  <button class="small-button" onclick="play('/media/sounds/nunca-vou-ter-uma-chance-chidori.mp3', 'loader-dub', 'pt')"></button>
+  <a href="/en/instant/pt/" class="instant-link link-secondary">Nunca vou ter uma chance chidori</a>
+</div>
+<div class="instant">
+  <button class="small-button" onclick="play('/media/sounds/naruto-sexy.mp3', 'loader-junk', 'junk')"></button>
+  <a href="/en/instant/junk/" class="instant-link link-secondary">naruto sexy</a>
 </div>
 <div class="instant">
   <button class="small-button" onclick="play('/media/sounds/zoro-santoryu.mp3', 'loader-3', 'zoro-santoryu')"></button>
@@ -36,24 +45,76 @@ describe('MyInstantsAudioDiscoveryProvider', () => {
     ).toBe(false);
   });
 
-  it('builds specific catchphrase query first, then full subject and short fallback', () => {
+  it('builds character+catchphrase, distinctive catchphrase, and full subject queries', () => {
     expect(
       buildMyInstantsQueries({
         subject: 'Roronoa Zoro',
         cue: 'Zoro shouting Santoryu Oni Giri in Japanese anime battle',
       }),
-    ).toEqual(['Zoro Santoryu Oni', 'Roronoa Zoro', 'Zoro']);
+    ).toEqual(['Zoro Santoryu Oni', 'Santoryu Oni', 'Roronoa Zoro']);
 
     expect(
       buildMyInstantsQueries({
         subject: 'Naruto Uzumaki',
         cue: 'Naruto shouting Rasengan',
       }),
-    ).toEqual(['Naruto Rasengan', 'Naruto Uzumaki', 'Naruto']);
+    ).toEqual(['Naruto Rasengan', 'Rasengan', 'Naruto Uzumaki']);
+
+    expect(
+      buildMyInstantsQueries({
+        subject: 'Sasuke Uchiha',
+        cue: 'Sasuke shouting Chidori',
+      }),
+    ).toEqual(['Sasuke Chidori', 'Chidori', 'Sasuke Uchiha']);
   });
 
-  it('parses instant cards, decodes entities, and filters out ringtone/remix junk', () => {
-    expect(parseMyInstantsSearchHtml(SAMPLE_HTML, 6)).toEqual([
+  it('rejects unrelated fuzzy matches and foreign dubs or meme junk', () => {
+    const query = { subject: 'Sasuke Uchiha', cue: 'Sasuke shouting Chidori' };
+    expect(
+      isRelevantMyInstantsFile(
+        {
+          title: 'Chidori Sound',
+          url: 'https://www.myinstants.com/media/sounds/chidori_sound.mp3',
+        },
+        query,
+      ),
+    ).toBe(true);
+    expect(
+      isRelevantMyInstantsFile(
+        {
+          title: 'naruto sexy',
+          url: 'https://www.myinstants.com/media/sounds/naruto-sexy.mp3',
+        },
+        query,
+      ),
+    ).toBe(false);
+    expect(
+      isRelevantMyInstantsFile(
+        {
+          title: 'Nunca vou ter uma chance chidori',
+          url: 'https://www.myinstants.com/media/sounds/nunca-vou-ter-uma-chance-chidori.mp3',
+        },
+        query,
+      ),
+    ).toBe(false);
+    expect(
+      isRelevantMyInstantsFile(
+        {
+          title: 'Jiraiya golpe frontal',
+          url: 'https://www.myinstants.com/media/sounds/jiraiya-golpe-frontal.mp3',
+        },
+        query,
+      ),
+    ).toBe(false);
+  });
+
+  it('parses instant cards, decodes entities, and filters out ringtone/dub/junk', () => {
+    expect(
+      parseMyInstantsSearchHtml(SAMPLE_HTML, 6, {
+        subject: 'Roronoa Zoro',
+        cue: 'Zoro Oni Giri',
+      }),
+    ).toEqual([
       {
         title: 'Zoro Oni Giri',
         url: 'https://www.myinstants.com/media/sounds/zoro-onigiri.mp3',
@@ -102,7 +163,7 @@ describe('MyInstantsAudioDiscoveryProvider', () => {
     ]);
   });
 
-  it('fetches MP3 bytes only from allowed MyInstants URLs', async () => {
+  it('fetches MP3 bytes only from allowed MyInstants URLs and enforces maxBytes', async () => {
     const payload = Buffer.alloc(512, 0xaa);
     const fetchImpl = jest.fn().mockResolvedValue({
       ok: true,
@@ -116,6 +177,13 @@ describe('MyInstantsAudioDiscoveryProvider', () => {
     await expect(
       provider.fetchAudioBytes('https://evil.example/media/sounds/a.mp3'),
     ).rejects.toThrow('AUDIO_SUGGESTION_URL_NOT_ALLOWED');
+
+    await expect(
+      provider.fetchAudioBytes(
+        'https://www.myinstants.com/media/sounds/zoro-onigiri.mp3',
+        { maxBytes: 100 },
+      ),
+    ).rejects.toThrow('AUDIO_SIZE_INVALID');
 
     const bytes = await provider.fetchAudioBytes(
       'https://www.myinstants.com/media/sounds/zoro-onigiri.mp3',
