@@ -18,7 +18,8 @@
   "pictureSubject": {
     "realm": "in-game",
     "title": "Marvel Rivals",
-    "titleAr": "مارفل رايفلز"
+    "titleAr": "مارفل رايفلز",
+    "fandomWiki": "marvelrivals"
   },
   "families": [
     {
@@ -47,8 +48,8 @@
     {
       "familyKey": "recognize-sound",
       "name": "اعرف الصوت",
-      "description": "صوت بطل أو ألتمت مميز؛ يُتعرّف عليه من أول ثانية أو ثانيتين",
-      "playerSolve": "صوت بطل أو ألتمت مميز؛ يُتعرّف عليه من أول ثانية أو ثانيتين",
+      "description": "صوت ألتمت مميز من ثانية أو ثانيتين، والسؤال «الألتمت هذا لأي بطل؟». الإجابة اسم البطل، لا اسم القدرة (D-131، مثل أوفرواتش D-130).",
+      "playerSolve": "صرخة الألتمت اللي يسمعها الكل لما البطل يفعّل الألتمت (مثل ألتمت Groot أو Hela أو Star-Lord)، والسؤال «الألتمت هذا لأي بطل؟». الإجابة اسم البطل بالإنجليزي كما يعرفه اللاعبون (D-124)، والخيارات الثلاثة الباقية أبطال من نفس الدور (Vanguard أو Duelist أو Strategist). الصوت ما ينطق اسم البطل ولا اسم القدرة. ابدأ بألتمتات الأبطال المعروفين اللي صوتها واضح. الصوت أصلي من اللعبة: المحرك يدوّر عليه في ويكي مارفل رايفلز ويعرضه على المراجع. اكتب audioSubject بالضبط بصيغة اسم ملف الويكي: «<Hero> - Ultimate Self and Enemy» مثل «Hela - Ultimate Self and Enemy» أو «Groot - Ultimate Self and Enemy». أسماء الويكي لبعض الأبطال مختلفة: «Hulk Hero» لهلك، و«CD Cloak» و«CD Dagger» لـCloak & Dagger (D-131).",
       "modality": "audio",
       "mechanicFit": {
         "marhala": "EXCELLENT",
@@ -59,12 +60,32 @@
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. القنبلة الحالية تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
+      "status": "active",
       "pausedFor": [
         "read-your-opponent"
       ],
       "evidenceType": "audio"
+    },
+    {
+      "familyKey": "who-said-it",
+      "name": "من القائل؟",
+      "description": "جملة صوتية (voice line) لبطل مكتوبة بالنص كما يقولها في اللعبة، والسؤال «من القائل؟». الإجابة اسم البطل (D-131، مثل أوفرواتش D-130).",
+      "playerSolve": "جملة البطل لما يختارونه أو أول ما يبدأ الماتش (hero-select / spawn line)، مكتوبة بالنص بلغتها الأصلية كما ينطقها البطل في اللعبة، والسؤال «من القائل؟». البداية بجمل اختيار البطل وبداية الماتش لأنها الأشهر وما تكون صعبة جدًا. الجملة ما تحتوي اسم البطل ولا لقبه ولا شي يكشفه مباشرة. الإجابة اسم البطل بالإنجليزي (D-124)، والخيارات الثلاثة الباقية أبطال يقدر واحد يتخيّلهم يقولونها (نفس الدور أو نفس الطابع). الجملة لازم تكون حرفية من اللعبة، ما تُخترع ولا تُعاد صياغتها (D-131).",
+      "modality": "text",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "LIMITED",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "evidenceType": "none",
+      "pausedFor": [
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "visual-recognition",
