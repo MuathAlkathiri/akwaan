@@ -23,14 +23,25 @@ export function CharacterImportDrawer({ worldId, worldName, onClose }: {
   const save = useImportAnswerAliases(worldId);
   const [rows, setRows] = useState<Awaited<ReturnType<typeof readCharacterImport>>>([]);
   const [defaultScope, setDefaultScope] = useState("");
+  // A Scope written in the file that names no Scope here (an English slug, a
+  // typo) is chosen once for every row that wrote it.
+  const [mapped, setMapped] = useState<Record<string, string>>({});
   const [reading, setReading] = useState(false);
   const [error, setError] = useState("");
+  const matchScope = (value: string) => {
+    const matches = options.filter((scope) =>
+      scope.slug === value || normalizeAnswer(scope.name) === normalizeAnswer(value)
+    );
+    return matches.length === 1 ? matches[0] : undefined;
+  };
+  const unknownScopes = [...new Map(rows
+    .filter((row) => row.scope && !matchScope(row.scope))
+    .map((row) => [normalizeAnswer(row.scope), row.scope])).entries()];
   const preview = rows.map((row) => {
-    const matches = row.scope ? options.filter((scope) =>
-      scope.slug === row.scope || normalizeAnswer(scope.name) === normalizeAnswer(row.scope)
-    ) : options.filter((scope) => scope.id === defaultScope);
-    const scope = matches.length === 1 ? matches[0] : undefined;
-    return { row, scope, valid: Boolean(scope) || (!row.scope && defaultScope === ALL_SCOPES) };
+    const matched = row.scope ? matchScope(row.scope) : undefined;
+    const choice = matched?.id ?? (row.scope ? mapped[normalizeAnswer(row.scope)] : defaultScope) ?? "";
+    const scope = options.find((option) => option.id === choice);
+    return { row, scope, valid: Boolean(scope) || choice === ALL_SCOPES };
   });
   const unresolved = preview.find(({ valid }) => !valid);
   const busy = reading || save.isPending;
@@ -73,7 +84,7 @@ export function CharacterImportDrawer({ worldId, worldName, onClose }: {
       <AdminDrawerSection number={1} title="ملف الشخصيات">
         <p className="text-small">
           ارفع ملف .md أو .xlsx. استخدم عمود «الاسم» وأضف «الأسماء البديلة» و«النطاق» حسب الحاجة.
-          افصل طرق الكتابة بـ «؛». في خانة النطاق اكتب اسمه أو المعرّف مثل naruto.
+          افصل طرق الكتابة بـ «؛». في خانة النطاق اكتب اسمه مثل «ناروتو»، وإذا كتبت شي ثاني تختار له النطاق تحت.
           تقدر ترفع قائمة بأسماء فقط، كل شخصية في سطر.
         </p>
         <AdminField label="اختر الملف">
@@ -83,6 +94,7 @@ export function CharacterImportDrawer({ worldId, worldName, onClose }: {
               event.target.value = "";
               if (!file) return;
               setRows([]);
+              setMapped({});
               setError("");
               setReading(true);
               try {
@@ -104,6 +116,20 @@ export function CharacterImportDrawer({ worldId, worldName, onClose }: {
             </AdminSelect>
           )}
         </AdminField>
+        {unknownScopes.map(([key, value]) => (
+          <AdminField key={key} label={`النطاق للأسماء المكتوب لها «${value}»`}>
+            {({ id }) => (
+              <AdminSelect id={id} disabled={busy || scopes.isPending} value={mapped[key] ?? ""} onChange={(event) => {
+                const choice = event.target.value;
+                setMapped((current) => ({ ...current, [key]: choice }));
+              }}>
+                <option value="">اختر النطاق</option>
+                <option value={ALL_SCOPES}>كل نطاقات العالم</option>
+                {options.map((scope) => <option key={scope.id} value={scope.id}>{scope.name}</option>)}
+              </AdminSelect>
+            )}
+          </AdminField>
+        ))}
         {scopes.isError && <p role="alert">تعذّر تحميل النطاقات. <button type="button" onClick={() => void scopes.refetch()}>أعد المحاولة</button></p>}
       </AdminDrawerSection>
       {rows.length > 0 && (
@@ -116,7 +142,7 @@ export function CharacterImportDrawer({ worldId, worldName, onClose }: {
               </li>
             ))}
           </ul>
-          {unresolved && <p role="alert" className="text-small">{unresolved.row.location} — {unresolved.row.scope ? `راجع النطاق «${unresolved.row.scope}».` : "اختر نطاق للأسماء اللي بدون نطاق في الملف."}</p>}
+          {unresolved && <p role="alert" className="text-small">{unresolved.row.location} — {unresolved.row.scope ? `اختر النطاق للأسماء المكتوب لها «${unresolved.row.scope}».` : "اختر نطاق للأسماء اللي بدون نطاق في الملف."}</p>}
         </AdminDrawerSection>
       )}
       {error && <p role="alert" className="rounded-xl bg-brand-coral-tint p-3 text-small">{error}</p>}
