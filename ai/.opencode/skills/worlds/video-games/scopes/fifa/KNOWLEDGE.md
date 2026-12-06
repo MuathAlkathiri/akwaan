@@ -79,6 +79,7 @@ reliable gameplay evidence when needed.
       "description": "بطاقة FC27 ذهبية أو أيقونة يركّبها المحرك وتُترك خاناتها المخفية فاضية (D-113)؛ الفريق يكتب اسم اللاعب. في المرحلة: الوجه والاسم والنادي والدوري مشالة وتبقى الأرقام، والعلم يحدد الدرجة. في القنبلة: لحظة الـwalkout، شارات الهوية بلا أرقام.",
       "playerSolve": "استنتاج اللاعب من بطاقة FC27 مقنّعة، وكتابة اسمه",
       "modality": "image",
+      "capacity": 300,
       "mechanicFit": {
         "marhala": "EXCELLENT",
         "bomb": "EXCELLENT",
@@ -119,6 +120,7 @@ reliable gameplay evidence when needed.
       "description": "بطاقة FC27 كاملة بوجهها واسمها، وخانة واحدة من أسرارها فاضية: الـPlayStyle+، أو نجوم المهارات والقدم الضعيفة، أو المركز الأساسي. أربع خيارات يبنيها المحرك من البطاقة.",
       "playerSolve": "قراءة البطاقة وتحديد السر المخفي منها",
       "modality": "image",
+      "capacity": 340,
       "mechanicFit": {
         "read-your-opponent": "EXCELLENT",
         "marhala": "DO_NOT_FORCE",
@@ -153,6 +155,7 @@ reliable gameplay evidence when needed.
       "description": "بطاقة FC27 كاملة وعمود واحد من الطاقات الست فاضي (الرقم وعنوانه)؛ الفريق يقدّر الرقم على المؤشر من باقي البطاقة.",
       "playerSolve": "تقدير طاقة مخفية من التقييم والمركز والطاقات الخمس الباقية",
       "modality": "numeric",
+      "capacity": 370,
       "mechanicFit": {
         "closest": "EXCELLENT",
         "marhala": "DO_NOT_FORCE",
