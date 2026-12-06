@@ -7,7 +7,9 @@ const WIKI =
   "https://static.wikia.nocookie.net/marvel-rivals/images/c/c5/Hela.ogg/revision/latest";
 
 describe("RemoteAudioPlayer", () => {
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
 
   it("fetches the clip without a referrer and plays it from memory", async () => {
     const fetchMock = vi.fn(async () => ({
