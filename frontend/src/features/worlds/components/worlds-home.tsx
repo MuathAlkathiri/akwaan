@@ -493,7 +493,7 @@ function AkwaanHero() {
             }}
           >
             <DoorOpen className="size-5" aria-hidden />
-            ادخل بكود غرفة
+            ادخل للغرفة
           </GoldPill>
           <Link
             href="/how-to-play"
