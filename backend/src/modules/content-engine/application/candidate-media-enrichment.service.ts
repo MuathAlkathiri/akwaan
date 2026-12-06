@@ -313,11 +313,11 @@ export class CandidateMediaEnrichmentService {
       let found: DiscoveredMedia[];
       let webAsked = false;
       if (inGame) {
-        // Ask Brave web search first for both `in-game` and `in-anime` Scopes:
-        // Fandom's `static.wikia.nocookie.net` CDN blocks cloud datacenter IPs
-        // (staging jobs `6b148136` & `6b15437f`), so putting Fandom first
-        // filled all 6 slots and starved Brave, even though Brave's non-Wikia
-        // anime results passed vision check and mirrored cleanly.
+        // Ask Brave web search for both `in-game` and `in-anime` Scopes, and
+        // exclude `wikia.nocookie.net` URLs: Fandom's CDN returns HTTP 403 to
+        // cloud datacenter IPs (staging jobs `6b148136`, `6b15437f`, and
+        // `6b156238`), so offering Fandom URLs as suggestions produces
+        // unselectable 403 thumbnails in the Admin review UI.
         const rawWebFound = await this.webSearch(intent);
         const isWikiaHost = (item: DiscoveredMedia): boolean => {
           try {
@@ -328,26 +328,13 @@ export class CandidateMediaEnrichmentService {
             return false;
           }
         };
-        const webFound = [
-          ...rawWebFound.filter((item) => !isWikiaHost(item)),
-          ...rawWebFound.filter((item) => isWikiaHost(item)),
-        ];
-        const fandomFound =
-          webFound.length < WEB_SUGGESTION_LIMIT &&
-          inGame.realm === 'in-anime' &&
-          inGame.fandomWiki &&
-          this.fandom
-            ? await this.fandomSearch(intent, inGame.fandomWiki, inGame.title)
-            : [];
-        const seenUrls = new Set(webFound.map((item) => item.downloadUrl));
-        found = [
-          ...webFound,
-          ...fandomFound.filter((item) => !seenUrls.has(item.downloadUrl)),
-        ].slice(0, WEB_SUGGESTION_LIMIT);
+        found = rawWebFound
+          .filter((item) => !isWikiaHost(item))
+          .slice(0, WEB_SUGGESTION_LIMIT);
         webAsked = true;
         if (found.length === 0) {
           wait(
-            this.discovery.hasFallback() || Boolean(inGame.fandomWiki && this.fandom)
+            this.discovery.hasFallback()
               ? 'MEDIA_DISCOVERY_NO_RESULT'
               : 'MEDIA_DISCOVERY_UNAVAILABLE',
           );
