@@ -85,7 +85,7 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
 | 35 | `top5-season-goal-difference` | أفضل 5 فارق أهداف في موسم | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Ranked list (5) |
 | 36 | `kit-season` | قميص أي موسم | DO_NOT_FORCE | **EXCELLENT** | **EXCELLENT** | **EXCELLENT** | Image | Multiple Choice (4 seasons) · 1D Numeric Slider |
 | 37 | `order-position` | موضعه في التسلسل | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
-| 38 | `colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
+| 38 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 39 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 
 ---
@@ -1541,9 +1541,9 @@ The premier men's football league in Italy, renowned for tactical mastery, passi
       "capacity": 100
     },
     {
-      "familyKey": "colour-recall",
+      "familyKey": "character-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض صورة من الدوري الإيطالي بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون قميص نادٍ إيطالي الأساسي أو لون مميز في شعاره. ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. المحرك يقيس درجة اللون من الصورة المجلوبة (D-134).",
+      "description": "تُعرض لقطة أصلية من الدوري الإيطالي فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون قميص نادٍ إيطالي الأساسي أو لون مميز في شعاره. ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي).",
       "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
       "modality": "image",
       "evidenceType": "image",

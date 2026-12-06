@@ -40,5 +40,5 @@
 | 25 | `coach-photo` | مين هذا المدرب؟ | Image | `multiple_choice, match` |
 | 26 | `match-scoreline` | نتيجة مباراة | Text Layout | `multiple_choice` |
 | 27 | `order-position` | موضعه في التسلسل | Text only | `closest` |
-| 28 | `colour-recall` | تذكّر اللون | Image | `closest` |
+| 28 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 29 | `voice-mimic` | تقليد الصوت | Audio | `closest` |

@@ -4,7 +4,7 @@ import { parseFamilyBlock, parsePictureSubject } from './canonical-families';
 import { allocateCreativeSlots } from './creative-slot-allocator';
 import { computeFamilyCatalogDigest } from './canonical-families';
 import { isFcCardFamily } from './fc-card-angles';
-import { isComposedFamily } from './composed-visuals';
+import { isComposedFamily, isComposedVisualFamily } from './composed-visuals';
 import { isCraftingGridSlot } from './minecraft-crafting';
 
 const ROOT = resolve(__dirname, '../../../../..');
@@ -113,19 +113,19 @@ const AUDIO_UPLOAD_OPENED = new Set([
  * come from the retrieve path, sounds from the Scope's wiki (D-130).
  */
 const CLOSEST_MODES: Record<string, string[]> = {
-  overwatch: ['colour-recall', 'voice-mimic'],
-  'marvel-rivals': ['colour-recall', 'voice-mimic'],
-  valorant: ['colour-recall', 'voice-mimic'],
-  minecraft: ['order-position', 'colour-recall', 'voice-mimic'],
+  overwatch: ['character-colour-recall', 'voice-mimic'],
+  'marvel-rivals': ['character-colour-recall', 'voice-mimic'],
+  valorant: ['character-colour-recall', 'voice-mimic'],
+  minecraft: ['order-position', 'character-colour-recall', 'voice-mimic'],
   'call-of-duty': ['order-position'],
-  gta: ['order-position', 'colour-recall'],
-  'god-of-war': ['order-position', 'colour-recall'],
-  'resident-evil': ['order-position', 'colour-recall'],
-  fifa: ['order-position', 'colour-recall'],
+  gta: ['order-position', 'character-colour-recall'],
+  'god-of-war': ['order-position', 'character-colour-recall'],
+  'resident-evil': ['order-position', 'character-colour-recall'],
+  fifa: ['order-position', 'character-colour-recall'],
 };
 const CLOSEST_MODE_OF: Record<string, string> = {
   'order-position': 'between-anchors',
-  'colour-recall': 'colour-hue',
+  'character-colour-recall': 'colour-hue',
   'voice-mimic': 'voice-mimic',
 };
 const CLOSEST_MODES_OPENED = new Set(
@@ -546,6 +546,47 @@ describe('approved Video Games family catalogs', () => {
       }
     },
   );
+
+  it('never borrows a family the puzzle composer draws (D-134)', () => {
+    // Staging batch 6b15b760 (2026-12-06): Marvel Rivals declared
+    // `colour-recall`, the puzzles composer's key, so the engine drew a
+    // balloon and a gift instead of the hero. A picture family of a real
+    // World takes the anime key, `character-colour-recall`.
+    const { readdirSync, existsSync } = require('fs') as typeof import('fs');
+    const worlds = resolve(ROOT, 'ai/.opencode/skills/worlds');
+    let checked = 0;
+    for (const world of readdirSync(worlds)) {
+      if (world === 'puzzles') continue;
+      const scopes = resolve(worlds, world, 'scopes');
+      if (!existsSync(scopes)) continue;
+      for (const scope of readdirSync(scopes)) {
+        const file = resolve(scopes, scope, 'KNOWLEDGE.md');
+        if (!existsSync(file)) continue;
+        const text = readFileSync(file, 'utf8');
+        if (!text.includes('```akwaan-families')) continue;
+        const families = parseFamilyBlock(text, file, {
+          worldKey: world,
+          scopeKey: scope,
+        });
+        for (const family of families) {
+          expect([world, scope, isComposedVisualFamily(family.familyKey)]).toEqual([
+            world,
+            scope,
+            false,
+          ]);
+          if (family.closestSliderMode === 'colour-hue') {
+            expect([world, scope, family.familyKey]).toEqual([
+              world,
+              scope,
+              'character-colour-recall',
+            ]);
+            checked += 1;
+          }
+        }
+      }
+    }
+    expect(checked).toBeGreaterThanOrEqual(8 + 9 + 7);
+  });
 
   it('replaces the old GTA catalog and keeps unsupported media paused', () => {
     const source = `${BASE}/gta/KNOWLEDGE.md`;
