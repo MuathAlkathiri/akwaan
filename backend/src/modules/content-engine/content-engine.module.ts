@@ -86,6 +86,7 @@ import {
   EngineMediaLibrarySchema,
 } from './schemas/engine-media-library.schema';
 import { MediaVisualCheckService } from './application/media-visual-check.service';
+import { MediaAudioCheckService } from './application/media-audio-check.service';
 import { CandidateMediaEnrichmentService } from './application/candidate-media-enrichment.service';
 import {
   ENGINE_MEDIA_DISCOVERY_PROVIDERS,
@@ -352,6 +353,7 @@ import {
     },
     MediaDiscoveryService,
     MediaVisualCheckService,
+    MediaAudioCheckService,
     MediaLibraryService,
     CandidateMediaEnrichmentService,
   ],

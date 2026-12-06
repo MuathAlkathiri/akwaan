@@ -12,6 +12,14 @@ const SEARCH_TIMEOUT_MS = 8_000;
 const DOWNLOAD_TIMEOUT_MS = 10_000;
 const MAX_LIMIT = 10;
 
+/**
+ * Short voice-mimic clips are 1.5–10 seconds (~20–180 KB at 128–192 kbps MP3).
+ * Clips outside this band are almost always corrupted fragments or 25–30s meme
+ * tracks and are skipped before auditioning with Gemini Audio.
+ */
+export const MYINSTANTS_MIN_CLIP_BYTES = 4_000;
+export const MYINSTANTS_MAX_AUDITION_BYTES = 220_000;
+
 const CUE_STOPWORDS = new Set([
   'a',
   'an',
@@ -53,13 +61,14 @@ const CUE_STOPWORDS = new Set([
   'saying',
   'says',
   'speaking',
+  'crying',
+  'cry',
   'voice',
   'line',
   'quote',
   'catchphrase',
   'phrase',
   'battle',
-  'cry',
   'signature',
   'iconic',
   'famous',
@@ -102,8 +111,8 @@ const CUE_STOPWORDS = new Set([
   'bleach',
 ]);
 
-const JUNK_TITLE_PATTERN =
-  /\b(ringtone|remix|earrape|bass\s*boosted|phonk|tiktok|1\s*hour|10\s*hours|full\s*song|nightcore|slowed|reverb)\b/i;
+const JUNK_OR_FOREIGN_DUB_PATTERN =
+  /\b(ringtone|remix|earrape|bass\s*boosted|phonk|tiktok|1\s*hour|10\s*hours|full\s*song|nightcore|slowed|reverb|sexy|hentai|moan|lo-?fi|amv|opening|ending|theme|instrumental|piano|guitar|cover|parody|compilation|voce|você|nunca\s+vou|aqui\s+viene|golpe\s+frontal|dublado|doblaje|español|espanol|portugues|português|pt-br|latino|castellano|brasil|brasileiro|gyanchod)\b/i;
 
 export interface MyInstantsAudioFile {
   title: string;
@@ -142,31 +151,27 @@ function decodeHtmlEntities(text: string): string {
     );
 }
 
-/**
- * Extracts Latin tokens suitable for MyInstants search. Drops stopwords and
- * tokens already present in the subject so the cue narrows the search to the
- * distinctive catchphrase (e.g. "Rasengan", "Room Shambles", "Oni Giri").
- */
-export function buildMyInstantsQueries(query: MyInstantsAudioQuery): string[] {
+function extractMatchTokens(query: MyInstantsAudioQuery): {
+  subjectWords: string[];
+  mentionedSubjectWord?: string;
+  cueWords: string[];
+} {
   const subject = query.subject.replace(/\s+/g, ' ').trim();
-  if (!subject) return [];
-  const rawSubjectWords = subject
+  const subjectWords = subject
     .split(/[^a-z0-9]+/i)
     .filter((w) => w.length >= 2);
-  const subjectSet = new Set(rawSubjectWords.map((w) => w.toLowerCase()));
+  const subjectSet = new Set(subjectWords.map((w) => w.toLowerCase()));
   const rawCueTokens = (query.cue ?? '')
     .split(/[^a-z0-9'-]+/i)
     .map((token) => token.replace(/^['-]+|['-]+$/g, ''))
     .filter((token) => token.length >= 2);
   const cueLowerSet = new Set(rawCueTokens.map((t) => t.toLowerCase()));
 
-  // Prefer the part of the character's name the cue itself uses ("Naruto" in
-  // "Naruto Uzumaki", "Zoro" in "Roronoa Zoro", "Luffy" in "Monkey D. Luffy").
-  const mentionedSubjectWord = rawSubjectWords.find(
+  const mentionedSubjectWord = subjectWords.find(
     (w) => w.length >= 3 && cueLowerSet.has(w.toLowerCase()),
   );
 
-  const uniqueCue: string[] = [];
+  const cueWords: string[] = [];
   const seenCue = new Set<string>();
   for (const token of rawCueTokens) {
     const key = token.toLowerCase();
@@ -179,9 +184,24 @@ export function buildMyInstantsQueries(query: MyInstantsAudioQuery): string[] {
       continue;
     }
     seenCue.add(key);
-    uniqueCue.push(token);
-    if (uniqueCue.length >= 2) break;
+    cueWords.push(token);
+    if (cueWords.length >= 2) break;
   }
+  return { subjectWords, mentionedSubjectWord, cueWords };
+}
+
+/**
+ * Builds high-precision search phrases for MyInstants:
+ * 1. `<character> <catchphrase>` (e.g. "Kakashi Raikiri", "Sasuke Chidori")
+ * 2. `<catchphrase>` alone when distinctive (>= 5 chars, e.g. "Chidori",
+ *    "Shinra Tensei", "Rasengan", "Yohohoho") — catches iconic Japanese clips
+ *    that omit the character's surname in the title
+ * 3. `<full subject>` (e.g. "Nico Robin", "Roronoa Zoro")
+ */
+export function buildMyInstantsQueries(query: MyInstantsAudioQuery): string[] {
+  const subject = query.subject.replace(/\s+/g, ' ').trim();
+  if (!subject) return [];
+  const { mentionedSubjectWord, cueWords } = extractMatchTokens(query);
 
   const queries: string[] = [];
   const push = (phrase: string) => {
@@ -189,17 +209,47 @@ export function buildMyInstantsQueries(query: MyInstantsAudioQuery): string[] {
     if (cleaned && !queries.includes(cleaned)) queries.push(cleaned);
   };
 
-  if (uniqueCue.length > 0) {
-    push(`${mentionedSubjectWord ?? subject} ${uniqueCue.join(' ')}`);
+  if (cueWords.length > 0) {
+    push(`${mentionedSubjectWord ?? subject} ${cueWords.join(' ')}`);
+    const cuePhrase = cueWords.join(' ');
+    if (cuePhrase.length >= 5) {
+      push(cuePhrase);
+    }
   }
   push(subject);
-  if (
-    mentionedSubjectWord &&
-    mentionedSubjectWord.toLowerCase() !== subject.toLowerCase()
-  ) {
-    push(mentionedSubjectWord);
-  }
   return queries;
+}
+
+/**
+ * Guards against MyInstants's fuzzy fallback returning completely unrelated
+ * buttons ("Fakyu", "Mr Fussy", "naruto sexy" for Sasuke) when a query has no
+ * exact hits. Every kept result must name at least one meaningful subject or
+ * catchphrase token in its title or MP3 filename.
+ */
+export function isRelevantMyInstantsFile(
+  file: Pick<MyInstantsAudioFile, 'title' | 'url'>,
+  query: MyInstantsAudioQuery,
+): boolean {
+  const haystack = `${file.title} ${file.url.split('/').pop() ?? ''}`
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ');
+  if (JUNK_OR_FOREIGN_DUB_PATTERN.test(haystack)) return false;
+
+  const { subjectWords, cueWords } = extractMatchTokens(query);
+  const meaningfulTokens = [...cueWords, ...subjectWords]
+    .map((t) => t.toLowerCase())
+    .filter((t) => t.length >= 4 || t === 'law' || t === 'dio' || t === 'ora');
+  if (meaningfulTokens.length === 0) return true;
+
+  const hasCue = cueWords.some(
+    (t) => t.length >= 4 && haystack.includes(t.toLowerCase()),
+  );
+  const hasSubject = subjectWords.some(
+    (t) =>
+      (t.length >= 4 || t.toLowerCase() === 'law') &&
+      haystack.includes(t.toLowerCase()),
+  );
+  return hasCue || hasSubject;
 }
 
 /**
@@ -209,6 +259,7 @@ export function buildMyInstantsQueries(query: MyInstantsAudioQuery): string[] {
 export function parseMyInstantsSearchHtml(
   html: string,
   limit: number,
+  query?: MyInstantsAudioQuery,
 ): MyInstantsAudioFile[] {
   const capped = Math.max(1, Math.min(limit, MAX_LIMIT));
   const results: MyInstantsAudioFile[] = [];
@@ -234,15 +285,18 @@ export function parseMyInstantsSearchHtml(
     const title = decodeHtmlEntities(linkMatch[2].replace(/<[^>]+>/g, ''))
       .replace(/\s+/g, ' ')
       .trim();
-    if (!title || JUNK_TITLE_PATTERN.test(title)) continue;
+    if (!title || JUNK_OR_FOREIGN_DUB_PATTERN.test(title)) continue;
 
-    seenUrls.add(audioUrl);
-    results.push({
+    const candidate: MyInstantsAudioFile = {
       title,
       url: audioUrl,
       pageUrl: `${MYINSTANTS_ORIGIN}${linkMatch[1]}`,
       mimetype: 'audio/mpeg',
-    });
+    };
+    if (query && !isRelevantMyInstantsFile(candidate, query)) continue;
+
+    seenUrls.add(audioUrl);
+    results.push(candidate);
     if (results.length >= capped) break;
   }
 
@@ -276,7 +330,7 @@ export class MyInstantsAudioDiscoveryProvider {
       if (remaining <= 0) break;
       const html = await this.fetchSearchPage(phrase);
       if (!html) continue;
-      for (const file of parseMyInstantsSearchHtml(html, remaining + 2)) {
+      for (const file of parseMyInstantsSearchHtml(html, remaining + 3, query)) {
         if (seen.has(file.url)) continue;
         seen.add(file.url);
         collected.push(file);
@@ -287,14 +341,21 @@ export class MyInstantsAudioDiscoveryProvider {
   }
 
   /**
-   * Downloads a validated MyInstants MP3 clip server-side (bounded at 5 MB) so
-   * the reviewer can attach a suggested clip without browser CORS failures.
+   * Downloads a validated MyInstants MP3 clip server-side (bounded at `maxBytes`)
+   * for auditioning or reviewer attachment without browser CORS failures.
    */
-  async fetchAudioBytes(url: string): Promise<Buffer> {
+  async fetchAudioBytes(
+    url: string,
+    options: { maxBytes?: number } = {},
+  ): Promise<Buffer> {
     const trimmed = url.trim();
     if (!isMyInstantsAudioUrl(trimmed)) {
       throw new Error('AUDIO_SUGGESTION_URL_NOT_ALLOWED');
     }
+    const maxBytes = Math.min(
+      options.maxBytes ?? ENGINE_AUDIO_MAX_BYTES,
+      ENGINE_AUDIO_MAX_BYTES,
+    );
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), DOWNLOAD_TIMEOUT_MS);
     try {
@@ -307,11 +368,11 @@ export class MyInstantsAudioDiscoveryProvider {
         throw new Error(`HTTP ${response.status}`);
       }
       const declaredLength = Number(response.headers.get('content-length') ?? 0);
-      if (Number.isFinite(declaredLength) && declaredLength > ENGINE_AUDIO_MAX_BYTES) {
+      if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
         throw new Error('AUDIO_SIZE_INVALID');
       }
       const bytes = Buffer.from(await response.arrayBuffer());
-      if (bytes.length === 0 || bytes.length > ENGINE_AUDIO_MAX_BYTES) {
+      if (bytes.length === 0 || bytes.length > maxBytes) {
         throw new Error('AUDIO_SIZE_INVALID');
       }
       return bytes;

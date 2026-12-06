@@ -22,7 +22,12 @@ const authoring = (fandomWiki?: string) => ({
   },
 });
 
-const build = (search: jest.Mock, myInstantsSearch?: jest.Mock) => {
+const build = (
+  search: jest.Mock,
+  myInstants?: { searchAudio: jest.Mock; fetchAudioBytes?: jest.Mock },
+  audioCheck?: { isAvailable: () => boolean; check: jest.Mock },
+  audioIngestion?: { ingestBytes: jest.Mock },
+) => {
   const discover = jest.fn();
   const ingestRemote = jest.fn();
   const service = new CandidateMediaEnrichmentService(
@@ -31,10 +36,27 @@ const build = (search: jest.Mock, myInstantsSearch?: jest.Mock) => {
     undefined,
     undefined,
     { searchAudioOnWiki: search } as never,
-    myInstantsSearch ? ({ searchAudio: myInstantsSearch } as never) : undefined,
+    myInstants as never,
+    audioCheck as never,
+    audioIngestion as never,
   );
   return { service, discover, ingestRemote };
 };
+
+/** Builds a minimal valid MPEG-1 Layer III (128 kbps, 44.1 kHz) buffer > 4 KB. */
+function validMp3Buffer(): Buffer {
+  const frameSize = 417;
+  const frames = 12;
+  const buf = Buffer.alloc(frameSize * frames, 0);
+  for (let i = 0; i < frames; i += 1) {
+    const at = i * frameSize;
+    buf[at] = 0xff;
+    buf[at + 1] = 0xfb;
+    buf[at + 2] = 0x90;
+    buf[at + 3] = 0x00;
+  }
+  return buf;
+}
 
 const enrich = (
   service: CandidateMediaEnrichmentService,
@@ -137,7 +159,7 @@ describe('CandidateMediaEnrichmentService — audio slots (D-130)', () => {
         mimetype: 'audio/mpeg' as const,
       },
     ]);
-    const { service } = build(fandomSearch, myInstantsSearch);
+    const { service } = build(fandomSearch, { searchAudio: myInstantsSearch });
     const outcome = await enrich(service, {
       mechanicKey: 'closest',
       scopeKey: 'one-piece',
@@ -173,5 +195,146 @@ describe('CandidateMediaEnrichmentService — audio slots (D-130)', () => {
           'https://www.myinstants.com/media/sounds/zoro-onigiri.mp3',
       }),
     ]);
+  });
+
+  it('auto-attaches the first MyInstants clip verified by Gemini Audio and skips rejected clips', async () => {
+    const mp3 = validMp3Buffer();
+    const myInstants = {
+      searchAudio: jest.fn(async () => [
+        {
+          title: 'Kakashi random',
+          url: 'https://www.myinstants.com/media/sounds/kakashi-wrong.mp3',
+          pageUrl: 'https://www.myinstants.com/en/instant/kakashi-wrong/',
+          mimetype: 'audio/mpeg' as const,
+        },
+        {
+          title: 'Kakashi Raikiri',
+          url: 'https://www.myinstants.com/media/sounds/raikiri.mp3',
+          pageUrl: 'https://www.myinstants.com/en/instant/raikiri/',
+          mimetype: 'audio/mpeg' as const,
+        },
+      ]),
+      fetchAudioBytes: jest.fn(async () => mp3),
+    };
+    const audioCheck = {
+      isAvailable: () => true,
+      check: jest
+        .fn()
+        .mockResolvedValueOnce({ status: 'rejected', reason: 'wrong line' })
+        .mockResolvedValueOnce({
+          status: 'matched',
+          heard: 'Raikiri!',
+          language: 'japanese',
+        }),
+    };
+    const audioIngestion = {
+      ingestBytes: jest.fn(async () => ({
+        status: 'resolved',
+        asset: {
+          url: '/uploads/world-content/content-items/engine-raikiri.mp3',
+          mimetype: 'audio/mpeg',
+          sha256: 'a'.repeat(64),
+        },
+        provenance: { acquisition: 'upload', provider: 'admin-upload' },
+        rights: { status: 'UNKNOWN', source: 'unrecorded' },
+        storage: { objectKey: 'k', mirrored: true, reusedLocalFile: false },
+      })),
+    };
+    const { service } = build(
+      jest.fn(async () => []),
+      myInstants,
+      audioCheck,
+      audioIngestion,
+    );
+
+    const outcome = await enrich(service, {
+      mechanicKey: 'closest',
+      scopeKey: 'naruto',
+      check: {
+        jobId: 'job-1',
+        candidateId: 'cand-1',
+        question: 'قلّد صرخة كاكاشي: رايكيري!',
+        acceptedAnswers: [],
+        voiceMimic: {
+          clipKind: 'speech',
+          characterOrSource: 'كاكاشي هاتاكي',
+          referenceTranscript: 'رايكيري!',
+        },
+      },
+      authoring: {
+        assignedSlot: {
+          familyKey: 'voice-mimic',
+          evidenceType: 'audio',
+          closestSliderMode: 'voice-mimic',
+        },
+        audioIntent: {
+          slotKey: 'item-audio',
+          subject: 'Kakashi Hatake',
+          cue: 'Kakashi shouting Raikiri',
+          sourceContext: 'Naruto iconic lightning blade shout',
+          fandomWiki: 'naruto',
+        },
+      },
+    });
+
+    expect(audioCheck.check).toHaveBeenCalledTimes(2);
+    expect(audioIngestion.ingestBytes).toHaveBeenCalledTimes(1);
+    expect(outcome.resolved).toEqual(['item-audio']);
+    expect(outcome.set['draft.media']).toEqual({
+      type: 'audio',
+      assets: [{ url: '/uploads/world-content/content-items/engine-raikiri.mp3' }],
+    });
+  });
+
+  it('drops all rejected MyInstants clips so zero garbage appears when none match', async () => {
+    const mp3 = validMp3Buffer();
+    const myInstants = {
+      searchAudio: jest.fn(async () => [
+        {
+          title: 'Shikamaru - sounds like a drag',
+          url: 'https://www.myinstants.com/media/sounds/shikamaru-drag.mp3',
+          pageUrl: 'https://www.myinstants.com/en/instant/shikamaru-drag/',
+          mimetype: 'audio/mpeg' as const,
+        },
+      ]),
+      fetchAudioBytes: jest.fn(async () => mp3),
+    };
+    const audioCheck = {
+      isAvailable: () => true,
+      check: jest.fn(async () => ({
+        status: 'rejected',
+        reason: 'Wrong quote: says what a drag instead of Shadow Possession.',
+      })),
+    };
+    const { service } = build(
+      jest.fn(async () => []),
+      myInstants,
+      audioCheck,
+      { ingestBytes: jest.fn() },
+    );
+
+    const outcome = await enrich(service, {
+      mechanicKey: 'closest',
+      scopeKey: 'naruto',
+      authoring: {
+        assignedSlot: {
+          familyKey: 'voice-mimic',
+          evidenceType: 'audio',
+          closestSliderMode: 'voice-mimic',
+        },
+        audioIntent: {
+          slotKey: 'item-audio',
+          subject: 'Shikamaru Nara',
+          cue: 'Shikamaru shouting Shadow Possession',
+          sourceContext: 'Naruto',
+          fandomWiki: 'naruto',
+        },
+      },
+    });
+
+    expect(outcome.resolved).toEqual([]);
+    const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+    expect(slot.suggestions).toEqual([]);
+    expect(slot.failureReason).toBe('AUDIO_NOT_FOUND');
   });
 });

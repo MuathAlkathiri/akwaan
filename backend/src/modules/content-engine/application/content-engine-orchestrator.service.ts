@@ -999,6 +999,18 @@ export class ContentEngineOrchestratorService {
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
         });
+        const slider = (
+          row.draft as {
+            mechanicPayload?: {
+              closestSlider?: {
+                mode?: string;
+                clipKind?: 'speech' | 'sound-effect';
+                characterOrSource?: string;
+                referenceTranscript?: string;
+              };
+            };
+          } | null
+        )?.mechanicPayload?.closestSlider;
         const enriched = await this.mediaEnrichment.enrich({
           mechanicKey: job.mechanicKey,
           scopeKey: job.scopeKey,
@@ -1010,6 +1022,20 @@ export class ContentEngineOrchestratorService {
             candidateId: String(row.candidateId ?? row._id),
             question: questionTextOf(row.draft),
             acceptedAnswers: acceptedAnswersOf(row.draft),
+            ...(slider?.mode === 'voice-mimic'
+              ? {
+                  voiceMimic: {
+                    clipKind:
+                      slider.clipKind === 'sound-effect'
+                        ? 'sound-effect'
+                        : 'speech',
+                    characterOrSource: slider.characterOrSource ?? '',
+                    ...(slider.referenceTranscript
+                      ? { referenceTranscript: slider.referenceTranscript }
+                      : {}),
+                  },
+                }
+              : {}),
           },
         });
         Object.assign(changes, enriched.set);
