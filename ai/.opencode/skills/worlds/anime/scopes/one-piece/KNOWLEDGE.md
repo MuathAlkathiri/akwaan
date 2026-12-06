@@ -10,7 +10,8 @@
 
 ## Strong Content Territories
 - **Bomb (`character-frame`):** Clean, iconic adapted Toei anime frames of memorable characters across eras (Straw Hats, Yonko, Warlords, Admirals, Supernovas, key arc allies & villains).
-- **RYO (`read-your-opponent`) & Combo:** Devil Fruits & anime-confirmed awakenings (`devil-fruit-owner`), signature named attacks (`technique-owner`), iconic epithets (`epithet-to-character`), pirate crews (`crew-member`) cleanly split from Marines/World Government/Revolutionary Army (`faction-member`), named blades & relics (`weapon-or-relic`), mentor-student lineages (`mentor-student`), legendary quotes (`quote-speaker`), era-pinned Marine/pirate ranks (`rank-or-tier`), 4-option chronological debut order (`first-appearance-order`), and specific Haki/fighting forms (`haki-or-form`).
+- **RYO (`read-your-opponent`):** Devil Fruits & anime-confirmed awakenings (`devil-fruit-owner`), signature named attacks (`technique-owner`), iconic epithets (`epithet-to-character`), pirate crews (`crew-member`) cleanly split from Marines/World Government/Revolutionary Army (`faction-member`), named blades & relics (`weapon-or-relic`), mentor-student lineages (`mentor-student`), legendary quotes (`quote-speaker`), era-pinned Marine/pirate ranks (`rank-or-tier`), name fragments/aliases (`name-fragment`), 4-option chronological debut order (`first-appearance-order`), odd-one-out (`odd-one-out`), and specific Haki/fighting forms (`haki-or-form`).
+- **Combo (`combo` — Character Autocomplete):** Uses the Scope's character-name autocomplete library (`/admin/answer-aliases`). Every active Combo question MUST resolve to a **single canonical character name** (`epithet-to-character`, `technique-owner`, `quote-speaker`, `weapon-or-relic`, `mentor-student` [no `inherited-style`], `rank-or-tier` [`top`/`unique` single seat holders only], `character-frame`, `devil-fruit-owner`, `haki-or-form` [no `conquerors`]). Non-character families (`faction-member`, `name-fragment`, `crew-member`) are paused for `combo` only (`pausedFor: ["combo"]`) while remaining active for RYO.
 - **Closest (`closest`):** Journey sequence placement between two well-known anchors (`order-position` using `between-anchors`), era-pinned or retired fixed bounties in million Berries (`bounty-estimate` using `numeric-references`), and completed non-drifting large figures ≥ 15 (`anime-estimation` using `numeric-references`).
 
 ## Weak / Boring Territories
@@ -42,6 +43,7 @@
 ## Scope-Specific Taste
 - Every question should feel like a genuine *One Piece* fandom moment — clever, fair, and immediately grounded in the anime.
 - **RYO (D-043):** Always strictly 4 plausible, same-tier options with one indisputable answer and healthy 40–80% uncertainty (no giveaway trivia like "Who is the captain of the Straw Hats?" and no cross-tier filler distractors).
+- **Combo (Character Autocomplete):** Every answer must be one indisputable canonical character name matching the character library (no crew/organization/fruit/technique/rank names or name fragments).
 - **Bomb:** Clean, high-resolution, recognizable anime frames with zero wanted posters, zero live-action stills, and zero embedded text.
 
 ### Legacy Taxonomy Data:
@@ -93,8 +95,8 @@ record the spoiler endpoint and source date with every unstable claim.
 | 3 | `quote-speaker` | من قال هذي الجملة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 4 | `weapon-or-relic` | السلاح وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 5 | `mentor-student` | من علّم من | **GOOD** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
-| 6 | `faction-member` | الانتماء | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
-| 7 | `name-fragment` | إكمال الاسم | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
+| 6 | `faction-member` | الانتماء | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها منظمة لا شخصية) |
+| 7 | `name-fragment` | إكمال الاسم | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها جزء اسم لا شخصية) |
 | 8 | `character-to-work` | الشخصية لأي عمل | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
@@ -112,7 +114,7 @@ record the spoiler endpoint and source date with every unstable claim.
 | 22 | `order-position` | موضعه في التسلسل | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 23 | `devil-fruit-owner` | الفاكهة وصاحبها | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 24 | `bounty-estimate` | المكافأة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
-| 25 | `crew-member` | الطاقم | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
+| 25 | `crew-member` | الطاقم | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها طاقم لا شخصية) |
 | 26 | `haki-or-form` | الهاكي والأشكال | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
@@ -122,7 +124,7 @@ record the spoiler endpoint and source date with every unstable claim.
 
 ## Machine-Readable Family Catalog
 
-الكتلة أدناه هي الصورة المهيكلة لعوائل هذا السكوب. أعمدتها الأربعة هي لوح العالم كما يحدده §3.1 من الرودماب: توقيع الأنمي «الكومبو» مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. الكومبو يصحّح نصًا مكتوبًا ويحمل درجة صعوبته على السؤال نفسه (1–4)، فالعائلة تصلح له حين يكون جوابها اسمًا واحدًا قصيرًا. والقنبلة تفرض صورة واحدة ونصًّا مجرّدًا: الصورة هي السؤال.
+الكتلة أدناه هي الصورة المهيكلة لعوائل هذا السكوب. أعمدتها الأربعة هي لوح العالم كما يحدده §3.1 من الرودماب: توقيع الأنمي «الكومبو» مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. الكومبو يعتمد مكتبة الإكمال التلقائي لأسماء الشخصيات (`/admin/answer-aliases`) ويحمل درجة صعوبته على السؤال نفسه (1–4)، فالعائلة النشطة له يجب أن يكون جوابها دائمًا اسم شخصية واحدًا معتمدًا في المكتبة. والقنبلة تفرض صورة واحدة ونصًّا مجرّدًا: الصورة هي السؤال.
 
 ```akwaan-families
 {
@@ -167,7 +169,7 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "epithet-to-character",
       "name": "اللقب للشخصية",
-      "description": "لقب شهير اشتهرت به شخصية في أنمي ون بيس (بصياغة سعودية طبيعية، وأربعة خيارات متقاربة في اقرأ خصمك بدون تلميحات مزدوجة وبدون محتوى مانجا غير مقتبس).",
+      "description": "لقب شهير اشتهرت به شخصية في أنمي ون بيس (بصياغة سعودية طبيعية، وأربعة خيارات متقاربة في اقرأ خصمك بدون تلميحات مزدوجة وبدون محتوى مانجا غير مقتبس). في الكومبو الجواب دائمًا اسم شخصية معتمد في مكتبة الإكمال التلقائي.",
       "playerSolve": "الألقاب في ون بيس تعكس الفاكهة أو السمعة أو السلاح؛ اربط اللقب بصاحبه وميّزه بين أقرانه.",
       "modality": "text",
       "scalability": "HIGH",
@@ -208,7 +210,7 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "technique-owner",
       "name": "صاحب التقنية",
-      "description": "اسم هجمة أو تقنية حصرية لشخصية واحدة في أنمي ون بيس المقتبس (بصياغة سعودية سلسة، وأربعة خيارات من نفس الفئة، وممنوع التقنيات المشتركة أو تقنيات المانجا غير المقتبسة).",
+      "description": "اسم هجمة أو تقنية حصرية لشخصية واحدة في أنمي ون بيس المقتبس (بصياغة سعودية سلسة، وأربعة خيارات من نفس الفئة، وممنوع التقنيات المشتركة أو تقنيات المانجا غير المقتبسة). في الكومبو الجواب دائمًا اسم الشخصية صاحب التقنية من مكتبة الإكمال التلقائي (لا اسم التقنية).",
       "playerSolve": "اسم الهجمة في ون بيس يفضح أسلوب القتال أو الفاكهة أو لغة الشخصية.",
       "modality": "text",
       "scalability": "HIGH",
@@ -251,7 +253,7 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "quote-speaker",
       "name": "من قال هذي الجملة",
-      "description": "جملة أيقونية قالها شخص واحد بعينه في أنمي ون بيس المقتبس (بصياغة عربية دقيقة ومألوفة للمتابعين، و4 خيارات متقاربة بدون جمل ردّدها أكثر من شخص).",
+      "description": "جملة أيقونية قالها شخص واحد بعينه في أنمي ون بيس المقتبس (بصياغة عربية دقيقة ومألوفة للمتابعين، و4 خيارات متقاربة بدون جمل ردّدها أكثر من شخص). في الكومبو الجواب دائمًا اسم الشخصية القائل من مكتبة الإكمال التلقائي.",
       "playerSolve": "نبرة الجملة وموقفها العاطفي أو الفلسفي يدلان على قائلها فورًا.",
       "modality": "text",
       "scalability": "HIGH",
@@ -292,7 +294,7 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "weapon-or-relic",
       "name": "السلاح وصاحبه",
-      "description": "سلاح مسمّى أو أداة شهيرة في أنمي ون بيس، واللاعب يحدد صاحبها (مع إلزام تثبيت الحقبة للسيوف المنقولة مثل إنما وشوسوي وأمي نو هاباكيري، و4 خيارات متقاربة).",
+      "description": "سلاح مسمّى أو أداة شهيرة في أنمي ون بيس، واللاعب يحدد صاحبها (مع إلزام تثبيت الحقبة للسيوف المنقولة مثل إنما وشوسوي وأمي نو هاباكيري، و4 خيارات متقاربة). في الكومبو الجواب دائمًا اسم الشخصية صاحب السلاح (لا اسم السلاح) من مكتبة الإكمال التلقائي.",
       "playerSolve": "السيوف والأسلحة المسمّاة في ون بيس ترتبط بأسلوب قتال صاحبها ورتبته.",
       "modality": "text",
       "scalability": "HIGH",
@@ -333,7 +335,7 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "mentor-student",
       "name": "من علّم من",
-      "description": "علاقة تدريب أو تعليم واضحة ومباشرة في أنمي ون بيس المقتبس (خاصة تدريب السنتين أو معلّمي الطفولة)، بـ 4 خيارات متقاربة وإجابة واحدة حاسمة.",
+      "description": "علاقة تدريب أو تعليم واضحة ومباشرة في أنمي ون بيس المقتبس (خاصة تدريب السنتين أو معلّمي الطفولة)، بـ 4 خيارات متقاربة وإجابة واحدة حاسمة. في الكومبو يُسأل دائمًا عن اسم شخصية واحد معتمد في مكتبة الإكمال التلقائي (المعلّم أو التلميذ أو رفيق التدريب الوحيد).",
       "playerSolve": "تذكّر وين تدرب كل عضو خلال السنتين أو من أسّس أسلوبه القتالي في طفولته.",
       "modality": "text",
       "scalability": "HIGH",
@@ -366,7 +368,11 @@ record the spoiler endpoint and source date with every unstable claim.
         {
           "key": "inherited-style",
           "name": "أسلوب موروث",
-          "brief": "أسلوب قتال أو مهارة انتقلت بالتعليم المباشر (مثل هاسشوكن، كاراتيه البرمائيين، الساق السوداء، الريوؤو) مع تثبيت العلاقة بدقة"
+          "brief": "أسلوب قتال أو مهارة انتقلت بالتعليم المباشر (مثل هاسشوكن، كاراتيه البرمائيين، الساق السوداء، الريوؤو) مع تثبيت العلاقة بدقة",
+          "pausedFor": [
+            "combo"
+          ],
+          "pausedReason": "في الكومبو الإجابات المعتمدة أسماء شخصيات فقط (مكتبة الإكمال التلقائي)؛ هذا الفرع يميل لأسماء أساليب قتالية ويبقى نشطًا في اقرأ خصمك."
         }
       ],
       "capacity": 200
@@ -374,6 +380,10 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "faction-member",
       "name": "الانتماء",
+      "pausedFor": [
+        "combo"
+      ],
+      "pausedReason": "جوابها الطبيعي اسم منظمة أو وحدة أو عائلة وليس اسم شخصية؛ تُوقف في الكومبو التزامًا بمكتبة الإكمال التلقائي لأسماء الشخصيات وتبقى نشطة في اقرأ خصمك.",
       "description": "انتماء شخصية لتنظيم أو مؤسسة غير قراصنية في ون بيس (البحرية، سايفر بول CP9/CP0، الجيش الثوري، الباروك ووركس، جيرما 66، الأغماد التسعة، SWORD) مع تثبيت الحقبة — أطقم القراصنة مكانها عائلة crew-member فقط (D-114).",
       "playerSolve": "اربط الشخصية بجهتها الرسمية أو السرية وتثبّت من الحقبة إن كانت انتقلت أو انشقت.",
       "modality": "text",
@@ -417,6 +427,10 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "name-fragment",
       "name": "إكمال الاسم",
+      "pausedFor": [
+        "combo"
+      ],
+      "pausedReason": "جوابها جزء اسم أو اسم عائلة أو اسم حركي وليس اسم الشخصية المعتمد في مكتبة الإكمال التلقائي للكومبو؛ تبقى نشطة في اقرأ خصمك.",
       "description": "إكمال جزء من اسم شخصية شهيرة في ون بيس أو ربط اسمها الحقيقي باسمها الحركي/المستعار (بصياغة سعودية طبيعية و4 خيارات متقاربة بدون خيارات بديهية).",
       "playerSolve": "الأسماء في ون بيس تحمل عائلات أو أسماء وسطى شهيرة أو أسماء حركية مثل وكلاء باروك ووركس.",
       "modality": "text",
@@ -543,7 +557,7 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "rank-or-tier",
       "name": "الرتبة أو الدرجة",
-      "description": "رتبة بحرية أو منصب قيادي أو تصنيف رسمي في عالم ون بيس (مثل أدميرال أسطول، تشيبوكاي، يونكو، قائد كوارث، جنرال حلوى، درجة سيف) مع إلزام تثبيت الحقبة الزمنية و4 خيارات متكافئة.",
+      "description": "رتبة بحرية أو منصب قيادي أو تصنيف رسمي في عالم ون بيس (مثل أدميرال أسطول، تشيبوكاي، يونكو، قائد كوارث، جنرال حلوى، درجة سيف) مع إلزام تثبيت الحقبة الزمنية و4 خيارات متكافئة. في الكومبو يُسأل حصريًا عن اسم الشخصية الوحيدة التي شغلت منصبًا فرديًا مثبّت الحقبة (مثل أدميرال الأسطول أو قائد إمبل داون أو رئيس أركان الجيش الثوري — ممنوع السؤال عن اسم الرتبة أو منصب يشترك فيه عدة شخصيات).",
       "playerSolve": "نظام الرتب والمناصب يتغيّر بعد السنتين وبعد وانو؛ انتبه للحقبة المذكورة في السؤال.",
       "modality": "text",
       "scalability": "HIGH",
@@ -566,12 +580,20 @@ record the spoiler endpoint and source date with every unstable claim.
         {
           "key": "entry",
           "name": "رتبة بداية أو تصنيف محدد",
-          "brief": "رتبة شخصية في مرحلة محددة (مثل نائب أدميرال، عميد بحري، كابتن بحري في آرك معيّن، أو تصنيف سيف ضمن الـ 12 سيفًا الأعلى درجة)"
+          "brief": "رتبة شخصية في مرحلة محددة (مثل نائب أدميرال، عميد بحري، كابتن بحري في آرك معيّن، أو تصنيف سيف ضمن الـ 12 سيفًا الأعلى درجة)",
+          "pausedFor": [
+            "combo"
+          ],
+          "pausedReason": "جوابها اسم رتبة أو تصنيف سيف وليس اسم شخصية؛ تُوقف في الكومبو وتبقى نشطة في اقرأ خصمك."
         },
         {
           "key": "promotion",
           "name": "ترقية أو انتقال منصب",
-          "brief": "تغيّر رتبة أو منصب شخصية في حدث معروف بالأنمي (مثل تعيين فوجيتورا وريوكوغيو، ترقية سموكر بعد السنتين، صعود باغي ولوفي لليونكو بعد وانو)"
+          "brief": "تغيّر رتبة أو منصب شخصية في حدث معروف بالأنمي (مثل تعيين فوجيتورا وريوكوغيو، ترقية سموكر بعد السنتين، صعود باغي ولوفي لليونكو بعد وانو)",
+          "pausedFor": [
+            "combo"
+          ],
+          "pausedReason": "تميل لأسماء الرتب أو ترقيات مشتركة لأكثر من شخصية؛ تُوقف في الكومبو وتبقى نشطة في اقرأ خصمك."
         },
         {
           "key": "unique",
@@ -624,7 +646,7 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "character-frame",
       "name": "مين هذي الشخصية؟",
-      "description": "لقطة أنمي أصلية نظيفة من أنمي ون بيس (تُوي أنميشن عبر الحلقات المقتبسة حتى إيغهيد فقط) لشخصية مميّزة، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الصورة وحدها هي السؤال — ممنوع ملصقات المطلوبين (Wanted Posters) وممنوع اللايف أكشن وصفحات المانجا وشخصيات إلباف غير المقتبسة.",
+      "description": "لقطة أنمي أصلية نظيفة من أنمي ون بيس (تُوي أنميشن عبر الحلقات المقتبسة حتى إيغهيد فقط) لشخصية مميّزة، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الصورة وحدها هي السؤال (والجواب دائمًا اسم الشخصية المعتمد في مكتبة الإكمال التلقائي) — ممنوع ملصقات المطلوبين (Wanted Posters) وممنوع اللايف أكشن وصفحات المانجا وشخصيات إلباف غير المقتبسة.",
       "playerSolve": "اعرفها من الشكل والتفاصيل فورًا؛ ما فيه أي تلميح في النص.",
       "modality": "image",
       "scalability": "HIGH",
@@ -1091,7 +1113,7 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "devil-fruit-owner",
       "name": "الفاكهة وصاحبها",
-      "description": "فاكهة شيطان باسمها أو قدرتها في أنمي ون بيس المقتبس، واللاعب يسمّي صاحبها (مع إلزام تثبيت الحقبة للفاكهة المنقولة مثل ميرا ميرا وغورا غورا وسوكي سوكي وباري باري وماني ماني وسورو سورو، وتجنّب التباس غومو غومو/نيكا، و4 خيارات متقاربة).",
+      "description": "فاكهة شيطان باسمها أو قدرتها في أنمي ون بيس المقتبس، واللاعب يسمّي صاحبها (مع إلزام تثبيت الحقبة للفاكهة المنقولة مثل ميرا ميرا وغورا غورا وسوكي سوكي وباري باري وماني ماني وسورو سورو، وتجنّب التباس غومو غومو/نيكا، و4 خيارات متقاربة). في الكومبو الجواب دائمًا اسم الشخصية صاحب الفاكهة (لا اسم الفاكهة) من مكتبة الإكمال التلقائي.",
       "playerSolve": "نوع الفاكهة وطريقة عملها في المعركة تقودك مباشرة لمستخدمها في تلك الحقبة.",
       "modality": "text",
       "scalability": "HIGH",
@@ -1177,6 +1199,10 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "crew-member",
       "name": "الطاقم",
+      "pausedFor": [
+        "combo"
+      ],
+      "pausedReason": "جوابها الطبيعي اسم طاقم قراصنة وليس اسم شخصية؛ تُوقف في الكومبو التزامًا بمكتبة الإكمال التلقائي لأسماء الشخصيات وتبقى نشطة في اقرأ خصمك.",
       "description": "شخصية وطاقم القراصنة الذي تنتمي له في أنمي ون بيس المقتبس (خاصة بقراصنة وأطقم القراصنة فقط، مع تثبيت الحقبة للعضويات المتغيّرة و4 خيارات متقاربة — البحرية والمنظمات الحكومية مكانها عائلة faction-member وفق D-114).",
       "playerSolve": "العلم، السفينة، ودور الشخصية في الآرك يربطونها بطاقم القراصنة الصحيح.",
       "modality": "text",
@@ -1220,7 +1246,7 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "haki-or-form",
       "name": "الهاكي والأشكال",
-      "description": "تقنية هاكي متقدمة بعينها أو تحوّل/أسلوب قتالي فريد في أنمي ون بيس المقتبس (بـ 4 خيارات متقاربة — ممنوع تمامًا الأسئلة العامة مثل «من يملك هاكي التسليح؟» لأن عشرات الشخصيات تملكه؛ يجب تخصيص مهارة مميّزة أو تحوّل حصري أو إنجاز محدّد في الأنمي المقتبس).",
+      "description": "تقنية هاكي متقدمة بعينها أو تحوّل/أسلوب قتالي فريد في أنمي ون بيس المقتبس (بـ 4 خيارات متقاربة — ممنوع تمامًا الأسئلة العامة مثل «من يملك هاكي التسليح؟» لأن عشرات الشخصيات تملكه؛ يجب تخصيص مهارة مميّزة أو تحوّل حصري أو إنجاز محدّد في الأنمي المقتبس). في الكومبو يُسأل دائمًا عن اسم الشخصية الوحيدة صاحبة المهارة أو التحوّل (لا اسم التحوّل) من مكتبة الإكمال التلقائي.",
       "playerSolve": "المهارات المتقدمة في الهاكي والتحوّلات المسمّاة تقتصر على شخصيات محددة جدًا في الأنمي.",
       "modality": "text",
       "scalability": "HIGH",
@@ -1248,7 +1274,11 @@ record the spoiler endpoint and source date with every unstable claim.
         {
           "key": "conquerors",
           "name": "هاكي الملوك",
-          "brief": "سؤال دقيق عن مستخدم مؤكّد لهاكي الملوك أو تغليفه في الأنمي المقتبس مع 3 خيارات أخرى لشخصيات قوية لم يثبت امتلاكها لهاكي الملوك (أو تحديد الحدث الأول لاستخدامه)"
+          "brief": "سؤال دقيق عن مستخدم مؤكّد لهاكي الملوك أو تغليفه في الأنمي المقتبس مع 3 خيارات أخرى لشخصيات قوية لم يثبت امتلاكها لهاكي الملوك (أو تحديد الحدث الأول لاستخدامه)",
+          "pausedFor": [
+            "combo"
+          ],
+          "pausedReason": "تحديد مستخدم هاكي الملوك بين 4 خيارات يصلح لاقرأ خصمك فقط؛ في الكومبو بدون خيارات تتعدد الشخصيات الصحيحة."
         },
         {
           "key": "form",

@@ -1,28 +1,48 @@
 # Scope Knowledge Profile: naruto
 
 ## Identity / Boundaries
-Defines exactly what belongs in naruto and what crosses into other scopes.
+- Scope `anime.naruto` covers the canonical anime continuity of *Naruto* (Part I) and *Naruto Shippuden* (through episode 500, D-110 — strictly adapted canon anime only).
+- **Strictly excluded:** *Boruto: Naruto Next Generations* / *Two Blue Vortex* (next-gen characters, Ōtsutsuki sequel lore, Boruto-era titles), non-canon TV filler arcs (Land of Tea, Bikōchū, Curry of Life, Sora/Twelve Guardian Ninja, Three-Tails Guren filler, Six-Tails Utakata filler, Chikara, Infinite Tsukuyomi dream fillers, etc.), non-canon movie plots, video games, and unadapted novel-only details.
+- Single-anime scope: never ask which anime a character belongs to or mix in characters from other anime worlds.
 
 ## Experience-Native Knowledge
-What fans of naruto know from playing/watching, not from reading wikis.
+- What real *Naruto* fans carry in memory from watching the anime: iconic epithets (`وميض كونوها الأصفر`, `شيطان الضباب المخفي`, `الناب الأبيض لكونوها`, `الوحش بلا ذيل`), signature jutsu & Kekkei Genkai, Akatsuki pairs & rings, Hokage & Five Kage lineages, Legendary Sannin, Seven Ninja Swordsmen of the Mist, major shinobi clans (Uchiha, Hyuga, Nara, Senju, Uzumaki, Aburame), Chunin Exams, Pain's Assault, Fourth Great Ninja War, and unforgettable quotes.
 
 ## Strong Content Territories
-Strong: Iconic Jutsu hand signs, Akatsuki rings, specific emotional quotes.
+- **Bomb (`character-frame`):** Clean, iconic adapted anime frames of memorable characters across Part I and Shippuden (Konoha 11, Hokage, Sannin, Akatsuki, Five Kage, Jinchūriki, Seven Swordsmen).
+- **RYO (`read-your-opponent`):** Signature & forbidden jutsu (`jutsu-owner`), iconic epithets (`epithet-to-character`), single-speaker quotes (`quote-speaker`), named blades & ninja tools (`weapon-or-relic`), shinobi mentor lineages (`mentor-student`), teams/organizations (`faction-member`) cleanly split from clans (`clan-member`, D-114), name fragments/aliases (`name-fragment`), Kage & shinobi ranks (`rank-or-tier`), odd-one-out (`odd-one-out`), and 4-option chronological debut order (`first-appearance-order`).
+- **Combo (`combo` — Character Autocomplete):** Uses the Scope's character-name autocomplete library (`/admin/answer-aliases`). Every active Combo question MUST resolve to a **single canonical character name** (`epithet-to-character`, `quote-speaker`, `weapon-or-relic`, `mentor-student` [no `inherited-style`], `rank-or-tier` [`top`/`unique` single seat holders only], `character-frame`, `jutsu-owner` [no `clan`]). Non-character families (`faction-member`, `name-fragment`, `clan-member`) are paused for `combo` only (`pausedFor: ["combo"]`) while remaining active for RYO.
+- **Closest (`closest`):** Timeline placement between two wide anchors (`order-position` via `between-anchors`), verified non-trivial canon scale numbers ≥ 15 (`anime-estimation` via `numeric-references`), `character-colour-recall` (`colour-hue`), and `voice-mimic`.
 
 ## Weak / Boring Territories
-Weak: Filler arc villains, exact episode numbers.
+- *Boruto* era characters, events, or Hokage Naruto era details.
+- Filler-arc villains/events, exact episode/chapter numbers, TV broadcast dates, and Databook ages/heights/blood types.
+- Obvious giveaways (e.g., "Who taught Naruto Rasengan?", "Which group wears black cloaks with red clouds?", "3 Hyugas + Sasuke").
 
 ## Evidence Opportunities
-Where to find the best IMAGE / AUDIO / TEXT for naruto.
+- **Primary image source:** Brave-first anime screenshots + `naruto.fandom.com` via `pictureSubject` (`realm: "in-anime"`, `fandomWiki: "naruto"`).
+- **Strictly blocked visuals:** cosplayers, Databook stat hexagon charts, isolated kanji symbols, fan art, manga panels, and subtitled or watermarked frames.
+- **Fact verification:** Keep `factualClaims` concise, concrete, and written in clean English (e.g., `"Shisui Uchiha is the original owner of the Mangekyo Sharingan genjutsu Kotoamatsukami."`) so Narutopedia verification resolves unambiguously.
 
 ## Terminology / Aliases
-Canonical names and acceptable variants for naruto.
+- Use natural, conversational Saudi Arabic phrasing (D-001 / D-124) — avoid textbook MSA stiffness or awkward literal translations.
+- Stick to established Arabic *Naruto* fandom spellings — **never truncate final letters:**
+  - **Kage titles:** `هوكاجي`، `كازيكاجي`، `ميزوكاجي`، `رايكاجي`، `تسوتشيكاجي` (ممنوع `كاج` أو `ميزوكاج` أو `رايكاج`).
+  - **Key characters:** `ناروتو`، `ساسكي` (لا `ساسوكي`)، `ساكورا`، `كاكاشي`، `إيتاشي`، `جيرايا`، `تسونادي` (لا `تسوناد`)، `أوروتشيمارو`، `غارا`، `ميناتو`، `هاشيراما`، `توبيراما`، `هيروزين`، `مادارا`، `أوبيتو`، `ناغاتو`، `باين`، `كونان`، `كيسامي` (لا `كيساميه`)، `زابوزا`، `ديدارا`، `ساسوري`، `هيدان`، `كاكوزو`، `شيكامارو`، `نيجي`، `روك لي`، `مايت غاي`، `كيلر بي`، `دانزو`.
+  - **Core terms:** `الأكاتسكي`، `السانين الأسطوريون`، `الشارينغان`، `البياكوغان`، `الرينيغان`، `الجينشوريكي`، `جينين`، `تشونين`، `جونين`، `أنبو`، `الجذور (Root)`.
 
 ## Ambiguity Traps
-Common pitfalls (e.g., remakes, reboots, localized names) specific to naruto.
+- **Changing titles & teams:** Kage seats, Sasuke's teams (Team 7 → Sound/Orochimaru → Hebi/Taka), and Akatsuki rosters change over time — **always pin the era or seat number** (e.g., `في الجزء الأول`، `في بداية شيبودن`، `الهوكاجي الثالث`).
+- **Transferred weapons:** Always pin the era for `ساميهادا` (كيسامي ← كيلر بي)، `كوبيكيريبوتشو` (زابوزا ← سويغيتسو ← كاكاشي)، `غونباي` (مادارا ← أوبيتو)، `شفرات أسوما` (أسوما ← شيكامارو). Never confuse Orochimaru's Sword of Kusanagi with Sasuke's sword, and never describe Gaara's sand gourd as wooden.
+- **Shared jutsu, summons, epithets & quotes:** Never treat shared abilities as single-owner without specifying the inventor or exclusive feat: `الراسينغان`، `التشيدوري`، `شيكي فوجين` (ميناتو/هيروزين/أوروتشيمارو)، `إيدو تينسي` (اخترعها توبيراما واستخدمها أوروتشيمارو وكابوتو)، `استدعاء الثعابين` (أوروتشيمارو/كابوتو/ساسكي)، `استدعاء الضفادع`، `كاتسويو` (تسونادي/ساكورا)، `كاموي` (أوبيتو/كاكاشي)، لقب `إله الشينوبي` (هاشيراما وهيروزين)، وجملة «من يتخلى عن رفاقه أسوأ من الحثالة» (أوبيتو ثم كاكاشي).
+- **Deaths & Edo Tensei:** Never confuse temporary Edo Tensei revivals with surviving characters, and never claim canonically dead characters survived (e.g., **كونان قُتلت على يد أوبيتو قبل الحرب الرابعة**، ونيجي وجيرايا وإيتاشي وأسوما ماتوا).
+- **Exact names:** `رباعي الصوت` (Sound Four — not Sound Five); Zabuza's epithet is `شيطان الضباب المخفي` (not `الدامي`); Rock Lee opens up to the **6th** Gate in *Naruto/Shippuden* (Might Guy opens all 8).
 
 ## Scope-Specific Taste
-Questions must feel like a satisfying naruto moment.
+- Every question should feel like a genuine *Naruto* fandom moment — clever, fair, and immediately grounded in *Naruto* / *Shippuden* canon anime.
+- **RYO (D-043):** Always strictly 4 plausible, same-tier options with one indisputable answer and healthy 40–80% uncertainty (no giveaways and no cross-tier distractors).
+- **Combo (Character Autocomplete):** Every answer must be one indisputable canonical character name matching the character library (no clan/team/organization/jutsu/rank names or name fragments).
+- **Bomb:** Clean, recognizable anime frames with zero cosplayers, zero Databook charts, and zero embedded text.
 
 ### Legacy Taxonomy Data:
 # Naruto Knowledge
@@ -66,8 +86,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
 | 3 | `quote-speaker` | من قال هذي الجملة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 4 | `weapon-or-relic` | السلاح وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 5 | `mentor-student` | من علّم من | **GOOD** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
-| 6 | `faction-member` | الانتماء | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
-| 7 | `name-fragment` | إكمال الاسم | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
+| 6 | `faction-member` | الانتماء | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها منظمة/فريق لا شخصية) |
+| 7 | `name-fragment` | إكمال الاسم | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها جزء اسم لا شخصية) |
 | 8 | `character-to-work` | الشخصية لأي عمل | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
@@ -86,7 +106,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
 | 23 | `jutsu-owner` | الجيتسو وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 24 | `village-symbol` | رمز القرية | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 25 | `hokage-order` | ترتيب الهوكاجي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
-| 26 | `clan-member` | العشيرة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
+| 26 | `clan-member` | العشيرة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: موقوفة (جوابها عشيرة لا شخصية) |
 | 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
@@ -95,7 +115,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
 
 ## Machine-Readable Family Catalog
 
-الكتلة أدناه هي الصورة المهيكلة لعوائل هذا السكوب. أعمدتها الأربعة هي لوح العالم كما يحدده §3.1 من الرودماب: توقيع الأنمي «الكومبو» مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. الكومبو يصحّح نصًا مكتوبًا ويحمل درجة صعوبته على السؤال نفسه (1–4)، فالعائلة تصلح له حين يكون جوابها اسمًا واحدًا قصيرًا. والقنبلة تفرض صورة واحدة ونصًّا مجرّدًا: الصورة هي السؤال.
+الكتلة أدناه هي الصورة المهيكلة لعوائل هذا السكوب. أعمدتها الأربعة هي لوح العالم كما يحدده §3.1 من الرودماب: توقيع الأنمي «الكومبو» مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. الكومبو يعتمد مكتبة الإكمال التلقائي لأسماء الشخصيات (`/admin/answer-aliases`) ويحمل درجة صعوبته على السؤال نفسه (1–4)، فالعائلة النشطة له يجب أن يكون جوابها دائمًا اسم شخصية واحدًا معتمدًا في المكتبة. والقنبلة تفرض صورة واحدة ونصًّا مجرّدًا: الصورة هي السؤال.
 
 ```akwaan-families
 {
@@ -113,8 +133,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "epithet-to-character",
       "name": "اللقب للشخصية",
-      "description": "لقب اشتهرت به شخصية، واللاعب يسمّيها.",
-      "playerSolve": "الألقاب قليلة ومميزة؛ اربط اللقب بالقدرة أو بالمظهر.",
+      "description": "لقب شهير اشتهرت به شخصية واحدة في أنمي ناروتو أو شيبودن الكنسي (بصياغة سعودية طبيعية، وأربعة خيارات متقاربة في اقرأ خصمك بدون تلميحات مزدوجة وبدون ألقاب مشتركة مثل «إله الشينوبي» وبدون بوروتو أو الفيلر). في الكومبو الجواب دائمًا اسم شخصية معتمد في مكتبة الإكمال التلقائي.",
+      "playerSolve": "الألقاب في عالم الشينوبي تعكس السرعة أو العنصر أو السمعة الحربية؛ اربط اللقب بصاحبه وميّزه بين أقرانه.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -130,23 +150,23 @@ material and licensed guides; retain Arabic and romanized accepted forms.
       "variants": [
         {
           "key": "hero",
-          "name": "بطل",
-          "brief": "لقب شخصية رئيسية"
+          "name": "بطل أو حليف",
+          "brief": "لقب معروف لبطل أو حليف من كونوها والقرى الحليفة (مثل «وميض كونوها الأصفر» لميناتو، «الوحش الأخضر النبيل» لمايت غاي، «شيسوي المتنقل») مع 4 خيارات من نفس الفئة وبعيدًا عن التلميحات المزدوجة المكشوفة"
         },
         {
           "key": "villain",
           "name": "خصم",
-          "brief": "لقب عدو"
+          "brief": "لقب خصم أو عضو أكاتسكي أو سياف ضباب بالصياغة الدقيقة (مثل «شيطان الضباب المخفي» لزابوزا — لا الدامي، «الوحش بلا ذيل» لكيسامي، «ساسوري الرمل الأحمر») مع 4 شخصيات متكافئة"
         },
         {
           "key": "mentor",
-          "name": "معلّم",
-          "brief": "لقب شخصية معلّمة"
+          "name": "معلّم أو أسطورة",
+          "brief": "لقب معلّم أو أسطورة شينوبي حصرية لشخص واحد (مثل «الناب الأبيض لكونوها» لساكومو هاتاكي، «ناسك الضفادع» لجيرايا، «هانزو السمندر» — تجنّب «إله الشينوبي» لازدواجيته بين هاشيراما وهيروزين)"
         },
         {
           "key": "side",
           "name": "شخصية ثانوية",
-          "brief": "لقب شخصية جانبية"
+          "brief": "لقب موثّق لشخصية جانبية معروفة لدى متابعي ناروتو وشيبودن (مثل «البروفيسور» لهيروزين، «أونوكي ذو الميزانين»، «الهابانيرو القرمزية» لكوشينا، «المجيء الثاني للشيطان» لمانغيتسو هوزوكي) بـ 4 خيارات من نفس الطبقة"
         }
       ],
       "capacity": 200
@@ -197,8 +217,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "quote-speaker",
       "name": "من قال هذي الجملة",
-      "description": "جملة بقيت في ذاكرة المتابعين، واللاعب يسمّي قائلها.",
-      "playerSolve": "نبرة الجملة تدل على صاحبها قبل معناها.",
+      "description": "جملة أيقونية قالها شخص واحد بعينه في أنمي ناروتو أو شيبودن الكنسي (بصياغة عربية دقيقة ومألوفة للمتابعين، و4 خيارات متقاربة بدون جمل ردّدها أكثر من شخص مثل جملة «من يتخلى عن رفاقه أسوأ من الحثالة» المشتركة بين أوبيتو وكاكاشي). في الكومبو الجواب دائمًا اسم الشخصية القائل من مكتبة الإكمال التلقائي.",
+      "playerSolve": "نبرة الجملة وفلسفة صاحبها وموقفها العاطفي تدل على قائلها فورًا.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -214,23 +234,23 @@ material and licensed guides; retain Arabic and romanized accepted forms.
       "variants": [
         {
           "key": "oath",
-          "name": "قسَم",
-          "brief": "جملة عهد أو وعد"
+          "name": "قسَم أو مبدأ",
+          "brief": "جملة عهد أو مبدأ شخصي حصرية لقائل واحد في الأنمي (مثل مبدأ روك لي في العمل الجاد، أو قسم غارا بعد تغيّره، أو عهد تسونادي/ناروتو) بـ 4 خيارات plausible"
         },
         {
           "key": "farewell",
-          "name": "وداع",
-          "brief": "جملة في لحظة فراق"
+          "name": "وداع أو لحظة مؤثرة",
+          "brief": "جملة في لحظة فراق أو تضحية شهيرة (مثل «آسف يا ساسكي... ربما في المرة القادمة» لإيتاشي، أو «حكاية جيرايا الشجاع... الآن ستنتهي» لجيرايا، أو وداع كوشينا/ميناتو) بلا تلميح يفضح الجواب"
         },
         {
           "key": "challenge",
-          "name": "تحدٍّ",
-          "brief": "جملة في مواجهة"
+          "name": "تحدٍّ أو خطاب معركة",
+          "brief": "جملة تحدٍّ أو فلسفة شهيرة في مواجهة (مثل «اشعر بالألم... اعرف الألم» لباين، أو «استيقظ على الواقع!» لمادارا، أو خطاب هاكو عن حماية الأعزاء) بـ 4 خيارات من نفس الوزن"
         },
         {
           "key": "meme",
           "name": "جملة متداولة",
-          "brief": "جملة انتشرت بين المتابعين"
+          "brief": "جملة أيقونية متداولة بين جمهور ناروتو (مثل «الفن انفجار!» لديدارا، أو «مزعج!» لشيكامارو، أو «هذا شبابك المشتعل!» لغاي) حصرية لقائل واحد"
         }
       ],
       "capacity": 200
@@ -238,8 +258,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "weapon-or-relic",
       "name": "السلاح وصاحبه",
-      "description": "سلاح أو أداة، واللاعب يسمّي صاحبها.",
-      "playerSolve": "السلاح يوصف بشكله واسمه معًا؛ أحدهما يكفي.",
+      "description": "سلاح مسمّى أو أداة نينجا شهيرة في أنمي ناروتو أو شيبودن الكنسي، واللاعب يحدد صاحبها (مع إلزام تثبيت الحقبة للأسلحة المنقولة مثل ساميهادا وكوبيكيريبوتشو وغونباي وشفرات أسوما، ومنع الخلط بين سيف كوساناغي لأوروتشيمارو وسيف ساسكي، و4 خيارات متقاربة). في الكومبو الجواب دائمًا اسم الشخصية صاحب السلاح (لا اسم السلاح) من مكتبة الإكمال التلقائي.",
+      "playerSolve": "الأسلحة المسمّاة وسيوف الضباب السبعة وأدوات القتال ترتبط مباشرة بأسلوب صاحبها وحقبته.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -256,22 +276,22 @@ material and licensed guides; retain Arabic and romanized accepted forms.
         {
           "key": "blade",
           "name": "سيف",
-          "brief": "سلاح حادّ"
+          "brief": "سيف معروف من سيوف الضباب السبعة أو غيرها (مثل نويباري لكوشيمارو، شيبوكي لجينباتشي، هيراميكاري لتشوجورو في شيبودن) أو سيف منقول مع تثبيت الحقبة بوضوح و4 خيارات متكافئة"
         },
         {
           "key": "relic",
-          "name": "أداة",
-          "brief": "غرض ذو قوة"
+          "name": "أداة نينجا خاصة",
+          "brief": "أداة قتالية مميّزة لشخصية واحدة (مثل منجل هيدان ذي الشفرات الثلاث، مروحة تيماري العملاقة، كوناي الرعد الطائر الثلاثي لميناتو، دمية الكازيكاجي الثالث لساسوري — وتذكّر أن جرة غارا من رمل لا خشب) بـ 4 خيارات متقاربة"
         },
         {
           "key": "named",
           "name": "سلاح له اسم",
-          "brief": "سلاح يُنادى باسمه"
+          "brief": "سلاح يُعرف باسمه الخاص في الأنمي (مثل ساميهادا في بداية شيبودن لكيسامي، كوبيكيريبوتشو في أرض الأمواج لزابوزا، غونباي في زمن مادارا) مع تثبيت الحقبة و4 خيارات من نفس الفئة"
         },
         {
           "key": "inherited",
-          "name": "موروث",
-          "brief": "سلاح انتقل بين شخصيتين"
+          "name": "سلاح موروث أو منقول",
+          "brief": "سلاح انتقل بين شخصيتين في القصة (مثل ساميهادا من كيسامي لكيلر بي، كوبيكيريبوتشو من زابوزا لسويغيتسو ثم كاكاشي، غونباي من مادارا لأوبيتو، شفرات أسوما لشيكامارو — مع تحديد الحقبة بدقة وتجنّب التباس كوساناغي)"
         }
       ],
       "capacity": 200
@@ -279,8 +299,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "mentor-student",
       "name": "من علّم من",
-      "description": "علاقة تعليم بين شخصيتين، واللاعب يكمّل الطرف الناقص.",
-      "playerSolve": "تتبّع الأسلوب: التلميذ يرث طريقة معلّمه.",
+      "description": "علاقة تدريب أو تعليم واضحة ومباشرة في أنمي ناروتو أو شيبودن الكنسي (سلاسل المعلّمين، الفرق المرقّمة، وتدريبات شيبودن الخاصة)، بـ 4 خيارات متقاربة وإجابة واحدة حاسمة وبعيدًا عن البديهيات المكشوفة (مثل «من علّم ناروتو الراسينغان؟»). في الكومبو يُسأل دائمًا عن اسم شخصية واحد معتمد في مكتبة الإكمال التلقائي مع تثبيت العلاقة حتى لا يتعدد التلاميذ.",
+      "playerSolve": "تتبّع شجرة المعلّمين والتلاميذ في كونوها وتدريبات شيبودن الخاصة للوصول للطرف الصحيح.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -297,22 +317,26 @@ material and licensed guides; retain Arabic and romanized accepted forms.
         {
           "key": "teacher",
           "name": "المعلّم",
-          "brief": "من علّم الشخصية"
+          "brief": "من درّب شخصية معيّنة على مهارة أو في مرحلة محددة (مثل كيلر بي لناروتو في جزيرة السلحفاة، فوكاساكو في جبل ميوبوكو، هيروزين للسانين، كوريناي للفريق الثامن، أسوما للفريق العاشر) بعيدًا عن البديهيات"
         },
         {
           "key": "student",
           "name": "التلميذ",
-          "brief": "من تعلّم منها"
+          "brief": "شخصية تدرّبت على يد معلّم معروف (مثل شيزوني لدى تسونادي، ميناتو لدى جيرايا، كاكاشي وأوبيتو ورين لدى ميناتو، ناغاتو وياهيكو وكونان لدى جيرايا) مع ضمان إجابة صحيحة واحدة فقط"
         },
         {
           "key": "rival-pair",
-          "name": "ندّان",
-          "brief": "شخصيتان تدرّبتا معًا"
+          "name": "رفيقا تدريب",
+          "brief": "شخصية شاركت أخرى نفس المعلّم أو الفريق التدريبي (مثل أوبيتو ورين مع كاكاشي، أو تشوجي وإينو مع شيكامارو، أو ياهيكو وكونان مع ناغاتو) بـ 4 خيارات متكافئة"
         },
         {
           "key": "inherited-style",
           "name": "أسلوب موروث",
-          "brief": "أسلوب انتقل بالتعليم"
+          "brief": "أسلوب قتال أو مهارة انتقلت بالتعليم المباشر (مثل ختم القوة المئوية من تسونادي لساكورا، تايجيتسو البوابات من مايت داي لمايت غاي، طور الناسك في ميوبوكو) بعيدًا عن بديهية التشيدوري والراسينغان",
+          "pausedFor": [
+            "combo"
+          ],
+          "pausedReason": "في الكومبو الإجابات المعتمدة أسماء شخصيات فقط (مكتبة الإكمال التلقائي)؛ هذا الفرع يميل لأسماء أساليب وتقنيات ويبقى نشطًا في اقرأ خصمك."
         }
       ],
       "capacity": 200
@@ -320,8 +344,12 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "faction-member",
       "name": "الانتماء",
-      "description": "شخصية وفرقتها أو طاقمها.",
-      "playerSolve": "الزي والرمز يحددان الانتماء قبل الاسم.",
+      "pausedFor": [
+        "combo"
+      ],
+      "pausedReason": "جوابها الطبيعي اسم منظمة أو فرقة أو فريق وليس اسم شخصية؛ تُوقف في الكومبو التزامًا بمكتبة الإكمال التلقائي لأسماء الشخصيات وتبقى نشطة في اقرأ خصمك.",
+      "description": "انتماء شخصية لفريق أو تنظيم أو وحدة رسمية في أنمي ناروتو أو شيبودن الكنسي (الأكاتسكي، فرقة الجذور Root، الأنبو، رباعي الصوت Sound Four، سيافو الضباب السبعة، فرق كونوها وتاكا/هيبي، فرق التحالف الشينوبي) مع تثبيت الحقبة و4 خيارات متقاربة — العشائر مكانها عائلة clan-member فقط (D-114)، وممنوع البديهيات المكشوفة مثل «عباءات سوداء عليها سحب حمراء».",
+      "playerSolve": "اربط الشخصية بفريقها أو تنظيمها الرسمي وتثبّت من الحقبة إن كانت انتقلت أو انشقت.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -337,23 +365,25 @@ material and licensed guides; retain Arabic and romanized accepted forms.
       "variants": [
         {
           "key": "crew",
-          "name": "الطاقم",
-          "brief": "الفريق الذي تنتمي له"
+          "name": "الفريق",
+          "brief": "الفرق المرقّمة والخاصة في ناروتو وشيبودن (فريق 7، فريق 8، فريق 10، فريق غاي، فريق هيبي/تاكا لساسكي، فريق ميناتو) مع تثبيت الحقبة و4 خيارات متقاربة"
         },
         {
           "key": "enemy-group",
           "name": "تنظيم معادٍ",
-          "brief": "جماعة خصوم"
+          "brief": "جماعة خصوم كنسية (مثل ثنائيات الأكاتسكي، رباعي الصوت Sound Four — لا Sound Five، سيافو الضباب السبعة) بعيدًا عن البديهيات المكشوفة وبـ 4 خيارات متكافئة"
         },
         {
           "key": "squad",
-          "name": "فرقة",
-          "brief": "وحدة داخل تنظيم"
+          "name": "وحدة أو فرقة رسمية",
+          "brief": "وحدة داخل القرية أو الحرب الرابعة (مثل فرقة الجذور Root بقيادة دانزو، الأنبو، فرقة الاستجواب، فرق التحالف الشينوبي الخمس) بـ 4 خيارات من نفس النطاق"
         },
         {
           "key": "family",
-          "name": "عائلة",
-          "brief": "انتماء عائلي"
+          "name": "عائلة أو عشيرة",
+          "brief": "انتماء عائلي",
+          "status": "paused",
+          "pausedReason": "العشائر مخصصة لعائلة clan-member (#26) لمنع التكرار (D-114)؛ هذه العائلة للفرق والمنظمات والوحدات."
         }
       ],
       "capacity": 200
@@ -361,8 +391,12 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "name-fragment",
       "name": "إكمال الاسم",
-      "description": "جزء من اسم شخصية، واللاعب يكمّله.",
-      "playerSolve": "الاسم المتداول بين المتابعين هو المطلوب.",
+      "pausedFor": [
+        "combo"
+      ],
+      "pausedReason": "جوابها جزء اسم أو لقب عائلي أو اسم مستعار وليس اسم الشخصية المعتمد في مكتبة الإكمال التلقائي للكومبو؛ تبقى نشطة في اقرأ خصمك.",
+      "description": "إكمال جزء من اسم شخصية شهيرة في أنمي ناروتو أو شيبودن الكنسي أو ربط اسمها الحقيقي باسمها الحركي/المستعار (بصياغة سعودية طبيعية و4 خيارات متقاربة بدون خيارات بديهية).",
+      "playerSolve": "كثير من شخصيات ناروتو تُعرف بلقبها أو باسمها الأول فقط، بينما اسم عائلتها أو اسمها الحقيقي يكشفه المتابع المتعمق.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -379,22 +413,22 @@ material and licensed guides; retain Arabic and romanized accepted forms.
         {
           "key": "family-name",
           "name": "اسم العائلة",
-          "brief": "العائلة معطاة"
+          "brief": "اسم العائلة لشخصية لا يُردّد لقبها العائلي كثيرًا (مثل موموتشي لزابوزا، هوشيغاكي لكيسامي، شيمورا لدانزو، يوهي لكوريناي، مورينو لإيبيكي، ياكوشي لكابوتو، تيرومي لمي) بـ 4 خيارات متكافئة"
         },
         {
           "key": "first-name",
-          "name": "الاسم الأول",
-          "brief": "الاسم الشخصي"
+          "name": "الاسم الأول أو الحقيقي",
+          "brief": "الاسم الأول لكاجي أو شخصية تُعرف بمنصبها أو لقبها (مثل هيروزين للهوكاجي الثالث، توبيراما للثاني، أونوكي للتسوتشيكاجي الثالث، تينزو لياماتو) مع 4 خيارات من نفس الطبقة"
         },
         {
           "key": "full",
-          "name": "الاسم الكامل",
-          "brief": "الاسم الرسمي"
+          "name": "الاسم الرسمي الكامل",
+          "brief": "إكمال جزء ناقص من اسم رسمي في الأنمي (مثل كوشيمارو كورياراري، شيكاكو نارا، مايت داي، أومينو إيروكا، ميتاراشي أنكو) بـ 4 خيارات متقاربة"
         },
         {
           "key": "alias",
-          "name": "الاسم المستعار",
-          "brief": "اسم آخر للشخصية"
+          "name": "الاسم المستعار أو الحركي",
+          "brief": "الاسم الحركي أو التنكّري لشخصية في القصة (مثل تينزو لياماتو، توبي لأوبيتو، باين/تندو لناغاتو وياهيكو، ساي كاسم حركي من دانزو) بـ 4 خيارات plausible"
         }
       ],
       "capacity": 200
@@ -445,8 +479,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "odd-one-out",
       "name": "الشاذ من أربعة",
-      "description": "أربع شخصيات أو عناصر تجمعها صفة إلا واحدًا.",
-      "playerSolve": "استنتج الصفة من ثلاثة ثم امشِ على الرابع.",
+      "description": "أربع شخصيات أو عناصر من أنمي ناروتو أو شيبودن الكنسي تجمعها صفة واضحة وحاسمة إلا واحدًا (لا بد أن تكون الـ 4 خيارات من نفس الطبقة وبنسبة شك حقيقية 40–80% — ممنوع البديهيات مثل 3 من عشيرة هيوغا مع ساسكي، وممنوع أخطاء المصير مثل الزعم بنجاة كونان أو الخلط بين الإحياء المؤقت بالإيدو تينسي والنجاة الحقيقية).",
+      "playerSolve": "اكتشف القاسم المشترك بين ثلاثة (القرية، التنظيم، القدرة أو الجينشوريكي، المصير المؤكّد) ثم استبعد الرابع.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -461,18 +495,18 @@ material and licensed guides; retain Arabic and romanized accepted forms.
       "variants": [
         {
           "key": "faction",
-          "name": "الانتماء",
-          "brief": "من ينتمي لجهة أخرى"
+          "name": "الانتماء أو المنصب",
+          "brief": "ثلاث شخصيات تشترك في منصب أو تنظيم أو قرية (مثل الكاجي الخمسة في القمة، أعضاء الأكاتسكي، سيافو الضباب، مدربو فرق كونوها) وواحد لا ينتمي لها — مع تثبيت الحقبة و4 خيارات متكافئة"
         },
         {
           "key": "power",
-          "name": "القدرة",
-          "brief": "من يملك قدرة مختلفة"
+          "name": "القدرة أو طبيعة التشاكرا",
+          "brief": "ثلاث شخصيات تشترك في سمة قتالية دقيقة (مثل الجينشوريكي، مستخدمو طور الناسك، حاملو المانغيكيو شارينغان، مستخدمو عنصر طبيعة محدد أو الكيكي غينكاي) وواحد يختلف عنها — ممنوع البديهيات المكشوفة"
         },
         {
           "key": "fate",
-          "name": "المصير",
-          "brief": "من خالف مصير البقية"
+          "name": "المصير المؤكّد",
+          "brief": "اختلاف حاسم ومؤكّد في المصير بنهاية شيبودن (الوفيات المؤكدة: جيرايا، إيتاشي، أسوما، نيجي، كونان، ناغاتو، كيسامي، ساسوري، ديدارا، كاكوزو، هيروزين، دانزو — انتبه: كونان قُتلت على يد أوبيتو قبل الحرب الرابعة! ولا تخلط بين الإيدو تينسي والنجاة)"
         },
         {
           "key": "work",
@@ -487,8 +521,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "rank-or-tier",
       "name": "الرتبة أو الدرجة",
-      "description": "رتبة أو تصنيف داخل العمل، واللاعب يحدد صاحبه.",
-      "playerSolve": "نظام الرتب ثابت في كل عمل؛ ابدأ من أعلاه.",
+      "description": "رتبة شينوبي أو منصب قيادي أو تصنيف رسمي في عالم ناروتو وشيبودن الكنسي (الكاجي الخمسة، جينين/تشونين/جونين، تصنيف المهمات، قادة الفرق والوحدات) مع إلزام تثبيت الحقبة والتهجئة الكاملة الصحيحة (`هوكاجي`، `كازيكاجي`، `ميزوكاجي`، `رايكاجي`، `تسوتشيكاجي` — ممنوع حذف الياء) و4 خيارات متكافئة وبعيدًا عن البديهيات. في الكومبو يُسأل حصريًا عن اسم الشخصية الوحيدة التي شغلت منصبًا فرديًا مثبّت الحقبة (مثل كاجي مرقّم أو قائد وحدة فردية — ممنوع السؤال عن اسم الرتبة).",
+      "playerSolve": "تذكّر ترتيب الكاجي والمناصب القيادية في القرى الخمس وتغيّر الرتب بين الجزء الأول وشيبودن.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -504,23 +538,31 @@ material and licensed guides; retain Arabic and romanized accepted forms.
       "variants": [
         {
           "key": "top",
-          "name": "الأعلى",
-          "brief": "أعلى رتبة"
+          "name": "أعلى منصب أو كاجي",
+          "brief": "من شغل منصب كاجي مرقّم في إحدى القرى الخمس (مثل الهوكاجي الثاني توبيراما، الميزوكاجي الخامسة مي تيرومي، التسوتشيكاجي الثالث أونوكي، الرايكاجي الرابع إي، الكازيكاجي الرابع راسا) مع تثبيت الرقم والحقبة وتجنّب بوروتو"
         },
         {
           "key": "entry",
-          "name": "المبتدئ",
-          "brief": "رتبة البداية"
+          "name": "رتبة أو تصنيف محدد",
+          "brief": "رتبة شينوبي أو تصنيف مهمة في موقف محدد بالأنمي (مثل تصنيف مهمة أرض الأمواج بعد انكشاف الخطر، رتبة شخصية في بداية شيبودن، النينجا الهارب من الرتبة S — ممنوع السؤال البديهي عن رتبة التخرج أو الرتبة بعد تشونين)",
+          "pausedFor": [
+            "combo"
+          ],
+          "pausedReason": "جوابها اسم رتبة أو تصنيف وليس اسم شخصية؛ تُوقف في الكومبو وتبقى نشطة في اقرأ خصمك."
         },
         {
           "key": "promotion",
-          "name": "ترقية",
-          "brief": "تغيّر رتبة شخصية"
+          "name": "ترقية أو تولّي منصب",
+          "brief": "ترقية أو انتقال منصب شهير في أحداث الأنمي (مثل ترقية شيكامارو وحده لتشونين في الاختبار الأول، ترقية نيجي لجونين خلال السنتين، تعيين دانزو هوكاجي سادس بالوكالة قبل القمة)",
+          "pausedFor": [
+            "combo"
+          ],
+          "pausedReason": "تميل لأسماء الرتب؛ تُوقف في الكومبو وتبقى نشطة في اقرأ خصمك."
         },
         {
           "key": "unique",
-          "name": "رتبة فريدة",
-          "brief": "رتبة لا يحملها غيره"
+          "name": "منصب فردي فريد",
+          "brief": "منصب قيادي أو دور فردي فريد في عالم ناروتو (مثل قائد فرقة الجذور Root دانزو، قائد فرقة الاستجواب إيبيكي مورينو، رئيس الاستراتيجيين في التحالف شيكاكو نارا، أول جينشوريكي لكوراما ميتو أوزوماكي، المشرفة على الغابة المميتة أنكو ميتاراشي)"
         }
       ],
       "capacity": 200
@@ -528,8 +570,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "first-appearance-order",
       "name": "أيهم ظهر أولًا",
-      "description": "أربع شخصيات أو تقنيات أو أقواس أو خصوم من أنمي ناروتو، واللاعب يختار أي واحد من الأربعة ظهر أولًا في الأنمي (4 خيارات متنافية دائمًا التزامًا بـ D-043 — ممنوع سؤال خيارين فقط).",
-      "playerSolve": "اربط كل واحد من الأربعة بالقوس الذي ظهر فيه فعليًا في الأنمي ثم اختر الأسبق.",
+      "description": "أربعة خيارات متباعدة بوضوح في خط قصة أنمي ناروتو وناروتو شيبودن الكنسي (دائمًا 4 خيارات متنافية التزامًا بـ D-043 — ممنوع سؤال خيارين فقط، وممنوع الفيلر وبوروتو، وممنوع الظهور كظل أو مجرد ذكر بالاسم أو بديهية زابوزا مقابل خصوم متأخرين جدًا).",
+      "playerSolve": "اربط كل واحد من الأربعة بالقوس الذي ظهر فيه فعليًا على الشاشة في الأنمي ثم اختر الأسبق.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -545,22 +587,22 @@ material and licensed guides; retain Arabic and romanized accepted forms.
         {
           "key": "two-characters",
           "name": "أربع شخصيات",
-          "brief": "4 شخصيات ظهرت في أقواس مختلفة بوضوح، والسؤال: أي واحد من هذولي الأربعة ظهر أولًا في أنمي ناروتو؟"
+          "brief": "أي شخصية من بين 4 خيارات ظهرت فعليًا أولًا في أنمي ناروتو أو شيبودن الكنسي (ظهور حقيقي لا ظل ولا مجرد ذكر وبعيدًا عن البديهيات المكشوفة)"
         },
         {
           "key": "two-powers",
           "name": "أربع تقنيات أو قدرات",
-          "brief": "4 تقنيات أو تحوّلات مسمّاة ظهرت في أقواس مختلفة، والسؤال: أي تقنية من هذولي ظهرت أولًا في الأنمي؟"
+          "brief": "أي تقنية أو تحوّل مسمّى من بين 4 خيارات ظهر واستُخدم فعليًا أولًا على الشاشة في الأنمي الكنسي (مثل الراسينغان مقابل طور الناسك أو التشيدوري أو الأماتيراسو)"
         },
         {
           "key": "two-arcs",
           "name": "أربعة أقواس",
-          "brief": "4 أقواس رئيسية من أنمي ناروتو وناروتو شيبودن، والسؤال: أي آرك من هذولي جاء أولًا؟"
+          "brief": "أي قوس رئيسي من بين 4 خيارات جاء أولًا في أنمي ناروتو وناروتو شيبودن الكنسي (4 أقواس كنسية متباعدة بلا فيلر وبلا بوروتو)"
         },
         {
           "key": "two-enemies",
           "name": "أربعة خصوم",
-          "brief": "4 خصوم رئيسيين من أقواس مختلفة بوضوح، والسؤال: أي خصم من هذولي ظهر أولًا في الأنمي؟"
+          "brief": "أي خصم رئيسي من بين 4 خيارات ظهر فعليًا أولًا في الأنمي الكنسي (4 خصوم متقاربين نسبيًا في الحقبة بلا ظلال أو فلاشباك غامض وبلا بديهية زابوزا)"
         }
       ],
       "capacity": 200
@@ -568,8 +610,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "character-frame",
       "name": "مين هذي الشخصية؟",
-      "description": "لقطة أنمي أصلية لشخصية من ناروتو، والسؤال سطر مجرّد: مين هذي الشخصية؟ الصورة وحدها هي السؤال.",
-      "playerSolve": "اعرفها من الشكل فورًا؛ ما فيه تلميح في النص.",
+      "description": "لقطة أنمي أصلية نظيفة من أنمي ناروتو أو شيبودن الكنسي لشخصية مميّزة، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الصورة وحدها هي السؤال (والجواب دائمًا اسم الشخصية المعتمد في مكتبة الإكمال التلقائي) — ممنوع الكوزبلاي ومخططات الإحصاءات وشخصيات بوروتو والفيلر.",
+      "playerSolve": "اعرفها من الشكل والتفاصيل فورًا؛ ما فيه أي تلميح في النص.",
       "modality": "image",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -585,22 +627,26 @@ material and licensed guides; retain Arabic and romanized accepted forms.
         {
           "key": "clear",
           "name": "لقطة واضحة",
-          "brief": "الشخصية ظاهرة كاملة"
+          "prompt": "مين هذي الشخصية؟",
+          "brief": "لقطة أنمي أصلية واضحة ونظيفة لشخصية معروفة في ناروتو أو شيبودن (بلا كوزبلاي وبلا مخطط إحصاءات وبلا نص أو ترجمة)"
         },
         {
           "key": "face",
           "name": "الوجه",
-          "brief": "لقطة قريبة"
+          "prompt": "مين هذي الشخصية؟",
+          "brief": "لقطة أنمي قريبة واضحة لوجه شخصية مميّزة من ناروتو أو شيبودن (بدون قص مشوّه وبدون نص)"
         },
         {
           "key": "battle",
           "name": "في مواجهة",
-          "brief": "لقطة من قتال"
+          "prompt": "مين هذي الشخصية؟",
+          "brief": "لقطة أنمي نظيفة لشخصية من ناروتو أو شيبودن أثناء قتال أو وضعية أيقونية (بلا ترجمة أو مؤثرات نصية)"
         },
         {
           "key": "early",
           "name": "في بدايتها",
-          "brief": "شكلها في أول العمل"
+          "prompt": "مين هذي الشخصية؟",
+          "brief": "لقطة أنمي واضحة لشخصية من ناروتو بتصميمها الأيقوني في الجزء الأول أو بداية شيبودن (بدون شخصيات بوروتو)"
         }
       ],
       "capacity": 200
@@ -1031,8 +1077,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "jutsu-owner",
       "name": "الجيتسو وصاحبه",
-      "description": "اسم جيتسو، واللاعب يسمّي من يتقنه.",
-      "playerSolve": "نوع التشاكرا يدل على العشيرة.",
+      "description": "اسم جيتسو أو استدعاء أو تقنية حصرية في أنمي ناروتو أو شيبودن الكنسي، واللاعب يسمّي صاحبها أو مخترعها (بصياغة سعودية سلسة و4 خيارات من نفس الفئة — ممنوع التقنيات والاستدعاءات المشتركة بلا تحديد المخترع مثل الراسينغان، التشيدوري، شيكي فوجين، إيدو تينسي، كاموي، أو استدعاء الثعابين والضفادع وكاتسويو العام). في الكومبو الجواب دائمًا اسم الشخصية الوحيدة صاحبة أو مخترعة التقنية (لا اسم التقنية ولا اسم العشيرة) من مكتبة الإكمال التلقائي.",
+      "playerSolve": "اسم الجيتسو ونوع التشاكرا أو الاستدعاء يربطك مباشرة بمستخدمه الحصري أو مخترعه.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -1048,23 +1094,27 @@ material and licensed guides; retain Arabic and romanized accepted forms.
       "variants": [
         {
           "key": "signature",
-          "name": "الأشهر",
-          "brief": "جيتسو ارتبط بشخصية"
+          "name": "الأشهر الحصري",
+          "brief": "جيتسو حصري لشخصية واحدة (مثل كوتواماتسوكامي لشيسوي، تسوكيومي لإيتاشي، شينرا تينسي لناغاتو/باين، قنبلة الطين C0/C4 لديدارا، رقصة الورق المقدس لكونان، المرايا الجليدية لهاكو) مع 4 خيارات من نفس المستوى"
         },
         {
           "key": "clan",
           "name": "عشائري",
-          "brief": "جيتسو تتوارثه عشيرة"
+          "brief": "جيتسو تتوارثه عشيرة معروفة (مثل تقييد الظل لنارا، التضخيم لأكيموتشي، تحويل العقل لياماناكا، حشرات الكيكاتشو لآبورامي، تدوير الكف الثمانية لهيوغا) بـ 4 عشائر متقاربة",
+          "pausedFor": [
+            "combo"
+          ],
+          "pausedReason": "جواب هذا الفرع اسم عشيرة وليس اسم شخصية؛ يُوقف في الكومبو التزامًا بمكتبة الإكمال التلقائي لأسماء الشخصيات ويبقى نشطًا في اقرأ خصمك."
         },
         {
           "key": "forbidden",
-          "name": "محرّم",
-          "brief": "جيتسو ممنوع"
+          "name": "محرّم (كينجيتسو)",
+          "brief": "جيتسو محرّم مع تحديد المخترع أو المستخدم الوحيد بدقة (مثل مخترع الإيدو تينسي توبيراما، فاتح البوابة الثمانية في الحرب الرابعة مايت غاي، مستخدم إيزانامي ضد كابوتو إيتاشي — ممنوع شيكي فوجين أو إيدو تينسي بلا تحديد المخترع لتعدد مستخدميها)"
         },
         {
           "key": "summon",
-          "name": "استدعاء",
-          "brief": "جيتسو استدعاء"
+          "name": "استدعاء حصري",
+          "brief": "استدعاء خاص ومرتبط بشخصية واحدة حصرًا (مثل إينما ملك القرود لهيروزين ساروتوبي، باكون وكلاب النينكن لكاكاشي، كاماتاري لتيماري، السمندر إيبوسي لهانزو، نينغامي لمايت غاي، باكو لدانزو — ممنوع استدعاء الثعابين أو الضفادع أو كاتسويو العام لتعدد المتعاقدين)"
         }
       ],
       "capacity": 200
@@ -1157,8 +1207,12 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     {
       "familyKey": "clan-member",
       "name": "العشيرة",
-      "description": "شخصية وعشيرتها.",
-      "playerSolve": "العين أو الأسلوب يدلان على العشيرة.",
+      "pausedFor": [
+        "combo"
+      ],
+      "pausedReason": "جوابها الطبيعي اسم عشيرة وليس اسم شخصية؛ تُوقف في الكومبو التزامًا بمكتبة الإكمال التلقائي لأسماء الشخصيات وتبقى نشطة في اقرأ خصمك.",
+      "description": "شخصية أو قدرة وراثية وعشيرتها في أنمي ناروتو أو شيبودن الكنسي (بصياغة سعودية طبيعية و4 عشائر متقاربة بدون أسئلة بديهية وبدون عشائر الفيلر أو بوروتو — هذه العائلة مخصصة للعشائر فقط، أما الفرق والتنظيمات فمكانها faction-member وفق D-114).",
+      "playerSolve": "الدوجيتسو أو الكيكي غينكاي أو التقنية السرية تقودك مباشرة للعشيرة الصحيحة.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -1175,22 +1229,22 @@ material and licensed guides; retain Arabic and romanized accepted forms.
         {
           "key": "eye",
           "name": "عشيرة العين",
-          "brief": "عشيرة تُعرف بعينها"
+          "brief": "سؤال أعمق من البديهي حول عشائر الدوجيتسو الكنسية (أوتشيها والشارينغان، هيوغا والبياكوغان ونظام البيت الرئيسي والفرعي) مع 4 خيارات متقاربة"
         },
         {
           "key": "style",
           "name": "أسلوب خاص",
-          "brief": "عشيرة بأسلوب مميز"
+          "brief": "عشيرة تُعرف بقدرة أو أسلوب قتالي مميّز في كانون ناروتو وشيبودن (مثل نارا بالظل، أكيموتشي بالتضخيم، ياماناكا بالعقل، آبورامي بالحشرات، إينوزوكا بالكلاب، هوزوكي بتسييل الجسد، كاغويا بالعظام، يوكي بالجليد) بـ 4 عشائر متكافئة"
         },
         {
           "key": "extinct",
-          "name": "منقرضة",
-          "brief": "عشيرة لم يبقَ منها إلا قليل"
+          "name": "عشيرة مُبادة أو نادرة",
+          "brief": "عشيرة أُبيدت أو لم يبقَ منها إلا قلة في القصة (مثل أوزوماكي من قرية الدوامة، كاغويا، يوكي، سينجو، أوتشيها بعد المذبحة) بـ 4 خيارات متقاربة"
         },
         {
           "key": "outsider",
-          "name": "من خارجها",
-          "brief": "من يتقن أسلوبها بلا نسب"
+          "name": "من خارج العشيرة",
+          "brief": "شخصية استخدمت عينًا أو قدرة وراثية لعشيرة لا تنتمي لها بالنسب (مثل كاكاشي ودانزو بالشارينغان، آو بالبياكوغان، ياماتو بأسلوب الخشب، ناغاتو برينيغان مادارا) بـ 4 خيارات من نفس المستوى"
         }
       ],
       "capacity": 200
