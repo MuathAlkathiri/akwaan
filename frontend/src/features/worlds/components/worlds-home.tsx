@@ -3,20 +3,42 @@
 import { LaunchAllowance } from "@/features/entitlements/components/launch-allowance";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, Trash2 } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
+import {
+  ArrowLeft,
+  DoorOpen,
+  HelpCircle,
+  Shuffle,
+  Trash2,
+} from "lucide-react";
+import { toast } from "sonner";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import {
   OCCURRENCE_COUNT,
   SCOPES_PER_OCCURRENCE,
   type MatchSetupDraft,
 } from "@/features/match-setup/state/match-setup-draft";
 import { useMatchSetup } from "@/features/match-setup/state/use-match-setup";
+import { extractJoinCode } from "@/lib/share";
+import { PRIMARY_SOCIAL_LINK } from "@/lib/social";
 import { cn } from "@/lib/utils";
 import { JourneyShell } from "./journey-shell";
 import { JourneyError } from "./journey-error";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { ResumeMatchCard } from "./resume-match-card";
 import { ScopeOrbit, ScopeTray } from "./scope-orbit";
+import { fetchPlayableScopes } from "../api/player-catalog.api";
 import {
+  playerCatalogKeys,
   usePlayableScopes,
   usePlayableWorlds,
 } from "../hooks/use-player-catalog";
@@ -46,7 +68,17 @@ function motionAllowed(): boolean {
   );
 }
 
+function shuffleItems<T>(items: readonly T[]): T[] {
+  const copy = [...items];
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [copy[index], copy[swapIndex]] = [copy[swapIndex], copy[index]];
+  }
+  return copy;
+}
+
 export function WorldsHome() {
+  const queryClient = useQueryClient();
   const query = usePlayableWorlds();
   // One catalog response, partitioned. The page holds no opinion about which
   // Worlds are open — that was the bug: الأغاني shipped and the hardcoded
@@ -73,6 +105,7 @@ export function WorldsHome() {
     occurrenceIndex: number;
   }>();
   const [pendingScopeIds, setPendingScopeIds] = useState<string[]>([]);
+  const [randomizing, setRandomizing] = useState(false);
   // The orbit closes with an animation; the overlay leaves once it has played.
   const [closing, setClosing] = useState(false);
   const closeTimer = useRef<number | undefined>(undefined);
@@ -168,6 +201,54 @@ export function WorldsHome() {
   });
   const selectedCount = selected.length;
 
+  const pickRandomMatch = async () => {
+    if (randomizing || worlds.length < OCCURRENCE_COUNT) return;
+    setRandomizing(true);
+    try {
+      const candidates = shuffleItems(worlds);
+      const occurrences: MatchSetupDraft["occurrences"] = [];
+
+      for (const world of candidates) {
+        if (occurrences.length >= OCCURRENCE_COUNT) break;
+        const rawScopes = await queryClient.fetchQuery({
+          queryKey: playerCatalogKeys.scopes(world.id),
+          queryFn: () => fetchPlayableScopes(world.id),
+        });
+        const selectable = rawScopes.filter(isSelectableScope);
+        if (selectable.length < SCOPES_PER_OCCURRENCE) continue;
+
+        occurrences.push({
+          occurrenceIndex: occurrences.length,
+          worldId: world.id,
+          selectedScopeIds: shuffleItems(selectable)
+            .slice(0, SCOPES_PER_OCCURRENCE)
+            .map((scope) => scope.id),
+        });
+      }
+
+      if (occurrences.length < OCCURRENCE_COUNT) {
+        toast.error("ما لقينا 3 عوالم مكتملة للاختيار العشوائي الآن.");
+        return;
+      }
+
+      dispatch({
+        type: "restore",
+        draft: {
+          occurrences,
+          activeOccurrenceIndex: OCCURRENCE_COUNT - 1,
+          activeStep: "scopes",
+        },
+      });
+      toast.success(
+        "اخترنا لكم 3 عوالم جاهزة! اضغط ابدأ المباراة أو عدّل أي عالم.",
+      );
+    } catch {
+      toast.error("تعذر الاختيار العشوائي الآن. جرّب تختار العوالم يدويًا.");
+    } finally {
+      setRandomizing(false);
+    }
+  };
+
   return (
     <JourneyShell className="max-w-[1440px]">
       {focusedWorld && (
@@ -205,6 +286,25 @@ export function WorldsHome() {
                 <p className="text-center text-lead text-brand-slate">
                   اختر 3 عوالم، والترتيب اللي تختاره هو ترتيب اللعب.
                 </p>
+                {worlds.length >= OCCURRENCE_COUNT && (
+                  <button
+                    type="button"
+                    data-testid="worlds-home-random-pick"
+                    disabled={randomizing || setup.submitting}
+                    onClick={() => void pickRandomMatch()}
+                    className={cn(
+                      "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-6 text-body font-extrabold text-[hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-50",
+                      STICKER.small,
+                    )}
+                  >
+                    <Shuffle className="size-4" aria-hidden />
+                    {randomizing
+                      ? "نختار لكم عوالم…"
+                      : selectedCount === OCCURRENCE_COUNT
+                        ? "بدّل الاختيار عشوائيًا"
+                        : "اختر لنا عشوائي"}
+                  </button>
+                )}
               </div>
               <div className="h-6" />
 
@@ -289,6 +389,20 @@ export function WorldsHome() {
                           </li>
                         ))}
                       </ul>
+                      {PRIMARY_SOCIAL_LINK && (
+                        <p className="mt-7 text-center text-body font-bold text-brand-slate">
+                          في بالك عالم تبي نضيفه بعده؟{" "}
+                          <a
+                            href={PRIMARY_SOCIAL_LINK.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[hsl(var(--brand-navy))] underline decoration-[hsl(var(--brand-gold))] decoration-2 underline-offset-4 hover:text-[hsl(var(--brand-purple))]"
+                          >
+                            اقترحه علينا في {PRIMARY_SOCIAL_LINK.label}{" "}
+                            <span dir="ltr">{PRIMARY_SOCIAL_LINK.handle}</span>
+                          </a>
+                        </p>
+                      )}
                     </>
                   )}
                 </>
@@ -314,6 +428,23 @@ export function WorldsHome() {
 }
 
 function AkwaanHero() {
+  const router = useRouter();
+  const [joinOpen, setJoinOpen] = useState(false);
+  const [rawCode, setRawCode] = useState("");
+  const [codeError, setCodeError] = useState<string>();
+
+  const submitJoinCode = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const code = extractJoinCode(rawCode);
+    if (code.length < 4) {
+      setCodeError("اكتب كود الغرفة الصحيح (أو الصق رابط الدعوة).");
+      return;
+    }
+    setCodeError(undefined);
+    setJoinOpen(false);
+    router.push(`/join/live-session/${encodeURIComponent(code)}`);
+  };
+
   return (
     // One block in the middle, not two columns pushed to opposite edges: with
     // `justify-between` on a 1440px container the headline and the logo sat
@@ -354,17 +485,74 @@ function AkwaanHero() {
           .
         </p>
 
-        <GoldPill
-          className="mt-7"
-          onClick={() => {
-            document
-              .getElementById("worlds")
-              ?.scrollIntoView({ behavior: "smooth", block: "start" });
-          }}
-        >
-          ابدأ مباراة
-        </GoldPill>
+        <div className="mt-7 flex flex-wrap items-center gap-3.5">
+          <GoldPill
+            data-testid="hero-join-code-trigger"
+            className="gap-2.5 px-8"
+            onClick={() => {
+              setCodeError(undefined);
+              setJoinOpen(true);
+            }}
+          >
+            <DoorOpen className="size-5" aria-hidden />
+            ادخل بكود غرفة
+          </GoldPill>
+          <Link
+            href="/how-to-play"
+            className={cn(
+              "inline-flex min-h-[3.5rem] items-center justify-center gap-2 rounded-full bg-white px-7 font-display text-lead font-extrabold text-[hsl(var(--brand-navy))] no-underline transition-transform duration-150 hover:-translate-y-0.5 sm:min-h-[4.25rem]",
+              STICKER.base,
+            )}
+          >
+            <HelpCircle className="size-5" aria-hidden />
+            كيف تلعب؟
+          </Link>
+        </div>
       </div>
+
+      <Dialog open={joinOpen} onOpenChange={setJoinOpen}>
+        <DialogContent dir="rtl" className="sm:max-w-md">
+          <DialogHeader className="text-right sm:text-right">
+            <DialogTitle className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
+              ادخل غرفة المباراة
+            </DialogTitle>
+            <DialogDescription className="text-body leading-6 text-brand-slate">
+              اكتب الكود الظاهر على الشاشة المشتركة، أو الصق رابط الدعوة اللي
+              أرسله لك المضيف.
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={submitJoinCode} className="mt-2 space-y-4">
+            <div className="space-y-2">
+              <Input
+                dir="ltr"
+                autoFocus
+                autoComplete="off"
+                placeholder="YQ6WBTN"
+                aria-label="كود الغرفة"
+                data-testid="hero-join-code-input"
+                value={rawCode}
+                onChange={(event) => {
+                  setRawCode(event.target.value);
+                  if (codeError) setCodeError(undefined);
+                }}
+                className="h-12 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] text-center font-mono text-lg font-black tracking-[0.18em] uppercase"
+              />
+              {codeError && (
+                <p role="alert" className="text-small font-bold text-destructive">
+                  {codeError}
+                </p>
+              )}
+            </div>
+            <GoldPill
+              type="submit"
+              data-testid="hero-join-code-submit"
+              className="min-h-12 w-full sm:min-h-14"
+            >
+              ادخل الغرفة
+            </GoldPill>
+          </form>
+        </DialogContent>
+      </Dialog>
 
       {/* Left column: the logo, tilted, orbited by two faces and two sparks.
           Hidden from assistive technology as a group — the wordmark is already

@@ -1,13 +1,30 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2 } from "lucide-react";
+import {
+  Check,
+  CheckCircle2,
+  Download,
+  MessageCircle,
+  Share2,
+  Sparkles,
+} from "lucide-react";
+import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
+import { GoldPill, STICKER } from "@/components/akwaan/sticker";
 import { occurrenceLabel } from "@/features/match-setup";
+import {
+  buildWhatsAppUrl,
+  shareImageOrDownload,
+  shareOrCopy,
+} from "@/lib/share";
+import { PRIMARY_SOCIAL_LINK } from "@/lib/social";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { teamName } from "../presentation";
+import { renderMatchResultCardPng } from "../result-card-image";
 import { winnerOf } from "./world-orbit";
 import type { MatchActor, MatchTeamStanding } from "../types";
 
@@ -20,6 +37,8 @@ import type { MatchActor, MatchTeamStanding } from "../types";
  */
 export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
   const { snapshot } = useLiveSession();
+  const [sharedRecently, setSharedRecently] = useState(false);
+  const [savingCard, setSavingCard] = useState(false);
   const match = snapshot?.match;
   const unified = match?.unified;
   if (!snapshot || !match || !unified) return null;
@@ -44,6 +63,89 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
 
   const everyTeam = standings.map((team) => ({ id: team.teamId }));
   const tie = Boolean(result?.tie) || !winner;
+
+  const playedWorldNames = unified.occurrences
+    .map((occurrence) => occurrence.worldName)
+    .filter((name): name is string => Boolean(name));
+
+  const siteUrl =
+    typeof window !== "undefined"
+      ? window.location.origin
+      : "https://playakwaan.com";
+  const siteLabel = siteUrl.replace(/^https?:\/\//, "");
+
+  const scoreLine = standings
+    .map((team) => `${team.name}: ${team.displayTotal}`)
+    .join(" | ");
+  const shareHeadline = tie
+    ? "🔥 خلصت مباراتنا في أكوان بالتعادل!"
+    : `🏆 خلصت مباراتنا في أكوان — الفائز: ${winner!.name}!`;
+  const worldsLine = playedWorldNames.length
+    ? `العوالم: ${playedWorldNames.join(" • ")}`
+    : undefined;
+  const shareText = [
+    shareHeadline,
+    scoreLine,
+    worldsLine,
+    "تقدرون تهزمون شلتكم؟ جرّبوا أكوان الحين 👇",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const whatsAppHref = buildWhatsAppUrl(`${shareText}\n${siteUrl}`);
+
+  const handleShareText = async () => {
+    const outcome = await shareOrCopy({
+      title: "نتيجة مباراتنا في أكوان",
+      text: shareText,
+      url: siteUrl,
+    });
+    if (outcome === "copied") {
+      setSharedRecently(true);
+      toast.success("نسخنا لك قالب النتيجة — الصقه في قروبكم!");
+      window.setTimeout(() => setSharedRecently(false), 2500);
+    } else if (outcome === "shared") {
+      setSharedRecently(true);
+      window.setTimeout(() => setSharedRecently(false), 2500);
+    } else if (outcome === "failed") {
+      toast.error("ما قدرنا ننسخ النتيجة تلقائيًا.");
+    }
+  };
+
+  const handleSaveCard = async () => {
+    if (savingCard) return;
+    setSavingCard(true);
+    try {
+      const blob = await renderMatchResultCardPng({
+        tie,
+        winnerName: winner?.name,
+        teams: standings.map((team) => ({
+          name: team.name,
+          score: team.displayTotal,
+          isWinner: tie || team.teamId === winner?.teamId,
+        })),
+        worlds: playedWorldNames,
+        siteLabel,
+        socialHandle: PRIMARY_SOCIAL_LINK?.handle,
+      });
+      if (!blob) {
+        toast.error("ما قدرنا نجهّز بطاقة النتيجة على هذا المتصفح.");
+        return;
+      }
+      const outcome = await shareImageOrDownload({
+        blob,
+        filename: "akwaan-result.png",
+        title: "بطاقة نتيجتنا في أكوان",
+        text: shareText,
+      });
+      if (outcome === "downloaded") {
+        toast.success("حفظنا لك بطاقة النتيجة كصورة — جاهزة للستوري والواتساب!");
+      } else if (outcome === "failed") {
+        toast.error("تعذر حفظ بطاقة النتيجة الآن.");
+      }
+    } finally {
+      setSavingCard(false);
+    }
+  };
 
   return (
     <div
@@ -127,20 +229,101 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
           >
             كل تحدٍّ مكتمل يساوي نقطة واحدة للمباراة
           </p>
-          {actor === "controller" && (
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
-              <Link
-                href="/#worlds"
-                className="font-display inline-flex min-h-[3.75rem] items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-9 text-h3 font-extrabold text-[hsl(var(--brand-navy))] no-underline shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5"
-              >
-                مباراة جديدة
-              </Link>
-              <Link
-                href="/"
-                className="inline-flex min-h-[3.75rem] items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-8 text-lead font-bold text-[hsl(var(--brand-navy))] no-underline shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5"
-              >
-                الرئيسية
-              </Link>
+          {actor !== "shared-screen" && (
+            <div
+              data-testid="match-complete-actions"
+              className="flex flex-col items-center gap-3.5 pt-2"
+            >
+              {actor === "controller" ? (
+                <div className="flex flex-wrap items-center justify-center gap-3.5">
+                  <Link
+                    href="/#worlds"
+                    data-testid="match-complete-new-match"
+                    className="font-display inline-flex min-h-[3.5rem] items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-8 text-h3 font-extrabold text-[hsl(var(--brand-navy))] no-underline shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5"
+                  >
+                    مباراة جديدة
+                  </Link>
+                  <Link
+                    href="/"
+                    className="inline-flex min-h-[3.5rem] items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-7 text-lead font-bold text-[hsl(var(--brand-navy))] no-underline shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5"
+                  >
+                    الرئيسية
+                  </Link>
+                </div>
+              ) : (
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <GoldPill
+                    data-testid="match-complete-share"
+                    className="min-h-[3.5rem] gap-2 px-8 sm:min-h-[3.75rem]"
+                    onClick={() => void handleShareText()}
+                  >
+                    {sharedRecently ? (
+                      <Check className="size-5" aria-hidden />
+                    ) : (
+                      <Share2 className="size-5" aria-hidden />
+                    )}
+                    {sharedRecently ? "تمت المشاركة" : "شارك النتيجة"}
+                  </GoldPill>
+                  <Link
+                    href="/#worlds"
+                    data-testid="match-complete-host-own"
+                    className={cn(
+                      "inline-flex min-h-[3.5rem] items-center gap-2 rounded-full bg-white px-6 text-body font-extrabold text-[hsl(var(--brand-navy))] no-underline transition-transform hover:-translate-y-0.5",
+                      STICKER.small,
+                    )}
+                  >
+                    <Sparkles className="size-4" aria-hidden />
+                    افتح مباراتك الجاية مع أخوياك
+                  </Link>
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-center gap-2.5">
+                {actor === "controller" && (
+                  <button
+                    type="button"
+                    data-testid="match-complete-share"
+                    onClick={() => void handleShareText()}
+                    className={cn(
+                      "inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-small font-extrabold text-[hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5",
+                      STICKER.small,
+                    )}
+                  >
+                    {sharedRecently ? (
+                      <Check className="size-4" aria-hidden />
+                    ) : (
+                      <Share2 className="size-4" aria-hidden />
+                    )}
+                    {sharedRecently ? "تمت المشاركة" : "شارك النتيجة"}
+                  </button>
+                )}
+                <a
+                  href={whatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="match-complete-whatsapp"
+                  className={cn(
+                    "inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-small font-extrabold text-[hsl(var(--brand-navy))] no-underline transition-transform hover:-translate-y-0.5",
+                    STICKER.small,
+                  )}
+                >
+                  <MessageCircle className="size-4" aria-hidden />
+                  أرسل للواتساب
+                </a>
+                <button
+                  type="button"
+                  data-testid="match-complete-save-card"
+                  disabled={savingCard}
+                  onClick={() => void handleSaveCard()}
+                  className={cn(
+                    "inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-small font-extrabold text-[hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5 disabled:opacity-50",
+                    STICKER.small,
+                  )}
+                >
+                  <Download className="size-4" aria-hidden />
+                  {savingCard ? "نجهّز البطاقة…" : "بطاقة النتيجة (صورة)"}
+                </button>
+              </div>
             </div>
           )}
         </header>
@@ -238,11 +421,34 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
         </section>
       </div>
 
-      {actor === "controller" && (
-        <p className="text-center text-small font-bold text-brand-slate">
-          لا حاجة لأي إعداد إضافي. المباراة مكتملة ومحفوظة.
-        </p>
-      )}
+      <footer className="flex flex-col items-center gap-2 pb-2 text-center text-small font-bold text-brand-slate">
+        {actor === "controller" && (
+          <p>
+            المباراة محفوظة في{" "}
+            <Link
+              href="/matches"
+              className="text-[hsl(var(--brand-navy))] underline decoration-[hsl(var(--brand-gold))] decoration-2 underline-offset-4 hover:text-[hsl(var(--brand-purple))]"
+            >
+              سجل مبارياتي
+            </Link>{" "}
+            تقدر تعيد نفس العوالم بأي وقت.
+          </p>
+        )}
+        {PRIMARY_SOCIAL_LINK && (
+          <p>
+            تابع تحديات أكوان والعوالم الجديدة على{" "}
+            <a
+              href={PRIMARY_SOCIAL_LINK.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[hsl(var(--brand-navy))] underline decoration-[hsl(var(--brand-gold))] decoration-2 underline-offset-4 hover:text-[hsl(var(--brand-purple))]"
+            >
+              {PRIMARY_SOCIAL_LINK.label}{" "}
+              <span dir="ltr">{PRIMARY_SOCIAL_LINK.handle}</span>
+            </a>
+          </p>
+        )}
+      </footer>
     </div>
   );
 }
