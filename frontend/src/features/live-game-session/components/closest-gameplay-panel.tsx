@@ -216,7 +216,7 @@ function VoiceMimicReferenceAudio({
   return (
     <div
       data-testid="voice-mimic-reference-audio"
-      className="mx-auto flex w-full max-w-xl flex-col items-center justify-center gap-3 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-5 py-4 text-center"
+      className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-center gap-x-5 gap-y-1.5 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-5 py-2.5 text-center"
     >
       <audio
         ref={audioRef}
@@ -232,7 +232,7 @@ function VoiceMimicReferenceAudio({
       />
       <div className="flex items-center gap-2 font-display text-body font-extrabold text-[hsl(var(--brand-navy))]">
         <Volume2 className="size-5" aria-hidden />
-        <span>المقطع الصوتي المطلوب تقليده</span>
+        <span>المقطع المطلوب تقليده</span>
       </div>
       {!stopped && (
         <p
@@ -810,13 +810,13 @@ export function ClosestGameplayPanel({
           item?.slider?.targetTranscript && (
             <div
               data-testid="closest-voice-mimic-transcript"
-              className="mx-auto max-w-2xl rounded-[18px] border-2 border-dashed border-brand-dash bg-white px-5 py-3 text-center"
+              className="mx-auto flex max-w-2xl flex-wrap items-baseline justify-center gap-x-3 rounded-[18px] border-2 border-dashed border-brand-dash bg-white px-5 py-2 text-center"
             >
-              <p className="text-xs font-bold text-brand-slate">
+              <p className="text-small font-bold text-brand-slate">
                 الجملة المطلوبة
               </p>
-              <p className="mt-1 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
-                <BidiText>{`«${item.slider.targetTranscript}»`}</BidiText>
+              <p className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
+                «<bdi>{item.slider.targetTranscript}</bdi>»
               </p>
             </div>
           )}
@@ -874,6 +874,7 @@ export function ClosestGameplayPanel({
                 submitting={sending}
                 errorMessage={voiceError}
                 onSubmit={submitVoiceMimic}
+                briefShown={!phone}
               />
             </div>
           ) : phone ? (

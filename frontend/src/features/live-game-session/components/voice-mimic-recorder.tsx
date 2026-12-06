@@ -13,7 +13,6 @@ import {
   Volume2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { BidiText } from "@/components/akwaan/bidi-text";
 import {
   CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
   CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS,
@@ -43,11 +42,18 @@ export interface VoiceMimicRecorderProps {
   submitting?: boolean;
   errorMessage?: string | null;
   onSubmit: (payload: VoiceMimicSubmissionPayload) => Promise<void> | void;
+  /**
+   * The surface around the recorder already shows what is judged, the target
+   * words and the clip (the shared screen does). Repeating them here only
+   * pushes the record button below the fold.
+   */
+  briefShown?: boolean;
 }
 
 interface RecordedTake {
   blob: Blob;
-  url: string;
+  /** A local blob: URL for previewing the take, never server media. */
+  objectUrl: string;
   mimeType: string;
   durationMs: number;
 }
@@ -132,6 +138,7 @@ export function VoiceMimicRecorder({
   submitting = false,
   errorMessage,
   onSubmit,
+  briefShown = false,
 }: VoiceMimicRecorderProps) {
   const maxSeconds = clampMaxRecordSeconds(maxRecordSeconds);
   const maxMs = maxSeconds * 1000;
@@ -346,7 +353,7 @@ export function VoiceMimicRecorder({
 
       const nextTake: RecordedTake = {
         blob,
-        url: nextUrl,
+        objectUrl: nextUrl,
         mimeType: resolvedMime,
         durationMs,
       };
@@ -551,6 +558,7 @@ export function VoiceMimicRecorder({
       <div className="flex flex-1 flex-col items-center justify-center gap-2.5">
         {/* One line: what is judged, which take, and the clip again. */}
         <div className="flex flex-wrap items-center justify-center gap-1.5">
+          {!briefShown && (
           <span
             data-testid="voice-mimic-clip-kind"
             className="inline-flex items-center gap-1 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-2.5 py-0.5 text-xs font-extrabold text-[hsl(var(--brand-navy))]"
@@ -558,17 +566,19 @@ export function VoiceMimicRecorder({
             <Mic className="size-3" aria-hidden />
             {clipKindHint}
           </span>
+          )}
           <span
             data-testid="voice-mimic-attempt-counter"
-            className="inline-flex items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2.5 py-0.5 text-xs font-extrabold text-[hsl(var(--brand-navy))]"
+            className="inline-flex items-center gap-1 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2.5 py-0.5 text-xs font-extrabold text-[hsl(var(--brand-navy))]"
           >
-            محاولة{" "}
-            <span className="akwaan-numeral mx-1">{displayAttempt}</span> من{" "}
-            <span className="akwaan-numeral ms-1">
+            <span>محاولة</span>
+            <span className="akwaan-numeral">{displayAttempt}</span>
+            <span>من</span>
+            <span className="akwaan-numeral">
               {CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS}
             </span>
           </span>
-          {referenceAudioUrl && (
+          {referenceAudioUrl && !briefShown && (
             <>
               <audio
                 ref={referenceAudioRef}
@@ -602,7 +612,7 @@ export function VoiceMimicRecorder({
         </div>
 
         {/* Optional target transcript for speech clips */}
-        {targetTranscript && (
+        {targetTranscript && !briefShown && (
           <div
             data-testid="voice-mimic-transcript"
             className="w-full rounded-[14px] border-2 border-dashed border-brand-dash bg-white px-3 py-1.5 text-center"
@@ -611,7 +621,7 @@ export function VoiceMimicRecorder({
               الجملة المطلوبة
             </p>
             <p className="font-display text-body font-extrabold text-[hsl(var(--brand-navy))]">
-              <BidiText>{`«${targetTranscript}»`}</BidiText>
+              «<bdi>{targetTranscript}</bdi>»
             </p>
           </div>
         )}
@@ -711,7 +721,7 @@ export function VoiceMimicRecorder({
           >
             <audio
               ref={previewAudioRef}
-              src={take.url}
+              src={take.objectUrl}
               preload="auto"
               onPlay={() => setIsPlayingPreview(true)}
               onPause={() => setIsPlayingPreview(false)}
