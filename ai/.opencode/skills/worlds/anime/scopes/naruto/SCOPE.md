@@ -11,7 +11,7 @@
 - Pattern exclusions: direct classification by temporary allegiance without an era.
 - Safety: respect death, identity, and transformation spoiler boundaries.
 
-## Approved Canonical Families (26 Families — V1)
+## Approved Canonical Families (29 Families — V1)
 
 | # | Family | Arabic | Media | Answer Modes |
 |---|---|---|---|---|
@@ -42,3 +42,5 @@
 | 25 | `hokage-order` | ترتيب الهوكاجي | Text only | `closest` |
 | 26 | `clan-member` | العشيرة | Text Layout | `multiple_choice, match` |
 | 27 | `anime-estimation` | تقديرات من عالم الأنمي | Text only | `closest` |
+| 28 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
+| 29 | `voice-mimic` | تقليد الصوت | Audio | `closest` |

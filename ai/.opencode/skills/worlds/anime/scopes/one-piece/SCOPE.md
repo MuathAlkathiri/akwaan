@@ -11,7 +11,7 @@
 - Pattern exclusions: classifications based on unstable allegiance without an explicit era.
 - Safety: do not expose later identities or outcomes through media or metadata.
 
-## Approved Canonical Families (27 Families — V1)
+## Approved Canonical Families (29 Families — V1)
 
 | # | Family | Arabic | Media | Answer Modes |
 |---|---|---|---|---|
@@ -42,3 +42,5 @@
 | 25 | `crew-member` | الطاقم | Text Layout | `multiple_choice, match` |
 | 26 | `haki-or-form` | الهاكي والأشكال | Text Layout | `multiple_choice, match` |
 | 27 | `anime-estimation` | تقديرات من عالم الأنمي | Text only | `closest` |
+| 28 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
+| 29 | `voice-mimic` | تقليد الصوت | Audio | `closest` |

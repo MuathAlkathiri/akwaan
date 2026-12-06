@@ -225,7 +225,7 @@ describe('settling the grid of a derived مين أقرب answer', () => {
     });
 
     it('tells the model when to use it and to stay off the centre', () => {
-      expect(CLOSEST_TASK_GUIDANCE).toMatch(/THREE AUTHORABLE SLIDERS/);
+      expect(CLOSEST_TASK_GUIDANCE).toMatch(/FIVE AUTHORABLE SLIDERS/);
       expect(CLOSEST_TASK_GUIDANCE).toMatch(/SLIDER: between-anchors/);
       expect(CLOSEST_TASK_GUIDANCE).toMatch(/middle fifth/);
     });
@@ -281,6 +281,112 @@ describe('settling the grid of a derived مين أقرب answer', () => {
         factualClaims: ['الأول', 'الثاني', 'الثالث'],
       }),
     ).toThrow(/strictly between/);
+  });
+
+  it('authors colour-hue items with target part and mediaIntent', () => {
+    const item = parsed({
+      prompt: 'ما درجة لون سترة ناروتو أوزوماكي؟',
+      sliderMode: 'colour-hue',
+      min: 0,
+      max: 360,
+      step: 1,
+      correctValue: 28,
+      unit: '°',
+      colourTargetPart: 'orange jumpsuit jacket',
+      imageSubject: 'Naruto Uzumaki',
+      imageSubjectAr: 'ناروتو أوزوماكي',
+      imageKind: 'person',
+      imageMustNotShow: [],
+      imageAltText: 'ناروتو أوزوماكي يرتدي سترته البرتقالية',
+      factualClaims: ['سترة ناروتو أوزوماكي برتقالية اللون'],
+    });
+    expect(item.draft.mechanicPayload.closestSlider).toEqual({
+      mode: 'colour-hue',
+      min: 0,
+      max: 360,
+      step: 1,
+      revealSeconds: 3,
+    });
+    expect(item.draft.answerPayload.correctValue).toBe(28);
+    expect(item.authoring.colourTargetPart).toBe('orange jumpsuit jacket');
+    expect(item.authoring.mediaIntent).toMatchObject({
+      slotKey: 'item-image',
+      subject: 'Naruto Uzumaki',
+      kind: 'person',
+    });
+    expect(() =>
+      parsed({
+        sliderMode: 'colour-hue',
+        min: 0,
+        max: 360,
+        step: 1,
+        correctValue: 28,
+        colourTargetPart: '',
+        imageSubject: 'Naruto Uzumaki',
+        imageKind: 'person',
+      }),
+    ).toThrow(/colourTargetPart/);
+    expect(() =>
+      parsed({
+        sliderMode: 'colour-hue',
+        min: 0,
+        max: 360,
+        step: 1,
+        correctValue: 28,
+        colourTargetPart: 'orange jumpsuit jacket',
+      }),
+    ).toThrow(/imageSubject/);
+  });
+
+  it('authors voice-mimic items with clip metadata and audioIntent', () => {
+    const item = parsed({
+      prompt: 'قلّد صرخة ناروتو الشهيرة: راسينغان!',
+      sliderMode: 'voice-mimic',
+      min: 0,
+      max: 100,
+      step: 1,
+      correctValue: 100,
+      unit: '%',
+      voiceClipKind: 'speech',
+      voiceCharacterOrSource: 'ناروتو أوزوماكي',
+      voiceReferenceTranscript: 'راسينغان!',
+      voiceMaxRecordSeconds: 6,
+      audioSubject: 'Naruto Uzumaki',
+      audioSubjectAr: 'ناروتو أوزوماكي',
+      audioCue: 'Naruto shouting Rasengan in Japanese',
+      audioSourceContext: 'Naruto Shippuden iconic jutsu battle cry',
+      factualClaims: ['راسينغان هي التقنية الأشهر التي ينادي بها ناروتو أوزوماكي'],
+    });
+    expect(item.draft.mechanicPayload.closestSlider).toEqual({
+      mode: 'voice-mimic',
+      min: 0,
+      max: 100,
+      step: 1,
+      unit: '%',
+      clipKind: 'speech',
+      maxRecordSeconds: 6,
+      characterOrSource: 'ناروتو أوزوماكي',
+      referenceTranscript: 'راسينغان!',
+    });
+    expect(item.draft.answerPayload.correctValue).toBe(100);
+    expect(item.authoring.audioIntent).toEqual({
+      slotKey: 'item-audio',
+      subject: 'Naruto Uzumaki',
+      subjectAr: 'ناروتو أوزوماكي',
+      cue: 'Naruto shouting Rasengan in Japanese',
+      sourceContext: 'Naruto Shippuden iconic jutsu battle cry',
+    });
+    expect(() =>
+      parsed({
+        sliderMode: 'voice-mimic',
+        voiceClipKind: 'speech',
+        voiceCharacterOrSource: 'ناروتو أوزوماكي',
+        voiceMaxRecordSeconds: 6,
+        audioSubject: 'Naruto Uzumaki',
+        audioCue: '',
+        audioSourceContext: 'Naruto Shippuden',
+      }),
+    ).toThrow(/audioCue/);
   });
 
   it('leaves what it cannot settle for the screen to judge', () => {

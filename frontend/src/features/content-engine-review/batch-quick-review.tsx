@@ -43,14 +43,31 @@ const pictureOf = (candidate: ReviewCandidate): string | null => {
   return url || candidate.draft?.media?.assets?.[0]?.url || null;
 };
 
-/** A sound slot (D-130): its clip plays where a picture would show. */
-const isAudioSlot = (slot: CandidateMediaSlot | undefined): boolean =>
+/** A sound slot (D-129 / D-130): its clip plays where a picture would show. */
+const isAudioSlot = (
+  slot: CandidateMediaSlot | undefined,
+  candidate?: ReviewCandidate,
+): boolean =>
   Boolean(
-    slot &&
-      ((slot.suggestions ?? []).some((suggestion) => suggestion.mediaType === "audio") ||
+    (slot &&
+      (slot.slotKey === "item-audio" ||
+        slot.slotKey === "song-audio" ||
+        (slot.suggestions ?? []).some((suggestion) => suggestion.mediaType === "audio") ||
         /^audio\//.test(slot.asset?.mimetype ?? "") ||
-        /\.(wav|mp3|ogg)(\?|$)/i.test(slot.asset?.url ?? "")),
+        /\.(wav|mp3|ogg)(\?|$)/i.test(slot.asset?.url ?? ""))) ||
+      candidate?.draft?.media?.type === "audio",
   );
+
+type ClosestSliderMeta = {
+  mode?: string;
+  clipKind?: string;
+  characterOrSource?: string;
+  referenceTranscript?: string;
+};
+
+const closestSliderOf = (candidate: ReviewCandidate): ClosestSliderMeta | undefined =>
+  (candidate.draft?.mechanicPayload as { closestSlider?: ClosestSliderMeta } | undefined)
+    ?.closestSlider;
 
 function answerOf(candidate: ReviewCandidate): string {
   const payload = candidate.draft?.answerPayload;
@@ -59,6 +76,15 @@ function answerOf(candidate: ReviewCandidate): string {
   if (payload.options?.length) {
     const right = payload.options.find((option) => option.id === payload.correctOptionId);
     return right?.label?.ar ?? "—";
+  }
+  const slider = closestSliderOf(candidate);
+  if (slider?.mode === "colour-hue" && typeof payload.correctValue === "number") {
+    return `تذكّر اللون · ${payload.correctValue}°`;
+  }
+  if (slider?.mode === "voice-mimic") {
+    const kind = slider.clipKind === "sound-effect" ? "صوت/صرخة" : "كلام/جملة";
+    const meta = [slider.characterOrSource, slider.referenceTranscript].filter(Boolean).join(" — ");
+    return meta ? `تقليد الصوت (${kind}): ${meta}` : `تقليد الصوت (${kind})`;
   }
   if (typeof payload.correctValue === "number") return String(payload.correctValue);
   return "—";
@@ -245,11 +271,17 @@ export function BatchQuickReview({
         {pending.map((candidate) => {
           const picture = pictureOf(candidate);
           const slot = gameplaySlot(candidate);
+          const slider = closestSliderOf(candidate);
+          const colourHue =
+            slider?.mode === "colour-hue" &&
+            typeof candidate.draft?.answerPayload?.correctValue === "number"
+              ? candidate.draft.answerPayload.correctValue
+              : null;
           const isRejected = rejected.has(candidate.candidateId);
           const eligible = canGoInOneClick(candidate);
           const result = outcomes[candidate.candidateId];
           const reasons = candidate.reviewEligibility?.quickReview?.reasons ?? [];
-          const audio = isAudioSlot(slot);
+          const audio = isAudioSlot(slot, candidate);
           const suggestions = (slot?.suggestions ?? []).filter(
             (suggestion) =>
               suggestion.visualCheck?.status !== "leaks" &&
@@ -273,33 +305,36 @@ export function BatchQuickReview({
                 />
               ) : !picture && slot && audio ? (
                 <div className="space-y-2" data-testid="batch-card-audio-suggestions">
-                  <p className="text-caption text-muted-foreground">ما فيه صوت. اسمع واختر واحد:</p>
-                  <ul className="space-y-2">
-                    {suggestions.slice(0, 6).map((suggestion) => (
-                      <li key={suggestion.downloadUrl} className="space-y-1 rounded border p-2">
-                        <p className="truncate text-caption" title={suggestion.title}>
-                          {suggestion.title}
-                        </p>
-                        <audio
-                          controls
-                          preload="none"
-                          src={suggestion.previewUrl ?? suggestion.downloadUrl}
-                          className="w-full"
-                        />
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="outline"
-                          disabled={busy || choosing === candidate.candidateId}
-                          onClick={() => void chooseAudio(candidate, suggestion.downloadUrl, suggestion.title)}
-                        >
-                          {choosing === candidate.candidateId ? "جارٍ الرفع…" : "استخدم هذا الصوت"}
-                        </Button>
-                      </li>
-                    ))}
-                  </ul>
-                  {!suggestions.length && (
-                    <p className="text-caption text-destructive">ما لقينا صوت في الويكي؛ افتح التفاصيل وارفع ملف.</p>
+                  {suggestions.length > 0 ? (
+                    <>
+                      <p className="text-caption text-muted-foreground">ما فيه صوت. اسمع واختر واحد:</p>
+                      <ul className="space-y-2">
+                        {suggestions.slice(0, 6).map((suggestion) => (
+                          <li key={suggestion.downloadUrl} className="space-y-1 rounded border p-2">
+                            <p className="truncate text-caption" title={suggestion.title}>
+                              {suggestion.title}
+                            </p>
+                            <audio
+                              controls
+                              preload="none"
+                              src={suggestion.previewUrl ?? suggestion.downloadUrl}
+                              className="w-full"
+                            />
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              disabled={busy || choosing === candidate.candidateId}
+                              onClick={() => void chooseAudio(candidate, suggestion.downloadUrl, suggestion.title)}
+                            >
+                              {choosing === candidate.candidateId ? "جارٍ الرفع…" : "استخدم هذا الصوت"}
+                            </Button>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : (
+                    <p className="text-caption text-destructive">ما فيه صوت مرفق؛ افتح «تفاصيل» وارفع ملف صوتي.</p>
                   )}
                 </div>
               ) : picture ? (
@@ -349,8 +384,15 @@ export function BatchQuickReview({
                 </p>
               )}
               <p className="font-semibold leading-heading">{candidate.draft?.prompt?.ar ?? "—"}</p>
-              <p className="rounded bg-muted px-2 py-1 text-small" data-testid="batch-card-answer">
-                {answerOf(candidate)}
+              <p className="flex items-center gap-2 rounded bg-muted px-2 py-1 text-small" data-testid="batch-card-answer">
+                {colourHue !== null && (
+                  <span
+                    aria-hidden
+                    className="inline-block size-4 shrink-0 rounded-full border border-black/20"
+                    style={{ backgroundColor: `hsl(${colourHue}, 85%, 50%)` }}
+                  />
+                )}
+                <span>{answerOf(candidate)}</span>
               </p>
               {!eligible && !isRejected && picture && reasons.length > 0 && (
                 <p className="text-caption text-brand-bronze">{reasons[0]}</p>

@@ -3315,3 +3315,108 @@ describe('a Closest answer that is a gap between two stated years', () => {
     expect(yearGapAnswer('بين 2018 و2019', 1.5)).toBeNull();
   });
 });
+
+describe('Closest colour-hue and voice-mimic screening', () => {
+  const service = new DeterministicScreenService({
+    get: () => undefined,
+  } as never);
+
+  it('accepts a valid colour-hue candidate without numeric endpoint/midpoint warnings', () => {
+    const result = service.screen(
+      {
+        prompt: { ar: 'ما درجة لون شعر ساكورا هارونو؟' },
+        answerPayload: { mode: 'closest', correctValue: 340 },
+        mechanicPayload: {
+          closestSlider: { mode: 'colour-hue', min: 0, max: 360, step: 1 },
+        },
+      },
+      {
+        assignedSlot: { closestSliderMode: 'colour-hue' },
+        colourTargetPart: 'pink hair',
+        mediaIntent: {
+          slotKey: 'item-image',
+          subject: 'Sakura Haruno',
+          kind: 'person',
+          mustNotShow: [],
+        },
+      },
+    );
+    expect(result.findings.filter((f) => f.severity === 'blocking')).toEqual([]);
+    expect(result.findings.map((f) => f.code)).not.toContain(
+      'CLOSEST_ANSWER_AT_ENDPOINT',
+    );
+  });
+
+  it('blocks colour-hue without mediaIntent or with wrong range', () => {
+    const missingMedia = service.screen(
+      {
+        prompt: { ar: 'ما درجة لون شعر ساكورا؟' },
+        answerPayload: { mode: 'closest', correctValue: 340 },
+        mechanicPayload: {
+          closestSlider: { mode: 'colour-hue', min: 0, max: 359, step: 1 },
+        },
+      },
+      { assignedSlot: { closestSliderMode: 'colour-hue' } },
+    );
+    const findingCodes = missingMedia.findings.map((f) => f.code);
+    expect(findingCodes).toContain('CLOSEST_COLOUR_RANGE_INVALID');
+    expect(findingCodes).toContain('CLOSEST_COLOUR_IMAGE_REQUIRED');
+  });
+
+  it('accepts a valid voice-mimic candidate without endpoint or leakage blocks', () => {
+    const result = service.screen(
+      {
+        prompt: { ar: 'قلّد صرخة لوفي: جومو جومو نو بيستول!' },
+        answerPayload: { mode: 'closest', correctValue: 100 },
+        mechanicPayload: {
+          closestSlider: {
+            mode: 'voice-mimic',
+            min: 0,
+            max: 100,
+            step: 1,
+            unit: '%',
+            clipKind: 'speech',
+            maxRecordSeconds: 6,
+            characterOrSource: 'مونكي دي لوفي',
+          },
+        },
+      },
+      {
+        assignedSlot: { closestSliderMode: 'voice-mimic' },
+        audioIntent: {
+          slotKey: 'item-audio',
+          subject: 'Monkey D. Luffy',
+          cue: 'Luffy shouting Gomu Gomu no Pistol',
+          sourceContext: 'One Piece signature attack shout',
+        },
+      },
+    );
+    expect(result.findings.filter((f) => f.severity === 'blocking')).toEqual([]);
+    expect(result.findings.map((f) => f.code)).not.toContain(
+      'CLOSEST_ANSWER_AT_ENDPOINT',
+    );
+  });
+
+  it('blocks voice-mimic when audioIntent or clipKind is missing', () => {
+    const result = service.screen(
+      {
+        prompt: { ar: 'قلّد صوت الشخصية' },
+        answerPayload: { mode: 'closest', correctValue: 100 },
+        mechanicPayload: {
+          closestSlider: {
+            mode: 'voice-mimic',
+            min: 0,
+            max: 100,
+            step: 1,
+            unit: '%',
+            maxRecordSeconds: 6,
+          },
+        },
+      },
+      { assignedSlot: { closestSliderMode: 'voice-mimic' } },
+    );
+    const findingCodes = result.findings.map((f) => f.code);
+    expect(findingCodes).toContain('CLOSEST_VOICE_AUDIO_INTENT_REQUIRED');
+    expect(findingCodes).toContain('CLOSEST_VOICE_MIMIC_CLIP_KIND_INVALID');
+  });
+});

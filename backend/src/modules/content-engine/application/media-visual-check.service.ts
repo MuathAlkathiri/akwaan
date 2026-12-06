@@ -48,6 +48,74 @@ const SUBJECT_VISION_SCHEMA = {
   },
 } as const;
 
+const COLOUR_VISION_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['readableText', 'leaks', 'targetColourHex', 'reason'],
+  properties: {
+    readableText: { type: 'string' },
+    leaks: { type: 'boolean' },
+    targetColourHex: { type: 'string' },
+    reason: { type: 'string' },
+  },
+} as const;
+
+const SUBJECT_COLOUR_VISION_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: [
+    'readableText',
+    'leaks',
+    'depictsSubject',
+    'inGame',
+    'targetColourHex',
+    'reason',
+  ],
+  properties: {
+    readableText: { type: 'string' },
+    leaks: { type: 'boolean' },
+    depictsSubject: { type: 'boolean' },
+    inGame: { type: 'boolean' },
+    targetColourHex: { type: 'string' },
+    reason: { type: 'string' },
+  },
+} as const;
+
+/**
+ * Converts a `#RRGGBB` hex colour to an integer HSL hue in `0..359`, or
+ * `undefined` when the colour is invalid or achromatic (grey/black/white),
+ * which has no fair place on the `colour-hue` wheel.
+ */
+export function hexToChromaticHue(raw: string): {
+  hue: number;
+  hex: string;
+} | undefined {
+  const match = /^#?([0-9a-f]{6})$/i.exec(raw.trim());
+  if (!match) return undefined;
+  const hex = `#${match[1].toLowerCase()}`;
+  const r = parseInt(match[1].slice(0, 2), 16) / 255;
+  const g = parseInt(match[1].slice(2, 4), 16) / 255;
+  const b = parseInt(match[1].slice(4, 6), 16) / 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const delta = max - min;
+  const lightness = (max + min) / 2;
+  if (delta === 0 || lightness < 0.08 || lightness > 0.94) return undefined;
+  const saturation =
+    lightness > 0.5 ? delta / (2 - max - min) : delta / (max + min);
+  if (saturation < 0.15) return undefined;
+  let degrees: number;
+  if (max === r) {
+    degrees = ((g - b) / delta + (g < b ? 6 : 0)) * 60;
+  } else if (max === g) {
+    degrees = ((b - r) / delta + 2) * 60;
+  } else {
+    degrees = ((r - g) / delta + 4) * 60;
+  }
+  const hue = ((Math.round(degrees) % 360) + 360) % 360;
+  return { hue, hex };
+}
+
 export interface MediaVisualCheckInput {
   jobId: string;
   /** Unique per image looked at within the job; names the ledger entry. */
@@ -78,6 +146,11 @@ export interface MediaVisualCheckInput {
      */
     description?: string;
   };
+  /**
+   * For `closest` `colour-hue` items: the visible part of the picture whose
+   * chromatic hex colour must be measured from this exact image.
+   */
+  colourTargetPart?: string;
 }
 
 /**
@@ -194,15 +267,20 @@ export class MediaVisualCheckService {
     }
 
     let raw: string;
+    const responseSchema = input.colourTargetPart
+      ? input.inGameSubject
+        ? SUBJECT_COLOUR_VISION_SCHEMA
+        : COLOUR_VISION_SCHEMA
+      : input.inGameSubject
+        ? SUBJECT_VISION_SCHEMA
+        : VISION_SCHEMA;
     try {
       const response = await this.provider.generateText({
         model,
         prompt: this.prompt(input),
         images: [imageForVision],
         imageDetail: 'low',
-        responseSchema: (input.inGameSubject
-          ? SUBJECT_VISION_SCHEMA
-          : VISION_SCHEMA) as unknown as Record<string, unknown>,
+        responseSchema: responseSchema as unknown as Record<string, unknown>,
         omitTemperature: true,
         reasoningEffort: null,
         maxOutputTokens: VISION_MAX_OUTPUT_TOKENS,
@@ -240,6 +318,7 @@ export class MediaVisualCheckService {
         leaks?: unknown;
         depictsSubject?: unknown;
         inGame?: unknown;
+        targetColourHex?: unknown;
         reason?: unknown;
       };
       if (typeof verdict.leaks !== 'boolean') return { status: 'unchecked' };
@@ -272,6 +351,24 @@ export class MediaVisualCheckService {
           ]);
           return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
         }
+      }
+      if (input.colourTargetPart) {
+        const parsedColour =
+          typeof verdict.targetColourHex === 'string'
+            ? hexToChromaticHue(verdict.targetColourHex)
+            : undefined;
+        if (!parsedColour) {
+          const evidence = evidenceOf([
+            `target colour part "${input.colourTargetPart}" is not clearly visible as a vivid chromatic colour`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        return {
+          status: 'clear',
+          extractedHue: parsedColour.hue,
+          extractedHex: parsedColour.hex,
+        };
       }
       return { status: 'clear' };
     } catch {
@@ -314,6 +411,13 @@ export class MediaVisualCheckService {
               `Set "inGame" to true if the picture is the game's own graphics, in any form: a gameplay screenshot; a menu, loadout or HUD screen; a perk, killstreak, equipment or item icon; a weapon or vehicle render cut out on a plain background; official key art. A clean render with no game UI around it is still the game's — do not mark it false only because it looks realistic or has no interface.`,
               `Set "inGame" to false only for a picture that is clearly NOT the game's graphics: a real-world photograph (a real place, real people, a real object in hands or on a table, a box, a shop listing, engraved maker's markings), a physical replica, toy, model or merchandise, real-life cosplay, fan art in a different style, or another game's graphics.`,
             ]
+        : []),
+      ...(input.colourTargetPart
+        ? [
+            `COLOUR RECALL MEASUREMENT: Players will see this exact picture for 3 seconds, then pick the colour of "${input.colourTargetPart}" on a 0..360° colour wheel.`,
+            `Look at "${input.colourTargetPart}" in THIS exact picture (not from memory) and set "targetColourHex" to its dominant representative vivid hex colour in "#RRGGBB" format (for example "#f27a1a" for bright orange or "#e05b9c" for pink).`,
+            `If "${input.colourTargetPart}" is NOT clearly visible in this picture, is cropped out, is heavily shadowed/monochrome, or is black/white/grey/silver, set "targetColourHex" to "" (empty string).`,
+          ]
         : []),
       'Give the deciding fact in "reason", in one short sentence.',
     ]

@@ -2159,7 +2159,9 @@ export class DeterministicScreenService {
     if (
       (assignedSliderMode === 'numeric-range' ||
         assignedSliderMode === 'between-anchors' ||
-        assignedSliderMode === 'numeric-references') &&
+        assignedSliderMode === 'numeric-references' ||
+        assignedSliderMode === 'colour-hue' ||
+        assignedSliderMode === 'voice-mimic') &&
       (assignedSliderMode === 'numeric-references'
         ? slider?.mode !== 'numeric-range' ||
           !slider.leftAnchor ||
@@ -2243,17 +2245,23 @@ export class DeterministicScreenService {
     const unit = slider.unit;
     const displayFormat = slider.displayFormat;
 
-    // A colour question needs a picture whose colour is known exactly, so
-    // the only author of one is the composer. A model that writes one has
-    // named a colour nothing was drawn in.
+    // A colour question needs a picture whose colour is known exactly — either
+    // drawn by the composer (`colour-recall`) or assigned to an image-backed
+    // `colour-hue` slot whose pixel hue is measured from the retrieved image.
     const composedColour =
       mode === 'colour-hue' &&
       (authoring?.composedVisual as { familyKey?: unknown } | undefined)
         ?.familyKey === 'colour-recall';
+    const authoredColour =
+      mode === 'colour-hue' && assignedSliderMode === 'colour-hue';
+    const authoredVoiceMimic =
+      mode === 'voice-mimic' && assignedSliderMode === 'voice-mimic';
     if (
       mode !== 'numeric-range' &&
       mode !== 'between-anchors' &&
-      !composedColour
+      !composedColour &&
+      !authoredColour &&
+      !authoredVoiceMimic
     ) {
       findings.push(
         blocking(
@@ -2263,8 +2271,8 @@ export class DeterministicScreenService {
       );
     }
     if (
-      composedColour &&
-      (min !== 0 || max !== 360 || !finite(target) || target >= 360)
+      (composedColour || authoredColour) &&
+      (min !== 0 || max !== 360 || !finite(target) || target < 0 || target >= 360)
     ) {
       findings.push(
         blocking(
@@ -2272,6 +2280,55 @@ export class DeterministicScreenService {
           'a colour question spans the whole wheel: min 0, max 360, and a hue below 360',
         ),
       );
+    }
+    if (authoredColour && !mediaIntentOf(authoring, 'item-image')) {
+      findings.push(
+        blocking(
+          'CLOSEST_COLOUR_IMAGE_REQUIRED',
+          'an authored colour-hue item requires an image intent',
+        ),
+      );
+    }
+    if (authoredVoiceMimic) {
+      const clipKind = slider.clipKind;
+      const maxRecordSeconds = slider.maxRecordSeconds;
+      if (min !== 0 || max !== 100 || target !== 100) {
+        findings.push(
+          blocking(
+            'CLOSEST_VOICE_MIMIC_RANGE_INVALID',
+            'a voice-mimic question must use min 0, max 100, and target 100',
+          ),
+        );
+      }
+      if (clipKind !== 'speech' && clipKind !== 'sound-effect') {
+        findings.push(
+          blocking(
+            'CLOSEST_VOICE_MIMIC_CLIP_KIND_INVALID',
+            'voice-mimic clipKind must be speech or sound-effect',
+          ),
+        );
+      }
+      if (
+        typeof maxRecordSeconds !== 'number' ||
+        !Number.isInteger(maxRecordSeconds) ||
+        maxRecordSeconds < 3 ||
+        maxRecordSeconds > 10
+      ) {
+        findings.push(
+          blocking(
+            'CLOSEST_VOICE_MIMIC_DURATION_INVALID',
+            'voice-mimic maxRecordSeconds must be an integer between 3 and 10',
+          ),
+        );
+      }
+      if (!audioIntentOf(authoring, 'item-audio')) {
+        findings.push(
+          blocking(
+            'CLOSEST_VOICE_AUDIO_INTENT_REQUIRED',
+            'a voice-mimic item needs an audio intent identifying the reference clip',
+          ),
+        );
+      }
     }
 
     if (!finite(min) || !finite(max) || min >= max) {
@@ -2430,8 +2487,11 @@ export class DeterministicScreenService {
       }
     }
 
+    const isSpecialClosestMode =
+      mode === 'colour-hue' || mode === 'voice-mimic';
+
     // --- leakage: the number itself must not sit in the question ----------
-    if (finite(target)) {
+    if (!isSpecialClosestMode && finite(target)) {
       const western = String(target);
       const arabicIndic = western.replace(
         /[0-9]/g,
@@ -2464,6 +2524,7 @@ export class DeterministicScreenService {
     // identity holds or the model did not do the work it claimed.
     const claimedSteps = authoring?.stepsFromMin;
     if (
+      !isSpecialClosestMode &&
       typeof claimedSteps === 'number' &&
       Number.isFinite(claimedSteps) &&
       finite(min) &&
@@ -2510,7 +2571,13 @@ export class DeterministicScreenService {
     // drags to the end and confirms wins outright. This is the same family as
     // the midpoint signal the mechanic profile already records — objective
     // enough to measure, subjective enough that only a human should reject it.
-    if (finite(min) && finite(max) && finite(target) && max > min) {
+    if (
+      !isSpecialClosestMode &&
+      finite(min) &&
+      finite(max) &&
+      finite(target) &&
+      max > min
+    ) {
       const span = max - min;
       if (target === min || target === max) {
         findings.push(
@@ -2541,7 +2608,13 @@ export class DeterministicScreenService {
     // shared, independently defensible continuum may put one answer at its
     // midpoint honestly. It is reported because a thumb that starts centred
     // wins such an item without anyone reasoning.
-    if (finite(min) && finite(max) && finite(target) && max > min) {
+    if (
+      !isSpecialClosestMode &&
+      finite(min) &&
+      finite(max) &&
+      finite(target) &&
+      max > min
+    ) {
       if (Math.abs(target - (min + max) / 2) <= 1e-8) {
         findings.push(
           warning(

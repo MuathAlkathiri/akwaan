@@ -149,6 +149,10 @@ export interface MediaVisualCheck {
   status: 'clear' | 'leaks' | 'unchecked' | 'off-subject';
   /** The text seen in the image, or why it gives the answer away. */
   evidence?: string;
+  /** Chromatic hue (0..359) measured from the requested part for `colour-hue` items. */
+  extractedHue?: number;
+  /** Representative `#RRGGBB` hex colour sampled for `colour-hue` items. */
+  extractedHex?: string;
 }
 
 export interface CandidateMediaSlot {

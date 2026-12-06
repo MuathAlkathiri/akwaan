@@ -188,6 +188,13 @@ export class CandidateMediaEnrichmentService {
       // nothing is attached unless a model has looked and confirmed it shows
       // this subject inside this game.
       const inGame = intent.pictureSubject;
+      const rawColourTarget = (
+        input.authoring as { colourTargetPart?: unknown } | null | undefined
+      )?.colourTargetPart;
+      const colourTargetPart =
+        typeof rawColourTarget === 'string' && rawColourTarget.trim()
+          ? rawColourTarget.trim()
+          : undefined;
 
       // What a model saw written in each image it was shown. Empty when the
       // check is off; a missing entry always means "nobody looked".
@@ -221,6 +228,7 @@ export class CandidateMediaEnrichmentService {
                 },
               }
             : {}),
+          ...(colourTargetPart ? { colourTargetPart } : {}),
         });
         looks.set(imageUrl, verdict);
         return verdict;
@@ -272,7 +280,13 @@ export class CandidateMediaEnrichmentService {
         const seen = /^https:\/\//i.test(owned.asset.url)
           ? await lookAt(owned.asset.url)
           : undefined;
-        if (seen?.status !== 'leaks') {
+        const usableOwned =
+          seen?.status !== 'leaks' &&
+          seen?.status !== 'off-subject' &&
+          (!colourTargetPart ||
+            !/^https:\/\//i.test(owned.asset.url) ||
+            typeof seen?.extractedHue === 'number');
+        if (usableOwned) {
           const next = replaceMediaSlotAsset(
             { mediaPlan: plan, mediaReviewRevision: revision },
             {
@@ -303,6 +317,9 @@ export class CandidateMediaEnrichmentService {
               },
             ],
           };
+          if (colourTargetPart && typeof seen?.extractedHue === 'number') {
+            set['draft.answerPayload.correctValue'] = seen.extractedHue;
+          }
           touched = true;
           resolved.push(requirement.slotKey);
           continue;
@@ -393,6 +410,7 @@ export class CandidateMediaEnrichmentService {
       const confident = found.filter(
         (media) =>
           !inGame &&
+          !colourTargetPart &&
           (media.subjectVerified === true ||
             (nameIsEnough &&
               titleNamesSubject(media.title, [
@@ -426,6 +444,10 @@ export class CandidateMediaEnrichmentService {
           continue;
         }
         if (guessed && seenFirst?.status !== 'clear') {
+          lastFailure = 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH';
+          continue;
+        }
+        if (colourTargetPart && typeof seenFirst?.extractedHue !== 'number') {
           lastFailure = 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH';
           continue;
         }
@@ -484,6 +506,9 @@ export class CandidateMediaEnrichmentService {
             },
           ],
         };
+        if (colourTargetPart && typeof seen?.extractedHue === 'number') {
+          set['draft.answerPayload.correctValue'] = seen.extractedHue;
+        }
         attached = media;
         touched = true;
         resolved.push(requirement.slotKey);
