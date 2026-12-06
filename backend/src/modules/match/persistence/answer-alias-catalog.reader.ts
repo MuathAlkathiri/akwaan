@@ -2,11 +2,14 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { AnswerAlias } from '../../world-content/schemas/answer-alias.schema';
-import type { AnswerAliasEntry } from '../../world-content/domain/answer-alias.policy';
+import {
+  ANSWER_ALIAS_CATALOG_CEILING,
+  type AnswerAliasEntry,
+} from '../../world-content/domain/answer-alias.policy';
 import type { AnswerLibraryEntry } from '../../world-content/domain/answer-autocomplete.policy';
 import { ANSWER_GUARD_READ_TIMEOUT_MS } from './answer-guard-catalog.reader';
 
-export const ANSWER_ALIAS_CATALOG_CEILING = 2_000;
+export { ANSWER_ALIAS_CATALOG_CEILING } from '../../world-content/domain/answer-alias.policy';
 
 @Injectable()
 export class AnswerAliasCatalogReader {
