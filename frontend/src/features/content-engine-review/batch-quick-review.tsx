@@ -5,6 +5,7 @@ import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getMediaUrl } from "@/lib/api/media-url";
 import * as api from "./api";
+import { audioClipToWav } from "./audio-clip-to-wav";
 import { QUALITY_DETAILS, rejectionBody } from "./reject-reasons";
 import type { CandidateMediaSlot, ReviewCandidate } from "./types";
 
@@ -41,6 +42,15 @@ const pictureOf = (candidate: ReviewCandidate): string | null => {
   const url = slot?.status === "resolved" ? slot.asset?.url?.trim() : "";
   return url || candidate.draft?.media?.assets?.[0]?.url || null;
 };
+
+/** A sound slot (D-130): its clip plays where a picture would show. */
+const isAudioSlot = (slot: CandidateMediaSlot | undefined): boolean =>
+  Boolean(
+    slot &&
+      ((slot.suggestions ?? []).some((suggestion) => suggestion.mediaType === "audio") ||
+        /^audio\//.test(slot.asset?.mimetype ?? "") ||
+        /\.(wav|mp3|ogg)(\?|$)/i.test(slot.asset?.url ?? "")),
+  );
 
 function answerOf(candidate: ReviewCandidate): string {
   const payload = candidate.draft?.answerPayload;
@@ -158,6 +168,31 @@ export function BatchQuickReview({
     await onChanged();
   };
 
+  /** The wiki's CDN refuses the server; this browser fetches the clip and uploads it as WAV. */
+  const chooseAudio = async (candidate: ReviewCandidate, downloadUrl: string, title: string) => {
+    const slot = gameplaySlot(candidate);
+    if (!slot) return;
+    setChoosing(candidate.candidateId);
+    try {
+      const wav = await audioClipToWav(downloadUrl, title);
+      await api.attachCandidateMedia(
+        candidate.candidateId,
+        slot.slotKey,
+        candidate.mediaReviewRevision ?? 0,
+        wav,
+        downloadUrl,
+      );
+      await onChanged();
+    } catch (error) {
+      setOutcomes((current) => ({
+        ...current,
+        [candidate.candidateId]: { outcome: "failed", note: messageOf(error) },
+      }));
+    } finally {
+      setChoosing(null);
+    }
+  };
+
   const choose = async (candidate: ReviewCandidate, downloadUrl: string) => {
     const slot = gameplaySlot(candidate);
     if (!slot) return;
@@ -189,7 +224,7 @@ export function BatchQuickReview({
           <p className="text-small text-muted-foreground">
             {ready.length} جاهز للاعتماد
             {marked.length ? ` · ${marked.length} للرفض` : ""}
-            {waiting.length ? ` · ${waiting.length} يحتاج صورة أو مراجعة تفصيلية` : ""}
+            {waiting.length ? ` · ${waiting.length} يحتاج صورة أو صوت أو مراجعة تفصيلية` : ""}
           </p>
         </div>
         <Button
@@ -214,8 +249,11 @@ export function BatchQuickReview({
           const eligible = canGoInOneClick(candidate);
           const result = outcomes[candidate.candidateId];
           const reasons = candidate.reviewEligibility?.quickReview?.reasons ?? [];
+          const audio = isAudioSlot(slot);
           const suggestions = (slot?.suggestions ?? []).filter(
-            (suggestion) => suggestion.visualCheck?.status !== "leaks",
+            (suggestion) =>
+              suggestion.visualCheck?.status !== "leaks" &&
+              (suggestion.mediaType === "audio") === audio,
           );
           return (
             <article
@@ -225,7 +263,46 @@ export function BatchQuickReview({
                 isRejected ? "border-destructive/60 bg-destructive/5 opacity-70" : eligible ? "" : "border-dashed"
               }`}
             >
-              {picture ? (
+              {picture && audio ? (
+                <audio
+                  controls
+                  preload="none"
+                  src={getMediaUrl(picture)}
+                  className="w-full"
+                  data-testid="batch-card-audio"
+                />
+              ) : !picture && slot && audio ? (
+                <div className="space-y-2" data-testid="batch-card-audio-suggestions">
+                  <p className="text-caption text-muted-foreground">ما فيه صوت. اسمع واختر واحد:</p>
+                  <ul className="space-y-2">
+                    {suggestions.slice(0, 6).map((suggestion) => (
+                      <li key={suggestion.downloadUrl} className="space-y-1 rounded border p-2">
+                        <p className="truncate text-caption" title={suggestion.title}>
+                          {suggestion.title}
+                        </p>
+                        <audio
+                          controls
+                          preload="none"
+                          src={suggestion.previewUrl ?? suggestion.downloadUrl}
+                          className="w-full"
+                        />
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          disabled={busy || choosing === candidate.candidateId}
+                          onClick={() => void chooseAudio(candidate, suggestion.downloadUrl, suggestion.title)}
+                        >
+                          {choosing === candidate.candidateId ? "جارٍ الرفع…" : "استخدم هذا الصوت"}
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                  {!suggestions.length && (
+                    <p className="text-caption text-destructive">ما لقينا صوت في الويكي؛ افتح التفاصيل وارفع ملف.</p>
+                  )}
+                </div>
+              ) : picture ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={getMediaUrl(picture)}
