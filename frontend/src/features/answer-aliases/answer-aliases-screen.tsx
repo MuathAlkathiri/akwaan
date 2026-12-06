@@ -17,10 +17,14 @@ import {
 } from "@/components/admin";
 import { AdminTable } from "@/components/shared";
 import { extractApiError } from "@/features/content-engine-review/job-status-helpers";
-import { useWorlds } from "@/features/world-management/hooks/use-world-content";
+import { useScopes, useWorlds } from "@/features/world-management/hooks/use-world-content";
 
+import { CharacterImportDrawer } from "./character-import-drawer";
 import { useAnswerAliases, useDeleteAnswerAlias, useSaveAnswerAlias } from "./api";
 import {
+  ALIAS_KINDS,
+  ALIAS_KIND_LABELS,
+  aliasKindLabel,
   aliasSaveError,
   aliasToDraft,
   draftProblems,
@@ -31,6 +35,7 @@ import {
   normalizeAnswer,
   toAliasInput,
   type AliasDraft,
+  type AliasFilter,
   type AnswerAlias,
 } from "./model";
 
@@ -61,6 +66,8 @@ export function AnswerAliasesScreen() {
   }, [options, worldId]);
   const chooseWorld = (id: string) => {
     setWorldId(id);
+    // A Scope filter belongs to the World it was chosen in.
+    setFilter((current) => ({ ...current, scopeId: "" }));
     try {
       window.localStorage.setItem(WORLD_KEY, id);
     } catch {
@@ -68,9 +75,13 @@ export function AnswerAliasesScreen() {
     }
   };
 
-  const aliases = useAnswerAliases(worldId || undefined);
+  const [filter, setFilter] = useState<AliasFilter>({ scopeId: "", kind: "" });
+  const aliases = useAnswerAliases(worldId || undefined, filter);
+  const scopes = useScopes(worldId || undefined);
+  const scopeName = (id: string) => scopes.data?.find((scope) => scope.id === id)?.name ?? "نطاق محذوف";
   const remove = useDeleteAnswerAlias(worldId);
   const [query, setQuery] = useState("");
+  const [importing, setImporting] = useState(false);
   const [editing, setEditing] = useState<AnswerAlias | "new" | null>(null);
   const visible = useMemo(() => filterAliases(aliases.data ?? [], query), [aliases.data, query]);
   const worldName = options.find((world) => world.id === worldId)?.name ?? "";
@@ -81,9 +92,14 @@ export function AnswerAliasesScreen() {
         title="الإجابات البديلة"
         subtitle="طرق كتابة ثانية لنفس الإجابة. لما يكتب اللاعب أي وحدة منها، تنحسب صح."
         actions={
-          <AdminButton variant="primary" disabled={!worldId} onClick={() => setEditing("new")}>
-            + إجابة جديدة
-          </AdminButton>
+          <div className="flex flex-wrap gap-2">
+            <AdminButton disabled={!worldId} onClick={() => setImporting(true)}>
+              استيراد شخصيات
+            </AdminButton>
+            <AdminButton variant="primary" disabled={!worldId} onClick={() => setEditing("new")}>
+              + إجابة جديدة
+            </AdminButton>
+          </div>
         }
       />
 
@@ -91,6 +107,9 @@ export function AnswerAliasesScreen() {
         تشتغل في الأسئلة اللي يكتب فيها اللاعب الإجابة بنفسه (تحدي «المرحلة»). الفروق البسيطة مثل
         الهمزات والتاء المربوطة و«ال» التعريف تنحسب لحالها، فما تحتاج تكتبها هنا — هنا للأسماء
         المختلفة فعلاً: «رونالدو» و«كريستيانو» و«CR7».
+        <br />
+        وإذا حددت النوع والنطاقات، يصير الاسم من اقتراحات «الكومبو»: يكتب اللاعب أول حرفين ويختار الاسم
+        بدل ما يكتبه كامل.
       </AdminCard>
 
       {worlds.isError ? (
@@ -119,6 +138,34 @@ export function AnswerAliasesScreen() {
               onChange={(event) => setQuery(event.target.value)}
               className="min-w-0 flex-1 sm:min-w-[240px]"
             />
+            <AdminSelect
+              aria-label="النطاق"
+              data-testid="aliases-scope-filter"
+              value={filter.scopeId}
+              onChange={(event) => setFilter((current) => ({ ...current, scopeId: event.target.value }))}
+              className="sm:w-[200px]"
+            >
+              <option value="">كل النطاقات</option>
+              {(scopes.data ?? []).map((scope) => (
+                <option key={scope.id} value={scope.id}>
+                  {scope.name}
+                </option>
+              ))}
+            </AdminSelect>
+            <AdminSelect
+              aria-label="النوع"
+              data-testid="aliases-kind-filter"
+              value={filter.kind}
+              onChange={(event) => setFilter((current) => ({ ...current, kind: event.target.value }))}
+              className="sm:w-[160px]"
+            >
+              <option value="">كل الأنواع</option>
+              {ALIAS_KINDS.map((kind) => (
+                <option key={kind} value={kind}>
+                  {ALIAS_KIND_LABELS[kind]}
+                </option>
+              ))}
+            </AdminSelect>
           </div>
 
           {aliases.isError ? (
@@ -141,6 +188,19 @@ export function AnswerAliasesScreen() {
                   header: "طرق الكتابة",
                   className: "min-w-[16rem]",
                   cell: (alias) => <Forms alias={alias} />,
+                },
+                {
+                  key: "classification",
+                  header: "النوع والنطاق",
+                  className: "min-w-[9rem] text-caption",
+                  cell: (alias) => (
+                    <div className="flex flex-col gap-0.5" data-testid={`alias-classification-${alias._id}`}>
+                      <span className="font-bold">{aliasKindLabel(alias.kind) ?? "—"}</span>
+                      <span className="text-brand-slate">
+                        {alias.scopeIds?.length ? alias.scopeIds.map(scopeName).join("، ") : "كل العالم"}
+                      </span>
+                    </div>
+                  ),
                 },
                 {
                   key: "note",
@@ -185,6 +245,9 @@ export function AnswerAliasesScreen() {
         </AdminCard>
       )}
 
+      {worldId && importing && (
+        <CharacterImportDrawer worldId={worldId} worldName={worldName} onClose={() => setImporting(false)} />
+      )}
       {worldId && (
         <AliasDrawer
           key={editing === null ? "closed" : editing === "new" ? "new" : editing._id}
@@ -227,6 +290,7 @@ function AliasDrawer({
   onClose: () => void;
 }) {
   const save = useSaveAnswerAlias(worldId);
+  const scopes = useScopes(worldId);
   const base = editing && editing !== "new" ? aliasToDraft(editing) : EMPTY_ALIAS_DRAFT;
   const [draft, setDraft] = useState<AliasDraft>(base);
   const [touched, setTouched] = useState(false);
@@ -269,7 +333,7 @@ function AliasDrawer({
       <AdminDrawerSection number={1} title="طرق الكتابة">
         <AdminField
           label="كل طريقة في سطر"
-          help={`أول سطر هو الإجابة الأساسية. من 2 إلى ${ar(MAX_FORMS)} أسطر.`}
+          help={`أول سطر هو الإجابة الأساسية. إلى ${ar(MAX_FORMS)} أسطر.`}
         >
           {({ id, describedBy }) => (
             <AdminTextarea
@@ -292,7 +356,51 @@ function AliasDrawer({
           </ul>
         )}
       </AdminDrawerSection>
-      <AdminDrawerSection number={2} title="ملاحظة (اختياري)">
+      <AdminDrawerSection number={2} title="لاقتراحات الإجابة (اختياري)">
+        <AdminField
+          label="النوع"
+          help="حدد النوع عشان يظهر الاسم في اقتراحات «الكومبو» مع أسماء من نفس النوع."
+        >
+          {({ id, describedBy }) => (
+            <AdminSelect
+              id={id}
+              aria-describedby={describedBy}
+              data-testid="alias-kind"
+              value={draft.kind ?? ""}
+              onChange={(event) => setDraft((current) => ({ ...current, kind: event.target.value }))}
+            >
+              <option value="">بدون نوع</option>
+              {ALIAS_KINDS.map((kind) => (
+                <option key={kind} value={kind}>
+                  {ALIAS_KIND_LABELS[kind]}
+                </option>
+              ))}
+            </AdminSelect>
+          )}
+        </AdminField>
+        <fieldset className="flex flex-col gap-1.5" data-testid="alias-scopes">
+          <legend className="mb-1 text-small font-bold">النطاقات</legend>
+          <p className="text-caption text-brand-slate">بدون اختيار: الاسم لكل نطاقات العالم.</p>
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+            {(scopes.data ?? []).map((scope) => (
+              <label key={scope.id} className="flex items-center gap-1.5 text-small">
+                <input
+                  type="checkbox"
+                  checked={(draft.scopeIds ?? []).includes(scope.id)}
+                  onChange={(event) =>
+                    setDraft((current) => {
+                      const others = (current.scopeIds ?? []).filter((id) => id !== scope.id);
+                      return { ...current, scopeIds: event.target.checked ? [...others, scope.id] : others };
+                    })
+                  }
+                />
+                {scope.name}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </AdminDrawerSection>
+      <AdminDrawerSection number={3} title="ملاحظة (اختياري)">
         <AdminField label="ليش هذي نفس الإجابة؟">
           {({ id }) => (
             <AdminInput

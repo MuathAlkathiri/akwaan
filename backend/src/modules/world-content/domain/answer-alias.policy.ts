@@ -1,7 +1,32 @@
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import type { ReviewedEquivalence } from '../../../common/utils/answer-collision-guard.util';
 
+export const ANSWER_ALIAS_CATALOG_CEILING = 2_000;
 export const ANSWER_ALIAS_MAX_FORMS = 12;
+
+/**
+ * What a library name names. Combo's answer suggestions only ever offer names
+ * of one kind, so a character question never suggests a place.
+ */
+export const ANSWER_ALIAS_KINDS = [
+  'character',
+  'place',
+  'ability',
+  'item',
+  'player',
+  'team',
+  'other',
+] as const;
+export type AnswerAliasKind = (typeof ANSWER_ALIAS_KINDS)[number];
+/** More Scopes than this on one name is a World-wide name: leave scopeIds empty. */
+export const ANSWER_ALIAS_MAX_SCOPES = 64;
+
+export function isAnswerAliasKind(value: unknown): value is AnswerAliasKind {
+  return (
+    typeof value === 'string' &&
+    (ANSWER_ALIAS_KINDS as readonly string[]).includes(value)
+  );
+}
 
 export interface AnswerAliasEntry {
   canonicalKey: string;
