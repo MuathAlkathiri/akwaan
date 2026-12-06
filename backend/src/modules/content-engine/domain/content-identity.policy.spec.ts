@@ -1213,3 +1213,70 @@ describe('ContentIdentityPolicy: sourced-number items are their record', () => {
     expect(same.result).toBe('DUPLICATE');
   });
 });
+
+/**
+ * Production job 6b157787… (2026-12-06): five FC «هالبطاقة لمين؟» cards held
+ * as possible repeats of three published «اجمعوا نصفي الدليل» game-mode
+ * questions. A two-word prompt over a picture cannot be read for overlap;
+ * the card is the question.
+ */
+describe('ContentIdentityPolicy: an FC card question is its card', () => {
+  const card = (cardId: string, player: string): RawContentItemInput =>
+    ({
+      prompt: 'هالبطاقة لمين؟',
+      familyKey: 'masked-player-card',
+      scopeKey: 'fifa',
+      answerPayload: {
+        mode: ChallengeAnswerMode.MULTIPLE_CHOICE,
+        options: [
+          { id: 'a', label: player },
+          { id: 'b', label: 'Kane' },
+        ],
+        correctOptionId: 'a',
+      },
+      metadata: { entityId: `composed:fc:card-profile:${cardId}` },
+    }) as RawContentItemInput;
+  const halfClue = (prompt: string, answer?: string): RawContentItemInput =>
+    ({
+      prompt,
+      scopeKey: 'fifa',
+      answerPayload: answer
+        ? {
+            mode: ChallengeAnswerMode.MULTIPLE_CHOICE,
+            options: [{ id: '1', label: answer }],
+            correctOptionId: '1',
+          }
+        : { mode: ChallengeAnswerMode.MULTIPLE_CHOICE, options: [] },
+    }) as RawContentItemInput;
+  const compare = (a: RawContentItemInput, b: RawContentItemInput) =>
+    compareContentIdentities(extractContentIdentity(a), extractContentIdentity(b));
+
+  it('is distinct from a question with no resolvable target that shares no answer', () => {
+    const result = compare(
+      card('fc27:227203', 'Putellas'),
+      halfClue('اجمعوا نصفَي الدليل لتخمين الوضعية المقصودة في لعبة فيفا'),
+    );
+    expect(result.result).toBe('DISTINCT');
+    expect(result.reasonCode).toBe('DISTINCT_FC_CARD');
+    expect(
+      compare(halfClue('شاركوا نصفَي الدليل معًا', 'فولتا'), card('fc27:1', 'McTominay'))
+        .reasonCode,
+    ).toBe('DISTINCT_FC_CARD');
+  });
+
+  it('two different cards are distinct; the same card twice is a duplicate', () => {
+    expect(compare(card('fc27:1', 'Kimmich'), card('fc27:2', 'Saliba')).result).toBe('DISTINCT');
+    const same = compare(card('fc27:1', 'Kimmich'), card('fc27:1', 'Kimmich'));
+    expect(same.result).toBe('DUPLICATE');
+    expect(same.reasonCode).toBe('SAME_FC_CARD_QUESTION');
+  });
+
+  it('the same player on another card or question still goes to the ordinary checks', () => {
+    const twoCards = compare(card('fc27:1', 'Olise'), card('fc27:2', 'Olise'));
+    // Handed on: the drawing rule below decides two cards (DISTINCT_COMPOSED_DRAWING).
+    expect(twoCards.reasonCode).not.toBe('DISTINCT_FC_CARD');
+    expect(
+      compare(card('fc27:1', 'Olise'), halfClue('مين لاعب بايرن الفرنسي؟', 'Olise')).reasonCode,
+    ).not.toBe('DISTINCT_FC_CARD');
+  });
+});
