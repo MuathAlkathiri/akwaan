@@ -108,7 +108,7 @@ export async function audioClipToWav(
   }
   const wav = encodeWav([downmix(audio)], audio.sampleRate);
   if (wav.size > MAX_WAV_BYTES)
-    throw new AudioClipError("TOO_LONG", "المقطع طويل؛ الحد ٥ ميقا.");
+    throw new AudioClipError("TOO_LONG", "المقطع طويل؛ الحد 5 ميقا.");
   const name = title.replace(/\.[a-z0-9]+$/i, "").replace(/[^\w.-]+/g, "_");
   return new File([wav], `${name || "clip"}.wav`, { type: "audio/wav" });
 }
