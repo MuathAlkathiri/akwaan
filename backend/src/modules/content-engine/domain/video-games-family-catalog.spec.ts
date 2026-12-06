@@ -539,6 +539,36 @@ describe('approved Video Games family catalogs', () => {
     expect(
       masked?.variants?.find((variant) => variant.key === 'walkout')?.pausedFor,
     ).toEqual(['marhala']);
+    // Each card is its own question: the cap is the cards an angle can use
+    // (production deck, 2026-12-06), not six per template. Production job
+    // 6b15711f… stopped at 11 approved masked-player-card items.
+    const capacities = {
+      'masked-player-card': 300,
+      'card-secrets': 340,
+      'card-ratings': 370,
+    };
+    for (const [key, capacity] of Object.entries(capacities))
+      expect(families.find((f) => f.familyKey === key)?.capacity).toBe(
+        capacity,
+      );
+    const afterEleven = allocateCreativeSlots({
+      worldKey: 'video-games',
+      scopeKey: 'fifa',
+      mechanicKey: 'bomb',
+      count: 20,
+      difficultyQuotas: { medium: 20 },
+      catalog,
+      seed: 'fc-capacity-bomb',
+      coverage: {
+        worldKey: 'video-games',
+        scopeKey: 'fifa',
+        totals: { humanApproved: 11, operationalApproved: 11 },
+        families: {
+          'masked-player-card': { humanApprovedCount: 11 },
+        },
+      },
+    } as unknown as Parameters<typeof allocateCreativeSlots>[0]);
+    expect(afterEleven.slots).toHaveLength(20);
     // Not approved: kept, not generated, and never paused for rights.
     for (const key of ['same-player-two-cards', 'igs-total']) {
       expect(families.find((f) => f.familyKey === key)?.status).toBe('paused');
