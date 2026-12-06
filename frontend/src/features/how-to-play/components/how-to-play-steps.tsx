@@ -72,7 +72,7 @@ export function HowToPlaySteps() {
         </SectionTag>
       </div>
 
-      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
         {/* 4 crisp numbered steps */}
         <ol className="m-0 flex list-none flex-col gap-5 p-0">
           {STEPS.map((step) => (
@@ -105,10 +105,12 @@ export function HowToPlaySteps() {
         </ol>
 
         {/* Visual guide card (inspired by Jackbox's left-side mascot panel) */}
+        {/* Decoration only, and wider than a phone: below `sm` it pushed the
+            whole page into a sideways scroll, so it waits for room. */}
         <aside
           aria-hidden
           className={cn(
-            "flex flex-col items-center justify-center gap-7 rounded-[28px] bg-brand-lavender px-6 py-10 text-center",
+            "hidden flex-col sm:flex items-center justify-center gap-7 rounded-[28px] bg-brand-lavender px-6 py-10 text-center",
             STICKER.raised,
           )}
         >

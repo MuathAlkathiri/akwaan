@@ -207,6 +207,10 @@ describe("staging growth CTAs", () => {
       "/how-to-play",
     );
 
+    // Players join a room: the same word the QR, the invite and the dialog use.
+    expect(screen.getByTestId("hero-join-code-trigger")).toHaveTextContent(
+      "ادخل للغرفة",
+    );
     await userEvent.click(screen.getByTestId("hero-join-code-trigger"));
     await userEvent.type(screen.getByTestId("hero-join-code-input"), "yq6wbtn");
     await userEvent.click(screen.getByTestId("hero-join-code-submit"));
@@ -274,7 +278,12 @@ describe("staging growth CTAs", () => {
     );
 
     expect(screen.getByTestId("how-to-play-stage")).toBeInTheDocument();
+    const play = vi
+      .spyOn(HTMLMediaElement.prototype, "play")
+      .mockResolvedValue(undefined);
     await userEvent.click(screen.getByTestId("how-to-play-stage-play"));
+    expect(play).toHaveBeenCalled();
+    play.mockRestore();
     const video = screen.getByTestId("how-to-play-video");
     expect(video).toBeInTheDocument();
     expect(video).toHaveAttribute("src", "/video/how-to-play.mp4");
