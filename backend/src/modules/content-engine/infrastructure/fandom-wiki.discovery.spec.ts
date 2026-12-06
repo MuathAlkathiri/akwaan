@@ -304,3 +304,56 @@ describe('FandomWikiDiscoveryProvider', () => {
     });
   });
 });
+
+describe('FandomWikiDiscoveryProvider.fetchAudioBytes', () => {
+  const url =
+    'https://static.wikia.nocookie.net/marvel-rivals/images/c/c5/Hela.ogg/revision/latest';
+  const reply = (status: number, body: Buffer) =>
+    jest.fn(async () => ({
+      ok: status >= 200 && status < 300,
+      status,
+      headers: new Headers({ 'content-length': String(body.length) }),
+      arrayBuffer: async () =>
+        body.buffer.slice(body.byteOffset, body.byteOffset + body.length),
+    }));
+
+  it('downloads from the CDN without naming our site', async () => {
+    const fetchImpl = reply(200, Buffer.from('OggS-bytes'));
+    const provider = new FandomWikiDiscoveryProvider({
+      fetchImpl: fetchImpl as never,
+    });
+    const bytes = await provider.fetchAudioBytes(url, { maxBytes: 1000 });
+    expect(bytes.toString()).toBe('OggS-bytes');
+    const init = (fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1];
+    expect(init.referrerPolicy).toBe('no-referrer');
+    expect(JSON.stringify(init.headers)).not.toMatch(/referer/i);
+  });
+
+  it('fetches nothing outside the wiki CDN', async () => {
+    const fetchImpl = jest.fn();
+    const provider = new FandomWikiDiscoveryProvider({
+      fetchImpl: fetchImpl as never,
+    });
+    await expect(
+      provider.fetchAudioBytes('https://evil.example/Hela.ogg', {
+        maxBytes: 1000,
+      }),
+    ).rejects.toThrow('AUDIO_SUGGESTION_URL_NOT_ALLOWED');
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it('turns a refusal or an oversized file into an error', async () => {
+    const refused = new FandomWikiDiscoveryProvider({
+      fetchImpl: reply(403, Buffer.alloc(10)) as never,
+    });
+    await expect(
+      refused.fetchAudioBytes(url, { maxBytes: 1000 }),
+    ).rejects.toThrow('HTTP 403');
+    const big = new FandomWikiDiscoveryProvider({
+      fetchImpl: reply(200, Buffer.alloc(2000)) as never,
+    });
+    await expect(big.fetchAudioBytes(url, { maxBytes: 1000 })).rejects.toThrow(
+      'AUDIO_SIZE_INVALID',
+    );
+  });
+});

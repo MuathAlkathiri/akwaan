@@ -11,13 +11,20 @@ const AUDIO_PROMPT_TOKENS = 1_200;
 const AUDIO_MAX_OUTPUT_TOKENS = 400;
 const AUDIO_CHECK_TIMEOUT_MS = 18_000;
 
+/** OpenRouter's `input_audio.format` for each format the check accepts. */
+const AUDIO_FORMATS = {
+  'audio/mpeg': 'mp3',
+  'audio/wav': 'wav',
+  'audio/ogg': 'ogg',
+} as const;
+
 const REJECTED_LANGUAGES = new Set(['portuguese', 'spanish', 'music']);
 
 export interface MediaAudioCheckInput {
   jobId?: string;
   reservationKey: string;
   audioBytes: Buffer;
-  mimetype: 'audio/mpeg' | 'audio/wav';
+  mimetype: 'audio/mpeg' | 'audio/wav' | 'audio/ogg';
   clipTitle: string;
   promptAr: string;
   characterOrSource: string;
@@ -50,8 +57,8 @@ function parseJsonObject(raw: string): Record<string, unknown> | null {
 }
 
 /**
- * Listens to a candidate MP3/WAV clip with Gemini Audio before attaching or
- * offering it on a `voice-mimic` card — the audio counterpart to
+ * Listens to a candidate MP3/WAV/Ogg clip with Gemini Audio before attaching
+ * or offering it on any audio card — the audio counterpart to
  * `MediaVisualCheckService`.
  *
  * Blind keyword search on community soundboards mixes authentic Japanese anime
@@ -184,7 +191,7 @@ export class MediaAudioCheckService {
 
   private buildPrompt(input: MediaAudioCheckInput): string {
     return [
-      'You are auditioning a candidate reference audio clip for an Arabic anime/entertainment voice-mimic trivia game.',
+      'You are auditioning a candidate reference audio clip for an Arabic trivia game about anime, games and entertainment. Players either hear the clip and name who or what it is, or hear it and imitate it.',
       'Listen carefully to the attached audio clip and verify whether it is a clean, authentic match for the requested prompt.',
       '',
       `Question (Arabic): ${input.promptAr}`,
@@ -200,7 +207,7 @@ export class MediaAudioCheckService {
       'Strict acceptance rules (ALL must hold for matches=true):',
       '1. matchesCharacter: The voice/sound genuinely matches the requested character/source (NEVER accept a different character, e.g. Naruto or Jiraiya when Sasuke was requested).',
       '2. matchesPhrase: The clip actually delivers the requested line, jutsu shout, laugh, or sound effect (NEVER accept a completely different quote, random chatter, or unrelated dialogue).',
-      '3. cleanOriginalClip: It is a clean, short (roughly 1–10 seconds) authentic anime/original voice clip or iconic SFX (original Japanese voice, iconic SFX, or Arabic). Reject Portuguese/Spanish/fan dubs, background music tracks, meme songs, earrape/heavy distortion, sexual/inappropriate clips, or mostly silent audio.',
+      '3. cleanOriginalClip: It is a clean, short (roughly 1–10 seconds) authentic original clip: the original voice (Japanese for anime, the official voice for a game), an iconic SFX, or Arabic. Reject Portuguese/Spanish/fan dubs, background music tracks, meme songs, earrape/heavy distortion, sexual/inappropriate clips, or mostly silent audio.',
       '4. matches: true ONLY when matchesCharacter, matchesPhrase, AND cleanOriginalClip are ALL true.',
       '',
       'Reply with JSON ONLY (no markdown, no extra text):',
@@ -275,7 +282,7 @@ export class MediaAudioCheckService {
                     type: 'input_audio',
                     input_audio: {
                       data: input.audioBytes.toString('base64'),
-                      format: input.mimetype === 'audio/wav' ? 'wav' : 'mp3',
+                      format: AUDIO_FORMATS[input.mimetype],
                     },
                   },
                 ],

@@ -3,9 +3,15 @@ import {
   MEDIA_DISCOVERY_MIN_SHORT_SIDE,
 } from '../domain/media-discovery';
 import { FANDOM_WIKI_SUBDOMAIN_PATTERN } from '../domain/candidate-media-intent';
-import { DiscoveryHttpOptions, discoveryJson } from './discovery-http';
+import {
+  DEFAULT_DISCOVERY_USER_AGENT,
+  DiscoveryHttpOptions,
+  discoveryJson,
+} from './discovery-http';
 
 export const FANDOM_WIKI_PROVIDER = 'fandom-wiki';
+/** The only host a wiki's audio files are downloaded from. */
+export const FANDOM_AUDIO_HOST = 'static.wikia.nocookie.net';
 const ALLOWED_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const BLOCKED_TITLE_PATTERN =
   /(?:stat|hexagon|chart|radar|cosplay|kanji|symbol|logo|cover|volume|chapter|banner|icon|mobile|sprite|chibi|manga|wanted|bounty|poster|live[_ -]?action|netflix)/i;
@@ -198,10 +204,8 @@ export class FandomWikiDiscoveryProvider {
   /**
    * Searches a game wiki's File namespace for the audio file of one sound.
    *
-   * Render cannot download from Fandom's CDN (it refuses datacenter addresses,
-   * staging jobs `6b148136` and `6b15437f`), so nothing is fetched here: the
-   * files are offered to the reviewer, whose browser plays one and sends the
-   * chosen clip up (the CDN answers any origin).
+   * Nothing is fetched here: `fetchAudioBytes` downloads a file for Gemini to
+   * listen to, and the reviewer's browser plays the ones offered.
    */
   async searchAudioOnWiki(
     wikiSubdomain: string,
@@ -266,5 +270,56 @@ export class FandomWikiDiscoveryProvider {
       }
     }
     return found;
+  }
+
+  /**
+   * One wiki audio file's bytes, for Gemini to listen to before it is offered.
+   * No Referer is sent: Fandom's CDN answers a request that names another
+   * site with a 404 placeholder JPEG. It has also refused Render's addresses
+   * (staging jobs `6b148136`, `6b15437f`), so a failure here is expected and
+   * the caller offers the file unheard. Only Fandom's CDN host is fetched.
+   */
+  async fetchAudioBytes(
+    url: string,
+    options: { maxBytes: number; signal?: AbortSignal },
+  ): Promise<Buffer> {
+    let host: string;
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol !== 'https:') throw new Error('not https');
+      host = parsed.hostname;
+    } catch {
+      throw new Error('AUDIO_SUGGESTION_URL_NOT_ALLOWED');
+    }
+    if (host !== FANDOM_AUDIO_HOST) {
+      throw new Error('AUDIO_SUGGESTION_URL_NOT_ALLOWED');
+    }
+    const fetchImpl = this.options.fetchImpl ?? fetch;
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    options.signal?.addEventListener('abort', abort, { once: true });
+    const timer = setTimeout(abort, this.options.timeoutMs ?? 10_000);
+    try {
+      const response = await fetchImpl(url, {
+        headers: {
+          'user-agent': this.options.userAgent ?? DEFAULT_DISCOVERY_USER_AGENT,
+        },
+        referrerPolicy: 'no-referrer',
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const declared = Number(response.headers.get('content-length') ?? 0);
+      if (Number.isFinite(declared) && declared > options.maxBytes) {
+        throw new Error('AUDIO_SIZE_INVALID');
+      }
+      const bytes = Buffer.from(await response.arrayBuffer());
+      if (bytes.length === 0 || bytes.length > options.maxBytes) {
+        throw new Error('AUDIO_SIZE_INVALID');
+      }
+      return bytes;
+    } finally {
+      clearTimeout(timer);
+      options.signal?.removeEventListener('abort', abort);
+    }
   }
 }

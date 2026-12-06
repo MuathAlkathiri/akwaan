@@ -20,6 +20,7 @@ import type {
   CandidateMediaSlotDescriptor,
   ReviewCandidate,
 } from "./types";
+import { RemoteAudioPlayer } from "@/features/content-engine-review/remote-audio-player";
 
 /**
  * §30.22 Phase 3B-1 — media review for one candidate.
@@ -647,10 +648,9 @@ function MediaSlotCard({
                 <p className="truncate text-small" title={suggestion.title}>
                   {suggestion.title}
                 </p>
-                <audio
-                  controls
-                  preload="none"
+                <RemoteAudioPlayer
                   src={suggestion.previewUrl ?? suggestion.downloadUrl}
+                  title={suggestion.title}
                   className="w-full"
                 />
                 <div className="flex flex-wrap items-center gap-2">
