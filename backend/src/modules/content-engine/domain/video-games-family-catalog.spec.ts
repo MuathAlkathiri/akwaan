@@ -10,7 +10,7 @@ import { isCraftingGridSlot } from './minecraft-crafting';
 const ROOT = resolve(__dirname, '../../../../..');
 const BASE = 'ai/.opencode/skills/worlds/video-games/scopes';
 const COUNTS: Record<string, number> = {
-  'marvel-rivals': 8,
+  'marvel-rivals': 10,
   valorant: 7,
   'call-of-duty': 8,
   minecraft: 11,
@@ -113,7 +113,7 @@ describe('approved Video Games family catalogs', () => {
     scopes: Record<string, unknown>;
   };
 
-  it('registers exactly the nine approved scopes and 69 scoped families', () => {
+  it('registers exactly the nine approved scopes and 71 scoped families', () => {
     expect(manifest.worlds['video-games'].scopes).toEqual(
       Object.keys(COUNTS).sort(),
     );
@@ -211,7 +211,7 @@ describe('approved Video Games family catalogs', () => {
         }
       }
     }
-    expect(total).toBe(69);
+    expect(total).toBe(71);
     expect(sharedUses).toBe(28);
   });
 
@@ -347,6 +347,51 @@ describe('approved Video Games family catalogs', () => {
     // القنبلة never carries sound or a written voice line (roadmap §23.4).
     expect(drawn('bomb').has('recognize-sound')).toBe(false);
     expect(drawn('bomb').has('who-said-it')).toBe(false);
+  });
+
+  it('gives Marvel Rivals two text families for اقرأ خصمك (D-132)', () => {
+    const source = `${BASE}/marvel-rivals/KNOWLEDGE.md`;
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'marvel-rivals' },
+    );
+    const byKey = new Map(families.map((family) => [family.familyKey, family]));
+    for (const key of ['wrong-role', 'ultimate-owner']) {
+      const family = byKey.get(key)!;
+      expect(family.status).toBe('active');
+      expect(family.modality).toBe('text');
+      expect(family.evidenceType).toBe('none');
+      expect(family.answerModes).toEqual(['multiple_choice']);
+      expect(family.mechanicFit?.['read-your-opponent']).toBe('EXCELLENT');
+      for (const other of ['marhala', 'bomb', 'closest']) {
+        expect(family.mechanicFit?.[other]).toBe('DO_NOT_FORCE');
+      }
+    }
+    expect(byKey.get('ultimate-owner')!.playerSolve).toContain(
+      "It's Jeff!",
+    );
+    const catalog = {
+      version: 1 as const,
+      worldKey: 'video-games',
+      scopeKey: 'marvel-rivals',
+      families,
+      digest: computeFamilyCatalogDigest(families),
+      structuredSources: [source],
+    };
+    // Before D-132 this batch failed: every family was paused for RYO.
+    const drawn = new Set(
+      allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: 'marvel-rivals',
+        mechanicKey: 'read-your-opponent',
+        count: 5,
+        difficultyQuotas: { medium: 5 },
+        catalog,
+        seed: 'd-132',
+      }).slots.map((slot) => slot.familyKey),
+    );
+    expect([...drawn].sort()).toEqual(['ultimate-owner', 'wrong-role']);
   });
 
   it('replaces the old GTA catalog and keeps unsupported media paused', () => {
