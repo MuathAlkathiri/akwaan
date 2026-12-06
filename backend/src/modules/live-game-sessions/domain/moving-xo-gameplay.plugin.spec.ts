@@ -11,6 +11,7 @@ import {
   MOVING_XO_TURN_ACTION,
   movingXoResult,
 } from './moving-xo-gameplay.plugin';
+import { RESOLUTION_REVEAL_MS } from './resolution-pacing';
 import {
   buildTeamRotations,
   createTeamActionAssignmentState,
@@ -128,7 +129,9 @@ describe('Moving XO plugin — answering', () => {
     expect(next.successfulMoveCount).toBe(0); // not until the placement commits
     expect(next.deadlineAt).toBe(
       new Date(
-        NOW.getTime() + MOVING_XO_PLACEMENT_SECONDS * 1000,
+        NOW.getTime() +
+          RESOLUTION_REVEAL_MS +
+          MOVING_XO_PLACEMENT_SECONDS * 1000,
       ).toISOString(),
     );
   });
@@ -621,6 +624,24 @@ describe('Moving XO plugin — both windows are server-owned', () => {
     expect(PLUGIN.command(MOVING_XO_COMMANDS.expirePlacement)).toBeDefined();
   });
 
+  it("moving-xo: the next question's deadline starts after the reveal beat", () => {
+    // A correct answer goes straight to the placement window, under the reveal
+    // card that answer put up. The ten seconds start when the card comes down.
+    const answered = state(
+      run(MOVING_XO_COMMANDS.answer, { answer: 'جورج قرداحي' }, runtime()),
+    );
+    const reveal = JSON.parse(String(answered.lastAnswerRevealJson)) as {
+      resolvedAt: string;
+    };
+    expect(answered.deadlineAt).toBe(
+      new Date(
+        Date.parse(reveal.resolvedAt) +
+          RESOLUTION_REVEAL_MS +
+          MOVING_XO_PLACEMENT_SECONDS * 1000,
+      ).toISOString(),
+    );
+  });
+
   it('arms the placement clock from the correct-answer commit, not a new checkpoint', () => {
     const answered = run(
       MOVING_XO_COMMANDS.answer,
@@ -630,7 +651,9 @@ describe('Moving XO plugin — both windows are server-owned', () => {
     expect(answered.phase).toBe('placement');
     expect(answered.deadlineAt).toBe(
       new Date(
-        NOW.getTime() + MOVING_XO_PLACEMENT_SECONDS * 1000,
+        NOW.getTime() +
+          RESOLUTION_REVEAL_MS +
+          MOVING_XO_PLACEMENT_SECONDS * 1000,
       ).toISOString(),
     );
     // No fresh Fair-Start checkpoint: the presentation is already activated.
@@ -798,7 +821,7 @@ describe('Moving XO plugin — content depletion', () => {
         }),
       ),
     ) as unknown as GameplayModeState;
-    expect(movingXoResult(done)).toEqual({
+    expect(movingXoResult(done)).toMatchObject({
       winnerTeamId: null,
       endedBy: 'content-exhausted',
       successfulMoveCount: 0,
@@ -1106,5 +1129,244 @@ describe('Moving XO plugin — the turn holder', () => {
       as(MOVING_XO_COMMANDS.answer, { answer: 'جورج قرداحي' }, legacy, 'x2')
         .phase,
     ).toBe('placement');
+  });
+});
+
+describe('Moving XO Scope badge', () => {
+  it('reads the Scope name off the drawn question', () => {
+    expect(
+      PLUGIN.currentScopeName!(
+        { question: { contentItemId: 'q-1', scopeName: 'فيفا' } } as never,
+        {},
+      ),
+    ).toBe('فيفا');
+  });
+
+  it('names nothing without a question', () => {
+    expect(
+      PLUGIN.currentScopeName!({ question: null } as never, {}),
+    ).toBeUndefined();
+  });
+});
+
+describe('Moving XO plugin — the last answer reveal', () => {
+  const mcQuestion = {
+    contentItemId: 'item-mc',
+    scopeId: 'scope-1',
+    answerMode: 'multiple_choice' as const,
+    prompt: { text: 'أي شكل؟' },
+    options: [
+      { id: 'A', label: { ar: 'مثلث' } },
+      { id: 'B', label: { ar: 'مربع' } },
+    ],
+    correctOptionId: 'B',
+  };
+  const revealOf = (projected: unknown) => {
+    const json = (projected as { lastAnswerRevealJson?: string | null })
+      .lastAnswerRevealJson;
+    return typeof json === 'string' ? JSON.parse(json) : json;
+  };
+
+  it('projects the last answer only after it resolves', () => {
+    const open = runtime({ question: mcQuestion });
+    // While the question is open: no right option, and no reveal for it.
+    for (const projected of [
+      PLUGIN.projectRuntimeState(open),
+      PLUGIN.projectRuntimeStateForActor?.(open, { teamId: X } as never),
+    ]) {
+      expect(JSON.stringify(projected)).not.toContain('correctOptionId');
+      expect(revealOf(projected)).toBeNull();
+    }
+
+    const resolved = run(
+      MOVING_XO_COMMANDS.answer,
+      { optionId: 'A' },
+      open,
+    ).runtimeState;
+    const expected = {
+      teamId: X,
+      submittedAnswer: 'مثلث',
+      correct: false,
+      correctAnswer: 'مربع',
+      resolvedAt: NOW.toISOString(),
+    };
+    // Every surface reads the same field: screen, holder, teammate, other team.
+    for (const projected of [
+      PLUGIN.projectRuntimeState(resolved),
+      PLUGIN.projectRuntimeStateForActor?.(resolved, { teamId: X } as never),
+      PLUGIN.projectRuntimeStateForActor?.(resolved, { teamId: O } as never),
+      PLUGIN.projectRuntimeStateForActor?.(resolved, {} as never),
+    ]) {
+      expect(revealOf(projected)).toEqual(expected);
+      expect(JSON.stringify(projected)).not.toContain('correctOptionId');
+    }
+  });
+
+  it('a correct match answer reveals the first accepted answer', () => {
+    const resolved = run(
+      MOVING_XO_COMMANDS.answer,
+      { answer: 'جورج قرداحي' },
+      runtime(),
+    ).runtimeState;
+    expect(revealOf(PLUGIN.projectRuntimeState(resolved))).toEqual({
+      teamId: X,
+      submittedAnswer: 'جورج قرداحي',
+      correct: true,
+      correctAnswer: 'جورج قرداحي',
+      resolvedAt: NOW.toISOString(),
+    });
+  });
+
+  it('a question timeout writes the reveal with the correct label, on every surface', () => {
+    const open = runtime({
+      question: mcQuestion,
+      deadlineAt: new Date(NOW.getTime() - 1000).toISOString(),
+    });
+    const expired = run(
+      MOVING_XO_COMMANDS.expireQuestion,
+      {},
+      open,
+    ).runtimeState;
+    const expected = {
+      teamId: X,
+      submittedAnswer: '',
+      correct: false,
+      correctAnswer: 'مربع',
+      resolvedAt: NOW.toISOString(),
+    };
+    for (const projected of [
+      PLUGIN.projectRuntimeState(expired),
+      PLUGIN.projectRuntimeStateForActor?.(expired, { teamId: X } as never),
+      PLUGIN.projectRuntimeStateForActor?.(expired, { teamId: O } as never),
+      PLUGIN.projectRuntimeStateForActor?.(expired, {} as never),
+    ]) {
+      expect(revealOf(projected)).toEqual(expected);
+    }
+  });
+
+  const nextQuestionJson = JSON.stringify({
+    contentItemId: 'item-2',
+    scopeId: 'scope-1',
+    answerMode: 'match',
+    prompt: { text: 'كم؟' },
+    acceptedAnswers: ['٧'],
+  });
+  // The supplier opens the next puzzle and the shared surface acknowledges it
+  // `afterMs` after the previous question resolved.
+  const openAndActivate = (resolved: GameplayModeState, afterMs: number) => {
+    const at = new Date(NOW.getTime() + afterMs);
+    const opened = run(
+      MOVING_XO_COMMANDS.openQuestion,
+      { questionJson: nextQuestionJson },
+      resolved,
+      { now: at },
+    ).runtimeState;
+    return PLUGIN.activatePresentation!(opened, at, {
+      sessionId: 's',
+      runtimeId: 'r',
+    } as never) as unknown as Record<string, unknown>;
+  };
+
+  it('keeps the reveal across the next open until the next resolution overwrites it', () => {
+    const resolved = run(
+      MOVING_XO_COMMANDS.answer,
+      { answer: 'خطأ' },
+      runtime(),
+    ).runtimeState;
+    const first = revealOf(PLUGIN.projectRuntimeState(resolved));
+    expect(first).not.toBeNull();
+    const reopened = run(
+      MOVING_XO_COMMANDS.openQuestion,
+      { questionJson: nextQuestionJson },
+      resolved,
+    ).runtimeState;
+    // Only the previous question's answer: the open one's is never in it.
+    expect(revealOf(PLUGIN.projectRuntimeState(reopened))).toEqual(first);
+    expect(JSON.stringify(PLUGIN.projectRuntimeState(reopened))).not.toContain(
+      '٧',
+    );
+    const later = new Date(NOW.getTime() + 20_000);
+    const answeredAgain = run(
+      MOVING_XO_COMMANDS.answer,
+      { answer: 'خطأ' },
+      { ...reopened, activeTeamId: O } as GameplayModeState,
+      { now: later, activeTeamId: O },
+    ).runtimeState;
+    const second = revealOf(PLUGIN.projectRuntimeState(answeredAgain));
+    expect(second.resolvedAt).toBe(later.toISOString());
+    expect(second.correctAnswer).toBe('٧');
+  });
+
+  it("moving-xo: the next question's deadline starts after the reveal beat (wrong answer)", () => {
+    const resolved = run(
+      MOVING_XO_COMMANDS.answer,
+      { answer: 'خطأ' },
+      runtime(),
+    ).runtimeState;
+    const activated = openAndActivate(resolved, 500);
+    expect(activated.deadlineAt).toBe(
+      new Date(
+        NOW.getTime() +
+          RESOLUTION_REVEAL_MS +
+          MOVING_XO_QUESTION_SECONDS * 1000,
+      ).toISOString(),
+    );
+  });
+
+  it("moving-xo: the next question's deadline starts after the reveal beat (timeout)", () => {
+    const resolved = run(
+      MOVING_XO_COMMANDS.expireQuestion,
+      {},
+      runtime({ deadlineAt: new Date(NOW.getTime() - 1).toISOString() }),
+    ).runtimeState;
+    const activated = openAndActivate(resolved, 500);
+    expect(activated.deadlineAt).toBe(
+      new Date(
+        NOW.getTime() +
+          RESOLUTION_REVEAL_MS +
+          MOVING_XO_QUESTION_SECONDS * 1000,
+      ).toISOString(),
+    );
+  });
+
+  it('starts the next question at once when the reveal is already down', () => {
+    // A correct answer's beat is spent inside its placement window, so the
+    // puzzle after a placement normally opens well past it.
+    const resolved = run(
+      MOVING_XO_COMMANDS.answer,
+      { answer: 'خطأ' },
+      runtime(),
+    ).runtimeState;
+    const activated = openAndActivate(resolved, RESOLUTION_REVEAL_MS + 4_000);
+    expect(activated.deadlineAt).toBe(
+      new Date(
+        NOW.getTime() +
+          RESOLUTION_REVEAL_MS +
+          4_000 +
+          MOVING_XO_QUESTION_SECONDS * 1000,
+      ).toISOString(),
+    );
+  });
+
+  it('a resolved question is never drawn again in the same match', () => {
+    const resolved = run(
+      MOVING_XO_COMMANDS.answer,
+      { answer: 'خطأ' },
+      runtime(),
+    ).runtimeState;
+    // The spent item stays in the presented set the supplier hands the source
+    // as its exclusion list, and the reducer refuses it if it is offered anyway.
+    expect(
+      PLUGIN.presentedContentItemIds?.({
+        runtimeState: resolved,
+      } as never),
+    ).toContain(QUESTION.contentItemId);
+    expect(() =>
+      run(
+        MOVING_XO_COMMANDS.openQuestion,
+        { questionJson: JSON.stringify(QUESTION) },
+        resolved,
+      ),
+    ).toThrow(/already presented/);
   });
 });

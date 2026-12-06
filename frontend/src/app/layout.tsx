@@ -1,29 +1,37 @@
 import type { Metadata } from "next";
-import { Readex_Pro } from "next/font/google";
 import localFont from "next/font/local";
 import { Providers } from "./providers";
 import { Layout } from "@/components/layout";
 import "./globals.css";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
 
+// The identity sets headings in 800 and 900. The file is a variable font, so
+// the range is what decides whether a `font-weight: 800` lands on a real 800
+// or is quietly clamped to 700 — which looks like nothing is wrong, only
+// lighter than the design everywhere at once.
 const displayFont = localFont({
   src: "./fonts/NotoKufiArabic/NotoKufiArabic-Variable.ttf",
-  weight: "600 700",
+  weight: "600 900",
   variable: "--font-display",
   display: "swap",
 });
 
-const bodyFont = Readex_Pro({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
+const bodyFont = localFont({
+  src: "./fonts/ReadexPro/ReadexPro-Variable.ttf",
+  weight: "400 700",
   variable: "--font-body",
   display: "swap",
 });
 
-const siteUrl = "https://playakwaan.com";
-const siteName = "أكوان";
-const siteTitle = "أكوان — لعبة جماعية لعوالم وتحديات";
-const siteDescription =
-  "أكوان لعبة جماعية للمة والسفرات: شغّلوها على شاشة واحدة وكل واحد يشارك من جواله، واختاروا بين عوالم مختلفة وتحديات متنوعة تضحّك الكل وتخلي المنافسة حماس.";
+const siteUrl = SITE_URL;
+const siteName = SITE_NAME;
+const siteTitle = SITE_TITLE;
+const siteDescription = SITE_DESCRIPTION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

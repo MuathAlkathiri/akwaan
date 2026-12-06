@@ -1,14 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { CheckCircle2, Users } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -32,6 +31,7 @@ import {
 import type { ParticipantCredential } from "../model";
 import { participantCredentialStorage } from "../storage/participant-credential-storage";
 import { LiveSessionProvider } from "./live-session-provider";
+import { NextSessionFollower } from "./next-session-follower";
 import { PlayerLobby } from "./player-lobby";
 import {
   PLAYER_CHARACTER_KEYS,
@@ -156,6 +156,16 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
     form.setValue("avatarKey", freeCharacters[0]);
   }, [chosenCharacter, freeCharacters, form, metadata.data, taken]);
 
+  // The next game's credential is kept under this page's code: a refresh here
+  // reconnects straight into the game the room moved on to.
+  const followed = useCallback(
+    (next: ParticipantCredential) => {
+      participantCredentialStorage.set(joinCode, next);
+      setParticipant(next);
+    },
+    [joinCode],
+  );
+
   useEffect(() => {
     if (restoredCodeRef.current === joinCode) return;
     restoredCodeRef.current = joinCode;
@@ -167,11 +177,18 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
 
   if (participant) {
     return (
+      // Keyed by game: following the host into the next one swaps the whole
+      // session — socket, snapshot, everything — rather than patching it.
       <LiveSessionProvider
+        key={participant.sessionId}
         sessionId={participant.sessionId}
         participantCredential={participant.credential}
         initialSnapshot={participant.snapshot}
       >
+        <NextSessionFollower
+          credential={participant.credential}
+          onFollowed={followed}
+        />
         <PlayerLobby participantId={participant.participantId} />
       </LiveSessionProvider>
     );
@@ -217,7 +234,7 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
       <div className="mb-5 text-center">
         <div className="relative mx-auto mb-3 h-10 w-28">
           <Image
-            src="/brand/akwaan-logo.png"
+            src="/brand/logo-header.svg"
             alt="أكوان"
             fill
             priority
@@ -225,19 +242,14 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
             className="object-contain"
           />
         </div>
-        <Badge variant="secondary" className="gap-1.5 font-bold">
-          <Users className="size-3" aria-hidden />
-          كود الدخول
-          <span className="akwaan-numeral font-black tracking-[0.15em]">
-            {joinCode}
-          </span>
-        </Badge>
       </div>
 
-      <Card className="surface-card border-0 shadow-none">
+      <Card className="surface-card">
         <CardHeader className="pb-3 text-center">
-          <CardTitle className="text-2xl font-black">اسمك طال عمرك</CardTitle>
-          <p className="text-sm text-muted-foreground">
+          <CardTitle className="font-display text-h2 font-black text-brand-navy">
+            اسمك طال عمرك
+          </CardTitle>
+          <p className="text-small text-brand-slate">
             اكتب اسمك واختر فريقك، وجوالك يتحدّث لحاله مع كل تحدي.
           </p>
         </CardHeader>
@@ -274,7 +286,7 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
                           inputMode="text"
                           maxLength={40}
                           placeholder="مثال: مُعاذ"
-                          className="h-12 text-base"
+                          className="h-[52px] rounded-[14px] border-[3px] border-brand-navy bg-white text-body font-semibold"
                           {...field}
                         />
                       </FormControl>
@@ -324,10 +336,10 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
                                 data-taken={isTaken ? "true" : "false"}
                                 onClick={() => field.onChange(key)}
                                 className={cn(
-                                  "grid min-h-16 place-items-center rounded-[var(--radius)] border-2 p-1.5 transition-colors duration-base ease-akwaan",
+                                  "grid min-h-16 place-items-center rounded-2xl border-[3px] p-1.5 transition-colors duration-base ease-akwaan",
                                   selected
-                                    ? "border-foreground bg-muted"
-                                    : "border-border bg-card",
+                                    ? "border-brand-navy bg-brand-gold shadow-[3px_4px_0_hsl(var(--brand-navy))]"
+                                    : "border-brand-mist bg-white",
                                   isTaken && "cursor-not-allowed opacity-35",
                                 )}
                               >
@@ -344,7 +356,7 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
                         errorCode(join.error) === "AVATAR_TAKEN") && (
                         <p
                           role="alert"
-                          className="text-sm font-bold text-destructive"
+                          className="text-small font-bold text-foreground"
                         >
                           أحد سبقك عليها، فاخترنا لك غيرها.
                         </p>
@@ -395,16 +407,11 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
                                 data-team-option={team.id}
                                 data-selected={selected ? "true" : "false"}
                                 className={cn(
-                                  "flex min-h-16 cursor-pointer items-center gap-2 rounded-[var(--radius)] border-2 px-3 py-3 text-sm font-black transition-colors duration-base ease-akwaan",
-                                  identity.surface,
-                                  selected
-                                    ? cn(
-                                        identity.border,
-                                        "ring-2",
-                                        identity.ring,
-                                      )
-                                    : "border-transparent",
-                                  identity.text,
+                                  // Neutral cards: the team is its dot and its
+                                  // name. Picked is the gold outline.
+                                  "flex min-h-16 cursor-pointer items-center gap-2 rounded-2xl border-[3px] border-brand-navy bg-white px-3 py-3 text-small font-bold text-brand-navy transition-colors duration-base ease-akwaan",
+                                  selected &&
+                                    "bg-brand-lavender shadow-[3px_4px_0_hsl(var(--brand-navy))] outline outline-[3px] outline-brand-gold",
                                 )}
                               >
                                 {/* The radio stays visible: it is the control,
@@ -412,31 +419,39 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
                                     so selection never rests on colour alone. */}
                                 <RadioGroupItem
                                   value={team.id}
+                                  className="shrink-0 border-brand-navy"
+                                />
+                                <span
+                                  aria-hidden
                                   className={cn(
-                                    "shrink-0",
-                                    selected && identity.border,
+                                    "size-3.5 shrink-0 rounded-full border-2 border-brand-navy",
+                                    identity.dot,
                                   )}
                                 />
-                                <span className="min-w-0 flex-1 leading-tight">
+                                <span className="min-w-0 flex-1 leading-heading">
                                   <span className="block break-words">
                                     {team.name}
                                   </span>
                                   {count !== undefined && (
-                                    <span className="mt-0.5 block text-xs font-bold opacity-80">
+                                    <span className="mt-0.5 block text-small font-bold opacity-80">
                                       {count === 0
                                         ? "ما فيه أحد"
                                         : `${count} لاعبين`}
                                     </span>
                                   )}
+                                  {/* Under the name, not beside it: on a phone
+                                      the card is half the screen, and a badge
+                                      in the same row squeezed the team's name
+                                      into one letter per line. */}
+                                  {isSmaller && (
+                                    <span
+                                      data-smaller-team="true"
+                                      className="mt-1 inline-block rounded-full border-2 border-foreground bg-[hsl(var(--brand-gold))] px-2 py-0.5 text-small font-black text-foreground"
+                                    >
+                                      ناقصهم
+                                    </span>
+                                  )}
                                 </span>
-                                {isSmaller && (
-                                  <span
-                                    data-smaller-team="true"
-                                    className="shrink-0 rounded-full border-2 border-foreground bg-[hsl(var(--brand-gold))] px-2 py-0.5 text-[11px] font-black text-foreground"
-                                  >
-                                    ناقصهم
-                                  </span>
-                                )}
                               </label>
                             );
                           })}
@@ -449,7 +464,7 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
               )}
 
               {metadata.data.assignmentPolicy === "host-assigned" && (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-small text-muted-foreground">
                   المضيف يحدد فريقك بعد ما تدخل.
                 </p>
               )}
@@ -469,7 +484,7 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
               <Button
                 type="submit"
                 size="lg"
-                className="h-12 w-full text-base font-black"
+                className="h-auto min-h-[3.75rem] w-full rounded-full border-[3px] border-brand-navy bg-brand-gold font-display text-h3 font-extrabold text-brand-navy shadow-[5px_6px_0_hsl(var(--brand-navy))] hover:bg-brand-gold"
                 disabled={join.isPending}
               >
                 <CheckCircle2 className="size-5" aria-hidden />

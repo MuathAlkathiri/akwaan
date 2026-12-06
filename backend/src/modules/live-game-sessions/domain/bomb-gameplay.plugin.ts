@@ -1,4 +1,5 @@
-import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { nestedContentIdsIn } from './gameplay-content-ids';
+import { matchSpokenAnswer } from '../../../common/utils/spoken-answer-matching.util';
 import {
   GameplayCommandPayload,
   GameplayModePlugin,
@@ -7,6 +8,47 @@ import {
   GameplayCommandResult,
 } from './gameplay-mode.plugin';
 import { LiveSessionDomainError } from './live-session.errors';
+
+/**
+ * How many of the speech engine's other guesses a submission may carry.
+ *
+ * Browser recognition returns a ranked list, and in a room with eight people
+ * talking the word the player actually said is often second rather than first.
+ * Taking the list is the cheapest accuracy available — the engine's own ranked
+ * guesses, not a looser match on our side. Capped at two because this is a
+ * transcription aid, not a way to submit a handful of guesses in one tap.
+ */
+export const BOMB_MAX_VOICE_ALTERNATIVES = 2;
+
+/**
+ * The authored answer bound, restated rather than imported.
+ *
+ * Same reasoning as `bomb-content.policy`: a live session must not depend on
+ * the authoring module to know what a plausible answer looks like.
+ */
+const BOMB_MAX_SPOKEN_LENGTH = 120;
+
+function parseVoiceAlternatives(value: unknown): string[] {
+  if (value === undefined || value === null) return [];
+  let parsed: unknown;
+  try {
+    parsed = typeof value === 'string' ? JSON.parse(value) : undefined;
+  } catch {
+    parsed = undefined;
+  }
+  if (!Array.isArray(parsed) || parsed.some((e) => typeof e !== 'string')) {
+    throw new LiveSessionDomainError(
+      'INVALID_BOMB_ANSWER',
+      'Voice alternatives must be a JSON array of strings',
+    );
+  }
+  return (parsed as string[])
+    .map((entry) => entry.trim())
+    .filter(
+      (entry) => entry.length > 0 && entry.length <= BOMB_MAX_SPOKEN_LENGTH,
+    )
+    .slice(0, BOMB_MAX_VOICE_ALTERNATIVES);
+}
 import {
   BOMB_CHOOSE_HOLDER_COMMAND,
   BOMB_START_COMMAND,
@@ -89,6 +131,42 @@ function recordOutcome(
   };
 }
 
+/**
+ * The latest outcome, as the room may see it. Public, unlike the private log.
+ *
+ * `correctAnswer` travels only with a correct answer: the team has just said it
+ * aloud to the room, so nothing new leaks. A skip or a timeout never carries
+ * it, because Bomb questions come back — `questionIndex` wraps around the list
+ * (`advance`) — so an answer shown now could be read before it returns. A wrong
+ * attempt never carries it either: the question is still live.
+ */
+export interface BombLastOutcome {
+  itemIndex: number;
+  teamId: string | null;
+  outcome: 'correct' | 'wrong' | 'skipped' | 'timeout';
+  correctAnswer?: string;
+  resolvedAt: string;
+}
+
+function lastOutcomeJson(
+  round: GameplayModeState,
+  teamId: string | undefined,
+  outcome: BombLastOutcome['outcome'],
+  now: Date | undefined,
+): string {
+  const accepted = JSON.parse(String(round.answersJson)) as string[];
+  const value: BombLastOutcome = {
+    itemIndex: Number(round.itemIndex),
+    teamId: teamId ?? null,
+    outcome,
+    ...(outcome === 'correct' && typeof accepted[0] === 'string'
+      ? { correctAnswer: accepted[0] }
+      : {}),
+    resolvedAt: (now ?? new Date()).toISOString(),
+  };
+  return JSON.stringify(value);
+}
+
 export function bombTerminalSummary(
   state: GameplayModeState,
 ): BombItemOutcome[] {
@@ -139,6 +217,9 @@ function validateRuntime(state: GameplayModeState): GameplayModeState {
     // Each team's bomb holder, chosen before the first picture.
     ...(typeof state.holderSetupJson === 'string'
       ? { holderSetupJson: state.holderSetupJson }
+      : {}),
+    ...(typeof state.lastOutcomeJson === 'string'
+      ? { lastOutcomeJson: state.lastOutcomeJson }
       : {}),
   };
 }
@@ -305,6 +386,8 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: BOMB_MODE_KEY,
   version: 1,
   stateSchemaVersion: 1,
+  contentItemIds: (runtimeState) =>
+    nestedContentIdsIn(runtimeState.questionsJson, 'items', 'id'),
   currentContentItemId: (runtimeState, roundState) => {
     try {
       const questions = JSON.parse(String(runtimeState.questionsJson));
@@ -397,8 +480,11 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         authorization: 'active-participant',
         allowedRoundStatuses: ['active'],
         validatePayload(payload) {
+          const keys = Object.keys(payload);
           if (
-            Object.keys(payload).length !== 1 ||
+            keys.some(
+              (key) => key !== 'answer' && key !== 'alternativesJson',
+            ) ||
             typeof payload.answer !== 'string' ||
             !payload.answer.trim()
           ) {
@@ -407,7 +493,13 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
               'Bomb submission requires a non-empty text answer',
             );
           }
-          return { answer: payload.answer.trim() };
+          const alternatives = parseVoiceAlternatives(payload.alternativesJson);
+          return {
+            answer: payload.answer.trim(),
+            ...(alternatives.length
+              ? { alternativesJson: JSON.stringify(alternatives) }
+              : {}),
+          };
         },
       };
     }
@@ -512,12 +604,20 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       // The winning team is resolved at completion, where the session — and
       // therefore who was active when the clock ran out — is known.
       return {
-        runtimeState: recordOutcome(
-          command.runtimeState,
-          round,
-          _context.activeTeamId,
-          'timeout',
-        ),
+        runtimeState: {
+          ...recordOutcome(
+            command.runtimeState,
+            round,
+            _context.activeTeamId,
+            'timeout',
+          ),
+          lastOutcomeJson: lastOutcomeJson(
+            round,
+            _context.activeTeamId,
+            'timeout',
+            _context.now,
+          ),
+        },
         roundState: validateRound({
           ...round,
           phase: 'completed',
@@ -542,6 +642,12 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             _context.activeTeamId,
             'skipped',
           ).outcomeHistoryJson,
+          lastOutcomeJson: lastOutcomeJson(
+            round,
+            _context.activeTeamId,
+            'skipped',
+            _context.now,
+          ),
         },
         eventType: 'bomb-item-skipped',
         eventPayload: { itemIndex: next.roundState.itemIndex },
@@ -552,9 +658,16 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       };
     }
     const accepted = JSON.parse(String(round.answersJson)) as string[];
-    const correct = accepted
-      .map(normalizeAnswer)
-      .includes(normalizeAnswer(String(command.payload.answer)));
+    // What the player said, the engine's best guess first. A typed answer is a
+    // list of one, so both paths run the same comparison — the spoken one,
+    // because القنبلة is mostly answered out loud and a recogniser spells
+    // names and numbers its own way.
+    const heard = [
+      String(command.payload.answer),
+      ...parseVoiceAlternatives(command.payload.alternativesJson),
+    ];
+    const matched = matchSpokenAnswer(heard, accepted)?.heard;
+    const correct = matched !== undefined;
     // The bomb's first arrival at a team goes to that team's initial holder;
     // every later handoff follows Bomb's existing ownership rule.
     const arrival = correct
@@ -576,13 +689,37 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
               round,
               _context.activeTeamId,
               'correct',
-              String(command.payload.answer),
+              matched ?? String(command.payload.answer),
             ).outcomeHistoryJson,
+            lastOutcomeJson: lastOutcomeJson(
+              round,
+              _context.activeTeamId,
+              'correct',
+              _context.now,
+            ),
           }
-        : command.runtimeState,
+        : {
+            // Nothing else moves on a miss: the question stays live, and the
+            // private log records only completed items.
+            ...command.runtimeState,
+            lastOutcomeJson: lastOutcomeJson(
+              round,
+              _context.activeTeamId,
+              'wrong',
+              _context.now,
+            ),
+          },
       roundState: correct ? next.roundState : command.roundState,
       eventType: correct ? 'bomb-answer-correct' : 'bomb-answer-incorrect',
-      eventPayload: { correct, itemIndex: round.itemIndex },
+      // What was heard travels with a miss, so a playtest that says "it said
+      // wrong" can be read back: the player's own words, never the answer.
+      eventPayload: correct
+        ? { correct, itemIndex: round.itemIndex }
+        : {
+            correct,
+            itemIndex: round.itemIndex,
+            heard: String(command.payload.answer).slice(0, 120),
+          },
       ...(arrival?.participantId && arrival.setup
         ? {
             assignment: {
@@ -631,6 +768,12 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       ...(valid.resultJson
         ? { terminalSummaryJson: JSON.stringify(bombTerminalSummary(valid)) }
         : {}),
+      // The latest outcome, for the room's flash. See `BombLastOutcome` for
+      // why it carries an answer only when the team got it right.
+      lastOutcomeJson:
+        typeof valid.lastOutcomeJson === 'string'
+          ? valid.lastOutcomeJson
+          : null,
     };
   },
   projectRoundState(state) {

@@ -9,8 +9,9 @@ import {
 import { InjectConnection, InjectModel } from '@nestjs/mongoose';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
-import { ClientSession, Connection, FilterQuery, Model } from 'mongoose';
+import { ClientSession, Connection, FilterQuery, Model, Types } from 'mongoose';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
 import { AuthenticatedUser } from '../../auth/auth.types';
 import { ContentItemService } from '../../world-content/application/content-item.service';
 import {
@@ -25,6 +26,7 @@ import { WorldRepository } from '../../world-content/persistence/world.repositor
 import { isGenerationSpecificationComplete } from '../domain/generation-specification';
 import { World } from '../../world-content/schemas/world.schema';
 import { Scope } from '../../world-content/schemas/scope.schema';
+import { ContentItem } from '../../world-content/schemas/content-item.schema';
 import { EngineInventoryFence } from '../schemas/engine-inventory-fence.schema';
 import {
   CandidateReviewEvent,
@@ -84,16 +86,14 @@ import {
   invalidateMediaReviews,
   withLiveRights,
 } from '../domain/candidate-media-plan';
-import { resolveMediaRequirements } from '../domain/media-requirements';
+import {
+  familyModalityOf,
+  resolveMediaRequirements,
+} from '../domain/media-requirements';
 import { MediaRightsService } from '../../media-rights/application/media-rights.service';
+import { REVIEWABLE_PIPELINE_STATUSES } from '../domain/content-engine.constants';
 
 class ApprovalCasMiss extends Error {}
-
-const REVIEWABLE_PIPELINE_STATUSES = [
-  'awaiting_review',
-  'fact_blocked',
-  'screened_pass',
-] as const;
 
 const IMMUTABLE_DRAFT_TARGET_KEYS = [
   'worldId',
@@ -141,6 +141,41 @@ type PresentableCandidate = object & {
   mediaPlan?: Record<string, unknown>[] | null;
   mediaReviewRevision?: number | null;
   mediaEvents?: Record<string, unknown>[] | null;
+};
+
+/** The overlapping question as the reviewer must see it beside «مو مكرر». */
+interface OverlapReferenceText {
+  prompt: string | null;
+  answer: string | null;
+}
+
+const overlapReferenceKey = (kind: string, id: string) => `${kind}:${id}`;
+
+/** A short, human answer line for a draft or ContentItem answer payload. */
+const answerLine = (payload: unknown): string | null => {
+  const answer = payload as {
+    mode?: string;
+    options?: Array<{ id?: string; label?: { ar?: string } }>;
+    correctOptionId?: string;
+    correctValue?: number;
+    unit?: { ar?: string } | string;
+    acceptedAnswers?: unknown[];
+  } | null;
+  if (!answer || typeof answer !== 'object') return null;
+  if (answer.mode === 'multiple_choice')
+    return (
+      answer.options?.find((o) => o.id === answer.correctOptionId)?.label?.ar ??
+      null
+    );
+  if (answer.mode === 'closest' && Number.isFinite(answer.correctValue))
+    return String(answer.correctValue);
+  if (Array.isArray(answer.acceptedAnswers)) {
+    const first = answer.acceptedAnswers.find(
+      (entry): entry is string => typeof entry === 'string' && !!entry.trim(),
+    );
+    return first ?? null;
+  }
+  return null;
 };
 
 type PresentableJob = object & {
@@ -226,6 +261,11 @@ const compatibleDraftAnswerModesForChallengeAnswerMode = (
       return [];
   }
 };
+
+// Lives in the domain, beside the contract rule it feeds; re-exported here
+// because the screen must ask the same question and importing this service
+// from it would close an import cycle.
+export { familyModalityOf } from '../domain/media-requirements';
 
 @Injectable()
 export class ContentEngineReviewService {
@@ -314,8 +354,9 @@ export class ContentEngineReviewService {
       .lean()
       .exec();
     const live = await this.withLiveMediaRights(rows);
+    const overlapTexts = await this.overlapReferenceTexts(live);
     return live.map((candidate) =>
-      this.present(candidate, byId.get(candidate.jobId)),
+      this.present(candidate, byId.get(candidate.jobId), null, overlapTexts),
     );
   }
 
@@ -361,11 +402,13 @@ export class ContentEngineReviewService {
       ...withRights,
       compatibilityEvaluation: liveCompatibility,
     };
+    const overlapTexts = await this.overlapReferenceTexts([hydratedCandidate]);
     return {
       ...this.present(
         hydratedCandidate,
         job ?? undefined,
         targetResolutionError,
+        overlapTexts,
       ),
       canonicalTarget,
       targetResolutionError,
@@ -566,6 +609,7 @@ export class ContentEngineReviewService {
       candidateId,
       scopeKey: references.job.scopeKey,
       worldKey: references.job.worldKey,
+      mechanicKey: references.job.mechanicKey,
       session: editSession,
     });
     this.mergeFindings(
@@ -998,8 +1042,22 @@ export class ContentEngineReviewService {
     this.assertIdentityMetadata(current.draft ?? {}, current.authoring);
     const explanation = dto.explanation?.trim() ?? '';
     const directReview = dto.assessmentBasis === 'HUMAN_DIRECT_REVIEW';
-    if (directReview && (dto.factualOverrideCode || dto.factualOverrideExplanation || dto.reassignedFamilyKey || dto.overlapAcknowledgments?.length)) {
-      throw new BadRequestException('Exceptional decisions require detailed review');
+    // «مو مكرر» (owner, 2026-12-04): a quick approval may carry overlap
+    // acknowledgments — the reviewer saw the overlapping question and says it
+    // is not a repeat. Only acknowledgeable evidence qualifies (see
+    // `quickReviewReasons`' `overlapAside`), and the fresh gate inside the
+    // transaction still decides, exactly as on the detailed path.
+    const notDuplicate =
+      directReview && Boolean(dto.overlapAcknowledgments?.length);
+    if (
+      directReview &&
+      (dto.factualOverrideCode ||
+        dto.factualOverrideExplanation ||
+        dto.reassignedFamilyKey)
+    ) {
+      throw new BadRequestException(
+        'Exceptional decisions require detailed review',
+      );
     }
     if (!directReview && !explanation) {
       throw new BadRequestException({
@@ -1009,7 +1067,7 @@ export class ContentEngineReviewService {
     }
     if (directReview) {
       const refs = await this.references(current.jobId, current);
-      this.assertQuickReview(current, refs.job);
+      this.assertQuickReview(current, refs.job, { overlapAside: notDuplicate });
       await this.canonicalDto(current);
     } else {
       this.assertApprovable(current, dto);
@@ -1017,6 +1075,20 @@ export class ContentEngineReviewService {
     const liveCompatibility =
       await this.assertCanonicalCompatibilityForApproval(current);
     const references = await this.references(current.jobId, current);
+    if (
+      references.job.mechanicKey === 'marhala' &&
+      !isMarhalaDifficulty(
+        (
+          current.draft?.mechanicPayload as
+            { marhalaDifficulty?: unknown } | undefined
+        )?.marhalaDifficulty,
+      )
+    ) {
+      throw new ConflictException({
+        code: 'MARHALA_DIFFICULTY_REQUIRED',
+        message: 'بند الصعوبة ناقص أو غير صالح.',
+      });
+    }
     const approvalMedia = await this.assertMediaReady(current, references.job);
     const corpus = this.screeningCorpus(references.job);
     const scopeId = references.scope._id;
@@ -1110,12 +1182,21 @@ export class ContentEngineReviewService {
     const decision = {
       decision: 'approved',
       explanation,
-      ...(dto.readyPublicationAuthorized === true ? { readyPublicationAuthorized: true } : {}),
+      ...(dto.readyPublicationAuthorized === true
+        ? { readyPublicationAuthorized: true }
+        : {}),
       factualOverrideCode: overrideCode,
       factualOverrideExplanation: overrideExplanation,
       exceptionalOverride: Boolean(overrideCode),
-      factualStateAtApproval: directReview ? null : assessment.factualState ?? 'SUPPORTED',
-      ...(directReview ? { assessmentBasis: 'HUMAN_DIRECT_REVIEW', originalQualityEvaluation: current.qualityEvaluation ?? null } : {}),
+      factualStateAtApproval: directReview
+        ? null
+        : (assessment.factualState ?? 'SUPPORTED'),
+      ...(directReview
+        ? {
+            assessmentBasis: 'HUMAN_DIRECT_REVIEW',
+            originalQualityEvaluation: current.qualityEvaluation ?? null,
+          }
+        : {}),
       automatedContradictionOverridden: contradictionOverridden,
       familyComplianceResolution,
       originalFactVerification: current.factVerification ?? null,
@@ -1192,9 +1273,22 @@ export class ContentEngineReviewService {
             );
           }
           if (directReview) {
-            this.assertQuickReview(fresh, job);
-            if (JSON.stringify([fresh.factVerification, fresh.qualityEvaluation]) !== JSON.stringify([current.factVerification, current.qualityEvaluation])) {
-              throw new ConflictException('Automated findings changed; reload before reviewing');
+            this.assertQuickReview(fresh, job, {
+              overlapAside: notDuplicate,
+            });
+            if (
+              JSON.stringify([
+                fresh.factVerification,
+                fresh.qualityEvaluation,
+              ]) !==
+              JSON.stringify([
+                current.factVerification,
+                current.qualityEvaluation,
+              ])
+            ) {
+              throw new ConflictException(
+                'Automated findings changed; reload before reviewing',
+              );
             }
           } else {
             this.assertApprovable(fresh, dto);
@@ -1238,10 +1332,19 @@ export class ContentEngineReviewService {
             candidateId,
             worldKey: job.worldKey,
             scopeKey: job.scopeKey,
+            mechanicKey: job.mechanicKey,
             session: screeningSession,
           });
-          if (directReview && (!screened.passed || screened.findings.some((finding) => finding.severity === 'blocking'))) {
-            throw new ConflictException('Fresh screening has blocking findings');
+          if (
+            directReview &&
+            (!screened.passed ||
+              screened.findings.some(
+                (finding) => finding.severity === 'blocking',
+              ))
+          ) {
+            throw new ConflictException(
+              'Fresh screening has blocking findings',
+            );
           }
           // R4-A: fresh evidence, derived inside this snapshot, decides what the
           // reviewer must have acknowledged; the submission is only compared.
@@ -1311,34 +1414,63 @@ export class ContentEngineReviewService {
                 $inc: { reviewRevision: 1 },
                 $push: {
                   reviewEvents: (() => {
-                    const approvedEvent = this.event('approved', actor, nextRevision, {
-                    explanation,
-                    details: {
-                      ...(dto.readyPublicationAuthorized === true ? { readyPublicationAuthorized: true } : {}),
-                      factualOverrideCode: overrideCode,
-                      factualOverrideExplanation: overrideExplanation,
-                      exceptionalOverride: Boolean(overrideCode),
-                      factualStateAtApproval:
-                        directReview ? null : assessment.factualState ?? 'SUPPORTED',
-                      ...(directReview ? { assessmentBasis: 'HUMAN_DIRECT_REVIEW', originalQualityEvaluation: current.qualityEvaluation ?? null, originalFactVerification: current.factVerification ?? null } : {}),
-                      automatedContradictionOverridden: contradictionOverridden,
-                      originalFactVerificationState: autoFactState,
-                      overlapAcknowledgments: overlapAcknowledgments.map(
-                        (ack) => ack.fingerprint,
-                      ),
-                      evidenceCount: Array.isArray(assessment.evidence)
-                        ? assessment.evidence.length
-                        : 0,
-                      claimEvidenceAssociations: (
-                        assessment.evidence ?? []
-                      ).map((e) => ({
-                        claimIndex: e.claimIndex,
-                        claimText: e.claimText,
-                        url: e.url,
-                      })),
-                    },
-                    });
-                    return directReview ? { $each: [this.event('assessed', actor, nextRevision, { details: { assessmentBasis: 'HUMAN_DIRECT_REVIEW', assessedRevision: dto.expectedRevision } }), approvedEvent] } : approvedEvent;
+                    const approvedEvent = this.event(
+                      'approved',
+                      actor,
+                      nextRevision,
+                      {
+                        explanation,
+                        details: {
+                          ...(dto.readyPublicationAuthorized === true
+                            ? { readyPublicationAuthorized: true }
+                            : {}),
+                          factualOverrideCode: overrideCode,
+                          factualOverrideExplanation: overrideExplanation,
+                          exceptionalOverride: Boolean(overrideCode),
+                          factualStateAtApproval: directReview
+                            ? null
+                            : (assessment.factualState ?? 'SUPPORTED'),
+                          ...(directReview
+                            ? {
+                                assessmentBasis: 'HUMAN_DIRECT_REVIEW',
+                                originalQualityEvaluation:
+                                  current.qualityEvaluation ?? null,
+                                originalFactVerification:
+                                  current.factVerification ?? null,
+                              }
+                            : {}),
+                          automatedContradictionOverridden:
+                            contradictionOverridden,
+                          originalFactVerificationState: autoFactState,
+                          overlapAcknowledgments: overlapAcknowledgments.map(
+                            (ack) => ack.fingerprint,
+                          ),
+                          evidenceCount: Array.isArray(assessment.evidence)
+                            ? assessment.evidence.length
+                            : 0,
+                          claimEvidenceAssociations: (
+                            assessment.evidence ?? []
+                          ).map((e) => ({
+                            claimIndex: e.claimIndex,
+                            claimText: e.claimText,
+                            url: e.url,
+                          })),
+                        },
+                      },
+                    );
+                    return directReview
+                      ? {
+                          $each: [
+                            this.event('assessed', actor, nextRevision, {
+                              details: {
+                                assessmentBasis: 'HUMAN_DIRECT_REVIEW',
+                                assessedRevision: dto.expectedRevision,
+                              },
+                            }),
+                            approvedEvent,
+                          ],
+                        }
+                      : approvedEvent;
                   })(),
                 },
               },
@@ -1458,6 +1590,7 @@ export class ContentEngineReviewService {
         candidateId,
         scopeKey: references.job.scopeKey,
         worldKey: references.job.worldKey,
+        mechanicKey: references.job.mechanicKey,
         session,
       },
     );
@@ -1706,6 +1839,7 @@ export class ContentEngineReviewService {
             candidateId,
             worldKey: job.worldKey,
             scopeKey: job.scopeKey,
+            mechanicKey: job.mechanicKey,
             session: screeningSession,
           });
           const legacyRecovery = await this.reconstructLegacyBatchOverlaps(
@@ -2015,6 +2149,7 @@ export class ContentEngineReviewService {
             candidateId,
             worldKey: job.worldKey,
             scopeKey: job.scopeKey,
+            mechanicKey: job.mechanicKey,
             session: screeningSession,
           });
           // R4-A: the approval's persisted acknowledgments must still cover the
@@ -2109,64 +2244,283 @@ export class ContentEngineReviewService {
     }
   }
 
-  private hasReadyPublicationAuthorization(candidate: Pick<EngineCandidateDocument, 'reviewDecision' | 'reviewEvents'>): boolean {
-    const decision = candidate.reviewDecision as { readyPublicationAuthorized?: boolean; reviewerId?: string; reviewerEmail?: string; revision?: number } | null;
-    return decision?.readyPublicationAuthorized === true && Boolean(candidate.reviewEvents?.some((event) => event.action === 'approved' && event.actorId === decision.reviewerId && event.actorEmail === decision.reviewerEmail && event.revision === decision.revision && event.details?.readyPublicationAuthorized === true));
+  private hasReadyPublicationAuthorization(
+    candidate: Pick<EngineCandidateDocument, 'reviewDecision' | 'reviewEvents'>,
+  ): boolean {
+    const decision = candidate.reviewDecision as {
+      readyPublicationAuthorized?: boolean;
+      reviewerId?: string;
+      reviewerEmail?: string;
+      revision?: number;
+    } | null;
+    return (
+      decision?.readyPublicationAuthorized === true &&
+      Boolean(
+        candidate.reviewEvents?.some(
+          (event) =>
+            event.action === 'approved' &&
+            event.actorId === decision.reviewerId &&
+            event.actorEmail === decision.reviewerEmail &&
+            event.revision === decision.revision &&
+            event.details?.readyPublicationAuthorized === true,
+        ),
+      )
+    );
   }
 
-  async publishReady(candidateId: string, expectedRevision: number, actor: AuthenticatedUser) {
+  async publishReady(
+    candidateId: string,
+    expectedRevision: number,
+    actor: AuthenticatedUser,
+  ) {
     const current = await this.requireCandidate(candidateId);
-    const publication = await this.publications.findOne({ candidateId }).lean().exec();
-    if (!publication || current.publishedContentItemId !== publication.contentItemId) throw new ConflictException('Candidate has no linked canonical draft');
-    if (!this.hasReadyPublicationAuthorization(current)) throw new ConflictException('Publication was not authorized by the reviewer');
-    if (current.reviewRevision !== expectedRevision) await this.throwCas(candidateId, expectedRevision);
+    const publication = await this.publications
+      .findOne({ candidateId })
+      .lean()
+      .exec();
+    if (
+      !publication ||
+      current.publishedContentItemId !== publication.contentItemId
+    )
+      throw new ConflictException('Candidate has no linked canonical draft');
+    if (!this.hasReadyPublicationAuthorization(current))
+      throw new ConflictException(
+        'Publication was not authorized by the reviewer',
+      );
+    if (current.reviewRevision !== expectedRevision)
+      await this.throwCas(candidateId, expectedRevision);
     const refs = await this.references(current.jobId, current);
     const media = await this.assertMediaReady(current, refs.job);
     const corpus = this.screeningCorpus(refs.job);
-    const fences = this.connection.model<EngineInventoryFence>(EngineInventoryFence.name);
+    const fences = this.connection.model<EngineInventoryFence>(
+      EngineInventoryFence.name,
+    );
     const session = await this.connection.startSession();
     try {
       let contentItemId = publication.contentItemId;
-      await session.withTransaction(async () => {
-        const fresh = await this.candidates.findOne({ candidateId }).session(session).lean().exec();
-        const link = await this.publications.findOne({ candidateId }).session(session).lean().exec();
-        if (!fresh || !link || fresh.reviewRevision !== expectedRevision || fresh.publishedContentItemId !== link.contentItemId || link.contentItemId !== publication.contentItemId || fresh.jobId !== current.jobId) throw new ConflictException('Candidate changed; reload before publication');
-        if (!this.hasReadyPublicationAuthorization(fresh)) throw new ConflictException('Publication was not authorized by the reviewer');
-        const alreadyRecorded = (fresh.reviewEvents ?? []).some((event) => event.action === 'ready_published' && event.revision === expectedRevision);
-        if (expectedRevision !== link.reviewRevision + (alreadyRecorded ? 2 : 1)) throw new ConflictException('Candidate approval or publication revision is stale');
-        this.assertDraftCreationSafety({ ...fresh, reviewRevision: link.reviewRevision } as EngineCandidateDocument);
-        const job = await this.jobs.findById(fresh.jobId).session(session).lean().exec();
-        if (!job || job.worldKey !== refs.job.worldKey || job.scopeKey !== refs.job.scopeKey || job.mechanicKey !== refs.job.mechanicKey) throw new ConflictException('Candidate target changed');
-        await this.assertMediaReady(fresh, job);
-        const target = await resolveHistoricalTarget(this.connection.model<World>(World.name), this.connection.model<Scope>(Scope.name), job.worldKey, job.scopeKey, session);
-        if (!target || String(target.scope._id) !== String(refs.scope._id)) throw new ConflictException('Historical target changed');
-        const fenced = await fences.updateOne({ _id: refs.scope._id }, { $inc: { revision: 1 } }, { session }).exec();
-        if (fenced.matchedCount !== 1) throw new ConflictException('Inventory fence missing');
-        const screeningSession = this.screen.createSession({ worldKey: job.worldKey, scopeKey: job.scopeKey, ...corpus });
-        const inventory = await this.screen.loadHistoricalScope({ worldKey: job.worldKey, scopeKey: job.scopeKey, mongoSession: session }, screeningSession);
-        if (inventory.status !== 'COMPLETE') throw new ConflictException({ code: 'HISTORICAL_VERIFICATION_INCOMPLETE', message: 'Historical inventory is incomplete' });
-        screeningSession.historicalRecords = screeningSession.historicalRecords.filter((record) => record.id !== link.contentItemId);
-        const draft = this.stripTargetFields(fresh.draft ?? {});
-        const screened = this.screen.screen(draft, fresh.authoring, { candidateId, worldKey: job.worldKey, scopeKey: job.scopeKey, session: screeningSession });
-        if (!screened.passed || screened.findings.some((finding) => finding.severity === 'blocking')) throw new ConflictException('Fresh screening has blocking findings');
-        this.assertOverlapGate(this.overlapGate(this.mergeFindings([...screened.findings], await this.revalidateBatchFindings(fresh, draft, fresh.authoring, job, session))), this.acknowledgedFingerprints(fresh), 'draft');
-        const item = await this.contentItems.findOne(link.contentItemId, { session });
-        const approvedHash = (fresh.reviewDecision as { approvedEvidence?: { contentHash?: string } } | null)?.approvedEvidence?.contentHash;
-        const plainItem = JSON.parse(JSON.stringify(item)) as Record<string, unknown>;
-        if (!approvedHash || contentVersionHash(plainItem, candidateIdentityMetadata(plainItem)) !== approvedHash || item.scopeId !== String(target.scope._id) || item.worldId !== String(target.world._id) || item.compatibleChallengeTypeIds.length !== 1 || item.compatibleChallengeTypeIds[0] !== String(refs.challengeType._id)) throw new ConflictException('Canonical content changed since approval');
-        if (item.status !== ContentItemStatus.DRAFT && item.status !== ContentItemStatus.READY) throw new ConflictException('Canonical item is not a draft');
-        if (item.status === ContentItemStatus.READY && item.readiness.blockers.length) throw new ConflictException({ code: 'READY_VERIFICATION_FAILED', message: 'Existing READY item has readiness blockers', issues: item.readiness.blockers });
-        if (item.status !== ContentItemStatus.READY) await this.contentItems.update(link.contentItemId, { status: ContentItemStatus.READY }, { session });
-        if (!alreadyRecorded) {
-          const changed = await this.candidates.updateOne({ candidateId, reviewRevision: expectedRevision, publishedContentItemId: link.contentItemId, ...this.mediaCasFilter(media) }, { $inc: { reviewRevision: 1 }, $push: { reviewEvents: this.event('ready_published', actor, expectedRevision + 1, { details: { contentItemId: link.contentItemId, status: 'ready' } }) } }, { session, runValidators: true });
-          if (changed.modifiedCount !== 1) throw new ConflictException('Candidate or media changed before publication');
-        }
-        contentItemId = link.contentItemId;
-      }, { readConcern: { level: 'snapshot' }, writeConcern: { w: 'majority' } });
+      await session.withTransaction(
+        async () => {
+          const fresh = await this.candidates
+            .findOne({ candidateId })
+            .session(session)
+            .lean()
+            .exec();
+          const link = await this.publications
+            .findOne({ candidateId })
+            .session(session)
+            .lean()
+            .exec();
+          if (
+            !fresh ||
+            !link ||
+            fresh.reviewRevision !== expectedRevision ||
+            fresh.publishedContentItemId !== link.contentItemId ||
+            link.contentItemId !== publication.contentItemId ||
+            fresh.jobId !== current.jobId
+          )
+            throw new ConflictException(
+              'Candidate changed; reload before publication',
+            );
+          if (!this.hasReadyPublicationAuthorization(fresh))
+            throw new ConflictException(
+              'Publication was not authorized by the reviewer',
+            );
+          const alreadyRecorded = (fresh.reviewEvents ?? []).some(
+            (event) =>
+              event.action === 'ready_published' &&
+              event.revision === expectedRevision,
+          );
+          if (
+            expectedRevision !==
+            link.reviewRevision + (alreadyRecorded ? 2 : 1)
+          )
+            throw new ConflictException(
+              'Candidate approval or publication revision is stale',
+            );
+          this.assertDraftCreationSafety({
+            ...fresh,
+            reviewRevision: link.reviewRevision,
+          } as EngineCandidateDocument);
+          const job = await this.jobs
+            .findById(fresh.jobId)
+            .session(session)
+            .lean()
+            .exec();
+          if (
+            !job ||
+            job.worldKey !== refs.job.worldKey ||
+            job.scopeKey !== refs.job.scopeKey ||
+            job.mechanicKey !== refs.job.mechanicKey
+          )
+            throw new ConflictException('Candidate target changed');
+          await this.assertMediaReady(fresh, job);
+          const target = await resolveHistoricalTarget(
+            this.connection.model<World>(World.name),
+            this.connection.model<Scope>(Scope.name),
+            job.worldKey,
+            job.scopeKey,
+            session,
+          );
+          if (!target || String(target.scope._id) !== String(refs.scope._id))
+            throw new ConflictException('Historical target changed');
+          const fenced = await fences
+            .updateOne(
+              { _id: refs.scope._id },
+              { $inc: { revision: 1 } },
+              { session },
+            )
+            .exec();
+          if (fenced.matchedCount !== 1)
+            throw new ConflictException('Inventory fence missing');
+          const screeningSession = this.screen.createSession({
+            worldKey: job.worldKey,
+            scopeKey: job.scopeKey,
+            ...corpus,
+          });
+          const inventory = await this.screen.loadHistoricalScope(
+            {
+              worldKey: job.worldKey,
+              scopeKey: job.scopeKey,
+              mongoSession: session,
+            },
+            screeningSession,
+          );
+          if (inventory.status !== 'COMPLETE')
+            throw new ConflictException({
+              code: 'HISTORICAL_VERIFICATION_INCOMPLETE',
+              message: 'Historical inventory is incomplete',
+            });
+          screeningSession.historicalRecords =
+            screeningSession.historicalRecords.filter(
+              (record) => record.id !== link.contentItemId,
+            );
+          const draft = this.stripTargetFields(fresh.draft ?? {});
+          const screened = this.screen.screen(draft, fresh.authoring, {
+            candidateId,
+            worldKey: job.worldKey,
+            scopeKey: job.scopeKey,
+            mechanicKey: job.mechanicKey,
+            session: screeningSession,
+          });
+          if (
+            !screened.passed ||
+            screened.findings.some((finding) => finding.severity === 'blocking')
+          )
+            throw new ConflictException(
+              'Fresh screening has blocking findings',
+            );
+          this.assertOverlapGate(
+            this.overlapGate(
+              this.mergeFindings(
+                [...screened.findings],
+                await this.revalidateBatchFindings(
+                  fresh,
+                  draft,
+                  fresh.authoring,
+                  job,
+                  session,
+                ),
+              ),
+            ),
+            this.acknowledgedFingerprints(fresh),
+            'draft',
+          );
+          const item = await this.contentItems.findOne(link.contentItemId, {
+            session,
+          });
+          const approvedHash = (
+            fresh.reviewDecision as {
+              approvedEvidence?: { contentHash?: string };
+            } | null
+          )?.approvedEvidence?.contentHash;
+          const plainItem = JSON.parse(JSON.stringify(item)) as Record<
+            string,
+            unknown
+          >;
+          if (
+            !approvedHash ||
+            contentVersionHash(
+              plainItem,
+              candidateIdentityMetadata(plainItem),
+            ) !== approvedHash ||
+            item.scopeId !== String(target.scope._id) ||
+            item.worldId !== String(target.world._id) ||
+            item.compatibleChallengeTypeIds.length !== 1 ||
+            item.compatibleChallengeTypeIds[0] !==
+              String(refs.challengeType._id)
+          )
+            throw new ConflictException(
+              'Canonical content changed since approval',
+            );
+          if (
+            item.status !== ContentItemStatus.DRAFT &&
+            item.status !== ContentItemStatus.READY
+          )
+            throw new ConflictException('Canonical item is not a draft');
+          if (
+            item.status === ContentItemStatus.READY &&
+            item.readiness.blockers.length
+          )
+            throw new ConflictException({
+              code: 'READY_VERIFICATION_FAILED',
+              message: 'Existing READY item has readiness blockers',
+              issues: item.readiness.blockers,
+            });
+          if (item.status !== ContentItemStatus.READY)
+            await this.contentItems.update(
+              link.contentItemId,
+              { status: ContentItemStatus.READY },
+              { session },
+            );
+          if (!alreadyRecorded) {
+            const changed = await this.candidates.updateOne(
+              {
+                candidateId,
+                reviewRevision: expectedRevision,
+                publishedContentItemId: link.contentItemId,
+                ...this.mediaCasFilter(media),
+              },
+              {
+                $inc: { reviewRevision: 1 },
+                $push: {
+                  reviewEvents: this.event(
+                    'ready_published',
+                    actor,
+                    expectedRevision + 1,
+                    {
+                      details: {
+                        contentItemId: link.contentItemId,
+                        status: 'ready',
+                      },
+                    },
+                  ),
+                },
+              },
+              { session, runValidators: true },
+            );
+            if (changed.modifiedCount !== 1)
+              throw new ConflictException(
+                'Candidate or media changed before publication',
+              );
+          }
+          contentItemId = link.contentItemId;
+        },
+        { readConcern: { level: 'snapshot' }, writeConcern: { w: 'majority' } },
+      );
       const item = await this.contentItems.findOne(contentItemId);
-      if (item.status !== ContentItemStatus.READY || item.readiness.blockers.length) throw new ConflictException({ code: 'READY_VERIFICATION_FAILED', message: 'Canonical READY readback failed', issues: item.readiness.blockers });
+      if (
+        item.status !== ContentItemStatus.READY ||
+        item.readiness.blockers.length
+      )
+        throw new ConflictException({
+          code: 'READY_VERIFICATION_FAILED',
+          message: 'Canonical READY readback failed',
+          issues: item.readiness.blockers,
+        });
       return item;
-    } finally { await session.endSession(); }
+    } finally {
+      await session.endSession();
+    }
   }
 
   private async canonicalDto(candidate: EngineCandidateDocument) {
@@ -2449,6 +2803,16 @@ export class ContentEngineReviewService {
           code: 'MC_OPTION_COUNT_OUT_OF_RANGE',
           message:
             'Multiple-choice questions must contain between 2 and 4 options',
+        });
+      }
+      if (
+        references.job.mechanicKey === 'marhala' &&
+        options.length !== 4
+      ) {
+        fieldErrors.push({
+          field: 'answerPayload.options',
+          code: 'MARHALA_ITEM_CHOICES_INVALID',
+          message: 'المرحلة questions must contain exactly 4 options (D-123)',
         });
       }
       const seenIds = new Set<string>();
@@ -3024,10 +3388,29 @@ export class ContentEngineReviewService {
       }
     }
 
-    if ((decision as { assessmentBasis?: string }).assessmentBasis === 'HUMAN_DIRECT_REVIEW') {
-      const fact = candidate.factVerification as { state?: string; claims?: Array<{ state?: string; evidence?: Array<{ relation?: string }> }> } | null;
-      if (candidate.status === 'fact_blocked' || fact?.state === 'CONTRADICTED' || fact?.claims?.some((claim) => claim.state === 'CONTRADICTED' || claim.evidence?.some((e) => e.relation === 'contradicts'))) {
-        throw new ConflictException('Contradictory factual evidence requires detailed review');
+    if (
+      (decision as { assessmentBasis?: string }).assessmentBasis ===
+      'HUMAN_DIRECT_REVIEW'
+    ) {
+      const fact = candidate.factVerification as {
+        state?: string;
+        claims?: Array<{
+          state?: string;
+          evidence?: Array<{ relation?: string }>;
+        }>;
+      } | null;
+      if (
+        candidate.status === 'fact_blocked' ||
+        fact?.state === 'CONTRADICTED' ||
+        fact?.claims?.some(
+          (claim) =>
+            claim.state === 'CONTRADICTED' ||
+            claim.evidence?.some((e) => e.relation === 'contradicts'),
+        )
+      ) {
+        throw new ConflictException(
+          'Contradictory factual evidence requires detailed review',
+        );
       }
       return;
     }
@@ -3101,16 +3484,55 @@ export class ContentEngineReviewService {
    * the job's own target, so a candidate cannot opt out by omitting its plan.
    * Candidates outside the media contract are ungoverned and pass unchanged.
    */
+  /**
+   * A family's modality from the catalogue, by key, for one target.
+   *
+   * Never throws and never blocks: a catalogue that cannot be read leaves the
+   * candidate exactly as it was before the gate existed.
+   */
+  modalityLookup(
+    job: {
+      worldKey?: string | null;
+      scopeKey?: string | null;
+    } | null,
+  ): (familyKey: string) => string | undefined {
+    return (familyKey: string) => {
+      if (!this.contexts || !job?.worldKey || !job?.scopeKey) return undefined;
+      try {
+        const catalog = this.contexts.resolveCanonicalFamiliesForScope({
+          worldKey: job.worldKey,
+          scopeKey: job.scopeKey,
+        });
+        return catalog.families.find((family) => family.familyKey === familyKey)
+          ?.modality;
+      } catch {
+        return undefined;
+      }
+    };
+  }
+
   private mediaReadiness(
     candidate: Pick<
       PresentableCandidate,
       'draft' | 'mediaPlan' | 'mediaReviewRevision'
-    >,
-    job: { mechanicKey?: string | null; scopeKey?: string | null } | null,
+    > & { authoring?: unknown },
+    // `worldKey` only for the catalogue fallback; a job without it simply
+    // falls back to nothing, which is the behaviour this gate replaced.
+    job: {
+      mechanicKey?: string | null;
+      scopeKey?: string | null;
+      worldKey?: string | null;
+    } | null,
   ): CandidateMediaReadiness {
     return evaluateCandidateMedia({
       mechanicKey: job?.mechanicKey,
       scopeKey: job?.scopeKey,
+      // The family decides too: a picture family is asked for a picture even
+      // where its mechanic declares no slot.
+      familyModality: familyModalityOf(
+        candidate.authoring,
+        this.modalityLookup(job),
+      ),
       draft: candidate.draft ?? null,
       mediaPlan: (candidate.mediaPlan ?? []) as unknown as CandidateMediaSlot[],
       mediaReviewRevision: candidate.mediaReviewRevision ?? 0,
@@ -3147,7 +3569,10 @@ export class ContentEngineReviewService {
     editedDraft: Record<string, unknown>,
     job: { mechanicKey: string; scopeKey: string },
   ): { governed: boolean; filter: Record<string, unknown> } {
-    const requirements = resolveMediaRequirements(job);
+    const requirements = resolveMediaRequirements({
+      ...job,
+      familyModality: familyModalityOf(current.authoring),
+    });
     if (!requirements.length) return { governed: false, filter: {} };
     const currentDraft = (current.draft ?? {}) as Record<string, unknown>;
     const changed = requirements
@@ -3714,43 +4139,405 @@ export class ContentEngineReviewService {
     };
   }
 
-  private quickReviewReasons(candidate: PresentableCandidate, job: PresentableJob | null, targetResolutionError: string | null = null): string[] {
+  private quickReviewReasons(
+    candidate: PresentableCandidate,
+    job: PresentableJob | null,
+    targetResolutionError: string | null = null,
+    options: { mediaAside?: boolean; overlapAside?: boolean } = {},
+  ): string[] {
     const reasons: string[] = [];
-    if ((candidate.reviewStatus ?? 'pending') !== 'pending' || candidate.publishedContentItemId) reasons.push('المرشح ليس بانتظار المراجعة.');
-    if (!job || targetResolutionError) reasons.push('تعذر التحقق من هدف المرشح.');
-    const draft = candidate.draft as { prompt?: { ar?: unknown }; answerPayload?: unknown } | null;
-    if (!draft || typeof draft.prompt?.ar !== 'string' || !draft.prompt.ar.trim() || !draft.answerPayload || typeof draft.answerPayload !== 'object') reasons.push('بيانات السؤال أو الإجابة غير مكتملة.');
-    if (job && !['read-your-opponent', 'closest'].includes(job.mechanicKey)) reasons.push('تتطلب الميكانيكية مراجعة تفصيلية.');
-    const answer = draft?.answerPayload as { mode?: string; options?: Array<{ id?: string; label?: { ar?: string } }>; correctOptionId?: string; correctValue?: number } | undefined;
-    if (job?.mechanicKey === 'read-your-opponent' && (answer?.mode !== 'multiple_choice' || !Array.isArray(answer.options) || answer.options.length < 2 || answer.options.some((option) => !option.id || !option.label?.ar?.trim()) || !answer.options.some((option) => option.id === answer.correctOptionId))) reasons.push('خيارات الإجابة أو الإجابة الصحيحة غير مكتملة.');
-    if (job?.mechanicKey === 'closest') {
-      const slider = (candidate.draft?.mechanicPayload as { closestSlider?: { min?: number; max?: number; step?: number } } | undefined)?.closestSlider;
-      if (answer?.mode !== 'closest' || !Number.isFinite(answer.correctValue) || !slider || !Number.isFinite(slider.min) || !Number.isFinite(slider.max) || !Number.isFinite(slider.step)) reasons.push('الإجابة أو نطاق التقدير غير مكتمل.');
+    if (
+      (candidate.reviewStatus ?? 'pending') !== 'pending' ||
+      candidate.publishedContentItemId
+    )
+      reasons.push('المرشح ليس بانتظار المراجعة.');
+    if (!job || targetResolutionError)
+      reasons.push('تعذر التحقق من هدف المرشح.');
+    const draft = candidate.draft as {
+      prompt?: { ar?: unknown };
+      answerPayload?: unknown;
+    } | null;
+    if (
+      !draft ||
+      typeof draft.prompt?.ar !== 'string' ||
+      !draft.prompt.ar.trim() ||
+      !draft.answerPayload ||
+      typeof draft.answerPayload !== 'object'
+    )
+      reasons.push('بيانات السؤال أو الإجابة غير مكتملة.');
+    if (
+      job &&
+      ![
+        'read-your-opponent',
+        'closest',
+        'bomb',
+        'combo',
+        'moving-xo',
+        'marhala',
+      ].includes(job.mechanicKey)
+    )
+      reasons.push('تتطلب الميكانيكية مراجعة تفصيلية.');
+    if (job?.mechanicKey === 'bomb' || job?.mechanicKey === 'combo') {
+      const accepted = draft?.answerPayload as
+        { mode?: string; acceptedAnswers?: unknown } | undefined;
+      if (
+        accepted?.mode !== 'match' ||
+        !Array.isArray(accepted.acceptedAnswers) ||
+        accepted.acceptedAnswers.length === 0 ||
+        accepted.acceptedAnswers.some(
+          (entry) => typeof entry !== 'string' || !entry.trim(),
+        )
+      )
+        reasons.push('الإجابات المقبولة غير مكتملة.');
     }
-    if (!REVIEWABLE_PIPELINE_STATUSES.includes((candidate.status ?? '') as never) || candidate.findings?.some((f) => f.severity === 'blocking')) reasons.push('توجد ملاحظات مانعة.');
-    if (hasIncompleteHistoricalVerification(candidate.findings)) reasons.push('التحقق التاريخي غير مكتمل.');
-    if (candidate.findings?.some((f) => ['FAMILY_COMPLIANCE_MISMATCH', 'FAMILY_COMPLIANCE_UNVERIFIED'].includes(f.code))) reasons.push('تتطلب ملاءمة العائلة مراجعة تفصيلية.');
-    const compatibility = candidate.compatibilityEvaluation as { preDraft?: { blockers?: unknown[] } } | null;
-    if (!compatibility?.preDraft || !Array.isArray(compatibility.preDraft.blockers) || compatibility.preDraft.blockers.length) reasons.push('التوافق غير مكتمل أو يتضمن موانع.');
-    const gate = this.overlapGate((candidate.findings ?? []) as ScreenFinding[]);
-    if (gate.historicalDuplicates.length || gate.batchDuplicates.length || gate.unverifiable.length || gate.required.length) reasons.push('التكرار أو التقاطع يتطلب مراجعة تفصيلية.');
-    const fact = candidate.factVerification as { state?: string; claims?: Array<{ state?: string; evidence?: Array<{ relation?: string }> }> } | null;
+    if (job?.mechanicKey === 'combo') {
+      const stage = (
+        candidate.draft?.mechanicPayload as
+          | { comboStage?: unknown }
+          | undefined
+      )?.comboStage;
+      if (
+        typeof stage !== 'number' ||
+        !Number.isInteger(stage) ||
+        stage < 1 ||
+        stage > 4
+      )
+        reasons.push('مرحلة الكومبو غير مكتملة.');
+    }
+    const answer = draft?.answerPayload as
+      | {
+          mode?: string;
+          options?: Array<{ id?: string; label?: { ar?: string } }>;
+          correctOptionId?: string;
+          correctValue?: number;
+        }
+      | undefined;
+    // إكس أو takes a typed answer too: accepted answers stand in for options.
+    const typedXo =
+      job?.mechanicKey === 'moving-xo' && answer?.mode === 'match';
+    if (typedXo) {
+      const accepted = (
+        draft?.answerPayload as { acceptedAnswers?: unknown } | undefined
+      )?.acceptedAnswers;
+      if (
+        !Array.isArray(accepted) ||
+        accepted.length === 0 ||
+        accepted.some((entry) => typeof entry !== 'string' || !entry.trim())
+      )
+        reasons.push('الإجابات المقبولة غير مكتملة.');
+    }
+    if (
+      !typedXo &&
+      (job?.mechanicKey === 'read-your-opponent' ||
+        job?.mechanicKey === 'moving-xo' ||
+        job?.mechanicKey === 'marhala') &&
+      (answer?.mode !== 'multiple_choice' ||
+        !Array.isArray(answer.options) ||
+        answer.options.length < 2 ||
+        answer.options.some(
+          (option) => !option.id || !option.label?.ar?.trim(),
+        ) ||
+        !answer.options.some((option) => option.id === answer.correctOptionId))
+    )
+      reasons.push('خيارات الإجابة أو الإجابة الصحيحة غير مكتملة.');
+    // D-123: exactly four options, read apart once normalized.
+    if (
+      job?.mechanicKey === 'marhala' &&
+      answer?.mode === 'multiple_choice' &&
+      Array.isArray(answer.options) &&
+      (answer.options.length !== 4 ||
+        new Set(
+          answer.options
+            .map((option) => normalizeAnswer(option.label?.ar ?? ''))
+            .filter(Boolean),
+        ).size !== 4)
+    )
+      reasons.push('المرحلة تحتاج أربعة خيارات مختلفة بالضبط.');
+    if (job?.mechanicKey === 'closest') {
+      const slider = (
+        candidate.draft?.mechanicPayload as
+          | { closestSlider?: { min?: number; max?: number; step?: number } }
+          | undefined
+      )?.closestSlider;
+      if (
+        answer?.mode !== 'closest' ||
+        !Number.isFinite(answer.correctValue) ||
+        !slider ||
+        !Number.isFinite(slider.min) ||
+        !Number.isFinite(slider.max) ||
+        !Number.isFinite(slider.step)
+      )
+        reasons.push('الإجابة أو نطاق التقدير غير مكتمل.');
+    }
+    if (
+      job?.mechanicKey === 'marhala' &&
+      !isMarhalaDifficulty(
+        (
+          candidate.draft?.mechanicPayload as
+            { marhalaDifficulty?: unknown } | undefined
+        )?.marhalaDifficulty,
+      )
+    ) {
+      reasons.push('بند الصعوبة ناقص أو غير صالح.');
+    }
+    if (
+      !REVIEWABLE_PIPELINE_STATUSES.includes(
+        (candidate.status ?? '') as never,
+      ) ||
+      candidate.findings?.some((f) => f.severity === 'blocking')
+    )
+      reasons.push('توجد ملاحظات مانعة.');
+    if (hasIncompleteHistoricalVerification(candidate.findings))
+      reasons.push('التحقق التاريخي غير مكتمل.');
+    // A mismatch is the engine saying the item looks like a different family,
+    // and that takes the full form. "Unverified" only means no automatic rule
+    // exists for this family — most families have none — and the reviewer
+    // pressing approve is the manual check it asks for.
+    if (
+      candidate.findings?.some((f) => f.code === 'FAMILY_COMPLIANCE_MISMATCH')
+    )
+      reasons.push('تتطلب ملاءمة العائلة مراجعة تفصيلية.');
+    const compatibility = candidate.compatibilityEvaluation as {
+      preDraft?: { blockers?: unknown[] };
+    } | null;
+    if (
+      !compatibility?.preDraft ||
+      !Array.isArray(compatibility.preDraft.blockers)
+    )
+      reasons.push('فحص التوافق ما اكتمل لهذا المرشح.');
+    else if (compatibility.preDraft.blockers.length)
+      reasons.push(
+        `التوافق فيه موانع: ${(compatibility.preDraft.blockers as Array<{ code?: string; message?: string }>).map((blocker) => `${blocker.code ?? 'UNKNOWN'} (${blocker.message ?? ''})`).join('؛ ')}`,
+      );
+    const gate = this.overlapGate(
+      (candidate.findings ?? []) as ScreenFinding[],
+    );
+    // Set aside only when every overlap is acknowledgeable evidence: a proven
+    // duplicate, a batch duplicate or unverifiable evidence keeps the reason.
+    const acknowledgeableOnly =
+      !gate.historicalDuplicates.length &&
+      !gate.batchDuplicates.length &&
+      !gate.unverifiable.length &&
+      gate.required.length > 0;
+    if (
+      (gate.historicalDuplicates.length ||
+        gate.batchDuplicates.length ||
+        gate.unverifiable.length ||
+        gate.required.length) &&
+      !(options.overlapAside && acknowledgeableOnly)
+    )
+      reasons.push('التكرار أو التقاطع يتطلب مراجعة تفصيلية.');
+    const fact = candidate.factVerification as {
+      state?: string;
+      claims?: Array<{
+        state?: string;
+        evidence?: Array<{ relation?: string }>;
+      }>;
+    } | null;
     const human = candidate.humanAssessment as { factualState?: string } | null;
-    if (human?.factualState && human.factualState !== 'SUPPORTED') reasons.push('التقييم البشري السابق يتطلب مراجعة تفصيلية.');
-    if (candidate.status === 'fact_blocked' || fact?.state === 'CONTRADICTED' || human?.factualState === 'CONTRADICTED' || fact?.claims?.some((c) => c.state === 'CONTRADICTED' || c.evidence?.some((e) => e.relation === 'contradicts'))) reasons.push('توجد أدلة متناقضة تتطلب مراجعة تفصيلية.');
-    if (job && !this.mediaReadiness(candidate, job).ready) reasons.push('الوسائط أو حقوقها غير جاهزة.');
+    if (human?.factualState && human.factualState !== 'SUPPORTED')
+      reasons.push('التقييم البشري السابق يتطلب مراجعة تفصيلية.');
+    if (
+      candidate.status === 'fact_blocked' ||
+      fact?.state === 'CONTRADICTED' ||
+      human?.factualState === 'CONTRADICTED' ||
+      fact?.claims?.some(
+        (c) =>
+          c.state === 'CONTRADICTED' ||
+          c.evidence?.some((e) => e.relation === 'contradicts'),
+      )
+    )
+      reasons.push('توجد أدلة متناقضة تتطلب مراجعة تفصيلية.');
+    if (
+      !options.mediaAside &&
+      job &&
+      !this.mediaReadiness(candidate, job).ready
+    )
+      reasons.push('الوسائط أو حقوقها غير جاهزة.');
     return reasons;
   }
 
-  private assertQuickReview(candidate: EngineCandidateDocument, job: PresentableJob) {
-    const reasons = this.quickReviewReasons(candidate, job);
-    if (reasons.length) throw new ConflictException({ code: 'QUICK_REVIEW_INELIGIBLE', message: 'Detailed review is required', reasons });
+  /**
+   * The media actions one quick approval may take on the reviewer's behalf:
+   * approving the image they are looking at, and acknowledging its unknown
+   * rights. Null when media needs a decision a single click must not make —
+   * a missing or rejected image, blocked rights, or an image a model saw the
+   * answer written in.
+   */
+  private quickMediaSteps(
+    candidate: PresentableCandidate,
+    job: PresentableJob | null,
+  ):
+    | {
+        steps: Array<{
+          slotKey: string;
+          review: boolean;
+          acknowledgeRights: boolean;
+        }>;
+      }
+    | { blocked: string } {
+    if (!job) return { blocked: 'تعذر التحقق من هدف المرشح.' };
+    const readiness = this.mediaReadiness(candidate, job);
+    if (readiness.ready) return { steps: [] };
+    const steps = new Map<
+      string,
+      { slotKey: string; review: boolean; acknowledgeRights: boolean }
+    >();
+    for (const blocker of readiness.blockers) {
+      const slot = (
+        (candidate.mediaPlan ?? []) as unknown as CandidateMediaSlot[]
+      ).find((entry) => entry.slotKey === blocker.slotKey);
+      if (!slot?.asset?.url || slot.status !== 'resolved')
+        return {
+          blocked:
+            'ما فيه صورة مرفقة للسؤال؛ اختر من المقترحات أو ارفع صورة أول.',
+        };
+      if (slot.visualCheck?.status === 'leaks')
+        return { blocked: 'الصورة المرفقة عليها علامة إنها تكشف الإجابة.' };
+      const step = steps.get(blocker.slotKey) ?? {
+        slotKey: blocker.slotKey,
+        review: false,
+        acknowledgeRights: false,
+      };
+      // Uncleared rights stopped being a blocker on 2026-11-28 (owner): they
+      // are a warning now, so no acknowledgment step is ever needed and a
+      // web-search image no longer has to go to detailed review.
+      if (blocker.code === 'MEDIA_REVIEW_REQUIRED') step.review = true;
+      else return { blocked: `الوسائط تحتاج قرار تفصيلي (${blocker.code}).` };
+      steps.set(blocker.slotKey, step);
+    }
+    return { steps: [...steps.values()] };
+  }
+
+  /**
+   * The overlaps a «مو مكرر» approval would acknowledge, each with the
+   * overlapping question's text. Empty unless every overlap finding is
+   * acknowledgeable evidence — a proven duplicate, a batch duplicate or
+   * unverifiable evidence never offers the button.
+   */
+  private notDuplicateSteps(
+    candidate: PresentableCandidate,
+    overlapTexts: ReadonlyMap<string, OverlapReferenceText>,
+  ): Array<{
+    fingerprint: string;
+    code: string;
+    reasonCode: string | null;
+    reference: { kind: string; id: string };
+    prompt: string | null;
+    answer: string | null;
+  }> {
+    const gate = this.overlapGate(
+      (candidate.findings ?? []) as ScreenFinding[],
+    );
+    if (
+      gate.historicalDuplicates.length ||
+      gate.batchDuplicates.length ||
+      gate.unverifiable.length
+    )
+      return [];
+    return gate.required.map((evidence) => {
+      const text = overlapTexts.get(
+        overlapReferenceKey(evidence.reference.kind, evidence.reference.id),
+      );
+      return {
+        fingerprint: evidence.fingerprint,
+        code: evidence.code,
+        reasonCode: evidence.reasonCode,
+        reference: { kind: evidence.reference.kind, id: evidence.reference.id },
+        prompt: text?.prompt ?? null,
+        answer: text?.answer ?? null,
+      };
+    });
+  }
+
+  /**
+   * Reads the questions acknowledgeable overlap findings point at: ContentItems
+   * for canonical references, candidates for candidate references. Two
+   * queries for any number of candidates.
+   */
+  private async overlapReferenceTexts(
+    candidates: PresentableCandidate[],
+  ): Promise<Map<string, OverlapReferenceText>> {
+    const itemIds = new Set<string>();
+    const candidateIds = new Set<string>();
+    for (const candidate of candidates) {
+      for (const evidence of this.overlapGate(
+        (candidate.findings ?? []) as ScreenFinding[],
+      ).required) {
+        const { kind, id } = evidence.reference;
+        if (kind === 'CANONICAL_READY' || kind === 'CANONICAL_DRAFT')
+          itemIds.add(id);
+        else candidateIds.add(id);
+      }
+    }
+    const texts = new Map<string, OverlapReferenceText>();
+    if (!itemIds.size && !candidateIds.size) return texts;
+    const validItemIds = [...itemIds].filter((id) =>
+      Types.ObjectId.isValid(id),
+    );
+    const [items, siblings] = await Promise.all([
+      validItemIds.length
+        ? this.connection
+            .model<ContentItem>(ContentItem.name)
+            .find({ _id: { $in: validItemIds } })
+            .select({ prompt: 1, answerPayload: 1, status: 1 })
+            .lean()
+            .exec()
+        : Promise.resolve([]),
+      candidateIds.size
+        ? this.candidates
+            .find({ candidateId: { $in: [...candidateIds] } })
+            .select({ candidateId: 1, draft: 1 })
+            .lean()
+            .exec()
+        : Promise.resolve([]),
+    ]);
+    for (const item of items as Array<{
+      _id: unknown;
+      status?: string;
+      prompt?: { ar?: string };
+      answerPayload?: unknown;
+    }>) {
+      const text = {
+        prompt: item.prompt?.ar?.trim() || null,
+        answer: answerLine(item.answerPayload),
+      };
+      for (const kind of ['CANONICAL_READY', 'CANONICAL_DRAFT'])
+        texts.set(overlapReferenceKey(kind, String(item._id)), text);
+    }
+    for (const sibling of siblings as Array<{
+      candidateId: string;
+      draft?: { prompt?: { ar?: string }; answerPayload?: unknown } | null;
+    }>) {
+      const text = {
+        prompt: sibling.draft?.prompt?.ar?.trim() || null,
+        answer: answerLine(sibling.draft?.answerPayload),
+      };
+      for (const kind of ['APPROVED_CANDIDATE', 'BATCH_CANDIDATE'])
+        texts.set(overlapReferenceKey(kind, sibling.candidateId), text);
+    }
+    return texts;
+  }
+
+  private assertQuickReview(
+    candidate: EngineCandidateDocument,
+    job: PresentableJob,
+    options: { overlapAside?: boolean } = {},
+  ) {
+    const reasons = this.quickReviewReasons(candidate, job, null, options);
+    if (reasons.length)
+      throw new ConflictException({
+        code: 'QUICK_REVIEW_INELIGIBLE',
+        message: 'Detailed review is required',
+        reasons,
+      });
   }
 
   private computeReviewEligibility(
     candidate: PresentableCandidate,
     targetResolutionError: string | null = null,
     job: PresentableJob | null = null,
+    overlapTexts: ReadonlyMap<string, OverlapReferenceText> = new Map(),
   ) {
     const reviewRevision = candidate.reviewRevision ?? 0;
     const reviewStatus = candidate.reviewStatus ?? 'pending';
@@ -3838,6 +4625,17 @@ export class ContentEngineReviewService {
     }
 
     const approvalBlockers: string[] = [];
+    if (
+      job?.mechanicKey === 'marhala' &&
+      !isMarhalaDifficulty(
+        (
+          candidate.draft?.mechanicPayload as
+            { marhalaDifficulty?: unknown } | undefined
+        )?.marhalaDifficulty,
+      )
+    ) {
+      approvalBlockers.push('بند الصعوبة ناقص أو غير صالح.');
+    }
     if (published) {
       approvalBlockers.push('تم إنشاء المسودة القانونية لهذا المرشح مسبقًا.');
     }
@@ -3960,7 +4758,51 @@ export class ContentEngineReviewService {
       approvalBlockers,
       draftBlockers,
       mediaReadiness,
-      quickReview: (() => { const reasons = this.quickReviewReasons(candidate, job, targetResolutionError); return { eligible: reasons.length === 0, reasons }; })(),
+      quickReview: (() => {
+        const reasons = this.quickReviewReasons(
+          candidate,
+          job,
+          targetResolutionError,
+        );
+        const media = this.quickMediaSteps(candidate, job);
+        const textReasons = this.quickReviewReasons(
+          candidate,
+          job,
+          targetResolutionError,
+          { mediaAside: true },
+        );
+        const steps = 'steps' in media ? media.steps : [];
+        const eligibleWithMediaSteps =
+          reasons.length > 0 && textReasons.length === 0 && steps.length > 0;
+        // «مو مكرر»: the overlap is acknowledgeable and is the only thing
+        // (besides media steps the UI already takes) between this candidate
+        // and a quick approval. Each step carries the overlapping question, so
+        // the reviewer decides with it in view; without its text, no button.
+        const notDuplicateSteps = this.notDuplicateSteps(
+          candidate,
+          overlapTexts,
+        );
+        const notDuplicateReasons = notDuplicateSteps.length
+          ? this.quickReviewReasons(candidate, job, targetResolutionError, {
+              mediaAside: true,
+              overlapAside: true,
+            })
+          : [];
+        const eligibleWithNotDuplicate =
+          notDuplicateSteps.length > 0 &&
+          notDuplicateSteps.every((step) => step.prompt !== null) &&
+          notDuplicateReasons.length === 0 &&
+          !('blocked' in media);
+        return {
+          eligible: reasons.length === 0,
+          reasons:
+            'blocked' in media ? [...textReasons, media.blocked] : reasons,
+          eligibleWithMediaSteps,
+          mediaSteps: steps,
+          eligibleWithNotDuplicate,
+          notDuplicateSteps,
+        };
+      })(),
     };
   }
 
@@ -3968,6 +4810,7 @@ export class ContentEngineReviewService {
     candidate: PresentableCandidate,
     job?: PresentableJob,
     targetResolutionError: string | null = null,
+    overlapTexts: ReadonlyMap<string, OverlapReferenceText> = new Map(),
   ) {
     return {
       ...candidate,
@@ -3983,6 +4826,7 @@ export class ContentEngineReviewService {
         candidate,
         targetResolutionError,
         job ?? null,
+        overlapTexts,
       ),
       job: job
         ? {

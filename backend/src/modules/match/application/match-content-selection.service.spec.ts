@@ -13,6 +13,8 @@ import {
 } from './content-exposure.service';
 import { isMovingXoPlayableItem } from './moving-xo-content.policy';
 import { ODD_PIECE_LAUNCHER_REQUIREMENTS } from './odd-piece-challenge.launcher';
+import { ClosestChallengeLauncher } from './closest-challenge.launcher';
+import { CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE } from '../../world-content/domain/world-content.types';
 
 const ANIME = 'world-anime';
 const MATCH_ID = 'match-1';
@@ -119,6 +121,7 @@ const select = (
     requirements?: MatchChallengeLaunchRequirements;
     usedContentItemIds?: string[];
     matchId?: string;
+    scopeTurn?: { turnNumber: number; turnsPerScope: number };
   } = {},
 ) => {
   const context = selector(items);
@@ -133,6 +136,7 @@ const select = (
       challengeTypeId: RYO_TYPE,
       requirements: overrides.requirements ?? RYO_REQUIREMENTS,
       usedContentItemIds: overrides.usedContentItemIds ?? [],
+      ...(overrides.scopeTurn ? { scopeTurn: overrides.scopeTurn } : {}),
     }),
   };
 };
@@ -387,6 +391,80 @@ describe('MatchContentSelector', () => {
         select(missingStrata, { requirements: ODD_PIECE_LAUNCHER_REQUIREMENTS })
           .result,
       ).rejects.toThrow();
+    });
+  });
+
+  /**
+   * المرحلة and Moving XO draw one question per turn. Product decision
+   * 2026-12-04, after a playtest that served six Resident Evil questions in a
+   * row: the Scope changes every two turns — one turn per team, so both teams
+   * meet the same Scope — and the Scopes take turns before any repeats.
+   */
+  describe('one-at-a-time draws rotate Scopes every two turns', () => {
+    const ONE: MatchChallengeLaunchRequirements = {
+      ...RYO_REQUIREMENTS,
+      contentItemCount: 1,
+    };
+    const deep = () =>
+      POOL_0.flatMap((scopeId) =>
+        Array.from({ length: 5 }, (_, copy) =>
+          item(`${scopeId}-${copy}`, scopeId),
+        ),
+      );
+    const scopeOf = (id: string) => id.split('-')[0];
+    const play = async (
+      items: FakeItem[],
+      turns: number,
+      used: string[] = [],
+    ) => {
+      const drawn: string[] = [];
+      for (let turnNumber = 1; turnNumber <= turns; turnNumber += 1) {
+        const [chosen] = await select(items, {
+          requirements: ONE,
+          usedContentItemIds: [...used, ...drawn],
+          scopeTurn: { turnNumber, turnsPerScope: 2 },
+        }).result;
+        drawn.push(chosen);
+      }
+      return drawn;
+    };
+
+    it('keeps each pair of turns on one Scope and moves on after it', async () => {
+      const scopes = (await play(deep(), 8)).map(scopeOf);
+
+      for (let pair = 0; pair < 4; pair += 1) {
+        expect(scopes[pair * 2]).toBe(scopes[pair * 2 + 1]);
+      }
+      // Four pairs, four different Scopes: every Scope before any repeats.
+      expect(new Set([0, 2, 4, 6].map((index) => scopes[index])).size).toBe(4);
+    });
+
+    it('starts the second lap in the same Scope order', async () => {
+      const scopes = (await play(deep(), 16)).map(scopeOf);
+
+      expect(scopes.slice(8)).toEqual(scopes.slice(0, 8));
+    });
+
+    it("falls to the next Scope when the turn's Scope has nothing left", async () => {
+      const [first] = await play(deep(), 1);
+      const emptied = deep()
+        .filter((candidate) => candidate.scopeId === scopeOf(first))
+        .map((candidate) => candidate._id);
+      const scopes = (await play(deep(), 2, emptied)).map(scopeOf);
+
+      expect(scopes[0]).not.toBe(scopeOf(first));
+      // Both turns of the pair still share whatever Scope stood in.
+      expect(scopes[1]).toBe(scopes[0]);
+    });
+
+    it('re-picks the same item when a turn is drawn again', async () => {
+      const draw = () =>
+        select(deep(), {
+          requirements: ONE,
+          scopeTurn: { turnNumber: 3, turnsPerScope: 2 },
+        }).result;
+
+      expect(await draw()).toEqual(await draw());
     });
   });
 
@@ -873,5 +951,92 @@ describe('Moving XO usable inventory gate', () => {
     await expect(gate([...usable, ...noise])).rejects.toBeInstanceOf(
       MatchDomainError,
     );
+  });
+});
+
+describe('maxMatchingItems — Closest voice-mimic cap (D-129)', () => {
+  const closestLauncher = new ClosestChallengeLauncher(
+    {} as never,
+    {} as never,
+    {} as never,
+  );
+  const voiceItem = (id: string, scopeId: string): FakeItem =>
+    item(id, scopeId, {
+      answerPayload: { mode: ChallengeAnswerMode.CLOSEST },
+      mechanicPayload: {
+        closestSlider: {
+          mode: 'voice-mimic',
+          min: 0,
+          max: 100,
+          clipKind: 'speech',
+        },
+      },
+    });
+  const numericClosestItem = (id: string, scopeId: string): FakeItem =>
+    item(id, scopeId, {
+      answerPayload: { mode: ChallengeAnswerMode.CLOSEST },
+      mechanicPayload: {
+        closestSlider: {
+          mode: 'numeric-range',
+          min: 0,
+          max: 100,
+          step: 5,
+        },
+      },
+    });
+
+  it('picks at most 1 voice-mimic item and fills the rest with numeric items across any seed', async () => {
+    const pool = [
+      voiceItem('voice-1', 's0'),
+      voiceItem('voice-2', 's1'),
+      voiceItem('voice-3', 's2'),
+      numericClosestItem('num-1', 's0'),
+      numericClosestItem('num-2', 's3'),
+    ];
+
+    for (let index = 0; index < 25; index += 1) {
+      const selected = await select(pool, {
+        matchId: `match-voice-${index}`,
+        requirements: closestLauncher.launchRequirements,
+      }).result;
+
+      expect(selected).toHaveLength(3);
+      expect(new Set(selected).size).toBe(3);
+      const voiceSelected = selected.filter((id) => id.startsWith('voice-'));
+      const numericSelected = selected.filter((id) => id.startsWith('num-'));
+      expect(voiceSelected.length).toBeLessThanOrEqual(
+        CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE,
+      );
+      expect(voiceSelected.length).toBe(1);
+      expect(numericSelected.sort()).toEqual(['num-1', 'num-2']);
+    }
+  });
+
+  it('fails cleanly when non-voice items are insufficient to satisfy the cap', async () => {
+    const pool = [
+      voiceItem('voice-1', 's0'),
+      voiceItem('voice-2', 's1'),
+      voiceItem('voice-3', 's2'),
+      numericClosestItem('num-1', 's3'),
+    ];
+
+    await expect(
+      select(pool, { requirements: closestLauncher.launchRequirements }).result,
+    ).rejects.toMatchObject({
+      response: { code: 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT' },
+    });
+  });
+
+  it('still selects 3 normal Closest items when no voice-mimic items are in the pool', async () => {
+    const pool = [
+      numericClosestItem('num-1', 's0'),
+      numericClosestItem('num-2', 's1'),
+      numericClosestItem('num-3', 's2'),
+    ];
+
+    const selected = await select(pool, {
+      requirements: closestLauncher.launchRequirements,
+    }).result;
+    expect(selected.sort()).toEqual(['num-1', 'num-2', 'num-3']);
   });
 });

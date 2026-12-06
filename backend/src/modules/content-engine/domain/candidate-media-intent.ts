@@ -1,0 +1,239 @@
+/**
+ * What picture a candidate needs, stated by whoever authored it.
+ *
+ * An intent is a request, not an asset: it names a real subject to look for and
+ * what the picture must not give away. It lives in the candidate's authoring
+ * metadata, beside the draft and never inside it — the draft becomes a
+ * `CreateContentItemDto`, and nothing about how an image was chosen belongs in
+ * canonical content.
+ */
+
+export const BOMB_IMAGE_KINDS = [
+  'person',
+  'club-or-brand-mark',
+  'place',
+  'vehicle',
+  'object',
+  'work-or-scene',
+  'other',
+] as const;
+
+export type BombImageKind = (typeof BOMB_IMAGE_KINDS)[number];
+
+import type { PictureSubjectRealm } from './canonical-family.types';
+
+export const FANDOM_WIKI_SUBDOMAIN_PATTERN = /^[a-z0-9][a-z0-9-]*$/i;
+
+/**
+ * Where the picture must come from, copied from the Scope's `pictureSubject`
+ * when the candidate is generated. `in-game` / `in-anime`: a screenshot or
+ * official artwork from inside the named game or anime, never a real-world
+ * photograph, cosplayer, or stat chart. Absent, the picture is a real
+ * photograph, as it always was.
+ */
+export interface MediaIntentPictureSubject {
+  realm: PictureSubjectRealm;
+  /** The game or anime, as players know it: "Call of Duty", "Naruto". */
+  title: string;
+  titleAr?: string;
+  /** Optional Fandom wiki subdomain (e.g. "naruto", "onepiece"). */
+  fandomWiki?: string;
+  /**
+   * The Scope's kinds of subject with no usable picture, with the words that
+   * name them. Carried so the screen can refuse a picture slot about one.
+   */
+  unpicturable?: Array<{ kind: string; terms: string[] }>;
+}
+
+export interface CandidateMediaIntent {
+  /** The media slot this intent is for, as named in `MEDIA_REQUIREMENTS`. */
+  slotKey: string;
+  /** The subject's catalogue name, in Latin script — the phrase to search. */
+  subject: string;
+  subjectAr?: string;
+  kind: BombImageKind;
+  /** What would answer the question if it were readable in the picture. */
+  mustNotShow: string[];
+  /** A description that does not state the answer. */
+  altText?: string;
+  /** Authentic source pictures, in display order, for a flattened composite. */
+  parts?: string[];
+  assemblyInstruction?: string;
+  /** Set for a Scope about a game: the picture is from inside the game. */
+  pictureSubject?: MediaIntentPictureSubject;
+}
+
+/** The realm a stored intent declares, read strictly; anything else is absent. */
+export function pictureSubjectOf(
+  value: unknown,
+): MediaIntentPictureSubject | undefined {
+  const record = value as
+    {
+      realm?: unknown;
+      title?: unknown;
+      titleAr?: unknown;
+      fandomWiki?: unknown;
+    } | null | undefined;
+  if (
+    !record ||
+    typeof record !== 'object' ||
+    (record.realm !== 'in-game' && record.realm !== 'in-anime')
+  )
+    return undefined;
+  const title = typeof record.title === 'string' ? record.title.trim() : '';
+  if (!title) return undefined;
+  const titleAr =
+    typeof record.titleAr === 'string' ? record.titleAr.trim() : '';
+  const rawWiki =
+    typeof record.fandomWiki === 'string'
+      ? record.fandomWiki.trim().toLowerCase()
+      : '';
+  const fandomWiki =
+    rawWiki && FANDOM_WIKI_SUBDOMAIN_PATTERN.test(rawWiki) ? rawWiki : '';
+  const unpicturable = Array.isArray(
+    (record as { unpicturable?: unknown }).unpicturable,
+  )
+    ? ((record as { unpicturable: unknown[] }).unpicturable
+        .map((entry) => {
+          const row = entry as { kind?: unknown; terms?: unknown } | null;
+          const kind = typeof row?.kind === 'string' ? row.kind.trim() : '';
+          const terms = Array.isArray(row?.terms)
+            ? row.terms
+                .filter((term): term is string => typeof term === 'string')
+                .map((term) => term.trim())
+                .filter(Boolean)
+            : [];
+          return kind && terms.length ? { kind, terms } : null;
+        })
+        .filter(Boolean) as Array<{ kind: string; terms: string[] }>)
+    : [];
+  return {
+    realm: record.realm,
+    title,
+    ...(titleAr ? { titleAr } : {}),
+    ...(fandomWiki ? { fandomWiki } : {}),
+    ...(unpicturable.length ? { unpicturable } : {}),
+  };
+}
+
+/**
+ * The barred kind a picture intent or its question names, if any: "perk" for
+ * a subject "Stamin-Up perk, Call of Duty: Black Ops" or a question
+ * «وش اسم هذا البيرك؟». Whole words only, case-blind, so "Perk-a-Cola" and
+ * "perks" match and "Superkick" does not.
+ */
+export function unpicturableKindOf(
+  intent: CandidateMediaIntent | null,
+  prompt = '',
+): string | undefined {
+  const bars = intent?.pictureSubject?.unpicturable ?? [];
+  if (!bars.length) return undefined;
+  const text = [intent?.subject, intent?.subjectAr, prompt]
+    .filter(Boolean)
+    .join(' \n ')
+    .toLowerCase();
+  const escape = (value: string) =>
+    value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const bar of bars) {
+    for (const term of bar.terms) {
+      // \b does not see Arabic letters; bound on anything not a letter/digit.
+      const pattern = new RegExp(
+        `(?:^|[^\\p{L}\\p{N}])(?:ال)?${escape(term.toLowerCase())}(?:s|ات)?(?=$|[^\\p{L}\\p{N}])`,
+        'u',
+      );
+      if (pattern.test(text)) return bar.kind;
+    }
+  }
+  return undefined;
+}
+
+/** Exact original clip requested for a human-supplied audio evidence slot. */
+export interface CandidateAudioIntent {
+  slotKey: string;
+  subject: string;
+  subjectAr?: string;
+  cue: string;
+  sourceContext: string;
+  /**
+   * The Scope's Fandom wiki, copied from its `pictureSubject`: where the
+   * engine looks for this clip's original file to offer the reviewer.
+   */
+  fandomWiki?: string;
+}
+
+export function audioIntentOf(
+  authoring: unknown,
+  slotKey: string,
+): CandidateAudioIntent | null {
+  const intent = (authoring as { audioIntent?: unknown } | null | undefined)
+    ?.audioIntent as Partial<CandidateAudioIntent> | undefined;
+  if (!intent || typeof intent !== 'object' || intent.slotKey !== slotKey)
+    return null;
+  const subject =
+    typeof intent.subject === 'string' ? intent.subject.trim() : '';
+  const cue = typeof intent.cue === 'string' ? intent.cue.trim() : '';
+  const sourceContext =
+    typeof intent.sourceContext === 'string' ? intent.sourceContext.trim() : '';
+  if (!subject || !cue || !sourceContext) return null;
+  return {
+    slotKey,
+    subject,
+    cue,
+    sourceContext,
+    ...(typeof intent.subjectAr === 'string' && intent.subjectAr.trim()
+      ? { subjectAr: intent.subjectAr.trim() }
+      : {}),
+    ...(typeof intent.fandomWiki === 'string' &&
+    FANDOM_WIKI_SUBDOMAIN_PATTERN.test(intent.fandomWiki.trim().toLowerCase())
+      ? { fandomWiki: intent.fandomWiki.trim().toLowerCase() }
+      : {}),
+  };
+}
+
+/** The intent recorded for a slot, if the authoring metadata carries one. */
+export function mediaIntentOf(
+  authoring: unknown,
+  slotKey: string,
+): CandidateMediaIntent | null {
+  const intent = (authoring as { mediaIntent?: unknown } | null | undefined)
+    ?.mediaIntent as Partial<CandidateMediaIntent> | undefined;
+  if (!intent || typeof intent !== 'object') return null;
+  if (intent.slotKey !== slotKey) return null;
+  if (typeof intent.subject !== 'string' || !intent.subject.trim()) return null;
+  return {
+    slotKey,
+    subject: intent.subject.trim(),
+    ...(typeof intent.subjectAr === 'string' && intent.subjectAr.trim()
+      ? { subjectAr: intent.subjectAr.trim() }
+      : {}),
+    kind: (BOMB_IMAGE_KINDS as readonly string[]).includes(String(intent.kind))
+      ? (intent.kind as BombImageKind)
+      : 'other',
+    mustNotShow: Array.isArray(intent.mustNotShow)
+      ? intent.mustNotShow.filter(
+          (entry): entry is string =>
+            typeof entry === 'string' && Boolean(entry.trim()),
+        )
+      : [],
+    ...(typeof intent.altText === 'string' && intent.altText.trim()
+      ? { altText: intent.altText.trim() }
+      : {}),
+    ...(Array.isArray(intent.parts)
+      ? {
+          parts: intent.parts
+            .filter(
+              (part): part is string =>
+                typeof part === 'string' && Boolean(part.trim()),
+            )
+            .map((part) => part.trim()),
+        }
+      : {}),
+    ...(typeof intent.assemblyInstruction === 'string' &&
+    intent.assemblyInstruction.trim()
+      ? { assemblyInstruction: intent.assemblyInstruction.trim() }
+      : {}),
+    ...(pictureSubjectOf(intent.pictureSubject)
+      ? { pictureSubject: pictureSubjectOf(intent.pictureSubject) }
+      : {}),
+  };
+}

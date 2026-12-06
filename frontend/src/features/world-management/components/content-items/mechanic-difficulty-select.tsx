@@ -39,7 +39,7 @@ export function MechanicDifficultySelect({
 }) {
   return (
     <div>
-      <label className="mb-2 block text-sm font-medium" htmlFor={id}>
+      <label className="mb-2 block text-small font-medium" htmlFor={id}>
         صعوبة السؤال <span aria-hidden>*</span>
       </label>
       {/* Controlled from the first render, with "" meaning "nothing chosen yet":
@@ -57,7 +57,7 @@ export function MechanicDifficultySelect({
           ))}
         </SelectContent>
       </Select>
-      <p className="mt-1.5 text-xs text-muted-foreground">{help}</p>
+      <p className="mt-1.5 text-caption text-muted-foreground">{help}</p>
     </div>
   );
 }

@@ -94,7 +94,7 @@ export function WorldMedia({
           {eyebrow && (
             <p
               className={cn(
-                "truncate text-[0.7rem] font-black uppercase tracking-wide",
+                "truncate text-small font-black uppercase tracking-wide",
                 source ? "text-white/75" : "text-muted-foreground",
               )}
             >
@@ -108,10 +108,10 @@ export function WorldMedia({
                 ? "text-white drop-shadow-[0_1px_6px_hsl(219_45%_8%/0.6)]"
                 : "text-foreground",
               variant === "hero"
-                ? "text-2xl sm:text-4xl"
+                ? "text-h3 sm:text-h2"
                 : variant === "strip"
-                  ? "text-lg sm:text-xl"
-                  : "text-xl sm:text-2xl",
+                  ? "text-lead sm:text-h3"
+                  : "text-h3",
             )}
           >
             {name}

@@ -1,5 +1,8 @@
 import {
   CanonicalFamilyCatalog,
+  ClosestSliderMode,
+  FamilyEvidenceType,
+  FamilyImageAcquisition,
   MechanicFitRating,
 } from './canonical-family.types';
 import { ScopeHistoricalCoverageReport } from './historical-coverage.types';
@@ -17,6 +20,23 @@ export interface GenerationSlot {
   familyKey: string;
   /** Human-readable Arabic name from catalog. */
   familyNameAr: string;
+  /**
+   * The family's modality, as the catalogue states it.
+   *
+   * Carried so the media contract can tell a question *about a picture* from
+   * one that merely mentions things. Media slots are declared per mechanic,
+   * and اقرأ خصمك declares none — so an image family drawn through it used to
+   * produce a text card that nothing asked a picture of, and the card passed
+   * review with its question unanswerable.
+   */
+  familyModality?: string;
+  /** Gameplay evidence chosen for this template, independent of answer mode. */
+  evidenceType?: FamilyEvidenceType;
+  /** Image acquisition selected by the family or template. */
+  imageAcquisition?: FamilyImageAcquisition;
+  imagePartCount?: number;
+  /** Closest interaction chosen for this template, independent of evidence. */
+  closestSliderMode?: ClosestSliderMode;
   /** Strategic generation mode. */
   mode: SlotGenerationMode;
   /** Pinned difficulty for this slot. */
@@ -29,6 +49,22 @@ export interface GenerationSlot {
   mechanicFit: MechanicFitRating;
   /** Operational justification for why this family was selected. */
   selectionReason: string;
+  /** The family template this slot must be written in, when it has any. */
+  variantKey?: string;
+  /**
+   * The question this slot's template fixes, when it fixes one.
+   *
+   * Carried on the slot so the screen can hold the written item to the
+   * sentence it was given, without resolving the catalogue a second time.
+   */
+  variantPrompt?: string;
+}
+
+/** What the previous batch for the same target drew, so the next differs. */
+export interface RecentSlotUsage {
+  familyKeys: string[];
+  /** Templates used, per family. */
+  variantKeys: Record<string, string[]>;
 }
 
 /**
@@ -45,6 +81,10 @@ export interface PlannerDiversityConfig {
   softCapDiscount: number;
   /** Maximum fraction of slots a single family may occupy when catalog has >= 3 eligible families (default: 0.50). */
   maxFamilyBatchShare: number;
+  /** Approved items a family may hold per template before it is no longer drawn (default: 6). */
+  familyCapacityPerVariant: number;
+  /** Slots a batch may give to families the previous batch used (default: 1). */
+  maxSlotsFromRecentFamilies: number;
 }
 
 export const DEFAULT_PLANNER_DIVERSITY_CONFIG: Readonly<PlannerDiversityConfig> =
@@ -54,6 +94,8 @@ export const DEFAULT_PLANNER_DIVERSITY_CONFIG: Readonly<PlannerDiversityConfig> 
     softCapThreshold: 50,
     softCapDiscount: 0.25,
     maxFamilyBatchShare: 0.5,
+    familyCapacityPerVariant: 6,
+    maxSlotsFromRecentFamilies: 1,
   };
 
 /**
@@ -81,6 +123,8 @@ export interface SlotAllocationInput {
   config?: Partial<PlannerDiversityConfig>;
   scopeConstraints?: ScopeDiversityConstraint;
   seed?: string;
+  /** The previous batch for this target; absent means nothing to avoid. */
+  recent?: RecentSlotUsage | null;
 }
 
 /**
@@ -113,7 +157,9 @@ export type CreativePlannerErrorCode =
   | 'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC'
   | 'INVALID_ALLOCATION_PARAMETERS'
   | 'SCOPE_CONSTRAINTS_UNSATISFIABLE'
-  | 'HISTORICAL_COVERAGE_INCOMPLETE';
+  | 'HISTORICAL_COVERAGE_INCOMPLETE'
+  /** More questions asked for than the eligible families can hold; details.maxTargetCount says how many fit. */
+  | 'BATCH_EXCEEDS_FAMILY_ROOM';
 
 export class CreativePlannerError extends Error {
   constructor(

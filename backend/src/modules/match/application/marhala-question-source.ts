@@ -18,12 +18,23 @@ import {
   normalizeMarhalaMedia,
 } from '../../world-content/domain/marhala-content.policy';
 import { ContentItemRepository } from '../../world-content/persistence/content-item.repository';
+import { ScopeRepository } from '../../world-content/persistence/scope.repository';
 import { WorldChallengeConfigurationRepository } from '../../world-content/persistence/world-challenge-configuration.repository';
 import { MATCH_CLOCK, MatchClock } from './match-clock';
 import { buildAnswerGuard } from '../../../common/utils/answer-collision-guard.util';
 import { C4_GUARDED_V1 } from '../../../common/utils/answer-matching.util';
-import { isTolerantAnswerMatchingEnabled } from '../../../common/utils/answer-matching-activation';
+import {
+  isAliasExpansionEnabled,
+  isTolerantAnswerMatchingEnabled,
+} from '../../../common/utils/answer-matching-activation';
 import { AnswerGuardCatalogReader } from '../persistence/answer-guard-catalog.reader';
+import { AnswerAliasCatalogReader } from '../persistence/answer-alias-catalog.reader';
+import {
+  aliasesForScope,
+  expandAcceptedAnswers,
+  validateAliasEntry,
+} from '../../world-content/domain/answer-alias.policy';
+import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 
 /**
  * The longest a draw waits for its guard. Past it the question opens without
@@ -45,7 +56,52 @@ import {
   MatchRepository,
 } from '../persistence/match.repository';
 import { ContentExposureService } from './content-exposure.service';
-import { MatchContentSelector } from './match-content-selection.service';
+import {
+  MatchContentSelector,
+  TURNS_PER_SCOPE,
+  seededRandom,
+  shuffle,
+} from './match-content-selection.service';
+import {
+  MultipleChoiceOption,
+  readMultipleChoicePayload,
+} from '../../world-content/domain/multiple-choice-payload';
+import {
+  ChallengeAnswerMode,
+  MARHALA_OPTION_COUNT,
+} from '../../world-content/domain/world-content.constants';
+
+/**
+ * The options in an order only this Match and item produce. Seeded, so a retried
+ * draw shows the same order; done on the server so authored order never leaves it.
+ */
+export function shuffleOptions(
+  options: MultipleChoiceOption[],
+  seed: string,
+): MultipleChoiceOption[] {
+  return shuffle(options, seededRandom(seed));
+}
+
+/**
+ * The options as a client sees them: shuffled, then renamed by position
+ * ('o1'..'o4'), with the correct id renamed the same way. Authored ids are
+ * written by people and tools and can follow a pattern (the correct one always
+ * 'a'); an id by shuffled position carries nothing of the authored order. The
+ * seed keeps the projection stable, so a reconnect or a redraw lines up.
+ */
+export function projectOptions(
+  options: MultipleChoiceOption[],
+  correctOptionId: string,
+  seed: string,
+): { options: MultipleChoiceOption[]; correctOptionId: string } {
+  const shuffled = shuffleOptions(options, seed);
+  const projected = shuffled.map((option, index) => ({
+    ...option,
+    id: `o${index + 1}`,
+  }));
+  const at = shuffled.findIndex((option) => option.id === correctOptionId);
+  return { options: projected, correctOptionId: projected[at].id };
+}
 
 /**
  * Draws "المرحلة" questions, one at a time, when a team has chosen a difficulty.
@@ -76,6 +132,8 @@ export class MarhalaQuestionSourceProvider
     private readonly configurations: WorldChallengeConfigurationRepository,
     @Inject(MATCH_CLOCK) private readonly clock: MatchClock,
     private readonly guardCatalog: AnswerGuardCatalogReader,
+    private readonly aliasCatalog: AnswerAliasCatalogReader,
+    private readonly scopes: ScopeRepository,
   ) {}
 
   onModuleInit(): void {
@@ -132,6 +190,12 @@ export class MarhalaQuestionSourceProvider
         matchId: context.matchId,
       },
       now: this.clock.now(),
+      // Two turns per Scope, then the next one: variety, and both teams meet
+      // the same Scope.
+      scopeTurn: {
+        turnNumber: request.turnNumber,
+        turnsPerScope: TURNS_PER_SCOPE,
+      },
     });
     // The pool said there was one and the selector disagreed. That is a
     // disagreement to retry, not a depletion to act on.
@@ -158,7 +222,11 @@ export class MarhalaQuestionSourceProvider
         : { kind: 'exhausted' };
     }
 
-    const hydrated = await this.hydrate(chosen, request.difficulty);
+    const hydrated = await this.hydrate(
+      chosen,
+      request.difficulty,
+      context.matchId,
+    );
     // An item that cannot be reduced to a playable question is a data defect;
     // the turn stays visibly pending rather than ending the race over it.
     if (!hydrated) return { kind: 'unknown' };
@@ -239,33 +307,78 @@ export class MarhalaQuestionSourceProvider
   }
 
   /**
-   * Attach the question's collision guard, only while typo tolerance is on for
-   * المرحلة. Built now, from the World's live READY catalog, so it reflects the
-   * content as it stands when the question is drawn — new, edited and retired
-   * items included — and is read once per question, never per answer. Any
-   * reason it cannot be built leaves the question without one, which the
-   * matcher treats as exact-only.
+   * Expand reviewed aliases and build the collision guard at draw time. Both
+   * catalogs are World-scoped and read under one budget. Missing or incomplete
+   * reads keep the authored answers; the typo guard is attached only when its
+   * separate server switch is enabled.
    */
   private async withAnswerGuard(
     question: MarhalaRuntimeQuestion,
     worldId: string,
   ): Promise<MarhalaRuntimeQuestion> {
-    if (!isTolerantAnswerMatchingEnabled(MARHALA_MODE_KEY)) return question;
+    const tolerant = isTolerantAnswerMatchingEnabled(MARHALA_MODE_KEY);
+    const aliases = isAliasExpansionEnabled(MARHALA_MODE_KEY);
+    if (!tolerant && !aliases) return question;
+    // Multiple choice is judged by option id: there is no typed answer to guard.
+    if (question.options || !question.acceptedAnswers) return question;
     try {
-      const domain = await withinBudget(
-        this.guardCatalog.readyMatchAnswers(worldId),
+      const reads = await withinBudget(
+        Promise.all([
+          this.guardCatalog.readyMatchAnswers(worldId),
+          aliases
+            ? this.aliasCatalog.forWorld(worldId)
+            : Promise.resolve(undefined),
+        ]),
         ANSWER_GUARD_BUILD_BUDGET_MS,
       );
-      // Over the ceiling, or not back in time: exact-only for this question.
-      if (!domain) return question;
+      // An incomplete collision domain cannot safely expand an answer.
+      if (!reads || !reads[0] || (aliases && !reads[1])) return question;
+      const [domain, entries] = reads;
+      if (entries?.some((entry) => validateAliasEntry(entry).length))
+        return question;
+      const expanded = aliases
+        ? expandAcceptedAnswers(
+            question.acceptedAnswers,
+            // Only the names of this question's Scope: نيفا in another Scope
+            // is another character and must not widen this answer.
+            aliasesForScope(entries ?? [], question.scopeId),
+          )
+        : { expanded: [...question.acceptedAnswers], applied: [] };
+      // Explicit human aliases may include numbers or uppercase abbreviations.
+      // isProtectedAnswer restricts inferred typo tolerance, never this expansion.
+      const authoredKeys = new Set(
+        question.acceptedAnswers.map(normalizeAnswer),
+      );
+      const additions = expanded.expanded.filter(
+        (form) => !authoredKeys.has(normalizeAnswer(form)),
+      );
       const built = buildAnswerGuard({
         itemId: question.contentItemId,
         acceptedAnswers: question.acceptedAnswers,
+        expandedAnswers: additions,
         domain,
+        reviewedEquivalences: entries?.flatMap(
+          (entry) => entry.reviewedEquivalences ?? [],
+        ),
         config: C4_GUARDED_V1,
       });
       if (built.status !== 'ready') return question;
-      return { ...question, answerGuard: built.guard };
+      if (
+        aliases &&
+        built.reviewPairs.some((pair) => pair.answer === pair.otherAnswer)
+      )
+        this.logger.warn({
+          event: 'marhala_answer_alias_review_pairs',
+          contentItemId: question.contentItemId,
+          pairs: built.reviewPairs.filter(
+            (pair) => pair.answer === pair.otherAnswer,
+          ),
+        });
+      return {
+        ...question,
+        acceptedAnswers: [...built.acceptedAnswers],
+        ...(tolerant ? { answerGuard: built.guard } : {}),
+      };
     } catch (error) {
       // A guard is an allowance, never a requirement: without one the question
       // is still played, exactly.
@@ -282,21 +395,63 @@ export class MarhalaQuestionSourceProvider
   private async hydrate(
     contentItemId: string,
     difficulty: MarhalaDifficulty,
+    matchId: string,
   ): Promise<MarhalaRuntimeQuestion | undefined> {
     const item = await this.items.findById(contentItemId);
     if (!item) return undefined;
+    if (
+      (item.answerPayload as { mode?: string } | undefined)?.mode ===
+      ChallengeAnswerMode.MULTIPLE_CHOICE
+    ) {
+      const choices = readMultipleChoicePayload(item.answerPayload, {
+        exactCount: MARHALA_OPTION_COUNT,
+      });
+      if (!choices.ok) return undefined;
+      const media = normalizeMarhalaMedia(item.media);
+      const scopeName = await this.scopeNameOf(String(item.scopeId));
+      return {
+        contentItemId,
+        scopeId: String(item.scopeId),
+        ...(scopeName ? { scopeName } : {}),
+        difficulty,
+        prompt: item.prompt,
+        ...(media.type !== 'none' ? { media } : {}),
+        // Shuffled and renamed by position: neither authored order nor
+        // authored ids reach a client.
+        ...projectOptions(
+          choices.options,
+          choices.correctOptionId,
+          `${matchId}:${contentItemId}:options`,
+        ),
+      };
+    }
     const accepted = (item.answerPayload as { acceptedAnswers?: string[] })
       .acceptedAnswers;
     if (!accepted?.length) return undefined;
     const media = normalizeMarhalaMedia(item.media);
+    const scopeName = await this.scopeNameOf(String(item.scopeId));
     return {
       contentItemId,
       scopeId: String(item.scopeId),
+      // The badge's name travels with the question: it is drawn after launch,
+      // when the launch-time Scope naming has long run.
+      ...(scopeName ? { scopeName } : {}),
       difficulty,
       prompt: item.prompt,
       ...(media.type !== 'none' ? { media } : {}),
       acceptedAnswers: accepted,
     };
+  }
+
+  /** A Scope's public name, or nothing: a missing name costs a badge, never a turn. */
+  private async scopeNameOf(scopeId: string): Promise<string | undefined> {
+    try {
+      const scope = await this.scopes.findById(scopeId);
+      const name = scope?.name ? String(scope.name).trim() : '';
+      return name || undefined;
+    } catch {
+      return undefined;
+    }
   }
 
   /** The Match, the occurrence and the owner this runtime belongs to. */

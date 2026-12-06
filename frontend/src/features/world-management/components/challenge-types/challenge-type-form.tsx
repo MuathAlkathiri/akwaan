@@ -1,8 +1,8 @@
 "use client";
 
+import { EntityFormSubmit, useEntityFormId } from "../shared/entity-form-dialog";
 import { useEffect, useState } from "react";
 
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -73,6 +73,7 @@ export function ChallengeTypeForm({
   challengeType,
   onSuccess,
 }: ChallengeTypeFormProps) {
+  const formId = useEntityFormId();
   const metadata = useWorldContentMetadata();
   const [assetFile, setAssetFile] = useState<File | null>(null);
   const [name, setName] = useState(challengeType?.name ?? "");
@@ -182,9 +183,9 @@ export function ChallengeTypeForm({
   };
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form id={formId} onSubmit={onSubmit} className="space-y-4">
       <div>
-        <label className="mb-2 block text-sm font-medium">اسم المكانيكا</label>
+        <label className="mb-2 block text-small font-medium">اسم المكانيكا</label>
         <Input
           value={name}
           placeholder="مثال: اقرأ خصمك"
@@ -193,13 +194,13 @@ export function ChallengeTypeForm({
             slugField.onNameChange(event.target.value);
           }}
         />
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="mt-1 text-caption text-muted-foreground">
           هذا اسم داخلي. الاسم الذي يراه اللاعب يُحدد لكل عالم على حدة.
         </p>
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium">الوصف</label>
+        <label className="mb-2 block text-small font-medium">الوصف</label>
         <Textarea
           value={description}
           onChange={(event) => setDescription(event.target.value)}
@@ -208,7 +209,7 @@ export function ChallengeTypeForm({
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-sm font-medium">العائلة</label>
+          <label className="mb-1.5 block text-small font-medium">العائلة</label>
           <Select
             value={family}
             onValueChange={onFamilyChange}
@@ -225,7 +226,7 @@ export function ChallengeTypeForm({
               ))}
             </SelectContent>
           </Select>
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1 text-caption text-muted-foreground">
             {familyMeta?.mustBeExclusive
               ? "مكانيكا التوقيع حصرية لعالم واحد فقط، وتحدد إيقاعها بنفسها."
               : `ميزانية الإيقاع لهذه العائلة: ${familyMeta?.defaultTimerSeconds ?? "—"} ثانية لكل فقرة.`}
@@ -233,7 +234,7 @@ export function ChallengeTypeForm({
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm font-medium">
+          <label className="mb-1.5 block text-small font-medium">
             نمط الإجابة
           </label>
           <Select
@@ -255,7 +256,7 @@ export function ChallengeTypeForm({
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm font-medium">
+          <label className="mb-1.5 block text-small font-medium">
             بنية الفقرات
           </label>
           <Select
@@ -279,7 +280,7 @@ export function ChallengeTypeForm({
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm font-medium">
+          <label className="mb-1.5 block text-small font-medium">
             طريقة احتساب النقاط
           </label>
           {scoringRules.length > 1 ? (
@@ -296,13 +297,13 @@ export function ChallengeTypeForm({
               </SelectContent>
             </Select>
           ) : (
-            <div className="rounded-lg border bg-muted/30 px-3 py-2.5 text-sm font-medium">
+            <div className="rounded-lg border bg-muted/30 px-3 py-2.5 text-small font-medium">
               {scoringRuleId
                 ? scoringRuleLabel(scoringRuleId)
                 : "يتم اختيار طريقة الاحتساب تلقائيًا حسب العائلة"}
             </div>
           )}
-          <p className="mt-1 text-xs leading-5 text-muted-foreground">
+          <p className="mt-1 text-caption leading-ui text-muted-foreground">
             {scoringRuleId
               ? scoringRuleDescription(scoringRuleId)
               : "اختر عائلة التحدي وسيحدد النظام طريقة احتساب النقاط المناسبة."}
@@ -336,7 +337,7 @@ export function ChallengeTypeForm({
       />
 
       {runtimeOwned && (
-        <p className="text-xs text-muted-foreground">
+        <p className="text-caption text-muted-foreground">
           العائلة ونمط الإجابة والبنية وقاعدة نقاط المباراة والمعرّف مرتبطة
           بتنفيذ التشغيل ولا يمكن تعديلها يدويًا.
         </p>
@@ -345,13 +346,13 @@ export function ChallengeTypeForm({
 
       <FormIssueList error={formSubmit.error} issues={formSubmit.issues} />
 
-      <Button type="submit" disabled={formSubmit.isPending} className="w-full">
+      <EntityFormSubmit disabled={formSubmit.isPending}>
         {formSubmit.isPending
           ? "جاري الحفظ..."
           : challengeType
             ? "حفظ المكانيكا"
             : "إضافة مكانيكا"}
-      </Button>
+      </EntityFormSubmit>
     </form>
   );
 }

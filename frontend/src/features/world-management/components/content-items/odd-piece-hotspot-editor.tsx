@@ -136,14 +136,14 @@ export function OddPieceHotspotEditor({
       </div>
 
       {!imageUrl ? (
-        <div className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
+        <div className="rounded-lg border border-dashed p-6 text-center text-small text-muted-foreground">
           ارفع الصورة المعدّلة قبل رسم منطقة الإجابة.
         </div>
       ) : (
         <div
           ref={frameRef}
           className={`relative mx-auto w-full max-w-3xl overflow-hidden rounded-xl border bg-muted ${
-            imageError ? "border-destructive" : ""
+            imageError ? "border-brand-navy" : ""
           }`}
           data-testid="odd-piece-hotspot-frame"
           style={{
@@ -239,7 +239,7 @@ export function OddPieceHotspotEditor({
             </svg>
           )}
           {imageError && (
-            <div className="absolute inset-0 grid place-items-center bg-background/90 p-4 text-center text-sm text-destructive">
+            <div className="absolute inset-0 grid place-items-center bg-background/90 p-4 text-center text-small text-foreground">
               تعذر تحميل الصورة؛ لم يتم إنشاء أي نقطة.
             </div>
           )}
@@ -248,22 +248,22 @@ export function OddPieceHotspotEditor({
 
       {testPoint && (
         <div
-          className={`flex items-center gap-2 rounded-lg border p-2 text-sm ${
+          className={`flex items-center gap-2 rounded-lg border p-2 text-small ${
             testAccepted
-              ? "border-emerald-500/40 bg-emerald-500/10"
-              : "border-destructive/40 bg-destructive/10"
+              ? "border-brand-navy bg-brand-mint/40"
+              : "border-brand-navy bg-destructive-subtle"
           }`}
           data-testid="odd-piece-hotspot-test-result"
         >
           {testAccepted ? (
-            <Check className="size-4 text-emerald-600" aria-hidden />
+            <Check className="size-4 text-brand-navy" aria-hidden />
           ) : (
-            <X className="size-4 text-destructive" aria-hidden />
+            <X className="size-4 text-foreground" aria-hidden />
           )}
           {testAccepted
             ? "النقرة مقبولة داخل منطقة الإجابة."
             : "النقرة مرفوضة."}
-          <span className="ms-auto font-mono text-xs" dir="ltr">
+          <span className="ms-auto font-mono text-caption" dir="ltr">
             {testPoint.x.toFixed(3)}, {testPoint.y.toFixed(3)}
           </span>
         </div>
@@ -276,7 +276,7 @@ export function OddPieceHotspotEditor({
             className="flex items-end gap-2 rounded-lg border p-2"
             data-testid={`odd-piece-hotspot-point-${index + 1}`}
           >
-            <label className="flex-1 space-y-1 text-xs">
+            <label className="flex-1 space-y-1 text-caption">
               <span>س{index + 1} — X</span>
               <Input
                 type="number"
@@ -298,7 +298,7 @@ export function OddPieceHotspotEditor({
                 }}
               />
             </label>
-            <label className="flex-1 space-y-1 text-xs">
+            <label className="flex-1 space-y-1 text-caption">
               <span>Y</span>
               <Input
                 type="number"
@@ -340,7 +340,7 @@ export function OddPieceHotspotEditor({
       </div>
 
       {!!polygonProblems.length && (
-        <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-2 text-xs text-amber-900 dark:text-amber-200">
+        <div className="rounded-lg bg-brand-gold-tint p-2 text-caption text-brand-bronze">
           <div className="flex items-center gap-1 font-semibold">
             <HelpCircle className="size-3.5" aria-hidden />
             المنطقة غير صالحة للحفظ
@@ -353,9 +353,9 @@ export function OddPieceHotspotEditor({
         </div>
       )}
       {!!toleranceProblems.length && (
-        <p className="text-xs text-destructive">{toleranceProblems[0]}</p>
+        <p className="text-caption text-foreground">{toleranceProblems[0]}</p>
       )}
-      <p className="text-xs text-muted-foreground">
+      <p className="text-caption text-muted-foreground">
         الإحداثيات تُحفظ كنسب من الصورة (0 إلى 1)، لذلك تبقى صحيحة مع التكبير
         والهواتف المختلفة. الأخضر هو المنطقة، والحد البرتقالي يوضح التسامح
         الفعلي.

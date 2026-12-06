@@ -60,3 +60,310 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
 ## Ambiguity Traps & Transliteration
 - Kratos's title: شبح سبارتا (Ghost of Sparta).
 - Weapons: سيوف الفوضى (Blades of Chaos), فأس ليفياثان (Leviathan Axe), رمح دروبنير (Draupnir Spear).
+
+## Machine-Readable Family Catalog
+
+هذه العوائل والزوايا من تصميم عوائل فيديو قيمز المعتمد بتاريخ 2026-12-02. كل عائلة هنا ملك لهذا السكوب؛ المشتركة مكررة في سكوباتها المقصودة. `status: paused` يعني أن زاوية الوسائط معتمدة تصميميًا وتنتظر أصلًا مرخّصًا ومسار عرض صالحًا، ولا تُعرض للمولد حاليًا. عوائل الأرقام غير المعلّقة مؤهلة لمين أقرب بعد تثبيت الجزء/الإصدار والتوثيق. لا توجد عوائل اقرأ خصمك معتمدة في هذا التصميم.
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "video-games.god-of-war",
+  "pictureSubject": {
+    "realm": "in-game",
+    "title": "God of War",
+    "titleAr": "إله الحرب",
+    "example": "Mount Olympus, God of War III",
+    "realWorldExample": "Mount Olympus in Greece"
+  },
+  "families": [
+    {
+      "familyKey": "place-and-map",
+      "name": "اعرف المكان والخريطة",
+      "description": "لقطة من داخل اللعبة لمعلم محدد يُعرف به المكان (معبد Tyr، Lake of Nine مع Jörmungandr، شجرة Alfheim المضيئة، جسر Helheim، جبل Olympus) من جزء محدد؛ تحديد اسم المكان. موضوع الصورة هو المعلم نفسه لا اسم العالم، ولا لقطة خريطة أو قائمة أو نص يكتب الاسم على الشاشة.",
+      "playerSolve": "لقطة لمعلم محدد داخل اللعبة؛ تحديد اسم المكان أو العالم الذي فيه",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "LIMITED",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ],
+      "pausedReason": "دفعتا staging 6b12f9e8 و6b130b55 (2026-12-04): سؤال واحد صالح من 13. Brave يجد خرائط يكتب عليها اسم العالم فتُرفض، أو لقطات لا تُظهر المكان (قتال Baldur، جذع شجرة). تعود مع صور مرفوعة يدويًا أو من مكتبة الصور لمعالم محددة."
+    },
+    {
+      "familyKey": "recognize-sound",
+      "name": "اعرف الصوت",
+      "description": "صوت شخصية أو زعيم مميز من مقطع قصير",
+      "playerSolve": "صوت شخصية أو زعيم مميز من مقطع قصير",
+      "modality": "audio",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "GOOD",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "paused",
+      "pausedReason": "فحص ويكي قود أوف وور (2026-12-06): كل الويكي فيه 15 ملف صوت بس، ما تكفي عائلة. تنتظر مصدر صوت أوسع. القنبلة تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
+      "pausedFor": [
+        "read-your-opponent"
+      ],
+      "evidenceType": "audio"
+    },
+    {
+      "familyKey": "visual-recognition",
+      "name": "التعرف البصري على الشخصية والقدرة والعنصر",
+      "description": "صورة سلاح أو أداة أو Relic؛ تحديد الاسم",
+      "playerSolve": "صورة سلاح أو أداة أو Relic؛ تحديد الاسم",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "LIMITED",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "gameplay-numbers",
+      "name": "أرقام اللعب وخصائصه",
+      "description": "عدد مقتنيات أو غربان/صناديق أو تروفيات داخل جزء محدد، يقدّره اللاعب على منزلق رقمي؛ الرقم من بيانات موثقة.",
+      "playerSolve": "عدد مقتنيات أو غربان/صناديق أو أرقام رحلة داخل جزء/منطقة محددة",
+      "modality": "numeric",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "GOOD",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "closestSliderMode": "numeric-range",
+      "variants": [
+        {
+          "key": "edition-total",
+          "name": "عدد في جزء محدد",
+          "brief": "المحرك يختار السجل (مجموع مقتنيات في God of War (2018) أو God of War Ragnarök، أو عدد تروفيات جزء محدد) والرقم من البيانات الموثقة؛ صِغ السؤال فقط: اذكر اسم العنصر بالحروف اللاتينية كما هو، واسم الجزء كاملًا (God of War (2018) لا God of War وحدها)، ولا تذكر أي رقم."
+        },
+        {
+          "key": "collectible-in-region",
+          "name": "عدد في منطقة",
+          "brief": "المحرك يختار السجل (عدد مقتنيات في منطقة من God of War (2018)) والرقم من البيانات الموثقة؛ صِغ السؤال فقط: اذكر العنصر والمنطقة بالحروف اللاتينية واسم الجزء كاملًا.",
+          "status": "paused",
+          "pausedReason": "قيم المناطق في الغالب بين 1 و7 فلا تعطي منزلقًا من عشرة مواضع على الأقل، والسجل لا يملك مرشحًا لقيمة دنيا داخل المقياس؛ ستة سجلات فقط قيمتها 8 فأكثر (Midgard كاملًا وArtifacts في The River Pass)."
+        },
+        {
+          "key": "release-year",
+          "name": "سنة الإصدار",
+          "brief": "المحرك يختار الجزء وسنة إصداره من البيانات الموثقة؛ صِغ السؤال فقط: اذكر اسم الجزء كاملًا.",
+          "status": "paused",
+          "pausedReason": "منزلق المحرك للسنة يمتد من مئات إلى آلاف (لا منزلق سنوات في السجل)، واسما God of War (2005) وGod of War (2018) يحملان الجواب نفسه؛ ثمانية سجلات فقط."
+        }
+      ],
+      "pausedFor": [
+        "read-your-opponent"
+      ],
+      "status": "active"
+    },
+    {
+      "familyKey": "runic-attacks",
+      "name": "هجمات الرون والسحر",
+      "description": "فيديو قصير لهجمة حقيقية؛ تحديد اسم الهجمة؛ صورة أيقونة Rune/قدرة؛ تحديد اسمها",
+      "playerSolve": "فيديو قصير لهجمة حقيقية؛ تحديد اسم الهجمة",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "LIMITED",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "video",
+          "name": "فيديو الهجمة",
+          "brief": "فيديو قصير لهجمة حقيقية؛ تحديد اسم الهجمة",
+          "status": "paused",
+          "pausedReason": "فيديو؛ مسار العرض غير متحقق"
+        },
+        {
+          "key": "icon",
+          "name": "أيقونة الهجمة",
+          "brief": "صورة أيقونة Rune/قدرة؛ تحديد اسمها"
+        }
+      ],
+      "status": "paused",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ],
+      "pausedReason": "دفعة staging 6b130b55 (2026-12-04): الموديل اخترع أسماء الهجمات (Lightning Strike، Wind Vortex، Frost Nova…) ولم تُوجد أيقونة واحدة. تعود بعد قائمة موثّقة لأسماء Runic Attacks الحقيقية لكل جزء مع أيقوناتها (Data)."
+    },
+    {
+      "familyKey": "hidden-boss",
+      "name": "الزعيم المخفي",
+      "description": "صورة زعيم مع حجب الاسم؛ تحديد الزعيم؛ صورة ساحة قتال مميزة خالية؛ تحديد الزعيم المرتبط بها",
+      "playerSolve": "صورة زعيم مع حجب الاسم؛ تحديد الزعيم",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "LIMITED",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "portrait",
+          "name": "صورة الزعيم",
+          "brief": "صورة زعيم مع حجب الاسم؛ تحديد الزعيم"
+        },
+        {
+          "key": "arena",
+          "name": "ساحة القتال",
+          "brief": "صورة ساحة قتال مميزة خالية؛ تحديد الزعيم المرتبط بها",
+          "status": "paused",
+          "pausedReason": "صفر صور في دفعة staging 6b12f9e8: ساحات القتال الخالية لا تُوجد عبر Brave. تعود مع صور مرفوعة."
+        }
+      ],
+      "status": "active",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "pausedFor": [
+        "marhala",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "required-weapon",
+      "name": "وش السلاح المطلوب؟",
+      "description": "صورة عائق لا يُتجاوز إلا بسلاح/أداة معينة؛ تحديدها؛ صورة تفاعل بيئي يتطلب أداة معينة؛ تحديد الأداة",
+      "playerSolve": "صورة عائق لا يُتجاوز إلا بسلاح/أداة معينة؛ تحديدها",
+      "modality": "image",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "obstacle",
+          "name": "العائق",
+          "brief": "صورة عائق لا يُتجاوز إلا بسلاح/أداة معينة؛ تحديدها"
+        },
+        {
+          "key": "environment",
+          "name": "التفاعل البيئي",
+          "brief": "صورة تفاعل بيئي يتطلب أداة معينة؛ تحديد الأداة"
+        }
+      ],
+      "status": "active",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "capacity": 10,
+      "pausedFor": [
+        "marhala",
+        "bomb"
+      ]
+    },
+    {
+      "familyKey": "order-position",
+      "name": "موضعه في التسلسل",
+      "description": "موضع شي من قود أوف وور على خط زمني بين مرساتين معروفتين، بدون أي أرقام أو سنوات في السؤال. الجزء أو الحدث: وين يقع بين جزأين على خط الإصدار، أو على خط قصة كريتوس. ممنوع القوائم الصغيرة (أقل من 8 عناصر بين المرساتين) وممنوع صياغة «قبل/بعد مباشرة» (D-134).",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط ثم قدّر وين يقع المطلوب بينهما.",
+      "modality": "position-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "release",
+          "name": "بين إصدارين",
+          "brief": "موضع جزء (منها أجزاء الجوال والـPSP) بين جزأين متباعدين في الإصدار",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "story",
+          "name": "على خط القصة",
+          "brief": "موضع جزء أو حدث كبير في قصة كريتوس بين بدايتها (Ascension) ونهايتها (Valhalla)",
+          "closestSliderMode": "between-anchors"
+        }
+      ],
+      "capacity": 40
+    },
+    {
+      "familyKey": "character-colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض لقطة أصلية من قود أوف وور فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون ثابت ومعروف (مثل وشم كريتوس الأحمر، أو فأس Leviathan الأزرق المثلّج، أو نار Blades of Chaos). ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي).",
+      "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "signature",
+          "name": "لون مميز",
+          "brief": "لون سلاح أو وشم أو درع معروف في الصورة",
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 30,
+      "imageAcquisition": "retrieve"
+    }
+  ]
+}
+```

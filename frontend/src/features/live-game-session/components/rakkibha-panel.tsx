@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ChallengeCountdown } from "../match/components/challenge-countdown";
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import { runtimeScopeName } from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useLiveSessionClock } from "../hooks/live-session-clock-context";
 import { useLiveSession } from "../hooks/live-session-context";
@@ -17,12 +18,19 @@ import {
   remainingRaceSeconds,
   type RakkibhaMedia,
 } from "../match/rakkibha.presentation";
+import { getMediaUrl } from "@/lib/api/media-url";
 
 function MediaView({ media }: { media: RakkibhaMedia }) {
   if (media.type === "image")
     return <MarhalaQuestionImage url={media.url} altText={media.altText} />;
   if (media.type === "audio") return <MarhalaQuestionAudio url={media.url} />;
-  return <video controls src={media.url} className="w-full rounded-lg" />;
+  return (
+    <video
+      controls
+      src={getMediaUrl(media.url)}
+      className="w-full rounded-lg"
+    />
+  );
 }
 
 export function RakkibhaPanel({
@@ -101,6 +109,7 @@ export function RakkibhaPanel({
   return (
     <ChallengeFrame
       compact
+      scope={runtimeScopeName(runtime)}
       title={`اللغز ${Number(state.puzzlePosition ?? 1)} من ${puzzleCount}`}
       progressValue={((mine?.solved ?? 0) / puzzleCount) * 100}
       aside={<ChallengeCountdown remainingMs={raceSeconds * 1000} />}
@@ -111,7 +120,7 @@ export function RakkibhaPanel({
         dir="rtl"
         data-testid="rakkibha-phone-controller"
       >
-        <p className="shrink-0 text-center text-sm font-bold text-muted-foreground">
+        <p className="shrink-0 text-center text-small font-bold text-muted-foreground">
           {String(state.instruction ?? "")}
         </p>
         {reference && (
@@ -133,7 +142,7 @@ export function RakkibhaPanel({
             data-testid="rakkibha-candidates"
             className="flex min-h-0 flex-1 flex-col gap-3"
           >
-            <p className="shrink-0 text-center text-sm font-black">
+            <p className="shrink-0 text-center text-small font-black">
               قطعك الخاصة — اختر المطابقة
             </p>
             {/* One column on a phone, and rows that actually fill the height.
@@ -162,7 +171,7 @@ export function RakkibhaPanel({
                 >
                   <MediaView media={candidate.media} />
                   {candidate.content && (
-                    <p className="mt-2 text-sm font-bold">
+                    <p className="mt-2 text-small font-bold">
                       {candidate.content}
                     </p>
                   )}
@@ -195,7 +204,7 @@ export function RakkibhaPanel({
         {lockSeconds > 0 && (
           <p
             role="alert"
-            className="shrink-0 rounded-lg bg-destructive/10 p-3 text-center font-bold text-destructive"
+            className="shrink-0 rounded-lg bg-destructive-subtle p-3 text-center font-bold text-foreground"
           >
             اختيار غير صحيح — حاولوا بعد {lockSeconds}
           </p>

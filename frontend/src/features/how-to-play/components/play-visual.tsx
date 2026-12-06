@@ -43,7 +43,7 @@ export function PlayVisual() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none mx-auto w-full max-w-md select-none"
+      className="pointer-events-none mx-auto w-full max-w-sm select-none"
     >
       <SharedScreenFrame stand={false}>
         <div dir="rtl" className="space-y-3 p-3 sm:p-4">
@@ -54,10 +54,10 @@ export function PlayVisual() {
                 <Icon className="size-3.5" aria-hidden />
               </span>
               <span className="min-w-0">
-                <span className="block truncate text-sm font-black leading-tight text-foreground">
+                <span className="block truncate text-small font-black leading-heading text-foreground">
                   {COMBO_CHALLENGE_NAME}
                 </span>
-                <span className="block text-[0.6rem] font-bold leading-tight text-selected">
+                <span className="block text-[0.6rem] font-bold leading-heading text-selected">
                   قيد اللعب
                 </span>
               </span>

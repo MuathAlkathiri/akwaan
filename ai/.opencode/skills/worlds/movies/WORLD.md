@@ -38,7 +38,17 @@ Avoid breaking the core experience of movies.
   or identity reveals through prompts, clues, or metadata.
 - Presentation: cinematic input framing, film-score sound profile, and
   scene-reveal motion.
-- Signature mechanic: unassigned; the World is not launch-ready.
+- Signature mechanic: `laqatha` (القطها) — exclusive to this World and never on
+  another World's board.
+  Approved 2026-08-29 (§16.5). This **supersedes** the earlier Movies Signature
+  «One Clue / بدليل واحد», which §16.2 still lists: the `one-clue` mechanic and
+  its catalog still exist but are no longer the forward Signature. The name is
+  القطها — not لقطها, not لقّطها. Implemented and verified in source; its
+  ChallengeType is not provisioned in the Production database.
+- Board composition (roadmap §3.1, authoritative): four slots — this World's
+  Signature plus the Shared Core, `read-your-opponent` (اقرأ خصمك),
+  `closest` (مين أقرب) and `bomb` (القنبلة). The composition is the invariant,
+  not the slot numbers; nothing may key on a slot number.
 
 This World supplies presentation context only.
 

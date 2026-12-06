@@ -7,10 +7,28 @@ import { abortActiveChallenge } from "@/features/match-setup";
 import { occurrenceLabel } from "@/features/match-setup";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { MatchGameplayRenderer } from "../match-stage-router";
+import { ChallengeContextStrip } from "./challenge-context-strip";
+import { ChallengeStripSlotContext } from "./challenge-frame";
 import { QuestionBackdrop } from "./question-backdrop";
-import { slotLabels, teamName } from "../presentation";
 import { localizeMatchError } from "../errors/match-errors";
-import type { MatchActor, MatchTeamStanding } from "../types";
+import type { MatchActor } from "../types";
+
+/**
+ * Challenges that draw the approved context strip themselves, each with its own
+ * turn chip in its own panel. The Match-wide «دور …» band would only say it
+ * twice, a whole row higher up, on a screen that needs that row back.
+ */
+export const SELF_FRAMED_MODES: ReadonlySet<string> = new Set([
+  "marhala",
+  "moving-xo",
+  "top-5",
+  "bomb",
+  "combo",
+  "odd-piece",
+  "ekshifni",
+  "la-tahriqha",
+  "first-note",
+]);
 
 /**
  * A challenge in progress.
@@ -46,6 +64,8 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
       setAborting(false);
     }
   }, [aborting, adoptSnapshot, resync, snapshot]);
+  // A state, not a ref: the frame below must re-render once the slot exists.
+  const [stripSlot, setStripSlot] = useState<HTMLElement | null>(null);
   const match = snapshot?.match;
   if (!snapshot || !match) return null;
 
@@ -57,13 +77,6 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
           candidate.slotKey === current.slotKey,
       )
     : undefined;
-  const standings: MatchTeamStanding[] =
-    match.standings ??
-    match.scoring.matchTotals.map((score) => ({
-      ...score,
-      name: teamName(snapshot, score.teamId),
-    }));
-
   // A phone already carries its challenge and team identity in the mobile shell's
   // own header, and the two-team scoreboard belongs to the screen the whole room
   // is looking at. Repeating it here is what made a controller feel like a small
@@ -74,63 +87,58 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
   // its own private controls in a shell of its own; wallpapering a handset would
   // spend bandwidth and attention on something nobody is looking at.
   const backdropUrl = phone ? undefined : current?.questionBackdropUrl;
+  // These challenges draw the approved context strip themselves, with their
+  // own turn chip in it; the score already sits in the Match header above.
+  const selfFramed = SELF_FRAMED_MODES.has(snapshot.gameplay?.mode.key ?? "");
 
   return (
     <div
       className={
         phone
-          ? "flex min-h-0 flex-1 flex-col"
-          : `stage-center space-y-4${backdropUrl ? " relative isolate" : ""}`
+          ? "relative flex min-h-0 flex-1 flex-col"
+          : `stage-center relative flex flex-col gap-[18px]${backdropUrl ? " isolate" : ""}`
       }
       data-testid="unified-challenge"
       data-challenge-surface={phone ? "phone" : "screen"}
     >
       {backdropUrl && <QuestionBackdrop url={backdropUrl} />}
-      {!phone && (
-      <header className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius)] border border-border bg-card p-4">
-        <div className="min-w-0">
-          {current && (
-            <p className="text-xs font-black text-primary">
-              {occurrenceLabel(current.occurrenceIndex)}
-              {position?.worldName ? ` · ${position.worldName}` : ""}
-              {` · ${slotLabels[current.slotKey]}`}
-            </p>
-          )}
-          <h1 className="mt-0.5 truncate text-xl font-black text-foreground">
-            {position?.challengeName ?? "جارٍ استعادة التحدي"}
-          </h1>
-        </div>
-        <ul className="flex list-none flex-wrap items-center gap-4">
-          {standings.map((team) => (
-            <li key={team.teamId} className="text-center">
-              <p className="text-xs font-bold text-muted-foreground">{team.name}</p>
-              <p className="text-2xl font-black akwaan-numeral text-foreground">
-                {team.displayTotal}
-              </p>
-              {current?.doubledTeamIds?.includes(team.teamId) && (
-                <p className="text-xs font-black text-warning">فعّل الدبل ×2</p>
-              )}
-            </li>
-          ))}
-        </ul>
-      </header>
+      {!phone && !selfFramed && (
+        <ChallengeContextStrip
+          {...(current
+            ? {
+                eyebrow: [
+                  occurrenceLabel(current.occurrenceIndex),
+                  position?.worldName,
+                ]
+                  .filter(Boolean)
+                  .join(" · "),
+              }
+            : {})}
+          title={position?.challengeName ?? "نرجّع التحدي…"}
+          // The mechanic's own progress («السؤال 1 من 3» and its dashes) is
+          // portalled in here by the frame it renders below.
+          aside={<div ref={setStripSlot} data-testid="challenge-strip-slot" />}
+        />
       )}
 
       {snapshot.gameplay ? (
-        <MatchGameplayRenderer actor={actor} />
+        <ChallengeStripSlotContext.Provider value={phone ? null : stripSlot}>
+          <MatchGameplayRenderer actor={actor} />
+        </ChallengeStripSlotContext.Provider>
       ) : (
         <section
           data-testid="challenge-restoring"
           className="flex flex-col items-center gap-3 rounded-[var(--radius)] border border-border bg-card p-10 text-center"
         >
-          <RefreshCw className="size-6 animate-spin text-disabled-foreground" aria-hidden />
-          <p className="text-sm text-muted-foreground">
-            جارٍ استعادة التحدي…
-          </p>
+          <RefreshCw
+            className="size-6 animate-spin text-disabled-foreground"
+            aria-hidden
+          />
+          <p className="text-small text-muted-foreground">جارٍ استعادة التحدي…</p>
           <button
             type="button"
             onClick={() => resync?.()}
-            className="text-sm font-black text-primary underline underline-offset-4"
+            className="text-small font-black text-primary underline underline-offset-4"
           >
             حاول الآن
           </button>
@@ -138,23 +146,23 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
       )}
 
       {actor === "controller" && (
-        <div className="flex flex-col items-center gap-2 text-center">
+        <div className="flex flex-col items-end gap-2">
           <Button
             type="button"
             variant="outline"
             disabled={aborting || !snapshot.gameplay}
             onClick={abort}
-            className="font-black"
+            className="min-h-[46px] rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 text-body font-bold text-[hsl(var(--brand-navy))] hover:bg-brand-lavender"
           >
             {aborting ? (
               <RefreshCw className="size-4 animate-spin" aria-hidden />
             ) : (
               <ArrowLeft className="size-4" aria-hidden />
             )}
-            {aborting ? "جارٍ إلغاء التحدي…" : "العودة إلى اللوحة"}
+            {aborting ? "نلغي التحدي…" : "العودة إلى اللوحة"}
           </Button>
           {abortError && (
-            <p role="alert" className="text-sm font-bold text-destructive">
+            <p role="alert" className="text-small font-bold text-foreground">
               {abortError}
             </p>
           )}

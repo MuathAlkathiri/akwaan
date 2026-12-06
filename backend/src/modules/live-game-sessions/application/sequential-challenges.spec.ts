@@ -38,6 +38,9 @@ class MemorySessionRepository implements LiveGameSessionRepository {
   async findById() {
     return this.session ?? null;
   }
+  async findRecentlyActiveOwnedSessionIds() {
+    return [];
+  }
   async findSessionIdsInBombCountdown() {
     return [];
   }
@@ -134,7 +137,6 @@ describe('a live session plays challenges in sequence', () => {
       actor,
       modeKey: CORE_TIMED_TURNS_MODE.key,
       modeVersion: CORE_TIMED_TURNS_MODE.version,
-      teamNames: ['One', 'Two'],
     });
     sessionId = created.snapshot.sessionId;
 
@@ -176,6 +178,9 @@ describe('a live session plays challenges in sequence', () => {
         } as never,
       ),
       publisher as never,
+      // The Scope badge reads this; this suite plays no authored items, so
+      // it answers empty and no name is attached.
+      { nameByItemId: async () => ({}) } as never,
     );
   });
 

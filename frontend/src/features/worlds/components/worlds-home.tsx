@@ -1,49 +1,83 @@
 "use client";
 
+import { LaunchAllowance } from "@/features/entitlements/components/launch-allowance";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { flushSync } from "react-dom";
-import { ArrowLeft, Check, Trash2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { createPortal } from "react-dom";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
+import {
+  ArrowLeft,
+  DoorOpen,
+  HelpCircle,
+  Shuffle,
+  Trash2,
+} from "lucide-react";
+import { toast } from "sonner";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import {
   OCCURRENCE_COUNT,
   SCOPES_PER_OCCURRENCE,
   type MatchSetupDraft,
 } from "@/features/match-setup/state/match-setup-draft";
 import { useMatchSetup } from "@/features/match-setup/state/use-match-setup";
+import { extractJoinCode } from "@/lib/share";
+import { PRIMARY_SOCIAL_LINK } from "@/lib/social";
 import { cn } from "@/lib/utils";
-import { JourneyShell, SectionHeading } from "./journey-shell";
+import { JourneyShell } from "./journey-shell";
 import { JourneyError } from "./journey-error";
-import { WorldCover } from "./world-cover";
-import { ResumeMatchCard } from "./resume-match-card";
-import { ScopeCardMedia } from "./scope-card-media";
+import { getMediaUrl } from "@/lib/api/media-url";
+import { ScopeOrbit, ScopeTray } from "./scope-orbit";
+import { fetchPlayableScopes } from "../api/player-catalog.api";
 import {
+  playerCatalogKeys,
   usePlayableScopes,
   usePlayableWorlds,
 } from "../hooks/use-player-catalog";
 import { playableWorlds, upcomingWorlds } from "../utils/featured-worlds";
 import { isSelectableScope } from "../utils/scopes";
 import { worldSignatureLabel } from "../utils/world-signature";
-import type { PlayableScope, PlayableWorld } from "../types";
+import type { PlayableWorld } from "../types";
+import { ChallengePill, STICKER } from "@/components/akwaan/sticker";
+import { WorldDisc, WorldShadow } from "./world-disc";
+import { useAuth } from "@/components/auth/auth-provider";
+import { useWorldRemaining } from "../api/world-remaining";
+import { GoldPill, Spark } from "@/components/akwaan/sticker";
+import { SectionTag } from "@/components/akwaan/sticker";
 
-function withViewTransition(update: () => void) {
-  const startViewTransition = (
-    document as Document & {
-      startViewTransition?: (callback: () => void) => void;
-    }
-  ).startViewTransition;
-  const reduceMotion = window.matchMedia?.(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
+/** How long the orbit takes to fall back into its World before the overlay leaves. */
+const ORBIT_CLOSE_MS = 320;
 
-  if (!startViewTransition || reduceMotion) {
-    update();
-    return;
+/**
+ * Whether to animate at all: not under reduced motion, and not where there is
+ * no `matchMedia` to ask (tests), so nothing waits on an animation that never
+ * plays.
+ */
+function motionAllowed(): boolean {
+  return Boolean(
+    typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches,
+  );
+}
+
+function shuffleItems<T>(items: readonly T[]): T[] {
+  const copy = [...items];
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [copy[index], copy[swapIndex]] = [copy[swapIndex], copy[index]];
   }
-
-  startViewTransition.call(document, () => flushSync(update));
+  return copy;
 }
 
 export function WorldsHome() {
+  const queryClient = useQueryClient();
   const query = usePlayableWorlds();
   // One catalog response, partitioned. The page holds no opinion about which
   // Worlds are open — that was the bug: الأغاني shipped and the hardcoded
@@ -57,12 +91,33 @@ export function WorldsHome() {
   // review step with nothing left to review.
   const setup = useMatchSetup();
   const { draft, act: dispatch } = setup;
+  // One request for the whole row rather than one per card. A signed-out
+  // visitor has no progress to read, so the hook stays idle and the cards
+  // simply carry no count — which is the truth, not a zero.
+  const { isAuthenticated } = useAuth();
+  const remaining = useWorldRemaining(
+    worlds.map((world) => world.id),
+    isAuthenticated,
+  );
   const [focusedWorld, setFocusedWorld] = useState<{
     world: PlayableWorld;
     occurrenceIndex: number;
   }>();
   const [pendingScopeIds, setPendingScopeIds] = useState<string[]>([]);
+  const [randomizing, setRandomizing] = useState(false);
+  // The orbit closes with an animation; the overlay leaves once it has played.
+  const [closing, setClosing] = useState(false);
+  const closeTimer = useRef<number | undefined>(undefined);
   const returnFocusWorldId = useRef<string | undefined>(undefined);
+  // While a World is open the page behind it is still drawn, out of reach.
+  const pageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const page = pageRef.current;
+    if (!page) return;
+    if (focusedWorld) page.setAttribute("inert", "");
+    else page.removeAttribute("inert");
+  }, [focusedWorld]);
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
   useEffect(() => {
     if (focusedWorld || !returnFocusWorldId.current) return;
@@ -85,12 +140,25 @@ export function WorldsHome() {
     const target = existing ?? draft.occurrences.find((item) => !item.worldId);
     if (!target) return;
     returnFocusWorldId.current = world.id;
-    withViewTransition(() => {
-      setPendingScopeIds(
-        target.worldId === world.id ? target.selectedScopeIds : [],
-      );
-      setFocusedWorld({ world, occurrenceIndex: target.occurrenceIndex });
-    });
+    window.clearTimeout(closeTimer.current);
+    setClosing(false);
+    setPendingScopeIds(
+      target.worldId === world.id ? target.selectedScopeIds : [],
+    );
+    setFocusedWorld({ world, occurrenceIndex: target.occurrenceIndex });
+  };
+
+  const closeWorld = () => {
+    if (!focusedWorld || closing) return;
+    if (!motionAllowed()) {
+      setFocusedWorld(undefined);
+      return;
+    }
+    setClosing(true);
+    closeTimer.current = window.setTimeout(() => {
+      setFocusedWorld(undefined);
+      setClosing(false);
+    }, ORBIT_CLOSE_MS);
   };
 
   const confirmScopes = () => {
@@ -123,7 +191,7 @@ export function WorldsHome() {
         }),
       );
     dispatch({ type: "confirm-scopes" });
-    withViewTransition(() => setFocusedWorld(undefined));
+    closeWorld();
   };
 
   const selected = draft.occurrences.flatMap((occurrence) => {
@@ -132,49 +200,111 @@ export function WorldsHome() {
   });
   const selectedCount = selected.length;
 
-  if (focusedWorld) {
-    return (
-      <JourneyShell className="max-w-[1440px]">
-        <WorldScopeFocusMode
-          state={focusedWorld}
-          selectedScopeIds={pendingScopeIds}
-          onSelectedScopeIdsChange={setPendingScopeIds}
-          onBack={() => withViewTransition(() => setFocusedWorld(undefined))}
-          onConfirm={confirmScopes}
-        />
-      </JourneyShell>
-    );
-  }
+  const pickRandomMatch = async () => {
+    if (randomizing || worlds.length < OCCURRENCE_COUNT) return;
+    setRandomizing(true);
+    try {
+      const candidates = shuffleItems(worlds);
+      const occurrences: MatchSetupDraft["occurrences"] = [];
+
+      for (const world of candidates) {
+        if (occurrences.length >= OCCURRENCE_COUNT) break;
+        const rawScopes = await queryClient.fetchQuery({
+          queryKey: playerCatalogKeys.scopes(world.id),
+          queryFn: () => fetchPlayableScopes(world.id),
+        });
+        const selectable = rawScopes.filter(isSelectableScope);
+        if (selectable.length < SCOPES_PER_OCCURRENCE) continue;
+
+        occurrences.push({
+          occurrenceIndex: occurrences.length,
+          worldId: world.id,
+          selectedScopeIds: shuffleItems(selectable)
+            .slice(0, SCOPES_PER_OCCURRENCE)
+            .map((scope) => scope.id),
+        });
+      }
+
+      if (occurrences.length < OCCURRENCE_COUNT) {
+        toast.error("ما لقينا 3 عوالم مكتملة للاختيار العشوائي الآن.");
+        return;
+      }
+
+      dispatch({
+        type: "restore",
+        draft: {
+          occurrences,
+          activeOccurrenceIndex: OCCURRENCE_COUNT - 1,
+          activeStep: "scopes",
+        },
+      });
+      toast.success(
+        "اخترنا لكم 3 عوالم جاهزة! اضغط ابدأ المباراة أو عدّل أي عالم.",
+      );
+    } catch {
+      toast.error("تعذر الاختيار العشوائي الآن. جرّب تختار العوالم يدويًا.");
+    } finally {
+      setRandomizing(false);
+    }
+  };
 
   return (
     <JourneyShell className="max-w-[1440px]">
-      <div className="relative space-y-16 pb-6">
+      {focusedWorld && (
+        <WorldScopeOverlay
+          state={focusedWorld}
+          selectedScopeIds={pendingScopeIds}
+          onSelectedScopeIdsChange={setPendingScopeIds}
+          onBack={closeWorld}
+          onConfirm={confirmScopes}
+          closing={closing}
+        />
+      )}
+      <div
+        ref={pageRef}
+        aria-hidden={focusedWorld ? true : undefined}
+        className="relative space-y-10 lg:space-y-12"
+      >
         <AkwaanHero />
-        <ResumeMatchCard />
+        <LaunchAllowance className="mx-auto max-w-3xl" />
 
         <section
           id="worlds"
           aria-labelledby="worlds-title"
           className="relative scroll-mt-24"
         >
-          <div
-            className="grid items-start gap-7 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-10"
-            dir="ltr"
-          >
-            <WorldSelectionSidebar
-              draft={draft}
-              submitting={setup.submitting}
-              onStart={setup.start}
-              worlds={worlds}
-              selectedCount={selectedCount}
-              onEdit={openWorld}
-            />
-
+          <div className="flex flex-col gap-8">
             <div className="min-w-0" dir="rtl">
-              <SectionHeading id="worlds-title" title="اختر عوالمك" />
-              <p className="-mt-4 mb-8 text-center text-sm leading-7 text-muted-foreground sm:text-base">
-                اختر 3 عوالم. والترتيب اللي تختاره هو ترتيب اللعب.
-              </p>
+              <div className="flex flex-col items-center gap-4">
+                <SectionTag tone="purple" tilt={-2}>
+                  <h2 id="worlds-title" className="m-0 font-[inherit]">
+                    اختر عوالمك
+                  </h2>
+                </SectionTag>
+                <p className="text-center text-lead text-brand-slate">
+                  اختر 3 عوالم، والترتيب اللي تختاره هو ترتيب اللعب.
+                </p>
+                {worlds.length >= OCCURRENCE_COUNT && (
+                  <button
+                    type="button"
+                    data-testid="worlds-home-random-pick"
+                    disabled={randomizing || setup.submitting}
+                    onClick={() => void pickRandomMatch()}
+                    className={cn(
+                      "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-6 text-body font-extrabold text-[hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-50",
+                      STICKER.small,
+                    )}
+                  >
+                    <Shuffle className="size-4" aria-hidden />
+                    {randomizing
+                      ? "نختار لكم عوالم…"
+                      : selectedCount === OCCURRENCE_COUNT
+                        ? "بدّل الاختيار عشوائيًا"
+                        : "اختر لنا عشوائي"}
+                  </button>
+                )}
+              </div>
+              <div className="h-6" />
 
               {query.isLoading ? (
                 <CardSkeletons count={4} />
@@ -190,8 +320,10 @@ export function WorldsHome() {
                   {/* Active Worlds as circular portals — all of them, still exactly-3 to select. */}
                   {/* A wrap that centres, not a fixed four-column grid. Five Worlds in four
                       columns left the fifth alone at the row's start with three columns of
-                      white beside it, and the same happened again below. */}
-                  <ul className="flex list-none flex-wrap justify-center gap-x-5 gap-y-8 [&>li]:basis-[clamp(9.5rem,17.5%,13.5rem)]">
+                      white beside it, and the same happened again below. The basis is
+                      small enough that six Worlds share one row on a desktop: at 17.5%
+                      the sixth wrapped alone and left a row of white under the first. */}
+                  <ul className="flex list-none flex-wrap justify-center gap-x-5 gap-y-8 [&>li]:basis-[clamp(9rem,15%,12.5rem)]">
                     {worlds.map((world) => {
                       const occurrence = draft.occurrences.find(
                         (item) => item.worldId === world.id,
@@ -208,6 +340,7 @@ export function WorldsHome() {
                             selected={Boolean(occurrence)}
                             order={order}
                             selectedScopeIds={occurrence?.selectedScopeIds ?? []}
+                            remaining={remaining.data?.get(world.id)}
                             disabled={
                               selectedCount >= OCCURRENCE_COUNT && !occurrence
                             }
@@ -235,11 +368,17 @@ export function WorldsHome() {
                       nothing, rather than an empty heading over an empty grid. */}
                   {upcoming.length > 0 && (
                     <>
-                      <h3 className="mb-8 mt-12 text-center text-xl font-black text-[hsl(var(--brand-navy))] sm:text-2xl">
-                        عوالم جديدة في الطريق
-                      </h3>
+                      <div className="mb-6 mt-12 flex justify-center">
+                        <SectionTag
+                          tone="white"
+                          tilt={-1.5}
+                          className="min-h-14 px-6 text-h3"
+                        >
+                          <h3 className="m-0 font-[inherit]">العوالم القادمة</h3>
+                        </SectionTag>
+                      </div>
                       <ul
-                        className="flex list-none flex-wrap justify-center gap-x-5 gap-y-8 [&>li]:basis-[clamp(9.5rem,17.5%,13.5rem)]"
+                        className="flex list-none flex-wrap justify-center gap-5 p-0 [&>li]:max-w-[25rem] [&>li]:flex-1 [&>li]:basis-[18.75rem]"
                         data-testid="upcoming-worlds"
                       >
                         {upcoming.map((world, index) => (
@@ -248,6 +387,20 @@ export function WorldsHome() {
                           </li>
                         ))}
                       </ul>
+                      {PRIMARY_SOCIAL_LINK && (
+                        <p className="mt-7 text-center text-body font-bold text-brand-slate">
+                          في بالك عالم تبي نضيفه بعده؟{" "}
+                          <a
+                            href={PRIMARY_SOCIAL_LINK.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[hsl(var(--brand-navy))] underline decoration-[hsl(var(--brand-gold))] decoration-2 underline-offset-4 hover:text-[hsl(var(--brand-purple))]"
+                          >
+                            اقترحه علينا في {PRIMARY_SOCIAL_LINK.label}{" "}
+                            <span dir="ltr">{PRIMARY_SOCIAL_LINK.handle}</span>
+                          </a>
+                        </p>
+                      )}
                     </>
                   )}
                 </>
@@ -255,126 +408,334 @@ export function WorldsHome() {
                 <EmptyWorlds />
               )}
             </div>
+            <WorldSelectionSidebar
+              draft={draft}
+              submitting={setup.submitting}
+              onStart={setup.start}
+              worlds={worlds}
+              selectedCount={selectedCount}
+              onEdit={openWorld}
+            />
           </div>
         </section>
 
+        <HowToPlaySection />
       </div>
     </JourneyShell>
   );
 }
 
 function AkwaanHero() {
-  return (
-    <section className="relative z-10 px-4 pb-8 pt-8 text-center lg:pb-10 lg:pt-10">
-      <div className="mx-auto flex max-w-3xl flex-col items-center">
-        <div className="akwaan-hero-logo-in">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/brand/logo/akwaan-primary-logo-transparent.png"
-            alt="أكوان"
-            width={870}
-            height={310}
-            className="mx-auto h-auto w-[min(82vw,264px)] select-none sm:w-[min(76vw,410px)]"
-            draggable={false}
-          />
-        </div>
+  const router = useRouter();
+  const [joinOpen, setJoinOpen] = useState(false);
+  const [rawCode, setRawCode] = useState("");
+  const [codeError, setCodeError] = useState<string>();
 
-        <h1 className="akwaan-hero-copy-in mt-3 text-3xl font-black leading-[1.25] text-[hsl(var(--brand-navy))] [animation-delay:50ms] sm:text-4xl lg:text-[2.9rem]">
-          3 عوالم مختلفة، منافسة واحدة
+  const submitJoinCode = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const code = extractJoinCode(rawCode);
+    if (code.length < 4) {
+      setCodeError("اكتب كود الغرفة الصحيح (أو الصق رابط الدعوة).");
+      return;
+    }
+    setCodeError(undefined);
+    setJoinOpen(false);
+    router.push(`/join/live-session/${encodeURIComponent(code)}`);
+  };
+
+  return (
+    // One block in the middle, not two columns pushed to opposite edges: with
+    // `justify-between` on a 1440px container the headline and the logo sat
+    // ~400px apart, and once the type scale shrank the headline the gap read
+    // as a hole in the page.
+    <section className="relative z-10 mx-auto flex w-full max-w-[68rem] flex-wrap items-center justify-center gap-x-16 gap-y-6 px-4 pt-2 sm:px-8">
+      {/* Right column. Its inline padding lines the headline up with the header
+          logo's edge above it, which is the one alignment the eye checks on a
+          page this sparse. */}
+      <div className="flex max-w-[37.5rem] flex-1 basis-[28.75rem] flex-col items-start ps-2.5">
+        <h1 className="font-display text-display font-black text-[hsl(var(--brand-navy))]">
+          {/* The numeral is set in the body face on purpose: the display face
+              draws Arabic beautifully and Western digits stiffly, and this
+              digit is the first thing on the page. */}
+          <span className="font-body font-bold">3</span> عوالم مختلفة
+          <br />
+          <span className="text-[hsl(var(--brand-purple))]">
+            منافسة واحدة
+          </span>
         </h1>
-        {/* One line between the headline and the button, not three. What the
-            second paragraph explained — teams, the kinds of challenge — the
-            page itself shows a moment later, and a visitor reads none of it
-            before they have decided to start. */}
-        <p className="akwaan-hero-copy-in mt-4 max-w-xl text-base font-bold leading-7 text-[hsl(var(--brand-navy))] [animation-delay:100ms] sm:text-lg sm:leading-8">
-          مو مجرد أسئلة. كل عالم له{" "}
-          <span className="text-[hsl(var(--brand-gold))]">تحديه الخاص</span>{" "}
-          وطريقة لعب تميّزه.
+
+        <p className="mt-5 max-w-[35rem] text-lead text-brand-slate">
+          مو مجرد أسئلة، كل عالم له تحديه الخاص.{" "}
+          <b className="font-bold text-[hsl(var(--brand-navy))]">
+            شاشة وحدة للكل
+          </b>
+          ،{" "}
+          <b className="font-bold text-[hsl(var(--brand-navy))]">
+            جوال لكل لاعب
+          </b>
+          ،{" "}
+          {/* The waw is inside the bold, not beside it. In Arabic it attaches
+              to the word it joins — split out, it renders at the paragraph's
+              weight and detaches from «فريق», which reads as a typo. */}
+          <b className="font-bold text-[hsl(var(--brand-navy))]">
+            وفريق ضد فريق
+          </b>
+          .
         </p>
 
-        <Button
-          asChild
-          size="lg"
-          className="akwaan-primary-action akwaan-hero-cta-in mt-6 rounded-full border border-[hsl(var(--brand-gold)/.32)] bg-[hsl(var(--brand-navy))] px-10 py-6 text-base font-black text-white shadow-[0_16px_34px_-18px_hsl(var(--brand-navy)/.8)] [animation-delay:200ms] hover:border-[hsl(var(--brand-gold)/.72)] hover:bg-[hsl(var(--brand-navy)/.96)] hover:shadow-[0_18px_38px_-16px_hsl(var(--brand-gold)/.42)] focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
-        >
-          <a href="#worlds">
-            ابدأ مباراة
-          </a>
-        </Button>
+        <div className="mt-7 flex flex-wrap items-center gap-3.5">
+          <GoldPill
+            data-testid="hero-join-code-trigger"
+            className="gap-2.5 px-8"
+            onClick={() => {
+              setCodeError(undefined);
+              setJoinOpen(true);
+            }}
+          >
+            <DoorOpen className="size-5" aria-hidden />
+            ادخل بكود غرفة
+          </GoldPill>
+          <Link
+            href="/how-to-play"
+            className={cn(
+              "inline-flex min-h-[3.5rem] items-center justify-center gap-2 rounded-full bg-white px-7 font-display text-lead font-extrabold text-[hsl(var(--brand-navy))] no-underline transition-transform duration-150 hover:-translate-y-0.5 sm:min-h-[4.25rem]",
+              STICKER.base,
+            )}
+          >
+            <HelpCircle className="size-5" aria-hidden />
+            كيف تلعب؟
+          </Link>
+        </div>
       </div>
-      {/* Tucked into the hero's lower left rather than set beside the wordmark.
-          Level with it the two read as columns of equal weight and the hero
-          splits down the middle; down here the wordmark, the line and the
-          button keep the page's centre line and the drawing fills the empty
-          corner they leave. Out of the flow entirely, so it moves nothing.
-          Narrow screens have no such corner, so it follows underneath. */}
-      <HowItPlays className="mx-auto mt-6 w-[min(78vw,290px)] lg:absolute lg:-bottom-2 lg:left-[6%] lg:mt-0 lg:w-[300px] xl:left-[10%]" />
+
+      <Dialog open={joinOpen} onOpenChange={setJoinOpen}>
+        <DialogContent dir="rtl" className="sm:max-w-md">
+          <DialogHeader className="text-right sm:text-right">
+            <DialogTitle className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
+              ادخل غرفة المباراة
+            </DialogTitle>
+            <DialogDescription className="text-body leading-6 text-brand-slate">
+              اكتب الكود الظاهر على الشاشة المشتركة، أو الصق رابط الدعوة اللي
+              أرسله لك المضيف.
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={submitJoinCode} className="mt-2 space-y-4">
+            <div className="space-y-2">
+              <Input
+                dir="ltr"
+                autoFocus
+                autoComplete="off"
+                placeholder="YQ6WBTN"
+                aria-label="كود الغرفة"
+                data-testid="hero-join-code-input"
+                value={rawCode}
+                onChange={(event) => {
+                  setRawCode(event.target.value);
+                  if (codeError) setCodeError(undefined);
+                }}
+                className="h-12 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] text-center font-mono text-lg font-black tracking-[0.18em] uppercase"
+              />
+              {codeError && (
+                <p role="alert" className="text-small font-bold text-destructive">
+                  {codeError}
+                </p>
+              )}
+            </div>
+            <GoldPill
+              type="submit"
+              data-testid="hero-join-code-submit"
+              className="min-h-12 w-full sm:min-h-14"
+            >
+              ادخل الغرفة
+            </GoldPill>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Left column: the logo, tilted, orbited by two faces and two sparks.
+          Hidden from assistive technology as a group — the wordmark is already
+          announced in the header, and a second "أكوان" here is noise. */}
+      <div className="relative flex min-h-[20rem] max-w-[28.75rem] flex-1 basis-[22.5rem] items-center justify-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand/logo-full.svg"
+          alt=""
+          aria-hidden="true"
+          className="block w-full -rotate-[5deg] select-none"
+          draggable={false}
+        />
+        <FacePlanet
+          tone="purple"
+          orbited
+          className="absolute bottom-0 right-[2%]"
+        />
+        <FacePlanet tone="gold" className="absolute left-[4%] top-0" />
+        <Spark
+          className="absolute right-[8%] top-5 size-[1.875rem]"
+          fill="hsl(var(--brand-gold))"
+        />
+        <Spark
+          className="absolute bottom-6 left-[20%] size-5"
+          fill="hsl(var(--brand-gold))"
+        />
+      </div>
     </section>
   );
 }
 
 /**
- * What the room looks like, drawn rather than written.
+ * A little planet with a face, from the identity's cast.
  *
- * The page never said the game runs on one screen with everyone on their own
- * phone, and «كيف تلعب» is a click a first visitor has no reason to take. No
- * caption: if the drawing needs a sentence under it, the drawing has failed.
- *
- * Square-edged on purpose. The Worlds own the circles on this page, and a
- * second ring of them would blur what can be clicked.
+ * Two circles offset by a few pixels give the hard-edged depth the rest of the
+ * identity gets from its shadows — the back circle is the shadow.
  */
-function HowItPlays({ className = "" }: { className?: string }) {
-  const Phone = ({
-    x,
-    y,
-    tone,
-    tilt,
-  }: {
-    x: number;
-    y: number;
-    tone: string;
-    tilt: number;
-  }) => (
-    // Tilted, because an upright rectangle beside a television reads as a
-    // second screen rather than as a phone somebody is holding.
-    <g transform={`translate(${x} ${y}) rotate(${tilt} 15 26)`}>
-      <rect
-        x="0"
-        y="0"
-        width="30"
-        height="52"
-        rx="7"
-        fill="white"
-        stroke="hsl(var(--brand-navy))"
-        strokeWidth="3"
-      />
-      <rect x="6" y="9" width="18" height="9" rx="3" fill={tone} />
-      <rect x="6" y="23" width="18" height="4.5" rx="2.25" fill="hsl(var(--brand-navy)/.2)" />
-      <rect x="6" y="32" width="12" height="4.5" rx="2.25" fill="hsl(var(--brand-navy)/.2)" />
-    </g>
-  );
+function FacePlanet({
+  tone,
+  orbited = false,
+  className,
+}: {
+  tone: "purple" | "gold";
+  /** Draw a tilted ring around this one. Reserved for the hero. */
+  orbited?: boolean;
+  className?: string;
+}) {
+  const face = tone === "purple" ? "#F7F4ED" : "#1B173B";
   return (
-    <svg
-      viewBox="0 0 380 160"
-      className={className}
-      role="img"
-      aria-label="شاشة واحدة يشاهدها الجميع، وكل لاعب يلعب من جواله"
-    >
-      {/* The shared screen, mid-challenge: a question and two team scores. */}
-      <rect x="112" y="6" width="156" height="94" rx="11" fill="hsl(var(--brand-navy))" />
-      <rect x="136" y="24" width="108" height="9" rx="4.5" fill="hsl(40 57% 63% / .5)" />
-      <rect x="152" y="40" width="76" height="7" rx="3.5" fill="hsl(43 38% 95% / .28)" />
-      <rect x="134" y="64" width="50" height="18" rx="9" fill="hsl(226 72% 50%)" />
-      <rect x="196" y="64" width="50" height="18" rx="9" fill="hsl(358 72% 58%)" />
-      {/* The stand, so it reads as a television in a room. */}
-      <rect x="180" y="100" width="20" height="12" fill="hsl(var(--brand-navy)/.55)" />
-      <rect x="154" y="112" width="72" height="7" rx="3.5" fill="hsl(var(--brand-navy)/.55)" />
-      {/* Two phones a side, each in its team's colour. */}
-      <Phone x={48} y={54} tilt={-14} tone="hsl(226 72% 50%)" />
-      <Phone x={80} y={88} tilt={-7} tone="hsl(226 72% 50%)" />
-      <Phone x={270} y={88} tilt={7} tone="hsl(358 72% 58%)" />
-      <Phone x={302} y={54} tilt={14} tone="hsl(358 72% 58%)" />
-    </svg>
+    <span aria-hidden="true" className={cn("relative block", className)}>
+      {/* The ring is drawn behind the planet and wider than it, so the planet
+          sits ON the orbit rather than inside a circle. Only one face carries
+          it: two rings in one hero turn a detail into a pattern, and the eye
+          stops reading it as a planet and starts reading it as decoration. */}
+      {orbited && (
+        <svg
+          viewBox="0 0 200 110"
+          className="absolute left-1/2 top-1/2 w-[11rem] -translate-x-1/2 -translate-y-1/2"
+        >
+          <ellipse
+            cx="100"
+            cy="55"
+            rx="94"
+            ry="34"
+            fill="none"
+            stroke="hsl(var(--brand-gold))"
+            strokeWidth="2.5"
+            transform="rotate(-18 100 55)"
+          />
+          <circle
+            cx="12"
+            cy="40"
+            r="5"
+            fill="hsl(var(--brand-gold))"
+            stroke="hsl(var(--brand-navy))"
+            strokeWidth="2"
+          />
+        </svg>
+      )}
+      <svg
+        viewBox="0 0 40 40"
+        className={cn(
+          "block",
+          tone === "purple" ? "size-[5.25rem] -rotate-[10deg]" : "size-16 rotate-12",
+        )}
+      >
+        <circle
+          cx="21.5"
+          cy="22"
+          r="14"
+          fill="hsl(var(--brand-navy))"
+          stroke="hsl(var(--brand-navy))"
+          strokeWidth="4"
+        />
+        <circle
+          cx="19"
+          cy="19"
+          r="14"
+          fill={
+            tone === "purple"
+              ? "hsl(var(--brand-purple))"
+              : "hsl(var(--brand-gold))"
+          }
+          stroke="hsl(var(--brand-navy))"
+          strokeWidth="4"
+        />
+        <ellipse cx="14.5" cy="18" rx="2.3" ry="3.4" fill={face} />
+        <ellipse cx="23.5" cy="18" rx="2.3" ry="3.4" fill={face} />
+        <path
+          d="M15.5 24.5 Q19 27.5 22.5 24.5"
+          fill="none"
+          stroke={face}
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
+/**
+ * The three steps, as sticker cards.
+ *
+ * It replaces the small illustration that used to sit in the hero's corner.
+ * The drawing said "one screen, many phones" in a picture a visitor had to
+ * decode; these say it in three sentences they can read at a glance, which is
+ * what the approved design asks for.
+ */
+const HOW_TO_PLAY = [
+  {
+    tone: "gold" as const,
+    title: "اختاروا 3 عوالم",
+    body: "والأحلى على شاشة كبيرة يشوفها الكل.",
+  },
+  {
+    tone: "purple" as const,
+    title: "الكل يدخل من جواله",
+    body: "امسحوا الكود وانقسموا فريقين.",
+  },
+  {
+    tone: "gold" as const,
+    title: "العبوا وشوفوا مين يفوز",
+    body: "كل عالم فيه تحدي غير، والمعرفة لحالها ما تكفي.",
+  },
+];
+
+function HowToPlaySection() {
+  return (
+    <section className="relative z-10 flex flex-col gap-6 px-4 sm:px-8">
+      <div className="flex justify-center">
+        <SectionTag tone="gold" tilt={1.5}>
+          كيف تلعب
+        </SectionTag>
+      </div>
+
+      <ol className="flex list-none flex-wrap gap-7 p-0">
+        {HOW_TO_PLAY.map((step, index) => (
+          <li
+            key={step.title}
+            className={cn(
+              "flex flex-1 basis-[17.5rem] flex-col gap-2.5 rounded-[20px] bg-brand-paper p-6",
+              STICKER.raised,
+            )}
+          >
+            <span
+              className={cn(
+                "inline-grid size-13 place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] text-h3 font-extrabold",
+                step.tone === "gold"
+                  ? "bg-[hsl(var(--brand-gold))] text-[hsl(var(--brand-navy))]"
+                  : "bg-[hsl(var(--brand-purple))] text-brand-paper",
+              )}
+            >
+              {index + 1}
+            </span>
+            <span className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
+              {step.title}
+            </span>
+            <span className="text-body text-[#3D3A5C]">
+              {step.body}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
@@ -384,6 +745,7 @@ function WorldSelectCard({
   order,
   selectedScopeIds,
   disabled,
+  remaining,
   onSelect,
   onRemove,
 }: {
@@ -392,13 +754,14 @@ function WorldSelectCard({
   order?: number;
   selectedScopeIds: string[];
   disabled: boolean;
+  /** Questions this World still owes the player, when we know it. */
+  remaining?: number;
   onSelect: () => void;
   onRemove?: () => void;
 }) {
   const signature = worldSignatureLabel(world);
   return (
-    <div className="relative mx-auto flex w-full max-w-[20rem] flex-col items-center gap-4">
-      {/* The World as a floating circular portal — artwork first, no card frame. */}
+    <div className="relative mx-auto flex w-full max-w-[14rem] flex-col items-center gap-2.5">
       <button
         type="button"
         data-world-id={world.id}
@@ -408,49 +771,55 @@ function WorldSelectCard({
         onClick={onSelect}
         style={{ viewTransitionName: `akwaan-world-${world.id}` }}
         className={cn(
-          "akwaan-portal group relative aspect-square w-full max-w-[17rem] rounded-full outline-none transition-[transform,filter] duration-200 focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-4 focus-visible:ring-offset-white disabled:cursor-not-allowed disabled:saturate-[.45] disabled:opacity-55 motion-reduce:transform-none motion-reduce:transition-none",
-          selected
-            ? "-translate-y-1 scale-[1.02] hover:-translate-y-1.5 hover:scale-[1.025] max-sm:scale-100 max-sm:hover:-translate-y-0.5 max-sm:hover:scale-100"
-            : "hover:-translate-y-1.5 hover:scale-[1.02] max-sm:hover:-translate-y-0.5 max-sm:hover:scale-100",
+          "group flex flex-col items-center gap-2.5 rounded-3xl outline-none",
+          "transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none",
+          "focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))] focus-visible:ring-offset-4 focus-visible:ring-offset-white",
+          "disabled:cursor-not-allowed disabled:opacity-55 disabled:saturate-[.45]",
+          selected ? "-translate-y-1" : "hover:-translate-y-1",
         )}
       >
-        {/* Outer cream ring + accent ring + soft glow live on ::before/::after. */}
-        <span
-          className={cn(
-            "absolute inset-[6px] overflow-hidden rounded-full border-2 shadow-[0_20px_44px_-18px_rgba(24,16,54,.4)] transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none",
-            selected
-              ? "border-[hsl(var(--brand-gold))] shadow-[0_24px_52px_-18px_hsl(var(--brand-navy)/.48)] ring-2 ring-[hsl(var(--brand-navy)/.18)] group-hover:border-[hsl(var(--brand-gold)/.9)] group-hover:shadow-[0_26px_56px_-16px_hsl(var(--brand-gold)/.34)]"
-              : "border-white/90 group-hover:border-[hsl(var(--brand-gold)/.52)] group-hover:shadow-[0_24px_50px_-18px_hsl(var(--brand-navy)/.45)]",
+        <span className="relative block">
+          <WorldDisc world={world} />
+
+          {/* The count rides the disc at a tilt, the way a price sticker sits on
+              a jar. Hidden rather than zeroed when unknown: a card that says
+              "0 سؤال" to a signed-out visitor is a lie about an empty World. */}
+          {remaining !== undefined && (
+            <span
+              style={{ transform: "rotate(12deg)" }}
+              className={cn(
+                "absolute -right-4 top-10 z-10 inline-flex min-h-9 items-baseline gap-1.5",
+                "whitespace-nowrap rounded-xl bg-white px-3.5 pt-1 text-small font-bold",
+                "text-[hsl(var(--brand-navy))]",
+                STICKER.small,
+              )}
+            >
+              <span className="text-lead font-extrabold akwaan-numeral">
+                {remaining}
+              </span>
+              سؤال
+            </span>
           )}
-        >
-          <WorldCover world={world} sizes="(min-width:1024px) 260px, 44vw" />
-          {selected && (
-            <span className="akwaan-soft-pop absolute inset-0 rounded-full ring-[3px] ring-inset ring-[hsl(var(--brand-gold)/.55)]" />
+
+          {/* Selection order, on the opposite corner from the count. */}
+          {selected && order && (
+            <span className="absolute -top-1 left-2 z-10 grid size-9 place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-display text-body font-extrabold text-[hsl(var(--brand-navy))]">
+              {order}
+            </span>
           )}
         </span>
-        {/* Selection order badge. */}
-        {selected && order && (
-          <span className="akwaan-soft-pop absolute -top-1 right-3 z-10 grid size-9 place-items-center rounded-full border-2 border-[hsl(var(--brand-gold))] bg-[hsl(var(--brand-navy))] text-base font-black text-white shadow-[0_7px_18px_rgba(24,16,54,.32)] sm:size-10">
-            <span className="akwaan-numeral">{order}</span>
-          </span>
-        )}
-        {/* The satellite dot is gone. Selection never needed it — a gold border, an
-            inner ring and the order badge all say it — and five grey specks
-            scattered over the row read as dust rather than as life. */}
-        </button>
 
-      {/* A fixed height, so the gold mechanic label sits on the same baseline for
-          every World. A two-line name pushed its own label down and the row read
+        <WorldShadow />
+      </button>
+
+      {/* A fixed height, so the challenge pill sits on one baseline across the
+          row. A two-line name used to push its own pill down and the row read
           as though it had been dropped. */}
-      <div className="flex min-h-[4.8rem] flex-col items-center justify-between gap-1 text-center">
-        <span className="text-xl font-black text-[hsl(var(--brand-navy))]">
+      <div className="flex min-h-[4.5rem] flex-col items-center gap-1.5 text-center">
+        <span className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
           {world.name}
         </span>
-        {signature && (
-          <span className="text-xs font-bold text-[hsl(var(--brand-gold))]">
-            {signature}
-          </span>
-        )}
+        {signature && <ChallengePill>{signature}</ChallengePill>}
         {selected && (
           <WorldCardScopes
             worldId={world.id}
@@ -464,7 +833,7 @@ function WorldSelectCard({
           type="button"
           onClick={onRemove}
           aria-label={`إزالة ${world.name}`}
-          className="absolute -top-1 left-3 z-10 grid size-8 place-items-center rounded-full border border-[hsl(var(--brand-navy)/.08)] bg-white text-muted-foreground shadow-[0_6px_16px_rgba(24,16,54,.2)] transition-colors duration-200 hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2"
+          className="absolute -top-1 right-2 z-10 grid size-9 place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white text-[hsl(var(--brand-navy))] transition-colors duration-200 hover:bg-[hsl(var(--brand-navy)/.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))] focus-visible:ring-offset-2"
         >
           <Trash2 className="size-4" />
         </button>
@@ -486,112 +855,45 @@ function WorldCardScopes({
     .filter((scope) => selectedScopeIds.includes(scope.id))
     .map((scope) => scope.name);
   return (
-    <span className="line-clamp-2 px-1 text-xs font-bold leading-5 text-muted-foreground">
+    <span className="line-clamp-2 px-1 text-small font-bold text-muted-foreground">
       {names.length ? names.join("، ") : `${selectedScopeIds.length} نطاقات`}
     </span>
   );
 }
 
-/**
- * A World that is not open yet: same portal language, plainly muted, and not
- * selectable — never a playable choice.
- *
- * It shows the World's own artwork when the catalog has any, and the neutral
- * dashed placeholder when it does not, which is the ordinary state of a World
- * announced before its art exists.
- */
-/**
- * A World with no artwork yet.
- *
- * Drawn rather than fetched, so a World is never a dotted outline waiting for a
- * designer: the row reads as a row of planets whether or not every one of them
- * has been painted. Brand colours only, and no text — the name sits beneath it
- * like every other card's.
- */
-function FallbackPlanet({ seed, index }: { seed: string; index: number }) {
-  // Not 212, 238, 264… in order: stepping evenly through the band put 290 next
-  // to 316, and 26° apart they read as purple beside pink rather than as two
-  // colours. The order below interleaves the band so neighbours sit 52° to 78°
-  // apart while the set stays inside 212–342, clear of brand gold and the
-  // error crimson.
-  //
-  // Position and not a hash of the slug: hashing looked tidier and collided —
-  // `general` and `movies` fell in the same bucket and came out the same pink.
-  // A placeholder stops existing the moment its World has artwork, so being
-  // distinct in the row is worth more than a colour that never changes.
-  const hue = [212, 290, 238, 316, 264, 342][index % 6];
-  const id = `akwaan-fallback-${seed.replace(/[^a-z0-9]/gi, "") || "world"}`;
-  return (
-    <svg viewBox="0 0 160 160" className="size-full" aria-hidden role="presentation">
-      <defs>
-        <radialGradient id={id} cx="38%" cy="32%" r="78%">
-          <stop offset="0%" stopColor={`hsl(${hue} 90% 86%)`} />
-          <stop offset="52%" stopColor={`hsl(${hue} 58% 62%)`} />
-          <stop offset="100%" stopColor="hsl(239 40% 24%)" />
-        </radialGradient>
-      </defs>
-      <circle cx="80" cy="80" r="52" fill={`url(#${id})`} />
-      {/* Two continents and a crater, so it reads as a world and not as a ball. */}
-      <path
-        d="M52 66c10-9 22-6 30 1s18 6 24-2c3 13-6 25-19 28-14 3-29-4-35-13-3-5-3-10 0-14Z"
-        fill="hsl(43 38% 95% / .22)"
-      />
-      <path
-        d="M96 104c7-2 14 1 18 7-7 7-17 10-26 8 1-6 4-12 8-15Z"
-        fill="hsl(43 38% 95% / .16)"
-      />
-      <circle cx="62" cy="96" r="7" fill="hsl(239 40% 17% / .22)" />
-      {/* The ring the brand's own logo carries. */}
-      <ellipse
-        cx="80"
-        cy="80"
-        rx="72"
-        ry="24"
-        fill="none"
-        stroke="hsl(40 57% 63%)"
-        strokeWidth="2.5"
-        opacity=".75"
-        transform="rotate(-21 80 80)"
-      />
-      <circle cx="18" cy="63" r="3" fill="hsl(40 57% 63%)" />
-    </svg>
-  );
-}
-
 function ComingSoonCard({
   world,
-  index,
 }: {
   world: PlayableWorld;
   index: number;
 }) {
-  const art = world.banner ?? world.icon;
+  // Artwork is the admin's to supply, here as everywhere. With none, the
+  // dashed disc stands on its own.
+  const art = getMediaUrl(world.icon?.url) || getMediaUrl(world.banner?.url);
   return (
     <div
       aria-disabled
       data-testid={`upcoming-world-${world.slug}`}
-      className="mx-auto flex w-full max-w-[13rem] flex-col items-center gap-3 text-center"
+      /* Dashed where a live World is solid: the outline itself says "not yet",
+         before the badge is read. No vote button — voting has no backend, and
+         a button that does nothing is worse than no button. */
+      className="flex w-full items-center gap-4 rounded-[20px] border-2 border-dashed border-brand-dash bg-white px-5 py-[18px]"
     >
-      {/* No grayscale and no dimming: a World on the way is still worth looking
-          at, and draining the art was what made this row look unfinished. The
-          «قريبًا» badge is what says it cannot be picked yet.
-          `relative` is load-bearing. WorldCover's root is `absolute inset-0`,
-          and the grayscale filter that used to sit here was quietly acting as
-          its containing block; dropping the filter without replacing it let the
-          artwork climb to the nearest positioned ancestor and cover the whole
-          Worlds section, swallowing every click on it. */}
-      <span className="relative grid aspect-square w-full max-w-[9.5rem] place-items-center overflow-hidden rounded-full">
+      <span className="relative grid size-[5.25rem] shrink-0 place-items-center overflow-hidden rounded-full border-2 border-dashed border-brand-dash bg-brand-wash">
         {art ? (
-          <WorldCover world={world} sizes="(min-width:640px) 152px, 40vw" />
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={art} alt="" className="size-full object-cover" />
         ) : (
-          <FallbackPlanet seed={world.slug} index={index} />
+          <Spark className="size-6 opacity-35" />
         )}
       </span>
-      <span className="text-base font-black text-muted-foreground">
-        {world.name}
-      </span>
-      <span className="rounded-full bg-secondary/70 px-2.5 py-0.5 text-[0.7rem] font-black text-muted-foreground">
-        قريبًا
+      <span className="flex min-w-0 flex-1 flex-col items-start gap-2">
+        <span className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
+          {world.name}
+        </span>
+        <span className="inline-flex min-h-6 items-center rounded-full bg-brand-wash px-2.5 text-small font-bold text-brand-plum">
+          قريبًا
+        </span>
       </span>
     </div>
   );
@@ -622,102 +924,143 @@ function WorldSelectionSidebar({
   submitting: boolean;
 }) {
   const ready = selectedCount === OCCURRENCE_COUNT;
+  const left = OCCURRENCE_COUNT - selectedCount;
+
   return (
     <aside
-      /* A card rather than a translucent sheet: a background planet passed
-         straight through it and the 0/3 counter sat on top of the planet, so
-         the one panel that tracks your choices read as debris. */
-      className="sticky top-[5.25rem] z-10 rounded-2xl border border-[hsl(var(--brand-navy)/.1)] bg-white px-3.5 py-4 shadow-[0_10px_30px_-22px_hsl(var(--brand-navy)/.45)] lg:top-28"
+      /* Under the row rather than beside it, which is where the approved
+         design puts it — and where it belongs: the slots fill left to right in
+         play order, and a vertical list could not show an order a player is
+         meant to read as a sequence.
+
+         Sticky only once a World has been chosen. Before that there is
+         nothing in it to follow the player with, and a bar pinned to the foot
+         of the screen from the first pixel sat on top of the hero and the
+         Worlds themselves. From the first pick on it follows, so a player
+         choosing their third World does not have to scroll back to find out
+         that they have finished. */
+      data-pinned={selectedCount > 0 ? "true" : "false"}
+      className={cn(
+        selectedCount > 0 && "sticky bottom-4 z-20",
+        "flex flex-wrap items-center justify-between gap-x-6 gap-y-4",
+        "rounded-[22px] bg-brand-lavender px-5 py-4",
+        STICKER.base,
+      )}
       data-testid="world-selection-sidebar"
       dir="rtl"
       aria-label="العوالم المختارة"
     >
-      <div className="flex items-center justify-between gap-3 lg:block">
-        <h3 className="text-sm font-black text-[hsl(var(--brand-navy))] lg:text-lg">
-          عوالمك
-        </h3>
-        <span className="akwaan-numeral text-xs font-black text-[hsl(var(--brand-navy)/.58)] lg:mt-1 lg:block lg:text-sm">
-          {selectedCount}/{OCCURRENCE_COUNT}
+      <div className="flex flex-wrap items-center gap-x-[18px] gap-y-3.5">
+        <span className="inline-flex items-baseline gap-2 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
+          عوالمك{" "}
+          {/* Written tight, as «0/3». The mockup spaces the slash out, but a
+              test has long pinned this counter as one string, and the spacing
+              is not something the identity rests on — the guard is worth more
+              than two spaces. */}
+          <span
+            dir="ltr"
+            className="font-body text-body font-bold akwaan-numeral text-brand-slate"
+          >
+            {selectedCount}/{OCCURRENCE_COUNT}
+          </span>
         </span>
+
+        <ol className="m-0 flex list-none flex-wrap items-center gap-3 p-0">
+          {draft.occurrences.map((occurrence, index) => {
+            const world = worlds.find(
+              (entry) => entry.id === occurrence.worldId,
+            );
+            return (
+              <li key={occurrence.occurrenceIndex}>
+                {world ? (
+                  <span className="inline-flex min-h-14 items-center gap-2.5 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white py-0 pe-4 ps-2.5">
+                    <span className="grid size-[1.625rem] shrink-0 place-items-center rounded-full bg-[hsl(var(--brand-navy))] text-small font-extrabold text-white">
+                      {index + 1}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onEdit(world, occurrence.occurrenceIndex)}
+                      aria-label={`تعديل ${world.name}`}
+                      className="whitespace-nowrap text-body font-bold text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:underline"
+                    >
+                      {world.name}
+                    </button>
+                  </span>
+                ) : (
+                  /* The empty slot is dashed and carries its number, so three
+                     slots read as three places rather than as one control
+                     that has not been used yet. */
+                  <span className="inline-flex min-h-14 items-center gap-2.5 rounded-2xl border-[3px] border-dashed border-brand-dash px-4 text-brand-plum">
+                    <span className="grid size-[1.625rem] shrink-0 place-items-center rounded-full bg-brand-dash text-small font-extrabold text-[hsl(var(--brand-navy))]">
+                      {index + 1}
+                    </span>
+                    <span className="whitespace-nowrap text-body font-semibold">
+                      {index === selectedCount ? "اختر العالم الجاي" : "فاضي"}
+                    </span>
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
       </div>
 
-      <ol className="mt-3 flex min-w-0 list-none items-center gap-2 lg:mt-5 lg:flex-col lg:items-stretch lg:gap-3">
-        {draft.occurrences.map((occurrence, index) => {
-          const world = worlds.find((entry) => entry.id === occurrence.worldId);
-          return (
-            <li key={occurrence.occurrenceIndex} className="min-w-0 flex-1 lg:w-full">
-              {world ? (
-                <button
-                  type="button"
-                  onClick={() => onEdit(world, occurrence.occurrenceIndex)}
-                  aria-label={`تعديل ${world.name}`}
-                  className="group flex w-full min-w-0 items-center gap-2 rounded-xl py-1 text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] lg:px-1 lg:py-1.5"
-                >
-                  <span className="relative size-8 shrink-0 overflow-hidden rounded-full border border-[hsl(var(--brand-gold)/.5)] bg-white lg:size-9">
-                    <WorldCover world={world} sizes="36px" />
-                  </span>
-                  <span className="hidden min-w-0 flex-1 truncate text-xs font-bold text-[hsl(var(--brand-navy)/.76)] group-hover:text-[hsl(var(--brand-navy))] lg:block">
-                    {world.name}
-                  </span>
-                  <span className="akwaan-numeral grid size-5 shrink-0 place-items-center rounded-full bg-[hsl(var(--brand-gold)/.14)] text-[0.65rem] font-black text-[hsl(var(--brand-navy))]">
-                    {index + 1}
-                  </span>
-                </button>
-              ) : (
-                <div className="flex min-w-0 items-center gap-2 py-1 text-[hsl(var(--brand-navy)/.3)] lg:px-1 lg:py-1.5">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full border border-dashed border-[hsl(var(--brand-navy)/.14)] bg-white/70 text-xs lg:size-9">
-                    —
-                  </span>
-                  <span className="hidden min-w-0 flex-1 text-xs font-medium lg:block">
-                    اختر عالم
-                  </span>
-                  <span className="akwaan-numeral text-[0.65rem] font-bold">
-                    {index + 1}
-                  </span>
-                </div>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-
-      <Button
-        type="button"
-        size="sm"
-        data-testid="worlds-home-start"
-        disabled={!ready || submitting}
-        onClick={onStart}
-        className={cn(
-          "akwaan-primary-action mt-3 h-10 w-full rounded-xl border border-[hsl(var(--brand-gold)/.28)] bg-[hsl(var(--brand-navy))] px-3 text-xs font-black text-white shadow-[0_10px_24px_-16px_hsl(var(--brand-navy))] hover:border-[hsl(var(--brand-gold)/.65)] disabled:pointer-events-none disabled:opacity-40 lg:mt-6 lg:h-11",
-        )}
-      >
-        {submitting ? "نجهّز الغرفة…" : "ابدأ المباراة"}
-      </Button>
-      {draft.issue && (
-        <p
-          role="alert"
-          data-testid="worlds-home-start-error"
-          className="mt-2 text-[0.7rem] font-bold leading-5 text-[hsl(var(--destructive))]"
+      <div className="flex flex-col items-stretch gap-2">
+        <GoldPill
+          data-testid="worlds-home-start"
+          disabled={!ready || submitting}
+          onClick={onStart}
+          className="min-h-[3.375rem] px-7 text-body sm:min-h-[3.375rem]"
         >
-          {draft.issue.message}
-        </p>
-      )}
+          {/* The disabled label counts down rather than scolding. "باقي عالم
+              واحد" tells the player what to do next; "اختر 3 عوالم" repeats
+              a rule they are already obeying. */}
+          {submitting
+            ? "نجهّز الغرفة…"
+            : ready
+              ? "كمّل لغرفة الانتظار"
+              : left === 1
+                ? "باقي عالم واحد"
+                : left === 2
+                  ? "باقي عالمين"
+                  : `باقي ${left} عوالم`}
+        </GoldPill>
+        {draft.issue && (
+          <p
+            role="alert"
+            data-testid="worlds-home-start-error"
+            className="max-w-[18rem] text-small font-bold text-foreground"
+          >
+            {draft.issue.message}
+          </p>
+        )}
+      </div>
     </aside>
   );
 }
 
-function WorldScopeFocusMode({
+/**
+ * A World opened over the home page: the page stays where it is, dimmed and
+ * out of reach behind, and the World's orbit takes the middle of the screen.
+ *
+ * It closes the way it opened, the capsules falling back into the World, from
+ * the back button, Escape, or a press anywhere that is not a Scope or one of
+ * the controls.
+ */
+function WorldScopeOverlay({
   state,
   selectedScopeIds,
   onSelectedScopeIdsChange,
   onBack,
   onConfirm,
+  closing,
 }: {
   state: { world: PlayableWorld; occurrenceIndex: number };
   selectedScopeIds: string[];
   onSelectedScopeIdsChange: (ids: string[]) => void;
   onBack: () => void;
   onConfirm: () => void;
+  closing: boolean;
 }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const query = usePlayableScopes(state.world.id);
@@ -729,12 +1072,12 @@ function WorldScopeFocusMode({
         .sort((a, b) => a.sortOrder - b.sortOrder),
     [query.data],
   );
-  const toggle = (scope: PlayableScope) =>
+  const toggle = (scopeId: string) =>
     onSelectedScopeIdsChange(
-      selectedScopeIds.includes(scope.id)
-        ? selectedScopeIds.filter((id) => id !== scope.id)
+      selectedScopeIds.includes(scopeId)
+        ? selectedScopeIds.filter((id) => id !== scopeId)
         : selectedScopeIds.length < SCOPES_PER_OCCURRENCE
-          ? [...selectedScopeIds, scope.id]
+          ? [...selectedScopeIds, scopeId]
           : selectedScopeIds,
     );
   const complete = selectedScopeIds.length === SCOPES_PER_OCCURRENCE;
@@ -742,197 +1085,149 @@ function WorldScopeFocusMode({
 
   useEffect(() => {
     headingRef.current?.focus();
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = overflow;
+    };
   }, []);
 
-  return (
+  // On the body, so nothing on the page (the site header included) can sit
+  // above it or clip it.
+  return createPortal(
     <section
+      role="dialog"
+      aria-modal="true"
       aria-labelledby="scope-focus-title"
       data-testid="scope-focus-mode"
-      className="animate-in fade-in slide-in-from-bottom-2 py-5 duration-300 motion-reduce:animate-none lg:py-10"
+      className="fixed inset-0 z-[100] flex flex-col"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") onBack();
+      }}
+      onClick={(event) => {
+        // Anywhere that is not a Scope or a control takes you back.
+        const target = event.target as Element;
+        if (target.closest("button, a, input, [data-orbit-keep]")) return;
+        onBack();
+      }}
     >
       <div
-        className="grid items-start gap-8 lg:grid-cols-[minmax(260px,28%)_minmax(0,72%)] lg:gap-10"
-        dir="ltr"
+        aria-hidden="true"
+        className={cn(
+          "absolute inset-0 bg-[hsl(var(--brand-navy)/.62)] backdrop-blur-[4px]",
+          closing ? "akwaan-orbit-fade-out" : "akwaan-orbit-fade-in",
+        )}
+      />
+
+      <header
+        className={cn(
+          "relative mx-auto flex w-full max-w-[1440px] flex-wrap items-start justify-between gap-4 px-5 pt-5 sm:px-8",
+          closing ? "akwaan-orbit-fade-out" : "akwaan-orbit-fade-in",
+        )}
       >
-        <aside
-          className="akwaan-focus-context-in flex flex-col items-center text-center lg:sticky lg:top-28"
-          dir="rtl"
-        >
-          <div
-            className="akwaan-portal relative aspect-square w-[min(54vw,190px)] rounded-full sm:w-[210px] lg:w-full lg:max-w-[250px]"
-            style={{
-              viewTransitionName: `akwaan-world-${state.world.id}`,
-            }}
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <h1
+            ref={headingRef}
+            id="scope-focus-title"
+            tabIndex={-1}
+            className="font-display text-h2 font-black text-white outline-none"
           >
-            <span className="absolute inset-[7px] overflow-hidden rounded-full border-2 border-[hsl(var(--brand-gold)/.55)] bg-white shadow-[0_26px_64px_-28px_hsl(var(--brand-navy)/.58)] ring-1 ring-[hsl(var(--brand-gold)/.2)]">
-              <WorldCover
-                world={state.world}
-                sizes="(min-width: 1024px) 250px, 210px"
-              />
+            اختر نطاقات{" "}
+            <span className="text-[hsl(var(--brand-gold))]">
+              {state.world.name}
             </span>
-          </div>
-          <h2 className="mt-5 text-2xl font-black text-[hsl(var(--brand-navy))] sm:text-3xl">
-            {state.world.name}
-          </h2>
+          </h1>
+          <p className="text-body text-white/80">
+            حدد النطاقات اللي تبغون تدخل في المباراة.
+          </p>
           {signature && (
-            <span className="mt-3 rounded-full bg-[hsl(var(--brand-gold)/.12)] px-4 py-1.5 text-sm font-bold text-[hsl(var(--brand-navy)/.78)]">
-              {signature}
+            <span data-orbit-keep className="self-start">
+              <ChallengePill>{signature}</ChallengePill>
             </span>
           )}
-          <span
-            data-testid="scope-count"
-            className={cn(
-              "mt-4 rounded-full px-4 py-2 text-sm font-bold",
-              complete
-                ? "bg-[hsl(var(--brand-gold)/.11)] text-[hsl(var(--brand-navy))]"
-                : "bg-[hsl(var(--brand-navy)/.045)] text-[hsl(var(--brand-navy)/.6)]",
-            )}
-          >
-            <span className="akwaan-numeral">{selectedScopeIds.length}</span>{" "}
-            من <span className="akwaan-numeral">{SCOPES_PER_OCCURRENCE}</span>{" "}
-            مختارة
-          </span>
-          <FocusActions
-            complete={complete}
-            onConfirm={onConfirm}
-            onBack={onBack}
-            className="mt-6 hidden w-full max-w-[270px] lg:flex"
-          />
-        </aside>
+        </div>
+        <button
+          type="button"
+          onClick={onBack}
+          className={cn(
+            "inline-flex min-h-11 items-center gap-2 rounded-[14px] bg-white px-4 text-body font-bold text-[hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-gold))]",
+            STICKER.small,
+          )}
+        >
+          <ArrowLeft className="size-[18px] rotate-180" aria-hidden />
+          رجوع للعوالم
+        </button>
+      </header>
 
-        <div className="akwaan-focus-scopes-in min-w-0" dir="rtl">
-          <header className="mb-7 text-center lg:text-right">
-            <h1
-              ref={headingRef}
-              id="scope-focus-title"
-              tabIndex={-1}
-              className="text-2xl font-black leading-relaxed text-[hsl(var(--brand-navy))] outline-none sm:text-3xl"
-            >
-              اختر نطاقات {state.world.name}
-            </h1>
-            <p className="mt-1 text-sm leading-7 text-[hsl(var(--brand-navy)/.58)] sm:text-base">
-              حدد النطاقات اللي تبغون تدخل في المباراة.
-            </p>
-          </header>
-
-          {query.isLoading ? (
-            <ScopeCardSkeletons count={SCOPES_PER_OCCURRENCE} />
-          ) : query.isError ? (
+      <div className="relative min-h-0 flex-1 px-3 py-2">
+        {query.isLoading ? (
+          <p className="grid h-full place-items-center text-body font-bold text-white">
+            نجهز النطاقات...
+          </p>
+        ) : query.isError ? (
+          <div data-orbit-keep className="mx-auto mt-10 max-w-md">
             <JourneyError
               title="تعذر تحميل النطاقات"
               description="تأكد من اتصالك وجرّب مرة ثانية."
               onRetry={() => void query.refetch()}
               retrying={query.isFetching}
             />
-          ) : scopes.length ? (
-            <ul className="grid list-none gap-4 sm:grid-cols-2">
-              {scopes.map((scope, index) => {
-                const selected = selectedScopeIds.includes(scope.id);
-                return (
-                  <li
-                    key={scope.id}
-                    className="akwaan-rise"
-                    style={{ animationDelay: `${Math.min(index, 3) * 40}ms` }}
-                  >
-                    <button
-                      type="button"
-                      aria-pressed={selected}
-                      aria-label={scope.name}
-                      disabled={complete && !selected}
-                      onClick={() => toggle(scope)}
-                      data-testid="scope-choice-card"
-                      className={cn(
-                        "group relative aspect-video w-full overflow-hidden rounded-[1.15rem] border-2 bg-[hsl(var(--brand-navy)/.04)] text-right shadow-[0_8px_24px_rgba(24,16,54,.05)] transition-[transform,box-shadow,border-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none",
-                        selected
-                          ? "border-[hsl(var(--brand-gold))] shadow-[0_12px_30px_-16px_hsl(var(--brand-gold)/.65)] ring-1 ring-[hsl(var(--brand-gold)/.24)]"
-                          : "border-[hsl(var(--brand-navy)/.1)] hover:-translate-y-[3px] hover:border-[hsl(var(--brand-gold)/.4)] hover:shadow-[0_16px_34px_-18px_hsl(var(--brand-navy)/.38)]",
-                      )}
-                    >
-                      <ScopeCardMedia
-                        scope={scope}
-                        className="absolute inset-0 m-0 h-full w-full sm:h-full"
-                      >
-                        <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[hsl(var(--brand-navy)/.84)] via-[hsl(var(--brand-navy)/.28)] to-transparent" />
-                        {selected && (
-                          <span className="akwaan-soft-pop absolute left-3 top-3 grid size-8 place-items-center rounded-full border border-white/80 bg-[hsl(var(--brand-gold))] text-[hsl(var(--brand-navy))] shadow-[0_5px_15px_rgba(24,16,54,.2)]">
-                            <Check className="size-4" strokeWidth={3} aria-hidden />
-                          </span>
-                        )}
-                        <span
-                          dir="auto"
-                          data-testid="scope-name-overlay"
-                          className="absolute inset-x-0 bottom-0 px-4 pb-4 text-right text-base font-black text-white drop-shadow-sm sm:px-5 sm:pb-5 sm:text-lg"
-                        >
-                          {scope.name}
-                        </span>
-                      </ScopeCardMedia>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <p className="rounded-3xl border border-[hsl(var(--brand-navy)/.1)] bg-white/80 p-10 text-center text-sm leading-6 text-muted-foreground">
-              لا توجد نطاقات جاهزة في هذا العالم بعد.
-            </p>
-          )}
-
-          <FocusActions
+          </div>
+        ) : scopes.length ? (
+          <ScopeOrbit
+            world={state.world}
+            scopes={scopes}
+            selectedScopeIds={selectedScopeIds}
             complete={complete}
-            onConfirm={onConfirm}
-            onBack={onBack}
-            className="mt-7 rounded-2xl border border-[hsl(var(--brand-navy)/.08)] bg-white/95 p-3 shadow-[0_18px_45px_-24px_hsl(var(--brand-navy)/.42)] lg:hidden"
+            onToggle={toggle}
+            closing={closing}
+            fit="box"
+            tone="dark"
           />
-        </div>
+        ) : (
+          <p
+            data-orbit-keep
+            className="mx-auto mt-10 max-w-md rounded-[22px] border-2 border-dashed border-brand-dash bg-white p-10 text-center text-small text-brand-slate"
+          >
+            ما فيه نطاقات جاهزة في هالعالم للحين.
+          </p>
+        )}
       </div>
-    </section>
-  );
-}
 
-function ScopeCardSkeletons({ count }: { count: number }) {
-  return (
-    <div className="grid gap-4 sm:grid-cols-2" aria-hidden>
-      {Array.from({ length: count }, (_, index) => (
-        <div
-          key={index}
-          className="aspect-video animate-pulse rounded-[1.15rem] border border-[hsl(var(--brand-navy)/.08)] bg-[hsl(var(--brand-navy)/.05)]"
+      <div
+        className={cn(
+          "relative mx-auto w-full max-w-5xl px-4 pb-5",
+          closing ? "akwaan-orbit-fade-out" : "akwaan-orbit-fade-in",
+        )}
+      >
+        <ScopeTray
+          scopes={scopes}
+          selectedScopeIds={selectedScopeIds}
+          onToggle={toggle}
+          status={
+            <span
+              data-testid="scope-count"
+              className="text-body font-bold text-[hsl(var(--brand-navy))]"
+            >
+              <span className="akwaan-numeral text-h3 font-extrabold">
+                {selectedScopeIds.length}
+              </span>{" "}
+              من {SCOPES_PER_OCCURRENCE} مختارة
+            </span>
+          }
+          action={
+            <GoldPill
+              disabled={!complete}
+              onClick={onConfirm}
+              className="min-h-12 px-6 text-body shadow-[4px_5px_0_hsl(var(--brand-navy))] sm:min-h-12"
+            >
+              تأكيد النطاقات
+            </GoldPill>
+          }
         />
-      ))}
-    </div>
-  );
-}
-
-function FocusActions({
-  complete,
-  onConfirm,
-  onBack,
-  className,
-}: {
-  complete: boolean;
-  onConfirm: () => void;
-  onBack: () => void;
-  className?: string;
-}) {
-  return (
-    <div className={cn("flex flex-col gap-3", className)}>
-      <Button
-        type="button"
-        size="lg"
-        disabled={!complete}
-        onClick={onConfirm}
-        className="akwaan-primary-action h-12 w-full rounded-xl border border-[hsl(var(--brand-gold)/.32)] bg-[hsl(var(--brand-navy))] font-black text-white shadow-[0_14px_30px_-18px_hsl(var(--brand-navy)/.8)] hover:border-[hsl(var(--brand-gold)/.7)] hover:bg-[hsl(var(--brand-navy)/.93)] hover:shadow-[0_17px_34px_-16px_hsl(var(--brand-gold)/.38)] disabled:border-transparent disabled:bg-[hsl(var(--brand-navy)/.12)] disabled:text-[hsl(var(--brand-navy)/.36)] disabled:opacity-100"
-      >
-        تأكيد النطاقات
-      </Button>
-      <button
-        type="button"
-        onClick={onBack}
-        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold text-[hsl(var(--brand-navy)/.68)] transition-colors hover:bg-[hsl(var(--brand-navy)/.05)] hover:text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))]"
-      >
-        <ArrowLeft className="size-4 rotate-180" aria-hidden />
-        رجوع للعوالم
-      </button>
-    </div>
+      </div>
+    </section>,
+    document.body,
   );
 }
 
@@ -962,8 +1257,8 @@ export function EmptyWorlds({
 }) {
   return (
     <div className="rounded-3xl border bg-card p-10 text-center">
-      <p className="text-lg font-black">لا توجد عوالم متاحة بعد</p>
-      <p className="mt-2 text-sm text-muted-foreground">
+      <p className="text-lead font-black">لا توجد عوالم متاحة بعد</p>
+      <p className="mt-2 text-small text-muted-foreground">
         سيظهر هنا كل عالم فور تفعيله.
       </p>
     </div>

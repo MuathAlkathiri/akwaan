@@ -291,7 +291,10 @@ describe('الكومبو generation (combo → match)', () => {
       ).toContain('ACCEPTED_ANSWER_DUPLICATE');
     });
 
-    it('warns on digits, which grading does not fold', () => {
+    // Grading folds ٧ and 7 to one numeral since 2026-11-30, so a numeric
+    // answer is just an answer: the warning that used to stand here existed
+    // only because the two scripts graded apart.
+    it('leaves a numeric answer alone, and treats the two scripts as one', () => {
       expect(
         codes(
           {
@@ -300,7 +303,19 @@ describe('الكومبو generation (combo → match)', () => {
           },
           'warning',
         ),
-      ).toContain('ACCEPTED_ANSWER_CONTAINS_DIGITS');
+      ).toEqual([]);
+      expect(
+        codes(
+          {
+            prompt: { ar: 'ما اسم الفريق الفائز؟' },
+            answerPayload: {
+              mode: 'match',
+              acceptedAnswers: ['فريق ٧', 'فريق 7'],
+            },
+          },
+          'warning',
+        ),
+      ).toContain('ACCEPTED_ANSWER_DUPLICATE');
     });
   });
 
@@ -363,7 +378,7 @@ describe('الكومبو generation (combo → match)', () => {
         targetCount: 8,
       });
       expect(spec.answerMode).toBe('match');
-      expect(spec.promptVersion).toBe('combo-v1');
+      expect(spec.promptVersion).toBe('combo-v4');
       // الكومبو takes no difficulty selection: the stage ladder is its difficulty.
       expect(spec.difficulty).toBeNull();
       expect(isGenerationSpecificationComplete(spec)).toBe(true);
@@ -384,10 +399,189 @@ describe('الكومبو generation (combo → match)', () => {
       );
     });
 
-    it('leaves the established prompt versions untouched', () => {
-      // Changing either would change every request hash and pinned plan.
-      expect(DOMAIN_PROMPT_VERSIONS.multiple_choice).toBe('mc-v2');
-      expect(DOMAIN_PROMPT_VERSIONS.closest).toBe('closest-v2');
+    it('uses revised prompt versions for newly built specifications', () => {
+      expect(DOMAIN_PROMPT_VERSIONS.multiple_choice).toBe('mc-v4');
+      expect(DOMAIN_PROMPT_VERSIONS.closest).toBe('closest-v6');
+    });
+  });
+
+  describe('answer-library link (answer autocomplete)', () => {
+    const library = [
+      {
+        canonicalKey: 'كاكاشي',
+        forms: ['كاكاشي', 'Kakashi'],
+        kind: 'character',
+      },
+      {
+        canonicalKey: 'ناروتو',
+        forms: ['ناروتو', 'Naruto'],
+        kind: 'character',
+      },
+      { canonicalKey: 'كونوها', forms: ['كونوها'], kind: 'place' },
+    ];
+
+    it('asks for the key and kind on every candidate', () => {
+      const item = (
+        COMBO_CANDIDATE_SCHEMA.properties as {
+          candidates: { items: { required: string[] } };
+        }
+      ).candidates.items;
+      expect(item.required).toEqual(
+        expect.arrayContaining(['answerKey', 'answerKind']),
+      );
+    });
+
+    it('lists the Scope library compactly in the prompt, and only when there is one', () => {
+      const withLibrary = generator().buildPrompt(context(), 4, 'match', {
+        answerLibrary: [
+          { key: 'كاكاشي', label: 'كاكاشي', kind: 'character' },
+          { key: 'كونوها', label: 'كونوها', kind: 'place' },
+        ],
+      });
+      expect(withLibrary).toContain('## ANSWER LIBRARY');
+      expect(withLibrary).toContain('  - كاكاشي | كاكاشي | character');
+      expect(generator().buildPrompt(context(), 4, 'match')).not.toContain(
+        'ANSWER LIBRARY',
+      );
+    });
+
+    it('keeps a named key normalized, with its kind, and omits an empty one', () => {
+      const [linked] = generator().parse(
+        response({ answerKey: 'كاكاشي', answerKind: 'character' }),
+        1,
+        'match',
+      );
+      expect(linked.draft.mechanicPayload).toEqual({
+        comboStage: 2,
+        answerKey: 'كاكاشي',
+        answerKind: 'character',
+      });
+      const [unlinked] = generator().parse(
+        response({ answerKey: '', answerKind: '' }),
+        1,
+        'match',
+      );
+      expect(unlinked.draft.mechanicPayload).toEqual({ comboStage: 2 });
+    });
+
+    const screenWith = (
+      mechanicPayload: Record<string, unknown>,
+      answers = ['كاكاشي'],
+    ) => {
+      const service = new DeterministicScreenService({
+        get: () => undefined,
+      } as unknown as ConfigService);
+      service.beginBatch();
+      const session = service.createSession({
+        worldKey: 'anime',
+        scopeKey: 'naruto',
+      });
+      session.answerLibrary = library;
+      return service
+        .screen(
+          {
+            prompt: { ar: 'من هو معلم الفريق السابع؟' },
+            answerPayload: { mode: 'match', acceptedAnswers: answers },
+            mechanicPayload: { comboStage: 2, ...mechanicPayload },
+          },
+          null,
+          { session },
+        )
+        .findings.map((finding) => `${finding.severity}:${finding.code}`);
+    };
+
+    it('passes a key the library holds, and an unkeyed answer it links by itself', () => {
+      expect(
+        screenWith({ answerKey: 'كاكاشي', answerKind: 'character' }).filter(
+          (code) => code.includes('ANSWER_K'),
+        ),
+      ).toEqual([]);
+      expect(
+        screenWith({}).filter((code) => code.includes('ANSWER_K')),
+      ).toEqual([]);
+    });
+
+    it('holds a key missing from the library', () => {
+      expect(screenWith({ answerKey: 'ساسكي' })).toContain(
+        'blocking:ANSWER_KEY_NOT_IN_LIBRARY',
+      );
+    });
+
+    it('holds a kind that disagrees with the library', () => {
+      expect(
+        screenWith({ answerKey: 'كاكاشي', answerKind: 'place' }),
+      ).toContain('blocking:ANSWER_KIND_MISMATCH');
+    });
+
+    it('holds answers that match more than one library name', () => {
+      expect(screenWith({}, ['كاكاشي', 'Naruto'])).toContain(
+        'blocking:ANSWER_KEY_AMBIGUOUS',
+      );
+    });
+
+    it('warns when the key names a different entity from the answers', () => {
+      expect(screenWith({ answerKey: 'ناروتو' })).toContain(
+        'warning:ANSWER_KEY_FORMS_MISMATCH',
+      );
+    });
+
+    it('applies no answer-key rule to a Scope without a library', () => {
+      const service = new DeterministicScreenService({
+        get: () => undefined,
+      } as unknown as ConfigService);
+      service.beginBatch();
+      const findings = service.screen({
+        prompt: { ar: 'من هو معلم الفريق السابع؟' },
+        answerPayload: { mode: 'match', acceptedAnswers: ['كاكاشي'] },
+        mechanicPayload: { comboStage: 2, answerKey: 'missing' },
+      }).findings;
+      expect(findings.map((finding) => finding.code)).not.toContain(
+        'ANSWER_KEY_NOT_IN_LIBRARY',
+      );
+    });
+
+    it('reads the Scope library (own and World-wide names), best effort', async () => {
+      const exec = jest.fn().mockResolvedValue([
+        {
+          canonicalKey: 'كاكاشي',
+          forms: ['كاكاشي'],
+          scopeIds: ['s1'],
+          kind: 'character',
+        },
+        { canonicalKey: 'غوكو', forms: ['غوكو'] },
+      ]);
+      const find = jest.fn(() => ({
+        limit: () => ({ lean: () => ({ exec }) }),
+      }));
+      const service = new DeterministicScreenService(
+        { get: () => undefined } as unknown as ConfigService,
+        ...(Array(6).fill(undefined) as []),
+        { find } as never,
+      );
+      const load = (
+        service as unknown as {
+          loadAnswerLibrary(w: unknown, s: unknown): Promise<unknown>;
+        }
+      ).loadAnswerLibrary.bind(service);
+      expect(await load('w1', 's1')).toEqual([
+        {
+          canonicalKey: 'كاكاشي',
+          forms: ['كاكاشي'],
+          scopeIds: ['s1'],
+          kind: 'character',
+        },
+        { canonicalKey: 'غوكو', forms: ['غوكو'] },
+      ]);
+      expect((find.mock.calls[0] as unknown[])[0]).toEqual({
+        worldId: 'w1',
+        $or: [
+          { scopeIds: 's1' },
+          { scopeIds: { $exists: false } },
+          { scopeIds: { $size: 0 } },
+        ],
+      });
+      exec.mockRejectedValueOnce(new Error('down'));
+      expect(await load('w1', 's1')).toBeUndefined();
     });
   });
 });

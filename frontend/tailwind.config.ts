@@ -26,12 +26,64 @@ const config = {
         body: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
+      // The type scale. Like the colours below, sizes are named once here so no
+      // component carries a pixel size of its own (`text-[Npx]`). Six steps with
+      // wide jumps at the top, so text recedes and the hierarchy reads.
+      // The three upper steps are fluid: they reach their desktop size at about
+      // 1024px and shrink on phones, so a heading never needs `sm:` overrides.
+      // Arabic reads larger than Latin at the same px; judge by the Arabic eye.
+      fontSize: {
+        display: ["clamp(2rem, 1.4rem + 2.6vw, 3rem)", { lineHeight: "1.15" }], // 32 → 48
+        h2: ["clamp(1.5rem, 1.2rem + 1.3vw, 1.875rem)", { lineHeight: "1.3" }], // 24 → 30
+        h3: ["clamp(1.1875rem, 1.05rem + 0.6vw, 1.375rem)", { lineHeight: "1.3" }], // 19 → 22
+        lead: ["clamp(1.0625rem, 1rem + 0.4vw, 1.1875rem)", { lineHeight: "1.65" }], // 17 → 19
+        body: ["1rem", { lineHeight: "1.65" }], // 16
+        small: ["0.875rem", { lineHeight: "1.5" }], // 14
+        // Admin and dense badges only. Never on public pages or on a challenge
+        // screen on a phone, where nothing goes below `small`.
+        caption: ["0.75rem", { lineHeight: "1.5" }], // 12
+        // Stage figures, not reading text: the countdown, scores and bids on
+        // the shared screen (`akwaan-numeral`). Outside the reading scale.
+        numeral: ["clamp(2.75rem, 1.98rem + 3.15vw, 4rem)", { lineHeight: "1" }], // 44 → 64
+        "numeral-xl": ["clamp(4.5rem, 2.96rem + 6.31vw, 7rem)", { lineHeight: "1" }], // 72 → 112
+      },
+      // Four line heights, matched to the scale. Use these instead of
+      // `leading-[N]`; the steps above already carry their own.
+      lineHeight: {
+        display: "1.15",
+        heading: "1.3",
+        ui: "1.5",
+        prose: "1.65",
+      },
       colors: {
         brand: {
           navy: "hsl(var(--brand-navy))",
           purple: "hsl(var(--brand-purple))",
           cyan: "hsl(var(--brand-cyan))",
           gold: "hsl(var(--brand-gold))",
+          // The new identity's neutrals. Named once here so no component
+          // carries a hex of its own.
+          paper: "#FEFDFB",
+          lavender: "#F6F3FC",
+          wash: "#EFECF8",
+          mist: "#E3DFF0",
+          dash: "#B9B2D9",
+          plum: "#4B4380",
+          slate: "#4A5468",
+          bronze: "#7A5C14",
+          // Right and wrong, worn like the gold: a vivid fill with a navy
+          // border and navy text. The tints are row backgrounds only.
+          mint: "#5FD6A0",
+          "mint-tint": "#DDF7EA",
+          coral: "#FF7B6B",
+          "coral-tint": "#FFE4DF",
+          // Admin only. The admin is a work tool, quieter than the sticker
+          // style: a lavender-grey room, a pale gold for "in progress" and
+          // review warnings, and the two tones of the navy sidebar.
+          canvas: "#F8F7FC",
+          "gold-tint": "#FFF4D6",
+          "sidebar-line": "#3A3468",
+          "sidebar-ink": "#D9D5EC",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -49,6 +101,7 @@ const config = {
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
+          subtle: "hsl(var(--destructive-subtle))",
         },
         muted: {
           DEFAULT: "hsl(var(--muted))",

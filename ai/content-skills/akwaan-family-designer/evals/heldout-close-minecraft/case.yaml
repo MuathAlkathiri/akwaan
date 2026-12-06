@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: heldout-close-minecraft
+expected_outcome: |
+  Coverage audit for video-games/minecraft (no catalog today), per challenge on the World's board (المرحلة signature + shared RYO, مين أقرب, القنبلة).
+  Proposals per challenge with real examples, each classified READY / GOOD_NEEDS_DATA / GOOD_NEEDS_MEDIA / GOOD_ENGINE_CANNOT_GENERATE / BAD_CONCEPT.
+  المرحلة marked not engine-generatable. No counting-style مين أقرب families. Bomb families are one picture, one short answer, bare prompt.
+  No universal family count imposed; stops before writing catalog JSON.

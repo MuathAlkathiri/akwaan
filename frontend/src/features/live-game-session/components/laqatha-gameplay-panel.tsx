@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { ChallengeCountdown } from "../match/components/challenge-countdown";
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import { runtimeScopeName } from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
@@ -18,6 +19,7 @@ import {
   readLaqathaView,
   type LaqathaClueView,
 } from "../match/laqatha.presentation";
+import { getMediaUrl } from "@/lib/api/media-url";
 
 function ClueCard({ clue }: { clue: LaqathaClueView }) {
   return (
@@ -25,12 +27,12 @@ function ClueCard({ clue }: { clue: LaqathaClueView }) {
       className="rounded-[var(--radius)] border bg-muted/40 p-4"
       data-testid={`laqatha-clue-${clue.order}`}
     >
-      <div className="mb-2 flex items-center justify-between text-sm font-bold text-muted-foreground">
+      <div className="mb-2 flex items-center justify-between text-small font-bold text-muted-foreground">
         <span>الدليل {clue.order}</span>
         <span>{clue.value} نقاط</span>
       </div>
       {clue.text?.ar && (
-        <p className="text-lg font-bold leading-relaxed" dir="rtl">
+        <p className="text-lead font-bold leading-prose" dir="rtl">
           {clue.text.ar}
         </p>
       )}
@@ -46,7 +48,7 @@ function ClueCard({ clue }: { clue: LaqathaClueView }) {
         <audio
           controls
           className="mt-2 w-full"
-          src={clue.media.assets[0].url}
+          src={getMediaUrl(clue.media.assets[0].url)}
           data-testid={`laqatha-audio-${clue.order}`}
         />
       )}
@@ -125,6 +127,7 @@ export function LaqathaGameplayPanel({
 
   return (
     <ChallengeFrame
+      scope={view.phase === "completed" ? undefined : runtimeScopeName(runtime)}
       {...(phone ? {} : { eyebrow: LAQATHA_CHALLENGE_NAME })}
       compact={phone}
       title={
@@ -147,7 +150,9 @@ export function LaqathaGameplayPanel({
           />
         ) : null
       }
-      className={phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto max-w-4xl"}
+      className={
+        phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto w-full max-w-6xl"
+      }
     >
       <div
         className={phone ? "flex min-h-0 flex-1 flex-col gap-2" : "space-y-5"}
@@ -158,7 +163,7 @@ export function LaqathaGameplayPanel({
           <div
             className={
               phone
-                ? "flex shrink-0 items-center justify-center gap-1.5 text-sm"
+                ? "flex shrink-0 items-center justify-center gap-1.5 text-small"
                 : "flex items-center justify-center gap-2"
             }
             data-testid="laqatha-reward"
@@ -166,8 +171,8 @@ export function LaqathaGameplayPanel({
             <span
               className={
                 phone
-                  ? "text-xs font-bold text-muted-foreground"
-                  : "text-sm font-bold text-muted-foreground"
+                  ? "text-small font-bold text-muted-foreground"
+                  : "text-small font-bold text-muted-foreground"
               }
             >
               النقاط الآن
@@ -175,8 +180,8 @@ export function LaqathaGameplayPanel({
             <span
               className={
                 phone
-                  ? "akwaan-numeral text-lg font-black text-foreground"
-                  : "grid size-12 place-items-center rounded-full bg-primary text-2xl font-black text-primary-foreground"
+                  ? "akwaan-numeral text-lead font-black text-foreground"
+                  : "grid size-12 place-items-center rounded-full bg-primary text-h3 font-black text-primary-foreground"
               }
             >
               {view.currentReward}
@@ -214,13 +219,13 @@ export function LaqathaGameplayPanel({
                     to buzz, and the reward falling with every clue is what
                     makes it a question, so it is what the space holds. */}
                 <div className="flex flex-1 flex-col items-center justify-center gap-2 px-4">
-                  <p className="text-xs font-black text-muted-foreground">
+                  <p className="text-small font-black text-muted-foreground">
                     الجائزة الآن
                   </p>
-                  <p className="akwaan-numeral text-5xl font-black text-foreground">
+                  <p className="akwaan-numeral text-display font-black text-foreground">
                     {view.currentReward ?? "—"}
                   </p>
-                  <p className="text-sm font-bold text-muted-foreground">
+                  <p className="text-small font-bold text-muted-foreground">
                     تنزل مع كل دليل — تابعوا الأدلة على الشاشة
                   </p>
                 </div>
@@ -232,7 +237,7 @@ export function LaqathaGameplayPanel({
                     disabled={!live || Boolean(sending)}
                     onClick={claim}
                     data-testid="laqatha-claim"
-                    className="h-20 w-full text-2xl font-black"
+                    className="h-20 w-full text-h3 font-black"
                   >
                     {sending === "claim" ? "جارٍ حجز الإجابة…" : "جاوب"}
                   </Button>
@@ -261,7 +266,7 @@ export function LaqathaGameplayPanel({
             {view.canSubmit && can("submit-laqatha") ? (
               <div className="flex min-h-0 flex-1 flex-col">
                 <div className="flex flex-1 flex-col justify-center gap-2">
-                  <p className="text-base font-black text-brand-gold">
+                  <p className="text-body font-black text-brand-gold">
                     الإجابة لكم
                   </p>
                   {/* Five seconds. The field takes focus immediately and there is
@@ -276,7 +281,7 @@ export function LaqathaGameplayPanel({
                       if (event.key === "Enter") submit();
                     }}
                     data-testid="laqatha-answer-input"
-                    className="h-16 rounded-[var(--radius)] border-2 text-center text-xl font-black focus-visible:border-brand-gold"
+                    className="h-16 rounded-[var(--radius)] border-2 text-center text-h3 font-black focus-visible:border-brand-gold"
                   />
                 </div>
                 <MobileActionArea>
@@ -285,7 +290,7 @@ export function LaqathaGameplayPanel({
                     disabled={!live || Boolean(sending) || !answer.trim()}
                     onClick={submit}
                     data-testid="laqatha-answer-submit"
-                    className="h-14 w-full text-base font-black"
+                    className="h-14 w-full text-body font-black"
                   >
                     {sending === "answer" ? "جارٍ الإرسال…" : "إرسال"}
                   </Button>
@@ -310,8 +315,8 @@ export function LaqathaGameplayPanel({
             data-testid="laqatha-reveal"
           >
             <div className="rounded-[var(--radius)] bg-primary p-5 text-primary-foreground">
-              <p className="text-sm font-bold opacity-80">الفيلم</p>
-              <p className="text-3xl font-black">{view.reveal.title}</p>
+              <p className="text-small font-bold opacity-80">الفيلم</p>
+              <p className="text-h2 font-black">{view.reveal.title}</p>
             </div>
             <ResolutionSubmissions
               answers={view.reveal.answers}
@@ -352,7 +357,7 @@ export function LaqathaGameplayPanel({
                 )}
               >
                 <p className="font-bold">{teamName(teamId)}</p>
-                <p className="text-3xl font-black">{points}</p>
+                <p className="text-h2 font-black">{points}</p>
               </div>
             ))}
           </section>

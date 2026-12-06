@@ -216,6 +216,7 @@ describe("Content Engine Review — overlap acknowledgment (R4-B)", () => {
     expect(payloadOf(spy)).toEqual({
       expectedRevision: 2,
       explanation: "راجعت التقاطع؛ زاوية اللعب مختلفة",
+      readyPublicationAuthorized: true,
     });
   });
 
@@ -256,7 +257,7 @@ describe("Content Engine Review — overlap acknowledgment (R4-B)", () => {
     await openCandidate(mockCandidate({ findings: [overlap(FP_A, "item-a")] }));
     const item = screen.getByTestId("overlap-requirement-item-a");
     expect(item.textContent).toContain("cid-1");
-    expect(item.textContent).toContain("سؤال جاهز منشور (READY ContentItem)");
+    expect(item.textContent).toContain("سؤال جاهز منشور");
     expect(item.textContent).toContain("item-a");
     expect(item.textContent).toContain("تطابق في الإجابة لنفس العلاقة");
     expect(item.textContent).toContain("SAME_TARGET_DIFFERENT_TASK");
@@ -478,11 +479,11 @@ describe("Content Engine Review — overlap acknowledgment (R4-B)", () => {
           canApprove: false,
           canCreateDraft: false,
           approvalBlockers: [],
-          draftBlockers: ["لا يمكن إنشاء المسودة: تغيّر رقم المراجعة بعد الاعتماد (Stale approval)"],
+          draftBlockers: ["لا يمكن إنشاء المسودة: تغيّر رقم المراجعة بعد الاعتماد"],
         },
       }),
     );
-    expect(screen.getByTestId("draft-blockers-panel").textContent).toContain("Stale approval");
+    expect(screen.getByTestId("draft-blockers-panel").textContent).toContain("موانع إنشاء المسودة القانونية");
     expect(screen.getByTestId("button-create-canonical-draft")).toBeDisabled();
   });
 
@@ -508,8 +509,8 @@ describe("Content Engine Review — overlap acknowledgment (R4-B)", () => {
       "OVERLAP_EVIDENCE_UNACKNOWLEDGED",
     );
     const trail = screen.getByTestId("candidate-audit-trail");
-    expect(trail.textContent).toContain("سُحب الاعتماد في هذه المراجعة (Approval revoked)");
-    expect(trail.textContent).toContain("Overlap acknowledged");
+    expect(trail.textContent).toContain("سُحب الاعتماد في هذه المراجعة");
+    expect(trail.textContent).toContain("شبهة تقاطع");
   });
 
   it("R4-C: distinguishes the human approval from an automated carry-forward and keeps DRAFT available", async () => {
@@ -547,24 +548,24 @@ describe("Content Engine Review — overlap acknowledgment (R4-B)", () => {
       }),
     );
     expect(screen.getByTestId("approval-carried-forward-banner").textContent).toContain(
-      "Approval preserved",
+      "الاعتماد البشري محفوظ بعد إعادة التحقق",
     );
     expect(screen.queryByTestId("approval-revoked-banner")).toBeNull();
     const trail = screen.getByTestId("candidate-audit-trail");
-    expect(trail.textContent).toContain("اعتماد بشري للمرشح (Human approval)");
-    expect(trail.textContent).toContain("(Approval carried forward)");
+    expect(trail.textContent).toContain("اعتماد بشري للمرشح");
+    expect(trail.textContent).toContain("حفظ الاعتماد آلياً بعد إعادة تحقق دون تغيير");
     const carried = screen.getByTestId("audit-approval-carried-forward-1");
-    expect(carried.textContent).toContain("Automated, not a new human approval");
+    expect(carried.textContent).toContain("إجراء آلي وليس اعتماداً بشرياً جديداً");
     expect(carried.textContent).toContain("rev 2 · reviewer@example.test");
     expect(screen.queryByTestId("draft-blockers-panel")).toBeNull();
     expect(screen.getByTestId("button-create-canonical-draft")).toBeEnabled();
   });
 
-  it("13. uses bilingual labels and a layout that stacks and wraps at phone width", async () => {
+  it("13. uses Arabic-only labels and a layout that stacks and wraps at phone width", async () => {
     await openCandidate(mockCandidate({ findings: [overlap(FP_A, "a-very-long-reference-identifier-0123456789")] }));
     const list = screen.getByTestId("overlap-acknowledgment-list");
-    expect(list.textContent).toContain("إقرار المراجع بشبهات التقاطع (Overlap acknowledgment)");
-    expect(list.textContent).toContain("(I acknowledge this overlap)");
+    expect(list.textContent).toContain("إقرار المراجع بشبهات التقاطع");
+    expect(list.textContent).not.toContain("acknowledge");
     // The label is associated with the checkbox, so the whole label is a tap target.
     const box = within(list).getByRole("checkbox");
     expect(list.querySelector(`label[for="${box.id}"]`)).not.toBeNull();

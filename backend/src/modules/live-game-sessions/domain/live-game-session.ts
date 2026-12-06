@@ -14,6 +14,7 @@ import {
   isPlayerAvatarKey,
 } from './player-avatars';
 import { TeamClock, TeamClockState } from './team-clock';
+import { normaliseTeamName, TEAM_NAME_MAX_LENGTH } from './team-names';
 
 export type LiveSessionStatus =
   | 'waiting'
@@ -126,6 +127,14 @@ export interface LiveGameSessionState {
   expiresAt: Date;
   revision: number;
   result?: LiveSessionResultState;
+  /**
+   * The game the host opened after this one, so the phones still sitting in
+   * this room can move across without scanning a new code. Set on the old
+   * session only; see `linkNextSession`.
+   */
+  nextSessionId?: string;
+  /** The game whose players this session took over, if any. */
+  previousSessionId?: string;
 }
 
 const terminalStatuses: LiveSessionStatus[] = [
@@ -289,6 +298,82 @@ export class LiveGameSession {
 
   get controllerActorId(): string {
     return this.state.controllerActorId;
+  }
+
+  get nextSessionId(): string | undefined {
+    return this.state.nextSessionId;
+  }
+
+  get previousSessionId(): string | undefined {
+    return this.state.previousSessionId;
+  }
+
+  get lastTransitionAt(): Date {
+    return this.state.lastTransitionAt;
+  }
+
+  /** Players still seated here, the people a next game would take over. */
+  activeTeamPlayers(): LiveSessionParticipantState[] {
+    return this.state.participants.filter(
+      (participant) =>
+        participant.role === 'team-player' && !participant.removedAt,
+    );
+  }
+
+  /** The team's position, which is how a next game finds the same side. */
+  teamIndexOf(teamId: string | undefined): number {
+    if (!teamId) return -1;
+    return this.state.teams.findIndex((team) => team.id === teamId);
+  }
+
+  teamIdAt(index: number): string | undefined {
+    if (index < 0) return undefined;
+    const team = this.state.teams[index];
+    return team?.active ? team.id : undefined;
+  }
+
+  captainOf(teamId: string | undefined): string | undefined {
+    if (!teamId) return undefined;
+    return this.state.teams.find((team) => team.id === teamId)
+      ?.captainParticipantId;
+  }
+
+  /**
+   * Points this game at the one the host opened after it.
+   *
+   * Allowed in any status, a finished game included: that is the usual case,
+   * and a game the host walked away from mid-way is the other. It changes no
+   * play, so it does not go through the status rules; the revision moves so
+   * every phone in the room refetches and sees where to go. The latest game
+   * wins if the host opens more than one.
+   */
+  linkNextSession(nextSessionId: string, now: Date): boolean {
+    if (nextSessionId === this.state.id) {
+      throw new LiveSessionDomainError(
+        'INVALID_NEXT_SESSION',
+        'A game cannot follow itself',
+      );
+    }
+    if (this.state.nextSessionId === nextSessionId) return false;
+    this.state.nextSessionId = nextSessionId;
+    this.state.lastTransitionAt = now;
+    this.state.revision += 1;
+    return true;
+  }
+
+  /** Records which game this one took its players from. Set once. */
+  markTakesPlayersFrom(previousSessionId: string, now: Date): boolean {
+    if (previousSessionId === this.state.id) {
+      throw new LiveSessionDomainError(
+        'INVALID_NEXT_SESSION',
+        'A game cannot follow itself',
+      );
+    }
+    if (this.state.previousSessionId) return false;
+    this.state.previousSessionId = previousSessionId;
+    this.state.lastTransitionAt = now;
+    this.state.revision += 1;
+    return true;
   }
 
   isDuplicate(commandId: string): boolean {
@@ -617,6 +702,39 @@ export class LiveGameSession {
     this.state.lastTransitionAt = now;
   }
 
+  /**
+   * The host renaming a team. Every team starts as «الفريق الأول» / «الفريق
+   * الثاني»; the room may give it its own name at any point before the session
+   * ends. Names are read live from here by every screen, so a rename shows
+   * everywhere at once. Two teams may not share a name — the score would stop
+   * saying who is who. Invisible format characters are stripped before either
+   * check (`normaliseTeamName`).
+   */
+  renameTeam(teamId: string, name: string, now: Date): void {
+    this.assertNotTerminal();
+    const team = this.requireTeam(teamId);
+    const trimmed = normaliseTeamName(name);
+    if (trimmed.length === 0 || [...trimmed].length > TEAM_NAME_MAX_LENGTH) {
+      throw new LiveSessionDomainError(
+        'INVALID_TEAM_NAME',
+        `A team name must be 1–${TEAM_NAME_MAX_LENGTH} characters`,
+      );
+    }
+    const clash = this.state.teams.some(
+      (other) =>
+        other.id !== teamId && normaliseTeamName(other.name) === trimmed,
+    );
+    if (clash) {
+      throw new LiveSessionDomainError(
+        'TEAM_NAME_TAKEN',
+        'The other team already has this name',
+      );
+    }
+    if (team.name === trimmed) return;
+    team.name = trimmed;
+    this.state.lastTransitionAt = now;
+  }
+
   removeParticipant(participantId: string, now: Date): void {
     this.assertNotTerminal();
     const participant = this.activeParticipant(participantId);
@@ -743,7 +861,7 @@ export class LiveGameSession {
     this.assertStatus(['active'], now);
     const currentTeamId = this.requireActiveTeam();
     this.endTurn(reason, now);
-    const nextTeamId = teamId ?? this.nextEligibleTeamId(currentTeamId, now);
+    const nextTeamId = teamId ?? this.nextEligibleTeamId(currentTeamId);
     this.activateTeam(nextTeamId, reason, now);
   }
 
@@ -883,7 +1001,12 @@ export class LiveGameSession {
   private activateTeam(teamId: string, reason: string, now: Date): void {
     const team = this.requireTeam(teamId);
     const clock = TeamClock.restore(team.clock);
-    if (!team.active || clock.isExpired(now)) {
+    // Eligibility is about the team, not its budget. A Match outlives its
+    // challenges and its clocks are reallocated per challenge, so a spent clock
+    // here meant a Match that could never launch another turn-driving challenge
+    // — the whole `TEAM_NOT_ELIGIBLE` lockout. Expiry is now owned by whichever
+    // mechanic gives it meaning.
+    if (!team.active) {
       throw new LiveSessionDomainError(
         'TEAM_NOT_ELIGIBLE',
         'The selected team cannot receive a turn',
@@ -916,18 +1039,16 @@ export class LiveGameSession {
     this.state.lastTransitionAt = now;
   }
 
-  private nextEligibleTeamId(currentId: string, now: Date): string {
+  private nextEligibleTeamId(currentId: string): string {
     const currentIndex = this.state.teams.findIndex(
       (team) => team.id === currentId,
     );
     for (let offset = 1; offset <= this.state.teams.length; offset += 1) {
       const team =
         this.state.teams[(currentIndex + offset) % this.state.teams.length];
-      if (
-        team.active &&
-        !TeamClock.restore(team.clock).isExpired(now) &&
-        team.id !== currentId
-      ) {
+      // Deliberately blind to the clock, for the reason given in `activateTeam`:
+      // two spent clocks used to leave a Match with no team to hand the turn to.
+      if (team.active && team.id !== currentId) {
         return team.id;
       }
     }

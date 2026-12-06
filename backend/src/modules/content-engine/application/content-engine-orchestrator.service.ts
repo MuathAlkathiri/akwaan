@@ -1,19 +1,29 @@
-import { Injectable, Optional } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import {
   AmbiguousProviderOutcomeError,
+  DEFAULT_LEASE_MS,
   LeaseLostError,
   PROVIDER_OUTPUT_TOKENS_EXHAUSTED,
   ProviderOutputTokensExhaustedError,
+  REVIEWABLE_PIPELINE_STATUSES,
 } from '../domain/content-engine.constants';
+import { SourcedNumberQuestionService } from './sourced-number-question.service';
+import { FcCardQuestionService } from './fc-card-question.service';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import {
   RuleConflictError,
   assertNoRuleConflicts,
 } from '../domain/effective-rules';
 import { planCandidateMedia } from '../domain/candidate-media-planning';
+import { familyModalityOf } from './content-engine-review.service';
+import {
+  expectsGameplayPicture,
+  familyImageAcquisitionOf,
+} from '../domain/media-requirements';
+import { CandidateMediaEnrichmentService } from './candidate-media-enrichment.service';
 import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import type { CandidateMediaSlot } from '../domain/candidate-media-plan';
 import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
@@ -22,7 +32,7 @@ import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.ser
 import {
   GenerationSpecValidationError,
   GenerationSpecification,
-  PROMPT_VERSIONS,
+  promptVersionFor,
   computeGenerationPlanSeed,
   generatorAnswerModeFor,
   isGenerationSpecificationComplete,
@@ -54,11 +64,36 @@ import {
   computeGenerationPlanDigest,
 } from './generation-planner.service';
 import { CreativePlannerError } from '../domain/creative-plan.types';
+import { answerChoiceLabel } from '../../world-content/domain/answer-autocomplete.policy';
+import type { AnswerLibraryPromptEntry } from './candidate-generator.service';
 import { evaluateFamilyCompliance } from '../domain/family-compliance.policy';
+import {
+  DEFAULT_SEARCH_REQUESTS_PER_QUESTION,
+  ENGINE_SEARCH_REQUESTS_PER_QUESTION,
+  SEARCH_CREDITS_EXHAUSTED,
+  searchRequestBudget,
+} from '../domain/search-request-budget';
+import { braveCreditsExhausted } from '../infrastructure/brave-rate-gate';
+import { ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY } from '../domain/content-engine.constants';
+
+/** The candidate statuses the review queue lists, and so must be planned. */
+const MEDIA_PLANNABLE_STATUSES: ReadonlySet<string> = new Set(
+  REVIEWABLE_PIPELINE_STATUSES,
+);
+
+/**
+ * How often a running job renews its lease. A fifth of the lease, so several
+ * renewals can be missed (a slow database, a long GC pause) before the lease
+ * lapses and lease recovery treats the run as dead.
+ */
+export const LEASE_HEARTBEAT_MS = Math.floor(DEFAULT_LEASE_MS / 5);
 
 /** Durable, one-job-at-a-time Phase 1c runner. It is not a scheduler or queue. */
+
 @Injectable()
 export class ContentEngineOrchestratorService {
+  private readonly logger = new Logger(ContentEngineOrchestratorService.name);
+
   constructor(
     @InjectModel(EngineCandidateDocument.name)
     private readonly candidates: Model<EngineCandidateDocument>,
@@ -74,6 +109,12 @@ export class ContentEngineOrchestratorService {
     private readonly planner?: GenerationPlannerService,
     @Optional()
     private readonly config?: ConfigService,
+    @Optional()
+    private readonly mediaEnrichment?: CandidateMediaEnrichmentService,
+    @Optional()
+    private readonly sourcedNumbers?: SourcedNumberQuestionService,
+    @Optional()
+    private readonly fcCards?: FcCardQuestionService,
     @Optional()
     private readonly oddPieceMedia?: OddPieceMediaEnrichmentService,
   ) {}
@@ -189,7 +230,7 @@ export class ContentEngineOrchestratorService {
     if (
       expectedAnswerMode &&
       (candidateSpec.answerMode !== expectedAnswerMode ||
-        candidateSpec.promptVersion !== PROMPT_VERSIONS[expectedAnswerMode])
+        candidateSpec.promptVersion !== promptVersionFor(job.mechanicKey))
     ) {
       return {
         valid: false,
@@ -201,7 +242,75 @@ export class ContentEngineOrchestratorService {
     return { valid: true, spec: candidateSpec };
   }
 
+  /**
+   * Run a leased job, renewing its lease for as long as the run is alive.
+   *
+   * A lease is the only evidence that a run is still in progress, and lease
+   * recovery resumes any job whose lease lapsed. Without the heartbeat a
+   * healthy run longer than the lease would be taken over mid-flight; with it,
+   * a lapsed lease means the process holding it is gone.
+   */
   async run(job: LeasedJob): Promise<void> {
+    const stopHeartbeat = this.keepLeaseAlive(job);
+    try {
+      // Every paid web search this run makes counts against its own limit.
+      await searchRequestBudget.run(
+        { used: 0, max: this.searchRequestLimit(job) },
+        () => this.runPipeline(job),
+      );
+    } finally {
+      stopHeartbeat();
+    }
+  }
+
+  private searchRequestLimit(job: LeasedJob): number {
+    const perQuestion = Number(
+      this.config?.get<string>(ENGINE_SEARCH_REQUESTS_PER_QUESTION),
+    );
+    return (
+      Math.max(1, job.targetCount ?? 1) *
+      (Number.isFinite(perQuestion) && perQuestion > 0
+        ? perQuestion
+        : DEFAULT_SEARCH_REQUESTS_PER_QUESTION)
+    );
+  }
+
+  private keepLeaseAlive(job: LeasedJob): () => void {
+    if (typeof this.jobs.renew !== 'function') return () => undefined;
+    let stopped = false;
+    let renewing = false;
+    const timer = setInterval(() => {
+      if (stopped || renewing) return;
+      renewing = true;
+      Promise.resolve()
+        .then(() =>
+          this.jobs.renew({ jobId: job.jobId, leaseEpoch: job.leaseEpoch }),
+        )
+        .then((held) => {
+          // Lost or settled: fencing refuses the rest of this run's writes.
+          if (held === false) stop();
+        })
+        .catch((error: unknown) => {
+          // A missed renewal is survivable; the next tick tries again.
+          this.logger.warn({
+            event: 'engine_lease_heartbeat_failed',
+            jobId: job.jobId,
+            message: error instanceof Error ? error.message : String(error),
+          });
+        })
+        .finally(() => {
+          renewing = false;
+        });
+    }, LEASE_HEARTBEAT_MS);
+    timer.unref?.();
+    const stop = () => {
+      stopped = true;
+      clearInterval(timer);
+    };
+    return stop;
+  }
+
+  private async runPipeline(job: LeasedJob): Promise<void> {
     try {
       if (await this.stopIfCancelled(job)) return;
       const context = this.contexts.resolve(job);
@@ -225,6 +334,23 @@ export class ContentEngineOrchestratorService {
         return;
       }
 
+      // A spent search balance would leave every question of the batch
+      // without a fact check, a judgement or a picture: refuse before the
+      // paid generation rather than after it (2026-12-05, Brave 402).
+      if (
+        !rows.length &&
+        braveCreditsExhausted(
+          this.config?.get<string>(ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY),
+        )
+      ) {
+        await this.jobs.awaitReview({
+          jobId: job.jobId,
+          leaseEpoch: job.leaseEpoch,
+          reason: SEARCH_CREDITS_EXHAUSTED,
+        });
+        return;
+      }
+
       if (
         !rows.length &&
         (await this.budget.hasLedgerEntry(job.jobId, 'generation'))
@@ -240,6 +366,13 @@ export class ContentEngineOrchestratorService {
 
       // Inventory may have changed after the job was submitted. Recheck before
       // a queued or retried job can make its first paid generation call.
+      // What the Scope already holds, read from the same inventory load, so
+      // the generator is shown the library it must not repeat.
+      let existingPrompts: string[] = [];
+      let existingEntityIds: string[] = [];
+      // The Scope's answer-library names, read with the same inventory load,
+      // so a Combo candidate can name its answer's key.
+      let answerLibrary: AnswerLibraryPromptEntry[] = [];
       {
         let complete = false;
         try {
@@ -254,6 +387,36 @@ export class ContentEngineOrchestratorService {
                 session,
               )
             ).status === 'COMPLETE';
+          // Best effort: a library that cannot be read costs the generator
+          // a hint, never the batch.
+          try {
+            existingPrompts = (session?.historicalRecords ?? [])
+              .map((record) => {
+                const prompt = (record.draft as { prompt?: { ar?: unknown } })
+                  ?.prompt?.ar;
+                return typeof prompt === 'string' ? prompt : '';
+              })
+              .filter(Boolean);
+            existingEntityIds = (session?.historicalRecords ?? [])
+              .map(
+                (record) =>
+                  (record.draft as { metadata?: { entityId?: unknown } })
+                    ?.metadata?.entityId,
+              )
+              .filter(
+                (entityId): entityId is string =>
+                  typeof entityId === 'string' && entityId !== '',
+              );
+            answerLibrary = (session?.answerLibrary ?? []).map((entry) => ({
+              key: entry.canonicalKey,
+              label: answerChoiceLabel(entry.forms),
+              ...(entry.kind ? { kind: entry.kind } : {}),
+            }));
+          } catch {
+            existingPrompts = [];
+            existingEntityIds = [];
+            answerLibrary = [];
+          }
         } catch {
           complete = false;
         }
@@ -353,6 +516,15 @@ export class ContentEngineOrchestratorService {
           difficulty: provenance.spec?.difficulty,
           batchGuidance: provenance.spec?.batchGuidance,
           seed: expectedSeed,
+          // Same constraint the approved plan was built under, so a job
+          // planned here cannot quietly widen to families the owner excluded.
+          ...(provenance.spec?.familyKeys?.length
+            ? {
+                scopeDiversityConstraints: {
+                  allowedFamilyKeys: [...provenance.spec.familyKeys],
+                },
+              }
+            : {}),
         });
       }
 
@@ -399,6 +571,9 @@ export class ContentEngineOrchestratorService {
           context,
           count: provenance.spec?.targetCount ?? job.targetCount,
           generationPlan: pinnedPlan ?? undefined,
+          existingPrompts,
+          existingEntityIds,
+          ...(answerLibrary.length ? { answerLibrary } : {}),
           ...(provenance.spec
             ? {
                 generationSpec: provenance.spec,
@@ -474,6 +649,7 @@ export class ContentEngineOrchestratorService {
             candidateId: row.candidateId ?? String(row._id),
             scopeKey: job.scopeKey,
             worldKey: job.worldKey,
+            mechanicKey: job.mechanicKey,
             session: screenSession,
           },
         );
@@ -498,7 +674,16 @@ export class ContentEngineOrchestratorService {
       for (const row of rows) {
         if (row.status !== 'screened_pass' || row.factVerification) continue;
         if (await this.stopIfCancelled(job)) return;
-        const result = await this.facts.verify(row.factualClaims ?? []);
+        // An answer taken from a dataset record is checked against that record,
+        // not searched for again: its two sources are the evidence. So is an
+        // FC card question, against the stored card it shows.
+        const result =
+          this.sourcedNumbers?.verify(row) ??
+          (await this.fcCards?.verify(row)) ??
+          (await this.facts.verify(row.factualClaims ?? [], {
+            jobId: job.jobId,
+            candidateId: row.candidateId ?? String(row._id),
+          }));
         await this.updateCandidate(job, String(row._id), {
           factVerification: result,
           ...(result.state === 'CONTRADICTED'
@@ -563,6 +748,17 @@ export class ContentEngineOrchestratorService {
             draft: row.draft ?? {},
             context,
             ...(provenance.spec ? { generationSpec: provenance.spec } : {}),
+            // The judge runs before `planMedia` attaches the picture, so a
+            // picture question reaches it without one. Told so, it judges the
+            // card as it will be played instead of rejecting it as text-only.
+            media: {
+              picturePlanned:
+                expectsGameplayPicture({
+                  mechanicKey: job.mechanicKey,
+                  scopeKey: job.scopeKey,
+                  familyModality: familyModalityOf(row.authoring),
+                }) && !draftCarriesImage(row.draft),
+            },
           });
           await this.updateCandidate(job, String(row._id), {
             qualityEvaluation: result,
@@ -655,6 +851,15 @@ export class ContentEngineOrchestratorService {
         return;
       }
       if (error instanceof AmbiguousProviderOutcomeError) {
+        // The job parks with its candidates in the review queue, so they are
+        // given the plan the media stage would have written — plan only: no
+        // search is spent while a provider outcome is still unsettled. A
+        // failure here must not hide the outcome that parked the job.
+        try {
+          await this.planMedia(job, { enrich: false });
+        } catch (planError) {
+          if (planError instanceof LeaseLostError) throw planError;
+        }
         await this.jobs.awaitReview({
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
@@ -689,6 +894,22 @@ export class ContentEngineOrchestratorService {
     const compatibility = row.compatibilityEvaluation as {
       preDraft?: { blockers?: unknown[] };
     } | null;
+    // An item the engine drew is its picture, and `colour-hue` / `voice-mimic`
+    // items depend on the retrieved image's measured colour or uploaded audio
+    // clip: a text-only judge cannot see the picture or hear the audio and
+    // would reject valid items before media enrichment runs.
+    if (
+      (row.authoring as { composedVisual?: unknown } | null)?.composedVisual
+    ) {
+      return false;
+    }
+    const closestMode = (
+      (row.draft as { mechanicPayload?: { closestSlider?: { mode?: unknown } } } | null)
+        ?.mechanicPayload?.closestSlider?.mode
+    );
+    if (closestMode === 'colour-hue' || closestMode === 'voice-mimic') {
+      return false;
+    }
     const factState = facts?.state;
     // UNRESOLVED is judge-eligible because retrieval may be switched off
     // (roadmap §30: quality judging decoupled from *disabled* retrieval). A
@@ -716,65 +937,152 @@ export class ContentEngineOrchestratorService {
    * resolved fail-closed, so a missing ConfigService plans nothing rather than
    * authorizing a call.
    *
-   * Nothing here contacts a provider yet. What it produces is the record a
-   * reviewer needs: which slots this target requires, and why each unfilled one
-   * is unfilled — which turns the readiness gate's "no plan entry" into a
-   * sentence that names the next action.
+   * Planning itself contacts nobody: it records which slots this target
+   * requires, and why each unfilled one is unfilled — which turns the readiness
+   * gate's "no plan entry" into a sentence that names the next action. When
+   * image discovery is switched on, the awaited image slots are then filled
+   * with a found image, still awaiting a person's review.
    */
-  private async planMedia(job: LeasedJob): Promise<void> {
+  private async planMedia(
+    job: LeasedJob,
+    { enrich = true }: { enrich?: boolean } = {},
+  ): Promise<void> {
     const flags = resolveEngineMediaFlags(this.config);
     for (const row of await this.rows(job.jobId)) {
-      if (row.status !== 'awaiting_review') continue;
+      // Every status the review queue lists gets its plan. Planning is free,
+      // and a reviewable row without one reads "no media record yet" with no
+      // way forward: a contradicted fact check (`fact_blocked`) or a job that
+      // stopped before this stage (`screened_pass`) is still shown, and still
+      // needs its picture once a person overrules the block.
+      if (!MEDIA_PLANNABLE_STATUSES.has(String(row.status))) continue;
+      // Discovery costs searches and vision checks, so it stays with the
+      // survivors, exactly as before.
+      // A question the judge already recommends rejecting is not worth a
+      // paid search: on 2026-12-05 the searches for questions the owner then
+      // rejected spent the Brave balance. A person can still upload one.
+      const judgeRejected =
+        (row.qualityEvaluation as { recommendation?: unknown } | null)
+          ?.recommendation === 'REJECT';
+      const mayEnrich =
+        enrich && row.status === 'awaiting_review' && !judgeRejected;
       const outcome = planCandidateMedia({
         mechanicKey: job.mechanicKey,
         scopeKey: job.scopeKey,
+        // An image family is asked for a picture even where its mechanic
+        // declares no slot — اقرأ خصمك and مين أقرب declare none.
+        familyModality: familyModalityOf(row.authoring),
+        imageAcquisition: familyImageAcquisitionOf(row.authoring),
         // Stored as Mixed, so Mongoose hands back an index signature. The
         // planner reads it defensively and rewrites only what the registry
         // declares, which is what makes this cast safe rather than hopeful.
         mediaPlan: (row.mediaPlan ?? null) as unknown as
           readonly CandidateMediaSlot[] | null,
         flags,
+        acquisitionHeld: !mayEnrich,
       });
       // Ungoverned candidates are left byte-identical: a plan entry is itself
       // what makes a candidate media-governed, so writing one would gate a text
       // question's approval on media nobody requires.
-      if (!outcome.mediaPlan) continue;
-      let nextMediaPlan: CandidateMediaSlot[] = outcome.mediaPlan;
-      let draftPatch: Record<string, unknown> = {};
+      if (!outcome.governed) continue;
+      const stored = Array.isArray(row.mediaPlan)
+        ? (row.mediaPlan as unknown as CandidateMediaSlot[])
+        : [];
+      const changes: Record<string, unknown> = outcome.mediaPlan
+        ? { mediaPlan: outcome.mediaPlan }
+        : {};
 
-      const intent = ((row.authoring as Record<string, unknown> | undefined)
-        ?.oddPieceMediaIntent ??
-        (row.draft as Record<string, unknown> | undefined)
-          ?.oddPieceMediaIntent) as OddPieceMediaIntent | undefined;
+      const oddPieceIntent = (
+        (row.authoring as Record<string, unknown> | undefined)
+          ?.oddPieceMediaIntent ??
+        (row.draft as Record<string, unknown> | undefined)?.oddPieceMediaIntent
+      ) as OddPieceMediaIntent | undefined;
+
       if (
+        mayEnrich &&
         job.mechanicKey === ODD_PIECE_SLUG &&
         flags.enrichment &&
         this.oddPieceMedia &&
-        intent &&
-        typeof intent.targetSearchQuery === 'string'
+        oddPieceIntent &&
+        typeof oddPieceIntent.targetSearchQuery === 'string'
       ) {
+        await this.jobs.renew({
+          jobId: job.jobId,
+          leaseEpoch: job.leaseEpoch,
+        });
         const enriched = await this.oddPieceMedia.enrichCandidate({
           candidateId: String(row._id),
           jobId: job.jobId,
           scopeKey: job.scopeKey,
-          mediaPlan: nextMediaPlan,
+          mediaPlan: outcome.mediaPlan ?? stored,
           mediaReviewRevision:
             typeof row.mediaReviewRevision === 'number'
               ? row.mediaReviewRevision
               : 0,
-          intent,
+          intent: oddPieceIntent,
         });
         if (enriched.changed) {
-          nextMediaPlan = enriched.mediaPlan;
-          draftPatch = enriched.draftSetPatch;
+          Object.assign(changes, {
+            mediaPlan: enriched.mediaPlan,
+            ...enriched.draftSetPatch,
+          });
         }
+      } else if (
+        mayEnrich &&
+        flags.enrichment &&
+        this.mediaEnrichment?.isAvailable()
+      ) {
+        // A search and a download per candidate is seconds, not milliseconds.
+        await this.jobs.renew({
+          jobId: job.jobId,
+          leaseEpoch: job.leaseEpoch,
+        });
+        const slider = (
+          row.draft as {
+            mechanicPayload?: {
+              closestSlider?: {
+                mode?: string;
+                clipKind?: 'speech' | 'sound-effect';
+                characterOrSource?: string;
+                referenceTranscript?: string;
+              };
+            };
+          } | null
+        )?.mechanicPayload?.closestSlider;
+        const enriched = await this.mediaEnrichment.enrich({
+          mechanicKey: job.mechanicKey,
+          scopeKey: job.scopeKey,
+          authoring: row.authoring ?? null,
+          mediaPlan: outcome.mediaPlan ?? stored,
+          mediaReviewRevision: row.mediaReviewRevision ?? null,
+          check: {
+            jobId: job.jobId,
+            candidateId: String(row.candidateId ?? row._id),
+            question: questionTextOf(row.draft),
+            acceptedAnswers: acceptedAnswersOf(row.draft),
+            ...(slider?.mode === 'voice-mimic'
+              ? {
+                  voiceMimic: {
+                    clipKind:
+                      slider.clipKind === 'sound-effect'
+                        ? 'sound-effect'
+                        : 'speech',
+                    characterOrSource: slider.characterOrSource ?? '',
+                    ...(slider.referenceTranscript
+                      ? { referenceTranscript: slider.referenceTranscript }
+                      : {}),
+                  },
+                }
+              : {}),
+          },
+        });
+        Object.assign(changes, enriched.set);
       }
 
-      await this.updateCandidate(job, String(row._id), {
-        mediaPlan: nextMediaPlan,
-        ...draftPatch,
-      });
+      if (Object.keys(changes).length === 0) continue;
+      await this.updateCandidate(job, String(row._id), changes);
     }
+    // A plan-only pass is not the media stage, and must not mark it done.
+    if (!enrich) return;
     await this.jobs.checkpoint({
       jobId: job.jobId,
       leaseEpoch: job.leaseEpoch,
@@ -804,4 +1112,37 @@ export class ContentEngineOrchestratorService {
       throw new LeaseLostError(job.jobId, job.leaseEpoch);
     }
   }
+}
+
+/** The question as players will read it, for a model that is shown its image. */
+function questionTextOf(draft: unknown): string {
+  const prompt = (draft as { prompt?: unknown } | null | undefined)?.prompt;
+  if (typeof prompt === 'string') return prompt;
+  const localized = prompt as { ar?: unknown; en?: unknown } | undefined;
+  return [localized?.ar, localized?.en]
+    .filter((text): text is string => typeof text === 'string' && !!text.trim())
+    .join(' / ');
+}
+
+function acceptedAnswersOf(draft: unknown): string[] {
+  const answers = (
+    draft as { answerPayload?: { acceptedAnswers?: unknown } } | null
+  )?.answerPayload?.acceptedAnswers;
+  return Array.isArray(answers)
+    ? answers.filter((answer): answer is string => typeof answer === 'string')
+    : [];
+}
+
+/** Whether the draft already carries an image asset (a re-judged candidate). */
+function draftCarriesImage(draft: unknown): boolean {
+  const assets = (draft as { media?: { assets?: unknown } } | null | undefined)
+    ?.media?.assets;
+  return (
+    Array.isArray(assets) &&
+    assets.some(
+      (asset) =>
+        typeof (asset as { url?: unknown } | null)?.url === 'string' &&
+        !!(asset as { url: string }).url.trim(),
+    )
+  );
 }

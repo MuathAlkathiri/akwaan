@@ -23,6 +23,12 @@ import {
   WorldChallengeConfigurationSchema,
 } from '../world-content/schemas/world-challenge-configuration.schema';
 import { World, WorldSchema } from '../world-content/schemas/world.schema';
+import {
+  AnswerAlias,
+  AnswerAliasSchema,
+} from '../world-content/schemas/answer-alias.schema';
+import { AnswerAliasAdminService } from './application/answer-alias-admin.service';
+import { ContentEngineAnswerAliasController } from './presentation/content-engine-answer-alias.controller';
 import { AuthoringContextService } from './application/authoring-context.service';
 import { CandidateGeneratorService } from './application/candidate-generator.service';
 import { DeterministicScreenService } from './application/deterministic-screen.service';
@@ -30,6 +36,7 @@ import { FactVerificationService } from './application/fact-verification.service
 import { QualityJudgeService } from './application/quality-judge.service';
 import { CandidateCompatibilityService } from './application/candidate-compatibility.service';
 import { ContentEngineOrchestratorService } from './application/content-engine-orchestrator.service';
+import { EngineLeaseRecoverySweeper } from './application/engine-lease-recovery.sweeper';
 import { ContentEngineReviewService } from './application/content-engine-review.service';
 import { HistoricalCoverageService } from './application/historical-coverage.service';
 import { GenerationPlannerService } from './application/generation-planner.service';
@@ -39,16 +46,18 @@ import type { AiProvider } from '../ai-agent/domain/ai-provider.interface';
 import {
   CONTENT_ENGINE_ENABLED,
   ENGINE_AI_PROVIDER,
-  ENGINE_EVIDENCE_RETRIEVAL_ENABLED,
+  ENGINE_IMAGE_PROVIDER,
   ENGINE_LIVE_PROVIDER_ENABLED,
 } from './domain/content-engine.constants';
+import { AnthropicAiProvider } from './infrastructure/anthropic-ai.provider';
 import { OpenRouterAiProvider } from './infrastructure/openrouter-ai.provider';
 import { WigoloClient } from '../ai-agent/infrastructure/wigolo/wigolo-client';
 import {
   FACT_EVIDENCE_RETRIEVER,
   FactEvidenceRetriever,
 } from './domain/fact-verification.types';
-import { WigoloFactEvidenceRetriever } from './infrastructure/wigolo-fact-evidence.retriever';
+import { factEvidenceRetrieverFor } from './infrastructure/fact-evidence-retriever.factory';
+import { FactEvidenceAssessorService } from './application/fact-evidence-assessor.service';
 import { EngineImageIngestionService } from './infrastructure/engine-image-ingestion.service';
 import { WikimediaMediaDiscoveryProvider } from './infrastructure/wikimedia-media-discovery.provider';
 import { CloudPartSegmentationProvider } from './infrastructure/cloud-part-segmentation.provider';
@@ -59,17 +68,62 @@ import {
   ENGINE_MEDIA_DISCOVERY_PROVIDER,
   ImageEditingProvider,
   ImageSegmentationProvider,
-  MediaDiscoveryProvider,
+  MediaDiscoveryProvider as OddPieceMediaDiscoveryProvider,
 } from './domain/media-acquisition.ports';
 import { resolveEngineMediaFlags } from './domain/engine-media-flags';
 import { OddPieceMediaEnrichmentService } from './application/odd-piece-media-enrichment.service';
+import { EngineAudioIngestionService } from './infrastructure/engine-audio-ingestion.service';
+import { SvgRasterizer } from './infrastructure/svg-rasterizer';
+import { ComposedVisualService } from './application/composed-visual.service';
+import { FcCardComposer } from './application/fc-card-composer.service';
+import { FcCardQuestionService } from './application/fc-card-question.service';
+import { MinecraftCraftingComposer } from './application/minecraft-crafting-composer.service';
+import { MinecraftCraftingQuestionService } from './application/minecraft-crafting-question.service';
+import { SourcedNumberQuestionService } from './application/sourced-number-question.service';
+import { FcCard, FcCardSchema } from '../world-content/schemas/fc-card.schema';
+import { DifferenceSceneService } from './application/difference-scene.service';
+import { DifferenceSceneStore } from './infrastructure/difference-scene.store';
+import {
+  EngineDifferenceSceneDocument,
+  EngineDifferenceSceneSchema,
+} from './schemas/engine-difference-scene.schema';
 import { MediaStorageModule } from '../../common/uploads/media-storage.module';
 import { LocalImageStorageService } from '../../common/uploads/local-image-storage.service';
 import { ImageDownloadService } from '../ai-agent/infrastructure/assets/image-download.service';
 import { CandidateMediaReviewService } from './application/candidate-media-review.service';
+import { MediaDiscoveryService } from './application/media-discovery.service';
+import { MediaLibraryService } from './application/media-library.service';
+import { ContentEngineMediaLibraryController } from './presentation/content-engine-media-library.controller';
+import {
+  EngineMediaLibraryDocument,
+  EngineMediaLibrarySchema,
+} from './schemas/engine-media-library.schema';
+import { MediaVisualCheckService } from './application/media-visual-check.service';
+import { MediaAudioCheckService } from './application/media-audio-check.service';
+import { CandidateMediaEnrichmentService } from './application/candidate-media-enrichment.service';
+import {
+  ENGINE_MEDIA_DISCOVERY_PROVIDERS,
+  MediaDiscoveryProvider,
+} from './domain/media-discovery';
+import { ENGINE_MEDIA_DISCOVERY_USER_AGENT } from './domain/content-engine.constants';
+import {
+  braveDiscoveryKey,
+  commonsDiscoveryEnabled,
+  wikidataDiscoveryEnabled,
+} from './domain/engine-media-flags';
+import { WikimediaCommonsDiscoveryProvider } from './infrastructure/wikimedia-commons.discovery';
+import { WikidataDiscoveryProvider } from './infrastructure/wikidata.discovery';
+import { BraveImageSearchDiscoveryProvider } from './infrastructure/brave-image-search.discovery';
+import { FandomWikiDiscoveryProvider } from './infrastructure/fandom-wiki.discovery';
+import { MyInstantsAudioDiscoveryProvider } from './infrastructure/myinstants-audio.discovery';
 import { MediaRightsModule } from '../media-rights/media-rights.module';
 import { EnginePricingService } from './domain/engine-pricing.service';
 import { EngineJobAdminService } from './application/engine-job-admin.service';
+import { EngineInventoryService } from './application/engine-inventory.service';
+import { EngineAcceptanceService } from './application/engine-acceptance.service';
+import { EngineOverviewReaderService } from './application/engine-overview.reader';
+import { ENGINE_OVERVIEW_READER } from '../admin-overview/domain/overview';
+import { ContentEngineInventoryController } from './presentation/content-engine-inventory.controller';
 import { ContentEngineJobsController } from './presentation/content-engine-jobs.controller';
 import { ContentEngineReviewController } from './presentation/content-engine-review.controller';
 import {
@@ -114,6 +168,7 @@ import {
   imports: [
     MongooseModule.forFeature([
       { name: World.name, schema: WorldSchema },
+      { name: AnswerAlias.name, schema: AnswerAliasSchema },
       { name: Scope.name, schema: ScopeSchema },
       { name: ChallengeType.name, schema: ChallengeTypeSchema },
       {
@@ -130,6 +185,16 @@ import {
         name: EngineDraftPublicationDocument.name,
         schema: EngineDraftPublicationSchema,
       },
+      {
+        name: EngineMediaLibraryDocument.name,
+        schema: EngineMediaLibrarySchema,
+      },
+      {
+        name: EngineDifferenceSceneDocument.name,
+        schema: EngineDifferenceSceneSchema,
+      },
+      // FC27 cards and their stored layers, read for FC card questions.
+      { name: FcCard.name, schema: FcCardSchema },
     ]),
     // Explicit, though global in the app: the engine's media ingestion needs
     // the R2 mirror token even where the module is compiled on its own.
@@ -137,7 +202,13 @@ import {
     // Rights are read live from the authoritative record for media gates.
     MediaRightsModule,
   ],
-  controllers: [ContentEngineReviewController, ContentEngineJobsController],
+  controllers: [
+    ContentEngineReviewController,
+    ContentEngineJobsController,
+    ContentEngineInventoryController,
+    ContentEngineMediaLibraryController,
+    ContentEngineAnswerAliasController,
+  ],
   providers: [
     ContentEngineDeletionParticipant,
     {
@@ -161,7 +232,31 @@ import {
           .get<string>('ENGINE_PROVIDER_NAME')
           ?.trim()
           .toLowerCase();
+        // Two suppliers, chosen by configuration so staging and production
+        // can differ by one line: OpenRouter for rehearsal, Claude for the
+        // questions that will actually be approved (owner, 2026-11-29).
+        if (name === 'anthropic') {
+          if (!config.get<string>('ANTHROPIC_API_KEY')?.trim()) return null;
+          return new AnthropicAiProvider(config);
+        }
         if (name !== 'openrouter') return null;
+        if (!config.get<string>('OPENROUTER_API_KEY')?.trim()) return null;
+        return new OpenRouterAiProvider(config);
+      },
+    },
+    {
+      // The drawing slot, always OpenRouter. Claude does not draw, so this
+      // one does not follow ENGINE_PROVIDER_NAME: a deployment that moves
+      // text to Claude keeps its scenes.
+      provide: ENGINE_IMAGE_PROVIDER,
+      inject: [ConfigService],
+      useFactory: (config: ConfigService): AiProvider | null => {
+        const truthy = (key: string) =>
+          ['true', '1', 'yes', 'on'].includes(
+            config.get<string>(key)?.trim().toLowerCase() ?? '',
+          );
+        if (!truthy(CONTENT_ENGINE_ENABLED)) return null;
+        if (!truthy(ENGINE_LIVE_PROVIDER_ENABLED)) return null;
         if (!config.get<string>('OPENROUTER_API_KEY')?.trim()) return null;
         return new OpenRouterAiProvider(config);
       },
@@ -174,19 +269,8 @@ import {
       useFactory: (
         config: ConfigService,
         wigolo: WigoloClient,
-      ): FactEvidenceRetriever | undefined => {
-        const truthy = (key: string) =>
-          ['true', '1', 'yes', 'on'].includes(
-            config.get<string>(key)?.trim().toLowerCase() ?? '',
-          );
-        // Same shape as the provider slot: engine on, retrieval explicitly on,
-        // and the underlying Wigolo stack enabled. Anything else leaves the
-        // slot unbound, and every claim stays UNRESOLVED.
-        if (!truthy(CONTENT_ENGINE_ENABLED)) return undefined;
-        if (!truthy(ENGINE_EVIDENCE_RETRIEVAL_ENABLED)) return undefined;
-        if (!truthy('WIGOLO_ENABLED')) return undefined;
-        return new WigoloFactEvidenceRetriever(wigolo, config);
-      },
+      ): FactEvidenceRetriever | undefined =>
+        factEvidenceRetrieverFor(config, wigolo),
     },
     WigoloClient,
     EnginePricingService,
@@ -199,14 +283,21 @@ import {
     ContentItemRepository,
     ContentItemCompatibilityPolicy,
     ContentItemService,
+    AnswerAliasAdminService,
     EngineJobAdminService,
+    EngineInventoryService,
+    EngineAcceptanceService,
+    { provide: ENGINE_OVERVIEW_READER, useClass: EngineOverviewReaderService },
     AuthoringContextService,
     CandidateGeneratorService,
     DeterministicScreenService,
     CandidateCompatibilityService,
     FactVerificationService,
+    FactEvidenceAssessorService,
     QualityJudgeService,
     ContentEngineOrchestratorService,
+    // Resumes a run whose server died (a deploy mid-batch).
+    EngineLeaseRecoverySweeper,
     ContentEngineReviewService,
     HistoricalCoverageService,
     GenerationPlannerService,
@@ -214,12 +305,25 @@ import {
     ImageDownloadService,
     LocalImageStorageService,
     EngineImageIngestionService,
+    EngineAudioIngestionService,
+    // مركّب الصور: pictures the engine draws itself.
+    SvgRasterizer,
+    ComposedVisualService,
+    FcCardComposer,
+    FcCardQuestionService,
+    MinecraftCraftingComposer,
+    MinecraftCraftingQuestionService,
+    SourcedNumberQuestionService,
+    DifferenceSceneStore,
+    DifferenceSceneService,
     CandidateMediaReviewService,
     // §30.22 / §16.7 Odd Piece V2 cloud media providers (fail-closed).
     {
       provide: ENGINE_MEDIA_DISCOVERY_PROVIDER,
       inject: [ConfigService],
-      useFactory: (config: ConfigService): MediaDiscoveryProvider | undefined => {
+      useFactory: (
+        config: ConfigService,
+      ): OddPieceMediaDiscoveryProvider | undefined => {
         if (!resolveEngineMediaFlags(config).enrichment) return undefined;
         return new WikimediaMediaDiscoveryProvider();
       },
@@ -255,6 +359,71 @@ import {
       },
     },
     OddPieceMediaEnrichmentService,
+    {
+      // Image discovery is fail-closed like the provider slots above: with the
+      // switch down the list is empty, the service reports itself unavailable,
+      // and no outbound call can be made on a reviewer's behalf.
+      provide: ENGINE_MEDIA_DISCOVERY_PROVIDERS,
+      inject: [ConfigService],
+      useFactory: (config: ConfigService): MediaDiscoveryProvider[] => {
+        const options = {
+          userAgent:
+            config.get<string>(ENGINE_MEDIA_DISCOVERY_USER_AGENT)?.trim() ||
+            undefined,
+        };
+        const braveKey = braveDiscoveryKey(config);
+        // Order is preference: the catalogue's own choice before word search.
+        return [
+          ...(wikidataDiscoveryEnabled(config)
+            ? [new WikidataDiscoveryProvider(options)]
+            : []),
+          ...(commonsDiscoveryEnabled(config)
+            ? [new WikimediaCommonsDiscoveryProvider(options)]
+            : []),
+          ...(braveKey
+            ? [new BraveImageSearchDiscoveryProvider(braveKey, options)]
+            : []),
+        ];
+      },
+    },
+    {
+      provide: FandomWikiDiscoveryProvider,
+      inject: [ConfigService],
+      useFactory: (config: ConfigService): FandomWikiDiscoveryProvider =>
+        new FandomWikiDiscoveryProvider({
+          userAgent:
+            config.get<string>(ENGINE_MEDIA_DISCOVERY_USER_AGENT)?.trim() ||
+            undefined,
+        }),
+    },
+    {
+      // Opt-in only (owner, 2026-12-06): community soundboards contain too many
+      // foreign dubs and off-subject memes for Anime voice-mimic; leave off by
+      // default so Admin uploads the exact clip directly on the review card.
+      provide: MyInstantsAudioDiscoveryProvider,
+      inject: [ConfigService],
+      useFactory: (
+        config: ConfigService,
+      ): MyInstantsAudioDiscoveryProvider | null => {
+        const enabled = ['true', '1', 'yes', 'on'].includes(
+          config
+            .get<string>('ENGINE_MEDIA_MYINSTANTS_ENABLED')
+            ?.trim()
+            .toLowerCase() ?? '',
+        );
+        if (!enabled) return null;
+        return new MyInstantsAudioDiscoveryProvider({
+          userAgent:
+            config.get<string>(ENGINE_MEDIA_DISCOVERY_USER_AGENT)?.trim() ||
+            undefined,
+        });
+      },
+    },
+    MediaDiscoveryService,
+    MediaVisualCheckService,
+    MediaAudioCheckService,
+    MediaLibraryService,
+    CandidateMediaEnrichmentService,
   ],
   exports: [
     EnginePricingService,
@@ -270,6 +439,7 @@ import {
     HistoricalCoverageService,
     GenerationPlannerService,
     OddPieceMediaEnrichmentService,
+    ENGINE_OVERVIEW_READER,
   ],
 })
 export class ContentEngineModule {}

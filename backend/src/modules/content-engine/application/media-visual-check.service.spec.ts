@@ -1,0 +1,493 @@
+import {
+  MediaVisualCheckService,
+  VISION_MAX_OUTPUT_TOKENS,
+  hexToChromaticHue,
+} from './media-visual-check.service';
+import { OpenRouterEmptyCompletionError } from '../infrastructure/openrouter-ai.provider';
+
+const config = (values: Record<string, string>) => ({
+  get: (key: string) => values[key],
+});
+
+const ON = {
+  CONTENT_ENGINE_ENABLED: 'true',
+  ENGINE_MEDIA_ENRICHMENT_ENABLED: 'true',
+  ENGINE_MEDIA_VISION_CHECK_ENABLED: 'true',
+  ENGINE_PROVIDER_NAME: 'openrouter',
+  ENGINE_QUALITY_MODEL: 'openai/gpt-4o-mini',
+};
+
+const request = {
+  jobId: 'job-1',
+  reservationKey: 'cand-1:item-image:abc',
+  imageUrl: 'https://img.example/crest.png',
+  question: 'وش اسم هذا النادي؟',
+  acceptedAnswers: ['كريستال بالاس', 'Crystal Palace'],
+  mustNotShow: ['club name spelled out in the badge'],
+};
+
+const build = (
+  options: {
+    values?: Record<string, string>;
+    reply?: unknown;
+    fail?: Error & { definitelyNotBilled?: boolean };
+    reserveFails?: boolean;
+    downloader?: { fetchImage: jest.Mock };
+  } = {},
+) => {
+  const budget = {
+    reserve: jest.fn(async () => {
+      if (options.reserveFails) throw new Error('BATCH_CAP_EXCEEDED');
+    }),
+    settle: jest.fn(async () => undefined),
+  };
+  const provider = {
+    generateText: jest.fn(async () => {
+      if (options.fail) throw options.fail;
+      return {
+        text:
+          typeof options.reply === 'string'
+            ? options.reply
+            : JSON.stringify(
+                options.reply ?? {
+                  readableText: '',
+                  leaks: false,
+                  reason: 'no text',
+                },
+              ),
+        usage: { promptTokens: 2900, completionTokens: 30 },
+      };
+    }),
+  };
+    const service = new MediaVisualCheckService(
+      budget as never,
+      config(options.values ?? ON) as never,
+      provider as never,
+      options.downloader as never,
+    );
+    return { service, budget, provider };
+};
+
+describe('MediaVisualCheckService', () => {
+  it('is off unless enrichment and its own switch are both on', () => {
+    expect(build().service.isAvailable()).toBe(true);
+    expect(
+      build({
+        values: { ...ON, ENGINE_MEDIA_VISION_CHECK_ENABLED: 'false' },
+      }).service.isAvailable(),
+    ).toBe(false);
+    expect(
+      build({
+        values: { ...ON, ENGINE_MEDIA_ENRICHMENT_ENABLED: 'false' },
+      }).service.isAvailable(),
+    ).toBe(false);
+  });
+
+  it('makes no call and reserves nothing while off', async () => {
+    const { service, budget, provider } = build({
+      values: { ...ON, ENGINE_MEDIA_VISION_CHECK_ENABLED: '' },
+    });
+    expect(await service.check(request)).toEqual({ status: 'unchecked' });
+    expect(budget.reserve).not.toHaveBeenCalled();
+    expect(provider.generateText).not.toHaveBeenCalled();
+  });
+
+  it('shows the model the image, the question, the answers and what must not appear', async () => {
+    const { service, provider, budget } = build();
+    expect(await service.check(request)).toEqual({ status: 'clear' });
+    const [sent] = provider.generateText.mock.calls[0] as unknown as [
+      Record<string, any>,
+    ];
+    expect(sent.model).toBe('openai/gpt-4o-mini');
+    expect(sent.images).toEqual(['https://img.example/crest.png']);
+    expect(sent.imageDetail).toBe('low');
+    expect(sent.prompt).toContain('وش اسم هذا النادي؟');
+    expect(sent.prompt).toContain('Crystal Palace');
+    expect(sent.prompt).toContain('club name spelled out in the badge');
+    expect(budget.reserve).toHaveBeenCalledWith(
+      expect.objectContaining({
+        reservationId: 'job-1:media-vision:cand-1:item-image:abc',
+        stage: 'media_vision',
+        model: 'openai/gpt-4o-mini',
+      }),
+    );
+    expect(budget.settle).toHaveBeenCalledWith({
+      reservationId: 'job-1:media-vision:cand-1:item-image:abc',
+      usage: { promptTokens: 2900, completionTokens: 30 },
+    });
+  });
+
+  it('reports a leak with what was read', async () => {
+    const { service } = build({
+      reply: {
+        readableText: 'CRYSTAL PALACE F.C.',
+        leaks: true,
+        reason: 'The ribbon spells the club name.',
+      },
+    });
+    expect(await service.check(request)).toEqual({
+      status: 'leaks',
+      evidence: 'CRYSTAL PALACE F.C. — The ribbon spells the club name.',
+    });
+  });
+
+  it.each([
+    ['an unparseable reply', { reply: 'not json' }],
+    ['a reply with no verdict', { reply: { readableText: 'x' } }],
+    ['a provider failure', { fail: new Error('timeout') }],
+    ['a refused budget reservation', { reserveFails: true }],
+  ])('answers unchecked, never clear, on %s', async (_name, options) => {
+    const { service } = build(options);
+    expect(await service.check(request)).toEqual({ status: 'unchecked' });
+  });
+
+  it('settles a failed call so the reservation is not left open', async () => {
+    const rejected = Object.assign(new Error('400'), {
+      definitelyNotBilled: true,
+    });
+    const { service, budget } = build({ fail: rejected });
+    await service.check(request);
+    expect(budget.settle).toHaveBeenCalledWith({
+      reservationId: 'job-1:media-vision:cand-1:item-image:abc',
+      providerRejected: true,
+    });
+  });
+
+  it('prefers a dedicated vision model when one is configured', async () => {
+    const { service, provider } = build({
+      values: { ...ON, ENGINE_MEDIA_VISION_MODEL: 'google/gemini-flash' },
+    });
+    await service.check(request);
+    expect(
+      (provider.generateText.mock.calls[0] as unknown as [{ model: string }])[0]
+        .model,
+    ).toBe('google/gemini-flash');
+  });
+  describe('a picture from inside a game', () => {
+    const inGame = {
+      ...request,
+      imageUrl: 'https://img.example/m1911.jpg',
+      question: 'وش اسم هذا السلاح؟',
+      acceptedAnswers: ['M1911'],
+      mustNotShow: ['weapon name in the HUD'],
+      inGameSubject: {
+        name: 'M1911, Call of Duty: World at War',
+        title: 'Call of Duty',
+      },
+    };
+
+    it('asks whether the picture shows the subject inside the game', async () => {
+      const { service, provider } = build({
+        reply: {
+          readableText: '',
+          leaks: false,
+          depictsSubject: true,
+          inGame: true,
+          reason: 'An in-game view of the pistol.',
+        },
+      });
+      expect(await service.check(inGame)).toEqual({ status: 'clear' });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.responseSchema.required).toEqual(
+        expect.arrayContaining(['depictsSubject', 'inGame']),
+      );
+      expect(sent.prompt).toContain('INSIDE the video game Call of Duty');
+      expect(sent.prompt).toContain('M1911, Call of Duty: World at War');
+      expect(sent.prompt).toMatch(/real-world photograph/);
+    });
+
+    it("counts the game's own icons and clean renders as in-game", async () => {
+      // Owner, 2026-12-04: the Call of Duty catalog's killstreak and visual
+      // families are built on icons; a weapon render cut out on a plain
+      // background is the game's too. Staging job 6b12ef8ba5c86bd1e5ff2bb9
+      // refused the Black Ops Python render and the MW2 Stealth Bomber art
+      // as "realistic, no game UI".
+      const { service, provider } = build();
+      await service.check(inGame);
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.prompt).toMatch(/killstreak, equipment or item icon/);
+      expect(sent.prompt).toMatch(/render cut out on a plain background/);
+      expect(sent.prompt).toMatch(/do not mark it false only because it looks realistic/);
+      // Real-world photographs and replicas stay out.
+      expect(sent.prompt).toMatch(/clearly NOT the game's graphics: a real-world photograph/);
+      expect(sent.prompt).toMatch(/physical replica, toy, model or merchandise/);
+    });
+
+    it("carries the author's description so a namesake does not pass as the subject", async () => {
+      const { service, provider } = build();
+      await service.check({
+        ...inGame,
+        inGameSubject: {
+          name: 'Ghost perk, Call of Duty: Modern Warfare 2',
+          title: 'Call of Duty',
+          description: 'أيقونة بيرك تخفي اللاعب عن رادار الخصوم',
+        },
+      });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.prompt).toContain(
+        'as its author described the picture: أيقونة بيرك تخفي اللاعب عن رادار الخصوم',
+      );
+      expect(sent.prompt).toMatch(
+        /a character when the question is about a perk, killstreak or item of that name/,
+      );
+    });
+
+    it('says nothing of a description that was not given', async () => {
+      const { service, provider } = build();
+      await service.check(inGame);
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.prompt).not.toContain('as its author described');
+    });
+
+    it('refuses a real-world photograph, however clean of text', async () => {
+      // Staging 2026-12-04: a 1950s portrait from the Dutch national archive
+      // was attached as this pistol because it carried no writing.
+      const { service } = build({
+        reply: {
+          readableText: '',
+          leaks: false,
+          depictsSubject: false,
+          inGame: false,
+          reason: 'A black-and-white photo of an elderly woman.',
+        },
+      });
+      const verdict = await service.check(inGame);
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain('not from inside Call of Duty');
+    });
+
+    it('refuses the real object photographed, even when it is the subject', async () => {
+      const { service } = build({
+        reply: {
+          readableText: '',
+          leaks: false,
+          depictsSubject: true,
+          inGame: false,
+          reason: 'A museum photo of a real M1911.',
+        },
+      });
+      expect((await service.check(inGame)).status).toBe('off-subject');
+    });
+
+    it('refuses another thing from the same game', async () => {
+      const { service } = build({
+        reply: {
+          readableText: '',
+          leaks: false,
+          depictsSubject: false,
+          inGame: true,
+          reason: 'A different weapon.',
+        },
+      });
+      const verdict = await service.check(inGame);
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain('does not show');
+    });
+
+    it('still reports a leak first', async () => {
+      const { service } = build({
+        reply: {
+          readableText: 'M1911',
+          leaks: true,
+          depictsSubject: true,
+          inGame: true,
+          reason: 'The HUD names it.',
+        },
+      });
+      expect((await service.check(inGame)).status).toBe('leaks');
+    });
+
+    it('answers unchecked, never clear, when the subject question went unanswered', async () => {
+      const { service } = build({
+        reply: { readableText: '', leaks: false, reason: 'no text' },
+      });
+      expect(await service.check(inGame)).toEqual({ status: 'unchecked' });
+    });
+  });
+
+  describe('an empty or cut-off answer is a look that did not happen', () => {
+    it.each([
+      ['an empty reply', ''],
+      ['a whitespace reply', '   '],
+      ['a reply cut off mid-object', '{"readableText":"","leaks":fal'],
+    ])('answers unchecked on %s', async (_name, reply) => {
+      const { service } = build({ reply });
+      expect(await service.check(request)).toEqual({ status: 'unchecked' });
+    });
+
+    it('answers unchecked when a reasoning model spent every token thinking, and settles what was billed', async () => {
+      // Staging 2026-12-04 16:15:25 UTC: finish_reason length, 200 completion
+      // tokens, all reasoning, no content.
+      const exhausted = new OpenRouterEmptyCompletionError({
+        finishReason: 'length',
+        promptTokens: 3100,
+        completionTokens: 200,
+        reasoningTokens: 200,
+      });
+      const { service, budget } = build({ fail: exhausted });
+      expect(await service.check(request)).toEqual({ status: 'unchecked' });
+      expect(budget.settle).toHaveBeenCalledWith({
+        reservationId: 'job-1:media-vision:cand-1:item-image:abc',
+        usage: { promptTokens: 3100, completionTokens: 200 },
+      });
+    });
+
+    it('leaves a reasoning model room to think before it answers', async () => {
+      const { service, provider, budget } = build();
+      await service.check(request);
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(VISION_MAX_OUTPUT_TOKENS).toBeGreaterThanOrEqual(1_000);
+      expect(sent.maxOutputTokens).toBe(VISION_MAX_OUTPUT_TOKENS);
+      // The reservation and the ceiling sent are the same number.
+      expect(budget.reserve).toHaveBeenCalledWith(
+        expect.objectContaining({
+          expected: expect.objectContaining({
+            maxOutputTokens: VISION_MAX_OUTPUT_TOKENS,
+          }),
+        }),
+      );
+    });
+
+    it('fetches Referer-blocked Fandom CDN images server-side as inline data URIs for vision', async () => {
+      const fetchImage = jest.fn(async () => ({
+        bytes: Buffer.from([0x89, 0x50, 0x4e, 0x47]),
+        image: { mimetype: 'image/png', format: 'png', width: 800, height: 600 },
+      }));
+      const { service, provider, budget } = build({
+        downloader: { fetchImage },
+      });
+      const result = await service.check({
+        ...request,
+        imageUrl:
+          'https://static.wikia.nocookie.net/naruto/images/1/1f/Minato_Namikaze.PNG/revision/latest?cb=20150924051028',
+      });
+
+      expect(result).toEqual({ status: 'clear' });
+      expect(fetchImage).toHaveBeenCalledTimes(1);
+      expect(budget.reserve).toHaveBeenCalledTimes(1);
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        { images: string[] },
+      ];
+      expect(sent.images[0]).toMatch(/^data:image\/(jpeg|png);base64,/);
+    });
+
+    it('returns unchecked without reserving vision budget when a Fandom CDN inline fetch fails', async () => {
+      const fetchImage = jest.fn(async () => {
+        throw new Error('HTTP_STATUS_NOT_OK');
+      });
+      const { service, provider, budget } = build({
+        downloader: { fetchImage },
+      });
+      const result = await service.check({
+        ...request,
+        imageUrl:
+          'https://static.wikia.nocookie.net/naruto/images/1/1f/Minato_Namikaze.PNG/revision/latest?cb=20150924051028',
+      });
+
+      expect(result).toEqual({ status: 'unchecked' });
+      expect(budget.reserve).not.toHaveBeenCalled();
+      expect(provider.generateText).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('colour-hue extraction (colourTargetPart)', () => {
+    it('converts vivid hex colours to 0..359 hue and rejects achromatic values', () => {
+      expect(hexToChromaticHue('#FF0000')).toEqual({ hue: 0, hex: '#ff0000' });
+      expect(hexToChromaticHue('#FF8000')).toEqual({ hue: 30, hex: '#ff8000' });
+      expect(hexToChromaticHue('#00FF00')).toEqual({ hue: 120, hex: '#00ff00' });
+      expect(hexToChromaticHue('#0000FF')).toEqual({ hue: 240, hex: '#0000ff' });
+      expect(hexToChromaticHue('#000000')).toBeUndefined();
+      expect(hexToChromaticHue('#FFFFFF')).toBeUndefined();
+      expect(hexToChromaticHue('#808080')).toBeUndefined();
+      expect(hexToChromaticHue('#1A1918')).toBeUndefined();
+      expect(hexToChromaticHue('not-a-hex')).toBeUndefined();
+    });
+
+    it('returns extractedHue and extractedHex when the target part is visible and chromatic', async () => {
+      const { service, provider } = build({
+        reply: {
+          readableText: '',
+          leaks: false,
+          depictsSubject: true,
+          inGame: true,
+          targetColourHex: '#FF7A00',
+          reason: 'Orange jacket clearly visible on Naruto.',
+        },
+      });
+      const result = await service.check({
+        ...request,
+        inGameSubject: {
+          realm: 'in-anime',
+          name: 'Naruto Uzumaki',
+          title: 'Naruto',
+        },
+        colourTargetPart: 'orange jumpsuit jacket',
+      });
+      expect(result).toEqual({
+        status: 'clear',
+        extractedHue: 29,
+        extractedHex: '#ff7a00',
+      });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        { prompt: string },
+      ];
+      expect(sent.prompt).toContain('orange jumpsuit jacket');
+    });
+
+    it('returns off-subject when the target part is achromatic or not visible', async () => {
+      const achromatic = build({
+        reply: {
+          readableText: '',
+          leaks: false,
+          depictsSubject: true,
+          inGame: true,
+          targetColourHex: '#222222',
+          reason: 'Jacket appears dark grey/black in shadow.',
+        },
+      });
+      expect(
+        await achromatic.service.check({
+          ...request,
+          inGameSubject: {
+            realm: 'in-anime',
+            name: 'Naruto Uzumaki',
+            title: 'Naruto',
+          },
+          colourTargetPart: 'orange jumpsuit jacket',
+        }),
+      ).toMatchObject({ status: 'off-subject' });
+
+      const hidden = build({
+        reply: {
+          readableText: '',
+          leaks: false,
+          depictsSubject: true,
+          inGame: true,
+          targetColourHex: '',
+          reason: 'Close-up face shot; jacket is out of frame.',
+        },
+      });
+      expect(
+        await hidden.service.check({
+          ...request,
+          inGameSubject: {
+            realm: 'in-anime',
+            name: 'Naruto Uzumaki',
+            title: 'Naruto',
+          },
+          colourTargetPart: 'orange jumpsuit jacket',
+        }),
+      ).toMatchObject({ status: 'off-subject' });
+    });
+  });
+});

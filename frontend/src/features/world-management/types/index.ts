@@ -145,7 +145,22 @@ export interface Scope {
   sortOrder: number;
   contentItemCount: number;
   readyContentItemCount: number;
+  /**
+   * Ready questions per challenge, not just per Scope.
+   *
+   * A Scope reading forty ready questions can hold none for one of its
+   * mechanics, and the board offers that position anyway. Zero is the most
+   * useful number here, so every usable challenge appears.
+   */
+  readyByChallenge?: ScopeChallengeReadyCount[];
   compatibility: ScopeCompatibility;
+}
+
+export interface ScopeChallengeReadyCount {
+  challengeTypeId: string;
+  challengeTypeSlug: string;
+  displayName: string;
+  ready: number;
 }
 
 export interface ChallengeType {
@@ -282,22 +297,6 @@ export interface Top5Payload {
   /** Exactly ten: five ranked 1..5 and five traps. */
   entries: Top5Entry[];
   explanation?: string;
-}
-
-export interface OddPiecePayload {
-  variant: "odd-piece";
-  targetVehicleIdentity: string;
-  targetVehicleLabel: string;
-  targetVehicleReveal: {
-    type: "image";
-    assets: ContentAsset[];
-  };
-  pieces: Array<{
-    localId: string;
-    vehicleIdentity: string;
-    vehicleLabel: string;
-    media: { type: "image"; assets: ContentAsset[] };
-  }>;
 }
 
 export type OddPieceDifficulty = "easy" | "medium" | "hard";
@@ -445,11 +444,7 @@ export interface FirstNotePayload {
 /* Permanent deletion and detach (roadmap §19.1) */
 
 export type DeletionEntityKind =
-  | "world"
-  | "scope"
-  | "challengeType"
-  | "contentItem"
-  | "configuration";
+  "world" | "scope" | "challengeType" | "contentItem" | "configuration";
 
 /** `detach` removes an association only; `permanent_delete` removes records. */
 export type DeletionOperation = "permanent_delete" | "detach";

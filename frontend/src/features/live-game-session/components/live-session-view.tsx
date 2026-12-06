@@ -16,7 +16,7 @@ export function LiveSessionView() {
   const { snapshot, error } = useLiveSession();
   if (error && !snapshot) {
     return (
-      <Card role="alert" className="border-destructive">
+      <Card role="alert" className="border-brand-navy">
         <CardHeader>
           <CardTitle>Live session unavailable</CardTitle>
         </CardHeader>
@@ -41,10 +41,10 @@ export function LiveSessionView() {
     <main className="space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-small text-muted-foreground">
             Internal realtime engine demo
           </p>
-          <h1 className="text-3xl font-bold">Live session</h1>
+          <h1 className="text-h2 font-bold">Live session</h1>
         </div>
         <div className="flex items-center gap-2">
           <Badge variant="outline">{snapshot.status}</Badge>
@@ -52,7 +52,7 @@ export function LiveSessionView() {
         </div>
       </header>
       {error && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-small text-foreground">
           {error.message}
         </p>
       )}

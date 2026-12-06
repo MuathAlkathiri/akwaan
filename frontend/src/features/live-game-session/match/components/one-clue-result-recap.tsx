@@ -3,7 +3,7 @@ import { BidiText } from "@/components/akwaan/bidi-text";
 import { teamIdentityOf } from "@/lib/team-identity";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
-import { teamName } from "../presentation";
+import { ChallengeWinnerBanner } from "./challenge-result-banner";
 
 interface OneClueDetails {
   mechanicTotals?: Record<string, number>;
@@ -24,11 +24,7 @@ export function OneClueResultRecap({
   const details = result.details as OneClueDetails;
   return (
     <div className="space-y-5" data-testid="one-clue-challenge-result">
-      <p className="text-center text-2xl font-black">
-        {result.tie
-          ? "تعادل في نقاط الأدلة"
-          : `فوز ${teamName(snapshot, result.winnerTeamId!)}`}
-      </p>
+      <ChallengeWinnerBanner result={result} snapshot={snapshot} />
       <div className="grid gap-3 sm:grid-cols-2">
         {snapshot.teams.map((team) => {
           const identity = teamIdentityOf(team.id, snapshot.teams);
@@ -45,10 +41,10 @@ export function OneClueResultRecap({
               )}
             >
               <p className={cn("font-black", identity.text)}>{team.name}</p>
-              <p className="akwaan-numeral mt-1 text-3xl font-black">
+              <p className="akwaan-numeral mt-1 text-h2 font-black">
                 {details.mechanicTotals?.[team.id] ?? 0}
               </p>
-              <p className="text-xs font-bold text-muted-foreground">
+              <p className="text-small font-bold text-muted-foreground">
                 نقاط داخلية · +{matchPoints} للمباراة
               </p>
             </div>
@@ -59,7 +55,7 @@ export function OneClueResultRecap({
         {details.items?.map((item, index) => (
           <li
             key={`${index}:${item.correctAnswer}`}
-            className="flex items-center justify-between rounded-[var(--radius)] border border-border p-3 text-sm"
+            className="flex items-center justify-between rounded-[var(--radius)] border border-border p-3 text-small"
           >
             <BidiText className="font-black">{item.correctAnswer}</BidiText>
             <span className="text-muted-foreground">

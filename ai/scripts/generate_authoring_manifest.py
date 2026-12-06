@@ -22,7 +22,7 @@ CANONICAL_WORLDS = {
     "saudi-arabia": ["cities-landmarks", "culture-heritage", "saudi-history", "saudi-today"],
     "series": ["breaking-bad", "from", "game-of-thrones", "series-mix"],
     "sports": ["formula-1", "nba", "ufc", "wwe"],
-    "video-games": ["call-of-duty", "fifa", "gta", "overwatch", "minecraft", "god-of-war", "resident-evil"],
+    "video-games": ["call-of-duty", "fifa", "god-of-war", "gta", "marvel-rivals", "minecraft", "overwatch", "resident-evil", "valorant"],
     "world": ["cities-landmarks", "countries-flags", "geography", "peoples-cultures"]
 }
 

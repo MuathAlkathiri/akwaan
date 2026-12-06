@@ -10,7 +10,7 @@ import { BoardPreview, PhoneScreen, QrGlyph } from "./product-visuals";
 /** Step 1 — the shared screen, alone and dominant. */
 export function SharedScreenVisual() {
   return (
-    <div aria-hidden className="mx-auto w-full max-w-md">
+    <div aria-hidden className="mx-auto w-full max-w-sm">
       <SharedScreenFrame>
         <BoardPreview />
       </SharedScreenFrame>
@@ -27,14 +27,14 @@ export function SharedScreenVisual() {
  */
 export function ConnectVisual() {
   return (
-    <div aria-hidden className="mx-auto w-full max-w-md">
+    <div aria-hidden className="mx-auto w-full max-w-sm">
       <SharedScreenFrame stand={false}>
         <div dir="rtl" className="flex items-center gap-3 p-4 sm:gap-4 sm:p-5">
           <span className="grid size-20 shrink-0 place-items-center rounded-xl border border-border bg-white p-1.5 sm:size-24">
             <QrGlyph />
           </span>
           <span className="min-w-0 flex-1 space-y-1.5">
-            <span className="block text-sm font-black text-[hsl(var(--brand-navy))] sm:text-base">
+            <span className="block text-small font-black text-[hsl(var(--brand-navy))] sm:text-body">
               امسحوا الرمز للانضمام
             </span>
             <span className="block h-1.5 w-4/5 rounded-full bg-[hsl(var(--brand-navy)/.09)]" />

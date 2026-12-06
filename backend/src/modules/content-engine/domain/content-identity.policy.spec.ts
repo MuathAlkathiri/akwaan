@@ -5,6 +5,63 @@ import {
 } from './content-identity.policy';
 import { RawContentItemInput } from './content-identity.types';
 
+describe('مين أقرب items whose number says nothing (staging batch 6b15b760)', () => {
+  const voice = (who: string, line: string): RawContentItemInput => ({
+    prompt: `قلّد صرخة ألتمت ${who} بأقرب نبرة وإيقاع`,
+    answerPayload: { mode: ChallengeAnswerMode.CLOSEST, correctValue: 100 },
+    mechanicPayload: {
+      closestSlider: {
+        mode: 'voice-mimic',
+        min: 0,
+        max: 100,
+        step: 1,
+        unit: '%',
+        clipKind: 'speech',
+        characterOrSource: who,
+        referenceTranscript: line,
+      },
+    },
+    metadata: { notes: `Voice mimic: ${who}` },
+  });
+  const colour = (part: string, hue: number): RawContentItemInput => ({
+    prompt: 'تذكّر لون القطعة في الصورة',
+    answerPayload: { mode: ChallengeAnswerMode.CLOSEST, correctValue: hue },
+    mechanicPayload: {
+      closestSlider: { mode: 'colour-hue', min: 0, max: 360, step: 1 },
+    },
+    metadata: { notes: `Colour target: ${part}` },
+  });
+  const compare = (a: RawContentItemInput, b: RawContentItemInput) =>
+    compareContentIdentities(
+      extractContentIdentity(a),
+      extractContentIdentity(b),
+    ).result;
+
+  it('tells two voice-mimic clips apart by who and what they imitate', () => {
+    expect(compare(voice('الهلك', 'Hulk smash!'), voice('غروت', 'I am Groot'))).not.toBe(
+      'DUPLICATE',
+    );
+    expect(
+      compare(voice('الهلك', 'Hulk smash!'), voice('الشيء', "It's clobberin' time!")),
+    ).not.toBe('DUPLICATE');
+  });
+
+  it('still catches the same clip asked twice', () => {
+    expect(compare(voice('غروت', 'I am Groot'), voice('غروت', 'I am Groot'))).toBe(
+      'DUPLICATE',
+    );
+  });
+
+  it('tells two colour items apart by the part, not the hue', () => {
+    expect(
+      compare(colour("Spider-Man's suit", 0), colour("Scarlet Witch's cape", 0)),
+    ).not.toBe('DUPLICATE');
+    expect(
+      compare(colour("Spider-Man's suit", 0), colour("Spider-Man's suit", 0)),
+    ).toBe('DUPLICATE');
+  });
+});
+
 describe('ContentIdentityPolicy (Slice 2B Hardening)', () => {
   it('treats unrelated factual and subjective prompts as inconclusive, not overlapping', () => {
     const factual: RawContentItemInput = {
@@ -682,6 +739,52 @@ describe('ContentIdentityPolicy (Slice 2B Hardening)', () => {
     expect(compOdd.reasonCode).toBe('DISTINCT_SEMANTIC_TARGET');
   });
 
+  // 13b. A missing target is not a match by itself (owner, 2026-12-05)
+  describe('an item with no resolvable target', () => {
+    const halfClue = (prompt: string): RawContentItemInput => ({
+      prompt,
+      answerPayload: { mode: ChallengeAnswerMode.MULTIPLE_CHOICE, options: [] },
+      scopeKey: 'call-of-duty',
+    });
+    const asked = (prompt: string, answer: string): RawContentItemInput => ({
+      prompt,
+      answerPayload: {
+        mode: ChallengeAnswerMode.MULTIPLE_CHOICE,
+        options: [{ id: '1', label: answer }],
+        correctOptionId: '1',
+      },
+      scopeKey: 'call-of-duty',
+    });
+    const compare = (a: RawContentItemInput, b: RawContentItemInput) =>
+      compareContentIdentities(
+        extractContentIdentity(a),
+        extractContentIdentity(b),
+      );
+
+    it('is distinct from a question that shares neither its words nor its answer', () => {
+      const result = compare(
+        halfClue(
+          'اجمعوا نصفي الدليل لمعرفة الخريطة الشهيرة التي نقصدها من سلسلة كول أوف ديوتي',
+        ),
+        asked(
+          'في Modern Warfare 2 الأصلية (2009)، كم طلقة تتسع في مخزن رشاش P90 الافتراضي قبل إعادة التعبئة؟',
+          '50',
+        ),
+      );
+      expect(result.result).toBe('DISTINCT');
+      expect(result.reasonCode).toBe('NO_SHARED_EVIDENCE');
+    });
+
+    it('still goes to a person when the wording is largely the same', () => {
+      const result = compare(
+        halfClue('اجمعوا نصفي الدليل لمعرفة الخريطة الشهيرة في سلسلة كول أوف ديوتي'),
+        asked('اجمعوا الدليل لمعرفة الخريطة الشهيرة في سلسلة كول أوف ديوتي', 'نيوكتاون'),
+      );
+      expect(result.result).toBe('POTENTIAL_OVERLAP');
+      expect(result.reasonCode).toBe('MISSING_SEMANTIC_TARGET');
+    });
+  });
+
   // 14. Missing identity evidence never defaults to DISTINCT
   it('14. never defaults missing evidence or unsupported mechanics to DISTINCT', () => {
     // Missing semantic target -> POTENTIAL_OVERLAP
@@ -1106,5 +1209,131 @@ describe('ContentIdentityPolicy (Slice 2B Hardening)', () => {
     expect(comp.reasonCode).toBe('DISTINCT_FACTUAL_RELATIONSHIP');
     expect(comp.dimensions.semanticTarget).toBe('MATCH');
     expect(comp.dimensions.cognitiveTask).toBe('MISMATCH');
+  });
+});
+
+/**
+ * Staging job 6b12d060… flagged 20 sourced «مين أقرب» prices as overlapping
+ * one another: one template wording, twenty different records. For these
+ * items the identity is the dataset record, not the wording.
+ */
+describe('ContentIdentityPolicy: sourced-number items are their record', () => {
+  const sourced = (
+    subject: string,
+    value: number,
+    prompt = 'كم سعر هذي السيارة في متجر اللعبة؟',
+  ): RawContentItemInput => ({
+    prompt: `${prompt} (${subject})`,
+    familyKey: 'gameplay-numbers',
+    scopeKey: 'gta',
+    answerPayload: { mode: ChallengeAnswerMode.CLOSEST, correctValue: value },
+    metadata: {
+      entityId: `composed:numbers:gta:gta-online:store_price:${subject.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+    },
+  } as RawContentItemInput);
+  const compare = (a: RawContentItemInput, b: RawContentItemInput) =>
+    compareContentIdentities(extractContentIdentity(a), extractContentIdentity(b));
+
+  it('different records under one template are distinct, with nothing to acknowledge', () => {
+    const result = compare(sourced('Coquette', 138_000), sourced('Massacro', 275_000));
+    expect(result.result).toBe('DISTINCT');
+    expect(result.reasonCode).toBe('DISTINCT_SOURCED_RECORD');
+    // Same value, different vehicle is still a different question.
+    expect(compare(sourced('Coquette', 138_000), sourced('Banshee', 138_000)).result).toBe('DISTINCT');
+  });
+
+  it('the same record, reworded, is a duplicate', () => {
+    const result = compare(
+      sourced('Coquette', 138_000),
+      sourced('Coquette', 138_000, 'بكم تشتري هالسيارة من Legendary Motorsport؟'),
+    );
+    expect(result.result).toBe('DUPLICATE');
+    expect(result.reasonCode).toBe('SAME_SOURCED_RECORD');
+  });
+
+  it('an older model-written item about another vehicle is distinct; one naming the same vehicle is not', () => {
+    const old = (prompt: string): RawContentItemInput => ({
+      prompt,
+      familyKey: 'gameplay-numbers',
+      scopeKey: 'gta',
+      answerPayload: { mode: ChallengeAnswerMode.CLOSEST, correctValue: 138_000 },
+    } as RawContentItemInput);
+    const other = compare(sourced('Coquette', 138_000), old('كم سعر Banshee في GTA Online؟'));
+    expect(other.result).toBe('DISTINCT');
+    expect(other.reasonCode).toBe('DISTINCT_SOURCED_RECORD');
+    // Naming the same vehicle hands it back to the ordinary comparison.
+    const same = compare(
+      sourced('Coquette', 138_000),
+      old('كم سعر هذي السيارة في متجر اللعبة؟ (Coquette)'),
+    );
+    expect(same.reasonCode).not.toBe('DISTINCT_SOURCED_RECORD');
+    expect(same.result).toBe('DUPLICATE');
+  });
+});
+
+/**
+ * Production job 6b157787… (2026-12-06): five FC «هالبطاقة لمين؟» cards held
+ * as possible repeats of three published «اجمعوا نصفي الدليل» game-mode
+ * questions. A two-word prompt over a picture cannot be read for overlap;
+ * the card is the question.
+ */
+describe('ContentIdentityPolicy: an FC card question is its card', () => {
+  const card = (cardId: string, player: string): RawContentItemInput =>
+    ({
+      prompt: 'هالبطاقة لمين؟',
+      familyKey: 'masked-player-card',
+      scopeKey: 'fifa',
+      answerPayload: {
+        mode: ChallengeAnswerMode.MULTIPLE_CHOICE,
+        options: [
+          { id: 'a', label: player },
+          { id: 'b', label: 'Kane' },
+        ],
+        correctOptionId: 'a',
+      },
+      metadata: { entityId: `composed:fc:card-profile:${cardId}` },
+    }) as RawContentItemInput;
+  const halfClue = (prompt: string, answer?: string): RawContentItemInput =>
+    ({
+      prompt,
+      scopeKey: 'fifa',
+      answerPayload: answer
+        ? {
+            mode: ChallengeAnswerMode.MULTIPLE_CHOICE,
+            options: [{ id: '1', label: answer }],
+            correctOptionId: '1',
+          }
+        : { mode: ChallengeAnswerMode.MULTIPLE_CHOICE, options: [] },
+    }) as RawContentItemInput;
+  const compare = (a: RawContentItemInput, b: RawContentItemInput) =>
+    compareContentIdentities(extractContentIdentity(a), extractContentIdentity(b));
+
+  it('is distinct from a question with no resolvable target that shares no answer', () => {
+    const result = compare(
+      card('fc27:227203', 'Putellas'),
+      halfClue('اجمعوا نصفَي الدليل لتخمين الوضعية المقصودة في لعبة فيفا'),
+    );
+    expect(result.result).toBe('DISTINCT');
+    expect(result.reasonCode).toBe('DISTINCT_FC_CARD');
+    expect(
+      compare(halfClue('شاركوا نصفَي الدليل معًا', 'فولتا'), card('fc27:1', 'McTominay'))
+        .reasonCode,
+    ).toBe('DISTINCT_FC_CARD');
+  });
+
+  it('two different cards are distinct; the same card twice is a duplicate', () => {
+    expect(compare(card('fc27:1', 'Kimmich'), card('fc27:2', 'Saliba')).result).toBe('DISTINCT');
+    const same = compare(card('fc27:1', 'Kimmich'), card('fc27:1', 'Kimmich'));
+    expect(same.result).toBe('DUPLICATE');
+    expect(same.reasonCode).toBe('SAME_FC_CARD_QUESTION');
+  });
+
+  it('the same player on another card or question still goes to the ordinary checks', () => {
+    const twoCards = compare(card('fc27:1', 'Olise'), card('fc27:2', 'Olise'));
+    // Handed on: the drawing rule below decides two cards (DISTINCT_COMPOSED_DRAWING).
+    expect(twoCards.reasonCode).not.toBe('DISTINCT_FC_CARD');
+    expect(
+      compare(card('fc27:1', 'Olise'), halfClue('مين لاعب بايرن الفرنسي؟', 'Olise')).reasonCode,
+    ).not.toBe('DISTINCT_FC_CARD');
   });
 });

@@ -63,6 +63,7 @@ import {
   MovingXoQuestion,
 } from '../../src/modules/live-game-sessions/domain/moving-xo-gameplay.plugin';
 import { parseTeamActionAssignments } from '../../src/modules/live-game-sessions/domain/team-action-assignment';
+import { RESOLUTION_REVEAL_MS } from '../../src/modules/live-game-sessions/domain/resolution-pacing';
 
 /**
  * "Moving XO" on real replica-set Mongo.
@@ -370,7 +371,6 @@ describe('moving xo lifecycle integration', () => {
         .send({
           modeKey: 'core-timed-turns',
           modeVersion: 1,
-          teamNames: ['ألفا', 'بيتا'],
         })
         .expect(201),
     ).snapshot;
@@ -852,11 +852,11 @@ describe('moving xo lifecycle integration', () => {
       await answer(session, true);
 
       const state = await stateOf(session.sessionId);
+      // The window opens after the answer's reveal card comes down.
+      const window = MOVING_XO_PLACEMENT_SECONDS * 1000 + RESOLUTION_REVEAL_MS;
       const remaining = Date.parse(String(state.deadlineAt)) - Date.now();
-      expect(remaining).toBeGreaterThan(
-        (MOVING_XO_PLACEMENT_SECONDS - 3) * 1000,
-      );
-      expect(remaining).toBeLessThanOrEqual(MOVING_XO_PLACEMENT_SECONDS * 1000);
+      expect(remaining).toBeGreaterThan(window - 3_000);
+      expect(remaining).toBeLessThanOrEqual(window);
 
       // And the one scheduler arms the placement command for this phase.
       const runtime = (await runtimes().findBySessionId(session.sessionId))!;
@@ -1139,7 +1139,6 @@ describe('moving xo lifecycle integration', () => {
           .send({
             modeKey: 'core-timed-turns',
             modeVersion: 1,
-            teamNames: ['ألفا', 'بيتا'],
           })
           .expect(201),
       ).snapshot;

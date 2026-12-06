@@ -9,11 +9,18 @@ import { FulfilPurchase } from './application/fulfil-purchase.use-case';
 import { UnsettledPurchaseSweeper } from './application/unsettled-purchase.sweeper';
 import { PurchaseIntentRepository } from './persistence/purchase-intent.repository';
 import { PaymentsController } from './presentation/payments.controller';
+import { DiscountCodesAdminController } from './presentation/discount-codes.admin.controller';
+import { DiscountCodeRepository } from './persistence/discount-code.repository';
+import {
+  DiscountCodeDocument,
+  DiscountCodeSchema,
+} from './persistence/discount-code.schema';
 import {
   PurchaseIntentDocument,
   PurchaseIntentSchema,
 } from './persistence/purchase-intent.schema';
 
+import { PurchaseStatsReader } from './persistence/purchase-stats.reader';
 /**
  * Buying Matches.
  *
@@ -27,16 +34,19 @@ import {
     EntitlementsModule,
     MongooseModule.forFeature([
       { name: PurchaseIntentDocument.name, schema: PurchaseIntentSchema },
+      { name: DiscountCodeDocument.name, schema: DiscountCodeSchema },
     ]),
   ],
-  controllers: [PaymentsController],
+  controllers: [PaymentsController, DiscountCodesAdminController],
   providers: [
     PurchaseIntentRepository,
+    PurchaseStatsReader,
+    DiscountCodeRepository,
     StartPurchase,
     FulfilPurchase,
     UnsettledPurchaseSweeper,
     { provide: PAYMENT_PROVIDER, useClass: MoyasarProvider },
   ],
-  exports: [StartPurchase, FulfilPurchase],
+  exports: [StartPurchase, FulfilPurchase, PurchaseStatsReader],
 })
 export class PaymentsModule {}

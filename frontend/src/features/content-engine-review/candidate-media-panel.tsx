@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import * as api from "./api";
+import { audioClipToWav } from "./audio-clip-to-wav";
 import {
   MediaEventHistory,
   MediaPreview,
@@ -20,6 +21,7 @@ import type {
   CandidateMediaSlotDescriptor,
   ReviewCandidate,
 } from "./types";
+import { RemoteAudioPlayer } from "@/features/content-engine-review/remote-audio-player";
 
 /**
  * §30.22 Phase 3B-1 — media review for one candidate.
@@ -32,12 +34,13 @@ import type {
  */
 
 const ACCEPTED_IMAGE_TYPES = "image/jpeg,image/png,image/webp";
+const ACCEPTED_AUDIO_TYPES = "audio/mpeg,.mp3,audio/wav,.wav";
 
 const REJECTION_REASONS: Array<{ code: string; label: string }> = [
-  { code: "WRONG_SUBJECT", label: "الصورة لا تطابق السؤال" },
+  { code: "WRONG_SUBJECT", label: "الوسيط لا يطابق السؤال" },
   { code: "ANSWER_LEAKAGE", label: "تكشف الإجابة" },
   { code: "LOW_QUALITY", label: "جودة منخفضة" },
-  { code: "WRONG_FRAMING", label: "تأطير غير مناسب" },
+  { code: "WRONG_FRAMING", label: "قص أو تأطير غير مناسب" },
   { code: "UNSAFE_OR_INAPPROPRIATE", label: "غير لائقة" },
   { code: "OTHER", label: "سبب آخر" },
 ];
@@ -56,6 +59,34 @@ const RIGHTS_LABELS: Record<string, string> = {
   PENDING: "حقوق قيد المراجعة",
   EXPIRED: "حقوق منتهية الصلاحية",
   BLOCKED: "حقوق محظورة",
+};
+
+const FAILURE_REASON_LABELS: Record<string, string> = {
+  AUDIO_PICK_REQUIRED:
+    "لقينا أصوات مقترحة. اسمعها تحت واختر اللي يطابق السؤال.",
+  AUDIO_NOT_FOUND:
+    "ما لقينا مقطع مطابق تلقائيًا. ارفع ملف MP3 أو WAV من عندك.",
+  AUDIO_SEARCH_FAILED:
+    "البحث الصوتي ما اشتغل هالمرة. ارفع ملف MP3 أو WAV من عندك.",
+  MEDIA_UPLOAD_REQUIRED:
+    "الوسيط الأصلي مطلوب. ارفعه ثم راجعه قبل اعتماد السؤال.",
+  MEDIA_DISCOVERY_NO_CONFIDENT_MATCH:
+    "ما لقينا صورة نتأكد إنها للموضوع نفسه. اختر من المقترحات تحت أو ارفع صورة.",
+  MEDIA_DISCOVERY_NO_RESULT: "البحث ما لقى أي صورة. ارفع صورة من عندك.",
+  MEDIA_DISCOVERY_UNAVAILABLE:
+    "مصادر الصور ما ردّت وقت البحث. ارفع صورة أو جرّب دفعة ثانية.",
+  MEDIA_ANSWER_VISIBLE_IN_ALL:
+    "كل الصور اللي لقيناها مكتوب فيها شي يكشف الإجابة. ارفع صورة بدون كتابة، أو اختر من المقترحات لو تشوف إنها تمشي.",
+  MEDIA_INTENT_MISSING:
+    "السؤال ما حدد وش لازم يظهر في الصورة. ارفع صورة من عندك.",
+};
+
+const PROVIDER_LABELS: Record<string, string> = {
+  wikidata: "ويكي بيانات",
+  "wikimedia-commons": "ويكيميديا كومنز",
+  "brave-search": "بحث الويب",
+  "fandom-wiki": "ويكي فاندوم",
+  myinstants: "MyInstants",
 };
 
 const CONFLICT_NOTICE =
@@ -83,7 +114,8 @@ function toActionError(err: unknown): ActionError {
   return {
     message,
     conflict: response?.status === 409,
-    code: typeof response?.data?.code === "string" ? response.data.code : undefined,
+    code:
+      typeof response?.data?.code === "string" ? response.data.code : undefined,
   };
 }
 
@@ -115,7 +147,11 @@ function slotRows(
     })),
     ...plan
       .filter((entry) => !known.has(entry.slotKey))
-      .map((entry) => ({ slotKey: entry.slotKey, descriptor: null, slot: entry })),
+      .map((entry) => ({
+        slotKey: entry.slotKey,
+        descriptor: null,
+        slot: entry,
+      })),
   ];
 }
 
@@ -163,7 +199,7 @@ export function CandidateMediaPanel({
       data-testid="candidate-media-panel"
     >
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <h3 id="candidate-media-heading" className="text-base font-semibold">
+        <h3 id="candidate-media-heading" className="text-body font-semibold">
           وسائط المرشح
         </h3>
         <Badge
@@ -172,14 +208,14 @@ export function CandidateMediaPanel({
         >
           {readiness.ready ? "الوسائط جاهزة" : "الوسائط غير جاهزة"}
         </Badge>
-        <span className="text-xs text-muted-foreground">
+        <span className="text-caption text-muted-foreground">
           مراجعة الوسائط رقم {revision} · منفصلة عن مراجعة النص
         </span>
       </div>
 
       {!readiness.ready && (
         <ul
-          className="mb-3 list-disc space-y-1 ps-5 text-sm text-destructive"
+          className="mb-3 list-disc space-y-1 ps-5 text-small text-foreground"
           data-testid="media-blockers"
         >
           {readiness.blockers.map((finding) => (
@@ -194,7 +230,7 @@ export function CandidateMediaPanel({
       {conflictNotice && (
         <p
           role="alert"
-          className="mb-3 rounded-md bg-amber-500/10 p-2 text-sm"
+          className="mb-3 rounded-md bg-brand-gold p-2 text-small"
           data-testid="media-conflict-notice"
         >
           {conflictNotice}
@@ -203,7 +239,7 @@ export function CandidateMediaPanel({
 
       {lockedReason && (
         <p
-          className="mb-3 rounded-md bg-muted p-2 text-sm"
+          className="mb-3 rounded-md bg-muted p-2 text-small"
           data-testid="media-locked"
         >
           {lockedReason}
@@ -246,6 +282,35 @@ export function CandidateMediaPanel({
       </div>
     </section>
   );
+}
+
+/** The answer-visibility check, said plainly. Silent when nobody looked. */
+function VisualCheckNote({
+  check,
+  attached = false,
+}: {
+  check?: { status: string; evidence?: string } | null;
+  attached?: boolean;
+}) {
+  if (!check || check.status === "unchecked") return null;
+  if (check.status === "leaks") {
+    return (
+      <p
+        className="mt-1 rounded bg-brand-coral-tint p-1 text-caption font-semibold text-brand-navy"
+        data-testid="media-visual-leak"
+      >
+        تكشف الإجابة{check.evidence ? `: ${check.evidence}` : ""}
+      </p>
+    );
+  }
+  return attached ? (
+    <p
+      className="mt-1 text-caption text-brand-navy"
+      data-testid="media-visual-clear"
+    >
+      فحصناها: ما فيها كتابة تكشف الإجابة. القرار الأخير لك.
+    </p>
+  ) : null;
 }
 
 function MediaSlotCard({
@@ -297,13 +362,21 @@ function MediaSlotCard({
       return;
     }
     setError(failure);
-    if (failure.conflict) void client.invalidateQueries({ queryKey: detailKey });
+    if (failure.conflict)
+      void client.invalidateQueries({ queryKey: detailKey });
   };
 
   const mutation = useMutation({
     mutationFn: (
       action:
         | { kind: "attach"; file: File }
+        | { kind: "suggestion"; downloadUrl: string }
+        | {
+            kind: "audioSuggestion";
+            downloadUrl: string;
+            title: string;
+            provider?: string;
+          }
         | { kind: "approve" }
         | { kind: "reject"; reasonCode: string; explanation: string }
         | { kind: "acknowledge"; note: string },
@@ -315,6 +388,36 @@ function MediaSlotCard({
             slotKey,
             revision,
             action.file,
+          );
+        case "audioSuggestion":
+          if (action.provider === "myinstants") {
+            return api.chooseCandidateMediaSuggestion(
+              candidate.candidateId,
+              slotKey,
+              {
+                expectedMediaReviewRevision: revision,
+                downloadUrl: action.downloadUrl,
+              },
+            );
+          }
+          // The server cannot fetch from the wiki's CDN; this browser can.
+          return audioClipToWav(action.downloadUrl, action.title).then((wav) =>
+            api.attachCandidateMedia(
+              candidate.candidateId,
+              slotKey,
+              revision,
+              wav,
+              action.downloadUrl,
+            ),
+          );
+        case "suggestion":
+          return api.chooseCandidateMediaSuggestion(
+            candidate.candidateId,
+            slotKey,
+            {
+              expectedMediaReviewRevision: revision,
+              downloadUrl: action.downloadUrl,
+            },
           );
         case "approve":
           return api.reviewCandidateMedia(candidate.candidateId, slotKey, {
@@ -349,17 +452,26 @@ function MediaSlotCard({
     slot?.review && assetUrl && slot.review.assetUrl === assetUrl,
   );
   const rightsStatus = slot?.rights?.status ?? (assetUrl ? "UNKNOWN" : null);
-  // Unacknowledged on a drafted asset it is a blocker; once acknowledged (or
-  // when the draft does not carry the asset) it is a warning.
+  // Owner, 2026-11-28: uncleared rights are a warning, never a blocker. The
+  // acknowledgment is still offered, and is now the reviewer's choice rather
+  // than the price of approving. The old blocking code is kept in the match so
+  // a candidate evaluated before the change still reads correctly.
   const rightsWarning = findings.find(
     (finding) =>
       finding.code === "MEDIA_RIGHTS_ACKNOWLEDGMENT_REQUIRED" ||
       finding.code === "MEDIA_RIGHTS_NOT_CLEARED",
   );
-  const rightsAckRequired =
-    rightsWarning?.code === "MEDIA_RIGHTS_ACKNOWLEDGMENT_REQUIRED";
+  const rightsAckRequired = Boolean(
+    rightsWarning && !rightsWarning.acknowledged,
+  );
   const uploadSupported = descriptor ? descriptor.uploadSupported : false;
   const busy = mutation.isPending;
+  const audioSuggestions = (slot?.suggestions ?? []).filter(
+    (suggestion) => suggestion.mediaType === "audio",
+  );
+  const imageSuggestions = (slot?.suggestions ?? []).filter(
+    (suggestion) => suggestion.mediaType !== "audio",
+  );
 
   return (
     <article
@@ -373,7 +485,7 @@ function MediaSlotCard({
       data-testid={`media-slot-${slotKey}`}
     >
       <header className="mb-2 flex flex-wrap items-center gap-2">
-        <span className="font-mono text-sm font-semibold">{slotKey}</span>
+        <span className="font-mono text-small font-semibold">{slotKey}</span>
         {required && gameplay ? (
           <Badge data-testid="media-slot-purpose">وسائط لعب مطلوبة</Badge>
         ) : (
@@ -382,7 +494,7 @@ function MediaSlotCard({
           </Badge>
         )}
         {descriptor && (
-          <span className="text-xs text-muted-foreground">
+          <span className="text-caption text-muted-foreground">
             {descriptor.mediaType === "audio" ? "صوت" : "صورة"}
           </span>
         )}
@@ -391,19 +503,62 @@ function MediaSlotCard({
         )}
       </header>
 
+      {descriptor?.mediaType === "audio" &&
+        candidate.authoring?.audioIntent?.slotKey === slotKey && (
+          <div
+            className="mb-2 rounded-md bg-muted p-2 text-small"
+            data-testid="audio-upload-intent"
+          >
+            <p className="font-semibold">
+              المقطع المطلوب:{" "}
+              {candidate.authoring.audioIntent.subjectAr ||
+                candidate.authoring.audioIntent.subject}
+            </p>
+            <p>{candidate.authoring.audioIntent.cue}</p>
+            <p className="text-caption text-muted-foreground">
+              {candidate.authoring.audioIntent.sourceContext}
+            </p>
+          </div>
+        )}
+      {descriptor?.mediaType === "image" &&
+        candidate.authoring?.mediaIntent?.slotKey === slotKey &&
+        Boolean(candidate.authoring.mediaIntent.parts?.length) && (
+          <div
+            className="mb-2 rounded-md bg-muted p-2 text-small"
+            data-testid="image-assembly-intent"
+          >
+            <p className="font-semibold">أجزاء الصورة المركّبة المطلوبة</p>
+            <ol className="list-decimal ps-5">
+              {candidate.authoring.mediaIntent.parts?.map((part, index) => (
+                <li key={`${index}-${part}`}>{part}</li>
+              ))}
+            </ol>
+            <p>{candidate.authoring.mediaIntent.assemblyInstruction}</p>
+            <p className="text-caption text-muted-foreground">
+              ارفع صورة نهائية واحدة بعد مطابقة كل جزء ومراجعة حقوق مصادره.
+            </p>
+          </div>
+        )}
+
       {!slot ? (
-        <p className="text-sm text-muted-foreground" data-testid="media-slot-missing">
+        <p
+          className="text-small text-muted-foreground"
+          data-testid="media-slot-missing"
+        >
           لا توجد وسائط لهذه الخانة بعد.
         </p>
       ) : !assetUrl ? (
-        <p className="text-sm text-muted-foreground">
-          الحالة: {slot.status}
-          {slot.failureReason ? ` (${slot.failureReason})` : ""}
+        <p
+          className="text-small text-muted-foreground"
+          data-testid="media-slot-waiting"
+        >
+          {FAILURE_REASON_LABELS[slot.failureReason ?? ""] ??
+            `الحالة: ${slot.status}${slot.failureReason ? ` (${slot.failureReason})` : ""}`}
         </p>
       ) : (
         <div className="flex flex-wrap gap-3">
-          <MediaPreview url={assetUrl} />
-          <dl className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5 text-xs">
+          <MediaPreview url={assetUrl} mediaType={descriptor?.mediaType} />
+          <dl className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5 text-caption">
             <dt className="text-muted-foreground">المصدر</dt>
             <dd data-testid="media-slot-provenance">
               {slot.provenance?.acquisition ?? "—"} ·{" "}
@@ -412,7 +567,9 @@ function MediaSlotCard({
             {slot.provenance?.sourceUrl && (
               <>
                 <dt className="text-muted-foreground">الرابط الأصلي</dt>
-                <dd className="break-all font-mono">{slot.provenance.sourceUrl}</dd>
+                <dd className="break-all font-mono">
+                  {slot.provenance.sourceUrl}
+                </dd>
               </>
             )}
             {slot.provenance?.retrievedAt && (
@@ -462,7 +619,7 @@ function MediaSlotCard({
       {rightsStatus === "BLOCKED" && (
         <p
           role="alert"
-          className="mt-2 rounded-md bg-destructive/10 p-2 text-sm text-destructive"
+          className="mt-2 rounded-md bg-destructive-subtle p-2 text-small text-foreground"
           data-testid="media-rights-blocked"
         >
           الحقوق محظورة: مانع صارم للاعتماد. استبدل الوسائط أو صحّح سجل الحقوق
@@ -471,34 +628,164 @@ function MediaSlotCard({
       )}
       {rightsWarning && (
         <p
-          className="mt-2 rounded-md bg-amber-500/10 p-2 text-sm"
+          className="mt-2 rounded-md bg-brand-gold p-2 text-small"
           data-testid="media-rights-warning"
         >
           {rightsWarning.acknowledged
             ? `تم الإقرار بحالة الحقوق (${rightsWarning.rightsStatus}). الإقرار لا يغيّر حالة الترخيص.`
-            : rightsAckRequired
-              ? `حالة الحقوق ${rightsWarning.rightsStatus}: مانع للاعتماد وإنشاء المسودة حتى يقرّ المشرف صراحة. الإقرار لا يُخلي الحقوق.`
-              : `حالة الحقوق ${rightsWarning.rightsStatus}: تحذير؛ هذه الوسائط لا تُنقل إلى المسودة.`}
+            : `حالة الحقوق ${rightsWarning.rightsStatus}: الترخيص غير مخلّى، والاعتماد يستخدم الصورة على هذا الأساس. تقدر تسجّل إقرارًا أدناه، والإقرار لا يُخلي الحقوق.`}
         </p>
       )}
 
       {error && (
         <p
           role="alert"
-          className="mt-2 rounded-md bg-destructive/10 p-2 text-sm text-destructive"
+          className="mt-2 rounded-md bg-destructive-subtle p-2 text-small text-foreground"
           data-testid="media-action-error"
         >
           {error.message}
         </p>
       )}
 
+      {assetUrl && <VisualCheckNote check={slot?.visualCheck} attached />}
+
+      {!locked && audioSuggestions.length > 0 && (
+        <section className="mt-3" data-testid="media-audio-suggestions">
+          <h4 className="mb-1 text-small font-semibold">
+            أصوات مقترحة ({audioSuggestions.length})
+          </h4>
+          <p className="mb-2 text-caption text-muted-foreground">
+            اسمع المقطع واختر اللي يطابق السؤال، وبعدها راجعه واعتمده.
+          </p>
+          <ul className="space-y-2">
+            {audioSuggestions.map((suggestion) => (
+              <li
+                key={suggestion.downloadUrl}
+                className="space-y-1 rounded-md border bg-background p-2"
+                data-testid="media-audio-suggestion"
+              >
+                <p className="truncate text-small" title={suggestion.title}>
+                  {suggestion.title}
+                </p>
+                <RemoteAudioPlayer
+                  src={suggestion.previewUrl ?? suggestion.downloadUrl}
+                  title={suggestion.title}
+                  className="w-full"
+                />
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={busy || !uploadSupported}
+                    onClick={() =>
+                      mutation.mutate({
+                        kind: "audioSuggestion",
+                        downloadUrl: suggestion.downloadUrl,
+                        title: suggestion.title,
+                        provider: suggestion.provider,
+                      })
+                    }
+                  >
+                    {assetUrl ? "استبدل بهذا الصوت" : "استخدم هذا الصوت"}
+                  </Button>
+                  <a
+                    href={suggestion.pageUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="text-caption underline"
+                  >
+                    {PROVIDER_LABELS[suggestion.provider] ??
+                      suggestion.provider}
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {!locked && imageSuggestions.length > 0 && (
+        <section className="mt-3" data-testid="media-suggestions">
+          <h4 className="mb-1 text-small font-semibold">
+            صور مقترحة ({imageSuggestions.length})
+          </h4>
+          <p className="mb-2 text-caption text-muted-foreground">
+            {assetUrl
+              ? "لو الصورة الحالية ما تناسب، اختر وحدة من هذي. الاختيار يلغي اعتماد الصورة الحالية والإقرار بحقوقها."
+              : "اختر الصورة اللي تناسب السؤال، وبعدها راجعها واعتمدها."}
+          </p>
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {imageSuggestions.map((suggestion) => (
+              <li
+                key={suggestion.downloadUrl}
+                className="space-y-1 rounded-md border bg-background p-2"
+                data-testid="media-suggestion"
+              >
+                {/* A remote preview only; the stored copy is made on choosing. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={suggestion.previewUrl ?? suggestion.downloadUrl}
+                  alt={suggestion.title}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="h-28 w-full rounded object-cover"
+                />
+                <p className="truncate text-caption" title={suggestion.title}>
+                  {suggestion.title}
+                </p>
+                <p className="text-caption text-muted-foreground">
+                  {PROVIDER_LABELS[suggestion.provider] ?? suggestion.provider}{" "}
+                  · {suggestion.width}×{suggestion.height}
+                </p>
+                <VisualCheckNote check={suggestion.visualCheck} />
+                {suggestion.provider === "brave-search" && (
+                  <p
+                    className="text-caption text-brand-bronze"
+                    data-testid="media-suggestion-web"
+                  >
+                    من بحث الويب: الترخيص غير معروف، تأكد من المصدر قبل ما
+                    تعتمدها.
+                  </p>
+                )}
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={busy}
+                    onClick={() =>
+                      mutation.mutate({
+                        kind: "suggestion",
+                        downloadUrl: suggestion.downloadUrl,
+                      })
+                    }
+                  >
+                    استخدم هذي
+                  </Button>
+                  <a
+                    href={suggestion.pageUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="text-caption underline"
+                  >
+                    المصدر والترخيص
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {!locked && descriptor && !uploadSupported && (
         <p
-          className="mt-2 rounded-md bg-muted p-2 text-sm"
+          className="mt-2 rounded-md bg-muted p-2 text-small"
           data-testid="media-slot-unsupported"
         >
-          {UNSUPPORTED_REASON_LABELS[descriptor.uploadUnsupportedReason ?? ""] ??
-            "تعبئة هذه الخانة غير مدعومة بعد."}
+          {UNSUPPORTED_REASON_LABELS[
+            descriptor.uploadUnsupportedReason ?? ""
+          ] ?? "تعبئة هذه الخانة غير مدعومة بعد."}
         </p>
       )}
 
@@ -507,8 +794,12 @@ function MediaSlotCard({
           <div className="flex flex-wrap items-center gap-2">
             <Input
               type="file"
-              accept={ACCEPTED_IMAGE_TYPES}
-              aria-label={`ملف صورة للخانة ${slotKey}`}
+              accept={
+                descriptor.mediaType === "audio"
+                  ? ACCEPTED_AUDIO_TYPES
+                  : ACCEPTED_IMAGE_TYPES
+              }
+              aria-label={`ملف ${descriptor.mediaType === "audio" ? "صوت" : "صورة"} للخانة ${slotKey}`}
               className="max-w-xs"
               disabled={busy}
               onChange={(event) => setFile(event.target.files?.[0] ?? null)}
@@ -519,10 +810,16 @@ function MediaSlotCard({
               disabled={!file || busy}
               onClick={() => file && mutation.mutate({ kind: "attach", file })}
             >
-              {assetUrl ? "استبدال الصورة" : "رفع الصورة"}
+              {assetUrl
+                ? descriptor.mediaType === "audio"
+                  ? "استبدال الصوت"
+                  : "استبدال الصورة"
+                : descriptor.mediaType === "audio"
+                  ? "رفع الصوت"
+                  : "رفع الصورة"}
             </Button>
             {assetUrl && (
-              <span className="text-xs text-muted-foreground">
+              <span className="text-caption text-muted-foreground">
                 الاستبدال يلغي اعتماد الوسائط والإقرار بالحقوق الحاليين.
               </span>
             )}
@@ -541,50 +838,52 @@ function MediaSlotCard({
             </div>
           )}
 
-          {assetUrl && !(reviewIsCurrent && slot?.review?.status === "rejected") && (
-            <fieldset className="space-y-2" disabled={busy}>
-              <legend className="text-sm font-medium">رفض الوسائط</legend>
-              <select
-                aria-label="سبب الرفض"
-                className="rounded-md border bg-background px-2 py-1 text-sm"
-                value={reasonCode}
-                onChange={(event) => setReasonCode(event.target.value)}
-              >
-                {REJECTION_REASONS.map((reason) => (
-                  <option key={reason.code} value={reason.code}>
-                    {reason.label}
-                  </option>
-                ))}
-              </select>
-              <Textarea
-                aria-label="شرح رفض الوسائط"
-                value={explanation}
-                onChange={(event) => setExplanation(event.target.value)}
-              />
-              <Button
-                type="button"
-                size="sm"
-                variant="destructive"
-                disabled={!explanation.trim() || busy}
-                onClick={() =>
-                  mutation.mutate({
-                    kind: "reject",
-                    reasonCode,
-                    explanation: explanation.trim(),
-                  })
-                }
-              >
-                رفض الوسائط
-              </Button>
-            </fieldset>
-          )}
-
+          {assetUrl &&
+            !(reviewIsCurrent && slot?.review?.status === "rejected") && (
+              <fieldset className="space-y-2" disabled={busy}>
+                <legend className="text-small font-medium">رفض الوسائط</legend>
+                <select
+                  aria-label="سبب الرفض"
+                  className="rounded-md border bg-background px-2 py-1 text-small"
+                  value={reasonCode}
+                  onChange={(event) => setReasonCode(event.target.value)}
+                >
+                  {REJECTION_REASONS.map((reason) => (
+                    <option key={reason.code} value={reason.code}>
+                      {reason.label}
+                    </option>
+                  ))}
+                </select>
+                <Textarea
+                  aria-label="شرح رفض الوسائط"
+                  value={explanation}
+                  onChange={(event) => setExplanation(event.target.value)}
+                />
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="destructive"
+                  disabled={!explanation.trim() || busy}
+                  onClick={() =>
+                    mutation.mutate({
+                      kind: "reject",
+                      reasonCode,
+                      explanation: explanation.trim(),
+                    })
+                  }
+                >
+                  رفض الوسائط
+                </Button>
+              </fieldset>
+            )}
         </div>
       )}
 
       {rightsAckOpen && descriptor && rightsAckRequired && (
         <fieldset className="mt-3 space-y-2" disabled={busy}>
-          <legend className="text-sm font-medium">الإقرار بتحذير الحقوق</legend>
+          <legend className="text-small font-medium">
+            الإقرار بتحذير الحقوق (اختياري)
+          </legend>
           <Textarea
             aria-label="ملاحظة الإقرار بالحقوق"
             value={ackNote}

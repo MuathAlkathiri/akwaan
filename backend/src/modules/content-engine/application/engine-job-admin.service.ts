@@ -17,6 +17,8 @@ import { ScopeCompatibilityPolicy } from '../../world-content/domain/scope-compa
 import {
   ANSWER_MODE_COMPATIBLE_ITEM_MODES,
   ChallengeAnswerMode,
+  MARHALA_CONSUMABLE_ITEM_MODES,
+  MARHALA_SLUG,
   WorldContentStatus,
 } from '../../world-content/domain/world-content.constants';
 import { ChallengeTypeRepository } from '../../world-content/persistence/challenge-type.repository';
@@ -46,6 +48,7 @@ import {
   GenerationSpecification,
   GeneratorAnswerMode,
   MAX_BATCH_GUIDANCE_LENGTH,
+  MARHALA_REQUESTED_DIFFICULTIES,
   RYO_REQUESTED_DIFFICULTIES,
   RyoDifficultyTargets,
   RyoRequestedDifficulty,
@@ -67,6 +70,8 @@ import {
   resolveCanonicalWorld,
   resolveCanonicalScope,
   resolveCanonicalChallengeType,
+  resolveScopeInList,
+  resolveWorldInList,
 } from './authoring-target-resolver';
 import {
   GenerationPlannerService,
@@ -88,6 +93,16 @@ import { ContentEngineOrchestratorService } from './content-engine-orchestrator.
 import { EngineBudgetService } from './engine-budget.service';
 import { GenerationJobService } from './generation-job.service';
 import { DeterministicScreenService } from './deterministic-screen.service';
+import { ComposedVisualService } from './composed-visual.service';
+import { CreativePlannerError } from '../domain/creative-plan.types';
+import { ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY } from '../domain/content-engine.constants';
+import { braveCreditsExhausted } from '../infrastructure/brave-rate-gate';
+import { SEARCH_CREDITS_EXHAUSTED } from '../domain/search-request-budget';
+import {
+  composedSlotCount,
+  isComposedFamily,
+  isFullyComposedPlan,
+} from '../domain/composed-visuals';
 import {
   QUALITY_JUDGE_MAX_OUTPUT_TOKENS,
   estimateQualityJudgePromptTokens,
@@ -112,10 +127,29 @@ export interface PreflightRequest {
    * request identity, the creative-slot seed and the plan digest.
    */
   batchIntentId?: string | null;
+  /**
+   * The families this batch may draw from. Part of the specification, so it
+   * shapes the request identity, the slot seed and the plan digest — send the
+   * same value to Preflight and Submit or the plan drifts between them.
+   */
+  familyKeys?: string[] | null;
 }
 
 export interface SubmitJobRequest extends PreflightRequest {
   planDigest?: string | null;
+}
+
+const BATCH_EXCEEDS_FAMILY_ROOM = 'BATCH_EXCEEDS_FAMILY_ROOM';
+
+/** More questions were asked for than the Scope's families have answers left. */
+class BatchExceedsFamilyRoomError extends Error {
+  constructor(
+    message: string,
+    readonly maxTargetCount: number,
+  ) {
+    super(message);
+    this.name = 'BatchExceedsFamilyRoomError';
+  }
 }
 
 export interface PreflightDiagnostic {
@@ -141,6 +175,21 @@ interface RuntimeCompatibilityCheck {
  * specification on submission, attributes jobs to the authenticated Admin, and
  * executes only the exact targeted job requested.
  */
+/**
+ * The item modes a ChallengeType takes, as the engine's preflight reads them.
+ * المرحلة keeps its ChallengeType in `match` while it consumes both typed and
+ * four-option items (D-123); the runtime's own rule says so, and the preflight
+ * reads that rule rather than a copy of it.
+ */
+const engineCompatibleItemModes = (
+  mechanicKey: string,
+  challengeAnswerMode: ChallengeAnswerMode,
+): readonly ChallengeAnswerMode[] =>
+  mechanicKey === MARHALA_SLUG &&
+  challengeAnswerMode === ChallengeAnswerMode.MATCH
+    ? MARHALA_CONSUMABLE_ITEM_MODES
+    : (ANSWER_MODE_COMPATIBLE_ITEM_MODES[challengeAnswerMode] ?? []);
+
 @Injectable()
 export class EngineJobAdminService {
   private readonly logger = new Logger(EngineJobAdminService.name);
@@ -172,13 +221,24 @@ export class EngineJobAdminService {
     private readonly planner?: GenerationPlannerService,
     @Optional()
     private readonly historicalScreen?: DeterministicScreenService,
+    /**
+     * Presence only: the estimate quotes a composed slot at zero exactly when
+     * the generator would skip the model for it, and that needs the composer
+     * to be registered. Without it the estimate stays conservative.
+     */
+    @Optional() private readonly composedVisuals?: ComposedVisualService,
   ) {}
 
-  private async historicalInventoryComplete(
+  /**
+   * Null when the Scope's history was read in full; otherwise a short reason
+   * the operator can act on. The reason is the whole point: "incomplete" alone
+   * does not say whether the Scope is unknown, too large, or unreadable.
+   */
+  private async historicalInventoryGap(
     worldKey: string,
     scopeKey: string,
-  ): Promise<boolean> {
-    if (!this.historicalScreen) return false;
+  ): Promise<string | null> {
+    if (!this.historicalScreen) return 'UNAVAILABLE: screen not wired';
     try {
       const session = this.historicalScreen.createSession({
         worldKey,
@@ -188,9 +248,13 @@ export class EngineJobAdminService {
         { worldKey, scopeKey },
         session,
       );
-      return result.status === 'COMPLETE';
-    } catch {
-      return false;
+      if (result.status === 'COMPLETE') return null;
+      const detail = result.isTruncated
+        ? `more than ${result.canonicalCount} items or ${result.candidateCount} approved candidates in this Scope`
+        : (result.error ?? 'no detail');
+      return `${result.status}: ${detail}`;
+    } catch (error) {
+      return `UNAVAILABLE: ${error instanceof Error ? error.message : String(error)}`;
     }
   }
 
@@ -225,14 +289,62 @@ export class EngineJobAdminService {
       difficulty: generationSpec.difficulty,
       batchGuidance: generationSpec.batchGuidance,
       seed: computeGenerationPlanSeed(generationSpec),
+      // The owner's own choice of families, when they made one. The allocator
+      // has always accepted it; nothing ever passed it.
+      ...(generationSpec.familyKeys?.length
+        ? {
+            scopeDiversityConstraints: {
+              allowedFamilyKeys: [...generationSpec.familyKeys],
+            },
+          }
+        : {}),
     };
     try {
       return {
         plan: await planner.planWithResolvedContext(input),
         resolved: true,
       };
-    } catch {
-      return { plan: planner.plan(input), resolved: false };
+    } catch (error) {
+      // Too many questions for what the families have left is an answer with
+      // a number in it, not a planning failure: falling back to an unslotted
+      // plan would price a batch the runtime then refuses for free, and the
+      // cell would never be filled with the questions that do fit.
+      if (
+        error instanceof CreativePlannerError &&
+        error.code === 'BATCH_EXCEEDS_FAMILY_ROOM'
+      ) {
+        throw new BatchExceedsFamilyRoomError(
+          error.message,
+          Number(error.details?.maxTargetCount ?? 0),
+        );
+      }
+      // A named family the Scope does not carry is a mistake worth naming.
+      // Left to the fallback it becomes an empty plan or a 500, and the owner
+      // is told nothing about which of their choices was wrong.
+      if (
+        generationSpec.familyKeys?.length &&
+        error instanceof CreativePlannerError &&
+        error.code === 'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC'
+      ) {
+        throw new BadRequestException({
+          code: 'FAMILY_KEYS_NOT_IN_SCOPE',
+          message: `none of the chosen families are available for ${generationSpec.mechanicKey} in ${generationSpec.scopeKey}: ${generationSpec.familyKeys.join(', ')}`,
+        });
+      }
+      try {
+        return { plan: planner.plan(input), resolved: false };
+      } catch (fallbackError) {
+        if (
+          generationSpec.familyKeys?.length &&
+          fallbackError instanceof CreativePlannerError
+        ) {
+          throw new BadRequestException({
+            code: 'FAMILY_KEYS_NOT_IN_SCOPE',
+            message: `none of the chosen families are available for ${generationSpec.mechanicKey} in ${generationSpec.scopeKey}: ${generationSpec.familyKeys.join(', ')}`,
+          });
+        }
+        throw fallbackError;
+      }
     }
   }
 
@@ -276,15 +388,35 @@ export class EngineJobAdminService {
     const generationPromptTokens =
       estimateGenerationPromptTokens(generationPrompt);
     const generationMaxOutputTokens = generationSpec.maxOutputTokens;
-    const generationEstimatedMicros = this.budget.estimate({
-      provider: generationSpec.provider,
-      model: generationSpec.generationModel,
-      callsExpected: 1,
-      expected: {
-        promptTokens: generationPromptTokens,
-        maxOutputTokens: generationMaxOutputTokens,
-      },
-    });
+    // What the engine draws itself costs nothing, and the estimate has to say
+    // so. A batch whose every slot is composed asks no model at all, and a
+    // composed candidate never reaches the quality judge — so quoting it like
+    // an authored batch is how the batch cap came to refuse twenty questions
+    // that would have cost zero (owner, 2026-12-01).
+    //
+    // The same predicate the generator uses, and the service presence it also
+    // requires: without the composer those slots WOULD be written by a model,
+    // and an estimate of zero would under-quote the one direction that
+    // matters.
+    const plannedSlots = generationPlan?.slots ?? [];
+    const composerReady = Boolean(this.composedVisuals);
+    const fullyComposed =
+      composerReady &&
+      isFullyComposedPlan(plannedSlots, generationSpec.targetCount);
+    const composedCount = composerReady
+      ? composedSlotCount(plannedSlots, generationSpec.targetCount)
+      : 0;
+    const generationEstimatedMicros = fullyComposed
+      ? 0
+      : this.budget.estimate({
+          provider: generationSpec.provider,
+          model: generationSpec.generationModel,
+          callsExpected: 1,
+          expected: {
+            promptTokens: generationPromptTokens,
+            maxOutputTokens: generationMaxOutputTokens,
+          },
+        });
 
     const qualityModel =
       generationSpec.qualityModel ?? generationSpec.generationModel;
@@ -294,10 +426,17 @@ export class EngineJobAdminService {
       qualityJudgeDraftAllowanceTokens(generationSpec.outputTokensPerCandidate),
     );
     const judgeMaxOutputTokensPerCall = QUALITY_JUDGE_MAX_OUTPUT_TOKENS;
+    // `mayJudge` refuses a composed candidate outright: the answer is right
+    // by construction and a judge reading only the words would be paid to
+    // assess a drawing it cannot see. Only authored slots are quoted.
+    const authoredCount = Math.max(
+      0,
+      generationSpec.targetCount - composedCount,
+    );
     const maxJudgeEstimatedMicros = this.budget.estimate({
       provider: generationSpec.provider,
       model: qualityModel,
-      callsExpected: generationSpec.targetCount,
+      callsExpected: authoredCount,
       expected: {
         promptTokens: judgePromptTokensPerCall,
         maxOutputTokens: judgeMaxOutputTokensPerCall,
@@ -309,8 +448,8 @@ export class EngineJobAdminService {
     // whatever the retrieval config says. A retrieval that *fails* skips the
     // judge, which only makes this a conservative upper bound — never an
     // understatement of the bill.
-    const judgeEligible = true;
-    const judgeCallsExpected = generationSpec.targetCount;
+    const judgeEligible = authoredCount > 0;
+    const judgeCallsExpected = authoredCount;
     const conditionalJudgeEstimatedMicros = maxJudgeEstimatedMicros;
     const estimatedMicros =
       generationEstimatedMicros + conditionalJudgeEstimatedMicros;
@@ -547,8 +686,10 @@ export class EngineJobAdminService {
     }
 
     if (challengeType && input.answerMode) {
-      const compatibleModes =
-        ANSWER_MODE_COMPATIBLE_ITEM_MODES[challengeType.answerMode] ?? [];
+      const compatibleModes = engineCompatibleItemModes(
+        input.mechanicKey,
+        challengeType.answerMode,
+      );
       if (!compatibleModes.includes(input.answerMode as ChallengeAnswerMode)) {
         const msg = `ANSWER_MODE_INCOMPATIBLE: ChallengeType "${input.mechanicKey}" answerMode "${challengeType.answerMode}" is incompatible with generated item mode "${input.answerMode}"`;
         return {
@@ -653,6 +794,177 @@ export class EngineJobAdminService {
    * Server-derived authoring options based on canonical World/Scope
    * eligibility, generator capability, and runtime ContentItem compatibility.
    */
+  /**
+   * Where a World is thinnest, by Scope and family.
+   *
+   * The unit is a (Scope, family) pair, not a Scope (owner, 2026-12-01): the
+   * Saudi league is not "short of questions", it is short of «قميص أي موسم».
+   * A Scope with two hundred questions and nothing of one family has a hole
+   * a Scope-level count cannot see.
+   *
+   * Counted by `humanApprovedCount` — content with real evidence of human
+   * approval — because that is what a player will actually be served.
+   * Operational inventory includes things nobody has signed off.
+   *
+   * Read-only and generates nothing. The owner picks a row and the studio
+   * opens on it.
+   */
+  async coverageGaps(input: { worldKey: string; limit?: number }): Promise<{
+    worldKey: string;
+    scopesRead: number;
+    gaps: {
+      scopeKey: string;
+      familyKey: string;
+      familyName: string;
+      mechanicKey: string;
+      fit: string;
+      approved: number;
+      free: boolean;
+    }[];
+    unreadable: { scopeKey: string; reason: string }[];
+  }> {
+    const limit = Math.min(Math.max(input.limit ?? 40, 1), 200);
+    const catalog = this.contexts.catalog();
+    const world = catalog.worlds.find(
+      (entry) => entry.worldKey === input.worldKey,
+    );
+    if (!world) {
+      throw new BadRequestException({
+        code: 'UNKNOWN_WORLD',
+        message: `no authoring World "${input.worldKey}"`,
+      });
+    }
+
+    const gaps: Awaited<ReturnType<typeof this.coverageGaps>>['gaps'] = [];
+    const unreadable: { scopeKey: string; reason: string }[] = [];
+    let scopesRead = 0;
+
+    for (const scopeKey of world.scopeKeys) {
+      let families;
+      try {
+        families = this.contexts.resolveCanonicalFamiliesForScope({
+          worldKey: input.worldKey,
+          scopeKey,
+        }).families;
+      } catch (error) {
+        unreadable.push({
+          scopeKey,
+          reason: error instanceof Error ? error.message : String(error),
+        });
+        continue;
+      }
+      // Coverage needs the database; without it the catalogue still says what
+      // families exist, and every one of them reads as empty — which is the
+      // honest answer for a Scope whose inventory cannot be counted.
+      let counts: Record<string, { humanApprovedCount?: number }> = {};
+      try {
+        const report = await this.historicalCoverage?.getCoverage({
+          worldKey: input.worldKey,
+          scopeKey,
+        });
+        counts = (report?.families ?? {}) as typeof counts;
+      } catch (error) {
+        unreadable.push({
+          scopeKey,
+          reason: error instanceof Error ? error.message : String(error),
+        });
+        continue;
+      }
+      scopesRead += 1;
+
+      for (const family of families ?? []) {
+        const fits = Object.entries(
+          (family.mechanicFit ?? {}) as Record<string, string>,
+        ).filter(([, fit]) => fit && fit !== 'DO_NOT_FORCE');
+        if (!fits.length) continue;
+        // A family is as empty as its own count, whichever mechanic would
+        // carry it; the best-fitting mechanic is the one offered.
+        const [mechanicKey, fit] =
+          fits.find(([, value]) => value === 'EXCELLENT') ?? fits[0];
+        gaps.push({
+          scopeKey,
+          familyKey: family.familyKey,
+          familyName: family.name ?? family.familyKey,
+          mechanicKey,
+          fit,
+          approved: counts[family.familyKey]?.humanApprovedCount ?? 0,
+          free: isComposedFamily(family.familyKey),
+        });
+      }
+    }
+
+    // Leanest first. Beyond that the order is arbitrary and says so: ties are
+    // broken by a hash of the pair, which spreads them without pretending one
+    // is more urgent than another, and keeps the list stable between reads.
+    gaps.sort(
+      (a, b) =>
+        a.approved - b.approved ||
+        createHash('sha256')
+          .update(`${a.scopeKey}/${a.familyKey}`)
+          .digest('hex')
+          .localeCompare(
+            createHash('sha256')
+              .update(`${b.scopeKey}/${b.familyKey}`)
+              .digest('hex'),
+          ),
+    );
+
+    return {
+      worldKey: input.worldKey,
+      scopesRead,
+      gaps: gaps.slice(0, limit),
+      unreadable,
+    };
+  }
+
+  /**
+   * The families a batch of this mechanic could draw from, for choosing.
+   *
+   * `free` is the part that matters when the owner is deciding: a composed
+   * family is drawn by the engine, so a batch made entirely of composed
+   * families asks no model, is judged by none, and costs nothing — which is
+   * what makes twenty of them a reasonable thing to ask for.
+   */
+  familiesFor(input: {
+    worldKey: string;
+    scopeKey: string;
+    mechanicKey: string;
+  }): {
+    worldKey: string;
+    scopeKey: string;
+    mechanicKey: string;
+    families: {
+      familyKey: string;
+      name: string;
+      fit: string;
+      modality: string | null;
+      free: boolean;
+    }[];
+  } {
+    const catalog = this.contexts.resolveCanonicalFamiliesForScope({
+      worldKey: input.worldKey,
+      scopeKey: input.scopeKey,
+    });
+    const families = (catalog.families ?? [])
+      .map((family) => ({
+        familyKey: family.familyKey,
+        name: family.name,
+        fit:
+          (family.mechanicFit as Record<string, string> | undefined)?.[
+            input.mechanicKey
+          ] ?? 'DO_NOT_FORCE',
+        modality: family.modality ?? null,
+        free: isComposedFamily(family.familyKey),
+      }))
+      .filter((family) => family.fit !== 'DO_NOT_FORCE')
+      .sort(
+        (a, b) =>
+          Number(b.free) - Number(a.free) ||
+          a.familyKey.localeCompare(b.familyKey),
+      );
+    return { ...input, families };
+  }
+
   async options() {
     const catalog = this.contexts.catalog();
     const [
@@ -669,7 +981,6 @@ export class EngineJobAdminService {
         : Promise.resolve([]),
     ]);
 
-    const worldBySlug = new Map(runtimeWorlds.map((w) => [w.slug, w]));
     const challengeTypeBySlug = new Map(
       runtimeChallengeTypes.map((ct) => [ct.slug, ct]),
     );
@@ -677,12 +988,14 @@ export class EngineJobAdminService {
       runtimeChallengeTypes.map((ct) => [String(ct._id), ct]),
     );
 
-    const scopeByWorldIdAndSlug = new Map<string, (typeof runtimeScopes)[0]>();
+    // Knowledge keys reach runtime records through the same alias rules the
+    // runtime resolver uses (`world-1785615381449` is anime), in memory
+    // against the lists already loaded.
+    const scopesByWorldId = new Map<string, typeof runtimeScopes>();
     for (const scope of runtimeScopes) {
-      scopeByWorldIdAndSlug.set(
-        `${String(scope.worldId)}/${scope.slug}`,
-        scope,
-      );
+      const list = scopesByWorldId.get(String(scope.worldId)) ?? [];
+      list.push(scope);
+      scopesByWorldId.set(String(scope.worldId), list);
     }
 
     const boardSlotsByWorldAndChallenge = new Map<string, string[]>();
@@ -724,8 +1037,10 @@ export class EngineJobAdminService {
         blockedCode = 'CHALLENGE_TYPE_ARCHIVED';
         blockedReason = `CHALLENGE_TYPE_ARCHIVED: ChallengeType "${mechanic.mechanicKey}" is archived`;
       } else if (runtimeCt && answerMode) {
-        const allowedModes =
-          ANSWER_MODE_COMPATIBLE_ITEM_MODES[runtimeCt.answerMode] ?? [];
+        const allowedModes = engineCompatibleItemModes(
+          mechanic.mechanicKey,
+          runtimeCt.answerMode,
+        );
         if (!allowedModes.includes(answerMode as ChallengeAnswerMode)) {
           blockedCode = 'ANSWER_MODE_INCOMPATIBLE';
           blockedReason = `ANSWER_MODE_INCOMPATIBLE: ChallengeType "${mechanic.mechanicKey}" answerMode "${runtimeCt.answerMode}" is incompatible with "${answerMode}"`;
@@ -742,6 +1057,7 @@ export class EngineJobAdminService {
       }
 
       const isRyo = mechanic.mechanicKey === 'read-your-opponent';
+      const isMarhala = mechanic.mechanicKey === 'marhala';
       const isClosest = mechanic.mechanicKey === 'closest';
 
       return {
@@ -760,9 +1076,13 @@ export class EngineJobAdminService {
         runtimeStatus,
         runtimeTargetResolved: Boolean(runtimeCt),
         eligible: blockedCode === null,
-        supportsDifficultySelection: isRyo,
-        supportedDifficulties: isRyo ? [...RYO_REQUESTED_DIFFICULTIES] : [],
-        defaultDifficulty: isRyo ? ('mixed' as const) : null,
+        supportsDifficultySelection: isRyo || isMarhala,
+        supportedDifficulties: isRyo
+          ? [...RYO_REQUESTED_DIFFICULTIES]
+          : isMarhala
+            ? [...MARHALA_REQUESTED_DIFFICULTIES]
+            : [],
+        defaultDifficulty: isRyo || isMarhala ? ('mixed' as const) : null,
         difficultyDeferredReason: isClosest
           ? 'CLOSEST_DIFFICULTY_DEFERRED'
           : null,
@@ -782,7 +1102,7 @@ export class EngineJobAdminService {
     }
 
     const worlds = catalog.worlds.map((world) => {
-      const runtimeWorld = worldBySlug.get(world.worldKey) ?? null;
+      const runtimeWorld = resolveWorldInList(runtimeWorlds, world.worldKey);
       let worldBlockedCode: string | null = null;
       let worldBlockedReason: string | null = null;
 
@@ -801,9 +1121,10 @@ export class EngineJobAdminService {
       const worldScopes = (scopesByWorldKey.get(world.worldKey) ?? []).map(
         (scope) => {
           const runtimeScope = runtimeWorld
-            ? (scopeByWorldIdAndSlug.get(
-                `${String(runtimeWorld._id)}/${scope.scopeKey}`,
-              ) ?? null)
+            ? resolveScopeInList(
+                scopesByWorldId.get(String(runtimeWorld._id)) ?? [],
+                scope.scopeKey,
+              )
             : null;
 
           const excludedMechanicKeys = (
@@ -1025,6 +1346,8 @@ export class EngineJobAdminService {
     diagnostic?: PreflightDiagnostic;
     blockedCode?: string;
     blockedReason?: string;
+    /** With BATCH_EXCEEDS_FAMILY_ROOM: the most questions that fit now. */
+    maxTargetCount?: number;
     ruleConflicts?: RuleConflict[];
   }> {
     const budget = await this.budget.snapshot();
@@ -1160,14 +1483,12 @@ export class EngineJobAdminService {
       };
     }
 
-    if (
-      !(await this.historicalInventoryComplete(
-        resolvedWorldKey!,
-        resolvedScopeKey!,
-      ))
-    ) {
-      const message =
-        'Historical inventory could not be verified completely; resolve inventory issues before generation.';
+    const inventoryGap = await this.historicalInventoryGap(
+      resolvedWorldKey!,
+      resolvedScopeKey!,
+    );
+    if (inventoryGap) {
+      const message = `Historical inventory could not be verified completely (${inventoryGap}); resolve inventory issues before generation.`;
       return {
         resolvable: true,
         submissionReady: false,
@@ -1206,6 +1527,7 @@ export class EngineJobAdminService {
         difficulty: input.difficulty,
         batchGuidance: input.batchGuidance,
         batchIntentId: input.batchIntentId,
+        familyKeys: input.familyKeys,
       });
     } catch (error) {
       if (error instanceof GenerationSpecValidationError) {
@@ -1271,22 +1593,34 @@ export class EngineJobAdminService {
         generationPlanDigest: generationPlan.digest,
       });
 
+      // The runtime refuses such a batch before generating; saying so here
+      // keeps fill-all from queueing batches that would only be parked.
+      const searchCreditsSpent = braveCreditsExhausted(
+        this.config.get<string>(ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY),
+      );
       const submissionReady =
-        readiness.submissionReady && withinBatchCap && withinMonthlyBudget;
+        readiness.submissionReady &&
+        withinBatchCap &&
+        withinMonthlyBudget &&
+        !searchCreditsSpent;
       const blockedCode = !readiness.submissionReady
         ? (readiness.blockedCode ?? undefined)
         : !withinBatchCap
           ? 'BATCH_CAP_EXCEEDED'
           : !withinMonthlyBudget
             ? 'MONTHLY_BUDGET_EXCEEDED'
-            : undefined;
+            : searchCreditsSpent
+              ? SEARCH_CREDITS_EXHAUSTED
+              : undefined;
       const blockedReason = !readiness.submissionReady
         ? (readiness.blockedReason ?? undefined)
         : !withinBatchCap
           ? `BATCH_CAP_EXCEEDED: estimated total job cost ${totalEstimatedMicros} micros exceeds batch cap ${batchCapMicros} micros`
           : !withinMonthlyBudget
             ? `MONTHLY_BUDGET_EXCEEDED: estimated total job cost ${totalEstimatedMicros} micros exceeds available monthly budget ${budget.availableMicros} micros`
-            : undefined;
+            : searchCreditsSpent
+              ? `${SEARCH_CREDITS_EXHAUSTED}: Brave Search answered 402; top up its balance, then wait up to five minutes`
+              : undefined;
 
       return {
         resolvable: true,
@@ -1319,6 +1653,32 @@ export class EngineJobAdminService {
         ...(blockedCode ? { blockedCode, blockedReason } : {}),
       };
     } catch (error) {
+      if (error instanceof BatchExceedsFamilyRoomError) {
+        return {
+          resolvable: true,
+          submissionReady: false,
+          generationSpec,
+          contextHash,
+          ruleSetDigest,
+          pricingConfigured: true,
+          liveProviderEnabled,
+          engineEnabled,
+          providerConfigured: readiness.providerConfigured,
+          providerReady: readiness.providerReady,
+          onBoard: runtimeCheck.onBoard,
+          offBoardAuthoringAllowed: runtimeCheck.offBoardAuthoringAllowed,
+          boardSlotKeys: runtimeCheck.boardSlotKeys,
+          budget,
+          generatorSupported: true,
+          diagnostic: {
+            code: BATCH_EXCEEDS_FAMILY_ROOM,
+            message: error.message,
+          },
+          blockedCode: BATCH_EXCEEDS_FAMILY_ROOM,
+          blockedReason: error.message,
+          maxTargetCount: error.maxTargetCount,
+        };
+      }
       if (error instanceof PricingUnavailableError) {
         // Not an error state for a preflight — it is the answer. No price, no
         // estimate, and the engine will refuse to reserve later for the same
@@ -1449,6 +1809,7 @@ export class EngineJobAdminService {
         difficulty: input.difficulty,
         batchGuidance: input.batchGuidance,
         batchIntentId: input.batchIntentId,
+        familyKeys: input.familyKeys,
       });
     } catch (error) {
       if (error instanceof GenerationSpecValidationError) {
@@ -1473,16 +1834,14 @@ export class EngineJobAdminService {
       });
     }
 
-    if (
-      !(await this.historicalInventoryComplete(
-        resolvedWorldKey,
-        resolvedScopeKey,
-      ))
-    ) {
+    const inventoryGap = await this.historicalInventoryGap(
+      resolvedWorldKey,
+      resolvedScopeKey,
+    );
+    if (inventoryGap) {
       throw new BadRequestException({
         code: 'HISTORICAL_INVENTORY_INCOMPLETE',
-        message:
-          'Historical inventory could not be verified completely; resolve inventory issues before generation.',
+        message: `Historical inventory could not be verified completely (${inventoryGap}); resolve inventory issues before generation.`,
       });
     }
 
@@ -1511,7 +1870,16 @@ export class EngineJobAdminService {
       }
 
       const { plan: generationPlan, resolved: planResolved } =
-        await this.resolveGenerationPlan(generationSpec);
+        await this.resolveGenerationPlan(generationSpec).catch((error) => {
+          if (error instanceof BatchExceedsFamilyRoomError) {
+            throw new BadRequestException({
+              code: BATCH_EXCEEDS_FAMILY_ROOM,
+              message: error.message,
+              maxTargetCount: error.maxTargetCount,
+            });
+          }
+          throw error;
+        });
       const costPlan = this.estimateBatchCost(
         resolvedContext,
         generationSpec,

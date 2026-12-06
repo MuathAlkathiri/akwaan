@@ -4,6 +4,8 @@ import {
   emptyContentItemForm,
   findLocalFormProblems,
   hasClosestSliderMode,
+  hexToHue,
+  hueToHex,
   toContentItemForm,
 } from "@/features/world-management/services/content-item-form.service";
 import type { ContentItem } from "@/features/world-management/types";
@@ -76,7 +78,7 @@ describe("Closest slider authoring", () => {
  */
 describe("the interaction mode new Closest content must choose", () => {
   const MODE_REQUIRED =
-    "اختر طريقة التفاعل لمين أقرب: نطاق رقمي أو بين نقطتي ارتكاز.";
+    "اختر طريقة التفاعل لمين أقرب: نطاق رقمي، بين نقطتي ارتكاز، تذكّر اللون، أو تقليد الصوت.";
 
   const newClosest = () => {
     const values = emptyContentItemForm("scope-1");
@@ -92,13 +94,14 @@ describe("the interaction mode new Closest content must choose", () => {
     expect(hasClosestSliderMode("")).toBe(false);
     expect(hasClosestSliderMode("legacy")).toBe(false);
     expect(hasClosestSliderMode("numeric-range")).toBe(true);
+    expect(hasClosestSliderMode("numeric-references")).toBe(true);
     expect(hasClosestSliderMode("between-anchors")).toBe(true);
   });
 
   it("refuses a new item with no mode, and one still calling itself legacy", () => {
-    expect(
-      findLocalFormProblems(newClosest(), { isNewItem: true }),
-    ).toContain(MODE_REQUIRED);
+    expect(findLocalFormProblems(newClosest(), { isNewItem: true })).toContain(
+      MODE_REQUIRED,
+    );
     const legacy = newClosest();
     legacy.answer.closestInteraction = "legacy";
     expect(findLocalFormProblems(legacy, { isNewItem: true })).toContain(
@@ -168,7 +171,11 @@ describe("the interaction mode new Closest content must choose", () => {
       worldId: "world-1",
       prompt: { ar: "كم عدد الأهداف؟" },
       compatibleChallengeTypeIds: ["closest-type"],
-      answerPayload: { mode: "closest", correctValue: 50, acceptedTolerance: 0 },
+      answerPayload: {
+        mode: "closest",
+        correctValue: 50,
+        acceptedTolerance: 0,
+      },
       status: "ready",
       isReusableAcrossSessions: false,
       readiness: { readiness: "ready", blockers: [], warnings: [] },
@@ -235,9 +242,8 @@ describe("the interaction mode new Closest content must choose", () => {
  */
 describe("the value a Closest slider starts on", () => {
   it("lands on the authored step grid, not on the raw midpoint", async () => {
-    const { seedClosestEstimate } = await import(
-      "@/features/live-game-session/components/closest-gameplay-panel"
-    );
+    const { seedClosestEstimate } =
+      await import("@/features/live-game-session/components/closest-gameplay-panel");
     const onStep = (value: number, slider: { min: number; step?: number }) => {
       if (!slider.step) return true;
       const steps = (value - slider.min) / slider.step;
@@ -261,13 +267,285 @@ describe("the value a Closest slider starts on", () => {
   });
 
   it("leaves an unstepped range on its exact midpoint", async () => {
-    const { seedClosestEstimate } = await import(
-      "@/features/live-game-session/components/closest-gameplay-panel"
-    );
+    const { seedClosestEstimate } =
+      await import("@/features/live-game-session/components/closest-gameplay-panel");
     expect(seedClosestEstimate({ min: 0, max: 1 })).toBe(0.5);
     // And a stepped range whose midpoint is already legal is left alone.
     expect(seedClosestEstimate({ min: 0, max: 100, step: 5 })).toBe(50);
     expect(seedClosestEstimate({ min: 150, max: 350, step: 5 })).toBe(250);
     expect(seedClosestEstimate({ min: 1900, max: 1960, step: 1 })).toBe(1930);
+  });
+});
+
+describe("«تذكّر اللون» authoring", () => {
+  const colour = () => {
+    const values = emptyContentItemForm("scope-1");
+    values.compatibleChallengeTypeIds = ["closest-type"];
+    values.promptAr = "وش لون القميص؟";
+    values.mediaType = "image";
+    values.mediaUrls = ["https://cdn/shirt.webp"];
+    values.answer.mode = "closest";
+    values.answer.closestInteraction = "colour-hue";
+    values.answer.closestMin = "0";
+    values.answer.closestMax = "360";
+    values.answer.closestStep = "1";
+    values.answer.correctValue = "210";
+    return values;
+  };
+
+  it("is a mode new content may choose", () => {
+    expect(hasClosestSliderMode("colour-hue")).toBe(true);
+    expect(findLocalFormProblems(colour(), { isNewItem: true })).toEqual([]);
+  });
+
+  it("serializes the whole wheel, with the reveal only when authored", () => {
+    expect(buildContentItemPayload(colour()).mechanicPayload).toEqual({
+      closestSlider: { mode: "colour-hue", min: 0, max: 360, step: 1 },
+    });
+    const timed = colour();
+    timed.answer.closestRevealSeconds = "6";
+    expect(buildContentItemPayload(timed).mechanicPayload).toEqual({
+      closestSlider: {
+        mode: "colour-hue",
+        min: 0,
+        max: 360,
+        step: 1,
+        revealSeconds: 6,
+      },
+    });
+  });
+
+  it("round-trips through a stored item", () => {
+    const timed = colour();
+    timed.answer.closestRevealSeconds = "6";
+    const payload = buildContentItemPayload(timed);
+    const restored = toContentItemForm({
+      id: "item-1",
+      scopeId: "scope-1",
+      worldId: "world-1",
+      prompt: { ar: "وش لون القميص؟" },
+      compatibleChallengeTypeIds: [],
+      answerPayload: payload.answerPayload,
+      mechanicPayload: payload.mechanicPayload,
+      status: "draft",
+      isReusableAcrossSessions: false,
+      readiness: { readiness: "not_ready", blockers: [], warnings: [] },
+      compatibleFamilies: [],
+      isSessionReuseExempt: false,
+    });
+    expect(restored.answer).toMatchObject({
+      closestInteraction: "colour-hue",
+      closestMin: "0",
+      closestMax: "360",
+      closestRevealSeconds: "6",
+      correctValue: "210",
+    });
+  });
+
+  it("refuses a colour question with no picture", () => {
+    const values = colour();
+    values.mediaType = "none";
+    expect(findLocalFormProblems(values, { isNewItem: true })).toContain(
+      "سؤال اللون يحتاج صورة: اللون موجود فيها.",
+    );
+  });
+
+  it.each(["0", "11", "2.5"])("refuses a reveal of %s seconds", (reveal) => {
+    const values = colour();
+    values.answer.closestRevealSeconds = reveal;
+    expect(
+      findLocalFormProblems(values, { isNewItem: true }).some((problem) =>
+        problem.startsWith("مدة ظهور الصورة ملوّنة"),
+      ),
+    ).toBe(true);
+  });
+
+  it("reads a hue off a picked colour, and gives none for a grey", () => {
+    expect(hexToHue("#ff0000")).toBe(0);
+    expect(hexToHue("#00ff00")).toBe(120);
+    expect(hexToHue("#0000ff")).toBe(240);
+    expect(hexToHue("#888888")).toBeUndefined();
+    expect(hexToHue("#ffffff")).toBeUndefined();
+    expect(hexToHue("#000000")).toBeUndefined();
+    expect(hexToHue("not a colour")).toBeUndefined();
+  });
+
+  it("shows the author the colour the players will see", () => {
+    // The picker round-trips: what it displays for a hue reads back as that hue.
+    for (const hue of [0, 30, 120, 210, 300, 359])
+      expect(hexToHue(hueToHex(hue))).toBe(hue);
+  });
+});
+
+describe("«تقليد الصوت» authoring", () => {
+  const voiceMimic = () => {
+    const values = emptyContentItemForm("scope-1");
+    values.compatibleChallengeTypeIds = ["closest-type"];
+    values.promptAr = "قلّد صوت الجملة بأقرب نبرة!";
+    values.mediaType = "audio";
+    values.mediaUrls = ["https://cdn/voice-ref.mp3"];
+    values.answer.mode = "closest";
+    values.answer.closestInteraction = "voice-mimic";
+    return values;
+  };
+
+  it("is a mode new content may choose and defaults to speech / 8s", () => {
+    expect(hasClosestSliderMode("voice-mimic")).toBe(true);
+    const values = voiceMimic();
+    expect(values.answer.closestVoiceClipKind).toBe("speech");
+    expect(values.answer.closestVoiceMaxRecordSeconds).toBe("8");
+    expect(values.answer.closestVoiceTargetTranscript).toBe("");
+    expect(findLocalFormProblems(values, { isNewItem: true })).toEqual([]);
+  });
+
+  it("serializes fixed 0..100 bounds, correctValue 100, and voice-mimic fields", () => {
+    const basePayload = buildContentItemPayload(voiceMimic());
+    expect(basePayload.answerPayload).toEqual({
+      mode: "closest",
+      correctValue: 100,
+    });
+    expect(basePayload.mechanicPayload).toEqual({
+      closestSlider: {
+        mode: "voice-mimic",
+        min: 0,
+        max: 100,
+        step: 1,
+        clipKind: "speech",
+        maxRecordSeconds: 8,
+      },
+    });
+
+    const speech = voiceMimic();
+    speech.answer.closestVoiceMaxRecordSeconds = "6";
+    speech.answer.closestVoiceTargetTranscript = "  يا سلام عليك  ";
+    expect(buildContentItemPayload(speech).mechanicPayload).toEqual({
+      closestSlider: {
+        mode: "voice-mimic",
+        min: 0,
+        max: 100,
+        step: 1,
+        clipKind: "speech",
+        maxRecordSeconds: 6,
+        targetTranscript: "يا سلام عليك",
+      },
+    });
+
+    const soundEffect = voiceMimic();
+    soundEffect.answer.closestVoiceClipKind = "sound-effect";
+    soundEffect.answer.closestVoiceMaxRecordSeconds = "5";
+    soundEffect.answer.closestVoiceTargetTranscript = "ignored for sfx";
+    expect(buildContentItemPayload(soundEffect).mechanicPayload).toEqual({
+      closestSlider: {
+        mode: "voice-mimic",
+        min: 0,
+        max: 100,
+        step: 1,
+        clipKind: "sound-effect",
+        maxRecordSeconds: 5,
+      },
+    });
+  });
+
+  it("round-trips through a stored item", () => {
+    const values = voiceMimic();
+    values.answer.closestVoiceClipKind = "speech";
+    values.answer.closestVoiceMaxRecordSeconds = "7";
+    values.answer.closestVoiceTargetTranscript = "أهلاً وسهلاً";
+    const payload = buildContentItemPayload(values);
+    const restored = toContentItemForm({
+      id: "item-voice-1",
+      scopeId: "scope-1",
+      worldId: "world-1",
+      prompt: { ar: "قلّد صوت الجملة بأقرب نبرة!" },
+      compatibleChallengeTypeIds: ["closest-type"],
+      media: payload.media,
+      answerPayload: payload.answerPayload,
+      mechanicPayload: payload.mechanicPayload,
+      status: "draft",
+      isReusableAcrossSessions: false,
+      readiness: { readiness: "not_ready", blockers: [], warnings: [] },
+      compatibleFamilies: [],
+      isSessionReuseExempt: false,
+    });
+    expect(restored.mediaType).toBe("audio");
+    expect(restored.mediaUrls).toEqual(["https://cdn/voice-ref.mp3"]);
+    expect(restored.answer).toMatchObject({
+      closestInteraction: "voice-mimic",
+      closestMin: "0",
+      closestMax: "100",
+      closestStep: "1",
+      correctValue: "100",
+      closestVoiceClipKind: "speech",
+      closestVoiceMaxRecordSeconds: "7",
+      closestVoiceTargetTranscript: "أهلاً وسهلاً",
+    });
+
+    const sfx = voiceMimic();
+    sfx.answer.closestVoiceClipKind = "sound-effect";
+    sfx.answer.closestVoiceMaxRecordSeconds = "4";
+    const sfxPayload = buildContentItemPayload(sfx);
+    const restoredSfx = toContentItemForm({
+      id: "item-voice-2",
+      scopeId: "scope-1",
+      worldId: "world-1",
+      prompt: { ar: "قلّد الصرخة!" },
+      compatibleChallengeTypeIds: ["closest-type"],
+      media: sfxPayload.media,
+      answerPayload: sfxPayload.answerPayload,
+      mechanicPayload: sfxPayload.mechanicPayload,
+      status: "draft",
+      isReusableAcrossSessions: false,
+      readiness: { readiness: "not_ready", blockers: [], warnings: [] },
+      compatibleFamilies: [],
+      isSessionReuseExempt: false,
+    });
+    expect(restoredSfx.answer).toMatchObject({
+      closestInteraction: "voice-mimic",
+      closestVoiceClipKind: "sound-effect",
+      closestVoiceMaxRecordSeconds: "4",
+      closestVoiceTargetTranscript: "",
+      correctValue: "100",
+    });
+  });
+
+  it("refuses a voice-mimic question with no audio media", () => {
+    const noMedia = voiceMimic();
+    noMedia.mediaType = "none";
+    expect(findLocalFormProblems(noMedia, { isNewItem: true })).toContain(
+      "سؤال تقليد الصوت يحتاج ملف صوت مرجعي (الوسائط: صوت).",
+    );
+
+    const imageMedia = voiceMimic();
+    imageMedia.mediaType = "image";
+    expect(findLocalFormProblems(imageMedia, { isNewItem: true })).toContain(
+      "سؤال تقليد الصوت يحتاج ملف صوت مرجعي (الوسائط: صوت).",
+    );
+
+    const emptyAudioUrl = voiceMimic();
+    emptyAudioUrl.mediaUrls = ["   "];
+    expect(findLocalFormProblems(emptyAudioUrl, { isNewItem: true })).toContain(
+      "سؤال تقليد الصوت يحتاج ملف صوت مرجعي (الوسائط: صوت).",
+    );
+  });
+
+  it.each(["0", "2", "11", "4.5", "abc"])(
+    "refuses a maxRecordSeconds of %s",
+    (seconds) => {
+      const values = voiceMimic();
+      values.answer.closestVoiceMaxRecordSeconds = seconds;
+      expect(
+        findLocalFormProblems(values, { isNewItem: true }).some((problem) =>
+          problem.startsWith("أقصى مدة تسجيل"),
+        ),
+      ).toBe(true);
+    },
+  );
+
+  it("refuses an unknown clipKind", () => {
+    const values = voiceMimic();
+    values.answer.closestVoiceClipKind = "music" as "speech";
+    expect(findLocalFormProblems(values, { isNewItem: true })).toContain(
+      "اختر نوع المقطع الصوتي: كلام / جملة أو صرخة / صوت.",
+    );
   });
 });

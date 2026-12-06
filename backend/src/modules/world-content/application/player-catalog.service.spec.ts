@@ -117,3 +117,32 @@ describe('the public World catalogue', () => {
     );
   });
 });
+
+describe('a World asked for by something that is not an id', () => {
+  const lookupNeverRuns = () =>
+    new PlayerCatalogService(
+      {
+        findOne: () => {
+          throw new Error('lookup reached with a malformed id');
+        },
+      } as never,
+      {} as never,
+      {
+        findById: () => {
+          throw new Error('lookup reached with a malformed id');
+        },
+      } as never,
+    );
+
+  it('answers 404 for a slug instead of a cast error', async () => {
+    await expect(
+      lookupNeverRuns().getPlayableWorld('world-1786388973542'),
+    ).rejects.toMatchObject({ status: 404 });
+  });
+
+  it('answers 404 for the scopes of a slug too', async () => {
+    await expect(
+      lookupNeverRuns().listPlayableScopes('world-1786388973542'),
+    ).rejects.toMatchObject({ status: 404 });
+  });
+});

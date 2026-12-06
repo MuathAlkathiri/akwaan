@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -10,6 +11,7 @@ import {
   UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBearerAuth, ApiConsumes, ApiTags } from '@nestjs/swagger';
 import {
   AuthenticatedUser,
@@ -24,7 +26,6 @@ import {
   CandidateMediaReviewService,
   UploadedCandidateMediaFile,
 } from '../application/candidate-media-review.service';
-import { worldContentAssetInterceptor } from '../../world-content/presentation/world-content.http';
 import {
   CandidateApprovalDto,
   CandidateAssessmentDto,
@@ -32,12 +33,32 @@ import {
   CandidateMediaAttachDto,
   CandidateMediaReviewDto,
   CandidateMediaRightsAcknowledgementDto,
+  CandidateMediaSuggestionDto,
   CandidateRejectionDto,
   CreateCandidateDraftDto,
   ReviewCandidateQueryDto,
 } from './content-engine-review.dto';
 
 const envelope = <T>(data: T) => ({ data });
+
+/** Candidate slots may request an image, an MP3 or a WAV; bytes are checked again on ingestion. */
+export const candidateMediaAssetInterceptor = FileInterceptor('asset', {
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (_request, file, callback) => {
+    if (
+      !/^(image\/(jpe?g|png|webp)|audio\/(mpeg|wav|x-wav))$/.test(file.mimetype)
+    ) {
+      callback(
+        new BadRequestException(
+          'Asset must be a jpg, png, webp, MP3 or WAV file',
+        ),
+        false,
+      );
+      return;
+    }
+    callback(null, true);
+  },
+});
 
 @ApiTags('Content Engine Review')
 @ApiBearerAuth()
@@ -133,16 +154,17 @@ export class ContentEngineReviewController {
     @Body() dto: CreateCandidateDraftDto,
     @CurrentUser() user: AuthenticatedUser,
   ) {
-    return envelope(await this.review.publishReady(candidateId, dto.expectedRevision, user));
+    return envelope(
+      await this.review.publishReady(candidateId, dto.expectedRevision, user),
+    );
   }
 
   /**
-   * Attach or replace a slot's asset. The upload goes through the same 5 MB,
-   * jpeg/png/webp interceptor as every World Content asset, and the bytes are
-   * then verified and stored by the canonical ingestion service.
+   * Attach or replace a slot's image or MP3. The 5 MB interceptor checks the
+   * declared type; ingestion verifies bytes and stores them durably.
    */
   @Post('candidates/:candidateId/media/:slotKey/asset')
-  @UseInterceptors(worldContentAssetInterceptor)
+  @UseInterceptors(candidateMediaAssetInterceptor)
   @ApiConsumes('multipart/form-data')
   async attachMedia(
     @Param('candidateId') candidateId: string,
@@ -153,6 +175,18 @@ export class ContentEngineReviewController {
   ) {
     return envelope(
       await this.media.attachUpload(candidateId, slotKey, dto, asset, user),
+    );
+  }
+
+  @Post('candidates/:candidateId/media/:slotKey/suggestion')
+  async attachSuggestedMedia(
+    @Param('candidateId') candidateId: string,
+    @Param('slotKey') slotKey: string,
+    @Body() dto: CandidateMediaSuggestionDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return envelope(
+      await this.media.attachSuggestion(candidateId, slotKey, dto, user),
     );
   }
 

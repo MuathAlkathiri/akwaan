@@ -1,5 +1,12 @@
 import apiClient from "@/lib/api/client";
-import type { QualityRubric, ReviewCandidate, SpendingSummary } from "./types";
+import type {
+  MediaLibraryEntry,
+  MediaLibrarySuggestions,
+  PlayerFacesCatalog,
+  QualityRubric,
+  ReviewCandidate,
+  SpendingSummary,
+} from "./types";
 import type {
   ChallengeType,
   ContentItem,
@@ -129,6 +136,29 @@ export interface EngineJobRequest {
    * value makes an otherwise identical request an independent batch.
    */
   batchIntentId?: string;
+  /**
+   * The families this batch may draw from. Sent unchanged to Preflight and
+   * Submit: it is part of the specification the plan is seeded from, so a
+   * value that differs between the two makes the plan drift.
+   */
+  familyKeys?: string[];
+}
+
+/** One family a batch could draw from, as the engine offers it for choosing. */
+export interface EngineScopeFamily {
+  familyKey: string;
+  name: string;
+  fit: string;
+  modality: string | null;
+  /** The engine draws this one itself: no model call, no judge, no cost. */
+  free: boolean;
+}
+
+export interface EngineScopeFamilies {
+  worldKey: string;
+  scopeKey: string;
+  mechanicKey: string;
+  families: EngineScopeFamily[];
 }
 
 export interface EngineSubmitJobRequest extends EngineJobRequest {
@@ -280,6 +310,8 @@ export interface EnginePreflight {
   resolvable: boolean;
   submissionReady?: boolean;
   planDigest?: string;
+  /** With BATCH_EXCEEDS_FAMILY_ROOM: the most questions that fit now. */
+  maxTargetCount?: number;
   generationPlan?: {
     digest?: string;
     catalogDigest?: string;
@@ -453,6 +485,137 @@ export const getAuthoringOptions = () =>
   );
 
 /** Read-only: what it would cost and whether it is even authorable. */
+/** One (Scope, family) pair and how little of it the library holds. */
+export interface EngineCoverageGap {
+  scopeKey: string;
+  familyKey: string;
+  familyName: string;
+  mechanicKey: string;
+  fit: string;
+  /** Questions with real evidence of human approval — what a player is served. */
+  approved: number;
+  free: boolean;
+}
+
+export interface EngineCoverageGaps {
+  worldKey: string;
+  scopesRead: number;
+  gaps: EngineCoverageGap[];
+  /** Scopes whose inventory could not be counted; never reported as empty. */
+  unreadable: { scopeKey: string; reason: string }[];
+}
+
+export const listCoverageGaps = (query: { worldKey: string; limit?: number }) =>
+  unwrap<EngineCoverageGaps>(
+    apiClient.get("/admin/content-engine/coverage-gaps", { params: query }),
+  );
+
+/** The engine's own explanation of a problem: Arabic, with a fix for setup problems. */
+export interface EngineExplanation {
+  code: string;
+  message: string;
+  fix: string | null;
+  /** The engine's English text, for «تفاصيل تقنية» only. */
+  raw: string;
+}
+
+export type EngineInventoryPhase = "running" | "stalled" | "done" | "failed" | "cancelled";
+
+export interface EngineInventoryRow {
+  worldKey: string;
+  scopeKey: string;
+  scopeName: string | null;
+  mechanicKey: string;
+  mechanicName: string | null;
+  /** Approved questions for this mechanic; null only when unreadable. Never shown as 0. */
+  approved: number | null;
+  unreadableReason: string | null;
+  awaitingReview: number;
+  latestJob: null | {
+    jobId: string;
+    status: EngineJobStatus["status"];
+    phase: EngineInventoryPhase;
+    generated: number;
+    targetCount: number;
+    stalled: boolean;
+    resumable: boolean;
+    lastError: EngineExplanation | null;
+    createdAt: string | null;
+    lastProgressAt: string | null;
+  };
+}
+
+export interface EngineInventory {
+  worldKey: string | null;
+  /** The runtime World's id after alias resolution; null when it has none. */
+  worldId?: string | null;
+  generatedAt: string;
+  stallThresholdMinutes: number;
+  engine: { submissionReady: boolean; problem: EngineExplanation | null };
+  limits: { minTargetCount: number; maxTargetCount: number };
+  /** Thinnest first; unreadable rows last. */
+  rows: EngineInventoryRow[];
+  unreadable: { worldKey: string; scopeKey: string; reason: string }[];
+}
+
+/** Read-only: approved questions per (Scope, mechanic) and each one's latest batch. */
+export const getInventory = (query: { worldKey?: string } = {}) =>
+  unwrap<EngineInventory>(
+    apiClient.get("/admin/content-engine/inventory", {
+      params: query.worldKey ? { worldKey: query.worldKey } : undefined,
+    }),
+  );
+
+/** This month's engine money, in micros (millionths of a riyal). */
+export interface EngineBudget {
+  periodKey: string;
+  capMicros: number;
+  spentMicros: number;
+  reservedMicros: number;
+}
+
+export const getEngineBudget = () => unwrap<EngineBudget>(apiClient.get("/admin/content-engine/budget"));
+
+/** One World's inventory in figures; cells split into empty / short / full / unreadable. */
+export interface EngineWorldSummary {
+  worldKey: string;
+  worldId: string | null;
+  worldName: string | null;
+  cells: number;
+  emptyCells: number;
+  belowTarget: number;
+  fullCells: number;
+  unreadableCells: number;
+  /** Approved questions still missing to bring every readable cell to target. */
+  shortfall: number;
+  approvedTotal: number;
+  awaitingReview: number;
+  runningJobs: number;
+  stalledJobs: number;
+  unreadableScopes: number;
+}
+
+export interface EngineInventorySummary {
+  generatedAt: string;
+  target: number;
+  /** Poorest first. */
+  worlds: EngineWorldSummary[];
+}
+
+export const getInventorySummary = (target: number) =>
+  unwrap<EngineInventorySummary>(
+    apiClient.get("/admin/content-engine/inventory/summary", { params: { target } }),
+  );
+
+export const listScopeFamilies = (query: {
+  worldKey: string;
+  scopeKey: string;
+  mechanicKey: string;
+}) =>
+  unwrap<EngineScopeFamilies>(
+    apiClient.get("/admin/content-engine/families", { params: query }),
+  );
+
 export const preflightJob = (data: EngineJobRequest) =>
   unwrap<EnginePreflight>(
     apiClient.post("/admin/content-engine/jobs/preflight", data),
@@ -511,14 +674,27 @@ export const attachCandidateMedia = (
   slotKey: string,
   expectedMediaReviewRevision: number,
   file: File,
+  /** The suggestion these bytes came from (a crop, or a wiki clip sent as WAV). */
+  derivedFromUrl?: string,
 ) => {
   const form = new FormData();
   form.append("expectedMediaReviewRevision", String(expectedMediaReviewRevision));
+  if (derivedFromUrl) form.append("derivedFromUrl", derivedFromUrl);
   form.append("asset", file);
   return unwrap<ReviewCandidate>(
     apiClient.post(mediaPath(candidateId, slotKey, "asset"), form),
   );
 };
+
+/** Swap the slot's image for one of the suggestions already stored on it. */
+export const chooseCandidateMediaSuggestion = (
+  candidateId: string,
+  slotKey: string,
+  data: { expectedMediaReviewRevision: number; downloadUrl: string },
+) =>
+  unwrap<ReviewCandidate>(
+    apiClient.post(mediaPath(candidateId, slotKey, "suggestion"), data),
+  );
 
 export const reviewCandidateMedia = (
   candidateId: string,
@@ -542,3 +718,76 @@ export const acknowledgeCandidateMediaRights = (
   unwrap<ReviewCandidate>(
     apiClient.post(mediaPath(candidateId, slotKey, "rights-acknowledgement"), data),
   );
+
+const LIBRARY_PATH = "/admin/content-engine/media-library";
+
+export const listMediaLibrary = () =>
+  unwrap<MediaLibraryEntry[]>(apiClient.get(LIBRARY_PATH));
+
+export const listPlayerFaces = () =>
+  unwrap<PlayerFacesCatalog>(apiClient.get(`${LIBRARY_PATH}/player-faces`));
+
+export const addMediaLibraryEntry = (
+  fields: { name: string; nameAr?: string; aliases?: string; kind: string },
+  file: File,
+  options?: { preserveNames?: boolean },
+) => {
+  const form = new FormData();
+  form.append("name", options?.preserveNames ? fields.name : fields.name.trim());
+  if (fields.nameAr?.trim()) form.append("nameAr", options?.preserveNames ? fields.nameAr : fields.nameAr.trim());
+  if (fields.aliases?.trim()) form.append("aliases", fields.aliases.trim());
+  form.append("kind", fields.kind);
+  form.append("asset", file);
+  return unwrap<MediaLibraryEntry>(apiClient.post(LIBRARY_PATH, form));
+};
+
+/** What the licensed providers hold for one subject. Stores nothing. */
+export const suggestMediaLibraryPictures = (name: string, kind: string) =>
+  unwrap<MediaLibrarySuggestions>(
+    apiClient.post(`${LIBRARY_PATH}/suggestions`, { name, kind }),
+  );
+
+/** Stores the picture a reviewer chose, with its licence on the record. */
+export const adoptMediaLibraryPicture = (input: {
+  name: string;
+  nameAr?: string;
+  kind: string;
+  url: string;
+  provider: string;
+  licenceNote: string;
+}) => unwrap<MediaLibraryEntry>(apiClient.post(`${LIBRARY_PATH}/adopt`, input));
+
+export const removeMediaLibraryEntry = (id: string) =>
+  unwrap<{ id: string }>(apiClient.delete(`${LIBRARY_PATH}/${encodeURIComponent(id)}`));
+
+/** How a set of engine batches ended: what reached the owner, and what they kept. */
+export interface EngineAcceptanceStats {
+  jobs: number;
+  generated: number;
+  generationFailed: number;
+  screenedOut: number;
+  reachedReview: number;
+  approved: number;
+  rejected: number;
+  pending: number;
+  spentMicros: number;
+  /** approved ÷ (approved + rejected); null under `minDecisions`. */
+  acceptanceRate: number | null;
+  /** Settled batches only: approved for every 20 generated. */
+  approvedPer20: number | null;
+  /** Settled batches only: spend for each approved question. */
+  microsPerApproved: number | null;
+}
+
+export interface EngineAcceptance {
+  days: number;
+  since: string;
+  minDecisions: number;
+  overall: EngineAcceptanceStats;
+  worlds: Array<{ worldKey: string } & EngineAcceptanceStats>;
+  cells: Array<{ worldKey: string; scopeKey: string; mechanicKey: string } & EngineAcceptanceStats>;
+}
+
+/** Read-only: the last `days` days of batches, per World and per cell. */
+export const getAcceptance = (query: { worldKey?: string; days?: number } = {}) =>
+  unwrap<EngineAcceptance>(apiClient.get("/admin/content-engine/acceptance", { params: query }));

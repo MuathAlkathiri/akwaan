@@ -9,6 +9,7 @@ import { CandidateMediaReviewService } from './candidate-media-review.service';
 const actor = { id: 'admin-1', email: 'admin@example.test' } as never;
 const URL_A = `/uploads/world-content/content-items/engine-${'a'.repeat(64)}.png`;
 const URL_B = `/uploads/world-content/content-items/engine-${'b'.repeat(64)}.png`;
+const URL_MP3 = `/uploads/world-content/content-items/engine-${'c'.repeat(64)}.mp3`;
 
 const chain = <T>(value: T) => {
   const query = { lean: () => query, exec: async () => value };
@@ -92,7 +93,24 @@ const build = (
         },
     ),
   };
-  const review = { detail: jest.fn(async () => ({ id: 'presented' })) };
+  (ingestion as Record<string, unknown>).ingestRemote = jest.fn(
+    async () =>
+      options.ingest ?? {
+        status: 'resolved',
+        asset: { url: URL_B, mimetype: 'image/jpeg', sha256: 'b'.repeat(64) },
+        provenance: { acquisition: 'retrieve', provider: 'wikimedia-commons' },
+        rights: { status: 'UNKNOWN', source: 'unrecorded' },
+      },
+  );
+  const review = {
+    detail: jest.fn(async () => ({ id: 'presented' })),
+    // The upload path asks this for a candidate whose assigned slot carries
+    // no modality, which is every candidate generated before the stamp.
+    modalityLookup: jest.fn(
+      () => (familyKey: string) =>
+        familyKey === 'kit-season' ? 'image' : undefined,
+    ),
+  };
   const status = (url: string) => ({
     assetUrl: url,
     assetRights: options.liveRights ?? 'UNKNOWN',
@@ -104,14 +122,44 @@ const build = (
     statusFor: jest.fn(async (url: string) => status(url)),
     statusForMany: jest.fn(async (urls: string[]) => urls.map(status)),
   };
+  const audio = {
+    ingestBytes: jest.fn(async () => ({
+      status: 'resolved',
+      asset: {
+        url: URL_MP3,
+        mimetype: 'audio/mpeg',
+        sha256: 'c'.repeat(64),
+      },
+      provenance: { acquisition: 'upload', provider: 'admin-upload' },
+      rights: { status: 'UNKNOWN', source: 'unrecorded' },
+      storage: {
+        objectKey: URL_MP3.slice(9),
+        mirrored: true,
+        reusedLocalFile: false,
+      },
+    })),
+  };
+  const myInstants = {
+    fetchAudioBytes: jest.fn(async () => Buffer.from('mp3-bytes')),
+  };
   const service = new CandidateMediaReviewService(
     candidates as never,
     jobs as never,
     ingestion as never,
     review as never,
     mediaRights as never,
+    audio as never,
+    myInstants as never,
   );
-  return { service, candidates, ingestion, review, mediaRights };
+  return {
+    service,
+    candidates,
+    ingestion,
+    review,
+    mediaRights,
+    audio,
+    myInstants,
+  };
 };
 
 const file = {
@@ -623,7 +671,7 @@ describe('CandidateMediaReviewService', () => {
       ).rejects.toMatchObject({ response: { code: 'MEDIA_ASSET_REQUIRED' } });
     });
 
-    it('refuses an audio slot, since only image ingestion exists', async () => {
+    it('refuses an image file in an audio slot', async () => {
       const { service, ingestion } = build({
         mechanicKey: 'first-note',
         scopeKey: 'any',
@@ -637,9 +685,44 @@ describe('CandidateMediaReviewService', () => {
           actor,
         ),
       ).rejects.toMatchObject({
-        response: { code: 'MEDIA_SLOT_UPLOAD_UNSUPPORTED' },
+        response: { code: 'MEDIA_TYPE_MISMATCH' },
       });
       expect(ingestion.ingestBytes).not.toHaveBeenCalled();
+    });
+
+    it('stores an MP3 in an audio slot and writes canonical audio media', async () => {
+      const { service, candidates, audio, ingestion } = build({
+        mechanicKey: 'first-note',
+        scopeKey: 'any',
+        current: candidate({
+          mediaPlan: [
+            {
+              slotKey: 'song-audio',
+              purpose: 'gameplay',
+              required: true,
+              status: 'planned',
+            },
+          ],
+        }),
+      });
+      await service.attachUpload(
+        'cand-1',
+        'song-audio',
+        { expectedMediaReviewRevision: 1 },
+        {
+          originalname: 'cue.mp3',
+          mimetype: 'audio/mpeg',
+          size: 1024,
+          buffer: Buffer.from('audio fixture'),
+        },
+        actor,
+      );
+      expect(audio.ingestBytes).toHaveBeenCalledTimes(1);
+      expect(ingestion.ingestBytes).not.toHaveBeenCalled();
+      expect(writeOf(candidates)[1].$set['draft.media']).toEqual({
+        type: 'audio',
+        assets: [{ url: URL_MP3 }],
+      });
     });
 
     it('refuses an Odd Piece V2 slot, whose draft needs fields an upload cannot set', async () => {
@@ -702,6 +785,275 @@ describe('CandidateMediaReviewService', () => {
         response: { code: 'MEDIA_REVISION_CONFLICT' },
       });
       expect(ingestion.ingestBytes).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('choosing a suggested image', () => {
+    const suggestion = (name: string) => ({
+      provider: 'wikimedia-commons',
+      title: `${name}.jpg`,
+      downloadUrl: `https://img.example/${name}.jpg`,
+      pageUrl: `https://commons.example/File:${name}.jpg`,
+      width: 1280,
+      height: 960,
+      licenceNote: `CC BY-SA 4.0 via wikimedia-commons ${name}`,
+    });
+    const bomb = (slot: Record<string, unknown> = {}) => ({
+      mechanicKey: 'bomb',
+      scopeKey: 'premier-league',
+      current: candidate({
+        authoring: {
+          mediaIntent: {
+            slotKey: 'item-image',
+            subject: 'Bukayo Saka',
+            kind: 'person',
+            mustNotShow: [],
+            altText: 'لاعب يجري بالكرة.',
+          },
+        },
+        mediaPlan: [
+          resolvedSlot({
+            slotKey: 'item-image',
+            suggestions: [suggestion('one'), suggestion('two')],
+            ...slot,
+          }),
+        ],
+      }),
+    });
+    const choose = (
+      service: CandidateMediaReviewService,
+      downloadUrl: string,
+      expectedMediaReviewRevision = 1,
+    ) =>
+      service.attachSuggestion(
+        'cand-1',
+        'item-image',
+        { expectedMediaReviewRevision, downloadUrl },
+        actor,
+      );
+
+    it('fetches the chosen suggestion, replaces the slot and keeps the others on offer', async () => {
+      const { service, candidates, ingestion } = build(bomb());
+      await choose(service, 'https://img.example/two.jpg');
+
+      expect(
+        (ingestion as unknown as { ingestRemote: jest.Mock }).ingestRemote,
+      ).toHaveBeenCalledWith({
+        url: 'https://img.example/two.jpg',
+        provenance: {
+          provider: 'wikimedia-commons',
+          licenceNote: 'CC BY-SA 4.0 via wikimedia-commons two',
+        },
+      });
+      const [filter, update] = writeOf(candidates);
+      expect(filter).toMatchObject({
+        mediaReviewRevision: 1,
+        reviewRevision: 3,
+      });
+      expect(update.$set['draft.media']).toEqual({
+        type: 'image',
+        assets: [{ url: URL_B, altText: 'لاعب يجري بالكرة.' }],
+      });
+      const slot = (update.$set.mediaPlan as Array<Record<string, any>>)[0];
+      expect(slot.asset.url).toBe(URL_B);
+      expect(slot.review).toBeNull();
+      expect(slot.suggestions.map((s: any) => s.title)).toEqual(['one.jpg']);
+      expect(update.$push.mediaEvents).toMatchObject({
+        action: 'media_attached',
+        details: { source: 'suggestion', superseded: { assetUrl: URL_A } },
+      });
+    });
+
+    /**
+     * The crop tool's whole point: a crest cut away from the club name
+     * printed beside it. The bytes are new, so nothing but the client can say
+     * where they came from — and a record that cannot say is the one a rights
+     * review needs most.
+     */
+    it('keeps the origin of a crop taken from a proposed image', async () => {
+      const { service, candidates } = build(bomb());
+      await service.attachUpload(
+        'cand-1',
+        'item-image',
+        {
+          expectedMediaReviewRevision: 1,
+          derivedFromUrl: 'https://img.example/two.jpg',
+        },
+        file,
+        actor,
+      );
+      const [, update] = writeOf(candidates);
+      expect(
+        (update.$set.mediaPlan as Array<{ provenance: unknown }>)[0].provenance,
+      ).toMatchObject({
+        provider: 'admin-upload',
+        derivedFromUrl: 'https://img.example/two.jpg',
+      });
+    });
+
+    /**
+     * Owner, 2026-12-01: «في أي موسم لبس برشلونة هذا القميص الأساسي؟» under مين
+     * أقرب. The gate opened a slot and demanded a picture; the upload that
+     * would satisfy it came back "Slot item-image is not part of the media
+     * contract for closest/la-liga". The gate and the upload were asking the
+     * same question and answering it differently, because only one of them
+     * fell back to the catalogue for a candidate with no stamped modality.
+     */
+    it('takes the upload for an image family its mechanic declares no slot for', async () => {
+      const { service, candidates } = build({
+        mechanicKey: 'closest',
+        current: candidate({
+          authoring: { assignedSlot: { familyKey: 'kit-season' } },
+          mediaPlan: [],
+        }),
+      });
+      await service.attachUpload(
+        'cand-1',
+        'item-image',
+        { expectedMediaReviewRevision: 1 },
+        file,
+        actor,
+      );
+      expect(candidates.updateOne).toHaveBeenCalled();
+    });
+
+    it('refuses an origin this slot never proposed, and stores nothing', async () => {
+      const { service, candidates, ingestion } = build(bomb());
+      await expect(
+        service.attachUpload(
+          'cand-1',
+          'item-image',
+          {
+            expectedMediaReviewRevision: 1,
+            derivedFromUrl: 'https://attacker.example/x.jpg',
+          },
+          file,
+          actor,
+        ),
+      ).rejects.toMatchObject({
+        response: { code: 'MEDIA_DERIVED_SOURCE_UNKNOWN' },
+      });
+      expect(
+        (ingestion as unknown as { ingestBytes: jest.Mock }).ingestBytes,
+      ).not.toHaveBeenCalled();
+      expect(candidates.updateOne).not.toHaveBeenCalled();
+    });
+
+    it('still takes a plain upload with no origin named', async () => {
+      const { service, candidates } = build(bomb());
+      await service.attachUpload(
+        'cand-1',
+        'item-image',
+        { expectedMediaReviewRevision: 1 },
+        file,
+        actor,
+      );
+      const [, update] = writeOf(candidates);
+      expect(
+        (
+          update.$set.mediaPlan as Array<{
+            provenance: Record<string, unknown>;
+          }>
+        )[0].provenance,
+      ).not.toHaveProperty('derivedFromUrl');
+    });
+
+    it('refuses a URL that is not one of the stored suggestions, fetching nothing', async () => {
+      const { service, candidates, ingestion } = build(bomb());
+      await expect(
+        choose(service, 'https://attacker.example/x.jpg'),
+      ).rejects.toMatchObject({
+        response: { code: 'MEDIA_SUGGESTION_UNKNOWN' },
+      });
+      expect(
+        (ingestion as unknown as { ingestRemote: jest.Mock }).ingestRemote,
+      ).not.toHaveBeenCalled();
+      expect(candidates.updateOne).not.toHaveBeenCalled();
+    });
+
+    it('checks the media revision before fetching', async () => {
+      const { service, ingestion } = build(bomb());
+      await expect(
+        choose(service, 'https://img.example/two.jpg', 0),
+      ).rejects.toBeInstanceOf(ConflictException);
+      expect(
+        (ingestion as unknown as { ingestRemote: jest.Mock }).ingestRemote,
+      ).not.toHaveBeenCalled();
+    });
+
+    it('reports an image that cannot be fetched without changing the candidate', async () => {
+      const { service, candidates } = build({
+        ...bomb(),
+        ingest: {
+          status: 'failed',
+          failureReason: 'HTTP_STATUS_NOT_OK',
+          detail: 'responded 404',
+        },
+      });
+      await expect(
+        choose(service, 'https://img.example/two.jpg'),
+      ).rejects.toBeInstanceOf(UnprocessableEntityException);
+      expect(candidates.updateOne).not.toHaveBeenCalled();
+    });
+
+    it('fetches and ingests a MyInstants audio suggestion server-side for voice-mimic', async () => {
+      const clipUrl = 'https://www.myinstants.com/media/sounds/zoro-onigiri.mp3';
+      const { service, candidates, audio, myInstants } = build({
+        mechanicKey: 'closest',
+        scopeKey: 'one-piece',
+        current: candidate({
+          authoring: {
+            assignedSlot: {
+              familyKey: 'voice-mimic',
+              evidenceType: 'audio',
+              closestSliderMode: 'voice-mimic',
+            },
+          },
+          mediaPlan: [
+            {
+              slotKey: 'item-audio',
+              purpose: 'gameplay',
+              required: true,
+              status: 'planned',
+              suggestions: [
+                {
+                  provider: 'myinstants',
+                  title: 'Zoro Oni Giri',
+                  downloadUrl: clipUrl,
+                  pageUrl: 'https://www.myinstants.com/en/instant/zoro-onigiri/',
+                  width: 0,
+                  height: 0,
+                  licenceNote: 'myinstants.com',
+                  mediaType: 'audio',
+                  mimetype: 'audio/mpeg',
+                },
+              ],
+            },
+          ],
+        }),
+      });
+
+      await service.attachSuggestion(
+        'cand-1',
+        'item-audio',
+        { expectedMediaReviewRevision: 1, downloadUrl: clipUrl },
+        actor,
+      );
+
+      expect(myInstants.fetchAudioBytes).toHaveBeenCalledWith(clipUrl);
+      expect(audio.ingestBytes).toHaveBeenCalledTimes(1);
+      const [, update] = writeOf(candidates);
+      expect(update.$set['draft.media']).toEqual({
+        type: 'audio',
+        assets: [{ url: URL_MP3 }],
+      });
+      const slot = (update.$set.mediaPlan as Array<Record<string, any>>)[0];
+      expect(slot.status).toBe('resolved');
+      expect(slot.provenance).toMatchObject({
+        acquisition: 'retrieve',
+        provider: 'myinstants',
+        sourceUrl: clipUrl,
+      });
     });
   });
 });

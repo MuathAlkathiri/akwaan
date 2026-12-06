@@ -56,6 +56,12 @@ export class MatchContentSelector {
      */
     exposureScope?: ContentExposureScope;
     now?: Date;
+    /**
+     * For a mechanic that draws one item per turn (المرحلة, Moving XO): which
+     * turn this is, and how many turns stay on one Scope. Without it, every such
+     * draw reuses the same seeded Scope order and keeps taking the first Scope.
+     */
+    scopeTurn?: ScopeTurn;
   }): Promise<string[]> {
     const required = input.requirements.contentItemCount;
     const [documents, scopes] = await Promise.all([
@@ -174,11 +180,49 @@ export class MatchContentSelector {
       required,
       input.requirements.minimumUsableContentItems ?? required,
     );
-    if (playable.length < minimumUsable) {
+    const cap = input.requirements.maxMatchingItems;
+    const effectiveCapacity = (items: MatchSelectableContentItem[]): number => {
+      if (!cap) return items.length;
+      const maxMatching = Math.max(0, cap.max);
+      let matching = 0;
+      let nonMatching = 0;
+      for (const item of items) {
+        if (cap.predicate(item)) matching += 1;
+        else nonMatching += 1;
+      }
+      return nonMatching + Math.min(matching, maxMatching);
+    };
+    const playableCapacity = effectiveCapacity(playable);
+    if (playableCapacity < minimumUsable) {
+      if (cap) {
+        const eligibleCapacity = effectiveCapacity(eligible);
+        if (
+          eligibleCapacity > playableCapacity &&
+          eligibleCapacity >= minimumUsable
+        ) {
+          throw new MatchContentExhaustedError(
+            `This account has already seen every remaining item for this mechanic in World occurrence ${input.occurrenceIndex}: ${playableCapacity} unseen of ${minimumUsable} needed, ${spentByAccount} already seen`,
+            {
+              challengeTypeKey: input.exposureScope!.challengeTypeKey,
+              required: minimumUsable,
+              unseenAvailable: playableCapacity,
+              alreadySeen: spentByAccount,
+            },
+          );
+        }
+        throw new MatchDomainError(
+          'MATCH_INSUFFICIENT_PLAYABLE_CONTENT',
+          `World occurrence ${input.occurrenceIndex} has ${playableCapacity} playable ContentItems left for this challenge, which needs ${minimumUsable}`,
+        );
+      }
       refuse(minimumUsable, playable.length);
     }
 
-    return this.draw(playable, required, positionKey, input.matchId);
+    return this.draw(playable, required, positionKey, input.matchId, {
+      selectedScopeIds: input.selectedScopeIds,
+      scopeTurn: input.scopeTurn,
+      maxMatchingItems: cap,
+    });
   }
 
   /**
@@ -192,6 +236,11 @@ export class MatchContentSelector {
     required: number,
     positionKey: string,
     matchId: string,
+    rotation?: {
+      selectedScopeIds: string[];
+      scopeTurn?: ScopeTurn;
+      maxMatchingItems?: MatchChallengeLaunchRequirements['maxMatchingItems'];
+    },
   ): string[] {
     const random = seededRandom(`${matchId}:${positionKey}`);
     const byScope = new Map<string, MatchSelectableContentItem[]>();
@@ -200,18 +249,41 @@ export class MatchContentSelector {
       bucket.push(item);
       byScope.set(item.scopeId, bucket);
     }
-    const scopes = shuffle([...byScope.keys()], random);
+    const shuffled = shuffle([...byScope.keys()], random);
+    const scopes = rotation?.scopeTurn
+      ? turnScopeOrder(
+          rotation.selectedScopeIds,
+          rotation.scopeTurn,
+          `${matchId}:${positionKey}`,
+        ).filter((scopeId) => byScope.has(scopeId))
+      : shuffled;
     for (const scopeId of scopes) {
       byScope.set(scopeId, shuffle(byScope.get(scopeId) ?? [], random));
     }
 
     const selected: string[] = [];
+    const cap = rotation?.maxMatchingItems;
+    const maxMatching = cap ? Math.max(0, cap.max) : Infinity;
+    let matchedCount = 0;
     while (selected.length < required) {
       let tookOne = false;
       for (const scopeId of scopes) {
         if (selected.length === required) break;
-        const item = byScope.get(scopeId)?.shift();
+        const bucket = byScope.get(scopeId);
+        if (!bucket?.length) continue;
+        let item: MatchSelectableContentItem | undefined;
+        while (bucket.length > 0) {
+          const candidate = bucket.shift()!;
+          if (cap && cap.predicate(candidate) && matchedCount >= maxMatching) {
+            continue;
+          }
+          item = candidate;
+          break;
+        }
         if (!item) continue;
+        if (cap && cap.predicate(item)) {
+          matchedCount += 1;
+        }
         selected.push(item.id);
         tookOne = true;
       }
@@ -241,6 +313,10 @@ export class MatchContentSelector {
     scopeSlug?: string,
   ): MatchSelectableContentItem {
     const payload = document.mechanicPayload ?? {};
+    const closestSlider =
+      payload.closestSlider && typeof payload.closestSlider === 'object'
+        ? (payload.closestSlider as { mode?: unknown })
+        : undefined;
     return {
       id: String(document._id),
       worldId: String(document.worldId),
@@ -258,14 +334,14 @@ export class MatchContentSelector {
       ...(typeof payload.marhalaDifficulty === 'string'
         ? { marhalaDifficulty: payload.marhalaDifficulty }
         : {}),
-      ...(payload.variant === 'odd-piece'
+      // A record still carrying the retired four-piece payload gets no
+      // version here, so the launcher's `isPlayableItem` never selects it.
+      ...(payload.variant === 'odd-piece' && payload.version === 2
         ? {
-            oddPieceVersion:
-              payload.version === 2 ? (2 as const) : (1 as const),
-            ...(payload.version === 2 &&
-            (payload.difficulty === 'easy' ||
-              payload.difficulty === 'medium' ||
-              payload.difficulty === 'hard')
+            oddPieceVersion: 2 as const,
+            ...(payload.difficulty === 'easy' ||
+            payload.difficulty === 'medium' ||
+            payload.difficulty === 'hard'
               ? { oddPieceDifficulty: payload.difficulty }
               : {}),
           }
@@ -275,6 +351,9 @@ export class MatchContentSelector {
         : {}),
       ...(typeof payload.authorSafetyConfirmation === 'boolean'
         ? { authorSafetyConfirmation: payload.authorSafetyConfirmation }
+        : {}),
+      ...(typeof closestSlider?.mode === 'string'
+        ? { closestSliderMode: closestSlider.mode }
         : {}),
     };
   }
@@ -287,7 +366,47 @@ export class MatchContentSelector {
  * the same content, so a duplicate or retried launch request is indistinguishable
  * from the first one.
  */
-function seededRandom(seed: string): () => number {
+/**
+ * Turns that share one Scope in a one-question-per-turn mechanic: one per team,
+ * so both teams meet the same Scope before it changes (owner, 2026-12-04).
+ */
+export const TURNS_PER_SCOPE = 2;
+
+export interface ScopeTurn {
+  /** 1-based turn of the challenge this draw serves. */
+  turnNumber: number;
+  /** Consecutive turns that share one Scope: 2, one per team. */
+  turnsPerScope: number;
+}
+
+/**
+ * The Scopes in the order this turn should try them.
+ *
+ * One fixed lap per Match position — shuffled once from the occurrence's own
+ * Scopes, not from whichever still have items, so a Scope running dry never
+ * reshuffles the others — rotated so each block of `turnsPerScope` turns leads
+ * with the next Scope. The rest follow in lap order, which is where a turn
+ * whose Scope has nothing left falls to.
+ */
+export function turnScopeOrder(
+  selectedScopeIds: readonly string[],
+  scopeTurn: ScopeTurn,
+  seed: string,
+): string[] {
+  const lap = shuffle(
+    [...new Set(selectedScopeIds)].sort(),
+    seededRandom(`${seed}:scope-lap`),
+  );
+  if (!lap.length) return lap;
+  const block = Math.floor(
+    Math.max(0, scopeTurn.turnNumber - 1) /
+      Math.max(1, scopeTurn.turnsPerScope),
+  );
+  const start = block % lap.length;
+  return [...lap.slice(start), ...lap.slice(0, start)];
+}
+
+export function seededRandom(seed: string): () => number {
   let hash = 2166136261;
   for (let index = 0; index < seed.length; index += 1) {
     hash ^= seed.charCodeAt(index);
@@ -300,7 +419,7 @@ function seededRandom(seed: string): () => number {
   };
 }
 
-function shuffle<T>(values: T[], random: () => number): T[] {
+export function shuffle<T>(values: T[], random: () => number): T[] {
   const result = [...values];
   for (let index = result.length - 1; index > 0; index -= 1) {
     const target = Math.floor(random() * (index + 1));

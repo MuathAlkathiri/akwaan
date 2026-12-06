@@ -8,10 +8,7 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/components/auth/auth-provider";
-import {
-  adminNavigation,
-  isAdminNavigationActive,
-} from "@/config/admin-navigation";
+import { TokenChip } from "@/components/layout/token-chip";
 
 /** Worlds are the primary destination; everything else hangs off them. The
  *  public nav mirrors the approved Pencil homepage design. */
@@ -19,6 +16,9 @@ const userNavItems = [
   { label: "الرئيسية", href: "/" },
   { label: "كيف تلعب", href: "/how-to-play" },
   { label: "العوالم", href: "/#worlds" },
+  // Public on purpose: a visitor deciding whether to play, and the payment
+  // gateway's reviewers, must see what it costs without an account.
+  { label: "الأسعار", href: "/shop" },
 ];
 
 /**
@@ -121,25 +121,34 @@ export function Header({
   merged = false,
   variant = "default",
   hud,
+  end,
 }: {
   merged?: boolean;
   variant?: "default" | "match";
+  /** Match bar only: a control at the far end, opposite the logo. */
+  end?: React.ReactNode;
   /** The Match HUD (scoreboard) placed opposite the logo in Match mode. */
   hud?: React.ReactNode;
 }) {
   if (variant === "match") {
-    return <MatchHeaderBar merged={merged} hud={hud} />;
+    return <MatchHeaderBar merged={merged} hud={hud} end={end} />;
   }
   return <SiteHeader merged={merged} />;
 }
 
-/** Full-width Match bar: logo + Team 1 right, VS centred, Team 2 left. */
+/**
+ * Full-width Match bar: logo at one end, the two teams around `VS` in the
+ * middle, one control at the other end. The two ends are the same width, so
+ * the scoreboard sits in the true centre of the screen.
+ */
 function MatchHeaderBar({
   merged,
   hud,
+  end,
 }: {
   merged: boolean;
   hud?: React.ReactNode;
+  end?: React.ReactNode;
 }) {
   return (
     <header
@@ -150,14 +159,16 @@ function MatchHeaderBar({
           : "border-b border-border/60",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-[92rem] items-center gap-8 px-3 sm:h-[4.5rem] sm:px-5 lg:px-8">
+      {/* Below sm the scoreboard cannot share a row with the logo and the
+          control (it overlapped them), so it takes its own row underneath. */}
+      <div className="mx-auto flex min-h-16 max-w-[92rem] flex-wrap items-center gap-x-3 px-3 max-sm:pb-2 sm:h-[4.5rem] sm:flex-nowrap sm:px-5 lg:px-8">
         <Link
           href="/"
           className="relative block h-10 w-20 shrink-0 overflow-hidden sm:h-12 sm:w-28"
           aria-label="أكوان - العودة للرئيسية"
         >
           <Image
-            src="/brand/akwaan-logo.png"
+            src="/brand/logo-header.svg"
             alt=""
             fill
             priority
@@ -166,8 +177,13 @@ function MatchHeaderBar({
           />
         </Link>
         {hud ? (
-           <div className="min-w-0 flex-1" data-testid="match-hud-safe-area">{hud}</div>
-        ) : null}
+          <div className="min-w-0 flex-1 max-sm:order-last max-sm:basis-full" data-testid="match-hud-safe-area">
+            {hud}
+          </div>
+        ) : (
+          <div className="flex-1" />
+        )}
+        <div className="flex w-20 shrink-0 justify-end max-sm:ms-auto sm:w-28">{end}</div>
       </div>
     </header>
   );
@@ -178,24 +194,21 @@ function SiteHeader({ merged }: { merged: boolean }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { isAdmin, isAuthenticated, logout } = useAuth();
   const isLoginPage = pathname === "/login";
-  const visibleItems = isAdmin
-    ? adminNavigation
-    : [
-        ...userNavItems,
-        ...(isAuthenticated ? [{ label: "مبارياتي", href: "/matches" }] : []),
-      ];
-  // Admins only see their nav once signed in; the public World nav shows for
-  // everyone (guests included), matching the home design's centre links.
-  const showNav = isAdmin ? isAuthenticated : true;
+  // The site header is the website's nav for everyone, admins included. The
+  // admin's own links live in the admin sidebar; here an admin gets only the way
+  // back into it.
+  const visibleItems = [
+    ...userNavItems,
+    ...(isAuthenticated && !isAdmin
+      ? [{ label: "مبارياتي", href: "/matches" }]
+      : []),
+    ...(isAdmin ? [{ label: "لوحة التحكم", href: "/admin" }] : []),
+  ];
   const navItems = (closeOnNavigate = false) =>
     visibleItems.map((item) => {
       const itemPath = item.href.split("#")[0].split("?")[0] || "/";
       const isHashLink = item.href.includes("#");
-      const isActive =
-        !isHashLink &&
-        (isAdmin
-          ? isAdminNavigationActive(pathname, itemPath)
-          : pathname === itemPath);
+      const isActive = !isHashLink && pathname === itemPath;
 
       return (
         <Link
@@ -207,19 +220,9 @@ function SiteHeader({ merged }: { merged: boolean }) {
           }}
           aria-current={isActive ? "page" : undefined}
           className={cn(
-            "relative whitespace-nowrap text-[15px] transition-colors duration-200 after:origin-center after:transition-transform after:duration-200 before:transition-[opacity,transform] before:duration-200",
-            isAdmin
-              ? cn(
-                  "rounded-lg px-4 py-2 text-sm font-bold hover:bg-muted hover:text-primary",
-                  isActive
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground",
-                )
-              : cn(
-                  "px-1 py-2 text-[hsl(var(--brand-navy)/.72)] hover:text-[hsl(var(--brand-navy))]",
-                  isActive &&
-                    "font-bold text-[hsl(var(--brand-navy))] after:absolute after:-bottom-0.5 after:left-1/2 after:h-px after:w-12 after:-translate-x-1/2 after:scale-x-100 after:bg-[hsl(var(--brand-navy)/.7)] before:absolute before:bottom-[-3px] before:left-1/2 before:z-10 before:size-1.5 before:-translate-x-1/2 before:scale-100 before:rounded-full before:bg-[hsl(var(--brand-gold))] before:opacity-100",
-                ),
+            "relative whitespace-nowrap px-1 py-2.5 text-body text-[hsl(var(--brand-navy)/.72)] transition-colors duration-200 hover:text-[hsl(var(--brand-navy))] max-md:flex max-md:min-h-11 max-md:items-center after:origin-center after:transition-transform after:duration-200 before:transition-[opacity,transform] before:duration-200",
+            isActive &&
+              "font-bold text-[hsl(var(--brand-navy))] after:absolute after:-bottom-0.5 after:left-1/2 after:h-px after:w-12 after:-translate-x-1/2 after:scale-x-100 after:bg-[hsl(var(--brand-navy)/.7)] before:absolute before:bottom-[-3px] before:left-1/2 before:z-10 before:size-1.5 before:-translate-x-1/2 before:scale-100 before:rounded-full before:bg-[hsl(var(--brand-gold))] before:opacity-100",
           )}
         >
           {item.label}
@@ -246,7 +249,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
             aria-label="أكوان - الرئيسية"
           >
             <Image
-              src="/brand/akwaan-logo.png"
+              src="/brand/logo-header.svg"
               alt="أكوان"
               fill
               priority
@@ -256,31 +259,30 @@ function SiteHeader({ merged }: { merged: boolean }) {
           </Link>
         </div>
 
-        {showNav && (
-          <nav className="hidden items-center gap-6 md:flex lg:gap-10">
-            {navItems()}
-          </nav>
-        )}
+        <nav className="hidden items-center gap-6 md:flex lg:gap-10">
+          {navItems()}
+        </nav>
 
         <div className="flex min-w-28 shrink-0 items-center justify-end gap-1.5 sm:min-w-36 sm:gap-3">
-          {showNav && (
-            <button
-              type="button"
-              aria-label={
-                mobileOpen ? "إغلاق قائمة التنقل" : "فتح قائمة التنقل"
-              }
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-navigation"
-              onClick={() => setMobileOpen((open) => !open)}
-              className="grid size-10 place-items-center rounded-full text-[hsl(var(--brand-navy))] transition-colors hover:bg-[hsl(var(--brand-navy)/.06)] md:hidden"
-            >
-              {mobileOpen ? (
-                <X className="size-5" aria-hidden />
-              ) : (
-                <Menu className="size-5" aria-hidden />
-              )}
-            </button>
-          )}
+          {/* Matches left, and the door to more: the code field lives in the
+              panel it opens, so it shows on phones too, as a compact chip. */}
+          <TokenChip />
+          <button
+            type="button"
+            aria-label={
+              mobileOpen ? "إغلاق قائمة التنقل" : "فتح قائمة التنقل"
+            }
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMobileOpen((open) => !open)}
+            className="grid size-11 place-items-center rounded-full text-[hsl(var(--brand-navy))] transition-colors hover:bg-[hsl(var(--brand-navy)/.06)] md:hidden"
+          >
+            {mobileOpen ? (
+              <X className="size-5" aria-hidden />
+            ) : (
+              <Menu className="size-5" aria-hidden />
+            )}
+          </button>
           {isAuthenticated ? (
             <Button
               variant="ghost"
@@ -293,19 +295,31 @@ function SiteHeader({ merged }: { merged: boolean }) {
           ) : isLoginPage ? null : (
             <Link
               href="/login"
-              className="inline-flex items-center rounded-2xl bg-[hsl(var(--brand-navy))] px-3 py-2.5 text-xs font-bold text-white shadow-[0px_5px_12px_0px_#1A183D1A] outline outline-1 -outline-offset-1 outline-[hsl(var(--brand-navy))] transition-colors hover:bg-[hsl(var(--brand-navy)/.92)] sm:px-5 sm:text-sm"
+              className="inline-flex min-h-11 items-center rounded-2xl bg-[hsl(var(--brand-navy))] px-3 py-2.5 text-small font-bold text-white shadow-[0px_5px_12px_0px_#1A183D1A] outline outline-1 -outline-offset-1 outline-[hsl(var(--brand-navy))] transition-colors hover:bg-[hsl(var(--brand-navy)/.92)] sm:px-5"
             >
               تسجيل الدخول
             </Link>
           )}
         </div>
 
-        {showNav && mobileOpen && (
+        {mobileOpen && (
           <nav
             id="mobile-navigation"
             className="absolute inset-x-3 top-[calc(100%_-_2px)] grid gap-1 rounded-2xl border border-[hsl(var(--brand-navy)/.08)] bg-white p-3 text-right shadow-[0_18px_42px_-24px_rgba(24,16,54,.32)] md:hidden"
           >
             {navItems(true)}
+            {isAuthenticated && !isAdmin ? (
+              // The chip is hidden on this width, so the menu carries the way
+              // to buy. It goes to the shop page rather than opening the panel:
+              // a panel inside a dropdown on a phone is a box inside a box.
+              <Link
+                href="/shop"
+                onClick={() => setMobileOpen(false)}
+                className="relative flex min-h-11 items-center whitespace-nowrap px-1 py-2 text-body font-bold text-[hsl(var(--brand-navy))]"
+              >
+                زد مبارياتك
+              </Link>
+            ) : null}
           </nav>
         )}
       </div>

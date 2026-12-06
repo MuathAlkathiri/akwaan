@@ -1,9 +1,17 @@
 import { createHash } from 'crypto';
 import {
+  ClosestSliderMode,
+  FamilyEvidenceType,
+  FamilyImageAcquisition,
+} from './canonical-family.types';
+import {
+  BOMB_SLUG,
   EKSHIFNI_SLUG,
   FIRST_NOTE_SLUG,
+  MARHALA_SLUG,
   MOVING_XO_SLUG,
   ODD_PIECE_SLUG,
+  FORWARD_PUZZLE_SCOPE_SLUGS,
   VISUAL_PUZZLE_SCOPE_SLUGS,
 } from '../../world-content/domain/world-content.constants';
 
@@ -15,21 +23,40 @@ import {
  * is therefore blocked, not exempted.
  *
  * Only fixed-cardinality slots whose draft location is unambiguous are listed.
- * Mechanics whose media is a variable-length list (Bomb items, القطها clues,
- * ركّبها segments, Odd Piece V1 pieces, Marhala) are deliberately absent until
- * they get an indexed slot contract; listing them here with a guessed path
- * would gate approval on a check that cannot be right.
+ * Mechanics whose media is a variable-length list (القطها clues, ركّبها
+ * segments, Marhala) are deliberately absent until they get an indexed slot
+ * contract; listing them here with a guessed path would gate approval on a
+ * check that cannot be right.
  *
- * None of these mechanics is generatable by the engine today
- * (`MECHANIC_ANSWER_MODES`), so no existing candidate falls under this contract.
- * `media-requirements.spec.ts` pins that, so adding a generatable mechanic here
- * is a deliberate, reviewed decision rather than a silent retroactive gate.
+ * القنبلة is listed although a Bomb *challenge* is a run of 10–15 pictures,
+ * because each of those is its own ContentItem with exactly one image in
+ * `media` (`bomb-content.policy.ts`). The engine authors items, not runs, so
+ * the slot it governs is a single, fixed one.
+ *
+ * القنبلة is also the one mechanic here the engine can generate
+ * (`MECHANIC_ANSWER_MODES`). `media-requirements.spec.ts` pins exactly that
+ * set, so making another governed mechanic generatable — or governing one that
+ * already is — stays a deliberate, reviewed decision rather than a silent
+ * retroactive gate on existing candidates.
  */
 export const MEDIA_CONTRACT_VERSION = 'media-contract-v1' as const;
 
 export type MediaPurpose = 'gameplay' | 'decorative';
 export type MediaSlotMediaType = 'image' | 'audio';
 export type MediaAcquisition = 'retrieve' | 'generate' | 'edit' | 'upload';
+
+/** Audio-intent authoring is enabled for Marhala (D-130) and Closest voice-mimic (D-129). */
+export function canAuthorFamilyEvidence(
+  evidenceType: FamilyEvidenceType | undefined,
+  mechanicKey?: string,
+  closestSliderMode?: ClosestSliderMode,
+): boolean {
+  return (
+    evidenceType !== 'audio' ||
+    mechanicKey === MARHALA_SLUG ||
+    (mechanicKey === 'closest' && closestSliderMode === 'voice-mimic')
+  );
+}
 
 export interface MediaSlotRequirement {
   /** Stable identity within one mechanic/scope contract. */
@@ -63,10 +90,53 @@ export interface MediaRequirementEntry {
   mechanicKey: string;
   /** Absent means every Scope of the mechanic. */
   scopeKeys?: readonly string[];
+  /** Scopes the entry does not govern: another entry speaks for them. */
+  exceptScopeKeys?: readonly string[];
   slots: readonly MediaSlotRequirement[];
 }
 
+/** القنبلة's one media slot. */
+export const BOMB_IMAGE_SLOT = 'item-image';
+
 export const MEDIA_REQUIREMENTS: readonly MediaRequirementEntry[] = [
+  {
+    // القنبلة: every item is one picture round. Required for every World and
+    // every archetype, name completion included (Product decision 2026-11-22,
+    // roadmap §23.4) — a text-only Bomb item is not authored.
+    mechanicKey: BOMB_SLUG,
+    exceptScopeKeys: FORWARD_PUZZLE_SCOPE_SLUGS,
+    slots: [
+      {
+        slotKey: BOMB_IMAGE_SLOT,
+        purpose: 'gameplay',
+        required: true,
+        mediaType: 'image',
+        targetPath: 'media',
+        // A real photograph, found or supplied. Never generated: the subject
+        // is a real person, club or place, and a drawn likeness is not one.
+        acquisition: ['retrieve', 'upload'],
+        aspectPolicy: 'native',
+      },
+    ],
+  },
+  {
+    // القنبلة in عالم الألغاز (owner decision 2026-11-27): the picture is a
+    // puzzle the engine draws — a shadow, a cut-up drawing, dice — so it is
+    // generated, never searched for.
+    mechanicKey: BOMB_SLUG,
+    scopeKeys: FORWARD_PUZZLE_SCOPE_SLUGS,
+    slots: [
+      {
+        slotKey: BOMB_IMAGE_SLOT,
+        purpose: 'gameplay',
+        required: true,
+        mediaType: 'image',
+        targetPath: 'media',
+        acquisition: ['upload', 'generate'],
+        aspectPolicy: 'native',
+      },
+    ],
+  },
   {
     // اكشفني: one canonical celebrity image under six reveal regions.
     mechanicKey: EKSHIFNI_SLUG,
@@ -92,10 +162,8 @@ export const MEDIA_REQUIREMENTS: readonly MediaRequirementEntry[] = [
         required: true,
         mediaType: 'audio',
         targetPath: 'media',
-        acquisition: ['retrieve', 'upload'],
+        acquisition: ['upload'],
         aspectPolicy: 'native',
-        // Ingestion and storage handle images only.
-        uploadUnsupportedReason: 'AUDIO_UPLOAD_NOT_SUPPORTED',
       },
     ],
   },
@@ -153,8 +221,119 @@ export const MEDIA_REQUIREMENTS: readonly MediaRequirementEntry[] = [
  * mechanic-wide entries both apply; a slot key declared twice is a registry
  * error and fails loudly rather than letting one silently shadow the other.
  */
+/**
+ * The slot an image family needs when its mechanic declares none.
+ *
+ * Slots are declared per mechanic. القنبلة and اكشفني declare one, so every
+ * card of theirs is asked for a picture. اقرأ خصمك and مين أقرب declare none
+ * — and an image family drawn through them produced a text card that nothing
+ * asked a picture of, and that passed review. «مين في اللحظة المشهورة؟» with
+ * no moment to look at is not a hard question; it is an unanswerable one.
+ *
+ * Only `image`. A `composed-visual` family draws its own picture and is
+ * already answerable to COMPOSED_VISUAL_MISSING; asking it for an upload
+ * would be asking a reviewer to supply what the engine makes.
+ */
+const FAMILY_IMAGE_SLOT: MediaSlotRequirement = {
+  slotKey: 'item-image',
+  purpose: 'gameplay',
+  required: true,
+  mediaType: 'image',
+  targetPath: 'media',
+  // A real photograph, found or supplied — the same acquisition القنبلة uses
+  // for the same reason: the subject is a real person, club or place.
+  acquisition: ['retrieve', 'upload'],
+  aspectPolicy: 'native',
+};
+
+/** Audio evidence requires a reviewed human upload; generation stays gated separately. */
+const FAMILY_AUDIO_SLOT: MediaSlotRequirement = {
+  slotKey: 'item-audio',
+  purpose: 'gameplay',
+  required: true,
+  mediaType: 'audio',
+  targetPath: 'media',
+  acquisition: ['upload'],
+  aspectPolicy: 'native',
+};
+
+/**
+ * The assigned family's modality: stamped by the generator, or read from the
+ * catalogue for a candidate generated before the stamp existed.
+ *
+ * The fallback is what makes the media gate retroactive. Without it every
+ * candidate already in review keeps passing with no picture, and the only
+ * remedy is regenerating batches the owner has already paid for.
+ *
+ * It lives in the domain, beside the rule it feeds, because three layers ask
+ * the same question — the readiness gate, the upload path and the screen —
+ * and a copy in any one of them is a copy that drifts.
+ */
+export function familyModalityOf(
+  authoring: unknown,
+  lookup?: (familyKey: string) => string | undefined,
+): string | undefined {
+  const slot = (authoring as { assignedSlot?: unknown } | null | undefined)
+    ?.assignedSlot as
+    | { evidenceType?: unknown; familyModality?: unknown; familyKey?: unknown }
+    | undefined;
+  if (
+    slot?.evidenceType === 'none' ||
+    slot?.evidenceType === 'image' ||
+    slot?.evidenceType === 'audio'
+  ) {
+    return slot.evidenceType;
+  }
+  if (typeof slot?.familyModality === 'string') return slot.familyModality;
+  return typeof slot?.familyKey === 'string' && lookup
+    ? lookup(slot.familyKey)
+    : undefined;
+}
+
+/** Explicit image route on the assigned family; absent keeps legacy retrieval. */
+export function familyImageAcquisitionOf(
+  authoring: unknown,
+): FamilyImageAcquisition | undefined {
+  const slot = (authoring as { assignedSlot?: unknown } | null | undefined)
+    ?.assignedSlot as { imageAcquisition?: unknown } | undefined;
+  return slot?.imageAcquisition === 'retrieve' ||
+    slot?.imageAcquisition === 'upload'
+    ? slot.imageAcquisition
+    : undefined;
+}
+
+/**
+ * Whether this question is going to carry a picture a player looks at.
+ *
+ * Asked by anything that runs BEFORE the picture is attached. Media is found
+ * and written in `planMedia`, after screening and after the quality judge, so
+ * "the draft has no media" at those stages says nothing about whether the
+ * finished card will have one — only the contract does.
+ */
+export function expectsGameplayPicture(target: {
+  mechanicKey?: string | null;
+  scopeKey?: string | null;
+  familyModality?: string | null;
+}): boolean {
+  return resolveMediaRequirements(target).some(
+    (slot) =>
+      slot.purpose === 'gameplay' &&
+      slot.mediaType === 'image' &&
+      slot.required,
+  );
+}
+
 export function resolveMediaRequirements(
-  target: { mechanicKey?: string | null; scopeKey?: string | null },
+  target: {
+    mechanicKey?: string | null;
+    scopeKey?: string | null;
+    /**
+     * The assigned family's modality. Absent for a candidate generated before
+     * families carried one, which then behaves exactly as it did.
+     */
+    familyModality?: string | null;
+    imageAcquisition?: FamilyImageAcquisition | null;
+  },
   registry: readonly MediaRequirementEntry[] = MEDIA_REQUIREMENTS,
 ): MediaSlotRequirement[] {
   if (!target.mechanicKey) return [];
@@ -168,6 +347,13 @@ export function resolveMediaRequirements(
     ) {
       continue;
     }
+    if (
+      entry.exceptScopeKeys &&
+      target.scopeKey &&
+      entry.exceptScopeKeys.includes(target.scopeKey)
+    ) {
+      continue;
+    }
     for (const slot of entry.slots) {
       if (seen.has(slot.slotKey)) {
         throw new Error(
@@ -177,6 +363,41 @@ export function resolveMediaRequirements(
       seen.add(slot.slotKey);
       slots.push(slot);
     }
+  }
+  // The mechanic gets the first word. It declared a gameplay picture already,
+  // so the family needs nothing added — and a second slot would ask a
+  // reviewer for two images of one question.
+  const hasGameplayImage = slots.some(
+    (slot) => slot.purpose === 'gameplay' && slot.mediaType === 'image',
+  );
+  const hasGameplayAudio = slots.some(
+    (slot) => slot.purpose === 'gameplay' && slot.mediaType === 'audio',
+  );
+  if (target.familyModality === 'image' && !hasGameplayImage) {
+    if (hasGameplayAudio) {
+      throw new Error(
+        `MEDIA_REQUIREMENTS_CONFLICT: ${target.mechanicKey} already declares audio gameplay media`,
+      );
+    }
+    slots.push(FAMILY_IMAGE_SLOT);
+  }
+  if (target.familyModality === 'audio' && !hasGameplayAudio) {
+    if (hasGameplayImage) {
+      throw new Error(
+        `MEDIA_REQUIREMENTS_CONFLICT: ${target.mechanicKey} already declares image gameplay media`,
+      );
+    }
+    slots.push(FAMILY_AUDIO_SLOT);
+  }
+  if (
+    target.familyModality === 'image' &&
+    target.imageAcquisition === 'upload'
+  ) {
+    return slots.map((slot) =>
+      slot.purpose === 'gameplay' && slot.mediaType === 'image'
+        ? { ...slot, acquisition: ['upload'] }
+        : slot,
+    );
   }
   return slots;
 }
@@ -194,6 +415,9 @@ export function mediaRequirementsDigest(
       slot.mediaType,
       slot.targetPath,
       slot.derivedFromSlot ?? null,
+      ...(slot.acquisition.length === 1 && slot.acquisition[0] === 'upload'
+        ? ['upload-only']
+        : []),
     ]);
   return createHash('sha256')
     .update(JSON.stringify([MEDIA_CONTRACT_VERSION, canonical]))

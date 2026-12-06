@@ -9,6 +9,11 @@ import {
   WorldChallengeSlotKey,
 } from '../../world-content/domain/world-content.constants';
 import {
+  CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
+  CLOSEST_VOICE_MIMIC_MAX_SCORE,
+  ClosestSliderConfig,
+} from '../../world-content/domain/world-content.types';
+import {
   GAMEPLAY_RUNTIME_REPOSITORY,
   GameplayRuntimeRepository,
 } from '../domain/gameplay-runtime.repository';
@@ -20,8 +25,8 @@ import { LiveSessionDomainError } from '../domain/live-session.errors';
 import {
   CLOSEST_ITEM_COUNT,
   CLOSEST_MODE_KEY,
-  CLOSEST_TIMER_SECONDS,
   closestAnswerAction,
+  closestItemTimerSeconds,
 } from '../domain/closest-gameplay.plugin';
 import {
   assignNextTeamActionOrHold,
@@ -39,6 +44,33 @@ import {
   StartGameplayRound,
   StartGameplayRuntime,
 } from './gameplay-runtime.lifecycle';
+
+function normalizeRuntimeSlider(
+  slider: ClosestSliderConfig | undefined,
+): ClosestSliderConfig | undefined {
+  if (!slider) return undefined;
+  if (slider.mode === 'voice-mimic') {
+    const trimmedTranscript =
+      typeof slider.targetTranscript === 'string'
+        ? slider.targetTranscript.trim()
+        : '';
+    return {
+      mode: 'voice-mimic',
+      min: 0,
+      max: CLOSEST_VOICE_MIMIC_MAX_SCORE,
+      step: slider.step ?? 1,
+      clipKind: slider.clipKind,
+      maxRecordSeconds:
+        slider.maxRecordSeconds ??
+        CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
+      ...(trimmedTranscript ? { targetTranscript: trimmedTranscript } : {}),
+      ...(typeof slider.clipSeconds === 'number'
+        ? { clipSeconds: slider.clipSeconds }
+        : {}),
+    };
+  }
+  return slider;
+}
 
 @Injectable()
 export class StartClosestGameplay {
@@ -150,6 +182,27 @@ export class StartClosestGameplay {
     }
     const actor = { kind: 'user' as const, actorId: input.actorId };
     const now = new Date();
+    const runtimeItems = documents.map((item) => {
+      const slider = normalizeRuntimeSlider(
+        (
+          item!.mechanicPayload as
+            { closestSlider?: ClosestSliderConfig } | undefined
+        )?.closestSlider,
+      );
+      return {
+        id: String(item!._id),
+        prompt: item!.prompt,
+        media: item!.media ?? null,
+        correctValue: (
+          item!.answerPayload as {
+            mode: ChallengeAnswerMode.CLOSEST;
+            correctValue: number;
+          }
+        ).correctValue,
+        ...(slider ? { slider } : {}),
+      };
+    });
+    const firstItemTimerSeconds = closestItemTimerSeconds(runtimeItems[0]);
     await this.createRuntime.execute({
       sessionId: input.sessionId,
       actor,
@@ -161,27 +214,7 @@ export class StartClosestGameplay {
         challengeId: randomUUID(),
         worldId: input.worldId,
         slotKey: input.slotKey,
-        itemsJson: JSON.stringify(
-          documents.map((item) => ({
-            id: String(item!._id),
-            prompt: item!.prompt,
-            media: item!.media ?? null,
-            correctValue: (
-              item!.answerPayload as {
-                mode: ChallengeAnswerMode.CLOSEST;
-                correctValue: number;
-              }
-            ).correctValue,
-            ...((
-              item!.mechanicPayload as { closestSlider?: unknown } | undefined
-            )?.closestSlider
-              ? {
-                  slider: (item!.mechanicPayload as { closestSlider: unknown })
-                    .closestSlider,
-                }
-              : {}),
-          })),
-        ),
+        itemsJson: JSON.stringify(runtimeItems),
         teamIdsJson: JSON.stringify(teams),
         currentItemIndex: 0,
         phase: 'collecting',
@@ -189,7 +222,7 @@ export class StartClosestGameplay {
         resultsJson: '[]',
         teamActionJson: serializeTeamActionAssignments(assignments),
         deadlineAt: new Date(
-          now.getTime() + CLOSEST_TIMER_SECONDS * 1000,
+          now.getTime() + firstItemTimerSeconds * 1000,
         ).toISOString(),
       },
     });

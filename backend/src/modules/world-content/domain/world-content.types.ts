@@ -144,6 +144,9 @@ export type ClosestSliderConfig =
       step?: number;
       unit?: string;
       displayFormat?: ClosestValueDisplayFormat;
+      /** Optional named examples at the numeric endpoints. Both are required together. */
+      leftAnchor?: string;
+      rightAnchor?: string;
     }
   | {
       mode: 'between-anchors';
@@ -152,7 +155,73 @@ export type ClosestSliderConfig =
       step?: number;
       leftAnchor: string;
       rightAnchor: string;
+    }
+  | {
+      /**
+       * «تذكّر اللون»: the answer is a hue on the colour wheel. The picture is
+       * shown in colour for `revealSeconds`, then in grey, and each team
+       * slides to the colour it remembers. `correctValue` is the hue in
+       * degrees, 0 ≤ hue < 360; 0 and 360 are the same red, so the bounds are
+       * fixed and distance is measured around the wheel.
+       */
+      mode: 'colour-hue';
+      min: 0;
+      max: 360;
+      step?: number;
+      revealSeconds?: number;
+    }
+  | {
+      /**
+       * «تقليد الصوت» (D-129): a short reference audio clip plays and each
+       * team's assigned player records up to 2 takes within 20 seconds
+       * simultaneously. The server scores similarity 0–100 (tone/delivery +
+       * words when `clipKind === 'speech'`, tone/energy/rhythm when
+       * `clipKind === 'sound-effect'`) and `correctValue` is 100.
+       */
+      mode: 'voice-mimic';
+      min: 0;
+      max: 100;
+      step?: number;
+      clipKind: 'speech' | 'sound-effect';
+      maxRecordSeconds?: number;
+      targetTranscript?: string;
+      /**
+       * Length of the reference clip in seconds, measured when it is uploaded.
+       * The recording window opens only after the room has heard it.
+       */
+      clipSeconds?: number;
     };
+
+export const CLOSEST_COLOUR_HUE_MAX = 360;
+export const CLOSEST_COLOUR_REVEAL_DEFAULT_SECONDS = 4;
+export const CLOSEST_COLOUR_REVEAL_MAX_SECONDS = 10;
+
+export const CLOSEST_VOICE_MIMIC_MAX_SCORE = 100;
+export const CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS = 8;
+export const CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS = 3;
+export const CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS = 10;
+export const CLOSEST_VOICE_MIMIC_TIMER_SECONDS = 20;
+/** Listening time assumed for a clip whose length was never measured. */
+export const CLOSEST_VOICE_MIMIC_DEFAULT_CLIP_SECONDS = 8;
+export const CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS = 30;
+/** Slack after the clip for the screen to load and start it. */
+export const CLOSEST_VOICE_MIMIC_LISTEN_BUFFER_SECONDS = 1;
+
+/**
+ * Seconds the room listens before the recording window opens: the clip's own
+ * length, rounded up, plus a second to load it.
+ */
+export function closestVoiceMimicListenSeconds(clipSeconds?: number): number {
+  const length =
+    typeof clipSeconds === 'number' &&
+    Number.isFinite(clipSeconds) &&
+    clipSeconds > 0
+      ? Math.min(CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS, clipSeconds)
+      : CLOSEST_VOICE_MIMIC_DEFAULT_CLIP_SECONDS;
+  return Math.ceil(length) + CLOSEST_VOICE_MIMIC_LISTEN_BUFFER_SECONDS;
+}
+export const CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS = 2;
+export const CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE = 1;
 
 export interface ClosestMechanicPayload extends Record<string, unknown> {
   closestSlider?: ClosestSliderConfig;
@@ -326,24 +395,6 @@ export interface FirstNotePayload {
   clueLabel?: LocalizedText;
 }
 
-export interface OddPieceVisual {
-  localId: string;
-  /** Server-only grading identity; never projected while the puzzle is live. */
-  vehicleIdentity: string;
-  /** Player-facing identity used only in the post-resolution proof. */
-  vehicleLabel: string;
-  media: ContentItemMedia;
-}
-
-/** Canonical Cars Signature authoring payload. */
-export interface OddPiecePayload {
-  variant: 'odd-piece';
-  targetVehicleIdentity: string;
-  targetVehicleLabel: string;
-  targetVehicleReveal: ContentItemMedia;
-  pieces: OddPieceVisual[];
-}
-
 /** A normalized point used by the V2 hotspot contract. */
 export interface OddPieceNormalizedPoint {
   x: number;
@@ -477,7 +528,7 @@ export interface ContentItemView {
     | Top5Payload
     | RakkibhaPayload
     | OneCluePayload
-    | OddPiecePayload
+    | OddPieceHotspotPayload
     | LaqathaPayload
     | EkshifniPayload
     | LaTahriqhaPayload;
@@ -764,6 +815,7 @@ export interface StoredFirstNoteTutorialScenario {
   prompt: string;
   title: string;
   clueLabel?: string;
+  audioUrl?: string;
   contextualClue: string;
   bids: Array<{ team: 'team-a' | 'team-b'; seconds: number }>;
   acceptedAnswers: string[];
@@ -779,9 +831,9 @@ export interface StoredFirstNoteTutorialScenario {
     firstAnswerFailed: true;
     stealTeam: 'team-b';
     stolen: true;
-    firstCorrectReward: 3;
-    stealReward: 1;
-    points: { 'team-a': 0; 'team-b': 1 };
+    firstCorrectReward: number;
+    stealReward: number;
+    points: { 'team-a': 0; 'team-b': number };
     reason: 'first-note.auction-steal';
   };
 }
@@ -834,43 +886,6 @@ export interface StoredLaTahriqhaTutorialScenario {
   };
 }
 
-export interface StoredOddPieceV1TutorialScenario {
-  kind: 'odd-piece';
-  version: 1;
-  prompt: string;
-  targetVehicleIdentity: string;
-  targetVehicleLabel: string;
-  intruderVehicleIdentity: string;
-  intruderVehicleLabel: string;
-  pieces: Array<{
-    id: string;
-    imageUrl: string;
-    altText: string;
-    vehicleIdentity: string;
-    vehicleLabel: string;
-  }>;
-  wrongSelectionPieceId: string;
-  correctSelectionPieceId: string;
-  targetReveal: { imageUrl: string; altText: string };
-  caption?: string;
-  outcome: {
-    firstClaimTeam: 'team-a';
-    firstClaimPieceId: string;
-    firstClaimCorrect: false;
-    handoffTeam: 'team-b';
-    secondClaimPieceId: string;
-    secondClaimCorrect: true;
-    winnerTeam: 'team-b';
-    points: { 'team-a': 0; 'team-b': 1 };
-    matchPointDelta: 1;
-    intruderPieceId: string;
-    targetVehicleLabel: string;
-    targetReveal: { imageUrl: string; altText: string };
-    puzzleCount: 3;
-    reason: 'odd-piece.claim-handoff';
-  };
-}
-
 export interface StoredOddPieceV2TutorialScenario {
   kind: 'odd-piece';
   version: 2;
@@ -909,8 +924,7 @@ export interface StoredOddPieceV2TutorialScenario {
   };
 }
 
-export type StoredOddPieceTutorialScenario =
-  StoredOddPieceV1TutorialScenario | StoredOddPieceV2TutorialScenario;
+export type StoredOddPieceTutorialScenario = StoredOddPieceV2TutorialScenario;
 
 export type StoredTutorialScenario =
   | StoredRyoTutorialScenario

@@ -1,3 +1,4 @@
+import { idsFrom } from './gameplay-content-ids';
 import {
   GameplayCommandPayload,
   GameplayCommandResult,
@@ -786,6 +787,7 @@ export const LA_TAHRIQHA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: LA_TAHRIQHA_MODE_KEY,
   version: 1,
   stateSchemaVersion: 1,
+  contentItemIds: idsFrom('dishesJson', 'id'),
   currentContentItemId: (runtimeState, roundState) => {
     try {
       if (typeof runtimeState.dishesJson !== 'string') return undefined;

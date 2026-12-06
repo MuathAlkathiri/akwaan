@@ -1,3 +1,4 @@
+import { ScopeNamingService } from './application/scope-naming.service';
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from '../auth/auth.module';
@@ -45,6 +46,7 @@ import {
 import {
   AssignParticipantTeam,
   SetTeamCaptain,
+  RenameTeam,
   JoinLiveSession,
   ReconnectLiveParticipant,
   RemoveLiveParticipant,
@@ -53,6 +55,10 @@ import {
   SetParticipantReadiness,
 } from './application/live-participant.use-cases';
 import { ParticipantCredentialService } from './application/participant-credential.service';
+import {
+  FollowNextSession,
+  TakeOverPreviousPlayers,
+} from './application/next-session.use-cases';
 import { LiveGameModeRegistry } from './domain/live-game-mode.registry';
 import { LIVE_GAME_SESSION_REPOSITORY } from './domain/live-game-session.repository';
 import {
@@ -150,6 +156,9 @@ import { StartLaqathaGameplay } from './application/start-laqatha-gameplay.use-c
 import { StartFirstNoteGameplay } from './application/start-first-note-gameplay.use-case';
 import { StartEkshifniGameplay } from './application/start-ekshifni-gameplay.use-case';
 import { StartLaTahriqhaGameplay } from './application/start-la-tahriqha-gameplay.use-case';
+import { VoiceMimicClipStore } from './application/voice-mimic-clip.store';
+import { VoiceMimicJudgeService } from './application/voice-mimic-judge.service';
+import { ClosestVoiceMimicController } from './presentation/closest-voice-mimic.controller';
 
 const applicationProviders = [
   StartFirstNoteGameplay,
@@ -178,15 +187,19 @@ const applicationProviders = [
   ResolveJoinCode,
   JoinLiveSession,
   ReconnectLiveParticipant,
+  TakeOverPreviousPlayers,
+  FollowNextSession,
   ChooseOwnTeam,
   SetParticipantReadiness,
   AssignParticipantTeam,
   SetTeamCaptain,
+  RenameTeam,
   RemoveLiveParticipant,
   RevokeParticipantCredential,
   ParticipantCredentialService,
   GameplayRuntimeExecutor,
   CreateGameplayRuntime,
+  ScopeNamingService,
   GetGameplayRuntime,
   StartGameplayRuntime,
   CreateGameplayRound,
@@ -218,6 +231,8 @@ const applicationProviders = [
   StartLaqathaGameplay,
   StartEkshifniGameplay,
   StartLaTahriqhaGameplay,
+  VoiceMimicClipStore,
+  VoiceMimicJudgeService,
 ];
 
 @Module({
@@ -256,6 +271,7 @@ const applicationProviders = [
     GameplayRuntimeController,
     GameplayInteractionController,
     GameplayParticipantInteractionController,
+    ClosestVoiceMimicController,
   ],
   providers: [
     StartMarhalaGameplay,

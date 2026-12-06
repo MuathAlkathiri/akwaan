@@ -43,7 +43,7 @@ export function ScopeCardMedia({
         >
           <span className="flex flex-col items-center gap-1.5 text-disabled-foreground">
             <ImageOff className="size-6" aria-hidden />
-            <span className="text-[0.7rem] font-bold">الصورة قيد الإعداد</span>
+            <span className="text-small font-bold">الصورة قيد الإعداد</span>
           </span>
         </span>
       )}

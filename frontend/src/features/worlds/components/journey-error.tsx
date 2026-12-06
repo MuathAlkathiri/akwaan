@@ -27,15 +27,15 @@ export function JourneyError({
     <div
       role="alert"
       data-testid="journey-error"
-      className="rounded-3xl border border-destructive/20 bg-card p-10 text-center shadow-[0_10px_30px_rgba(24,16,54,.05)]"
+      className="rounded-3xl border border-brand-navy bg-card p-10 text-center shadow-[0_10px_30px_rgba(24,16,54,.05)]"
     >
       <AlertTriangle
-        className="mx-auto h-8 w-8 text-destructive"
+        className="mx-auto h-8 w-8 text-foreground"
         aria-hidden="true"
       />
-      <p className="mt-4 text-lg font-black text-foreground">{title}</p>
+      <p className="mt-4 text-lead font-black text-foreground">{title}</p>
       {description && (
-        <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted-foreground">
+        <p className="mx-auto mt-2 max-w-md text-small leading-ui text-muted-foreground">
           {description}
         </p>
       )}
@@ -44,10 +44,11 @@ export function JourneyError({
           type="button"
           onClick={onRetry}
           disabled={retrying}
+          aria-busy={retrying}
           className="mt-6 rounded-[var(--radius)] font-black"
         >
           <RotateCcw className="ml-2 h-4 w-4" aria-hidden="true" />
-          {retrying ? "جارٍ المحاولة..." : retryLabel}
+          {retrying ? "نحاول…" : retryLabel}
         </Button>
       )}
     </div>

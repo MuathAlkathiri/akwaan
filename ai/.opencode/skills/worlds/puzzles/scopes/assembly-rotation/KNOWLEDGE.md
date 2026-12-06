@@ -386,6 +386,14 @@
 | 11 | `mirror-vs-rotation-discrim` | التمييز بين التدوير والانعكاس | **EXCELLENT** | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | 2D Vector Geometry | Multiple Choice (Binary/MC) |
 | 12 | `unfolded-surface-net` | مخطط المجسمات غير المكعبة | **EXCELLENT** | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | 2D Net + 3D Solids | Multiple Choice (4 solids) |
 | 13 | `spatial-reconstruction` | إعادة بناء النمط المنقسم | **EXCELLENT** | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | 2D Vector Pieces | Multiple Choice (4 patterns) |
+| 14 | `cube-pile-count` | كم مكعب في الكومة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | 1D Slider (cubes) |
+| 15 | `last-pipe-piece` | القطعة الأخيرة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 pieces) |
+| 16 | `bomb-put-together` | ركّبها وسمّها | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 17 | `tiles-to-cover` | كم قطعة تغطي الشكل؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (قطعة) |
+| 18 | `rotation-degrees` | كم درجة دارت؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (درجة) |
+| 19 | `cut-pieces` | كم قطعة تطلع؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (قطعة) |
+| 20 | `fold-line` | وين الطية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
+| 21 | `balance-point` | وين يتزن؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 
 ---
 
@@ -451,3 +459,775 @@ When generating or reviewing an authored batch for `assembly-rotation`:
 4. **Mechanic Feasibility:** Must have at least 2 mechanics rated `GOOD` or `EXCELLENT`.
 5. **Human Product Sign-Off:** Canonical promotion requires formal Human Product Review approval.
 6. **Generator Write Protection:** Content generation scripts must strictly read from the registered library and **NEVER** write or declare new canonical Families during batch authoring.
+
+---
+
+## Composed families — مركّب الصور (owner decision 2026-11-26)
+
+The families of this Scope need a picture, and until now nothing could make
+one. The engine now **draws** the ones listed here itself (`mental-rotation-2d`, `cube-net-fold`, `opposite-cube-faces`, `orthographic-projection`, `spatial-cube-count`, `missing-puzzle-piece`, `fold-and-punch`, `mirror-vs-rotation-discrim`): the
+picture, the question, the options and the right answer are all made
+from one seed, so the answer is correct by construction. No model writes them
+and no model is paid for them.
+
+Each drawn family asks its drawing in more than one way — its **templates**
+(`variants` below): a different question of the same kind of picture, on a
+different arrangement of it. The allocator rotates them like any family's
+templates, and the composer draws the one a slot was given. The keys below
+must match the composer's own list (`COMPOSED_PUZZLE_VARIANTS`); a test holds
+the two together.
+
+The same pictures are also **dressed**: instead of plain circles, shapes or
+written names, the composer may place drawn everyday things from its library
+(`backend/assets/drawn-things` — an animal, a fruit, a tool, each with its
+Arabic name) at the ends of a thread or on the faces of a cube. The puzzle
+and its answer are unchanged; only what the player is looking at differs.
+
+They are generated for إكس أو المتحرك only. Every other family of the library
+stays in it with its ratings and is **paused** until the composer can draw it:
+nothing is deleted, and a family returns by removing its `status` below.
+
+## Every challenge, drawn — owner decision 2026-11-27
+
+The owner asked that every Puzzles Scope serve all four challenges. The engine
+draws these families itself and proves each answer from its own drawing; none
+is shared between إكس أو and اقرأ خصمك: `cube-pile-count` (مين أقرب), `last-pipe-piece` (اقرأ خصمك), `bomb-put-together` (القنبلة).
+
+القنبلة asks a drawing by name only when the drawing is listed in
+`backend/assets/drawn-things/bomb-names.txt` with every name a player may type
+for it. Numbers are accepted in Western digits, Arabic digits and words.
+
+## Machine-Readable Family Catalog
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "puzzles.assembly-rotation",
+  "families": [
+    {
+      "familyKey": "mental-rotation-2d",
+      "name": "التدوير الذهني للأشكال ثنائية الأبعاد",
+      "description": "شكل من مربعات اسمه «الأصل» وجنبه ثلاثة أشكال بحروف: بعضها الأصل نفسه مدوّر، وبعضها صورته في المراية أو شكل ثاني. المحرك يبني الأشكال ويعرف كل واحد وش هو.",
+      "playerSolve": "تدوير الشكل في الذهن ومطابقته.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "which-same",
+          "name": "نفس الأصل بعد التدوير",
+          "brief": "One candidate is the original turned; the others are its mirror image and another shape."
+        },
+        {
+          "key": "which-different",
+          "name": "مو نفس الأصل",
+          "brief": "Two candidates are the original turned; one is another shape."
+        }
+      ],
+      "capacity": 300,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "cube-net-fold",
+      "name": "طي مخطط المكعب",
+      "description": "ثلاثة أشكال بحروف كل واحد من ستة مربعات، بعضها ينطوي ويصير مكعب وبعضها لا. المحرك يطوي كل شكل ويعرف.",
+      "playerSolve": "طيّ الشكل في الذهن.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "folds",
+          "name": "أي شكل يصير مكعب",
+          "brief": "One of the three folds into a closed cube."
+        },
+        {
+          "key": "does-not-fold",
+          "name": "أي شكل ما يصير مكعب",
+          "brief": "Two of the three fold into a cube; one does not."
+        }
+      ],
+      "capacity": 150,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "opposite-cube-faces",
+      "name": "الأوجه المتقابلة في المكعب",
+      "description": "شبكة مكعب على أوجهها الستة أسماء أو ألوان أو أشكال، والمطلوب ما يحدث للأوجه بعد الطي. المحرك يرسم الشبكة ويحدد الجواب بنفسه.",
+      "playerSolve": "طيّ الشبكة ذهنيًا وتحديد الوجه المقابل.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "opposite",
+          "name": "الوجه المقابل",
+          "brief": "Which face ends up opposite a named one."
+        },
+        {
+          "key": "opposite-pair",
+          "name": "وجهين متقابلين",
+          "brief": "Which of three pairs of faces ends up opposite each other."
+        },
+        {
+          "key": "not-touching",
+          "name": "ما يلمسه أبدًا",
+          "brief": "Which face never touches a named one; the wrong ones lie far from it on paper yet meet it once folded."
+        }
+      ],
+      "capacity": 300,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "orthographic-projection",
+      "name": "المساقط الهندسية للمجسم",
+      "description": "مكعبات مرصوصة فوق بعض مرسومة بمنظور، والمطلوب تخيّلها من جهة ثانية. المحرك يبني الرصّة ويحسب المنظر.",
+      "playerSolve": "تخيّل الشكل من فوق أو من قدّام.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "top-view",
+          "name": "من فوق",
+          "brief": "How many squares the stack shows from straight above."
+        },
+        {
+          "key": "front-view",
+          "name": "من قدّام",
+          "brief": "How many squares the stack shows from the front, the side an arrow marks."
+        }
+      ],
+      "capacity": 300,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "spatial-cube-count",
+      "name": "عد المكعبات المخفية في المجسم",
+      "description": "مكعبات مرصوصة فوق بعض على أرضية ثلاثة في ثلاثة، مرسومة بمنظور. المحرك يبني الرصّة ويعدّ.",
+      "playerSolve": "عدّ المكعبات مع المخفي منها.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "count-all",
+          "name": "كم مكعب بالمجموع",
+          "brief": "Every cube in the stack, hidden ones included."
+        },
+        {
+          "key": "count-top-layer",
+          "name": "كم مكعب في أعلى مستوى",
+          "brief": "How many cubes reach the stack's greatest height."
+        }
+      ],
+      "capacity": 300,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent",
+        "closest"
+      ]
+    },
+    {
+      "familyKey": "missing-puzzle-piece",
+      "name": "القطعة المفقودة لإكمال الشكل",
+      "description": "لوحة مربعات فيها فراغ، وجنبها ثلاث قطع بحروف: وحدة بشكل الفراغ بالضبط، ووحدة صورتها في المراية، ووحدة شكل ثاني. المحرك يبني اللوحة والقطع.",
+      "playerSolve": "مطابقة شكل الفراغ مع القطعة.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "fits",
+          "name": "تسدّ الفراغ زي ما هي",
+          "brief": "The right piece is shown the way it fits; no turning."
+        },
+        {
+          "key": "fits-turned",
+          "name": "تسدّ الفراغ بعد التدوير",
+          "brief": "Every piece is shown turned; the right one fits once turned back, never flipped."
+        }
+      ],
+      "capacity": 300,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "cross-section-slice",
+      "name": "المقطع العرضي للشكل المقطوع",
+      "description": "المقطع العرضي للشكل المقطوع",
+      "playerSolve": "المقطع العرضي للشكل المقطوع",
+      "modality": "visual-spatial",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Library V1; needs a picture the composer cannot draw yet."
+    },
+    {
+      "familyKey": "fold-and-punch",
+      "name": "طي الورق وتخريم الثقوب",
+      "description": "ورقة مربعة تُطوى ثم تُخرم. إما تُعرض الخطوات والمطلوب عدد الخروم بعد فتحها، أو تُعرض مفتوحة والمطلوب كم مرة انطوت. المحرك يرسم ويحسب الجواب بنفسه.",
+      "playerSolve": "تتبّع عدد الطبقات التي يخترقها كل خرم.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "GOOD",
+        "bomb": "LIMITED",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "count-holes",
+          "name": "كم خرم بعد الفتح",
+          "brief": "The folding steps and the punches are shown; how many holes the opened sheet has."
+        },
+        {
+          "key": "count-folds",
+          "name": "كم مرة انطوت",
+          "brief": "The opened sheet and its holes are shown, the number of punches is stated; how many times it was folded."
+        }
+      ],
+      "capacity": 28,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "tangram-silhouette-fit",
+      "name": "تركيب قطع التانغرام في الظل",
+      "description": "تركيب قطع التانغرام في الظل",
+      "playerSolve": "تركيب قطع التانغرام في الظل",
+      "modality": "visual-spatial",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Library V1; needs a picture the composer cannot draw yet."
+    },
+    {
+      "familyKey": "exploded-view-assembly",
+      "name": "المجسم المجمع من المفككات",
+      "description": "المجسم المجمع من المفككات",
+      "playerSolve": "المجسم المجمع من المفككات",
+      "modality": "visual-spatial",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Library V1; needs a picture the composer cannot draw yet."
+    },
+    {
+      "familyKey": "mirror-vs-rotation-discrim",
+      "name": "التمييز بين التدوير والانعكاس",
+      "description": "شكل من مربعات اسمه «الأصل» وجنبه ثلاثة أشكال بحروف، والمطلوب التفريق بين المدوّر والمعكوس مثل المراية. المحرك يبني الأشكال ويعرف كل واحد وش هو.",
+      "playerSolve": "التفريق بين التدوير والقلب.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "which-mirrored",
+          "name": "أي واحد معكوس",
+          "brief": "Two candidates are the original turned; one is its mirror image."
+        },
+        {
+          "key": "which-turned-only",
+          "name": "أي واحد مدوّر بس",
+          "brief": "One candidate is the original turned; two are its mirror image, turned."
+        }
+      ],
+      "capacity": 300,
+      "pausedFor": [
+        "bomb",
+        "read-your-opponent"
+      ]
+    },
+    {
+      "familyKey": "unfolded-surface-net",
+      "name": "مخطط المجسمات غير المكعبة",
+      "description": "مخطط المجسمات غير المكعبة",
+      "playerSolve": "مخطط المجسمات غير المكعبة",
+      "modality": "visual-spatial",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Library V1; needs a picture the composer cannot draw yet."
+    },
+    {
+      "familyKey": "spatial-reconstruction",
+      "name": "إعادة بناء النمط المنقسم",
+      "description": "إعادة بناء النمط المنقسم",
+      "playerSolve": "إعادة بناء النمط المنقسم",
+      "modality": "visual-spatial",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Library V1; needs a picture the composer cannot draw yet."
+    },
+    {
+      "familyKey": "cube-pile-count",
+      "name": "كم مكعب في الكومة؟",
+      "description": "كومة مكعبات متدرجة مرسومة بالمنظور، والمكعبات تحت غيرها موجودة. المطلوب عددها كلها. المحرك يبني الكومة ويجمع الجواب.",
+      "playerSolve": "عدّ ارتفاع كل عمود وجمعها.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "square",
+          "name": "مربعة",
+          "brief": "A 4×4 base, up to four high."
+        },
+        {
+          "key": "long",
+          "name": "طويلة",
+          "brief": "A 5×3 base, up to four high."
+        },
+        {
+          "key": "tall",
+          "name": "عالية",
+          "brief": "A 3×3 base, up to five high."
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "last-pipe-piece",
+      "name": "القطعة الأخيرة",
+      "description": "أنبوب أو سلك ناقص قطعة وحدة، وأربع قطع تحته. وحدة بس طرفيها يوصلون الجيران. المحرك يبني المسار ويحدد القطعة.",
+      "playerSolve": "معرفة الجهتين اللي تحتاجهم الفجوة واختيار القطعة اللي تفتح عليهم.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "water",
+          "name": "ماي",
+          "brief": "A pipe from a tap to a tank."
+        },
+        {
+          "key": "wire",
+          "name": "كهرباء",
+          "brief": "A wire from a battery to a lamp."
+        },
+        {
+          "key": "turned",
+          "name": "نفس القطعة مدورة",
+          "brief": "The gap needs a bend; the four choices are the same bend turned."
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "bomb-put-together",
+      "name": "ركّبها وسمّها",
+      "description": "شكلين جوابهم اسم مكتوب: رسمة مقطعة قطع متلخبطة وبعضها مدوّر (المتكسرة 2.0)، وكلمة مقلوبة أو في المراية. ما فيها اختيارات لأن القنبلة ما تعاقب على الجواب الغلط، ولا فيها طي المكعب لأنه موجود في إكس أو وأبطأ من روح القنبلة (قرار المالك 2026-11-27).",
+      "playerSolve": "تركيب الرسمة أو قلب الكلمة في الراس.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "shattered-turned",
+          "name": "المتكسرة 2.0",
+          "brief": "Four or six tiles out of place, some turned a quarter or a half."
+        },
+        {
+          "key": "mirrored-word",
+          "name": "الكلمة المقلوبة",
+          "brief": "The name of a drawn thing written upside down or in a mirror."
+        }
+      ],
+      "capacity": 300
+    },
+    {
+      "familyKey": "tiles-to-cover",
+      "name": "كم قطعة تغطي الشكل؟",
+      "description": "شكل مرسوم وجنبه قطعة وحدة. الجواب كم نسخة من القطعة تغطي الشكل بالضبط، والمحرك يبني الشكل بالقطع نفسها فالتغطية مضمونة.",
+      "playerSolve": "قارن مربعات الشكل بمربعات القطعة.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "domino",
+          "name": "قطعة من مربعين",
+          "brief": "A domino."
+        },
+        {
+          "key": "straight-three",
+          "name": "ثلاثة بالطول",
+          "brief": "A straight tromino."
+        },
+        {
+          "key": "corner-three",
+          "name": "زاوية من ثلاثة",
+          "brief": "An L tromino."
+        },
+        {
+          "key": "square-four",
+          "name": "مربع من أربعة",
+          "brief": "A square tetromino."
+        },
+        {
+          "key": "bend-four",
+          "name": "حرف L",
+          "brief": "An L tetromino."
+        },
+        {
+          "key": "tee-four",
+          "name": "حرف T",
+          "brief": "A T tetromino."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "rotation-degrees",
+      "name": "كم درجة دارت؟",
+      "description": "نفس القطعة مرسومة قبل الدوران وبعده. الجواب كم درجة دارت مع عقارب الساعة، والمسطرة تتحرك 15 درجة.",
+      "playerSolve": "تابع زاوية وحدة من القطعة وشوف كم لفّت.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "small",
+          "name": "دوران خفيف",
+          "brief": "30 to 75 degrees."
+        },
+        {
+          "key": "quarter",
+          "name": "حول الربع",
+          "brief": "90 to 135."
+        },
+        {
+          "key": "half",
+          "name": "حول النص",
+          "brief": "150 to 210."
+        },
+        {
+          "key": "past-half",
+          "name": "بعد النص",
+          "brief": "225 to 270."
+        },
+        {
+          "key": "large",
+          "name": "دوران كبير",
+          "brief": "285 to 330."
+        },
+        {
+          "key": "fine",
+          "name": "درجات غير مألوفة",
+          "brief": "Angles that are not a plain quarter or half."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "cut-pieces",
+      "name": "كم قطعة تطلع؟",
+      "description": "ورقة وعليها خطوط قص. الجواب كم قطعة تطلع لو قصّينا على كلها، والمحرك يحسبها من عدد الخطوط وتقاطعاتها.",
+      "playerSolve": "كل خط يزيد قطعة، وكل تقاطع بين خطين يزيد قطعة ثانية.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "two-cuts",
+          "name": "قصّتين",
+          "brief": "Two cuts."
+        },
+        {
+          "key": "three-cuts",
+          "name": "ثلاث قصّات",
+          "brief": "Three cuts."
+        },
+        {
+          "key": "four-cuts",
+          "name": "أربع قصّات",
+          "brief": "Four cuts."
+        },
+        {
+          "key": "five-cuts",
+          "name": "خمس قصّات",
+          "brief": "Five cuts."
+        },
+        {
+          "key": "parallel",
+          "name": "قصّات متوازية",
+          "brief": "Cuts that never cross."
+        },
+        {
+          "key": "fan",
+          "name": "قصّات متقاطعة",
+          "brief": "Cuts that cross one another often."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "fold-line",
+      "name": "وين الطية؟",
+      "description": "ورقة طويلة وعليها نقطتين. اللاعب يعلّم على المسطرة وين نطويها عشان النقطتين تنطبق، والمسطرة خط بين طرفي الورقة بلا أرقام.",
+      "playerSolve": "الطية في نص المسافة بين النقطتين.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "narrow",
+          "name": "النقطتين قريبات",
+          "brief": "A short gap."
+        },
+        {
+          "key": "wide",
+          "name": "النقطتين بعيدات",
+          "brief": "A long gap."
+        },
+        {
+          "key": "near",
+          "name": "في أول الورقة",
+          "brief": "Both marks near the start."
+        },
+        {
+          "key": "far",
+          "name": "في آخر الورقة",
+          "brief": "Both marks near the end."
+        },
+        {
+          "key": "left-heavy",
+          "name": "الطية يسار",
+          "brief": "The fold falls left of centre."
+        },
+        {
+          "key": "right-heavy",
+          "name": "الطية يمين",
+          "brief": "The fold falls right of centre."
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "balance-point",
+      "name": "وين يتزن؟",
+      "description": "لوح طويل وعليه صناديق أوزانها مكتوبة. اللاعب يعلّم وين يحط المسند عشان اللوح يتزن.",
+      "playerSolve": "الأثقل يسحب المسند ناحيته، وضعف الوزن يسحب ضعف السحب.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "two-equal",
+          "name": "وزنين متساويين",
+          "brief": "Two equal loads."
+        },
+        {
+          "key": "heavy-left",
+          "name": "الأثقل يسار",
+          "brief": "The left load is heavier."
+        },
+        {
+          "key": "heavy-right",
+          "name": "الأثقل يمين",
+          "brief": "The right load is heavier."
+        },
+        {
+          "key": "three-weights",
+          "name": "ثلاثة أوزان",
+          "brief": "Three loads on the plank."
+        },
+        {
+          "key": "big-and-small",
+          "name": "كبير وصغير",
+          "brief": "One load several times the other."
+        },
+        {
+          "key": "far-apart",
+          "name": "متباعدين",
+          "brief": "Loads near the two ends."
+        }
+      ],
+      "capacity": 120
+    }
+  ]
+}
+```

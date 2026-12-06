@@ -130,7 +130,7 @@ describe("Deduplication Findings Helper & Parser", () => {
     const parsed = parseDeduplicationMatch(finding);
     expect(parsed.category).toBe("proven_duplicate");
     expect(parsed.sourceType).toBe("canonical_ready");
-    expect(parsed.sourceLabelAr).toBe("محتوى جاهز معتمد (READY)");
+    expect(parsed.sourceLabelAr).toBe("محتوى جاهز معتمد");
     expect(parsed.referenceId).toBe("item-cairo");
     expect(parsed.reasonAr).toContain("تطابق تام في المهمة المعرفية والإجابة الصحيحة");
   });
@@ -145,7 +145,7 @@ describe("Deduplication Findings Helper & Parser", () => {
     const parsed = parseDeduplicationMatch(finding);
     expect(parsed.category).toBe("potential_overlap");
     expect(parsed.sourceType).toBe("cross_scope");
-    expect(parsed.sourceLabelAr).toBe("نطاق آخر (Cross-Scope Advisory)");
+    expect(parsed.sourceLabelAr).toBe("نطاق آخر");
     expect(parsed.referenceId).toBe("item-paris");
     expect(parsed.scopeKey).toBe("world-capitals");
   });
@@ -160,7 +160,7 @@ describe("Deduplication Findings Helper & Parser", () => {
     const parsed = parseDeduplicationMatch(finding);
     expect(parsed.category).toBe("proven_duplicate");
     expect(parsed.sourceType).toBe("current_batch");
-    expect(parsed.sourceLabelAr).toBe("الدفعة الحالية (In-Batch)");
+    expect(parsed.sourceLabelAr).toBe("الدفعة الحالية");
     expect(parsed.reasonAr).toContain("مرشح آخر في الدفعة الحالية");
   });
 

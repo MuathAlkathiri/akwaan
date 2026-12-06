@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const auth = vi.hoisted(() => ({
@@ -9,7 +10,7 @@ const auth = vi.hoisted(() => ({
 }));
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => (auth.isAdmin ? "/admin" : auth.pathname),
+  usePathname: () => auth.pathname,
 }));
 
 vi.mock("@/components/auth/auth-provider", () => ({
@@ -28,6 +29,15 @@ vi.mock("@/components/auth/auth-provider", () => ({
 
 import { Header } from "@/components/layout/header";
 
+function renderHeader(props: React.ComponentProps<typeof Header> = {}) {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    <QueryClientProvider client={client}>
+      <Header {...props} />
+    </QueryClientProvider>,
+  );
+}
+
 beforeEach(() => {
   auth.isAdmin = false;
   auth.isAuthenticated = true;
@@ -37,7 +47,7 @@ beforeEach(() => {
 
 describe("authenticated header controls", () => {
   it("shows no player identity while keeping logout available", () => {
-    render(<Header />);
+    renderHeader();
 
     expect(screen.queryByText("لاعب أكوان")).toBeNull();
     expect(screen.queryByText("مرحبًا بك")).toBeNull();
@@ -54,28 +64,31 @@ describe("authenticated header controls", () => {
 
   it("does not expose My Games to signed-out navigation", () => {
     auth.isAuthenticated = false;
-    render(<Header />);
+    renderHeader();
     expect(screen.queryByRole("link", { name: "مبارياتي" })).toBeNull();
   });
 
   it("keeps My Games out of the Match header HUD", () => {
-    render(<Header variant="match" hud={<span>النتيجة</span>} />);
+    renderHeader({ variant: "match", hud: <span>النتيجة</span> });
     expect(screen.getByText("النتيجة")).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "مبارياتي" })).toBeNull();
   });
 
-  it("preserves role-based admin navigation without exposing identity", () => {
+  it("gives an admin the site nav plus one link back to the admin", () => {
     auth.isAdmin = true;
-    render(<Header />);
+    renderHeader();
 
-    expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "لوحة التحكم" })).toHaveAttribute(
       "href",
       "/admin",
     );
-    expect(screen.getByRole("link", { name: "المستخدمين" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "الرئيسية" })).toHaveAttribute(
       "href",
-      "/admin/subscriptions",
+      "/",
     );
+    // The admin's own sections belong to the admin sidebar, not the website.
+    expect(screen.queryByRole("link", { name: "المستخدمين" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "محرّك المحتوى" })).toBeNull();
     expect(screen.queryByText("لاعب أكوان")).toBeNull();
     expect(screen.getByRole("button", { name: "خروج" })).toBeInTheDocument();
   });
@@ -83,7 +96,7 @@ describe("authenticated header controls", () => {
   it("hides the redundant login action on the login page", () => {
     auth.isAuthenticated = false;
     auth.pathname = "/login";
-    render(<Header merged />);
+    renderHeader({ merged: true });
 
     expect(screen.queryByRole("link", { name: "تسجيل الدخول" })).toBeNull();
     expect(

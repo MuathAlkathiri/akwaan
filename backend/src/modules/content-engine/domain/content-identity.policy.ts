@@ -392,6 +392,16 @@ export function extractSemanticTarget(
   }
 
   if (mode === ChallengeAnswerMode.CLOSEST) {
+    const reference = closestReferenceIdentity(input);
+    if (reference) {
+      return {
+        targetType: 'target_entity',
+        normalizedValue: reference,
+        rawValue: reference,
+        subject: effectiveSubject,
+        semanticFact,
+      };
+    }
     if (typeof answer?.correctValue === 'number') {
       return {
         targetType: 'numeric_value',
@@ -525,6 +535,42 @@ export function extractSemanticTarget(
 }
 
 /**
+ * What a voice-mimic or colour-hue مين أقرب item is about. Their numbers say
+ * nothing: every voice-mimic item targets 100 on 0..100 (D-129), and a hue
+ * is shared by any two red things. Without this, approving Hulk's ultimate
+ * made Groot's, The Thing's and Star-Lord's duplicates of it (staging batch
+ * 6b15b760, 2026-12-06).
+ */
+export function closestReferenceIdentity(
+  input: RawContentItemInput,
+): string | null {
+  const slider = (
+    input.mechanicPayload as
+      | {
+          closestSlider?: {
+            mode?: unknown;
+            characterOrSource?: unknown;
+            referenceTranscript?: unknown;
+          };
+        }
+      | undefined
+  )?.closestSlider;
+  if (!slider) return null;
+  if (slider.mode === 'voice-mimic') {
+    const parts = [slider.characterOrSource, slider.referenceTranscript]
+      .map((part) => (typeof part === 'string' ? normalizeAnswer(part) : ''))
+      .filter(Boolean);
+    return parts.length ? `voice:${parts.join('|')}` : null;
+  }
+  if (slider.mode === 'colour-hue') {
+    const target = /Colour target:\s*(.+)/.exec(input.metadata?.notes ?? '');
+    const part = target ? normalizeAnswer(target[1]) : '';
+    return part ? `colour:${part}` : null;
+  }
+  return null;
+}
+
+/**
  * Extract the MechanicPayloadIdentity.
  */
 export function extractMechanicPayloadIdentity(
@@ -595,9 +641,12 @@ export function extractMechanicPayloadIdentity(
       typeof answer?.acceptedTolerance === 'number'
         ? answer.acceptedTolerance
         : 0;
+    const reference = closestReferenceIdentity(input);
     return {
       answerMode: mode,
-      structureKey: `closest:${val}:${tol}`,
+      structureKey: reference
+        ? `closest:${reference}`
+        : `closest:${val}:${tol}`,
       numericSpec: { value: val, tolerance: tol },
       mediaSubjectKeys:
         mediaSubjectKeys.length > 0 ? mediaSubjectKeys : undefined,
@@ -631,20 +680,26 @@ export function extractMechanicPayloadIdentity(
   }
 
   if (mode === ChallengeAnswerMode.ODD_PIECE) {
+    // One photograph of a real vehicle with one part swapped in from another.
+    // Two puzzles are the same puzzle when the same part of the same vehicle
+    // was replaced from the same donor.
     const mech = input.mechanicPayload as
       | {
-          pieces?: Array<{ vehicleIdentity?: string; vehicleLabel?: string }>;
+          targetVehicleIdentity?: string;
+          intruderVehicleIdentity?: string;
+          intruderPartIdentity?: string;
         }
       | undefined;
-    const pieces = (mech?.pieces ?? [])
-      .map((p) => normalizeAnswer(p.vehicleIdentity || p.vehicleLabel || ''))
-      .filter(Boolean)
-      .sort();
+    const pieces = [
+      mech?.targetVehicleIdentity,
+      mech?.intruderVehicleIdentity,
+      mech?.intruderPartIdentity,
+    ].map((value) => normalizeAnswer(value ?? ''));
 
     return {
       answerMode: mode,
       structureKey: `odd_piece:${pieces.join('~')}`,
-      pieces,
+      pieces: pieces.filter(Boolean),
       mediaSubjectKeys:
         mediaSubjectKeys.length > 0 ? mediaSubjectKeys : undefined,
     };
@@ -725,6 +780,107 @@ export function extractContentIdentity(
  * 2. Cognitive Task
  * 3. Mechanic Payload
  */
+/** How the composer marks an item's `metadata.entityId`. */
+export const COMPOSED_ENTITY_PREFIX = 'composed:';
+
+/**
+ * How an item whose answer is a dataset record is marked
+ * (`domain/sourced-numbers.ts`): `composed:numbers:<scope>:<game>:<metric>:<subject>`.
+ */
+export const SOURCED_NUMBER_ENTITY_PREFIX = `${COMPOSED_ENTITY_PREFIX}numbers:`;
+
+/** Latin names as the sourced entity id spells them: «PCJ 600» → `pcj-600`. */
+export const sourcedSlug = (value: string): string =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const sourcedEntityOf = (identity: ContentIdentity): string | null => {
+  const entityId = identity.metadata?.entityId;
+  return typeof entityId === 'string' &&
+    entityId.startsWith(SOURCED_NUMBER_ENTITY_PREFIX)
+    ? entityId
+    : null;
+};
+
+/**
+ * How an FC card question is marked (`fc-card-question.service.ts`):
+ * `composed:fc:<angle>:<cardId>[:<stat or stars>]`.
+ */
+export const FC_CARD_ENTITY_PREFIX = `${COMPOSED_ENTITY_PREFIX}fc:`;
+
+const fcCardEntityOf = (identity: ContentIdentity): string | null => {
+  const entityId = identity.metadata?.entityId;
+  return typeof entityId === 'string' &&
+    entityId.startsWith(FC_CARD_ENTITY_PREFIX)
+    ? entityId
+    : null;
+};
+
+/** Every answer an item accepts, folded: its accepted forms and its target. */
+const answerForms = (identity: ContentIdentity): Set<string> =>
+  new Set(
+    [
+      ...(identity.semanticTarget.acceptedAnswers ?? []),
+      identity.semanticTarget.normalizedValue ?? '',
+    ]
+      .map((answer) => normalizeAnswer(answer))
+      .filter(Boolean),
+  );
+
+/** Whether an item's prompt names the subject of a sourced record. */
+const promptNamesSourcedSubject = (
+  identity: ContentIdentity,
+  sourcedEntityId: string,
+): boolean => {
+  const subject = sourcedEntityId.slice(sourcedEntityId.lastIndexOf(':') + 1);
+  if (!subject) return true;
+  const prompt =
+    (typeof identity.metadata?.rawPrompt === 'string'
+      ? identity.metadata.rawPrompt
+      : '') +
+    ' ' +
+    (identity.cognitiveTask?.normalizedStemPrompt ?? '');
+  return `-${sourcedSlug(prompt)}-`.includes(`-${subject}-`);
+};
+
+/** Words of a question that say what it is about: no short particles. */
+const questionWords = (identity: ContentIdentity): Set<string> =>
+  new Set(
+    (identity.cognitiveTask.normalizedStemPrompt ?? '')
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter((word) => word.length >= 3),
+  );
+
+/** Shared words, as a share of the shorter question, that make two alike. */
+const SHARED_WORDING_RATIO = 0.5;
+
+/**
+ * What two items without a resolvable target visibly share. `NONE` needs
+ * evidence on both sides — words to compare — so an item that cannot be read
+ * at all still goes to a person rather than being called distinct.
+ */
+function sharedEvidence(
+  a: ContentIdentity,
+  b: ContentIdentity,
+): 'ANSWER' | 'WORDING' | 'NONE' | 'UNREADABLE' {
+  const answers = (identity: ContentIdentity) =>
+    (identity.semanticTarget.acceptedAnswers ?? [])
+      .map((answer) => normalizeAnswer(answer))
+      .filter(Boolean);
+  const answersB = new Set(answers(b));
+  if (answers(a).some((answer) => answersB.has(answer))) return 'ANSWER';
+  const wordsA = questionWords(a);
+  const wordsB = questionWords(b);
+  if (wordsA.size < 3 || wordsB.size < 3) return 'UNREADABLE';
+  let shared = 0;
+  for (const word of wordsA) if (wordsB.has(word)) shared += 1;
+  return shared / Math.min(wordsA.size, wordsB.size) >= SHARED_WORDING_RATIO
+    ? 'WORDING'
+    : 'NONE';
+}
+
 export function compareContentIdentities(
   a: ContentIdentity,
   b: ContentIdentity,
@@ -797,6 +953,95 @@ export function compareContentIdentities(
     };
   }
 
+  // 1b. A number taken from a dataset record is that record. Twenty price
+  // questions written from one template ask about twenty records, and are
+  // twenty different questions; the same record twice is the same question,
+  // whatever the wording. Against an item written any other way, only one
+  // that names the record's subject can be asking the same thing.
+  const sourcedA = sourcedEntityOf(a);
+  const sourcedB = sourcedEntityOf(b);
+  if (sourcedA || sourcedB) {
+    const dimensions = {
+      semanticTarget: 'UNKNOWN' as const,
+      cognitiveTask:
+        a.cognitiveTask.taskType === b.cognitiveTask.taskType
+          ? ('MATCH' as const)
+          : ('MISMATCH' as const),
+      mechanicPayload: 'UNKNOWN' as const,
+    };
+    if (sourcedA && sourcedB) {
+      return sourcedA === sourcedB
+        ? {
+            result: 'DUPLICATE',
+            reasonCode: 'SAME_SOURCED_RECORD',
+            explanation:
+              'Both items take their answer from the same dataset record.',
+            dimensions,
+            isCrossScope,
+          }
+        : {
+            result: 'DISTINCT',
+            reasonCode: 'DISTINCT_SOURCED_RECORD',
+            explanation:
+              'Each item takes its answer from a different dataset record.',
+            dimensions,
+            isCrossScope,
+          };
+    }
+    const sourced = (sourcedA ?? sourcedB)!;
+    const other = sourcedA ? b : a;
+    if (!promptNamesSourcedSubject(other, sourced)) {
+      return {
+        result: 'DISTINCT',
+        reasonCode: 'DISTINCT_SOURCED_RECORD',
+        explanation:
+          'One item takes its answer from a dataset record whose subject the other item does not name.',
+        dimensions,
+        isCrossScope,
+      };
+    }
+  }
+
+  // 1c. An FC card question is the card the engine drew. Its prompt is two
+  // or three words («هالبطاقة لمين؟») over a picture, so its wording says
+  // nothing; read against a question with no resolvable target it was held
+  // as a possible repeat of three «اجمعوا نصفي الدليل» game-mode questions
+  // that share nothing with it (production job 6b157787…, owner 2026-12-06).
+  // The same drawing twice is the same question. Otherwise only a question
+  // with the same answer — the same player — can be asking the same thing,
+  // and that one goes on to the checks below.
+  const fcA = fcCardEntityOf(a);
+  const fcB = fcCardEntityOf(b);
+  if (fcA || fcB) {
+    const dimensions = {
+      semanticTarget: 'UNKNOWN' as const,
+      cognitiveTask:
+        a.cognitiveTask.taskType === b.cognitiveTask.taskType
+          ? ('MATCH' as const)
+          : ('MISMATCH' as const),
+      mechanicPayload: 'UNKNOWN' as const,
+    };
+    if (fcA && fcA === fcB)
+      return {
+        result: 'DUPLICATE',
+        reasonCode: 'SAME_FC_CARD_QUESTION',
+        explanation:
+          'Both items ask the same question of the same FC card drawn by the engine.',
+        dimensions,
+        isCrossScope,
+      };
+    const formsB = answerForms(b);
+    if (![...answerForms(a)].some((answer) => formsB.has(answer)))
+      return {
+        result: 'DISTINCT',
+        reasonCode: 'DISTINCT_FC_CARD',
+        explanation:
+          'One item is an FC card question and the two share no answer: a different card or a different question.',
+        dimensions,
+        isCrossScope,
+      };
+  }
+
   // 2. Missing or Ambiguous Information Checks
   const isTargetMissingA =
     a.semanticTarget.targetType === 'unspecified' ||
@@ -806,6 +1051,30 @@ export function compareContentIdentities(
     !b.semanticTarget.normalizedValue;
 
   if (isTargetMissingA || isTargetMissingB) {
+    // A missing target is a reason to look at what the two items do share,
+    // not a verdict. Flagging every pair made one published item with no
+    // resolvable target «similar» to every new question in its Scope: a
+    // question on the P90's magazine in Modern Warfare 2 was held as a
+    // possible repeat of three «اجمعوا نصفي الدليل» items about Nuketown,
+    // Black Ops and Captain Price (owner, 2026-12-05).
+    const evidence = sharedEvidence(a, b);
+    if (evidence === 'NONE') {
+      return {
+        result: 'DISTINCT',
+        reasonCode: 'NO_SHARED_EVIDENCE',
+        explanation:
+          'One item has no resolvable semantic target, and the two share neither an accepted answer nor the wording of their question.',
+        dimensions: {
+          semanticTarget: 'UNKNOWN',
+          cognitiveTask:
+            a.cognitiveTask.taskType === b.cognitiveTask.taskType
+              ? 'MATCH'
+              : 'MISMATCH',
+          mechanicPayload: 'UNKNOWN',
+        },
+        isCrossScope,
+      };
+    }
     return {
       result: 'POTENTIAL_OVERLAP',
       reasonCode: 'MISSING_SEMANTIC_TARGET',
@@ -968,6 +1237,30 @@ export function compareContentIdentities(
   };
 
   // 4. Decision Synthesis
+
+  // 4.0 Two different drawings by the engine are two different puzzles.
+  // A composed item is identified by its drawing: «أي دائرة خيطها يوصل
+  // للنجمة؟ — الحمراء» is asked of every thread picture whose red thread
+  // ends at the star, and each of them is traced afresh. Only the composer
+  // writes this prefix, so nothing else is exempted from the checks below.
+  const composedA = a.metadata?.entityId;
+  const composedB = b.metadata?.entityId;
+  if (
+    typeof composedA === 'string' &&
+    typeof composedB === 'string' &&
+    composedA.startsWith(COMPOSED_ENTITY_PREFIX) &&
+    composedB.startsWith(COMPOSED_ENTITY_PREFIX) &&
+    composedA !== composedB
+  ) {
+    return {
+      result: 'DISTINCT',
+      reasonCode: 'DISTINCT_COMPOSED_DRAWING',
+      explanation:
+        'Both items are drawn by the engine and their drawings differ; the same words over a different picture is a different puzzle.',
+      dimensions,
+      isCrossScope,
+    };
+  }
 
   // 4.1 Distinct Cognitive Tasks / Different Factual Relationships
   if (taskMatch === 'MISMATCH') {

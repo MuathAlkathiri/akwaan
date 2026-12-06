@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { SOCIAL_LINKS, type SocialPlatformId } from "@/lib/social";
 import { SUPPORT_EMAIL } from "@/lib/support";
 import { smoothScrollToHash } from "./header";
 
@@ -18,6 +19,7 @@ const QUICK_LINKS = [
   // real page is what a search engine can index and rank.
   { label: "العوالم", href: "/worlds" },
   { label: "كيف تلعب", href: "/how-to-play" },
+  { label: "الأسعار", href: "/shop" },
   { label: "الأسئلة الشائعة", href: "/faq" },
   { label: "مبارياتي", href: "/matches" },
 ];
@@ -54,7 +56,7 @@ export function Footer() {
           <div className="md:max-w-[17rem]">
             <div className="relative h-9 w-[6.4rem] sm:h-10 sm:w-28">
               <Image
-                src="/brand/akwaan-logo.png"
+                src="/brand/logo-header.svg"
                 alt="أكوان"
                 fill
                 sizes="(min-width: 640px) 112px, 102px"
@@ -62,11 +64,31 @@ export function Footer() {
               />
             </div>
             {/* Quieter than the mark, and broken where the sentence breaks. */}
-            <p className="mt-3 text-sm leading-7 text-[hsl(var(--brand-navy)/.6)]">
+            <p className="mt-3 text-small text-[hsl(var(--brand-navy)/.6)]">
               لعبة جماعية تجمع المعرفة،
               <br />
               التحدي والحماس.
             </p>
+            {SOCIAL_LINKS.length > 0 && (
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                {SOCIAL_LINKS.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`تابع أكوان على ${item.label} ${item.handle}`}
+                    className="inline-flex items-center gap-2 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3.5 py-1.5 text-small font-extrabold text-[hsl(var(--brand-navy))] shadow-[2px_3px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2"
+                  >
+                    <SocialIcon platform={item.id} />
+                    <span>{item.label}</span>
+                    <span dir="ltr" className="font-bold text-brand-slate">
+                      {item.handle}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* The two utility lists, kept together and set a touch lower than the
@@ -93,7 +115,7 @@ export function Footer() {
                 <a
                   href={`mailto:${SUPPORT_EMAIL}`}
                   dir="ltr"
-                  className="inline-block rounded-sm text-sm text-[hsl(var(--brand-navy)/.72)] transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2"
+                  className="inline-block rounded-sm text-small text-[hsl(var(--brand-navy)/.72)] max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2"
                 >
                   {SUPPORT_EMAIL}
                 </a>
@@ -102,7 +124,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-[hsl(var(--brand-navy)/.08)] pt-5 text-center text-sm text-muted-foreground">
+        <div className="mt-8 border-t border-[hsl(var(--brand-navy)/.08)] pt-5 text-center text-small text-muted-foreground">
           © 2026 أكوان. جميع الحقوق محفوظة.
         </div>
       </div>
@@ -124,11 +146,11 @@ function FooterNav({
     <nav aria-labelledby={id}>
       <h2
         id={id}
-        className="text-sm font-black text-[hsl(var(--brand-navy))]"
+        className="text-small font-black text-[hsl(var(--brand-navy))]"
       >
         {title}
       </h2>
-      <ul className="mt-3 list-none space-y-2.5">{children}</ul>
+      <ul className="mt-3 list-none space-y-2.5 max-lg:mt-1 max-lg:space-y-0">{children}</ul>
     </nav>
   );
 }
@@ -148,11 +170,26 @@ function FooterLink({
       onClick={(event) =>
         href.includes("#") ? smoothScrollToHash(event, href) : undefined
       }
-      className="inline-block rounded-sm text-sm text-[hsl(var(--brand-navy)/.72)] transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2"
+      className="inline-block rounded-sm text-small text-[hsl(var(--brand-navy)/.72)] max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2"
     >
       {children}
     </Link>
   );
+}
+
+function SocialIcon({ platform }: { platform: SocialPlatformId }) {
+  if (platform === "tiktok") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        className="size-3.5 shrink-0 fill-current"
+      >
+        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z" />
+      </svg>
+    );
+  }
+  return null;
 }
 
 /**

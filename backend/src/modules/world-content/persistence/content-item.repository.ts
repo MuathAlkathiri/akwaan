@@ -28,6 +28,15 @@ export class ContentItemRepository {
       .exec();
   }
 
+  /** Several items at once, for a caller that holds a list of ids. */
+  async findByIds(ids: readonly string[]): Promise<ContentItem[]> {
+    const valid = ids.filter((id) => Types.ObjectId.isValid(id));
+    if (!valid.length) return [];
+    return this.model
+      .find({ _id: { $in: valid.map((id) => new Types.ObjectId(id)) } })
+      .exec();
+  }
+
   findById(id: string, session?: ClientSession): Promise<ContentItem | null> {
     const query = this.model.findById(id);
     if (session) query.session(session);
@@ -49,7 +58,11 @@ export class ContentItemRepository {
     session?: ClientSession,
   ): Promise<ContentItem | null> {
     return this.model
-      .findByIdAndUpdate(id, data, { new: true, runValidators: true, ...(session ? { session } : {}) })
+      .findByIdAndUpdate(id, data, {
+        new: true,
+        runValidators: true,
+        ...(session ? { session } : {}),
+      })
       .exec();
   }
 
@@ -202,6 +215,53 @@ export class ContentItemRepository {
       { $group: { _id: '$compatibleChallengeTypeIds', count: { $sum: 1 } } },
     ]);
     return new Map(rows.map((row) => [String(row._id), row.count]));
+  }
+
+  /**
+   * Ready items per Scope *and* per challenge type.
+   *
+   * `readyCountsByScope` answers "can this Scope be played at all". It cannot
+   * answer the question an admin actually asks — «كم سؤالًا عند هذا التحدي في
+   * هذا السكوب؟» — because a Scope with forty ready items may hold none for
+   * one of its mechanics, and the board offers that position anyway.
+   *
+   * An item is counted for every challenge type it is compatible with: one
+   * item playable through two mechanics is a question for both, not half a
+   * question for each.
+   *
+   * Keyed `scopeId:challengeTypeId`, so one pass over the collection answers
+   * a whole World.
+   */
+  async readyCountsByScopeAndChallenge(
+    worldId: string,
+  ): Promise<Map<string, number>> {
+    const rows = await this.model.aggregate<{
+      _id: { scopeId: Types.ObjectId; challengeTypeId: Types.ObjectId };
+      ready: number;
+    }>([
+      {
+        $match: {
+          worldId: new Types.ObjectId(worldId),
+          status: ContentItemStatus.READY,
+        },
+      },
+      { $unwind: '$compatibleChallengeTypeIds' },
+      {
+        $group: {
+          _id: {
+            scopeId: '$scopeId',
+            challengeTypeId: '$compatibleChallengeTypeIds',
+          },
+          ready: { $sum: 1 },
+        },
+      },
+    ]);
+    return new Map(
+      rows.map((row) => [
+        `${String(row._id.scopeId)}:${String(row._id.challengeTypeId)}`,
+        row.ready,
+      ]),
+    );
   }
 
   async readyCountsByScope(worldId: string): Promise<Map<string, number>> {

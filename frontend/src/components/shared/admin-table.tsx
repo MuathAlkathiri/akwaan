@@ -1,13 +1,6 @@
 import type { ReactNode } from "react";
 
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 
 interface AdminTableColumn<Row> {
   key: string;
@@ -21,39 +14,77 @@ interface AdminTableProps<Row> {
   columns: Array<AdminTableColumn<Row>>;
   getRowKey: (row: Row) => string;
   caption?: string;
+  /** Shown in place of the rows when there are none. */
+  empty?: ReactNode;
+  className?: string;
 }
 
+/**
+ * The admin's one table: small grey column heads, rows divided by a quiet
+ * lavender line, no zebra and no outer chrome of its own — it sits inside an
+ * `AdminCard`, which supplies the navy frame. Wide tables scroll sideways
+ * inside the card instead of pushing the page.
+ */
 export function AdminTable<Row>({
   rows,
   columns,
   getRowKey,
   caption,
+  empty,
+  className,
 }: AdminTableProps<Row>) {
   return (
-    <div className="overflow-hidden rounded-lg border">
-      <Table>
+    // `relative` keeps absolutely positioned content (a visually hidden column
+    // label, say) inside the scroller; without it that content escapes the
+    // clip and widens the whole page on a phone.
+    <div className={cn("relative w-full overflow-x-auto", className)}>
+      <table className="w-full border-collapse text-brand-navy">
         {caption && <caption className="sr-only">{caption}</caption>}
-        <TableHeader>
-          <TableRow>
+        <thead>
+          <tr>
             {columns.map((column) => (
-              <TableHead key={column.key} className={column.className}>
+              <th
+                key={column.key}
+                scope="col"
+                className={cn(
+                  "whitespace-nowrap px-2.5 py-3 text-start text-caption font-semibold text-brand-slate xl:px-3.5",
+                  column.className,
+                )}
+              >
                 {column.header}
-              </TableHead>
+              </th>
             ))}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {rows.map((row) => (
-            <TableRow key={getRowKey(row)}>
-              {columns.map((column) => (
-                <TableCell key={column.key} className={column.className}>
-                  {column.cell(row)}
-                </TableCell>
-              ))}
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.length === 0 && empty ? (
+            <tr>
+              <td
+                colSpan={columns.length}
+                className="border-t border-brand-mist px-3.5 py-8 text-center text-body text-brand-slate"
+              >
+                {empty}
+              </td>
+            </tr>
+          ) : (
+            rows.map((row) => (
+              <tr key={getRowKey(row)}>
+                {columns.map((column) => (
+                  <td
+                    key={column.key}
+                    className={cn(
+                      "border-t border-brand-mist px-2.5 py-3 align-middle text-body xl:px-3.5",
+                      column.className,
+                    )}
+                  >
+                    {column.cell(row)}
+                  </td>
+                ))}
+              </tr>
+            ))
+          )}
+        </tbody>
+      </table>
     </div>
   );
 }

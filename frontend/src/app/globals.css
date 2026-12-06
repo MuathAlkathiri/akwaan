@@ -6,6 +6,30 @@
 @tailwind utilities;
 
 @layer components {
+  /*
+   * Forms inside the admin side drawer (HQ-70). The world-management forms
+   * still use the shared shadcn fields; inside the drawer they take the admin
+   * field look — navy 2px frame, 46px tall, 10px radius — without each form
+   * being rewritten. Scoped to `.admin-form`, so nothing outside changes.
+   */
+  .admin-form [data-slot="input"]:not([type="checkbox"]):not([type="file"]),
+  .admin-form [data-slot="textarea"],
+  .admin-form [data-slot="select-trigger"] {
+    min-height: 46px;
+    border-width: 2px;
+    border-color: hsl(var(--brand-navy));
+    border-radius: 10px;
+    background-color: #fff;
+    font-size: 1rem; /* `text-body`: admin 15px mapped to body like the rest of admin */
+    box-shadow: none;
+  }
+  .admin-form [data-slot="select-trigger"] {
+    width: 100%;
+  }
+  .admin-form label {
+    font-weight: 700;
+  }
+
   /* ---- World portal soft glow ------------------------------------------- */
   .akwaan-portal::before {
     content: "";
@@ -68,6 +92,26 @@
   transition:
     box-shadow 160ms ease,
     transform 160ms ease;
+}
+
+/* «تذكّر اللون»: the track is the colour wheel laid flat and the thumb wears
+   the colour it is standing on, so the control is its own legend. */
+.closest-slider--colour::-webkit-slider-runnable-track {
+  background: var(--closest-track);
+}
+.closest-slider--colour::-webkit-slider-thumb {
+  border-color: #ffffff;
+  background: var(--closest-thumb);
+}
+.closest-slider--colour::-moz-range-track {
+  background: var(--closest-track);
+}
+.closest-slider--colour::-moz-range-progress {
+  background: transparent;
+}
+.closest-slider--colour::-moz-range-thumb {
+  border-color: #ffffff;
+  background: var(--closest-thumb);
 }
 
 .closest-slider:focus-visible {
@@ -133,16 +177,18 @@
 @layer base {
   :root {
     /* ── Brand identity ────────────────────────────────────────────────── */
-    --brand-navy: 239 40% 17%;
-    --brand-purple: 247 100% 71%;
+    --brand-navy: 247 44% 16%;
+    --brand-purple: 254 58% 61%;
     --brand-cyan: 188 49% 54%;
     /* Reserved: timer, system chrome, brand. Never a team colour, and no team
        colour may sit within 40° of it. */
     --brand-gold: 40 57% 63%;
 
     /* ── Surfaces ───────────────────────────────────────────────────────── */
-    /* Warm off-white: the room the whole product sits in. */
-    --background: 43 38% 95%;
+    /* The room the whole product sits in. Plain white since the 2026 identity:
+       the warmth is carried by the sticker style — thick navy outlines and hard
+       unblurred shadows — and a tinted room muddied them. */
+    --background: 0 0% 100%;
     --foreground: var(--brand-navy);
     /* Elevated: cards, panels, anything that lifts off the room. */
     --card: 40 45% 99%;
@@ -177,9 +223,12 @@
        Applying either to anything that outlives the reveal is the defect these
        tokens exist to make visible; `src/test/semantic-colour-scope.test.ts`
        enforces that on the player-facing Match surfaces.                        */
-    --sem-success: 160 69% 29%;
-    --sem-error: 351 63% 38%;
-    --sem-reveal-foreground: 40 45% 99%;
+    --sem-success: 153 59% 61%; /* mint  #5FD6A0 */
+    --sem-error: 6 100% 71%; /* coral #FF7B6B */
+    /* Navy, like the text on gold: right and wrong are worn as stickers — a
+       vivid fill, a navy border, navy text. Never as coloured text, never as a
+       thin coloured outline, never with white text (identity rule, 2026-11-26). */
+    --sem-reveal-foreground: 247 44% 16%; /* the brand navy, written out */
 
     /* ── Status ─────────────────────────────────────────────────────────────
        Form and admin status, aliased to the reserved colours rather than holding
@@ -189,7 +238,8 @@
     --destructive-foreground: var(--sem-reveal-foreground);
     --success: var(--sem-success);
     --success-foreground: var(--sem-reveal-foreground);
-    --success-subtle: 160 45% 93%;
+    --success-subtle: 150 62% 92%; /* mint tint  #DDF7EA */
+    --destructive-subtle: 9 100% 94%; /* coral tint #FFE4DF */
     --warning: 33 88% 42%;
     --warning-foreground: 40 45% 99%;
     --warning-subtle: 38 85% 92%;
@@ -220,17 +270,17 @@
        colour is its name, so nothing has to be remembered. Every value here is
        pinned against `src/lib/team-palette.ts` by
        `src/test/team-palette.test.ts`.                                          */
-    --team-1-base: 226 72% 50%;
-    --team-1-on-light: 226 72% 44%;
-    --team-1-on-dark: 226 72% 66%;
+    --team-1-base: 224 100% 56%;
+    --team-1-on-light: 224 100% 45%;
+    --team-1-on-dark: 224 100% 70%;
     --team-1-tint: hsl(var(--team-1-base) / 0.12);
     --team-1-text: var(--team-1-on-light);
     --team-1-fill: var(--team-1-on-light);
     --team-1-fill-foreground: 40 45% 99%;
 
-    --team-2-base: 358 72% 58%;
-    --team-2-on-light: 358 72% 42%;
-    --team-2-on-dark: 358 72% 60%;
+    --team-2-base: 332 91% 46%;
+    --team-2-on-light: 332 91% 40%;
+    --team-2-on-dark: 332 91% 66%;
     --team-2-tint: hsl(var(--team-2-base) / 0.12);
     --team-2-text: var(--team-2-on-light);
     --team-2-fill: var(--team-2-on-light);
@@ -391,6 +441,13 @@
   }
 }
 
+/* «المرحلة»: one small hop per station, so the room can count the steps. */
+@keyframes marhala-hop {
+  0% { transform: translateY(0); }
+  45% { transform: translateY(-34%); }
+  100% { transform: translateY(0); }
+}
+
 @keyframes akwaan-shake {
   0%,
   100% {
@@ -471,14 +528,17 @@
    * re-inventing a border/shadow/radius trio each time.
    */
   .surface-card {
-    @apply rounded-[var(--radius)] border border-border bg-card text-card-foreground shadow-[0_1px_2px_hsl(var(--foreground)/0.04),0_8px_24px_-16px_hsl(var(--foreground)/0.18)];
+    /* The sticker: a navy outline and a hard, unblurred shadow. Every game
+       surface is this card, so the identity is set here once. */
+    @apply rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper text-card-foreground shadow-[5px_6px_0_hsl(var(--brand-navy))];
   }
 
   /* The global toast: a small floating notification, sized to its content rather
      than a fixed banner width, with tight padding, a thin warm-gold hairline and a
      soft light shadow. Surface/text/radius come from the Sonner CSS vars set in
      `ui/sonner.tsx`; this only tightens the shape. An error keeps the same light
-     surface but takes a red hairline so it is never read as a success. */
+     surface shape but sits on the coral tint with a navy line, so it is never
+     read as a success. */
   .cn-toast {
     width: fit-content;
     max-width: min(88vw, 22rem);
@@ -489,7 +549,8 @@
     box-shadow: 0 8px 24px -16px hsl(var(--brand-navy) / 0.22);
   }
   .cn-toast[data-type="error"] {
-    border-color: hsl(var(--sem-error) / 0.5);
+    background: hsl(var(--destructive-subtle));
+    border-color: hsl(var(--brand-navy));
   }
 
   .preflight-secondary-surface {
@@ -520,6 +581,19 @@
     flex-direction: column;
     justify-content: center;
   }
+  /* From \`md\` up the Match owns the viewport and \`FitStage\` sizes the stage
+     to it, so the stage fills the region it is given instead of measuring
+     itself against the viewport. A viewport-sized minimum there made every
+     stage exactly as tall as the screen, which is to say it never had room to
+     grow and was a few pixels from overflowing. It never shrinks below its
+     content, so a stage too tall for the region overflows where FitStage can
+     see it. */
+  @media (min-width: 768px) {
+    .stage-center {
+      min-height: 0;
+      flex: 1 0 auto;
+    }
+  }
 
   /* Tabular, LTR-locked numerals: Arabic UI, Western digits for scores. */
   .akwaan-numeral {
@@ -538,7 +612,7 @@
   }
 }
 .akwaan-orbit {
-  animation: akwaan-orbit 3.4s linear infinite;
+  animation: akwaan-orbit 2.4s linear infinite;
 }
 .akwaan-orbit-reverse {
   animation: akwaan-orbit 5s linear infinite reverse;
@@ -583,25 +657,59 @@
    it gives height back, because mechanics such as المرحلة are sized to keep
    their whole board on a 1280×720 screen and a taller header pushed it down. */
 .akwaan-stage-countdown {
-  height: 4rem;
+  width: 8.5rem;
+  height: 8.5rem;
+  border-width: 9px;
+  border-style: solid;
+  box-shadow: 6px 7px 0 hsl(var(--brand-navy));
 }
 .akwaan-stage-countdown-digits {
-  font-size: 2.25rem;
+  /* Outside the type scale on purpose: the digits are sized to the box above,
+     which steps by height as well as width. A fluid `numeral` would not fit it. */
+  font-size: 3.5rem;
 }
 @media (min-width: 1024px) {
   .akwaan-stage-countdown {
-    height: 4.5rem;
+    width: 12rem;
+    height: 12rem;
+    border-width: 13px;
+    box-shadow: 8px 9px 0 hsl(var(--brand-navy));
+  }
+  .akwaan-stage-countdown-digits {
+    font-size: 5.25rem;
+  }
+}
+@media (max-height: 800px) {
+  .akwaan-stage-countdown {
+    width: 7.5rem;
+    height: 7.5rem;
+    border-width: 8px;
+    box-shadow: 5px 6px 0 hsl(var(--brand-navy));
   }
   .akwaan-stage-countdown-digits {
     font-size: 3rem;
   }
 }
-@media (max-height: 800px) {
-  .akwaan-stage-countdown {
-    height: 3rem;
+
+/* The same face beside a board or a panel, where it cannot have the card. */
+.akwaan-stage-countdown.akwaan-stage-countdown-md {
+  width: 6.5rem;
+  height: 6.5rem;
+  border-width: 7px;
+  box-shadow: 4px 5px 0 hsl(var(--brand-navy));
+}
+.akwaan-stage-countdown-md .akwaan-stage-countdown-digits {
+  font-size: 2.5rem;
+}
+@media (min-width: 1280px) and (min-height: 801px) {
+  .akwaan-stage-countdown.akwaan-stage-countdown-md {
+    width: 9rem;
+    height: 9rem;
+    border-width: 10px;
+    box-shadow: 6px 7px 0 hsl(var(--brand-navy));
   }
-  .akwaan-stage-countdown-digits {
-    font-size: 2rem;
+  .akwaan-stage-countdown-md .akwaan-stage-countdown-digits {
+    font-size: 3.75rem;
   }
 }
 
@@ -619,7 +727,98 @@
   animation: akwaan-countdown-beat 1s ease-out infinite;
 }
 
+/* The per-question reveal card. Plain classes, like the other akwaan motion,
+   named after the utilities the card uses. Under reduced motion every variant
+   collapses to the same plain fade, so the card still arrives but never moves. */
+@keyframes reveal-pop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes reveal-shake {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  45%,
+  75% {
+    transform: translateX(-7px);
+    opacity: 1;
+  }
+  30%,
+  60%,
+  90% {
+    transform: translateX(7px);
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes reveal-burst {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--burst-angle, 0deg))
+      translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--burst-angle, 0deg))
+      translateY(-120px) scale(0.3);
+    opacity: 0;
+  }
+}
+.animate-reveal-pop {
+  animation: reveal-pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.animate-reveal-shake {
+  animation: reveal-shake 0.55s ease-out both;
+}
+.animate-reveal-fade {
+  animation: reveal-fade 0.3s ease-out both;
+}
+.animate-reveal-burst {
+  animation: reveal-burst 0.9s ease-out 0.25s both;
+}
 @media (prefers-reduced-motion: reduce) {
+  .animate-reveal-pop,
+  .animate-reveal-shake,
+  .animate-reveal-fade {
+    animation: reveal-fade 0.3s ease-out both;
+  }
+  .animate-reveal-burst {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .akwaan-bob,
+  .akwaan-dot,
+  .akwaan-orbit-open,
+  .akwaan-orbit-close,
+  .akwaan-orbit-world-in,
+  .akwaan-orbit-world-out,
+  .akwaan-orbit-fade-in,
+  .akwaan-orbit-fade-out,
+  .akwaan-float-x,
+  .akwaan-float-y {
+    animation: none;
+  }
   .akwaan-countdown-beat,
   .akwaan-rise,
   .akwaan-pop,
@@ -674,4 +873,152 @@ html[dir="rtl"] {
 
 html[dir="ltr"] {
   direction: ltr;
+}
+
+/* The loader's planet bobbing, and its three waiting dots. */
+@keyframes akwaan-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.akwaan-bob {
+  animation: akwaan-bob 2.2s ease-in-out infinite;
+}
+@keyframes akwaan-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+.akwaan-dot {
+  animation: akwaan-dot 1.2s ease-in-out infinite;
+}
+
+/* The Scope orbit. Opening: each capsule flies out of the World with a short
+   turn, its start point being its own way back to the centre, set per capsule
+   as --orbit-from-x/y. Closing plays it in reverse, faster. The World disc
+   pops in and shrinks away; the ring and the backdrop fade. All of it is
+   stilled by the reduced-motion block above. */
+@keyframes akwaan-orbit-open {
+  from {
+    transform: translate(var(--orbit-from-x, 0), var(--orbit-from-y, 0))
+      scale(0) rotate(-70deg);
+  }
+  70% {
+    transform: scale(1.06) rotate(4deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes akwaan-orbit-close {
+  to {
+    transform: translate(var(--orbit-from-x, 0), var(--orbit-from-y, 0))
+      scale(0) rotate(-70deg);
+    opacity: 0;
+  }
+}
+
+@keyframes akwaan-orbit-world-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes akwaan-orbit-world-out {
+  to {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes akwaan-orbit-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes akwaan-orbit-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* A Scope capsule floating about its place on the orbit: x and y swing a
+   quarter-cycle apart, which traces a small upright circle (3 × 2 px). Each
+   capsule sets its own --float-half and --float-delay so none move in step.
+   Held still under the pointer or with focus; off under reduced motion. */
+@keyframes akwaan-float-x {
+  from {
+    transform: translateX(-3px);
+  }
+  to {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes akwaan-float-y {
+  from {
+    transform: translateY(-2px);
+  }
+  to {
+    transform: translateY(2px);
+  }
+}
+
+/* Played only where motion is welcome. Placed after the shared reduced-motion
+   block, so these must not apply under reduced motion at all rather than
+   rely on that block to switch them off. */
+@media (prefers-reduced-motion: no-preference) {
+  .akwaan-orbit-open {
+    animation: akwaan-orbit-open 800ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  }
+
+  .akwaan-orbit-close {
+    animation: akwaan-orbit-close 320ms cubic-bezier(0.5, 0, 0.75, 0) both;
+  }
+
+  .akwaan-orbit-world-in {
+    animation: akwaan-orbit-world-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .akwaan-orbit-world-out {
+    animation: akwaan-orbit-world-out 320ms ease-in both;
+  }
+
+  .akwaan-orbit-fade-in {
+    animation: akwaan-orbit-fade-in 300ms ease-out both;
+  }
+
+  .akwaan-orbit-fade-out {
+    animation: akwaan-orbit-fade-out 320ms ease-in both;
+  }
+
+  .akwaan-float-x {
+    animation: akwaan-float-x var(--float-half, 3.8s) ease-in-out
+      var(--float-delay, 0s) infinite alternate;
+  }
+
+  .akwaan-float-y {
+    animation: akwaan-float-y var(--float-half, 3.8s) ease-in-out
+      calc(var(--float-delay, 0s) - var(--float-half, 3.8s) / 2) infinite
+      alternate;
+  }
+}
+
+.akwaan-float-slot:hover .akwaan-float-x,
+.akwaan-float-slot:hover .akwaan-float-y,
+.akwaan-float-slot:focus-within .akwaan-float-x,
+.akwaan-float-slot:focus-within .akwaan-float-y {
+  animation-play-state: paused;
 }

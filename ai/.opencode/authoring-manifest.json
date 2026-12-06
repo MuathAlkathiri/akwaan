@@ -241,9 +241,11 @@
         "fifa",
         "god-of-war",
         "gta",
+        "marvel-rivals",
         "minecraft",
         "overwatch",
-        "resident-evil"
+        "resident-evil",
+        "valorant"
       ]
     },
     "world": {
@@ -629,17 +631,23 @@
       "knowledgePath": "ai/.opencode/skills/worlds/video-games/scopes/fifa/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/video-games/scopes/fifa/EXEMPLARS.md"
     },
+    "video-games/god-of-war": {
+      "world": "video-games",
+      "scopePath": "ai/.opencode/skills/worlds/video-games/scopes/god-of-war/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/video-games/scopes/god-of-war/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/video-games/scopes/god-of-war/EXEMPLARS.md"
+    },
     "video-games/gta": {
       "world": "video-games",
       "scopePath": "ai/.opencode/skills/worlds/video-games/scopes/gta/SCOPE.md",
       "knowledgePath": "ai/.opencode/skills/worlds/video-games/scopes/gta/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/video-games/scopes/gta/EXEMPLARS.md"
     },
-    "video-games/overwatch": {
+    "video-games/marvel-rivals": {
       "world": "video-games",
-      "scopePath": "ai/.opencode/skills/worlds/video-games/scopes/overwatch/SCOPE.md",
-      "knowledgePath": "ai/.opencode/skills/worlds/video-games/scopes/overwatch/KNOWLEDGE.md",
-      "exemplarsPath": "ai/.opencode/skills/worlds/video-games/scopes/overwatch/EXEMPLARS.md"
+      "scopePath": "ai/.opencode/skills/worlds/video-games/scopes/marvel-rivals/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/video-games/scopes/marvel-rivals/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/video-games/scopes/marvel-rivals/EXEMPLARS.md"
     },
     "video-games/minecraft": {
       "world": "video-games",
@@ -647,17 +655,23 @@
       "knowledgePath": "ai/.opencode/skills/worlds/video-games/scopes/minecraft/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/video-games/scopes/minecraft/EXEMPLARS.md"
     },
-    "video-games/god-of-war": {
+    "video-games/overwatch": {
       "world": "video-games",
-      "scopePath": "ai/.opencode/skills/worlds/video-games/scopes/god-of-war/SCOPE.md",
-      "knowledgePath": "ai/.opencode/skills/worlds/video-games/scopes/god-of-war/KNOWLEDGE.md",
-      "exemplarsPath": "ai/.opencode/skills/worlds/video-games/scopes/god-of-war/EXEMPLARS.md"
+      "scopePath": "ai/.opencode/skills/worlds/video-games/scopes/overwatch/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/video-games/scopes/overwatch/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/video-games/scopes/overwatch/EXEMPLARS.md"
     },
     "video-games/resident-evil": {
       "world": "video-games",
       "scopePath": "ai/.opencode/skills/worlds/video-games/scopes/resident-evil/SCOPE.md",
       "knowledgePath": "ai/.opencode/skills/worlds/video-games/scopes/resident-evil/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/video-games/scopes/resident-evil/EXEMPLARS.md"
+    },
+    "video-games/valorant": {
+      "world": "video-games",
+      "scopePath": "ai/.opencode/skills/worlds/video-games/scopes/valorant/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/video-games/scopes/valorant/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/video-games/scopes/valorant/EXEMPLARS.md"
     },
     "world/cities-landmarks": {
       "world": "world",

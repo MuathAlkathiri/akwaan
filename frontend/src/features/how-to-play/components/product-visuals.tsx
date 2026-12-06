@@ -5,7 +5,7 @@ import { challengeIcon } from "@/features/live-game-session/match/challenge-iden
 import { slotStatusLabels } from "@/features/live-game-session/match/presentation";
 import { COMBO_CHALLENGE_NAME } from "@/features/live-game-session/match/combo.presentation";
 import { ODD_PIECE_CHALLENGE_NAME } from "@/features/live-game-session/match/odd-piece.presentation";
-import { RAKKIBHA_CHALLENGE_NAME } from "@/features/live-game-session/match/rakkibha.presentation";
+import { EKSHIFNI_CHALLENGE_NAME } from "@/features/live-game-session/match/ekshifni.presentation";
 
 /**
  * The product shots the walkthrough is built from.
@@ -35,7 +35,7 @@ const BOARD = [
   // `world-signature.ts` already gives the top-5 mechanic, kept identical here.
   { key: "top-5", name: "أفضل 5", status: "completed" as const },
   { key: "combo", name: COMBO_CHALLENGE_NAME, status: "in_progress" as const },
-  { key: "rakkibha", name: RAKKIBHA_CHALLENGE_NAME, status: "available" as const },
+  { key: "ekshifni", name: EKSHIFNI_CHALLENGE_NAME, status: "available" as const },
   { key: "odd-piece", name: ODD_PIECE_CHALLENGE_NAME, status: "unavailable" as const },
 ] as const;
 
@@ -143,7 +143,7 @@ export function BoardPreview({
               <span className="min-w-0 flex-1">
                 <span
                   className={cn(
-                    "block truncate font-black leading-tight",
+                    "block truncate font-black leading-heading",
                     compact ? "text-[0.5rem]" : "text-[0.6rem] sm:text-[0.68rem]",
                     locked ? "text-disabled-foreground" : "text-foreground",
                   )}
@@ -151,7 +151,7 @@ export function BoardPreview({
                   {name}
                 </span>
                 {!compact && (
-                  <span className="block truncate text-[0.5rem] font-bold leading-tight text-muted-foreground sm:text-[0.55rem]">
+                  <span className="block truncate text-[0.5rem] font-bold leading-heading text-muted-foreground sm:text-[0.55rem]">
                     {slotStatusLabels[status]}
                   </span>
                 )}
@@ -191,7 +191,7 @@ export function PhoneScreen({ slot }: { slot: "1" | "2" }) {
           {slot === "1" ? "الفريق الأول" : "الفريق الثاني"}
         </span>
       </span>
-      <span className="w-full rounded-md border border-border bg-background px-1 py-1.5 text-center text-[0.4rem] font-bold leading-tight text-muted-foreground">
+      <span className="w-full rounded-md border border-border bg-background px-1 py-1.5 text-center text-[0.4rem] font-bold leading-heading text-muted-foreground">
         جوالك جاهز
       </span>
       <span className="h-1 w-2/3 rounded-full bg-[hsl(var(--brand-navy)/.08)]" />

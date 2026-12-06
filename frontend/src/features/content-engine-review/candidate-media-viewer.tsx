@@ -28,11 +28,23 @@ const NOT_RECORDED = "غير مسجّل";
  * the viewport; "actual size" shows it pixel for pixel in a scrollable frame.
  * Both keep the native aspect ratio — nothing is cropped or stretched.
  */
-export function MediaPreview({ url }: { url: string }) {
+export function MediaPreview({ url, mediaType = "image" }: { url: string; mediaType?: "image" | "audio" }) {
   const [open, setOpen] = useState(false);
   const [actualSize, setActualSize] = useState(false);
   const [natural, setNatural] = useState<{ width: number; height: number } | null>(null);
   const src = getMediaUrl(url);
+
+  if (mediaType === "audio") {
+    return (
+      <audio
+        controls
+        preload="none"
+        src={src}
+        aria-label="معاينة صوت المرشح"
+        data-testid="media-slot-audio-preview"
+      />
+    );
+  }
 
   return (
     <>
@@ -51,7 +63,7 @@ export function MediaPreview({ url }: { url: string }) {
           className="max-h-48 max-w-xs object-contain"
           data-testid="media-slot-preview"
         />
-        <span className="absolute bottom-1 start-1 rounded bg-background/80 px-1.5 py-0.5 text-[11px]">
+        <span className="absolute bottom-1 start-1 rounded bg-background/80 px-1.5 py-0.5 text-caption">
           تكبير
         </span>
       </button>
@@ -232,7 +244,7 @@ function eventDetail(event: CandidateMediaEvent): string {
 export function MediaEventHistory({ events }: { events: CandidateMediaEvent[] }) {
   if (!events.length) {
     return (
-      <p className="text-xs text-muted-foreground" data-testid="media-events-empty">
+      <p className="text-caption text-muted-foreground" data-testid="media-events-empty">
         لا يوجد سجل وسائط بعد.
       </p>
     );
@@ -241,7 +253,7 @@ export function MediaEventHistory({ events }: { events: CandidateMediaEvent[] })
     (a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt),
   );
   return (
-    <details className="rounded-md border p-2 text-sm" data-testid="media-events">
+    <details className="rounded-md border p-2 text-small" data-testid="media-events">
       <summary className="cursor-pointer font-medium">
         سجل الوسائط ({events.length})
       </summary>
@@ -249,7 +261,7 @@ export function MediaEventHistory({ events }: { events: CandidateMediaEvent[] })
         {ordered.map((event, index) => (
           <li
             key={`${event.occurredAt}-${index}`}
-            className="text-xs"
+            className="text-caption"
             data-testid="media-event"
           >
             <span className="font-medium">{EVENT_LABELS[event.action] ?? event.action}</span>

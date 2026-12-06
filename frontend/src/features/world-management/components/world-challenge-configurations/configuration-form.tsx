@@ -1,9 +1,9 @@
 "use client";
 
+import { EntityFormSubmit, useEntityFormId } from "../shared/entity-form-dialog";
 import { useEffect, useMemo, useState } from "react";
 import { Info } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import {
@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 
 import {
   useChallengeTypes,
@@ -23,12 +24,16 @@ import {
   useWorldContentMetadata,
 } from "../../hooks/use-world-content";
 import { useEntityFormSubmit } from "../../hooks/use-entity-form-submit";
-import { buildConfigurationPayload } from "../../services/world-content-forms";
+import {
+  buildConfigurationPayload,
+  offeredToAuthors,
+} from "../../services/world-content-forms";
 import { FormIssueList } from "../shared";
 import {
   ANSWER_MODE_LABEL,
   FAMILY_LABEL,
   SLOT_KEY_LABEL,
+  worldChallengeConfigurationName,
 } from "../../utils/world-content.labels";
 import type {
   ChallengeType,
@@ -56,6 +61,7 @@ export function ConfigurationForm({
   defaultSlotKey,
   onSuccess,
 }: ConfigurationFormProps) {
+  const formId = useEntityFormId();
   const { data: challengeTypes = [], isLoading: loadingChallengeTypes } =
     useChallengeTypes();
   const { data: metadata } = useWorldContentMetadata();
@@ -91,7 +97,11 @@ export function ConfigurationForm({
   const selectable = challengeTypes.filter(
     (challengeType) =>
       challengeType.status === "active" &&
-      !assignedChallengeTypeIds.has(challengeType.id),
+      !assignedChallengeTypeIds.has(challengeType.id) &&
+      offeredToAuthors(
+        challengeType,
+        configuration ? [configuration.challengeTypeId] : [],
+      ),
   );
   const occupiedSlots = useMemo(
     () => new Set(otherConfigurations.map((entry) => entry.slotKey)),
@@ -138,36 +148,52 @@ export function ConfigurationForm({
   };
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form id={formId} onSubmit={onSubmit} className="space-y-4">
       <div>
-        <label className="mb-2 block text-sm font-medium">
+        <label className="mb-2 block text-small font-medium">
           <span className="akwaan-numeral">1</span>. الموضع
         </label>
-        <Select
-          value={slotKey}
-          onValueChange={(value: string) =>
-            setSlotKey(value as WorldChallengeSlotKey)
-          }
+        {/* Four buttons, not a dropdown: a taken slot shows what holds it and
+            cannot be picked, so the board's shape is visible while choosing. */}
+        <div
+          role="group"
+          aria-label="الموضع في اللوحة"
+          className="grid grid-cols-2 gap-2 sm:grid-cols-4"
         >
-          <SelectTrigger aria-label="الموضع في اللوحة">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {selectableSlots.map((slot) => (
-              <SelectItem key={slot.key} value={slot.key}>
+          {slots.map((slot) => {
+            const holder = otherConfigurations.find((entry) => entry.slotKey === slot.key);
+            const chosen = slotKey === slot.key;
+            return (
+              <button
+                key={slot.key}
+                type="button"
+                aria-pressed={chosen}
+                disabled={Boolean(holder)}
+                onClick={() => setSlotKey(slot.key)}
+                className={cn(
+                  "flex min-h-[46px] flex-col items-center justify-center rounded-[10px] border-2 border-brand-navy px-2 py-1.5 text-body font-bold text-brand-navy",
+                  chosen ? "bg-brand-gold" : "bg-white hover:bg-brand-lavender",
+                  holder && "cursor-not-allowed border-dashed border-brand-dash bg-brand-canvas font-semibold text-brand-slate hover:bg-brand-canvas",
+                )}
+              >
                 {SLOT_KEY_LABEL[slot.key]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <p className="mt-1 text-xs text-muted-foreground">
+                {holder && (
+                  <span className="text-caption font-normal">
+                    {worldChallengeConfigurationName(holder)}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-1 text-caption text-muted-foreground">
           كل عالم يملك أربع خانات متساوية. نوع التحدي الذي تختاره هو ما يحدد
           طريقة اللعب.
         </p>
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium">
+        <label className="mb-2 block text-small font-medium">
           <span className="akwaan-numeral">2</span>. المكانيكا
         </label>
         <Select
@@ -188,7 +214,7 @@ export function ConfigurationForm({
         </Select>
 
         {!loadingChallengeTypes && !selectable.length && !configuration && (
-          <p className="mt-1 text-xs text-destructive">
+          <p className="mt-1 text-caption text-foreground">
             لا توجد مكانيكا نشطة أخرى متاحة. فعّل مكانيكا عامة أو استبدل أحد
             تحديات اللوحة.
           </p>
@@ -198,9 +224,9 @@ export function ConfigurationForm({
       {selected && <SelectedMechanicSummary challengeType={selected} />}
 
       <div className="space-y-3 rounded-xl border p-3">
-        <p className="text-sm font-semibold">النص الظاهر في هذا العالم</p>
+        <p className="text-small font-semibold">النص الظاهر في هذا العالم</p>
         <div>
-          <label className="mb-1.5 block text-sm font-medium">اسم التحدي</label>
+          <label className="mb-1.5 block text-small font-medium">اسم التحدي</label>
           <Input
             value={displayName}
             placeholder={selected?.name ?? "اتركه فارغاً لاستخدام الاسم العام"}
@@ -208,7 +234,7 @@ export function ConfigurationForm({
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium">الوصف</label>
+          <label className="mb-1.5 block text-small font-medium">الوصف</label>
           <Textarea
             value={description}
             placeholder="وصف مختصر مناسب لهذا العالم (اختياري)"
@@ -219,7 +245,7 @@ export function ConfigurationForm({
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-sm font-medium">
+          <label className="mb-1.5 block text-small font-medium">
             ترتيب العرض
           </label>
           <input
@@ -227,10 +253,10 @@ export function ConfigurationForm({
             min={0}
             value={sortOrder}
             onChange={(event) => setSortOrder(Number(event.target.value) || 0)}
-            className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm"
+            className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-small"
           />
         </div>
-        <label className="flex items-end gap-2 pb-2 text-sm">
+        <label className="flex items-end gap-2 pb-2 text-small">
           <Checkbox
             checked={isEnabled}
             onCheckedChange={(checked: boolean | "indeterminate") =>
@@ -246,13 +272,13 @@ export function ConfigurationForm({
         issues={[...localProblems, ...formSubmit.issues]}
       />
 
-      <Button type="submit" disabled={formSubmit.isPending} className="w-full">
+      <EntityFormSubmit disabled={formSubmit.isPending}>
         {formSubmit.isPending
           ? "جاري الحفظ..."
           : configuration
             ? "حفظ"
             : "إضافة إلى اللوحة"}
-      </Button>
+      </EntityFormSubmit>
     </form>
   );
 }
@@ -265,7 +291,7 @@ function SelectedMechanicSummary({
 }) {
   const timer = challengeType.defaultPresentation.timerSeconds;
   return (
-    <div className="flex gap-2 rounded-xl border bg-muted/40 p-3 text-xs">
+    <div className="flex gap-2 rounded-xl border bg-muted/40 p-3 text-caption">
       <Info className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
       <div className="space-y-0.5">
         <p>

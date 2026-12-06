@@ -75,9 +75,10 @@ describe("semantic colour never becomes a team's identity", () => {
     const band = shell.slice(shell.indexOf('data-testid="active-team-band"'));
     // Its colours come from the identity resolver — the only thing that emits team
     // tokens — and no class is written here by hand.
-    expect(band).toContain("activeIdentity.surface");
-    expect(band).toContain("activeIdentity.border");
-    expect(band).toContain("activeIdentity.text");
+    // In the new identity that is one token: the side's dot. The band itself
+    // is gold, because having the turn is game state.
+    expect(band).toContain("activeIdentity.dot");
+    expect(band).not.toContain("activeIdentity.surface");
     expect(band).not.toMatch(SEMANTIC_UTILITY);
   });
 
@@ -91,7 +92,8 @@ describe("semantic colour never becomes a team's identity", () => {
     expect(preflight).not.toMatch(/team\.ready\s*\?\s*identity\.text/);
     // And the status chip is semantic, with an icon as well as a colour.
     expect(preflight).toMatch(/preflight-team-status-/);
-    expect(preflight).toMatch(/bg-success-subtle text-success/);
+    // Mint tint behind navy words: never green text.
+    expect(preflight).toContain("bg-brand-mint");
   });
 });
 
@@ -108,14 +110,17 @@ describe("team colour never means correct or wrong", () => {
     expect(panel).toContain("text-sem-reveal-foreground");
   });
 
-  it("keeps the lock indicators in team colour, since locking in is not a verdict", () => {
+  it("keeps the lock indicators out of the verdict colours, since locking in is not a verdict", () => {
     // Both sides lock in during the blind window; neither has been right or wrong yet.
     const panel = read(
       "src/features/live-game-session/components/ryo-gameplay-panel.tsx",
     );
     const indicator = panel.slice(panel.indexOf("function TeamLockIndicator"));
     expect(indicator).not.toMatch(SEMANTIC_UTILITY);
-    expect(indicator).toContain("identity.surface");
+    // The team is a dot beside its name, never a filled surface: the project's
+    // colour rule since 2026-11-19.
+    expect(indicator).toContain("identity.dot");
+    expect(indicator).not.toContain("identity.surface");
   });
 
   it("keeps a chosen answer out of the correctness colours", () => {
@@ -124,19 +129,23 @@ describe("team colour never means correct or wrong", () => {
       "src/features/live-game-session/match/components/answer-option.tsx",
     );
     expect(option).not.toMatch(SEMANTIC_UTILITY);
-    expect(option).toContain("border-selected");
+    // Gold is the identity's "this one" — a choice, not a verdict.
+    expect(option).toContain("brand-gold");
   });
 });
 
 describe("a persistent status may still be legible", () => {
-  it("states readiness in a semantic colour, an icon, and a word", () => {
+  it("states readiness in a semantic colour and a word", () => {
     // Deliberately *not* stripped to neutral: "these players are ready" is a real
-    // success state and a host is about to act on it.
+    // success state and a host is about to act on it. The approved bottom bar
+    // carries it as mint plus the words, which is what keeps the colour from
+    // being the only thing saying it.
     const preflight = read(
       "src/features/live-game-session/match/components/challenge-preflight.tsx",
     );
-    expect(preflight).toContain("text-success");
-    expect(preflight).toContain("اللاعبين متصلين وجاهزين");
+    expect(preflight).toContain("bg-brand-mint");
+    expect(preflight).not.toMatch(/text-success\b/);
+    expect(preflight).toContain("الكل جاهز");
   });
 
   it("keeps connection failures actionable without a persistent utility pill", () => {
@@ -149,7 +158,7 @@ describe("a persistent status may still be legible", () => {
     expect(shell).not.toContain("ConnectionPill");
     expect(banner).toContain("text-warning");
     expect(banner).toContain("AlertTriangle");
-    expect(banner).toContain("حدِّث الآن");
+    expect(banner).toContain("حدّث الحين");
   });
 
   it("lets the countdown redden as it runs out", () => {
@@ -158,7 +167,8 @@ describe("a persistent status may still be legible", () => {
     );
     // Critical takes the error red; warning takes the warning token. The
     // thresholds themselves live in countdown-urgency.ts.
-    expect(countdown).toMatch(/critical:\s*"[^"]*text-sem-error/);
+    expect(countdown).toMatch(/critical:\s*"[^"]*bg-sem-error/);
+    expect(countdown).not.toMatch(/text-sem-error/);
     expect(countdown).toMatch(/warning:\s*"[^"]*text-warning/);
     // Brand gold cannot reach legible contrast on the cream room, so the digits
     // never take it; urgency also carries a non-colour cue.

@@ -1,0 +1,533 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { Check, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { hueColour } from "@/features/live-game-session/closest-colour";
+import { getMediaUrl } from "@/lib/api/media-url";
+import * as api from "./api";
+import { audioClipToWav } from "./audio-clip-to-wav";
+import { QUALITY_DETAILS, rejectionBody } from "./reject-reasons";
+import type { CandidateMediaSlot, ReviewCandidate } from "./types";
+import { RemoteAudioPlayer } from "@/features/content-engine-review/remote-audio-player";
+
+/**
+ * The whole batch on one screen (owner, 2026-11-28): picture, question and
+ * answer for every pending candidate, and one button that approves and
+ * publishes all of them. A card is taken out of the batch by marking it
+ * rejected; a card with no picture offers its suggestions to pick from.
+ *
+ * Nothing here is a new server path. Each card runs the same recorded steps
+ * the one-click approval runs — media review, approval, draft, publish — one
+ * candidate after another, so a failure stops at that card and names it.
+ */
+
+type Outcome = "approved" | "rejected" | "failed";
+
+/** The same reasons the detailed page offers, so a batch rejection reads the
+ *  same in the record as a single one. */
+const REASONS: Array<[string, string]> = [
+  ["LOW_QUALITY", "جودة سيئة"],
+  ["FACTUAL_ERROR", "معلومة خاطئة"],
+  ["DUPLICATE", "مكرر"],
+  ["UNSUPPORTED_CLAIM", "غير مدعومة"],
+  ["MECHANIC_MISMATCH", "ما تناسب المكانيكا"],
+  ["SCOPE_MISMATCH", "خارج السكوب"],
+  ["UNSAFE_OR_INAPPROPRIATE", "غير لائقة"],
+];
+
+const gameplaySlot = (candidate: ReviewCandidate): CandidateMediaSlot | undefined =>
+  (candidate.mediaPlan ?? []).find((slot) => slot.purpose === "gameplay" && slot.required);
+
+const pictureOf = (candidate: ReviewCandidate): string | null => {
+  const slot = gameplaySlot(candidate);
+  const url = slot?.status === "resolved" ? slot.asset?.url?.trim() : "";
+  return url || candidate.draft?.media?.assets?.[0]?.url || null;
+};
+
+/** A sound slot (D-129 / D-130): its clip plays where a picture would show. */
+const isAudioSlot = (
+  slot: CandidateMediaSlot | undefined,
+  candidate?: ReviewCandidate,
+): boolean =>
+  Boolean(
+    (slot &&
+      (slot.slotKey === "item-audio" ||
+        slot.slotKey === "song-audio" ||
+        (slot.suggestions ?? []).some((suggestion) => suggestion.mediaType === "audio") ||
+        /^audio\//.test(slot.asset?.mimetype ?? "") ||
+        /\.(wav|mp3|ogg)(\?|$)/i.test(slot.asset?.url ?? ""))) ||
+      candidate?.draft?.media?.type === "audio",
+  );
+
+type ClosestSliderMeta = {
+  mode?: string;
+  clipKind?: string;
+  characterOrSource?: string;
+  referenceTranscript?: string;
+};
+
+const closestSliderOf = (candidate: ReviewCandidate): ClosestSliderMeta | undefined =>
+  (candidate.draft?.mechanicPayload as { closestSlider?: ClosestSliderMeta } | undefined)
+    ?.closestSlider;
+
+function answerOf(candidate: ReviewCandidate): string {
+  const payload = candidate.draft?.answerPayload;
+  if (!payload) return "—";
+  if (payload.acceptedAnswers?.length) return payload.acceptedAnswers.join(" · ");
+  if (payload.options?.length) {
+    const right = payload.options.find((option) => option.id === payload.correctOptionId);
+    return right?.label?.ar ?? "—";
+  }
+  const slider = closestSliderOf(candidate);
+  if (slider?.mode === "colour-hue" && typeof payload.correctValue === "number") {
+    // The swatch beside it is the answer; the degrees are for the reviewer.
+    return `تذكّر اللون · ${payload.correctValue}°`;
+  }
+  if (slider?.mode === "voice-mimic") {
+    const kind = slider.clipKind === "sound-effect" ? "صوت/صرخة" : "كلام/جملة";
+    const meta = [slider.characterOrSource, slider.referenceTranscript].filter(Boolean).join(" — ");
+    return meta ? `تقليد الصوت (${kind}): ${meta}` : `تقليد الصوت (${kind})`;
+  }
+  if (typeof payload.correctValue === "number") return String(payload.correctValue);
+  return "—";
+}
+
+/** A question generated for this Scope before and never approved. The screen
+ *  reports it as a warning rather than a blocker, so the card has to say it
+ *  outright or the repeat goes through unnoticed — which is how the same
+ *  Jürgen Klopp question reached two batches running. */
+const isRepeat = (candidate: ReviewCandidate): boolean =>
+  (candidate.findings ?? []).some(
+    (finding) => finding.code === "REPEAT_OF_UNAPPROVED_CANDIDATE",
+  );
+
+const canGoInOneClick = (candidate: ReviewCandidate): boolean => {
+  const quick = candidate.reviewEligibility?.quickReview;
+  return Boolean(quick?.eligible || quick?.eligibleWithMediaSteps);
+};
+
+async function approveAndPublish(candidate: ReviewCandidate): Promise<void> {
+  let mediaRevision = candidate.mediaReviewRevision ?? 0;
+  for (const step of candidate.reviewEligibility?.quickReview?.mediaSteps ?? []) {
+    if (!step.review) continue;
+    const reviewed = await api.reviewCandidateMedia(candidate.candidateId, step.slotKey, {
+      expectedMediaReviewRevision: mediaRevision,
+      status: "approved",
+    });
+    mediaRevision = reviewed.mediaReviewRevision ?? mediaRevision + 1;
+  }
+  const approved = await api.approveCandidate(candidate.candidateId, {
+    expectedRevision: candidate.reviewRevision,
+    assessmentBasis: "HUMAN_DIRECT_REVIEW",
+    readyPublicationAuthorized: true,
+  });
+  if (!approved.publishedContentItemId)
+    await api.createCanonicalDraft(approved.candidateId, approved.reviewRevision);
+  const fresh = await api.getCandidate(approved.candidateId);
+  await api.publishCandidateReady(fresh.candidateId, fresh.reviewRevision);
+}
+
+const messageOf = (error: unknown): string => {
+  const data = (error as { response?: { data?: { message?: string; reasons?: string[] } } })?.response?.data;
+  return data?.reasons?.join("، ") || data?.message || (error as Error)?.message || "تعذر التنفيذ";
+};
+
+export function BatchQuickReview({
+  candidates,
+  onChanged,
+  onOpenDetail,
+}: {
+  candidates: ReviewCandidate[];
+  onChanged: () => Promise<unknown> | void;
+  onOpenDetail: (candidateId: string) => void;
+}) {
+  const pending = useMemo(
+    () => candidates.filter((candidate) => candidate.reviewStatus === "pending" && !candidate.publishedContentItemId),
+    [candidates],
+  );
+  const [rejected, setRejected] = useState<Map<string, string>>(new Map());
+  const [details, setDetails] = useState<Map<string, string>>(new Map());
+  const [outcomes, setOutcomes] = useState<Record<string, { outcome: Outcome; note?: string }>>({});
+  const [running, setRunning] = useState<string | null>(null);
+  const [choosing, setChoosing] = useState<string | null>(null);
+
+  const ready = pending.filter((candidate) => !rejected.has(candidate.candidateId) && canGoInOneClick(candidate));
+  const marked = pending.filter((candidate) => rejected.has(candidate.candidateId));
+  const waiting = pending.filter((candidate) => !rejected.has(candidate.candidateId) && !canGoInOneClick(candidate));
+
+  const toggle = (candidateId: string) =>
+    setRejected((current) => {
+      const next = new Map(current);
+      if (next.has(candidateId)) next.delete(candidateId);
+      else next.set(candidateId, REASONS[0][0]);
+      return next;
+    });
+
+  const setReason = (candidateId: string, reasonCode: string) =>
+    setRejected((current) => new Map(current).set(candidateId, reasonCode));
+
+  const runAll = async () => {
+    const done: Record<string, { outcome: Outcome; note?: string }> = {};
+    for (const candidate of [...ready, ...marked]) {
+      setRunning(candidate.candidateId);
+      try {
+        if (rejected.has(candidate.candidateId)) {
+          await api.rejectCandidate(
+            candidate.candidateId,
+            rejectionBody(
+              candidate.reviewRevision,
+              rejected.get(candidate.candidateId) ?? REASONS[0][0],
+              details.get(candidate.candidateId),
+            ),
+          );
+          done[candidate.candidateId] = { outcome: "rejected" };
+        } else {
+          await approveAndPublish(candidate);
+          done[candidate.candidateId] = { outcome: "approved" };
+        }
+      } catch (error) {
+        done[candidate.candidateId] = { outcome: "failed", note: messageOf(error) };
+      }
+      setOutcomes((current) => ({ ...current, ...done }));
+    }
+    setRunning(null);
+    setRejected(new Map());
+    setDetails(new Map());
+    await onChanged();
+  };
+
+  /**
+   * Attaches a suggested audio clip: MyInstants MP3s are fetched server-side
+   * (zero browser CORS issue); Fandom wiki Ogg clips are decoded to WAV in the
+   * browser because Fandom's CDN refuses Render's datacenter IPs (D-130).
+   */
+  const chooseAudio = async (
+    candidate: ReviewCandidate,
+    downloadUrl: string,
+    title: string,
+    provider?: string,
+  ) => {
+    const slot = gameplaySlot(candidate);
+    if (!slot) return;
+    setChoosing(candidate.candidateId);
+    try {
+      if (provider === "myinstants") {
+        await api.chooseCandidateMediaSuggestion(candidate.candidateId, slot.slotKey, {
+          expectedMediaReviewRevision: candidate.mediaReviewRevision ?? 0,
+          downloadUrl,
+        });
+      } else {
+        const wav = await audioClipToWav(downloadUrl, title);
+        await api.attachCandidateMedia(
+          candidate.candidateId,
+          slot.slotKey,
+          candidate.mediaReviewRevision ?? 0,
+          wav,
+          downloadUrl,
+        );
+      }
+      await onChanged();
+    } catch (error) {
+      setOutcomes((current) => ({
+        ...current,
+        [candidate.candidateId]: { outcome: "failed", note: messageOf(error) },
+      }));
+    } finally {
+      setChoosing(null);
+    }
+  };
+
+  const uploadAudioFile = async (candidate: ReviewCandidate, file: File) => {
+    const slot = gameplaySlot(candidate);
+    if (!slot) return;
+    setChoosing(candidate.candidateId);
+    try {
+      await api.attachCandidateMedia(
+        candidate.candidateId,
+        slot.slotKey,
+        candidate.mediaReviewRevision ?? 0,
+        file,
+      );
+      await onChanged();
+    } catch (error) {
+      setOutcomes((current) => ({
+        ...current,
+        [candidate.candidateId]: { outcome: "failed", note: messageOf(error) },
+      }));
+    } finally {
+      setChoosing(null);
+    }
+  };
+
+  const choose = async (candidate: ReviewCandidate, downloadUrl: string) => {
+    const slot = gameplaySlot(candidate);
+    if (!slot) return;
+    setChoosing(candidate.candidateId);
+    try {
+      await api.chooseCandidateMediaSuggestion(candidate.candidateId, slot.slotKey, {
+        expectedMediaReviewRevision: candidate.mediaReviewRevision ?? 0,
+        downloadUrl,
+      });
+      await onChanged();
+    } catch (error) {
+      setOutcomes((current) => ({
+        ...current,
+        [candidate.candidateId]: { outcome: "failed", note: messageOf(error) },
+      }));
+    } finally {
+      setChoosing(null);
+    }
+  };
+
+  if (!pending.length && !Object.keys(outcomes).length) return null;
+  const busy = Boolean(running);
+
+  return (
+    <section data-testid="batch-quick-review" className="space-y-4 rounded-xl border bg-card p-4">
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-lead font-bold">مراجعة الدفعة</h2>
+          <p className="text-small text-muted-foreground">
+            {ready.length} جاهز للاعتماد
+            {marked.length ? ` · ${marked.length} للرفض` : ""}
+            {waiting.length ? ` · ${waiting.length} يحتاج صورة أو صوت أو مراجعة تفصيلية` : ""}
+          </p>
+        </div>
+        <Button
+          data-testid="button-approve-batch"
+          disabled={busy || ready.length + marked.length === 0}
+          onClick={() => void runAll()}
+        >
+          <Check className="me-2 size-4" />
+          {busy
+            ? "جارٍ التنفيذ…"
+            : marked.length
+              ? `اعتماد ${ready.length} ورفض ${marked.length}`
+              : `اعتماد ونشر الكل (${ready.length})`}
+        </Button>
+      </header>
+
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {pending.map((candidate) => {
+          const picture = pictureOf(candidate);
+          const slot = gameplaySlot(candidate);
+          const slider = closestSliderOf(candidate);
+          const colourHue =
+            slider?.mode === "colour-hue" &&
+            typeof candidate.draft?.answerPayload?.correctValue === "number"
+              ? candidate.draft.answerPayload.correctValue
+              : null;
+          const isRejected = rejected.has(candidate.candidateId);
+          const eligible = canGoInOneClick(candidate);
+          const result = outcomes[candidate.candidateId];
+          const reasons = candidate.reviewEligibility?.quickReview?.reasons ?? [];
+          const audio = isAudioSlot(slot, candidate);
+          const suggestions = (slot?.suggestions ?? []).filter(
+            (suggestion) =>
+              suggestion.visualCheck?.status !== "leaks" &&
+              (suggestion.mediaType === "audio") === audio,
+          );
+          return (
+            <article
+              key={candidate.candidateId}
+              data-testid={`batch-card-${candidate.candidateId}`}
+              className={`flex flex-col gap-2 rounded-lg border p-3 ${
+                isRejected ? "border-destructive/60 bg-destructive/5 opacity-70" : eligible ? "" : "border-dashed"
+              }`}
+            >
+              {picture && audio ? (
+                <audio
+                  controls
+                  preload="none"
+                  src={getMediaUrl(picture)}
+                  className="w-full"
+                  data-testid="batch-card-audio"
+                />
+              ) : !picture && slot && audio ? (
+                <div className="space-y-2" data-testid="batch-card-audio-suggestions">
+                  {suggestions.length > 0 ? (
+                    <>
+                      <p className="text-caption text-muted-foreground">ما فيه صوت. اسمع واختر واحد:</p>
+                      <ul className="space-y-2">
+                        {suggestions.slice(0, 6).map((suggestion) => (
+                          <li key={suggestion.downloadUrl} className="space-y-1 rounded border p-2">
+                            <p className="truncate text-caption" title={suggestion.title}>
+                              {suggestion.title}
+                            </p>
+                            <RemoteAudioPlayer
+                              src={suggestion.previewUrl ?? suggestion.downloadUrl}
+                              title={suggestion.title}
+                              className="w-full"
+                            />
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              disabled={busy || choosing === candidate.candidateId}
+                              onClick={() =>
+                                void chooseAudio(
+                                  candidate,
+                                  suggestion.downloadUrl,
+                                  suggestion.title,
+                                  suggestion.provider,
+                                )
+                              }
+                            >
+                              {choosing === candidate.candidateId ? "جارٍ الرفع…" : "استخدم هذا الصوت"}
+                            </Button>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : (
+                    <p className="text-caption text-destructive">ما فيه صوت مرفق؛ ارفع ملف MP3 أو WAV مباشرة.</p>
+                  )}
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded border px-2.5 py-1 text-caption font-medium hover:bg-muted">
+                    <input
+                      type="file"
+                      accept="audio/mpeg,.mp3,audio/wav,.wav"
+                      className="sr-only"
+                      disabled={busy || choosing === candidate.candidateId}
+                      onChange={(event) => {
+                        const file = event.target.files?.[0];
+                        event.target.value = "";
+                        if (file) void uploadAudioFile(candidate, file);
+                      }}
+                    />
+                    {choosing === candidate.candidateId ? "جارٍ الرفع…" : "رفع ملف صوتي (MP3/WAV)"}
+                  </label>
+                </div>
+              ) : picture ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={getMediaUrl(picture)}
+                  alt=""
+                  className="h-44 w-full rounded-md bg-muted object-contain"
+                />
+              ) : slot ? (
+                // Only a candidate whose media contract actually registers a
+                // required gameplay picture is asked for one. Without this a
+                // text family — «مسار اللاعب», a top-scorer recall — was told
+                // in red to go upload a picture it does not want and cannot
+                // use, which reads as a blocker on a card that is ready.
+                <div className="space-y-2">
+                  <p className="text-caption text-muted-foreground">ما فيه صورة. اختر وحدة:</p>
+                  <div className="grid grid-cols-3 gap-1">
+                    {suggestions.slice(0, 6).map((suggestion) => (
+                      <button
+                        key={suggestion.downloadUrl}
+                        type="button"
+                        disabled={busy || choosing === candidate.candidateId}
+                        title={suggestion.title}
+                        onClick={() => void choose(candidate, suggestion.downloadUrl)}
+                        className="overflow-hidden rounded border hover:ring-2 hover:ring-primary disabled:opacity-50"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={suggestion.previewUrl ?? suggestion.downloadUrl}
+                          alt={suggestion.title}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          className="h-16 w-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                  {!suggestions.length && (
+                    <p className="text-caption text-destructive">ما فيه مقترحات نظيفة؛ افتح التفاصيل وارفع صورة.</p>
+                  )}
+                </div>
+              ) : null}
+              {isRepeat(candidate) && (
+                <p className="rounded bg-brand-gold-tint px-2 py-1 text-caption font-semibold text-brand-bronze">
+                  مكرر: هذا السؤال جا في دفعة سابقة وما اعتمدته
+                </p>
+              )}
+              <p className="font-semibold leading-heading">{candidate.draft?.prompt?.ar ?? "—"}</p>
+              <p className="flex items-center gap-2 rounded bg-muted px-2 py-1 text-small" data-testid="batch-card-answer">
+                {colourHue !== null && (
+                  // Drawn exactly as the game draws the answer (hueColour), so
+                  // the reviewer compares the picture with the colour played.
+                  <span
+                    aria-hidden
+                    data-testid="batch-card-colour"
+                    className="inline-block h-6 w-12 shrink-0 rounded border border-black/20"
+                    style={{ backgroundColor: hueColour(colourHue) }}
+                  />
+                )}
+                <span>{answerOf(candidate)}</span>
+              </p>
+              {!eligible && !isRejected && (picture || !slot) && reasons.length > 0 && (
+                <p className="text-caption text-brand-bronze">{reasons[0]}</p>
+              )}
+              {result && (
+                <p className={`text-caption ${result.outcome === "failed" ? "text-destructive" : "text-brand-navy"}`}>
+                  {result.outcome === "approved" ? "تم الاعتماد والنشر" : result.outcome === "rejected" ? "تم الرفض" : `فشل: ${result.note}`}
+                </p>
+              )}
+              <div className="mt-auto flex items-center justify-between gap-2 pt-1">
+                <div className="flex flex-wrap items-center gap-1">
+                  <Button
+                    size="sm"
+                    variant={isRejected ? "destructive" : "outline"}
+                    disabled={busy}
+                    onClick={() => toggle(candidate.candidateId)}
+                  >
+                    <X className="me-1 size-4" /> {isRejected ? "تراجع" : "رفض"}
+                  </Button>
+                  {isRejected && (
+                    <select
+                      aria-label="سبب الرفض"
+                      className="rounded-md border bg-background px-1 py-1 text-caption"
+                      disabled={busy}
+                      value={rejected.get(candidate.candidateId)}
+                      onChange={(event) => setReason(candidate.candidateId, event.target.value)}
+                    >
+                      {REASONS.map(([code, label]) => (
+                        <option key={code} value={code}>
+                          {label}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                  {isRejected && rejected.get(candidate.candidateId) === "LOW_QUALITY" && (
+                    <select
+                      aria-label="وش فيها؟"
+                      className="rounded-md border bg-background px-1 py-1 text-caption"
+                      disabled={busy}
+                      value={details.get(candidate.candidateId) ?? ""}
+                      onChange={(event) =>
+                        setDetails((current) => {
+                          const next = new Map(current);
+                          if (event.target.value) next.set(candidate.candidateId, event.target.value);
+                          else next.delete(candidate.candidateId);
+                          return next;
+                        })
+                      }
+                    >
+                      <option value="">وش فيها؟</option>
+                      {QUALITY_DETAILS.map((detail) => (
+                        <option key={detail} value={detail}>
+                          {detail}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  className="text-caption text-muted-foreground underline"
+                  onClick={() => onOpenDetail(candidate.candidateId)}
+                >
+                  تفاصيل
+                </button>
+              </div>
+              {running === candidate.candidateId && <p className="text-caption text-muted-foreground">جارٍ…</p>}
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

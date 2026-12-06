@@ -12,7 +12,7 @@ describe('GenerationPlannerService', () => {
 
   it('computes mixed difficulty quotas for N=5 candidates', () => {
     const plan = planner.plan({
-      worldKey: 'puzzles',
+      worldKey: 'football',
       scopeKey: 'wordplay-letters',
       mechanicKey: 'read-your-opponent',
       count: 5,
@@ -45,7 +45,7 @@ describe('GenerationPlannerService', () => {
 
   it('includes RYO archetypes, 40-80% bluff sweet spot, and anti-patterns', () => {
     const plan = planner.plan({
-      worldKey: 'puzzles',
+      worldKey: 'football',
       scopeKey: 'wordplay-letters',
       mechanicKey: 'read-your-opponent',
       count: 5,
@@ -86,7 +86,7 @@ describe('GenerationPlannerService', () => {
 
   it('formats plan cleanly into markdown for prompt embedding', () => {
     const plan = planner.plan({
-      worldKey: 'puzzles',
+      worldKey: 'football',
       scopeKey: 'wordplay-letters',
       mechanicKey: 'read-your-opponent',
       count: 5,
@@ -154,8 +154,171 @@ describe('GenerationPlannerService', () => {
 
     const formatted = planner.formatPlanForPrompt(plan);
     expect(formatted).toContain('### 7. PER-QUESTION CREATIVE SLOTS');
-    expect(formatted).toContain('[Slot #1]');
-    expect(formatted).toContain('[Slot #4]');
+    expect(formatted).toContain('[slotIndex 0]');
+    expect(formatted).toContain('[slotIndex 3]');
+    // Each line carries the very slotIndex the schema asks the model to
+    // return. It used to read «Slot #N» counting from 1 against a 0-based
+    // slotIndex, and a model that copied the number it saw wrote every
+    // candidate one slot off: on staging (2026-12-05) a Minecraft Crafting
+    // grid of a Note Block came back asking about a Spyglass.
+    const labels = formatted
+      .split('\n')
+      .map((line) => line.match(/^ {2}- \[slotIndex (\d+)\]/)?.[1])
+      .filter((label): label is string => label !== undefined)
+      .map(Number);
+    expect(labels).toEqual((plan.slots ?? []).map((slot) => slot.slotIndex));
+    expect(labels).toEqual([0, 1, 2, 3]);
+    expect(formatted).not.toContain('[Slot #');
+    expect(formatted).toContain('the first line is slotIndex 0');
+  });
+
+  /**
+   * A batch mixes picture slots with text ones, and the family's own name does
+   * not say which is which. Unmarked, the model answers the picture fields
+   * emptily for an image family too — and discovery, with nothing to search
+   * for, leaves every such question to a hand upload.
+   */
+  it('marks the slots whose family is a picture, and says what to fill for them', () => {
+    const catalog = {
+      version: 1 as const,
+      worldKey: 'football',
+      scopeKey: 'la-liga',
+      digest: 'catalog-hash-picture',
+      structuredSources: ['profiles/football/la-liga.md'],
+      families: [
+        {
+          familyKey: 'kit-season',
+          name: 'قميص أي موسم',
+          description: 'صورة قميص نادٍ، واللاعب يحدد الموسم',
+          playerSolve: 'التصميم والراعي يتغيّران كل موسم',
+          scopeKey: 'la-liga',
+          worldKey: 'football',
+          modality: 'image',
+          source: 'profiles/football/la-liga.md',
+          mechanicFit: { 'read-your-opponent': 'EXCELLENT' as const },
+        },
+        {
+          familyKey: 'top-scorer-club',
+          name: 'نادي الهداف',
+          description: 'نادي هداف الموسم',
+          playerSolve: 'تذكّر الهداف وناديه',
+          scopeKey: 'la-liga',
+          worldKey: 'football',
+          modality: 'morphology-lexical',
+          source: 'profiles/football/la-liga.md',
+          mechanicFit: { 'read-your-opponent': 'GOOD' as const },
+        },
+      ],
+    };
+
+    const plan = planner.plan({
+      worldKey: 'football',
+      scopeKey: 'la-liga',
+      mechanicKey: 'read-your-opponent',
+      count: 2,
+      catalog,
+      seed: 'picture-slot-seed',
+    });
+    const formatted = planner.formatPlanForPrompt(plan);
+
+    const slotLines = formatted
+      .split('\n')
+      .filter((line) => line.includes('[slotIndex '));
+    expect(slotLines).toHaveLength(2);
+    // The catalogue's modality reaches the plan, slot by slot: it is what the
+    // candidate's media contract is later resolved from.
+    const picture = (plan.slots ?? []).filter(
+      (slot) => slot.familyModality === 'image',
+    );
+    expect(picture.length).toBeGreaterThan(0);
+    (plan.slots ?? []).forEach((slot, index) => {
+      expect(slotLines[index]?.includes('| Picture: REQUIRED')).toBe(
+        slot.familyModality === 'image',
+      );
+    });
+    expect(formatted).toContain('`Picture: REQUIRED`');
+    expect(formatted).toContain('imageSubject');
+
+    // And a batch with no image family is told nothing about pictures: the
+    // instruction costs prompt the model would spend on the mechanic.
+    const textOnly = planner.formatPlanForPrompt({
+      ...plan,
+      slots: (plan.slots ?? []).map(({ familyModality: _m, ...slot }) => {
+        void _m;
+        return slot;
+      }),
+    } as never);
+    expect(textOnly).not.toContain('Picture: REQUIRED');
+    expect(textOnly).not.toContain('imageSubject');
+    // And the wording rule that makes such a question worth asking at all:
+    // name the subject in the prompt and the picture is decoration.
+    expect(formatted).toContain('هذا القميص من أي موسم؟');
+
+    // A Scope about a game asks for the thing inside the game, under its
+    // in-game name, with the game named in the search phrase — from the
+    // Scope's data, not from anything this code knows about one game.
+    const inGame = planner.formatPlanForPrompt(plan, {
+      pictureSubject: {
+        realm: 'in-game',
+        title: 'Example Quest',
+        titleAr: 'مثال',
+        example: 'Crystal Tower, Example Quest II',
+        realWorldExample: 'Eiffel Tower',
+      },
+    });
+    expect(inGame).toContain('INSIDE Example Quest (مثال)');
+    expect(inGame).toContain('"Crystal Tower, Example Quest II"');
+    expect(inGame).toContain('never "Eiffel Tower"');
+    expect(inGame).toContain('IN-GAME name followed by the exact game');
+    // What it is follows the name, so a perk is not its namesake character
+    // and a game item is not the real thing (staging job
+    // 6b12ef8ba5c86bd1e5ff2bb9).
+    expect(inGame).toContain('"<name> perk", "<name> killstreak"');
+    // A subject that always wears its own name cannot be pictured at all.
+    expect(inGame).toContain('WITHOUT its own name written on it');
+    expect(inGame).not.toContain('real, specific, photographed subject');
+    expect(inGame).not.toContain('encyclopedia name');
+    // Without an example the phrase is still shaped by the title.
+    expect(
+      planner.formatPlanForPrompt(plan, {
+        pictureSubject: { realm: 'in-game', title: 'Example Quest' },
+      }),
+    ).toContain('"<in-game name>, <exact Example Quest title>"');
+  });
+
+  it('asks for a supplied original without photographic search instructions', () => {
+    const plan = planner.plan({
+      worldKey: 'test-world',
+      scopeKey: 'test-scope',
+      mechanicKey: 'marhala',
+      count: 1,
+      catalog: {
+        version: 1,
+        worldKey: 'test-world',
+        scopeKey: 'test-scope',
+        digest: 'upload-only-family',
+        structuredSources: ['test/KNOWLEDGE.md'],
+        families: [
+          {
+            familyKey: 'original-image',
+            name: 'الصورة الأصلية',
+            description: 'Identify an original supplied visual.',
+            scopeKey: 'test-scope',
+            worldKey: 'test-world',
+            evidenceType: 'image',
+            imageAcquisition: 'upload',
+            mechanicFit: { marhala: 'EXCELLENT' },
+            source: 'test/KNOWLEDGE.md',
+          },
+        ],
+      },
+      seed: 'upload-only-family',
+    });
+    const formatted = planner.formatPlanForPrompt(plan);
+    expect(plan.slots?.[0].imageAcquisition).toBe('upload');
+    expect(formatted).toContain('Picture: UPLOAD REQUIRED');
+    expect(formatted).toContain('authentic image supplied and reviewed');
+    expect(formatted).not.toContain('asks about a real photograph');
   });
 
   describe('Slice 3B: Canonical Catalog & Historical Coverage Integration (planWithResolvedContext)', () => {
@@ -1015,25 +1178,29 @@ describe('GenerationPlannerService', () => {
         const planner = new GenerationPlannerService();
 
         const mixed1 = planner.plan({
-          worldKey: 'puzzles',
+          worldKey: 'football',
           scopeKey: 'wordplay-letters',
           mechanicKey: 'read-your-opponent',
           count: 1,
           difficulty: 'mixed',
-          catalog: mockCatalog,
-          coverage: createMockCoverage({ 'fam-1': 5 }),
+          catalog: { ...mockCatalog, worldKey: 'football' },
+          coverage: createMockCoverage({ 'fam-1': 5 }, [], {
+            worldKey: 'football',
+          }),
         });
         expect(mixed1.difficultyQuotas).toEqual({ medium: 1 });
         expect(mixed1.slots?.map((s) => s.difficulty)).toEqual(['medium']);
 
         const mixed5 = planner.plan({
-          worldKey: 'puzzles',
+          worldKey: 'football',
           scopeKey: 'wordplay-letters',
           mechanicKey: 'read-your-opponent',
           count: 5,
           difficulty: 'mixed',
-          catalog: mockCatalog,
-          coverage: createMockCoverage({ 'fam-1': 5 }),
+          catalog: { ...mockCatalog, worldKey: 'football' },
+          coverage: createMockCoverage({ 'fam-1': 5 }, [], {
+            worldKey: 'football',
+          }),
         });
         expect(mixed5.difficultyQuotas).toEqual({
           medium: 3,
@@ -1051,13 +1218,15 @@ describe('GenerationPlannerService', () => {
         ).toHaveLength(1);
 
         const mixed20 = planner.plan({
-          worldKey: 'puzzles',
+          worldKey: 'football',
           scopeKey: 'wordplay-letters',
           mechanicKey: 'read-your-opponent',
           count: 20,
           difficulty: 'mixed',
-          catalog: mockCatalog,
-          coverage: createMockCoverage({ 'fam-1': 5 }),
+          catalog: { ...mockCatalog, worldKey: 'football' },
+          coverage: createMockCoverage({ 'fam-1': 5 }, [], {
+            worldKey: 'football',
+          }),
         });
         expect(mixed20.difficultyQuotas).toEqual({
           medium: 12,
@@ -1075,17 +1244,19 @@ describe('GenerationPlannerService', () => {
         ).toHaveLength(4);
 
         const relDiff5 = planner.plan({
-          worldKey: 'puzzles',
+          worldKey: 'football',
           scopeKey: 'wordplay-letters',
           mechanicKey: 'read-your-opponent',
           count: 5,
           difficulty: 'relatively_difficult',
-          catalog: mockCatalog,
-          coverage: createMockCoverage({ 'fam-1': 5 }),
+          catalog: { ...mockCatalog, worldKey: 'football' },
+          coverage: createMockCoverage({ 'fam-1': 5 }, [], {
+            worldKey: 'football',
+          }),
         });
         const prompt = composeGenerationPrompt(
           {
-            worldKey: 'puzzles',
+            worldKey: 'football',
             scopeKey: 'wordplay-letters',
             mechanicKey: 'read-your-opponent',
           },

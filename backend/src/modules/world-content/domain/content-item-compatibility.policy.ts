@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { readMultipleChoicePayload } from './multiple-choice-payload';
 import { ScopeCompatibilityPolicy } from './scope-compatibility.policy';
 import {
   RAKKIBHA_TEAM_SIZES,
@@ -18,6 +19,8 @@ import {
   ONE_CLUE_SLUG,
   COMBO_SLUG,
   BOMB_SLUG,
+  MARHALA_CONSUMABLE_ITEM_MODES,
+  MARHALA_OPTION_COUNT,
   MARHALA_SLUG,
   ODD_PIECE_SLUG,
   EKSHIFNI_SLUG,
@@ -35,6 +38,7 @@ import {
 } from './world-content.constants';
 import { issue } from './world-content.errors';
 import { COMBO_STAGES, isComboStage } from './combo-content.policy';
+import { answerKeyPayloadProblems } from './answer-autocomplete.policy';
 import { readBombItem } from './bomb-content.policy';
 import {
   isMarhalaDifficulty,
@@ -53,11 +57,17 @@ import {
   RakkibhaPayload,
   Top5Payload,
   OneCluePayload,
-  OddPiecePayload,
+  OddPieceHotspotPayload,
   LaqathaPayload,
   FirstNotePayload,
   EkshifniPayload,
   LaTahriqhaPayload,
+  CLOSEST_COLOUR_HUE_MAX,
+  CLOSEST_COLOUR_REVEAL_MAX_SECONDS,
+  CLOSEST_VOICE_MIMIC_MAX_SCORE,
+  CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS,
+  CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS,
+  CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS,
   CLOSEST_VALUE_DISPLAY_FORMATS,
   ClosestValueDisplayFormat,
 } from './world-content.types';
@@ -135,6 +145,7 @@ export class ContentItemCompatibilityPolicy {
     blockers.push(...this.validateLaqathaPayload(input.item, referenced));
     blockers.push(...this.validateFirstNotePayload(input.item, referenced));
     blockers.push(...this.validateComboPayload(input.item, referenced));
+    blockers.push(...this.validateAnswerKeyPayload(input.item));
     blockers.push(...this.validateBombItem(input.item, referenced));
     blockers.push(...this.validateMarhalaPayload(input.item, referenced));
     blockers.push(...this.validateOddPiecePayload(input.item, referenced));
@@ -175,6 +186,21 @@ export class ContentItemCompatibilityPolicy {
   }
 
   /**
+   * The optional explicit link to the answer library used by answer
+   * autocomplete. Generic: any mechanic's item may carry it, and an item
+   * without it keeps playing exactly as before.
+   */
+  private validateAnswerKeyPayload(item: ContentItemView): WorldContentIssue[] {
+    return answerKeyPayloadProblems(
+      item.mechanicPayload as Record<string, unknown> | undefined,
+    ).map((message) =>
+      issue('ANSWER_KEY_INVALID', message, {
+        contentItemId: item.id,
+      }),
+    );
+  }
+
+  /**
    * "القنبلة" needs no payload of its own — a Bomb item is an ordinary picture
    * question — but it does need a *shape*: one image, an Arabic prompt, and
    * match-graded accepted answers.
@@ -202,7 +228,11 @@ export class ContentItemCompatibilityPolicy {
           mode?: string;
           acceptedAnswers?: string[];
         },
-        status: item.status,
+        // Deliberately no `status`. This asks whether the item's *shape* could
+        // be played; the launch path separately refuses items that are not
+        // READY. Passing the status here made every draft a blocker of itself:
+        // a draft could never be judged fit to become READY because it was not
+        // READY yet.
       },
       1,
     );
@@ -229,8 +259,24 @@ export class ContentItemCompatibilityPolicy {
     const raw = (
       item.mechanicPayload as { marhalaDifficulty?: unknown } | undefined
     )?.marhalaDifficulty;
+    const issues: WorldContentIssue[] = [];
+    if (item.answerPayload?.mode === ChallengeAnswerMode.MULTIPLE_CHOICE) {
+      const choices = readMultipleChoicePayload(item.answerPayload, {
+        exactCount: MARHALA_OPTION_COUNT,
+      });
+      if (!choices.ok) {
+        issues.push(
+          issue(
+            'MARHALA_ITEM_CHOICES_INVALID',
+            `المرحلة multiple-choice needs exactly ${MARHALA_OPTION_COUNT} distinct options and one correct option (${choices.reason})`,
+            { contentItemId: item.id, reason: choices.reason },
+          ),
+        );
+      }
+    }
     if (!isMarhalaDifficulty(raw)) {
       return [
+        ...issues,
         issue(
           'MARHALA_ITEM_DIFFICULTY_INVALID',
           `المرحلة requires mechanicPayload.marhalaDifficulty to be one of ${Object.keys(
@@ -240,7 +286,7 @@ export class ContentItemCompatibilityPolicy {
         ),
       ];
     }
-    return [];
+    return issues;
   }
 
   private validateOddPiecePayload(
@@ -249,7 +295,7 @@ export class ContentItemCompatibilityPolicy {
   ): WorldContentIssue[] {
     if (!challengeTypes.some((type) => type.slug === ODD_PIECE_SLUG)) return [];
     return validateOddPiecePayload(
-      item.mechanicPayload as Partial<OddPiecePayload>,
+      item.mechanicPayload as Partial<OddPieceHotspotPayload>,
     );
   }
 
@@ -812,7 +858,9 @@ export class ContentItemCompatibilityPolicy {
         );
       }
       const supported =
-        ANSWER_MODE_COMPATIBLE_ITEM_MODES[challengeType.answerMode] ?? [];
+        challengeType.slug === MARHALA_SLUG
+          ? MARHALA_CONSUMABLE_ITEM_MODES
+          : (ANSWER_MODE_COMPATIBLE_ITEM_MODES[challengeType.answerMode] ?? []);
       if (itemMode && !supported.includes(itemMode)) {
         issues.push(
           issue(
@@ -1012,7 +1060,7 @@ export class ContentItemCompatibilityPolicy {
     return [
       issue(
         'CLOSEST_SLIDER_MODE_REQUIRED',
-        'A new مين أقرب item must choose numeric-range or between-anchors; the legacy number input is kept only for content authored before the slider',
+        'A new مين أقرب item must choose numeric-range, between-anchors, colour-hue or voice-mimic; the legacy number input is kept only for content authored before the slider',
       ),
     ];
   }
@@ -1075,6 +1123,38 @@ export class ContentItemCompatibilityPolicy {
       );
     }
     if (slider.mode === 'numeric-range') {
+      const left =
+        typeof slider.leftAnchor === 'string' ? slider.leftAnchor.trim() : '';
+      const right =
+        typeof slider.rightAnchor === 'string' ? slider.rightAnchor.trim() : '';
+      if (
+        (left || right) &&
+        (!left ||
+          !right ||
+          left === right ||
+          left.length > 80 ||
+          right.length > 80)
+      )
+        issues.push(
+          issue(
+            'CLOSEST_SLIDER_ANCHORS_INVALID',
+            'Numeric references need two distinct labels of at most 80 characters',
+          ),
+        );
+      if (
+        left &&
+        right &&
+        typeof min === 'number' &&
+        typeof max === 'number' &&
+        typeof target === 'number' &&
+        !(min < target && target < max)
+      )
+        issues.push(
+          issue(
+            'CLOSEST_REFERENCE_TARGET_INVALID',
+            'The target must fall strictly between the two numeric references',
+          ),
+        );
       const displayFormat = slider.displayFormat;
       if (
         displayFormat !== undefined &&
@@ -1125,11 +1205,117 @@ export class ContentItemCompatibilityPolicy {
             'Closest slider needs distinct anchor labels of at most 80 characters',
           ),
         );
+    } else if (slider.mode === 'colour-hue') {
+      // The wheel is the range: 0 and 360 are one red, and the runtime
+      // measures distance around it. An authored sub-range would make that
+      // arithmetic wrong, so the bounds are not the author's to choose.
+      if (min !== 0 || max !== CLOSEST_COLOUR_HUE_MAX)
+        issues.push(
+          issue(
+            'CLOSEST_COLOUR_RANGE_INVALID',
+            'A colour question spans the whole wheel: min 0 and max 360',
+          ),
+        );
+      if (target >= CLOSEST_COLOUR_HUE_MAX)
+        issues.push(
+          issue(
+            'CLOSEST_COLOUR_TARGET_INVALID',
+            'The correct hue must be at least 0 and below 360',
+          ),
+        );
+      const reveal = slider.revealSeconds;
+      if (
+        reveal !== undefined &&
+        (typeof reveal !== 'number' ||
+          !Number.isInteger(reveal) ||
+          reveal < 1 ||
+          reveal > CLOSEST_COLOUR_REVEAL_MAX_SECONDS)
+      )
+        issues.push(
+          issue(
+            'CLOSEST_COLOUR_REVEAL_INVALID',
+            `The colour picture is shown for a whole number of seconds from 1 to ${CLOSEST_COLOUR_REVEAL_MAX_SECONDS}`,
+          ),
+        );
+      // Nothing to remember without a picture: the colour is in the image.
+      if (item.media?.type !== 'image' || !item.media.assets?.[0]?.url?.trim())
+        issues.push(
+          issue(
+            'CLOSEST_COLOUR_IMAGE_REQUIRED',
+            'A colour question needs the picture whose colour is being remembered',
+          ),
+        );
+    } else if (slider.mode === 'voice-mimic') {
+      // «تقليد الصوت» (D-129): similarity is scored on a fixed 0–100 scale
+      // where 100 is an exact match, so both bounds and target are fixed.
+      if (min !== 0 || max !== CLOSEST_VOICE_MIMIC_MAX_SCORE)
+        issues.push(
+          issue(
+            'CLOSEST_VOICE_RANGE_INVALID',
+            `A voice-mimic question uses a 0 to ${CLOSEST_VOICE_MIMIC_MAX_SCORE} similarity score: min 0 and max ${CLOSEST_VOICE_MIMIC_MAX_SCORE}`,
+          ),
+        );
+      if (target !== CLOSEST_VOICE_MIMIC_MAX_SCORE)
+        issues.push(
+          issue(
+            'CLOSEST_VOICE_TARGET_INVALID',
+            `A voice-mimic target must be ${CLOSEST_VOICE_MIMIC_MAX_SCORE}`,
+          ),
+        );
+      if (slider.clipKind !== 'speech' && slider.clipKind !== 'sound-effect')
+        issues.push(
+          issue(
+            'CLOSEST_VOICE_CLIP_KIND_INVALID',
+            'A voice-mimic clipKind must be speech or sound-effect',
+          ),
+        );
+      const maxRecordSeconds = slider.maxRecordSeconds;
+      if (
+        maxRecordSeconds !== undefined &&
+        (typeof maxRecordSeconds !== 'number' ||
+          !Number.isInteger(maxRecordSeconds) ||
+          maxRecordSeconds < CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS ||
+          maxRecordSeconds > CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS)
+      )
+        issues.push(
+          issue(
+            'CLOSEST_VOICE_RECORD_SECONDS_INVALID',
+            `A voice-mimic maxRecordSeconds must be a whole number of seconds from ${CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS} to ${CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS}`,
+          ),
+        );
+      const clipSeconds = slider.clipSeconds;
+      if (
+        clipSeconds !== undefined &&
+        (typeof clipSeconds !== 'number' ||
+          !Number.isFinite(clipSeconds) ||
+          clipSeconds <= 0 ||
+          clipSeconds > CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS)
+      )
+        issues.push(
+          issue(
+            'CLOSEST_VOICE_CLIP_SECONDS_INVALID',
+            `A voice-mimic clipSeconds must be above 0 and at most ${CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS}`,
+          ),
+        );
+      const hasAudioAsset =
+        item.media?.type === ContentMediaType.AUDIO &&
+        Array.isArray(item.media.assets) &&
+        item.media.assets.some(
+          (asset) =>
+            typeof asset?.url === 'string' && asset.url.trim().length > 0,
+        );
+      if (!hasAudioAsset)
+        issues.push(
+          issue(
+            'CLOSEST_VOICE_AUDIO_REQUIRED',
+            'A voice-mimic question needs an audio reference clip',
+          ),
+        );
     } else {
       issues.push(
         issue(
           'CLOSEST_SLIDER_MODE_INVALID',
-          'Closest slider mode must be numeric-range or between-anchors',
+          'Closest slider mode must be numeric-range, between-anchors, colour-hue or voice-mimic',
         ),
       );
     }

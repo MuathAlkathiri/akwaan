@@ -11,6 +11,8 @@ export const INSUFFICIENT = Symbol('insufficient');
 export interface TokenMovement {
   entry: TokenLedgerEntry;
   balanceAfter: number;
+  /** When it was written; absent only on entries written before timestamps. */
+  at?: Date;
 }
 
 /**
@@ -118,6 +120,9 @@ export class TokenLedgerRepository {
         idempotencyKey: document.idempotencyKey,
       },
       balanceAfter: document.balanceAfter,
+      ...((document as { createdAt?: Date }).createdAt
+        ? { at: (document as { createdAt?: Date }).createdAt }
+        : {}),
     }));
   }
 }

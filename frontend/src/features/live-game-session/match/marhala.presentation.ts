@@ -40,23 +40,34 @@ export type MarhalaTileKind = "normal" | "boost" | "trap" | "finish";
  */
 export const MARHALA_BOOSTS: Readonly<Record<number, number>> = {
   3: 7,
-  5: 7,
-  8: 13,
-  10: 13,
-  12: 16,
-  14: 16,
+  11: 15,
 };
 
 export const MARHALA_TRAPS: Readonly<Record<number, number>> = {
-  4: 1,
-  6: 2,
-  9: 7,
-  11: 7,
-  15: 13,
+  10: 6,
+  14: 12,
 };
 
 /** Tiles nothing sends a team away from — every boost and trap lands on one. */
-export const MARHALA_SAFE_POSITIONS: readonly number[] = [1, 2, 7, 13, 16];
+export const MARHALA_SAFE_POSITIONS: readonly number[] = [1, 6, 7, 12, 15, 16];
+
+/**
+ * Where a slide drops a team: the checkpoints.
+ *
+ * Read off the trap table rather than declared a second time, so a board that
+ * moves its slides moves its checkpoints with them.
+ */
+export const MARHALA_CHECKPOINTS: readonly number[] = [
+  ...new Set(Object.values(MARHALA_TRAPS)),
+].sort((left, right) => left - right);
+
+/** The last checkpoint a team has passed, or the start when it has passed none. */
+export function marhalaLastCheckpoint(position: number): number {
+  return MARHALA_CHECKPOINTS.reduce(
+    (last, checkpoint) => (checkpoint <= position ? checkpoint : last),
+    MARHALA_START_POSITION,
+  );
+}
 
 /** The three bands a team may elect, with the movement each can buy. */
 export const MARHALA_BANDS: ReadonlyArray<{
@@ -203,6 +214,10 @@ export interface MarhalaTurn {
   submittedAnswer?: string | null;
   /** The canonical answer, present only because the turn already resolved. */
   correctAnswer?: string;
+  /** The choice the team sent on a multiple-choice question; `null` on timeout. */
+  submittedOptionId?: string | null;
+  /** The right choice, present only because the turn already resolved. */
+  correctOptionId?: string;
   movement?: number;
   baseLanding?: number;
   tile?: MarhalaTileKind;
@@ -331,6 +346,11 @@ export interface MarhalaMedia {
   altText?: string;
 }
 
+export interface MarhalaOption {
+  id: string;
+  label: string;
+}
+
 export interface MarhalaView {
   phase: MarhalaPhase;
   activeTeamId: string;
@@ -345,6 +365,12 @@ export interface MarhalaView {
   lastTurn?: MarhalaTurn;
   result?: MarhalaResult;
   prompt?: AuthoredText;
+  /**
+   * The four choices of a multiple-choice question, already shuffled by the
+   * server. Absent on a question drawn before the switch, which keeps its text
+   * field. Never carries which choice is right: that arrives on the resolved turn.
+   */
+  questionOptions?: MarhalaOption[];
   media?: MarhalaMedia;
   actorTeamId?: string | null;
   /** The server's word on whether this actor's team is the one playing. */
@@ -455,6 +481,9 @@ export function readMarhalaView(state: Record<string, unknown>): MarhalaView {
           ),
         }
       : {}),
+    ...(parseMarhalaOptions(state.questionOptionsJson)
+      ? { questionOptions: parseMarhalaOptions(state.questionOptionsJson) }
+      : {}),
     ...(parseMarhalaMedia(state.questionMediaJson)
       ? { media: parseMarhalaMedia(state.questionMediaJson) }
       : {}),
@@ -471,6 +500,27 @@ export function readMarhalaView(state: Record<string, unknown>): MarhalaView {
       ? { ownAssignmentSequence: state.ownAssignmentSequence }
       : {}),
   };
+}
+
+/**
+ * `[{ id, label: { ar } }]` flattened to `{ id, label }`. Anything malformed —
+ * bad JSON, an empty list, one entry without a string id or Arabic label —
+ * reads as no options at all, so the phone falls back to the text field rather
+ * than drawing a half-broken grid.
+ */
+function parseMarhalaOptions(value: unknown): MarhalaOption[] | undefined {
+  const raw = parseJson<unknown>(value, undefined);
+  if (!Array.isArray(raw) || raw.length === 0) return undefined;
+  const options: MarhalaOption[] = [];
+  for (const entry of raw) {
+    const id = (entry as { id?: unknown } | null)?.id;
+    const label = (entry as { label?: { ar?: unknown } } | null)?.label?.ar;
+    if (typeof id !== "string" || !id || typeof label !== "string" || !label) {
+      return undefined;
+    }
+    options.push({ id, label });
+  }
+  return options;
 }
 
 function parseMarhalaMedia(value: unknown): MarhalaMedia | undefined {

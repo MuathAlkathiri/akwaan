@@ -44,8 +44,8 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
   ],
   'world-cup': ['world-cup', 'scope-1785788790909', 'كأس العالم'],
   'saudi-league': ['saudi-league', 'scope-1785790461277', 'الدوري السعودي'],
-  naruto: ['naruto', 'scope-1785880972070', 'ناروتو'],
-  'one-piece': ['one-piece', 'scope-1785795316988', 'ون بيس'],
+  naruto: ['naruto', 'scope-1785795316988', 'ناروتو'],
+  'one-piece': ['one-piece', 'scope-1785880972070', 'ون بيس'],
   'attack-on-titan': [
     'attack-on-titan',
     'scope-1785880979981',
@@ -54,7 +54,7 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
   bleach: ['bleach', 'scope-1785880986570', 'بليتش'],
   'call-of-duty': ['call-of-duty', 'scope-1785795334994', 'كول اوف ديوتي'],
   fifa: ['fifa', 'scope-1785881042167', 'فيفا'],
-  gta: ['gta', 'scope-1785881026837', 'قراند'],
+  gta: ['gta', 'قراند'],
   overwatch: ['overwatch', 'scope-1785881026837', 'اوفر ووتش'],
   'wordplay-letters': [
     'wordplay-letters',
@@ -73,6 +73,14 @@ export const CANONICAL_CHALLENGE_TYPE_ALIASES: Record<
   combo: ['combo', 'الكومبو'],
   'read-your-opponent': ['read-your-opponent', 'اقرأ خصمك', 'اقرا خصمك'],
   closest: ['closest', 'مين اقرب', 'مين أقرب'],
+  'moving-xo': [
+    'moving-xo',
+    'moving xo',
+    'إكس أو',
+    'اكس او',
+    'إكس أو المتحرك',
+    'اكس او المتحرك',
+  ],
   'top-5': ['top-5', 'أفضل 5', 'افضل 5'],
   first_note: ['first_note', 'first-note', 'من أول نغمة', 'من اول نغمة'],
 };

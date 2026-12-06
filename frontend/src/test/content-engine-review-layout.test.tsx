@@ -1,9 +1,13 @@
 import { ReactNode } from "react";
+import { getMediaUrl } from "@/lib/api/media-url";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as api from "@/features/content-engine-review/api";
-import { ContentEngineReviewWorkspace } from "@/features/content-engine-review/content-engine-review-workspace";
+import {
+  ContentEngineReviewWorkspace,
+  QUALITY_SCORE_LABEL,
+} from "@/features/content-engine-review/content-engine-review-workspace";
 import type { ReviewCandidate, ScreenFinding } from "@/features/content-engine-review/types";
 
 /**
@@ -122,6 +126,115 @@ async function openReview() {
 }
 
 describe("Content Engine Review — Phase 1 workspace layout", () => {
+  it("shows the Marhala risk band and its authoring justification", async () => {
+    const candidate = mockCandidate("cid-1", "من بطل قصة سان أندرياس؟", {
+      draft: {
+        prompt: { ar: "من بطل قصة سان أندرياس؟" },
+        answerPayload: { mode: "match", acceptedAnswers: ["سي جي"] },
+        mechanicPayload: { marhalaDifficulty: "hard" },
+      },
+      authoring: {
+        concept: "بطل اللعبة",
+        difficultyJustification: "يتطلب معرفة تفاصيل القصة.",
+      },
+    });
+    renderWorkspace([candidate]);
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    expect(await screen.findByTestId("candidate-marhala-difficulty")).toHaveTextContent(
+      "صعب",
+    );
+    expect(screen.getByTestId("candidate-marhala-difficulty")).toHaveTextContent(
+      "يتطلب معرفة تفاصيل القصة.",
+    );
+  });
+
+  it("with one click also approves the image and acknowledges its rights, in order, before approving", async () => {
+    const candidate = mockCandidate("cid-1", "من هذا اللاعب؟", {
+      humanAssessment: null, factVerification: null, mediaReviewRevision: 4,
+      reviewEligibility: { assessmentCurrent: false, assessmentStale: false, evidenceCount: 0, requiresFactualOverride: false, allowedFactualOverrideCodes: [], canApprove: false, canCreateDraft: false, approvalBlockers: [], quickReview: { eligible: false, reasons: ["الوسائط أو حقوقها غير جاهزة."], eligibleWithMediaSteps: true, mediaSteps: [{ slotKey: "item-image", review: true, acknowledgeRights: true }] } },
+    });
+    renderWorkspace([candidate]);
+    const order: string[] = [];
+    const review = vi.spyOn(api, "reviewCandidateMedia").mockImplementation(async () => { order.push("review"); return { ...candidate, mediaReviewRevision: 5 }; });
+    const acknowledge = vi.spyOn(api, "acknowledgeCandidateMediaRights").mockImplementation(async () => { order.push("acknowledge"); return { ...candidate, mediaReviewRevision: 6 }; });
+    const approve = vi.spyOn(api, "approveCandidate").mockImplementation(async () => { order.push("approve"); return { ...candidate, reviewStatus: "approved", reviewRevision: 2 }; });
+    vi.spyOn(api, "createCanonicalDraft").mockResolvedValue({ contentItemId: "draft-1", status: "draft", alreadyCreated: false });
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const button = await screen.findByTestId("button-quick-approve-candidate");
+    expect(screen.getByTestId("quick-approve-media-note")).toHaveTextContent("وتسجّل إقرارك باستخدام الصورة");
+    fireEvent.click(button);
+    await waitFor(() => expect(approve).toHaveBeenCalled());
+    expect(order).toEqual(["review", "acknowledge", "approve"]);
+    expect(review).toHaveBeenCalledWith("cid-1", "item-image", { expectedMediaReviewRevision: 4, status: "approved" });
+    expect(acknowledge).toHaveBeenCalledWith("cid-1", "item-image", { expectedMediaReviewRevision: 5, note: expect.stringContaining("اعتماد سريع") });
+    expect(approve).toHaveBeenCalledWith("cid-1", { expectedRevision: 1, assessmentBasis: "HUMAN_DIRECT_REVIEW", readyPublicationAuthorized: true });
+  });
+
+  it("«مو مكرر» shows the overlapping question and approves with exactly the offered fingerprints", async () => {
+    const step = {
+      fingerprint: FP_A,
+      code: "POTENTIAL_OVERLAP_HISTORICAL_CONTENT" as const,
+      reasonCode: null,
+      reference: { kind: "CANONICAL_READY" as const, id: "item-9" },
+      prompt: "مين أول لاعب سجّل في النهائي؟",
+      answer: "زيدان",
+    };
+    const candidate = mockCandidate("cid-1", "مين سجّل هدف الفوز في النهائي؟", {
+      humanAssessment: null, factVerification: null,
+      reviewEligibility: { assessmentCurrent: false, assessmentStale: false, evidenceCount: 0, requiresFactualOverride: false, allowedFactualOverrideCodes: [], canApprove: false, canCreateDraft: false, approvalBlockers: [], quickReview: { eligible: false, reasons: ["يشبه سؤالاً موجوداً."], eligibleWithMediaSteps: false, mediaSteps: [], eligibleWithNotDuplicate: true, notDuplicateSteps: [step] } },
+    });
+    renderWorkspace([candidate]);
+    const approve = vi.spyOn(api, "approveCandidate").mockResolvedValue({ ...candidate, reviewStatus: "approved", reviewRevision: 2 });
+    vi.spyOn(api, "createCanonicalDraft").mockResolvedValue({ contentItemId: "draft-1", status: "draft", alreadyCreated: false });
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const button = await screen.findByTestId("button-quick-approve-candidate");
+    expect(button).toHaveTextContent("مو مكرر — اعتماد ونشر");
+    const evidence = screen.getByTestId("not-duplicate-evidence");
+    expect(evidence).toHaveTextContent("مين أول لاعب سجّل في النهائي؟");
+    expect(evidence).toHaveTextContent("زيدان");
+    expect(evidence).toHaveTextContent("سؤال منشور في اللعبة");
+    expect(screen.queryByTestId("quick-approve-unavailable")).toBeNull();
+    fireEvent.click(button);
+    await waitFor(() => expect(approve).toHaveBeenCalled());
+    expect(approve).toHaveBeenCalledWith("cid-1", {
+      expectedRevision: 1,
+      assessmentBasis: "HUMAN_DIRECT_REVIEW",
+      readyPublicationAuthorized: true,
+      overlapAcknowledgments: [{ fingerprint: FP_A }],
+    });
+  });
+
+  it("offers no «مو مكرر» when the overlap is not the only blocker", async () => {
+    const candidate = mockCandidate("cid-1", "سؤال", {
+      humanAssessment: null, factVerification: null,
+      reviewEligibility: { assessmentCurrent: false, assessmentStale: false, evidenceCount: 0, requiresFactualOverride: false, allowedFactualOverrideCodes: [], canApprove: false, canCreateDraft: false, approvalBlockers: [], quickReview: { eligible: false, reasons: ["التحقق ناقص."], eligibleWithNotDuplicate: false, notDuplicateSteps: [] } },
+    });
+    renderWorkspace([candidate]);
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    await screen.findByTestId("quick-approve-unavailable");
+    expect(screen.queryByTestId("not-duplicate-evidence")).toBeNull();
+    expect(screen.queryByTestId("button-quick-approve-candidate")).toBeNull();
+  });
+
+  it("does not approve the question when a media step fails", async () => {
+    const candidate = mockCandidate("cid-1", "من هذا اللاعب؟", {
+      humanAssessment: null, factVerification: null,
+      reviewEligibility: { assessmentCurrent: false, assessmentStale: false, evidenceCount: 0, requiresFactualOverride: false, allowedFactualOverrideCodes: [], canApprove: false, canCreateDraft: false, approvalBlockers: [], quickReview: { eligible: false, reasons: [], eligibleWithMediaSteps: true, mediaSteps: [{ slotKey: "item-image", review: true, acknowledgeRights: false }] } },
+    });
+    renderWorkspace([candidate]);
+    vi.spyOn(api, "reviewCandidateMedia").mockRejectedValue(Object.assign(new Error("conflict"), { response: { status: 409, data: { code: "MEDIA_REVISION_CONFLICT", message: "conflict" } } }));
+    const approve = vi.spyOn(api, "approveCandidate");
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    fireEvent.click(await screen.findByTestId("button-quick-approve-candidate"));
+    await waitFor(() => expect(api.reviewCandidateMedia).toHaveBeenCalled());
+    expect(approve).not.toHaveBeenCalled();
+  });
+
   it("approves and publishes an eligible human review with one click", async () => {
     const candidate = mockCandidate("cid-1", "السؤال الأول", {
       humanAssessment: null, factVerification: null,
@@ -679,6 +792,162 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     });
   });
 
+  it("shows a مين أقرب question's own picture, and nothing when it has none", async () => {
+    const closestDraft = (media?: unknown) => ({
+      prompt: { ar: "كم نسبة شحن هذا الجوال؟" },
+      answerPayload: { mode: "closest", correctValue: 27 },
+      mechanicPayload: { closestSlider: { mode: "between-anchors", min: 0, max: 100, step: 1, leftAnchor: "فاضية", rightAnchor: "مليانة" } },
+      ...(media ? { media } : {}),
+    });
+    renderWorkspace([
+      mockCandidate("cid-1", "كم نسبة شحن هذا الجوال؟", { draft: closestDraft({ type: "image", assets: [{ url: "https://cdn.example/engine-battery.png" }] }) as never }),
+      mockCandidate("cid-2", "كم مرة ينكتب الرقم 7؟", { draft: closestDraft() as never }),
+    ]);
+    await openReview(); fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const figure = await screen.findByTestId("closest-draft-picture");
+    expect(figure.querySelector("img")?.getAttribute("src")).toBe("https://cdn.example/engine-battery.png");
+    fireEvent.click(screen.getByTestId("candidate-row-cid-2"));
+    await waitFor(() => {
+      expect(screen.getByTestId("closest-answer-summary")).toBeTruthy();
+      expect(screen.queryByTestId("closest-draft-picture")).toBeNull();
+    });
+  });
+
+  it("loads a stored picture from the backend, where relative upload paths live", async () => {
+    renderWorkspace([
+      mockCandidate("cid-1", "كم نسبة شحن هذا الجوال؟", {
+        draft: {
+          prompt: { ar: "كم نسبة شحن هذا الجوال؟" },
+          answerPayload: { mode: "closest", correctValue: 71 },
+          mechanicPayload: { closestSlider: { mode: "between-anchors", min: 0, max: 100, step: 1, leftAnchor: "فاضية", rightAnchor: "مليانة" } },
+          media: { type: "image", assets: [{ url: "/uploads/world-content/content-items/engine-abc.png" }] },
+        } as never,
+      }),
+    ]);
+    await openReview(); fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const src = (await screen.findByTestId("closest-draft-picture")).querySelector("img")?.getAttribute("src") ?? "";
+    expect(src).toMatch(/^https?:\/\/[^/]+\/uploads\/world-content\/content-items\/engine-abc\.png$/);
+    expect(src).toBe(getMediaUrl("/uploads/world-content/content-items/engine-abc.png"));
+  });
+
+  it("shows the drawn picture of a typed or chosen item that no media contract governs", async () => {
+    const picture = { type: "image", assets: [{ url: "https://cdn.example/engine-letters.png" }] };
+    renderWorkspace([
+      mockCandidate("cid-1", "خذ آخر حرف من اسم كل رسمة، بالترتيب من اليمين. وش الكلمة؟", {
+        draft: { prompt: { ar: "خذ آخر حرف" }, answerPayload: { mode: "match", acceptedAnswers: ["ذهب"] }, media: picture } as never,
+      }),
+      mockCandidate("cid-2", "وش عكس الكرم؟", {
+        draft: { prompt: { ar: "وش عكس الكرم؟" }, answerPayload: { mode: "match", acceptedAnswers: ["البخل"] } } as never,
+      }),
+    ]);
+    await openReview(); fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const figure = await screen.findByTestId("draft-picture");
+    expect(figure.querySelector("img")?.getAttribute("src")).toBe("https://cdn.example/engine-letters.png");
+    expect(screen.getByTestId("match-answer-summary")).toBeTruthy();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-2"));
+    await waitFor(() => {
+      expect(screen.getByTestId("match-answer-summary")).toBeTruthy();
+      expect(screen.queryByTestId("draft-picture")).toBeNull();
+    });
+  });
+
+  it("shows the answer-library key a Combo candidate is linked to", async () => {
+    renderWorkspace([
+      mockCandidate("cid-1", "من قتل عشيرة أوتشيها؟", {
+        draft: {
+          prompt: { ar: "من قتل عشيرة أوتشيها؟" },
+          answerPayload: { mode: "match", acceptedAnswers: ["إيتاتشي"] },
+          mechanicPayload: { comboStage: 2, answerKey: "ايتاتشي", answerKind: "character" },
+        } as never,
+      }),
+      mockCandidate("cid-2", "وش عكس الكرم؟", {
+        draft: { prompt: { ar: "وش عكس الكرم؟" }, answerPayload: { mode: "match", acceptedAnswers: ["البخل"] } } as never,
+      }),
+    ]);
+    await openReview(); fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const link = await screen.findByTestId("match-answer-library-key");
+    expect(link.textContent).toContain("ايتاتشي");
+    expect(link.textContent).toContain("شخصية");
+    fireEvent.click(screen.getByTestId("candidate-row-cid-2"));
+    await waitFor(() => expect(screen.queryByTestId("match-answer-library-key")).toBeNull());
+  });
+
+  /**
+   * توب ٥ keeps its answer in `mechanicPayload`, so until 2026-11-30 the
+   * review body fell past every branch and returned null: a reviewer saw the
+   * title and nothing else, and could not judge a single card.
+   */
+  it("shows a Top 5 card's ranks, traps and source", async () => {
+    const payload = {
+      variant: "keep-or-give",
+      title: "أكثر الهدافين في تاريخ الدوري الإنجليزي الممتاز",
+      rankingBasis: "أهداف الدوري الإنجليزي الممتاز وحده منذ موسم 1992-1993",
+      sourceLabel: "ويكيبيديا — قائمة هدافي الدوري الإنجليزي الممتاز",
+      sourceUrl: "https://en.wikipedia.org/wiki/List_of_Premier_League_top_scorers",
+      asOfDate: "2026-09-23",
+      entries: [
+        { id: "t1", label: "تييري هنري", rank: null },
+        { id: "r2", label: "هاري كين", rank: 2 },
+        { id: "r1", label: "آلان شيرر", rank: 1 },
+        { id: "t2", label: "سيرجيو أغويرو", rank: null },
+        { id: "r3", label: "واين روني", rank: 3 },
+        { id: "t3", label: "فرانك لامبارد", rank: null },
+        { id: "r4", label: "محمد صلاح", rank: 4 },
+        { id: "t4", label: "روبي فاولر", rank: null },
+        { id: "r5", label: "آندي كول", rank: 5 },
+        { id: "t5", label: "جيرمين ديفو", rank: null },
+      ],
+    };
+    renderWorkspace([
+      mockCandidate("cid-1", payload.title, {
+        draft: {
+          prompt: { ar: payload.title },
+          answerPayload: { mode: "top_5" },
+          mechanicPayload: payload,
+        } as never,
+      }),
+    ]);
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const body = await screen.findByTestId("top5-answer-summary");
+
+    // Every one of the ten is on screen, whatever order they were handed out
+    // in: a reviewer judges the whole card, not the five that count.
+    for (const entry of payload.entries) {
+      expect(body.textContent).toContain(entry.label);
+    }
+    expect(body.textContent).toContain("5 مرتّبة");
+    expect(body.textContent).toContain("5 فخ");
+
+    // A ranking with no source is an opinion, so both the source and the day
+    // it was read have to be visible without opening anything.
+    const link = body.querySelector("a");
+    expect(link?.getAttribute("href")).toBe(payload.sourceUrl);
+    expect(body.textContent).toContain(payload.asOfDate);
+    expect(body.textContent).toContain(payload.rankingBasis);
+  });
+
+  it("says so when a Top 5 card carries no source", async () => {
+    renderWorkspace([
+      mockCandidate("cid-1", "ترتيب بلا مصدر", {
+        draft: {
+          prompt: { ar: "ترتيب بلا مصدر" },
+          answerPayload: { mode: "top_5" },
+          mechanicPayload: {
+            variant: "keep-or-give",
+            title: "ترتيب بلا مصدر",
+            entries: [{ id: "r1", label: "أول", rank: 1 }],
+          },
+        } as never,
+      }),
+    ]);
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const body = await screen.findByTestId("top5-answer-summary");
+    expect(body.textContent).toContain("بلا مصدر");
+    expect(body.querySelector("a")).toBeNull();
+  });
+
   it("blocks approval when duplicate screening is blocking", async () => {
     renderWorkspace([mockCandidate("cid-1", "السؤال الأول", { findings: [{ code: "PROVEN_DUPLICATE_IN_SCOPE", severity: "blocking", message: "duplicate" }] })]);
     await openReview(); fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
@@ -1060,6 +1329,37 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 
+  it("asks what was wrong before a quality rejection, and records it in the explanation", async () => {
+    renderWorkspace();
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    await screen.findByTestId("decision-bar");
+    const reject = vi.spyOn(api, "rejectCandidate").mockResolvedValue(QUEUE[0]);
+    fireEvent.click(screen.getByTestId("button-reject-candidate"));
+    fireEvent.click(screen.getByRole("button", { name: "جودة السؤال سيئة أو غامض أو صعوبته غير مناسبة" }));
+    expect(reject).not.toHaveBeenCalled();
+    const details = screen.getByTestId("reject-quality-details");
+    expect(within(details).getAllByRole("button").map((b) => b.textContent)).toEqual([
+      "بدون صورة", "سهل ينحل", "غامض", "ممل", "الفكرة مكررة", "رفض بدون تحديد",
+    ]);
+    fireEvent.click(within(details).getByRole("button", { name: "بدون صورة" }));
+    await waitFor(() =>
+      expect(reject).toHaveBeenCalledWith("cid-1", { expectedRevision: 1, reasonCode: "LOW_QUALITY", explanation: "بدون صورة" }),
+    );
+  });
+
+  it("still rejects for quality in two presses when no detail fits", async () => {
+    renderWorkspace();
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    await screen.findByTestId("decision-bar");
+    const reject = vi.spyOn(api, "rejectCandidate").mockResolvedValue(QUEUE[0]);
+    fireEvent.click(screen.getByTestId("button-reject-candidate"));
+    fireEvent.click(screen.getByRole("button", { name: "جودة السؤال سيئة أو غامض أو صعوبته غير مناسبة" }));
+    fireEvent.click(screen.getByRole("button", { name: "رفض بدون تحديد" }));
+    await waitFor(() => expect(reject).toHaveBeenCalledWith("cid-1", { expectedRevision: 1, reasonCode: "LOW_QUALITY" }));
+  });
+
   it("requires an explanation for another rejection reason", async () => {
     renderWorkspace();
     await openReview();
@@ -1074,13 +1374,27 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     await waitFor(() => expect(reject).toHaveBeenCalledWith("cid-1", { expectedRevision: 1, reasonCode: "OTHER", explanation: "تفصيل السبب" }));
   });
 
+  it("keeps batches off the tabs: the batch form and history are quiet links", async () => {
+    vi.spyOn(api, "listJobs").mockResolvedValue({ items: [], nextCursor: null });
+    renderWorkspace();
+    await openReview();
+    const tabs = screen.getByTestId("studio-surface-nav");
+    expect(within(tabs).queryByTestId("surface-tab-generate")).toBeNull();
+    expect(within(tabs).queryByTestId("surface-tab-jobs")).toBeNull();
+    expect(within(tabs).getByTestId("surface-tab-inventory")).toHaveTextContent("المخزون");
+    fireEvent.click(screen.getByTestId("surface-link-generate"));
+    expect(screen.getByTestId("surface-link-generate")).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByTestId("surface-link-jobs"));
+    expect(await screen.findByTestId("jobs-history-panel")).toBeInTheDocument();
+  });
+
   it("removes the candidate from the URL when leaving the review surface", async () => {
     vi.spyOn(api, "listJobs").mockResolvedValue({ items: [], nextCursor: null });
     renderWorkspace();
     await openReview();
     fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
     expect(candidateParam()).toBe("cid-1");
-    fireEvent.click(screen.getByTestId("surface-tab-jobs"));
+    fireEvent.click(screen.getByTestId("surface-link-jobs"));
     await waitFor(() => expect(candidateParam()).toBeNull());
     fireEvent.click(screen.getByTestId("surface-tab-review"));
     await waitFor(() => expect(candidateParam()).toBe("cid-1"));
@@ -1088,9 +1402,9 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
 
   describe("decision bar and Approve agree (assessment-first approval)", () => {
     const NEEDS_SAVE = "يجب حفظ التقييم البشري (الحقائق والجودة) للنسخة الحالية قبل الاعتماد.";
-    const COMPATIBILITY = "يوجد تعارض في التوافق مع المحتوى القانوني (Compatibility Blockers).";
+    const COMPATIBILITY = "يوجد تعارض في التوافق مع المحتوى القانوني.";
     const AUTO_CONTRADICTED =
-      "التحقق الآلي وجد تناقضًا مع المصادر (CONTRADICTED)؛ لا يمكن اعتماد المرشح كـ SUPPORTED مباشرة.";
+      "التحقق الآلي وجد تناقضًا مع المصادر؛ لا يمكن اعتماد المرشح كـ SUPPORTED مباشرة.";
     const eligibilityWith = (approvalBlockers: string[]) => ({
       assessmentCurrent: false,
       assessmentStale: false,
@@ -1109,10 +1423,10 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     const expectAgreement = () =>
       expect(approveEnabled()).toBe(summary().includes("جاهز للاعتماد."));
     const fillAssessment = () => {
-      fireEvent.change(screen.getByLabelText("factual state"), { target: { value: "SUPPORTED" } });
+      fireEvent.change(screen.getByLabelText("حالة التحقق الواقعي"), { target: { value: "SUPPORTED" } });
       fireEvent.change(screen.getByPlaceholderText("تفسير التحقق الواقعي (مطلوب)"), { target: { value: "موثق" } });
-      for (const key of ["correctness", "mechanicFit", "clarity", "multiplayerFit", "originality"]) {
-        fireEvent.change(screen.getByLabelText(key), { target: { value: "4" } });
+      for (const label of Object.values(QUALITY_SCORE_LABEL)) {
+        fireEvent.change(screen.getByLabelText(label), { target: { value: "4" } });
       }
       fireEvent.change(screen.getByPlaceholderText("شرح معيار الجودة (مطلوب)"), { target: { value: "جيد" } });
       fireEvent.change(screen.getByPlaceholderText(/تفسير القرار/), { target: { value: "قرار" } });
@@ -1155,7 +1469,7 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
         } as never),
       );
       fillAssessment();
-      expect(summary()).toContain("Compatibility Blockers");
+      expect(summary()).toContain(COMPATIBILITY);
       expect(summary()).not.toContain("يجب حفظ التقييم");
       expect(approveEnabled()).toBe(false);
       expectAgreement();
@@ -1175,7 +1489,7 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
 
       // The reviewer changes the assessment: the combined action will replace
       // it and the server re-checks, so Approve must be reachable (no deadlock).
-      fireEvent.change(screen.getByLabelText("factual state"), { target: { value: "UNSUPPORTED" } });
+      fireEvent.change(screen.getByLabelText("حالة التحقق الواقعي"), { target: { value: "UNSUPPORTED" } });
       fireEvent.change(screen.getByLabelText("factual override code"), {
         target: { value: "CLAIM_NOT_ANSWER_CRITICAL" },
       });
@@ -1256,5 +1570,134 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     expect(get).toHaveBeenCalledTimes(1);
     expect(approve).toHaveBeenCalledTimes(1);
     expect(JSON.parse(window.sessionStorage.getItem(KEY) ?? "[]")).not.toContain("cid-1");
+  });
+});
+
+describe("Content Engine Review — candidate detail in the admin layout", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("leads with the question, then the options with the right one labelled", async () => {
+    renderWorkspace();
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    await screen.findByTestId("decision-bar");
+
+    expect(screen.getByRole("heading", { level: 2, name: "السؤال الأول" })).toBeInTheDocument();
+    const options = screen.getByTestId("mc-options-summary");
+    const correct = options.querySelector("[data-correct]");
+    expect(correct).toHaveTextContent("أ");
+    expect(correct).toHaveTextContent("الإجابة الصحيحة");
+    expect(options.querySelectorAll("[data-correct]")).toHaveLength(1);
+    // Raw option ids no longer show: the reviewer reads labels, not «[a]».
+    expect(options.textContent).not.toContain("[a]");
+  });
+
+  it("folds the ids, pinned keys and raw payload into one «تفاصيل تقنية»", async () => {
+    renderWorkspace();
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    await screen.findByTestId("decision-bar");
+
+    const technical = screen.getByTestId("candidate-target-context");
+    expect(technical.tagName).toBe("DETAILS");
+    expect(technical).not.toHaveAttribute("open");
+    expect(technical).toHaveTextContent("cid-1");
+    expect(technical).toHaveTextContent("football / premier-league · read-your-opponent");
+    expect(technical).toHaveTextContent("عرض حمولة الإجابة الخام");
+  });
+
+  it("keeps reject, edit and approve together in the decision bar", async () => {
+    renderWorkspace();
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const bar = await screen.findByTestId("decision-bar");
+
+    expect(within(bar).getByTestId("button-reject-candidate")).toBeInTheDocument();
+    expect(within(bar).getByTestId("button-approve-candidate").className).toContain("bg-brand-gold");
+    expect(within(bar).getByTestId("decision-bar-keys")).toHaveTextContent("A اعتماد");
+    expect(within(bar).getByTestId("button-edit-then-approve")).toHaveTextContent("عدّل ثم اقبل");
+  });
+
+  it("«عدّل ثم اقبل» saves through the editor, then lands on the decision without approving", async () => {
+    renderWorkspace();
+    const edit = vi.spyOn(api, "editCandidate").mockResolvedValue(QUEUE[0]);
+    const approve = vi.spyOn(api, "approveCandidate");
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const bar = await screen.findByTestId("decision-bar");
+    fireEvent.click(within(bar).getByTestId("button-edit-then-approve"));
+    const dialog = await screen.findByRole("dialog");
+    fireEvent.change(within(dialog).getByTestId("input-edit-explanation"), {
+      target: { value: "تصحيح الصياغة" },
+    });
+    fireEvent.click(within(dialog).getByRole("button", { name: "حفظ المرشح وإعادة التحقق" }));
+
+    await waitFor(() => expect(edit).toHaveBeenCalled());
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(await screen.findByTestId("edit-then-approve-note")).toHaveTextContent("انحفظ التعديل");
+    await waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByTestId("button-show-decision-requirements")),
+    );
+    expect(approve).not.toHaveBeenCalled();
+  });
+
+  it("closing the editor unsaved leaves no «then approve» behind", async () => {
+    renderWorkspace();
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    fireEvent.click(await screen.findByTestId("button-edit-then-approve"));
+    await screen.findByRole("dialog");
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape", code: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(screen.queryByTestId("edit-then-approve-note")).toBeNull();
+  });
+});
+
+describe("Content Engine Review — A and R shortcuts", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("A approves through the button when it is enabled", async () => {
+    const candidate = mockCandidate("cid-1", "السؤال الأول", {
+      humanAssessment: null, factVerification: null,
+      reviewEligibility: { assessmentCurrent: false, assessmentStale: false, evidenceCount: 0, requiresFactualOverride: false, allowedFactualOverrideCodes: [], canApprove: false, canCreateDraft: false, approvalBlockers: [], quickReview: { eligible: true, reasons: [] } },
+    } as never);
+    renderWorkspace([candidate]);
+    const approve = vi.spyOn(api, "approveCandidate").mockRejectedValue(
+      Object.assign(new Error("conflict"), { response: { status: 409, data: { message: "conflict" } } }),
+    );
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    await screen.findByTestId("button-quick-approve-candidate");
+    pressKey("KeyA");
+    await waitFor(() => expect(approve).toHaveBeenCalledTimes(1));
+  });
+
+  it("A does nothing while Approve is disabled, and R opens the rejection reasons", async () => {
+    renderWorkspace();
+    const approve = vi.spyOn(api, "approveCandidate");
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const bar = await screen.findByTestId("decision-bar");
+    expect(within(bar).getByTestId("button-approve-candidate")).toBeDisabled();
+    pressKey("KeyA");
+    expect(approve).not.toHaveBeenCalled();
+
+    expect(bar.querySelector('[aria-label="أسباب الرفض"]')).toBeNull();
+    pressKey("KeyR");
+    expect(bar.querySelector('[aria-label="أسباب الرفض"]')).not.toBeNull();
+  });
+
+  it("leaves R to a field the reviewer is typing in", async () => {
+    renderWorkspace();
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const bar = await screen.findByTestId("decision-bar");
+    const field = screen.getByPlaceholderText(/تفسير القرار/);
+    pressKey("KeyR", field);
+    expect(bar.querySelector('[aria-label="أسباب الرفض"]')).toBeNull();
   });
 });

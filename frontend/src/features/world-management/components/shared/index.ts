@@ -12,3 +12,4 @@ export * from "./form-issue-list";
 export * from "./status-select";
 export * from "./presentation-fields";
 export * from "./permanent-deletion-dialog";
+export { WorkspaceSection } from "./workspace-section";

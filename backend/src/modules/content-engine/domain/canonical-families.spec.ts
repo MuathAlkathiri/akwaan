@@ -6,6 +6,7 @@ import {
   extractFamilyTables,
   FamilyResolutionError,
   MechanicFitRating,
+  isFamilyPausedFor,
 } from './canonical-families';
 import { AuthoringContextService } from '../application/authoring-context.service';
 import { ConfigService } from '@nestjs/config';
@@ -60,6 +61,81 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         worldKey: 'puzzles',
         source: 'skills/wordplay/KNOWLEDGE.md',
       });
+    });
+
+    it('reads a paused family, its reason, and the mechanics it is paused for', () => {
+      const parsed = parseFamilyBlock(
+        block({
+          version: 1,
+          scope: 'puzzles.wordplay-letters',
+          families: [
+            {
+              ...VALID_FAMILY,
+              status: 'paused',
+              pausedReason: ' not in the current selection ',
+            },
+            {
+              ...VALID_FAMILY,
+              familyKey: 'anagram-rearrange',
+              pausedFor: ['closest', ' bomb '],
+            },
+          ],
+        }),
+        'skills/wordplay/KNOWLEDGE.md',
+        context,
+      );
+      expect(parsed[0]).toMatchObject({
+        status: 'paused',
+        pausedReason: 'not in the current selection',
+      });
+      expect(parsed[0]).not.toHaveProperty('pausedFor');
+      expect(parsed[1].pausedFor).toEqual(['bomb', 'closest']);
+      expect(parsed[1]).not.toHaveProperty('status');
+    });
+
+    it.each([
+      [{ status: 'retired' }, 'INVALID_FAMILY_STATUS'],
+      [{ status: true }, 'INVALID_FAMILY_STATUS'],
+      [{ pausedFor: 'bomb' }, 'INVALID_PAUSED_FOR'],
+      [{ pausedFor: ['bomb', ''] }, 'INVALID_PAUSED_FOR'],
+    ])('fails closed on %j', (extra, code) => {
+      try {
+        parseFamilyBlock(
+          block({
+            version: 1,
+            scope: 'puzzles.wordplay-letters',
+            families: [{ ...VALID_FAMILY, ...extra }],
+          }),
+          'skills/wordplay/KNOWLEDGE.md',
+          context,
+        );
+        throw new Error('expected the parser to refuse');
+      } catch (err: unknown) {
+        expect((err as FamilyResolutionError).code).toBe(code);
+      }
+    });
+
+    it('changes the catalog digest when a family is paused, and only then', () => {
+      const resolveWith = (extra: Record<string, unknown>) =>
+        resolveCanonicalFamilies(
+          [
+            {
+              slot: 'knowledge',
+              source: 'skills/wordplay/KNOWLEDGE.md',
+              text: block({
+                version: 1,
+                scope: 'puzzles.wordplay-letters',
+                families: [{ ...VALID_FAMILY, ...extra }],
+              }),
+            },
+          ],
+          context,
+          { skipParityCheck: true },
+        ).digest;
+      const plain = resolveWith({});
+      expect(resolveWith({ status: 'active' })).toBe(plain);
+      expect(resolveWith({ status: 'paused' })).not.toBe(plain);
+      expect(resolveWith({ pausedFor: ['bomb'] })).not.toBe(plain);
     });
 
     it('accepts valid alternative scope formatting (e.g. worldKey/scopeKey or scopeKey only)', () => {
@@ -303,7 +379,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         key === 'ENGINE_AUTHORING_ROOT' ? ROOT : undefined,
     } as unknown as ConfigService);
 
-    it('resolves the real canonical wordplay-letters profile and parses all 15 families', () => {
+    it('resolves the real canonical wordplay-letters profile and parses all 28 families', () => {
       const resolved = service.resolve({
         mechanicKey: 'read-your-opponent',
         worldKey: 'puzzles',
@@ -314,25 +390,38 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
       expect(resolved.canonicalFamilies.version).toBe(1);
       expect(resolved.canonicalFamilies.scopeKey).toBe('wordplay-letters');
       expect(resolved.canonicalFamilies.worldKey).toBe('puzzles');
-      expect(resolved.canonicalFamilies.families).toHaveLength(15);
+      expect(resolved.canonicalFamilies.families).toHaveLength(28);
 
       const keys = resolved.canonicalFamilies.families.map((f) => f.familyKey);
       expect(keys).toEqual([
         'add-letter',
+        'alphabet-counts',
+        'alphabet-position',
         'anagram-rearrange',
+        'antonym',
         'arabic-cipher-dhad',
+        'bomb-first-letters',
+        'classic-riddle',
+        'column-words',
         'dot-shift',
         'dotless-disambiguation',
         'hidden-word',
         'letter-pattern-progression',
         'letter-subtraction-math',
+        'odd-word-place',
         'palindrome-symmetry',
+        'picture-initials',
         'plural-form',
+        'proverb-completion',
         'remove-letter',
         'shared-letter-completion',
         'substitute-letter',
+        'survivor-words',
+        'word-completion',
         'word-inside-word',
         'word-ladder-mini',
+        'word-paths',
+        'wordle-single-guess',
       ]);
 
       // Every family has its canonical ratings and properties populated
@@ -346,11 +435,243 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
       expect(anagram?.mechanicFit?.['closest']).toBe('DO_NOT_FORCE');
     });
 
+    /**
+     * The owner's 2026-11-24 selection, read off the real profiles: what the
+     * allocator may actually draw for each mechanic. If a family is switched
+     * on or off in a catalog, this is the test that says so.
+     */
+    describe('the 2026-11-24 product selection, from the real profiles', () => {
+      const drawable = (scopeKey: string, mechanicKey: string) => {
+        const { canonicalFamilies } = service.resolve({
+          mechanicKey: 'closest',
+          worldKey: 'puzzles',
+          scopeKey,
+        });
+        return canonicalFamilies.families
+          .filter(
+            (family) =>
+              family.mechanicFit?.[mechanicKey] !== 'DO_NOT_FORCE' &&
+              !isFamilyPausedFor(family, mechanicKey),
+          )
+          .map((family) => family.familyKey)
+          .sort();
+      };
+
+      it('numbers-estimation: مين أقرب draws five number families, the year line and three composed pictures', () => {
+        expect(drawable('numbers-estimation', 'closest')).toEqual([
+          'battery-level',
+          'calendar-position',
+          'colour-recall',
+          'copy-the-mark',
+          'everyday-quantities',
+          'gathering-pairs',
+          'occurrence-count',
+          'quick-total',
+          'tournament-matches',
+        ]);
+      });
+
+      it('numbers-estimation: إكس أو المتحرك draws the five logic families', () => {
+        const expected = [
+          'age-trap',
+          'colour-pattern-position',
+          'deceptive-ratio',
+          'must-be-true',
+          'symbol-arithmetic',
+        ];
+        expect(drawable('numbers-estimation', 'moving-xo')).toEqual(expected);
+      });
+
+      it('every family the engine draws names several templates or its own capacity (2026-11-26)', () => {
+        for (const scopeKey of ['numbers-estimation', 'wordplay-letters']) {
+          const { families } = service.resolve({
+            mechanicKey: 'closest',
+            worldKey: 'puzzles',
+            scopeKey,
+          }).canonicalFamilies;
+          const drawn = families.filter((family) => family.status !== 'paused');
+          expect(drawn.length).toBeGreaterThan(8);
+          for (const family of drawn) {
+            const templates = family.variants?.length ?? 0;
+            // Composed pictures have no author to brief; they carry a number.
+            if (family.modality === 'composed-visual') {
+              expect(family.capacity).toBeGreaterThan(0);
+              continue;
+            }
+            expect(templates).toBeGreaterThanOrEqual(3);
+            expect(
+              new Set(family.variants!.map((variant) => variant.key)).size,
+            ).toBe(templates);
+          }
+        }
+      });
+
+      it('the three visual Scopes draw only what the composer can draw', () => {
+        expect(drawable('assembly-rotation', 'moving-xo')).toEqual([
+          'cube-net-fold',
+          'fold-and-punch',
+          'mental-rotation-2d',
+          'mirror-vs-rotation-discrim',
+          'missing-puzzle-piece',
+          'opposite-cube-faces',
+          'orthographic-projection',
+          'spatial-cube-count',
+        ]);
+        expect(drawable('paths-motion', 'moving-xo')).toEqual([
+          'domino-cascade-chain',
+          'electrical-switch-circuit',
+          'gear-train-direction',
+          'maze-exit-route',
+          'one-way-traffic-flow',
+          'shortest-path-grid',
+          'wire-trace-terminal',
+        ]);
+        expect(drawable('observation-illusions', 'moving-xo')).toEqual([
+          'overlapping-boundary-trace',
+          'reflection-fidelity',
+          'size-distortion-illusion',
+          'spot-the-difference',
+          'visual-asymmetry-detection',
+          'visual-closure-fragment',
+          'visual-match-scan',
+        ]);
+        // The other challenges draw families of their own (2026-11-27).
+        const others: Record<string, Record<string, string[]>> = {
+          'assembly-rotation': {
+            'read-your-opponent': ['last-pipe-piece'],
+            bomb: ['bomb-put-together'],
+            closest: [
+              'balance-point',
+              'cube-pile-count',
+              'cut-pieces',
+              'fold-line',
+              'rotation-degrees',
+              'tiles-to-cover',
+            ],
+          },
+          'paths-motion': {
+            'read-your-opponent': ['mirror-beam'],
+            bomb: ['bomb-thread-end'],
+            closest: [
+              'ball-bounce-count',
+              'ball-drop-floor',
+              'gear-turns',
+              'key-door-route',
+              'meeting-point',
+              'pipe-flow-litres',
+              'robot-stop',
+              'thread-length',
+              'travel-seconds',
+            ],
+          },
+          'observation-illusions': {
+            'read-your-opponent': ['count-changes'],
+            bomb: ['bomb-what-is-it'],
+            closest: [
+              'clutter-count',
+              'dots-estimate',
+              'grid-squares',
+              'length-illusion-ratio',
+              'lines-meet',
+              'odd-one-place',
+            ],
+          },
+        };
+        others['spot-the-error'] = {
+          'moving-xo': ['broken-grid-pattern', 'broken-rule-step'],
+          'read-your-opponent': ['false-scale', 'lying-guard'],
+          bomb: ['bomb-odd-one-out'],
+          closest: [
+            'balance-missing',
+            'mirrored-count',
+            'pattern-break',
+            'shadow-break',
+            'total-off-by',
+            'wrong-clock-minutes',
+          ],
+        };
+        for (const [scopeKey, byMechanic] of Object.entries(others)) {
+          for (const [mechanicKey, families] of Object.entries(byMechanic)) {
+            expect(drawable(scopeKey, mechanicKey)).toEqual(families);
+          }
+        }
+      });
+
+      it('اقرأ خصمك shares no family with إكس أو المتحرك (2026-11-25)', () => {
+        const ryoNumbers = drawable('numbers-estimation', 'read-your-opponent');
+        const ryoWords = drawable('wordplay-letters', 'read-your-opponent');
+        expect(ryoNumbers).toEqual([
+          'direct-fraction',
+          'everyday-conversions',
+          'mental-arithmetic',
+          'number-riddle',
+          'sequence-next',
+        ]);
+        expect(ryoWords).toEqual([
+          'antonym',
+          'classic-riddle',
+          'proverb-completion',
+          'word-completion',
+        ]);
+        for (const [scopeKey, ryo] of [
+          ['numbers-estimation', ryoNumbers],
+          ['wordplay-letters', ryoWords],
+        ] as const) {
+          const xo = drawable(scopeKey, 'moving-xo');
+          expect(ryo.filter((key) => xo.includes(key))).toEqual([]);
+        }
+      });
+
+      it('wordplay-letters: إكس أو المتحرك draws one written family and two drawn, the slider two', () => {
+        const expected = [
+          'anagram-rearrange',
+          'picture-initials',
+          'wordle-single-guess',
+        ];
+        expect(drawable('wordplay-letters', 'moving-xo')).toEqual(expected);
+        expect(drawable('wordplay-letters', 'closest')).toEqual([
+          'alphabet-counts',
+          'alphabet-position',
+          'column-words',
+          'odd-word-place',
+          'survivor-words',
+          'word-paths',
+        ]);
+      });
+
+      it('القنبلة draws one drawn family in each Scope (2026-11-27)', () => {
+        expect(drawable('numbers-estimation', 'bomb')).toEqual([
+          'bomb-number-puzzles',
+        ]);
+        expect(drawable('wordplay-letters', 'bomb')).toEqual([
+          'bomb-first-letters',
+        ]);
+      });
+
+      it('keeps every earlier family in the library, paused with a reason', () => {
+        for (const scopeKey of ['numbers-estimation', 'wordplay-letters']) {
+          const { families } = service.resolve({
+            mechanicKey: 'closest',
+            worldKey: 'puzzles',
+            scopeKey,
+          }).canonicalFamilies;
+          const paused = families.filter((f) => f.status === 'paused');
+          expect(paused.length).toBeGreaterThan(10);
+          for (const family of paused) expect(family.pausedReason).toBeTruthy();
+        }
+      });
+    });
+
     it('leaves scopes without family catalogs with empty family catalogs', () => {
+      // Any Scope that has not been given a catalog yet will do. This was
+      // football/world-cup until 2026-11-28, when كرة القدم's nine Scopes were
+      // catalogued; الرياضة is used now because it has no Signature assigned
+      // (roadmap §16.2) and is therefore among the last in line. Repoint it at
+      // another catalogue-less Scope when this one is organised.
       const resolved = service.resolve({
         mechanicKey: 'closest',
-        worldKey: 'football',
-        scopeKey: 'world-cup',
+        worldKey: 'sports',
+        scopeKey: 'ufc',
       });
       expect(resolved.canonicalFamilies.families).toEqual([]);
       expect(resolved.canonicalFamilies.structuredSources).toEqual([]);
@@ -425,8 +746,8 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
       expect(report.valid).toBe(true);
       expect(report.driftCount).toBe(0);
       expect(report.tablesFound).toBe(2);
-      expect(report.authoritativeFamilyCount).toBe(15);
-      expect(report.catalogFamilyCount).toBe(15);
+      expect(report.authoritativeFamilyCount).toBe(28);
+      expect(report.catalogFamilyCount).toBe(28);
       expect(report.verifiedFields).toEqual([
         'familyKey',
         'membership',
@@ -443,8 +764,8 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         'KNOWLEDGE.md',
       );
 
-      expect(scopeExtracted).toHaveLength(15);
-      expect(knowledgeExtracted).toHaveLength(15);
+      expect(scopeExtracted).toHaveLength(28);
+      expect(knowledgeExtracted).toHaveLength(28);
       expect(scopeExtracted[0].familyKey).toBe('plural-form');
       expect(knowledgeExtracted[0].mechanicFit).toEqual({
         'moving-xo': 'EXCELLENT',
@@ -680,5 +1001,58 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         'Narrative prose descriptions and player-solve summaries cannot be compared by string equality without brittle failures across editorial formatting.',
       );
     });
+  });
+});
+
+describe('a Scope that pictures a game', () => {
+  const ctx = { worldKey: 'video-games', scopeKey: 'example' };
+  const section = (pictureSubject?: unknown) => ({
+    slot: 'knowledge',
+    source: 'KNOWLEDGE.md',
+    text: block({
+      version: 1,
+      ...(pictureSubject === undefined ? {} : { pictureSubject }),
+      families: [VALID_FAMILY],
+    }),
+  });
+
+  it('carries its pictureSubject on the catalog, outside the families digest', () => {
+    const plain = resolveCanonicalFamilies([section()], ctx, {
+      skipParityCheck: true,
+    });
+    const game = resolveCanonicalFamilies(
+      [
+        section({
+          realm: 'in-game',
+          title: ' Example Quest ',
+          example: 'Crystal Tower, Example Quest II',
+        }),
+      ],
+      ctx,
+      { skipParityCheck: true },
+    );
+    expect(plain.pictureSubject).toBeUndefined();
+    expect(game.pictureSubject).toEqual({
+      realm: 'in-game',
+      title: 'Example Quest',
+      example: 'Crystal Tower, Example Quest II',
+    });
+    // Approved plans pin the families digest; this field must not move it.
+    expect(game.digest).toBe(plain.digest);
+  });
+
+  it('refuses a pictureSubject it cannot act on, rather than ignoring it', () => {
+    for (const bad of [
+      { realm: 'real-world', title: 'X' },
+      { realm: 'in-game' },
+      { realm: 'in-game', title: '   ' },
+      'in-game',
+    ]) {
+      expect(() =>
+        resolveCanonicalFamilies([section(bad)], ctx, {
+          skipParityCheck: true,
+        }),
+      ).toThrow('INVALID_PICTURE_SUBJECT');
+    }
   });
 });

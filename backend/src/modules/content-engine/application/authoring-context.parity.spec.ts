@@ -514,7 +514,24 @@ describeIf(
           // changed (Bomb/Top-5/Distributed Information contracts moved to
           // their mechanic Skills, then the pointer named the required Skill
           // files); c2205015… and 9c891eac… reproduce from the prior files.
-          'f989ae76d25e38f5dcf74f7e57f4c750c34a6b62a027f963f1a86f66e0b5c505',
+          // Refreshed 2026-11-24 for two source changes, algorithm unchanged:
+          // the Closest SKILL.md gained the `colour-hue` mode («تذكّر اللون»,
+          // PR #99 — which moved this hash to 979ba6da… and left this fixture
+          // stale on staging), and this Scope's SCOPE.md, KNOWLEDGE.md and the
+          // World profile gained the owner's 2026-11-24 product selection.
+          // f989ae76… reproduces from the files before both.
+          // Refreshed 2026-11-27: this Scope's SCOPE.md and KNOWLEDGE.md gained
+          // the drawn القنبلة family; e2f55f7d… reproduces from the files before.
+          // Refreshed again the same day: that family became ألغاز الأرقام
+          // (5a2db7db… before).
+          // Refreshed 2026-11-28: only the Puzzles World profile changed — it
+          // gained the board composition roadmap §3.1 settles (the World's own
+          // Signature plus اقرأ خصمك, مين أقرب and القنبلة), alongside the same
+          // line being written into the other twelve World profiles.
+          // 2aa61d8f… reproduces from the file before it.
+          // Refreshed 2026-12-06: Closest SKILL.md gained voice-mimic (D-129,
+          // PR #290/#292/#294); a2a9b43e… reproduces from the file before it.
+          '6852d34ee7d0397800e14891c93b14d385802883461ec1977cd76ff6fe5513f3',
         );
       });
 

@@ -21,6 +21,15 @@
  */
 export const ENGINE_AI_PROVIDER = Symbol('ENGINE_AI_PROVIDER');
 
+
+/**
+ * The provider that *draws*. Separate from ENGINE_AI_PROVIDER because the two
+ * are no longer the same supplier: text and vision go to Claude, which does
+ * not generate images, while scene drawing stays with a model that does
+ * (owner, 2026-11-29). A service that needs a picture must inject this slot,
+ * not the text one, or it breaks the day the text provider changes.
+ */
+export const ENGINE_IMAGE_PROVIDER = Symbol('ENGINE_IMAGE_PROVIDER');
 /**
  * Live-provider flag, separate from `CONTENT_ENGINE_ENABLED` on purpose.
  *
@@ -41,6 +50,23 @@ export const ENGINE_LIVE_PROVIDER_ENABLED = 'ENGINE_LIVE_PROVIDER_ENABLED';
  */
 export const ENGINE_EVIDENCE_RETRIEVAL_ENABLED =
   'ENGINE_EVIDENCE_RETRIEVAL_ENABLED';
+
+/**
+ * Which search the fact stage retrieves from, once retrieval is on: `wigolo`
+ * (the default, as before) or `brave` (the Brave web search, with the key the
+ * image search already uses). Measured 2026-12-04 on five Call of Duty claims:
+ * Wigolo returned Microsoft DirectX pages, an Apple forum and Google's home
+ * page, or nothing; Brave returned the Call of Duty Wiki and IGN pages that
+ * decide each claim.
+ */
+export const ENGINE_EVIDENCE_RETRIEVAL_PROVIDER =
+  'ENGINE_EVIDENCE_RETRIEVAL_PROVIDER';
+
+/**
+ * The model that reads retrieved sources against a claim. Falls back to the
+ * quality model; with neither, sources stay `mentions` and no claim advances.
+ */
+export const ENGINE_FACT_ASSESSMENT_MODEL = 'ENGINE_FACT_ASSESSMENT_MODEL';
 
 /** Feature flag. Absent or falsy means the engine is off. */
 export const CONTENT_ENGINE_ENABLED = 'CONTENT_ENGINE_ENABLED';
@@ -70,6 +96,43 @@ export const ENGINE_IMAGE_SEGMENTATION_ENABLED =
  */
 export const ENGINE_MEDIA_DISCOVERY_WIGOLO_ENABLED =
   'ENGINE_MEDIA_DISCOVERY_WIGOLO_ENABLED';
+
+/**
+ * Wikimedia Commons image discovery. Off by default. Free and keyless, but it
+ * is still an outbound call made on a reviewer's behalf, so it is switched on
+ * deliberately like every other enrichment strategy. Discovery finds images;
+ * it is never proof of rights.
+ */
+export const ENGINE_MEDIA_DISCOVERY_COMMONS_ENABLED =
+  'ENGINE_MEDIA_DISCOVERY_COMMONS_ENABLED';
+
+/**
+ * Wikidata image discovery: the picture a subject's own catalogue entry names.
+ * Off by default, for the same reason as Commons discovery above.
+ */
+export const ENGINE_MEDIA_DISCOVERY_WIKIDATA_ENABLED =
+  'ENGINE_MEDIA_DISCOVERY_WIKIDATA_ENABLED';
+
+/**
+ * Brave Search API key. Setting it adds general web image search as a last
+ * resort: asked only when the licensed sources found nothing trustworthy, and
+ * only ever to offer a reviewer images to choose from. Unset means off.
+ */
+export const ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY =
+  'ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY';
+
+/**
+ * Looking at each found image before it is used: does it show, in readable
+ * text, the answer the question asks for? Off by default — every look is a
+ * paid model call. `ENGINE_MEDIA_VISION_MODEL` overrides the quality model.
+ */
+export const ENGINE_MEDIA_VISION_CHECK_ENABLED =
+  'ENGINE_MEDIA_VISION_CHECK_ENABLED';
+export const ENGINE_MEDIA_VISION_MODEL = 'ENGINE_MEDIA_VISION_MODEL';
+
+/** Identifies this deployment to image providers that require it. Optional. */
+export const ENGINE_MEDIA_DISCOVERY_USER_AGENT =
+  'ENGINE_MEDIA_DISCOVERY_USER_AGENT';
 
 /**
  * Money is integer **micros of SAR** everywhere — 1 SAR = 1_000_000 micros.
@@ -314,3 +377,14 @@ export class AmbiguousProviderOutcomeError extends Error {
     super(`Ambiguous provider outcome during ${stage}: ${causeMessage}`);
   }
 }
+
+/**
+ * The candidate statuses the review queue lists and a person can decide on.
+ * The media stage plans every one of them, so none reaches a reviewer without
+ * a media record.
+ */
+export const REVIEWABLE_PIPELINE_STATUSES = [
+  'awaiting_review',
+  'fact_blocked',
+  'screened_pass',
+] as const;

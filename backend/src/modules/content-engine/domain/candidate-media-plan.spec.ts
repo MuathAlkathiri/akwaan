@@ -287,22 +287,25 @@ describe('evaluateCandidateMedia', () => {
   });
 
   describe('rights', () => {
+    // Owner, 2026-11-28: uncleared rights warn, they do not block. The old
+    // blocker left a web-search image unapprovable, because the one screen
+    // that could acknowledge rights refuses to do it for exactly those.
     it.each(['UNKNOWN', 'PENDING', 'EXPIRED'] as const)(
-      'blocks an unacknowledged %s asset that the draft carries',
+      'warns about an unacknowledged %s asset the draft carries, and lets it through',
       (status) => {
         const result = evaluate([
           heroSlot({ rights: { status, source: 'provider' } }),
         ]);
-        expect(result.ready).toBe(false);
-        expect(result.blockers).toEqual([
+        expect(result.ready).toBe(true);
+        expect(result.blockers).toEqual([]);
+        expect(rightsWarnings(result)).toEqual([
           expect.objectContaining({
-            code: 'MEDIA_RIGHTS_ACKNOWLEDGMENT_REQUIRED',
-            severity: 'blocking',
+            code: 'MEDIA_RIGHTS_NOT_CLEARED',
+            severity: 'warning',
             rightsStatus: status,
             acknowledged: false,
           }),
         ]);
-        expect(rightsWarnings(result)).toEqual([]);
       },
     );
 
@@ -348,8 +351,8 @@ describe('evaluateCandidateMedia', () => {
 
     it('treats a slot with no rights snapshot as UNKNOWN', () => {
       const result = evaluate([heroSlot({ rights: null })]);
-      expect(result.blockers[0]).toMatchObject({
-        code: 'MEDIA_RIGHTS_ACKNOWLEDGMENT_REQUIRED',
+      expect(rightsWarnings(result)[0]).toMatchObject({
+        code: 'MEDIA_RIGHTS_NOT_CLEARED',
         rightsStatus: 'UNKNOWN',
       });
     });
@@ -389,9 +392,11 @@ describe('evaluateCandidateMedia', () => {
         ],
         { revision: 2 },
       );
-      expect(codes(otherAsset.blockers)).toEqual([
-        'MEDIA_RIGHTS_ACKNOWLEDGMENT_REQUIRED',
-      ]);
+      expect(otherAsset.blockers).toEqual([]);
+      expect(rightsWarnings(otherAsset)[0]).toMatchObject({
+        code: 'MEDIA_RIGHTS_NOT_CLEARED',
+        acknowledged: false,
+      });
 
       const statusChanged = evaluate(
         [
@@ -402,12 +407,12 @@ describe('evaluateCandidateMedia', () => {
         ],
         { revision: 2 },
       );
-      expect(statusChanged.blockers).toEqual([
-        expect.objectContaining({
-          code: 'MEDIA_RIGHTS_ACKNOWLEDGMENT_REQUIRED',
-          rightsStatus: 'EXPIRED',
-        }),
-      ]);
+      expect(statusChanged.blockers).toEqual([]);
+      expect(rightsWarnings(statusChanged)[0]).toMatchObject({
+        code: 'MEDIA_RIGHTS_NOT_CLEARED',
+        rightsStatus: 'EXPIRED',
+        acknowledged: false,
+      });
     });
 
     it('blocks an explicitly BLOCKED rights record', () => {
@@ -632,10 +637,7 @@ describe('Phase 3A media transitions', () => {
           evaluate(next.mediaPlan, { draft: draftWith(URL_B), revision: 3 })
             .blockers,
         ),
-      ).toEqual([
-        'MEDIA_REVIEW_REQUIRED',
-        'MEDIA_RIGHTS_ACKNOWLEDGMENT_REQUIRED',
-      ]);
+      ).toEqual(['MEDIA_REVIEW_REQUIRED']);
     });
 
     it('takes purpose and required from the registry, never from the old plan entry', () => {
@@ -732,11 +734,15 @@ describe('Phase 3A media transitions', () => {
         new Map([[URL_A, 'EXPIRED' as const]]),
         new Date(),
       );
-      // An acknowledgment of UNKNOWN does not cover a later EXPIRED.
-      expect(evaluate(live, { revision: 2 }).blockers).toEqual([
+      // An acknowledgment of UNKNOWN does not cover a later EXPIRED: the
+      // warning reports the live status and stops calling itself acknowledged.
+      const result = evaluate(live, { revision: 2 });
+      expect(result.blockers).toEqual([]);
+      expect(rightsWarnings(result)).toEqual([
         expect.objectContaining({
-          code: 'MEDIA_RIGHTS_ACKNOWLEDGMENT_REQUIRED',
+          code: 'MEDIA_RIGHTS_NOT_CLEARED',
           rightsStatus: 'EXPIRED',
+          acknowledged: false,
         }),
       ]);
     });

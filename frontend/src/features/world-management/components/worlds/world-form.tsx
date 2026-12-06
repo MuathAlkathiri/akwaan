@@ -1,5 +1,6 @@
 "use client";
 
+import { EntityFormSubmit, useEntityFormId } from "../shared/entity-form-dialog";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -28,6 +29,7 @@ interface WorldFormProps {
 }
 
 export function WorldForm({ world, onSuccess }: WorldFormProps) {
+  const formId = useEntityFormId();
   const [assetFile, setAssetFile] = useState<File | null>(null);
   const [fallbackFile, setFallbackFile] = useState<File | null>(null);
   const [name, setName] = useState(world?.name ?? "");
@@ -67,9 +69,9 @@ export function WorldForm({ world, onSuccess }: WorldFormProps) {
   };
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form id={formId} onSubmit={onSubmit} className="space-y-4">
       <div>
-        <label className="mb-2 block text-sm font-medium">اسم العالم</label>
+        <label className="mb-2 block text-small font-medium">اسم العالم</label>
         <Input
           value={name}
           placeholder="مثال: كرة القدم"
@@ -81,7 +83,7 @@ export function WorldForm({ world, onSuccess }: WorldFormProps) {
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium">الوصف</label>
+        <label className="mb-2 block text-small font-medium">الوصف</label>
         <Textarea
           value={description}
           placeholder="وصف مختصر للعالم (اختياري)"
@@ -108,7 +110,7 @@ export function WorldForm({ world, onSuccess }: WorldFormProps) {
             disabled={fallback.isPending}
             shape="wide"
           />
-          <p className="text-xs text-muted-foreground">
+          <p className="text-caption text-muted-foreground">
             خلفية زخرفية هادئة تظهر وراء السؤال في هذا العالم. لا تُستخدم بديلاً
             عن صورة أو صوت يحتاجه التحدي نفسه، ويظل العالم قابلاً للعب بدونها.
           </p>
@@ -141,7 +143,7 @@ export function WorldForm({ world, onSuccess }: WorldFormProps) {
 
       <div className="grid gap-3 sm:grid-cols-3">
         <div>
-          <label className="mb-1.5 block text-sm font-medium">حزمة الصوت</label>
+          <label className="mb-1.5 block text-small font-medium">حزمة الصوت</label>
           <Input
             value={soundPack}
             placeholder="football-stadium"
@@ -149,7 +151,7 @@ export function WorldForm({ world, onSuccess }: WorldFormProps) {
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium">نمط المؤقت</label>
+          <label className="mb-1.5 block text-small font-medium">نمط المؤقت</label>
           <Input
             value={timerProfile}
             placeholder="standard"
@@ -157,7 +159,7 @@ export function WorldForm({ world, onSuccess }: WorldFormProps) {
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium">نمط النبرة</label>
+          <label className="mb-1.5 block text-small font-medium">نمط النبرة</label>
           <Input
             value={toneProfile}
             placeholder="energetic"
@@ -176,9 +178,9 @@ export function WorldForm({ world, onSuccess }: WorldFormProps) {
 
       <FormIssueList error={formSubmit.error} issues={formSubmit.issues} />
 
-      <Button type="submit" disabled={formSubmit.isPending} className="w-full">
+      <EntityFormSubmit disabled={formSubmit.isPending}>
         {formSubmit.isPending ? "جاري الحفظ..." : world ? "حفظ العالم" : "إضافة عالم"}
-      </Button>
+      </EntityFormSubmit>
     </form>
   );
 }

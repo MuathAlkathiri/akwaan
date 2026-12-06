@@ -1,8 +1,8 @@
 "use client";
 
+import { EntityFormSubmit, useEntityFormId } from "../shared/entity-form-dialog";
 import { useState } from "react";
 
-import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -32,6 +32,7 @@ interface ScopeFormProps {
 }
 
 export function ScopeForm({ worldId, scope, onSuccess }: ScopeFormProps) {
+  const formId = useEntityFormId();
   const [assetFile, setAssetFile] = useState<File | null>(null);
   const [name, setName] = useState(scope?.name ?? "");
   const [description, setDescription] = useState(scope?.description ?? "");
@@ -84,9 +85,9 @@ export function ScopeForm({ worldId, scope, onSuccess }: ScopeFormProps) {
   };
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form id={formId} onSubmit={onSubmit} className="space-y-4">
       <div>
-        <label className="mb-2 block text-sm font-medium">اسم النطاق</label>
+        <label className="mb-2 block text-small font-medium">اسم النطاق</label>
         <Input
           value={name}
           placeholder="مثال: كأس العالم"
@@ -98,7 +99,7 @@ export function ScopeForm({ worldId, scope, onSuccess }: ScopeFormProps) {
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium">الوصف</label>
+        <label className="mb-2 block text-small font-medium">الوصف</label>
         <Textarea
           value={description}
           onChange={(event) => setDescription(event.target.value)}
@@ -115,15 +116,15 @@ export function ScopeForm({ worldId, scope, onSuccess }: ScopeFormProps) {
 
       <div className="space-y-2 rounded-xl border p-3">
         <div>
-          <p className="text-sm font-semibold">المكانيكا المستثناة</p>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-small font-semibold">المكانيكا المستثناة</p>
+          <p className="text-caption text-muted-foreground">
             النطاق لا يغيّر قواعد اللعب، لكنه يمنع تشغيل محتواه عبر مكانيكا غير
             مناسبة.
           </p>
         </div>
 
         {!configurations.length && (
-          <p className="text-sm text-muted-foreground">
+          <p className="text-small text-muted-foreground">
             لا توجد تحديات مهيأة في هذا العالم بعد.
           </p>
         )}
@@ -131,14 +132,14 @@ export function ScopeForm({ worldId, scope, onSuccess }: ScopeFormProps) {
         {configurations.map((configuration) => (
           <label
             key={configuration.id}
-            className="flex items-center gap-2 text-sm"
+            className="flex items-center gap-2 text-small"
           >
             <Checkbox
               checked={excluded.includes(configuration.challengeTypeId)}
               onCheckedChange={() => toggle(configuration.challengeTypeId)}
             />
             <span>{configuration.displayName}</span>
-            <span className="text-xs text-muted-foreground">
+            <span className="text-caption text-muted-foreground">
               {FAMILY_LABEL[configuration.challengeType.family]}
               {configuration.isEnabled ? "" : " · غير مفعّل"}
             </span>
@@ -148,8 +149,8 @@ export function ScopeForm({ worldId, scope, onSuccess }: ScopeFormProps) {
         <p
           className={
             belowMinimum
-              ? "text-sm font-medium text-destructive"
-              : "text-sm text-muted-foreground"
+              ? "text-small font-medium text-foreground"
+              : "text-small text-muted-foreground"
           }
         >
           {usableCount} تحدٍ متاح من {requiredUsableChallenges}
@@ -165,9 +166,9 @@ export function ScopeForm({ worldId, scope, onSuccess }: ScopeFormProps) {
 
       <FormIssueList error={formSubmit.error} issues={formSubmit.issues} />
 
-      <Button type="submit" disabled={formSubmit.isPending} className="w-full">
+      <EntityFormSubmit disabled={formSubmit.isPending}>
         {formSubmit.isPending ? "جاري الحفظ..." : scope ? "حفظ النطاق" : "إضافة نطاق"}
-      </Button>
+      </EntityFormSubmit>
     </form>
   );
 }

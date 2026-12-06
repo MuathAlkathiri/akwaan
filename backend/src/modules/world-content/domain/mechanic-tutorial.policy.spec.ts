@@ -24,9 +24,9 @@ import {
   FirstNoteTutorialScenarioInput,
   deriveFirstNoteTutorialOutcome,
   validateFirstNoteTutorialScenario,
-  OddPieceV1TutorialScenarioInput,
   OddPieceV2TutorialScenarioInput,
   deriveOddPieceTutorialOutcome,
+  isRetiredTutorialScenario,
   validateOddPieceTutorialScenario,
   deriveOneClueTutorialOutcome,
   validateOneClueTutorialScenario,
@@ -486,24 +486,24 @@ describe('generalized mechanic tutorial policy', () => {
     prompt: 'أي لعبة ترتبط بشخصية كريتوس؟',
     correctAnswer: 'غود أوف وور',
     submittedAnswer: 'غود أوف وور',
-    teamAPosition: 4,
-    teamBPosition: 11,
+    teamAPosition: 5,
+    teamBPosition: 9,
     activeTeam: 'team-a',
     difficulty: 'hard',
-    movement: 4,
-    baseLanding: 8,
+    movement: 6,
+    baseLanding: 11,
     tile: 'boost',
-    finalLanding: 13,
+    finalLanding: 15,
   });
 
   it('accepts and derives the canonical Marhala movement and boost path', () => {
     expect(validateMarhalaTutorialScenario(marhala())).toEqual([]);
     expect(deriveMarhalaTutorialOutcome(marhala())).toMatchObject({
-      teamAPosition: 13,
-      teamBPosition: 11,
-      baseLanding: 8,
+      teamAPosition: 15,
+      teamBPosition: 9,
+      baseLanding: 11,
       tile: 'boost',
-      finalLanding: 13,
+      finalLanding: 15,
       matchPointDelta: 0,
       reason: 'marhala.tutorial-turn',
     });
@@ -652,10 +652,24 @@ describe('generalized mechanic tutorial policy', () => {
       finalBidSeconds: 3,
       auctionWinner: 'team-a',
       stolen: true,
-      points: { 'team-a': 0, 'team-b': 1 },
+      firstCorrectReward: 13,
+      stealReward: 11,
+      points: { 'team-a': 0, 'team-b': 11 },
     });
     expect(validateMechanicTutorialScenario('first-note', firstNote())).toEqual(
       [],
+    );
+  });
+
+  it('accepts bundled tutorial audio and rejects external URLs', () => {
+    const input = firstNote();
+    input.audioUrl = '/tutorial-media/first-note/ala-baly-intro-15s.m4a';
+    expect(validateFirstNoteTutorialScenario(input)).toEqual([]);
+    input.audioUrl = 'https://example.com/song.m4a';
+    expect(validateFirstNoteTutorialScenario(input)).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ code: 'TUTORIAL_FIRST_NOTE_AUDIO_INVALID' }),
+      ]),
     );
   });
 
@@ -673,52 +687,6 @@ describe('generalized mechanic tutorial policy', () => {
         'TUTORIAL_FIRST_NOTE_FIRST_ANSWER_WRONG',
       ]),
     );
-  });
-
-  const oddPiece = (): OddPieceV1TutorialScenarioInput => ({
-    kind: 'odd-piece',
-    version: 1,
-    prompt: 'أي قطعة لا تنتمي لنفس السيارة؟',
-    targetVehicleIdentity: 'BMW M4 G82',
-    targetVehicleLabel: 'BMW M4 Competition Coupe (G82)',
-    intruderVehicleIdentity: 'Mercedes-AMG C63 W206',
-    intruderVehicleLabel: 'Mercedes-AMG C63 (W206)',
-    pieces: [
-      {
-        id: 'a',
-        imageUrl: '/a.jpg',
-        altText: 'قطعة أ',
-        vehicleIdentity: 'BMW M4 G82',
-        vehicleLabel: 'BMW M4 G82',
-      },
-      {
-        id: 'b',
-        imageUrl: '/b.jpg',
-        altText: 'قطعة ب',
-        vehicleIdentity: 'BMW M4 G82',
-        vehicleLabel: 'BMW M4 G82',
-      },
-      {
-        id: 'c',
-        imageUrl: '/c.jpg',
-        altText: 'قطعة ج',
-        vehicleIdentity: 'BMW M4 G82',
-        vehicleLabel: 'BMW M4 G82',
-      },
-      {
-        id: 'd',
-        imageUrl: '/d.jpg',
-        altText: 'قطعة د',
-        vehicleIdentity: 'Mercedes-AMG C63 W206',
-        vehicleLabel: 'Mercedes-AMG C63 W206',
-      },
-    ],
-    wrongSelectionPieceId: 'b',
-    correctSelectionPieceId: 'd',
-    targetReveal: {
-      imageUrl: '/reveal.jpg',
-      altText: 'السيارة الهدف بعد الكشف',
-    },
   });
 
   const oddPieceV2 = (): OddPieceV2TutorialScenarioInput => ({
@@ -770,23 +738,6 @@ describe('generalized mechanic tutorial policy', () => {
     correctPoint: { x: 0.55, y: 0.35 },
   });
 
-  it('accepts and derives the canonical Odd Piece handoff', () => {
-    expect(validateOddPieceTutorialScenario(oddPiece())).toEqual([]);
-    expect(deriveOddPieceTutorialOutcome(oddPiece())).toMatchObject({
-      firstClaimTeam: 'team-a',
-      firstClaimCorrect: false,
-      handoffTeam: 'team-b',
-      secondClaimPieceId: 'd',
-      winnerTeam: 'team-b',
-      points: { 'team-a': 0, 'team-b': 1 },
-      matchPointDelta: 1,
-      puzzleCount: 3,
-    });
-    expect(validateMechanicTutorialScenario('odd-piece', oddPiece())).toEqual(
-      [],
-    );
-  });
-
   it('accepts and derives the Odd Piece V2 single-image hotspot tutorial', () => {
     expect(validateOddPieceTutorialScenario(oddPieceV2())).toEqual([]);
     expect(deriveOddPieceTutorialOutcome(oddPieceV2())).toMatchObject({
@@ -804,18 +755,17 @@ describe('generalized mechanic tutorial policy', () => {
     );
   });
 
-  it('rejects an ambiguous piece count or a pre-reveal identity leak in V1', () => {
-    const input = oddPiece();
-    input.pieces[0].altText = 'BMW M4 G82 headlight';
-    input.pieces = input.pieces.slice(0, 3);
+  it('refuses a scenario written for the retired four-piece contract', () => {
+    const retired = { ...oddPieceV2(), version: 1 } as unknown as Parameters<
+      typeof validateOddPieceTutorialScenario
+    >[0];
     expect(
-      validateOddPieceTutorialScenario(input).map((issue) => issue.code),
-    ).toEqual(
-      expect.arrayContaining([
-        'TUTORIAL_ODD_PIECE_COUNT',
-        'TUTORIAL_ODD_PIECE_ALT_LEAKS_IDENTITY',
-      ]),
-    );
+      validateOddPieceTutorialScenario(retired).map((issue) => issue.code),
+    ).toEqual(['TUTORIAL_VERSION_UNSUPPORTED']);
+    expect(isRetiredTutorialScenario(retired)).toBe(true);
+    expect(isRetiredTutorialScenario(oddPieceV2())).toBe(false);
+    // Other mechanics still use version 1 and are not retired by this.
+    expect(isRetiredTutorialScenario({ kind: 'ryo', version: 1 })).toBe(false);
   });
 
   it('rejects an invalid hotspot or inverted taps in V2', () => {

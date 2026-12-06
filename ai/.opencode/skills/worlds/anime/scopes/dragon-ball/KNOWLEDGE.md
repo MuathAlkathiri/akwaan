@@ -1,42 +1,1463 @@
 # Scope Knowledge Profile: dragon-ball
 
 ## Identity / Boundaries
-Defines exactly what belongs in dragon-ball and what crosses into other scopes.
+- Scope `anime.dragon-ball` covers the canonical Toei TV anime continuity of *Dragon Ball*, *Dragon Ball Z*, and *Dragon Ball Super* (through Tournament of Power ep. 131), plus the two canonical theatrical films *Dragon Ball Super: Broly* and *Dragon Ball Super: Super Hero* (D-110).
+- **Strictly excluded:** *Dragon Ball GT* (no Super Saiyan 4, Baby, Super 17, Omega Shenron / Shadow Dragons), non-canon Z movies and OVAs (no Cooler, Janemba, Z-Broly, Bojack, Turles, Lord Slug, Android 13, Tapion), unadapted *Dragon Ball Super* manga arcs (no Moro, Granolah, Gas, Black Frieza, Vegeta's Ultra Ego, Merus, Heeters), TV filler arcs (Garlic Jr., Other World Tournament, Pikkon), video game exclusives (*Dragon Ball Heroes*, *Xenoverse*, *Dokkan Battle* originals), and live-action (*Dragonball Evolution*).
+- Single-anime scope: never ask which anime a character belongs to or mix in characters from other anime worlds.
 
 ## Experience-Native Knowledge
-What fans of dragon-ball know from playing/watching, not from reading wikis.
+- What real *Dragon Ball* fans carry from watching the series: iconic transformations (`سوبر سايان`، `سوبر سايان 2`، `سوبر سايان 3`، `سوبر سايان غود`، `سوبر سايان بلو`، `سوبر سايان روز`، `الغريزة الفائقة`، `غولدين فريزا`، `غوهان الوحش`، `بيكولو البرتقالي`)، signature attacks (`كاميهاميها`، `فاينل فلاش`، `غاليك غان`، `ماكانكوسابو`، `غينكي داما`، `كيينزان`، `كايوكن`، `تايم سكيب`)، iconic fusions (`فيجيتو`، `غوجيتا`، `غوتينكس`، `كيفلا`)، Gods of Destruction & Angels (`بيروس`، `ويس`، `شامبا`، `فادوس`، `زينو`)، legendary sagas (Tenkaichi Budokai, Saiyan, Namek/Frieza, Androids/Cell, Majin Buu, Battle of Gods, Goku Black, Tournament of Power), and unforgettable battle cries and speeches.
 
 ## Strong Content Territories
-Strong: Signature transformations, iconic energy attacks, fusion poses.
+- **Bomb (`character-frame`, `iconic-item-or-place`):** Clean, high-resolution, recognizable-on-sight Toei anime frames of iconic characters (including signature transformation forms like SSJ, SSJ3, SSJ Blue, Ultra Instinct, Frieza forms, Perfect Cell, Kid Buu, Beast Gohan, Orange Piccolo), iconic items (Dragon Radar, Senzu Bean, Power Pole, Scouter, Potara Earrings, Flying Nimbus), and iconic locations (Kame House, Hyperbolic Time Chamber, Planet Namek, Korin Tower, Kami's Lookout, King Kai's Planet).
+- **RYO (`read-your-opponent`):** Exclusive techniques (`technique-owner`), iconic epithets (`epithet-to-character`), memorable quotes (`quote-speaker`), weapons/artifacts (`weapon-or-relic`), mentor-student chains (`mentor-student`), organizations/universes (`faction-member`), real/alternate names (`name-fragment`), divine/military ranks (`rank-or-tier`), canon transformations (`transformation-owner`), Potara/dance fusions (`fusion-pair`), 4-option chronological debut order (`first-appearance-order`), and sharp 4-way exclusions (`odd-one-out`).
+- **Combo (`combo` — Character Autocomplete Ready):** Every active `combo` family (`epithet-to-character`, `technique-owner`, `quote-speaker`, `weapon-or-relic`, `mentor-student`, `rank-or-tier`, `character-frame`, `transformation-owner`, and character-answer variants of `fusion-pair`) strictly yields a clean **single character name** for instant character autocomplete.
+- **Closest (`closest`):** Canonical 24-milestone story timeline (`order-position` via `between-anchors`), completed non-drifting series/training/tournament numbers (`anime-estimation` via `numeric-references`), vivid chromatic outfit/hair/skin recall (`character-colour-recall` via `colour-hue`), and legendary shouts/laughs (`voice-mimic` via `voice-mimic`).
+
+## Canonical 24-Milestone Story Timeline (for `order-position`)
+1. لقاء غوكو الصغير وبولما وبداية البحث عن كرات التنين (بداية دراغون بول)
+2. تدريب غوكو وكريلين لدى ماستر روشي
+3. بطولة التينكايتشي بودوكاي الـ 21 (جاكي تشون ضد غوكو)
+4. مواجهة جيش الريد ريبون وتاو بايباي وتسلّق برج كورين
+5. بطولة التينكايتشي بودوكاي الـ 22 (تينشينهان ضد غوكو)
+6. صعود الملك بيكولو دايماو وهزيمته على يد غوكو
+7. بطولة التينكايتشي بودوكاي الـ 23 (غوكو الشاب ضد بيكولو جونيور)
+8. وصول راديتز للأرض وتضحية غوكو بمساعدة بيكولو (بداية دراغون بول Z)
+9. وصول فيجيتا ونابا ومواجهة غوكو لفيجيتا بالكايوكن
+10. رحلة كوكب ناميك ومواجهة فرقة غينيو
+11. تحوّل غوكو لأول مرة إلى سوبر سايان وهزيمة فريزا على ناميك
+12. وصول ترانكس المستقبلي وتقطيعه لميكا فريزا والملك كولد
+13. ظهور الآندرويد 17 و18 وامتصاص سيل لهما للوصول للشكل المثالي
+14. ألعاب سيل وتحوّل غوهان إلى سوبر سايان 2 وهزيمة سيل
+15. بطولة العالم الـ 25 وظهور بابيدي وماجين فيجيتا وإيقاظ ماجين بو
+16. اندماج غوتينكس وظهور سوبر بو واندماج فيجيتو
+17. هزيمة كيد بو بالغينكي داما بمساعدة طاقة أهل الأرض
+18. استيقاظ إله الدمار بيروس وتحوّل غوكو إلى سوبر سايان غود (بداية دراغون بول سوبر)
+19. إحياء فريزا وظهور غولدين فريزا وسوبر سايان بلو
+20. بطولة الكون السادس ضد الكون السابع ومواجهة هيت
+21. آرك غوكو بلاك وزاماسو في خط ترانكس المستقبلي وظهور فيجيتو بلو
+22. بطولة الأكوان (Tournament of Power) وإيقاظ الغريزة الفائقة وفوز آندرويد 17
+23. مواجهة برولي الكانوني وظهور غوجيتا بلو (*DBS: Broly*)
+24. مواجهة سيل ماكس وظهور بيكولو البرتقالي وغوهان الوحش (*DBS: Super Hero*)
 
 ## Weak / Boring Territories
-Weak: Power levels (which are inconsistent), minor movie villains.
+- Post-Frieza power levels (abandoned in-canon after Namek; guide-book and fan numbers contradict one another).
+- Character ages (broken by multiple deaths, revivals, and years inside the Hyperbolic Time Chamber).
+- Exact episode numbers, broadcast dates, character heights/weights, and minor TV filler episodes.
+- Non-canon Z movies, GT characters/forms, and unadapted DBS manga arcs.
 
 ## Evidence Opportunities
-Where to find the best IMAGE / AUDIO / TEXT for dragon-ball.
+- **Primary image source:** `dragonball.fandom.com` via `pictureSubject` (`realm: "in-anime"`, `fandomWiki: "dragonball"`).
+- **Strictly blocked visuals:** cosplay, fan art, black-and-white manga panels/scans, action figures/merchandise, *Dragonball Evolution* live-action stills, promotional posters/DVD covers with text or logos, and video game UI/card art (*Dokkan Battle*, *DB Legends*, *Dragon Ball Heroes*, *Xenoverse*).
+- **Fact verification:** Write `factualClaims` in clean, concrete English tied to canon TV episodes or *DBS: Broly* / *DBS: Super Hero* (e.g., `"Piccolo invented and first used the Special Beam Cannon (Makankosappo) to defeat Raditz."`).
 
 ## Terminology / Aliases
-Canonical names and acceptable variants for dragon-ball.
+- Use natural, conversational Saudi Arabic phrasing (D-001 / D-124) — avoid stiff textbook MSA.
+- Stick to established Arabic *Dragon Ball* fandom spellings:
+  - **Z-Fighters & Allies:** `غوكو` (أو `جوكو` / `سون غوكو`)، `فيجيتا`، `غوهان`، `بيكولو`، `ترانكس` (`ترانكس المستقبلي`)، `غوتين`، `كريلين`، `بولما`، `يامتشا`، `تينشينهان`، `ماستر روشي`، `مستر ساتان`، `آندرويد 17`، `آندرويد 18`، `بان`.
+  - **Villains & Multiverse:** `فريزا`، `سيل`، `ماجين بو` (`كيد بو` / `سوبر بو` / `فات بو`)، `راديتز`، `نابا`، `كابتن غينيو`، `بابيدي`، `دابورا`، `بيروس`، `ويس`، `شامبا`، `فادوس`، `زينو`، `هيت`، `غوكو بلاك`، `زاماسو`، `جيرين`، `توبو`، `برولي`، `غامّا 1`، `غامّا 2`، `سيل ماكس`.
+  - **Core Terms:** `كرات التنين`، `شينرون`، `بورونغا`، `سوبر شينرون`، `حبة السينزو`، `السكاوتر`، `رادار الكرات`، `غرفة الروح والزمان`، `بيت كامي`، `أقراط البوتارا`، `كاميهاميها`، `غينكي داما`، `فاينل فلاش`، `غاليك غان`، `ماكانكوسابو`، `كايوكن`، `الغريزة الفائقة`.
 
 ## Ambiguity Traps
-Common pitfalls (e.g., remakes, reboots, localized names) specific to dragon-ball.
+- **Potara vs. Metamoran Fusion:** Always distinguish `فيجيتو` (أقراط البوتارا) from `غوجيتا` (رقصة الاندماج — كانوني عبر *DBS: Broly*).
+- **Multiple Trunks & Piccolo incarnations:** Always pin `ترانكس المستقبلي` vs. `ترانكس الصغير`، و`الملك بيكولو دايماو` vs. `بيكولو (جونيور)`.
+- **Multiple Majin Buu forms:** Always pin `فات بو / مستر بو` vs. `سوبر بو` vs. `كيد بو` عند السؤال عن القتال أو الاندماج أو المصير.
+- **Shared techniques:** Never ask "من صاحب الكاميهاميها؟" أو "من يستخدم تايوكين / الانتقال الآني / الطيران؟" كسؤال مالك وحيد؛ اسأل فقط عن التقنيات الحصرية أو من **ابتكر** التقنية لأول مرة (مثل `ماستر روشي` للكاميهاميها، `تينشينهان` للتايوكين، `بيكولو` للماكانكوسابو، `كريلين` للكيينزان).
+- **Deaths & revivals:** Because Dragon Balls constantly revive characters, never use generic "من مات؟" in `odd-one-out` without pinning a specific permanent death or a specific battle (e.g., من لم يُحيَ أبدًا مثل `آندرويد 16` أو `راديتز` أو `سيل` في الخط الزمني الرئيسي).
+- **Canon Broly vs. non-canon Z-Broly:** Only reference *DBS: Broly* (كوكب فامبا، شيلاي، ليمو، قتال غوجيتا بلو) — never Z movie Broly.
 
 ## Scope-Specific Taste
-Questions must feel like a satisfying dragon-ball moment.
+- Every question should land like a real *Dragon Ball* fandom moment — energetic, unmistakable, and strictly canon.
+- **RYO (D-043):** Always 4 plausible, same-tier options with one indisputable answer and real 40–80% uncertainty (no giveaway trivia like "Who is Goku's main rival?").
+- **Bomb:** Crisp Toei anime frames only — zero cosplay, zero action figures, zero manga panels, zero Dokkan/Legends card art, zero posters/text.
 
-### Legacy Taxonomy Data:
-# Dragon Ball Knowledge Base (قاعدة معرفة دراغون بول)
+---
 
-## Scope Summary
-The quintessential martial arts Shonen franchise created by Akira Toriyama. Content covers legendary fights, power transformations, alien races, signature techniques, and magical artifacts.
+## Mechanic Compatibility Matrix
 
-## Key Territories & Recognizable Entities
-- **Core Protagonists & Z-Fighters:** Son Goku (Kakarot), Vegeta (Prince of Saiyans), Son Gohan, Piccolo (Namekian warrior), Future Trunks, Krillin, Yamcha, Tien Shinhan, Master Roshi (Kame-Sennin), Android 17 & 18.
-- **Major Villains & Antagonists:** King Piccolo, Raditz, Nappa, Frieza (and Ginyu Force), Androids (16, 19, 20/Gero), Cell (Perfect Cell), Majin Buu (Fat Buu, Super Buu, Kid Buu), Babidi, Beerus (God of Destruction), Golden Frieza, Goku Black / Zamasu, Jiren, Broly.
-- **Transformations & Power Stages:** Super Saiyan (SSJ1, SSJ2, SSJ3), Super Saiyan God (Red), Super Saiyan Blue (SSGSS), Ultra Instinct (Sign & Mastered), Ultra Ego, Super Saiyan Rosé, Beast Gohan, Orange Piccolo, Golden / Black Frieza.
-- **Signature Techniques & Ki Attacks:** Kamehameha, Genki Dama (Spirit Bomb), Galick Gun, Final Flash, Big Bang Attack, Makankosappo (Special Beam Cannon), Kienzan (Destructo Disc), Solar Flare (Taiyoken), Kaioken, Instant Transmission (Shunkan Ido), Fusion Dance (Gogeta) / Potara Earrings (Vegito).
-- **Artifacts, Objects & Locations:** 7 Dragon Balls, Shenron / Porunga / Super Shenron, Senzu Beans, Dragon Radar, Power Scouter, Gravity Chamber, Hyperbolic Time Chamber (Room of Spirit and Time), Planet Namek, Planet Vegeta, King Kai's Planet, World Martial Arts Tournament (Tenkaichi Budokai), Universe 7 & Tournament of Power arena.
+| # | Family Slug | Arabic Name | الكومبو | RYO | Bomb | Closest | Primary Media | Typical Phone Interaction |
+|---|---|---|:---:|:---:|:---:|:---:|---|---|
+| 1 | `epithet-to-character` | اللقب للشخصية | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
+| 2 | `technique-owner` | صاحب التقنية | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
+| 3 | `quote-speaker` | من قال هذي الجملة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
+| 4 | `weapon-or-relic` | السلاح وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
+| 5 | `mentor-student` | من علّم من | **GOOD** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
+| 6 | `faction-member` | الانتماء | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 7 | `name-fragment` | إكمال الاسم | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 8 | `character-to-work` | الشخصية لأي عمل | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (paused) |
+| 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
+| 11 | `first-appearance-order` | أيهم ظهر أولًا | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb & الكومبو: Match (character autocomplete) |
+| 13 | `scene-recall` | وش هذا المشهد؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (paused) |
+| 14 | `card-quote` | بطاقة الجملة | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Bomb: Match (paused) |
+| 15 | `card-technique` | بطاقة التقنية | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Bomb: Match (paused) |
+| 16 | `card-epithet` | بطاقة اللقب | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Bomb: Match (paused) |
+| 17 | `character-age` | عمر الشخصية | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (paused) |
+| 18 | `count-in-world` | كم عددهم | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (paused) |
+| 19 | `power-number` | رقم من العالم | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (paused) |
+| 20 | `size-or-height` | الحجم أو الطول | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (paused) |
+| 21 | `release-year` | سنة الصدور | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (paused) |
+| 22 | `order-position` | موضعه في التسلسل | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
+| 23 | `transformation-owner` | التحوّل وصاحبه | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
+| 24 | `power-scale` | مقياس القوة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (paused) |
+| 25 | `saga-order` | ترتيب الساغا | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (paused) |
+| 26 | `fusion-pair` | الاندماج | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (character autocomplete) |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
+| 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
+| 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
+| 30 | `iconic-item-or-place` | الأداة أو المكان | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
 
-## Ambiguity Traps & Normalization
-- Distinguish between Potara fusion (Vegito / فيجيتو) and Metamoran dance fusion (Gogeta / غوجيتا).
-- Note Arabic transliterations: غوكو / جوكو, فيجيتا / بيجيتا, غوهان / جوهان, كاميهاميها, كرات التنين.
+---
+
+## Machine-Readable Family Catalog
+
+الكتلة أدناه هي الصورة المهيكلة لعوائل سكوب `anime.dragon-ball`. أعمدتها الأربعة هي لوح عالم الأنمي كما يحدده §3.1 من الرودماب: توقيع الأنمي «الكومبو» (بإجابات أسماء شخصيات نظيفة وجاهزة للإكمال التلقائي) مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة.
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "anime.dragon-ball",
+  "pictureSubject": {
+    "realm": "in-anime",
+    "title": "Dragon Ball",
+    "titleAr": "دراغون بول",
+    "fandomWiki": "dragonball",
+    "example": "Vegeta, Dragon Ball Z",
+    "realWorldExample": "Vegeta cosplayer, S.H. Figuarts action figure, Dragonball Evolution live-action still, Dokkan Battle card, or manga scan",
+    "unpicturable": [
+      {
+        "kind": "cosplay-or-live-action",
+        "terms": [
+          "cosplay",
+          "cosplayer",
+          "live action",
+          "live-action",
+          "dragonball evolution",
+          "كوسبلاي",
+          "لايف أكشن"
+        ],
+        "reason": "Cosplayers and live-action stills (such as Dragonball Evolution) are real-world photographs outside canonical Toei anime continuity.",
+        "instead": "a clean animated screenshot from canonical Dragon Ball, Dragon Ball Z, Dragon Ball Super (ep. 1-131), DBS: Broly, or DBS: Super Hero."
+      },
+      {
+        "kind": "action-figure-or-merch",
+        "terms": [
+          "action figure",
+          "figurine",
+          "figuarts",
+          "statue",
+          "toy",
+          "funko",
+          "مجسم",
+          "دمية"
+        ],
+        "reason": "Action figures, statues, and collectible merchandise are real-world product photos rather than in-anime frames.",
+        "instead": "an authentic Toei anime frame showing the character, transformation, item, or location directly inside an episode or canon film."
+      },
+      {
+        "kind": "fanart-or-manga",
+        "terms": [
+          "fanart",
+          "fan art",
+          "deviantart",
+          "manga panel",
+          "manga scan",
+          "black and white manga",
+          "مانجا",
+          "فان آرت"
+        ],
+        "reason": "Fan art and black-and-white manga panels break visual quality and risk leaking unadapted DBS manga arcs (Moro, Granolah, Black Frieza, Ultra Ego).",
+        "instead": "an official coloured anime frame strictly within D-110 adapted continuity."
+      },
+      {
+        "kind": "poster-or-text-cover",
+        "terms": [
+          "poster",
+          "dvd cover",
+          "blu-ray cover",
+          "promotional poster",
+          "logo",
+          "title card",
+          "بوستر",
+          "غلاف"
+        ],
+        "reason": "Posters, covers, and title cards embed series logos or character names directly on the image, leaking the answer.",
+        "instead": "a clean borderless anime episode or film screenshot with zero logos, subtitles, or printed text."
+      },
+      {
+        "kind": "game-ui-or-cards",
+        "terms": [
+          "dokkan",
+          "dokkan battle",
+          "db legends",
+          "dragon ball legends",
+          "xenoverse",
+          "fighterz",
+          "dragon ball heroes",
+          "trading card",
+          "card art",
+          "بطاقة لعبة"
+        ],
+        "reason": "Video game UI screenshots and card art contain stat overlays or non-canon game transformations.",
+        "instead": "a clean anime screenshot directly from the canonical TV series or DBS: Broly / DBS: Super Hero."
+      }
+    ]
+  },
+  "families": [
+    {
+      "familyKey": "epithet-to-character",
+      "name": "اللقب للشخصية",
+      "description": "لقب شهير عُرفت به شخصية واحدة في أنمي دراغون بول الكانوني (دائمًا الجواب اسم شخصية واحد نظيف وجاهز للإكمال التلقائي في الكومبو، و4 خيارات متكافئة في اقرأ خصمك، بدون محتوى GT أو مانجا غير مقتبسة).",
+      "playerSolve": "الألقاب في دراغون بول ترتبط بالعرق أو المنصب أو السمعة؛ اربط اللقب بالشخصية وميّزها بين أقرانها.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "hero",
+          "name": "بطل أو حليف",
+          "brief": "لقب معروف لبطل أو حليف في دراغون بول (مثل «أمير السايان» لفيجيتا، «العظيم سايامان» لغوهان، «أقوى بشري/بطل العالم» لمستر ساتان) مع 4 خيارات متقاربة"
+        },
+        {
+          "key": "villain",
+          "name": "خصم",
+          "brief": "لقب خصم كانوني في DB/DBZ/DBS (مثل «إمبراطور الكون» لفريزا، «ملك الشياطين» لبيكولو دايماو أو دابورا بتحديد الساغا، «القاتل المأجور للكون السادس» لهيت، «فخر الكون الحادي عشر» لجيرين)"
+        },
+        {
+          "key": "mentor",
+          "name": "معلّم أو إله",
+          "brief": "لقب معلّم أو شخصية إلهية (مثل «سيد السلاحف» لماستر روشي، «إله الدمار للكون السابع» لبيروس، «سيد الكركي» لشين) مع تثبيت السياق و4 خيارات متقاربة"
+        },
+        {
+          "key": "side",
+          "name": "شخصية جانبية",
+          "brief": "لقب شخصية جانبية معروفة للمتابعين (مثل «سيد العالم السفلي» لياجيروبي/دابورا، «الأقوى في فرقة غينيو» أو ألقاب مقاتلي التينكايتشي وبطولة الأكوان مثل توبو «المرشح لإله الدمار») بـ 4 خيارات من نفس الطبقة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "technique-owner",
+      "name": "صاحب التقنية",
+      "description": "هجمة أو تقنية حصرية لشخصية واحدة (أو من ابتكرها لأول مرة) في أنمي دراغون بول الكانوني — الجواب دائمًا اسم شخصية واحد فقط، مع 4 خيارات متكافئة في اقرأ خصمك وممنوع تمامًا التقنيات المشتركة بلا تحديد المبتكر.",
+      "playerSolve": "اسم الهجمة أو أسلوب تنفيذها يفضح صاحبها أو مبتكرها فورًا.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "signature",
+          "name": "التقنية الأشهر",
+          "brief": "تقنية حصرية أو مبتكرها الأصلي (مثل فاينل فلاش أو غاليك غان لفيجيتا، ماكانكوسابو لبيكولو، مخلب الذئب ليامتشا، كيكوهو لتينشينهان، كيينزان مبتكرها كريلين، تايم سكيب لهيت) بـ 4 خيارات متقاربة"
+        },
+        {
+          "key": "rare",
+          "name": "تقنية نادرة",
+          "brief": "تقنية ظهرت في مواجهات معدودة وحصرية لصاحبها (مثل تغيير الأجساد لكابتن غينيو، تجميد الزمن لغولدو، شبح الكاميكازي لغوتينكس، شعاع الشوكولاتة لماجين بو، عاصفة الأرانب/سرعة الضوء لديسپو)"
+        },
+        {
+          "key": "shared",
+          "name": "تقنية مشتركة",
+          "brief": "تقنية يعرفها أكثر من واحد",
+          "status": "paused",
+          "pausedReason": "فخ تعدد الإجابات الصحيحة في اقرأ خصمك والكومبو (مثل الكاميهاميها وتايوكين والانتقال الآني المشتركة بين عدة شخصيات)."
+        },
+        {
+          "key": "final",
+          "name": "التقنية الحاسمة",
+          "brief": "تقنية قاضية حصرية في مواجهة كبرى بالأنمي الكانوني (مثل الانفجار النهائي لفيجيتا ضد بو، سيف الروح لفيجيتو، مدفع الماسينكو/البيست كانون لغوهان، سيف الأمل لترانكس المستقبلي) بـ 4 خيارات متكافئة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "quote-speaker",
+      "name": "من قال هذي الجملة",
+      "description": "جملة أيقونية قالها شخص واحد بعينه في أنمي دراغون بول الكانوني (بصياغة عربية دقيقة ومألوفة، والجواب دائمًا اسم شخصية واحد نظيف للـ combo و4 خيارات متكافئة للـ RYO بدون جمل عامة مشتركة).",
+      "playerSolve": "نبرة الجملة وكبرياء الشخصية أو لحظتها الدرامية تدلان على قائلها فورًا.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "oath",
+          "name": "قسَم أو اعتزاز",
+          "brief": "جملة كبرياء أو تعهّد شهيرة قالها شخص واحد فقط (مثل خطاب فيجيتا عن كبرياء السايان أو اعترافه بأن غوكو رقم واحد أمام كيد بو) بـ 4 خيارات متكافئة"
+        },
+        {
+          "key": "farewell",
+          "name": "وداع أو تضحية",
+          "brief": "جملة في لحظة فراق أو تضحية مؤثرة (مثل وداع فيجيتا لبولما وترانكس وكاكاروت قبل انفجاره، أو وصية آندرويد 16 لغوهان قبل سحقه، أو وداع غوكو في ألعاب سيل)"
+        },
+        {
+          "key": "challenge",
+          "name": "تحدٍّ أو تهديد",
+          "brief": "جملة تحدٍّ أو خطاب خصم شهير (مثل إعلان فريزا أن ناميك سينفجر خلال 5 دقائق، أو «خطة صفر بشري» لزاماسو، أو «قبل الخلق لا بد من الدمار» لبيروس)"
+        },
+        {
+          "key": "meme",
+          "name": "جملة متداولة",
+          "brief": "جملة أيقونية متداولة بين جمهور دراغون بول (مثل «مستوى قوته يتجاوز الـ 9000/8000!» لفيجيتا، أو «لا تقلق يا غوكو...» أو «أنا لست غوكو ولا فيجيتا» لغوجيتا في DBS: Broly) حصرية لقائل واحد"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "weapon-or-relic",
+      "name": "السلاح وصاحبه",
+      "description": "سلاح أو أداة شهيرة في أنمي دراغون بول الكانوني، والسؤال يطلب دائمًا **اسم الشخصية** (المالك الحصري، أو المخترع، أو من انتزعها في حدث محدد) حتى يكون الجواب اسم شخصية واحدًا نظيفًا لـ combo و4 خيارات متكافئة لـ RYO.",
+      "playerSolve": "اربط الأداة أو السلاح بالشخصية التي اخترعته أو اشتهرت بحمله في القصة.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "blade",
+          "name": "سيف",
+          "brief": "سلاح حاد معروف لشخصية واحدة (مثل سيف ترانكس المستقبلي، سيف ياجيروبي الذي قطع ذيل فيجيتا، سيف دابورا، أو من انتزع سيف الزد وهو غوهان) بـ 4 خيارات متكافئة"
+        },
+        {
+          "key": "relic",
+          "name": "أداة أو اختراع",
+          "brief": "أداة أيقونية وربطها بمخترعها أو صاحبها (مثل رادار كرات التنين الذي اخترعته بولما، كبسولات هوي بوي للدكتور بريف، حبوب السينزو التي يزرعها كورين، عصا الملاك ويس، خاتم الزمن لزاماسو/غوكو بلاك)"
+        },
+        {
+          "key": "named",
+          "name": "سلاح أو أداة باسمها",
+          "brief": "غرض شهير يُعرف باسمه الخاص (مثل العصا السحرية نيويبو لغوكو الصغير، مروحة البانشو لماستر روشي/تشي تشي بتحديد المشهد، مسدس غامّا 1/2، قدر إغلاق المافوبا لماستر موتايتو)"
+        },
+        {
+          "key": "inherited",
+          "name": "موروث أو منقول",
+          "brief": "أداة انتقلت بين شخصيتين (مثل السحابة الطائرة من ماستر روشي إلى غوكو، أو العصا السحرية من الجد غوهان إلى غوكو، أو سيف الزد) مع تحديد واضح لمن أهداها أو لمن ورثها"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "mentor-student",
+      "name": "من علّم من",
+      "description": "علاقة تدريب مباشرة ومؤكّدة في أنمي دراغون بول الكانوني، والسؤال يطلب دائمًا **اسم شخصية واحد** (المعلّم أو التلميذ أو رفيق التدريب) حتى يصلح للكومبو بالإكمال التلقائي ولاقرأ خصمك بـ 4 خيارات متكافئة.",
+      "playerSolve": "تتبّع سلسلة معلّمي غوكو وغوهان وفيجيتا؛ كل حقبة لها معلّمها الشهير.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "GOOD",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "teacher",
+          "name": "المعلّم",
+          "brief": "من درّب شخصية في مرحلة محددة (مثل ماستر روشي لغوكو وكريلين، بيكولو لغوهان الطفل ولبان في Super Hero، الملك كاي لغوكو على الكايوكن، ويس لغوكو وفيجيتا، غوهان المستقبلي لترانكس المستقبلي)"
+        },
+        {
+          "key": "student",
+          "name": "التلميذ",
+          "brief": "من الشخصية التي تدرّبت على يد معلّم معروف في سياق محدد (مثل تدريب كورين لغوكو، تدريب إيلدر كاي لإطلاق طاقة غوهان، تدريب سيد الكركي لتينشينهان وتشياوتزو) بضمان خيار صحيح واحد فقط"
+        },
+        {
+          "key": "rival-pair",
+          "name": "رفيقا تدريب",
+          "brief": "من الشخصية التي شاركت أخرى نفس المعلّم أو مدرسة التدريب (مثل كريلين مع غوكو لدى روشي، تشياوتزو مع تينشينهان في مدرسة الكركي، ماستر روشي وسيد الكركي لدى ماستر موتايتو)"
+        },
+        {
+          "key": "inherited-style",
+          "name": "معلّم التقنية أو الأسلوب",
+          "brief": "من الشخصية التي علّمت تقنية بعينها (مثل الملك كاي الذي علّم غوكو الغينكي داما والكايوكن، بوبو/كامي في القصر، ماستر موتايتو مبتكر المافوبا) — الجواب دائمًا اسم شخصية واحد"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "faction-member",
+      "name": "الانتماء",
+      "description": "انتماء شخصية لتنظيم أو فرقة أو كون أو عائلة في أنمي دراغون بول الكانوني (جيش الريد ريبون، فرقة غينيو، جيش فريزا، مقاتلو Z، برايد تروبرز للكون الحادي عشر، فريق الكون السادس، أتباع بابيدي) مع تثبيت الحقبة و4 خيارات متقاربة. مخصصة لاقرأ خصمك فقط لأن الجواب قد يكون اسم تنظيم أو كون.",
+      "playerSolve": "الزي القتالي أو الكون أو الساغا يحددون التنظيم أو الفرقة التي تنتمي لها الشخصية.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "crew",
+          "name": "الفريق أو الكون",
+          "brief": "انتماء شخصية لفريق أو كون في بطولة الأكوان أو مقاتلي الأرض (مثل الكون السادس لهيت وكابا وكوليفلا، الكون الحادي عشر لجيرين وتوبو وديسپو، مقاتلو الكون السابع) بـ 4 خيارات متكافئة"
+        },
+        {
+          "key": "enemy-group",
+          "name": "تنظيم معادٍ",
+          "brief": "جيش أو منظمة شريرة كانونية (مثل جيش الريد ريبون للجنرال بلو وغاما 1 و2، جيش فريزا لزاربون ودودوريا، أتباع بابيدي لدابورا وسبوبوفيتش) بـ 4 خيارات متقاربة"
+        },
+        {
+          "key": "squad",
+          "name": "فرقة خاصة",
+          "brief": "وحدة نخبة داخل تنظيم أو كون (مثل فرقة غينيو الخماسية: غينيو، ريكوم، برتير، جيس، غولدو؛ أو برايد تروبرز؛ أو ثلاثي الخطر للكون التاسع) بـ 4 خيارات من نفس الطبقة"
+        },
+        {
+          "key": "family",
+          "name": "عائلة أو سلالة",
+          "brief": "انتماء عائلي معروف في القصة (مثل عائلة سون، عائلة بريف/بولما، العائلة الملكية للسايان، عائلة فريزا والملك كولد، عائلة ساتان) بـ 4 خيارات متكافئة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "name-fragment",
+      "name": "إكمال الاسم",
+      "description": "الاسم الحقيقي أو اسم السايان أو الاسم المستعار/التنكّري لشخصية في أنمي دراغون بول الكانوني (مثل كاكاروت لغوكو، لابيس ولازولي لآندرويد 17 و18، جاكي تشون لماستر روشي، ماجونيور لبيكولو، غريت سايامان لغوهان) بـ 4 خيارات متقاربة. مخصصة لاقرأ خصمك فقط لتفادي تضارب المقاطع والأسماء الفرعية مع الإكمال التلقائي في الكومبو.",
+      "playerSolve": "كثير من شخصيات دراغون بول لها اسم سايان أو اسم بشري أصلي أو هوية تنكّرية في البطولات.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "family-name",
+          "name": "اسم العائلة أو السلالة",
+          "brief": "اسم العائلة أو اللقب العائلي في دراغون بول (مثل سون لغوكو وغوهان وغوتين، بريف لبولما، جيرو للدكتور صانع الآندرويد، هيدو لحفيده في Super Hero) بـ 4 خيارات متقاربة"
+        },
+        {
+          "key": "first-name",
+          "name": "الاسم الأصلي أو الحقيقي",
+          "brief": "الاسم الأصلي لشخصية تُعرف برقم أو اسم أرضي (مثل كاكاروت لغوكو، لابيس لآندرويد 17، لازولي لآندرويد 18، باردوك وغيني لوالدَي غوكو الكانونيين)"
+        },
+        {
+          "key": "full",
+          "name": "الاسم الكامل أو الرسمي",
+          "brief": "الاسم الرسمي الكامل أو اللقب التعريفي لبطل أو خصم (مثل الملك بيكولو دايماو، تينشينهان، دكتور جيرو / آندرويد 20، سيل ماكس) بـ 4 خيارات متكافئة"
+        },
+        {
+          "key": "alias",
+          "name": "الاسم المستعار أو التنكّري",
+          "brief": "الاسم الذي تنكّرت به شخصية في بطولة أو آرك (مثل جاكي تشون لماستر روشي في البطولة الـ 21، ماجونيور لبيكولو في البطولة الـ 23، غريت سايامان لغوهان، مايتي ماسك لغوتين وترانكس)"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "character-to-work",
+      "name": "الشخصية لأي عمل",
+      "status": "paused",
+      "pausedReason": "لا معنى لها داخل سكوب عمل واحد (anime.dragon-ball).",
+      "description": "شخصية، واللاعب يحدد العمل الذي تنتمي له.",
+      "playerSolve": "المظهر والأسلوب يدلان على العمل حتى بلا اسم.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "main",
+          "name": "شخصية رئيسية",
+          "brief": "بطل عمل"
+        },
+        {
+          "key": "villain",
+          "name": "خصم",
+          "brief": "عدو رئيسي"
+        },
+        {
+          "key": "side",
+          "name": "ثانوية",
+          "brief": "شخصية جانبية"
+        },
+        {
+          "key": "lookalike",
+          "name": "متشابهتان",
+          "brief": "شخصيتان متقاربتان في الشكل"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "odd-one-out",
+      "name": "الشاذ من أربعة",
+      "description": "أربع شخصيات أو عناصر كانونية من دراغون بول تجمعها صفة واضحة وحاسمة إلا واحدًا (4 خيارات من نفس الطبقة بنسبة شك حقيقية، وممنوع استخدام الوفيات القابلة للإحياء بكرات التنين دون تحديد دقيق).",
+      "playerSolve": "اكتشف القاسم المشترك بين ثلاثة (العرق، الكون، التحوّل، طريقة الاندماج، المصير الدائم) ثم استبعد الرابع.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "faction",
+          "name": "الانتماء أو العرق أو الكون",
+          "brief": "ثلاث شخصيات تشترك في عرق أو كون أو فرقة (مثل سايان نقيو الدم مقابل هجين، مقاتلو الكون السابع مقابل الكون السادس، أعضاء فرقة غينيو، آندرويد دكتور جيرو) وواحد لا ينتمي لها"
+        },
+        {
+          "key": "power",
+          "name": "القدرة أو التحوّل",
+          "brief": "ثلاث شخصيات تشترك في تحوّل أو ميزة قتالية كانونية (مثل من بلغوا سوبر سايان بلو، من أتقنوا الكاميهاميها، اندماجات بوتارا مقابل رقصة الاندماج، من استخدموا هاكاي) وواحد يختلف عنها"
+        },
+        {
+          "key": "fate",
+          "name": "المصير أو السجل الكانوني",
+          "brief": "اختلاف حاسم ومؤكّد في السجل أو المصير (مثل شخصيات لم تُحيَ بكرات التنين أبدًا مثل آندرويد 16 أو راديتز أو سيل مقابل من أُحيي، أو من فاز ببطولة تينكايتشي رسميًا مقابل من لم يفز)"
+        },
+        {
+          "key": "work",
+          "name": "العمل",
+          "brief": "من ينتمي لعمل آخر",
+          "status": "paused",
+          "pausedReason": "سكوب دراغون بول عمل واحد، لا يوجد عمل آخر."
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "rank-or-tier",
+      "name": "الرتبة أو الدرجة",
+      "description": "منصب إلهي أو قيادي أو رتبة رسمية في عالم دراغون بول الكانوني (آلهة الدمار، الملائكة، الكايوشين، حراس الأرض، قادة الفرق والجيوش) مع إلزام صياغة السؤال بـ «من الشخصية…؟» بحيث يكون الجواب دائمًا اسم شخصية واحد نظيف وجاهز للإكمال التلقائي في الكومبو و4 خيارات متكافئة في اقرأ خصمك.",
+      "playerSolve": "التسلسل الإلهي والقيادي في الأكوان الـ 12 وعلى الأرض واضح وثابت؛ اربط المنصب بالشخصية.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "top",
+          "name": "منصب إلهي أو أعلى رتبة",
+          "brief": "من الشخصية التي تشغل منصبًا إلهيًا أو قياديًا أعلى (مثل إله الدمار للكون السابع بيروس، للكون السادس شامبا، للكون الحادي عشر بيلمود، ملك الكل زينو، الكاهن الأكبر دايشينكان)"
+        },
+        {
+          "key": "entry",
+          "name": "منصب أو قيادة فرقة",
+          "brief": "من الشخصية التي تقود فرقة أو تشغل منصبًا محددًا (مثل قائد فرقة غينيو، قائد برايد تروبرز توبو، قائد جيش الريد ريبون القائد ريد، ملك السايان الملك فيجيتا)"
+        },
+        {
+          "key": "promotion",
+          "name": "تولي منصب أو خلافة",
+          "brief": "تغيّر منصب قيادي في حدث معروف بالأنمي (مثل تولي ديندي منصب حارس الأرض بعد كامي، ترشيح توبو ليصبح إله الدمار القادم للكون الحادي عشر، اندماج كامي مع بيكولو)"
+        },
+        {
+          "key": "unique",
+          "name": "منصب فريد",
+          "brief": "من الشخصية صاحبة المنصب الفريد (مثل حارس بوابة العالم الآخر الملك ياما، الكايوشين الشرقي شين، ملاك الكون السابع ويس، ملاك الكون السادس فادوس، حارس برج كورين)"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "first-appearance-order",
+      "name": "أيهم ظهر أولًا",
+      "description": "أربعة خيارات متباعدة بوضوح في خط قصة أنمي دراغون بول الكانوني (دائمًا 4 خيارات متنافية — ممنوع خيارين نهائيًا وفق D-043)، واللاعب يحدد أيهم ظهر أو وقع أولًا على الشاشة في DB/DBZ/DBS (بدون فيلر وبدون مجرد ذكر بالاسم أو ظلال).",
+      "playerSolve": "اربط كل خيار بالساغا التي ظهر فيها فعليًا على الشاشة ثم قارن الترتيب الزمني من دراغون بول إلى سوبر.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "characters",
+          "name": "أربع شخصيات",
+          "brief": "أي شخصية من بين 4 خيارات ظهرت فعليًا أولًا في الأنمي الكانوني (مثل يامتشا مقابل تينشينهان مقابل بيكولو مقابل راديتز، أو ترانكس المستقبلي مقابل فيدل مقابل بيروس مقابل هيت — ظهور فعلي لا مجرد ذكر)"
+        },
+        {
+          "key": "powers",
+          "name": "أربع قدرات أو تحوّلات",
+          "brief": "أي تحوّل أو تقنية من بين 4 خيارات ظهر واستُخدم أولًا على الشاشة (مثل كايوكن مقابل سوبر سايان 1 مقابل الانتقال الآني مقابل سوبر سايان 3، أو سوبر سايان غود مقابل بلو مقابل الغريزة الفائقة مقابل بيكولو البرتقالي)"
+        },
+        {
+          "key": "arcs",
+          "name": "أربع ساغات أو بطولات",
+          "brief": "أي ساغا أو بطولة من بين 4 خيارات وقعت أولًا في التسلسل الكانوني (4 خيارات متباعدة من DB وDBZ وDBS وBroly وSuper Hero بلا فيلر وبلا GT)"
+        },
+        {
+          "key": "enemies",
+          "name": "أربعة خصوم",
+          "brief": "أي خصم رئيسي من بين 4 خيارات ظهر فعليًا أولًا في الأنمي الكانوني (مثل الإمبراطور بيلاف مقابل تاو بايباي مقابل الملك بيكولو مقابل راديتز، أو كابتن غينيو مقابل آندرويد 18 مقابل دابورا مقابل غوكو بلاك)"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "character-frame",
+      "name": "مين هذي الشخصية؟",
+      "description": "لقطة أنمي أصلية نظيفة من دراغون بول / Z / سوبر / Broly / Super Hero لشخصية مميّزة (بما فيها الشخصيات أثناء تحوّلاتها الأيقونية مثل سوبر سايان والغريزة الفائقة وأشكال فريزا وبيست غوهان)، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الجواب دائمًا اسم الشخصية فقط — ممنوع الكوسبلاي والمجسمات والمانجا وبطاقات الألعاب والبوسترات.",
+      "playerSolve": "اعرف الشخصية فورًا من الشكل والشعر والزي أو التحوّل؛ الصورة وحدها هي السؤال.",
+      "modality": "image",
+      "evidenceType": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "GOOD",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "clear",
+          "name": "لقطة واضحة",
+          "prompt": "مين هذي الشخصية؟",
+          "brief": "لقطة أنمي أصلية واضحة ونظيفة لشخصية معروفة في دراغون بول الكانوني (غوكو، فيجيتا، بيكولو، غوهان، فريزا، سيل، ماجين بو، بيروس، ويس، هيت، جيرين، برولي الكانوني) بلا نص أو بوستر أو بطاقة لعبة"
+        },
+        {
+          "key": "face",
+          "name": "الوجه",
+          "prompt": "مين هذي الشخصية؟",
+          "brief": "لقطة أنمي قريبة واضحة لوجه شخصية مميّزة من DB/DBZ/DBS (بدون قص مشوّه وبدون مانجا أو فان آرت أو مجسمات)"
+        },
+        {
+          "key": "battle",
+          "name": "في تحوّل أو مواجهة",
+          "prompt": "مين هذي الشخصية؟",
+          "brief": "لقطة أنمي نظيفة لشخصية في تحوّلها الأيقوني أو وضعية قتال (مثل غوكو سوبر سايان/الغريزة الفائقة، فيجيتا بلو، غوهان الوحش، بيكولو البرتقالي، غولدين فريزا، سيل المثالي، كيد بو) — الجواب هو اسم الشخصية"
+        },
+        {
+          "key": "early",
+          "name": "من دراغون بول الكلاسيكي أو بداية Z",
+          "prompt": "مين هذي الشخصية؟",
+          "brief": "لقطة أنمي واضحة لشخصية بتصميمها الكلاسيكي في DB أو بدايات DBZ (مثل ماستر روشي، بولما، كريلين، تينشينهان، يامتشا، راديتز، نابا، كابتن غينيو، آندرويد 17 و18، ترانكس المستقبلي)"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "scene-recall",
+      "name": "وش هذا المشهد؟",
+      "status": "paused",
+      "pausedReason": "صيغة «وش هذا المشهد؟» المجردة لا تنتج اسم كيان واحد واضح في القنبلة وتفشل في التطابق؛ الأماكن والأدوات البصرية الأيقونية نُقلت لعائلة iconic-item-or-place (#30).",
+      "description": "لقطة من مشهد، والسؤال سطر مجرّد. اللاعب يسمّي الحدث أو مكانه.",
+      "playerSolve": "المكان والألوان يدلان على القوس.",
+      "modality": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "GOOD",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "turning-point",
+          "name": "نقطة تحوّل",
+          "brief": "مشهد غيّر مسار القصة"
+        },
+        {
+          "key": "place",
+          "name": "مكان",
+          "brief": "موقع معروف في العمل"
+        },
+        {
+          "key": "duel",
+          "name": "مواجهة",
+          "brief": "لحظة من قتال"
+        },
+        {
+          "key": "group",
+          "name": "لمّة",
+          "brief": "مشهد يجمع عدة شخصيات"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "card-quote",
+      "name": "بطاقة الجملة",
+      "status": "paused",
+      "pausedReason": "معرّفة composed-visual ولا يوجد لها composer في المحرك حاليًا.",
+      "description": "بطاقة يرسمها المحرك فيها جملة واحدة، واللاعب يسمّي قائلها. بلا صورة من العمل.",
+      "playerSolve": "نبرة الجملة تدل على صاحبها.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "oath",
+          "name": "قسَم",
+          "brief": "جملة عهد"
+        },
+        {
+          "key": "farewell",
+          "name": "وداع",
+          "brief": "جملة فراق"
+        },
+        {
+          "key": "challenge",
+          "name": "تحدٍّ",
+          "brief": "جملة مواجهة"
+        },
+        {
+          "key": "meme",
+          "name": "متداولة",
+          "brief": "جملة انتشرت"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "card-technique",
+      "name": "بطاقة التقنية",
+      "status": "paused",
+      "pausedReason": "معرّفة composed-visual ولا يوجد لها composer في المحرك حاليًا.",
+      "description": "بطاقة يرسمها المحرك فيها اسم تقنية، واللاعب يسمّي صاحبها. بلا صورة من العمل.",
+      "playerSolve": "اسم التقنية يحمل أسلوب صاحبها.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "signature",
+          "name": "الأشهر",
+          "brief": "تقنية ارتبطت بشخصية"
+        },
+        {
+          "key": "rare",
+          "name": "نادرة",
+          "brief": "تقنية قليلة الظهور"
+        },
+        {
+          "key": "final",
+          "name": "الأخيرة",
+          "brief": "تقنية في مواجهة حاسمة"
+        },
+        {
+          "key": "shared",
+          "name": "مشتركة",
+          "brief": "تقنية يعرفها أكثر من واحد"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "card-epithet",
+      "name": "بطاقة اللقب",
+      "status": "paused",
+      "pausedReason": "معرّفة composed-visual ولا يوجد لها composer في المحرك حاليًا.",
+      "description": "بطاقة يرسمها المحرك فيها لقب، واللاعب يسمّي صاحبه. بلا صورة من العمل.",
+      "playerSolve": "اللقب يصف قدرة أو مظهرًا.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "hero",
+          "name": "بطل",
+          "brief": "لقب شخصية رئيسية"
+        },
+        {
+          "key": "villain",
+          "name": "خصم",
+          "brief": "لقب عدو"
+        },
+        {
+          "key": "title",
+          "name": "رتبة",
+          "brief": "لقب رتبة أو منصب"
+        },
+        {
+          "key": "feared",
+          "name": "مرهوب",
+          "brief": "لقب ارتبط بالخوف"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "character-age",
+      "name": "عمر الشخصية",
+      "status": "paused",
+      "pausedReason": "أعمار شخصيات دراغون بول متشابكة بين العمر الزمني والعمر البيولوجي بسبب الموت والإحياء وغرفة الروح والزمان، وتفتقر لقيمة لعبية نظيفة.",
+      "description": "عمر شخصية في لحظة معروفة من العمل.",
+      "playerSolve": "قارنها بشخصية تعرف عمرها في نفس القوس.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "start",
+          "name": "في البداية",
+          "brief": "العمر في أول العمل"
+        },
+        {
+          "key": "timeskip",
+          "name": "بعد القفزة",
+          "brief": "العمر بعد قفزة زمنية"
+        },
+        {
+          "key": "debut",
+          "name": "أول ظهور",
+          "brief": "العمر عند الظهور"
+        },
+        {
+          "key": "oldest",
+          "name": "الأكبر",
+          "brief": "عمر أكبر شخصية"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "count-in-world",
+      "name": "كم عددهم",
+      "status": "paused",
+      "pausedReason": "تميل لأعداد صغيرة بديهية (7 كرات تنين، 12 كونًا) ونطاقات ضيقة؛ الأرقام التقديرية المكتملة ≥ 15 نُقلت إلى anime-estimation (#27).",
+      "description": "عدد عناصر معروفة داخل العالم.",
+      "playerSolve": "العدد غالبًا ثابت ومذكور؛ قرّبه من نظام العمل.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "group",
+          "name": "أفراد جماعة",
+          "brief": "عدد أعضاء فريق"
+        },
+        {
+          "key": "ranks",
+          "name": "الرتب",
+          "brief": "عدد درجات نظام"
+        },
+        {
+          "key": "relics",
+          "name": "الأدوات",
+          "brief": "عدد أغراض ذات قوة"
+        },
+        {
+          "key": "places",
+          "name": "الأماكن",
+          "brief": "عدد مواقع معروفة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "power-number",
+      "name": "رقم من العالم",
+      "status": "paused",
+      "pausedReason": "أرقام القوة أُلغيت في القصة بعد ساغا فريزا وتتناقض خارجها، وتكرّر power-scale؛ التقديرات الرقمية الكانونية النظيفة نُقلت إلى anime-estimation (#27).",
+      "description": "رقم يذكره العمل نفسه عن قوة أو قيمة.",
+      "playerSolve": "قارنه برقم شخصية أخرى تعرفه.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "value",
+          "name": "قيمة",
+          "brief": "رقم يقيس قيمة"
+        },
+        {
+          "key": "level",
+          "name": "مستوى",
+          "brief": "رقم يقيس قوة"
+        },
+        {
+          "key": "record",
+          "name": "رقم قياسي",
+          "brief": "أعلى رقم في العمل"
+        },
+        {
+          "key": "low",
+          "name": "رقم صغير",
+          "brief": "أقل رقم مذكور"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "size-or-height",
+      "name": "الحجم أو الطول",
+      "status": "paused",
+      "pausedReason": "تريفيا كتيّبات ضعيفة والمقاسات البصرية داخل الأنمي غير متسقة.",
+      "description": "طول أو حجم شخصية أو كائن أو بناء.",
+      "playerSolve": "قِسه على شيء تعرف حجمه في نفس المشهد.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "character",
+          "name": "شخصية",
+          "brief": "طول شخصية"
+        },
+        {
+          "key": "creature",
+          "name": "كائن",
+          "brief": "حجم كائن"
+        },
+        {
+          "key": "structure",
+          "name": "بناء",
+          "brief": "ارتفاع بناء"
+        },
+        {
+          "key": "vehicle",
+          "name": "مركبة",
+          "brief": "حجم مركبة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "release-year",
+      "name": "سنة الصدور",
+      "status": "paused",
+      "pausedReason": "تواريخ البث والإصدار لعمل واحد ضعيفة وفق WORLD.md ونطاقها محدود.",
+      "description": "سنة صدور العمل أو أحد مواسمه.",
+      "playerSolve": "ثبّت الحقبة أولًا ثم ضيّق داخلها.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "first-season",
+          "name": "أول موسم",
+          "brief": "سنة انطلاق العمل"
+        },
+        {
+          "key": "movie",
+          "name": "فيلم",
+          "brief": "سنة صدور فيلم"
+        },
+        {
+          "key": "manga",
+          "name": "المانجا",
+          "brief": "سنة بداية المانجا"
+        },
+        {
+          "key": "latest",
+          "name": "الأحدث",
+          "brief": "سنة آخر موسم"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "order-position",
+      "name": "موضعه في التسلسل",
+      "description": "موضع حدث أو ظهور أو تحوّل أو مواجهة كبرى على الخط الزمني الكانوني لدراغون بول (24 محطة رئيسية من لقاء غوكو الصغير وبولما والبطولة الـ 21 مرورًا بساغا السايان وناميك وسيل وبو حتى بطولة الأكوان وBroly وSuper Hero) بين مرساتين معروفتين — بلا أرقام حلقات، وممنوع القوائم الضيقة 1..7 أو أشهر الميلاد، وبعيدًا عن المنتصف والطرفين.",
+      "playerSolve": "ثبّت المحطتين على طرفي المؤشر ثم قدّر وين وقع الحدث المطلوب بينهما في مسيرة دراغون بول.",
+      "modality": "position-estimation",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "arc",
+          "name": "بين قوسين أو بطولتين",
+          "brief": "موضع ساغا أو بطولة كانونية بين مرساتين معروفتين على الخط الـ 24-محطة (مثل رحلة ناميك بين راديتز وسيل، أو ألعاب سيل بين فريزا وبيروس، أو بطولة الكون السادس بين غولدين فريزا وبطولة الأكوان — بلا أرقام حلقات وبعيدًا عن المنتصف)",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "debut",
+          "name": "بين ظهورين",
+          "brief": "موضع أول ظهور كانوني لشخصية كبرى (مثل الملك بيكولو دايماو، راديتز، ترانكس المستقبلي، ماجين بو، بيروس، غوكو بلاك، برولي الكانوني) بين حدثين معروفين على الخط الكانوني",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "power-up",
+          "name": "بين تطورين",
+          "brief": "موضع أول ظهور لتحوّل أو اندماج مفصلي (مثل سوبر سايان 1 على ناميك، سوبر سايان 2 لغوهان، سوبر سايان 3، فيجيتو، سوبر سايان غود، الغريزة الفائقة، بيكولو البرتقالي) بين مرساتين معروفتين",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "loss",
+          "name": "بين مواجهتين أو سقوطين",
+          "brief": "موضع معركة كبرى أو هزيمة مفصلية (مثل هزيمة تاو بايباي، تضحية غوكو أمام راديتز، سقوط فريزا على ناميك، تضحية فيجيتا أمام بو، هزيمة جيرين) بين مرساتين معروفتين وبعيدًا عن المنتصف والطرفين",
+          "closestSliderMode": "between-anchors"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "transformation-owner",
+      "name": "التحوّل وصاحبه",
+      "description": "تحوّل كانوني باسمه أو وصفه البصري في DB/DBZ/DBS/Broly/Super Hero، والسؤال يطلب دائمًا **اسم الشخصية** (صاحب التحوّل الحصري أو أول من بلغه كانونيًا) — الجواب اسم شخصية واحد نظيف للـ combo و4 خيارات متكافئة للـ RYO. ممنوع تمامًا تحوّلات GT أو المانجا غير المقتبسة (لا سوبر سايان 4 ولا ألترا إيغو ولا بلاك فريزا).",
+      "playerSolve": "التحوّلات الحصرية ومن فتح كل مستوى لأول مرة هي بصمة دراغون بول الأشهر.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "named",
+          "name": "تحوّل حصري باسمه",
+          "brief": "تحوّل كانوني حصري لشخصية واحدة (مثل غوهان الوحش / بيست غوهان، بيكولو البرتقالي، غولدين فريزا، سوبر سايان روز لغوكو بلاك، سوبر سايان بلو إيفولوشن لفيجيتا، الغريزة الفائقة لغوكو، وضع إله الدمار لتوبو)"
+        },
+        {
+          "key": "colour",
+          "name": "باللون أو المظهر",
+          "brief": "تحوّل مميّز بلونه أو مظهره يرتبط بشخصية محددة (مثل الشعر الوردي لسوبر سايان روز، البشرة البرتقالية والضخامة لبيكولو البرتقالي، اللون الذهبي لفريزا، القوة القصوى الخضراء لبرولي الكانوني)"
+        },
+        {
+          "key": "first",
+          "name": "أول من بلغه",
+          "brief": "من الشخصية التي بلغت مستوى تحوّل شهير لأول مرة في القصة الكانونية (مثل غوكو لسوبر سايان 1 وسوبر سايان 3 وسوبر سايان غود، غوهان لسوبر سايان 2، غوكو وفيجيتا لسوبر سايان بلو بتحديد من أظهره أولًا أمام فريزا)"
+        },
+        {
+          "key": "fused",
+          "name": "تحوّل لشخصية مندمجة",
+          "brief": "تحوّل ظهرت به شخصية مندمجة كانونية (مثل سوبر سايان 3 لغوتينكس، سوبر سايان بلو لفيجيتو في آرك زاماسو أو لغوجيتا في DBS: Broly، سوبر سايان 2 لكيفلا) — الجواب اسم الشخصية المندمجة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "power-scale",
+      "name": "مقياس القوة",
+      "status": "paused",
+      "pausedReason": "أرقام قارئ القوة (Scouter) توقفت كانونيًا بعد ساغا فريزا، وأرقام ما بعد فريزا متناقضة وغير كانونية؛ الأرقام الكانونية الموثّقة نُقلت إلى anime-estimation (#27).",
+      "description": "رقم قوة أو مستوى يذكره العمل.",
+      "playerSolve": "قارنه برقم شخصية تعرفه في نفس القوس.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "scouter",
+          "name": "قارئ القوة",
+          "brief": "رقم من جهاز"
+        },
+        {
+          "key": "stated",
+          "name": "مذكور",
+          "brief": "رقم ورد في العمل"
+        },
+        {
+          "key": "multiplier",
+          "name": "مضاعف",
+          "brief": "كم ضعفًا يزيد التحوّل"
+        },
+        {
+          "key": "record",
+          "name": "الأعلى",
+          "brief": "أعلى رقم ذُكر"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "saga-order",
+      "name": "ترتيب الساغا",
+      "status": "paused",
+      "pausedReason": "مكرّرة مع order-position (#22) وتقع في فخ القوائم القصيرة 1..7؛ الترتيب الزمني على الخط الـ 24-محطة مكانه order-position وأطوال السلاسل والأقواس المكتملة مكانها anime-estimation (#27).",
+      "description": "موضع ساغا في التسلسل.",
+      "playerSolve": "ثبّت الأولى والأخيرة ثم قدّر بينهما.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "order",
+          "name": "الترتيب",
+          "brief": "موضع الساغا"
+        },
+        {
+          "key": "length",
+          "name": "الطول",
+          "brief": "طول الساغا"
+        },
+        {
+          "key": "villain",
+          "name": "الخصم",
+          "brief": "ساغا خصم بعينه"
+        },
+        {
+          "key": "timeskip",
+          "name": "قفزة زمنية",
+          "brief": "ساغا بعد قفزة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "fusion-pair",
+      "name": "الاندماج",
+      "description": "اندماج كانوني في دراغون بول (فيجيتو، غوجيتا من DBS: Broly، غوتينكس، كيفلا، فيوزد زاماسو، كيبيتو كاي، واندماجات الناميكيين نيل وكامي مع بيكولو). في الكومبو تنشط فقط فروع الإجابة باسم شخصية واحد (الاسم الناتج أو الشريك الثاني)، بينما تتوفر كل الفروع في اقرأ خصمك.",
+      "playerSolve": "فرّق بين اندماج أقراط البوتارا (فيجيتو/كيفلا) ورقصة الميتاموران (غوجيتا/غوتينكس) واندماج الناميكيين.",
+      "modality": "text",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "name",
+          "name": "اسم الناتج",
+          "brief": "اسم الشخصية الناتجة من اندماج محدد (مثل فيجيتو بالبوتارا، غوجيتا بالرقصة في DBS: Broly، غوتينكس، كيفلا، فيوزد زاماسو، كيبيتو كاي) — جواب اسم شخصية واحد نظيف للـ combo وRYO"
+        },
+        {
+          "key": "pair",
+          "name": "الشريك في الاندماج",
+          "brief": "من الشخصية الثانية التي اندمجت مع طرف معطى (مثل من اندمج مع غوتين لتكوين غوتينكس: ترانكس؛ مع كوليفلا لتكوين كيفلا: كالي؛ مع بيكولو على ناميك: نيل؛ مع بيكولو في ساغا الآندرويد: كامي؛ مع الكايوشين شين: كيبيتو) — جواب اسم شخصية واحد نظيف"
+        },
+        {
+          "key": "method",
+          "name": "طريقة الاندماج",
+          "brief": "ما طريقة الاندماج التي كوّنت شخصية معيّنة (أقراط البوتارا، رقصة الميتاموران، الاندماج الناميكي، امتصاص ماجين بو) بـ 4 خيارات متقاربة في اقرأ خصمك",
+          "pausedFor": [
+            "combo"
+          ],
+          "pausedReason": "الجواب اسم طريقة اندماج وليس اسم شخصية؛ مخصّص لاقرأ خصمك فقط حفاظًا على الإكمال التلقائي للشخصيات في الكومبو."
+        },
+        {
+          "key": "failed",
+          "name": "اندماج فاشل أو غير مكتمل",
+          "brief": "تفاصيل أو سبب فشل رقصة الاندماج (مثل خطأ موضع الأصابع أو عدم توازن الكي عند غوتين وترانكس أو عند غوكو وفيجيتا في DBS: Broly) بـ 4 خيارات متقاربة في اقرأ خصمك",
+          "pausedFor": [
+            "combo"
+          ],
+          "pausedReason": "الجواب وصف سبب أو حالة فشل الاندماج وليس اسم شخصية؛ مخصّص لاقرأ خصمك فقط."
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "anime-estimation",
+      "name": "تقديرات من عالم الأنمي",
+      "description": "أرقام تقديرية ممتعة وموثّقة ومكتملة من عالم دراغون بول الكانوني، دائمًا ≥ 15 وبمؤشر يحمل أمثلة مرجعية واضحة عند الطرفين (حلقات السلاسل المكتملة DB 153 / DBZ 291 / DBS 131، مضاعفات غرفة الجاذبية 100G و300G، أرقام بطولات التينكايتشي 21–28، مقاتلو ومدة بطولة الأكوان 80 مقاتلًا / 48 دقيقة، طول طريق الأفعى، مدد الاندماج ونوم بيروس) — ممنوع تمامًا أرقام القوة المتناقضة بعد فريزا، وممنوع أعمار وأطوال الشخصيات.",
+      "playerSolve": "استعن بالمرجعين على طرفي المؤشر وبذاكرتك عن حجم السلسلة أو التدريب أو البطولة في القصة.",
+      "modality": "text",
+      "closestSliderMode": "numeric-references",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "series-and-arcs",
+          "name": "حلقات السلاسل والأقواس المكتملة",
+          "brief": "عدد حلقات السلاسل والأقواس التلفزيونية المكتملة (مثل دراغون بول 153 حلقة، دراغون بول Z 291 حلقة، دراغون بول سوبر 131 حلقة، آرك بقاء الكون 55 حلقة) بمراجع واضحة على الطرفين",
+          "closestSliderMode": "numeric-references"
+        },
+        {
+          "key": "training-and-tournaments",
+          "name": "الجاذبية والتدريب والبطولات",
+          "brief": "أرقام التدريب وبطولات التينكايتشي الكانونية (مثل 100G في سفينة غوكو لناميك و300G في غرفة جاذبية فيجيتا مقارنة بـ 10G على كوكب الملك كاي، أرقام بطولات التينكايتشي الـ 21 والـ 22 والـ 23 والـ 25 والـ 28، وجائزة الـ 500,000 زيني في البطولة الـ 21)",
+          "closestSliderMode": "numeric-references"
+        },
+        {
+          "key": "battle-scale",
+          "name": "أرقام البطولات الكبرى والجوائز",
+          "brief": "أرقام ثابتة ومذكورة صراحة في الأحداث الكبرى (مثل 80 مقاتلًا مشاركًا في بطولة الأكوان، 48 دقيقة مدة بطولة الأكوان، 100 مليون زيني جائزة السلام التي أهداها مستر ساتان لغوكو في بداية سوبر)",
+          "closestSliderMode": "numeric-references"
+        },
+        {
+          "key": "lore-spans",
+          "name": "مدد ومسافات كانونية",
+          "brief": "مدد زمنية ومسافات ثابتة في عالم دراغون بول ≥ 15 (مثل 39 سنة مدة نوم بيروس قبل استيقاظه، 30 دقيقة مدة رقصة الاندماج، 60 دقيقة مدة اندماج البوتارا للبشر كما شُرح في سوبر، 365 يومًا داخل غرفة الروح والزمان ليوم أرضي واحد، 1,000,000 كم طول طريق الأفعى)",
+          "closestSliderMode": "numeric-references"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "character-colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض لقطة أنمي أصلية لشخصية من دراغون بول بالألوان لمدة 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة بالألوان (الزي القتالي، الشعر أو التحوّل، البشرة أو التاج) على دائرة الألوان 0..360°. ممنوع تمامًا السؤال عن الأسود أو الأبيض أو الرمادي أو البني (لا شعر غوكو العادي الأسود ولا شعر الغريزة الفائقة الفضي/الأبيض)، وممنوع ذكر اسم اللون في السؤال، وممنوع المجسمات والمانجا وبطاقات الألعاب.",
+      "playerSolve": "ثبّت لون القطعة المطلوبة في لقطة الأنمي خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "outfit",
+          "name": "لون الزي القتالي",
+          "brief": "لون بدلة أو رداء مشبّع اللون لشخصية دراغون بول (مثل بدلة غوكو البرتقالية، بدلة فيجيتا السايانية الزرقاء، رداء بيكولو البنفسجي، رداء غوهان البنفسجي أو الأخضر، سترة ترانكس البنفسجية، بدلة برايد تروبرز الحمراء) — ممنوع الأسود والأبيض والرمادي والبني",
+          "closestSliderMode": "colour-hue"
+        },
+        {
+          "key": "hair-or-form",
+          "name": "لون الشعر أو التحوّل",
+          "brief": "لون شعر واضح ومشبّع اللون (مثل شعر بولما الفيروزي/الأزرق، شعر سوبر سايان غود الأحمر، شعر سوبر سايان بلو السماوي، شعر سوبر سايان روز الوردي، شعر سوبر سايان الذهبي، شعر ترانكس الليلكي/الأزرق) — ممنوع الشعر الأسود أو الأبيض/الفضي",
+          "closestSliderMode": "colour-hue"
+        },
+        {
+          "key": "skin-or-feature",
+          "name": "لون البشرة أو التفصيلة المميزة",
+          "brief": "لون بشرة أو تفصيلة مشبّعة اللون في لقطة الأنمي (مثل بشرة بيكولو الخضراء أو البرتقالية في Super Hero، قمة رأس فريزا البنفسجية، بشرة بيروس البنفسجية، بشرة ماجين بو الوردية، درع سيل الأخضر، بشرة ويس الزرقاء) — ممنوع الأبيض أو الأسود أو الرمادي أو البني",
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "voice-mimic",
+      "name": "تقليد الصوت",
+      "description": "مقطع صوتي قصير (3–8 ثوانٍ) لصرخة هجمة أو ضحكة شرير أو نداء حماسي أيقوني من أنمي دراغون بول، ويقلّده اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والحماس والكلمات (0–100%). دراغون بول يملك أشهر صرخات الهجمات والنداءات في تاريخ الأنمي (كاميهاميها، غاليك غان، فاينل فلاش، ماكانكوسابو، ضحكة فريزا «أوهوهوهو!»، صرخة فيجيتا «كاكاروت!»، كايوكن، غينكي داما، «فيوجن... ها!»). يُرفق المقطع الصوتي من شاشة المراجعة.",
+      "playerSolve": "اسمع نبرة الشخصية وشدّة صرختها في المقطع الأصلي وقلّدها بأقرب حماس وإيقاع.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "attack-cry",
+          "name": "صرخة هجمة أيقونية",
+          "brief": "صرخة هجمة مشهورة من DB/DBZ/DBS (مثل «كاميهاميها!» لغوكو، «غاليك غان!» و«فاينل فلاش!» لفيجيتا، «ماكانكوسابو!» لبيكولو، «كايوكن!» و«غينكي داما!» لغوكو) بنوع speech ومدة 3–8 ثوانٍ",
+          "closestSliderMode": "voice-mimic"
+        },
+        {
+          "key": "iconic-laugh",
+          "name": "ضحكة أو صيحة مميزة",
+          "brief": "ضحكة شرير شهيرة أو صيحة اندماج (مثل ضحكة فريزا الأيقونية «أوهوهوهو!»، ضحكة ماجين بو أو سيل، وصيحة «فيوجن... ها!» لغوتين وترانكس أو غوكو وفيجيتا) بنوع sound-effect أو speech ومدة 3–7 ثوانٍ",
+          "closestSliderMode": "voice-mimic"
+        },
+        {
+          "key": "iconic-line",
+          "name": "نداء أو جملة حماسية",
+          "brief": "نداء أو جملة درامية قصيرة بنبرة عالية (مثل صرخة فيجيتا الغاضبة «كاكاروت!» أو «إنها فوق الـ 9000!»، أو نداء استدعاء التنين «اخرج يا شينرون!») بنوع speech ومدة 4–8 ثوانٍ",
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 80
+    },
+    {
+      "familyKey": "iconic-item-or-place",
+      "name": "الأداة أو المكان",
+      "description": "لقطة أنمي أصلية نظيفة لأداة أيقونية أو موقع شهير يمكن تمييزه من النظرة الأولى في عالم دراغون بول الكانوني (رادار الكرات، حبة السينزو، العصا السحرية، السكاوتر، أقراط البوتارا، السحابة الطائرة، بيت كامي، غرفة الروح والزمان، كوكب ناميك، برج كورين، قصر كامي، كوكب الملك كاي). مخصّصة للقنبلة فقط (`combo: DO_NOT_FORCE`) حفاظًا على الإكمال التلقائي لأسماء الشخصيات في الكومبو.",
+      "playerSolve": "تعرّف على الأداة أو المكان فورًا من شكله الأيقوني في الأنمي؛ الصورة وحدها هي السؤال.",
+      "modality": "image",
+      "evidenceType": "image",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "item",
+          "name": "أداة أيقونية",
+          "prompt": "وش هذي الأداة؟",
+          "brief": "لقطة أنمي نظيفة لأداة معروفة من النظرة الأولى في دراغون بول (رادار الكرات، حبة السينزو، العصا السحرية نيويبو، السكاوتر، أقراط البوتارا، السحابة الطائرة، كرات التنين، كبسولة هوي بوي) بلا مجسمات أو بطاقات ألعاب أو نص"
+        },
+        {
+          "key": "location",
+          "name": "مكان أيقوني",
+          "prompt": "وش هذا المكان؟",
+          "brief": "لقطة أنمي نظيفة لموقع مشهور يُعرف فورًا من ملامحه (بيت كامي، غرفة الروح والزمان، كوكب ناميك، برج كورين، قصر كامي، كوكب الملك كاي، حلبة بطولة التينكايتشي، حلبة بطولة الأكوان) بلا نص أو بوستر"
+        }
+      ],
+      "capacity": 80
+    }
+  ]
+}
+```

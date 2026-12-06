@@ -490,6 +490,233 @@ describe('ContentItemCompatibilityPolicy (roadmap 12-15)', () => {
       }
     });
 
+    describe('colour-hue («تذكّر اللون»)', () => {
+      const picture = {
+        type: ContentMediaType.IMAGE,
+        assets: [{ url: 'https://cdn/shirt.webp' }],
+      };
+      const colourItem = (
+        slider: Record<string, unknown> = {},
+        overrides: Record<string, unknown> = {},
+      ) =>
+        contentItem({
+          compatibleChallengeTypeIds: ['closest'],
+          answerPayload: {
+            mode: ChallengeAnswerMode.CLOSEST,
+            correctValue: 210,
+          } as const,
+          media: picture,
+          mechanicPayload: {
+            closestSlider: { mode: 'colour-hue', min: 0, max: 360, ...slider },
+          },
+          ...overrides,
+        });
+      const colourCodes = (item: ReturnType<typeof colourItem>) =>
+        codes({
+          item,
+          challengeTypes: typeMap(closest),
+          authoring: { isNewItem: true },
+        });
+
+      it('accepts a hue on the whole wheel with a picture', () => {
+        expect(colourCodes(colourItem())).toEqual([]);
+        expect(colourCodes(colourItem({ revealSeconds: 6, step: 1 }))).toEqual(
+          [],
+        );
+      });
+
+      it('refuses an authored sub-range: the wheel is the range', () => {
+        expect(colourCodes(colourItem({ min: 100, max: 300 }))).toContain(
+          'CLOSEST_COLOUR_RANGE_INVALID',
+        );
+      });
+
+      it('refuses 360 as a target: it is the same red as 0', () => {
+        expect(
+          colourCodes(
+            colourItem(
+              {},
+              {
+                answerPayload: {
+                  mode: ChallengeAnswerMode.CLOSEST,
+                  correctValue: 360,
+                } as const,
+              },
+            ),
+          ),
+        ).toContain('CLOSEST_COLOUR_TARGET_INVALID');
+      });
+
+      it.each([0, 11, 2.5, '4'])('refuses a reveal of %p seconds', (reveal) => {
+        expect(colourCodes(colourItem({ revealSeconds: reveal }))).toContain(
+          'CLOSEST_COLOUR_REVEAL_INVALID',
+        );
+      });
+
+      it('refuses a colour question with no picture', () => {
+        expect(colourCodes(colourItem({}, { media: undefined }))).toContain(
+          'CLOSEST_COLOUR_IMAGE_REQUIRED',
+        );
+      });
+    });
+
+    describe('voice-mimic («تقليد الصوت»)', () => {
+      const audioClip = {
+        type: ContentMediaType.AUDIO,
+        assets: [{ url: 'https://cdn/voice-clip.mp3' }],
+      };
+      const voiceItem = (
+        slider: Record<string, unknown> = {},
+        overrides: Record<string, unknown> = {},
+      ) =>
+        contentItem({
+          compatibleChallengeTypeIds: ['closest'],
+          answerPayload: {
+            mode: ChallengeAnswerMode.CLOSEST,
+            correctValue: 100,
+          } as const,
+          media: audioClip,
+          mechanicPayload: {
+            closestSlider: {
+              mode: 'voice-mimic',
+              min: 0,
+              max: 100,
+              clipKind: 'speech',
+              ...slider,
+            },
+          },
+          ...overrides,
+        });
+      const voiceCodes = (item: ReturnType<typeof voiceItem>) =>
+        codes({
+          item,
+          challengeTypes: typeMap(closest),
+          authoring: { isNewItem: true },
+        });
+
+      it('accepts valid speech and sound-effect items with audio media', () => {
+        expect(voiceCodes(voiceItem())).toEqual([]);
+        expect(
+          voiceCodes(
+            voiceItem({
+              clipKind: 'speech',
+              step: 1,
+              maxRecordSeconds: 8,
+              targetTranscript: 'يا هلا والله',
+            }),
+          ),
+        ).toEqual([]);
+        expect(
+          voiceCodes(
+            voiceItem({
+              clipKind: 'sound-effect',
+              maxRecordSeconds: 3,
+            }),
+          ),
+        ).toEqual([]);
+        expect(
+          voiceCodes(
+            voiceItem({
+              clipKind: 'sound-effect',
+              maxRecordSeconds: 10,
+            }),
+          ),
+        ).toEqual([]);
+      });
+
+      it.each([
+        { min: 10, max: 100 },
+        { min: 0, max: 90 },
+        { min: 0, max: 360 },
+      ])('refuses a non-0..100 range %p', (rangeOverride) => {
+        expect(voiceCodes(voiceItem(rangeOverride))).toContain(
+          'CLOSEST_VOICE_RANGE_INVALID',
+        );
+      });
+
+      it.each([0, 50, 99])(
+        'refuses correctValue %p when target must be 100',
+        (correctValue) => {
+          expect(
+            voiceCodes(
+              voiceItem(
+                {},
+                {
+                  answerPayload: {
+                    mode: ChallengeAnswerMode.CLOSEST,
+                    correctValue,
+                  } as const,
+                },
+              ),
+            ),
+          ).toContain('CLOSEST_VOICE_TARGET_INVALID');
+        },
+      );
+
+      it.each([undefined, '', 'music', 'voice', 123])(
+        'refuses invalid clipKind %p',
+        (clipKind) => {
+          expect(voiceCodes(voiceItem({ clipKind }))).toContain(
+            'CLOSEST_VOICE_CLIP_KIND_INVALID',
+          );
+        },
+      );
+
+      it.each([0, 2, 11, 4.5, '8'])(
+        'refuses invalid maxRecordSeconds %p',
+        (maxRecordSeconds) => {
+          expect(voiceCodes(voiceItem({ maxRecordSeconds }))).toContain(
+            'CLOSEST_VOICE_RECORD_SECONDS_INVALID',
+          );
+        },
+      );
+
+      it('refuses missing, non-audio, or empty audio media', () => {
+        expect(voiceCodes(voiceItem({}, { media: undefined }))).toContain(
+          'CLOSEST_VOICE_AUDIO_REQUIRED',
+        );
+        expect(
+          voiceCodes(
+            voiceItem(
+              {},
+              {
+                media: {
+                  type: ContentMediaType.IMAGE,
+                  assets: [{ url: 'https://cdn/pic.webp' }],
+                },
+              },
+            ),
+          ),
+        ).toContain('CLOSEST_VOICE_AUDIO_REQUIRED');
+        expect(
+          voiceCodes(
+            voiceItem(
+              {},
+              {
+                media: {
+                  type: ContentMediaType.AUDIO,
+                  assets: [],
+                },
+              },
+            ),
+          ),
+        ).toContain('CLOSEST_VOICE_AUDIO_REQUIRED');
+        expect(
+          voiceCodes(
+            voiceItem(
+              {},
+              {
+                media: {
+                  type: ContentMediaType.AUDIO,
+                  assets: [{ url: '   ' }],
+                },
+              },
+            ),
+          ),
+        ).toContain('CLOSEST_VOICE_AUDIO_REQUIRED');
+      });
+    });
+
     /**
      * The whole point of the rule being an authoring rule: content written
      * before the slider existed is still correct content, and asking to edit its
@@ -1012,6 +1239,29 @@ describe('ContentItemCompatibilityPolicy (roadmap 12-15)', () => {
       },
     );
 
+    it('accepts an optional answer-library link and rejects a malformed one', () => {
+      const linked = (mechanicPayload: Record<string, unknown>) =>
+        codes({
+          item: contentItem({
+            compatibleChallengeTypeIds: ['challenge-combo'],
+            answerPayload: {
+              mode: ChallengeAnswerMode.MATCH,
+              acceptedAnswers: ['ناروتو'],
+            },
+            mechanicPayload: { comboStage: 1, ...mechanicPayload },
+          }),
+          challengeTypes: typeMap(comboType()),
+        });
+      expect(
+        linked({ answerKey: 'ناروتو', answerKind: 'character' }),
+      ).not.toContain('ANSWER_KEY_INVALID');
+      expect(linked({})).not.toContain('ANSWER_KEY_INVALID');
+      expect(linked({ answerKey: 'إيتاتشي' })).toContain('ANSWER_KEY_INVALID');
+      expect(linked({ answerKey: 'ناروتو', answerKind: 'planet' })).toContain(
+        'ANSWER_KEY_INVALID',
+      );
+    });
+
     it('leaves other mechanics alone', () => {
       // An RYO item has no business carrying a Combo stage, and must not be
       // asked for one.
@@ -1055,6 +1305,17 @@ describe('ContentItemCompatibilityPolicy (roadmap 12-15)', () => {
 
     it('accepts a picture question with match answers', () => {
       expect(bombCodes()).toEqual([]);
+    });
+
+    it('judges a draft by its shape, not by its not being READY yet', () => {
+      expect(bombCodes({ status: ContentItemStatus.DRAFT })).toEqual([]);
+      // A draft with a real shape problem is still caught.
+      expect(
+        bombCodes({
+          status: ContentItemStatus.DRAFT,
+          media: { type: ContentMediaType.IMAGE, assets: [{ url: ' ' }] },
+        }),
+      ).toContain('BOMB_ITEM_IMAGE_URL_REQUIRED');
     });
 
     it('accepts a text-only question with match answers', () => {
@@ -1230,6 +1491,91 @@ describe('ContentItemCompatibilityPolicy (roadmap 12-15)', () => {
 
     it('leaves other mechanics alone', () => {
       expect(codes()).not.toContain('MARHALA_ITEM_DIFFICULTY_INVALID');
+    });
+  });
+
+  describe('المرحلة multiple-choice transition', () => {
+    const marhalaType = () =>
+      challengeType({
+        id: 'challenge-marhala',
+        slug: 'marhala',
+        family: ChallengeFamily.SIGNATURE,
+        answerMode: ChallengeAnswerMode.MATCH,
+      });
+    const bombType = () =>
+      challengeType({
+        id: 'challenge-bomb',
+        slug: 'bomb',
+        family: ChallengeFamily.COOP,
+        answerMode: ChallengeAnswerMode.MATCH,
+      });
+    const options = (count: number) =>
+      ['ليون', 'باريس', 'مدريد', 'روما', 'برلين']
+        .slice(0, count)
+        .map((ar, index) => ({ id: 'abcde'[index], label: { ar } }));
+    const mcItem = (typeId: string, count: number, extra = {}) =>
+      contentItem({
+        compatibleChallengeTypeIds: [typeId],
+        answerPayload: {
+          mode: ChallengeAnswerMode.MULTIPLE_CHOICE,
+          options: options(count),
+          correctOptionId: 'a',
+        },
+        mechanicPayload: { marhalaDifficulty: 'easy' },
+        ...extra,
+      });
+
+    it('المرحلة multiple-choice item with 3 options gives MARHALA_ITEM_CHOICES_INVALID', () => {
+      const result = codes({
+        item: mcItem('challenge-marhala', 3),
+        challengeTypes: typeMap(marhalaType()),
+      });
+      expect(result).toContain('MARHALA_ITEM_CHOICES_INVALID');
+      expect(result).not.toContain(
+        'ANSWER_PAYLOAD_INCOMPATIBLE_WITH_CHALLENGE',
+      );
+    });
+
+    it('accepts a المرحلة multiple-choice item with four options', () => {
+      expect(
+        codes({
+          item: mcItem('challenge-marhala', 4),
+          challengeTypes: typeMap(marhalaType()),
+        }),
+      ).toEqual([]);
+    });
+
+    it('refuses a المرحلة multiple-choice item with a duplicate label', () => {
+      const item = mcItem('challenge-marhala', 4);
+      (item.answerPayload as any).options[1].label.ar = 'ليـون ';
+      expect(codes({ item, challengeTypes: typeMap(marhalaType()) })).toContain(
+        'MARHALA_ITEM_CHOICES_INVALID',
+      );
+    });
+
+    it('المرحلة match item is still valid during the transition', () => {
+      expect(
+        codes({
+          item: contentItem({
+            compatibleChallengeTypeIds: ['challenge-marhala'],
+            answerPayload: {
+              mode: ChallengeAnswerMode.MATCH,
+              acceptedAnswers: ['ماريو'],
+            },
+            mechanicPayload: { marhalaDifficulty: 'easy' },
+          }),
+          challengeTypes: typeMap(marhalaType()),
+        }),
+      ).toEqual([]);
+    });
+
+    it('a Bomb challenge still refuses a multiple-choice item', () => {
+      expect(
+        codes({
+          item: mcItem('challenge-bomb', 4, { mechanicPayload: undefined }),
+          challengeTypes: typeMap(bombType()),
+        }),
+      ).toContain('ANSWER_PAYLOAD_INCOMPATIBLE_WITH_CHALLENGE');
     });
   });
 

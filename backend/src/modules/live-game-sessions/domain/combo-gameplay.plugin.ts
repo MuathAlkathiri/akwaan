@@ -1,3 +1,4 @@
+import { nestedArrayContentIdsIn } from './gameplay-content-ids';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
   GameplayCommandPayload,
@@ -8,6 +9,14 @@ import {
 } from './gameplay-mode.plugin';
 import { InteractionActorProjection } from './gameplay-interaction.plugin';
 import { LiveSessionDomainError } from './live-session.errors';
+import {
+  AnswerAutocompleteSpec,
+  answerChoicesProjection,
+  answerKeyLabel,
+  isAnswerAutocompleteSpec,
+  judgeAnswerSubmission,
+  readAnswerSubmission,
+} from './answer-autocomplete';
 import {
   assertTeamActionAuthorized,
   assignmentFor,
@@ -179,6 +188,12 @@ export interface ComboPlannedQuestion {
   stage: ComboStage;
   prompt: unknown;
   acceptedAnswers: string[];
+  /**
+   * Present when the answer is a name in the World's library and the pool is
+   * large enough: the phone picks a suggestion and is judged by key. Absent,
+   * the question is free text exactly as before. Never projected as is.
+   */
+  autocomplete?: AnswerAutocompleteSpec;
 }
 
 export interface ComboRunResult {
@@ -375,12 +390,16 @@ function validateRound(state: GameplayModeState): GameplayModeState {
 function answerPayload(
   payload: GameplayCommandPayload,
 ): GameplayCommandPayload {
+  // `{ answer }` for free text, `{ answerKey }` for a chosen suggestion; which
+  // one the open question takes is decided when it is judged.
+  readAnswerSubmission(
+    payload,
+    ['assignmentSequence'],
+    'INVALID_COMBO_SUBMISSION',
+  );
   if (
-    Object.keys(payload).some(
-      (key) => !['answer', 'assignmentSequence'].includes(key),
-    ) ||
-    typeof payload.answer !== 'string' ||
-    !payload.answer.trim()
+    payload.assignmentSequence !== undefined &&
+    typeof payload.assignmentSequence !== 'number'
   ) {
     reject('INVALID_COMBO_SUBMISSION', 'Submit one non-empty answer');
   }
@@ -562,7 +581,10 @@ function recordQuestionReveal(
     questionIndex: Number(state.questionIndex),
     teamId,
     submittedAnswer: input.submittedAnswer,
-    correctAnswer: question.acceptedAnswers[0] ?? '',
+    correctAnswer:
+      answerKeyLabel(question.autocomplete) ??
+      question.acceptedAnswers[0] ??
+      '',
     correct: input.correct,
     resolvedBy: input.resolvedBy,
     earned: input.earned,
@@ -681,10 +703,21 @@ function handle(
     if (!question) {
       reject('COMBO_NO_ACTIVE_QUESTION', 'No Combo question is open');
     }
-    const submitted = String(command.payload.answer);
-    const correct = question.acceptedAnswers
-      .map(normalizeAnswer)
-      .includes(normalizeAnswer(submitted));
+    // Autocomplete questions are judged by the chosen key and refuse free
+    // text; every other question keeps the free-text rule unchanged.
+    const { correct, submittedLabel: submitted } = judgeAnswerSubmission(
+      question.autocomplete,
+      readAnswerSubmission(
+        command.payload,
+        ['assignmentSequence'],
+        'INVALID_COMBO_SUBMISSION',
+      ),
+      (answer) =>
+        question.acceptedAnswers
+          .map(normalizeAnswer)
+          .includes(normalizeAnswer(answer)),
+      'INVALID_COMBO_SUBMISSION',
+    );
     // Recorded before the run advances, so the reveal describes the question
     // that just ended rather than whatever the Run moved on to.
     const resolved = recordQuestionReveal(state, {
@@ -946,6 +979,10 @@ function publicState(
           questionStage: question.stage,
           questionScopeId: question.scopeId,
           questionContentItemId: question.contentItemId,
+          // The suggestion list, never the answer key. Absent = free text.
+          ...(isAnswerAutocompleteSpec(question.autocomplete)
+            ? answerChoicesProjection(question.autocomplete)
+            : {}),
         }
       : {}),
     // Revealed to everyone the moment the target survives the armed question.
@@ -996,6 +1033,8 @@ export const COMBO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: COMBO_MODE_KEY,
   version: 1,
   stateSchemaVersion: 1,
+  contentItemIds: (runtimeState) =>
+    nestedArrayContentIdsIn(runtimeState.questionPlanJson, 'contentItemId'),
   currentContentItemId: (runtimeState, roundState) => {
     try {
       const plan = JSON.parse(String(runtimeState.questionPlanJson));

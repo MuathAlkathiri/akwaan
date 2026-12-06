@@ -34,8 +34,14 @@ Avoid breaking the core experience of anime.
 - Safety: enforce declared adaptation and spoiler boundaries.
 - Presentation: distinctive animation-inspired frame, energetic sound profile,
   and concise Arabic fandom vocabulary.
-- Signature mechanic: unassigned; this World is not launch-ready until one
-  exclusive auto-resolvable mechanic is approved.
+- Signature mechanic: `combo` (الكومبو) — exclusive to this World and never on another
+  World's board.
+  Mechanic built: plugin, launcher, content policy and ChallengeType.
+  84 authored items across all seven Scopes in the local/dev runtime; not deployed.
+- Board composition (roadmap §3.1, authoritative): four slots — this World's
+  Signature plus the Shared Core, `read-your-opponent` (اقرأ خصمك),
+  `closest` (مين أقرب) and `bomb` (القنبلة). The composition is the invariant,
+  not the slot numbers; nothing may key on a slot number.
 
 This file supplies presentation context only. It does not own mechanic behavior
 or Content Patterns.
@@ -59,4 +65,5 @@ or Content Patterns.
 - **Content Dimensions to Rotate Through**:
   - Main Protagonists, Antagonists & Organizations, Signature Abilities & Spells, Relics & Weapons, Legendary Battles, Factions & Squads.
 - **World-Specific Anti-Patterns**:
-  - *Spoiler Leaks*: Avoid late-manga unadapted plot twists.
+  - *Spoiler Leaks*: Follow D-110 — adapted anime events are allowed; strictly exclude unadapted manga.
+  - *Language & Naming (D-001, D-124)*: Write all player-facing Arabic prompts in natural friendly Saudi dialect (e.g., «مين اللي…؟», «وش اسم…؟», «أي واحد من هذولي…؟»), never dry textbook MSA or literal translation. Keep anime terms/names in the exact form Arab anime fans use (e.g., `ميزوكاجي`, `رايكاجي`, `تسونادي`, `كيسامي`, `شيبودن` — never truncated spellings like `ميزوكاج` or `تسوناد`). Keep `read-your-opponent` strictly at **4 plausible options** (D-043) with genuine uncertainty (40–80%), never obvious trivial facts.

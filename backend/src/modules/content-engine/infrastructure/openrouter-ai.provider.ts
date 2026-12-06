@@ -271,6 +271,30 @@ export class OpenRouterAiProvider implements AiProvider {
     return model.trim().toLowerCase().startsWith('openai/');
   }
 
+  /**
+   * OpenRouter provider slugs never to route to, from
+   * `ENGINE_OPENROUTER_IGNORE_PROVIDERS` (comma-separated, e.g. `azure`).
+   *
+   * One model is served by several upstreams, and OpenRouter picks. When one
+   * of them is refusing every request — as Azure did on 2026-11-24, answering
+   * 502 "resource temporarily blocked" for an account that is OpenRouter's and
+   * not ours — the only lever on our side is to name it here. Anything that is
+   * not a plain slug is dropped rather than sent: a malformed routing field
+   * fails the whole request.
+   */
+  private ignoredProviders(): string[] {
+    const raw = this.config.get<string>('ENGINE_OPENROUTER_IGNORE_PROVIDERS');
+    if (!raw) return [];
+    return [
+      ...new Set(
+        raw
+          .split(',')
+          .map((slug) => slug.trim().toLowerCase())
+          .filter((slug) => /^[a-z0-9]+(?:[-/][a-z0-9]+)*$/.test(slug)),
+      ),
+    ];
+  }
+
   /** `minimal` | `low` | `medium` | `high`, or undefined to leave the default. */
   private reasoningEffort(): string | undefined {
     const value = this.config
@@ -328,6 +352,7 @@ export class OpenRouterAiProvider implements AiProvider {
     // entering the network try/catch block so a pre-dispatch schema refusal
     // (UnclassifiedSchemaKeywordError) is never misclassified as an in-flight
     // network timeout and billed.
+    const ignoredProviders = this.ignoredProviders();
     const adaptedSchema = request.responseSchema
       ? this.requiresOpenAiStrictSchema(model)
         ? adaptSchemaForOpenAiStrict(request.responseSchema)
@@ -339,7 +364,18 @@ export class OpenRouterAiProvider implements AiProvider {
         ...(request.systemInstruction
           ? [{ role: 'system', content: request.systemInstruction }]
           : []),
-        { role: 'user', content: request.prompt },
+        {
+          role: 'user',
+          content: request.images?.length
+            ? [
+                { type: 'text', text: request.prompt },
+                ...request.images.map((url) => ({
+                  type: 'image_url',
+                  image_url: { url, detail: request.imageDetail ?? 'low' },
+                })),
+              ]
+            : request.prompt,
+        },
       ],
       // Temperature is omitted for models that do not accept it.
       //
@@ -367,15 +403,36 @@ export class OpenRouterAiProvider implements AiProvider {
       // but it is what leaves room for content inside the ceiling instead
       // of spending the whole allowance thinking and returning nothing.
       ...(effort ? { reasoning: { effort } } : {}),
+      // A drawing model: ask for the picture, and its shape.
+      ...(request.outputImage
+        ? {
+            modalities: ['image', 'text'],
+            ...(request.outputImage.aspectRatio
+              ? {
+                  image_config: {
+                    aspect_ratio: request.outputImage.aspectRatio,
+                  },
+                }
+              : {}),
+          }
+        : {}),
       // Structured output is required, not preferred: a prose reply is a
       // failed generation, and the schema is what makes that detectable.
+      // An upstream the operator has told us to route around. Sent with or
+      // without a schema: a blocked upstream fails a plain request too.
+      ...(!adaptedSchema && ignoredProviders.length
+        ? { provider: { ignore: ignoredProviders } }
+        : {}),
       ...(adaptedSchema
         ? {
             // Routing is per-endpoint, not per-model: without this,
             // OpenRouter may serve the request from an endpoint that
             // ignores `response_format`, and we pay for prose the strict
             // parser then rejects. Fail the request instead.
-            provider: { require_parameters: true },
+            provider: {
+              require_parameters: true,
+              ...(ignoredProviders.length ? { ignore: ignoredProviders } : {}),
+            },
             response_format: {
               type: 'json_schema',
               json_schema: {
@@ -449,7 +506,10 @@ export class OpenRouterAiProvider implements AiProvider {
     const payload = (await response.json()) as {
       id?: string;
       choices?: {
-        message?: { content?: string | null };
+        message?: {
+          content?: string | null;
+          images?: { image_url?: { url?: string } }[];
+        };
         finish_reason?: string | null;
         native_finish_reason?: string | null;
       }[];
@@ -472,8 +532,15 @@ export class OpenRouterAiProvider implements AiProvider {
       model?: string;
     };
 
-    const text = payload.choices?.[0]?.message?.content;
-    if (typeof text !== 'string' || !text.trim()) {
+    const drawn = (payload.choices?.[0]?.message?.images ?? [])
+      .map((image) => image?.image_url?.url)
+      .filter(
+        (url): url is string =>
+          typeof url === 'string' && url.startsWith('data:image/'),
+      );
+    const text =
+      payload.choices?.[0]?.message?.content ?? (drawn.length ? '' : undefined);
+    if (typeof text !== 'string' || (!text.trim() && !drawn.length)) {
       // Keep the evidence. Without it, a reasoning model that spent its whole
       // output ceiling thinking is indistinguishable from a provider fault,
       // and is billed and halted as if usage were unknown.
@@ -512,6 +579,42 @@ export class OpenRouterAiProvider implements AiProvider {
       throw new OpenRouterEmptyCompletionError(evidence);
     }
 
+    // Observation only. The provider reports its charge in USD credits while
+    // the engine accounts in integer SAR micros, so the cost is recorded for
+    // comparison and deliberately never fed into the ledger — converting it
+    // would bake an exchange-rate assumption into settled money. See the
+    // reconciliation proposal in the Phase 2b report. The finish reason is
+    // what tells a complete answer from one cut off at `max_tokens`: a
+    // reasoning model that thinks past the ceiling returns a truncated,
+    // non-empty answer with `finish_reason=length` (staging job
+    // 6b12f977a5c86bd1e5052ac3, quality judge).
+    const finished = payload.choices?.[0];
+    const diagnostics: Record<string, unknown> = {
+      ...(typeof finished?.finish_reason === 'string'
+        ? { finishReason: finished.finish_reason }
+        : {}),
+      ...(typeof finished?.native_finish_reason === 'string'
+        ? { nativeFinishReason: finished.native_finish_reason }
+        : {}),
+      ...(typeof payload.usage?.cost === 'number'
+        ? { providerReportedCostUsd: payload.usage.cost }
+        : {}),
+      ...(typeof payload.usage?.completion_tokens_details?.reasoning_tokens ===
+      'number'
+        ? {
+            reasoningTokens:
+              payload.usage.completion_tokens_details.reasoning_tokens,
+          }
+        : {}),
+      ...(typeof payload.usage?.cost_details?.upstream_inference_cost ===
+      'number'
+        ? {
+            upstreamInferenceCostUsd:
+              payload.usage.cost_details.upstream_inference_cost,
+          }
+        : {}),
+    };
+
     return {
       text,
       provider: 'openrouter',
@@ -519,36 +622,8 @@ export class OpenRouterAiProvider implements AiProvider {
       // for. The ledger records the served model so cost is attributable.
       model: payload.model ?? model,
       durationMs: Date.now() - startedAt,
-      // Observation only. The provider reports its charge in USD credits while
-      // the engine accounts in integer SAR micros, so this is recorded for
-      // comparison and deliberately never fed into the ledger — converting it
-      // would bake an exchange-rate assumption into settled money. See the
-      // reconciliation proposal in the Phase 2b report.
-      ...(typeof payload.usage?.cost === 'number' ||
-      typeof payload.usage?.completion_tokens_details?.reasoning_tokens ===
-        'number'
-        ? {
-            diagnostics: {
-              ...(typeof payload.usage?.cost === 'number'
-                ? { providerReportedCostUsd: payload.usage.cost }
-                : {}),
-              ...(typeof payload.usage?.completion_tokens_details
-                ?.reasoning_tokens === 'number'
-                ? {
-                    reasoningTokens:
-                      payload.usage.completion_tokens_details.reasoning_tokens,
-                  }
-                : {}),
-              ...(typeof payload.usage.cost_details?.upstream_inference_cost ===
-              'number'
-                ? {
-                    upstreamInferenceCostUsd:
-                      payload.usage.cost_details.upstream_inference_cost,
-                  }
-                : {}),
-            },
-          }
-        : {}),
+      ...(drawn.length ? { images: drawn } : {}),
+      ...(Object.keys(diagnostics).length ? { diagnostics } : {}),
       ...(payload.usage
         ? {
             usage: {

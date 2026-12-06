@@ -161,11 +161,11 @@ function PreflightWaiting({
       data-testid="preflight-waiting"
       className="surface-card space-y-3 p-6 text-center"
     >
-      <h1 className="text-2xl font-black text-foreground sm:text-3xl">
+      <h1 className="text-h3 font-black text-foreground sm:text-h2">
         {preflight.challengeName}
       </h1>
       {preflight.requiresPhones && (
-        <p className="text-sm font-bold text-warning">
+        <p className="text-small font-bold text-warning">
           هذا التحدي يحتاج جوالات اللاعبين
         </p>
       )}
@@ -173,7 +173,7 @@ function PreflightWaiting({
         {preflight.teams.map((team) => (
           <li
             key={team.teamId}
-            className="text-sm font-bold text-muted-foreground"
+            className="text-small font-bold text-muted-foreground"
           >
             {team.teamName}:{" "}
             <span className="akwaan-numeral">
@@ -183,7 +183,7 @@ function PreflightWaiting({
           </li>
         ))}
       </ul>
-      <p className="text-sm text-muted-foreground">
+      <p className="text-small text-muted-foreground">
         {preflight.readyToLaunch
           ? "جاهزين. ننتظر المتحكّم يبدأ التحدي."
           : "ننتظر اللاعبين ينضمون."}
@@ -229,12 +229,12 @@ function ParticipantPreflight({
       className="surface-card space-y-5 p-6 text-center"
     >
       <div className="space-y-1">
-        <p className="inline-flex items-center gap-1.5 text-sm font-black text-success">
+        <p className="inline-flex items-center gap-1.5 text-small font-black text-foreground">
           <CheckCircle2 className="size-4" aria-hidden />
           أنت في المباراة
         </p>
         {playerName && (
-          <p className="truncate text-3xl font-black text-foreground">
+          <p className="truncate text-h2 font-black text-foreground">
             {playerName}
           </p>
         )}
@@ -244,7 +244,7 @@ function ParticipantPreflight({
         <p
           data-testid="participant-team-badge"
           className={cn(
-            "mx-auto inline-flex items-center gap-2 rounded-full border px-4 py-2 text-base font-black",
+            "mx-auto inline-flex items-center gap-2 rounded-full border px-4 py-2 text-body font-black",
             identity.surface,
             identity.border,
             identity.text,
@@ -259,10 +259,10 @@ function ParticipantPreflight({
       )}
 
       <div className="space-y-1 border-t border-border/70 pt-4">
-        <p className="text-xs font-black text-muted-foreground">
+        <p className="text-small font-black text-muted-foreground">
           التحدي القادم
         </p>
-        <p className="text-xl font-black text-foreground">{challengeName}</p>
+        <p className="text-h3 font-black text-foreground">{challengeName}</p>
       </div>
 
       {doubleControl && (
@@ -278,7 +278,7 @@ function ParticipantPreflight({
             ).finally(() => setChangingDouble(false));
           }}
           className={cn(
-            "w-full rounded-2xl border px-4 py-3 text-base font-black transition",
+            "w-full rounded-2xl border px-4 py-3 text-body font-black transition",
             doubleControl.status === "armed"
               ? "border-warning bg-warning/15 text-foreground"
               : "border-border bg-background text-foreground hover:border-warning/60",
@@ -290,7 +290,7 @@ function ParticipantPreflight({
         </button>
       )}
 
-      <p className="text-sm font-bold text-muted-foreground">
+      <p className="text-small font-bold text-muted-foreground">
         {readyToLaunch
           ? "جاهزين — التحدي بيبدأ الحين."
           : "ننتظر بقية اللاعبين. خلّ جوالك مفتوح."}

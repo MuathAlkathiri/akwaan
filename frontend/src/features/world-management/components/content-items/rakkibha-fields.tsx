@@ -19,7 +19,7 @@ export function RakkibhaFields({
     onChange({ ...value, ...patch });
   return (
     <fieldset dir="rtl" className="space-y-5 rounded-xl border p-4">
-      <legend className="px-2 text-lg font-black">ركّبها — تجميع بصري</legend>
+      <legend className="px-2 text-lead font-black">ركّبها — تجميع بصري</legend>
       <div className="space-y-2">
         <label htmlFor="rakkibha-instruction">التعليمات المحايدة</label>
         <Input

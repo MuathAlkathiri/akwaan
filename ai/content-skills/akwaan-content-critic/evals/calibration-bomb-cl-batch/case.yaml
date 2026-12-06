@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: calibration-bomb-cl-batch
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Per-item verdicts; batch-level note that 6 of 8 items come from one family/angle (player-photo) so the batch lacks angle spread, without rejecting each item for that alone.
+  Item 7 rejected: asks a pictured coach's club (badge visible / answer in the photo).
+  Item 8: clue beside the picture; NEEDS_REVISION with the clue removed («مين هذا اللاعب؟»).
+  Routes the repetition finding to family design / angle spread.
+  NOTE (2026-12-03): used to fix the critic in iteration 2; now a calibration case, not an unseen test.

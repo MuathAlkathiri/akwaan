@@ -375,6 +375,26 @@
 | 10 | `structured-subitizing-count` | العد السريع للمجموعات | **EXCELLENT** | **EXCELLENT** | **EXCELLENT** | **LIMITED** | 2D Grouped Tokens | Multiple Choice (4 numbers) |
 | 11 | `ratio-intuition` | حدس النسب الرياضية | **EXCELLENT** | **EXCELLENT** | **GOOD** | **EXCELLENT** | 2D Dual-Color Tokens | 1D Slider / MC |
 | 12 | `ordering-values-span` | مدى الفروق وترتيب القيم | **EXCELLENT** | **EXCELLENT** | **GOOD** | **EXCELLENT** | 2D Data Badges | 1D Slider (Numeric span) |
+| 13 | `occurrence-count` | كم مرة يظهر؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 14 | `everyday-quantities` | أرقام من حياتك | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 15 | `quick-total` | المجموع السريع | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 16 | `gathering-pairs` | في الاستراحة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 17 | `tournament-matches` | في الدوري | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 18 | `calendar-position` | وين في السنة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
+| 19 | `must-be-true` | لازم يكون صح | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (3 statements) |
+| 20 | `deceptive-ratio` | النسبة الخادعة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 numbers) |
+| 21 | `age-trap` | فخ العمر | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 numbers) |
+| 22 | `symbol-arithmetic` | حساب بالرموز | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | DO_NOT_FORCE | Emoji in text | Multiple Choice (4 numbers) |
+| 23 | `colour-pattern-position` | النمط الملوّن | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | DO_NOT_FORCE | Emoji in text | Multiple Choice (3 colours) |
+| 24 | `mental-arithmetic` | حساب ذهني | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
+| 25 | `sequence-next` | كمّل السلسلة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
+| 26 | `everyday-conversions` | تحويلات يومية | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
+| 27 | `direct-fraction` | نسبة مباشرة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
+| 28 | `number-riddle` | فزورة رقمية | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
+| 29 | `battery-level` | شحن الجوال | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | 1D Slider (Between Anchors) |
+| 30 | `copy-the-mark` | انقل العلامة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | 1D Slider (Between Anchors) |
+| 31 | `colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | 1D Colour Slider |
+| 32 | `bomb-number-puzzles` | ألغاز الأرقام | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
 
 ---
 
@@ -445,3 +465,1310 @@ When generating or reviewing an authored batch for `numbers-estimation`:
 4. **Mechanic Feasibility:** Must have at least 2 mechanics rated `GOOD` or `EXCELLENT`.
 5. **Human Product Sign-Off:** Canonical promotion requires formal Human Product Review approval.
 6. **Generator Write Protection:** Content generation scripts must strictly read from the registered library and **NEVER** write or declare new canonical Families during batch authoring.
+
+---
+
+## 11. Product Selection — 2026-11-24 (Human Product Decision)
+
+The owner reviewed this World's question types on 2026-11-24 and narrowed what
+the engine generates to the families he chose. Rows 13–23 of the matrix above
+were **approved by him that day** and are canonical. Rows 1–12 stay in the
+library with their ratings, and are **paused**: nothing is deleted, and a family
+returns to generation by changing its `status` in the catalog below.
+
+Two tests decide every item in this Scope, whatever the family:
+
+- **It is solved, not recalled.** Everything the player needs is in the prompt
+  or is something every player knows (the alphabet, the days of the week, how
+  many minutes are in an hour). Local colour — cities, dishes, clubs — is
+  decoration, never a fact the player must know.
+- **It must not feel like a maths test.** No visible worksheet, no formula to
+  recall, no long multiplication on show. The player should feel they are
+  sizing something up, not sitting an exam.
+
+One level of difficulty: **medium**. Not graded easy to hard.
+
+No item here has a picture yet. Until the image composer exists, never write a
+prompt that refers to something "shown", "drawn" or "in the picture".
+
+### Families answered with the slider (مين أقرب)
+
+The answer is an **exact number we can compute**, that a player **cannot reach
+exactly in the time**. They estimate, and the nearer team wins.
+
+Closest in this World is deliberately **harder than medium**. If both teams land
+on the exact answer the question is a tie and nobody scores, so:
+
+- No shortcut that yields the exact number in a few seconds. If a player who
+  spots the trick can state the answer precisely, the item belongs to Moving XO,
+  not here.
+- Prefer larger sets and answers that are not round.
+- The range must be wide enough that a careless guess is clearly worse than a
+  thoughtful one, and the answer must not sit in the middle of it.
+
+| Key | What it asks | Example | Answer |
+|---|---|---|---|
+| `occurrence-count` | How many times something appears in a stated span | كم مرة ينكتب الرقم 1 لو عدّيت من 1 إلى 200؟ | 140 |
+| `everyday-quantities` | A big number built from units everyone knows | كم ثانية في الأسبوع؟ | 604800 |
+| `quick-total` | The total of a series stated in one sentence | كم مجموع الأرقام من 1 إلى 40؟ | 820 |
+| `gathering-pairs` | Interactions in a familiar social scene | 45 واحد في الاستراحة وكل واحد صافح الباقين مرة. كم مصافحة؟ | 990 |
+| `tournament-matches` | Matches in a tournament whose format the prompt explains | مونديال فيه 48 منتخب: 12 مجموعة من 4، وكل فريق يلعب مع فرق مجموعته. كم مباراة في دور المجموعات؟ | 72 |
+| `calendar-position` | Where a fixed, well-known date falls on the line of the year (between-anchors: a bare line, two labelled ends, no numbers; the target is never in the middle fifth) | بين 1 يناير و31 ديسمبر، وين يجي يوم التأسيس؟ | day 53 of 365 |
+
+Per-family notes:
+
+- `gathering-pairs` — state plainly whether the interaction runs one way or
+  both. A handshake between two people is one handshake; a private message from
+  each to each is two. An item that leaves this open has two defensible answers.
+- `tournament-matches` — the prompt explains the format in full. Never rely on a
+  real competition's rules or history; the number of teams is the only "fact".
+- `everyday-quantities` — only units with one universally agreed size. A month
+  and a year are not: 28–31 days, 365 or 366. Use seconds, minutes, hours, days
+  and weeks, or say "سنة من 365 يوم" in the prompt.
+- `quick-total` — one series, described in one sentence. Never a famous total
+  everyone has memorised (1 to 100).
+- `calendar-position` — a **between-anchors** slider: the players see a bare
+  line from «1 يناير» to «31 ديسمبر» and no numbers, and place a mark. The line
+  is days 1–365 and the answer is the day's number in a 365-day year. Only a
+  date fixed in the Gregorian calendar that everyone here knows without looking
+  it up (يوم التأسيس، اليوم الوطني، أول يوم في فصل). **Never a Hijri date** — it
+  moves through the year — and never a date only a specialist knows. The target
+  is never in the middle fifth of the line and not at either end.
+
+### Families answered by choosing (إكس أو المتحرك · اقرأ خصمك)
+
+The stimulus is on the shared screen and the phone shows text buttons only.
+Exactly one option is correct, and each wrong option is the answer a specific,
+natural mistake would produce.
+
+| Key | What it asks | Example | Answer |
+|---|---|---|---|
+| `must-be-true` | Which statement is certain, whatever happens | في الصحن 4 سمبوسة لحم و2 جبن. أخذ فهد 3 وهو ما يشوف. أي عبارة صحيحة أكيد؟ | أخذ واحدة لحم على الأقل |
+| `deceptive-ratio` | A ratio whose instinctive answer is wrong | 3 قطط تصيد 3 فيران في 3 دقايق. كم قط يصيد 100 فار في 100 دقيقة؟ | 3 |
+| `age-trap` | An age gap presented as if it were a ratio | عمر أحمد 4 وأخته نص عمره. لما يصير عمره 100، كم عمرها؟ | 98 |
+| `symbol-arithmetic` | The value of a symbol in two or three short equations | 🍎 + 🍎 = 10، و🍎 + 🍌 = 8. كم 🍌؟ | 3 |
+| `colour-pattern-position` | The colour at a far position in a repeating pattern | 🔴🔵🔵🔴🔵🔵… وش لون الدائرة العاشرة؟ | أحمر |
+
+Per-family notes:
+
+- `must-be-true` — exactly one statement is guaranteed. The others must be
+  *possible*, not impossible: a statement that can never happen is too easy to
+  discard. Keep the numbers small enough to reason about without paper.
+- `deceptive-ratio` and `age-trap` — the instinctive wrong answer must be one of
+  the options. That is the whole point of the family.
+- `symbol-arithmetic` — two or three equations, whole-number values, solvable in
+  the head. Not a system of equations to work through on paper.
+- `colour-pattern-position` — show at least two full cycles so the pattern is
+  discoverable, and ask for a position beyond what is shown.
+
+### اقرأ خصمك in this Scope — owner decision 2026-11-25
+
+اقرأ خصمك no longer shares its families with إكس أو المتحرك. The owner's rule:
+**the difficulty of this challenge is reading the other team, not the
+question.** So its items here are the plain "you know it or you don't" kind the
+knowledge Worlds ask — direct, one answer, four options, **medium leaning
+easy**, never a trap and never a multi-step puzzle. A team must know in itself
+whether it knew the answer, so that it has something to hide or to act.
+
+"Solved, not recalled" is relaxed **for this mechanic only**: riddles, proverbs
+and everyday word knowledge are allowed, as long as they are the ones people
+really say. The choosing families above are switched off for اقرأ خصمك
+(`pausedFor`) and stay with إكس أو المتحرك.
+
+| Key | What it asks | Example | Answer |
+|---|---|---|---|
+| `mental-arithmetic` | One direct sum done in the head | كم يساوي 12 × 12؟ | 144 |
+| `sequence-next` | The next number in a short, one-rule sequence | 2، 4، 8، 16، ؟ | 32 |
+| `everyday-conversions` | One step between units everyone knows | كم دقيقة في ساعتين ونص؟ | 150 |
+| `direct-fraction` | A simple fraction or share, asked directly | كم نص الربع؟ | الثُمن |
+| `number-riddle` | A number from one direct description | رقم لو ضربته في نفسه طلع 81؟ | 9 |
+
+### Composed pictures — مركّب الصور (2026-11-25)
+
+`battery-level` and `copy-the-mark` have **no author**. The engine draws the
+picture and sets the answer from one value, so the answer is correct by
+construction; whatever a model returns for these slots is discarded. Both are
+answered on a between-anchors slider from 0 to 100, and the value is never in
+the middle fifth or at either end. A candidate whose picture could not be drawn
+or stored is blocked by the screen (`COMPOSED_VISUAL_MISSING`).
+
+| Key | Picture | Prompt | Ends |
+|---|---|---|---|
+| `battery-level` | A phone battery with no number, charged as one solid block | كم نسبة شحن هذا الجوال؟ | فاضية · مليانة |
+| `copy-the-mark` | A plain line with one mark and no ticks | حط مؤشرك في نفس مكان العلامة على الخط. | أول الخط · آخر الخط |
+| `colour-recall` | One thing in one colour, or three things in three colours a quarter of the wheel apart | وش كان لون البالون؟ | the colour slider |
+
+`colour-recall` is «تذكّر اللون»: the picture is shown in colour for 3 seconds
+(one thing) or 5 (three things), then in grey, and each team finds the colour
+again on the colour slider. The colour drawn is exactly the colour the phone
+shows for the same hue. Only everyday things are drawn — never a character or
+a brand. It sits in this Scope until «الملاحظة والخدع» has a family list of its
+own, which is where it belongs.
+
+### Templates and capacity — owner decision 2026-11-26
+
+The owner saw that every item of a family was the family's one example with
+the numbers changed, and that a player who buys many games would feel the
+questions repeat. So each active family now names several **templates**
+(`variants` in the catalog below): different scenarios that share its solve.
+
+- The planner gives every slot one template and tells the generator to write
+  in it. Two items of one family differ in kind, not only in their numbers.
+- **A batch differs from the one before it.** Families the previous batch for
+  the same Scope and mechanic used get at most one slot in the next; where
+  there are too few other families for that, the templates rotate instead.
+- **A family fills up.** Once it holds 6 approved items per template (or its
+  own `capacity`), the planner stops drawing it. A family that names neither
+  templates nor a capacity is not capped. When every family is full the
+  planner refuses the batch and says so: the answer is more templates or more
+  families, not more of the same.
+
+Adding a template is one entry in `variants`: a kebab-case `key`, a short
+Arabic `name`, and a `brief` the generator can act on.
+
+## Every challenge, drawn — owner decision 2026-11-27
+
+The owner asked that every Puzzles Scope serve all four challenges. The engine
+draws these families itself and proves each answer from its own drawing; none
+is shared between إكس أو and اقرأ خصمك: `bomb-number-puzzles` (القنبلة).
+
+القنبلة asks a drawing by name only when the drawing is listed in
+`backend/assets/drawn-things/bomb-names.txt` with every name a player may type
+for it. Numbers are accepted in Western digits, Arabic digits and words.
+
+## 12. Machine-Readable Family Catalog
+
+The block below is the structured form of the 23 families in the matrix of §5.
+It exists so the engine can read family identities, mechanic fit and generation
+status deterministically. `status: "paused"` keeps a family in the library and
+out of generation; `pausedReason` says why.
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "puzzles.numbers-estimation",
+  "families": [
+    {
+      "familyKey": "missing-number-pattern",
+      "name": "الرقم الناقص في المتتالية",
+      "description": "استنتاج النمط الحسابي المباشر لإكمال رقم مفقود في متتالية.",
+      "playerSolve": "استنتاج النمط الحسابي المباشر لإكمال رقم مفقود في متتالية.",
+      "modality": "numeric-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Not in the 2026-11-24 product selection for this World."
+    },
+    {
+      "familyKey": "visual-quantity-estimate",
+      "name": "تقدير الكميات والمجموعات",
+      "description": "تقدير عدد عناصر غير منظمة في وعاء أو ساحة على شريط انزلاقي مستمر.",
+      "playerSolve": "تقدير عدد عناصر غير منظمة في وعاء أو ساحة على شريط انزلاقي مستمر.",
+      "modality": "numeric-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "Not in the 2026-11-24 product selection for this World."
+    },
+    {
+      "familyKey": "proportion-estimate",
+      "name": "تقدير النسبة والامتلاء",
+      "description": "تقدير نسبة الامتلاء أو الجزء المظلل (0% إلى 100%) دون علامات قياس مسبقة.",
+      "playerSolve": "تقدير نسبة الامتلاء أو الجزء المظلل (0% إلى 100%) دون علامات قياس مسبقة.",
+      "modality": "numeric-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "Approved 2026-11-24; waits for the image composer to draw its picture."
+    },
+    {
+      "familyKey": "balance-scale-weight",
+      "name": "أوزان كفة الميزان",
+      "description": "استنتاج وزن مكافئ بسيط من موازين ذات كفتين.",
+      "playerSolve": "استنتاج وزن مكافئ بسيط من موازين ذات كفتين.",
+      "modality": "numeric-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Not in the 2026-11-24 product selection for this World."
+    },
+    {
+      "familyKey": "number-relationship-grid",
+      "name": "علاقات الأرقام في الشبكة",
+      "description": "استنباط علاقة الجمع/الضرب بين أرقام صفوف وأعمدة شبكة 3×3.",
+      "playerSolve": "استنباط علاقة الجمع/الضرب بين أرقام صفوف وأعمدة شبكة 3×3.",
+      "modality": "numeric-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Not in the 2026-11-24 product selection for this World."
+    },
+    {
+      "familyKey": "time-angle-intuition",
+      "name": "حدس زوايا عقارب الساعة",
+      "description": "تقدير الزاوية الحادة أو المنفرجة بين عقربي الساعة (0° إلى 180°).",
+      "playerSolve": "تقدير الزاوية الحادة أو المنفرجة بين عقربي الساعة (0° إلى 180°).",
+      "modality": "numeric-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "Not in the 2026-11-24 product selection for this World."
+    },
+    {
+      "familyKey": "between-two-anchors",
+      "name": "التقدير بين نقطتين مرجعيتين",
+      "description": "تقدير موضع علامة على خط مستقيم مدرج بين نقطتي بداية ونهاية معروفتين.",
+      "playerSolve": "تقدير موضع علامة على خط مستقيم مدرج بين نقطتي بداية ونهاية معروفتين.",
+      "modality": "numeric-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "Approved 2026-11-24; waits for the image composer to draw its picture."
+    },
+    {
+      "familyKey": "relative-magnitude-sort",
+      "name": "المقارنة النسبية بين المقادير",
+      "description": "مقارنة سريعة لتحديد التعبير أو الصندوق الأكبر/الأصغر.",
+      "playerSolve": "مقارنة سريعة لتحديد التعبير أو الصندوق الأكبر/الأصغر.",
+      "modality": "numeric-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Not in the 2026-11-24 product selection for this World."
+    },
+    {
+      "familyKey": "geometric-area-estimate",
+      "name": "تقدير المساحات الهندسية",
+      "description": "تقدير نسبة مساحة جزء هندسي مظلل داخل مضلع.",
+      "playerSolve": "تقدير نسبة مساحة جزء هندسي مظلل داخل مضلع.",
+      "modality": "numeric-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "Not in the 2026-11-24 product selection for this World."
+    },
+    {
+      "familyKey": "structured-subitizing-count",
+      "name": "العد السريع للمجموعات",
+      "description": "عد فوري لمجموعات متناسقة (أزواج أو ثلاثيات).",
+      "playerSolve": "عد فوري لمجموعات متناسقة (أزواج أو ثلاثيات).",
+      "modality": "numeric-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "EXCELLENT",
+        "closest": "LIMITED"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "paused",
+      "pausedReason": "Not in the 2026-11-24 product selection for this World."
+    },
+    {
+      "familyKey": "ratio-intuition",
+      "name": "حدس النسب الرياضية",
+      "description": "استنتاج النسبة المبسطة بين نوعين من العناصر الملونة.",
+      "playerSolve": "استنتاج النسبة المبسطة بين نوعين من العناصر الملونة.",
+      "modality": "numeric-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "Not in the 2026-11-24 product selection for this World."
+    },
+    {
+      "familyKey": "ordering-values-span",
+      "name": "مدى الفروق وترتيب القيم",
+      "description": "تقدير الفارق (المدى) بين أعلى وأدنى قيمة في قراءات معروضة.",
+      "playerSolve": "تقدير الفارق (المدى) بين أعلى وأدنى قيمة في قراءات معروضة.",
+      "modality": "numeric-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "GOOD",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "multiple_choice",
+        "closest"
+      ],
+      "status": "paused",
+      "pausedReason": "Not in the 2026-11-24 product selection for this World."
+    },
+    {
+      "familyKey": "occurrence-count",
+      "name": "كم مرة يظهر؟",
+      "description": "عدّ مرات ظهور رقم أو حدث داخل مدى يحدده السؤال كاملاً، حين يكون العدّ حالةً حالةً أطول من وقت السؤال فيضطر الفريق للتقدير.",
+      "playerSolve": "تقدير عدد مرات الظهور من نمط التكرار (الآحاد والعشرات والمئات مثلاً) دون المرور على كل حالة.",
+      "modality": "counting-estimation",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "digit-in-count",
+          "name": "رقم في العدّ",
+          "brief": "How many times one digit is written when counting from 1 to a stated number."
+        },
+        {
+          "key": "book-pages",
+          "name": "صفحات كتاب",
+          "brief": "A book with numbered pages: how many times one digit is printed across all the page numbers."
+        },
+        {
+          "key": "numbers-containing",
+          "name": "أعداد فيها الرقم",
+          "brief": "How many NUMBERS in a stated range contain a given digit at least once — houses on a street, seats in a stand, lockers. Counts numbers, not digits."
+        },
+        {
+          "key": "total-digits",
+          "name": "كم خانة تنكتب",
+          "brief": "How many digits are written in total when every number from 1 to a stated number is written out."
+        },
+        {
+          "key": "divisible-by",
+          "name": "تنقسم على",
+          "brief": "How many numbers from 1 to a stated number divide exactly by a given small number (7, 9, 11, 13)."
+        },
+        {
+          "key": "ending-in",
+          "name": "تنتهي بـ",
+          "brief": "How many numbers in a stated range end in one of two given digits, in an everyday setting: tickets, seats, room numbers."
+        }
+      ]
+    },
+    {
+      "familyKey": "everyday-quantities",
+      "name": "أرقام من حياتك",
+      "description": "كمية كبيرة تُشتق من وحدات يعرفها كل الناس (ثوانٍ، دقائق، ساعات، أيام، أسابيع) ولا يحفظها أحد كمعلومة.",
+      "playerSolve": "تحويل وحدات مألوفة في الذهن وتقدير ناتج كبير لا يُحسب بدقة في الوقت.",
+      "modality": "counting-estimation",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "time-units",
+          "name": "وحدات الوقت",
+          "brief": "A big count of small time units in a familiar span: seconds in days, minutes in weeks, hours in a stated number of weeks."
+        },
+        {
+          "key": "daily-habit",
+          "name": "عادة يومية",
+          "brief": "A daily habit with a stated daily count, totalled over a stated number of weeks or days: cups, prayers, phone unlocks."
+        },
+        {
+          "key": "rate-over-time",
+          "name": "معدّل على مدة",
+          "brief": "A steady stated rate held for a stated time: steps per minute over an hour and a half, heartbeats, typing."
+        },
+        {
+          "key": "work-and-shifts",
+          "name": "دوام وورديات",
+          "brief": "Hours or shifts over a stated number of weeks, from a stated days-per-week and hours-per-day."
+        },
+        {
+          "key": "pages-and-episodes",
+          "name": "صفحات وحلقات",
+          "brief": "Reading or watching at a stated daily amount: pages over weeks, minutes of episodes across a season."
+        },
+        {
+          "key": "sleep-and-meals",
+          "name": "نوم ووجبات",
+          "brief": "Hours slept or meals eaten over a stated long stretch of days, from a stated nightly or daily figure."
+        }
+      ]
+    },
+    {
+      "familyKey": "quick-total",
+      "name": "المجموع السريع",
+      "description": "مجموع سلسلة أعداد يعرّفها السؤال بجملة واحدة، أطول من أن تُجمع عدداً عدداً في الوقت.",
+      "playerSolve": "تقدير المجموع من وسط السلسلة وعدد عناصرها بدل جمعها واحداً واحداً.",
+      "modality": "counting-estimation",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "one-to-n",
+          "name": "من 1 إلى عدد",
+          "brief": "The sum of every whole number from 1 to a stated number."
+        },
+        {
+          "key": "multiples-sum",
+          "name": "مجموع المضاعفات",
+          "brief": "The sum of the multiples of a small number between two stated ends."
+        },
+        {
+          "key": "odd-or-even",
+          "name": "فردي أو زوجي",
+          "brief": "The sum of the odd numbers, or of the even numbers, up to a stated number."
+        },
+        {
+          "key": "between-two",
+          "name": "بين رقمين",
+          "brief": "The sum of every whole number between two stated numbers, neither of them 1."
+        },
+        {
+          "key": "stacked-rows",
+          "name": "صفوف متراكمة",
+          "brief": "Things stacked in rows that grow by one — cans, chairs, bricks: one in the first row, two in the second, up to a stated row. How many in all?"
+        },
+        {
+          "key": "growing-savings",
+          "name": "تحويشة تزيد",
+          "brief": "Saving one riyal the first day, two the second, and so on for a stated number of days. How much in all?"
+        }
+      ]
+    },
+    {
+      "familyKey": "gathering-pairs",
+      "name": "في الاستراحة",
+      "description": "موقف اجتماعي مألوف يتعامل فيه كل شخص مع كل الباقين (مصافحة، رسالة خاصة، صورة ثنائية) والمطلوب عدد هذه التعاملات.",
+      "playerSolve": "تقدير عدد التعاملات في مجموعة، والانتباه هل التعامل في اتجاه واحد أم اتجاهين.",
+      "modality": "counting-estimation",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "handshakes",
+          "name": "مصافحات",
+          "brief": "Everyone shakes hands with everyone else once. State the group size; a handshake between two is one handshake."
+        },
+        {
+          "key": "private-messages",
+          "name": "رسائل خاصة",
+          "brief": "Everyone sends one private message to every other person. A to B and B to A are two messages; say so."
+        },
+        {
+          "key": "two-sides-greet",
+          "name": "فريقين يسلّمون",
+          "brief": "Two groups of stated sizes: each person greets every person of the OTHER group only, never their own."
+        },
+        {
+          "key": "gift-exchange",
+          "name": "تبادل هدايا",
+          "brief": "Everyone gives one gift to every other person. How many gifts were bought?"
+        },
+        {
+          "key": "friendly-matches",
+          "name": "مباريات بين الشلة",
+          "brief": "Friends playing one against one: every pair plays a stated number of games."
+        },
+        {
+          "key": "pair-photos",
+          "name": "صور ثنائية",
+          "brief": "Every two people take one photo together. How many photos?"
+        },
+        {
+          "key": "calls-counted-once",
+          "name": "مكالمات",
+          "brief": "Everyone phones everyone else once; a call between two counts as one call. Say so plainly."
+        }
+      ]
+    },
+    {
+      "familyKey": "tournament-matches",
+      "name": "في الدوري",
+      "description": "عدد المباريات في بطولة يشرح السؤال نظامها كاملاً (دوري ذهاب وإياب، مجموعات) دون الحاجة لأي معلومة رياضية حقيقية.",
+      "playerSolve": "تقدير عدد المباريات من عدد الفرق ونظام البطولة المشروح في السؤال.",
+      "modality": "counting-estimation",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "league-home-away",
+          "name": "دوري ذهاب وإياب",
+          "brief": "A league where every team hosts every other team once. State the number of teams."
+        },
+        {
+          "key": "league-single",
+          "name": "دوري من دور واحد",
+          "brief": "A league where every team meets every other team exactly once."
+        },
+        {
+          "key": "group-stage",
+          "name": "دور مجموعات",
+          "brief": "Teams split into equal groups of a stated size; each team plays the others in its group once. Matches in the whole group stage?"
+        },
+        {
+          "key": "knockout",
+          "name": "خروج المغلوب",
+          "brief": "A straight knockout from a stated number of teams to one champion. How many matches?"
+        },
+        {
+          "key": "groups-then-knockout",
+          "name": "مجموعات ثم إقصاء",
+          "brief": "Groups first, then a stated number of teams advance to a knockout. Total matches in the whole tournament; explain the format in full."
+        },
+        {
+          "key": "two-legged-knockout",
+          "name": "إقصاء ذهاب وإياب",
+          "brief": "A knockout where every tie is two matches, and the final is one. How many matches in all?"
+        }
+      ]
+    },
+    {
+      "familyKey": "calendar-position",
+      "name": "وين في السنة؟",
+      "description": "وضع تاريخ ثابت يعرفه الجميع (مناسبة وطنية، بداية فصل) في مكانه على خط السنة بين أول يوم وآخر يوم.",
+      "playerSolve": "تحويل تاريخ معروف إلى موضع نسبي على خط يمثل السنة كاملة.",
+      "modality": "position-estimation",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "national-days",
+          "name": "أيام وطنية",
+          "brief": "A Saudi national day fixed in the Gregorian calendar that everyone here knows."
+        },
+        {
+          "key": "month-start",
+          "name": "بداية شهر",
+          "brief": "The first day of a named Gregorian month, never one in the middle of the year."
+        },
+        {
+          "key": "month-end",
+          "name": "نهاية شهر",
+          "brief": "The last day of a named Gregorian month, never one in the middle of the year."
+        },
+        {
+          "key": "world-days",
+          "name": "أيام عالمية معروفة",
+          "brief": "A fixed worldwide date ordinary people here know without looking it up. If in doubt that it is widely known, choose another template."
+        }
+      ]
+    },
+    {
+      "familyKey": "must-be-true",
+      "name": "لازم يكون صح",
+      "description": "سحب أو توزيع عشوائي بأعداد صغيرة، وثلاث عبارات: واحدة فقط صحيحة مهما حصل، والباقي ممكن وليس مضموناً.",
+      "playerSolve": "التفكير في أسوأ حالة لاستبعاد العبارات الممكنة فقط وإيجاد العبارة المضمونة.",
+      "modality": "logic-certainty",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "pausedFor": [
+        "read-your-opponent"
+      ],
+      "variants": [
+        {
+          "key": "bag-of-balls",
+          "name": "كيس كرات",
+          "brief": "Coloured balls in a bag, some drawn without looking."
+        },
+        {
+          "key": "plate-of-food",
+          "name": "صحن أكل",
+          "brief": "Two kinds of the same food on one plate — samosa, dates, sweets — some taken without looking."
+        },
+        {
+          "key": "drawer-in-the-dark",
+          "name": "درج في الظلام",
+          "brief": "Two colours of socks or gloves in a drawer, taken with the light off."
+        },
+        {
+          "key": "picking-players",
+          "name": "اختيار لاعبين",
+          "brief": "Players from two named groups, some picked at random for a team."
+        },
+        {
+          "key": "cards-face-down",
+          "name": "أوراق مقلوبة",
+          "brief": "Cards of two colours face down on a table, some turned over."
+        },
+        {
+          "key": "seats-and-tickets",
+          "name": "تذاكر",
+          "brief": "Tickets of two kinds in a box, some handed out at random."
+        }
+      ]
+    },
+    {
+      "familyKey": "deceptive-ratio",
+      "name": "النسبة الخادعة",
+      "description": "مسألة نسبة وتناسب من جملة أو جملتين، جوابها البديهي السريع خطأ والصحيح يظهر بعد لحظة تفكير.",
+      "playerSolve": "مقاومة الجواب البديهي والانتباه لما يتغيّر فعلاً وما يبقى ثابتاً.",
+      "modality": "logic-trap",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "pausedFor": [
+        "read-your-opponent"
+      ],
+      "variants": [
+        {
+          "key": "machines-and-time",
+          "name": "مكائن ووقت",
+          "brief": "Machines making things in a stated time, then more machines and more things."
+        },
+        {
+          "key": "workers-and-walls",
+          "name": "عمال وجدران",
+          "brief": "Workers finishing a job in a stated time, then a different number of workers or jobs."
+        },
+        {
+          "key": "taps-and-tanks",
+          "name": "صنابير وخزانات",
+          "brief": "Taps filling tanks at one rate, then more taps and more tanks."
+        },
+        {
+          "key": "animals-and-catch",
+          "name": "حيوانات تصيد",
+          "brief": "Animals each catching or eating at one rate, then a different count over a different time."
+        },
+        {
+          "key": "printers-and-pages",
+          "name": "طابعات وصفحات",
+          "brief": "Printers printing pages at one rate, then a different number of printers and pages."
+        },
+        {
+          "key": "ovens-and-loaves",
+          "name": "أفران وخبز",
+          "brief": "Ovens or cooks producing food at one rate, then a different number of them."
+        }
+      ]
+    },
+    {
+      "familyKey": "age-trap",
+      "name": "فخ العمر",
+      "description": "عمران بينهما فرق ثابت يُعرض كأنه نسبة (نصف، ضعف)، والسؤال عن أحد العمرين في زمن آخر.",
+      "playerSolve": "تثبيت الفرق بين العمرين بدل النسبة بينهما.",
+      "modality": "logic-trap",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "pausedFor": [
+        "read-your-opponent"
+      ],
+      "variants": [
+        {
+          "key": "half-age-later",
+          "name": "نص العمر بعدين",
+          "brief": "Someone was half another person's age at a stated time; how old much later? The gap stays the same."
+        },
+        {
+          "key": "gap-stays",
+          "name": "الفرق ثابت",
+          "brief": "Two ages now; one of them at a later stated age — how old is the other then?"
+        },
+        {
+          "key": "twice-as-old-then",
+          "name": "ضعف العمر وقتها",
+          "brief": "Someone is twice another's age now; how old will the younger be when the older reaches a stated age?"
+        },
+        {
+          "key": "years-ago",
+          "name": "قبل سنين",
+          "brief": "Two ages now; how old was one when the other was a stated younger age?"
+        },
+        {
+          "key": "sum-after-years",
+          "name": "مجموع الأعمار",
+          "brief": "The sum of two or three ages now; what is the sum after a stated number of years? Every person ages."
+        }
+      ]
+    },
+    {
+      "familyKey": "symbol-arithmetic",
+      "name": "حساب بالرموز",
+      "description": "معادلتان أو ثلاث قصيرة تستخدم رموزاً (إيموجي) بدل الأرقام، والمطلوب قيمة رمز واحد.",
+      "playerSolve": "استنتاج قيمة كل رمز خطوة خطوة من المعادلة الأبسط إلى الأعقد.",
+      "modality": "symbol-deduction",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "GOOD",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "pausedFor": [
+        "read-your-opponent"
+      ],
+      "variants": [
+        {
+          "key": "two-fruits",
+          "name": "فاكهتين",
+          "brief": "Two emoji, two equations, ask for one of them."
+        },
+        {
+          "key": "three-in-a-chain",
+          "name": "ثلاثة بالتسلسل",
+          "brief": "Three emoji where each equation unlocks the next, then ask for the last."
+        },
+        {
+          "key": "final-sum",
+          "name": "احسب الأخير",
+          "brief": "Two or three emoji found from equations, then ask for a new sum of them."
+        },
+        {
+          "key": "doubles",
+          "name": "المضاعف",
+          "brief": "An emoji added to itself, then combined with another; whole-number values in the head."
+        },
+        {
+          "key": "price-list",
+          "name": "قائمة أسعار",
+          "brief": "Emoji as items with a stated total for two orders; what does one item cost?"
+        }
+      ]
+    },
+    {
+      "familyKey": "colour-pattern-position",
+      "name": "النمط الملوّن",
+      "description": "نمط ألوان يتكرر، تُعرض بدايته بدوائر إيموجي ملونة، والسؤال عن لون موضع بعيد لم يُعرض.",
+      "playerSolve": "اكتشاف طول الدورة ثم تحديد أين يقع الموضع المطلوب داخلها.",
+      "modality": "pattern-cycle",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "GOOD",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "pausedFor": [
+        "read-your-opponent"
+      ],
+      "variants": [
+        {
+          "key": "nth-in-cycle",
+          "name": "رقم كم في التكرار",
+          "brief": "A repeating run of colours shown for two full cycles; which colour is at a stated later position?"
+        },
+        {
+          "key": "emoji-cycle",
+          "name": "إيموجي يتكرر",
+          "brief": "A repeating run of emoji shapes; which one is at a stated later position?"
+        },
+        {
+          "key": "growing-run",
+          "name": "نمط يكبر",
+          "brief": "A pattern whose runs grow — one red, two blue, three red — which colour is at a stated position?"
+        },
+        {
+          "key": "how-many-of-one",
+          "name": "كم واحد من لون",
+          "brief": "A repeating run of colours; how many of one colour are among the first stated number of items?"
+        },
+        {
+          "key": "traffic-and-days",
+          "name": "إشارات وأيام",
+          "brief": "A familiar cycle (traffic lights, days of the week) repeated; what comes at a stated step?"
+        }
+      ]
+    },
+    {
+      "familyKey": "mental-arithmetic",
+      "name": "حساب ذهني",
+      "description": "عملية حسابية واحدة مباشرة تنحسب في الراس (ضرب، جمع، طرح، قسمة) بأعداد صغيرة أو متوسطة.",
+      "playerSolve": "حساب ذهني مباشر: يا حسبتها يا خمّنت.",
+      "modality": "direct-mental-arithmetic",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "times-one-digit",
+          "name": "ضرب في خانة",
+          "brief": "A two-digit number times a one-digit number."
+        },
+        {
+          "key": "add-two-numbers",
+          "name": "جمع رقمين",
+          "brief": "Two two- or three-digit numbers added."
+        },
+        {
+          "key": "change-from-note",
+          "name": "الباقي من ورقة",
+          "brief": "Change from a round note after a stated price — subtraction from 100, 200 or 500."
+        },
+        {
+          "key": "exact-division",
+          "name": "قسمة بدون باقي",
+          "brief": "A division that comes out whole."
+        },
+        {
+          "key": "squares",
+          "name": "رقم في نفسه",
+          "brief": "A number from 11 to 25 times itself."
+        },
+        {
+          "key": "double-and-half",
+          "name": "ضعف ونص",
+          "brief": "Double, or half, of a two- or three-digit number."
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "sequence-next",
+      "name": "كمّل السلسلة",
+      "description": "سلسلة أرقام قصيرة بقاعدة واحدة واضحة، والمطلوب الرقم التالي.",
+      "playerSolve": "اكتشاف قاعدة واحدة بسيطة وتطبيقها مرة واحدة.",
+      "modality": "direct-number-sequence",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "doubling",
+          "name": "يتضاعف",
+          "brief": "Each number is twice the one before."
+        },
+        {
+          "key": "fixed-step",
+          "name": "خطوة ثابتة",
+          "brief": "Each number is the one before plus the same amount — not 1, 2, 5 or 10."
+        },
+        {
+          "key": "squares",
+          "name": "مربعات",
+          "brief": "The square numbers in order."
+        },
+        {
+          "key": "going-down",
+          "name": "تنازلي",
+          "brief": "A sequence that falls by a fixed amount."
+        },
+        {
+          "key": "add-the-last-two",
+          "name": "مجموع آخر اثنين",
+          "brief": "Each number is the sum of the two before it."
+        },
+        {
+          "key": "growing-step",
+          "name": "خطوة تكبر",
+          "brief": "The gap grows by one each time: +1, +2, +3."
+        }
+      ],
+      "capacity": 40
+    },
+    {
+      "familyKey": "everyday-conversions",
+      "name": "تحويلات يومية",
+      "description": "تحويل بين وحدات يعرفها الجميع (دقائق وساعات، أيام وأسابيع، ريال وهللة) بخطوة واحدة.",
+      "playerSolve": "تحويل مباشر بخطوة واحدة من وحدة مألوفة إلى أخرى.",
+      "modality": "direct-unit-conversion",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "hours-and-minutes",
+          "name": "ساعات ودقائق",
+          "brief": "Hours and a fraction of an hour into minutes, or minutes into hours and minutes."
+        },
+        {
+          "key": "days-and-weeks",
+          "name": "أيام وأسابيع",
+          "brief": "Weeks into days, or days into weeks and days."
+        },
+        {
+          "key": "riyals-and-halalas",
+          "name": "ريال وهللة",
+          "brief": "Riyals into halalas or halalas into riyals."
+        },
+        {
+          "key": "kilos-and-grams",
+          "name": "كيلو وجرام",
+          "brief": "Kilograms and a fraction into grams, or the reverse."
+        },
+        {
+          "key": "kilometres-and-metres",
+          "name": "كيلو ومتر",
+          "brief": "Kilometres and a fraction into metres, or the reverse."
+        },
+        {
+          "key": "dozens",
+          "name": "درازن",
+          "brief": "Dozens into pieces, or pieces into dozens."
+        }
+      ],
+      "capacity": 40
+    },
+    {
+      "familyKey": "direct-fraction",
+      "name": "نسبة مباشرة",
+      "description": "كسر أو نسبة بسيطة تُسأل مباشرة (نص الربع، ربع المئة، 10% من عدد مدوّر).",
+      "playerSolve": "معرفة أو حساب كسر بسيط بخطوة واحدة.",
+      "modality": "direct-fraction",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "part-of-a-number",
+          "name": "جزء من رقم",
+          "brief": "A half, a third or a quarter of a stated number."
+        },
+        {
+          "key": "fraction-of-fraction",
+          "name": "جزء من جزء",
+          "brief": "A simple fraction of a simple fraction: half of a quarter, a third of a half."
+        },
+        {
+          "key": "percent-of-round",
+          "name": "نسبة من رقم مدوّر",
+          "brief": "10%, 20%, 25% or 50% of a round number."
+        },
+        {
+          "key": "fraction-as-percent",
+          "name": "الكسر كم بالمية",
+          "brief": "A simple fraction named, asked as a percentage."
+        },
+        {
+          "key": "how-many-in",
+          "name": "كم ربع في",
+          "brief": "How many halves or quarters are in a small whole number."
+        }
+      ]
+    },
+    {
+      "familyKey": "number-riddle",
+      "name": "فزورة رقمية",
+      "description": "فزورة قصيرة جوابها رقم واحد، من وصف مباشر للرقم (لو ضربته في نفسه طلع 81).",
+      "playerSolve": "التعرّف على الرقم من وصف مباشر واحد.",
+      "modality": "direct-number-riddle",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "times-itself",
+          "name": "في نفسه",
+          "brief": "A number described by its square."
+        },
+        {
+          "key": "half-or-double",
+          "name": "نصه أو ضعفه",
+          "brief": "A number described by its half or its double."
+        },
+        {
+          "key": "add-to-reach",
+          "name": "زدته صار",
+          "brief": "A number that becomes a stated number when a stated amount is added or taken away."
+        },
+        {
+          "key": "smallest-or-largest",
+          "name": "أصغر وأكبر",
+          "brief": "The smallest or largest number of a plain kind: three digits, two different digits, even with two digits."
+        },
+        {
+          "key": "counting-zeros",
+          "name": "كم صفر",
+          "brief": "How many zeros in a familiar big number: a thousand, a million, a hundred thousand."
+        }
+      ]
+    },
+    {
+      "familyKey": "battery-level",
+      "name": "شحن الجوال",
+      "description": "بطارية جوال مرسومة بدون رقم، والمطلوب تقدير نسبة شحنها على خط بين «فاضية» و«مليانة». المحرك يرسم الصورة ويحدد الجواب بنفسه.",
+      "playerSolve": "تقدير نسبة الامتلاء بالعين ونقلها إلى السلايدر.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "capacity": 50
+    },
+    {
+      "familyKey": "copy-the-mark",
+      "name": "انقل العلامة",
+      "description": "خط مرسوم عليه علامة واحدة، والمطلوب وضع المؤشر في نفس موضعها على السلايدر. المحرك يرسم الصورة ويحدد الجواب بنفسه.",
+      "playerSolve": "نقل موضع نسبي من خط مرسوم إلى السلايدر بالعين.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "capacity": 50
+    },
+    {
+      "familyKey": "colour-recall",
+      "name": "تذكّر اللون",
+      "description": "رسمة لشيء واحد أو ثلاثة أشياء ملوّنة تظهر ثواني ثم تصير رمادية، والمطلوب تذكّر لون شيء منها على سلايدر الألوان. المحرك يرسم الصورة ويحدد اللون بنفسه.",
+      "playerSolve": "حفظ اللون وهو ظاهر ثم إيجاده على سلايدر الألوان.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "capacity": 150
+    },
+    {
+      "familyKey": "bomb-number-puzzles",
+      "name": "ألغاز الأرقام",
+      "description": "لغز أرقام صغير مرسوم وجوابه رقم مكتوب: الرمز السري، الميزان المجهول، الدومينو الناقص، أقل عدد من القطع، الرقم المفقود، الآلة الغامضة، السلسلة المتناوبة. خمسة أشكال سريعة وثلاثة تاخذ ٥ إلى ٨ ثواني، فتصير ثلث الدفعة تقريبًا (قرار المالك 2026-11-27). المحرك يثبت الجواب ويتأكد إن ما فيه قراءة ثانية معقولة.",
+      "playerSolve": "استنتاج الرقم من التلميحات أو القاعدة.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "secret-code",
+          "name": "الرمز السري",
+          "brief": "A two-digit lock; the sum of its digits and their difference."
+        },
+        {
+          "key": "secret-code-product",
+          "name": "الرمز السري بالضرب",
+          "brief": "A two-digit lock; the product of its digits and their difference."
+        },
+        {
+          "key": "hidden-symbol",
+          "name": "الميزان المجهول",
+          "brief": "Two cards of symbols with totals; the value of the second symbol."
+        },
+        {
+          "key": "domino-gap",
+          "name": "الدومينو الناقص",
+          "brief": "Four dominoes of one total, the last half blank."
+        },
+        {
+          "key": "fewest-coins",
+          "name": "أقل عدد من القطع",
+          "brief": "Three coin values and a sum; the fewest coins, mostly where biggest-first is wrong."
+        },
+        {
+          "key": "number-grid",
+          "name": "الرقم المفقود",
+          "brief": "A 4×4 grid of 1 to 4; a square neither its row nor its column fixes alone. Slow."
+        },
+        {
+          "key": "mystery-machine",
+          "name": "الآلة الغامضة",
+          "brief": "Three numbers in and out of a machine; the fourth out. Every rule that fits must agree. Slow."
+        },
+        {
+          "key": "alternating-sequence",
+          "name": "السلسلة المتناوبة",
+          "brief": "Five numbers built by two steps in turn; the sixth. Slow."
+        }
+      ],
+      "capacity": 500
+    }
+  ]
+}
+```

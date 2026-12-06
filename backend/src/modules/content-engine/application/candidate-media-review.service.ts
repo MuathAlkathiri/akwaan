@@ -1,3 +1,4 @@
+import { familyModalityOf } from './content-engine-review.service';
 import {
   BadRequestException,
   ConflictException,
@@ -22,16 +23,24 @@ import {
   withLiveRights,
 } from '../domain/candidate-media-plan';
 import {
+  familyImageAcquisitionOf,
   MediaSlotRequirement,
   resolveMediaRequirements,
 } from '../domain/media-requirements';
+import { mediaIntentOf } from '../domain/candidate-media-intent';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
+import { EngineAudioIngestionService } from '../infrastructure/engine-audio-ingestion.service';
+import {
+  MYINSTANTS_AUDIO_PROVIDER,
+  MyInstantsAudioDiscoveryProvider,
+} from '../infrastructure/myinstants-audio.discovery';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import { EngineJobDocument } from '../schemas/engine-job.schema';
 import {
   CandidateMediaAttachDto,
   CandidateMediaReviewDto,
   CandidateMediaRightsAcknowledgementDto,
+  CandidateMediaSuggestionDto,
 } from '../presentation/content-engine-review.dto';
 import { ContentEngineReviewService } from './content-engine-review.service';
 
@@ -76,6 +85,8 @@ export class CandidateMediaReviewService {
     private readonly ingestion: EngineImageIngestionService,
     private readonly review: ContentEngineReviewService,
     @Optional() private readonly mediaRights?: MediaRightsService,
+    @Optional() private readonly audio?: EngineAudioIngestionService,
+    @Optional() private readonly myInstants?: MyInstantsAudioDiscoveryProvider,
   ) {}
 
   async attachUpload(
@@ -88,7 +99,7 @@ export class CandidateMediaReviewService {
     if (!file?.buffer?.length) {
       throw new BadRequestException({
         code: 'MEDIA_ASSET_REQUIRED',
-        message: 'An image file is required',
+        message: 'A media file is required',
       });
     }
     const { candidate, requirement } = await this.target(candidateId, slotKey);
@@ -99,12 +110,6 @@ export class CandidateMediaReviewService {
         reason: requirement.uploadUnsupportedReason,
       });
     }
-    if (requirement.mediaType !== 'image') {
-      throw new BadRequestException({
-        code: 'MEDIA_TYPE_NOT_SUPPORTED',
-        message: `Slot "${slotKey}" takes ${requirement.mediaType}; only image upload is supported`,
-      });
-    }
     if (!requirement.acquisition.includes('upload')) {
       throw new BadRequestException({
         code: 'MEDIA_ACQUISITION_NOT_ALLOWED',
@@ -113,14 +118,54 @@ export class CandidateMediaReviewService {
     }
     this.assertExpectedRevision(candidate, dto.expectedMediaReviewRevision);
 
+    // A crop keeps its origin. The reviewer cuts a crest away from the club
+    // name printed beside it, and what reaches here is new bytes — anonymous
+    // unless the client says which proposed image they came out of. The URL is
+    // checked against this slot's own suggestions, so the record cannot be
+    // made to name an address nobody proposed.
+    let derivedFrom: string | undefined;
+    if (dto.derivedFromUrl) {
+      const slot = this.state(candidate).mediaPlan.find(
+        (entry) => entry.slotKey === slotKey,
+      );
+      const known = (slot?.suggestions ?? []).some(
+        (suggestion) => suggestion.downloadUrl === dto.derivedFromUrl,
+      );
+      if (!known) {
+        throw new BadRequestException({
+          code: 'MEDIA_DERIVED_SOURCE_UNKNOWN',
+          message: 'derivedFromUrl must name a file this slot proposed',
+        });
+      }
+      derivedFrom = dto.derivedFromUrl;
+    }
+
     // Bytes are verified and stored (content-addressed, mirrored) before any
     // candidate write. If the write then loses a race, the stored file is a
     // harmless shared object that a retry reuses.
-    const ingested = await this.ingestion.ingestBytes({
-      bytes: file.buffer,
-      acquisition: 'upload',
-      provenance: { provider: 'admin-upload' },
-    });
+    if (
+      requirement.mediaType === 'audio' &&
+      !['audio/mpeg', 'audio/wav', 'audio/x-wav'].includes(file.mimetype)
+    ) {
+      throw new BadRequestException({
+        code: 'MEDIA_TYPE_MISMATCH',
+        message: 'Audio slots accept MP3 or WAV files only',
+      });
+    }
+    if (requirement.mediaType === 'audio' && !this.audio) {
+      throw new ServiceUnavailableException({
+        code: 'AUDIO_INGESTION_UNAVAILABLE',
+        message: 'Audio ingestion is not configured',
+      });
+    }
+    const ingested =
+      requirement.mediaType === 'audio'
+        ? await this.audio!.ingestBytes(file.buffer)
+        : await this.ingestion.ingestBytes({
+            bytes: file.buffer,
+            acquisition: 'upload',
+            provenance: { provider: 'admin-upload' },
+          });
     if (ingested.status !== 'resolved') {
       const body = {
         code: ingested.failureReason,
@@ -138,7 +183,14 @@ export class CandidateMediaReviewService {
         requirement,
         expectedMediaReviewRevision: dto.expectedMediaReviewRevision,
         asset: ingested.asset,
-        provenance: { ...ingested.provenance, actorId: actor.id },
+        // The origin is the reviewer's statement about bytes they cut, not
+        // something the ingestion layer observed, so it is recorded here
+        // rather than relied on to come back out of the ingest.
+        provenance: {
+          ...ingested.provenance,
+          actorId: actor.id,
+          ...(derivedFrom ? { derivedFromUrl: derivedFrom } : {}),
+        },
         rights,
       }),
     );
@@ -174,6 +226,162 @@ export class CandidateMediaReviewService {
         },
       },
       event,
+    });
+    return this.review.detail(candidateId);
+  }
+
+  /**
+   * Replace the slot's image with one of the alternatives discovery stored on
+   * it. Same path as an upload from here on: verified bytes, a fresh review,
+   * rights starting from what the rights record says.
+   */
+  async attachSuggestion(
+    candidateId: string,
+    slotKey: string,
+    dto: CandidateMediaSuggestionDto,
+    actor: AuthenticatedUser,
+  ) {
+    const { candidate, requirement } = await this.target(candidateId, slotKey);
+    const isImageRetrieve =
+      requirement.mediaType === 'image' &&
+      requirement.acquisition.includes('retrieve');
+    const isAudioSlot = requirement.mediaType === 'audio';
+    if (!isImageRetrieve && !isAudioSlot) {
+      throw new BadRequestException({
+        code: 'MEDIA_ACQUISITION_NOT_ALLOWED',
+        message: `Slot "${slotKey}" does not accept a retrieved suggestion`,
+      });
+    }
+    this.assertExpectedRevision(candidate, dto.expectedMediaReviewRevision);
+    const slot = this.state(candidate).mediaPlan.find(
+      (entry) => entry.slotKey === slotKey,
+    );
+    const suggestions = slot?.suggestions ?? [];
+    const chosen = suggestions.find(
+      (suggestion) => suggestion.downloadUrl === dto.downloadUrl,
+    );
+    if (!chosen) {
+      throw new BadRequestException({
+        code: 'MEDIA_SUGGESTION_UNKNOWN',
+        message: 'That asset is not one of the suggestions on this slot',
+      });
+    }
+
+    let ingested:
+      | Awaited<ReturnType<EngineImageIngestionService['ingestRemote']>>
+      | Awaited<ReturnType<EngineAudioIngestionService['ingestBytes']>>;
+    if (isAudioSlot) {
+      if (
+        chosen.mediaType !== 'audio' ||
+        chosen.provider !== MYINSTANTS_AUDIO_PROVIDER
+      ) {
+        throw new BadRequestException({
+          code: 'MEDIA_ACQUISITION_NOT_ALLOWED',
+          message: `Slot "${slotKey}" does not support server-side fetch for provider "${chosen.provider}"`,
+        });
+      }
+      if (!this.audio || !this.myInstants) {
+        throw new ServiceUnavailableException({
+          code: 'AUDIO_INGESTION_UNAVAILABLE',
+          message: 'Audio ingestion is not configured',
+        });
+      }
+      let bytes: Buffer;
+      try {
+        bytes = await this.myInstants.fetchAudioBytes(chosen.downloadUrl);
+      } catch (error) {
+        throw new UnprocessableEntityException({
+          code: 'AUDIO_DOWNLOAD_FAILED',
+          message: error instanceof Error ? error.message : String(error),
+        });
+      }
+      const audioResult = await this.audio.ingestBytes(bytes);
+      ingested =
+        audioResult.status === 'resolved'
+          ? {
+              ...audioResult,
+              provenance: {
+                ...audioResult.provenance,
+                acquisition: 'retrieve',
+                provider: chosen.provider,
+                sourceUrl: chosen.downloadUrl,
+                licenceNote: chosen.licenceNote,
+              },
+            }
+          : audioResult;
+    } else {
+      ingested = await this.ingestion.ingestRemote({
+        url: chosen.downloadUrl,
+        provenance: {
+          provider: chosen.provider,
+          licenceNote: chosen.licenceNote,
+        },
+      });
+    }
+    if (ingested.status !== 'resolved') {
+      const body = { code: ingested.failureReason, message: ingested.detail };
+      if (STORAGE_FAILURES.has(ingested.failureReason)) {
+        throw new ServiceUnavailableException(body);
+      }
+      throw new UnprocessableEntityException(body);
+    }
+
+    const rights = await this.liveRights(ingested.asset.url, ingested.rights);
+    const next = this.transition(() =>
+      replaceMediaSlotAsset(this.state(candidate), {
+        requirement,
+        expectedMediaReviewRevision: dto.expectedMediaReviewRevision,
+        asset: ingested.asset,
+        provenance: { ...ingested.provenance, actorId: actor.id },
+        rights,
+      }),
+    );
+    // The others stay on offer; the one now attached is no longer a suggestion.
+    const mediaPlan = next.mediaPlan.map((entry) =>
+      entry.slotKey === slotKey
+        ? {
+            ...entry,
+            suggestions: suggestions.filter(
+              (suggestion) => suggestion !== chosen,
+            ),
+          }
+        : entry,
+    );
+    const altText = mediaIntentOf(candidate.authoring, slotKey)?.altText;
+    await this.write(candidate, {
+      textRevisionMustMatch: true,
+      set: {
+        mediaPlan,
+        mediaReviewRevision: next.mediaReviewRevision,
+        [`draft.${requirement.targetPath}`]: {
+          type: requirement.mediaType,
+          assets: [
+            {
+              url: ingested.asset.url,
+              ...(altText ? { altText: altText.slice(0, 200) } : {}),
+            },
+          ],
+        },
+      },
+      event: this.event('media_attached', [slotKey], actor, candidate, {
+        mediaReviewRevision: next.mediaReviewRevision,
+        details: {
+          source: 'suggestion',
+          provider: chosen.provider,
+          pageUrl: chosen.pageUrl,
+          asset: ingested.asset,
+          rightsStatus: rights.status,
+          superseded: next.previous
+            ? {
+                assetUrl: next.previous.asset?.url ?? null,
+                reviewStatus: next.previous.review?.status ?? null,
+                rightsAcknowledged: Boolean(
+                  next.previous.rightsAcknowledgement,
+                ),
+              }
+            : null,
+        },
+      }),
     });
     return this.review.detail(candidateId);
   }
@@ -309,6 +517,15 @@ export class CandidateMediaReviewService {
     const requirement = resolveMediaRequirements({
       mechanicKey: job.mechanicKey,
       scopeKey: job.scopeKey,
+      // Without this the reviewer's own upload is refused as
+      // MEDIA_SLOT_NOT_REGISTERED on the very slot the gate demands.
+      familyModality: familyModalityOf(
+        candidate.authoring,
+        this.review.modalityLookup(
+          job as { worldKey?: string | null; scopeKey?: string | null },
+        ),
+      ),
+      imageAcquisition: familyImageAcquisitionOf(candidate.authoring),
     }).find((slot) => slot.slotKey === slotKey);
     if (!requirement) {
       throw new BadRequestException({

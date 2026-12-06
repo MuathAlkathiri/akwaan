@@ -73,7 +73,7 @@ export function JoinAccessPanel({
   return (
     <Card>
       <CardHeader className="flex-row items-center justify-between">
-        <CardTitle className="flex items-center gap-2 text-lg">
+        <CardTitle className="flex items-center gap-2 text-lead">
           <QrCode className="size-5" aria-hidden />
           Player pairing
         </CardTitle>
@@ -104,10 +104,10 @@ export function JoinAccessPanel({
                 </div>
               )}
               <div className="space-y-3">
-                <p className="text-sm text-muted-foreground">
+                <p className="text-small text-muted-foreground">
                   Scan the QR code or enter this code:
                 </p>
-                <p className="font-mono text-3xl font-bold tracking-[0.2em]">
+                <p className="font-mono text-h2 font-bold tracking-[0.2em]">
                   {access.data.joinCode}
                 </p>
                 <Button
@@ -155,7 +155,7 @@ export function JoinAccessPanel({
           </>
         )}
         {(access.error || create.error || regenerate.error || revoke.error) && (
-          <p role="alert" className="text-sm text-destructive">
+          <p role="alert" className="text-small text-foreground">
             Unable to update player pairing. Try again.
           </p>
         )}

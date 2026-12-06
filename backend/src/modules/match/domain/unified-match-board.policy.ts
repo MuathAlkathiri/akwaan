@@ -1,4 +1,7 @@
-import { WorldChallengeSlotKey } from '../../world-content/domain/world-content.constants';
+import {
+  isRetiredMechanic,
+  WorldChallengeSlotKey,
+} from '../../world-content/domain/world-content.constants';
 import { ConfiguredWorldOccurrence } from './configured-world-occurrence';
 import { MatchBoardPositionKey } from './match-board-position-key';
 import {
@@ -128,11 +131,23 @@ export class UnifiedMatchBoardPolicy {
     return positions.map((position) => this.keyOf(position).value);
   }
 
+  /**
+   * Every position is done, or can never be played.
+   *
+   * The one exception to "all twelve": a position whose mechanic was retired
+   * after the Match captured it, and that never started. It can no longer be
+   * launched, so it must not hold the Match open; it simply does not count. A
+   * retired position that started (in progress or completed) is judged like any
+   * other, and nothing is recorded or scored for one that did not.
+   */
   isComplete(positions: readonly UnifiedMatchBoardPosition[]): boolean {
     return (
       positions.length === MATCH_UNIFIED_BOARD_POSITION_COUNT &&
       positions.every(
-        (position) => position.status === MatchSlotStatus.COMPLETED,
+        (position) =>
+          position.status === MatchSlotStatus.COMPLETED ||
+          (position.status === MatchSlotStatus.AVAILABLE &&
+            isRetiredMechanic(position.challengeTypeSlug)),
       )
     );
   }

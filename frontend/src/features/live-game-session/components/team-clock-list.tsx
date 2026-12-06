@@ -21,7 +21,7 @@ function TeamClockDisplay({
       aria-current={active ? "true" : undefined}
     >
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center justify-between text-base">
+        <CardTitle className="flex items-center justify-between text-body">
           {name}
           {active && (
             <Clock3 className="text-primary" aria-label="Active turn" />
@@ -30,7 +30,7 @@ function TeamClockDisplay({
       </CardHeader>
       <CardContent>
         <output
-          className="akwaan-numeral text-3xl font-bold"
+          className="akwaan-numeral text-h2 font-bold"
           aria-label={`${name} remaining time`}
         >
           {clock.formatted}

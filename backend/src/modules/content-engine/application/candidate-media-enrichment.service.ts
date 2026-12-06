@@ -1,0 +1,899 @@
+import { createHash } from 'node:crypto';
+import { Injectable, Logger, Optional } from '@nestjs/common';
+import {
+  audioIntentOf,
+  CandidateMediaIntent,
+  mediaIntentOf,
+} from '../domain/candidate-media-intent';
+import {
+  CandidateMediaSlot,
+  CandidateMediaSuggestion,
+  MediaVisualCheck,
+  replaceMediaSlotAsset,
+} from '../domain/candidate-media-plan';
+import {
+  markPhrasesWithoutText,
+  DiscoveredMedia,
+  licenceNoteOf,
+  subjectTokens,
+  titleNamesSubject,
+} from '../domain/media-discovery';
+import { familyModalityOf } from './content-engine-review.service';
+import {
+  familyImageAcquisitionOf,
+  resolveMediaRequirements,
+} from '../domain/media-requirements';
+import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
+import {
+  EngineAudioIngestionService,
+  isMp3Bytes,
+  isPcmWavBytes,
+} from '../infrastructure/engine-audio-ingestion.service';
+import {
+  FANDOM_WIKI_PROVIDER,
+  FandomWikiDiscoveryProvider,
+} from '../infrastructure/fandom-wiki.discovery';
+import {
+  MYINSTANTS_AUDIO_PROVIDER,
+  MYINSTANTS_MAX_AUDITION_BYTES,
+  MyInstantsAudioDiscoveryProvider,
+} from '../infrastructure/myinstants-audio.discovery';
+import { MediaDiscoveryService } from './media-discovery.service';
+import {
+  MEDIA_LIBRARY_PROVIDER,
+  MediaLibraryService,
+} from './media-library.service';
+import { MediaVisualCheckService } from './media-visual-check.service';
+import { MediaAudioCheckService } from './media-audio-check.service';
+
+/** One image attached and up to three more to choose from. */
+export const ENRICHMENT_DISCOVERY_LIMIT = 4;
+/** Wiki clips offered to an audio slot for the reviewer to listen to. */
+const AUDIO_SUGGESTION_LIMIT = 6;
+/** Max MyInstants clips fetched & auditioned with Gemini Audio per candidate. */
+const AUDIO_AUDITION_FETCH_LIMIT = 8;
+const AUDIO_AUDITION_MAX_CHECKS = 5;
+/** Larger than a soundboard MP3: a wiki's PCM WAV voice line runs ~300 KB. */
+const AUDIO_AUDITION_MAX_BYTES = 2 * 1024 * 1024;
+/** Anything smaller is a stub or an error page, not a clip worth a call. */
+const AUDIO_AUDITION_MIN_BYTES = 4_000;
+
+/** One clip a source found, with how the server downloads it to listen. */
+interface AudioClipCandidate {
+  suggestion: CandidateMediaSuggestion;
+  fetchBytes: () => Promise<Buffer>;
+}
+
+/**
+ * The format Gemini is told it hears, from the bytes, never from a file name
+ * or a server's header (Fandom answers a refused request with a JPEG). Null
+ * when the bytes are no audio the check accepts.
+ */
+export function auditionMimeOf(
+  bytes: Buffer,
+): 'audio/mpeg' | 'audio/wav' | 'audio/ogg' | null {
+  if (isMp3Bytes(bytes)) return 'audio/mpeg';
+  if (isPcmWavBytes(bytes)) return 'audio/wav';
+  if (bytes.length >= 4 && bytes.subarray(0, 4).toString('ascii') === 'OggS')
+    return 'audio/ogg';
+  return null;
+}
+/** Web results offered when nothing trustworthy was found. One paid request. */
+const WEB_SUGGESTION_LIMIT = 6;
+/** Between download attempts, so a batch is never a burst at one host. */
+const DEFAULT_PAUSE_MS = 1_000;
+
+export interface MediaEnrichmentInput {
+  mechanicKey: string;
+  scopeKey: string;
+  authoring: unknown;
+  mediaPlan: readonly CandidateMediaSlot[];
+  mediaReviewRevision?: number | null;
+  /**
+   * What is needed to look at an image for the answer written on it. Without
+   * it (or with the check switched off) images are attached unlooked-at.
+   */
+  check?: {
+    jobId: string;
+    candidateId: string;
+    question: string;
+    acceptedAnswers: string[];
+    voiceMimic?: {
+      clipKind: 'speech' | 'sound-effect';
+      characterOrSource: string;
+      referenceTranscript?: string;
+    };
+  };
+}
+
+export interface MediaEnrichmentOutcome {
+  /** Fields to `$set` on the candidate. Empty when nothing changed. */
+  set: Record<string, unknown>;
+  /** Slots that now hold a found image awaiting review. */
+  resolved: string[];
+  /** Slots still waiting, with the reason recorded on each. */
+  unresolved: string[];
+}
+
+/**
+ * Fills a candidate's awaited image slots with a real, found image (roadmap
+ * §30.22 decision 2, step 6 — the part that used to say "not configured").
+ *
+ * For each slot that is still `planned`, may be retrieved, and whose candidate
+ * says what the picture should show: ask discovery, download the best result
+ * through the guarded ingestion, and write it into the slot and the draft. The
+ * other results stay on the slot as suggestions.
+ *
+ * What this never does is decide. The image arrives unreviewed and with rights
+ * `UNKNOWN`, so the candidate is exactly as blocked as before — by a pending
+ * media review and a rights acknowledgment instead of by a missing file. A
+ * person still approves every image; this only saves them finding it.
+ *
+ * It also never fails the job. A subject nobody photographed, a provider that
+ * is down, a download that is refused — each leaves the slot `planned` with the
+ * reason, and the reviewer uploads one by hand as before.
+ */
+@Injectable()
+export class CandidateMediaEnrichmentService {
+  private readonly logger = new Logger(CandidateMediaEnrichmentService.name);
+
+  /** Replaced in tests; production waits for real. */
+  pause: (ms: number) => Promise<void> = (ms) =>
+    new Promise((done) => setTimeout(done, ms));
+
+  constructor(
+    private readonly discovery: MediaDiscoveryService,
+    private readonly ingestion: EngineImageIngestionService,
+    @Optional() private readonly visual?: MediaVisualCheckService,
+    @Optional() private readonly library?: MediaLibraryService,
+    @Optional() private readonly fandom?: FandomWikiDiscoveryProvider,
+    @Optional() private readonly myInstants?: MyInstantsAudioDiscoveryProvider,
+    @Optional() private readonly audioCheck?: MediaAudioCheckService,
+    @Optional() private readonly audioIngestion?: EngineAudioIngestionService,
+  ) {}
+
+  /** False when no discovery provider is switched on. */
+  isAvailable(): boolean {
+    return (
+      this.discovery.isAvailable() ||
+      Boolean(this.fandom) ||
+      Boolean(this.myInstants)
+    );
+  }
+
+  async enrich(input: MediaEnrichmentInput): Promise<MediaEnrichmentOutcome> {
+    const requirements = resolveMediaRequirements({
+      mechanicKey: input.mechanicKey,
+      scopeKey: input.scopeKey,
+      // Without this an image family under اقرأ خصمك resolves no slot, and
+      // discovery never looks for the picture its question is about.
+      familyModality: familyModalityOf(input.authoring),
+      imageAcquisition: familyImageAcquisitionOf(input.authoring),
+    });
+    let plan: CandidateMediaSlot[] = input.mediaPlan.map((slot) => ({
+      ...slot,
+    }));
+    let revision =
+      typeof input.mediaReviewRevision === 'number'
+        ? input.mediaReviewRevision
+        : 0;
+    const set: Record<string, unknown> = {};
+    const resolved: string[] = [];
+    const unresolved: string[] = [];
+    let touched = false;
+
+    for (const requirement of requirements) {
+      const index = plan.findIndex(
+        (slot) => slot.slotKey === requirement.slotKey,
+      );
+      const slot = plan[index];
+      // Only a slot that is still waiting. One that holds an asset, a decision
+      // or an acknowledgment belongs to whoever put it there.
+      if (!slot || slot.status !== 'planned' || slot.asset?.url) continue;
+      if (requirement.mediaType === 'audio') {
+        const offered = await this.offerAudio(
+          input,
+          requirement,
+          plan,
+          revision,
+        );
+        if (!offered) continue;
+        if (offered.attached) {
+          plan = offered.attached.mediaPlan;
+          revision = offered.attached.mediaReviewRevision;
+          set[`draft.${requirement.targetPath}`] = {
+            type: requirement.mediaType,
+            assets: [{ url: offered.attached.assetUrl }],
+          };
+          touched = true;
+          resolved.push(requirement.slotKey);
+          continue;
+        }
+        if (
+          slot.failureReason !== offered.failureReason ||
+          JSON.stringify(slot.suggestions ?? []) !==
+            JSON.stringify(offered.suggestions)
+        ) {
+          plan[index] = {
+            ...slot,
+            suggestions: offered.suggestions,
+            failureReason: offered.failureReason,
+          };
+          touched = true;
+        }
+        unresolved.push(requirement.slotKey);
+        continue;
+      }
+      if (
+        requirement.mediaType !== 'image' ||
+        !requirement.acquisition.includes('retrieve')
+      ) {
+        continue;
+      }
+
+      const wait = (failureReason: string) => {
+        if (slot.failureReason !== failureReason) {
+          plan[index] = { ...slot, failureReason };
+          touched = true;
+        }
+        unresolved.push(requirement.slotKey);
+      };
+
+      const intent = mediaIntentOf(input.authoring, requirement.slotKey);
+      if (!intent) {
+        wait('MEDIA_INTENT_MISSING');
+        continue;
+      }
+
+      // A Scope about a game: the picture must come from inside the game.
+      // The catalogued sources (Wikidata, Commons) hold photographs of the
+      // real world, and their full-text search matches words like "World at
+      // War" or "Ghost" in archive captions — staging job
+      // 6b12e5bea5c86bd1e5fef490 attached a 1950s portrait as a Call of Duty
+      // pistol and a tulip as a UAV. So only the web search is asked, and
+      // nothing is attached unless a model has looked and confirmed it shows
+      // this subject inside this game.
+      const inGame = intent.pictureSubject;
+      const rawColourTarget = (
+        input.authoring as { colourTargetPart?: unknown } | null | undefined
+      )?.colourTargetPart;
+      const colourTargetPart =
+        typeof rawColourTarget === 'string' && rawColourTarget.trim()
+          ? rawColourTarget.trim()
+          : undefined;
+
+      // What a model saw written in each image it was shown. Empty when the
+      // check is off; a missing entry always means "nobody looked".
+      const looks = new Map<string, MediaVisualCheck>();
+      const lookAt = async (
+        imageUrl: string,
+      ): Promise<MediaVisualCheck | undefined> => {
+        if (!input.check || !this.visual?.isAvailable()) return undefined;
+        const known = looks.get(imageUrl);
+        if (known) return known;
+        const verdict = await this.visual.check({
+          jobId: input.check.jobId,
+          reservationKey: `${input.check.candidateId}:${requirement.slotKey}:${createHash(
+            'sha256',
+          )
+            .update(imageUrl)
+            .digest('hex')
+            .slice(0, 16)}`,
+          imageUrl,
+          question: input.check.question,
+          acceptedAnswers: input.check.acceptedAnswers,
+          mustNotShow: intent.mustNotShow,
+          ...(inGame
+            ? {
+                inGameSubject: {
+                  realm: inGame.realm,
+                  name: intent.subject,
+                  ...(intent.subjectAr ? { nameAr: intent.subjectAr } : {}),
+                  title: inGame.title,
+                  ...(intent.altText ? { description: intent.altText } : {}),
+                },
+              }
+            : {}),
+          ...(colourTargetPart ? { colourTargetPart } : {}),
+        });
+        looks.set(imageUrl, verdict);
+        return verdict;
+      };
+      const shown = (media: DiscoveredMedia) =>
+        media.previewUrl ?? media.downloadUrl;
+      const look = (media: DiscoveredMedia) => lookAt(shown(media));
+      const suggest = async (
+        offered: DiscoveredMedia[],
+      ): Promise<CandidateMediaSuggestion[]> => {
+        // One at a time: each look is a budget reservation on the same job,
+        // and concurrent reservations contend for the same ledger row.
+        for (const media of offered) await look(media);
+        // A picture a model judged to be something else — a real-world photo
+        // offered for a game Scope — is not a choice worth showing.
+        return offered
+          .filter((media) => looks.get(shown(media))?.status !== 'off-subject')
+          .map((media) => {
+            const seen = looks.get(shown(media));
+            return {
+              ...toSuggestion(media),
+              ...(seen ? { visualCheck: seen } : {}),
+            };
+          });
+      };
+      /** Nothing attached: record why, and offer everything that was found. */
+      const offer = async (
+        failureReason: string,
+        offered: DiscoveredMedia[],
+      ) => {
+        plan[index] = {
+          ...slot,
+          failureReason,
+          suggestions: await suggest(offered),
+        };
+        touched = true;
+        unresolved.push(requirement.slotKey);
+      };
+
+      // The Admin's own picture for this subject, if they have uploaded one:
+      // already chosen, already stored, so nothing is searched for or fetched.
+      const owned = await this.library?.find(
+        [intent.subject, intent.subjectAr],
+        intent.kind,
+      );
+      if (owned) {
+        // Only a public address can be shown to a model; a local one is used
+        // unlooked-at, which records as "nobody looked", never as clear.
+        const seen = /^https:\/\//i.test(owned.asset.url)
+          ? await lookAt(owned.asset.url)
+          : undefined;
+        const usableOwned =
+          seen?.status !== 'leaks' &&
+          seen?.status !== 'off-subject' &&
+          (!colourTargetPart ||
+            !/^https:\/\//i.test(owned.asset.url) ||
+            typeof seen?.extractedHue === 'number');
+        if (usableOwned) {
+          const next = replaceMediaSlotAsset(
+            { mediaPlan: plan, mediaReviewRevision: revision },
+            {
+              requirement,
+              expectedMediaReviewRevision: revision,
+              asset: owned.asset,
+              provenance: {
+                acquisition: 'upload',
+                provider: MEDIA_LIBRARY_PROVIDER,
+              },
+              rights: { status: 'UNKNOWN', source: 'unrecorded' },
+            },
+          );
+          plan = next.mediaPlan.map((entry) =>
+            entry.slotKey === requirement.slotKey && seen
+              ? { ...entry, visualCheck: seen }
+              : entry,
+          );
+          revision = next.mediaReviewRevision;
+          set[`draft.${requirement.targetPath}`] = {
+            type: requirement.mediaType,
+            assets: [
+              {
+                url: owned.asset.url,
+                ...(intent.altText
+                  ? { altText: intent.altText.slice(0, 200) }
+                  : {}),
+              },
+            ],
+          };
+          if (colourTargetPart && typeof seen?.extractedHue === 'number') {
+            set['draft.answerPayload.correctValue'] = seen.extractedHue;
+          }
+          touched = true;
+          resolved.push(requirement.slotKey);
+          continue;
+        }
+        // It shows the answer for this particular question: search instead.
+      }
+
+      let found: DiscoveredMedia[];
+      let webAsked = false;
+      if (inGame) {
+        // Ask Brave web search for both `in-game` and `in-anime` Scopes, and
+        // exclude `wikia.nocookie.net` URLs: Fandom's CDN returns HTTP 403 to
+        // cloud datacenter IPs (staging jobs `6b148136`, `6b15437f`, and
+        // `6b156238`), so offering Fandom URLs as suggestions produces
+        // unselectable 403 thumbnails in the Admin review UI.
+        const rawWebFound = await this.webSearch(intent);
+        const isWikiaHost = (item: DiscoveredMedia): boolean => {
+          try {
+            return /(?:^|\.)wikia\.nocookie\.net$/i.test(
+              new URL(item.downloadUrl).hostname,
+            );
+          } catch {
+            return false;
+          }
+        };
+        found = rawWebFound
+          .filter((item) => !isWikiaHost(item))
+          .slice(0, WEB_SUGGESTION_LIMIT);
+        webAsked = true;
+        if (found.length === 0) {
+          wait(
+            this.discovery.hasFallback()
+              ? 'MEDIA_DISCOVERY_NO_RESULT'
+              : 'MEDIA_DISCOVERY_UNAVAILABLE',
+          );
+          continue;
+        }
+      } else {
+        try {
+          const result = await this.discovery.discover({
+            subject: intent.subject,
+            alternatives: intent.subjectAr ? [intent.subjectAr] : [],
+            // A crest with the club's name written on it is refused by the leak
+            // screen, so searching the plain club name first spends the whole
+            // limit on pictures that cannot be used. Leading with phrasings
+            // that favour the mark alone costs nothing extra — the same limit,
+            // the same vision checks — and changes what is offered first.
+            ...(intent.kind === 'club-or-brand-mark' &&
+            intent.mustNotShow.length
+              ? { leadPhrases: markPhrasesWithoutText(intent.subject) }
+              : {}),
+            kind: intent.kind,
+            limit: ENRICHMENT_DISCOVERY_LIMIT,
+          });
+          found = result.candidates;
+          if (found.length === 0) {
+            const fromWeb = await this.webSearch(intent);
+            webAsked = true;
+            found = fromWeb;
+            // "Nobody could be asked" and "nothing exists" need different
+            // actions from a reviewer, so they are different reasons.
+            if (found.length === 0) {
+              const everyProviderFailed =
+                result.reports.length > 0 &&
+                result.reports.every((report) => report.status === 'failed');
+              wait(
+                everyProviderFailed
+                  ? 'MEDIA_DISCOVERY_UNAVAILABLE'
+                  : 'MEDIA_DISCOVERY_NO_RESULT',
+              );
+              continue;
+            }
+          }
+        } catch {
+          wait('MEDIA_DISCOVERY_UNAVAILABLE');
+          continue;
+        }
+      }
+
+      // A mark is one specific drawing. A file named after the club is far
+      // more often a match photo or a chart than its crest, so for a mark only
+      // the catalogue's own choice counts.
+      const nameIsEnough = intent.kind !== 'club-or-brand-mark';
+      // Only a file tied to the subject may be attached unseen. The rest stay
+      // on the slot as suggestions for the reviewer to choose from.
+      // In a game Scope nothing is tied to the subject by its name alone: a
+      // web page titled after a gun shows the real gun as often as the game's.
+      const confident = found.filter(
+        (media) =>
+          !inGame &&
+          !colourTargetPart &&
+          (media.subjectVerified === true ||
+            (nameIsEnough &&
+              titleNamesSubject(media.title, [
+                intent.subject,
+                intent.subjectAr,
+              ]))),
+      );
+      // Owner, 2026-11-28: with nothing tied to the subject, the engine takes
+      // its best guess rather than leaving the slot empty — the first picture
+      // a model has looked at and found clear of the answer. The reviewer sees
+      // picture, question and answer side by side before approving, and the
+      // other pictures stay on the slot to swap in. A guess nobody looked at
+      // is never attached.
+      const guessed = confident.length === 0;
+      const pool = guessed
+        ? [...found, ...(webAsked ? [] : await this.webSearch(intent))]
+        : confident;
+      const others = guessed
+        ? []
+        : found.filter((media) => !confident.includes(media));
+
+      let attached: DiscoveredMedia | null = null;
+      let lastFailure = 'MEDIA_RETRIEVAL_FAILED';
+      let downloads = 0;
+      for (const media of pool) {
+        // The right subject with its name written across it is a spoiled
+        // question; it stays a suggestion, flagged, and the next one is tried.
+        const seenFirst = await look(media);
+        if (seenFirst?.status === 'leaks') {
+          lastFailure = 'MEDIA_ANSWER_VISIBLE';
+          continue;
+        }
+        if (guessed && seenFirst?.status !== 'clear') {
+          lastFailure = 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH';
+          continue;
+        }
+        if (colourTargetPart && typeof seenFirst?.extractedHue !== 'number') {
+          lastFailure = 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH';
+          continue;
+        }
+        if (downloads > 0) await this.pause(DEFAULT_PAUSE_MS);
+        downloads += 1;
+        const ingested = await this.ingestion.ingestRemote({
+          url: media.downloadUrl,
+          provenance: {
+            provider: media.provider,
+            licenceNote: licenceNoteOf(media),
+          },
+        });
+        if (ingested.status !== 'resolved') {
+          lastFailure = `MEDIA_RETRIEVAL_FAILED:${ingested.failureReason}`;
+          // Storage is ours, not the image's: another image will not fix it.
+          if (
+            ingested.failureReason === 'STORAGE_NOT_DURABLE' ||
+            ingested.failureReason === 'MEDIA_ENRICHMENT_DISABLED'
+          ) {
+            break;
+          }
+          continue;
+        }
+
+        const next = replaceMediaSlotAsset(
+          { mediaPlan: plan, mediaReviewRevision: revision },
+          {
+            requirement,
+            expectedMediaReviewRevision: revision,
+            asset: ingested.asset,
+            provenance: ingested.provenance,
+            rights: ingested.rights,
+          },
+        );
+        const suggestions = await suggest([
+          ...pool.filter((other) => other !== media),
+          ...others,
+        ]);
+        const seen = looks.get(shown(media));
+        plan = next.mediaPlan.map((entry) =>
+          entry.slotKey === requirement.slotKey
+            ? { ...entry, suggestions, ...(seen ? { visualCheck: seen } : {}) }
+            : entry,
+        );
+        revision = next.mediaReviewRevision;
+        // The draft field the readiness gate compares the slot against, in the
+        // canonical `ContentAssetDto` shape.
+        set[`draft.${requirement.targetPath}`] = {
+          type: requirement.mediaType,
+          assets: [
+            {
+              url: ingested.asset.url,
+              ...(intent.altText
+                ? { altText: intent.altText.slice(0, 200) }
+                : {}),
+            },
+          ],
+        };
+        if (colourTargetPart && typeof seen?.extractedHue === 'number') {
+          set['draft.answerPayload.correctValue'] = seen.extractedHue;
+        }
+        attached = media;
+        touched = true;
+        resolved.push(requirement.slotKey);
+        break;
+      }
+      if (attached === null) {
+        if (guessed) {
+          await offer(
+            lastFailure === 'MEDIA_ANSWER_VISIBLE'
+              ? 'MEDIA_ANSWER_VISIBLE_IN_ALL'
+              : 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH',
+            pool,
+          );
+        } else if (lastFailure === 'MEDIA_ANSWER_VISIBLE') {
+          await offer('MEDIA_ANSWER_VISIBLE_IN_ALL', [
+            ...found,
+            ...(await this.webSearch(intent)),
+          ]);
+        } else {
+          wait(lastFailure);
+        }
+      }
+    }
+
+    if (!touched) return { set: {}, resolved, unresolved };
+    return {
+      set: {
+        ...set,
+        mediaPlan: plan,
+        ...(resolved.length ? { mediaReviewRevision: revision } : {}),
+      },
+      resolved,
+      unresolved,
+    };
+  }
+
+  /**
+   * Finds the clip an audio slot asks for and lets Gemini listen to it before
+   * anyone else does — the same check every picture gets. One path for every
+   * source: the Scope's Fandom wiki first (D-130), then the soundboard when it
+   * is switched on. A clip Gemini confirms is stored and attached when the
+   * server can keep its bytes (MP3 or PCM WAV); a confirmed Ogg is offered
+   * first, since only the reviewer's browser can turn it into WAV. A clip
+   * Gemini rejects is dropped. One it could not hear (no key, a refused
+   * download, a failed call) is still offered for the reviewer to judge.
+   * Null when the slot has nothing to look for, leaving it untouched.
+   */
+  private async offerAudio(
+    input: MediaEnrichmentInput,
+    requirement: ReturnType<typeof resolveMediaRequirements>[number],
+    plan: CandidateMediaSlot[],
+    revision: number,
+  ): Promise<{
+    suggestions: CandidateMediaSuggestion[];
+    failureReason: string;
+    attached?: {
+      mediaPlan: CandidateMediaSlot[];
+      mediaReviewRevision: number;
+      assetUrl: string;
+    };
+  } | null> {
+    const intent = audioIntentOf(input.authoring, requirement.slotKey);
+    if (!intent) return null;
+    const fandom = intent.fandomWiki ? this.fandom : undefined;
+    if (!fandom && !this.myInstants) return null;
+
+    const auditionEnabled = Boolean(this.audioCheck?.isAvailable());
+    const searchLimit = auditionEnabled
+      ? AUDIO_AUDITION_FETCH_LIMIT
+      : AUDIO_SUGGESTION_LIMIT;
+    let searchFailed = false;
+    let clips: AudioClipCandidate[] = [];
+
+    if (fandom && intent.fandomWiki) {
+      const wiki = intent.fandomWiki;
+      try {
+        const files = await fandom.searchAudioOnWiki(wiki, intent.subject, {
+          limit: searchLimit,
+        });
+        clips = files.map((file) => ({
+          suggestion: {
+            provider: FANDOM_WIKI_PROVIDER,
+            title: file.title,
+            downloadUrl: file.url,
+            pageUrl: file.pageUrl,
+            width: 0,
+            height: 0,
+            licenceNote: `${wiki}.fandom.com`,
+            previewUrl: file.url,
+            mediaType: 'audio' as const,
+            mimetype: file.mimetype,
+          },
+          fetchBytes: () =>
+            fandom.fetchAudioBytes(file.url, {
+              maxBytes: AUDIO_AUDITION_MAX_BYTES,
+            }),
+        }));
+      } catch (error) {
+        searchFailed = true;
+        this.logger.warn(
+          `audio search on ${wiki} failed: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+    }
+
+    if (clips.length === 0 && this.myInstants) {
+      const myInstants = this.myInstants;
+      try {
+        const found = await myInstants.searchAudio(
+          { subject: intent.subject, cue: intent.cue },
+          { limit: searchLimit },
+        );
+        clips = found.map((clip) => ({
+          suggestion: {
+            provider: MYINSTANTS_AUDIO_PROVIDER,
+            title: clip.title,
+            downloadUrl: clip.url,
+            pageUrl: clip.pageUrl,
+            width: 0,
+            height: 0,
+            licenceNote: 'myinstants.com',
+            previewUrl: clip.url,
+            mediaType: 'audio' as const,
+            mimetype: clip.mimetype,
+          },
+          fetchBytes: () =>
+            myInstants.fetchAudioBytes(clip.url, {
+              maxBytes: MYINSTANTS_MAX_AUDITION_BYTES,
+            }),
+        }));
+      } catch (error) {
+        searchFailed = true;
+        this.logger.warn(
+          `audio search on myinstants failed: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+    }
+
+    if (clips.length === 0) {
+      return {
+        suggestions: [],
+        failureReason: searchFailed ? 'AUDIO_SEARCH_FAILED' : 'AUDIO_NOT_FOUND',
+      };
+    }
+    if (!auditionEnabled) {
+      return {
+        suggestions: clips
+          .slice(0, AUDIO_SUGGESTION_LIMIT)
+          .map((clip) => clip.suggestion),
+        failureReason: 'AUDIO_PICK_REQUIRED',
+      };
+    }
+
+    const verified: CandidateMediaSuggestion[] = [];
+    const unchecked: CandidateMediaSuggestion[] = [];
+    let checked = 0;
+    for (const clip of clips) {
+      const { suggestion } = clip;
+      if (checked >= AUDIO_AUDITION_MAX_CHECKS) {
+        unchecked.push(suggestion);
+        continue;
+      }
+      let bytes: Buffer | null = null;
+      try {
+        bytes = await clip.fetchBytes();
+      } catch (error) {
+        this.logger.warn(
+          `audio download for audition failed (${suggestion.title}): ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+      const mimetype = bytes ? auditionMimeOf(bytes) : null;
+      if (!bytes || !mimetype || bytes.length < AUDIO_AUDITION_MIN_BYTES) {
+        // Not heard: the server could not get a playable file. The reviewer's
+        // browser may still play it, so it is offered rather than dropped.
+        unchecked.push(suggestion);
+        continue;
+      }
+      checked += 1;
+      const verdict = await this.audioCheck!.check({
+        jobId: input.check?.jobId,
+        reservationKey: `${input.check?.candidateId ?? 'cand'}:${requirement.slotKey}:${createHash('sha256').update(suggestion.downloadUrl).digest('hex').slice(0, 12)}`,
+        audioBytes: bytes,
+        mimetype,
+        clipTitle: suggestion.title,
+        promptAr: input.check?.question ?? '',
+        characterOrSource:
+          input.check?.voiceMimic?.characterOrSource ||
+          intent.subjectAr ||
+          intent.subject,
+        referenceTranscript: input.check?.voiceMimic?.referenceTranscript,
+        clipKind: input.check?.voiceMimic?.clipKind ?? 'speech',
+        audioCue: intent.cue,
+        sourceContext: intent.sourceContext,
+      });
+      if (verdict.status === 'rejected') continue;
+      if (verdict.status === 'unchecked') {
+        unchecked.push(suggestion);
+        continue;
+      }
+      if (this.audioIngestion && mimetype !== 'audio/ogg') {
+        const ingested = await this.audioIngestion.ingestBytes(bytes);
+        if (ingested.status === 'resolved') {
+          const next = replaceMediaSlotAsset(
+            { mediaPlan: plan, mediaReviewRevision: revision },
+            {
+              requirement,
+              expectedMediaReviewRevision: revision,
+              asset: ingested.asset,
+              provenance: {
+                ...ingested.provenance,
+                acquisition: 'retrieve',
+                provider: suggestion.provider,
+                sourceUrl: suggestion.downloadUrl,
+                licenceNote: suggestion.licenceNote,
+              },
+              rights: ingested.rights,
+            },
+          );
+          return {
+            suggestions: [],
+            failureReason: '',
+            attached: {
+              mediaPlan: next.mediaPlan,
+              mediaReviewRevision: next.mediaReviewRevision,
+              assetUrl: ingested.asset.url,
+            },
+          };
+        }
+      }
+      verified.push(suggestion);
+    }
+
+    const offered = [...verified, ...unchecked].slice(
+      0,
+      AUDIO_SUGGESTION_LIMIT,
+    );
+    return {
+      suggestions: offered,
+      failureReason: offered.length ? 'AUDIO_PICK_REQUIRED' : 'AUDIO_NOT_FOUND',
+    };
+  }
+
+  private async fandomSearch(
+    intent: CandidateMediaIntent,
+    fandomWiki: string,
+    title: string,
+  ): Promise<DiscoveredMedia[]> {
+    if (!this.fandom) return [];
+    try {
+      return await this.fandom.searchOnWiki(fandomWiki, intent.subject, {
+        limit: WEB_SUGGESTION_LIMIT,
+        title,
+      });
+    } catch {
+      return [];
+    }
+  }
+
+  /**
+   * Last resort: whatever a general web search shows. A failure is simply no
+   * suggestions. Since 2026-11-28 a result a model found clear of the answer
+   * may be attached as the engine's best guess.
+   */
+  private async webSearch(
+    intent: CandidateMediaIntent,
+  ): Promise<DiscoveredMedia[]> {
+    if (!this.discovery.hasFallback()) return [];
+    try {
+      const basePhrase = intent.pictureSubject
+        ? inGamePhrase(intent.subject, intent.pictureSubject.title)
+        : intent.subject;
+      const subject =
+        intent.pictureSubject?.realm === 'in-anime' &&
+        !/\banime\b/i.test(basePhrase)
+          ? `${basePhrase} anime`
+          : basePhrase;
+      const result = await this.discovery.discover({
+        subject,
+        kind: intent.kind,
+        tier: 'fallback',
+        limit: WEB_SUGGESTION_LIMIT,
+      });
+      return result.candidates;
+    } catch (error) {
+      // "Nothing found" and "the search refused us" end the same way for the
+      // candidate; only the log can tell them apart.
+      this.logger.warn({
+        event: 'engine_media_web_search_failed',
+        subject: intent.subject,
+        failure: (error instanceof Error ? error.message : String(error))
+          .replace(/\s+/g, ' ')
+          .slice(0, 200),
+      });
+      return [];
+    }
+  }
+}
+
+/**
+ * The search phrase for a subject inside a game: the subject as authored, with
+ * the game's name added when the author left it out — "Pave Low" alone finds
+ * the real helicopter. The prompt asks for "<in-game name>, <game>", so this
+ * is usually the phrase unchanged.
+ */
+export function inGamePhrase(subject: string, title: string): string {
+  const named = new Set(subjectTokens(subject));
+  const wanted = subjectTokens(title);
+  return wanted.length > 0 && !wanted.every((token) => named.has(token))
+    ? `${subject} ${title}`
+    : subject;
+}
+
+const toSuggestion = (media: DiscoveredMedia): CandidateMediaSuggestion => ({
+  provider: media.provider,
+  title: media.title,
+  downloadUrl: media.downloadUrl,
+  pageUrl: media.pageUrl,
+  width: media.width,
+  height: media.height,
+  licenceNote: licenceNoteOf(media),
+  ...(media.previewUrl ? { previewUrl: media.previewUrl } : {}),
+});

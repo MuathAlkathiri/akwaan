@@ -69,7 +69,7 @@ export function LaqathaFields({
       data-testid="laqatha-fields"
     >
       <div>
-        <label className="mb-1.5 block text-sm font-semibold">
+        <label className="mb-1.5 block text-small font-semibold">
           اسم الفيلم (الإجابة المستهدفة)
         </label>
         <Input
@@ -82,7 +82,7 @@ export function LaqathaFields({
       </div>
 
       <div>
-        <label className="mb-1.5 block text-sm font-semibold">
+        <label className="mb-1.5 block text-small font-semibold">
           الإجابات المقبولة
         </label>
         <Textarea
@@ -91,15 +91,15 @@ export function LaqathaFields({
           placeholder={"الاسد الملك\nThe Lion King"}
           onChange={(event) => onAcceptedAnswersChange(event.target.value)}
         />
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="mt-1 text-caption text-muted-foreground">
           صيغة في كل سطر. تُستخدم لمطابقة الطرق الصحيحة لكتابة اسم الفيلم.
         </p>
       </div>
 
       <div className="space-y-3">
         <div>
-          <h3 className="text-sm font-semibold">الأدلة الخمسة</h3>
-          <p className="text-xs text-muted-foreground">
+          <h3 className="text-small font-semibold">الأدلة الخمسة</h3>
+          <p className="text-caption text-muted-foreground">
             رتّب الأدلة من الأصعب إلى الأوضح. كل دليل نص أو صورة أو صوت.
           </p>
         </div>
@@ -116,10 +116,10 @@ export function LaqathaFields({
               data-testid={`laqatha-field-${index + 1}`}
             >
               <div className="mb-1.5 flex items-center justify-between gap-3">
-                <label className="text-sm font-medium">
+                <label className="text-small font-medium">
                   {CLUE_LABELS[index]}
                 </label>
-                <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
+                <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-caption font-semibold text-primary">
                   {score} نقاط
                 </span>
               </div>

@@ -29,14 +29,178 @@ export interface CanonicalFamily {
   worldKey: string;
   /** Linguistic/cognitive modality (e.g. 'morphology-lexical', 'letter-permutation', 'orthography-dots'). */
   modality?: string;
+  /** Required gameplay evidence. Separate from the cognitive modality above. */
+  evidenceType?: FamilyEvidenceType;
+  /** How an image is supplied; absent preserves the existing photo search. */
+  imageAcquisition?: FamilyImageAcquisition;
+  /** Fixed number of authentic source pictures flattened into one reviewed gameplay image. */
+  imagePartCount?: number;
+  /** Default Closest interaction; a template can override it. */
+  closestSliderMode?: ClosestSliderMode;
   /** Generation scalability tier (e.g. 'HIGH', 'MEDIUM', 'SPECIALIZED'). */
   scalability?: string;
   /** Canonical ratings per mechanic key. */
   mechanicFit?: Record<string, MechanicFitRating>;
+  /**
+   * D-114 — what this family's angle is in each mechanic it is drawn for.
+   * A family drawn for more than one mechanic must carry an entry per
+   * mechanic: the angles must differ in the solve, not in the wording.
+   * Absent means the family belongs to a single challenge.
+   */
+  mechanicAngles?: Record<string, string>;
   /** Supported runtime answer modes (e.g. ['multiple_choice']). */
   answerModes?: string[];
+  /**
+   * Whether the engine may draw this family for a new batch. Absent means
+   * `active`.
+   *
+   * `paused` is a product decision, not a judgement of fit: the family stays in
+   * the library with its ratings intact and is simply not generated until
+   * somebody switches it back. That is what makes narrowing a Scope to the
+   * families the owner currently wants reversible — rewriting a rating to
+   * `DO_NOT_FORCE` would say something untrue about the family and lose the
+   * rating that was approved.
+   */
+  status?: FamilyGenerationStatus;
+  /** Why a family is paused, in a sentence. Shown in planner diagnostics. */
+  pausedReason?: string;
+  /**
+   * Mechanics this family is not generated for although its fit rating would
+   * allow it — the same reversible switch as `status`, for one mechanic.
+   */
+  pausedFor?: string[];
+  /**
+   * Templates («قوالب») inside the family: different scenarios that share its
+   * solve. A family with one example is authored as that example with the
+   * numbers changed; naming several is what makes its items differ in kind.
+   * The planner assigns one per slot and rotates away from the ones the
+   * previous batch used.
+   */
+  variants?: FamilyVariant[];
+  /**
+   * How many approved items this family may hold before the planner stops
+   * drawing it. Absent means the default: a fixed number per variant, or a
+   * small flat number for a family with none.
+   */
+  capacity?: number;
   /** Canonical repo-relative path of the profile where this family was declared. */
   source: string;
+}
+
+export interface FamilyVariant {
+  /** Stable kebab-case identifier, unique inside its family. */
+  key: string;
+  /** Short Arabic name a reviewer recognises. */
+  name: string;
+  /** What this template is, in a sentence the generator can act on. */
+  brief: string;
+  /**
+   * The question, written out, when this template's wording is not the
+   * generator's to choose.
+   *
+   * Some templates have exactly one legal question — a photograph of a player
+   * can be asked for his name or his country and nothing else — and a
+   * generator asked to invent the wording there will sooner or later write the
+   * one question the screen rejects, and the item is lost. A template that
+   * carries its prompt hands the generator the sentence and leaves it only the
+   * subject to choose, so the rejected question has nowhere to be written.
+   */
+  prompt?: string;
+  /** Overrides the family's evidence for this particular template. */
+  evidenceType?: FamilyEvidenceType;
+  /** Overrides the family's image acquisition for this template. */
+  imageAcquisition?: FamilyImageAcquisition;
+  /** Overrides the family's fixed source-picture count. */
+  imagePartCount?: number;
+  /** Closest presentation requested by this template; independent of evidence. */
+  closestSliderMode?: ClosestSliderMode;
+  /** A blocked template need not pause the other templates of its family. */
+  status?: FamilyGenerationStatus;
+  pausedReason?: string;
+  pausedFor?: string[];
+}
+
+export const FAMILY_EVIDENCE_TYPES = ['none', 'image', 'audio'] as const;
+export type FamilyEvidenceType = (typeof FAMILY_EVIDENCE_TYPES)[number];
+
+export const FAMILY_IMAGE_ACQUISITIONS = ['retrieve', 'upload'] as const;
+export type FamilyImageAcquisition = (typeof FAMILY_IMAGE_ACQUISITIONS)[number];
+
+export const CLOSEST_SLIDER_MODES = [
+  'numeric-range',
+  'between-anchors',
+  'numeric-references',
+  'colour-hue',
+  'voice-mimic',
+] as const;
+export type ClosestSliderMode = (typeof CLOSEST_SLIDER_MODES)[number];
+
+export function isVariantPausedFor(
+  variant: Pick<FamilyVariant, 'status' | 'pausedFor'>,
+  mechanicKey: string,
+): boolean {
+  return (
+    variant.status === 'paused' ||
+    (variant.pausedFor ?? []).includes(mechanicKey)
+  );
+}
+
+export const FAMILY_GENERATION_STATUSES = ['active', 'paused'] as const;
+export type FamilyGenerationStatus =
+  (typeof FAMILY_GENERATION_STATUSES)[number];
+
+/** Whether the engine may draw `family` for `mechanicKey` right now. */
+export function isFamilyPausedFor(
+  family: Pick<CanonicalFamily, 'status' | 'pausedFor'>,
+  mechanicKey: string,
+): boolean {
+  return (
+    family.status === 'paused' || (family.pausedFor ?? []).includes(mechanicKey)
+  );
+}
+
+export type PictureSubjectRealm = 'in-game' | 'in-anime';
+
+/**
+ * What a picture the engine finds for this Scope must show. A Scope about a
+ * game sets `realm: "in-game"`, and a Scope about an anime sets
+ * `realm: "in-anime"`: the subject is a character, place, weapon, or item as
+ * it appears inside that work — never a real-world photograph, cosplayer, or
+ * stat chart. Absent, a found picture is a real photograph, as it always was.
+ */
+export interface CatalogPictureSubject {
+  realm: PictureSubjectRealm;
+  /** The game or anime, as players know it: "Grand Theft Auto", "Naruto". */
+  title: string;
+  titleAr?: string;
+  /** Optional Fandom wiki subdomain for anime/work screenshots, e.g. "naruto". */
+  fandomWiki?: string;
+  /** One well-formed `imageSubject` for this Scope. */
+  example?: string;
+  /** The real-world counterpart that must not be asked for instead. */
+  realWorldExample?: string;
+  /**
+   * Kinds of subject this game never shows in a usable picture: every look
+   * at one prints its name, or the only clean look is a thumbnail too small
+   * to show. The generator is told not to choose one, and the screen refuses
+   * a picture slot that did (staging job 6b12f977a5c86bd1e5052ac3: 8 of 20
+   * Call of Duty items were perks, and none got a picture).
+   */
+  unpicturable?: CatalogUnpicturableKind[];
+}
+
+export interface CatalogUnpicturableKind {
+  /** What the thing is in the game, as the generator writes it: "perk". */
+  kind: string;
+  /**
+   * Words that name the kind in a subject or a question, any language:
+   * "perk", "Perk-a-Cola", "بيرك". Matched as whole words, case-blind.
+   */
+  terms: string[];
+  /** Why no picture of one works, said to the generator. */
+  reason: string;
+  /** What the Scope's picture slots choose instead. */
+  instead?: string;
 }
 
 export interface CanonicalFamilyCatalog {
@@ -44,6 +208,8 @@ export interface CanonicalFamilyCatalog {
   worldKey: string;
   scopeKey: string;
   families: CanonicalFamily[];
+  /** Read from the block's `pictureSubject`; outside the families digest. */
+  pictureSubject?: CatalogPictureSubject;
   /** SHA-256 digest over the canonical normalized representation of families. */
   digest: string;
   /** Canonical repo-relative sources that contributed structured family blocks. */

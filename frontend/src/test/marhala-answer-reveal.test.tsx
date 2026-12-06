@@ -24,11 +24,12 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/matches/session-1",
 }));
 
+// The shared reveal card times its beat on the session clock, so the clock
+// moves with the fake timers rather than standing still.
+const clock = vi.hoisted(() => ({ now: Date.parse("2026-01-01T00:00:10.000Z") }));
 vi.mock(
   "@/features/live-game-session/hooks/live-session-clock-context",
-  () => ({
-    useLiveSessionClock: () => Date.parse("2026-01-01T00:00:10.000Z"),
-  }),
+  () => ({ useLiveSessionClock: () => clock.now }),
 );
 
 const PROMPT = "ما اسم بطل لعبة GTA San Andreas؟";
@@ -69,7 +70,7 @@ const turn = (over: Record<string, unknown> = {}) => ({
   baseLanding: 8,
   tile: "normal",
   finalLanding: 8,
-  resolvedAt: "2026-01-01T00:00:20.000Z",
+  resolvedAt: "2026-01-01T00:00:10.000Z",
   ...over,
 });
 
@@ -123,17 +124,22 @@ const tree = (modeState: Record<string, unknown>, actor: "shared-screen" | "part
 describe("المرحلة reveals the answer before the board moves", () => {
   beforeEach(() => {
     vi.useFakeTimers();
+    clock.now = Date.parse("2026-01-01T00:00:10.000Z");
   });
   afterEach(() => {
     vi.useRealTimers();
   });
 
-  const step = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
+  const step = (ms: number) =>
+    act(() => {
+      clock.now += ms;
+      vi.advanceTimersByTime(ms);
+    });
 
   it("shows answer truth first, movement second, without unmounting the board", () => {
     const view = render(tree(shared(), "shared-screen"));
     const board = screen.getByTestId("marhala-board");
-    expect(screen.queryByTestId("marhala-answer-reveal")).toBeNull();
+    expect(screen.queryByTestId("question-reveal")).toBeNull();
 
     view.rerender(
       tree(
@@ -145,11 +151,12 @@ describe("المرحلة reveals the answer before the board moves", () => {
       ),
     );
 
-    // Beat one: what the answer was. Nothing has moved yet.
-    const reveal = screen.getByTestId("marhala-answer-reveal");
-    expect(reveal).toHaveAttribute("data-correct", "true");
+    // Beat one: what the answer was, on the shared reveal card. Nothing has
+    // moved yet.
+    const reveal = screen.getByTestId("question-reveal");
+    expect(reveal).toHaveAttribute("data-verdict", "correct");
     expect(reveal).toHaveTextContent("روكستار");
-    expect(reveal).toHaveTextContent("إجابة صحيحة");
+    expect(reveal).toHaveTextContent("تقدّم 3 خانات");
     expect(screen.queryByTestId("marhala-movement-reveal")).toBeNull();
     expect(screen.getByTestId("marhala-token-team-alpha")).toHaveAttribute(
       "data-token-position",
@@ -163,7 +170,18 @@ describe("المرحلة reveals the answer before the board moves", () => {
 
     // Beat two: the movement presentation that already existed.
     step(RESOLUTION_REVEAL_MS);
-    expect(screen.queryByTestId("marhala-answer-reveal")).toBeNull();
+    // The real session clock re-renders everything as it ticks; the stub does
+    // not, so the same snapshot is rendered again at the new time.
+    view.rerender(
+      tree(
+        shared({
+          positionsJson: JSON.stringify({ "team-alpha": 8, "team-beta": 1 }),
+          lastTurnJson: JSON.stringify(turn()),
+        }),
+        "shared-screen",
+      ),
+    );
+    expect(screen.queryByTestId("question-reveal")).toBeNull();
     expect(screen.getByTestId("marhala-movement-reveal")).toBeInTheDocument();
 
     // The board was never torn down for either beat.
@@ -189,10 +207,10 @@ describe("المرحلة reveals the answer before the board moves", () => {
       ),
     );
 
-    const reveal = screen.getByTestId("marhala-answer-reveal");
-    expect(reveal).toHaveAttribute("data-correct", "false");
-    expect(reveal).toHaveTextContent("إجابة خاطئة");
+    const reveal = screen.getByTestId("question-reveal");
+    expect(reveal).toHaveAttribute("data-verdict", "wrong");
     expect(reveal).toHaveTextContent("روكستار");
+    expect(reveal).not.toHaveTextContent("تقدّم");
     // Nothing moved, so no movement presentation follows this one.
     step(RESOLUTION_REVEAL_MS);
     expect(screen.queryByTestId("marhala-movement-reveal")).toBeNull();
@@ -217,9 +235,10 @@ describe("المرحلة reveals the answer before the board moves", () => {
         "shared-screen",
       ),
     );
-    const reveal = screen.getByTestId("marhala-answer-reveal");
-    expect(reveal).toHaveTextContent("ما تم إرسال إجابة");
-    expect(reveal).toHaveTextContent("انتهى الوقت");
+    // Nothing was sent, so the card says nobody answered and names only the
+    // canonical answer.
+    const reveal = screen.getByTestId("question-reveal");
+    expect(reveal).toHaveAttribute("data-verdict", "nobody");
     expect(reveal).toHaveTextContent("روكستار");
   });
 
@@ -242,7 +261,7 @@ describe("المرحلة reveals the answer before the board moves", () => {
 
     // The shell and the challenge frame stay; only the action region changed.
     expect(screen.getByTestId("marhala-phone")).toBeInTheDocument();
-    expect(screen.getByTestId("marhala-answer-reveal")).toHaveTextContent(
+    expect(screen.getByTestId("question-reveal")).toHaveTextContent(
       "روكستار",
     );
     // No stale submit controls survive into the reveal, and no clock.

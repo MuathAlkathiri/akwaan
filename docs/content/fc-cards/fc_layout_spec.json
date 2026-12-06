@@ -1,0 +1,257 @@
+{
+  "spec": "akwaan-fc-card-composer",
+  "version": 11,
+  "calibratedAgainst": "EA's own card CSS, read from the live card markup, 2026-12-03 — not estimated from pixels.",
+  "scope": "D-112 — the engine composes Gold Rare and Icon only. Event/promo cards come as ready images from the authoring model.",
+  "box": {
+    "w": 285,
+    "h": 389,
+    "_note": "The CSS card box. EVERY fraction below is of this box. The frame PNG is stretched to fill it exactly (EA's own art element is inset 0). Do NOT normalize to the frame's opaque bbox: the PNG ratio (.720) and the box ratio (.7326) differ on purpose, and normalizing shifts every element.",
+    "_artFit": "EA draws the frame with object-fit: contain, not stretched. The FC27 frame is served at 256x356, so in a 285x389 box it renders 279.7x389 centred, leaving ~2.65px of box either side. Text is positioned against the BOX, not the art."
+  },
+  "frames": {
+    "_rule": "frameFile is READ from the card, never computed from rarity. The naming schemes differ by edition and a single rule 404s silently on one of them.",
+    "fc26-gold": "fc26/items/gold-rare.png",
+    "fc26-icon": "fc26/items/12.png",
+    "fc27-gold": "fc27/items/1_3.png",
+    "fc27-icon": "fc27/items/12.png",
+    "_doesNotExist": "fc26/items/1_3.png — verified 404",
+    "_iconNumber": "The Icon frame is item 12 in both editions. Confirmed from Pele and Zidane."
+  },
+  "layers": {
+    "frame": "{edition}/items/{frameFile}",
+    "face": "{edition}/faces/{playerId}.png",
+    "flag": "{edition}/flags/{nationId}.png",
+    "league": "{edition}/leagues/{leagueId}.png",
+    "badge": "{edition}/badges/{clubId}.png",
+    "playstyle": "fc25/playstyles/{key}.png",
+    "base": "https://cdn.futwiz.com/assets/img/",
+    "_trap": "Use the raw assets path. The site serves images through cdn-cgi/image/width=…,format=webp which re-encodes and resizes — that breaks every coordinate here."
+  },
+  "typography": {
+    "_basis": "sizeFrac is a fraction of box HEIGHT. y is the top of the LINE BOX, and line-height equals the font size.",
+    "_trap": "Register the font under its CSS FAMILY name, never its file name. Asking for 'CruyffSansCondensed-Medium' silently falls back to the system sans, whose glyphs run ~28% wider: the layout looks right and the type is wrong, with no error anywhere. document.fonts.check() returns TRUE for the wrong name because it reports that the text CAN be drawn, fallback included — check the loaded-font list or measure a known string instead.",
+    "ink": "#4a3a12 on gold",
+    "baselineFormula": "baseline = lineBoxTop + (F - (fontBoundingBoxAscent + fontBoundingBoxDescent))/2 + fontBoundingBoxAscent",
+    "rating": {
+      "family": "UltimateTeamCondensed",
+      "weight": 500,
+      "sizeFrac": 0.10797,
+      "x": 0.1614,
+      "y": 0.2057,
+      "w": 0.1754,
+      "align": "center"
+    },
+    "position": {
+      "family": "UltimateTeamCondensed",
+      "weight": 500,
+      "sizeFrac": 0.05141,
+      "x": 0.1614,
+      "y": 0.3085,
+      "w": 0.1754,
+      "align": "center"
+    },
+    "name": {
+      "family": "UltimateTeam",
+      "weight": 500,
+      "sizeFrac": 0.0617,
+      "x": 0.1053,
+      "y": 0.6478,
+      "w": 0.7649,
+      "align": "center",
+      "trackingEm": -0.03125
+    },
+    "statLabels": {
+      "family": "UltimateTeamCondensed",
+      "weight": 400,
+      "sizeFrac": 0.03599,
+      "y": 0.7147,
+      "w": 0.1179,
+      "align": "center"
+    },
+    "statValues": {
+      "family": "UltimateTeamCondensed",
+      "weight": 500,
+      "sizeFrac": 0.05141,
+      "y": 0.7506,
+      "w": 0.1179,
+      "align": "center"
+    },
+    "statColumnX": [
+      0.1376,
+      0.2555,
+      0.3734,
+      0.4912,
+      0.6091,
+      0.727
+    ],
+    "statOrder": [
+      "pac",
+      "sho",
+      "pas",
+      "dri",
+      "def",
+      "phy"
+    ]
+  },
+  "fonts": {
+    "family": "Cruyff Sans — EA SPORTS FC's own typeface",
+    "cssFamilies": {
+      "Archivo": {
+        "400": "Archivo Regular",
+        "500": "Archivo Medium"
+      },
+      "Archivo Narrow": {
+        "400": "Archivo Narrow Regular",
+        "500": "Archivo Narrow Medium"
+      }
+    },
+    "licensing": "OPEN — a decision separate from the card art; the composer needs the files on the render host",
+    "fallback": "a condensed grotesque (Archivo Narrow / Saira Condensed): close in rhythm, different numerals",
+    "decision": "D-115 — Cruyff Sans is exclusive to EA (commissioned from F37 Foundry via Uncommon Creative Studio) and is not licensable. The composer uses Archivo / Archivo Narrow instead, approved by the owner 2026-12-04.",
+    "_replaced": "UltimateTeam / UltimateTeamCondensed (Cruyff Sans) — kept here only to explain the typography fractions, which were read from EA's CSS."
+  },
+  "geometry": {
+    "_units": "Fractions of the 285x389 CSS box. Every value below is derived from EA's own CSS, with the pixel rule quoted, not estimated from a screenshot.",
+    "face": {
+      "x": 0.2456,
+      "y": 0.1645,
+      "w": 0.6491,
+      "square": true,
+      "_css": ".fc25-card .pid-pos{left:70px;right:30px;bottom:140px} with .fc25-card__face img{width:100%;height:100%} -> 185x185 at (70,64) on a 285x389 card.",
+      "_check": "Same derivation on the 190x250 small card gives top 29.75px, which matches its computed style exactly.",
+      "_wasWrong": "An earlier guess of y=0.075 sat the face ~35px too high — it read as floating above the frame."
+    },
+    "badgeRow": {
+      "y": 0.8097,
+      "cellW": 0.1053,
+      "gap": 0.0175,
+      "cells": 3,
+      "rowH": 0.0694,
+      "_css": ".fc25-card__details{top:315px;left:0;right:0;gap:5px} with .fc25-card__club,__league,__nation{flex:0 0 30px}",
+      "centresX": [
+        0.3772,
+        0.5,
+        0.6228
+      ],
+      "flag": {
+        "w": 0.0982,
+        "h": 0.0437,
+        "_css": ".fc25-card__nation img{width:28px;height:17px}"
+      },
+      "league": {
+        "w": 0.0947,
+        "h": 0.0694
+      },
+      "club": {
+        "w": 0.0912,
+        "h": 0.0668
+      }
+    },
+    "altPositionPill": {
+      "x0": 0.913,
+      "x1": 1.064,
+      "y0": 0.2393,
+      "y1": 0.3037
+    },
+    "footPill": {
+      "x0": 0.913,
+      "x1": 1.064,
+      "y0": 0.5399,
+      "y1": 0.606
+    },
+    "skillWeakFootPill": {
+      "x0": 0.9,
+      "x1": 1.075,
+      "y0": 0.655,
+      "y1": 0.721
+    },
+    "playstyleBadge": {
+      "x": -0.068,
+      "y": 0.5123,
+      "w": 0.129,
+      "h": 0.0889
+    },
+    "_pillNote": "The three pills and the playstyle badge deliberately overhang the card edge, exactly as EA draws them."
+  },
+  "maskSets": {
+    "_rule": "D-113 — every mask is an omission, never a substitution. Nothing is drawn in a hidden slot: no silhouette, no blur, no question mark.",
+    "_difficulty": "D-103 — difficulty comes from the mask set, not the card type.",
+    "who-is-the-player": {
+      "hides": [
+        "face",
+        "name|signature"
+      ],
+      "bands": {
+        "easy": [
+          "face",
+          "name|signature"
+        ],
+        "medium": [
+          "face",
+          "name|signature",
+          "clubBadge"
+        ],
+        "hard": [
+          "face",
+          "name|signature",
+          "clubBadge",
+          "leagueLogo",
+          "nationFlag"
+        ]
+      },
+      "remainingClues": "rating, position, the six stats, and whichever of flag / league / club the band leaves — that set IS the question."
+    },
+    "stat-value": {
+      "hides": [
+        "<thatStat>"
+      ],
+      "keeps": [
+        "name",
+        "face"
+      ]
+    },
+    "playstyle": {
+      "hides": [
+        "playstyleBadge"
+      ],
+      "keeps": [
+        "name",
+        "face"
+      ],
+      "note": "a card may carry more than one badge"
+    },
+    "skill-weakfoot": {
+      "hides": [
+        "skillWeakFootPill"
+      ],
+      "keeps": [
+        "name",
+        "face"
+      ]
+    },
+    "foot": {
+      "hides": [
+        "footPill"
+      ],
+      "keeps": [
+        "name",
+        "face"
+      ]
+    },
+    "alt-position": {
+      "hides": [
+        "altPositionPill"
+      ],
+      "keeps": [
+        "name",
+        "face"
+      ]
+    }
+  },
+  "open": [
+    "Cruyff Sans licensing — owner decision.",
+    "Icons carry a signature in place of the name: mask the signature slot, not the name slot.",
+    "Goalkeepers are out of scope (owner, 2026-12-03)."
+  ]
+}

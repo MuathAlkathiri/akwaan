@@ -40,7 +40,7 @@ export enum ChallengeAnswerMode {
   VOTE = 'vote',
   SPLIT = 'split',
   TOP_5 = 'top_5',
-  /** Cars Signature: four visual pieces with one server-graded intruder. */
+  /** القطعة الدخيلة: one photograph of a real vehicle with one part swapped in; the team points at it. */
   ODD_PIECE = 'odd_piece',
   /** Progressive five-clue wrapper; ContentItems keep a MATCH answer payload. */
   ONE_CLUE = 'one_clue',
@@ -153,6 +153,33 @@ export const RAKKIBHA_LOCK_MS = 5_000;
  */
 export const RAKKIBHA_TIMER_SECONDS = 135;
 
+/**
+ * Mechanics that are switched off: their source, plugin, launcher and tests stay,
+ * but nothing new may enter them — no board slot is ready while it holds one, no
+ * Match launches one, and an author is not offered one. A runtime already started
+ * still resolves.
+ *
+ * ركّبها — owner decision, 2026-12-05: «ركّبها خلاص تكنسلت لا تسوي فيها شي ،
+ * اعزلها عن الكود بس لاتحذفها ممكن بعدين نستفيد منها». Production carries it
+ * under the legacy ChallengeType slug `distributed-information`, so both are
+ * listed. To switch it back on, delete its two entries here and the matching
+ * entries in the frontend's `RETIRED_MECHANIC_KEYS` (challenge-identity.ts).
+ * The flip does not restore three hand-edited spots; put ركّبها back there too
+ * if the product still wants it: `frontend/src/app/worlds/page.tsx:28` (the
+ * signature sentence), `how-to-play-details.tsx:292` (the same sentence), and
+ * `product-visuals.tsx:38` (the mockup tile, now اكشفني).
+ */
+export const RETIRED_MECHANIC_SLUGS: readonly string[] = [
+  // ركّبها, retired 2026-12-05.
+  RAKKIBHA_SLUG,
+  'distributed-information',
+];
+
+/** Exact match, like the launcher registry: no slug is normalised into another. */
+export function isRetiredMechanic(slug: string): boolean {
+  return RETIRED_MECHANIC_SLUGS.includes(slug);
+}
+
 /** "بدليل واحد": a core mechanic that wraps deterministic text matching. */
 export const ONE_CLUE_SLUG = 'one-clue';
 /** The Anime Signature: two Runs of four rising-stage questions. */
@@ -194,6 +221,19 @@ export const VISUAL_PUZZLE_SCOPE_SLUGS = [
 ] as const;
 
 export const MARHALA_SLUG = 'marhala';
+/** المرحلة's multiple-choice items carry exactly four authored options. */
+export const MARHALA_OPTION_COUNT = 4;
+/**
+ * Transition: while المرحلة's ChallengeType answer mode stays MATCH it consumes
+ * both its legacy typed items and the new multiple-choice ones. Consulted only
+ * where the type slug is MARHALA_SLUG. Never widen
+ * ANSWER_MODE_COMPATIBLE_ITEM_MODES[MATCH]: Bomb and the other MATCH mechanics
+ * would start drawing multiple-choice items.
+ */
+export const MARHALA_CONSUMABLE_ITEM_MODES: readonly ChallengeAnswerMode[] = [
+  ChallengeAnswerMode.MATCH,
+  ChallengeAnswerMode.MULTIPLE_CHOICE,
+];
 /** Cars Signature: القطعة الدخيلة. */
 export const ODD_PIECE_SLUG = 'odd-piece';
 export const ONE_CLUE_ITEM_COUNT = 3;

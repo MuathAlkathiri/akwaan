@@ -1,4 +1,7 @@
+import { braveGateFor } from '../infrastructure/brave-rate-gate';
+import { CreativePlannerError } from '../domain/creative-plan.types';
 import { ConfigService } from '@nestjs/config';
+import { TOP5_SLUG } from '../../world-content/domain/world-content.constants';
 import {
   ChallengeAnswerMode,
   WorldChallengeSlotKey,
@@ -19,15 +22,13 @@ import {
   estimateGenerationPromptTokens,
 } from './candidate-generator.service';
 import { EngineJobAdminService } from './engine-job-admin.service';
+import { QUALITY_JUDGE_MAX_OUTPUT_TOKENS } from './quality-judge.service';
 
 // Other admin contract tests isolate authoring and budget behavior from MongoDB.
 beforeEach(() => {
   jest
-    .spyOn(
-      EngineJobAdminService.prototype as any,
-      'historicalInventoryComplete',
-    )
-    .mockResolvedValue(true);
+    .spyOn(EngineJobAdminService.prototype as any, 'historicalInventoryGap')
+    .mockResolvedValue(null);
 });
 afterEach(() => jest.restoreAllMocks());
 
@@ -125,6 +126,62 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
     },
   );
 
+  it('says how many questions fit when the families have fewer answers left than asked', async () => {
+    jest.restoreAllMocks();
+    const { service } = build('read-your-opponent');
+    (service as any).historicalScreen = {
+      createSession: () => ({}),
+      loadHistoricalScope: jest.fn().mockResolvedValue({ status: 'COMPLETE' }),
+    };
+    const fallback = jest.fn();
+    (service as any).planner = {
+      planWithResolvedContext: jest.fn(async () => {
+        throw new CreativePlannerError(
+          'BATCH_EXCEEDS_FAMILY_ROOM',
+          'Only 10 more question(s) fit',
+          { maxTargetCount: 10 },
+        );
+      }),
+      // An unslotted fallback would price a batch the runtime then refuses.
+      plan: fallback,
+    };
+    const submit = jest.fn();
+    (service as any).jobs = { submit };
+
+    expect(
+      await service.preflight(request('read-your-opponent')),
+    ).toMatchObject({
+      submissionReady: false,
+      blockedCode: 'BATCH_EXCEEDS_FAMILY_ROOM',
+      maxTargetCount: 10,
+    });
+    await expect(
+      service.submit(request('read-your-opponent')),
+    ).rejects.toMatchObject({
+      response: { code: 'BATCH_EXCEEDS_FAMILY_ROOM', maxTargetCount: 10 },
+    });
+    expect(fallback).not.toHaveBeenCalled();
+    expect(submit).not.toHaveBeenCalled();
+  });
+
+  it('refuses a batch while the Brave balance is known to be spent', async () => {
+    jest.restoreAllMocks();
+    braveGateFor('spent-key').markCreditsExhausted();
+    const { service } = build('read-your-opponent', {
+      ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY: 'spent-key',
+    });
+    (service as any).historicalScreen = {
+      createSession: () => ({}),
+      loadHistoricalScope: jest.fn().mockResolvedValue({ status: 'COMPLETE' }),
+    };
+    expect(
+      await service.preflight(request('read-your-opponent')),
+    ).toMatchObject({
+      submissionReady: false,
+      blockedCode: 'SEARCH_CREDITS_EXHAUSTED',
+    });
+  });
+
   it('fails closed when inventory lookup throws or is not wired', async () => {
     jest.restoreAllMocks();
     const { service } = build('read-your-opponent');
@@ -147,7 +204,7 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
       blockedCode: 'HISTORICAL_INVENTORY_INCOMPLETE',
     });
   });
-  it.each(['read-your-opponent', 'closest'])(
+  it.each(['read-your-opponent', 'closest', 'bomb', 'moving-xo'])(
     'marks %s as generator-supported with a deterministic planDigest and generationSpec',
     async (mechanicKey) => {
       const { service } = build(mechanicKey);
@@ -177,7 +234,11 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
     },
   );
 
-  it.each(['moving-xo', 'bomb'])(
+  // توب ٥ stood here until 2026-11-30, when it became generatable: every
+  // family of it is composed from a ranked table the engine holds, so the
+  // mechanic needed an answer mode even though the model never authors one.
+  // A mechanic with no authored answer mode at all takes its place.
+  it.each(['odd-piece'])(
     'keeps %s authoring-resolvable but blocks generation capability',
     async (mechanicKey) => {
       const { service, budget } = build(mechanicKey);
@@ -196,6 +257,24 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
       expect(budget.estimate).not.toHaveBeenCalled();
     },
   );
+
+  /**
+   * توب ٥ became generatable on 2026-11-30, and this is the assertion that
+   * says so. It had been the example of a mechanic the engine could not
+   * author, which was true while nothing could produce its payload: five
+   * ranks with no repeat, five traps, an objective basis, a source and an
+   * as-of date. A model asked for that invents the ranking and invents a URL
+   * under it. The engine composes it from a table it holds instead.
+   */
+  it('authors توب ٥, because the engine composes it rather than writing it', async () => {
+    const { service } = build(TOP5_SLUG);
+
+    const result = await service.preflight(request(TOP5_SLUG));
+
+    expect(result.resolvable).toBe(true);
+    expect(result.generatorSupported).toBe(true);
+    expect(result.diagnostic?.code).not.toBe('MECHANIC_NOT_GENERATABLE');
+  });
 
   it('returns the resolver blocker for retained-inactive Rakkibha', async () => {
     const budget = {
@@ -239,7 +318,7 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
     expect(result.diagnostic).toBeUndefined();
   });
 
-  it.each(['moving-xo', 'bomb'])(
+  it.each(['odd-piece'])(
     'rejects unsupported %s before job persistence when preflight is skipped',
     async (mechanicKey) => {
       const jobs = {
@@ -330,6 +409,111 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
   );
 
   describe('Authoring options discovery (options())', () => {
+    it('resolves aliased runtime Worlds and Scopes by the runtime alias rules', async () => {
+      const config = makeConfig();
+      const authoringContexts = new AuthoringContextService(config);
+      const runtimeWorlds = [
+        {
+          _id: 'w-anime',
+          slug: 'world-1785615381449',
+          name: 'عالم الانمي',
+          status: WorldContentStatus.ACTIVE,
+        },
+        {
+          _id: 'w-football',
+          slug: 'test',
+          name: 'كرة القدم',
+          status: WorldContentStatus.ACTIVE,
+        },
+        {
+          _id: 'w-vg',
+          slug: 'world-1785784447249',
+          name: 'الألعاب',
+          status: WorldContentStatus.ACTIVE,
+        },
+      ];
+      const scope = (
+        id: string,
+        worldId: string,
+        slug: string,
+        name: string,
+      ) => ({
+        _id: id,
+        worldId,
+        slug,
+        name,
+        status: WorldContentStatus.ACTIVE,
+        excludedChallengeTypeIds: [],
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
+      const runtimeScopes = [
+        scope('s-naruto', 'w-anime', 'scope-1785795316988', 'ناروتو'),
+        scope('s-one-piece', 'w-anime', 'scope-1785880972070', 'ون بيس'),
+        scope('s-saudi', 'w-football', 'scope-1785790461277', 'الدوري السعودي'),
+        // Overwatch's runtime slug; GTA has its own Scope with slug `gta`.
+        scope('s-ow', 'w-vg', 'scope-1785881026837', 'Overwatch'),
+        scope('s-gta', 'w-vg', 'gta', 'GTA'),
+      ];
+      const service = new EngineJobAdminService(
+        {} as never,
+        {} as never,
+        {
+          snapshot: jest.fn(async () => budgetSnapshot),
+          estimate: jest.fn(() => 1_000),
+        } as never,
+        authoringContexts,
+        {} as never,
+        config,
+        { list: jest.fn(async () => runtimeWorlds) } as never,
+        { list: jest.fn(async () => runtimeScopes) } as never,
+        { list: jest.fn(async () => []) } as never,
+        { list: jest.fn(async () => []) } as never,
+      );
+
+      const options = await service.options();
+      const world = (key: string) =>
+        options.worlds.find((w) => w.worldKey === key)!;
+      const scopeOf = (worldKey: string, scopeKey: string) =>
+        world(worldKey).scopes.find((s) => s.scopeKey === scopeKey)!;
+
+      expect(world('anime')).toMatchObject({
+        name: 'عالم الانمي',
+        runtimeWorldId: 'w-anime',
+        runtimeTargetResolved: true,
+      });
+      expect(world('football')).toMatchObject({
+        name: 'كرة القدم',
+        runtimeWorldId: 'w-football',
+        runtimeTargetResolved: true,
+      });
+      expect(scopeOf('anime', 'naruto')).toMatchObject({
+        name: 'ناروتو',
+        runtimeScopeId: 's-naruto',
+        runtimeTargetResolved: true,
+      });
+      expect(scopeOf('anime', 'one-piece')).toMatchObject({
+        name: 'ون بيس',
+        runtimeScopeId: 's-one-piece',
+        runtimeTargetResolved: true,
+      });
+      expect(scopeOf('football', 'saudi-league')).toMatchObject({
+        name: 'الدوري السعودي',
+        runtimeScopeId: 's-saudi',
+        runtimeTargetResolved: true,
+      });
+      expect(scopeOf('video-games', 'gta')).toMatchObject({
+        name: 'GTA',
+        runtimeScopeId: 's-gta',
+        runtimeTargetResolved: true,
+      });
+      expect(scopeOf('video-games', 'overwatch')).toMatchObject({
+        name: 'Overwatch',
+        runtimeScopeId: 's-ow',
+        runtimeTargetResolved: true,
+      });
+    });
+
     it('derives eligible Worlds, Scopes, and Mechanics from canonical manifest, generator capability, and runtime compatibility', async () => {
       const config = makeConfig();
       const authoringContexts = new AuthoringContextService(config);
@@ -345,6 +529,12 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
           slug: 'cars',
           name: 'السيارات',
           status: WorldContentStatus.ARCHIVED,
+        },
+        {
+          _id: 'w-video-games',
+          slug: 'video-games',
+          name: 'فيديو قيمز',
+          status: WorldContentStatus.ACTIVE,
         },
       ];
       const runtimeChallengeTypes = [
@@ -369,6 +559,13 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
           status: WorldContentStatus.ACTIVE,
           answerMode: ChallengeAnswerMode.MOVING_XO,
         },
+        {
+          _id: 'ct-marhala',
+          slug: 'marhala',
+          name: 'المرحلة',
+          status: WorldContentStatus.ACTIVE,
+          answerMode: ChallengeAnswerMode.MATCH,
+        },
       ];
       const runtimeScopes = [
         {
@@ -391,6 +588,16 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
           createdAt: new Date(),
           updatedAt: new Date(),
         },
+        {
+          _id: 's-gta',
+          worldId: 'w-video-games',
+          slug: 'gta',
+          name: 'جي تي إيه',
+          status: WorldContentStatus.ACTIVE,
+          excludedChallengeTypeIds: [],
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        },
       ];
       const runtimeBoardConfigs = [
         {
@@ -398,6 +605,12 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
           worldId: 'w-puzzles',
           slotKey: WorldChallengeSlotKey.SLOT_2,
           challengeTypeId: 'ct-ryo',
+        },
+        {
+          _id: 'bc-marhala',
+          worldId: 'w-video-games',
+          slotKey: WorldChallengeSlotKey.SLOT_4,
+          challengeTypeId: 'ct-marhala',
         },
       ];
 
@@ -424,7 +637,7 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
       expect(options.specVersion).toBe(GENERATION_SPEC_VERSION);
       expect(options.limits).toMatchObject({
         minTargetCount: 1,
-        maxTargetCount: 10,
+        maxTargetCount: 40,
         maxBatchGuidanceLength: 1000,
       });
 
@@ -441,6 +654,24 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
           'medium',
           'relatively_difficult',
         ],
+        defaultDifficulty: 'mixed',
+      });
+      expect(
+        options.mechanics.find((m) => m.mechanicKey === 'marhala'),
+      ).toMatchObject({
+        experimentalDifficultyDistribution: null,
+      });
+      expect(
+        options.worlds
+          .find((w) => w.worldKey === 'video-games')
+          ?.scopes.find((s) => s.scopeKey === 'gta')
+          ?.mechanics.find((m) => m.mechanicKey === 'marhala'),
+      ).toMatchObject({
+        eligible: true,
+        onBoard: true,
+        generatorSupported: true,
+        supportsDifficultySelection: true,
+        supportedDifficulties: ['mixed', 'easy', 'medium', 'hard'],
         defaultDifficulty: 'mixed',
       });
 
@@ -987,7 +1218,7 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
       );
 
       // Verify exact token ceiling: 4 candidates * 950 tokens = 3800 maxOutputTokens for generation
-      // and 4 candidates * 900 maxOutputTokens for quality judge pricing validation
+      // and 4 candidates * QUALITY_JUDGE_MAX_OUTPUT_TOKENS for quality judge pricing validation
       const genCall = estimateCalls.find(
         (c) =>
           c.model === 'fake-model' && c.expected.maxOutputTokens === 4 * 950,
@@ -996,7 +1227,7 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
         (c) =>
           c.model === 'quality-judge-v1' &&
           c.callsExpected === 4 &&
-          c.expected.maxOutputTokens === 900,
+          c.expected.maxOutputTokens === QUALITY_JUDGE_MAX_OUTPUT_TOKENS,
       );
       expect(genCall).toBeDefined();
       expect(judgeCall).toBeDefined();

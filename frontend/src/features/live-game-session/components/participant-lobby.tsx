@@ -44,14 +44,14 @@ export function ParticipantLobby() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-lg">
+        <CardTitle className="text-lead">
           Player lobby ({snapshot.readiness.readyPlayers}/
           {snapshot.readiness.totalPlayers} ready)
         </CardTitle>
       </CardHeader>
       <CardContent>
         {players.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
+          <p className="text-small text-muted-foreground">
             No players have joined yet.
           </p>
         ) : (
@@ -123,7 +123,7 @@ export function ParticipantLobby() {
           </ul>
         )}
         {(assign.error || remove.error) && (
-          <p role="alert" className="mt-3 text-sm text-destructive">
+          <p role="alert" className="mt-3 text-small text-foreground">
             Unable to update this player. Refresh and try again.
           </p>
         )}

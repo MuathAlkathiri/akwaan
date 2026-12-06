@@ -30,6 +30,15 @@ World defines the tone and the safety boundary. Scopes define which celebrities 
 - `worldId`: `celebrities`
 - Identity: public careers in acting, music, sports, online content, and TV and media.
 - Scopes: `arab-acting-stars`, `non-arab-acting-stars`, `arab-music-stars`, `non-arab-music-stars`, `arab-sports-stars`, `non-arab-sports-stars`, `arab-content-creators`, `non-arab-content-creators`, `arab-media-stars`, `non-arab-media-stars`.
+- Signature mechanic: `ekshifni` (اكشفني) — exclusive to this World and never on
+  another World's board.
+  Mechanic built and source deployed; a Production shell is provisioned with the
+  board bound and the mechanic exclusive to this World. No Scopes, no content and
+  no media yet; the World is not activated.
+- Board composition (roadmap §3.1, authoritative): four slots — this World's
+  Signature plus the Shared Core, `read-your-opponent` (اقرأ خصمك),
+  `closest` (مين أقرب) and `bomb` (القنبلة). The composition is the invariant,
+  not the slot numbers; nothing may key on a slot number.
 
 ## Exclusivity Rule
 

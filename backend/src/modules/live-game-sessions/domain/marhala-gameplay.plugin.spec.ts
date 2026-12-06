@@ -9,9 +9,11 @@ import {
 } from './marhala-gameplay.plugin';
 import {
   MARHALA_FINISH_POSITION,
+  MARHALA_QUESTION_SECONDS,
   MARHALA_START_POSITION,
   MarhalaDifficulty,
 } from './marhala-board';
+import { RESOLUTION_REVEAL_MS } from './resolution-pacing';
 import { GameplayModeState } from './gameplay-mode.plugin';
 import {
   assignNextTeamActionOrHold,
@@ -442,7 +444,7 @@ describe('المرحلة gameplay', () => {
     });
 
     it('takes a boost to its destination', () => {
-      // From 2, easy lands on 3 or 4: 3 is a boost to 7, 4 is a trap to 1.
+      // From 2, easy lands on 3 or 4: 3 is a ladder to 7, 4 is a plain station.
       const open = opened('easy', at(2));
       const turn = turnsOf(
         send(MARHALA_COMMANDS.submitAnswer, open, { answer: 'روكستار' })
@@ -452,8 +454,8 @@ describe('المرحلة gameplay', () => {
         expect(turn.baseLanding).toBe(3);
         expect(turn.finalLanding).toBe(7);
       } else {
-        expect(turn.tile).toBe('trap');
-        expect(turn.finalLanding).toBe(1);
+        expect(turn.tile).toBe('normal');
+        expect(turn.finalLanding).toBe(4);
       }
     });
 
@@ -674,6 +676,42 @@ describe('المرحلة gameplay', () => {
       });
     });
 
+    it("marhala: the next question's deadline starts after the reveal beat", () => {
+      // Team A misses at NOW; team B's question is presented one second later,
+      // while the reveal card is still up on the room's screen. The clock is
+      // the server's, so a phone that reconnects mid-beat cannot open it early.
+      const missed = send(
+        MARHALA_COMMANDS.submitAnswer,
+        opened('hard', at(5)),
+        {
+          answer: 'إجابة خاطئة',
+        },
+      ).runtimeState;
+      const open = opened('easy', missed);
+      const activate = (at: Date) =>
+        MARHALA_GAMEPLAY_PLUGIN.activatePresentation!(open, at, {
+          sessionId: 's1',
+          runtimeId: 'runtime-1',
+          now: at,
+        }) as GameplayModeState;
+      const presented = activate(new Date(NOW.getTime() + 1_000));
+      expect(presented.deadlineAt).toBe(
+        new Date(
+          NOW.getTime() +
+            RESOLUTION_REVEAL_MS +
+            MARHALA_QUESTION_SECONDS * 1000,
+        ).toISOString(),
+      );
+
+      // Presented after the beat is over, the clock starts when it opens.
+      const late = new Date(NOW.getTime() + 10_000);
+      expect(activate(late).deadlineAt).toBe(
+        new Date(
+          late.getTime() + MARHALA_QUESTION_SECONDS * 1000,
+        ).toISOString(),
+      );
+    });
+
     it('leaves the difficulty decision unclocked', () => {
       const chosen = send(MARHALA_COMMANDS.chooseDifficulty, runtime(), {
         difficulty: 'easy',
@@ -758,6 +796,207 @@ describe('المرحلة gameplay', () => {
       const turn = turnsOf(next).at(-1)!;
       expect(turn.resolvedBy).toBe('timeout');
       expect(turn.submittedAnswer).toBeNull();
+      expect(turn.correctAnswer).toBe('روكستار');
+    });
+  });
+
+  describe('multiple-choice questions are judged by option id', () => {
+    /**
+     * A drawn multiple-choice question carries its options already shuffled and
+     * the correct id beside them. The team taps an option; the server compares
+     * ids, never text, and never tells anyone the correct id while it is open.
+     */
+    const choiceQuestion = (
+      difficulty: MarhalaDifficulty,
+    ): MarhalaRuntimeQuestion => ({
+      contentItemId: 'item-mc-1',
+      scopeId: 'scope-gta',
+      difficulty,
+      prompt: { ar: 'من طوّر GTA V؟' },
+      options: [
+        { id: 'opt-c', label: { ar: 'يوبيسوفت' } },
+        { id: 'opt-a', label: { ar: 'روكستار' } },
+        { id: 'opt-d', label: { ar: 'كابكوم' } },
+        { id: 'opt-b', label: { ar: 'سوني' } },
+      ],
+      correctOptionId: 'opt-a',
+    });
+
+    const openChoice = (
+      difficulty: MarhalaDifficulty,
+      state: GameplayModeState,
+    ) => {
+      const chosen = send(MARHALA_COMMANDS.chooseDifficulty, state, {
+        difficulty,
+      }).runtimeState;
+      return send(MARHALA_COMMANDS.openQuestion, chosen, {
+        questionJson: JSON.stringify(choiceQuestion(difficulty)),
+      }).runtimeState;
+    };
+
+    it('the correct option moves the team', () => {
+      const open = openChoice('easy', at(1));
+      const next = send(MARHALA_COMMANDS.submitAnswer, open, {
+        optionId: 'opt-a',
+      }).runtimeState;
+      const turn = turnsOf(next).at(-1)!;
+      expect(turn.correct).toBe(true);
+      expect(positionsOf(next)[TEAM_A]).toBeGreaterThan(1);
+      expect(marhalaActiveTeamId(next)).toBe(TEAM_B);
+    });
+
+    it('a wrong option moves nothing', () => {
+      const open = openChoice('easy', at(1));
+      const next = send(MARHALA_COMMANDS.submitAnswer, open, {
+        optionId: 'opt-b',
+      }).runtimeState;
+      const turn = turnsOf(next).at(-1)!;
+      expect(turn.correct).toBe(false);
+      expect(turn.movement).toBeUndefined();
+      expect(positionsOf(next)[TEAM_A]).toBe(1);
+      expect(marhalaActiveTeamId(next)).toBe(TEAM_B);
+    });
+
+    it('an unknown option is rejected, not scored', () => {
+      const open = openChoice('easy', at(1));
+      expect(() =>
+        send(MARHALA_COMMANDS.submitAnswer, open, { optionId: 'opt-z' }),
+      ).toThrow(expect.objectContaining({ code: 'MARHALA_OPTION_UNKNOWN' }));
+      // A typed answer is not an option either: the text path is closed here.
+      expect(() =>
+        send(MARHALA_COMMANDS.submitAnswer, open, { answer: 'روكستار' }),
+      ).toThrow(
+        expect.objectContaining({ code: 'MARHALA_ANSWER_SHAPE_INVALID' }),
+      );
+      // The state the rejections left behind is unchanged: still open, same
+      // team, nothing recorded, so the real tap still counts.
+      expect(open.phase).toBe('question');
+      expect(turnsOf(open)).toHaveLength(0);
+      const next = send(MARHALA_COMMANDS.submitAnswer, open, {
+        optionId: 'opt-a',
+      }).runtimeState;
+      expect(turnsOf(next)).toHaveLength(1);
+      expect(turnsOf(next)[0].correct).toBe(true);
+    });
+
+    it('the open question projects its options and never the correct id', () => {
+      const open = openChoice('easy', at(1));
+      const projections = [
+        MARHALA_GAMEPLAY_PLUGIN.projectRuntimeState(open),
+        MARHALA_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(open, {
+          controller: true,
+        }),
+        MARHALA_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(open, {
+          controller: false,
+          participantId: 'player-a',
+          teamId: TEAM_A,
+        }),
+        MARHALA_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(open, {
+          controller: false,
+          participantId: 'player-b',
+          teamId: TEAM_B,
+        }),
+      ];
+      for (const projected of projections) {
+        expect(JSON.parse(String(projected.questionOptionsJson))).toEqual(
+          choiceQuestion('easy').options,
+        );
+        const serialized = JSON.stringify(projected);
+        expect(serialized).not.toContain('correctOptionId');
+        expect(projected.correctOptionId).toBeUndefined();
+      }
+    });
+
+    it('the resolved turn names both labels and both ids', () => {
+      const wrong = send(
+        MARHALA_COMMANDS.submitAnswer,
+        openChoice('easy', at(1)),
+        { optionId: 'opt-d' },
+      ).runtimeState;
+      const turn = JSON.parse(String(wrong.lastTurnJson)) as MarhalaTurnResult;
+      expect(turn.submittedAnswer).toBe('كابكوم');
+      expect(turn.correctAnswer).toBe('روكستار');
+      expect(turn.submittedOptionId).toBe('opt-d');
+      expect(turn.correctOptionId).toBe('opt-a');
+      // Options leave the projection once the question is over.
+      expect(
+        MARHALA_GAMEPLAY_PLUGIN.projectRuntimeState(wrong).questionOptionsJson,
+      ).toBeUndefined();
+
+      const expired = send(
+        MARHALA_COMMANDS.expireQuestion,
+        openChoice('easy', at(1)),
+      ).runtimeState;
+      const timedOut = turnsOf(expired).at(-1)!;
+      expect(timedOut.submittedAnswer).toBeNull();
+      expect(timedOut.submittedOptionId).toBeNull();
+      expect(timedOut.correctAnswer).toBe('روكستار');
+      expect(timedOut.correctOptionId).toBe('opt-a');
+    });
+
+    it('a question drawn before the switch is still judged by text', () => {
+      const open = opened('easy', at(1));
+      expect(
+        MARHALA_GAMEPLAY_PLUGIN.projectRuntimeState(open).questionOptionsJson,
+      ).toBeUndefined();
+      // An option id means nothing to a match question.
+      expect(() =>
+        send(MARHALA_COMMANDS.submitAnswer, open, { optionId: 'opt-a' }),
+      ).toThrow(
+        expect.objectContaining({ code: 'MARHALA_ANSWER_SHAPE_INVALID' }),
+      );
+      const next = send(MARHALA_COMMANDS.submitAnswer, open, {
+        answer: 'روكستار',
+      }).runtimeState;
+      const turn = turnsOf(next).at(-1)!;
+      expect(turn.correct).toBe(true);
+      expect(turn.submittedAnswer).toBe('روكستار');
+      expect(turn.correctAnswer).toBe('روكستار');
+      expect(turn.submittedOptionId).toBeUndefined();
+      expect(turn.correctOptionId).toBeUndefined();
+    });
+
+    it('judges by the ids the draw projected, never the authored ones', () => {
+      // The draw renames options by shuffled position: authored 'a' (correct)
+      // reaches the room as 'o3'. The plugin judges the projected id, shows the
+      // projected ids, and does not know the authored one at all.
+      const projectedQuestion: MarhalaRuntimeQuestion = {
+        ...choiceQuestion('easy'),
+        options: [
+          { id: 'o1', label: { ar: 'يوبيسوفت' } },
+          { id: 'o2', label: { ar: 'كابكوم' } },
+          { id: 'o3', label: { ar: 'روكستار' } },
+          { id: 'o4', label: { ar: 'سوني' } },
+        ],
+        correctOptionId: 'o3',
+      };
+      const chosen = send(MARHALA_COMMANDS.chooseDifficulty, at(1), {
+        difficulty: 'easy',
+      }).runtimeState;
+      const open = send(MARHALA_COMMANDS.openQuestion, chosen, {
+        questionJson: JSON.stringify(projectedQuestion),
+      }).runtimeState;
+      const shown = JSON.parse(
+        String(
+          MARHALA_GAMEPLAY_PLUGIN.projectRuntimeState(open).questionOptionsJson,
+        ),
+      ) as Array<{ id: string }>;
+      expect(shown.map((option) => option.id)).toEqual([
+        'o1',
+        'o2',
+        'o3',
+        'o4',
+      ]);
+      expect(() =>
+        send(MARHALA_COMMANDS.submitAnswer, open, { optionId: 'a' }),
+      ).toThrow(expect.objectContaining({ code: 'MARHALA_OPTION_UNKNOWN' }));
+      const next = send(MARHALA_COMMANDS.submitAnswer, open, {
+        optionId: 'o3',
+      }).runtimeState;
+      const turn = turnsOf(next).at(-1)!;
+      expect(turn.correct).toBe(true);
+      expect(turn.submittedOptionId).toBe('o3');
+      expect(turn.correctOptionId).toBe('o3');
       expect(turn.correctAnswer).toBe('روكستار');
     });
   });
@@ -1366,5 +1605,32 @@ describe('المرحلة gameplay', () => {
         }).isAssignedActor,
       ).toBe(true);
     });
+  });
+});
+
+/**
+ * المرحلة draws its question mid-challenge, after the launch named every
+ * Scope it could, so the drawn question carries its own Scope name.
+ */
+describe('المرحلة Scope badge', () => {
+  it('reads the Scope name off the open question', () => {
+    expect(
+      MARHALA_GAMEPLAY_PLUGIN.currentScopeName!(
+        {
+          questionJson: JSON.stringify({
+            contentItemId: 'q-1',
+            scopeId: 'scope-re',
+            scopeName: 'ريزدنت إيفل',
+          }),
+        },
+        {},
+      ),
+    ).toBe('ريزدنت إيفل');
+  });
+
+  it('names nothing without an open question', () => {
+    expect(
+      MARHALA_GAMEPLAY_PLUGIN.currentScopeName!({ questionJson: null }, {}),
+    ).toBeUndefined();
   });
 });

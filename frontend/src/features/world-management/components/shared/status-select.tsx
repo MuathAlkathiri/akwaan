@@ -28,7 +28,7 @@ export function StatusSelect({
 }: StatusSelectProps) {
   return (
     <div>
-      <label className="mb-2 block text-sm font-medium">{label}</label>
+      <label className="mb-2 block text-small font-medium">{label}</label>
       <Select
         value={value}
         onValueChange={(next: string) => onChange(next as WorldContentStatus)}
@@ -44,7 +44,7 @@ export function StatusSelect({
           ))}
         </SelectContent>
       </Select>
-      {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
+      {hint && <p className="mt-1 text-caption text-muted-foreground">{hint}</p>}
     </div>
   );
 }

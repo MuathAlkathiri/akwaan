@@ -2,7 +2,7 @@ import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createHash, randomBytes } from 'crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'fs/promises';
-import { extname, join } from 'path';
+import { extname, join, resolve } from 'path';
 import {
   DisabledMediaObjectStorage,
   MEDIA_OBJECT_STORAGE,
@@ -36,8 +36,8 @@ export interface SaveContentAddressedImageOptions {
    * the delete guard protects, so a stored shared file can never be deleted.
    */
   filenamePrefix: ContentAddressedPrefix;
-  extension: '.jpg' | '.png' | '.webp';
-  mimetype: 'image/jpeg' | 'image/png' | 'image/webp';
+  extension: '.jpg' | '.png' | '.webp' | '.mp3' | '.wav';
+  mimetype: 'image/jpeg' | 'image/png' | 'image/webp' | 'audio/mpeg' | 'audio/wav';
   /**
    * Refuse to store when the object-storage mirror is off. A host with an
    * ephemeral disk would otherwise hand back a URL that dies on restart.
@@ -86,11 +86,32 @@ export type ContentAddressedPrefix =
  * extension — so no legacy timestamped or UUID name can satisfy it.
  */
 const CONTENT_ADDRESSED_FILENAME = new RegExp(
-  `(^|[\\\\/])(${CONTENT_ADDRESSED_PREFIXES.join('|')})-[0-9a-f]{64}\\.(jpg|png|webp)$`,
+  `(^|[\\\\/])(${CONTENT_ADDRESSED_PREFIXES.join('|')})-[0-9a-f]{64}\\.(jpg|png|webp|mp3|wav)$`,
 );
 
-export const isContentAddressedImagePath = (path: string): boolean =>
+export const isContentAddressedMediaPath = (path: string): boolean =>
   CONTENT_ADDRESSED_FILENAME.test(path);
+
+/** Kept for callers compiled against the former image-only helper. */
+export const isContentAddressedImagePath = isContentAddressedMediaPath;
+
+/** The content type of a stored asset, by the extension it was saved under. */
+const STORED_MIMETYPES: Record<string, string> = {
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+  '.mp3': 'audio/mpeg',
+  '.m4a': 'audio/mp4',
+  '.wav': 'audio/wav',
+  '.ogg': 'audio/ogg',
+  '.webm': 'audio/webm',
+};
+
+const mimetypeOf = (relativePath: string): string =>
+  STORED_MIMETYPES[extname(relativePath).toLowerCase()] ??
+  'application/octet-stream';
 
 @Injectable()
 export class LocalImageStorageService {
@@ -108,6 +129,15 @@ export class LocalImageStorageService {
     'image/webp',
   ];
 
+  private static readonly MAX_AUDIO_SIZE_BYTES = 10 * 1024 * 1024;
+  private static readonly AUDIO_MIME_BY_EXTENSION: Record<string, string[]> = {
+    '.mp3': ['audio/mpeg', 'audio/mp3'],
+    '.m4a': ['audio/mp4', 'audio/x-m4a', 'audio/m4a', 'audio/aac'],
+    '.wav': ['audio/wav', 'audio/x-wav', 'audio/wave', 'audio/vnd.wave'],
+    '.ogg': ['audio/ogg', 'application/ogg'],
+    '.webm': ['audio/webm', 'video/webm'],
+  };
+
   constructor(
     private readonly configService: ConfigService,
     // Nest always injects this; the default only serves direct construction in
@@ -121,7 +151,26 @@ export class LocalImageStorageService {
     options: SaveLocalImageOptions,
   ): Promise<StoredLocalImage> {
     this.validate(file);
+    return this.store(file, options);
+  }
 
+  /**
+   * A short reference clip for an audio question (e.g. «تقليد الصوت»). Stored
+   * and mirrored exactly like an image, so its `/uploads/...` URL resolves the
+   * same way for players and for the server-side judge.
+   */
+  async saveAudio(
+    file: UploadedImageFile,
+    options: SaveLocalImageOptions,
+  ): Promise<StoredLocalImage> {
+    this.validateAudio(file);
+    return this.store(file, options);
+  }
+
+  private async store(
+    file: UploadedImageFile,
+    options: SaveLocalImageOptions,
+  ): Promise<StoredLocalImage> {
     const uploadsRoot = this.getUploadsRoot();
     const relativeDir = join(...options.directory);
     const absoluteDir = join(uploadsRoot, relativeDir);
@@ -267,7 +316,7 @@ export class LocalImageStorageService {
   async delete(file?: Pick<StoredLocalImage, 'path'>): Promise<void> {
     if (!file?.path) return;
     // Shared, content-addressed files outlive any one record that uses them.
-    if (isContentAddressedImagePath(file.path)) return;
+    if (isContentAddressedMediaPath(file.path)) return;
 
     const uploadsRoot = this.getUploadsRoot();
     const relativePath = file.path.replace(/^\/?uploads[\\/]/, '');
@@ -275,6 +324,22 @@ export class LocalImageStorageService {
 
     await rm(absolutePath, { force: true }).catch(() => undefined);
     await this.objectStorage.remove(relativePath);
+  }
+
+  validateAudio(file: UploadedImageFile): void {
+    const extension = extname(file.originalname).toLowerCase();
+    const allowed = LocalImageStorageService.AUDIO_MIME_BY_EXTENSION[extension];
+    if (!allowed) {
+      throw new BadRequestException(
+        'Audio must be an mp3, m4a, wav, ogg, or webm file',
+      );
+    }
+    if (!allowed.includes(file.mimetype)) {
+      throw new BadRequestException('Audio file type does not match its extension');
+    }
+    if (file.size > LocalImageStorageService.MAX_AUDIO_SIZE_BYTES) {
+      throw new BadRequestException('Audio must be 10MB or smaller');
+    }
   }
 
   validate(file: UploadedImageFile): void {
@@ -293,6 +358,49 @@ export class LocalImageStorageService {
     if (file.size > LocalImageStorageService.MAX_FILE_SIZE_BYTES) {
       throw new BadRequestException('Banner image must be 5MB or smaller');
     }
+  }
+
+  /**
+   * The bytes of an asset this service stored, found by its public `url`.
+   *
+   * Needed because a drawing cannot reference a picture by address. A
+   * rasteriser resolves no network and no relative path: an
+   * `<image href="https://…">` or `<image href="/uploads/…">` rasterises to
+   * nothing at all, silently, with no error raised — so a composed board
+   * built from URLs renders blank where its pictures should be. Only bytes
+   * inlined into the drawing come out visible.
+   *
+   * This instance's disk first, then the bucket. A picture ingested on one
+   * machine — an import run from a laptop, or a previous deploy of this
+   * service — is not on the disk serving the request, so the bucket is what
+   * makes the bytes reachable at all. Null when neither holds it; the caller
+   * decides whether a missing picture leaves the drawing in its no-picture
+   * form or fails the composition.
+   */
+  async readByUrl(
+    url: string,
+  ): Promise<{ bytes: Buffer; mimetype: string } | null> {
+    const trimmed = (url ?? '').trim();
+    if (!trimmed.startsWith('/uploads/')) return null;
+    const relative = trimmed.slice('/uploads/'.length);
+    // No traversal, no absolute escape: every segment is a plain name.
+    if (
+      !relative ||
+      relative.split('/').some((segment) => !/^[A-Za-z0-9._-]+$/.test(segment))
+    ) {
+      return null;
+    }
+    const root = this.getUploadsRoot();
+    const absolute = join(root, ...relative.split('/'));
+    // Belt and braces: the segment test already forbids "..", and this
+    // confirms the resolved path never leaves the uploads root.
+    if (!resolve(absolute).startsWith(resolve(root))) return null;
+    const bytes = await readFile(absolute).catch(() => null);
+    if (bytes?.length) return { bytes, mimetype: mimetypeOf(relative) };
+    if (!this.objectStorage.enabled) return null;
+    const mirrored = await this.objectStorage.get(relative);
+    if (!mirrored?.bytes?.length) return null;
+    return { bytes: mirrored.bytes, mimetype: mimetypeOf(relative) };
   }
 
   private getUploadsRoot(): string {

@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { RyoGameplayPanel } from "@/features/live-game-session/components/ryo-gameplay-panel";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
+import { QuestionRevealLayer } from "@/features/live-game-session/match/components/question-reveal-layer";
 import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model";
 
 vi.mock(
@@ -123,7 +124,10 @@ describe("اقرأ خصمك phone controller", () => {
   it("uses the compact controller without shared-screen lock spectacle", () => {
     renderPhone();
     expect(screen.getByTestId("ryo-phone-controller")).toBeInTheDocument();
-    expect(screen.getByTestId("challenge-frame").innerHTML).toContain("px-4");
+    expect(screen.getByTestId("challenge-frame")).toHaveAttribute(
+      "data-frame-surface",
+      "phone",
+    );
     expect(screen.getByText(ITEM.prompt.ar)).toBeInTheDocument();
     expect(screen.queryByTestId("ryo-lock-indicators")).toBeNull();
     expect(screen.queryByText("اقرأ خصمك")).toBeNull();
@@ -195,10 +199,12 @@ describe("اقرأ خصمك phone controller", () => {
     expect(screen.getByText("جارٍ تثبيت اختيارك…")).toBeInTheDocument();
   });
 
-  it("gives teammates and spectators no participant-owned controls", () => {
+  it("shows teammates the holder's controls locked, and spectators none", () => {
     const { rerender } = renderPhone(runtimeWith({ assigned: false }));
-    expect(screen.queryByTestId("ryo-phone-answer-controls")).toBeNull();
-    expect(screen.getByText(/لاعب ألفا هو صاحب القرار/)).toBeInTheDocument();
+    const watch = screen.getByTestId("ryo-phone-watching");
+    expect(watch).toHaveAttribute("data-watch-only", "true");
+    expect(watch).toHaveTextContent("لاعب ألفا");
+    expect(screen.getByTestId("ryo-phone-answer-controls")).toBeInTheDocument();
     rerender(
       <LiveSessionContext.Provider value={context()}>
         <MobileGameplayShell participantId="p-answerer">
@@ -218,21 +224,41 @@ describe("اقرأ خصمك phone controller", () => {
     );
     expect(document.body).not.toHaveTextContent("eight");
     expect(document.body).not.toHaveTextContent("steal");
+    const resolved = runtimeWith({
+      role: "opposing",
+      outcome: { correct: false, decision: "steal", failedSteal: true },
+    });
+    // The item record the server appends when the outcome lands, which is
+    // what the shared reveal card reads.
+    resolved.modeState.resultsJson = JSON.stringify([
+      {
+        itemIndex: 0,
+        selectedAnswer: "تسعة",
+        correctAnswer: "ثمانية",
+        correct: false,
+        decision: "steal",
+        answeringTeamId: "team-a",
+        opposingTeamId: "team-b",
+        scoreEventJson: JSON.stringify({
+          teamId: "team-b",
+          delta: 1,
+          createdAt: "2026-09-05T12:00:00.000Z",
+        }),
+      },
+    ]);
     rerender(
       <LiveSessionContext.Provider value={context()}>
         <MobileGameplayShell participantId="p-answerer">
-          <RyoGameplayPanel
-            runtime={runtimeWith({
-              role: "opposing",
-              outcome: { correct: false, decision: "steal", failedSteal: true },
-            })}
-          />
+          <RyoGameplayPanel runtime={resolved} />
+          <QuestionRevealLayer runtime={resolved} />
         </MobileGameplayShell>
       </LiveSessionContext.Provider>,
     );
-    expect(screen.getByTestId("ryo-phone-reveal")).toHaveTextContent(
-      "إجابة غير صحيحة",
-    );
+    // The answer's verdict is the shared reveal card; the phone keeps the read.
+    const reveal = screen.getByTestId("question-reveal");
+    expect(reveal).toHaveAttribute("data-verdict", "wrong");
+    expect(reveal).toHaveTextContent("ثمانية");
+    expect(screen.getByTestId("ryo-phone-reveal-read")).toBeInTheDocument();
     expect(screen.queryByTestId("ryo-phone-decision-controls")).toBeNull();
   });
 
@@ -302,5 +328,31 @@ describe("اقرأ خصمك phone controller", () => {
     expect(screen.getByTestId("ryo-phone-between-items")).toBeInTheDocument();
     expect(screen.queryByTestId("ryo-phone-answer-controls")).toBeNull();
     expect(document.body).not.toHaveTextContent("steal");
+  });
+});
+
+describe("اقرأ خصمك on the phone, with its Scope", () => {
+  it("stamps the question's Scope on the card", () => {
+    renderPhone({
+      ...runtimeWith(),
+      scope: { name: "دوري أبطال أوروبا" },
+    } as GameplayRuntimeSnapshot);
+
+    expect(
+      within(screen.getByTestId("challenge-frame")).getByTestId("scope-tab"),
+    ).toHaveTextContent("دوري أبطال أوروبا");
+  });
+
+  it("draws no tab on the closing card, nor for an older session", () => {
+    renderPhone({
+      ...runtimeWith({ item: null, phase: "completed", itemIndex: 2 }),
+      scope: { name: "دوري أبطال أوروبا" },
+    } as GameplayRuntimeSnapshot);
+    expect(screen.queryByTestId("scope-tab")).toBeNull();
+  });
+
+  it("draws no tab when the runtime names no Scope", () => {
+    renderPhone();
+    expect(screen.queryByTestId("scope-tab")).toBeNull();
   });
 });

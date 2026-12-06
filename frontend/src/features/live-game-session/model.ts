@@ -75,6 +75,11 @@ export interface LiveSessionSnapshot {
   };
   gameplay?: GameplayRuntimeSnapshot;
   match?: LiveSessionMatchSnapshot;
+  /**
+   * The game the host opened after this one. A phone that sees it moves itself
+   * across (`followNextLiveSession`) instead of scanning a new code.
+   */
+  nextSessionId?: string;
   result?: {
     reason: string;
     winnerTeamId?: string;
@@ -105,6 +110,16 @@ export interface GameplayRuntimeSnapshot {
    * shared verdict control simply does not appear there.
    */
   currentContentItemId?: string;
+  /**
+   * The Scope the question on screen was drawn from — its public name only.
+   *
+   * A question reads differently by Scope: «مين فاز بنهائي 2014؟» has one answer
+   * in أبطال أوروبا and another in كأس العالم, and the player is looking at a
+   * sentence on its own. The challenge card stamps this on its top edge
+   * (`ScopeTab`). Absent for an older session, or a challenge whose round is not
+   * one Scope's question: the tab is then not drawn at all.
+   */
+  scope?: { name: string } | null;
   runtimeId: string;
   sessionId: string;
   status:

@@ -10,12 +10,14 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import { runtimeScopeName } from "../match/components/scope-tab";
 import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useMobileSurface } from "../match/components/mobile-gameplay-shell";
 import { authoredText, type AuthoredText } from "../authored-text";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
 import type { GameplayRuntimeSnapshot } from "../model";
+import { WatchOnly } from "./watch-only";
 
 interface OneClueItem {
   id: string;
@@ -83,6 +85,13 @@ export function OneClueGameplayPanel({
     !revealed &&
     runtime.availableActions.includes("mode:submit-one-clue-answer") &&
     connection === "connected";
+  // A teammate of the holder sees the holder's own answer box, locked.
+  const watching =
+    state.isAssignedActor !== true &&
+    state.ownAnswerLocked !== true &&
+    !eliminated.includes(actorTeamId) &&
+    !revealed &&
+    runtime.availableActions.includes("mode:submit-one-clue-answer");
   const nameOf = (id: string) =>
     snapshot?.participants.find((person) => person.id === id)?.displayName ??
     "لاعب الفريق";
@@ -123,14 +132,18 @@ export function OneClueGameplayPanel({
 
   return (
     <ChallengeFrame
+      scope={runtimeScopeName(runtime)}
       {...(phone ? {} : { eyebrow: "بدليل واحد" })}
       title={`السؤال ${itemIndex + 1} من 3`}
       progressValue={(itemIndex / 3) * 100}
       compact={phone}
       aside={
         !revealed ? (
-          <div className="flex gap-2">
-            <Badge variant="secondary" className="font-black">
+          <div className="flex items-center gap-3">
+            <Badge
+              variant="secondary"
+              className="font-black lg:px-3 lg:py-1 lg:text-lead"
+            >
               {Number(state.currentClueValue ?? 5)} نقاط
             </Badge>
             {remainingMs !== undefined && (
@@ -139,7 +152,7 @@ export function OneClueGameplayPanel({
           </div>
         ) : null
       }
-      className={phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto max-w-4xl"}
+      className={phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto w-full max-w-6xl"}
     >
       <div
         className={
@@ -150,8 +163,8 @@ export function OneClueGameplayPanel({
         <h2
           className={
             phone
-              ? "text-center text-base font-black leading-snug text-foreground"
-              : "text-center text-[2rem] font-black leading-snug text-foreground sm:text-[2.5rem]"
+              ? "text-center text-body font-black leading-heading text-foreground"
+              : "text-center text-display font-black leading-heading text-foreground"
           }
         >
           <BidiText>
@@ -173,17 +186,14 @@ export function OneClueGameplayPanel({
                 key={clue.order}
                 className={
                   phone
-                    ? "akwaan-rise rounded-[var(--radius)] border border-border bg-card px-3 py-2 text-sm font-bold"
-                    : "akwaan-rise rounded-[var(--radius)] border border-border bg-card p-4 text-lg font-bold"
+                    ? "akwaan-rise rounded-[var(--radius)] border border-border bg-card px-3 py-2 text-small font-bold"
+                    : "akwaan-rise rounded-[var(--radius)] border border-border bg-card p-4 text-lead font-bold"
                 }
               >
-                <span
-                  className={
-                    phone
-                      ? "ms-2 text-xs text-muted-foreground"
-                      : "ms-2 text-sm text-muted-foreground"
-                  }
-                >
+                {/* The label comes first in reading order, so its gap goes
+                  after it: `me-2`. `ms-2` put it on the outer edge and ran the
+                  label into the clue («الدليل 1ولد…»). */}
+                <span className="me-2 text-small text-muted-foreground">
                   الدليل {clue.order}
                 </span>
                 {authoredText(clue.text)}
@@ -208,7 +218,7 @@ export function OneClueGameplayPanel({
                   <p className={cn("font-black", identity.text)}>
                     {teamName(teamId)}
                   </p>
-                  <p className="mt-1 text-sm font-bold text-muted-foreground">
+                  <p className="mt-1 text-small font-bold text-muted-foreground">
                     {eliminated.includes(teamId)
                       ? "إجابة غير صحيحة — خرجتم من هذا السؤال"
                       : submitted[teamId]
@@ -221,8 +231,13 @@ export function OneClueGameplayPanel({
           </div>
         )}
 
-        {canAnswer &&
-          (phone ? (
+        {(canAnswer || watching) && (
+          <WatchOnly
+            when={watching}
+            holderName={nameOf(assigned[actorTeamId] ?? "")}
+            testId="one-clue-phone-watching"
+          >
+          {phone ? (
             <div className="shrink-0" data-testid="one-clue-answer-controls">
               <Input
                 autoComplete="off"
@@ -230,7 +245,7 @@ export function OneClueGameplayPanel({
                 onChange={(event) => setAnswer(event.target.value)}
                 placeholder="اكتب إجابة فريقك"
                 data-testid="one-clue-answer-input"
-                className="h-14 rounded-[var(--radius)] border-2 text-center text-lg font-black focus-visible:border-brand-gold"
+                className="h-14 rounded-[var(--radius)] border-2 text-center text-lead font-black focus-visible:border-brand-gold"
                 onKeyDown={(event) => {
                   if (event.key === "Enter") lockAnswer();
                 }}
@@ -241,7 +256,7 @@ export function OneClueGameplayPanel({
                   disabled={sending || !answer.trim()}
                   onClick={lockAnswer}
                   data-testid="one-clue-submit"
-                  className="h-14 w-full text-base font-black"
+                  className="h-14 w-full text-body font-black"
                 >
                   {sending ? "جارٍ التثبيت…" : "قفل الإجابة"}
                 </Button>
@@ -269,9 +284,11 @@ export function OneClueGameplayPanel({
                 قفل الإجابة
               </Button>
             </div>
-          ))}
+          )}
+          </WatchOnly>
+        )}
 
-        {!revealed && actorTeamId && !canAnswer && (
+        {!revealed && actorTeamId && !canAnswer && !watching && (
           <div
             className={
               phone
@@ -291,7 +308,7 @@ export function OneClueGameplayPanel({
             <p
               className={
                 phone
-                  ? "text-base font-black text-foreground"
+                  ? "text-body font-black text-foreground"
                   : "rounded-[var(--radius)] bg-muted p-4 text-center font-bold text-muted-foreground"
               }
             >
@@ -304,7 +321,7 @@ export function OneClueGameplayPanel({
                   : `${nameOf(assigned[actorTeamId])} يثبت إجابة الفريق`}
             </p>
             {phone && state.ownAnswerLocked === true && (
-              <p className="text-sm font-bold text-muted-foreground">
+              <p className="text-small font-bold text-muted-foreground">
                 ننتظر بقية الفرق…
               </p>
             )}
@@ -316,18 +333,18 @@ export function OneClueGameplayPanel({
             className="akwaan-rise flex flex-1 flex-col items-center justify-center gap-2 text-center"
             data-testid="one-clue-phone-reveal"
           >
-            <p className="text-xs font-black text-muted-foreground">
+            <p className="text-small font-black text-muted-foreground">
               الإجابة الصحيحة
             </p>
-            <p className="text-3xl font-black text-foreground">
+            <p className="text-h2 font-black text-foreground">
               {result.correctAnswer}
             </p>
             {actorTeamId && (
-              <p className="akwaan-numeral text-lg font-black text-brand-gold">
+              <p className="akwaan-numeral text-lead font-black text-brand-gold">
                 +{result.points[actorTeamId] ?? 0}
               </p>
             )}
-            <p className="text-sm font-bold text-muted-foreground">
+            <p className="text-small font-bold text-muted-foreground">
               التفاصيل على الشاشة.
             </p>
           </section>
@@ -336,8 +353,8 @@ export function OneClueGameplayPanel({
         {result && !phone && (
           <section className="akwaan-rise space-y-4 text-center">
             <div className="rounded-[var(--radius)] bg-primary p-5 text-primary-foreground">
-              <p className="text-sm font-bold opacity-80">الإجابة الصحيحة</p>
-              <p className="text-3xl font-black">{result.correctAnswer}</p>
+              <p className="text-small font-bold opacity-80">الإجابة الصحيحة</p>
+              <p className="text-h2 font-black">{result.correctAnswer}</p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               {teams.map((teamId) => (
@@ -346,10 +363,10 @@ export function OneClueGameplayPanel({
                   className="rounded-[var(--radius)] border p-4"
                 >
                   <p className="font-black">{teamName(teamId)}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">
+                  <p className="mt-1 text-small text-muted-foreground">
                     {result.answers[teamId] ?? "لم يثبت إجابة"}
                   </p>
-                  <p className="akwaan-numeral mt-2 text-2xl font-black">
+                  <p className="akwaan-numeral mt-2 text-h3 font-black">
                     +{result.points[teamId] ?? 0}
                   </p>
                 </div>
@@ -369,7 +386,7 @@ export function OneClueGameplayPanel({
                 {itemIndex === 2 ? "عرض نتيجة التحدي" : "السؤال التالي"}
               </Button>
             ) : (
-              <p className="text-sm font-bold text-muted-foreground">
+              <p className="text-small font-bold text-muted-foreground">
                 بانتظار المضيف للمتابعة…
               </p>
             )}

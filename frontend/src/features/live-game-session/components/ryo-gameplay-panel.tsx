@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { HelpCircle, Lock, Swords, Unlock } from "lucide-react";
+import { HelpCircle, Lock, Swords } from "lucide-react";
+import { TeamStatusCard } from "../match/components/team-status-card";
 import { ChallengeFrame } from "../match/components/challenge-frame";
+import { runtimeScopeName } from "../match/components/scope-tab";
 import { ChallengeCountdown } from "../match/components/challenge-countdown";
 import type { CountdownThresholds } from "../match/components/countdown-urgency";
 import { AnswerOption } from "../match/components/answer-option";
@@ -10,7 +12,6 @@ import { MobileActionArea } from "../match/components/mobile-action-area";
 import { useMobileSurface } from "../match/components/mobile-gameplay-shell";
 import { teamIdentityOf, type TeamIdentity } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
-import { useAnswerCue } from "../match/components/answer-cue";
 import { PlayerCharacterIcon } from "./player-characters";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { AkwaanLoader } from "@/components/akwaan/akwaan-loader";
@@ -27,6 +28,7 @@ import type { GameplayRuntimeSnapshot } from "../model";
 import { MarhalaQuestionAudio } from "./marhala-screen";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { useRyoAudioReplay } from "../hooks/use-ryo-audio-replay";
+import { WatchOnly } from "./watch-only";
 
 /**
  * «إعادة المقطع» — one control, rendered on whichever surface the actor holds.
@@ -69,10 +71,10 @@ function RyoPresentationFailure({
       role="status"
       data-testid="ryo-presentation-failure"
     >
-      <p className="text-lg font-black text-foreground">
+      <p className="text-lead font-black text-foreground">
         {blocked ? "الصوت متوقف في المتصفح" : "تعذّر تحميل المقطع الصوتي"}
       </p>
-      <p className="text-sm font-bold text-muted-foreground">
+      <p className="text-small font-bold text-muted-foreground">
         {blocked
           ? "اضغط لتفعيل الصوت قبل بدء السؤال"
           : "لم يبدأ وقت السؤال — الفريقان لم يخسرا شيئاً"}
@@ -174,11 +176,6 @@ function parseItem(value: unknown): RyoItem | undefined {
   } catch {
     return undefined;
   }
-}
-
-/** The item a cue belongs to, so the next item's verdict is a new sound. */
-function itemIndexForCue(runtime: GameplayRuntimeSnapshot): number {
-  return Number(runtime.modeState.currentItemIndex ?? 0);
 }
 
 export function RyoGameplayPanel({
@@ -461,11 +458,6 @@ export function RyoGameplayPanel({
     !alreadySubmitted &&
     connection === "connected";
   const phone = useMobileSurface();
-  // The reveal is where اقرأ خصمك pays off, so it is where the room hears it.
-  useAnswerCue(
-    interaction?.outcome?.payload.correct as boolean | undefined,
-    `ryo-${itemIndexForCue(runtime)}`,
-  );
   const deciderName = (participantId: unknown) =>
     snapshot?.participants.find((person) => person.id === participantId)
       ?.displayName ?? "";
@@ -555,7 +547,9 @@ export function RyoGameplayPanel({
         progressValue={
           ((runtime.presentationSurface?.itemOrdinal ?? 1) - 1) * (100 / 3)
         }
-        className={phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto max-w-3xl"}
+        className={
+          phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto w-full max-w-6xl"
+        }
       >
         <div
           className="grid place-items-center gap-4 py-16"
@@ -627,17 +621,32 @@ export function RyoGameplayPanel({
 
   return (
     <ChallengeFrame
-      eyebrow="اقرأ خصمك"
-      title={`السؤال ${Math.min(3, itemIndex + 1)} من 3`}
-      progressValue={(Math.min(3, itemIndex) / 3) * 100}
-      className="mx-auto max-w-3xl"
+      // The navy strip above names the challenge and the question opens the
+      // body, so the card adds no heading of its own.
+      progressLabel={`السؤال ${Math.min(3, itemIndex + 1)} من 3`}
+      // «اقرأ خصمك» is the challenge every World shares, and its questions are
+      // the ones most often ambiguous without their Scope.
+      {...(item ? { scope: runtimeScopeName(runtime) } : {})}
+      aside={
+        // In a ~10-second blind window the clock is the only tension driver in
+        // the mechanic: it takes the side of the card, the same round face as
+        // every other challenge.
+        item && remainingMs !== undefined ? (
+          <ChallengeCountdown
+            remainingMs={remainingMs}
+            // A ten-second blind window: warn in its second half.
+            thresholds={RYO_BLIND_WINDOW_THRESHOLDS}
+            sound={item.media?.type !== "audio"}
+          />
+        ) : null
+      }
     >
       <div className="space-y-5">
         {/* Both sides' lock state, one indicator each, both visible to both teams.
             That a team has committed is public; what it chose is not — the drama of
             this mechanic is watching your opponent lock in before you do. */}
         <div
-          className="grid gap-2 text-sm sm:grid-cols-2"
+          className="flex flex-col gap-5 sm:flex-row"
           data-testid="ryo-lock-indicators"
         >
           <TeamLockIndicator
@@ -656,11 +665,11 @@ export function RyoGameplayPanel({
           />
         </div>
         {item ? (
-          <section className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
+          <section className="flex flex-col items-start gap-5">
             {item.media?.type === "image" && item.media.url && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={item.media.url}
+                src={getMediaUrl(item.media.url)}
                 alt={authoredText(item.media.altText, "صورة السؤال")}
                 className="mx-auto max-h-52 rounded-[var(--radius)] object-contain"
               />
@@ -687,21 +696,9 @@ export function RyoGameplayPanel({
             )}
             {/* The question is the largest thing on screen, at a size that reads
                 from three metres on a television. */}
-            <h2 className="text-[2rem] font-black leading-snug text-foreground sm:text-[2.5rem]">
+            <h2 className="font-display text-display font-extrabold leading-heading text-[hsl(var(--brand-navy))]">
               <BidiText>{authoredText(item.prompt)}</BidiText>
             </h2>
-
-            {/* Second-largest, immediately after it: in a ~10-second blind window
-                the clock is the only tension driver in the mechanic. */}
-            {remainingMs !== undefined && (
-              <ChallengeCountdown
-                remainingMs={remainingMs}
-                variant="prominent"
-                // A ten-second blind window: warn in its second half.
-                thresholds={RYO_BLIND_WINDOW_THRESHOLDS}
-                sound={item.media?.type !== "audio"}
-              />
-            )}
 
             {role === "answering" &&
               canSubmit &&
@@ -787,13 +784,13 @@ export function RyoGameplayPanel({
                     }}
                   >
                     <Icon className="size-6" aria-hidden />
-                    <span className="text-base font-black leading-tight">
+                    <span className="text-body font-black leading-heading">
                       {label}
                     </span>
                     {/* Static instructional copy: what this choice means, before
                         the tap. Secondary in weight, still readable on a phone, and
                         it says nothing about the other side's private choice. */}
-                    <span className="text-xs font-medium leading-snug text-muted-foreground">
+                    <span className="text-small font-medium leading-heading text-muted-foreground">
                       {description}
                     </span>
                   </Button>
@@ -830,76 +827,42 @@ export function RyoGameplayPanel({
            */
           <div
             data-testid="ryo-reveal"
-            data-outcome={
-              interaction.outcome.payload.correct ? "correct" : "wrong"
-            }
             className="akwaan-rise rounded-[var(--radius)] border-2 border-border bg-card p-5"
             role="status"
           >
-            {/* Two halves, side by side and equal in weight: اقرأ خصمك resolves
-                the answer and the read simultaneously, and the old full-bleed
-                green/red surface said the round went well or badly by the
-                answer alone — which after the symmetric payoff is no longer
-                true. A wrong answer can be the deciding team's point. So the
-                verdict stays on each half, and the score is left to the
-                scoreboard, which is the only authority on it. */}
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="min-w-0 rounded-[var(--radius)] border-2 border-border p-4">
-                <p className="text-xs font-black text-muted-foreground">
-                  الإجابة
-                </p>
-                <p className="mt-1 break-words text-xl font-black text-foreground [overflow-wrap:anywhere]">
-                  {String(
-                    interaction.outcome.payload.selectedAnswer ?? "",
-                  ).trim() || "ما تم إرسال إجابة"}
-                </p>
+            {/* Only the read stays here. The answer and its verdict are the
+                shared reveal card over the stage, which every mechanic uses;
+                the read is what is particular to اقرأ خصمك, and after the
+                symmetric payoff a wrong answer can still be the deciding
+                team's point, so the read keeps its own verdict. The score is
+                left to the scoreboard, which is the only authority on it. */}
+            <div className="min-w-0 rounded-[var(--radius)] border-2 border-border p-4">
+              <p className="text-small font-black text-muted-foreground">
+                قراءة الخصم
+              </p>
+              <p className="mt-1 text-h3 font-black text-foreground">
+                {ryoDecisionRevealLabel(
+                  String(interaction.outcome.payload.decision),
+                )}
+              </p>
+              {/* The server says whether the read matched; this screen never
+                    works it out, so it cannot drift from the payoff. */}
+              {typeof interaction.outcome.payload.readMatchedOutcome ===
+                "boolean" && (
                 <p
+                  data-testid="ryo-reveal-read-verdict"
                   className={cn(
-                    "mt-3 rounded-[var(--radius)] border-2 px-3 py-2 text-base font-black",
-                    interaction.outcome.payload.correct
-                      ? "border-[hsl(var(--sem-success))] text-[hsl(var(--sem-success))]"
-                      : "border-[hsl(var(--sem-error))] text-[hsl(var(--sem-error))]",
+                    "mt-3 rounded-[var(--radius)] border-2 px-3 py-2 text-body font-black",
+                    interaction.outcome.payload.readMatchedOutcome
+                      ? "border-brand-navy bg-sem-success text-sem-reveal-foreground"
+                      : "border-brand-navy bg-sem-error text-sem-reveal-foreground",
                   )}
                 >
-                  {interaction.outcome.payload.correct
-                    ? "إجابة صحيحة"
-                    : "إجابة غير صحيحة"}
+                  {interaction.outcome.payload.readMatchedOutcome
+                    ? "قراءة صحيحة"
+                    : "قراءة خاطئة"}
                 </p>
-                {!interaction.outcome.payload.correct && (
-                  <p className="mt-2 break-words text-sm font-bold text-muted-foreground [overflow-wrap:anywhere]">
-                    الصحيح:{" "}
-                    {String(interaction.outcome.payload.correctAnswer ?? "")}
-                  </p>
-                )}
-              </div>
-              <div className="min-w-0 rounded-[var(--radius)] border-2 border-border p-4">
-                <p className="text-xs font-black text-muted-foreground">
-                  قراءة الخصم
-                </p>
-                <p className="mt-1 text-xl font-black text-foreground">
-                  {ryoDecisionRevealLabel(
-                    String(interaction.outcome.payload.decision),
-                  )}
-                </p>
-                {/* The server says whether the read matched; this screen never
-                    works it out, so it cannot drift from the payoff. */}
-                {typeof interaction.outcome.payload.readMatchedOutcome ===
-                  "boolean" && (
-                  <p
-                    data-testid="ryo-reveal-read-verdict"
-                    className={cn(
-                      "mt-3 rounded-[var(--radius)] border-2 px-3 py-2 text-base font-black",
-                      interaction.outcome.payload.readMatchedOutcome
-                        ? "border-[hsl(var(--sem-success))] text-[hsl(var(--sem-success))]"
-                        : "border-[hsl(var(--sem-error))] text-[hsl(var(--sem-error))]",
-                    )}
-                  >
-                    {interaction.outcome.payload.readMatchedOutcome
-                      ? "قراءة صحيحة"
-                      : "قراءة خاطئة"}
-                  </p>
-                )}
-              </div>
+              )}
             </div>
           </div>
         )}
@@ -955,6 +918,14 @@ function PhoneRyoController({
   showReplay: boolean;
   onReplay: () => void;
 }) {
+  // The holder's teammates see the holder's own controls, locked, until the
+  // team's choice is in (product decision 2026-12-04).
+  const watching =
+    !isAssignedActor &&
+    role !== "spectator" &&
+    !alreadySubmitted &&
+    runtime.availableActions.includes("submission:create");
+  const controls = canSubmit || watching;
   const completed = runtime.modeState.phase === "completed";
   const numericAnswerValid =
     number.trim().length > 0 && Number.isFinite(Number(number));
@@ -962,10 +933,10 @@ function PhoneRyoController({
   return (
     <ChallengeFrame
       compact
-      title={
-        completed ? "انتهى التحدي" : `السؤال ${Math.min(3, itemIndex + 1)} من 3`
-      }
-      progressValue={completed ? 100 : (Math.min(3, itemIndex) / 3) * 100}
+      {...(completed
+        ? { title: "انتهى التحدي" }
+        : { progressLabel: `السؤال ${Math.min(3, itemIndex + 1)} من 3` })}
+      {...(!completed && item ? { scope: runtimeScopeName(runtime) } : {})}
       aside={
         remainingMs !== undefined && !outcome ? (
           <ChallengeCountdown remainingMs={remainingMs} />
@@ -978,39 +949,18 @@ function PhoneRyoController({
         data-testid="ryo-phone-controller"
       >
         {outcome ? (
-          // The reveal is the point of the mechanic, so the phone shows both
-          // halves of it — what was answered and how it was read — with the
-          // player's own half first on whichever phone this is, and then the
-          // verdict that joins them.
+          // The answer and its verdict are the shared reveal card, the same on
+          // every mechanic; what stays on the phone is the read, which is the
+          // part particular to اقرأ خصمك.
           <section
             className="flex flex-1 flex-col gap-3"
             data-testid="ryo-phone-reveal"
           >
-            {(() => {
-              const answerCard = (
-                <PhoneRyoRevealCard
-                  key="answer"
-                  label={role === "answering" ? "جوابكم" : "جاوبوا"}
-                  headline={
-                    outcome.correct === true ? "إجابة صحيحة" : "إجابة غير صحيحة"
-                  }
-                  tone={outcome.correct === true ? "right" : "wrong"}
-                />
-              );
-              const readCard = (
-                <PhoneRyoRevealCard
-                  key="read"
-                  label={role === "opposing" ? "قراءتكم" : "قراءتهم فيكم"}
-                  headline={ryoDecisionRevealLabel(String(outcome.decision))}
-                />
-              );
-              // Your own half on top: the answering team reads its answer
-              // first, the deciding team reads its read first.
-              return role === "opposing"
-                ? [readCard, answerCard]
-                : [answerCard, readCard];
-            })()}
-            <p className="mt-auto text-sm font-bold text-muted-foreground">
+            <PhoneRyoRevealCard
+              label={role === "opposing" ? "قراءتكم" : "قراءتهم فيكم"}
+              headline={ryoDecisionRevealLabel(String(outcome.decision))}
+            />
+            <p className="mt-auto text-small font-bold text-muted-foreground">
               تابعوا النتيجة على الشاشة
             </p>
             {/* The verdict sits after the reveal, not beside the question:
@@ -1023,7 +973,7 @@ function PhoneRyoController({
           </PhoneRyoWaiting>
         ) : item ? (
           <>
-            <h2 className="flex shrink-0 items-center justify-center text-base font-black leading-relaxed text-foreground">
+            <h2 className="flex shrink-0 items-center justify-center text-body font-black leading-prose text-foreground">
               <BidiText>{authoredText(item.prompt)}</BidiText>
             </h2>
 
@@ -1043,153 +993,159 @@ function PhoneRyoController({
               </div>
             )}
 
-            {role === "answering" &&
-              canSubmit &&
-              item.answerMode === "multiple_choice" && (
-                <div
-                  className="flex min-h-0 flex-1 flex-col"
-                  data-testid="ryo-phone-answer-controls"
-                >
-                  {sending && (
-                    <p className="flex flex-1 items-center justify-center font-black text-muted-foreground">
-                      جارٍ تثبيت اختيارك…
-                    </p>
-                  )}
-                  <MobileActionArea className="grid grid-cols-1 sm:grid-cols-2">
-                    {item.options?.map((option) => (
-                      <AnswerOption
-                        key={option.id}
-                        disabled={sending}
-                        onClick={() =>
-                          submit({
-                            kind: "answer",
-                            mode: "multiple_choice",
-                            optionId: option.id,
-                          })
-                        }
-                      >
-                        <BidiText>{authoredText(option.label)}</BidiText>
-                      </AnswerOption>
-                    ))}
-                  </MobileActionArea>
-                </div>
-              )}
+            <WatchOnly
+              when={watching}
+              holderName={assignedName}
+              testId="ryo-phone-watching"
+            >
+              {role === "answering" &&
+                controls &&
+                item.answerMode === "multiple_choice" && (
+                  <div
+                    className="flex min-h-0 flex-1 flex-col"
+                    data-testid="ryo-phone-answer-controls"
+                  >
+                    {sending && (
+                      <p className="flex flex-1 items-center justify-center font-black text-muted-foreground">
+                        جارٍ تثبيت اختيارك…
+                      </p>
+                    )}
+                    <MobileActionArea className="grid grid-cols-1 sm:grid-cols-2">
+                      {item.options?.map((option) => (
+                        <AnswerOption
+                          key={option.id}
+                          disabled={sending}
+                          onClick={() =>
+                            submit({
+                              kind: "answer",
+                              mode: "multiple_choice",
+                              optionId: option.id,
+                            })
+                          }
+                        >
+                          <BidiText>{authoredText(option.label)}</BidiText>
+                        </AnswerOption>
+                      ))}
+                    </MobileActionArea>
+                  </div>
+                )}
 
-            {role === "answering" &&
-              canSubmit &&
-              item.answerMode === "closest" && (
-                <div
-                  className="flex min-h-0 flex-1 flex-col"
-                  data-testid="ryo-phone-answer-controls"
-                >
-                  <div className="flex flex-1 items-center">
-                    <Input
-                      dir="ltr"
-                      inputMode="decimal"
-                      enterKeyHint="send"
-                      value={number}
-                      onChange={(event) => setNumber(event.target.value)}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter" && numericAnswerValid) {
+              {role === "answering" &&
+                controls &&
+                item.answerMode === "closest" && (
+                  <div
+                    className="flex min-h-0 flex-1 flex-col"
+                    data-testid="ryo-phone-answer-controls"
+                  >
+                    <div className="flex flex-1 items-center">
+                      <Input
+                        dir="ltr"
+                        inputMode="decimal"
+                        enterKeyHint="send"
+                        value={number}
+                        onChange={(event) => setNumber(event.target.value)}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" && numericAnswerValid) {
+                            submit({
+                              kind: "answer",
+                              mode: "closest",
+                              value: Number(number),
+                            });
+                          }
+                        }}
+                        placeholder="اكتب تقديرك الرقمي"
+                        className="h-20 text-center text-h2 font-black"
+                        data-testid="ryo-phone-number"
+                      />
+                    </div>
+                    <MobileActionArea>
+                      <Button
+                        size="lg"
+                        disabled={!numericAnswerValid || sending}
+                        onClick={() =>
                           submit({
                             kind: "answer",
                             mode: "closest",
                             value: Number(number),
-                          });
+                          })
                         }
-                      }}
-                      placeholder="اكتب تقديرك الرقمي"
-                      className="h-20 text-center text-3xl font-black"
-                      data-testid="ryo-phone-number"
-                    />
+                        className="h-14 w-full font-black"
+                        data-testid="ryo-phone-number-submit"
+                      >
+                        {sending ? "جارٍ الإرسال…" : "إرسال الإجابة"}
+                      </Button>
+                    </MobileActionArea>
                   </div>
-                  <MobileActionArea>
-                    <Button
-                      size="lg"
-                      disabled={!numericAnswerValid || sending}
-                      onClick={() =>
-                        submit({
-                          kind: "answer",
-                          mode: "closest",
-                          value: Number(number),
-                        })
-                      }
-                      className="h-14 w-full font-black"
-                      data-testid="ryo-phone-number-submit"
-                    >
-                      {sending ? "جارٍ الإرسال…" : "إرسال الإجابة"}
-                    </Button>
-                  </MobileActionArea>
-                </div>
-              )}
-
-            {role === "opposing" && canSubmit && (
-              <section
-                className="flex min-h-0 flex-1 flex-col"
-                data-testid="ryo-phone-decision-controls"
-              >
-                {sending ? (
-                  <p className="flex flex-1 items-center justify-center text-sm font-bold text-muted-foreground">
-                    جارٍ تثبيت اختيارك…
-                  </p>
-                ) : (
-                  // The space between the question and the buttons used to hold
-                  // one grey line. The decision is a read of a person, so the
-                  // person goes here.
-                  <section
-                    data-testid="ryo-phone-read-panel"
-                    className="flex flex-1 flex-col justify-center gap-3 rounded-[var(--radius)] border-2 border-border bg-card p-4 text-center"
-                  >
-                    <p className="text-xs font-black text-muted-foreground">
-                      اللي يجاوب عنهم
-                    </p>
-                    {answererName ? (
-                      <div className="flex items-center justify-center gap-3">
-                        {answererAvatarKey && (
-                          <PlayerCharacterIcon
-                            characterKey={answererAvatarKey}
-                            size={44}
-                          />
-                        )}
-                        <span className="text-xl font-black text-foreground">
-                          {answererName}
-                        </span>
-                      </div>
-                    ) : (
-                      <p className="text-lg font-black text-foreground">
-                        الفريق الثاني
-                      </p>
-                    )}
-                    <p className="text-sm font-bold leading-relaxed text-muted-foreground">
-                      تظنونه يعرف الجواب؟ قراءتكم صح تكسبكم نقطة، وغلط تكلفكم
-                      وحدة.
-                    </p>
-                  </section>
                 )}
-                <MobileActionArea className="grid grid-cols-2">
-                  {DECISIONS.map(({ decision, label, description, Icon }) => (
-                    <Button
-                      key={decision}
-                      size="lg"
-                      variant="outline"
-                      data-decision={decision}
-                      disabled={sending}
-                      className="h-auto min-h-20 flex-col gap-1 whitespace-normal border-2 bg-card px-2 py-3 text-center font-black"
-                      onClick={() => {
-                        setMyDecision(decision);
-                        submit({ kind: "decision", decision });
-                      }}
+
+              {role === "opposing" && controls && (
+                <section
+                  className="flex min-h-0 flex-1 flex-col"
+                  data-testid="ryo-phone-decision-controls"
+                >
+                  {sending ? (
+                    <p className="flex flex-1 items-center justify-center text-small font-bold text-muted-foreground">
+                      جارٍ تثبيت اختيارك…
+                    </p>
+                  ) : (
+                    // The space between the question and the buttons used to hold
+                    // one grey line. The decision is a read of a person, so the
+                    // person goes here.
+                    <section
+                      data-testid="ryo-phone-read-panel"
+                      className="flex flex-1 flex-col items-center justify-center gap-2.5 rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender p-3 text-center"
                     >
-                      <Icon className="size-5" aria-hidden />
-                      <span>{label}</span>
-                      <span className="text-[0.65rem] font-medium leading-tight text-muted-foreground">
-                        {description}
-                      </span>
-                    </Button>
-                  ))}
-                </MobileActionArea>
-              </section>
-            )}
+                      <p className="text-small font-semibold text-brand-slate">
+                        اللي يجاوب عنهم
+                      </p>
+                      {answererName ? (
+                        <div className="flex items-center justify-center gap-3">
+                          {answererAvatarKey && (
+                            <PlayerCharacterIcon
+                              characterKey={answererAvatarKey}
+                              size={44}
+                            />
+                          )}
+                          <span className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
+                            {answererName}
+                          </span>
+                        </div>
+                      ) : (
+                        <p className="text-lead font-black text-foreground">
+                          الفريق الثاني
+                        </p>
+                      )}
+                      <p className="text-small leading-prose text-brand-slate">
+                        تظنونه يعرف الجواب؟ قراءتكم صح تكسبكم نقطة، وغلط تكلفكم
+                        وحدة.
+                      </p>
+                    </section>
+                  )}
+                  <MobileActionArea className="grid grid-cols-2 gap-2.5">
+                    {DECISIONS.map(({ decision, label, description }) => (
+                      <button
+                        key={decision}
+                        type="button"
+                        data-decision={decision}
+                        disabled={sending}
+                        className="flex min-h-[120px] flex-col items-center justify-center gap-1.5 rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-2 py-3 text-center text-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))] transition-transform duration-fast active:translate-x-[2px] active:translate-y-[2px] active:bg-[hsl(var(--brand-gold))] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:cursor-not-allowed disabled:opacity-55"
+                        onClick={() => {
+                          setMyDecision(decision);
+                          submit({ kind: "decision", decision });
+                        }}
+                      >
+                        <span className="font-display text-h3 font-extrabold">
+                          {label}
+                        </span>
+                        <span className="text-small leading-prose">
+                          {description}
+                        </span>
+                      </button>
+                    ))}
+                  </MobileActionArea>
+                </section>
+              )}
+            </WatchOnly>
 
             {alreadySubmitted && !sending && myDecision ? (
               // Waiting is a live moment, not an empty screen: the choice is
@@ -1202,27 +1158,27 @@ function PhoneRyoController({
               >
                 <div className="flex flex-col gap-2 rounded-[var(--radius)] border-2 border-border bg-card p-4">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-black text-muted-foreground">
+                    <span className="text-small font-black text-muted-foreground">
                       اختيارك
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[hsl(var(--sem-success))] px-2.5 py-1 text-xs font-black text-[hsl(var(--sem-success))]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-brand-navy bg-[hsl(var(--brand-gold))] px-2.5 py-1 text-small font-black text-foreground">
                       <Lock className="size-3.5" aria-hidden />
                       مقفول
                     </span>
                   </div>
-                  <p className="text-xl font-black text-foreground">
+                  <p className="text-h3 font-black text-foreground">
                     {ryoDecisionRevealLabel(myDecision)}
                   </p>
-                  <p className="text-xs font-bold text-muted-foreground">
+                  <p className="text-small font-bold text-muted-foreground">
                     ما عاد ينغيّر — ولا أحد يشوفه قبل الكشف.
                   </p>
                 </div>
-                <p className="text-sm font-bold text-muted-foreground">
+                <p className="text-small font-bold text-muted-foreground">
                   ننتظر الطرف الثاني…
                 </p>
               </section>
             ) : (
-              (alreadySubmitted || !canSubmit) && (
+              (alreadySubmitted || !controls) && (
                 <PhoneRyoWaiting testId="ryo-phone-waiting">
                   {alreadySubmitted
                     ? sending
@@ -1246,37 +1202,24 @@ function PhoneRyoController({
 }
 
 /**
- * One half of a phone reveal: what a side did, and the verdict on it.
+ * The read on a phone reveal: how the deciding side read the answer.
  *
- * `tone` is set only for the answer, which is right or wrong; the read's own
- * verdict belongs to the shared screen, which can show both sides at once.
+ * Its verdict belongs to the shared screen, which can show both sides at once.
  */
 function PhoneRyoRevealCard({
   label,
   headline,
-  tone,
 }: {
   label: string;
   headline: string;
-  tone?: "right" | "wrong";
 }) {
   return (
     <div
-      data-testid={`ryo-phone-reveal-${tone ? "answer" : "read"}`}
-      data-tone={tone}
-      className="flex flex-col gap-2 rounded-[var(--radius)] border-2 border-border bg-card p-4 text-center"
+      data-testid="ryo-phone-reveal-read"
+      className="flex flex-col gap-2 rounded-[18px] border-[3px] border-brand-navy bg-card p-4 text-center text-foreground"
     >
-      <p className="text-xs font-black text-muted-foreground">{label}</p>
-      <p
-        className={cn(
-          "text-xl font-black",
-          tone === "right" && "text-[hsl(var(--sem-success))]",
-          tone === "wrong" && "text-[hsl(var(--sem-error))]",
-          !tone && "text-foreground",
-        )}
-      >
-        {headline}
-      </p>
+      <p className="text-small font-black text-brand-slate">{label}</p>
+      <p className="text-h3 font-black">{headline}</p>
     </div>
   );
 }
@@ -1344,31 +1287,20 @@ function TeamLockIndicator({
   locked: boolean;
   testId: string;
 }) {
-  const Icon = locked ? Lock : Unlock;
   return (
-    <p
+    <TeamStatusCard
       data-testid={testId}
+      // Kept beside the shared `data-team-state`: this mechanic's tests and its
+      // explainer read the lock by this name.
       data-locked={locked ? "true" : "false"}
-      className={cn(
-        "flex items-center justify-between gap-2 rounded-[var(--radius)] border-2 p-3 font-bold transition-colors duration-base ease-akwaan",
-        identity.border,
-        // Locked fills with the team's own colour; still deciding stays a tint. An
-        // opacity step alone was too quiet to read across a room, and this is the
-        // moment the mechanic wants everyone to notice. Both states are the team's
-        // colour: committing is not a correct or an incorrect thing to have done.
-        locked ? identity.solid : cn(identity.surface, identity.text),
-      )}
-    >
-      <span className="min-w-0">
-        <span className="block text-[0.7rem] font-bold opacity-80">{role}</span>
-        <strong className="block truncate font-black">{teamName}</strong>
-      </span>
-      <span className="flex shrink-0 items-center gap-1.5 text-xs font-black">
-        <Icon className="size-4" aria-hidden />
-        {/* One verb for both sides: the answering team picks an answer and the
-            opposing team picks Steal or Trust, and "يقرر" only described the second. */}
-        {locked ? "اختار" : "يختار…"}
-      </span>
-    </p>
+      role={role}
+      name={teamName}
+      dotClass={identity.dot}
+      done={locked}
+      // One verb for both sides: the answering team picks an answer and the
+      // opposing team picks Steal or Trust.
+      doneLabel="ثبّتوا اختيارهم"
+      pendingLabel="يختارون…"
+    />
   );
 }

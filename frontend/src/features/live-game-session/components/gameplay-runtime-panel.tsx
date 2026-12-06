@@ -80,14 +80,14 @@ export function GameplayRuntimePanel() {
   return (
     <Card>
       <CardHeader className="flex-row items-center justify-between gap-3">
-        <CardTitle className="flex items-center gap-2 text-lg">
+        <CardTitle className="flex items-center gap-2 text-lead">
           <PlayCircle className="size-5" aria-hidden />
           Gameplay runtime
         </CardTitle>
         <Badge variant="outline">{runtime.status}</Badge>
       </CardHeader>
       <CardContent className="space-y-5">
-        <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-3 text-small sm:grid-cols-4">
           <div>
             <dt className="text-muted-foreground">Runtime revision</dt>
             <dd className="font-medium">{runtime.revision}</dd>
@@ -110,8 +110,8 @@ export function GameplayRuntimePanel() {
           </div>
         </dl>
         <div className="rounded-lg bg-muted p-4">
-          <p className="text-sm text-muted-foreground">Safe mode state</p>
-          <p className="mt-1 font-mono text-lg">
+          <p className="text-small text-muted-foreground">Safe mode state</p>
+          <p className="mt-1 font-mono text-lead">
             {String(round?.modeState.phase ?? runtime.modeState.phase)}
           </p>
         </div>
@@ -182,7 +182,7 @@ export function GameplayRuntimePanel() {
               <History className="size-4" aria-hidden />
               Recent transitions
             </h3>
-            <ol className="mt-2 space-y-1 text-sm text-muted-foreground">
+            <ol className="mt-2 space-y-1 text-small text-muted-foreground">
               {runtime.transitions.slice(-5).map((transition) => (
                 <li key={`${transition.revision}-${transition.type}`}>
                   r{transition.revision} · {transition.type}
@@ -215,7 +215,7 @@ function CreateRuntimeCard({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg">
+        <CardTitle className="flex items-center gap-2 text-lead">
           <Activity className="size-5" aria-hidden />
           Gameplay runtime
         </CardTitle>
@@ -228,7 +228,7 @@ function CreateRuntimeCard({
           Create gameplay runtime
         </Button>
         {create.error && (
-          <p role="alert" className="mt-3 text-sm text-destructive">
+          <p role="alert" className="mt-3 text-small text-foreground">
             Unable to create the gameplay runtime.
           </p>
         )}

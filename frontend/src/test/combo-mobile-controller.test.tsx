@@ -104,7 +104,10 @@ describe("الكومبو phone controller", () => {
   it("uses the compact frame, one concise question, and the shared action area", () => {
     renderPhone();
     expect(screen.getByTestId("combo-phone-controller")).toBeInTheDocument();
-    expect(screen.getByTestId("challenge-frame").innerHTML).toContain("px-4");
+    expect(screen.getByTestId("challenge-frame")).toHaveAttribute(
+      "data-frame-surface",
+      "phone",
+    );
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
       "من هو الهوكاجي السابع؟",
     );
@@ -146,14 +149,14 @@ describe("الكومبو phone controller", () => {
       ),
     );
     const area = screen.getByTestId("mobile-action-area");
-    expect(screen.getByText("وش تبون تسوون؟")).toBeInTheDocument();
+    expect(screen.getByText("نوقف ولا نكمل؟")).toBeInTheDocument();
     expect(screen.getByTestId("combo-phone-balance")).toHaveTextContent("4");
     expect(
       within(area).getByTestId("combo-phone-cash-out").className,
-    ).toContain("h-16");
+    ).toContain("min-h-[104px]");
     expect(
       within(area).getByTestId("combo-phone-continue").className,
-    ).toContain("h-16");
+    ).toContain("min-h-[104px]");
   });
 
   it("keeps bank and continue commands exact and permits only one decision", () => {
@@ -248,7 +251,7 @@ describe("الكومبو phone controller", () => {
     expect(screen.getByTestId("combo-phone-opponent-run")).toBeInTheDocument();
     expect(screen.queryByTestId("combo-answer-input")).toBeNull();
     expect(screen.getByTestId("combo-phone-force")).toHaveTextContent(
-      "كمّل غصب",
+      "فعّل الكسر على هالسؤال",
     );
   });
 
@@ -302,7 +305,7 @@ describe("الكومبو phone controller", () => {
       ),
     );
     expect(screen.getByTestId("combo-phone-break-reveal")).toHaveTextContent(
-      "الخصم أجبركم تكملون",
+      "الخصم قفّل عليكم التثبيت",
     );
     expect(
       screen.getByTestId("combo-phone-forced-continue"),
@@ -358,9 +361,9 @@ describe("الكومبو host regression", () => {
     );
     expect(screen.getByTestId("combo-streak")).toBeInTheDocument();
     expect(screen.getByTestId("combo-prompt").className).toContain(
-      "text-[2rem]",
+      "text-display",
     );
-    expect(screen.getByTestId("challenge-frame").innerHTML).toContain("px-5");
+    expect(screen.getByTestId("challenge-context-strip")).toBeInTheDocument();
     expect(screen.queryByTestId("combo-phone-controller")).toBeNull();
   });
 });
@@ -405,25 +408,37 @@ describe("the question holder", () => {
     });
   });
 
-  it("gives a teammate the question to help with, but no answer box", () => {
-    renderPhone(runtimeWith(stateWith(teammate)));
+  it("shows a teammate the holder's question screen, locked", () => {
+    const { gameplayCommand } = renderPhone(runtimeWith(stateWith(teammate)));
     const card = screen.getByTestId("combo-phone-coaching");
-    expect(card).toHaveTextContent("دوركم — الجوال مع زميلكم");
+    expect(card).toHaveAttribute("data-watch-only", "true");
+    expect(card).toHaveTextContent("القرار عند");
     expect(card).toHaveTextContent("من هو الهوكاجي السابع؟");
-    expect(screen.queryByTestId("combo-answer-input")).toBeNull();
+    expect(screen.getByTestId("combo-answer-input")).toBeDisabled();
+    fireEvent.click(screen.getByTestId("combo-answer-submit"));
+    expect(gameplayCommand).not.toHaveBeenCalledWith(
+      "gameplay-command",
+      expect.objectContaining({ commandType: "submit-combo-answer" }),
+    );
   });
 
-  it("gives a teammate no Cash Out / Continue controls", () => {
-    renderPhone(
+  it("shows a teammate Cash Out / Continue, locked", () => {
+    const { gameplayCommand } = renderPhone(
       runtimeWith(
         stateWith({ ...teammate, phase: "decision", unbankedPoints: 1 }),
       ),
     );
-    expect(screen.getByTestId("combo-phone-coaching")).toHaveTextContent(
-      "القرار من جوال",
+    expect(screen.getByTestId("combo-phone-coaching")).toHaveAttribute(
+      "data-watch-only",
+      "true",
     );
-    expect(screen.queryByTestId("combo-phone-cash-out")).toBeNull();
-    expect(screen.queryByTestId("combo-phone-continue")).toBeNull();
+    expect(screen.getByTestId("combo-phone-cash-out")).toBeDisabled();
+    expect(screen.getByTestId("combo-phone-continue")).toBeDisabled();
+    fireEvent.click(screen.getByTestId("combo-phone-cash-out"));
+    expect(gameplayCommand).not.toHaveBeenCalledWith(
+      "gameplay-command",
+      expect.objectContaining({ commandType: "cash-out-combo" }),
+    );
   });
 
   it("keeps كسر الكومبو for any opponent, with no assignment attached", () => {

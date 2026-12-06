@@ -47,7 +47,7 @@ export function Top5Fields({
     <section className="space-y-4 rounded-xl border border-violet-200 bg-violet-50/40 p-4">
       <div>
         <h3 className="font-semibold">محتوى أفضل 5</h3>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="mt-1 text-small text-muted-foreground">
           عشرة مداخل: خمسة حقيقية بترتيب من 1 إلى 5، وخمسة فخاخ. يقرر كل فريق في
           دوره أن يحتفظ بالبطاقة أو يدسّها لخصمه.
         </p>
@@ -101,12 +101,12 @@ export function Top5Fields({
 
       <div>
         <h4 className="font-medium">المداخل العشرة</h4>
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="mt-1 text-caption text-muted-foreground">
           عيّن ترتيباً مختلفاً من 1 إلى {TOP5_RANKED_COUNT} لخمسة مداخل، واجعل
           الخمسة الباقية فخاخاً. الصورة اختيارية.
         </p>
         {rankedCount !== TOP5_RANKED_COUNT && (
-          <p className="mt-1 text-xs font-bold text-amber-700" role="status">
+          <p className="mt-1 text-caption font-bold text-brand-bronze" role="status">
             المرتّبة الآن: {rankedCount} من {TOP5_RANKED_COUNT}
           </p>
         )}
@@ -118,7 +118,7 @@ export function Top5Fields({
             key={entry.id}
             className="grid gap-2 rounded-lg border bg-background p-3 sm:grid-cols-[3rem_1fr_1fr_9rem]"
           >
-            <div className="flex h-10 items-center justify-center rounded-md bg-muted text-sm font-bold">
+            <div className="flex h-10 items-center justify-center rounded-md bg-muted text-small font-bold">
               {index + 1}
             </div>
             <Input
@@ -183,7 +183,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-sm font-medium">{label}</span>
+      <span className="mb-1.5 block text-small font-medium">{label}</span>
       {children}
     </label>
   );

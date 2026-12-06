@@ -47,11 +47,8 @@ import {
 
 beforeEach(() => {
   jest
-    .spyOn(
-      EngineJobAdminService.prototype as any,
-      'historicalInventoryComplete',
-    )
-    .mockResolvedValue(true);
+    .spyOn(EngineJobAdminService.prototype as any, 'historicalInventoryGap')
+    .mockResolvedValue(null);
 });
 afterEach(() => jest.restoreAllMocks());
 
@@ -1138,7 +1135,10 @@ describe('C-9 Generation Plan Seed Parity', () => {
         .map((parsed) => parsed.draft);
 
     /** Sum of what QualityJudgeService actually reserves, at the same price. */
-    const runtimeJudgeMicros = async (drafts: Record<string, unknown>[]) => {
+    const runtimeJudgeMicros = async (
+      drafts: Record<string, unknown>[],
+      media?: { picturePlanned: boolean },
+    ) => {
       let micros = 0;
       const judge = new QualityJudgeService(
         {
@@ -1167,6 +1167,7 @@ describe('C-9 Generation Plan Seed Parity', () => {
             attempt: 1,
             draft,
             context: resolvedCtx as never,
+            ...(media ? { media } : {}),
           })
           .catch(() => undefined); // the stub verdict does not parse; the reservation is what is under test
       }
@@ -1199,8 +1200,11 @@ describe('C-9 Generation Plan Seed Parity', () => {
       async (_profile, promptLength, labelLength) => {
         for (const count of [1, 5, 20]) {
           const preflight = await preflightFor(count);
+          // A picture question carries the planned-picture note: the most a
+          // judgement is sent, and what preflight quotes.
           const runtime = await runtimeJudgeMicros(
             draftsFor(count, promptLength, labelLength),
+            { picturePlanned: true },
           );
           expect(runtime).toBeLessThanOrEqual(
             preflight.conditionalJudgeEstimatedMicros!,
@@ -1225,7 +1229,10 @@ describe('C-9 Generation Plan Seed Parity', () => {
           maxOutputTokens: QUALITY_JUDGE_MAX_OUTPUT_TOKENS,
         },
       });
-      expect(await runtimeJudgeMicros([draft])).toBeGreaterThan(flatPerCall);
+      // Like for like: the flat estimate quotes the planned-picture note too.
+      expect(
+        await runtimeJudgeMicros([draft], { picturePlanned: true }),
+      ).toBeGreaterThan(flatPerCall);
     });
   });
 });

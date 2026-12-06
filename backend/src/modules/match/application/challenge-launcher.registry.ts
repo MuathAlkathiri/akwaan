@@ -33,10 +33,12 @@ export interface MatchSelectableContentItem {
   comboStage?: number;
   /** "المرحلة" risk band, from `mechanicPayload.marhalaDifficulty`. */
   marhalaDifficulty?: string;
-  /** Versioned mechanic contract; absent means the legacy payload. */
-  oddPieceVersion?: 1 | 2;
-  /** V2 difficulty tier, kept available to a future gated stratified draw. */
+  /** Set when the item carries the القطعة الدخيلة payload; anything else is unplayable. */
+  oddPieceVersion?: 2;
+  /** Difficulty tier, one of each per launch. */
   oddPieceDifficulty?: OddPieceDifficulty;
+  /** `mechanicPayload.closestSlider.mode`, when authored for «مين أقرب». */
+  closestSliderMode?: string;
 }
 
 /**
@@ -84,6 +86,19 @@ export interface MatchChallengeLaunchRequirements {
     strata: ReadonlyArray<string | number>;
     /** How many items to draw from each stratum. */
     perStratum: number;
+  };
+
+  /**
+   * Optional upper cap on how many items matching `predicate` may be included
+   * in one challenge draw (e.g. at most 1 `voice-mimic` item out of 3 in
+   * «مين أقرب», D-129). Once `max` matching items have been chosen, further
+   * matching candidates are skipped; if fewer than `contentItemCount` items can
+   * be drawn under the cap, selection fails cleanly with an insufficient-content
+   * error.
+   */
+  maxMatchingItems?: {
+    predicate(item: MatchSelectableContentItem): boolean;
+    max: number;
   };
 
   /**

@@ -105,6 +105,9 @@ describe('World Content architecture', () => {
           // The Content Engine must reuse the canonical compatibility policy;
           // evaluating an in-memory candidate is a designed read-only edge.
           !path.includes(join('modules', 'content-engine')) &&
+          // The admin activity log reads the permanent-deletion log, and its
+          // catalogue test reads the admin controllers' route metadata.
+          !path.includes(join('modules', 'admin-audit')) &&
           !path.endsWith('app.module.ts') &&
           !path.includes(join('src', 'scripts')) &&
           readFileSync(path, 'utf8').includes('world-content/'),
@@ -118,8 +121,14 @@ describe('World Content architecture', () => {
       // declaring a second copy of it.
       'modules/live-game-sessions/application/marhala-question-source.registry.ts',
       'modules/live-game-sessions/application/marhala-turn.supplier.ts',
+      // Names the Scope behind each question a runtime plays, once at launch,
+      // so the badge on the question card can change from question to
+      // question without the snapshot ever reaching a database.
+      'modules/live-game-sessions/application/scope-naming.service.ts',
       'modules/live-game-sessions/application/start-bomb-from-content.use-case.ts',
       'modules/live-game-sessions/application/start-closest-gameplay.use-case.ts',
+      // Proves answer autocomplete attaches to a real Combo plan at launch.
+      'modules/live-game-sessions/application/start-combo-answer-autocomplete.spec.ts',
       'modules/live-game-sessions/application/start-combo-gameplay.use-case.ts',
       'modules/live-game-sessions/application/start-ekshifni-gameplay.use-case.ts',
       'modules/live-game-sessions/application/start-first-note-gameplay.use-case.ts',
@@ -149,8 +158,10 @@ describe('World Content architecture', () => {
       'modules/live-game-sessions/domain/laqatha-gameplay.plugin.spec.ts',
       'modules/live-game-sessions/domain/laqatha-gameplay.plugin.ts',
       'modules/live-game-sessions/domain/marhala-board.ts',
+      'modules/live-game-sessions/domain/marhala-gameplay.plugin.ts',
       // Moving XO shares its canonical persisted slug with the runtime key.
       'modules/live-game-sessions/domain/moving-xo-board.ts',
+      'modules/live-game-sessions/domain/odd-piece-captain.spec.ts',
       'modules/live-game-sessions/domain/odd-piece-hotspot-gameplay.plugin.spec.ts',
       'modules/live-game-sessions/domain/odd-piece-hotspot-gameplay.plugin.ts',
       'modules/live-game-sessions/domain/one-clue-gameplay.plugin.ts',

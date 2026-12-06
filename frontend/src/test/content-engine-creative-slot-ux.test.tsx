@@ -192,7 +192,7 @@ describe("Content Engine Slice 3D: Review Studio Creative Slot & Visibility UX",
       );
       expect(
         screen.getByTestId("creative-slot-compliance-badge"),
-      ).toHaveTextContent("عائلة مطابقة (Rule Evaluated)");
+      ).toHaveTextContent("عائلة مطابقة");
       expect(screen.getByTestId("creative-slot-family-name")).toHaveTextContent(
         "عد الأحرف",
       );
@@ -238,7 +238,7 @@ describe("Content Engine Slice 3D: Review Studio Creative Slot & Visibility UX",
         "الخانة #3",
       );
       expect(screen.getByTestId("creative-slot-mode-badge")).toHaveTextContent(
-        "استكشاف (Exploration)",
+        "استكشاف",
       );
     });
 
@@ -273,7 +273,7 @@ describe("Content Engine Slice 3D: Review Studio Creative Slot & Visibility UX",
       render(<CreativeSlotInspector candidate={candidate} />);
       expect(
         screen.getByTestId("creative-slot-compliance-badge"),
-      ).toHaveTextContent("تعارض مع العائلة (Approval Blocked)");
+      ).toHaveTextContent("تعارض مع العائلة");
       expect(
         screen.getByTestId("creative-slot-mismatch-alert"),
       ).toBeInTheDocument();
@@ -316,7 +316,49 @@ describe("Content Engine Slice 3D: Review Studio Creative Slot & Visibility UX",
         screen.getByTestId("creative-slot-unverified-alert"),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(/يجب على المراجع التحقق يدويًا وتدوين سبب الاعتماد/i),
+        screen.getByText(/اعتماده هو المراجعة/),
+      ).toBeInTheDocument();
+    });
+
+    it("does not call a family with no automatic rule a mismatch", () => {
+      // The backend reports "no rule for this family" as not-compliant with a
+      // reason. That reason used to light the red "approval blocked" box on a
+      // candidate the reviewer was free to approve.
+      const candidate = mockCandidate({
+        findings: [
+          {
+            code: "FAMILY_COMPLIANCE_UNVERIFIED",
+            severity: "warning",
+            message: "unverified",
+          },
+        ],
+        authoring: {
+          concept: "عدّ",
+          assignedSlot: {
+            slotIndex: 0,
+            familyKey: "occurrence-count",
+            familyNameAr: "كم مرة يظهر؟",
+            mode: "exploitation",
+          },
+          familyCompliance: {
+            assignedFamilyKey: "occurrence-count",
+            isCompliant: false,
+            verificationMethod: "manual_review",
+            mismatchReason:
+              'Automated compliance verification unavailable for family "occurrence-count"; manual review required',
+          },
+        },
+      });
+
+      render(<CreativeSlotInspector candidate={candidate} />);
+      expect(
+        screen.queryByTestId("creative-slot-mismatch-alert"),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.getByTestId("creative-slot-compliance-badge"),
+      ).not.toHaveTextContent("Approval Blocked");
+      expect(
+        screen.getByTestId("creative-slot-unverified-alert"),
       ).toBeInTheDocument();
     });
 
@@ -360,7 +402,7 @@ describe("Content Engine Slice 3D: Review Studio Creative Slot & Visibility UX",
       render(<CreativeSlotInspector candidate={candidate} />);
       expect(
         screen.getByTestId("creative-slot-compliance-badge"),
-      ).toHaveTextContent("معتمد بقرار بشري (Manually Approved)");
+      ).toHaveTextContent("معتمد بقرار بشري");
       expect(
         screen.getByTestId("creative-slot-resolution-box"),
       ).toBeInTheDocument();
@@ -502,7 +544,7 @@ describe("Content Engine Slice 3D: Review Studio Creative Slot & Visibility UX",
         ).toBeInTheDocument();
       });
       expect(
-        screen.getByText(/ملاحظة توثيق العائلة \(FAMILY_COMPLIANCE_UNVERIFIED\)/i),
+        screen.getByText(/ملاحظة توثيق العائلة/i),
       ).toBeInTheDocument();
     });
   });
@@ -571,15 +613,15 @@ describe("Content Engine Slice 3D: Review Studio Creative Slot & Visibility UX",
       });
       expect(
         screen.getByTestId("preflight-plan-preview-badge"),
-      ).toHaveTextContent("معاينة تقديرية قبل الإطلاق (Estimated Preview)");
+      ).toHaveTextContent("معاينة تقديرية قبل الإطلاق");
       expect(screen.getByTestId("preflight-slot-0")).toHaveTextContent(
         "عد الأحرف",
       );
       expect(screen.getByTestId("preflight-slot-2")).toHaveTextContent(
         "إعادة ترتيب الحروف",
       );
-      expect(screen.getByText(/استغلال \(Exploitation\):/i)).toBeInTheDocument();
-      expect(screen.getByText(/استكشاف \(Exploration\):/i)).toBeInTheDocument();
+      expect(screen.getByText(/استغلال:/i)).toBeInTheDocument();
+      expect(screen.getByText(/استكشاف:/i)).toBeInTheDocument();
     });
 
     it("renders fallback note for V1 preflight when no catalog exists", async () => {

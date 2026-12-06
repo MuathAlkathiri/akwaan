@@ -9,6 +9,7 @@ import { LiveSessionDomainError } from '../domain/live-session.errors';
 
 const statuses: Record<string, HttpStatus> = {
   SESSION_NOT_FOUND: HttpStatus.NOT_FOUND,
+  VOICE_MIMIC_JUDGE_UNAVAILABLE: HttpStatus.SERVICE_UNAVAILABLE,
   SESSION_FORBIDDEN: HttpStatus.FORBIDDEN,
   STALE_REVISION: HttpStatus.CONFLICT,
   CONCURRENT_UPDATE: HttpStatus.CONFLICT,
@@ -21,6 +22,9 @@ const statuses: Record<string, HttpStatus> = {
   SESSION_FULL: HttpStatus.CONFLICT,
   TEAM_FULL: HttpStatus.CONFLICT,
   DISPLAY_NAME_TAKEN: HttpStatus.CONFLICT,
+  NO_NEXT_SESSION: HttpStatus.NOT_FOUND,
+  NEXT_SESSION_CLOSED: HttpStatus.GONE,
+  INVALID_NEXT_SESSION: HttpStatus.CONFLICT,
   // A character taken while the phone was still choosing: the client refetches
   // and picks again, which it can only do if this is distinguishable from a
   // malformed request.

@@ -1,6 +1,8 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { randomUUID } from 'crypto';
 import { GameplayModeRegistry } from '../domain/gameplay-mode.registry';
+import { GameplayModeState } from '../domain/gameplay-mode.plugin';
+import { ScopeNamingService } from './scope-naming.service';
 import {
   GameplayRuntime,
   isTerminalRuntimeStatus,
@@ -42,7 +44,36 @@ export class CreateGameplayRuntime {
     private readonly executor: GameplayRuntimeExecutor,
     @Inject(LIVE_SESSION_TRANSITION_PUBLISHER)
     private readonly publisher: LiveSessionTransitionPublisher,
+    private readonly scopeNaming: ScopeNamingService,
   ) {}
+
+  /**
+   * Names the Scope behind every question this runtime will play.
+   *
+   * Done here, once, because the snapshot every surface reads is synchronous
+   * and reaches no database — and the badge on the question card has to say
+   * which Scope *this* question came from, which changes inside a single
+   * challenge. A lookup is free at launch and impossible mid-match.
+   *
+   * A mechanic that does not answer `contentItemIds` names nothing, and its
+   * cards carry no badge. Nothing here can fail a launch: a missing item or
+   * a renamed Scope costs a badge, never a match.
+   */
+  /**
+   * Names the Scope behind every question this runtime will play.
+   *
+   * Done once, at creation, because the snapshot every surface reads is
+   * synchronous and the badge must follow the question rather than the
+   * challenge. A mechanic that does not answer `contentItemIds` names
+   * nothing and its cards carry no badge.
+   */
+  private async attachScopeNames(
+    runtime: GameplayRuntime,
+    plugin: { contentItemIds?: (state: GameplayModeState) => string[] },
+  ): Promise<void> {
+    const ids = plugin.contentItemIds?.(runtime.serialize().runtimeState) ?? [];
+    runtime.attachScopeNames(await this.scopeNaming.nameByItemId(ids));
+  }
 
   async execute(input: {
     sessionId: string;
@@ -97,6 +128,13 @@ export class CreateGameplayRuntime {
       now,
       expiresAt: state.expiresAt,
     });
+    await this.attachScopeNames(
+      runtime,
+      this.modes.resolve(
+        input.modeKey ?? 'core-round-runtime',
+        input.modeVersion ?? 1,
+      ),
+    );
     await this.runtimes.create(runtime);
     const snapshot = this.executor.snapshot(session, runtime, input.actor, now);
     this.publisher.publishEvent(

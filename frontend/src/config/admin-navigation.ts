@@ -1,4 +1,16 @@
-import { LayoutDashboard, ScanSearch, Users, Network } from "lucide-react";
+import {
+  LayoutDashboard,
+  ScanSearch,
+  Ticket,
+  Users,
+  Network,
+  Gift,
+  MessageSquareIcon,
+  SpellCheck,
+  Receipt,
+  History,
+  Activity,
+} from "lucide-react";
 import { LucideIcon } from "lucide-react";
 
 export interface AdminNavigationItem {
@@ -10,36 +22,106 @@ export interface AdminNavigationItem {
   showOnDashboard?: boolean;
 }
 
+/**
+ * The admin sidebar, in the order the approved design lists it. Every label is
+ * Arabic: the admin shows no English names, and no raw values.
+ */
 export const adminNavigation: AdminNavigationItem[] = [
-  { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
+  { label: "لوحة التحكم", href: "/admin", icon: LayoutDashboard },
   {
     label: "العوالم",
     href: "/admin/worlds",
     icon: Network,
     showOnDashboard: true,
-    dashboardTitle: "World Management",
+    dashboardTitle: "العوالم",
     dashboardDescription:
       "إدارة العوالم والنطاقات والمكانيكا وعناصر المحتوى.",
   },
   {
-    label: "مراجعة المحتوى",
+    // The page holds generation, the batch log and candidate review, so it is
+    // named for the engine rather than for review alone.
+    label: "محرّك المحتوى",
     href: "/admin/content-engine",
     icon: ScanSearch,
     showOnDashboard: true,
-    dashboardTitle: "Content Engine Review",
+    dashboardTitle: "محرّك المحتوى",
     dashboardDescription: "مراجعة المرشحات واعتمادها كمسودات فقط.",
+  },
+  {
+    label: "ملاحظات اللاعبين",
+    href: "/admin/player-feedback",
+    icon: MessageSquareIcon,
+    showOnDashboard: true,
+    dashboardTitle: "ملاحظات اللاعبين",
+    dashboardDescription: "الأسئلة اللي بلّغ عنها اللاعبين إن فيها غلط، واللي عجبتهم.",
+  },
+  {
+    label: "الإجابات البديلة",
+    href: "/admin/answer-aliases",
+    icon: SpellCheck,
+    showOnDashboard: true,
+    dashboardTitle: "الإجابات البديلة",
+    dashboardDescription: "طرق كتابة ثانية لنفس الإجابة تنحسب صح.",
   },
   {
     label: "المستخدمين",
     href: "/admin/subscriptions",
     icon: Users,
     showOnDashboard: true,
-    dashboardTitle: "Users",
+    dashboardTitle: "المستخدمين",
     dashboardDescription: "إدارة اشتراكات وصلاحيات المستخدمين.",
   },
+  {
+    label: "المبيعات",
+    href: "/admin/sales",
+    icon: Receipt,
+    showOnDashboard: true,
+    dashboardTitle: "المبيعات",
+    dashboardDescription: "كل طلب شراء: مين اشترى، أي باقة، بكم، وهل اكتمل الدفع.",
+  },
+  {
+    label: "المباريات والحملة",
+    href: "/admin/matches",
+    icon: Gift,
+    showOnDashboard: true,
+    dashboardTitle: "المباريات والحملة",
+    dashboardDescription:
+      "كل مباراة انلعبت ومين صاحبها، وأضف مباريات لحساب وأكواد هدايا.",
+  },
+  {
+    label: "أكواد الخصم",
+    href: "/admin/discount-codes",
+    icon: Ticket,
+    showOnDashboard: true,
+    dashboardTitle: "أكواد الخصم",
+    dashboardDescription: "سوِّ أكواد خصم وأوقفها، وشوف كم استُخدم كل واحد.",
+  },
+  {
+    label: "سجل العمليات",
+    href: "/admin/audit-log",
+    icon: History,
+    showOnDashboard: true,
+    dashboardTitle: "سجل العمليات",
+    dashboardDescription: "كل تعديل سوّاه أدمن: مين، وش سوّى، ومتى، ونجح ولا لا.",
+  },
+  {
+    label: "حالة النظام",
+    href: "/admin/system-health",
+    icon: Activity,
+    showOnDashboard: true,
+    dashboardTitle: "حالة النظام",
+    dashboardDescription: "الخادم، والمحرك، والدفع، واللعب: شغّالة ولا فيها مشكلة.",
+  },
+];
+
+/** Pages with no sidebar item of their own, and the item they belong under. */
+const NAVIGATION_PARENT: Array<[prefix: string, href: string]> = [
+  ["/admin/accounts/", "/admin/subscriptions"],
 ];
 
 export function isAdminNavigationActive(pathname: string, href: string) {
   if (href === "/admin") return pathname === href;
+  if (NAVIGATION_PARENT.some(([prefix, parent]) => parent === href && pathname.startsWith(prefix)))
+    return true;
   return pathname === href || pathname.startsWith(`${href}/`);
 }

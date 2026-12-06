@@ -1,5 +1,14 @@
 import { createHash } from 'crypto';
-import { CanonicalFamily, MechanicFitRating } from './canonical-family.types';
+import { isComposedFamily } from './composed-visuals';
+import { canAuthorFamilyEvidence } from './media-requirements';
+import {
+  CanonicalFamily,
+  FamilyVariant,
+  FamilyEvidenceType,
+  MechanicFitRating,
+  isFamilyPausedFor,
+  isVariantPausedFor,
+} from './canonical-family.types';
 import {
   CreativePlannerError,
   CreativeSlotAllocationResult,
@@ -9,6 +18,17 @@ import {
   SlotAllocationInput,
   SlotGenerationMode,
 } from './creative-plan.types';
+
+function effectiveEvidenceType(
+  family: Partial<Pick<CanonicalFamily, 'evidenceType' | 'modality'>>,
+  variant?: FamilyVariant,
+): FamilyEvidenceType | undefined {
+  const declared = variant?.evidenceType ?? family.evidenceType;
+  if (declared) return declared;
+  return family.modality === 'image' || family.modality === 'audio'
+    ? family.modality
+    : undefined;
+}
 
 /**
  * Returns a deterministic pseudo-random number generator (sfc32)
@@ -36,6 +56,27 @@ export function createDeterministicRng(seedStr: string): () => number {
     return (t >>> 0) / 4294967296;
   };
 }
+
+/**
+ * Families held to a smaller share of a batch than the ordinary cap allows.
+ *
+ * مين أقرب rewards a player who does NOT know: «كم هدفًا سجّل هدّاف الموسم؟»
+ * is answerable from ordinary familiarity — a league top scorer is somewhere
+ * between ten and twenty — and a team that reasons lands near it. A YEAR has
+ * no such ladder. «في أي سنة فاز المنتخب على الأرجنتين؟» is known or it is a
+ * shot in the dark; there is nothing between.
+ *
+ * So `event-year` is not removed — a well-chosen year is a fine question —
+ * but a batch of five that spends two slots on it has spent two on recall in
+ * the one mechanic built for estimation (owner, 2026-12-01).
+ *
+ * A share, not a count, so it holds at any batch size. Add a family here only
+ * when it shows the same shape: an answer with no route for someone who does
+ * not already hold it.
+ */
+export const RECALL_ONLY_FAMILY_SHARE: Record<string, number> = {
+  'event-year': 0.2,
+};
 
 /**
  * Computes the number of exploration slots for a batch.
@@ -345,12 +386,56 @@ export function allocateCreativeSlots(
 
   const eligibleFamilies: CanonicalFamily[] = [];
   const diagnostics: string[] = [];
+  const pausedFamilyKeys: string[] = [];
+  const unsupportedEvidenceFamilyKeys: string[] = [];
+  const fullFamilyKeys: string[] = [];
 
   for (const fam of allFamilies) {
     const fit = fam.mechanicFit?.[input.mechanicKey];
 
     // Exclude DO_NOT_FORCE
     if (fit === 'DO_NOT_FORCE') {
+      continue;
+    }
+
+    // Paused by product decision: still in the library, not drawn from.
+    if (isFamilyPausedFor(fam, input.mechanicKey)) {
+      pausedFamilyKeys.push(fam.familyKey);
+      continue;
+    }
+    if (
+      !fam.variants?.length &&
+      !canAuthorFamilyEvidence(
+        effectiveEvidenceType(fam),
+        input.mechanicKey,
+        fam.closestSliderMode,
+      )
+    ) {
+      unsupportedEvidenceFamilyKeys.push(fam.familyKey);
+      continue;
+    }
+    if (
+      fam.variants?.length &&
+      fam.variants.every((variant) =>
+        isVariantPausedFor(variant, input.mechanicKey),
+      )
+    ) {
+      pausedFamilyKeys.push(fam.familyKey);
+      continue;
+    }
+    if (
+      fam.variants?.length &&
+      fam.variants.every(
+        (variant) =>
+          isVariantPausedFor(variant, input.mechanicKey) ||
+          !canAuthorFamilyEvidence(
+            effectiveEvidenceType(fam, variant),
+            input.mechanicKey,
+            variant.closestSliderMode ?? fam.closestSliderMode,
+          ),
+      )
+    ) {
+      unsupportedEvidenceFamilyKeys.push(fam.familyKey);
       continue;
     }
 
@@ -366,14 +451,44 @@ export function allocateCreativeSlots(
       continue;
     }
 
+    // Full: the library already holds as many approved items of this family
+    // as its templates can carry without repeating themselves.
+    const approved =
+      input.coverage?.families?.[fam.familyKey]?.humanApprovedCount ??
+      input.coverage?.families?.[fam.familyKey]?.capacityIndicator
+        ?.humanApprovedCount ??
+      0;
+    if (approved >= familyCapacity(fam, config, input.mechanicKey)) {
+      fullFamilyKeys.push(fam.familyKey);
+      continue;
+    }
+
     eligibleFamilies.push(fam);
+  }
+
+  if (eligibleFamilies.length === 0 && fullFamilyKeys.length > 0) {
+    throw new CreativePlannerError(
+      'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC',
+      `Every family that fits mechanic "${input.mechanicKey}" in scope "${input.scopeKey}" is full (${fullFamilyKeys.join(', ')}). Add templates or families before generating more.`,
+      {
+        fullFamilyKeys,
+        mechanicKey: input.mechanicKey,
+        scopeKey: input.scopeKey,
+      },
+    );
   }
 
   if (eligibleFamilies.length === 0) {
     throw new CreativePlannerError(
       'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC',
-      `No compatible canonical families found for mechanic "${input.mechanicKey}" in scope "${input.scopeKey}"`,
+      pausedFamilyKeys.length
+        ? `Every canonical family that fits mechanic "${input.mechanicKey}" in scope "${input.scopeKey}" is paused (${pausedFamilyKeys.join(', ')})`
+        : unsupportedEvidenceFamilyKeys.length
+          ? `No compatible family has authorable evidence for mechanic "${input.mechanicKey}" in scope "${input.scopeKey}" (${unsupportedEvidenceFamilyKeys.join(', ')})`
+          : `No compatible canonical families found for mechanic "${input.mechanicKey}" in scope "${input.scopeKey}"`,
       {
+        pausedFamilyKeys,
+        unsupportedEvidenceFamilyKeys,
         totalCatalogFamilies: input.catalog.families.length,
         mechanicKey: input.mechanicKey,
         scopeKey: input.scopeKey,
@@ -429,6 +544,8 @@ export function allocateCreativeSlots(
     saturationWeight: number;
     compositeWeight: number;
     maxAllowedSlots: number;
+    /** Approved items the family can still take; Infinity when uncapped. */
+    room: number;
   }
 
   const weightedFamilies: WeightedFamily[] = eligibleFamilies.map((fam) => {
@@ -459,6 +576,12 @@ export function allocateCreativeSlots(
       input.scopeConstraints?.maxSlotsPerFamily?.[fam.familyKey] !== undefined
     ) {
       maxAllowedSlots = input.scopeConstraints.maxSlotsPerFamily[fam.familyKey];
+    } else if (RECALL_ONLY_FAMILY_SHARE[fam.familyKey] !== undefined) {
+      // Held below the ordinary diversity cap: see RECALL_ONLY_FAMILY_SHARE.
+      maxAllowedSlots = Math.max(
+        1,
+        Math.floor(input.count * RECALL_ONLY_FAMILY_SHARE[fam.familyKey]),
+      );
     } else if (eligibleFamilies.length >= 3) {
       // Soft diversity cap applies when catalog has >= 3 eligible families
       maxAllowedSlots = Math.max(
@@ -470,6 +593,21 @@ export function allocateCreativeSlots(
       maxAllowedSlots = input.count;
     }
 
+    // A family that declares its own `capacity` is saying how many different
+    // answers it has. A batch never asks it for more than are left: the God
+    // of War «اقرأ خصمك» batch of 2026-12-05 asked one family of about ten
+    // weapons for twenty questions and got the same weapons back (18 repeats,
+    // 10 inside the batch). The per-template default is only an estimate of
+    // saturation — one numeric template can carry twenty different answers —
+    // so it stays a soft limit, as before.
+    const room =
+      fam.capacity !== undefined
+        ? Math.max(0, fam.capacity - humanApprovedCount)
+        : Number.POSITIVE_INFINITY;
+    if (!input.scopeConstraints?.exactFamilyDistribution) {
+      maxAllowedSlots = Math.min(maxAllowedSlots, room);
+    }
+
     return {
       family: fam,
       fitRating,
@@ -478,6 +616,7 @@ export function allocateCreativeSlots(
       saturationWeight,
       compositeWeight,
       maxAllowedSlots,
+      room,
     };
   });
 
@@ -492,8 +631,29 @@ export function allocateCreativeSlots(
         `CAPS_EXPANDED: Available family slot caps (${totalCapacity}) were less than batch count (${input.count}); caps expanded gracefully`,
       );
       for (const wf of weightedFamilies) {
-        wf.maxAllowedSlots = input.count;
+        wf.maxAllowedSlots = Math.min(input.count, wf.room);
       }
+    }
+    // Expanding a diversity cap is fine; expanding past what a family can
+    // hold is how a batch fills with repeats. Say how many fit instead.
+    const totalRoom = weightedFamilies.reduce(
+      (sum, wf) => sum + wf.maxAllowedSlots,
+      0,
+    );
+    if (totalRoom < input.count) {
+      throw new CreativePlannerError(
+        'BATCH_EXCEEDS_FAMILY_ROOM',
+        `Only ${totalRoom} more question(s) fit mechanic "${input.mechanicKey}" in scope "${input.scopeKey}" without repeating an answer (${weightedFamilies.map((wf) => `${wf.family.familyKey}: ${wf.room}`).join(', ')}); ${input.count} were asked for`,
+        {
+          maxTargetCount: totalRoom,
+          requestedCount: input.count,
+          familyRoom: Object.fromEntries(
+            weightedFamilies.map((wf) => [wf.family.familyKey, wf.room]),
+          ),
+          mechanicKey: input.mechanicKey,
+          scopeKey: input.scopeKey,
+        },
+      );
     }
   }
 
@@ -513,6 +673,25 @@ export function allocateCreativeSlots(
   }
 
   const slots: GenerationSlot[] = [];
+
+  // The previous batch for this target. A family it used may take at most
+  // `maxSlotsFromRecentFamilies` slots here, so two batches in a row are
+  // never the same batch with the numbers changed.
+  const recentFamilies = new Set(input.recent?.familyKeys ?? []);
+  let recentSlotsUsed = 0;
+  let recentRuleRelaxed = false;
+  const awayFromRecent = (pool: WeightedFamily[]): WeightedFamily[] => {
+    if (
+      recentFamilies.size === 0 ||
+      recentSlotsUsed < config.maxSlotsFromRecentFamilies
+    ) {
+      return pool;
+    }
+    const fresh = pool.filter((wf) => !recentFamilies.has(wf.family.familyKey));
+    if (fresh.length === 0 && pool.length > 0) recentRuleRelaxed = true;
+    return fresh.length > 0 ? fresh : pool;
+  };
+  const variantsUsedInBatch: Record<string, string[]> = {};
 
   for (let slotIndex = 0; slotIndex < input.count; slotIndex++) {
     const mode = slotModes[slotIndex];
@@ -536,53 +715,97 @@ export function allocateCreativeSlots(
         );
       }
       selectedWf = available[0];
-    } else if (mode === 'exploration') {
-      // Exploration: favor unused families to introduce cognitive variety
-      const unusedFamilies = weightedFamilies.filter(
-        (wf) =>
-          familyUsageCount[wf.family.familyKey] === 0 &&
-          familyUsageCount[wf.family.familyKey] < wf.maxAllowedSlots,
-      );
-
-      const candidatePool =
-        unusedFamilies.length > 0
-          ? unusedFamilies
-          : weightedFamilies.filter(
-              (wf) =>
-                familyUsageCount[wf.family.familyKey] < wf.maxAllowedSlots,
-            );
-
-      selectedWf = pickWeightedFamily(
-        candidatePool.length > 0 ? candidatePool : weightedFamilies,
-        rng,
-        familyUsageCount,
-        true,
-      );
     } else {
-      // Exploitation: standard weighted selection respecting caps
-      const candidatePool = weightedFamilies.filter(
+      // Families with room left in this batch, kept away from the previous
+      // batch's families first — before anything else narrows the pool, so
+      // "unused so far" can never be the reason a recent family comes back.
+      const open = weightedFamilies.filter(
         (wf) => familyUsageCount[wf.family.familyKey] < wf.maxAllowedSlots,
       );
-
+      const allowed = awayFromRecent(open.length > 0 ? open : weightedFamilies);
+      // Exploration favours a family this batch has not used yet.
+      const unused =
+        mode === 'exploration'
+          ? allowed.filter((wf) => familyUsageCount[wf.family.familyKey] === 0)
+          : [];
       selectedWf = pickWeightedFamily(
-        candidatePool.length > 0 ? candidatePool : weightedFamilies,
+        unused.length > 0 ? unused : allowed,
         rng,
         familyUsageCount,
-        false,
+        mode === 'exploration',
       );
     }
 
     familyUsageCount[selectedWf.family.familyKey]++;
+    if (recentFamilies.has(selectedWf.family.familyKey)) recentSlotsUsed++;
+
+    // Which template of the family this slot is written in: one this batch
+    // has not used and the previous batch did not use, while any is left.
+    const variant = pickVariant(
+      selectedWf.family,
+      variantsUsedInBatch[selectedWf.family.familyKey] ?? [],
+      input.recent?.variantKeys?.[selectedWf.family.familyKey] ?? [],
+      rng,
+      input.mechanicKey,
+    );
+    if (variant) {
+      (variantsUsedInBatch[selectedWf.family.familyKey] ??= []).push(
+        variant.key,
+      );
+    }
 
     // Construct slot directive
     const cognitiveTask =
       selectedWf.family.playerSolve?.trim() ||
       `Solve ${selectedWf.family.name} via ${selectedWf.family.modality || 'deductive reasoning'}`;
 
-    const creativeAngle =
-      mode === 'exploitation'
-        ? `Core execution: Standard ${input.mechanicKey} interaction pattern emphasizing ${selectedWf.family.name} mechanics.`
-        : `Exploratory variation: Cognitive stretch within ${selectedWf.family.name}; introduce novel lateral framing or nuanced challenge.`;
+    // Keep legacy slots byte-for-byte stable: only an explicit new contract is
+    // stamped. The existing familyModality fallback still governs old catalogs.
+    const evidenceType: FamilyEvidenceType | undefined =
+      variant?.evidenceType ?? selectedWf.family.evidenceType;
+    const imageAcquisition =
+      effectiveEvidenceType(selectedWf.family, variant) === 'image'
+        ? (variant?.imageAcquisition ?? selectedWf.family.imageAcquisition)
+        : undefined;
+    const imagePartCount =
+      effectiveEvidenceType(selectedWf.family, variant) === 'image'
+        ? (variant?.imagePartCount ?? selectedWf.family.imagePartCount)
+        : undefined;
+    const closestSliderMode =
+      input.mechanicKey === 'closest'
+        ? (variant?.closestSliderMode ?? selectedWf.family.closestSliderMode)
+        : undefined;
+    const sliderDirective =
+      closestSliderMode === 'numeric-references'
+        ? 'SLIDER: numeric-references. '
+        : closestSliderMode === 'colour-hue'
+          ? 'SLIDER: colour-hue. '
+          : closestSliderMode === 'voice-mimic'
+            ? 'SLIDER: voice-mimic. '
+            : input.mechanicKey === 'closest' &&
+                (closestSliderMode === 'between-anchors' ||
+                  (closestSliderMode === undefined &&
+                    variant &&
+                    selectedWf.family.modality === 'position-estimation'))
+              ? 'SLIDER: between-anchors. '
+              : '';
+
+    const creativeAngle = isComposedFamily(selectedWf.family.familyKey)
+      ? 'DRAWN BY THE ENGINE — return the shortest valid placeholder for this slot; it is discarded.'
+      : variant
+        ? variant.prompt
+          ? // A template that carries its question leaves no wording to invent:
+            // the sentence is given, the subject is the only choice, and the
+            // exploration nudge is withheld because there is nothing to stretch.
+            `TEMPLATE «${variant.name}» [${variant.key}] — ${variant.brief} THE QUESTION IS FIXED. Write \`prompt\` as exactly «${variant.prompt}», word for word, with nothing added or removed. Your choice is the SUBJECT of the picture and the answer about it, never the wording.`
+          : `${sliderDirective}TEMPLATE «${variant.name}» [${variant.key}] — ${variant.brief}${
+              mode === 'exploration'
+                ? ' Stretch it: a framing this template has not had yet.'
+                : ''
+            }`
+        : mode === 'exploitation'
+          ? `${sliderDirective}Core execution: Standard ${input.mechanicKey} interaction pattern emphasizing ${selectedWf.family.name} mechanics.`
+          : `${sliderDirective}Exploratory variation: Cognitive stretch within ${selectedWf.family.name}; introduce novel lateral framing or nuanced challenge.`;
 
     const selectionReason =
       mode === 'exploitation'
@@ -593,18 +816,49 @@ export function allocateCreativeSlots(
       slotIndex,
       familyKey: selectedWf.family.familyKey,
       familyNameAr: selectedWf.family.name,
+      ...(selectedWf.family.modality
+        ? { familyModality: selectedWf.family.modality }
+        : {}),
+      ...(evidenceType ? { evidenceType } : {}),
+      ...(imageAcquisition ? { imageAcquisition } : {}),
+      ...(imagePartCount ? { imagePartCount } : {}),
+      ...(closestSliderMode ? { closestSliderMode } : {}),
       mode,
       difficulty,
       cognitiveTask,
       creativeAngle,
       mechanicFit: selectedWf.fitRating,
       selectionReason,
+      ...(variant ? { variantKey: variant.key } : {}),
+      ...(variant?.prompt ? { variantPrompt: variant.prompt } : {}),
     });
+  }
+
+  if (fullFamilyKeys.length > 0) {
+    diagnostics.push(
+      `FAMILIES_FULL: ${fullFamilyKeys.length} family(ies) hold all the approved items their templates can carry and were not drawn: ${fullFamilyKeys.join(', ')}`,
+    );
+  }
+  if (recentRuleRelaxed) {
+    diagnostics.push(
+      `RECENT_FAMILIES_REUSED: too few other families to keep this batch to ${config.maxSlotsFromRecentFamilies} slot(s) from the previous batch's families; templates were rotated instead`,
+    );
   }
 
   const distinctFamiliesCount = Object.values(familyUsageCount).filter(
     (c) => c > 0,
   ).length;
+
+  if (pausedFamilyKeys.length > 0) {
+    diagnostics.push(
+      `FAMILIES_PAUSED: ${pausedFamilyKeys.length} fitting family(ies) not drawn from by product decision: ${pausedFamilyKeys.join(', ')}`,
+    );
+  }
+  if (unsupportedEvidenceFamilyKeys.length > 0) {
+    diagnostics.push(
+      `FAMILIES_UNSUPPORTED_EVIDENCE: ${unsupportedEvidenceFamilyKeys.join(', ')}`,
+    );
+  }
 
   if (eligibleFamilies.length === 1) {
     diagnostics.push(
@@ -647,6 +901,70 @@ export function allocateCreativeSlots(
     distinctFamiliesCount,
     diagnostics,
   };
+}
+
+/**
+ * Approved items a family may hold before the planner stops drawing it.
+ *
+ * Only a family that says how much it can carry is capped — by its own
+ * `capacity`, or by a fixed number per template it names. A family that
+ * declares neither is drawn as it always was.
+ */
+export function familyCapacity(
+  family: Pick<CanonicalFamily, 'capacity' | 'variants'> &
+    Partial<
+      Pick<CanonicalFamily, 'evidenceType' | 'modality' | 'closestSliderMode'>
+    >,
+  config: Pick<PlannerDiversityConfig, 'familyCapacityPerVariant'>,
+  mechanicKey?: string,
+): number {
+  if (family.capacity !== undefined) return family.capacity;
+  const variants = mechanicKey
+    ? (family.variants?.filter(
+        (variant) =>
+          !isVariantPausedFor(variant, mechanicKey) &&
+          canAuthorFamilyEvidence(
+            effectiveEvidenceType(family, variant),
+            mechanicKey,
+            variant.closestSliderMode ?? family.closestSliderMode,
+          ),
+      ).length ?? 0)
+    : (family.variants?.length ?? 0);
+  return variants > 0
+    ? variants * config.familyCapacityPerVariant
+    : Number.POSITIVE_INFINITY;
+}
+
+/**
+ * The template a slot is written in. Prefers one neither this batch nor the
+ * previous one used; then one this batch has not used; then any.
+ */
+function pickVariant(
+  family: CanonicalFamily,
+  usedInBatch: readonly string[],
+  usedRecently: readonly string[],
+  rng: () => number,
+  mechanicKey: string,
+): FamilyVariant | undefined {
+  const variants = (family.variants ?? []).filter(
+    (variant) =>
+      !isVariantPausedFor(variant, mechanicKey) &&
+      canAuthorFamilyEvidence(
+        effectiveEvidenceType(family, variant),
+        mechanicKey,
+        variant.closestSliderMode ?? family.closestSliderMode,
+      ),
+  );
+  if (variants.length === 0) return undefined;
+  const unusedHere = variants.filter(
+    (variant) => !usedInBatch.includes(variant.key),
+  );
+  const fresh = unusedHere.filter(
+    (variant) => !usedRecently.includes(variant.key),
+  );
+  const pool =
+    fresh.length > 0 ? fresh : unusedHere.length > 0 ? unusedHere : variants;
+  return pool[Math.floor(rng() * pool.length) % pool.length];
 }
 
 /**
