@@ -87,13 +87,14 @@ export const FC_ANGLE_TEMPLATES: Record<FcAngle, readonly string[]> = {
     'مين هذا اللاعب؟',
     'هالبطاقة لمين؟',
     'مين صاحب هالأرقام؟',
-    'شالوا وجهه واسمه… عرفته؟ مين هو؟',
+    'أرقامه قدامك… مين هو؟',
   ],
   walkout: ['مين هذا اللاعب؟'],
   'hidden-playstyle': [
-    'وش البلاي ستايل+ اللي انشال من هالبطاقة؟',
-    'هالبطاقة فيها PlayStyle+ واحد مخفي… وش هو؟',
+    'وش الـPlayStyle+ حق هالبطاقة؟',
+    'هالبطاقة لها PlayStyle+ واحد… وش هو؟',
     'وش الـPlayStyle+ اللي مميّز هالبطاقة؟',
+    'من أرقامه، وش تتوقع الـPlayStyle+ حقه؟',
   ],
   'hidden-stars': [
     'كم نجمة مهارات (Skill Moves) عند هالبطاقة؟',
@@ -104,11 +105,11 @@ export const FC_ANGLE_TEMPLATES: Record<FcAngle, readonly string[]> = {
   'hidden-position': [
     'وش المركز الأساسي لهالبطاقة؟',
     'لو تحطه بمركزه الأصلي في التشكيلة… وين؟',
-    'المركز اللي تحت التقييم انشال. وش كان؟',
+    'من أرقامه، وين يلعب؟',
   ],
   'hidden-stat': [
     'كم {STAT} في هالبطاقة؟',
-    'خانة {STAT} فاضية… كم رقمها؟',
+    '{STAT} حق هالبطاقة… كم؟',
     'قدّر {STAT} حق هالبطاقة',
     'من باقي الأرقام، كم تتوقع {STAT}؟',
   ],
@@ -134,7 +135,13 @@ export const FC_ANGLE_TEMPLATES_FEMALE: Partial<
     'مين هذي اللاعبة؟',
     'هالبطاقة لمين؟',
     'مين صاحبة هالأرقام؟',
-    'شالوا وجهها واسمها… عرفتها؟ مين هي؟',
+    'أرقامها قدامك… مين هي؟',
+  ],
+  'hidden-playstyle': [
+    'وش الـPlayStyle+ حق هالبطاقة؟',
+    'هالبطاقة لها PlayStyle+ واحد… وش هو؟',
+    'وش الـPlayStyle+ اللي مميّز هالبطاقة؟',
+    'من أرقامها، وش تتوقع الـPlayStyle+ حقها؟',
   ],
   'hidden-stars': [
     'كم نجمة مهارات (Skill Moves) عند هالبطاقة؟',
@@ -145,7 +152,7 @@ export const FC_ANGLE_TEMPLATES_FEMALE: Partial<
   'hidden-position': [
     'وش المركز الأساسي لهالبطاقة؟',
     'لو تحطها بمركزها الأصلي في التشكيلة… وين؟',
-    'المركز اللي تحت التقييم انشال. وش كان؟',
+    'من أرقامها، وين تلعب؟',
   ],
   'between-cards': [
     '{STAT} هالبطاقة وين تجي بين {A} و{B}؟',
@@ -1480,13 +1487,14 @@ export function fcCardBrief(plan: FcCardItemPlan): string {
     }.`,
   );
   lines.push(
-    `REMOVED FROM THE PICTURE (left empty, D-113): ${plan.hide.join(', ')}. Everything else is visible${visible('nationFlag') ? '' : ' except the flag'}.`,
+    `WHAT THE PLAYER SEES: rating, position, stats, SM/WF/foot, club, league, flag${visible('nationFlag') ? '' : ' (not the flag)'} — minus what is listed next.`,
+    `NOT DRAWN (D-113, left empty): ${plan.hide.join(', ')}. These are the answer's hiding place, not the question's subject: the prompt must NOT mention them, nor that anything is missing, removed, hidden, empty or taken away (never «شالوا», «انشال», «مخفي», «فاضية», «بدون اسم»). Ask about what IS drawn (fifa/WORDING.md).`,
   );
   const templates = templatesFor(plan);
   const answer = plan.answer;
   if (fcGender(card) === 'female')
     lines.push(
-      'THE PLAYER IS A WOMAN: every Arabic word about her is feminine (هي، ـها، اللاعبة، صاحبة).',
+      'THE PLAYER ON THE CARD IS A WOMAN: words that describe HER are feminine (هي، ـها، اللاعبة، صاحبة). Words addressed to the person answering stay as they always are (اكتب، قدّر، حط، عرفت): the card’s gender never changes how we speak to the table.',
     );
   if (plan.angle === 'card-profile') {
     lines.push(
@@ -1548,6 +1556,10 @@ const text = (value: unknown): string | undefined =>
   typeof value === 'string' && value.trim() ? value.trim() : undefined;
 
 /** The prompt the model wrote, if the engine can keep it; else a template. */
+/** Wording that narrates the hiding instead of asking (fifa/WORDING.md). */
+const DESCRIBES_REMOVAL =
+  /شالو|انشال|مخفي|فاضي|(?:بدون|بلا)\s+(?:ال)?(?:اسم|وجه)/;
+
 export function settleFcPrompt(
   plan: FcCardItemPlan,
   written: unknown,
@@ -1572,6 +1584,10 @@ export function settleFcPrompt(
   const prompt = text(written);
   if (!prompt) return fallback('PROMPT_EMPTY');
   if (prompt.length > 140) return fallback('PROMPT_TOO_LONG');
+  // fifa/WORDING.md (owner, 2026-12-06): a prompt shows what is left on the
+  // card and never tells that something was taken off it.
+  if (DESCRIBES_REMOVAL.test(prompt))
+    return fallback('PROMPT_DESCRIBES_REMOVAL');
   const folded = normalizeAnswer(prompt);
   const answer = plan.answer;
   const leaks: string[] =
