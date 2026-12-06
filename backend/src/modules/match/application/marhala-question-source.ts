@@ -30,6 +30,7 @@ import {
 import { AnswerGuardCatalogReader } from '../persistence/answer-guard-catalog.reader';
 import { AnswerAliasCatalogReader } from '../persistence/answer-alias-catalog.reader';
 import {
+  aliasesForScope,
   expandAcceptedAnswers,
   validateAliasEntry,
 } from '../../world-content/domain/answer-alias.policy';
@@ -336,7 +337,12 @@ export class MarhalaQuestionSourceProvider
       if (entries?.some((entry) => validateAliasEntry(entry).length))
         return question;
       const expanded = aliases
-        ? expandAcceptedAnswers(question.acceptedAnswers, entries ?? [])
+        ? expandAcceptedAnswers(
+            question.acceptedAnswers,
+            // Only the names of this question's Scope: نيفا in another Scope
+            // is another character and must not widen this answer.
+            aliasesForScope(entries ?? [], question.scopeId),
+          )
         : { expanded: [...question.acceptedAnswers], applied: [] };
       // Explicit human aliases may include numbers or uppercase abbreviations.
       // isProtectedAnswer restricts inferred typo tolerance, never this expansion.

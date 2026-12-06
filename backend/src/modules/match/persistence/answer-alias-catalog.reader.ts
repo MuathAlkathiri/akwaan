@@ -21,18 +21,25 @@ export class AnswerAliasCatalogReader {
     const rows = await this.model
       .find(
         { worldId: new Types.ObjectId(worldId) },
-        { canonicalKey: 1, forms: 1, reviewedEquivalences: 1 },
+        { canonicalKey: 1, forms: 1, reviewedEquivalences: 1, scopeIds: 1 },
       )
       .limit(ANSWER_ALIAS_CATALOG_CEILING + 1)
       .maxTimeMS(ANSWER_GUARD_READ_TIMEOUT_MS)
-      .lean<Array<AnswerAliasEntry>>()
+      .lean<
+        Array<
+          Omit<AnswerAliasEntry, 'scopeIds'> & { scopeIds?: Types.ObjectId[] }
+        >
+      >()
       .exec();
     if (rows.length > ANSWER_ALIAS_CATALOG_CEILING) return undefined;
-    return rows.map(({ canonicalKey, forms, reviewedEquivalences }) => ({
-      canonicalKey,
-      forms,
-      reviewedEquivalences,
-    }));
+    return rows.map(
+      ({ canonicalKey, forms, reviewedEquivalences, scopeIds }) => ({
+        canonicalKey,
+        forms,
+        reviewedEquivalences,
+        ...(scopeIds?.length ? { scopeIds: scopeIds.map(String) } : {}),
+      }),
+    );
   }
 
   /**
