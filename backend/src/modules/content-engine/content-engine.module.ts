@@ -342,14 +342,27 @@ import {
         }),
     },
     {
+      // Opt-in only (owner, 2026-12-06): community soundboards contain too many
+      // foreign dubs and off-subject memes for Anime voice-mimic; leave off by
+      // default so Admin uploads the exact clip directly on the review card.
       provide: MyInstantsAudioDiscoveryProvider,
       inject: [ConfigService],
-      useFactory: (config: ConfigService): MyInstantsAudioDiscoveryProvider =>
-        new MyInstantsAudioDiscoveryProvider({
+      useFactory: (
+        config: ConfigService,
+      ): MyInstantsAudioDiscoveryProvider | null => {
+        const enabled = ['true', '1', 'yes', 'on'].includes(
+          config
+            .get<string>('ENGINE_MEDIA_MYINSTANTS_ENABLED')
+            ?.trim()
+            .toLowerCase() ?? '',
+        );
+        if (!enabled) return null;
+        return new MyInstantsAudioDiscoveryProvider({
           userAgent:
             config.get<string>(ENGINE_MEDIA_DISCOVERY_USER_AGENT)?.trim() ||
             undefined,
-        }),
+        });
+      },
     },
     MediaDiscoveryService,
     MediaVisualCheckService,
