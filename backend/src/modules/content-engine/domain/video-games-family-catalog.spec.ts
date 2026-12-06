@@ -103,6 +103,8 @@ const RETRIEVE_OPENED = new Set([
 const AUDIO_UPLOAD_OPENED = new Set([
   'overwatch/recognize-sound',
   'marvel-rivals/recognize-sound',
+  'valorant/recognize-sound',
+  'minecraft/recognize-sound',
 ]);
 
 describe('approved Video Games family catalogs', () => {
@@ -393,6 +395,50 @@ describe('approved Video Games family catalogs', () => {
     );
     expect([...drawn].sort()).toEqual(['ultimate-owner', 'wrong-role']);
   });
+
+  it.each([
+    ['valorant', 'valorant', 'لأي عميل', 'UltEnemyCast'],
+    ['minecraft', 'minecraft', 'لأي موب', 'Enderman idle1'],
+  ])(
+    'opens %s recognize-sound on its Fandom wiki (D-133)',
+    (scope, wiki, question, fileForm) => {
+      const source = `${BASE}/${scope}/KNOWLEDGE.md`;
+      const text = readFileSync(resolve(ROOT, source), 'utf8');
+      const families = parseFamilyBlock(text, source, {
+        worldKey: 'video-games',
+        scopeKey: scope,
+      });
+      // The engine searches this wiki for the clip the slot names.
+      expect(text).toContain(`"fandomWiki": "${wiki}"`);
+      const sound = families.find((f) => f.familyKey === 'recognize-sound')!;
+      expect(sound.status).toBe('active');
+      expect(sound.playerSolve).toContain(question);
+      expect(sound.playerSolve).toContain(fileForm);
+      const catalog = {
+        version: 1 as const,
+        worldKey: 'video-games',
+        scopeKey: scope,
+        families,
+        digest: computeFamilyCatalogDigest(families),
+        structuredSources: [source],
+      };
+      const drawn = (mechanicKey: string) =>
+        new Set(
+          allocateCreativeSlots({
+            worldKey: 'video-games',
+            scopeKey: scope,
+            mechanicKey,
+            count: 12,
+            difficultyQuotas: { medium: 12 },
+            catalog,
+            seed: `d-133-${mechanicKey}`,
+          }).slots.map((slot) => slot.familyKey),
+        );
+      expect(drawn('marhala')).toContain('recognize-sound');
+      // القنبلة never carries sound (roadmap §23.4).
+      expect(drawn('bomb').has('recognize-sound')).toBe(false);
+    },
+  );
 
   it('replaces the old GTA catalog and keeps unsupported media paused', () => {
     const source = `${BASE}/gta/KNOWLEDGE.md`;

@@ -1095,6 +1095,20 @@ whole file into a prompt.
 
 ---
 
+### D-133 · فالورانت وماينكرافت: «اعرف الصوت» تنفتح للمرحلة من ويكي Fandom
+
+- date: 2026-12-06
+- provenance: owner, chat («اول شي نبدأ في تفعيل العوائل اللي تحتاج صوتيات»)
+- applies: world=video-games; scope=valorant,minecraft; mechanic=marhala; family=recognize-sound
+- type: design
+- status: active
+- enforced: catalog prose + `pictureSubject.fandomWiki` (`valorant/KNOWLEDGE.md`, `minecraft/KNOWLEDGE.md`)؛ `video-games-family-catalog.spec.ts`؛ فحص الصوت (`MediaAudioCheckService`)؛ human (المراجع)
+- decision: `recognize-sound` تصير active للمرحلة بنفس طريقة أوفرواتش (D-130): المحرك يدوّر على المقطع في ويكي Fandom حق السكوب ويعرضه على المراجع. **فالورانت:** جملة الألتمت اللي يسمعها الخصم، والسؤال «الألتمت هذا لأي عميل؟»؛ ملفات الويكي «<Agent>UltEnemyCast.mp3» (29 عميل). **ماينكرافت:** صوت موب، والسؤال «الصوت هذا لأي موب؟»؛ ملفات الويكي «<Mob> idle1.ogg» وأخواتها. الإجابة بالإنجليزي (D-124).
+- rationale: فحص الويكيات بتاريخ 2026-12-06: فالورانت فيها أكثر من 15 ألف ملف صوت مرتبة بالاسم، وماينكرافت فيها أصوات كل الموبات. باقي السكوبات ما تكفي: كول أوف ديوتي حوالي 40 إعلان killstreak من ثلاثة أجزاء بس، قود أوف وور 15 ملف بالويكي كله، وGTA مقطع لكل شخصية بس نصه مجهول فيرفضه فحص الصوت. هذي تبقى موقوفة وسبب الإيقاف مكتوب في الكتالوج.
+- note: ريزدنت إيفل ما فيها أصوات وحوش في الويكي (فرع «صوت الوحش» في unknown-monster يبقى موقوف). أول دفعة مرحلة على staging هي اللي تحكم.
+
+---
+
 ## Open questions for the owner
 
 Collected by `python3 decisions.py --status open,conflict`. As of v2 (2026-12-03): none open. Decisions whose enforcement lags the repo are listed in `ai/content-skills/FOLLOW_UPS.md`.
