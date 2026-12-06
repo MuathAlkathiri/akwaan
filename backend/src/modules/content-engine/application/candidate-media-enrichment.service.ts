@@ -27,16 +27,15 @@ import { EngineImageIngestionService } from '../infrastructure/engine-image-inge
 import {
   EngineAudioIngestionService,
   isMp3Bytes,
+  isPcmWavBytes,
 } from '../infrastructure/engine-audio-ingestion.service';
 import {
   FANDOM_WIKI_PROVIDER,
-  FandomAudioFile,
   FandomWikiDiscoveryProvider,
 } from '../infrastructure/fandom-wiki.discovery';
 import {
   MYINSTANTS_AUDIO_PROVIDER,
   MYINSTANTS_MAX_AUDITION_BYTES,
-  MYINSTANTS_MIN_CLIP_BYTES,
   MyInstantsAudioDiscoveryProvider,
 } from '../infrastructure/myinstants-audio.discovery';
 import { MediaDiscoveryService } from './media-discovery.service';
@@ -54,6 +53,31 @@ const AUDIO_SUGGESTION_LIMIT = 6;
 /** Max MyInstants clips fetched & auditioned with Gemini Audio per candidate. */
 const AUDIO_AUDITION_FETCH_LIMIT = 8;
 const AUDIO_AUDITION_MAX_CHECKS = 5;
+/** Larger than a soundboard MP3: a wiki's PCM WAV voice line runs ~300 KB. */
+const AUDIO_AUDITION_MAX_BYTES = 2 * 1024 * 1024;
+/** Anything smaller is a stub or an error page, not a clip worth a call. */
+const AUDIO_AUDITION_MIN_BYTES = 4_000;
+
+/** One clip a source found, with how the server downloads it to listen. */
+interface AudioClipCandidate {
+  suggestion: CandidateMediaSuggestion;
+  fetchBytes: () => Promise<Buffer>;
+}
+
+/**
+ * The format Gemini is told it hears, from the bytes, never from a file name
+ * or a server's header (Fandom answers a refused request with a JPEG). Null
+ * when the bytes are no audio the check accepts.
+ */
+export function auditionMimeOf(
+  bytes: Buffer,
+): 'audio/mpeg' | 'audio/wav' | 'audio/ogg' | null {
+  if (isMp3Bytes(bytes)) return 'audio/mpeg';
+  if (isPcmWavBytes(bytes)) return 'audio/wav';
+  if (bytes.length >= 4 && bytes.subarray(0, 4).toString('ascii') === 'OggS')
+    return 'audio/ogg';
+  return null;
+}
 /** Web results offered when nothing trustworthy was found. One paid request. */
 const WEB_SUGGESTION_LIMIT = 6;
 /** Between download attempts, so a batch is never a burst at one host. */
@@ -588,10 +612,15 @@ export class CandidateMediaEnrichmentService {
   }
 
   /**
-   * Finds the original clip an audio slot asks for on the Scope's wiki and
-   * offers it (D-130). Nothing is downloaded: Render is refused by Fandom's
-   * CDN, so the reviewer's browser plays the files and sends up the one they
-   * choose. Null when the slot has nothing to look for, leaving it untouched.
+   * Finds the clip an audio slot asks for and lets Gemini listen to it before
+   * anyone else does — the same check every picture gets. One path for every
+   * source: the Scope's Fandom wiki first (D-130), then the soundboard when it
+   * is switched on. A clip Gemini confirms is stored and attached when the
+   * server can keep its bytes (MP3 or PCM WAV); a confirmed Ogg is offered
+   * first, since only the reviewer's browser can turn it into WAV. A clip
+   * Gemini rejects is dropped. One it could not hear (no key, a refused
+   * download, a failed call) is still offered for the reviewer to judge.
+   * Null when the slot has nothing to look for, leaving it untouched.
    */
   private async offerAudio(
     input: MediaEnrichmentInput,
@@ -609,180 +638,182 @@ export class CandidateMediaEnrichmentService {
   } | null> {
     const intent = audioIntentOf(input.authoring, requirement.slotKey);
     if (!intent) return null;
-    if (!this.fandom && !this.myInstants) return null;
+    const fandom = intent.fandomWiki ? this.fandom : undefined;
+    if (!fandom && !this.myInstants) return null;
 
-    let fandomFailed = false;
-    if (intent.fandomWiki && this.fandom) {
-      let files: FandomAudioFile[] = [];
+    const auditionEnabled = Boolean(this.audioCheck?.isAvailable());
+    const searchLimit = auditionEnabled
+      ? AUDIO_AUDITION_FETCH_LIMIT
+      : AUDIO_SUGGESTION_LIMIT;
+    let searchFailed = false;
+    let clips: AudioClipCandidate[] = [];
+
+    if (fandom && intent.fandomWiki) {
+      const wiki = intent.fandomWiki;
       try {
-        files = await this.fandom.searchAudioOnWiki(
-          intent.fandomWiki,
-          intent.subject,
-          { limit: AUDIO_SUGGESTION_LIMIT },
-        );
-      } catch (error) {
-        fandomFailed = true;
-        this.logger.warn(
-          `audio search on ${intent.fandomWiki} failed: ${error instanceof Error ? error.message : String(error)}`,
-        );
-      }
-      if (files.length > 0) {
-        return {
-          suggestions: files.map((file) => ({
+        const files = await fandom.searchAudioOnWiki(wiki, intent.subject, {
+          limit: searchLimit,
+        });
+        clips = files.map((file) => ({
+          suggestion: {
             provider: FANDOM_WIKI_PROVIDER,
             title: file.title,
             downloadUrl: file.url,
             pageUrl: file.pageUrl,
             width: 0,
             height: 0,
-            licenceNote: `${intent.fandomWiki}.fandom.com`,
+            licenceNote: `${wiki}.fandom.com`,
             previewUrl: file.url,
             mediaType: 'audio' as const,
             mimetype: file.mimetype,
-          })),
-          failureReason: 'AUDIO_PICK_REQUIRED',
-        };
+          },
+          fetchBytes: () =>
+            fandom.fetchAudioBytes(file.url, {
+              maxBytes: AUDIO_AUDITION_MAX_BYTES,
+            }),
+        }));
+      } catch (error) {
+        searchFailed = true;
+        this.logger.warn(
+          `audio search on ${wiki} failed: ${error instanceof Error ? error.message : String(error)}`,
+        );
       }
     }
 
-    if (this.myInstants) {
+    if (clips.length === 0 && this.myInstants) {
+      const myInstants = this.myInstants;
       try {
-        const auditionEnabled = Boolean(this.audioCheck?.isAvailable());
-        const clips = await this.myInstants.searchAudio(
+        const found = await myInstants.searchAudio(
           { subject: intent.subject, cue: intent.cue },
-          {
-            limit: auditionEnabled
-              ? AUDIO_AUDITION_FETCH_LIMIT
-              : AUDIO_SUGGESTION_LIMIT,
-          },
+          { limit: searchLimit },
         );
-        if (clips.length === 0) {
-          return {
-            suggestions: [],
-            failureReason: fandomFailed
-              ? 'AUDIO_SEARCH_FAILED'
-              : 'AUDIO_NOT_FOUND',
-          };
-        }
-
-        const toAudioSuggestion = (
-          clip: (typeof clips)[number],
-        ): CandidateMediaSuggestion => ({
-          provider: MYINSTANTS_AUDIO_PROVIDER,
-          title: clip.title,
-          downloadUrl: clip.url,
-          pageUrl: clip.pageUrl,
-          width: 0,
-          height: 0,
-          licenceNote: 'myinstants.com',
-          previewUrl: clip.url,
-          mediaType: 'audio' as const,
-          mimetype: clip.mimetype,
-        });
-
-        if (!auditionEnabled) {
-          return {
-            suggestions: clips.slice(0, AUDIO_SUGGESTION_LIMIT).map(toAudioSuggestion),
-            failureReason: 'AUDIO_PICK_REQUIRED',
-          };
-        }
-
-        // Audition candidate MP3s with Gemini Audio: auto-attach the first
-        // verified authentic match and drop every rejected dub/meme/wrong-character clip.
-        const verifiedSuggestions: CandidateMediaSuggestion[] = [];
-        const uncheckedSuggestions: CandidateMediaSuggestion[] = [];
-        let checked = 0;
-
-        for (const clip of clips) {
-          if (checked >= AUDIO_AUDITION_MAX_CHECKS) break;
-          let bytes: Buffer;
-          try {
-            bytes = await this.myInstants.fetchAudioBytes(clip.url, {
+        clips = found.map((clip) => ({
+          suggestion: {
+            provider: MYINSTANTS_AUDIO_PROVIDER,
+            title: clip.title,
+            downloadUrl: clip.url,
+            pageUrl: clip.pageUrl,
+            width: 0,
+            height: 0,
+            licenceNote: 'myinstants.com',
+            previewUrl: clip.url,
+            mediaType: 'audio' as const,
+            mimetype: clip.mimetype,
+          },
+          fetchBytes: () =>
+            myInstants.fetchAudioBytes(clip.url, {
               maxBytes: MYINSTANTS_MAX_AUDITION_BYTES,
-            });
-          } catch {
-            continue;
-          }
-          if (bytes.length < MYINSTANTS_MIN_CLIP_BYTES || !isMp3Bytes(bytes)) {
-            continue;
-          }
-          checked += 1;
-          const verdict = await this.audioCheck!.check({
-            jobId: input.check?.jobId,
-            reservationKey: `${input.check?.candidateId ?? 'cand'}:${requirement.slotKey}:${createHash('sha256').update(clip.url).digest('hex').slice(0, 12)}`,
-            audioBytes: bytes,
-            mimetype: 'audio/mpeg',
-            clipTitle: clip.title,
-            promptAr: input.check?.question ?? '',
-            characterOrSource:
-              input.check?.voiceMimic?.characterOrSource ||
-              intent.subjectAr ||
-              intent.subject,
-            referenceTranscript: input.check?.voiceMimic?.referenceTranscript,
-            clipKind: input.check?.voiceMimic?.clipKind ?? 'speech',
-            audioCue: intent.cue,
-            sourceContext: intent.sourceContext,
-          });
-
-          if (verdict.status === 'matched') {
-            if (this.audioIngestion) {
-              const ingested = await this.audioIngestion.ingestBytes(bytes);
-              if (ingested.status === 'resolved') {
-                const next = replaceMediaSlotAsset(
-                  { mediaPlan: plan, mediaReviewRevision: revision },
-                  {
-                    requirement,
-                    expectedMediaReviewRevision: revision,
-                    asset: ingested.asset,
-                    provenance: {
-                      ...ingested.provenance,
-                      acquisition: 'retrieve',
-                      provider: MYINSTANTS_AUDIO_PROVIDER,
-                      sourceUrl: clip.url,
-                      licenceNote: 'myinstants.com',
-                    },
-                    rights: ingested.rights,
-                  },
-                );
-                return {
-                  suggestions: [],
-                  failureReason: '',
-                  attached: {
-                    mediaPlan: next.mediaPlan,
-                    mediaReviewRevision: next.mediaReviewRevision,
-                    assetUrl: ingested.asset.url,
-                  },
-                };
-              }
-            }
-            verifiedSuggestions.push(toAudioSuggestion(clip));
-          } else if (verdict.status === 'unchecked') {
-            uncheckedSuggestions.push(toAudioSuggestion(clip));
-          }
-        }
-
-        const survivors =
-          verifiedSuggestions.length > 0
-            ? verifiedSuggestions
-            : uncheckedSuggestions;
-        return {
-          suggestions: survivors,
-          failureReason: survivors.length
-            ? 'AUDIO_PICK_REQUIRED'
-            : 'AUDIO_NOT_FOUND',
-        };
+            }),
+        }));
       } catch (error) {
+        searchFailed = true;
         this.logger.warn(
           `audio search on myinstants failed: ${error instanceof Error ? error.message : String(error)}`,
         );
-        return { suggestions: [], failureReason: 'AUDIO_SEARCH_FAILED' };
       }
     }
 
-    if (!intent.fandomWiki && !this.myInstants) return null;
+    if (clips.length === 0) {
+      return {
+        suggestions: [],
+        failureReason: searchFailed ? 'AUDIO_SEARCH_FAILED' : 'AUDIO_NOT_FOUND',
+      };
+    }
+    if (!auditionEnabled) {
+      return {
+        suggestions: clips
+          .slice(0, AUDIO_SUGGESTION_LIMIT)
+          .map((clip) => clip.suggestion),
+        failureReason: 'AUDIO_PICK_REQUIRED',
+      };
+    }
+
+    const verified: CandidateMediaSuggestion[] = [];
+    const unchecked: CandidateMediaSuggestion[] = [];
+    let checked = 0;
+    for (const clip of clips) {
+      const { suggestion } = clip;
+      if (checked >= AUDIO_AUDITION_MAX_CHECKS) {
+        unchecked.push(suggestion);
+        continue;
+      }
+      let bytes: Buffer | null = null;
+      try {
+        bytes = await clip.fetchBytes();
+      } catch (error) {
+        this.logger.warn(
+          `audio download for audition failed (${suggestion.title}): ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+      const mimetype = bytes ? auditionMimeOf(bytes) : null;
+      if (!bytes || !mimetype || bytes.length < AUDIO_AUDITION_MIN_BYTES) {
+        // Not heard: the server could not get a playable file. The reviewer's
+        // browser may still play it, so it is offered rather than dropped.
+        unchecked.push(suggestion);
+        continue;
+      }
+      checked += 1;
+      const verdict = await this.audioCheck!.check({
+        jobId: input.check?.jobId,
+        reservationKey: `${input.check?.candidateId ?? 'cand'}:${requirement.slotKey}:${createHash('sha256').update(suggestion.downloadUrl).digest('hex').slice(0, 12)}`,
+        audioBytes: bytes,
+        mimetype,
+        clipTitle: suggestion.title,
+        promptAr: input.check?.question ?? '',
+        characterOrSource:
+          input.check?.voiceMimic?.characterOrSource ||
+          intent.subjectAr ||
+          intent.subject,
+        referenceTranscript: input.check?.voiceMimic?.referenceTranscript,
+        clipKind: input.check?.voiceMimic?.clipKind ?? 'speech',
+        audioCue: intent.cue,
+        sourceContext: intent.sourceContext,
+      });
+      if (verdict.status === 'rejected') continue;
+      if (verdict.status === 'unchecked') {
+        unchecked.push(suggestion);
+        continue;
+      }
+      if (this.audioIngestion && mimetype !== 'audio/ogg') {
+        const ingested = await this.audioIngestion.ingestBytes(bytes);
+        if (ingested.status === 'resolved') {
+          const next = replaceMediaSlotAsset(
+            { mediaPlan: plan, mediaReviewRevision: revision },
+            {
+              requirement,
+              expectedMediaReviewRevision: revision,
+              asset: ingested.asset,
+              provenance: {
+                ...ingested.provenance,
+                acquisition: 'retrieve',
+                provider: suggestion.provider,
+                sourceUrl: suggestion.downloadUrl,
+                licenceNote: suggestion.licenceNote,
+              },
+              rights: ingested.rights,
+            },
+          );
+          return {
+            suggestions: [],
+            failureReason: '',
+            attached: {
+              mediaPlan: next.mediaPlan,
+              mediaReviewRevision: next.mediaReviewRevision,
+              assetUrl: ingested.asset.url,
+            },
+          };
+        }
+      }
+      verified.push(suggestion);
+    }
+
+    const offered = [...verified, ...unchecked].slice(
+      0,
+      AUDIO_SUGGESTION_LIMIT,
+    );
     return {
-      suggestions: [],
-      failureReason: fandomFailed ? 'AUDIO_SEARCH_FAILED' : 'AUDIO_NOT_FOUND',
+      suggestions: offered,
+      failureReason: offered.length ? 'AUDIO_PICK_REQUIRED' : 'AUDIO_NOT_FOUND',
     };
   }
 

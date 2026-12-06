@@ -128,4 +128,15 @@ describe('MediaAudioCheckService', () => {
 
     expect(await service.check(sampleInput)).toEqual({ status: 'unchecked' });
   });
+
+  it('sends a wiki Ogg clip to OpenRouter as ogg', async () => {
+    const service = new MediaAudioCheckService(config(ON) as never);
+    const fetchStub = openRouterReply({ matches: false });
+    service.fetchOverride = fetchStub as never;
+    await service.check({ ...sampleInput, mimetype: 'audio/ogg' });
+    const body = JSON.parse(
+      (fetchStub.mock.calls[0] as unknown as [string, { body: string }])[1].body,
+    );
+    expect(body.messages[0].content[1].input_audio.format).toBe('ogg');
+  });
 });

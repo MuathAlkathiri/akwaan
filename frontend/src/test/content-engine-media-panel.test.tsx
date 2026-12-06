@@ -1314,9 +1314,12 @@ describe("Media review completion (§30.22 Phase 3B-3)", () => {
       renderPanel(audioCandidate());
       const list = screen.getByTestId("media-audio-suggestions");
       expect(list).toHaveTextContent("D.Va - Nerf this.ogg");
-      expect(list.querySelector("audio")).toHaveAttribute("src", WIKI);
+      expect(list.querySelector("audio")).toBeNull();
+      expect(
+        within(list).getByRole("button", { name: "اسمع D.Va - Nerf this.ogg" }),
+      ).toBeInTheDocument();
       expect(screen.queryByTestId("media-suggestions")).toBeNull();
-      expect(slotCard()).toHaveTextContent("لقينا أصوات في الويكي");
+      expect(slotCard()).toHaveTextContent("لقينا أصوات مقترحة");
     });
 
     it("converts the chosen clip in the browser and uploads it, naming its source", async () => {
