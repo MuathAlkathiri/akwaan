@@ -328,14 +328,14 @@ export function WaitingRoom() {
           <h1 className="font-display text-display font-black text-[hsl(var(--brand-navy))]">
             امسحوا الرمز واختاروا فريقكم
           </h1>
-          <div className="flex min-h-0 flex-col items-center gap-[22px]">
+          <div className="flex min-h-0 flex-col items-center gap-4">
             <div
               data-testid="waiting-room-qr"
               data-join-code={access.data?.enabled ? access.data.joinCode : ""}
               // A short screen takes the square down rather than pushing the
               // start button off the bottom; the code stays the biggest thing
               // in the room on a tall one.
-              className="grid aspect-square w-full max-w-[min(380px,calc(100dvh-30rem))] place-items-center rounded-3xl border-4 border-[hsl(var(--brand-navy))] bg-white p-5 shadow-[7px_8px_0_hsl(var(--brand-navy))]"
+              className="grid aspect-square w-full max-w-[min(340px,calc(100dvh-33rem))] place-items-center rounded-3xl border-4 border-[hsl(var(--brand-navy))] bg-white p-4 shadow-[7px_8px_0_hsl(var(--brand-navy))]"
             >
               {joinUrl ? (
                 <ScannableQr value={joinUrl} fluid />
@@ -345,6 +345,29 @@ export function WaitingRoom() {
                 </span>
               )}
             </div>
+            {access.data?.enabled && access.data.joinCode && (
+              <div className="flex flex-wrap items-center justify-center gap-2.5">
+                <span className="text-small font-bold text-brand-slate">
+                  أو ادخلوا بالكود:
+                </span>
+                <button
+                  type="button"
+                  data-testid="waiting-room-code"
+                  aria-label={`انسخ كود الغرفة ${access.data.joinCode}`}
+                  onClick={async () => {
+                    const ok = await copyToClipboard(access.data!.joinCode);
+                    if (ok) toast.success("نسخنا كود الغرفة!");
+                  }}
+                  dir="ltr"
+                  className={cn(
+                    "inline-flex min-h-11 items-center gap-2 rounded-2xl bg-white px-4 font-mono text-h3 font-black tracking-[0.22em] text-[hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5",
+                    STICKER.small,
+                  )}
+                >
+                  {access.data.joinCode}
+                </button>
+              </div>
+            )}
             <ol className="m-0 flex w-full list-none flex-wrap items-center justify-between gap-3 p-0">
               {["امسح الرمز", "اختر شخصيتك", "اختر فريقك"].map(
                 (step, index) => (
