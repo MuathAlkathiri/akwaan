@@ -22,6 +22,7 @@ import {
   CandidateGeneratorService,
   OUTPUT_TOKENS_PER_CANDIDATE,
   estimateGenerationPromptTokens,
+  filterKnowledgeToAssignedFamilies,
   IMAGE_INTENT_SCHEMA_FIELDS,
   imageIntentFrom,
 } from './candidate-generator.service';
@@ -1127,6 +1128,78 @@ describe('RYO authoring rationale', () => {
     expect(parsed.authoring.distractorRationale).toEqual([
       { optionId: 'zzz', why: '' },
     ]);
+  });
+
+  it('strips a redundant correctOptionId entry when all wrong options already carry rationales', () => {
+    // Staging job 6b155635: Claude Haiku included `"a": "الإجابة الصحيحة"` alongside
+    // all 3 real distractor rationales ("b", "c", "d").
+    const [parsed] = parseMc([
+      ryoItem({
+        options: [
+          { id: 'a', label: 'سينغوكو' },
+          { id: 'b', label: 'غارب' },
+          { id: 'c', label: 'أكاينو' },
+          { id: 'd', label: 'كيزارو' },
+        ],
+        correctOptionId: 'a',
+        distractorRationale: [
+          { optionId: 'a', why: 'الإجابة الصحيحة هنا.' },
+          { optionId: 'b', why: 'مشتت قريب.' },
+          { optionId: 'c', why: 'شخصية من نفس الحقبة.' },
+          { optionId: 'd', why: 'خلط شائع.' },
+        ],
+      }),
+    ]);
+    expect(parsed.authoring.distractorRationale).toEqual([
+      { optionId: 'b', why: 'مشتت قريب.' },
+      { optionId: 'c', why: 'شخصية من نفس الحقبة.' },
+      { optionId: 'd', why: 'خلط شائع.' },
+    ]);
+  });
+
+  it('keeps a correctOptionId entry when wrong options are missing so the screener still blocks it', () => {
+    const [parsed] = parseMc([
+      ryoItem({
+        correctOptionId: 'a',
+        distractorRationale: [{ optionId: 'a', why: 'it is correct' }],
+      }),
+    ]);
+    expect(parsed.authoring.distractorRationale).toEqual([
+      { optionId: 'a', why: 'it is correct' },
+    ]);
+  });
+});
+
+describe('filterKnowledgeToAssignedFamilies', () => {
+  it('prunes unassigned and paused families from the akwaan-families block while preserving prose and assigned families', () => {
+    const knowledge = [
+      '# Scope Knowledge',
+      'Important prose rules stay intact.',
+      '```akwaan-families',
+      JSON.stringify(
+        {
+          version: 1,
+          scope: 'anime.one-piece',
+          families: [
+            { familyKey: 'bounty-estimate', name: 'المكافأة' },
+            { familyKey: 'character-age', name: 'عمر الشخصية', status: 'paused' },
+            { familyKey: 'epithet-to-character', name: 'اللقب' },
+          ],
+        },
+        null,
+        2,
+      ),
+      '```',
+    ].join('\n');
+
+    const trimmed = filterKnowledgeToAssignedFamilies(
+      knowledge,
+      new Set(['bounty-estimate']),
+    );
+    expect(trimmed).toContain('Important prose rules stay intact.');
+    expect(trimmed).toContain('"familyKey": "bounty-estimate"');
+    expect(trimmed).not.toContain('"familyKey": "character-age"');
+    expect(trimmed).not.toContain('"familyKey": "epithet-to-character"');
   });
 });
 
