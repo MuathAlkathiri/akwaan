@@ -337,4 +337,81 @@ describe('OddPieceMediaEnrichmentService', () => {
       outcome.mediaPlan.find((s) => s.slotKey === 'modified-image')?.status,
     ).toBe('resolved');
   });
+
+  it('retries a search that finds nothing in looser forms, keeping the car and the angle', async () => {
+    const found = {
+      imageUrl: 'https://upload.wikimedia.org/car.png',
+      sourcePageUrl: 'https://commons.wikimedia.org/wiki/File:Car.png',
+      title: 'File:Car.png',
+      width: 1600,
+      height: 1200,
+      mimetype: 'image/png',
+      licence: 'CC BY-SA 4.0',
+      artist: 'Photographer',
+      provider: 'wikimedia-commons',
+    };
+    const discoverImages = jest
+      .fn()
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([found]);
+    const { service } = buildHarness(
+      {},
+      { discovery: { providerName: 'wikimedia-commons', discoverImages } },
+    );
+
+    const outcome = await service.enrichCandidate({
+      candidateId: 'cand-6',
+      jobId: 'job-1',
+      intent: {
+        ...INTENT,
+        viewType: 'exterior-side',
+        targetVehicleIdentity: 'jeep-grand-cherokee-wk2-2011',
+        targetSearchQuery: 'Jeep Grand Cherokee WK2 side profile photograph',
+      },
+      mediaPlan: [],
+    });
+
+    // The third call, if any, is the intruder's reference search.
+    expect(
+      discoverImages.mock.calls.slice(0, 2).map(([q]) => q.query),
+    ).toEqual([
+      'Jeep Grand Cherokee WK2 side profile photograph',
+      'Jeep Grand Cherokee WK2 side',
+    ]);
+    expect(
+      outcome.mediaPlan.find((s) => s.slotKey === 'original-image')?.status,
+    ).toBe('resolved');
+  });
+
+  it('reports no candidates only after every search form came back empty', async () => {
+    const discoverImages = jest.fn().mockResolvedValue([]);
+    const { service } = buildHarness(
+      {},
+      { discovery: { providerName: 'wikimedia-commons', discoverImages } },
+    );
+
+    const outcome = await service.enrichCandidate({
+      candidateId: 'cand-7',
+      jobId: 'job-1',
+      intent: {
+        ...INTENT,
+        viewType: 'interior-cockpit',
+        targetVehicleIdentity: 'ford-mustang-s550-2015',
+        targetSearchQuery: 'Ford Mustang S550 interior dashboard photograph',
+      },
+      mediaPlan: [],
+    });
+
+    expect(discoverImages.mock.calls.map(([q]) => q.query)).toEqual([
+      'Ford Mustang S550 interior dashboard photograph',
+      'Ford Mustang S550 interior dashboard',
+      'ford mustang s550 interior',
+    ]);
+    expect(
+      outcome.mediaPlan.find((s) => s.slotKey === 'original-image'),
+    ).toMatchObject({
+      status: 'failed',
+      failureReason: 'MEDIA_DISCOVERY_NO_CANDIDATES',
+    });
+  });
 });

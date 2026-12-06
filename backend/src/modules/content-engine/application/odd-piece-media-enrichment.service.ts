@@ -1,4 +1,5 @@
 import { Inject, Injectable, Optional } from '@nestjs/common';
+import { oddPieceDiscoveryQueries } from '../domain/odd-piece-discovery-queries';
 import { ConfigService } from '@nestjs/config';
 import { inspectImageBytes } from '../../../infrastructure/media/image-bytes.inspector';
 import { ImageDownloadService } from '../../ai-agent/infrastructure/assets/image-download.service';
@@ -205,12 +206,17 @@ export class OddPieceMediaEnrichmentService {
         ReturnType<MediaDiscoveryProvider['discoverImages']>
       > = [];
       try {
-        discovered = await this.discovery.discoverImages({
-          query: input.intent.targetSearchQuery,
-          minWidth: 1024,
-          minHeight: 600,
-          limit: 5,
-        });
+        // Commons matches every word, so a query that finds nothing is
+        // retried in looser forms that keep the car and the angle.
+        for (const query of oddPieceDiscoveryQueries(input.intent)) {
+          discovered = await this.discovery.discoverImages({
+            query,
+            minWidth: 1024,
+            minHeight: 600,
+            limit: 5,
+          });
+          if (discovered.length > 0) break;
+        }
       } catch (err) {
         failSlot(
           originalReq,

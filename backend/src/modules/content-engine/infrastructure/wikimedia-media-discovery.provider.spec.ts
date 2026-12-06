@@ -83,6 +83,48 @@ describe('WikimediaMediaDiscoveryProvider', () => {
     ]);
   });
 
+  it('asks for a 1600px rendition and returns it in place of a 6000px original', async () => {
+    let seenUrl = '';
+    const fetchFn = jest.fn(async (url: string) => {
+      seenUrl = url;
+      return makeWikimediaResponse({
+        '7': {
+          title: 'File:2019 Ford Mustang Shelby GT350.jpg',
+          imageinfo: [
+            {
+              url: 'https://upload.wikimedia.org/original/Mustang.jpg',
+              thumburl: 'https://upload.wikimedia.org/thumb/1600px-Mustang.jpg',
+              thumbwidth: 1600,
+              thumbheight: 1067,
+              descriptionurl:
+                'https://commons.wikimedia.org/wiki/File:2019_Ford_Mustang_Shelby_GT350.jpg',
+              width: 6000,
+              height: 4000,
+              size: 4_816_896,
+              mime: 'image/jpeg',
+            },
+          ],
+        },
+      });
+    }) as unknown as typeof fetch;
+
+    const provider = new WikimediaMediaDiscoveryProvider({ fetchFn });
+    const [chosen] = await provider.discoverImages({
+      query: 'Ford Mustang S550 front',
+      minWidth: 1024,
+      minHeight: 600,
+    });
+
+    expect(new URL(seenUrl).searchParams.get('iiurlwidth')).toBe('1600');
+    expect(chosen).toMatchObject({
+      imageUrl: 'https://upload.wikimedia.org/thumb/1600px-Mustang.jpg',
+      width: 1600,
+      height: 1067,
+    });
+    // The original's byte count would misdescribe the rendition.
+    expect(chosen.byteSize).toBeUndefined();
+  });
+
   it('filters out non-photo MIME types, undersized images, and logo/badge/icon/diagram/flag filenames', async () => {
     const fetchFn = jest.fn(async () =>
       makeWikimediaResponse({
