@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   cancelLiveSession,
   createLiveSession,
+  takeOverPreviousPlayers,
 } from "@/features/live-game-session/api/live-session-api";
 import {
   createConfiguredMatch,
@@ -31,6 +32,7 @@ const DEFAULT_DEPENDENCIES = {
   createSession: createLiveSession,
   createMatch: createUnifiedMatch,
   cancelSession: cancelLiveSession,
+  takeOverPlayers: takeOverPreviousPlayers,
 };
 
 /**
@@ -85,10 +87,15 @@ export function useMatchSetup(
     setRolledBack(false);
     dispatch({ type: "clear-issue" });
     try {
-      const created = await createConfiguredMatch(draft, {
-        ...DEFAULT_DEPENDENCIES,
-        ...dependencies,
-      });
+      const resolved = { ...DEFAULT_DEPENDENCIES, ...dependencies };
+      const created = await createConfiguredMatch(draft, resolved);
+      // The phones still sitting in the host's previous game move into this
+      // one by themselves, so a room playing again does not scan again. Best
+      // effort and not awaited: the Match exists either way, and the QR in the
+      // waiting room still works for anyone this misses.
+      void resolved
+        .takeOverPlayers(created.sessionId)
+        .catch(() => undefined);
       // The reconnect credential is the only thing worth keeping, and only for
       // this tab: it is how the host resumes the Match it just created.
       try {

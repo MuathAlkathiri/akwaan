@@ -43,6 +43,7 @@ describe('team clocks across a full Match', () => {
       create: jest.fn(),
       findById: jest.fn().mockResolvedValue(session),
       findOwnedSessionRefs: jest.fn(),
+      findRecentlyActiveOwnedSessionIds: jest.fn(),
       findSessionIdsInBombCountdown: jest.fn(),
       save: jest.fn().mockResolvedValue(undefined),
     } as unknown as LiveGameSessionRepository;

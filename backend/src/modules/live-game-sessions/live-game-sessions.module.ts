@@ -55,6 +55,10 @@ import {
   SetParticipantReadiness,
 } from './application/live-participant.use-cases';
 import { ParticipantCredentialService } from './application/participant-credential.service';
+import {
+  FollowNextSession,
+  TakeOverPreviousPlayers,
+} from './application/next-session.use-cases';
 import { LiveGameModeRegistry } from './domain/live-game-mode.registry';
 import { LIVE_GAME_SESSION_REPOSITORY } from './domain/live-game-session.repository';
 import {
@@ -183,6 +187,8 @@ const applicationProviders = [
   ResolveJoinCode,
   JoinLiveSession,
   ReconnectLiveParticipant,
+  TakeOverPreviousPlayers,
+  FollowNextSession,
   ChooseOwnTeam,
   SetParticipantReadiness,
   AssignParticipantTeam,

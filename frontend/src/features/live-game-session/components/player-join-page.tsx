@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { CheckCircle2 } from "lucide-react";
@@ -31,6 +31,7 @@ import {
 import type { ParticipantCredential } from "../model";
 import { participantCredentialStorage } from "../storage/participant-credential-storage";
 import { LiveSessionProvider } from "./live-session-provider";
+import { NextSessionFollower } from "./next-session-follower";
 import { PlayerLobby } from "./player-lobby";
 import {
   PLAYER_CHARACTER_KEYS,
@@ -155,6 +156,16 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
     form.setValue("avatarKey", freeCharacters[0]);
   }, [chosenCharacter, freeCharacters, form, metadata.data, taken]);
 
+  // The next game's credential is kept under this page's code: a refresh here
+  // reconnects straight into the game the room moved on to.
+  const followed = useCallback(
+    (next: ParticipantCredential) => {
+      participantCredentialStorage.set(joinCode, next);
+      setParticipant(next);
+    },
+    [joinCode],
+  );
+
   useEffect(() => {
     if (restoredCodeRef.current === joinCode) return;
     restoredCodeRef.current = joinCode;
@@ -166,11 +177,18 @@ export function PlayerJoinPage({ joinCode }: { joinCode: string }) {
 
   if (participant) {
     return (
+      // Keyed by game: following the host into the next one swaps the whole
+      // session — socket, snapshot, everything — rather than patching it.
       <LiveSessionProvider
+        key={participant.sessionId}
         sessionId={participant.sessionId}
         participantCredential={participant.credential}
         initialSnapshot={participant.snapshot}
       >
+        <NextSessionFollower
+          credential={participant.credential}
+          onFollowed={followed}
+        />
         <PlayerLobby participantId={participant.participantId} />
       </LiveSessionProvider>
     );

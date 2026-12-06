@@ -21,6 +21,7 @@ const mocks = vi.hoisted(() => ({
   startSession: vi.fn(),
   createMatch: vi.fn(),
   cancelSession: vi.fn(),
+  takeOverPlayers: vi.fn(),
 }));
 
 /** Every server call the wizard could possibly make, counted in one place. */
@@ -40,6 +41,7 @@ vi.mock("next/navigation", () => ({
 vi.mock("@/features/live-game-session/api/live-session-api", () => ({
   createLiveSession: mocks.createSession,
   cancelLiveSession: mocks.cancelSession,
+  takeOverPreviousPlayers: mocks.takeOverPlayers,
 }));
 
 vi.mock("@/features/match-setup/api/unified-match.api", () => ({
@@ -177,6 +179,7 @@ beforeEach(() => {
   mocks.startSession.mockResolvedValue({ sessionId: "session-1", revision: 2 });
   mocks.createMatch.mockResolvedValue(boardSnapshot("session-1"));
   mocks.cancelSession.mockResolvedValue({ sessionId: "session-1", revision: 3 });
+  mocks.takeOverPlayers.mockResolvedValue({ invitedPlayerCount: 0 });
 });
 
 /** Picks a World, then its first four offered Scopes, then continues. */
@@ -423,6 +426,9 @@ describe("pre-match setup wizard", () => {
       window.sessionStorage.getItem("live-session-reconnect:session-1"),
     ).toBe("reconnect-token");
     expect(mocks.cancelSession).not.toHaveBeenCalled();
+    // The phones of the host's previous game are invited across, once.
+    expect(mocks.takeOverPlayers).toHaveBeenCalledTimes(1);
+    expect(mocks.takeOverPlayers).toHaveBeenCalledWith("session-1");
   });
 
   it("does not duplicate creation on a double click", async () => {
@@ -446,6 +452,20 @@ describe("pre-match setup wizard", () => {
       expect(mocks.push).toHaveBeenCalledWith("/matches/session-1"),
     );
     expect(mocks.push).toHaveBeenCalledTimes(1);
+  });
+
+  it("opens the new Match even when inviting the previous players fails", async () => {
+    const user = userEvent.setup();
+    mocks.takeOverPlayers.mockRejectedValue(new Error("offline"));
+    render(<MatchSetupWizard />);
+
+    await configureWholeMatch(user);
+    await user.click(screen.getByRole("button", { name: "جهّز الغرفة" }));
+
+    await waitFor(() =>
+      expect(mocks.push).toHaveBeenCalledWith("/matches/session-1"),
+    );
+    expect(mocks.cancelSession).not.toHaveBeenCalled();
   });
 
   describe("failure handling", () => {
