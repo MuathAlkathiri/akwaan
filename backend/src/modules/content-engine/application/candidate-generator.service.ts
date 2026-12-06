@@ -2045,6 +2045,10 @@ export class CandidateGeneratorService {
       ? schemaWithCreativeSlots(baseSchema)
       : baseSchema;
     let raw = '';
+    let providerDiagnostics: Record<string, unknown> | undefined;
+    let providerUsage:
+      | { promptTokens?: number; completionTokens?: number; totalTokens?: number }
+      | undefined;
     if (!fullyComposed) {
       try {
         const result = await provider.generateText({
@@ -2062,19 +2066,17 @@ export class CandidateGeneratorService {
           maxOutputTokens: outputTokenBudget,
         });
         raw = result.text;
+        providerDiagnostics = (
+          result as { diagnostics?: Record<string, unknown> }
+        ).diagnostics;
+        providerUsage = result.usage;
         await this.budget.settle({
           reservationId,
           usage: result.usage,
           // Measured, not inferred: reasoning-token splits and the provider's
           // own cost figure. Recorded beside the settlement so a reasoning
           // model's spend is auditable without re-deriving it from totals.
-          ...((result as { diagnostics?: Record<string, unknown> }).diagnostics
-            ? {
-                diagnostics: (
-                  result as { diagnostics: Record<string, unknown> }
-                ).diagnostics,
-              }
-            : {}),
+          ...(providerDiagnostics ? { diagnostics: providerDiagnostics } : {}),
         });
       } catch (error) {
         // An ambiguous failure is charged, not retried blindly: the provider may
@@ -2155,6 +2157,8 @@ export class CandidateGeneratorService {
             ...sourced.plans.keys(),
             ...crafting.plans.keys(),
           ]),
+          providerDiagnostics,
+          providerUsage,
         });
     if (input.context.mechanicKey === MARHALA_SLUG) {
       const quotas =
@@ -3102,15 +3106,48 @@ export class CandidateGeneratorService {
       composedOrdinals?: ReadonlySet<number>;
       /** Of those, the slots whose raw model item is kept for the engine. */
       rawOrdinals?: ReadonlySet<number>;
+      providerDiagnostics?: Record<string, unknown>;
+      providerUsage?: {
+        promptTokens?: number;
+        completionTokens?: number;
+        totalTokens?: number;
+      };
     },
   ): ParsedCandidate[] {
     let payload: unknown;
     try {
-      payload = JSON.parse(raw);
-    } catch {
+      payload = parseCandidateJsonObject(raw);
+    } catch (error) {
+      const finishReason =
+        typeof options?.providerDiagnostics?.finishReason === 'string'
+          ? options.providerDiagnostics.finishReason
+          : undefined;
+      if (finishReason === 'length') {
+        throw new ProviderOutputTokensExhaustedError('generation', {
+          finishReason,
+          ...(typeof options?.providerDiagnostics?.nativeFinishReason ===
+          'string'
+            ? {
+                nativeFinishReason:
+                  options.providerDiagnostics.nativeFinishReason,
+              }
+            : {}),
+          ...(typeof options?.providerUsage?.promptTokens === 'number'
+            ? { promptTokens: options.providerUsage.promptTokens }
+            : {}),
+          ...(typeof options?.providerUsage?.completionTokens === 'number'
+            ? { completionTokens: options.providerUsage.completionTokens }
+            : {}),
+          ...(typeof options?.providerDiagnostics?.reasoningTokens === 'number'
+            ? { reasoningTokens: options.providerDiagnostics.reasoningTokens }
+            : {}),
+        });
+      }
+      const parseErr = error instanceof Error ? error.message : String(error);
+      const tail = raw.length > 200 ? raw.slice(-200) : raw;
       throw new CandidateParseError(
         'CANDIDATE_JSON_INVALID',
-        raw.slice(0, 200),
+        `${parseErr} | len=${raw.length} | finish=${finishReason ?? 'unknown'} | completion=${options?.providerUsage?.completionTokens ?? '?'} | tail=${tail}`,
       );
     }
     const candidates = (payload as { candidates?: unknown })?.candidates;
@@ -3584,4 +3621,53 @@ export function normalizeRyoDistractorRationale(
   return hasRedundantCorrect
     ? entries.filter((entry) => entry.optionId !== correct)
     : entries;
+}
+
+/**
+ * Parses a candidate JSON payload, tolerating harmless markdown code fences or
+ * leading/trailing prose around a single balanced top-level `{ ... }` object
+ * while never fabricating or guessing truncated JSON.
+ */
+export function parseCandidateJsonObject(raw: string): unknown {
+  try {
+    return JSON.parse(raw);
+  } catch (directError) {
+    const trimmed = raw.trim();
+    const fenced = /^```(?:json)?\s*([\s\S]*?)\s*```$/i.exec(trimmed);
+    if (fenced) {
+      try {
+        return JSON.parse(fenced[1]);
+      } catch {
+        // Fall through to balanced-object extraction.
+      }
+    }
+    const start = trimmed.indexOf('{');
+    if (start >= 0) {
+      let depth = 0;
+      let inString = false;
+      let escaped = false;
+      for (let i = start; i < trimmed.length; i += 1) {
+        const ch = trimmed[i];
+        if (inString) {
+          if (escaped) {
+            escaped = false;
+          } else if (ch === '\\') {
+            escaped = true;
+          } else if (ch === '"') {
+            inString = false;
+          }
+        } else if (ch === '"') {
+          inString = true;
+        } else if (ch === '{') {
+          depth += 1;
+        } else if (ch === '}') {
+          depth -= 1;
+          if (depth === 0) {
+            return JSON.parse(trimmed.slice(start, i + 1));
+          }
+        }
+      }
+    }
+    throw directError;
+  }
 }

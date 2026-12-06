@@ -1,0 +1,119 @@
+export type ShareOutcome = "shared" | "copied" | "cancelled" | "failed";
+
+/** Copies plain text to the clipboard, returning true on success. */
+export async function copyToClipboard(text: string): Promise<boolean> {
+  if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
+    return false;
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Opens the native mobile Share Sheet when available (WhatsApp, Snap, X, Mail),
+ * falling back cleanly to copying the formatted message to clipboard.
+ */
+export async function shareOrCopy(input: {
+  title: string;
+  text: string;
+  url?: string;
+}): Promise<ShareOutcome> {
+  const fullText = input.url ? `${input.text}\n${input.url}` : input.text;
+
+  if (
+    typeof navigator !== "undefined" &&
+    typeof navigator.share === "function"
+  ) {
+    try {
+      await navigator.share({
+        title: input.title,
+        text: input.text,
+        ...(input.url ? { url: input.url } : {}),
+      });
+      return "shared";
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") {
+        return "cancelled";
+      }
+    }
+  }
+
+  const copied = await copyToClipboard(fullText);
+  return copied ? "copied" : "failed";
+}
+
+/** Builds a direct WhatsApp share URL that works on both mobile and desktop. */
+export function buildWhatsAppUrl(text: string): string {
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
+/**
+ * Shares a generated image file via the native Share Sheet when supported,
+ * otherwise triggers a clean browser download of the PNG.
+ */
+export async function shareImageOrDownload(input: {
+  blob: Blob;
+  filename: string;
+  title: string;
+  text: string;
+}): Promise<"shared" | "downloaded" | "cancelled" | "failed"> {
+  if (typeof File !== "undefined" && typeof navigator !== "undefined") {
+    const file = new File([input.blob], input.filename, {
+      type: input.blob.type || "image/png",
+    });
+    if (
+      typeof navigator.share === "function" &&
+      typeof navigator.canShare === "function" &&
+      navigator.canShare({ files: [file] })
+    ) {
+      try {
+        await navigator.share({
+          title: input.title,
+          text: input.text,
+          files: [file],
+        });
+        return "shared";
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") {
+          return "cancelled";
+        }
+      }
+    }
+  }
+
+  if (typeof URL === "undefined" || typeof document === "undefined") {
+    return "failed";
+  }
+
+  const objectUrl = URL.createObjectURL(input.blob);
+  try {
+    const link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = input.filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    return "downloaded";
+  } catch {
+    return "failed";
+  } finally {
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+  }
+}
+
+/**
+ * Extracts a clean join code whether a player typed the code directly
+ * (e.g. "yq6w-btn") or pasted a full invite URL.
+ */
+export function extractJoinCode(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+
+  const urlMatch = trimmed.match(/\/join\/live-session\/([^/?#\s]+)/i);
+  const candidate = urlMatch ? decodeURIComponent(urlMatch[1]) : trimmed;
+  return candidate.replace(/[\s-]+/g, "").toUpperCase();
+}
