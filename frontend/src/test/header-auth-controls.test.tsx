@@ -10,7 +10,7 @@ const auth = vi.hoisted(() => ({
 }));
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => (auth.isAdmin ? "/admin" : auth.pathname),
+  usePathname: () => auth.pathname,
 }));
 
 vi.mock("@/components/auth/auth-provider", () => ({
@@ -74,7 +74,7 @@ describe("authenticated header controls", () => {
     expect(screen.queryByRole("link", { name: "مبارياتي" })).toBeNull();
   });
 
-  it("preserves role-based admin navigation without exposing identity", () => {
+  it("gives an admin the site nav plus one link back to the admin", () => {
     auth.isAdmin = true;
     renderHeader();
 
@@ -82,10 +82,13 @@ describe("authenticated header controls", () => {
       "href",
       "/admin",
     );
-    expect(screen.getByRole("link", { name: "المستخدمين" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "الرئيسية" })).toHaveAttribute(
       "href",
-      "/admin/subscriptions",
+      "/",
     );
+    // The admin's own sections belong to the admin sidebar, not the website.
+    expect(screen.queryByRole("link", { name: "المستخدمين" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "محرّك المحتوى" })).toBeNull();
     expect(screen.queryByText("لاعب أكوان")).toBeNull();
     expect(screen.getByRole("button", { name: "خروج" })).toBeInTheDocument();
   });
