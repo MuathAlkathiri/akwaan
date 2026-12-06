@@ -219,6 +219,9 @@ const compatibleDraftAnswerModesForChallengeAnswerMode = (
       return ['closest'];
     case 'match':
       return ['match'];
+    case 'odd_piece':
+    case 'odd-piece':
+      return ['odd_piece'];
     default:
       return [];
   }

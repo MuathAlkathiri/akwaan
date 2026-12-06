@@ -408,6 +408,125 @@ export const COMBO_TASK_GUIDANCE = [
   'Spread the batch across the four stages rather than clustering on one rung.',
 ].join('\n');
 
+export const ODD_PIECE_CANDIDATE_SCHEMA: Record<string, unknown> = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['candidates'],
+  properties: {
+    candidates: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: [
+          'concept',
+          'prompt',
+          'difficulty',
+          'targetVehicleIdentity',
+          'targetVehicleLabel',
+          'intruderVehicleIdentity',
+          'intruderVehicleLabel',
+          'intruderPartIdentity',
+          'intruderPartLabel',
+          'viewType',
+          'targetSearchQuery',
+          'intruderSearchQuery',
+          'segmentationPrompt',
+          'editInstruction',
+          'factualClaims',
+        ],
+        properties: {
+          concept: {
+            type: 'string',
+            description:
+              'Short summary of the vehicle-pair and intruder-part contrast.',
+          },
+          prompt: {
+            type: 'string',
+            description:
+              'Short Arabic gameplay prompt asking players to spot the foreign part. MUST NEVER mention either vehicle name or the intruder part name.',
+          },
+          difficulty: {
+            type: 'string',
+            enum: ['easy', 'medium', 'hard'],
+          },
+          targetVehicleIdentity: {
+            type: 'string',
+            description:
+              'Canonical lowercase slug of the real host vehicle, e.g. "bmw-m4-g82-2021".',
+          },
+          targetVehicleLabel: {
+            type: 'string',
+            description: 'Player-facing reveal name of the host vehicle.',
+          },
+          intruderVehicleIdentity: {
+            type: 'string',
+            description:
+              'Canonical lowercase slug of the DIFFERENT real vehicle donating the foreign part.',
+          },
+          intruderVehicleLabel: {
+            type: 'string',
+            description: 'Player-facing reveal name of the intruder vehicle.',
+          },
+          intruderPartIdentity: {
+            type: 'string',
+            description:
+              'Canonical part slug (single unique visible component so no duplicate reveals it), e.g. "front-grille", "steering-wheel", "infotainment-screen", "headlights", "taillights".',
+          },
+          intruderPartLabel: {
+            type: 'string',
+            description: 'Arabic reveal label of the intruder part.',
+          },
+          viewType: {
+            type: 'string',
+            enum: [
+              'exterior-front',
+              'exterior-rear',
+              'exterior-side',
+              'interior-cockpit',
+            ],
+          },
+          targetSearchQuery: {
+            type: 'string',
+            description:
+              'Precise English Wikimedia Commons search query for a clean real photograph of the host vehicle showing the target part clearly.',
+          },
+          intruderSearchQuery: {
+            type: 'string',
+            description:
+              'Precise English Wikimedia Commons search query for a real reference photograph of the intruder vehicle showing the donated part.',
+          },
+          segmentationPrompt: {
+            type: 'string',
+            description:
+              'Short English noun phrase for part segmentation mask extraction, e.g. "front grille" or "steering wheel".',
+          },
+          editInstruction: {
+            type: 'string',
+            description:
+              'Precise English localized image edit instruction replacing ONLY the segmented part with the intruder vehicle part while preserving perspective, lighting, reflections, and surrounding bodywork.',
+          },
+          factualClaims: {
+            type: 'array',
+            items: { type: 'string' },
+            description:
+              'Factual claims tying the host vehicle and intruder part to real production models/generations.',
+          },
+        },
+      },
+    },
+  },
+};
+
+export const ODD_PIECE_TASK_GUIDANCE = [
+  '## ODD PIECE V2 (SINGLE-IMAGE HOTSPOT) TASK',
+  'القطعة الدخيلة V2 shows ONE coherent real photograph of a host vehicle (exterior or interior) with EXACTLY ONE real foreign automotive part from a DIFFERENT vehicle composited seamlessly into it.',
+  'NEVER choose a part that appears twice in the same view if only one would be changed (for example, changing only one wheel in a side view trivially exposes the answer). Prefer unique focal parts (front grille, steering wheel, center infotainment screen, gear shifter, rear diffuser, or full headlight/taillight pair).',
+  'The Arabic prompt must NEVER name the host vehicle, the intruder vehicle, or the intruder part.',
+  'Difficulty progression: easy = contrasting marques/eras, medium = same-segment rivals, hard = same-marque different models/generations.',
+  'Both targetSearchQuery and intruderSearchQuery must be clean English queries suitable for finding authentic Wikimedia Commons photographs (no renders, no logos, no badges).',
+].join('\n');
+
 /**
  * Extends a candidate generation schema with an explicit `slotIndex` property
  * for jobs with pinned creative slots. Preserves strict-mode requirements by
@@ -662,7 +781,11 @@ export function composeGenerationPrompt(
       >
     >,
   count: number,
-  answerMode: 'multiple_choice' | 'closest' | 'match' = 'multiple_choice',
+  answerMode:
+    | 'multiple_choice'
+    | 'closest'
+    | 'match'
+    | 'odd_piece' = 'multiple_choice',
   options?: BuildPromptOptions,
   fallbackTargetsResolver?: () => RyoDifficultyTargets,
 ): string {
@@ -673,7 +796,9 @@ export function composeGenerationPrompt(
         ? // الكومبو carries its difficulty in the stage ladder, so it takes no
           // separate difficulty selection.
           resolveRequestedDifficulty('combo', options?.difficulty)
-        : resolveRequestedDifficulty('read-your-opponent', options?.difficulty);
+        : answerMode === 'odd_piece'
+          ? resolveRequestedDifficulty('odd-piece', options?.difficulty)
+          : resolveRequestedDifficulty('read-your-opponent', options?.difficulty);
   const normalizedGuidance = normalizeBatchGuidance(options?.batchGuidance);
 
   const planner = new GenerationPlannerService();
@@ -711,14 +836,16 @@ export function composeGenerationPrompt(
       ? CLOSEST_TASK_GUIDANCE
       : answerMode === 'match'
         ? COMBO_TASK_GUIDANCE
-        : [
-            RYO_TASK_GUIDANCE,
-            buildRyoDifficultyGuidance(
-              resolvedDifficulty ?? 'mixed',
-              options?.ryoDifficultyTargets,
-              fallbackTargetsResolver,
-            ),
-          ].join('\n\n'),
+        : answerMode === 'odd_piece'
+          ? ODD_PIECE_TASK_GUIDANCE
+          : [
+              RYO_TASK_GUIDANCE,
+              buildRyoDifficultyGuidance(
+                resolvedDifficulty ?? 'mixed',
+                options?.ryoDifficultyTargets,
+                fallbackTargetsResolver,
+              ),
+            ].join('\n\n'),
     ...(normalizedGuidance
       ? [
           [
@@ -895,7 +1022,11 @@ export class CandidateGeneratorService {
   buildPrompt(
     context: ResolvedAuthoringContext,
     count: number,
-    answerMode: 'multiple_choice' | 'closest' | 'match' = 'multiple_choice',
+    answerMode:
+      | 'multiple_choice'
+      | 'closest'
+      | 'match'
+      | 'odd_piece' = 'multiple_choice',
     options?: BuildPromptOptions,
   ): string {
     return composeGenerationPrompt(context, count, answerMode, options, () =>
@@ -1019,7 +1150,9 @@ export class CandidateGeneratorService {
         ? CLOSEST_CANDIDATE_SCHEMA
         : answerMode === 'match'
           ? COMBO_CANDIDATE_SCHEMA
-          : RYO_CANDIDATE_SCHEMA;
+          : answerMode === 'odd_piece'
+            ? ODD_PIECE_CANDIDATE_SCHEMA
+            : RYO_CANDIDATE_SCHEMA;
     const responseSchema = hasCreativeSlots
       ? schemaWithCreativeSlots(baseSchema)
       : baseSchema;
@@ -1276,6 +1409,118 @@ export class CandidateGeneratorService {
     };
   }
 
+  private parseOddPiece(item: unknown): ParsedCandidate {
+    const value = item as Record<string, unknown>;
+    const text = (raw: unknown): string =>
+      typeof raw === 'string' ? raw.trim() : '';
+    const factualClaims = Array.isArray(value.factualClaims)
+      ? (value.factualClaims as unknown[]).filter(
+          (claim): claim is string =>
+            typeof claim === 'string' && Boolean(claim.trim()),
+        )
+      : [];
+    if (!factualClaims.length) {
+      throw new CandidateParseError(
+        'CANDIDATE_FACTUAL_CLAIMS_REQUIRED',
+        'every candidate must state its answer-critical claim',
+      );
+    }
+
+    const difficulty = text(value.difficulty);
+    if (!['easy', 'medium', 'hard'].includes(difficulty)) {
+      throw new CandidateParseError(
+        'ODD_PIECE_DIFFICULTY_INVALID',
+        'difficulty must be easy, medium, or hard',
+      );
+    }
+
+    const viewType = text(value.viewType);
+    if (
+      ![
+        'exterior-front',
+        'exterior-rear',
+        'exterior-side',
+        'interior-cockpit',
+      ].includes(viewType)
+    ) {
+      throw new CandidateParseError(
+        'ODD_PIECE_VIEW_TYPE_INVALID',
+        'viewType must be exterior-front, exterior-rear, exterior-side, or interior-cockpit',
+      );
+    }
+
+    const targetVehicleIdentity = text(value.targetVehicleIdentity);
+    const targetVehicleLabel = text(value.targetVehicleLabel);
+    const intruderVehicleIdentity = text(value.intruderVehicleIdentity);
+    const intruderVehicleLabel = text(value.intruderVehicleLabel);
+    const intruderPartIdentity = text(value.intruderPartIdentity);
+    const intruderPartLabel = text(value.intruderPartLabel);
+    const targetSearchQuery = text(value.targetSearchQuery);
+    const intruderSearchQuery = text(value.intruderSearchQuery);
+    const segmentationPrompt = text(value.segmentationPrompt);
+    const editInstruction = text(value.editInstruction);
+
+    if (
+      !targetVehicleIdentity ||
+      !targetVehicleLabel ||
+      !intruderVehicleIdentity ||
+      !intruderVehicleLabel ||
+      !intruderPartIdentity ||
+      !intruderPartLabel ||
+      !targetSearchQuery ||
+      !segmentationPrompt ||
+      !editInstruction
+    ) {
+      throw new CandidateParseError(
+        'ODD_PIECE_FIELDS_REQUIRED',
+        'odd-piece candidate requires vehicle identities, part identity, and media intent fields',
+      );
+    }
+
+    if (targetVehicleIdentity === intruderVehicleIdentity) {
+      throw new CandidateParseError(
+        'ODD_PIECE_IDENTITIES_MUST_DIFFER',
+        'target and intruder vehicles must be different identities',
+      );
+    }
+
+    return {
+      factualClaims,
+      draft: {
+        prompt: { ar: text(value.prompt) },
+        answerPayload: { mode: 'odd_piece' },
+        mechanicPayload: {
+          variant: 'odd-piece',
+          version: 2,
+          difficulty,
+          targetVehicleIdentity,
+          targetVehicleLabel,
+          intruderVehicleIdentity,
+          intruderVehicleLabel,
+          intruderPartIdentity,
+          intruderPartLabel,
+        },
+      },
+      // Kept in authoring (beside draft) so CreateContentItemDto stays clean.
+      authoring: {
+        ...(text(value.concept) ? { concept: text(value.concept) } : {}),
+        oddPieceMediaIntent: {
+          targetVehicleIdentity,
+          targetVehicleLabel,
+          intruderVehicleIdentity,
+          intruderVehicleLabel,
+          intruderPartIdentity,
+          intruderPartLabel,
+          viewType,
+          targetSearchQuery,
+          ...(intruderSearchQuery ? { intruderSearchQuery } : {}),
+          segmentationPrompt,
+          editInstruction,
+        },
+      } as ParsedCandidate['authoring'],
+    };
+  }
+
   private parseClosest(item: unknown): ParsedCandidate {
     const value = item as {
       concept?: unknown;
@@ -1379,7 +1624,11 @@ export class CandidateGeneratorService {
   public parse(
     raw: string,
     count: number,
-    answerMode: 'multiple_choice' | 'closest' | 'match' = 'multiple_choice',
+    answerMode:
+      | 'multiple_choice'
+      | 'closest'
+      | 'match'
+      | 'odd_piece' = 'multiple_choice',
     options?: { requireSlotIdentity?: boolean },
   ): ParsedCandidate[] {
     let payload: unknown;
@@ -1528,6 +1777,9 @@ export class CandidateGeneratorService {
     }
     if (answerMode === 'match') {
       return orderedCandidates.map((item) => this.parseCombo(item));
+    }
+    if (answerMode === 'odd_piece') {
+      return orderedCandidates.map((item) => this.parseOddPiece(item));
     }
     return orderedCandidates.map((item) => {
       const value = item as {

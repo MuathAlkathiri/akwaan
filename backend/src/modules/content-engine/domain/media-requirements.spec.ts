@@ -11,7 +11,7 @@ import {
 import { evaluateCandidateMedia } from './candidate-media-plan';
 
 describe('media requirements registry', () => {
-  it('governs no mechanic the engine can generate today, so no existing candidate is retroactively gated', () => {
+  it('governs only explicitly media-native generatable mechanics (odd-piece), leaving text mechanics ungoverned', () => {
     const generatable = Object.keys(MECHANIC_ANSWER_MODES);
     for (const mechanicKey of generatable) {
       for (const scopeKey of [
@@ -20,7 +20,15 @@ describe('media requirements registry', () => {
         'paths-motion',
         'any-scope',
       ]) {
-        expect(resolveMediaRequirements({ mechanicKey, scopeKey })).toEqual([]);
+        const slots = resolveMediaRequirements({ mechanicKey, scopeKey });
+        if (mechanicKey === 'odd-piece') {
+          expect(slots.map((s) => s.slotKey)).toEqual([
+            'original-image',
+            'modified-image',
+          ]);
+        } else {
+          expect(slots).toEqual([]);
+        }
       }
     }
   });

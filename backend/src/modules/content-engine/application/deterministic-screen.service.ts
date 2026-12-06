@@ -882,6 +882,65 @@ export class DeterministicScreenService {
         findings,
       };
     }
+    if (payload.mode === 'odd_piece') {
+      const mp = (draft.mechanicPayload ?? {}) as Record<string, unknown>;
+      if (mp.variant !== 'odd-piece' || mp.version !== 2) {
+        findings.push(
+          blocking(
+            'ODD_PIECE_V2_PAYLOAD_REQUIRED',
+            'Odd Piece V2 requires variant "odd-piece" and version 2',
+          ),
+        );
+      }
+      const targetId =
+        typeof mp.targetVehicleIdentity === 'string'
+          ? mp.targetVehicleIdentity.trim()
+          : '';
+      const intruderId =
+        typeof mp.intruderVehicleIdentity === 'string'
+          ? mp.intruderVehicleIdentity.trim()
+          : '';
+      if (!targetId || !intruderId) {
+        findings.push(
+          blocking(
+            'ODD_PIECE_IDENTITIES_REQUIRED',
+            'targetVehicleIdentity and intruderVehicleIdentity are required',
+          ),
+        );
+      } else if (targetId === intruderId) {
+        findings.push(
+          blocking(
+            'ODD_PIECE_IDENTITIES_MUST_DIFFER',
+            'targetVehicleIdentity and intruderVehicleIdentity must differ',
+          ),
+        );
+      }
+      const leakNeedle = [
+        targetId,
+        typeof mp.targetVehicleLabel === 'string' ? mp.targetVehicleLabel : '',
+        intruderId,
+        typeof mp.intruderVehicleLabel === 'string'
+          ? mp.intruderVehicleLabel
+          : '',
+      ]
+        .map((v) => v.trim().toLocaleLowerCase())
+        .filter((v) => v.length >= 3);
+      const lowerPrompt = prompt.toLocaleLowerCase();
+      if (leakNeedle.some((needle) => lowerPrompt.includes(needle))) {
+        findings.push(
+          blocking(
+            'ODD_PIECE_ANSWER_LEAK',
+            'Odd Piece prompt must not contain vehicle identities or labels',
+          ),
+        );
+      }
+      findings.push(...this.screenFamilyCompliance(draft, authoring));
+      findings.push(...this.deferredNotes());
+      return {
+        passed: !findings.some((finding) => finding.severity === 'blocking'),
+        findings,
+      };
+    }
     if (payload.mode !== 'multiple_choice') {
       findings.push(
         blocking(

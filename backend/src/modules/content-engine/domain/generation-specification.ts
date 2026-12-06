@@ -27,6 +27,8 @@ export const MECHANIC_ANSWER_MODES = {
   closest: 'closest',
   // الكومبو: one typed answer graded by text match, on a four-stage ladder.
   combo: 'match',
+  // القطعة الدخيلة V2: single modified car photograph + hotspot polygon.
+  'odd-piece': 'odd_piece',
 } as const;
 
 export type GeneratorMechanicKey = keyof typeof MECHANIC_ANSWER_MODES;
@@ -48,6 +50,7 @@ export const PROMPT_VERSIONS: Record<GeneratorAnswerMode, string> = {
   multiple_choice: 'mc-v2',
   closest: 'closest-v2',
   match: 'combo-v1',
+  odd_piece: 'odd-piece-v2',
 };
 
 export const RYO_REQUESTED_DIFFICULTIES = [

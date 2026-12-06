@@ -16,6 +16,9 @@ import {
 import { planCandidateMedia } from '../domain/candidate-media-planning';
 import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import type { CandidateMediaSlot } from '../domain/candidate-media-plan';
+import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
+import { ODD_PIECE_SLUG } from '../../world-content/domain/world-content.constants';
+import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
 import {
   GenerationSpecValidationError,
   GenerationSpecification,
@@ -71,6 +74,8 @@ export class ContentEngineOrchestratorService {
     private readonly planner?: GenerationPlannerService,
     @Optional()
     private readonly config?: ConfigService,
+    @Optional()
+    private readonly oddPieceMedia?: OddPieceMediaEnrichmentService,
   ) {}
 
   async runNext(owner: string): Promise<{ jobId: string } | null> {
@@ -734,8 +739,40 @@ export class ContentEngineOrchestratorService {
       // what makes a candidate media-governed, so writing one would gate a text
       // question's approval on media nobody requires.
       if (!outcome.mediaPlan) continue;
+      let nextMediaPlan: CandidateMediaSlot[] = outcome.mediaPlan;
+      let draftPatch: Record<string, unknown> = {};
+
+      const intent = ((row.authoring as Record<string, unknown> | undefined)
+        ?.oddPieceMediaIntent ??
+        (row.draft as Record<string, unknown> | undefined)
+          ?.oddPieceMediaIntent) as OddPieceMediaIntent | undefined;
+      if (
+        job.mechanicKey === ODD_PIECE_SLUG &&
+        flags.enrichment &&
+        this.oddPieceMedia &&
+        intent &&
+        typeof intent.targetSearchQuery === 'string'
+      ) {
+        const enriched = await this.oddPieceMedia.enrichCandidate({
+          candidateId: String(row._id),
+          jobId: job.jobId,
+          scopeKey: job.scopeKey,
+          mediaPlan: nextMediaPlan,
+          mediaReviewRevision:
+            typeof row.mediaReviewRevision === 'number'
+              ? row.mediaReviewRevision
+              : 0,
+          intent,
+        });
+        if (enriched.changed) {
+          nextMediaPlan = enriched.mediaPlan;
+          draftPatch = enriched.draftSetPatch;
+        }
+      }
+
       await this.updateCandidate(job, String(row._id), {
-        mediaPlan: outcome.mediaPlan,
+        mediaPlan: nextMediaPlan,
+        ...draftPatch,
       });
     }
     await this.jobs.checkpoint({

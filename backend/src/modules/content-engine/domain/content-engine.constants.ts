@@ -57,6 +57,13 @@ export const ENGINE_MEDIA_ENRICHMENT_ENABLED =
 export const ENGINE_IMAGE_GENERATION_ENABLED =
   'ENGINE_IMAGE_GENERATION_ENABLED';
 
+/** AI image editing (e.g. Odd Piece V2 part swaps), separate from enrichment because it is paid. Off by default. */
+export const ENGINE_IMAGE_EDITING_ENABLED = 'ENGINE_IMAGE_EDITING_ENABLED';
+
+/** AI image segmentation (e.g. Odd Piece V2 hotspot polygons), separate from enrichment because it is paid/external. Off by default. */
+export const ENGINE_IMAGE_SEGMENTATION_ENABLED =
+  'ENGINE_IMAGE_SEGMENTATION_ENABLED';
+
 /**
  * Optional Wigolo image discovery. Off by default. Discovery is never proof of
  * rights, and Wigolo is not free to run (a local browser engine and subprocess).

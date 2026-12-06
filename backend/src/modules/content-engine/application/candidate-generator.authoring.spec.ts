@@ -437,6 +437,7 @@ describe('buildPrompt', () => {
       multiple_choice: 'mc-v2',
       closest: 'closest-v2',
       match: 'combo-v1',
+      odd_piece: 'odd-piece-v2',
     });
     expect(RYO_CANDIDATE_SCHEMA).toBeDefined();
     expect(CLOSEST_CANDIDATE_SCHEMA).toBeDefined();

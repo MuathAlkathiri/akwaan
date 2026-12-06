@@ -12,6 +12,7 @@ import {
   MediaPreview,
   MediaRecordRows,
 } from "./candidate-media-viewer";
+import { OddPieceCompareViewer } from "./odd-piece-compare-viewer";
 import type {
   CandidateMediaFinding,
   CandidateMediaReadiness,
@@ -140,6 +141,20 @@ export function CandidateMediaPanel({
         ? "المرشح مرفوض؛ لا تُقبل تغييرات على الوسائط."
         : null;
   const rows = slotRows(readiness, candidate.mediaPlan ?? []);
+  const isOddPieceCandidate =
+    candidate.job?.mechanicKey === "odd-piece" ||
+    candidate.canonicalTarget?.mechanicKey === "odd-piece" ||
+    (candidate.draft?.mechanicPayload as { variant?: string } | undefined)?.variant ===
+      "odd-piece" ||
+    rows.some(
+      (row) => row.slotKey === "original-image" || row.slotKey === "modified-image",
+    );
+  const hasResolvedOddPieceImage = (candidate.mediaPlan ?? []).some(
+    (slot) =>
+      (slot.slotKey === "original-image" || slot.slotKey === "modified-image") &&
+      slot.status === "resolved" &&
+      Boolean(slot.asset?.url?.trim()),
+  );
 
   return (
     <section
@@ -193,6 +208,10 @@ export function CandidateMediaPanel({
         >
           {lockedReason}
         </p>
+      )}
+
+      {isOddPieceCandidate && hasResolvedOddPieceImage && (
+        <OddPieceCompareViewer candidate={candidate} />
       )}
 
       <div className="space-y-3">

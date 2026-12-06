@@ -1,0 +1,319 @@
+import { MediaProviderError } from '../domain/media-acquisition.ports';
+import {
+  stripHtmlTags,
+  WikimediaMediaDiscoveryProvider,
+} from './wikimedia-media-discovery.provider';
+
+const makeWikimediaResponse = (
+  pages: Record<string, unknown>,
+  status = 200,
+): Response =>
+  ({
+    ok: status >= 200 && status < 300,
+    status,
+    json: async () => ({ query: { pages } }),
+    text: async () => JSON.stringify({ query: { pages } }),
+  }) as unknown as Response;
+
+describe('WikimediaMediaDiscoveryProvider', () => {
+  it('queries Wikimedia Commons API with expected parameters and User-Agent header', async () => {
+    let seenUrl = '';
+    let seenHeaders: Record<string, string> = {};
+    const fetchFn = jest.fn(async (url: string, init?: RequestInit) => {
+      seenUrl = url;
+      seenHeaders = (init?.headers ?? {}) as Record<string, string>;
+      return makeWikimediaResponse({
+        '101': {
+          title: 'File:Porsche 911 GT3 front view.jpg',
+          imageinfo: [
+            {
+              url: 'https://upload.wikimedia.org/wikipedia/commons/a/a1/Porsche_911_GT3.jpg',
+              descriptionurl:
+                'https://commons.wikimedia.org/wiki/File:Porsche_911_GT3_front_view.jpg',
+              width: 2400,
+              height: 1600,
+              size: 1_234_567,
+              mime: 'image/jpeg',
+              extmetadata: {
+                LicenseShortName: { value: 'CC BY-SA 4.0' },
+                Artist: {
+                  value: '<a href="https://commons.wikimedia.org/wiki/User:CarSpotter">CarSpotter</a>',
+                },
+              },
+            },
+          ],
+        },
+      });
+    }) as unknown as typeof fetch;
+
+    const provider = new WikimediaMediaDiscoveryProvider({ fetchFn });
+    const results = await provider.discoverImages({
+      query: 'Porsche 911 GT3 front',
+      limit: 5,
+    });
+
+    expect(provider.providerName).toBe('wikimedia-commons');
+    expect(seenUrl).toContain('https://commons.wikimedia.org/w/api.php?');
+    const parsed = new URL(seenUrl);
+    expect(parsed.searchParams.get('action')).toBe('query');
+    expect(parsed.searchParams.get('generator')).toBe('search');
+    expect(parsed.searchParams.get('gsrnamespace')).toBe('6');
+    expect(parsed.searchParams.get('prop')).toBe('imageinfo');
+    expect(parsed.searchParams.get('iiprop')).toBe('url|size|mime|extmetadata');
+    expect(parsed.searchParams.get('format')).toBe('json');
+    expect(parsed.searchParams.get('origin')).toBe('*');
+    expect(parsed.searchParams.get('gsrsearch')).toBe('Porsche 911 GT3 front');
+    expect(seenHeaders['User-Agent']).toBe('AkwaanContentEngine/1.0');
+
+    expect(results).toEqual([
+      {
+        imageUrl:
+          'https://upload.wikimedia.org/wikipedia/commons/a/a1/Porsche_911_GT3.jpg',
+        sourcePageUrl:
+          'https://commons.wikimedia.org/wiki/File:Porsche_911_GT3_front_view.jpg',
+        title: 'File:Porsche 911 GT3 front view.jpg',
+        width: 2400,
+        height: 1600,
+        mimetype: 'image/jpeg',
+        byteSize: 1_234_567,
+        licence: 'CC BY-SA 4.0',
+        artist: 'CarSpotter',
+        provider: 'wikimedia-commons',
+      },
+    ]);
+  });
+
+  it('filters out non-photo MIME types, undersized images, and logo/badge/icon/diagram/flag filenames', async () => {
+    const fetchFn = jest.fn(async () =>
+      makeWikimediaResponse({
+        '1': {
+          title: 'File:BMW_logo.png',
+          imageinfo: [
+            {
+              url: 'https://upload.wikimedia.org/BMW_logo.png',
+              width: 2000,
+              height: 2000,
+              mime: 'image/png',
+            },
+          ],
+        },
+        '2': {
+          title: 'File:Ferrari-badge.jpg',
+          imageinfo: [
+            {
+              url: 'https://upload.wikimedia.org/Ferrari-badge.jpg',
+              width: 1920,
+              height: 1080,
+              mime: 'image/jpeg',
+            },
+          ],
+        },
+        '3': {
+          title: 'File:Engine_diagram.png',
+          imageinfo: [
+            {
+              url: 'https://upload.wikimedia.org/Engine_diagram.png',
+              width: 1920,
+              height: 1080,
+              mime: 'image/png',
+            },
+          ],
+        },
+        '4': {
+          title: 'File:Car_icon.webp',
+          imageinfo: [
+            {
+              url: 'https://upload.wikimedia.org/Car_icon.webp',
+              width: 1920,
+              height: 1080,
+              mime: 'image/webp',
+            },
+          ],
+        },
+        '5': {
+          title: 'File:Germany_flag_car.jpg',
+          imageinfo: [
+            {
+              url: 'https://upload.wikimedia.org/Germany_flag_car.jpg',
+              width: 1920,
+              height: 1080,
+              mime: 'image/jpeg',
+            },
+          ],
+        },
+        '6': {
+          title: 'File:Vector_car.svg',
+          imageinfo: [
+            {
+              url: 'https://upload.wikimedia.org/Vector_car.svg',
+              width: 2000,
+              height: 1500,
+              mime: 'image/svg+xml',
+            },
+          ],
+        },
+        '7': {
+          title: 'File:Archival_car.tiff',
+          imageinfo: [
+            {
+              url: 'https://upload.wikimedia.org/Archival_car.tiff',
+              width: 2000,
+              height: 1500,
+              mime: 'image/tiff',
+            },
+          ],
+        },
+        '8': {
+          title: 'File:Animated_car.gif',
+          imageinfo: [
+            {
+              url: 'https://upload.wikimedia.org/Animated_car.gif',
+              width: 2000,
+              height: 1500,
+              mime: 'image/gif',
+            },
+          ],
+        },
+        '9': {
+          title: 'File:Small_car.jpg',
+          imageinfo: [
+            {
+              url: 'https://upload.wikimedia.org/Small_car.jpg',
+              width: 800,
+              height: 600,
+              mime: 'image/jpeg',
+            },
+          ],
+        },
+        '10': {
+          title: 'File:Toyota_Supra_MK4.webp',
+          imageinfo: [
+            {
+              url: 'https://upload.wikimedia.org/Toyota_Supra_MK4.webp',
+              width: 1600,
+              height: 900,
+              mime: 'image/webp',
+            },
+          ],
+        },
+      }),
+    ) as unknown as typeof fetch;
+
+    const provider = new WikimediaMediaDiscoveryProvider({ fetchFn });
+    const results = await provider.discoverImages({ query: 'sports car' });
+
+    expect(results).toHaveLength(1);
+    expect(results[0].title).toBe('File:Toyota_Supra_MK4.webp');
+  });
+
+  it('sorts highest resolution within sane bounds first and caps to limit', async () => {
+    const fetchFn = jest.fn(async () =>
+      makeWikimediaResponse({
+        '1': {
+          title: 'File:Car_1280.jpg',
+          imageinfo: [
+            {
+              url: 'https://upload.wikimedia.org/Car_1280.jpg',
+              width: 1280,
+              height: 720,
+              mime: 'image/jpeg',
+            },
+          ],
+        },
+        '2': {
+          title: 'File:Car_4000.jpg',
+          imageinfo: [
+            {
+              url: 'https://upload.wikimedia.org/Car_4000.jpg',
+              width: 4000,
+              height: 2667,
+              mime: 'image/jpeg',
+            },
+          ],
+        },
+        '3': {
+          title: 'File:Car_2400.jpg',
+          imageinfo: [
+            {
+              url: 'https://upload.wikimedia.org/Car_2400.jpg',
+              width: 2400,
+              height: 1600,
+              mime: 'image/jpeg',
+            },
+          ],
+        },
+        '4': {
+          title: 'File:Car_Oversized_Scan.jpg',
+          imageinfo: [
+            {
+              url: 'https://upload.wikimedia.org/Car_Oversized_Scan.jpg',
+              width: 9000,
+              height: 6000,
+              mime: 'image/jpeg',
+            },
+          ],
+        },
+      }),
+    ) as unknown as typeof fetch;
+
+    const provider = new WikimediaMediaDiscoveryProvider({ fetchFn });
+    const results = await provider.discoverImages({
+      query: 'Porsche 911',
+      limit: 2,
+    });
+
+    expect(results.map((c) => c.title)).toEqual([
+      'File:Car_4000.jpg',
+      'File:Car_2400.jpg',
+    ]);
+  });
+
+  it('strips HTML tags and decodes entities from licence and artist metadata', () => {
+    expect(
+      stripHtmlTags(
+        '<span class="lic"><a href="/wiki/CC">CC BY-SA 4.0 &amp; GFDL</a></span>',
+      ),
+    ).toBe('CC BY-SA 4.0 & GFDL');
+    expect(stripHtmlTags('<div>  <p>  </p> </div>')).toBeNull();
+    expect(stripHtmlTags(undefined)).toBeNull();
+  });
+
+  it('throws MediaProviderError on empty query, HTTP errors, and network failures', async () => {
+    const provider = new WikimediaMediaDiscoveryProvider({
+      fetchFn: jest.fn() as unknown as typeof fetch,
+    });
+    await expect(provider.discoverImages({ query: '   ' })).rejects.toMatchObject(
+      {
+        name: 'MediaProviderError',
+        code: 'DISCOVERY_INVALID_QUERY',
+      },
+    );
+
+    const httpErrProvider = new WikimediaMediaDiscoveryProvider({
+      fetchFn: jest.fn(async () =>
+        makeWikimediaResponse({}, 503),
+      ) as unknown as typeof fetch,
+    });
+    await expect(
+      httpErrProvider.discoverImages({ query: 'Ferrari F40' }),
+    ).rejects.toMatchObject({
+      code: 'DISCOVERY_HTTP_ERROR',
+    });
+
+    const abortErr = new Error('The operation was aborted');
+    abortErr.name = 'AbortError';
+    const timeoutProvider = new WikimediaMediaDiscoveryProvider({
+      fetchFn: jest.fn(async () => {
+        throw abortErr;
+      }) as unknown as typeof fetch,
+    });
+    await expect(
+      timeoutProvider.discoverImages({ query: 'Ferrari F40' }),
+    ).rejects.toBeInstanceOf(MediaProviderError);
+    await expect(
+      timeoutProvider.discoverImages({ query: 'Ferrari F40' }),
+    ).rejects.toMatchObject({
+      code: 'DISCOVERY_TIMEOUT',
+    });
+  });
+});

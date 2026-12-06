@@ -50,6 +50,19 @@ import {
 } from './domain/fact-verification.types';
 import { WigoloFactEvidenceRetriever } from './infrastructure/wigolo-fact-evidence.retriever';
 import { EngineImageIngestionService } from './infrastructure/engine-image-ingestion.service';
+import { WikimediaMediaDiscoveryProvider } from './infrastructure/wikimedia-media-discovery.provider';
+import { CloudPartSegmentationProvider } from './infrastructure/cloud-part-segmentation.provider';
+import { CloudImageEditingProvider } from './infrastructure/cloud-image-editing.provider';
+import {
+  ENGINE_IMAGE_EDITING_PROVIDER,
+  ENGINE_IMAGE_SEGMENTATION_PROVIDER,
+  ENGINE_MEDIA_DISCOVERY_PROVIDER,
+  ImageEditingProvider,
+  ImageSegmentationProvider,
+  MediaDiscoveryProvider,
+} from './domain/media-acquisition.ports';
+import { resolveEngineMediaFlags } from './domain/engine-media-flags';
+import { OddPieceMediaEnrichmentService } from './application/odd-piece-media-enrichment.service';
 import { MediaStorageModule } from '../../common/uploads/media-storage.module';
 import { LocalImageStorageService } from '../../common/uploads/local-image-storage.service';
 import { ImageDownloadService } from '../ai-agent/infrastructure/assets/image-download.service';
@@ -202,6 +215,46 @@ import {
     LocalImageStorageService,
     EngineImageIngestionService,
     CandidateMediaReviewService,
+    // §30.22 / §16.7 Odd Piece V2 cloud media providers (fail-closed).
+    {
+      provide: ENGINE_MEDIA_DISCOVERY_PROVIDER,
+      inject: [ConfigService],
+      useFactory: (config: ConfigService): MediaDiscoveryProvider | undefined => {
+        if (!resolveEngineMediaFlags(config).enrichment) return undefined;
+        return new WikimediaMediaDiscoveryProvider();
+      },
+    },
+    {
+      provide: ENGINE_IMAGE_SEGMENTATION_PROVIDER,
+      inject: [ConfigService],
+      useFactory: (
+        config: ConfigService,
+      ): ImageSegmentationProvider | undefined => {
+        if (!resolveEngineMediaFlags(config).imageSegmentation) return undefined;
+        if (
+          !config.get<string>('ENGINE_SEGMENTATION_API_URL')?.trim() ||
+          !config.get<string>('ENGINE_SEGMENTATION_API_KEY')?.trim()
+        ) {
+          return undefined;
+        }
+        return new CloudPartSegmentationProvider(config);
+      },
+    },
+    {
+      provide: ENGINE_IMAGE_EDITING_PROVIDER,
+      inject: [ConfigService],
+      useFactory: (config: ConfigService): ImageEditingProvider | undefined => {
+        if (!resolveEngineMediaFlags(config).imageEditing) return undefined;
+        if (
+          !config.get<string>('ENGINE_IMAGE_EDIT_API_URL')?.trim() ||
+          !config.get<string>('ENGINE_IMAGE_EDIT_API_KEY')?.trim()
+        ) {
+          return undefined;
+        }
+        return new CloudImageEditingProvider(config);
+      },
+    },
+    OddPieceMediaEnrichmentService,
   ],
   exports: [
     EnginePricingService,
@@ -216,6 +269,7 @@ import {
     ContentEngineOrchestratorService,
     HistoricalCoverageService,
     GenerationPlannerService,
+    OddPieceMediaEnrichmentService,
   ],
 })
 export class ContentEngineModule {}
