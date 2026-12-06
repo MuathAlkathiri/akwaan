@@ -1081,6 +1081,20 @@ whole file into a prompt.
 
 ---
 
+### D-132 · مارفل رايفلز: عائلتان نصيتان لاقرأ خصمك
+
+- date: 2026-12-06
+- provenance: owner, chat
+- applies: world=video-games; scope=marvel-rivals; mechanic=read-your-opponent; family=wrong-role,ultimate-owner
+- type: design
+- status: active
+- enforced: catalog prose (`marvel-rivals/KNOWLEDGE.md`)؛ `video-games-family-catalog.spec.ts`؛ human (المراجع)
+- decision: اقرأ خصمك في مارفل رايفلز تاخذ عائلتين نصيتين بلا وسيط: (1) `wrong-role` «الدور الغلط»: أربعة أبطال، ثلاثة من دور واحد (Vanguard / Duelist / Strategist) وواحد لا، والسؤال مين الدخيل أو مين صاحب الدور. (2) `ultimate-owner` «الألتمت لمين؟»: اسم ألتمت أو قدرة كما في اللعبة، أو وصف قصير للألتمت، والسؤال لمين؛ وفرع «القدرة الدخيلة». الأسماء بالإنجليزي (D-124)، والأدوار والأسماء تُتحقق من ويكي اللعبة (D-006)، ولا اسم قدرة فيه اسم البطل.
+- rationale: دفعة اقرأ خصمك في الإنتاج (`6b15a8aaa5c86bd1e51b781e`) فشلت لأن كل عوائل السكوب موقوفة لهالتحدي، والعائلة الوحيدة المصممة له («البطل من دليلين») تحتاج صورتين مرفوعة. انعرضت العائلتان على معاذ وقال: «Both families».
+- note: انرفضت أثناء التصميم: أرقام الصحة والضرر (السكوب يستثنيها)، «متى نزل البطل» (حفظ تواريخ)، أسماء الأبطال الحقيقية (معلومة كوميكس مو لعبة)، وTeam-Up (موقوفة وتتغير كل Season).
+
+---
+
 ## Open questions for the owner
 
 Collected by `python3 decisions.py --status open,conflict`. As of v2 (2026-12-03): none open. Decisions whose enforcement lags the repo are listed in `ai/content-skills/FOLLOW_UPS.md`.
