@@ -20,6 +20,8 @@ export const BOMB_IMAGE_KINDS = [
 
 export type BombImageKind = (typeof BOMB_IMAGE_KINDS)[number];
 
+export const FANDOM_WIKI_SUBDOMAIN_PATTERN = /^[a-z0-9][a-z0-9-]*$/i;
+
 /**
  * Where the picture must come from, copied from the Scope's `pictureSubject`
  * when the candidate is generated. `in-game`: a screenshot or render from
@@ -131,6 +133,11 @@ export interface CandidateAudioIntent {
   subjectAr?: string;
   cue: string;
   sourceContext: string;
+  /**
+   * The Scope's Fandom wiki, copied from its `pictureSubject`: where the
+   * engine looks for this clip's original file to offer the reviewer.
+   */
+  fandomWiki?: string;
 }
 
 export function audioIntentOf(
@@ -154,6 +161,10 @@ export function audioIntentOf(
     sourceContext,
     ...(typeof intent.subjectAr === 'string' && intent.subjectAr.trim()
       ? { subjectAr: intent.subjectAr.trim() }
+      : {}),
+    ...(typeof intent.fandomWiki === 'string' &&
+    FANDOM_WIKI_SUBDOMAIN_PATTERN.test(intent.fandomWiki.trim().toLowerCase())
+      ? { fandomWiki: intent.fandomWiki.trim().toLowerCase() }
       : {}),
   };
 }

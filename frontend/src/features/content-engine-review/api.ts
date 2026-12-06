@@ -674,9 +674,12 @@ export const attachCandidateMedia = (
   slotKey: string,
   expectedMediaReviewRevision: number,
   file: File,
+  /** The suggestion these bytes came from (a crop, or a wiki clip sent as WAV). */
+  derivedFromUrl?: string,
 ) => {
   const form = new FormData();
   form.append("expectedMediaReviewRevision", String(expectedMediaReviewRevision));
+  if (derivedFromUrl) form.append("derivedFromUrl", derivedFromUrl);
   form.append("asset", file);
   return unwrap<ReviewCandidate>(
     apiClient.post(mediaPath(candidateId, slotKey, "asset"), form),

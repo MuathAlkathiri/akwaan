@@ -36,8 +36,8 @@ export interface SaveContentAddressedImageOptions {
    * the delete guard protects, so a stored shared file can never be deleted.
    */
   filenamePrefix: ContentAddressedPrefix;
-  extension: '.jpg' | '.png' | '.webp' | '.mp3';
-  mimetype: 'image/jpeg' | 'image/png' | 'image/webp' | 'audio/mpeg';
+  extension: '.jpg' | '.png' | '.webp' | '.mp3' | '.wav';
+  mimetype: 'image/jpeg' | 'image/png' | 'image/webp' | 'audio/mpeg' | 'audio/wav';
   /**
    * Refuse to store when the object-storage mirror is off. A host with an
    * ephemeral disk would otherwise hand back a URL that dies on restart.
@@ -86,7 +86,7 @@ export type ContentAddressedPrefix =
  * extension — so no legacy timestamped or UUID name can satisfy it.
  */
 const CONTENT_ADDRESSED_FILENAME = new RegExp(
-  `(^|[\\\\/])(${CONTENT_ADDRESSED_PREFIXES.join('|')})-[0-9a-f]{64}\\.(jpg|png|webp|mp3)$`,
+  `(^|[\\\\/])(${CONTENT_ADDRESSED_PREFIXES.join('|')})-[0-9a-f]{64}\\.(jpg|png|webp|mp3|wav)$`,
 );
 
 export const isContentAddressedMediaPath = (path: string): boolean =>

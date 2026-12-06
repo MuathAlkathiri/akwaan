@@ -2246,6 +2246,15 @@ export class CandidateGeneratorService {
           },
         };
       }
+      // The same Scope says which wiki hosts its sounds (D-130): enrichment
+      // looks there for the clip and offers it to the reviewer.
+      const audio = (mergedAuthoring as { audioIntent?: unknown }).audioIntent;
+      if (pictureSubject?.fandomWiki && audio && typeof audio === 'object') {
+        (mergedAuthoring as { audioIntent?: unknown }).audioIntent = {
+          ...(audio as Record<string, unknown>),
+          fandomWiki: pictureSubject.fandomWiki,
+        };
+      }
       const candidateAuthoring =
         Object.keys(mergedAuthoring).length > 0 ? mergedAuthoring : null;
       // Upsert on (jobId, ordinal): a recovered job refills the same slots

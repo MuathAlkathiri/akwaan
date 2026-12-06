@@ -2,7 +2,28 @@ import {
   ENGINE_AUDIO_MAX_BYTES,
   EngineAudioIngestionService,
   isMp3Bytes,
+  isPcmWavBytes,
 } from './engine-audio-ingestion.service';
+
+/** A mono 16-bit PCM WAV: what the review page writes from a wiki clip. */
+const wav = (options: { format?: number; bits?: number } = {}) => {
+  const samples = 400;
+  const bytes = Buffer.alloc(44 + samples * 2);
+  bytes.write('RIFF', 0, 'ascii');
+  bytes.writeUInt32LE(36 + samples * 2, 4);
+  bytes.write('WAVE', 8, 'ascii');
+  bytes.write('fmt ', 12, 'ascii');
+  bytes.writeUInt32LE(16, 16);
+  bytes.writeUInt16LE(options.format ?? 1, 20);
+  bytes.writeUInt16LE(1, 22);
+  bytes.writeUInt32LE(44100, 24);
+  bytes.writeUInt32LE(44100 * 2, 28);
+  bytes.writeUInt16LE(2, 32);
+  bytes.writeUInt16LE(options.bits ?? 16, 34);
+  bytes.write('data', 36, 'ascii');
+  bytes.writeUInt32LE(samples * 2, 40);
+  return bytes;
+};
 
 const mp3 = () => {
   // Two MPEG1 Layer III frames, 128 kbps / 44.1 kHz, 417 bytes each.
@@ -78,5 +99,38 @@ describe('engine audio ingestion', () => {
       },
     );
     expect(saveContentAddressed).not.toHaveBeenCalled();
+  });
+
+  it('accepts a 16-bit PCM WAV and nothing merely shaped like one (D-130)', () => {
+    expect(isPcmWavBytes(wav())).toBe(true);
+    expect(isPcmWavBytes(wav({ format: 3 }))).toBe(false);
+    expect(isPcmWavBytes(wav({ bits: 8 }))).toBe(false);
+    expect(
+      isPcmWavBytes(Buffer.from('RIFF....WAVEnot a real file at all here')),
+    ).toBe(false);
+    expect(isPcmWavBytes(mp3())).toBe(false);
+  });
+
+  it('stores a WAV as a WAV', async () => {
+    const saveContentAddressed = jest.fn(async () => ({
+      url: '/uploads/world-content/content-items/engine-test.wav',
+      sha256: 'b'.repeat(64),
+      objectKey: 'world-content/content-items/engine-test.wav',
+      mirrored: true,
+      reusedLocalFile: false,
+    }));
+    const service = new EngineAudioIngestionService(
+      { get: () => undefined } as never,
+      { saveContentAddressed } as never,
+    );
+    const result = await service.ingestBytes(wav());
+    expect(result).toMatchObject({
+      status: 'resolved',
+      asset: { mimetype: 'audio/wav' },
+    });
+    expect(saveContentAddressed).toHaveBeenCalledWith(
+      expect.any(Buffer),
+      expect.objectContaining({ extension: '.wav', mimetype: 'audio/wav' }),
+    );
   });
 });

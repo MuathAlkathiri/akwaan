@@ -41,13 +41,17 @@ import {
 
 const envelope = <T>(data: T) => ({ data });
 
-/** Candidate slots may request an image or an MP3; bytes are checked again on ingestion. */
+/** Candidate slots may request an image, an MP3 or a WAV; bytes are checked again on ingestion. */
 export const candidateMediaAssetInterceptor = FileInterceptor('asset', {
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (_request, file, callback) => {
-    if (!/^(image\/(jpe?g|png|webp)|audio\/mpeg)$/.test(file.mimetype)) {
+    if (
+      !/^(image\/(jpe?g|png|webp)|audio\/(mpeg|wav|x-wav))$/.test(file.mimetype)
+    ) {
       callback(
-        new BadRequestException('Asset must be a jpg, png, webp, or MP3 file'),
+        new BadRequestException(
+          'Asset must be a jpg, png, webp, MP3 or WAV file',
+        ),
         false,
       );
       return;
