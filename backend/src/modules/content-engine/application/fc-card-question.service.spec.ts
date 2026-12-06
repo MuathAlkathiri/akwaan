@@ -341,3 +341,39 @@ describe('FcCardQuestionService', () => {
     expect(fcIdentityFit(card, [], []).twin).toBe(false);
   });
 });
+
+describe('FcCardQuestionService.verify', () => {
+  const card = {
+    cardId: 'fc27:266928',
+    name: 'Trinity Rodman',
+    source: 'https://www.fut.gg/players/266928-trinity-rodman/27-266928/',
+    readAt: '2026-12-04',
+  };
+  const fcWith = (rows: unknown[]) => {
+    const find = jest.fn(() => ({ lean: () => ({ exec: async () => rows }) }));
+    return { fc: new FcCardQuestionService({ find } as never), find };
+  };
+
+  it('checks an FC card question against the stored cards its claims name', async () => {
+    const { fc, find } = fcWith([card]);
+    const result = await fc.verify({
+      authoring: { fcCard: { cardId: card.cardId } },
+      factualClaims: [
+        `fc27:266928 is the FC27 Gold Rare card of Trinity Rodman: LM 87 — ${card.source} (read 2026-12-04)`,
+      ],
+    });
+    expect(find).toHaveBeenCalledWith({ cardId: { $in: ['fc27:266928'] } });
+    expect(result).toMatchObject({
+      state: 'SUPPORTED',
+      automaticAdvance: true,
+    });
+  });
+
+  it('is not the check for any other question', async () => {
+    const { fc, find } = fcWith([card]);
+    expect(
+      await fc.verify({ authoring: {}, factualClaims: ['fc27:266928 …'] }),
+    ).toBeNull();
+    expect(find).not.toHaveBeenCalled();
+  });
+});

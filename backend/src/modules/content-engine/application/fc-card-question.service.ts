@@ -23,6 +23,8 @@ import {
   type FcCardItemPlan,
 } from '../domain/fc-card-angles';
 import type { FcCardRecord } from '../domain/fc-card.policy';
+import type { FactVerificationResult } from '../domain/fact-verification.types';
+import { verifyFcCardClaims } from '../domain/fc-card-facts';
 import { ComposedVisualService } from './composed-visual.service';
 import { FcCardComposer, type FcCardLayers } from './fc-card-composer.service';
 
@@ -123,6 +125,33 @@ export class FcCardQuestionService {
       }
     }
     return root;
+  }
+
+  /**
+   * The fact check of an FC card question: its claims against the stored
+   * cards they name (see verifyFcCardClaims). `null` for any other question.
+   */
+  async verify(candidate: {
+    authoring?: unknown;
+    factualClaims?: readonly string[] | null;
+  }): Promise<FactVerificationResult | null> {
+    const stamp = (candidate.authoring as { fcCard?: { cardId?: unknown } })
+      ?.fcCard;
+    if (typeof stamp?.cardId !== 'string' || !this.cards) return null;
+    const claims = candidate.factualClaims ?? [];
+    const ids = [
+      ...new Set(
+        claims.flatMap((claim) => claim.match(/\bfc\d{2}:\d+\b/g) ?? []),
+      ),
+    ];
+    const rows = (await this.cards
+      .find({ cardId: { $in: ids } })
+      .lean()
+      .exec()) as unknown as FcCardRecord[];
+    return verifyFcCardClaims({
+      claims,
+      records: new Map(rows.map((row) => [row.cardId, row])),
+    });
   }
 
   /** Cards a question may use, with their stored layers (D-112, D-117). */
