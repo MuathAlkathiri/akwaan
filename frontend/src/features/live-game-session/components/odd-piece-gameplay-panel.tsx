@@ -137,9 +137,12 @@ function OddPieceHotspotGameplayPanel({
       .awaitingPresentation === true ||
     view.phase === "preparing" ||
     reconnectPreparing;
+  // Stored as an API-relative path; the picture lives on the API, not here.
   const imageUrl =
-    view.modifiedImage?.media.assets[0]?.url ??
-    runtime.presentationSurface?.preloadImageUrl;
+    getMediaUrl(
+      view.modifiedImage?.media.assets[0]?.url ??
+        runtime.presentationSurface?.preloadImageUrl,
+    ) || undefined;
 
   if (preparing) {
     return (

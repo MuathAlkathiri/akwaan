@@ -161,6 +161,35 @@ describe("Odd Piece V2 Phase C player surface", () => {
     });
   });
 
+  // Real items store the picture as an API-relative path. Loaded as-is it is
+  // asked of the website, not the API, and fails — which left every surface
+  // on «ما قدرنا نحمّل الصورة» with no phone ever acknowledging (prod, 4/12).
+  it("loads an API-relative preload picture from the API, not the website", () => {
+    render(
+      <OddPieceGameplayPanel
+        runtime={runtime(
+          { awaitingPresentation: true },
+          {
+            presentationSurface: {
+              running: true,
+              required: true,
+              capability: "answering",
+              preloadImageUrl:
+                "/uploads/world-content/content-items/modified.png",
+            },
+          },
+        )}
+        actor="participant"
+      />,
+    );
+    const src = screen
+      .getByTestId("odd-piece-v2-preload-image")
+      .getAttribute("src");
+    expect(src).toMatch(
+      /^https?:\/\/[^/]+\/uploads\/world-content\/content-items\/modified\.png$/,
+    );
+  });
+
   it("never submits drags, pinch gestures, or taps in image letterbox margins", () => {
     render(
       <OddPieceGameplayPanel
