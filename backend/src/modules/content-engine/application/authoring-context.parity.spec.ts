@@ -529,7 +529,9 @@ describeIf(
           // Signature plus اقرأ خصمك, مين أقرب and القنبلة), alongside the same
           // line being written into the other twelve World profiles.
           // 2aa61d8f… reproduces from the file before it.
-          'a2a9b43e0441969e9413bd9a4434bd63996915d8fc2f7020dda3dc75badc00dc',
+          // Refreshed 2026-12-06: Closest SKILL.md gained voice-mimic (D-129,
+          // PR #290/#292/#294); a2a9b43e… reproduces from the file before it.
+          '6852d34ee7d0397800e14891c93b14d385802883461ec1977cd76ff6fe5513f3',
         );
       });
 

@@ -1001,6 +1001,78 @@ describe('CandidateMediaEnrichmentService', () => {
     expect(outcome.set).toEqual({});
     expect(outcome.unresolved).toEqual(['item-image']);
   });
+
+  it('writes the measured pixel hue into draft.answerPayload.correctValue for colour-hue candidates', async () => {
+    const { service, check } = build({ looks: { a: 'clear' } });
+    (check as jest.Mock).mockResolvedValueOnce({
+      status: 'clear',
+      extractedHue: 29,
+      extractedHex: '#ff7a00',
+    });
+    const outcome = await service.enrich(
+      input({
+        mechanicKey: 'closest',
+        scopeKey: 'naruto',
+        check: {
+          jobId: 'job-1',
+          candidateId: 'cand-1',
+          question: 'ما درجة لون سترة ناروتو أوزوماكي؟',
+          acceptedAnswers: [],
+        },
+        authoring: {
+          ...authoring,
+          assignedSlot: {
+            familyModality: 'image',
+            closestSliderMode: 'colour-hue',
+          },
+          colourTargetPart: 'orange jumpsuit jacket',
+          mediaIntent: {
+            slotKey: 'item-image',
+            subject: 'Naruto Uzumaki',
+            subjectAr: 'ناروتو أوزوماكي',
+            kind: 'person',
+            mustNotShow: [],
+          },
+        },
+      }),
+    );
+    expect(check).toHaveBeenCalledWith(
+      expect.objectContaining({ colourTargetPart: 'orange jumpsuit jacket' }),
+    );
+    expect(outcome.resolved).toEqual(['item-image']);
+    expect(outcome.set['draft.answerPayload.correctValue']).toBe(29);
+  });
+
+  it('does not attach a colour-hue image when vision does not extract a chromatic hue', async () => {
+    const { service, check } = build({
+      found: [media('a')],
+      looks: { a: 'clear' },
+    });
+    check.mockResolvedValueOnce({ status: 'clear' });
+    const outcome = await service.enrich(
+      input({
+        mechanicKey: 'closest',
+        scopeKey: 'naruto',
+        check: {
+          jobId: 'job-1',
+          candidateId: 'cand-2',
+          question: 'ما درجة لون سترة ناروتو أوزوماكي؟',
+          acceptedAnswers: [],
+        },
+        authoring: {
+          ...authoring,
+          assignedSlot: {
+            familyModality: 'image',
+            closestSliderMode: 'colour-hue',
+          },
+          colourTargetPart: 'orange jumpsuit jacket',
+        },
+      }),
+    );
+    expect(outcome.resolved).toEqual([]);
+    expect(outcome.unresolved).toEqual(['item-image']);
+    expect(outcome.set['draft.answerPayload.correctValue']).toBeUndefined();
+  });
 });
 
 /**

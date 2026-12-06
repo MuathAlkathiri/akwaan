@@ -4,6 +4,8 @@ import {
   CanonicalFamilyCatalog,
   CatalogPictureSubject,
   CatalogUnpicturableKind,
+  CLOSEST_SLIDER_MODES,
+  ClosestSliderMode,
   FAMILY_GENERATION_STATUSES,
   FamilyGenerationStatus,
   ExtractedTableFamily,
@@ -249,14 +251,14 @@ export function parseFamilyBlock(
       }
       if (
         item.closestSliderMode !== undefined &&
-        !['numeric-range', 'between-anchors', 'numeric-references'].includes(
+        !(CLOSEST_SLIDER_MODES as readonly string[]).includes(
           String(item.closestSliderMode),
         )
       ) {
         throw new FamilyResolutionError(
           'INVALID_FAMILY_SLIDER_MODE',
           source,
-          `closestSliderMode on family "${familyKey}" must be numeric-range, between-anchors or numeric-references`,
+          `closestSliderMode on family "${familyKey}" must be one of ${CLOSEST_SLIDER_MODES.join(', ')}`,
         );
       }
       if (
@@ -419,11 +421,7 @@ export function parseFamilyBlock(
                   ((entry as FamilyVariant).imageAcquisition ??
                     item.imageAcquisition) === 'upload')) &&
               ((entry as FamilyVariant).closestSliderMode === undefined ||
-                [
-                  'numeric-range',
-                  'between-anchors',
-                  'numeric-references',
-                ].includes(
+                (CLOSEST_SLIDER_MODES as readonly string[]).includes(
                   String((entry as FamilyVariant).closestSliderMode),
                 )) &&
               ((entry as FamilyVariant).status === undefined ||
@@ -513,8 +511,7 @@ export function parseFamilyBlock(
           : {}),
         ...(item.closestSliderMode
           ? {
-              closestSliderMode: item.closestSliderMode as
-                'numeric-range' | 'between-anchors' | 'numeric-references',
+              closestSliderMode: item.closestSliderMode as ClosestSliderMode,
             }
           : {}),
         ...(scalability ? { scalability } : {}),

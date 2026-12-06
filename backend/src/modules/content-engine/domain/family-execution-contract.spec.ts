@@ -408,4 +408,89 @@ describe('family execution contract across worlds', () => {
       ),
     );
   });
+
+  it('allows audio on closest only for voice-mimic and plans colour-hue and voice-mimic slots', () => {
+    expect(canAuthorFamilyEvidence('audio', 'closest', 'voice-mimic')).toBe(
+      true,
+    );
+    expect(canAuthorFamilyEvidence('audio', 'closest', 'numeric-range')).toBe(
+      false,
+    );
+
+    const colourFamily = parse({
+      familyKey: 'character-colour-recall',
+      name: 'تذكّر اللون',
+      description: 'Recall a signature chromatic colour from a real frame.',
+      evidenceType: 'image',
+      closestSliderMode: 'colour-hue',
+      mechanicFit: { closest: 'EXCELLENT' },
+      answerModes: ['closest'],
+    });
+    const voiceFamily = parse({
+      familyKey: 'voice-mimic',
+      name: 'تقليد الصوت',
+      description: 'Mimic an iconic anime line or battle cry.',
+      evidenceType: 'audio',
+      closestSliderMode: 'voice-mimic',
+      mechanicFit: { closest: 'EXCELLENT' },
+      answerModes: ['closest'],
+    });
+
+    const colourSlot = allocateCreativeSlots({
+      worldKey: 'anime',
+      scopeKey: 'naruto',
+      mechanicKey: 'closest',
+      count: 1,
+      difficultyQuotas: { medium: 1 },
+      catalog: {
+        version: 1,
+        worldKey: 'anime',
+        scopeKey: 'naruto',
+        digest: 'colour-hue-contract',
+        structuredSources: ['test/KNOWLEDGE.md'],
+        families: colourFamily,
+      },
+      seed: 'colour-hue-contract',
+    }).slots[0];
+    expect(colourSlot.closestSliderMode).toBe('colour-hue');
+    expect(colourSlot.creativeAngle).toContain('SLIDER: colour-hue.');
+    expect(
+      resolveMediaRequirements({
+        mechanicKey: 'closest',
+        familyModality: familyModalityOf({ assignedSlot: colourSlot }),
+      }),
+    ).toMatchObject([{ slotKey: 'item-image', mediaType: 'image', required: true }]);
+
+    const voiceSlot = allocateCreativeSlots({
+      worldKey: 'anime',
+      scopeKey: 'naruto',
+      mechanicKey: 'closest',
+      count: 1,
+      difficultyQuotas: { medium: 1 },
+      catalog: {
+        version: 1,
+        worldKey: 'anime',
+        scopeKey: 'naruto',
+        digest: 'voice-mimic-contract',
+        structuredSources: ['test/KNOWLEDGE.md'],
+        families: voiceFamily,
+      },
+      seed: 'voice-mimic-contract',
+    }).slots[0];
+    expect(voiceSlot.closestSliderMode).toBe('voice-mimic');
+    expect(voiceSlot.creativeAngle).toContain('SLIDER: voice-mimic.');
+    expect(
+      resolveMediaRequirements({
+        mechanicKey: 'closest',
+        familyModality: familyModalityOf({ assignedSlot: voiceSlot }),
+      }),
+    ).toMatchObject([
+      {
+        slotKey: 'item-audio',
+        mediaType: 'audio',
+        required: true,
+        acquisition: ['upload'],
+      },
+    ]);
+  });
 });

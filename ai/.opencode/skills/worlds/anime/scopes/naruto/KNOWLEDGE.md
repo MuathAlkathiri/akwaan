@@ -88,6 +88,8 @@ material and licensed guides; retain Arabic and romanized accepted forms.
 | 25 | `hokage-order` | ترتيب الهوكاجي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 26 | `clan-member` | العشيرة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
+| 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
+| 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 
 ---
 
@@ -1237,6 +1239,86 @@ material and licensed guides; retain Arabic and romanized accepted forms.
         }
       ],
       "capacity": 200
+    },
+    {
+      "familyKey": "character-colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض لقطة أنمي أصلية لشخصية من ناروتو بالألوان لمدة 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة بالألوان (ملابس، شعر، عباءة، غيوم أكاتسوكي، ربطة أو جرة) على دائرة الألوان 0..360°. ممنوع تمامًا السؤال عن الأسود أو الأبيض أو الرمادي أو البني الباهت، وممنوع ذكر اسم اللون في السؤال. المحرك يقيس درجة اللون الدقيقة تلقائيًا من الصورة المجلوبة.",
+      "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "outfit",
+          "name": "لون اللبس أو السترة",
+          "brief": "لون سترة أو درع أو زي واضح ومشبّع اللون لشخصية ناروتو (مثل سترة ناروتو البرتقالية، درع مادارا الأحمر، بدلة روك لي/غاي الخضراء، معطف تسونادي الأخضر، رداء غارا العنابي) — ممنوع الملابس السوداء أو البيضاء",
+          "closestSliderMode": "colour-hue"
+        },
+        {
+          "key": "hair",
+          "name": "لون الشعر",
+          "brief": "لون شعر مميز ومشبّع اللون لشخصية معروفة (مثل شعر ساكورا الوردي، شعر غارا الأحمر، شعر كونان الأزرق، شعر كوشينا الأحمر، شعر ناروتو/ميناتو الأصفر، شعر هيناتا الكحلي) — ممنوع الشعر الأسود أو الأبيض أو الرمادي",
+          "closestSliderMode": "colour-hue"
+        },
+        {
+          "key": "accessory",
+          "name": "لون إكسسوار أو تفصيلة",
+          "brief": "لون تفصيلة واضحة في اللقطة مثل غيوم الأكاتسوكي الحمراء أو وشاح/حزام أو ربطة ساكورا أو عيون الشارينغان الحمراء",
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "voice-mimic",
+      "name": "تقليد الصوت",
+      "description": "مقطع صوتي قصير (3–8 ثوانٍ) لصرخة أو جملة أو ضحكة شهيرة من أنمي ناروتو، ويقلّدها اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والكلمات (0–100%). اختر لحظات صوتية أيقونية وممتعة للتقليد في المجلس (مثل «راسينغان!»، «داتيبايو!»، «شينرا تينسي!»، «ساسكييي!»، ضحكة مادارا أو أوروتشيمارو). يُرفق المقطع الصوتي من شاشة المراجعة.",
+      "playerSolve": "اسمع نبرة الشخصية وإيقاعها في المقطع الأصلي وقلّدها بأقرب إحساس ونبرة.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "battle-cry",
+          "name": "صرخة تقنية أو قتال",
+          "brief": "صرخة هجمة أيقونية من ناروتو أو شيبودن (مثل «راسينغان!»، «تشيدوري!»، «شينرا تينسي!»، «كاتسو!»، «أماتيراسو!») بنوع speech ومدة 5–7 ثوانٍ",
+          "closestSliderMode": "voice-mimic"
+        },
+        {
+          "key": "catchphrase",
+          "name": "جملة شهيرة",
+          "brief": "جملة قصيرة مشهورة بنبرة مميزة (مثل «داتيبايو!» لناروتو أو «مزعج!» لشيكامارو أو «الفن انفجار!» لديدارا) بنوع speech",
+          "closestSliderMode": "voice-mimic"
+        },
+        {
+          "key": "dramatic-scream",
+          "name": "صرخة درامية أو ضحكة",
+          "brief": "صرخة اسم أو ضحكة درامية أيقونية (مثل صرخة «ساسكييي!» أو «ناروتووو!» أو ضحكة مادارا/أوروتشيمارو أو زئير كوراما) بنوع sound-effect أو speech",
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 80
     }
   ]
 }

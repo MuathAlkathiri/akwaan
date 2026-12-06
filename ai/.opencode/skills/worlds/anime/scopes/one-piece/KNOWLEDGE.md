@@ -115,6 +115,8 @@ record the spoiler endpoint and source date with every unstable claim.
 | 25 | `crew-member` | الطاقم | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 26 | `haki-or-form` | الهاكي والأشكال | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
+| 28 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
+| 29 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
 
 ---
 
@@ -1300,6 +1302,86 @@ record the spoiler endpoint and source date with every unstable claim.
         }
       ],
       "capacity": 200
+    },
+    {
+      "familyKey": "character-colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض لقطة أنمي أصلية لشخصية من ون بيس بالألوان لمدة 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة بالألوان (سترة، قبعة، شعر، معطف، عباءة) على دائرة الألوان 0..360°. ممنوع تمامًا السؤال عن الأسود أو الأبيض أو الرمادي، وممنوع ذكر اسم اللون في السؤال، وممنوع ملصقات المطلوبين أو اللايف أكشن. المحرك يقيس درجة اللون الدقيقة تلقائيًا من الصورة المجلوبة.",
+      "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "outfit",
+          "name": "لون السترة أو المعطف",
+          "brief": "لون سترة أو معطف أو عباءة واضحة ومشبّعة اللون لشخصية ون بيس (مثل سترة لوفي الحمراء، معطف دوفلامينغو الوردي، سترة زورو الخضراء، بدلة أكاينو الحمراء، قميص فرانكي السماوي) — ممنوع الأبيض أو الأسود",
+          "closestSliderMode": "colour-hue"
+        },
+        {
+          "key": "hair",
+          "name": "لون الشعر",
+          "brief": "لون شعر واضح ومشبّع اللون لشخصية معروفة (مثل شعر زورو الأخضر، شعر نامي البرتقالي، شعر شانكس الأحمر، شعر فرانكي الأزرق، شعر كاتاكوري العنابي/الفوشي، شعر بيغ مام الوردي، شعر فيفي السماوي) — ممنوع الأسود أو الأبيض",
+          "closestSliderMode": "colour-hue"
+        },
+        {
+          "key": "hat-or-gear",
+          "name": "لون قبعة أو تفصيلة مميزة",
+          "brief": "لون قبعة أو حزام أو تفصيلة بارزة في لقطة الأنمي (مثل قبعة إيس البرتقالية، قبعة تشوبر الوردية/السماوية، شريط قبعة لوفي الأحمر، وشاح كاتاكوري، معطف كايدو) بدون ملصقات مطلوبين",
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "voice-mimic",
+      "name": "تقليد الصوت",
+      "description": "مقطع صوتي قصير (3–8 ثوانٍ) لضحكة مميزة أو صرخة هجمة أو جملة أيقونية من أنمي ون بيس، ويقلّدها اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والكلمات (0–100%). ون بيس غني بأشهر الضحكات والصرخات في عالم الأنمي (مثل ضحكة اللحية السوداء «زيهاهاها!»، ضحكة بروك «يوهوهوهو!»، ضحكة دوفلامينغو «فوفوفوفو!»، صرخة لوفي «غومو غومو نو!»، «روم... شامبلز!» للو). يُرفق المقطع الصوتي من شاشة المراجعة.",
+      "playerSolve": "اسمع نبرة الشخصية أو ضحكتها في المقطع الأصلي وقلّدها بأقرب إيقاع وحماس.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "iconic-laugh",
+          "name": "ضحكة أيقونية",
+          "brief": "ضحكة شخصية شهيرة من ون بيس (مثل «زيهاهاها!» اللحية السوداء، «يوهوهوهو!» بروك، «غورارارا!» اللحية البيضاء، «فوفوفوفو!» دوفلامينغو، «وورورورو!» كايدو، «ماماماما!» بيغ مام، «شيرورورو!» سيزار) بنوع sound-effect ومدة 5–7 ثوانٍ",
+          "closestSliderMode": "voice-mimic"
+        },
+        {
+          "key": "attack-cry",
+          "name": "صرخة هجمة",
+          "brief": "صرخة هجمة شهيرة من الأنمي المقتبس (مثل «غومو غومو نو... جيت غاتلينغ!» للوفي، «سانتوريو: أوني غيري!» لزورو، «روم... شامبلز!» للو، «داي إنكاي: إنتي!» لإيس) بنوع speech",
+          "closestSliderMode": "voice-mimic"
+        },
+        {
+          "key": "iconic-line",
+          "name": "جملة خالدة",
+          "brief": "جملة قصيرة مشهورة بنبرة درامية عالية (مثل «ون بيس حقيقي!» للحية البيضاء، «أريد أن أعيش!» لروبين، «سأصبح ملك القراصنة!» للوفي) بنوع speech ومدة 5–8 ثوانٍ",
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 80
     }
   ]
 }
