@@ -155,6 +155,24 @@ describe('buildAnswerAutocomplete', () => {
     ).toBeUndefined();
   });
 
+  it("reads a name two Scopes share as each Scope's own character", () => {
+    const twice = [
+      ...narutoCharacters,
+      character('نيفا', ['نيفا', 'Nifa'], { scopeIds: [SCOPE] }),
+      character('نيفا', ['نيفا'], { scopeIds: [OTHER_SCOPE] }),
+    ];
+    const question = buildAnswerAutocomplete({
+      answerKey: 'نيفا',
+      acceptedAnswers: ['نيفا'],
+      scopeId: SCOPE,
+      library: twice,
+    });
+    expect(question?.answerKey).toBe('نيفا');
+    expect(question?.choices.filter((c) => c.key === 'نيفا')).toEqual([
+      { key: 'نيفا', label: expect.any(String), forms: ['نيفا', 'Nifa'] },
+    ]);
+  });
+
   it('honours a configurable minimum pool', () => {
     expect(
       buildAnswerAutocomplete({

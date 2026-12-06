@@ -70,4 +70,11 @@ export class AnswerAlias extends Document {
 }
 
 export const AnswerAliasSchema = SchemaFactory.createForClass(AnswerAlias);
-AnswerAliasSchema.index({ worldId: 1, canonicalKey: 1 }, { unique: true });
+// One key per Scope, not per World: the same name may be two characters in
+// two Scopes. A World-wide name (no scopeIds) still clashes with another
+// World-wide one here; a World-wide name against a scoped one is checked by
+// AnswerAliasAdminService, since an index cannot express "overlaps".
+AnswerAliasSchema.index(
+  { worldId: 1, canonicalKey: 1, scopeIds: 1 },
+  { unique: true },
+);

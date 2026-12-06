@@ -12,7 +12,17 @@ describe('AnswerAliasAdminService', () => {
   const findOneAndDelete = jest
     .fn()
     .mockReturnValue({ exec: jest.fn().mockResolvedValue({ _id: aliasId }) });
-  const aliases = { create, findOneAndUpdate, findOneAndDelete };
+  const exists = jest.fn().mockResolvedValue(null);
+  const findOne = jest.fn().mockReturnValue({
+    lean: () => ({ exec: jest.fn().mockResolvedValue({ _id: aliasId }) }),
+  });
+  const aliases = {
+    create,
+    findOneAndUpdate,
+    findOneAndDelete,
+    exists,
+    findOne,
+  };
   const worlds = { exists: jest.fn().mockResolvedValue({ _id: worldId }) };
   const scopes = { countDocuments: jest.fn().mockResolvedValue(1) };
   const service = new AnswerAliasAdminService(
@@ -35,6 +45,32 @@ describe('AnswerAliasAdminService', () => {
       forms: ['hunter', 'هنتر', 'صياد'],
       createdBy: 'admin-1',
     });
+  });
+
+  it('checks the key only against names that apply in the same Scopes', async () => {
+    const scopeId = new Types.ObjectId().toHexString();
+    await service.create(
+      worldId,
+      { canonicalKey: 'نيفا', forms: ['نيفا'], scopeIds: [scopeId] },
+      'admin-1',
+    );
+    expect(exists).toHaveBeenCalledWith({
+      worldId: new Types.ObjectId(worldId),
+      canonicalKey: 'نيفا',
+      $or: [
+        { scopeIds: { $in: [new Types.ObjectId(scopeId)] } },
+        { scopeIds: { $exists: false } },
+        { scopeIds: { $size: 0 } },
+      ],
+    });
+  });
+
+  it('refuses a key that already applies in that Scope', async () => {
+    exists.mockResolvedValueOnce({ _id: aliasId });
+    await expect(
+      service.create(worldId, { canonicalKey: 'نيفا', forms: ['نيفا'] }, 'a'),
+    ).rejects.toMatchObject({ status: 409 });
+    expect(create).not.toHaveBeenCalled();
   });
 
   it('rejects duplicate normalized forms before writing', async () => {
@@ -207,6 +243,40 @@ describe('character import', () => {
       skipped: 1,
     });
     expect(insertMany).toHaveBeenCalledTimes(1);
+  });
+
+  it('imports the same name into two Scopes as two characters', async () => {
+    const other = new Types.ObjectId().toHexString();
+    const counting = new AnswerAliasAdminService(
+      aliases as never,
+      { exists: jest.fn(async () => true) } as never,
+      { countDocuments: jest.fn(async () => 2) } as never,
+    );
+    expect(
+      await counting.importCharacters(
+        worldId,
+        [
+          { forms: ['نيفا', 'Nifa'], scopeId },
+          { forms: ['نيفا'], scopeId: other },
+        ],
+        'admin',
+      ),
+    ).toEqual({ imported: 2, skipped: 0 });
+  });
+
+  it('refuses a scoped name that a World-wide name already spells', async () => {
+    exec.mockResolvedValueOnce([
+      { canonicalKey: 'نيفا', forms: ['نيفا'], kind: 'character' },
+    ]);
+    await expect(
+      service.importCharacters(
+        worldId,
+        [{ forms: ['نيفا'], scopeId }],
+        'admin',
+      ),
+    ).rejects.toMatchObject({
+      response: { code: 'ANSWER_ALIAS_IMPORT_COLLISION', details: { row: 1 } },
+    });
   });
 
   it('rejects a spelling shared by two characters before inserting any row', async () => {
