@@ -134,10 +134,12 @@
     "cars": {
       "profile": "ai/.opencode/skills/worlds/cars/WORLD.md",
       "scopes": [
-        "cars-mix",
+        "american-cars",
+        "chinese-cars",
         "german-cars",
         "japanese-cars",
-        "supercars"
+        "korean-cars",
+        "sports-cars"
       ]
     },
     "celebrities": {
@@ -301,11 +303,17 @@
       "knowledgePath": "ai/.opencode/skills/worlds/anime/scopes/jujutsu-kaisen/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/anime/scopes/jujutsu-kaisen/EXEMPLARS.md"
     },
-    "cars/cars-mix": {
+    "cars/american-cars": {
       "world": "cars",
-      "scopePath": "ai/.opencode/skills/worlds/cars/scopes/cars-mix/SCOPE.md",
-      "knowledgePath": "ai/.opencode/skills/worlds/cars/scopes/cars-mix/KNOWLEDGE.md",
-      "exemplarsPath": "ai/.opencode/skills/worlds/cars/scopes/cars-mix/EXEMPLARS.md"
+      "scopePath": "ai/.opencode/skills/worlds/cars/scopes/american-cars/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/cars/scopes/american-cars/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/cars/scopes/american-cars/EXEMPLARS.md"
+    },
+    "cars/chinese-cars": {
+      "world": "cars",
+      "scopePath": "ai/.opencode/skills/worlds/cars/scopes/chinese-cars/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/cars/scopes/chinese-cars/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/cars/scopes/chinese-cars/EXEMPLARS.md"
     },
     "cars/german-cars": {
       "world": "cars",
@@ -319,11 +327,17 @@
       "knowledgePath": "ai/.opencode/skills/worlds/cars/scopes/japanese-cars/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/cars/scopes/japanese-cars/EXEMPLARS.md"
     },
-    "cars/supercars": {
+    "cars/korean-cars": {
       "world": "cars",
-      "scopePath": "ai/.opencode/skills/worlds/cars/scopes/supercars/SCOPE.md",
-      "knowledgePath": "ai/.opencode/skills/worlds/cars/scopes/supercars/KNOWLEDGE.md",
-      "exemplarsPath": "ai/.opencode/skills/worlds/cars/scopes/supercars/EXEMPLARS.md"
+      "scopePath": "ai/.opencode/skills/worlds/cars/scopes/korean-cars/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/cars/scopes/korean-cars/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/cars/scopes/korean-cars/EXEMPLARS.md"
+    },
+    "cars/sports-cars": {
+      "world": "cars",
+      "scopePath": "ai/.opencode/skills/worlds/cars/scopes/sports-cars/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/cars/scopes/sports-cars/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/cars/scopes/sports-cars/EXEMPLARS.md"
     },
     "celebrities/arab-acting-stars": {
       "world": "celebrities",

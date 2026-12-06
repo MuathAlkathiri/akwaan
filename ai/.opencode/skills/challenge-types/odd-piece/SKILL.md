@@ -212,8 +212,9 @@ swallows the neighbouring parts makes a wrong answer correct.
 ## Scope Compatibility
 
 Cars World only — `odd-piece` is bound to `cars` and is not intended to run in
-other Worlds. Canonical Cars Scopes in the authoring manifest are `cars-mix`,
-`german-cars`, `japanese-cars`, `supercars`. Respect each Scope's boundary: a
+other Worlds. Canonical Cars Scopes in the authoring manifest are the six
+approved on 2026-11-20: `american-cars`, `japanese-cars`, `german-cars`,
+`korean-cars`, `sports-cars`, `chinese-cars`. Respect each Scope's boundary: a
 German-cars puzzle should use vehicles that belong in that Scope's world of
 reference, for the target and for the part's donor.
 

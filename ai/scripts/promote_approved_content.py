@@ -611,6 +611,13 @@ CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
     "fifa": ("fifa", "scope-1785881042167", "فيفا"),
     "gta": ("gta", "قراند"),
     "overwatch": ("overwatch", "scope-1785881026837", "اوفر ووتش"),
+    # Cars — the six Scopes approved 2026-11-20 (roadmap §16.7).
+    "american-cars": ("american-cars", "scope-1788035599200", "سيارات أمريكية"),
+    "japanese-cars": ("japanese-cars", "scope-1788035582286", "سيارات يابانية"),
+    "german-cars": ("german-cars", "scope-1788035589713", "سيارات ألمانية"),
+    "korean-cars": ("korean-cars", "scope-1794604104363", "سيارات كورية"),
+    "sports-cars": ("sports-cars", "scope-1788035732770", "سيارات رياضية"),
+    "chinese-cars": ("chinese-cars", "scope-1794604119861", "سيارات صينية"),
 }
 
 CANONICAL_CHALLENGE_TYPE_ALIASES: dict[str, tuple[str, ...]] = {
