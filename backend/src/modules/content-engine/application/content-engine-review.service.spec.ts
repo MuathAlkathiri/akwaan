@@ -262,6 +262,58 @@ describe('ContentEngineReviewService enforcement characterization', () => {
     });
   });
 
+  describe('quick review of a الكومبو item', () => {
+    const comboJob = {
+      _id: 'job-combo',
+      mechanicKey: 'combo',
+      worldKey: 'anime',
+      scopeKey: 'naruto',
+      status: 'awaiting_review',
+    };
+    const comboItem = (over: Record<string, unknown> = {}) =>
+      candidate({
+        humanAssessment: null,
+        factVerification: null,
+        qualityEvaluation: null,
+        draft: {
+          prompt: { ar: 'من يُلقّب بالحكيم المنحرف؟' },
+          answerPayload: { mode: 'match', acceptedAnswers: ['جيرايا'] },
+          mechanicPayload: { comboStage: 1 },
+          ...over,
+        },
+      });
+
+    it('is eligible for 1-click batch approval when answers and comboStage are valid', async () => {
+      const { quickReview } = (
+        await build({ current: comboItem(), jobOverride: comboJob }).service.detail(
+          'candidate-1',
+        )
+      ).reviewEligibility;
+      expect(quickReview.eligible).toBe(true);
+      expect(quickReview.reasons).toEqual([]);
+    });
+
+    it('blocks quick review when acceptedAnswers or comboStage is missing', async () => {
+      const missingAnswers = (
+        await build({
+          current: comboItem({
+            answerPayload: { mode: 'match', acceptedAnswers: [] },
+          }),
+          jobOverride: comboJob,
+        }).service.detail('candidate-1')
+      ).reviewEligibility.quickReview.reasons;
+      expect(missingAnswers).toContain('الإجابات المقبولة غير مكتملة.');
+
+      const missingStage = (
+        await build({
+          current: comboItem({ mechanicPayload: {} }),
+          jobOverride: comboJob,
+        }).service.detail('candidate-1')
+      ).reviewEligibility.quickReview.reasons;
+      expect(missingStage).toContain('مرحلة الكومبو غير مكتملة.');
+    });
+  });
+
   describe('quick review of a المرحلة item', () => {
     const marhalaJob = {
       _id: 'job-1',

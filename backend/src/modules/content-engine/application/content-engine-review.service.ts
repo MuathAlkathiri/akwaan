@@ -4168,12 +4168,13 @@ export class ContentEngineReviewService {
         'read-your-opponent',
         'closest',
         'bomb',
+        'combo',
         'moving-xo',
         'marhala',
       ].includes(job.mechanicKey)
     )
       reasons.push('تتطلب الميكانيكية مراجعة تفصيلية.');
-    if (job?.mechanicKey === 'bomb') {
+    if (job?.mechanicKey === 'bomb' || job?.mechanicKey === 'combo') {
       const accepted = draft?.answerPayload as
         { mode?: string; acceptedAnswers?: unknown } | undefined;
       if (
@@ -4185,6 +4186,20 @@ export class ContentEngineReviewService {
         )
       )
         reasons.push('الإجابات المقبولة غير مكتملة.');
+    }
+    if (job?.mechanicKey === 'combo') {
+      const stage = (
+        candidate.draft?.mechanicPayload as
+          | { comboStage?: unknown }
+          | undefined
+      )?.comboStage;
+      if (
+        typeof stage !== 'number' ||
+        !Number.isInteger(stage) ||
+        stage < 1 ||
+        stage > 4
+      )
+        reasons.push('مرحلة الكومبو غير مكتملة.');
     }
     const answer = draft?.answerPayload as
       | {
