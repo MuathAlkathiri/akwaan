@@ -72,9 +72,11 @@ describe("a sound question on the batch screen", () => {
     expect(card.querySelector("img")).toBeNull();
     expect(within(card).queryByText(/ما فيه صورة/)).toBeNull();
     expect(within(card).getByText(/ما فيه صوت/)).toBeInTheDocument();
-    const players = card.querySelectorAll("audio");
-    expect(players).toHaveLength(2);
-    expect(players[0]).toHaveAttribute("src", clip("Tracer_1").previewUrl);
+    // Played through a no-referrer fetch, never a hotlinked <audio src>.
+    expect(card.querySelectorAll("audio")).toHaveLength(0);
+    expect(
+      within(card).getByRole("button", { name: `اسمع ${clip("Tracer_1").title}` }),
+    ).toBeInTheDocument();
     expect(
       within(card).getAllByRole("button", { name: "استخدم هذا الصوت" }),
     ).toHaveLength(2);
