@@ -45,5 +45,5 @@
 | 31 | `group-missing-side` | الناقص من الجدول | Composed picture | `multiple_choice, match` |
 | 32 | `squad-edition` | هذي التشكيلة من أي مونديال؟ | Composed picture | `multiple_choice, match` |
 | 33 | `order-position` | موضعه في التسلسل | Text only | `closest` |
-| 34 | `colour-recall` | تذكّر اللون | Image | `closest` |
+| 34 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 35 | `voice-mimic` | تقليد الصوت | Audio | `closest` |

@@ -41,7 +41,7 @@
 | 26 | `final-scoreline` | نتيجة النهائي | Text Layout | `multiple_choice` |
 | 27 | `final-shootout` | نتيجة الترجيح | Text Layout | `multiple_choice` |
 | 28 | `order-position` | موضعه في التسلسل | Text only | `closest` |
-| 29 | `colour-recall` | تذكّر اللون | Image | `closest` |
+| 29 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 30 | `voice-mimic` | تقليد الصوت | Audio | `closest` |
 
 > **Not a live Scope yet (owner, 2026-11-28).** السوبر الأوروبي is not defined

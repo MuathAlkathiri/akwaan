@@ -49,5 +49,5 @@
 | 35 | `top5-season-goal-difference` | أفضل 5 فارق أهداف في موسم | Text Layout | `ranking` |
 | 36 | `kit-season` | قميص أي موسم | Image | `multiple_choice, closest` |
 | 37 | `order-position` | موضعه في التسلسل | Text only | `closest` |
-| 38 | `colour-recall` | تذكّر اللون | Image | `closest` |
+| 38 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 39 | `voice-mimic` | تقليد الصوت | Audio | `closest` |
