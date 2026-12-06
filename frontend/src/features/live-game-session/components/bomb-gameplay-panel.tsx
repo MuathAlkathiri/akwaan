@@ -858,7 +858,7 @@ export function BombGameplayPanel({
 
         <main
           className={cn(
-            "flex min-h-[360px] flex-col items-center gap-6 rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper px-7 py-[22px] order-first lg:order-2",
+            "flex min-h-[360px] flex-col items-center gap-6 rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper px-4 py-[22px] order-first sm:px-7 lg:order-2",
             withPicture ? "gap-5" : "lg:flex-row",
             scopeHostClass(phase === "presenting" ? scopeName : undefined),
           )}
@@ -873,7 +873,9 @@ export function BombGameplayPanel({
             className={cn(
               "flex min-w-0 flex-1 flex-col items-center gap-[18px] text-center",
               withPicture &&
-                "order-1 w-full flex-none flex-row justify-center gap-6 text-start",
+                // A phone has no width for the clock beside the question:
+                // it squeezed the question to a word a line. Stacked there.
+                "order-1 w-full flex-none flex-col justify-center gap-3 sm:flex-row sm:gap-6 sm:text-start",
             )}
           >
             <div className="relative inline-flex shrink-0 items-center gap-2">
@@ -884,7 +886,9 @@ export function BombGameplayPanel({
                 aria-live="off"
                 className={cn(
                   "relative block shrink-0",
-                  withPicture ? "size-[150px]" : "size-[180px] lg:size-[220px]",
+                  withPicture
+                    ? "size-[120px] sm:size-[150px]"
+                    : "size-[180px] lg:size-[220px]",
                 )}
               >
                 <BombGraphic
@@ -910,7 +914,7 @@ export function BombGameplayPanel({
             <div
               className={cn(
                 "flex flex-col items-center gap-[18px]",
-                withPicture && "min-w-0 items-start gap-2",
+                withPicture && "min-w-0 items-center gap-2 sm:items-start",
               )}
             >
               {phase === "presenting" ? (

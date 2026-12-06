@@ -59,14 +59,14 @@ export function ChallengeWinnerBanner({
       data-testid={testIds.root ?? "challenge-winner-banner"}
       data-tie={tied ? "true" : "false"}
       className={cn(
-        "akwaan-rise flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] px-7 py-[18px] text-[hsl(var(--brand-navy))] shadow-[7px_8px_0_hsl(var(--brand-navy))]",
+        "akwaan-rise flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] px-5 py-[18px] text-[hsl(var(--brand-navy))] shadow-[7px_8px_0_hsl(var(--brand-navy))] sm:px-7",
         tied ? "bg-brand-lavender" : "bg-[hsl(var(--brand-gold))]",
         className,
       )}
     >
       <div className="flex min-w-0 flex-col gap-0.5">
         <p className="text-body font-semibold">نتيجة التحدي</p>
-        <p className="inline-flex min-w-0 items-center gap-3 font-display text-display font-black leading-heading">
+        <p className="inline-flex min-w-0 items-center gap-3 font-display text-h2 font-black leading-heading sm:text-display">
           {winnerId && (
             <span
               aria-hidden
@@ -76,7 +76,9 @@ export function ChallengeWinnerBanner({
               )}
             />
           )}
-          <span className="truncate">
+          {/* The winner is the news: it wraps on a phone rather than
+              being cut to «فوز الفريق ا…». */}
+          <span className="min-w-0 break-words sm:truncate">
             {winnerId ? `فوز ${teamName(snapshot, winnerId)}` : "تعادل"}
           </span>
         </p>

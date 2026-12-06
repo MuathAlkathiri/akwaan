@@ -263,7 +263,10 @@ export function ChallengePreflight({
                   current === team.teamId ? null : team.teamId,
                 )
               }
-              className="inline-flex min-h-[60px] min-w-0 items-center gap-3 rounded-full border-[3px] border-brand-navy bg-white px-[18px] text-brand-navy shadow-[3px_4px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5"
+              // On a phone the pill is the row's whole width and drops the
+              // seats: the count beside them says the same thing, and with
+              // them the name, count and chip were crushed into slivers.
+              className="inline-flex min-h-[60px] min-w-0 items-center gap-3 rounded-full border-[3px] border-brand-navy bg-white px-[18px] text-brand-navy shadow-[3px_4px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5 max-sm:w-full max-sm:gap-2 max-sm:px-3"
             >
               <i
                 aria-hidden
@@ -272,10 +275,10 @@ export function ChallengePreflight({
                   teamIdentity(TEAM_SLOT_ORDER[i % TEAM_SLOT_ORDER.length]).dot,
                 )}
               />
-              <span className="truncate font-display text-body font-extrabold">
+              <span className="min-w-0 truncate font-display text-body font-extrabold max-sm:flex-1 max-sm:text-start max-[359px]:text-small">
                 {teamNames[i] ?? team.teamName}
               </span>
-              <span aria-hidden className="inline-flex">
+              <span aria-hidden className="inline-flex max-sm:hidden">
                 {Array.from({ length: slots }).map((_, slot) => (
                   <span
                     key={slot}
@@ -289,12 +292,15 @@ export function ChallengePreflight({
                   />
                 ))}
               </span>
-              <bdi dir="ltr" className="akwaan-numeral text-body font-bold">
+              <bdi
+                dir="ltr"
+                className="akwaan-numeral shrink-0 whitespace-nowrap text-body font-bold max-[359px]:text-small"
+              >
                 {team.connectedCount} / {slots}
               </bdi>
               <span
                 className={cn(
-                  "inline-flex min-h-[30px] items-center rounded-full border-2 border-brand-navy px-3 text-small font-bold",
+                  "inline-flex min-h-[30px] shrink-0 items-center whitespace-nowrap rounded-full border-2 border-brand-navy px-3 text-small font-bold max-sm:px-2",
                   team.ready ? "bg-brand-mint" : "bg-brand-gold",
                 )}
               >
@@ -305,18 +311,20 @@ export function ChallengePreflight({
                 ) : missing === 2 ? (
                   "باقي لاعبين"
                 ) : missing > 2 ? (
-                  <>
+                  // One span, so the spaces survive: as loose text in the
+                  // flex chip they collapsed into «باقي3لاعبين».
+                  <span>
                     باقي{" "}
                     <bdi dir="ltr" className="akwaan-numeral">
                       {missing}
                     </bdi>{" "}
                     لاعبين
-                  </>
+                  </span>
                 ) : (
                   "ننتظر اللاعبين"
                 )}
               </span>
-              <ChevronUp className="size-4" aria-hidden />
+              <ChevronUp className="size-4 shrink-0 max-sm:hidden" aria-hidden />
             </button>
           );
         })}

@@ -152,8 +152,8 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
         ) : (
           <div className="flex justify-center">{turnSticker}</div>
         ))}
-      {/* Read by a screen reader as a fraction; the room reads the pill at the
-          foot of the board. */}
+      {/* Read by a screen reader as a fraction; the room reads the pill in
+          the header, beside the captain's crown. */}
       <p data-testid="board-progress" className="sr-only">
         {board.completedPositionCount}/{board.totalPositionCount}
       </p>
@@ -263,23 +263,14 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
                     />
                   ))}
                 </ol>
+                <ScopeStickers
+                  occurrenceIndex={occurrence.occurrenceIndex}
+                  scopes={occurrence.selectedScopes ?? []}
+                />
               </section>
             );
           })}
         </div>
-      )}
-
-      {board.positions.length > 0 && (
-        <p
-          aria-hidden
-          data-testid="board-progress-pill"
-          className="mt-auto inline-flex min-h-10 shrink-0 items-center self-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-5 text-body font-bold text-[hsl(var(--brand-navy))]"
-        >
-          <span className="me-1.5 text-h3 font-extrabold">
-            {board.completedPositionCount}
-          </span>
-          من {board.totalPositionCount} مكتملة
-        </p>
       )}
 
       {!isController && board.positions.length > 0 && (
@@ -288,6 +279,53 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
         </p>
       )}
     </div>
+  );
+}
+
+/**
+ * Brand tints for a World's Scopes, by the order they were chosen in. Pale on
+ * purpose: they tell four Scopes apart, they are not state. Team blue and pink
+ * stay out of the set so a Scope never reads as belonging to a side.
+ */
+const SCOPE_TINTS = [
+  "bg-[hsl(var(--brand-purple)/.16)]",
+  "bg-[hsl(var(--brand-cyan)/.2)]",
+  "bg-[hsl(var(--brand-gold)/.28)]",
+  "bg-[hsl(var(--brand-navy)/.07)]",
+] as const;
+
+/**
+ * The Scopes this World's questions come from, two to a row under its dashes.
+ * The rows are a grid so the stickers stacked above each other share a width,
+ * and they are deliberately not lined up with the dashes: a Scope is not one
+ * challenge, and a sticker under a dash would say it was.
+ */
+function ScopeStickers({
+  occurrenceIndex,
+  scopes,
+}: {
+  occurrenceIndex: number;
+  scopes: { scopeId: string; name: string }[];
+}) {
+  if (scopes.length === 0) return null;
+  return (
+    <ul
+      data-testid={`world-scopes-${occurrenceIndex}`}
+      aria-label="السكوبات"
+      className="mt-3 grid grid-cols-[repeat(2,auto)] justify-center gap-x-2 gap-y-2"
+    >
+      {scopes.map((scope, index) => (
+        <li
+          key={scope.scopeId}
+          className={cn(
+            "max-w-48 truncate rounded-full border-2 border-[hsl(var(--brand-navy))] px-3 py-0.5 text-center text-small font-bold text-[hsl(var(--brand-navy))] shadow-[2px_2px_0_hsl(var(--brand-navy))]",
+            SCOPE_TINTS[index % SCOPE_TINTS.length],
+          )}
+        >
+          {scope.name || scope.scopeId}
+        </li>
+      ))}
+    </ul>
   );
 }
 

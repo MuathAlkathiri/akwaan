@@ -45,7 +45,7 @@ export function MatchScoreHud({
   return (
     <div
       data-testid="match-score-hud"
-      className="flex min-w-0 items-center justify-center gap-1.5 sm:gap-3 xl:gap-5"
+      className="flex min-w-0 items-center justify-center gap-1.5 max-sm:items-stretch sm:gap-3 xl:gap-5"
     >
       {teams.map((team, index) => {
         const identity = teamIdentityOf(
@@ -59,8 +59,9 @@ export function MatchScoreHud({
             key={team.id}
             data-testid={`hud-team-slot-${index === 0 ? "right" : "left"}`}
             className={cn(
-              // Team 1, VS, Team 2: one group in the middle of the bar.
-              "flex min-w-0 items-center",
+              // Team 1, VS, Team 2: one group in the middle of the bar. On a
+              // phone the two halves share the row equally.
+              "flex min-w-0 items-center max-sm:flex-1 max-sm:basis-0 max-sm:items-stretch",
               index === 0 ? "order-1" : "order-3",
             )}
           >
@@ -70,6 +71,9 @@ export function MatchScoreHud({
               data-active={isActive || undefined}
               className={cn(
                 "flex min-h-11 min-w-0 items-center gap-1 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-2 sm:min-h-[3.25rem] sm:gap-2 sm:px-3 xl:gap-3 xl:px-4",
+                // A phone has no room for name, 2× and ±score on one line:
+                // the score drops under the name, inside the same block.
+                "max-sm:w-full max-sm:flex-wrap max-sm:justify-center max-sm:gap-y-1 max-sm:rounded-2xl max-sm:py-1.5",
                 // The side on turn is lifted off the page; the other lies flat.
                 isActive &&
                   "bg-brand-lavender shadow-[4px_5px_0_hsl(var(--brand-navy))]",
@@ -102,7 +106,7 @@ export function MatchScoreHud({
                 onArm={() => onArmDouble(team.id)}
               />
 
-              <span className="flex shrink-0 items-center gap-0.5">
+              <span className="flex shrink-0 items-center gap-0.5 max-sm:basis-full max-sm:justify-center">
                 {canScore && (
                   <button
                     type="button"
