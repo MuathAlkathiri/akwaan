@@ -127,6 +127,14 @@ export interface LiveGameSessionState {
   expiresAt: Date;
   revision: number;
   result?: LiveSessionResultState;
+  /**
+   * The game the host opened after this one, so the phones still sitting in
+   * this room can move across without scanning a new code. Set on the old
+   * session only; see `linkNextSession`.
+   */
+  nextSessionId?: string;
+  /** The game whose players this session took over, if any. */
+  previousSessionId?: string;
 }
 
 const terminalStatuses: LiveSessionStatus[] = [
@@ -290,6 +298,82 @@ export class LiveGameSession {
 
   get controllerActorId(): string {
     return this.state.controllerActorId;
+  }
+
+  get nextSessionId(): string | undefined {
+    return this.state.nextSessionId;
+  }
+
+  get previousSessionId(): string | undefined {
+    return this.state.previousSessionId;
+  }
+
+  get lastTransitionAt(): Date {
+    return this.state.lastTransitionAt;
+  }
+
+  /** Players still seated here, the people a next game would take over. */
+  activeTeamPlayers(): LiveSessionParticipantState[] {
+    return this.state.participants.filter(
+      (participant) =>
+        participant.role === 'team-player' && !participant.removedAt,
+    );
+  }
+
+  /** The team's position, which is how a next game finds the same side. */
+  teamIndexOf(teamId: string | undefined): number {
+    if (!teamId) return -1;
+    return this.state.teams.findIndex((team) => team.id === teamId);
+  }
+
+  teamIdAt(index: number): string | undefined {
+    if (index < 0) return undefined;
+    const team = this.state.teams[index];
+    return team?.active ? team.id : undefined;
+  }
+
+  captainOf(teamId: string | undefined): string | undefined {
+    if (!teamId) return undefined;
+    return this.state.teams.find((team) => team.id === teamId)
+      ?.captainParticipantId;
+  }
+
+  /**
+   * Points this game at the one the host opened after it.
+   *
+   * Allowed in any status, a finished game included: that is the usual case,
+   * and a game the host walked away from mid-way is the other. It changes no
+   * play, so it does not go through the status rules; the revision moves so
+   * every phone in the room refetches and sees where to go. The latest game
+   * wins if the host opens more than one.
+   */
+  linkNextSession(nextSessionId: string, now: Date): boolean {
+    if (nextSessionId === this.state.id) {
+      throw new LiveSessionDomainError(
+        'INVALID_NEXT_SESSION',
+        'A game cannot follow itself',
+      );
+    }
+    if (this.state.nextSessionId === nextSessionId) return false;
+    this.state.nextSessionId = nextSessionId;
+    this.state.lastTransitionAt = now;
+    this.state.revision += 1;
+    return true;
+  }
+
+  /** Records which game this one took its players from. Set once. */
+  markTakesPlayersFrom(previousSessionId: string, now: Date): boolean {
+    if (previousSessionId === this.state.id) {
+      throw new LiveSessionDomainError(
+        'INVALID_NEXT_SESSION',
+        'A game cannot follow itself',
+      );
+    }
+    if (this.state.previousSessionId) return false;
+    this.state.previousSessionId = previousSessionId;
+    this.state.lastTransitionAt = now;
+    this.state.revision += 1;
+    return true;
   }
 
   isDuplicate(commandId: string): boolean {

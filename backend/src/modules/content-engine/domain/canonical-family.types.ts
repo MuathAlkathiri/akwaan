@@ -36,8 +36,7 @@ export interface CanonicalFamily {
   /** Fixed number of authentic source pictures flattened into one reviewed gameplay image. */
   imagePartCount?: number;
   /** Default Closest interaction; a template can override it. */
-  closestSliderMode?:
-    'numeric-range' | 'between-anchors' | 'numeric-references';
+  closestSliderMode?: ClosestSliderMode;
   /** Generation scalability tier (e.g. 'HIGH', 'MEDIUM', 'SPECIALIZED'). */
   scalability?: string;
   /** Canonical ratings per mechanic key. */
@@ -114,8 +113,7 @@ export interface FamilyVariant {
   /** Overrides the family's fixed source-picture count. */
   imagePartCount?: number;
   /** Closest presentation requested by this template; independent of evidence. */
-  closestSliderMode?:
-    'numeric-range' | 'between-anchors' | 'numeric-references';
+  closestSliderMode?: ClosestSliderMode;
   /** A blocked template need not pause the other templates of its family. */
   status?: FamilyGenerationStatus;
   pausedReason?: string;
@@ -127,6 +125,15 @@ export type FamilyEvidenceType = (typeof FAMILY_EVIDENCE_TYPES)[number];
 
 export const FAMILY_IMAGE_ACQUISITIONS = ['retrieve', 'upload'] as const;
 export type FamilyImageAcquisition = (typeof FAMILY_IMAGE_ACQUISITIONS)[number];
+
+export const CLOSEST_SLIDER_MODES = [
+  'numeric-range',
+  'between-anchors',
+  'numeric-references',
+  'colour-hue',
+  'voice-mimic',
+] as const;
+export type ClosestSliderMode = (typeof CLOSEST_SLIDER_MODES)[number];
 
 export function isVariantPausedFor(
   variant: Pick<FamilyVariant, 'status' | 'pausedFor'>,

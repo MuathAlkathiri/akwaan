@@ -249,6 +249,12 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
                   >
                     الرئيسية
                   </Link>
+                  <p
+                    data-testid="match-complete-players-follow"
+                    className="basis-full text-small font-bold text-brand-slate"
+                  >
+                    ابدأ مباراة جديدة، واللاعبين ينتقلون لها من جوالاتهم بدون باركود
+                  </p>
                 </div>
               ) : (
                 <div className="flex flex-wrap items-center justify-center gap-3">

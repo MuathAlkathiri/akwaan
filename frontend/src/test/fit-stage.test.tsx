@@ -1,6 +1,76 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { FitStage } from "@/features/live-game-session/match/components/fit-stage";
+import {
+  FIT_STAGE_MAX_ZOOM,
+  FIT_STAGE_MIN_ZOOM,
+  FitStage,
+} from "@/features/live-game-session/match/components/fit-stage";
+
+const wideScreen = () =>
+  vi.stubGlobal(
+    "matchMedia",
+    () =>
+      ({
+        matches: true,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      }) as unknown as MediaQueryList,
+  );
+
+/**
+ * A stage `natural` units tall in a region `region` pixels tall. Zooming the
+ * stage by z makes the region z times shorter in the stage's own units, which
+ * is all FitStage reads. Returns how often the zoom was written.
+ */
+function layOut(region: number, natural: number) {
+  let writes = 0;
+  const zoomOf = (element: HTMLElement) => Number(element.style.zoom || 1);
+  const restore = [
+    ["clientHeight", (el: HTMLElement) => region / zoomOf(el)],
+    [
+      "scrollHeight",
+      (el: HTMLElement) => Math.max(region / zoomOf(el), natural),
+    ],
+    ["clientWidth", () => 1000],
+    ["scrollWidth", () => 1000],
+  ].map(([name, get]) => {
+    const previous = Object.getOwnPropertyDescriptor(
+      HTMLElement.prototype,
+      name as string,
+    );
+    Object.defineProperty(HTMLElement.prototype, name as string, {
+      configurable: true,
+      get(this: HTMLElement) {
+        return (get as (el: HTMLElement) => number)(this);
+      },
+    });
+    return () =>
+      previous &&
+      Object.defineProperty(HTMLElement.prototype, name as string, previous);
+  });
+  const style = Object.getOwnPropertyDescriptor(
+    CSSStyleDeclaration.prototype,
+    "zoom",
+  );
+  let zoom = "";
+  Object.defineProperty(CSSStyleDeclaration.prototype, "zoom", {
+    configurable: true,
+    get: () => zoom,
+    set: (value: string) => {
+      writes += 1;
+      zoom = value;
+    },
+  });
+  return {
+    writes: () => writes,
+    restore: () => {
+      restore.forEach((undo) => undo());
+      if (style)
+        Object.defineProperty(CSSStyleDeclaration.prototype, "zoom", style);
+      else delete (CSSStyleDeclaration.prototype as { zoom?: string }).zoom;
+    },
+  };
+}
 
 describe("FitStage", () => {
   afterEach(() => {
@@ -37,22 +107,88 @@ describe("FitStage", () => {
     expect(screen.getByTestId("fit-stage").dataset.fitZoom).toBeUndefined();
   });
 
-  it("keeps a stage that fits at full size", () => {
-    vi.stubGlobal(
-      "matchMedia",
-      () =>
-        ({
-          matches: true,
-          addEventListener: () => {},
-          removeEventListener: () => {},
-        }) as unknown as MediaQueryList,
-    );
+  it("grows a stage with room to spare, up to the cap", () => {
+    wideScreen();
     render(
       <FitStage>
         <p>المرحلة</p>
       </FitStage>,
     );
-    // jsdom lays nothing out, so scrollHeight equals clientHeight: it fits.
+    // jsdom lays nothing out, so scrollHeight equals clientHeight: it fits at
+    // every size, so it takes the largest.
+    expect(screen.getByTestId("fit-stage").dataset.fitZoom).toBe(
+      FIT_STAGE_MAX_ZOOM.toFixed(2),
+    );
+  });
+
+  it("never grows a stage past the cap it declares", () => {
+    wideScreen();
+    render(
+      <FitStage>
+        <section data-fit-max-zoom="1">غرفة الانتظار</section>
+      </FitStage>,
+    );
+    // Room to spare, as above — but the waiting room is already laid out
+    // against the viewport, and growing it squeezed its panels.
     expect(screen.getByTestId("fit-stage").dataset.fitZoom).toBe("1.00");
+  });
+
+  it("zooms a tall stage to the largest size that fits, without scrolling", () => {
+    wideScreen();
+    const layout = layOut(600, 800);
+    try {
+      render(
+        <FitStage>
+          <p>المرحلة</p>
+        </FitStage>,
+      );
+      const stage = screen.getByTestId("fit-stage");
+      // 800 units fit 600 pixels at 0.75.
+      expect(Number(stage.dataset.fitZoom)).toBeCloseTo(0.75, 1);
+      expect(Number(stage.dataset.fitZoom)).toBeLessThanOrEqual(0.75);
+      expect(stage.style.overflowY).toBe("hidden");
+    } finally {
+      layout.restore();
+    }
+  });
+
+  it("scrolls only once the smallest readable size is not enough", () => {
+    wideScreen();
+    const layout = layOut(300, 800);
+    try {
+      render(
+        <FitStage>
+          <p>المرحلة</p>
+        </FitStage>,
+      );
+      const stage = screen.getByTestId("fit-stage");
+      expect(stage.dataset.fitZoom).toBe(FIT_STAGE_MIN_ZOOM.toFixed(2));
+      expect(stage.style.overflowY).toBe("auto");
+    } finally {
+      layout.restore();
+    }
+  });
+
+  it("leaves the zoom alone while only the countdown's text changes", async () => {
+    wideScreen();
+    const layout = layOut(600, 800);
+    try {
+      render(
+        <FitStage>
+          <p data-testid="clock">30</p>
+        </FitStage>,
+      );
+      const before = layout.writes();
+      // A tick: the text node's value changes, nothing else does. Refitting
+      // here reset the zoom every second and flashed the macOS scrollbar.
+      await act(async () => {
+        screen.getByTestId("clock").firstChild!.nodeValue = "29";
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+      });
+      expect(layout.writes()).toBe(before);
+    } finally {
+      layout.restore();
+    }
   });
 });

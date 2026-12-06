@@ -547,7 +547,9 @@ export function RyoGameplayPanel({
         progressValue={
           ((runtime.presentationSurface?.itemOrdinal ?? 1) - 1) * (100 / 3)
         }
-        className={phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto max-w-3xl"}
+        className={
+          phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto w-full max-w-6xl"
+        }
       >
         <div
           className="grid place-items-center gap-4 py-16"

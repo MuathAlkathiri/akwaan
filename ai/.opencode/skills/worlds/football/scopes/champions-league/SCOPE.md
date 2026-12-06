@@ -45,3 +45,6 @@
 | 31 | `top5-season-wins` | أكثر 5 انتصارًا في موسم | Text Layout | `ranking` |
 | 32 | `top5-season-goals-for` | أكثر 5 تسجيلًا في موسم | Text Layout | `ranking` |
 | 33 | `top5-season-goals-against` | أقل 5 استقبالًا في موسم | Text Layout | `ranking` |
+| 34 | `order-position` | موضعه في التسلسل | Text only | `closest` |
+| 35 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
+| 36 | `voice-mimic` | تقليد الصوت | Audio | `closest` |

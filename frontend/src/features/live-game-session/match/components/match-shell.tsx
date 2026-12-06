@@ -17,6 +17,7 @@ import { useLiveSession } from "../../hooks/live-session-context";
 import type { MatchActor } from "../types";
 import { MatchScoreHud, type HudTeam } from "./match-score-hud";
 import { FitStage } from "./fit-stage";
+import { SELF_FRAMED_MODES } from "./unified-challenge-stage";
 
 /** The Match frame: a compact header HUD (brand + live score) and the turn row. */
 export function MatchShell({
@@ -62,7 +63,12 @@ export function MatchShell({
   // announcing one that does not exist yet over the waiting room.
   const started =
     snapshot?.status !== "waiting" && snapshot?.status !== "ready";
-  const showTurnBand = started && match?.stage.key !== "preflight";
+  // A challenge that draws its own turn chip beside its question says it there.
+  const challengeSaysTurn =
+    match?.stage.key === "challenge" &&
+    SELF_FRAMED_MODES.has(snapshot?.gameplay?.mode.key ?? "");
+  const showTurnBand =
+    started && match?.stage.key !== "preflight" && !challengeSaysTurn;
   const boardControlsAvailable =
     actor === "controller" && match?.stage.key === "board";
   const canScore =
@@ -206,7 +212,9 @@ export function MatchShell({
           )}
         >
           <TurnSlotContext.Provider value={turnSlot}>
-            <FitStage className="flex min-h-0 flex-1 flex-col">
+            {/* A little room inside the fitted region, so the stickers'
+              offset shadows on its edges are not clipped by it. */}
+            <FitStage className="flex min-h-0 flex-1 flex-col md:-mx-2.5 md:px-2.5 md:pb-2.5">
               {children}
             </FitStage>
           </TurnSlotContext.Provider>

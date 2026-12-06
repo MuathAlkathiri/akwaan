@@ -843,7 +843,7 @@ export function BombGameplayPanel({
         }
       />
 
-      <div className="grid min-h-0 flex-1 gap-6 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)_minmax(0,300px)]">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)_minmax(0,300px)]">
         {stageTeams.map((team, index) => (
           <BombSide
             key={team.id}

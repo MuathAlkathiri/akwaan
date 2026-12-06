@@ -115,16 +115,16 @@ async function excelRows(file: File) {
 }
 
 export async function readCharacterImport(file: File) {
-  if (file.size > IMPORT_FILE_BYTES) throw new Error("حجم الملف يتجاوز ٥ ميغابايت.");
+  if (file.size > IMPORT_FILE_BYTES) throw new Error("حجم الملف يتجاوز 5 ميغابايت.");
   const extension = file.name.split(".").pop()?.toLowerCase();
   const rows = extension === "md" ? markdownRows(await file.text()) : extension === "xlsx" ? await excelRows(file) : null;
   if (!rows) throw new Error("اختر ملف Markdown (.md) أو Excel (.xlsx).");
-  if (!rows.length || rows.length > IMPORT_LIMIT) throw new Error("الملف لازم يحتوي على ١ إلى ٢٠٠٠ شخصية.");
+  if (!rows.length || rows.length > IMPORT_LIMIT) throw new Error("الملف لازم يحتوي على 1 إلى 2000 شخصية.");
   return rows.map(({ name, aliases, scope, location }) => {
     const forms = [name, ...aliases.split(/[؛;\r\n]+/).map((form) => form.trim()).filter(Boolean)];
     const [problem] = draftProblems({ forms: forms.join("\n"), kind: "character", note: "" });
     if (!name || forms.some((form) => form.length > IMPORT_FORM_LIMIT || /[\r\n]/.test(form)) || problem) {
-      throw new Error(`${location} — ${problem ?? "تأكد من الاسم ومن طول كل طريقة كتابة (١٢٠ حرف كحد أقصى)."}`);
+      throw new Error(`${location} — ${problem ?? "تأكد من الاسم ومن طول كل طريقة كتابة (120 حرف كحد أقصى)."}`);
     }
     return { forms, scope, location };
   });

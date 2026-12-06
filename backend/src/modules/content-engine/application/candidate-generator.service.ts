@@ -360,6 +360,15 @@ export const CLOSEST_CANDIDATE_SCHEMA: Record<string, unknown> = {
           // ordinary display format.
           'unit',
           'displayFormat',
+          'colourTargetPart',
+          'voiceClipKind',
+          'voiceMaxRecordSeconds',
+          'voiceCharacterOrSource',
+          'voiceReferenceTranscript',
+          'audioSubject',
+          'audioSubjectAr',
+          'audioCue',
+          'audioSourceContext',
           'factualClaims',
         ],
         properties: {
@@ -388,9 +397,15 @@ export const CLOSEST_CANDIDATE_SCHEMA: Record<string, unknown> = {
           },
           sliderMode: {
             type: 'string',
-            enum: ['numeric-range', 'between-anchors', 'numeric-references'],
+            enum: [
+              'numeric-range',
+              'between-anchors',
+              'numeric-references',
+              'colour-hue',
+              'voice-mimic',
+            ],
             description:
-              '"numeric-range": numbers only. "numeric-references": a numeric slider with named examples at both numeric endpoints. "between-anchors": a bare position line without numbers. Follow the assigned SLIDER direction.',
+              '"numeric-range": numbers only. "numeric-references": a numeric slider with named examples at both numeric endpoints. "between-anchors": a bare position line without numbers. "colour-hue": colour-wheel recall of a vivid coloured part in an image (0..360°). "voice-mimic": players record an imitation of a short character voice clip (0..100%). Follow the assigned SLIDER direction.',
           },
           leftAnchor: {
             type: 'string',
@@ -432,6 +447,52 @@ export const CLOSEST_CANDIDATE_SCHEMA: Record<string, unknown> = {
             enum: ['number', 'calendar-year'],
             description:
               '"number" for an ordinary quantity; "calendar-year" only when the value is a year.',
+          },
+          colourTargetPart: {
+            type: 'string',
+            description:
+              'ONLY for sliderMode "colour-hue": the exact visible vivid chromatic part of the picture whose colour players recall (e.g. "Naruto\'s orange jacket — سترة ناروتو"). NEVER black, white, grey, or brown. Empty string for all other slider modes.',
+          },
+          voiceClipKind: {
+            type: 'string',
+            enum: ['', 'speech', 'sound-effect'],
+            description:
+              'ONLY for sliderMode "voice-mimic": "speech" for spoken line/catchphrase (tone + words), or "sound-effect" for scream/laugh/non-verbal sound (tone/energy). Empty string for all other slider modes.',
+          },
+          voiceMaxRecordSeconds: {
+            type: 'integer',
+            description:
+              'ONLY for sliderMode "voice-mimic": max recording duration in seconds (3..10, typically 6..8). Set 0 for all other slider modes.',
+          },
+          voiceCharacterOrSource: {
+            type: 'string',
+            description:
+              'ONLY for sliderMode "voice-mimic": Arabic name of the character or source whose voice players imitate. Empty string for all other slider modes.',
+          },
+          voiceReferenceTranscript: {
+            type: 'string',
+            description:
+              'ONLY for sliderMode "voice-mimic": short Arabic/transliterated reference line or shout players imitate (e.g. "راسينغان!" or "زيهاهاها!"). Empty string for non-speech or other slider modes.',
+          },
+          audioSubject: {
+            type: 'string',
+            description:
+              'ONLY for sliderMode "voice-mimic": concise English clip identifier for finding or sourcing the reference voice clip (e.g. "Naruto Uzumaki Rasengan shout"). Empty string for non-audio slots.',
+          },
+          audioSubjectAr: {
+            type: 'string',
+            description:
+              'ONLY for sliderMode "voice-mimic": concise Arabic label of the reference voice clip. Empty string for non-audio slots.',
+          },
+          audioCue: {
+            type: 'string',
+            description:
+              'ONLY for sliderMode "voice-mimic": exact audible cue / line heard in the 3-8s clip. Empty string for non-audio slots.',
+          },
+          audioSourceContext: {
+            type: 'string',
+            description:
+              'ONLY for sliderMode "voice-mimic": exact anime/episode/arc context where this clip occurs. Empty string for non-audio slots.',
           },
           factualClaims: {
             type: 'array',
@@ -1184,10 +1245,12 @@ export const CLOSEST_TASK_GUIDANCE = [
   'Prefer one shared span across comparable questions over a bespoke range per item.',
   'Numbers should be reasonable to reach on a phone slider: aim for a span the step divides into at least a few dozen positions, not three or four.',
   '',
-  'THREE AUTHORABLE SLIDERS. Set sliderMode for every item to match its Direction:',
+  'FIVE AUTHORABLE SLIDERS. Set sliderMode for every item to match its Direction:',
   '  - numeric-references — REQUIRED whenever Direction begins SLIDER: numeric-references (NEVER emit numeric-range for such a slot). The player reads a numeric scale whose ends show named examples and their true values. min/max are those examples’ values, leftAnchor/rightAnchor name them (non-empty Arabic labels). The target is a third comparable quantity in the same unit and context. The prompt names the target and measurement but does not state its value. Put all three measured facts in factualClaims (at least 3 claims: left reference, right reference, target) for source review. The two references must be real, independently verifiable and distinct; never derive endpoints from the answer.',
   '  - between-anchors — REQUIRED whenever Direction begins SLIDER: between-anchors (NEVER emit numeric-range for such a slot).',
-  '  - numeric-range — the default ONLY when Direction does NOT begin with SLIDER: numeric-references or SLIDER: between-anchors. leftAnchor and rightAnchor are empty strings.',
+  '  - colour-hue — REQUIRED whenever Direction begins SLIDER: colour-hue (NEVER emit numeric-range for such a slot). The player sees the retrieved picture in colour for 3 seconds, then it turns greyscale and they pick the exact hue on a 0..360° colour wheel. Pick ONE vivid, unmistakably chromatic visible part (red, orange, yellow, green, cyan, blue, purple, pink — NEVER black, white, grey, silver, or brown!). Fill imageSubject/imageSubjectAr/imageKind/imageAltText AND colourTargetPart (identifying the exact visible garment/hair/eye/hat part), set min: 0, max: 360, step: 1, correctValue: approximate integer hue 0..359 (the engine measures the exact pixel hue from the retrieved picture), stepsFromMin: correctValue, unit: "", leftAnchor: "", rightAnchor: "", displayFormat: "number", and leave all voice/audio fields empty/0. Never state the colour name in the prompt!',
+  '  - voice-mimic — REQUIRED whenever Direction begins SLIDER: voice-mimic (NEVER emit numeric-range for such a slot). Players listen to a short iconic voice clip (3-8s) and record their own imitation; AI scores similarity 0..100%. Ask players in lively Saudi Arabic to imitate an unforgettable, globally famous short shout, jutsu/attack cry, or signature laugh that exists as a recognizable short clip (NEVER obscure dialogue). Set min: 0, max: 100, step: 1, correctValue: 100, stepsFromMin: 100, unit: "%", displayFormat: "number", leftAnchor: "", rightAnchor: "", colourTargetPart: "", fill voiceClipKind ("speech" or "sound-effect"), voiceMaxRecordSeconds (5..8), voiceCharacterOrSource, voiceReferenceTranscript, AND audioSubject/audioSubjectAr/audioCue/audioSourceContext (leave image fields empty). Write audioSubject and audioCue in clean English + canonical Japanese Romaji (NEVER Arabic or split jutsu names — e.g. audioSubject: "Kakashi Hatake", audioCue: "Kakashi shouting Raikiri"; audioSubject: "Sasuke Uchiha", audioCue: "Sasuke shouting Chidori"; audioSubject: "Pain", audioCue: "Pain shouting Shinra Tensei").',
+  '  - numeric-range — the default ONLY when Direction does NOT begin with SLIDER: numeric-references, SLIDER: between-anchors, SLIDER: colour-hue, or SLIDER: voice-mimic. leftAnchor, rightAnchor, colourTargetPart, and all voice/audio fields are empty (0 for voiceMaxRecordSeconds).',
   'A between-anchors item is a POSITION question. The player sees a bare line with a label at each end and NO numbers, and places a mark where the thing falls:',
   '  - the line is a rich, well-known continuous order with at least 20 distinct positions — e.g., days of the year (1..365), letters of the alphabet (1..28), or a canonical story/series timeline (such as episode or chapter progression from a famous early event to a famous late event). NEVER use tiny discrete lists (like 1..7) or cyclical 1..12 character birthday months;',
   '  - leftAnchor is the thing/event at min and rightAnchor the thing/event at max, each a short Arabic label («1 يناير» ↔ «31 ديسمبر», or «مهمة أرض الأمواج» ↔ «نهاية حرب النينجا الرابعة»). The prompt names both ends in the same words;',
@@ -1517,6 +1580,8 @@ export interface CandidateAuthoring {
   mediaIntent?: CandidateMediaIntent;
   /** Exact original clip a reviewer must upload for an audio family. */
   audioIntent?: CandidateAudioIntent;
+  /** For `colour-hue` Closest items: visible part whose hex hue is measured from the retrieved picture. */
+  colourTargetPart?: string;
   /** Which Closest direction this item takes. Absent on pre-2g candidates. */
   answerBasis?: 'reasoning' | 'knowledge-anchored';
   playerReasoningStrategy?: string;
@@ -1980,6 +2045,10 @@ export class CandidateGeneratorService {
       ? schemaWithCreativeSlots(baseSchema)
       : baseSchema;
     let raw = '';
+    let providerDiagnostics: Record<string, unknown> | undefined;
+    let providerUsage:
+      | { promptTokens?: number; completionTokens?: number; totalTokens?: number }
+      | undefined;
     if (!fullyComposed) {
       try {
         const result = await provider.generateText({
@@ -1997,19 +2066,17 @@ export class CandidateGeneratorService {
           maxOutputTokens: outputTokenBudget,
         });
         raw = result.text;
+        providerDiagnostics = (
+          result as { diagnostics?: Record<string, unknown> }
+        ).diagnostics;
+        providerUsage = result.usage;
         await this.budget.settle({
           reservationId,
           usage: result.usage,
           // Measured, not inferred: reasoning-token splits and the provider's
           // own cost figure. Recorded beside the settlement so a reasoning
           // model's spend is auditable without re-deriving it from totals.
-          ...((result as { diagnostics?: Record<string, unknown> }).diagnostics
-            ? {
-                diagnostics: (
-                  result as { diagnostics: Record<string, unknown> }
-                ).diagnostics,
-              }
-            : {}),
+          ...(providerDiagnostics ? { diagnostics: providerDiagnostics } : {}),
         });
       } catch (error) {
         // An ambiguous failure is charged, not retried blindly: the provider may
@@ -2090,6 +2157,8 @@ export class CandidateGeneratorService {
             ...sourced.plans.keys(),
             ...crafting.plans.keys(),
           ]),
+          providerDiagnostics,
+          providerUsage,
         });
     if (input.context.mechanicKey === MARHALA_SLUG) {
       const quotas =
@@ -2709,6 +2778,15 @@ export class CandidateGeneratorService {
       stepsFromMin?: unknown;
       unit?: unknown;
       displayFormat?: unknown;
+      colourTargetPart?: unknown;
+      voiceClipKind?: unknown;
+      voiceMaxRecordSeconds?: unknown;
+      voiceCharacterOrSource?: unknown;
+      voiceReferenceTranscript?: unknown;
+      audioSubject?: unknown;
+      audioSubjectAr?: unknown;
+      audioCue?: unknown;
+      audioSourceContext?: unknown;
       factualClaims?: unknown;
     };
     const num = (raw: unknown, field: string): number => {
@@ -2742,6 +2820,132 @@ export class CandidateGeneratorService {
     // ordinary numeric sliders.
     const betweenAnchors = value.sliderMode === 'between-anchors';
     const numericReferences = value.sliderMode === 'numeric-references';
+    const colourHue = value.sliderMode === 'colour-hue';
+    const voiceMimic = value.sliderMode === 'voice-mimic';
+
+    if (colourHue) {
+      const colourTargetPart = text(value.colourTargetPart);
+      const imageFields = imageIntentFields(value);
+      if (!colourTargetPart) {
+        throw new CandidateParseError(
+          'CLOSEST_COLOUR_TARGET_PART_REQUIRED',
+          'colour-hue candidate must specify colourTargetPart',
+        );
+      }
+      if (!imageFields.mediaIntent) {
+        throw new CandidateParseError(
+          'CLOSEST_COLOUR_IMAGE_INTENT_REQUIRED',
+          'colour-hue candidate must specify imageSubject and imageKind',
+        );
+      }
+      const rawHue =
+        typeof value.correctValue === 'number' &&
+        Number.isFinite(value.correctValue)
+          ? value.correctValue
+          : 0;
+      const hue = ((Math.round(rawHue) % 360) + 360) % 360;
+      return {
+        factualClaims,
+        draft: {
+          prompt: { ar: typeof value.prompt === 'string' ? value.prompt : '' },
+          answerPayload: {
+            mode: 'closest',
+            correctValue: hue,
+          },
+          mechanicPayload: {
+            closestSlider: {
+              mode: 'colour-hue',
+              min: 0,
+              max: 360,
+              step: 1,
+              revealSeconds: 3,
+            },
+          },
+          metadata: {
+            notes: `Colour target: ${colourTargetPart}`,
+          },
+        },
+        authoring: {
+          concept: text(value.concept),
+          ...(value.answerBasis === 'reasoning' ||
+          value.answerBasis === 'knowledge-anchored'
+            ? { answerBasis: value.answerBasis }
+            : {}),
+          playerReasoningStrategy: text(value.playerReasoningStrategy),
+          domainDescription: text(value.domainDescription),
+          colourTargetPart,
+          ...imageFields,
+        },
+      };
+    }
+
+    if (voiceMimic) {
+      const audioSubject = text(value.audioSubject);
+      const audioSubjectAr = text(value.audioSubjectAr);
+      const audioCue = text(value.audioCue);
+      const audioSourceContext = text(value.audioSourceContext);
+      if (!audioSubject || !audioCue || !audioSourceContext) {
+        throw new CandidateParseError(
+          'CLOSEST_VOICE_AUDIO_INTENT_INCOMPLETE',
+          'voice-mimic candidate needs audioSubject, audioCue, and audioSourceContext',
+        );
+      }
+      const clipKind =
+        value.voiceClipKind === 'sound-effect' ? 'sound-effect' : 'speech';
+      const rawSeconds =
+        typeof value.voiceMaxRecordSeconds === 'number' &&
+        Number.isFinite(value.voiceMaxRecordSeconds)
+          ? Math.round(value.voiceMaxRecordSeconds)
+          : 8;
+      const maxRecordSeconds = Math.min(10, Math.max(3, rawSeconds));
+      const characterOrSource = text(value.voiceCharacterOrSource);
+      const referenceTranscript = text(value.voiceReferenceTranscript);
+      const audioIntent: CandidateAudioIntent = {
+        slotKey: 'item-audio',
+        subject: audioSubject,
+        cue: audioCue,
+        sourceContext: audioSourceContext,
+        ...(audioSubjectAr ? { subjectAr: audioSubjectAr } : {}),
+      };
+      return {
+        factualClaims,
+        draft: {
+          prompt: { ar: typeof value.prompt === 'string' ? value.prompt : '' },
+          answerPayload: {
+            mode: 'closest',
+            correctValue: 100,
+          },
+          mechanicPayload: {
+            closestSlider: {
+              mode: 'voice-mimic',
+              min: 0,
+              max: 100,
+              step: 1,
+              unit: '%',
+              clipKind,
+              maxRecordSeconds,
+              ...(characterOrSource ? { characterOrSource } : {}),
+              ...(referenceTranscript ? { referenceTranscript } : {}),
+            },
+          },
+          metadata: {
+            notes: characterOrSource
+              ? `Voice mimic: ${characterOrSource}`
+              : undefined,
+          },
+        },
+        authoring: {
+          concept: text(value.concept),
+          ...(value.answerBasis === 'reasoning' ||
+          value.answerBasis === 'knowledge-anchored'
+            ? { answerBasis: value.answerBasis }
+            : {}),
+          playerReasoningStrategy: text(value.playerReasoningStrategy),
+          domainDescription: text(value.domainDescription),
+          audioIntent,
+        },
+      };
+    }
     if (numericReferences && factualClaims.length < 3) {
       throw new CandidateParseError(
         'CLOSEST_REFERENCE_CLAIMS_REQUIRED',
@@ -2902,15 +3106,48 @@ export class CandidateGeneratorService {
       composedOrdinals?: ReadonlySet<number>;
       /** Of those, the slots whose raw model item is kept for the engine. */
       rawOrdinals?: ReadonlySet<number>;
+      providerDiagnostics?: Record<string, unknown>;
+      providerUsage?: {
+        promptTokens?: number;
+        completionTokens?: number;
+        totalTokens?: number;
+      };
     },
   ): ParsedCandidate[] {
     let payload: unknown;
     try {
-      payload = JSON.parse(raw);
-    } catch {
+      payload = parseCandidateJsonObject(raw);
+    } catch (error) {
+      const finishReason =
+        typeof options?.providerDiagnostics?.finishReason === 'string'
+          ? options.providerDiagnostics.finishReason
+          : undefined;
+      if (finishReason === 'length') {
+        throw new ProviderOutputTokensExhaustedError('generation', {
+          finishReason,
+          ...(typeof options?.providerDiagnostics?.nativeFinishReason ===
+          'string'
+            ? {
+                nativeFinishReason:
+                  options.providerDiagnostics.nativeFinishReason,
+              }
+            : {}),
+          ...(typeof options?.providerUsage?.promptTokens === 'number'
+            ? { promptTokens: options.providerUsage.promptTokens }
+            : {}),
+          ...(typeof options?.providerUsage?.completionTokens === 'number'
+            ? { completionTokens: options.providerUsage.completionTokens }
+            : {}),
+          ...(typeof options?.providerDiagnostics?.reasoningTokens === 'number'
+            ? { reasoningTokens: options.providerDiagnostics.reasoningTokens }
+            : {}),
+        });
+      }
+      const parseErr = error instanceof Error ? error.message : String(error);
+      const tail = raw.length > 200 ? raw.slice(-200) : raw;
       throw new CandidateParseError(
         'CANDIDATE_JSON_INVALID',
-        raw.slice(0, 200),
+        `${parseErr} | len=${raw.length} | finish=${finishReason ?? 'unknown'} | completion=${options?.providerUsage?.completionTokens ?? '?'} | tail=${tail}`,
       );
     }
     const candidates = (payload as { candidates?: unknown })?.candidates;
@@ -3384,4 +3621,53 @@ export function normalizeRyoDistractorRationale(
   return hasRedundantCorrect
     ? entries.filter((entry) => entry.optionId !== correct)
     : entries;
+}
+
+/**
+ * Parses a candidate JSON payload, tolerating harmless markdown code fences or
+ * leading/trailing prose around a single balanced top-level `{ ... }` object
+ * while never fabricating or guessing truncated JSON.
+ */
+export function parseCandidateJsonObject(raw: string): unknown {
+  try {
+    return JSON.parse(raw);
+  } catch (directError) {
+    const trimmed = raw.trim();
+    const fenced = /^```(?:json)?\s*([\s\S]*?)\s*```$/i.exec(trimmed);
+    if (fenced) {
+      try {
+        return JSON.parse(fenced[1]);
+      } catch {
+        // Fall through to balanced-object extraction.
+      }
+    }
+    const start = trimmed.indexOf('{');
+    if (start >= 0) {
+      let depth = 0;
+      let inString = false;
+      let escaped = false;
+      for (let i = start; i < trimmed.length; i += 1) {
+        const ch = trimmed[i];
+        if (inString) {
+          if (escaped) {
+            escaped = false;
+          } else if (ch === '\\') {
+            escaped = true;
+          } else if (ch === '"') {
+            inString = false;
+          }
+        } else if (ch === '"') {
+          inString = true;
+        } else if (ch === '{') {
+          depth += 1;
+        } else if (ch === '}') {
+          depth -= 1;
+          if (depth === 0) {
+            return JSON.parse(trimmed.slice(start, i + 1));
+          }
+        }
+      }
+    }
+    throw directError;
+  }
 }

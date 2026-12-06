@@ -770,7 +770,7 @@ export function ClosestGameplayPanel({
           />
         ) : null
       }
-      className={phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto max-w-4xl"}
+      className={phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto w-full max-w-6xl"}
     >
       <div
         className={phone ? "flex min-h-0 flex-1 flex-col gap-3" : "space-y-5"}

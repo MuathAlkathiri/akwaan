@@ -40,5 +40,14 @@ export interface LiveGameSessionRepository {
    * a missed cancellation would otherwise leave it stuck in `ready`.
    */
   findSessionIdsInBombCountdown(): Promise<string[]>;
+  /**
+   * This account's sessions touched since `since`, most recent first. Used to
+   * find the game whose players a newly opened game should take over.
+   */
+  findRecentlyActiveOwnedSessionIds(
+    controllerActorId: string,
+    since: Date,
+    limit: number,
+  ): Promise<string[]>;
   save(session: LiveGameSession, expectedRevision: number): Promise<void>;
 }

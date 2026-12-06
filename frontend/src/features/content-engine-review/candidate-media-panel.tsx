@@ -20,6 +20,7 @@ import type {
   CandidateMediaSlotDescriptor,
   ReviewCandidate,
 } from "./types";
+import { RemoteAudioPlayer } from "@/features/content-engine-review/remote-audio-player";
 
 /**
  * §30.22 Phase 3B-1 — media review for one candidate.
@@ -61,11 +62,11 @@ const RIGHTS_LABELS: Record<string, string> = {
 
 const FAILURE_REASON_LABELS: Record<string, string> = {
   AUDIO_PICK_REQUIRED:
-    "لقينا أصوات في الويكي. اسمعها تحت واختر اللي يطابق السؤال.",
+    "لقينا أصوات مقترحة. اسمعها تحت واختر اللي يطابق السؤال.",
   AUDIO_NOT_FOUND:
-    "ما لقينا المقطع في الويكي. ارفع ملف MP3 أو WAV من عندك.",
+    "ما لقينا مقطع مطابق تلقائيًا. ارفع ملف MP3 أو WAV من عندك.",
   AUDIO_SEARCH_FAILED:
-    "البحث في الويكي ما اشتغل هالمرة. ارفع ملف MP3 أو WAV من عندك.",
+    "البحث الصوتي ما اشتغل هالمرة. ارفع ملف MP3 أو WAV من عندك.",
   MEDIA_UPLOAD_REQUIRED:
     "الوسيط الأصلي مطلوب. ارفعه ثم راجعه قبل اعتماد السؤال.",
   MEDIA_DISCOVERY_NO_CONFIDENT_MATCH:
@@ -84,6 +85,7 @@ const PROVIDER_LABELS: Record<string, string> = {
   "wikimedia-commons": "ويكيميديا كومنز",
   "brave-search": "بحث الويب",
   "fandom-wiki": "ويكي فاندوم",
+  myinstants: "MyInstants",
 };
 
 const CONFLICT_NOTICE =
@@ -350,7 +352,12 @@ function MediaSlotCard({
       action:
         | { kind: "attach"; file: File }
         | { kind: "suggestion"; downloadUrl: string }
-        | { kind: "audioSuggestion"; downloadUrl: string; title: string }
+        | {
+            kind: "audioSuggestion";
+            downloadUrl: string;
+            title: string;
+            provider?: string;
+          }
         | { kind: "approve" }
         | { kind: "reject"; reasonCode: string; explanation: string }
         | { kind: "acknowledge"; note: string },
@@ -364,6 +371,16 @@ function MediaSlotCard({
             action.file,
           );
         case "audioSuggestion":
+          if (action.provider === "myinstants") {
+            return api.chooseCandidateMediaSuggestion(
+              candidate.candidateId,
+              slotKey,
+              {
+                expectedMediaReviewRevision: revision,
+                downloadUrl: action.downloadUrl,
+              },
+            );
+          }
           // The server cannot fetch from the wiki's CDN; this browser can.
           return audioClipToWav(action.downloadUrl, action.title).then((wav) =>
             api.attachCandidateMedia(
@@ -616,11 +633,10 @@ function MediaSlotCard({
       {!locked && audioSuggestions.length > 0 && (
         <section className="mt-3" data-testid="media-audio-suggestions">
           <h4 className="mb-1 text-small font-semibold">
-            أصوات مقترحة من الويكي ({audioSuggestions.length})
+            أصوات مقترحة ({audioSuggestions.length})
           </h4>
           <p className="mb-2 text-caption text-muted-foreground">
-            اسمع المقطع واختر اللي يطابق السؤال. المتصفح يجيبه ويرفعه، وبعدها
-            راجعه واعتمده.
+            اسمع المقطع واختر اللي يطابق السؤال، وبعدها راجعه واعتمده.
           </p>
           <ul className="space-y-2">
             {audioSuggestions.map((suggestion) => (
@@ -632,10 +648,9 @@ function MediaSlotCard({
                 <p className="truncate text-small" title={suggestion.title}>
                   {suggestion.title}
                 </p>
-                <audio
-                  controls
-                  preload="none"
+                <RemoteAudioPlayer
                   src={suggestion.previewUrl ?? suggestion.downloadUrl}
+                  title={suggestion.title}
                   className="w-full"
                 />
                 <div className="flex flex-wrap items-center gap-2">
@@ -649,6 +664,7 @@ function MediaSlotCard({
                         kind: "audioSuggestion",
                         downloadUrl: suggestion.downloadUrl,
                         title: suggestion.title,
+                        provider: suggestion.provider,
                       })
                     }
                   >

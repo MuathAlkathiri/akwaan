@@ -23,9 +23,11 @@ import {
   OUTPUT_TOKENS_PER_CANDIDATE,
   estimateGenerationPromptTokens,
   filterKnowledgeToAssignedFamilies,
+  parseCandidateJsonObject,
   IMAGE_INTENT_SCHEMA_FIELDS,
   imageIntentFrom,
 } from './candidate-generator.service';
+import { ProviderOutputTokensExhaustedError } from '../domain/content-engine.constants';
 import { ResolvedAuthoringContext } from './authoring-context.service';
 import { promptVersionFor } from '../domain/generation-specification';
 
@@ -225,7 +227,7 @@ describe('settling the grid of a derived مين أقرب answer', () => {
     });
 
     it('tells the model when to use it and to stay off the centre', () => {
-      expect(CLOSEST_TASK_GUIDANCE).toMatch(/THREE AUTHORABLE SLIDERS/);
+      expect(CLOSEST_TASK_GUIDANCE).toMatch(/FIVE AUTHORABLE SLIDERS/);
       expect(CLOSEST_TASK_GUIDANCE).toMatch(/SLIDER: between-anchors/);
       expect(CLOSEST_TASK_GUIDANCE).toMatch(/middle fifth/);
     });
@@ -281,6 +283,112 @@ describe('settling the grid of a derived مين أقرب answer', () => {
         factualClaims: ['الأول', 'الثاني', 'الثالث'],
       }),
     ).toThrow(/strictly between/);
+  });
+
+  it('authors colour-hue items with target part and mediaIntent', () => {
+    const item = parsed({
+      prompt: 'ما درجة لون سترة ناروتو أوزوماكي؟',
+      sliderMode: 'colour-hue',
+      min: 0,
+      max: 360,
+      step: 1,
+      correctValue: 28,
+      unit: '°',
+      colourTargetPart: 'orange jumpsuit jacket',
+      imageSubject: 'Naruto Uzumaki',
+      imageSubjectAr: 'ناروتو أوزوماكي',
+      imageKind: 'person',
+      imageMustNotShow: [],
+      imageAltText: 'ناروتو أوزوماكي يرتدي سترته البرتقالية',
+      factualClaims: ['سترة ناروتو أوزوماكي برتقالية اللون'],
+    });
+    expect(item.draft.mechanicPayload.closestSlider).toEqual({
+      mode: 'colour-hue',
+      min: 0,
+      max: 360,
+      step: 1,
+      revealSeconds: 3,
+    });
+    expect(item.draft.answerPayload.correctValue).toBe(28);
+    expect(item.authoring.colourTargetPart).toBe('orange jumpsuit jacket');
+    expect(item.authoring.mediaIntent).toMatchObject({
+      slotKey: 'item-image',
+      subject: 'Naruto Uzumaki',
+      kind: 'person',
+    });
+    expect(() =>
+      parsed({
+        sliderMode: 'colour-hue',
+        min: 0,
+        max: 360,
+        step: 1,
+        correctValue: 28,
+        colourTargetPart: '',
+        imageSubject: 'Naruto Uzumaki',
+        imageKind: 'person',
+      }),
+    ).toThrow(/colourTargetPart/);
+    expect(() =>
+      parsed({
+        sliderMode: 'colour-hue',
+        min: 0,
+        max: 360,
+        step: 1,
+        correctValue: 28,
+        colourTargetPart: 'orange jumpsuit jacket',
+      }),
+    ).toThrow(/imageSubject/);
+  });
+
+  it('authors voice-mimic items with clip metadata and audioIntent', () => {
+    const item = parsed({
+      prompt: 'قلّد صرخة ناروتو الشهيرة: راسينغان!',
+      sliderMode: 'voice-mimic',
+      min: 0,
+      max: 100,
+      step: 1,
+      correctValue: 100,
+      unit: '%',
+      voiceClipKind: 'speech',
+      voiceCharacterOrSource: 'ناروتو أوزوماكي',
+      voiceReferenceTranscript: 'راسينغان!',
+      voiceMaxRecordSeconds: 6,
+      audioSubject: 'Naruto Uzumaki',
+      audioSubjectAr: 'ناروتو أوزوماكي',
+      audioCue: 'Naruto shouting Rasengan in Japanese',
+      audioSourceContext: 'Naruto Shippuden iconic jutsu battle cry',
+      factualClaims: ['راسينغان هي التقنية الأشهر التي ينادي بها ناروتو أوزوماكي'],
+    });
+    expect(item.draft.mechanicPayload.closestSlider).toEqual({
+      mode: 'voice-mimic',
+      min: 0,
+      max: 100,
+      step: 1,
+      unit: '%',
+      clipKind: 'speech',
+      maxRecordSeconds: 6,
+      characterOrSource: 'ناروتو أوزوماكي',
+      referenceTranscript: 'راسينغان!',
+    });
+    expect(item.draft.answerPayload.correctValue).toBe(100);
+    expect(item.authoring.audioIntent).toEqual({
+      slotKey: 'item-audio',
+      subject: 'Naruto Uzumaki',
+      subjectAr: 'ناروتو أوزوماكي',
+      cue: 'Naruto shouting Rasengan in Japanese',
+      sourceContext: 'Naruto Shippuden iconic jutsu battle cry',
+    });
+    expect(() =>
+      parsed({
+        sliderMode: 'voice-mimic',
+        voiceClipKind: 'speech',
+        voiceCharacterOrSource: 'ناروتو أوزوماكي',
+        voiceMaxRecordSeconds: 6,
+        audioSubject: 'Naruto Uzumaki',
+        audioCue: '',
+        audioSourceContext: 'Naruto Shippuden',
+      }),
+    ).toThrow(/audioCue/);
   });
 
   it('leaves what it cannot settle for the screen to judge', () => {
@@ -1756,5 +1864,72 @@ describe('the image a non-Bomb candidate is about', () => {
       slotKey: 'item-image',
       kind: 'club-or-brand-mark',
     });
+  });
+});
+
+describe('parseCandidateJsonObject and truncation diagnostics', () => {
+  it('parses fenced JSON and JSON with trailing prose, while rejecting truncated JSON', () => {
+    expect(parseCandidateJsonObject('{"candidates":[1]}')).toEqual({
+      candidates: [1],
+    });
+    expect(
+      parseCandidateJsonObject('```json\n{"candidates":[{"a":"x}y"}]}\n```'),
+    ).toEqual({ candidates: [{ a: 'x}y' }] });
+    expect(
+      parseCandidateJsonObject(
+        'Here is the batch:\n{"candidates":[{"a":"ok"}]}\nDone!',
+      ),
+    ).toEqual({ candidates: [{ a: 'ok' }] });
+    expect(() =>
+      parseCandidateJsonObject('{"candidates":[{"prompt":"cut off'),
+    ).toThrow();
+  });
+
+  it('throws ProviderOutputTokensExhaustedError when partial JSON ended on finishReason=length', () => {
+    const svc = new CandidateGeneratorService(
+      {} as never,
+      {} as never,
+      {} as never,
+      { get: () => undefined } as never,
+    );
+    expect(() =>
+      (
+        svc as unknown as {
+          parse: (
+            raw: string,
+            count: number,
+            mode: string,
+            options: Record<string, unknown>,
+          ) => unknown;
+        }
+      ).parse('{"candidates":[{"slotIndex":0,"prompt":"cut off', 10, 'match', {
+        providerDiagnostics: { finishReason: 'length', reasoningTokens: 4000 },
+        providerUsage: { promptTokens: 12000, completionTokens: 8192 },
+      }),
+    ).toThrow(ProviderOutputTokensExhaustedError);
+  });
+
+  it('includes parseError, length, finishReason, and tail on CANDIDATE_JSON_INVALID', () => {
+    const svc = new CandidateGeneratorService(
+      {} as never,
+      {} as never,
+      {} as never,
+      { get: () => undefined } as never,
+    );
+    expect(() =>
+      (
+        svc as unknown as {
+          parse: (
+            raw: string,
+            count: number,
+            mode: string,
+            options: Record<string, unknown>,
+          ) => unknown;
+        }
+      ).parse('{"candidates":[{"prompt":"broken tail marker', 1, 'match', {
+        providerDiagnostics: { finishReason: 'stop' },
+        providerUsage: { completionTokens: 320 },
+      }),
+    ).toThrow(/len=44 \| finish=stop \| completion=320 \| tail=.*broken tail marker/);
   });
 });

@@ -34,7 +34,6 @@ import { cn } from "@/lib/utils";
 import { JourneyShell } from "./journey-shell";
 import { JourneyError } from "./journey-error";
 import { getMediaUrl } from "@/lib/api/media-url";
-import { ResumeMatchCard } from "./resume-match-card";
 import { ScopeOrbit, ScopeTray } from "./scope-orbit";
 import { fetchPlayableScopes } from "../api/player-catalog.api";
 import {
@@ -268,7 +267,6 @@ export function WorldsHome() {
       >
         <AkwaanHero />
         <LaunchAllowance className="mx-auto max-w-3xl" />
-        <ResumeMatchCard />
 
         <section
           id="worlds"

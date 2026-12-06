@@ -5,6 +5,63 @@ import {
 } from './content-identity.policy';
 import { RawContentItemInput } from './content-identity.types';
 
+describe('مين أقرب items whose number says nothing (staging batch 6b15b760)', () => {
+  const voice = (who: string, line: string): RawContentItemInput => ({
+    prompt: `قلّد صرخة ألتمت ${who} بأقرب نبرة وإيقاع`,
+    answerPayload: { mode: ChallengeAnswerMode.CLOSEST, correctValue: 100 },
+    mechanicPayload: {
+      closestSlider: {
+        mode: 'voice-mimic',
+        min: 0,
+        max: 100,
+        step: 1,
+        unit: '%',
+        clipKind: 'speech',
+        characterOrSource: who,
+        referenceTranscript: line,
+      },
+    },
+    metadata: { notes: `Voice mimic: ${who}` },
+  });
+  const colour = (part: string, hue: number): RawContentItemInput => ({
+    prompt: 'تذكّر لون القطعة في الصورة',
+    answerPayload: { mode: ChallengeAnswerMode.CLOSEST, correctValue: hue },
+    mechanicPayload: {
+      closestSlider: { mode: 'colour-hue', min: 0, max: 360, step: 1 },
+    },
+    metadata: { notes: `Colour target: ${part}` },
+  });
+  const compare = (a: RawContentItemInput, b: RawContentItemInput) =>
+    compareContentIdentities(
+      extractContentIdentity(a),
+      extractContentIdentity(b),
+    ).result;
+
+  it('tells two voice-mimic clips apart by who and what they imitate', () => {
+    expect(compare(voice('الهلك', 'Hulk smash!'), voice('غروت', 'I am Groot'))).not.toBe(
+      'DUPLICATE',
+    );
+    expect(
+      compare(voice('الهلك', 'Hulk smash!'), voice('الشيء', "It's clobberin' time!")),
+    ).not.toBe('DUPLICATE');
+  });
+
+  it('still catches the same clip asked twice', () => {
+    expect(compare(voice('غروت', 'I am Groot'), voice('غروت', 'I am Groot'))).toBe(
+      'DUPLICATE',
+    );
+  });
+
+  it('tells two colour items apart by the part, not the hue', () => {
+    expect(
+      compare(colour("Spider-Man's suit", 0), colour("Scarlet Witch's cape", 0)),
+    ).not.toBe('DUPLICATE');
+    expect(
+      compare(colour("Spider-Man's suit", 0), colour("Spider-Man's suit", 0)),
+    ).toBe('DUPLICATE');
+  });
+});
+
 describe('ContentIdentityPolicy (Slice 2B Hardening)', () => {
   it('treats unrelated factual and subjective prompts as inconclusive, not overlapping', () => {
     const factual: RawContentItemInput = {

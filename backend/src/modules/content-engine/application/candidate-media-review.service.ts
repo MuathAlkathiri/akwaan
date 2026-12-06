@@ -30,6 +30,10 @@ import {
 import { mediaIntentOf } from '../domain/candidate-media-intent';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
 import { EngineAudioIngestionService } from '../infrastructure/engine-audio-ingestion.service';
+import {
+  MYINSTANTS_AUDIO_PROVIDER,
+  MyInstantsAudioDiscoveryProvider,
+} from '../infrastructure/myinstants-audio.discovery';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import { EngineJobDocument } from '../schemas/engine-job.schema';
 import {
@@ -82,6 +86,7 @@ export class CandidateMediaReviewService {
     private readonly review: ContentEngineReviewService,
     @Optional() private readonly mediaRights?: MediaRightsService,
     @Optional() private readonly audio?: EngineAudioIngestionService,
+    @Optional() private readonly myInstants?: MyInstantsAudioDiscoveryProvider,
   ) {}
 
   async attachUpload(
@@ -237,13 +242,14 @@ export class CandidateMediaReviewService {
     actor: AuthenticatedUser,
   ) {
     const { candidate, requirement } = await this.target(candidateId, slotKey);
-    if (
-      requirement.mediaType !== 'image' ||
-      !requirement.acquisition.includes('retrieve')
-    ) {
+    const isImageRetrieve =
+      requirement.mediaType === 'image' &&
+      requirement.acquisition.includes('retrieve');
+    const isAudioSlot = requirement.mediaType === 'audio';
+    if (!isImageRetrieve && !isAudioSlot) {
       throw new BadRequestException({
         code: 'MEDIA_ACQUISITION_NOT_ALLOWED',
-        message: `Slot "${slotKey}" does not accept a retrieved image`,
+        message: `Slot "${slotKey}" does not accept a retrieved suggestion`,
       });
     }
     this.assertExpectedRevision(candidate, dto.expectedMediaReviewRevision);
@@ -257,17 +263,61 @@ export class CandidateMediaReviewService {
     if (!chosen) {
       throw new BadRequestException({
         code: 'MEDIA_SUGGESTION_UNKNOWN',
-        message: 'That image is not one of the suggestions on this slot',
+        message: 'That asset is not one of the suggestions on this slot',
       });
     }
 
-    const ingested = await this.ingestion.ingestRemote({
-      url: chosen.downloadUrl,
-      provenance: {
-        provider: chosen.provider,
-        licenceNote: chosen.licenceNote,
-      },
-    });
+    let ingested:
+      | Awaited<ReturnType<EngineImageIngestionService['ingestRemote']>>
+      | Awaited<ReturnType<EngineAudioIngestionService['ingestBytes']>>;
+    if (isAudioSlot) {
+      if (
+        chosen.mediaType !== 'audio' ||
+        chosen.provider !== MYINSTANTS_AUDIO_PROVIDER
+      ) {
+        throw new BadRequestException({
+          code: 'MEDIA_ACQUISITION_NOT_ALLOWED',
+          message: `Slot "${slotKey}" does not support server-side fetch for provider "${chosen.provider}"`,
+        });
+      }
+      if (!this.audio || !this.myInstants) {
+        throw new ServiceUnavailableException({
+          code: 'AUDIO_INGESTION_UNAVAILABLE',
+          message: 'Audio ingestion is not configured',
+        });
+      }
+      let bytes: Buffer;
+      try {
+        bytes = await this.myInstants.fetchAudioBytes(chosen.downloadUrl);
+      } catch (error) {
+        throw new UnprocessableEntityException({
+          code: 'AUDIO_DOWNLOAD_FAILED',
+          message: error instanceof Error ? error.message : String(error),
+        });
+      }
+      const audioResult = await this.audio.ingestBytes(bytes);
+      ingested =
+        audioResult.status === 'resolved'
+          ? {
+              ...audioResult,
+              provenance: {
+                ...audioResult.provenance,
+                acquisition: 'retrieve',
+                provider: chosen.provider,
+                sourceUrl: chosen.downloadUrl,
+                licenceNote: chosen.licenceNote,
+              },
+            }
+          : audioResult;
+    } else {
+      ingested = await this.ingestion.ingestRemote({
+        url: chosen.downloadUrl,
+        provenance: {
+          provider: chosen.provider,
+          licenceNote: chosen.licenceNote,
+        },
+      });
+    }
     if (ingested.status !== 'resolved') {
       const body = { code: ingested.failureReason, message: ingested.detail };
       if (STORAGE_FAILURES.has(ingested.failureReason)) {

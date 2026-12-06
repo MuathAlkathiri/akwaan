@@ -86,6 +86,7 @@ import {
   EngineMediaLibrarySchema,
 } from './schemas/engine-media-library.schema';
 import { MediaVisualCheckService } from './application/media-visual-check.service';
+import { MediaAudioCheckService } from './application/media-audio-check.service';
 import { CandidateMediaEnrichmentService } from './application/candidate-media-enrichment.service';
 import {
   ENGINE_MEDIA_DISCOVERY_PROVIDERS,
@@ -101,6 +102,7 @@ import { WikimediaCommonsDiscoveryProvider } from './infrastructure/wikimedia-co
 import { WikidataDiscoveryProvider } from './infrastructure/wikidata.discovery';
 import { BraveImageSearchDiscoveryProvider } from './infrastructure/brave-image-search.discovery';
 import { FandomWikiDiscoveryProvider } from './infrastructure/fandom-wiki.discovery';
+import { MyInstantsAudioDiscoveryProvider } from './infrastructure/myinstants-audio.discovery';
 import { MediaRightsModule } from '../media-rights/media-rights.module';
 import { EnginePricingService } from './domain/engine-pricing.service';
 import { EngineJobAdminService } from './application/engine-job-admin.service';
@@ -339,8 +341,32 @@ import {
             undefined,
         }),
     },
+    {
+      // Opt-in only (owner, 2026-12-06): community soundboards contain too many
+      // foreign dubs and off-subject memes for Anime voice-mimic; leave off by
+      // default so Admin uploads the exact clip directly on the review card.
+      provide: MyInstantsAudioDiscoveryProvider,
+      inject: [ConfigService],
+      useFactory: (
+        config: ConfigService,
+      ): MyInstantsAudioDiscoveryProvider | null => {
+        const enabled = ['true', '1', 'yes', 'on'].includes(
+          config
+            .get<string>('ENGINE_MEDIA_MYINSTANTS_ENABLED')
+            ?.trim()
+            .toLowerCase() ?? '',
+        );
+        if (!enabled) return null;
+        return new MyInstantsAudioDiscoveryProvider({
+          userAgent:
+            config.get<string>(ENGINE_MEDIA_DISCOVERY_USER_AGENT)?.trim() ||
+            undefined,
+        });
+      },
+    },
     MediaDiscoveryService,
     MediaVisualCheckService,
+    MediaAudioCheckService,
     MediaLibraryService,
     CandidateMediaEnrichmentService,
   ],

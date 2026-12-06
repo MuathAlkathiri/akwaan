@@ -11,7 +11,7 @@
 - Pattern exclusions: direct classification by temporary allegiance without an era.
 - Safety: respect death, identity, and transformation spoiler boundaries.
 
-## Approved Canonical Families (26 Families — V1)
+## Approved Canonical Families (29 Families — V1)
 
 | # | Family | Arabic | Media | Answer Modes |
 |---|---|---|---|---|
@@ -42,3 +42,12 @@
 | 25 | `hokage-order` | ترتيب الهوكاجي | Text only | `closest` |
 | 26 | `clan-member` | العشيرة | Text Layout | `multiple_choice, match` |
 | 27 | `anime-estimation` | تقديرات من عالم الأنمي | Text only | `closest` |
+| 28 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
+| 29 | `voice-mimic` | تقليد الصوت | Audio | `closest` |
+
+## Combo Guidance (Character Autocomplete)
+
+- Combo (`combo`) uses **character-name autocomplete** backed by `/admin/answer-aliases` (`formatAnswerLibrary` + `screenAnswerKey`).
+- **Hard rule:** Every generated `combo` question in `anime.naruto` MUST have a **single canonical character name** as its answer (matching the character autocomplete library), strictly within canonical *Naruto* and *Naruto Shippuden* anime continuity (D-110 — no *Boruto*, no non-canon filler). Never generate Combo questions whose answer is a jutsu/style name, clan name, village name, team/organization name, weapon name, name fragment, arc name, or shinobi rank title.
+- **Combo-active families (7):** `epithet-to-character`, `quote-speaker` (single-speaker quotes only), `weapon-or-relic` (owner only, era-pinned for transferred weapons), `mentor-student` (`teacher`, `student`, `rival-pair` only; `inherited-style` paused for `combo`), `rank-or-tier` (`top`, `unique` pinned-era single seat holders only; `entry` & `promotion` paused for `combo`), `character-frame`, `jutsu-owner` (`signature`, `forbidden`, `summon` single unique owner/inventor only; `clan` paused for `combo`).
+- **Paused for `combo` only (3 — remain active for `read-your-opponent`):** `faction-member` (team/organization/squad answers), `name-fragment` (family names/fragments/aliases), `clan-member` (clan names).

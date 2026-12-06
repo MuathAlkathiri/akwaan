@@ -1,5 +1,6 @@
 import { createHash } from 'crypto';
 import {
+  ClosestSliderMode,
   FamilyEvidenceType,
   FamilyImageAcquisition,
 } from './canonical-family.types';
@@ -44,12 +45,17 @@ export type MediaPurpose = 'gameplay' | 'decorative';
 export type MediaSlotMediaType = 'image' | 'audio';
 export type MediaAcquisition = 'retrieve' | 'generate' | 'edit' | 'upload';
 
-/** The audio-intent schema currently belongs to Marhala; other mechanics stay gated. */
+/** Audio-intent authoring is enabled for Marhala (D-130) and Closest voice-mimic (D-129). */
 export function canAuthorFamilyEvidence(
   evidenceType: FamilyEvidenceType | undefined,
   mechanicKey?: string,
+  closestSliderMode?: ClosestSliderMode,
 ): boolean {
-  return evidenceType !== 'audio' || mechanicKey === MARHALA_SLUG;
+  return (
+    evidenceType !== 'audio' ||
+    mechanicKey === MARHALA_SLUG ||
+    (mechanicKey === 'closest' && closestSliderMode === 'voice-mimic')
+  );
 }
 
 export interface MediaSlotRequirement {

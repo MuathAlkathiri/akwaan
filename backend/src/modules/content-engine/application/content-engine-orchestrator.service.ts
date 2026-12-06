@@ -889,12 +889,20 @@ export class ContentEngineOrchestratorService {
     const compatibility = row.compatibilityEvaluation as {
       preDraft?: { blockers?: unknown[] };
     } | null;
-    // An item the engine drew is its picture: a judge that reads only the
-    // words would be paid to assess a puzzle it cannot see. The answer is
-    // right by construction, and a person looks at the drawing.
+    // An item the engine drew is its picture, and `colour-hue` / `voice-mimic`
+    // items depend on the retrieved image's measured colour or uploaded audio
+    // clip: a text-only judge cannot see the picture or hear the audio and
+    // would reject valid items before media enrichment runs.
     if (
       (row.authoring as { composedVisual?: unknown } | null)?.composedVisual
     ) {
+      return false;
+    }
+    const closestMode = (
+      (row.draft as { mechanicPayload?: { closestSlider?: { mode?: unknown } } } | null)
+        ?.mechanicPayload?.closestSlider?.mode
+    );
+    if (closestMode === 'colour-hue' || closestMode === 'voice-mimic') {
       return false;
     }
     const factState = facts?.state;
@@ -991,6 +999,18 @@ export class ContentEngineOrchestratorService {
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
         });
+        const slider = (
+          row.draft as {
+            mechanicPayload?: {
+              closestSlider?: {
+                mode?: string;
+                clipKind?: 'speech' | 'sound-effect';
+                characterOrSource?: string;
+                referenceTranscript?: string;
+              };
+            };
+          } | null
+        )?.mechanicPayload?.closestSlider;
         const enriched = await this.mediaEnrichment.enrich({
           mechanicKey: job.mechanicKey,
           scopeKey: job.scopeKey,
@@ -1002,6 +1022,20 @@ export class ContentEngineOrchestratorService {
             candidateId: String(row.candidateId ?? row._id),
             question: questionTextOf(row.draft),
             acceptedAnswers: acceptedAnswersOf(row.draft),
+            ...(slider?.mode === 'voice-mimic'
+              ? {
+                  voiceMimic: {
+                    clipKind:
+                      slider.clipKind === 'sound-effect'
+                        ? 'sound-effect'
+                        : 'speech',
+                    characterOrSource: slider.characterOrSource ?? '',
+                    ...(slider.referenceTranscript
+                      ? { referenceTranscript: slider.referenceTranscript }
+                      : {}),
+                  },
+                }
+              : {}),
           },
         });
         Object.assign(changes, enriched.set);

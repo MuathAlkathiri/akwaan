@@ -11,7 +11,7 @@
 - Pattern exclusions: classifications based on unstable allegiance without an explicit era.
 - Safety: do not expose later identities or outcomes through media or metadata.
 
-## Approved Canonical Families (27 Families — V1)
+## Approved Canonical Families (29 Families — V1)
 
 | # | Family | Arabic | Media | Answer Modes |
 |---|---|---|---|---|
@@ -42,3 +42,12 @@
 | 25 | `crew-member` | الطاقم | Text Layout | `multiple_choice, match` |
 | 26 | `haki-or-form` | الهاكي والأشكال | Text Layout | `multiple_choice, match` |
 | 27 | `anime-estimation` | تقديرات من عالم الأنمي | Text only | `closest` |
+| 28 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
+| 29 | `voice-mimic` | تقليد الصوت | Audio | `closest` |
+
+## Combo Guidance (Character Autocomplete)
+
+- Combo (`combo`) uses **character-name autocomplete** backed by `/admin/answer-aliases` (`formatAnswerLibrary` + `screenAnswerKey`).
+- **Hard rule:** Every generated `combo` question in `anime.one-piece` MUST have a **single canonical character name** as its answer (matching the character autocomplete library). Never generate Combo questions whose answer is a Devil Fruit name, attack/style name, weapon name, pirate crew name, organization/family name, name fragment, island/arc name, or rank title.
+- **Combo-active families (9):** `epithet-to-character`, `technique-owner` (excluding paused `shared`), `quote-speaker`, `weapon-or-relic` (owner only), `mentor-student` (`teacher`, `student`, `rival-pair` only; `inherited-style` paused for `combo`), `rank-or-tier` (`top`, `unique` pinned-era single seat holders only; `entry` & `promotion` paused for `combo`), `character-frame`, `devil-fruit-owner` (owner only), `haki-or-form` (`armament`, `observation`, `form` owner/performer only; `conquerors` paused for `combo`).
+- **Paused for `combo` only (3 — remain active for `read-your-opponent`):** `faction-member` (organization/unit/family answers), `name-fragment` (name fragments/aliases), `crew-member` (pirate crew names).

@@ -581,6 +581,19 @@
     flex-direction: column;
     justify-content: center;
   }
+  /* From \`md\` up the Match owns the viewport and \`FitStage\` sizes the stage
+     to it, so the stage fills the region it is given instead of measuring
+     itself against the viewport. A viewport-sized minimum there made every
+     stage exactly as tall as the screen, which is to say it never had room to
+     grow and was a few pixels from overflowing. It never shrinks below its
+     content, so a stage too tall for the region overflows where FitStage can
+     see it. */
+  @media (min-width: 768px) {
+    .stage-center {
+      min-height: 0;
+      flex: 1 0 auto;
+    }
+  }
 
   /* Tabular, LTR-locked numerals: Arabic UI, Western digits for scores. */
   .akwaan-numeral {

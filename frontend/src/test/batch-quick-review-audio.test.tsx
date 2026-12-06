@@ -72,9 +72,11 @@ describe("a sound question on the batch screen", () => {
     expect(card.querySelector("img")).toBeNull();
     expect(within(card).queryByText(/ما فيه صورة/)).toBeNull();
     expect(within(card).getByText(/ما فيه صوت/)).toBeInTheDocument();
-    const players = card.querySelectorAll("audio");
-    expect(players).toHaveLength(2);
-    expect(players[0]).toHaveAttribute("src", clip("Tracer_1").previewUrl);
+    // Played through a no-referrer fetch, never a hotlinked <audio src>.
+    expect(card.querySelectorAll("audio")).toHaveLength(0);
+    expect(
+      within(card).getByRole("button", { name: `اسمع ${clip("Tracer_1").title}` }),
+    ).toBeInTheDocument();
     expect(
       within(card).getAllByRole("button", { name: "استخدم هذا الصوت" }),
     ).toHaveLength(2);
@@ -147,5 +149,52 @@ describe("a sound question on the batch screen", () => {
       "src",
       expect.stringContaining("/uploads/tracer.wav"),
     );
+  });
+
+  it("attaches a MyInstants audio clip through chooseCandidateMediaSuggestion without browser decoding", async () => {
+    const api = await import("@/features/content-engine-review/api");
+    vi.mocked(audioClipToWav).mockClear();
+    const chooseSuggestion = vi
+      .spyOn(api, "chooseCandidateMediaSuggestion")
+      .mockResolvedValue({} as never);
+    const onChanged = vi.fn();
+    show(
+      [
+        soundCard({
+          mediaPlan: [
+            {
+              slotKey: "item-audio",
+              purpose: "gameplay",
+              required: true,
+              status: "planned",
+              suggestions: [
+                {
+                  provider: "myinstants",
+                  title: "Zoro Oni Giri",
+                  mediaType: "audio" as const,
+                  downloadUrl:
+                    "https://www.myinstants.com/media/sounds/zoro-onigiri.mp3",
+                  previewUrl:
+                    "https://www.myinstants.com/media/sounds/zoro-onigiri.mp3",
+                },
+              ],
+            },
+          ],
+        }),
+      ],
+      onChanged,
+    );
+
+    const card = screen.getByTestId("batch-card-s1");
+    fireEvent.click(
+      within(card).getByRole("button", { name: "استخدم هذا الصوت" }),
+    );
+
+    await waitFor(() => expect(onChanged).toHaveBeenCalled());
+    expect(audioClipToWav).not.toHaveBeenCalled();
+    expect(chooseSuggestion).toHaveBeenCalledWith("s1", "item-audio", {
+      expectedMediaReviewRevision: 4,
+      downloadUrl: "https://www.myinstants.com/media/sounds/zoro-onigiri.mp3",
+    });
   });
 });

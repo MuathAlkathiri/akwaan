@@ -29,6 +29,9 @@ class MemoryRepository implements LiveGameSessionRepository {
   async findById() {
     return this.session ?? null;
   }
+  async findRecentlyActiveOwnedSessionIds() {
+    return [];
+  }
   async findSessionIdsInBombCountdown() {
     return [];
   }

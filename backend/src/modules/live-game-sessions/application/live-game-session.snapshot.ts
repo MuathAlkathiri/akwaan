@@ -62,6 +62,11 @@ export interface LiveGameSessionSnapshot {
     readyTeamIds: string[];
   };
   gameplay?: GameplayRuntimeSnapshot;
+  /**
+   * The game the host opened after this one. A phone that sees it moves itself
+   * across (`POST /live-game-sessions/join/follow`) instead of scanning again.
+   */
+  nextSessionId?: string;
   result?: {
     reason: string;
     winnerTeamId?: string;
@@ -163,6 +168,7 @@ export class LiveGameSessionSnapshotMapper {
         lastSeenAt: participant.lastSeenAt.toISOString(),
       })),
       readiness: this.readiness(state),
+      ...(state.nextSessionId ? { nextSessionId: state.nextSessionId } : {}),
       result: state.result
         ? {
             ...state.result,

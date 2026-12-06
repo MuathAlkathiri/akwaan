@@ -284,7 +284,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
         }
       />
 
-      <div className="grid min-h-0 flex-1 gap-6 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)_minmax(0,340px)]">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)_minmax(0,340px)]">
         {stageTeams.map((team, index) => {
           const cards = cardsOf(team.id);
           const empty = Math.max(0, 5 - cards.length);

@@ -71,6 +71,11 @@ reliable gameplay evidence when needed.
 ```akwaan-families
 {
   "version": 1,
+  "pictureSubject": {
+    "realm": "in-game",
+    "title": "EA Sports FC",
+    "titleAr": "إي إيه سبورتس إف سي"
+  },
   "scope": "video-games.fifa",
   "families": [
     {
@@ -248,6 +253,65 @@ reliable gameplay evidence when needed.
       "pausedFor": [
         "read-your-opponent"
       ]
+    },
+    {
+      "familyKey": "order-position",
+      "name": "موضعه في التسلسل",
+      "description": "موضع شي من فيفا وإي إيه سبورتس إف سي على خط زمني بين مرساتين معروفتين، بدون أي أرقام أو سنوات في السؤال. الإصدار: أول إصدار ظهرت فيه ميزة معروفة (Ultimate Team، The Journey، Volta، Career Mode)، أو موضع إصدار بين إصدارين متباعدين. ممنوع القوائم الصغيرة (أقل من 8 عناصر بين المرساتين) وممنوع صياغة «قبل/بعد مباشرة» (D-134).",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط ثم قدّر وين يقع المطلوب بينهما.",
+      "modality": "position-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "feature-debut",
+          "name": "أول ظهور لميزة",
+          "brief": "أول إصدار ظهرت فيه ميزة أو طور معروف، بين إصدارين متباعدين",
+          "closestSliderMode": "between-anchors"
+        }
+      ],
+      "capacity": 30
+    },
+    {
+      "familyKey": "character-colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض لقطة أصلية من إي إيه سبورتس إف سي فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون نوع كرت معروف في Ultimate Team (مثل كرت TOTY الأزرق، أو Future Stars، أو كرت الـIcon). ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي).",
+      "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "card-type",
+          "name": "لون نوع الكرت",
+          "brief": "اللون المميز لنوع كرت خاص (ممنوع الذهبي العادي والأسود)",
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 30,
+      "imageAcquisition": "retrieve"
     }
   ]
 }

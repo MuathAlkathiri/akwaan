@@ -17,6 +17,7 @@ import {
   SetParticipantReadiness,
 } from '../application/live-participant.use-cases';
 import { ResolveJoinCode } from '../application/live-session-join-access.use-cases';
+import { FollowNextSession } from '../application/next-session.use-cases';
 import { LiveSessionForbiddenError } from '../domain/live-session.errors';
 import { PublicJoinRateLimiter } from '../infrastructure/public-join-rate-limiter';
 import {
@@ -68,7 +69,22 @@ export class LiveGameParticipantsController {
     private readonly readiness: SetParticipantReadiness,
     private readonly ownTeam: ChooseOwnTeam,
     private readonly limiter: PublicJoinRateLimiter,
+    private readonly followNext: FollowNextSession,
   ) {}
+
+  /** Moves this player into the game the host opened after theirs. */
+  @Post('follow-next')
+  followNextSession(
+    @CurrentLiveParticipant()
+    participant: {
+      actor: import('../application/live-session-actor').LiveSessionActor;
+      credential: string;
+    },
+    @Req() request: Request,
+  ) {
+    this.limiter.consume(`follow-next:${request.ip}`, 30);
+    return this.followNext.execute(participant.credential);
+  }
 
   @Post('reconnect')
   reconnect(

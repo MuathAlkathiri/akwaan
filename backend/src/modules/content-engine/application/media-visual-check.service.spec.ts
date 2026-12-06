@@ -1,6 +1,7 @@
 import {
   MediaVisualCheckService,
   VISION_MAX_OUTPUT_TOKENS,
+  hexToChromaticHue,
 } from './media-visual-check.service';
 import { OpenRouterEmptyCompletionError } from '../infrastructure/openrouter-ai.provider';
 
@@ -396,6 +397,97 @@ describe('MediaVisualCheckService', () => {
       expect(result).toEqual({ status: 'unchecked' });
       expect(budget.reserve).not.toHaveBeenCalled();
       expect(provider.generateText).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('colour-hue extraction (colourTargetPart)', () => {
+    it('converts vivid hex colours to 0..359 hue and rejects achromatic values', () => {
+      expect(hexToChromaticHue('#FF0000')).toEqual({ hue: 0, hex: '#ff0000' });
+      expect(hexToChromaticHue('#FF8000')).toEqual({ hue: 30, hex: '#ff8000' });
+      expect(hexToChromaticHue('#00FF00')).toEqual({ hue: 120, hex: '#00ff00' });
+      expect(hexToChromaticHue('#0000FF')).toEqual({ hue: 240, hex: '#0000ff' });
+      expect(hexToChromaticHue('#000000')).toBeUndefined();
+      expect(hexToChromaticHue('#FFFFFF')).toBeUndefined();
+      expect(hexToChromaticHue('#808080')).toBeUndefined();
+      expect(hexToChromaticHue('#1A1918')).toBeUndefined();
+      expect(hexToChromaticHue('not-a-hex')).toBeUndefined();
+    });
+
+    it('returns extractedHue and extractedHex when the target part is visible and chromatic', async () => {
+      const { service, provider } = build({
+        reply: {
+          readableText: '',
+          leaks: false,
+          depictsSubject: true,
+          inGame: true,
+          targetColourHex: '#FF7A00',
+          reason: 'Orange jacket clearly visible on Naruto.',
+        },
+      });
+      const result = await service.check({
+        ...request,
+        inGameSubject: {
+          realm: 'in-anime',
+          name: 'Naruto Uzumaki',
+          title: 'Naruto',
+        },
+        colourTargetPart: 'orange jumpsuit jacket',
+      });
+      expect(result).toEqual({
+        status: 'clear',
+        extractedHue: 29,
+        extractedHex: '#ff7a00',
+      });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        { prompt: string },
+      ];
+      expect(sent.prompt).toContain('orange jumpsuit jacket');
+    });
+
+    it('returns off-subject when the target part is achromatic or not visible', async () => {
+      const achromatic = build({
+        reply: {
+          readableText: '',
+          leaks: false,
+          depictsSubject: true,
+          inGame: true,
+          targetColourHex: '#222222',
+          reason: 'Jacket appears dark grey/black in shadow.',
+        },
+      });
+      expect(
+        await achromatic.service.check({
+          ...request,
+          inGameSubject: {
+            realm: 'in-anime',
+            name: 'Naruto Uzumaki',
+            title: 'Naruto',
+          },
+          colourTargetPart: 'orange jumpsuit jacket',
+        }),
+      ).toMatchObject({ status: 'off-subject' });
+
+      const hidden = build({
+        reply: {
+          readableText: '',
+          leaks: false,
+          depictsSubject: true,
+          inGame: true,
+          targetColourHex: '',
+          reason: 'Close-up face shot; jacket is out of frame.',
+        },
+      });
+      expect(
+        await hidden.service.check({
+          ...request,
+          inGameSubject: {
+            realm: 'in-anime',
+            name: 'Naruto Uzumaki',
+            title: 'Naruto',
+          },
+          colourTargetPart: 'orange jumpsuit jacket',
+        }),
+      ).toMatchObject({ status: 'off-subject' });
     });
   });
 });

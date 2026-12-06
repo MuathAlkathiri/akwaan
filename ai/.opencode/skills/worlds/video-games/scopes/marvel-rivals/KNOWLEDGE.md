@@ -18,7 +18,8 @@
   "pictureSubject": {
     "realm": "in-game",
     "title": "Marvel Rivals",
-    "titleAr": "مارفل رايفلز"
+    "titleAr": "مارفل رايفلز",
+    "fandomWiki": "marvelrivals"
   },
   "families": [
     {
@@ -47,8 +48,8 @@
     {
       "familyKey": "recognize-sound",
       "name": "اعرف الصوت",
-      "description": "صوت بطل أو ألتمت مميز؛ يُتعرّف عليه من أول ثانية أو ثانيتين",
-      "playerSolve": "صوت بطل أو ألتمت مميز؛ يُتعرّف عليه من أول ثانية أو ثانيتين",
+      "description": "صوت ألتمت مميز من ثانية أو ثانيتين، والسؤال «الألتمت هذا لأي بطل؟». الإجابة اسم البطل، لا اسم القدرة (D-131، مثل أوفرواتش D-130).",
+      "playerSolve": "صرخة الألتمت اللي يسمعها الكل لما البطل يفعّل الألتمت (مثل ألتمت Groot أو Hela أو Star-Lord)، والسؤال «الألتمت هذا لأي بطل؟». الإجابة اسم البطل بالإنجليزي كما يعرفه اللاعبون (D-124)، والخيارات الثلاثة الباقية أبطال من نفس الدور (Vanguard أو Duelist أو Strategist). الصوت ما ينطق اسم البطل ولا اسم القدرة. ابدأ بألتمتات الأبطال المعروفين اللي صوتها واضح. الصوت أصلي من اللعبة: المحرك يدوّر عليه في ويكي مارفل رايفلز ويعرضه على المراجع. اكتب audioSubject بالضبط بصيغة اسم ملف الويكي: «<Hero> - Ultimate Self and Enemy» مثل «Hela - Ultimate Self and Enemy» أو «Groot - Ultimate Self and Enemy». أسماء الويكي لبعض الأبطال مختلفة: «Hulk Hero» لهلك، و«CD Cloak» و«CD Dagger» لـCloak & Dagger (D-131).",
       "modality": "audio",
       "mechanicFit": {
         "marhala": "EXCELLENT",
@@ -59,12 +60,32 @@
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. القنبلة الحالية تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
+      "status": "active",
       "pausedFor": [
         "read-your-opponent"
       ],
       "evidenceType": "audio"
+    },
+    {
+      "familyKey": "who-said-it",
+      "name": "من القائل؟",
+      "description": "جملة صوتية (voice line) لبطل مكتوبة بالنص كما يقولها في اللعبة، والسؤال «من القائل؟». الإجابة اسم البطل (D-131، مثل أوفرواتش D-130).",
+      "playerSolve": "جملة البطل لما يختارونه أو أول ما يبدأ الماتش (hero-select / spawn line)، مكتوبة بالنص بلغتها الأصلية كما ينطقها البطل في اللعبة، والسؤال «من القائل؟». البداية بجمل اختيار البطل وبداية الماتش لأنها الأشهر وما تكون صعبة جدًا. الجملة ما تحتوي اسم البطل ولا لقبه ولا شي يكشفه مباشرة. الإجابة اسم البطل بالإنجليزي (D-124)، والخيارات الثلاثة الباقية أبطال يقدر واحد يتخيّلهم يقولونها (نفس الدور أو نفس الطابع). الجملة لازم تكون حرفية من اللعبة، ما تُخترع ولا تُعاد صياغتها (D-131).",
+      "modality": "text",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "LIMITED",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "evidenceType": "none",
+      "pausedFor": [
+        "read-your-opponent"
+      ]
     },
     {
       "familyKey": "visual-recognition",
@@ -198,6 +219,132 @@
       "pausedFor": [
         "read-your-opponent"
       ]
+    },
+    {
+      "familyKey": "wrong-role",
+      "name": "الدور الغلط",
+      "description": "أربعة أبطال، ثلاثة منهم من نفس الدور (Vanguard أو Duelist أو Strategist) وواحد من دور ثاني؛ تحديد الدخيل أو صاحب الدور المطلوب.",
+      "playerSolve": "أربعة أبطال من مارفل رايفلز، والسؤال عن دورهم في اللعبة (Vanguard / Duelist / Strategist) كما يظهر في شاشة اختيار البطل. الخيارات أسماء الأبطال بالإنجليزي كما في اللعبة (D-124). كل سؤال فيه بطل واحد على الأقل أقل لعبًا، عشان ما ينحسم من أول نظرة (اختبار اليقين في اقرأ خصمك). الدور يُتحقق من ويكي اللعبة لكل بطل في الخيارات، ولا يُكتب دور من الذاكرة (D-006).",
+      "modality": "text",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "odd-one-out",
+          "name": "مين مو من الدور",
+          "brief": "ثلاثة أبطال من دور واحد وواحد من دور ثاني؛ السؤال «مين فيهم مو <الدور>؟» والإجابة البطل الدخيل."
+        },
+        {
+          "key": "pick-the-role",
+          "name": "مين من الدور",
+          "brief": "ثلاثة أبطال من دور واحد وواحد من دور ثاني؛ السؤال «مين فيهم <الدور الثاني>؟» والإجابة البطل الوحيد من هالدور."
+        }
+      ],
+      "status": "active",
+      "evidenceType": "none",
+      "capacity": 20
+    },
+    {
+      "familyKey": "ultimate-owner",
+      "name": "الألتمت لمين؟",
+      "description": "اسم ألتمت أو قدرة مكتوب كما هو في اللعبة، أو وصف قصير لما تسويه؛ تحديد البطل صاحبها.",
+      "playerSolve": "اسم القدرة يُكتب بالإنجليزي حرفيًا كما في اللعبة (D-124)، والسؤال «هالألتمت لمين؟» أو «هالقدرة لمين؟». الخيارات الأربعة أبطال من نفس الدور. ممنوع اسم قدرة فيه اسم البطل أو لقبه (مثل «It's Jeff!»). الاسم والوصف يُتحققان من ويكي اللعبة (marvelrivals.fandom.com) ويُثبّت التحديث إذا تغيّر الاسم (D-005، D-006). يختلف عن «التعرف البصري» (أيقونة) و«اعرف الصوت» (صرخة): هنا اللاعب يقرأ اسم القدرة أو وصفها.",
+      "modality": "text",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "ultimate-name",
+          "name": "اسم الألتمت",
+          "brief": "اسم ألتمت بطل كما يظهر في اللعبة؛ السؤال «هالألتمت لمين؟» والإجابة اسم البطل."
+        },
+        {
+          "key": "ultimate-description",
+          "name": "وصف الألتمت",
+          "brief": "وصف قصير بالعربي لما يسويه ألتمت بطل، بدون اسمه ولا اسم البطل؛ السؤال «مين البطل اللي ألتمته كذا؟»."
+        },
+        {
+          "key": "odd-ability",
+          "name": "القدرة الدخيلة",
+          "brief": "أربع قدرات بأسمائها في اللعبة، ثلاث لبطل واحد وواحدة لبطل ثاني؛ السؤال «أي قدرة مو حق <البطل>؟» والإجابة القدرة الدخيلة."
+        }
+      ],
+      "status": "active",
+      "evidenceType": "none",
+      "capacity": 30
+    },
+    {
+      "familyKey": "voice-mimic",
+      "name": "تقليد الصوت",
+      "description": "مقطع صوتي قصير (3–8 ثوانٍ) من مارفل رايفلز، ويقلّده اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والأداء (0–100%). صرخات الألتمت ممتعة للتقليد (مثل ألتمت Groot أو Hela أو Star-Lord). (D-129، D-134).",
+      "playerSolve": "اسمع نبرة المقطع الأصلي وإيقاعه وقلّده بأقرب إحساس. الصوت أصلي من اللعبة: المحرك يدوّر عليه في ويكي اللعبة ويعرضه على المراجع. اكتب audioSubject بالضبط بصيغة اسم ملف الويكي: «<Hero> - Ultimate Self and Enemy» مثل «Hela - Ultimate Self and Enemy». أسماء الويكي لبعض الأبطال مختلفة: «Hulk Hero» لهلك، و«CD Cloak» و«CD Dagger» لـCloak & Dagger (D-131).",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "ultimate-line",
+          "name": "صرخة الألتمت",
+          "brief": "صرخة الألتمت لبطل معروف، نوع speech",
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 40
+    },
+    {
+      "familyKey": "character-colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض لقطة أصلية من مارفل رايفلز فيها الشخصية أو العنصر المطلوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون مميز لبطل في سكنه الأساسي (مثل بدلة Spider-Man الحمراء، أو جلد Hulk الأخضر، أو رداء Loki الأخضر، أو طاقة Scarlet Witch الحمراء). ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. الصورة يجيبها المحرك، لا رسمة ولا جسم عام (بالون أو هدية أو مظلة)، والسؤال يسمّي القطعة في الصورة مثل «تذكّر لون بدلة هذا البطل». المحرك يقيس درجة اللون من الصورة المجلوبة (D-134، مثل الأنمي).",
+      "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "hero-signature",
+          "name": "لون البطل",
+          "brief": "اللون المميز لزي أو قدرة بطل في سكنه الأساسي",
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 60,
+      "imageAcquisition": "retrieve"
     }
   ]
 }
