@@ -15,7 +15,7 @@ const COUNTS: Record<string, number> = {
   'call-of-duty': 8,
   minecraft: 11,
   gta: 11,
-  overwatch: 7,
+  overwatch: 8,
   fifa: 5,
   'god-of-war': 7,
   'resident-evil': 4,
@@ -95,6 +95,13 @@ const RETRIEVE_OPENED = new Set([
   'valorant/visual-recognition',
 ]);
 
+/**
+ * Sound families opened for المرحلة (D-130): the engine writes which original
+ * clip the question needs and the reviewer uploads the MP3, so no search finds
+ * the sound. القنبلة never carries audio (roadmap §23.4).
+ */
+const AUDIO_UPLOAD_OPENED = new Set(['overwatch/recognize-sound']);
+
 describe('approved Video Games family catalogs', () => {
   const manifest = JSON.parse(
     readFileSync(resolve(ROOT, 'ai/.opencode/authoring-manifest.json'), 'utf8'),
@@ -103,7 +110,7 @@ describe('approved Video Games family catalogs', () => {
     scopes: Record<string, unknown>;
   };
 
-  it('registers exactly the nine approved scopes and 67 scoped families', () => {
+  it('registers exactly the nine approved scopes and 68 scoped families', () => {
     expect(manifest.worlds['video-games'].scopes).toEqual(
       Object.keys(COUNTS).sort(),
     );
@@ -159,6 +166,13 @@ describe('approved Video Games family catalogs', () => {
           (scope === 'fifa' && isFcCardFamily(family.familyKey)) ||
           isCraftingGridSlot(scope, family.familyKey);
         const retrieved = RETRIEVE_OPENED.has(`${scope}/${family.familyKey}`);
+        if (AUDIO_UPLOAD_OPENED.has(`${scope}/${family.familyKey}`)) {
+          expect(family.status).toBe('active');
+          expect(family.pausedReason).toBeUndefined();
+          expect(family.evidenceType).toBe('audio');
+          expect(drawable).toEqual(['marhala']);
+          continue;
+        }
         if (RETRIEVE_PAUSED.has(`${scope}/${family.familyKey}`)) {
           expect(family.status).toBe('paused');
           expect(family.pausedReason).toBeTruthy();
@@ -194,7 +208,7 @@ describe('approved Video Games family catalogs', () => {
         }
       }
     }
-    expect(total).toBe(67);
+    expect(total).toBe(68);
     expect(sharedUses).toBe(28);
   });
 
@@ -232,6 +246,57 @@ describe('approved Video Games family catalogs', () => {
       (f) => f.status !== 'paused' && f.modality === 'image',
     ))
       expect(family.playerSolve).toContain('D-126');
+  });
+
+  it('holds Overwatch to the owner review of 2026-12-06 (D-130)', () => {
+    const source = `${BASE}/overwatch/KNOWLEDGE.md`;
+    const families = parseFamilyBlock(
+      readFileSync(resolve(ROOT, source), 'utf8'),
+      source,
+      { worldKey: 'video-games', scopeKey: 'overwatch' },
+    );
+    const byKey = new Map(families.map((family) => [family.familyKey, family]));
+    // A picture of an ability spells its name, so القنبلة asks for the hero.
+    expect(byKey.get('visual-recognition')!.playerSolve).toContain('D-130');
+    // The ultimate is heard in المرحلة, and the answer is its hero.
+    const sound = byKey.get('recognize-sound')!;
+    expect(sound.status).toBe('active');
+    expect(sound.playerSolve).toContain('لأي بطل');
+    // A spawn voice line, written out; the team names who says it.
+    const quote = byKey.get('who-said-it')!;
+    expect(quote.status).toBe('active');
+    expect(quote.modality).toBe('text');
+    expect(quote.evidenceType).toBe('none');
+    expect(quote.mechanicFit?.bomb).toBe('DO_NOT_FORCE');
+    expect(quote.pausedFor).toEqual(['read-your-opponent']);
+    expect(quote.playerSolve).toContain('spawn');
+    // المرحلة draws exactly the two D-130 families; القنبلة stays pictures.
+    const catalog = {
+      version: 1 as const,
+      worldKey: 'video-games',
+      scopeKey: 'overwatch',
+      families,
+      digest: computeFamilyCatalogDigest(families),
+      structuredSources: [source],
+    };
+    const drawn = (mechanicKey: string) =>
+      new Set(
+        allocateCreativeSlots({
+          worldKey: 'video-games',
+          scopeKey: 'overwatch',
+          mechanicKey,
+          count: 12,
+          difficultyQuotas: { medium: 12 },
+          catalog,
+          seed: `d-130-${mechanicKey}`,
+        }).slots.map((slot) => slot.familyKey),
+      );
+    expect(drawn('marhala')).toEqual(
+      new Set(['recognize-sound', 'who-said-it']),
+    );
+    expect(drawn('bomb')).toEqual(
+      new Set(['place-and-map', 'visual-recognition']),
+    );
   });
 
   it('replaces the old GTA catalog and keeps unsupported media paused', () => {
