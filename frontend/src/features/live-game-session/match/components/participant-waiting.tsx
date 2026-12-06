@@ -279,6 +279,14 @@ function MatchEnd({
         {total("الخصم", otherTotal, outcome !== "win")}
       </div>
       <p className="text-body text-brand-slate">{copy.line}</p>
+      {/* Staying on this page is what lets the phone follow the host into the
+          next game, so the player is told to leave it open. */}
+      <p
+        data-testid="match-end-stay-for-next"
+        className="text-small font-bold text-brand-navy"
+      >
+        خلّك على هالصفحة: إذا بدأ المضيف لعبة جديدة، تدخلها لحالك بدون باركود
+      </p>
     </section>
   );
 }

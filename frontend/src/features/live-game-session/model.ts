@@ -75,6 +75,11 @@ export interface LiveSessionSnapshot {
   };
   gameplay?: GameplayRuntimeSnapshot;
   match?: LiveSessionMatchSnapshot;
+  /**
+   * The game the host opened after this one. A phone that sees it moves itself
+   * across (`followNextLiveSession`) instead of scanning a new code.
+   */
+  nextSessionId?: string;
   result?: {
     reason: string;
     winnerTeamId?: string;

@@ -86,6 +86,35 @@ export async function joinLiveSession(
   return response.data;
 }
 
+/**
+ * Moves this player into the game the host opened after theirs, with the same
+ * name, character and side. Authenticated by the old game's credential; the
+ * answer is a credential for the new one.
+ */
+export async function followNextLiveSession(credential: string) {
+  const response = await apiClient.post<ParticipantCredential>(
+    "/live-game-participants/follow-next",
+    undefined,
+    {
+      headers: { Authorization: `Bearer ${credential}` },
+      skipAuthRedirect: true,
+    },
+  );
+  return response.data;
+}
+
+/**
+ * Invites the players of the host's previous game into this new one. Their
+ * phones move across by themselves.
+ */
+export async function takeOverPreviousPlayers(sessionId: string) {
+  const response = await apiClient.post<{
+    previousSessionId?: string;
+    invitedPlayerCount: number;
+  }>(`/live-game-sessions/${sessionId}/take-over-previous-players`);
+  return response.data;
+}
+
 export async function reconnectLiveParticipant(credential: string) {
   const response = await apiClient.post<ParticipantCredential>(
     "/live-game-participants/reconnect",

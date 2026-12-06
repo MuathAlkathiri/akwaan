@@ -48,6 +48,7 @@ import {
   RemoveLiveParticipant,
   RevokeParticipantCredential,
 } from '../application/live-participant.use-cases';
+import { TakeOverPreviousPlayers } from '../application/next-session.use-cases';
 
 @ApiTags('live-game-sessions')
 @ApiBearerAuth()
@@ -72,7 +73,20 @@ export class LiveGameSessionsController {
     private readonly renameTeamCommand: RenameTeam,
     private readonly removeParticipant: RemoveLiveParticipant,
     private readonly revokeParticipant: RevokeParticipantCredential,
+    private readonly takeOverPlayers: TakeOverPreviousPlayers,
   ) {}
+
+  /**
+   * Invites the players of the host's previous game into this one. Their
+   * phones move across by themselves; nobody scans again.
+   */
+  @Post(':sessionId/take-over-previous-players')
+  takeOverPreviousPlayers(
+    @Param('sessionId') sessionId: string,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.takeOverPlayers.execute({ sessionId, actorId: user.id });
+  }
 
   @Post()
   create(
