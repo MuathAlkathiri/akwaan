@@ -102,7 +102,7 @@ export function QuestionRevealLayer({
       {stage && audioLocked ? (
         <p
           data-testid="reveal-audio-locked"
-          className="pointer-events-none absolute bottom-2 end-2 z-30 inline-flex items-center gap-1.5 rounded-full bg-brand-navy/80 px-3 py-1 text-small font-bold text-white"
+          className="pointer-events-none absolute bottom-2 start-2 z-30 inline-flex items-center gap-1.5 rounded-full bg-brand-navy/80 px-3 py-1 text-small font-bold text-white"
         >
           <Volume1 className="size-4" aria-hidden />
           اضغط لتشغيل الأصوات

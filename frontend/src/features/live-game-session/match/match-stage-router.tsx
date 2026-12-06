@@ -175,14 +175,19 @@ export function MatchStageRouter({
     <main
       dir="rtl"
       className={cn(
-        "mx-auto w-full space-y-4",
-        stage === "board" ? "max-w-[92rem]" : "max-w-6xl",
-        // The board is one fixed screen, and it measures itself against the
-        // height the shell hands down. This element is in the middle of that
-        // chain, so it has to pass the height on rather than wrap the board in
-        // a block box: a size container that inherits no height collapses, and
-        // the three Worlds disappear.
-        stage === "board" && "flex min-h-0 flex-1 flex-col",
+        "mx-auto flex w-full flex-col gap-4",
+        // The board and a challenge in play are laid out across the whole
+        // region; a result or the final score reads better in one column.
+        stage === "board" || stage === "challenge"
+          ? "max-w-[92rem]"
+          : "max-w-6xl",
+        // Every stage measures itself against the height the shell hands
+        // down (the board sizes its Worlds to it, a challenge centres in it).
+        // This element is in the middle of that chain, so it has to pass the
+        // height on rather than wrap the stage in a block box: a size
+        // container that inherits no height collapses, and the three Worlds
+        // disappear.
+        "min-h-0 flex-1",
       )}
       data-match-actor={actor}
       data-match-stage={stage}

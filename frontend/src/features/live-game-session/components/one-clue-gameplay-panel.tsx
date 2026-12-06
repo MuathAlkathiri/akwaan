@@ -139,8 +139,11 @@ export function OneClueGameplayPanel({
       compact={phone}
       aside={
         !revealed ? (
-          <div className="flex gap-2">
-            <Badge variant="secondary" className="font-black">
+          <div className="flex items-center gap-3">
+            <Badge
+              variant="secondary"
+              className="font-black lg:px-3 lg:py-1 lg:text-lead"
+            >
               {Number(state.currentClueValue ?? 5)} نقاط
             </Badge>
             {remainingMs !== undefined && (
@@ -149,7 +152,7 @@ export function OneClueGameplayPanel({
           </div>
         ) : null
       }
-      className={phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto max-w-4xl"}
+      className={phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto w-full max-w-6xl"}
     >
       <div
         className={
@@ -187,13 +190,10 @@ export function OneClueGameplayPanel({
                     : "akwaan-rise rounded-[var(--radius)] border border-border bg-card p-4 text-lead font-bold"
                 }
               >
-                <span
-                  className={
-                    phone
-                      ? "ms-2 text-small text-muted-foreground"
-                      : "ms-2 text-small text-muted-foreground"
-                  }
-                >
+                {/* The label comes first in reading order, so its gap goes
+                  after it: `me-2`. `ms-2` put it on the outer edge and ran the
+                  label into the clue («الدليل 1ولد…»). */}
+                <span className="me-2 text-small text-muted-foreground">
                   الدليل {clue.order}
                 </span>
                 {authoredText(clue.text)}

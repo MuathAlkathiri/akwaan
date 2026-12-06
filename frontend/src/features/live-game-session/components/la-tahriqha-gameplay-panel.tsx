@@ -684,7 +684,7 @@ export function LaTahriqhaGameplayPanel({
         {preparing}
         {view.phase === "completed" && !view.reveal && recap}
         {view.dish && view.phase !== "preparing" && (
-          <div className="grid min-h-0 flex-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
+          <div className="grid min-h-0 flex-1 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
             <main
               className={cn(
                 "flex flex-col gap-4 rounded-[28px] bg-brand-paper p-5 shadow-[7px_8px_0_hsl(var(--brand-navy))]",
