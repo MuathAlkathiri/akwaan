@@ -253,6 +253,8 @@ export function PlayerFacesPanel() {
                                   <img
                                     src={suggestion.previewUrl ?? suggestion.downloadUrl}
                                     alt={suggestion.title}
+                                    loading="lazy"
+                                    referrerPolicy="no-referrer"
                                     className="h-28 w-full rounded-md border object-cover"
                                   />
                                   <p className="truncate text-caption" title={suggestion.title}>{suggestion.title}</p>

@@ -1,6 +1,8 @@
 import { Inject, Injectable, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import sharp from 'sharp';
 import { AiProvider } from '../../ai-agent/domain/ai-provider.interface';
+import { ImageDownloadService } from '../../ai-agent/infrastructure/assets/image-download.service';
 import { MediaVisualCheck } from '../domain/candidate-media-plan';
 import type { PictureSubjectRealm } from '../domain/canonical-family.types';
 import {
@@ -94,6 +96,17 @@ export interface MediaVisualCheckInput {
  * returns `unchecked`, never `clear`. It can keep an image from being attached
  * unseen; it can never make one look safer than it is.
  */
+/**
+ * CDNs that return HTTP 404/403 when an external vision provider (OpenRouter /
+ * Anthropic) fetches the image URL with a Referer header. For these hosts our
+ * backend fetches the bytes without a Referer via `ImageDownloadService` and
+ * hands the vision model an inline data URI instead (staging job
+ * `6b148136a5c86bd1e511d6fa`).
+ */
+const INLINE_VISION_HOST_PATTERN = /(?:^|\.)wikia\.nocookie\.net$/i;
+const INLINE_VISION_MAX_BYTES = 5 * 1024 * 1024;
+const INLINE_VISION_MAX_DIM = 768;
+
 @Injectable()
 export class MediaVisualCheckService {
   constructor(
@@ -102,10 +115,53 @@ export class MediaVisualCheckService {
     @Optional()
     @Inject(ENGINE_AI_PROVIDER)
     private readonly provider?: AiProvider,
+    @Optional()
+    private readonly downloader?: ImageDownloadService,
   ) {}
 
   isAvailable(): boolean {
     return Boolean(this.provider) && mediaVisionCheckEnabled(this.config);
+  }
+
+  private needsInlineFetch(imageUrl: string): boolean {
+    try {
+      const parsed = new URL(imageUrl);
+      return (
+        parsed.protocol === 'https:' &&
+        INLINE_VISION_HOST_PATTERN.test(parsed.hostname)
+      );
+    } catch {
+      return false;
+    }
+  }
+
+  private async resolveImageForVision(imageUrl: string): Promise<string | null> {
+    if (!this.needsInlineFetch(imageUrl) || !this.downloader) {
+      return imageUrl;
+    }
+    try {
+      const fetched = await this.downloader.fetchImage(imageUrl, {
+        maxBytes: INLINE_VISION_MAX_BYTES,
+        timeoutMs: 12_000,
+      });
+      try {
+        const resized = await sharp(fetched.bytes)
+          .rotate()
+          .resize({
+            width: INLINE_VISION_MAX_DIM,
+            height: INLINE_VISION_MAX_DIM,
+            fit: 'inside',
+            withoutEnlargement: true,
+          })
+          .jpeg({ quality: 80 })
+          .toBuffer();
+        return `data:image/jpeg;base64,${resized.toString('base64')}`;
+      } catch {
+        return `data:${fetched.image.mimetype};base64,${fetched.bytes.toString('base64')}`;
+      }
+    } catch {
+      return null;
+    }
   }
 
   async check(input: MediaVisualCheckInput): Promise<MediaVisualCheck> {
@@ -114,6 +170,10 @@ export class MediaVisualCheckService {
       this.config.get<string>(ENGINE_MEDIA_VISION_MODEL)?.trim() ||
       this.config.get<string>('ENGINE_QUALITY_MODEL')?.trim();
     if (!model) return { status: 'unchecked' };
+
+    const imageForVision = await this.resolveImageForVision(input.imageUrl);
+    if (!imageForVision) return { status: 'unchecked' };
+
     const reservationId = `${input.jobId}:media-vision:${input.reservationKey}`;
 
     try {
@@ -138,7 +198,7 @@ export class MediaVisualCheckService {
       const response = await this.provider.generateText({
         model,
         prompt: this.prompt(input),
-        images: [input.imageUrl],
+        images: [imageForVision],
         imageDetail: 'low',
         responseSchema: (input.inGameSubject
           ? SUBJECT_VISION_SCHEMA
