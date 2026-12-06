@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -7,9 +8,12 @@ import {
   Post,
   Put,
   Query,
+  UploadedFile,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { ApiBearerAuth, ApiConsumes, ApiTags } from '@nestjs/swagger';
 import {
   AuthenticatedUser,
   CurrentUser,
@@ -54,6 +58,29 @@ export class ContentEngineAnswerAliasController {
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return envelope(await this.aliases.create(worldId, input, user.id));
+  }
+
+  @Post(':worldId/import')
+  @ApiConsumes('multipart/form-data')
+  @UseInterceptors(
+    FileInterceptor('entries', {
+      limits: { fileSize: 10 * 1024 * 1024, files: 1, fields: 0 },
+    }),
+  )
+  async importCharacters(
+    @Param('worldId') worldId: string,
+    @UploadedFile() file: { buffer: Buffer } | undefined,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    let entries: unknown;
+    try {
+      entries = JSON.parse(file?.buffer.toString('utf8') ?? '');
+    } catch {
+      throw new BadRequestException('Invalid import entries');
+    }
+    return envelope(
+      await this.aliases.importCharacters(worldId, entries, user.id),
+    );
   }
 
   @Put(':worldId/:aliasId')

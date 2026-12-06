@@ -22,6 +22,7 @@ const ronaldo: AnswerAlias = {
 const api = vi.hoisted(() => ({
   save: vi.fn(),
   remove: vi.fn(),
+  importCharacters: vi.fn(),
   aliases: { isPending: false, isError: false, refetch: vi.fn(), data: [] as AnswerAlias[] },
   lastFilter: undefined as unknown,
 }));
@@ -48,6 +49,7 @@ vi.mock("@/features/answer-aliases/api", () => ({
     return api.aliases;
   },
   useSaveAnswerAlias: () => ({ mutate: api.save, isPending: false }),
+  useImportAnswerAliases: () => ({ mutate: api.importCharacters, isPending: false }),
   useDeleteAnswerAlias: () => ({ mutate: api.remove, isPending: false }),
 }));
 
@@ -97,6 +99,25 @@ describe("AnswerAliasesScreen", () => {
     expect(screen.getByText("كريستيانو رونالدو")).toBeTruthy();
     expect(screen.getByText("CR7")).toBeTruthy();
     expect(screen.queryByRole("option", { name: "قديم" })).toBeNull();
+  });
+
+  it("previews an uploaded list and imports it only after confirming the scope", async () => {
+    render(<AnswerAliasesScreen />);
+    fireEvent.click(screen.getByRole("button", { name: "استيراد شخصيات" }));
+    const file = new File(["- ناروتو"], "characters.md");
+    Object.defineProperty(file, "text", { value: async () => "- ناروتو" });
+    fireEvent.change(screen.getByLabelText("اختر الملف"), { target: { files: [file] } });
+    expect(await screen.findByText("ناروتو")).toBeInTheDocument();
+    const confirm = screen.getByRole("button", { name: "تأكيد الاستيراد" });
+    expect(confirm).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("النطاق للأسماء اللي بدون نطاق في الملف"), {
+      target: { value: "s1" },
+    });
+    fireEvent.click(confirm);
+    expect(api.importCharacters).toHaveBeenCalledWith(
+      [{ forms: ["ناروتو"], scopeId: "s1" }],
+      expect.anything(),
+    );
   });
 
   it("creates an alias from lines", () => {

@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import apiClient from "@/lib/api/client";
 
+import type { CharacterImportEntry } from "./import-file";
 import type { AliasFilter, AliasInput, AnswerAlias } from "./model";
 
 const BASE = "/admin/content-engine/answer-aliases";
@@ -47,6 +48,18 @@ export function useDeleteAnswerAlias(worldId: string) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (aliasId: string) => unwrap(apiClient.delete(`${BASE}/${worldId}/${aliasId}`)),
+    onSuccess: () => client.invalidateQueries({ queryKey: aliasesKey(worldId) }),
+  });
+}
+
+export function useImportAnswerAliases(worldId: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (rows: CharacterImportEntry[]) => {
+      const data = new FormData();
+      data.append("entries", new Blob([JSON.stringify(rows)], { type: "application/json" }), "entries.json");
+      return unwrap<{ imported: number; skipped: number }>(apiClient.post(`${BASE}/${worldId}/import`, data));
+    },
     onSuccess: () => client.invalidateQueries({ queryKey: aliasesKey(worldId) }),
   });
 }

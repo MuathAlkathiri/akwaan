@@ -1,6 +1,7 @@
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import type { ReviewedEquivalence } from '../../../common/utils/answer-collision-guard.util';
 
+export const ANSWER_ALIAS_CATALOG_CEILING = 2_000;
 export const ANSWER_ALIAS_MAX_FORMS = 12;
 
 /**

@@ -152,3 +152,73 @@ describe('AnswerAliasAdminService', () => {
     ).rejects.toBeInstanceOf(BadRequestException);
   });
 });
+
+describe('character import', () => {
+  const worldId = new Types.ObjectId().toHexString();
+  const scopeId = new Types.ObjectId().toHexString();
+  const session = {
+    withTransaction: jest.fn(async (work: () => Promise<void>) => work()),
+    endSession: jest.fn(),
+  };
+  const insertMany = jest.fn();
+  const exec = jest.fn();
+  const aliases = {
+    find: jest.fn(() => ({ limit: () => ({ lean: () => ({ exec }) }) })),
+    db: { startSession: jest.fn(async () => session) },
+    insertMany,
+  };
+  const service = new AnswerAliasAdminService(
+    aliases as never,
+    { exists: jest.fn(async () => true) } as never,
+    { countDocuments: jest.fn(async () => 1) } as never,
+  );
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    exec.mockResolvedValue([]);
+  });
+
+  it('imports scoped characters once and skips an identical retry', async () => {
+    const rows = [{ forms: ['إيتاتشي', 'Itachi'], scopeId }];
+    expect(await service.importCharacters(worldId, rows, 'admin')).toEqual({
+      imported: 1,
+      skipped: 0,
+    });
+    expect(insertMany).toHaveBeenCalledWith(
+      [
+        expect.objectContaining({
+          canonicalKey: 'ايتاتشي',
+          kind: 'character',
+          createdBy: 'admin',
+        }),
+      ],
+      { session },
+    );
+    exec.mockResolvedValueOnce([
+      {
+        canonicalKey: 'ايتاتشي',
+        forms: rows[0].forms,
+        kind: 'character',
+        scopeIds: [new Types.ObjectId(scopeId)],
+      },
+    ]);
+    expect(await service.importCharacters(worldId, rows, 'admin')).toEqual({
+      imported: 0,
+      skipped: 1,
+    });
+    expect(insertMany).toHaveBeenCalledTimes(1);
+  });
+
+  it('rejects a spelling shared by two characters before inserting any row', async () => {
+    await expect(
+      service.importCharacters(
+        worldId,
+        [{ forms: ['إيتاتشي', 'Itachi'] }, { forms: ['ساسكي', 'Itachi'] }],
+        'admin',
+      ),
+    ).rejects.toMatchObject({
+      response: { code: 'ANSWER_ALIAS_IMPORT_COLLISION', details: { row: 2 } },
+    });
+    expect(insertMany).not.toHaveBeenCalled();
+  });
+});
