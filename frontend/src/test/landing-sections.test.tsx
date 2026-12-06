@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -102,24 +102,34 @@ describe("the how to play walkthrough", () => {
       screen.getByRole("heading", { level: 1, name: "كيف تلعب أكوان؟" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("شاشة وحدة تجمعكم، وجوال كل لاعب يصير أداة اللعب"),
+      screen.getByText("شاشة وحدة للكل، وجوال لكل لاعب — في دقيقة وحدة."),
     ).toBeInTheDocument();
+  });
+
+  it("keeps the explainer video behind one click, so nothing autoplays on arrival", async () => {
+    const { container } = renderPage();
+
+    expect(container.querySelector("video")).toBeNull();
+    fireEvent.click(screen.getByTestId("how-to-play-stage-play"));
+    const video = await screen.findByTestId("how-to-play-video");
+    expect(video).toHaveAttribute("src", "/video/how-to-play.mp4");
   });
 
   it("tells the four steps in the order a group lives them", () => {
     renderPage();
 
-    // Scoped to the steps list: the sections below it are lists too.
     const steps = within(
-      screen.getByRole("list", { name: "خطوات اللعب" }),
-    ).getAllByRole("listitem").filter((item) => item.querySelector("h3"));
-    expect(
-      steps.map((step) => step.querySelector("h3")?.textContent),
-    ).toEqual([
-      "جهزوا الشاشة",
-      "اختاروا 3 عوالم",
-      "اربطوا جوالاتكم",
-      "العبوا وتنافسوا",
+      screen
+        .getByRole("heading", { name: "خطوات اللعب" })
+        .closest("section") as HTMLElement,
+    )
+      .getAllByRole("listitem")
+      .map((item) => item.querySelector("h3")?.textContent);
+    expect(steps).toEqual([
+      "مضيف واحد يفتح المباراة",
+      "شاشة وحدة للكل — حضوري أو عن بُعد",
+      "اربطوا جوالاتكم بمسحة وحدة",
+      "العبوا، تراهنوا، واقرأوا خصمكم",
     ]);
   });
 
@@ -127,55 +137,11 @@ describe("the how to play walkthrough", () => {
     renderPage();
 
     // The walkthrough must not open its own entry point: this is the same
-    // destination the home hero's primary action already uses.
+    // destination the home page's Worlds grid already uses.
     expect(screen.getByRole("link", { name: "ابدأ اللعبة" })).toHaveAttribute(
       "href",
       "/#worlds",
     );
-  });
-
-  it("draws Worlds from the shared catalogue query, not a second fetcher", async () => {
-    renderPage();
-
-    expect(await screen.findByText("كرة القدم")).toBeInTheDocument();
-    expect(screen.getByText("الأنمي")).toBeInTheDocument();
-    expect(screen.getByText("الألعاب")).toBeInTheDocument();
-    // One request for the page: the same key the home grid already warms.
-    expect(catalog.fetch).toHaveBeenCalledTimes(1);
-  });
-
-  it("marks exactly three Worlds as chosen, because that is the rule", async () => {
-    const { container } = renderPage();
-
-    await screen.findByText("كرة القدم");
-    const badges = [...container.querySelectorAll(".akwaan-numeral")]
-      .map((el) => el.textContent)
-      .filter((text) => text && ["1", "2", "3", "4"].includes(text));
-    // Three order badges on the portals, plus the four step numbers.
-    expect(badges.filter((text) => text === "4")).toHaveLength(1);
-    expect(badges).toHaveLength(7);
-  });
-
-  it("keeps the Worlds step inert — it explains a rule, it does not apply it", async () => {
-    const { container } = renderPage();
-
-    await screen.findByText("كرة القدم");
-    const portals = container.querySelector('ul[dir="rtl"]');
-    // No button, no link, no handler: this must never enrol a World in a Match.
-    expect(portals?.querySelectorAll("button, a, input")).toHaveLength(0);
-  });
-
-  it("holds the Worlds step's shape when the catalogue cannot be read", async () => {
-    catalog.fetch.mockRejectedValue(new Error("offline"));
-    const { container } = renderPage();
-
-    // Four slots either way, so the step never collapses or jumps, and no
-    // broken-image icon reaches the page.
-    await screen.findByRole("heading", { name: "اختاروا 3 عوالم" });
-    const portals = container.querySelector('ul[dir="rtl"]');
-    expect(portals?.querySelectorAll("li")).toHaveLength(4);
-    // No image element at all in the portals, so nothing can render broken.
-    expect(portals?.querySelectorAll("img")).toHaveLength(0);
   });
 
   it("shows no scannable code, because there is no Match to join yet", () => {

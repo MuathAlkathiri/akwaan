@@ -2,10 +2,25 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeftRight, Crown, Shuffle, UserMinus } from "lucide-react";
+import {
+  ArrowLeftRight,
+  Check,
+  Copy,
+  Crown,
+  MessageCircle,
+  Share2,
+  Shuffle,
+  UserMinus,
+} from "lucide-react";
+import { toast } from "sonner";
 import { ConfirmationDialog } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { ScannableQr } from "@/components/akwaan/scannable-qr";
+import {
+  buildWhatsAppUrl,
+  copyToClipboard,
+  shareOrCopy,
+} from "@/lib/share";
 import { teamIdentities } from "@/lib/team-identity";
 import { cn, getApiErrorMessage } from "@/lib/utils";
 import { GoldPill, STICKER } from "@/components/akwaan/sticker";
@@ -56,6 +71,7 @@ export function WaitingRoom() {
   const { snapshot, connection } = useLiveSession();
   const command = useLiveSessionCommands();
   const [splitting, setSplitting] = useState(false);
+  const [copiedInvite, setCopiedInvite] = useState(false);
   // The server's own reason, not a shrug. «ما قدرنا نحدّث الغرفة» told the host
   // nothing and told whoever they called even less: a refused move and a stale
   // revision are different problems with different fixes.
@@ -99,6 +115,39 @@ export function WaitingRoom() {
     typeof window === "undefined" || !access.data?.enabled
       ? undefined
       : `${window.location.origin}/join/live-session/${access.data.joinCode}`;
+
+  const inviteMessage =
+    joinUrl && access.data?.joinCode
+      ? `يلا ادخلوا غرفة أكوان — المنافسة بتبدأ الحين! (كود الغرفة: ${access.data.joinCode})`
+      : undefined;
+
+  const handleCopyInvite = async () => {
+    if (!joinUrl) return;
+    const copied = await copyToClipboard(joinUrl);
+    if (copied) {
+      setCopiedInvite(true);
+      toast.success("نسخنا رابط الغرفة — أرسله للي معك!");
+      window.setTimeout(() => setCopiedInvite(false), 2000);
+    } else {
+      toast.error("ما قدرنا ننسخ الرابط تلقائيًا.");
+    }
+  };
+
+  const handleShareInvite = async () => {
+    if (!joinUrl || !inviteMessage) return;
+    const outcome = await shareOrCopy({
+      title: "انضم لمباراتنا في أكوان",
+      text: inviteMessage,
+      url: joinUrl,
+    });
+    if (outcome === "copied") {
+      setCopiedInvite(true);
+      toast.success("نسخنا رسالة الدعوة مع الرابط — الصقها في قروبكم!");
+      window.setTimeout(() => setCopiedInvite(false), 2000);
+    } else if (outcome === "failed") {
+      toast.error("ما قدرنا نشارك الرابط تلقائيًا.");
+    }
+  };
 
   const move = useMutation({
     mutationFn: (input: { participantId: string; teamId: string }) =>
@@ -287,14 +336,14 @@ export function WaitingRoom() {
           {/* Never shrinks below its content: squeezed, the steps overflowed
               onto «مسحة وحدة…» below them where nothing could see it. Too tall
               now shows as overflow, which FitStage answers by zooming out. */}
-          <div className="flex shrink-0 flex-col items-center gap-[22px]">
+          <div className="flex shrink-0 flex-col items-center gap-4">
             <div
               data-testid="waiting-room-qr"
               data-join-code={access.data?.enabled ? access.data.joinCode : ""}
               // A short screen takes the square down rather than pushing the
               // start button off the bottom; the code stays the biggest thing
               // in the room on a tall one.
-              className="grid aspect-square w-full max-w-[min(380px,calc(100dvh-30rem))] place-items-center rounded-3xl border-4 border-[hsl(var(--brand-navy))] bg-white p-5 shadow-[7px_8px_0_hsl(var(--brand-navy))]"
+              className="grid aspect-square w-full max-w-[min(340px,calc(100dvh-33rem))] place-items-center rounded-3xl border-4 border-[hsl(var(--brand-navy))] bg-white p-4 shadow-[7px_8px_0_hsl(var(--brand-navy))]"
             >
               {joinUrl ? (
                 <ScannableQr value={joinUrl} fluid />
@@ -304,6 +353,29 @@ export function WaitingRoom() {
                 </span>
               )}
             </div>
+            {access.data?.enabled && access.data.joinCode && (
+              <div className="flex flex-wrap items-center justify-center gap-2.5">
+                <span className="text-small font-bold text-brand-slate">
+                  أو ادخلوا بالكود:
+                </span>
+                <button
+                  type="button"
+                  data-testid="waiting-room-code"
+                  aria-label={`انسخ كود الغرفة ${access.data.joinCode}`}
+                  onClick={async () => {
+                    const ok = await copyToClipboard(access.data!.joinCode);
+                    if (ok) toast.success("نسخنا كود الغرفة!");
+                  }}
+                  dir="ltr"
+                  className={cn(
+                    "inline-flex min-h-11 items-center gap-2 rounded-2xl bg-white px-4 font-mono text-h3 font-black tracking-[0.22em] text-[hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5",
+                    STICKER.small,
+                  )}
+                >
+                  {access.data.joinCode}
+                </button>
+              </div>
+            )}
             <ol className="m-0 flex w-full list-none flex-wrap items-center justify-between gap-3 p-0">
               {["امسح الرمز", "اختر شخصيتك", "اختر فريقك"].map(
                 (step, index) => (
@@ -319,9 +391,55 @@ export function WaitingRoom() {
                 ),
               )}
             </ol>
+            {joinUrl && inviteMessage && (
+              <div className="flex w-full flex-wrap items-center justify-center gap-2.5">
+                <button
+                  type="button"
+                  data-testid="waiting-room-share-invite"
+                  onClick={() => void handleShareInvite()}
+                  className={cn(
+                    "inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 text-small font-extrabold text-[hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5",
+                    STICKER.small,
+                  )}
+                >
+                  <Share2 className="size-4" aria-hidden />
+                  شارك رابط الغرفة
+                </button>
+                <a
+                  href={buildWhatsAppUrl(`${inviteMessage}\n${joinUrl}`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="waiting-room-whatsapp-invite"
+                  className={cn(
+                    "inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 text-small font-extrabold text-[hsl(var(--brand-navy))] no-underline transition-transform hover:-translate-y-0.5",
+                    STICKER.small,
+                  )}
+                >
+                  <MessageCircle className="size-4" aria-hidden />
+                  واتساب
+                </a>
+                <button
+                  type="button"
+                  data-testid="waiting-room-copy-invite"
+                  onClick={() => void handleCopyInvite()}
+                  className={cn(
+                    "inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 text-small font-extrabold text-[hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5",
+                    STICKER.small,
+                  )}
+                >
+                  {copiedInvite ? (
+                    <Check className="size-4" aria-hidden />
+                  ) : (
+                    <Copy className="size-4" aria-hidden />
+                  )}
+                  {copiedInvite ? "تم النسخ" : "انسخ الرابط"}
+                </button>
+              </div>
+            )}
           </div>
-          <span className="mt-auto text-lead font-semibold text-brand-slate">
-            مسحة وحدة تكفي لكل المباراة.
+          <span className="mt-auto text-body font-semibold text-brand-slate">
+            مسحة وحدة تكفي لكل المباراة — وتقدرون تلعبون عن بُعد بمشاركة الشاشة
+            وإرسال الرابط.
           </span>
         </section>
 
