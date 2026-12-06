@@ -1106,8 +1106,8 @@ export const RYO_TASK_GUIDANCE = [
   '',
   'Author each item in this order, and fill the schema fields in this order:',
   '  1. concept — the knowledge or misconception the item turns on, before any wording exists.',
-  '  2. prompt, then options (2-4) and correctOptionId.',
-  '  3. distractorRationale — one entry per INCORRECT option, keyed by its id, saying why a real player might pick it.',
+  '  2. prompt, then exactly 4 options ("a", "b", "c", "d") and correctOptionId.',
+  '  3. distractorRationale — EXACTLY 3 entries (one per INCORRECT option ONLY, keyed by its id, saying why a real player might pick it). NEVER include correctOptionId in distractorRationale.',
   '  4. estimatedConfidence — one of near-certain / likely / even / unlikely / near-impossible, with a line of reasoning.',
   '  5. factualClaims — one or more concise statements asserting the answer-critical fact or logical derivation that proves the correct option. For knowledge questions, state the verifiable real-world fact. For self-contained puzzles or wordplay, state the definitive rule, mathematical calculation, or lexical derivation.',
   '',
@@ -1146,6 +1146,7 @@ export const CLOSEST_TASK_GUIDANCE = [
   'GAMEPLAY-FIRST INTENT. Design the estimation conversation before choosing the',
   'fact or writing the prompt. The item should give ordinary players plausible',
   'competing guesses, something to discuss, and a meaningful slider decision.',
+  'Keep internal reasoning concise so all requested items fit comfortably inside the output token budget.',
   '',
   'Author each item in this order, and fill the schema fields in this order:',
   '  1. concept — the idea, before any wording or number. Then apply the anchor test below.',
@@ -1390,6 +1391,18 @@ export function composeGenerationPrompt(
     // A Scope about a game asks for its pictures from inside the game.
     pictureSubject: context.canonicalFamilies?.pictureSubject,
   });
+  const assignedFamilyKeys = new Set(
+    (generationPlan.slots ?? [])
+      .map((slot) => slot.familyKey)
+      .filter((key): key is string => Boolean(key)),
+  );
+  const knowledgeForPrompt =
+    assignedFamilyKeys.size > 0
+      ? filterKnowledgeToAssignedFamilies(
+          context.knowledge ?? '',
+          assignedFamilyKeys,
+        )
+      : (context.knowledge ?? '');
   return [
     '# AKWAAN AUTHORING CONTEXT',
     '## 1. GLOBAL GOVERNANCE',
@@ -1401,7 +1414,7 @@ export function composeGenerationPrompt(
     `## 4. SCOPE (${context.scopeKey})`,
     context.scope ?? '',
     '## 5. SCOPE KNOWLEDGE',
-    context.knowledge ?? '',
+    knowledgeForPrompt,
     ...(context.exemplars ? ['## 6. EXEMPLARS', context.exemplars] : []),
     '## TASK',
     `Author exactly ${count} candidate items for the mechanic above, inside this Scope.`,
@@ -3174,12 +3187,11 @@ export class CandidateGeneratorService {
           ...(text(value.concept) ? { concept: text(value.concept) } : {}),
           ...(Array.isArray(value.distractorRationale)
             ? {
-                distractorRationale: value.distractorRationale
-                  .map((entry) => ({
-                    optionId: String(entry?.optionId ?? '').trim(),
-                    why: text(entry?.why) ?? '',
-                  }))
-                  .filter((entry) => entry.optionId || entry.why),
+                distractorRationale: normalizeRyoDistractorRationale(
+                  value.distractorRationale,
+                  (value.options ?? []).map((option) => String(option?.id ?? '')),
+                  String(value.correctOptionId ?? ''),
+                ),
               }
             : {}),
           ...(value.estimatedConfidence &&
@@ -3289,4 +3301,87 @@ export class CandidateParseError extends Error {
   ) {
     super(`${code}: ${detail}`);
   }
+}
+
+/**
+ * Keeps only the assigned `familyKey` entries inside the ` ```akwaan-families `
+ * JSON block when rendering a Scope's KNOWLEDGE.md into a generation prompt.
+ *
+ * All prose sections (Identity, Ambiguity Traps, Terminology, Compatibility
+ * Matrix) and the assigned families' full descriptions/variants stay intact,
+ * while paused and unassigned families are omitted to cut input token bloat
+ * and prevent reasoning-token exhaustion (staging job `6b15581b`).
+ */
+export function filterKnowledgeToAssignedFamilies(
+  knowledge: string,
+  assignedFamilyKeys: ReadonlySet<string>,
+): string {
+  if (!knowledge || assignedFamilyKeys.size === 0) return knowledge;
+  return knowledge.replace(
+    /```akwaan-families\s*\n([\s\S]*?)\n```/g,
+    (fullMatch, rawJson: string) => {
+      try {
+        const parsed = JSON.parse(rawJson) as Record<string, unknown>;
+        if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.families)) {
+          return fullMatch;
+        }
+        const filtered = parsed.families.filter(
+          (family) =>
+            family &&
+            typeof family === 'object' &&
+            typeof (family as { familyKey?: unknown }).familyKey === 'string' &&
+            assignedFamilyKeys.has(
+              (family as { familyKey: string }).familyKey,
+            ),
+        );
+        if (filtered.length === 0) return fullMatch;
+        return [
+          '```akwaan-families',
+          JSON.stringify({ ...parsed, families: filtered }, null, 2),
+          '```',
+        ].join('\n');
+      } catch {
+        return fullMatch;
+      }
+    },
+  );
+}
+
+/**
+ * Normalizes RYO `distractorRationale` entries.
+ *
+ * Some models include a redundant entry for `correctOptionId` (e.g.
+ * `"a": "الإجابة الصحيحة"`) alongside all 3 real distractor rationales (staging
+ * job `6b155635`, where 9/20 items were rejected solely for naming `"a"`).
+ * When EVERY incorrect option already has a rationale AND `correctOptionId` is
+ * only present as an extra entry, strip the redundant `correctOptionId` entry.
+ * If any incorrect option is missing, leave the entries untouched so the
+ * deterministic screener still blocks broken rationales.
+ */
+export function normalizeRyoDistractorRationale(
+  raw: unknown[],
+  optionIds: readonly string[],
+  correctOptionId: string,
+): Array<{ optionId: string; why: string }> {
+  const entries = raw
+    .map((entry) => ({
+      optionId: String(
+        (entry as { optionId?: unknown })?.optionId ?? '',
+      ).trim(),
+      why: text((entry as { why?: unknown })?.why) ?? '',
+    }))
+    .filter((entry) => entry.optionId || entry.why);
+  const correct = correctOptionId.trim();
+  const wrongIds = optionIds
+    .map((id) => id.trim())
+    .filter((id) => Boolean(id) && id !== correct);
+  if (!correct || wrongIds.length === 0) return entries;
+  const presentIds = new Set(entries.map((entry) => entry.optionId));
+  const hasRedundantCorrect =
+    presentIds.has(correct) &&
+    entries.length === wrongIds.length + 1 &&
+    wrongIds.every((id) => presentIds.has(id));
+  return hasRedundantCorrect
+    ? entries.filter((entry) => entry.optionId !== correct)
+    : entries;
 }
