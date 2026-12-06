@@ -78,8 +78,8 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
     .map((team) => `${team.name}: ${team.displayTotal}`)
     .join(" | ");
   const shareHeadline = tie
-    ? "🔥 خلصت مباراتنا في أكوان بالتعادل!"
-    : `🏆 خلصت مباراتنا في أكوان — الفائز: ${winner!.name}!`;
+    ? "خلصت مباراتنا في أكوان بالتعادل!"
+    : `خلصت مباراتنا في أكوان — الفائز: ${winner!.name}!`;
   const worldsLine = playedWorldNames.length
     ? `العوالم: ${playedWorldNames.join(" • ")}`
     : undefined;
@@ -87,7 +87,7 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
     shareHeadline,
     scoreLine,
     worldsLine,
-    "تقدرون تهزمون شلتكم؟ جرّبوا أكوان الحين 👇",
+    "تقدرون تهزمون شلتكم؟ جرّبوا أكوان الحين:",
   ]
     .filter(Boolean)
     .join("\n");
