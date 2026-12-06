@@ -99,7 +99,11 @@ const isPngBytes = (buf: Buffer): boolean =>
 @Injectable()
 export class OddPieceMediaEnrichmentService {
   constructor(
-    @Optional() private readonly config: ConfigService | undefined,
+    // The token is named: `ConfigService | undefined` is emitted as `Object`,
+    // so without it Nest injected nothing and every switch read as off.
+    @Optional()
+    @Inject(ConfigService)
+    private readonly config: ConfigService | undefined,
     private readonly ingestion: EngineImageIngestionService,
     private readonly downloader: ImageDownloadService,
     private readonly pricing: EnginePricingService,
