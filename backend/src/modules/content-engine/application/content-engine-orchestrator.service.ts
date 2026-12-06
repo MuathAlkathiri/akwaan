@@ -11,6 +11,7 @@ import {
   REVIEWABLE_PIPELINE_STATUSES,
 } from '../domain/content-engine.constants';
 import { SourcedNumberQuestionService } from './sourced-number-question.service';
+import { FcCardQuestionService } from './fc-card-question.service';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import {
   RuleConflictError,
@@ -109,6 +110,8 @@ export class ContentEngineOrchestratorService {
     private readonly mediaEnrichment?: CandidateMediaEnrichmentService,
     @Optional()
     private readonly sourcedNumbers?: SourcedNumberQuestionService,
+    @Optional()
+    private readonly fcCards?: FcCardQuestionService,
   ) {}
 
   async runNext(owner: string): Promise<{ jobId: string } | null> {
@@ -667,9 +670,11 @@ export class ContentEngineOrchestratorService {
         if (row.status !== 'screened_pass' || row.factVerification) continue;
         if (await this.stopIfCancelled(job)) return;
         // An answer taken from a dataset record is checked against that record,
-        // not searched for again: its two sources are the evidence.
+        // not searched for again: its two sources are the evidence. So is an
+        // FC card question, against the stored card it shows.
         const result =
           this.sourcedNumbers?.verify(row) ??
+          (await this.fcCards?.verify(row)) ??
           (await this.facts.verify(row.factualClaims ?? [], {
             jobId: job.jobId,
             candidateId: row.candidateId ?? String(row._id),
