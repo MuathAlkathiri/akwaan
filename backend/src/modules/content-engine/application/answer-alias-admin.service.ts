@@ -8,11 +8,13 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
+  ANSWER_ALIAS_CATALOG_CEILING,
   ANSWER_ALIAS_KINDS,
   ANSWER_ALIAS_MAX_SCOPES,
   isAnswerAliasKind,
   validateAliasEntry,
 } from '../../world-content/domain/answer-alias.policy';
+import { ANSWER_KEY_MAX_LENGTH } from '../../world-content/domain/answer-autocomplete.policy';
 import { AnswerAlias } from '../../world-content/schemas/answer-alias.schema';
 import { Scope } from '../../world-content/schemas/scope.schema';
 import { World } from '../../world-content/schemas/world.schema';
@@ -188,6 +190,141 @@ export class AnswerAliasAdminService {
         );
       throw error;
     }
+  }
+
+  async importCharacters(worldId: string, rows: unknown, actorId: string) {
+    const id = this.worldId(worldId);
+    if (
+      !Array.isArray(rows) ||
+      !rows.length ||
+      rows.length > ANSWER_ALIAS_CATALOG_CEILING
+    ) {
+      throw new BadRequestException({ code: 'ANSWER_ALIAS_IMPORT_SIZE' });
+    }
+    if (!(await this.worlds.exists({ _id: id })))
+      throw new NotFoundException('World not found');
+
+    const existing = await this.aliases
+      .find(
+        { worldId: id },
+        { canonicalKey: 1, forms: 1, scopeIds: 1, kind: 1 },
+      )
+      .limit(ANSWER_ALIAS_CATALOG_CEILING + 1)
+      .lean()
+      .exec();
+    const keys = new Map(
+      existing.map((row) => [
+        row.canonicalKey,
+        {
+          kind: row.kind,
+          forms: row.forms,
+          scopeIds: row.scopeIds?.map(String) ?? [],
+        },
+      ]),
+    );
+    const spellings = new Set(
+      existing.flatMap((row) => row.forms.map(normalizeAnswer)),
+    );
+    const writes: Array<
+      AnswerAliasEntryWrite & { worldId: Types.ObjectId; createdBy: string }
+    > = [];
+    const scopeIds = new Set<string>();
+    let skipped = 0;
+
+    for (const [index, row] of rows.entries()) {
+      const invalidRow = () =>
+        new BadRequestException({
+          code: 'ANSWER_ALIAS_IMPORT_ROW',
+          details: { row: index + 1 },
+        });
+      if (
+        !Array.isArray(row?.forms) ||
+        row.forms.some(
+          (form: unknown) =>
+            typeof form !== 'string' ||
+            form.trim().length > ANSWER_KEY_MAX_LENGTH,
+        ) ||
+        (row.scopeId !== undefined &&
+          (typeof row.scopeId !== 'string' ||
+            !Types.ObjectId.isValid(row.scopeId)))
+      ) {
+        throw invalidRow();
+      }
+
+      let entry: AnswerAliasEntryWrite;
+      try {
+        entry = this.entry({ canonicalKey: row.forms[0], forms: row.forms });
+      } catch {
+        throw invalidRow();
+      }
+      const scopes =
+        row.scopeId === undefined
+          ? []
+          : [new Types.ObjectId(row.scopeId).toHexString()];
+      for (const scope of scopes) scopeIds.add(scope);
+      const forms = entry.forms.map(normalizeAnswer);
+      const previous = keys.get(entry.canonicalKey);
+      if (
+        previous?.kind === 'character' &&
+        previous.scopeIds.join() === scopes.join() &&
+        previous.forms.length === forms.length &&
+        previous.forms.every((form) => forms.includes(normalizeAnswer(form)))
+      ) {
+        skipped++;
+        continue;
+      }
+      if (previous || forms.some((form) => spellings.has(form))) {
+        throw new ConflictException({
+          code: 'ANSWER_ALIAS_IMPORT_COLLISION',
+          details: { row: index + 1 },
+        });
+      }
+
+      keys.set(entry.canonicalKey, {
+        kind: 'character',
+        forms,
+        scopeIds: scopes,
+      });
+      for (const form of forms) spellings.add(form);
+      writes.push({
+        ...entry,
+        worldId: id,
+        kind: 'character',
+        scopeIds: scopes.map((scope) => new Types.ObjectId(scope)),
+        createdBy: actorId,
+      });
+    }
+
+    if (
+      scopeIds.size &&
+      (await this.scopes.countDocuments({
+        worldId: id,
+        _id: { $in: [...scopeIds].map((scope) => new Types.ObjectId(scope)) },
+        status: { $ne: 'archived' },
+      })) !== scopeIds.size
+    ) {
+      throw new BadRequestException({ code: 'ANSWER_ALIAS_IMPORT_SCOPE' });
+    }
+    if (existing.length + writes.length > ANSWER_ALIAS_CATALOG_CEILING) {
+      throw new BadRequestException({ code: 'ANSWER_ALIAS_IMPORT_CAPACITY' });
+    }
+    if (writes.length) {
+      const session = await this.aliases.db.startSession();
+      try {
+        await session.withTransaction(async () => {
+          await this.aliases.insertMany(writes, { session });
+        });
+      } catch (error) {
+        if (this.duplicate(error))
+          throw new ConflictException({
+            code: 'ANSWER_ALIAS_IMPORT_COLLISION',
+          });
+        throw error;
+      } finally {
+        await session.endSession();
+      }
+    }
+    return { imported: writes.length, skipped };
   }
 
   async update(worldId: string, aliasId: string, input: AnswerAliasInput) {

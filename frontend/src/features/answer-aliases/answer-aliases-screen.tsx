@@ -19,6 +19,7 @@ import { AdminTable } from "@/components/shared";
 import { extractApiError } from "@/features/content-engine-review/job-status-helpers";
 import { useScopes, useWorlds } from "@/features/world-management/hooks/use-world-content";
 
+import { CharacterImportDrawer } from "./character-import-drawer";
 import { useAnswerAliases, useDeleteAnswerAlias, useSaveAnswerAlias } from "./api";
 import {
   ALIAS_KINDS,
@@ -80,6 +81,7 @@ export function AnswerAliasesScreen() {
   const scopeName = (id: string) => scopes.data?.find((scope) => scope.id === id)?.name ?? "نطاق محذوف";
   const remove = useDeleteAnswerAlias(worldId);
   const [query, setQuery] = useState("");
+  const [importing, setImporting] = useState(false);
   const [editing, setEditing] = useState<AnswerAlias | "new" | null>(null);
   const visible = useMemo(() => filterAliases(aliases.data ?? [], query), [aliases.data, query]);
   const worldName = options.find((world) => world.id === worldId)?.name ?? "";
@@ -90,9 +92,14 @@ export function AnswerAliasesScreen() {
         title="الإجابات البديلة"
         subtitle="طرق كتابة ثانية لنفس الإجابة. لما يكتب اللاعب أي وحدة منها، تنحسب صح."
         actions={
-          <AdminButton variant="primary" disabled={!worldId} onClick={() => setEditing("new")}>
-            + إجابة جديدة
-          </AdminButton>
+          <div className="flex flex-wrap gap-2">
+            <AdminButton disabled={!worldId} onClick={() => setImporting(true)}>
+              استيراد شخصيات
+            </AdminButton>
+            <AdminButton variant="primary" disabled={!worldId} onClick={() => setEditing("new")}>
+              + إجابة جديدة
+            </AdminButton>
+          </div>
         }
       />
 
@@ -238,6 +245,9 @@ export function AnswerAliasesScreen() {
         </AdminCard>
       )}
 
+      {worldId && importing && (
+        <CharacterImportDrawer worldId={worldId} worldName={worldName} onClose={() => setImporting(false)} />
+      )}
       {worldId && (
         <AliasDrawer
           key={editing === null ? "closed" : editing === "new" ? "new" : editing._id}
@@ -323,7 +333,7 @@ function AliasDrawer({
       <AdminDrawerSection number={1} title="طرق الكتابة">
         <AdminField
           label="كل طريقة في سطر"
-          help={`أول سطر هو الإجابة الأساسية. من 2 إلى ${ar(MAX_FORMS)} أسطر.`}
+          help={`أول سطر هو الإجابة الأساسية. إلى ${ar(MAX_FORMS)} أسطر.`}
         >
           {({ id, describedBy }) => (
             <AdminTextarea
