@@ -12,6 +12,14 @@ const DEFAULT_USER_AGENT = 'AkwaanContentEngine/1.0';
 const DEFAULT_MIN_WIDTH = 1024;
 const DEFAULT_MIN_HEIGHT = 600;
 const DEFAULT_LIMIT = 10;
+/**
+ * Width of the rendition fetched instead of the original upload. Commons
+ * originals run to 6000px and 5 MB; sent whole to segmentation, one timed out
+ * at 45s on staging (2026-12-06). A question picture needs nothing larger,
+ * and the original, mask and edit must share one size, so every later stage
+ * works on this rendition. Smaller originals are returned at their own size.
+ */
+const DEFAULT_RENDITION_WIDTH = 1600;
 
 const ALLOWED_PHOTO_MIME_TYPES = new Set([
   'image/jpeg',
@@ -42,6 +50,7 @@ export interface WikimediaDiscoveryOptions {
   timeoutMs?: number;
   userAgent?: string;
   fetchFn?: typeof fetch;
+  renditionWidth?: number;
 }
 
 interface WikimediaExtMetadataField {
@@ -50,6 +59,9 @@ interface WikimediaExtMetadataField {
 
 interface WikimediaImageInfo {
   url?: string;
+  thumburl?: string;
+  thumbwidth?: number;
+  thumbheight?: number;
   descriptionurl?: string;
   width?: number;
   height?: number;
@@ -94,12 +106,14 @@ export class WikimediaMediaDiscoveryProvider implements MediaDiscoveryProvider {
   private readonly timeoutMs: number;
   private readonly userAgent: string;
   private readonly fetchFn: typeof fetch;
+  private readonly renditionWidth: number;
 
   constructor(options: WikimediaDiscoveryOptions = {}) {
     this.apiUrl = (options.apiUrl ?? DEFAULT_API_URL).trim();
     this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
     this.userAgent = options.userAgent ?? DEFAULT_USER_AGENT;
     this.fetchFn = options.fetchFn ?? fetch;
+    this.renditionWidth = options.renditionWidth ?? DEFAULT_RENDITION_WIDTH;
   }
 
   async discoverImages(
@@ -129,6 +143,7 @@ export class WikimediaMediaDiscoveryProvider implements MediaDiscoveryProvider {
       gsrlimit: String(gsrLimit),
       prop: 'imageinfo',
       iiprop: 'url|size|mime|extmetadata',
+      iiurlwidth: String(this.renditionWidth),
       format: 'json',
       origin: '*',
     });
@@ -206,14 +221,30 @@ export class WikimediaMediaDiscoveryProvider implements MediaDiscoveryProvider {
         continue;
       }
 
-      const width = typeof info.width === 'number' ? info.width : 0;
-      const height = typeof info.height === 'number' ? info.height : 0;
+      // The rendition when Commons made one, else the original: the size
+      // checked, ranked and reported is the size that will be downloaded.
+      const rendition =
+        typeof info.thumburl === 'string' &&
+        info.thumburl.trim() &&
+        typeof info.thumbwidth === 'number' &&
+        typeof info.thumbheight === 'number'
+          ? {
+              url: info.thumburl.trim(),
+              width: info.thumbwidth,
+              height: info.thumbheight,
+            }
+          : null;
+      const width =
+        rendition?.width ?? (typeof info.width === 'number' ? info.width : 0);
+      const height =
+        rendition?.height ??
+        (typeof info.height === 'number' ? info.height : 0);
       if (width < minWidth || height < minHeight) {
         continue;
       }
 
       candidates.push({
-        imageUrl: info.url,
+        imageUrl: rendition?.url ?? info.url,
         sourcePageUrl:
           info.descriptionurl ??
           `https://commons.wikimedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`,
@@ -221,7 +252,10 @@ export class WikimediaMediaDiscoveryProvider implements MediaDiscoveryProvider {
         width,
         height,
         mimetype,
-        ...(typeof info.size === 'number' ? { byteSize: info.size } : {}),
+        // `size` is the original's byte count; a rendition's is unknown.
+        ...(!rendition && typeof info.size === 'number'
+          ? { byteSize: info.size }
+          : {}),
         licence: stripHtmlTags(info.extmetadata?.LicenseShortName?.value),
         artist: stripHtmlTags(info.extmetadata?.Artist?.value),
         provider: this.providerName,
