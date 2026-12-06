@@ -392,6 +392,16 @@ export function extractSemanticTarget(
   }
 
   if (mode === ChallengeAnswerMode.CLOSEST) {
+    const reference = closestReferenceIdentity(input);
+    if (reference) {
+      return {
+        targetType: 'target_entity',
+        normalizedValue: reference,
+        rawValue: reference,
+        subject: effectiveSubject,
+        semanticFact,
+      };
+    }
     if (typeof answer?.correctValue === 'number') {
       return {
         targetType: 'numeric_value',
@@ -525,6 +535,42 @@ export function extractSemanticTarget(
 }
 
 /**
+ * What a voice-mimic or colour-hue مين أقرب item is about. Their numbers say
+ * nothing: every voice-mimic item targets 100 on 0..100 (D-129), and a hue
+ * is shared by any two red things. Without this, approving Hulk's ultimate
+ * made Groot's, The Thing's and Star-Lord's duplicates of it (staging batch
+ * 6b15b760, 2026-12-06).
+ */
+export function closestReferenceIdentity(
+  input: RawContentItemInput,
+): string | null {
+  const slider = (
+    input.mechanicPayload as
+      | {
+          closestSlider?: {
+            mode?: unknown;
+            characterOrSource?: unknown;
+            referenceTranscript?: unknown;
+          };
+        }
+      | undefined
+  )?.closestSlider;
+  if (!slider) return null;
+  if (slider.mode === 'voice-mimic') {
+    const parts = [slider.characterOrSource, slider.referenceTranscript]
+      .map((part) => (typeof part === 'string' ? normalizeAnswer(part) : ''))
+      .filter(Boolean);
+    return parts.length ? `voice:${parts.join('|')}` : null;
+  }
+  if (slider.mode === 'colour-hue') {
+    const target = /Colour target:\s*(.+)/.exec(input.metadata?.notes ?? '');
+    const part = target ? normalizeAnswer(target[1]) : '';
+    return part ? `colour:${part}` : null;
+  }
+  return null;
+}
+
+/**
  * Extract the MechanicPayloadIdentity.
  */
 export function extractMechanicPayloadIdentity(
@@ -595,9 +641,12 @@ export function extractMechanicPayloadIdentity(
       typeof answer?.acceptedTolerance === 'number'
         ? answer.acceptedTolerance
         : 0;
+    const reference = closestReferenceIdentity(input);
     return {
       answerMode: mode,
-      structureKey: `closest:${val}:${tol}`,
+      structureKey: reference
+        ? `closest:${reference}`
+        : `closest:${val}:${tol}`,
       numericSpec: { value: val, tolerance: tol },
       mediaSubjectKeys:
         mediaSubjectKeys.length > 0 ? mediaSubjectKeys : undefined,
