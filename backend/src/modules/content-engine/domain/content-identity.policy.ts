@@ -755,6 +755,31 @@ const sourcedEntityOf = (identity: ContentIdentity): string | null => {
     : null;
 };
 
+/**
+ * How an FC card question is marked (`fc-card-question.service.ts`):
+ * `composed:fc:<angle>:<cardId>[:<stat or stars>]`.
+ */
+export const FC_CARD_ENTITY_PREFIX = `${COMPOSED_ENTITY_PREFIX}fc:`;
+
+const fcCardEntityOf = (identity: ContentIdentity): string | null => {
+  const entityId = identity.metadata?.entityId;
+  return typeof entityId === 'string' &&
+    entityId.startsWith(FC_CARD_ENTITY_PREFIX)
+    ? entityId
+    : null;
+};
+
+/** Every answer an item accepts, folded: its accepted forms and its target. */
+const answerForms = (identity: ContentIdentity): Set<string> =>
+  new Set(
+    [
+      ...(identity.semanticTarget.acceptedAnswers ?? []),
+      identity.semanticTarget.normalizedValue ?? '',
+    ]
+      .map((answer) => normalizeAnswer(answer))
+      .filter(Boolean),
+  );
+
 /** Whether an item's prompt names the subject of a sourced record. */
 const promptNamesSourcedSubject = (
   identity: ContentIdentity,
@@ -926,6 +951,46 @@ export function compareContentIdentities(
         isCrossScope,
       };
     }
+  }
+
+  // 1c. An FC card question is the card the engine drew. Its prompt is two
+  // or three words («هالبطاقة لمين؟») over a picture, so its wording says
+  // nothing; read against a question with no resolvable target it was held
+  // as a possible repeat of three «اجمعوا نصفي الدليل» game-mode questions
+  // that share nothing with it (production job 6b157787…, owner 2026-12-06).
+  // The same drawing twice is the same question. Otherwise only a question
+  // with the same answer — the same player — can be asking the same thing,
+  // and that one goes on to the checks below.
+  const fcA = fcCardEntityOf(a);
+  const fcB = fcCardEntityOf(b);
+  if (fcA || fcB) {
+    const dimensions = {
+      semanticTarget: 'UNKNOWN' as const,
+      cognitiveTask:
+        a.cognitiveTask.taskType === b.cognitiveTask.taskType
+          ? ('MATCH' as const)
+          : ('MISMATCH' as const),
+      mechanicPayload: 'UNKNOWN' as const,
+    };
+    if (fcA && fcA === fcB)
+      return {
+        result: 'DUPLICATE',
+        reasonCode: 'SAME_FC_CARD_QUESTION',
+        explanation:
+          'Both items ask the same question of the same FC card drawn by the engine.',
+        dimensions,
+        isCrossScope,
+      };
+    const formsB = answerForms(b);
+    if (![...answerForms(a)].some((answer) => formsB.has(answer)))
+      return {
+        result: 'DISTINCT',
+        reasonCode: 'DISTINCT_FC_CARD',
+        explanation:
+          'One item is an FC card question and the two share no answer: a different card or a different question.',
+        dimensions,
+        isCrossScope,
+      };
   }
 
   // 2. Missing or Ambiguous Information Checks

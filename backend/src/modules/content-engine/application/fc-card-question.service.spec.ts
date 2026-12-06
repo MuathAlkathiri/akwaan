@@ -123,6 +123,36 @@ describe('FcCardQuestionService', () => {
     expect(deck.every((card) => card.edition === 'fc27')).toBe(true);
   });
 
+  it('never keeps a prompt that tells what was taken off the card (WORDING.md)', async () => {
+    const { fc } = service();
+    const { plans } = await fc.planBatch({
+      jobId: 'm',
+      mechanicKey: 'marhala',
+      scopeKey: 'fifa',
+      slots: [{ familyKey: 'masked-player-card', difficulty: 'easy' }],
+    });
+    const plan = plans.get(0)!;
+    for (const written of [
+      'شالوا وجهه واسمه… عرفته؟ مين هو؟',
+      'بطاقة بدون اسم ووجه، مين صاحبها؟',
+      'هالبطاقة فيها PlayStyle+ واحد مخفي… وش هو؟',
+    ]) {
+      const built = await fc.build({
+        plan,
+        raw: { prompt: written, options: [] },
+        seed: 'm:0',
+        target: target('marhala'),
+      });
+      const prompt = (built.draft.prompt as { ar: string }).ar;
+      expect(prompt).not.toBe(written);
+      expect(prompt).not.toMatch(/شالو|انشال|مخفي|فاضي|بدون/);
+      expect(
+        (built.authoring.fcCard as { promptFallbackReason?: string })
+          .promptFallbackReason,
+      ).toBe('PROMPT_DESCRIBES_REMOVAL');
+    }
+  });
+
   it('builds a marhala item: the engine’s band and four options, the model’s words', async () => {
     const { fc, composer } = service();
     const { plans } = await fc.planBatch({
@@ -136,7 +166,7 @@ describe('FcCardQuestionService', () => {
     const built = await fc.build({
       plan,
       raw: {
-        prompt: 'شالوا وجهه… مين هو؟',
+        prompt: 'أرقامه قدامك… مين هو؟',
         options: [{ id: 'x', label: 'Pelé' }],
         marhalaDifficulty: 'hard',
         difficultyJustification: 'known card, no twin',
@@ -144,7 +174,7 @@ describe('FcCardQuestionService', () => {
       seed: 'm:0',
       target: target('marhala'),
     });
-    expect(built.draft.prompt).toEqual({ ar: 'شالوا وجهه… مين هو؟' });
+    expect(built.draft.prompt).toEqual({ ar: 'أرقامه قدامك… مين هو؟' });
     expect(built.draft.mechanicPayload).toEqual({ marhalaDifficulty: 'easy' });
     expect(built.authoring.difficultyJustification).toBe('known card, no twin');
     const payload = built.draft.answerPayload as {

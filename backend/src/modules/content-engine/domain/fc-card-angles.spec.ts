@@ -2,6 +2,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   FC27_POSITIONS,
+  FC_ANGLE_TEMPLATES,
+  FC_ANGLE_TEMPLATES_FEMALE,
   walkoutIsUnique,
   FC_PLAYSTYLES,
   enrichFcCards,
@@ -257,7 +259,7 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
       const fallback = settleFcPrompt(woman, '', 'f');
       expect(fallback.source).toBe('template');
       expect(fallback.prompt).not.toMatch(/وجهه|مين هو|هذا اللاعب|صاحب هال/);
-      expect(fcCardBrief(woman)).toContain('THE PLAYER IS A WOMAN');
+      expect(fcCardBrief(woman)).toContain('THE PLAYER ON THE CARD IS A WOMAN');
     });
 
     it('calls a card known by the owner’s rule only: Icon or 85+ (OWNER_ANSWERS §3)', () => {
@@ -1118,6 +1120,28 @@ describe('FC card angles (Gate 1, 2026-12-04)', () => {
           });
         }
       },
+    );
+  });
+});
+
+describe('FC wording (fifa/WORDING.md, owner 2026-12-06)', () => {
+  it('no template tells the player what was taken off the card', () => {
+    const all = [
+      ...Object.values(FC_ANGLE_TEMPLATES),
+      ...Object.values(FC_ANGLE_TEMPLATES_FEMALE),
+    ].flat();
+    for (const template of all)
+      expect(template).not.toMatch(
+        /شالو|انشال|مخفي|فاضي|(?:بدون|بلا)\s+(?:ال)?(?:اسم|وجه)/,
+      );
+    expect(FC_ANGLE_TEMPLATES['card-profile']).toContain(
+      'أرقامه قدامك… مين هو؟',
+    );
+    expect(FC_ANGLE_TEMPLATES_FEMALE['card-profile']).toContain(
+      'أرقامها قدامك… مين هي؟',
+    );
+    expect(FC_ANGLE_TEMPLATES_FEMALE['hidden-playstyle']).toContain(
+      'من أرقامها، وش تتوقع الـPlayStyle+ حقها؟',
     );
   });
 });
