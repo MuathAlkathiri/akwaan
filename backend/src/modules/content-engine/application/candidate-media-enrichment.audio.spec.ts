@@ -22,7 +22,7 @@ const authoring = (fandomWiki?: string) => ({
   },
 });
 
-const build = (search: jest.Mock) => {
+const build = (search: jest.Mock, myInstantsSearch?: jest.Mock) => {
   const discover = jest.fn();
   const ingestRemote = jest.fn();
   const service = new CandidateMediaEnrichmentService(
@@ -31,6 +31,7 @@ const build = (search: jest.Mock) => {
     undefined,
     undefined,
     { searchAudioOnWiki: search } as never,
+    myInstantsSearch ? ({ searchAudio: myInstantsSearch } as never) : undefined,
   );
   return { service, discover, ingestRemote };
 };
@@ -124,5 +125,53 @@ describe('CandidateMediaEnrichmentService — audio slots (D-130)', () => {
       ],
     });
     expect(search).not.toHaveBeenCalled();
+  });
+
+  it('falls back to MyInstants clips when the Fandom wiki has no audio files', async () => {
+    const fandomSearch = jest.fn(async () => []);
+    const myInstantsSearch = jest.fn(async () => [
+      {
+        title: 'Zoro Oni Giri',
+        url: 'https://www.myinstants.com/media/sounds/zoro-onigiri.mp3',
+        pageUrl: 'https://www.myinstants.com/en/instant/zoro-onigiri/',
+        mimetype: 'audio/mpeg' as const,
+      },
+    ]);
+    const { service } = build(fandomSearch, myInstantsSearch);
+    const outcome = await enrich(service, {
+      mechanicKey: 'closest',
+      scopeKey: 'one-piece',
+      authoring: {
+        assignedSlot: {
+          familyKey: 'voice-mimic',
+          evidenceType: 'audio',
+          closestSliderMode: 'voice-mimic',
+        },
+        audioIntent: {
+          slotKey: 'item-audio',
+          subject: 'Roronoa Zoro',
+          cue: 'Zoro shouting Santoryu Oni Giri',
+          sourceContext: 'One Piece iconic sword attack',
+          fandomWiki: 'onepiece',
+        },
+      },
+    });
+    expect(fandomSearch).toHaveBeenCalledTimes(1);
+    expect(myInstantsSearch).toHaveBeenCalledWith(
+      { subject: 'Roronoa Zoro', cue: 'Zoro shouting Santoryu Oni Giri' },
+      { limit: 6 },
+    );
+    const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+    expect(slot.failureReason).toBe('AUDIO_PICK_REQUIRED');
+    expect(slot.suggestions).toEqual([
+      expect.objectContaining({
+        provider: 'myinstants',
+        mediaType: 'audio',
+        mimetype: 'audio/mpeg',
+        title: 'Zoro Oni Giri',
+        downloadUrl:
+          'https://www.myinstants.com/media/sounds/zoro-onigiri.mp3',
+      }),
+    ]);
   });
 });

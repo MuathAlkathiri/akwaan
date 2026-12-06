@@ -101,6 +101,7 @@ import { WikimediaCommonsDiscoveryProvider } from './infrastructure/wikimedia-co
 import { WikidataDiscoveryProvider } from './infrastructure/wikidata.discovery';
 import { BraveImageSearchDiscoveryProvider } from './infrastructure/brave-image-search.discovery';
 import { FandomWikiDiscoveryProvider } from './infrastructure/fandom-wiki.discovery';
+import { MyInstantsAudioDiscoveryProvider } from './infrastructure/myinstants-audio.discovery';
 import { MediaRightsModule } from '../media-rights/media-rights.module';
 import { EnginePricingService } from './domain/engine-pricing.service';
 import { EngineJobAdminService } from './application/engine-job-admin.service';
@@ -334,6 +335,16 @@ import {
       inject: [ConfigService],
       useFactory: (config: ConfigService): FandomWikiDiscoveryProvider =>
         new FandomWikiDiscoveryProvider({
+          userAgent:
+            config.get<string>(ENGINE_MEDIA_DISCOVERY_USER_AGENT)?.trim() ||
+            undefined,
+        }),
+    },
+    {
+      provide: MyInstantsAudioDiscoveryProvider,
+      inject: [ConfigService],
+      useFactory: (config: ConfigService): MyInstantsAudioDiscoveryProvider =>
+        new MyInstantsAudioDiscoveryProvider({
           userAgent:
             config.get<string>(ENGINE_MEDIA_DISCOVERY_USER_AGENT)?.trim() ||
             undefined,

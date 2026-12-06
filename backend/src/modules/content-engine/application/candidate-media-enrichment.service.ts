@@ -29,6 +29,10 @@ import {
   FandomAudioFile,
   FandomWikiDiscoveryProvider,
 } from '../infrastructure/fandom-wiki.discovery';
+import {
+  MYINSTANTS_AUDIO_PROVIDER,
+  MyInstantsAudioDiscoveryProvider,
+} from '../infrastructure/myinstants-audio.discovery';
 import { MediaDiscoveryService } from './media-discovery.service';
 import {
   MEDIA_LIBRARY_PROVIDER,
@@ -104,11 +108,16 @@ export class CandidateMediaEnrichmentService {
     @Optional() private readonly visual?: MediaVisualCheckService,
     @Optional() private readonly library?: MediaLibraryService,
     @Optional() private readonly fandom?: FandomWikiDiscoveryProvider,
+    @Optional() private readonly myInstants?: MyInstantsAudioDiscoveryProvider,
   ) {}
 
   /** False when no discovery provider is switched on. */
   isAvailable(): boolean {
-    return this.discovery.isAvailable() || Boolean(this.fandom);
+    return (
+      this.discovery.isAvailable() ||
+      Boolean(this.fandom) ||
+      Boolean(this.myInstants)
+    );
   }
 
   async enrich(input: MediaEnrichmentInput): Promise<MediaEnrichmentOutcome> {
@@ -559,34 +568,78 @@ export class CandidateMediaEnrichmentService {
     failureReason: string;
   } | null> {
     const intent = audioIntentOf(authoring, slotKey);
-    if (!intent?.fandomWiki || !this.fandom) return null;
-    let files: FandomAudioFile[] = [];
-    try {
-      files = await this.fandom.searchAudioOnWiki(
-        intent.fandomWiki,
-        intent.subject,
-        { limit: AUDIO_SUGGESTION_LIMIT },
-      );
-    } catch (error) {
-      this.logger.warn(
-        `audio search on ${intent.fandomWiki} failed: ${error instanceof Error ? error.message : String(error)}`,
-      );
-      return { suggestions: [], failureReason: 'AUDIO_SEARCH_FAILED' };
+    if (!intent) return null;
+    if (!this.fandom && !this.myInstants) return null;
+
+    let fandomFailed = false;
+    if (intent.fandomWiki && this.fandom) {
+      let files: FandomAudioFile[] = [];
+      try {
+        files = await this.fandom.searchAudioOnWiki(
+          intent.fandomWiki,
+          intent.subject,
+          { limit: AUDIO_SUGGESTION_LIMIT },
+        );
+      } catch (error) {
+        fandomFailed = true;
+        this.logger.warn(
+          `audio search on ${intent.fandomWiki} failed: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+      if (files.length > 0) {
+        return {
+          suggestions: files.map((file) => ({
+            provider: FANDOM_WIKI_PROVIDER,
+            title: file.title,
+            downloadUrl: file.url,
+            pageUrl: file.pageUrl,
+            width: 0,
+            height: 0,
+            licenceNote: `${intent.fandomWiki}.fandom.com`,
+            previewUrl: file.url,
+            mediaType: 'audio' as const,
+            mimetype: file.mimetype,
+          })),
+          failureReason: 'AUDIO_PICK_REQUIRED',
+        };
+      }
     }
+
+    if (this.myInstants) {
+      try {
+        const clips = await this.myInstants.searchAudio(
+          { subject: intent.subject, cue: intent.cue },
+          { limit: AUDIO_SUGGESTION_LIMIT },
+        );
+        if (clips.length > 0) {
+          return {
+            suggestions: clips.map((clip) => ({
+              provider: MYINSTANTS_AUDIO_PROVIDER,
+              title: clip.title,
+              downloadUrl: clip.url,
+              pageUrl: clip.pageUrl,
+              width: 0,
+              height: 0,
+              licenceNote: 'myinstants.com',
+              previewUrl: clip.url,
+              mediaType: 'audio' as const,
+              mimetype: clip.mimetype,
+            })),
+            failureReason: 'AUDIO_PICK_REQUIRED',
+          };
+        }
+      } catch (error) {
+        this.logger.warn(
+          `audio search on myinstants failed: ${error instanceof Error ? error.message : String(error)}`,
+        );
+        return { suggestions: [], failureReason: 'AUDIO_SEARCH_FAILED' };
+      }
+    }
+
+    if (!intent.fandomWiki && !this.myInstants) return null;
     return {
-      suggestions: files.map((file) => ({
-        provider: FANDOM_WIKI_PROVIDER,
-        title: file.title,
-        downloadUrl: file.url,
-        pageUrl: file.pageUrl,
-        width: 0,
-        height: 0,
-        licenceNote: `${intent.fandomWiki}.fandom.com`,
-        previewUrl: file.url,
-        mediaType: 'audio' as const,
-        mimetype: file.mimetype,
-      })),
-      failureReason: files.length ? 'AUDIO_PICK_REQUIRED' : 'AUDIO_NOT_FOUND',
+      suggestions: [],
+      failureReason: fandomFailed ? 'AUDIO_SEARCH_FAILED' : 'AUDIO_NOT_FOUND',
     };
   }
 
