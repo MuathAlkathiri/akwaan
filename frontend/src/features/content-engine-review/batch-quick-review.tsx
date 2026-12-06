@@ -254,6 +254,8 @@ export function BatchQuickReview({
                         <img
                           src={suggestion.previewUrl ?? suggestion.downloadUrl}
                           alt={suggestion.title}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
                           className="h-16 w-full object-cover"
                         />
                       </button>

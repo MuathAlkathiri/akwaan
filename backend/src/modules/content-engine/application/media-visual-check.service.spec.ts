@@ -31,6 +31,7 @@ const build = (
     reply?: unknown;
     fail?: Error & { definitelyNotBilled?: boolean };
     reserveFails?: boolean;
+    downloader?: { fetchImage: jest.Mock };
   } = {},
 ) => {
   const budget = {
@@ -57,12 +58,13 @@ const build = (
       };
     }),
   };
-  const service = new MediaVisualCheckService(
-    budget as never,
-    config(options.values ?? ON) as never,
-    provider as never,
-  );
-  return { service, budget, provider };
+    const service = new MediaVisualCheckService(
+      budget as never,
+      config(options.values ?? ON) as never,
+      provider as never,
+      options.downloader as never,
+    );
+    return { service, budget, provider };
 };
 
 describe('MediaVisualCheckService', () => {
@@ -353,6 +355,47 @@ describe('MediaVisualCheckService', () => {
           }),
         }),
       );
+    });
+
+    it('fetches Referer-blocked Fandom CDN images server-side as inline data URIs for vision', async () => {
+      const fetchImage = jest.fn(async () => ({
+        bytes: Buffer.from([0x89, 0x50, 0x4e, 0x47]),
+        image: { mimetype: 'image/png', format: 'png', width: 800, height: 600 },
+      }));
+      const { service, provider, budget } = build({
+        downloader: { fetchImage },
+      });
+      const result = await service.check({
+        ...request,
+        imageUrl:
+          'https://static.wikia.nocookie.net/naruto/images/1/1f/Minato_Namikaze.PNG/revision/latest?cb=20150924051028',
+      });
+
+      expect(result).toEqual({ status: 'clear' });
+      expect(fetchImage).toHaveBeenCalledTimes(1);
+      expect(budget.reserve).toHaveBeenCalledTimes(1);
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        { images: string[] },
+      ];
+      expect(sent.images[0]).toMatch(/^data:image\/(jpeg|png);base64,/);
+    });
+
+    it('returns unchecked without reserving vision budget when a Fandom CDN inline fetch fails', async () => {
+      const fetchImage = jest.fn(async () => {
+        throw new Error('HTTP_STATUS_NOT_OK');
+      });
+      const { service, provider, budget } = build({
+        downloader: { fetchImage },
+      });
+      const result = await service.check({
+        ...request,
+        imageUrl:
+          'https://static.wikia.nocookie.net/naruto/images/1/1f/Minato_Namikaze.PNG/revision/latest?cb=20150924051028',
+      });
+
+      expect(result).toEqual({ status: 'unchecked' });
+      expect(budget.reserve).not.toHaveBeenCalled();
+      expect(provider.generateText).not.toHaveBeenCalled();
     });
   });
 });

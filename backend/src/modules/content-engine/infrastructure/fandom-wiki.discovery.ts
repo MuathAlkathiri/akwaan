@@ -6,7 +6,6 @@ import { FANDOM_WIKI_SUBDOMAIN_PATTERN } from '../domain/candidate-media-intent'
 import { DiscoveryHttpOptions, discoveryJson } from './discovery-http';
 
 export const FANDOM_WIKI_PROVIDER = 'fandom-wiki';
-const TARGET_THUMB_WIDTH = 1280;
 const ALLOWED_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const BLOCKED_TITLE_PATTERN =
   /(?:stat|hexagon|chart|radar|cosplay|kanji|symbol|logo|cover|volume|chapter|banner|icon|mobile|sprite|chibi|manga|wanted|bounty|poster|live[_ -]?action|netflix)/i;
@@ -85,6 +84,10 @@ export class FandomWikiDiscoveryProvider {
       options.minShortSide ?? MEDIA_DISCOVERY_MIN_SHORT_SIDE;
 
     const url = new URL(`https://${wiki}.fandom.com/api.php`);
+    // Omit `iiurlwidth`: Fandom's on-demand `/scale-to-width-down/1280` URLs
+    // frequently return HTTP 503 from Varnish/Thumblr (staging job
+    // `6b148136a5c86bd1e511d6fa`), whereas the canonical `info.url`
+    // (`/revision/latest?cb=...`) is edge-cached and returns HTTP 200.
     url.search = new URLSearchParams({
       action: 'query',
       generator: 'search',
@@ -93,7 +96,6 @@ export class FandomWikiDiscoveryProvider {
       gsrlimit: String(fetchLimit),
       prop: 'imageinfo',
       iiprop: 'url|size|mime',
-      iiurlwidth: String(TARGET_THUMB_WIDTH),
       format: 'json',
     }).toString();
 
@@ -127,22 +129,8 @@ export class FandomWikiDiscoveryProvider {
       const originalUrl = text(info.url);
       if (!originalUrl || !/^https:\/\//i.test(originalUrl)) continue;
 
-      const thumbUrl = text(info.thumburl);
-      const thumbWidth = positive(info.thumbwidth);
-      const thumbHeight = positive(info.thumbheight);
-      const origWidth = positive(info.width);
-      const origHeight = positive(info.height);
-
-      const useThumb =
-        Boolean(thumbUrl) &&
-        /^https:\/\//i.test(thumbUrl!) &&
-        thumbWidth !== null &&
-        thumbHeight !== null &&
-        Math.min(thumbWidth, thumbHeight) >= minShortSide;
-
-      const downloadUrl = useThumb ? thumbUrl! : originalUrl;
-      const width = useThumb ? thumbWidth! : origWidth;
-      const height = useThumb ? thumbHeight! : origHeight;
+      const width = positive(info.width);
+      const height = positive(info.height);
       if (!width || !height || Math.min(width, height) < minShortSide) continue;
 
       const pageUrl =
@@ -154,7 +142,7 @@ export class FandomWikiDiscoveryProvider {
         rank: found.length,
         matchedPhrase: query,
         title: pageTitle.replace(/^File:/i, ''),
-        downloadUrl,
+        downloadUrl: originalUrl,
         width,
         height,
         originalUrl,
@@ -163,9 +151,7 @@ export class FandomWikiDiscoveryProvider {
         licence: { name: null, url: null, attributionRequired: null },
         author: null,
         credit: `${wiki}.fandom.com`,
-        ...(thumbUrl && /^https:\/\//i.test(thumbUrl)
-          ? { previewUrl: thumbUrl }
-          : {}),
+        previewUrl: originalUrl,
       });
     }
     return found;

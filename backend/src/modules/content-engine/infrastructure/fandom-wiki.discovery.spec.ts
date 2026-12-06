@@ -110,12 +110,17 @@ describe('FandomWikiDiscoveryProvider', () => {
     expect(requestedUrl).toContain('https://naruto.fandom.com/api.php');
     expect(requestedUrl).toContain('gsrnamespace=6');
     expect(requestedUrl).toContain('gsrsearch=Minato+Namikaze');
+    expect(requestedUrl).not.toContain('iiurlwidth=');
     expect(results).toHaveLength(1);
     expect(results[0]).toMatchObject({
       provider: FANDOM_WIKI_PROVIDER,
       title: 'Minato Namikaze.PNG',
-      width: 1280,
-      height: 719,
+      downloadUrl:
+        'https://static.wikia.nocookie.net/naruto/images/1/1f/Minato_Namikaze.PNG',
+      previewUrl:
+        'https://static.wikia.nocookie.net/naruto/images/1/1f/Minato_Namikaze.PNG',
+      width: 1920,
+      height: 1078,
       originalMimetype: 'image/png',
       credit: 'naruto.fandom.com',
     });
@@ -188,8 +193,12 @@ describe('FandomWikiDiscoveryProvider', () => {
     expect(results[0]).toMatchObject({
       provider: FANDOM_WIKI_PROVIDER,
       title: 'Roronoa_Zoro_Anime_Post_Timeskip.png',
-      width: 1280,
-      height: 720,
+      downloadUrl:
+        'https://static.wikia.nocookie.net/onepiece/images/3/33/Roronoa_Zoro_Anime_Post_Timeskip.png',
+      previewUrl:
+        'https://static.wikia.nocookie.net/onepiece/images/3/33/Roronoa_Zoro_Anime_Post_Timeskip.png',
+      width: 1920,
+      height: 1080,
       originalMimetype: 'image/png',
       credit: 'onepiece.fandom.com',
     });
