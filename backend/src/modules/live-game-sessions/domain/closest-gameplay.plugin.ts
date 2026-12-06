@@ -81,6 +81,59 @@ export function closestItemTimerSeconds(
     : CLOSEST_TIMER_SECONDS;
 }
 
+/**
+ * «تقليد الصوت» is played one team at a time, so two people are never
+ * shouting into two phones in the same room. These bound the wait for the
+ * judge once a take is in: the team's clock stops while it is judged, but a
+ * server that dies mid-judgement must not hold the item forever.
+ */
+export const CLOSEST_VOICE_JUDGE_HOLD_SECONDS = 60;
+/** Time handed back to a team whose take the judge could not score. */
+export const CLOSEST_VOICE_RELEASE_MIN_SECONDS = 8;
+
+const VOICE_TURN_KEYS = [
+  'voiceTurnTeamId',
+  'voiceJudgingTeamId',
+  'voiceHeldRemainingMs',
+] as const;
+
+function isVoiceItem(runtime: GameplayModeState): boolean {
+  return (
+    itemsOf(runtime)[Number(runtime.currentItemIndex)]?.slider?.mode ===
+    'voice-mimic'
+  );
+}
+
+/** Who records first and second on this item; alternates item by item. */
+function voiceTurnOrder(runtime: GameplayModeState): [string, string] {
+  const teams = teamsOf(runtime);
+  const first = Number(runtime.currentItemIndex) % 2;
+  return [teams[first], teams[1 - first]];
+}
+
+/** The team whose turn it is to record. */
+export function closestVoiceTurnTeam(runtime: GameplayModeState): string {
+  const teams = teamsOf(runtime);
+  return typeof runtime.voiceTurnTeamId === 'string' &&
+    teams.includes(runtime.voiceTurnTeamId)
+    ? runtime.voiceTurnTeamId
+    : voiceTurnOrder(runtime)[0];
+}
+
+/** The team whose take is with the judge right now, if any. */
+function voiceJudgingTeam(runtime: GameplayModeState): string | null {
+  return typeof runtime.voiceJudgingTeamId === 'string' &&
+    runtime.voiceJudgingTeamId
+    ? runtime.voiceJudgingTeamId
+    : null;
+}
+
+function withoutVoiceTurn(runtime: GameplayModeState): GameplayModeState {
+  const next = { ...runtime };
+  for (const key of VOICE_TURN_KEYS) delete next[key];
+  return next;
+}
+
 function activeItemTimerSeconds(state: GameplayModeState): number {
   try {
     if (typeof state.itemsJson !== 'string') return CLOSEST_TIMER_SECONDS;
@@ -296,6 +349,20 @@ function numericPayload(
   return payload;
 }
 
+function takePayload(payload: GameplayCommandPayload): GameplayCommandPayload {
+  if (
+    Object.keys(payload).some((key) => key !== 'assignmentSequence') ||
+    (payload.assignmentSequence !== undefined &&
+      typeof payload.assignmentSequence !== 'number')
+  ) {
+    throw new LiveSessionDomainError(
+      'INVALID_CLOSEST_COMMAND',
+      'A voice take command carries only the assignment sequence',
+    );
+  }
+  return payload;
+}
+
 function noPayload(payload: GameplayCommandPayload): GameplayCommandPayload {
   if (Object.keys(payload).length) {
     throw new LiveSessionDomainError(
@@ -430,7 +497,11 @@ function resolve(
   // `answersJson` is written one estimate at a time, so its key order is the
   // order the teams locked in. Team ids are never array-index keys, which is
   // what keeps JSON from reordering them.
-  const firstTeamId = Object.keys(answersOf(runtime))[0];
+  // Taking turns, the first voice team always answers first, so arrival
+  // order is not a fair tie-break there: equal voice scores are a tie.
+  const firstTeamId = isVoiceItem(runtime)
+    ? undefined
+    : Object.keys(answersOf(runtime))[0];
   const voiceMeta = voiceMetaOf(runtime);
   const result = gradeClosestItem({
     item: itemsOf(runtime)[Number(runtime.currentItemIndex)],
@@ -454,7 +525,7 @@ function resolve(
   }
   const results = [...resultsOf(runtime), result];
   const next = validateRuntime({
-    ...runtime,
+    ...withoutVoiceTurn(runtime),
     phase: 'revealed',
     resultsJson: JSON.stringify(results),
     answersJson: '{}',
@@ -476,6 +547,84 @@ function resolve(
     },
     effects: [],
   };
+}
+
+/**
+ * A voice turn is over — the team's take is scored, it skipped, or its clock
+ * ran out. The second team now hears the clip again and gets its own window;
+ * after the second team, the item is graded.
+ */
+function endVoiceTurn(
+  context: GameplayPluginContext,
+  runtime: GameplayModeState,
+  reason: 'both-submitted' | 'deadline',
+  roundState: GameplayModeState,
+): GameplayCommandResult {
+  const [first, second] = voiceTurnOrder(runtime);
+  if (closestVoiceTurnTeam(runtime) !== first) {
+    return resolve(
+      context,
+      runtime,
+      Object.keys(answersOf(runtime)).length === 2 ? 'both-submitted' : reason,
+    );
+  }
+  const now = context.now ?? fail('Server command time is missing');
+  const item = itemsOf(runtime)[Number(runtime.currentItemIndex)];
+  const next = validateRuntime({
+    ...withoutVoiceTurn(runtime),
+    voiceTurnTeamId: second,
+    deadlineAt: new Date(
+      now.getTime() + closestItemTimerSeconds(item) * 1000,
+    ).toISOString(),
+  });
+  return {
+    runtimeState: next,
+    roundState,
+    eventType: 'closest-voice-turn-passed',
+    eventPayload: { teamId: second },
+    effects: [],
+  };
+}
+
+/** The submitting participant's team, after the same checks an answer gets. */
+function submitterTeam(
+  context: GameplayPluginContext,
+  runtime: GameplayModeState,
+  payload: GameplayCommandPayload,
+): string {
+  const participantId = context.submitterParticipantId;
+  const assignments = parseTeamActionAssignments(runtime.teamActionJson);
+  const teamId = participantId
+    ? teamsOf(runtime).find(
+        (id) =>
+          assignmentFor(assignments, closestAnswerAction(id))?.participantId ===
+          participantId,
+      )
+    : undefined;
+  if (!participantId || !teamId) {
+    throw new LiveSessionDomainError(
+      'CLOSEST_NOT_ASSIGNED_PARTICIPANT',
+      'Only the assigned answerer may submit for their team',
+    );
+  }
+  assertTeamActionAuthorized(assignments, {
+    ...teamActionStandInWindow(context),
+    action: closestAnswerAction(teamId),
+    participantId,
+    ...(typeof payload.assignmentSequence === 'number'
+      ? { sequence: payload.assignmentSequence }
+      : {}),
+  });
+  return teamId;
+}
+
+function assertVoiceTurn(runtime: GameplayModeState, teamId: string): void {
+  if (closestVoiceTurnTeam(runtime) !== teamId) {
+    throw new LiveSessionDomainError(
+      'CLOSEST_VOICE_NOT_YOUR_TURN',
+      'The other team is recording; wait for your turn',
+    );
+  }
 }
 
 function handle(
@@ -530,6 +679,8 @@ function handle(
         'This team already submitted an estimate',
       );
     }
+    const voiceItem = isVoiceItem(runtime);
+    if (voiceItem) assertVoiceTurn(runtime, teamId);
     const slider = itemsOf(runtime)[Number(runtime.currentItemIndex)].slider;
     const submittedValue = Number(command.payload.value);
     if (
@@ -591,6 +742,9 @@ function handle(
         : {}),
       teamActionJson: serializeTeamActionAssignments(remainingAssignments),
     });
+    if (voiceItem) {
+      return endVoiceTurn(context, submitted, 'both-submitted', command.roundState);
+    }
     if (Object.keys(answers).length === 2) {
       return resolve(context, submitted, 'both-submitted');
     }
@@ -598,6 +752,87 @@ function handle(
       runtimeState: submitted,
       roundState: command.roundState,
       eventType: 'closest-estimate-submitted',
+      eventPayload: { teamId },
+      effects: [],
+    };
+  }
+  if (
+    command.type === 'receive-voice-take' ||
+    command.type === 'release-voice-take'
+  ) {
+    if (runtime.phase !== 'collecting' || !isVoiceItem(runtime)) {
+      throw new LiveSessionDomainError(
+        'MODE_COMMAND_UNAVAILABLE',
+        'No voice take is being collected',
+      );
+    }
+    const teamId = submitterTeam(context, runtime, command.payload);
+    assertVoiceTurn(runtime, teamId);
+    const now = context.now ?? fail('Server command time is missing');
+    const deadline =
+      typeof runtime.deadlineAt === 'string'
+        ? Date.parse(runtime.deadlineAt)
+        : Number.NaN;
+    if (command.type === 'receive-voice-take') {
+      if (answersOf(runtime)[teamId] !== undefined) {
+        throw new LiveSessionDomainError(
+          'CLOSEST_TEAM_ALREADY_SUBMITTED',
+          'This team already submitted an estimate',
+        );
+      }
+      if (voiceJudgingTeam(runtime) !== null) {
+        throw new LiveSessionDomainError(
+          'CLOSEST_VOICE_ALREADY_JUDGING',
+          'This take is already being judged',
+        );
+      }
+      if (!Number.isFinite(deadline) || now.getTime() >= deadline) {
+        throw new LiveSessionDomainError(
+          'MODE_COMMAND_UNAVAILABLE',
+          'The recording window has closed',
+        );
+      }
+      // The take is in on time: the team's clock stops here, not when the
+      // judge answers.
+      return {
+        runtimeState: validateRuntime({
+          ...runtime,
+          voiceJudgingTeamId: teamId,
+          voiceHeldRemainingMs: deadline - now.getTime(),
+          deadlineAt: new Date(
+            now.getTime() + CLOSEST_VOICE_JUDGE_HOLD_SECONDS * 1000,
+          ).toISOString(),
+        }),
+        roundState: command.roundState,
+        eventType: 'closest-voice-take-received',
+        eventPayload: { teamId },
+        effects: [],
+      };
+    }
+    if (voiceJudgingTeam(runtime) !== teamId) {
+      throw new LiveSessionDomainError(
+        'MODE_COMMAND_UNAVAILABLE',
+        'This team has no take being judged',
+      );
+    }
+    // The judge could not score it: hand back the time the team had left.
+    const held = Number(runtime.voiceHeldRemainingMs);
+    const released = { ...runtime };
+    delete released.voiceJudgingTeamId;
+    delete released.voiceHeldRemainingMs;
+    return {
+      runtimeState: validateRuntime({
+        ...released,
+        deadlineAt: new Date(
+          now.getTime() +
+            Math.max(
+              Number.isFinite(held) ? held : 0,
+              CLOSEST_VOICE_RELEASE_MIN_SECONDS * 1000,
+            ),
+        ).toISOString(),
+      }),
+      roundState: command.roundState,
+      eventType: 'closest-voice-take-released',
       eventPayload: { teamId },
       effects: [],
     };
@@ -613,6 +848,9 @@ function handle(
         'MODE_COMMAND_UNAVAILABLE',
         'Closest deadline has not elapsed',
       );
+    }
+    if (isVoiceItem(runtime)) {
+      return endVoiceTurn(context, runtime, 'deadline', command.roundState);
     }
     return resolve(context, runtime, 'deadline');
   }
@@ -641,7 +879,7 @@ function handle(
   const nextIndex = current + 1;
   const nextItem = itemsOf(runtime)[nextIndex];
   const next = validateRuntime({
-    ...runtime,
+    ...withoutVoiceTurn(runtime),
     currentItemIndex: nextIndex,
     phase: 'collecting',
     answersJson: '{}',
@@ -714,8 +952,11 @@ function publicState(
     // together and a reload cannot open it early.
     ...(item.slider?.mode === 'voice-mimic'
       ? {
+          voiceTurnTeamId: revealed ? null : closestVoiceTurnTeam(valid),
+          voiceJudgingTeamId: revealed ? null : voiceJudgingTeam(valid),
           recordOpensAt:
-            typeof valid.deadlineAt === 'string'
+            typeof valid.deadlineAt === 'string' &&
+            voiceJudgingTeam(valid) === null
               ? new Date(
                   new Date(valid.deadlineAt).getTime() -
                     CLOSEST_VOICE_MIMIC_TIMER_SECONDS * 1000,
@@ -817,6 +1058,14 @@ export const CLOSEST_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         authorization: 'connected-player',
         allowedRoundStatuses: ['active'],
         validatePayload: numericPayload,
+      };
+    }
+    if (type === 'receive-voice-take' || type === 'release-voice-take') {
+      return {
+        type,
+        authorization: 'connected-player',
+        allowedRoundStatuses: ['active'],
+        validatePayload: takePayload,
       };
     }
     if (type === 'advance-closest-item') {

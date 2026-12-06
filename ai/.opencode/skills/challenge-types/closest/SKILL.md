@@ -297,6 +297,14 @@ score to `100` wins the item.
   The server opens recording `ceil(clipSeconds) + 1` seconds after the item
   starts (8 s assumed when `clipSeconds` is absent), then the 20 s window runs.
   `clipSeconds` is measured automatically when the clip is uploaded in Admin.
+- **One team at a time:** teams record in turn so two voices never overlap in
+  the room (first team alternates by item index). When the first team's take
+  is scored, it skips, or its time runs out, the clip plays again and the
+  second team gets its own listening window plus 20 s. Equal voice scores are
+  a tie (arrival order is not a tie-break when teams take turns).
+- **Clock stops on send:** the moment a take reaches the server its team's
+  clock stops while it is judged (bounded by a 60 s safety hold). If the judge
+  cannot score it, the team gets its remaining time back and can resend.
 - **Ephemeral recordings & scoring pipeline:** player voice recordings are
   ephemeral (never persisted to long-term storage). The phone sends the take
   as 16 kHz WAV; the server measures its real voice first and scores silence,
