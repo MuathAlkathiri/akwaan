@@ -112,6 +112,9 @@ export const AUDIT_ACTIONS: Record<string, AuditActionInfo> = {
   'ContentEngineAnswerAliasController.create': engine('أضاف إجابة بديلة'),
   'ContentEngineAnswerAliasController.update': engine('عدّل إجابة بديلة'),
   'ContentEngineAnswerAliasController.remove': engine('حذف إجابة بديلة'),
+  'ContentEngineAnswerAliasController.importCharacters': engine(
+    'استورد أسماء شخصيات',
+  ),
 
   // Sales
   'DiscountCodesAdminController.create': sales('أنشأ كود خصم'),
