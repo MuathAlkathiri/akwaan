@@ -75,7 +75,7 @@ facts over volatile specs. Arabic terms must match established usage.
 
 ## Machine-Readable Family Catalog
 
-الكتلة أدناه هي الصورة المهيكلة لعوائل سكوب **السيارات اليابانية (`cars.japanese-cars`)**. أعمدتها الأربعة هي لوح عالم السيارات (§3.1): توقيع العالم «القطعة الدخيلة» (`odd-piece`) مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. في القنبلة يُمنع السؤال المبهم «وش هالسيارة؟» ويجب تحديد المطلوب صراحةً؛ وعائلة «وش البلد المصنّع؟» موقوفة هنا لأن جميع سيارات السكوب يابانية.
+الكتلة أدناه هي الصورة المهيكلة لعوائل سكوب **السيارات اليابانية (`cars.japanese-cars`)**. أعمدتها الأربعة هي لوح عالم السيارات (§3.1): توقيع العالم «القطعة الدخيلة» (`odd-piece`) مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. في القنبلة يُمنع السؤال المبهم «وش هالسيارة؟» ويجب تحديد المطلوب صراحةً؛ ولا توجد هنا عائلة «وش البلد المصنّع؟» لأن كل سيارات السكوب من بلد واحد. والسؤال في كل عائلة قنبلة هو `prompt` الـ variant حرفيًا.
 
 ```akwaan-families
 {
@@ -85,7 +85,7 @@ facts over volatile specs. Arabic terms must match established usage.
     {
       "familyKey": "odd-piece-exterior-swap",
       "name": "القطعة الدخيلة — خارجي",
-      "description": "صورة حقيقية لسيارة يابانية (تويوتا، نيسان، هوندا، مازدا، سوبارو، ميتسوبيشي، لكزس) من الخارج، تم استبدال قطعة فريدة واحدة فيها بقطعة من سيارة أخرى (الشبك، طقم الشمعات، الإسطبات الخلفية، الجناح أو العادم).",
+      "description": "صورة حقيقية لسيارة يابانية (تويوتا، نيسان، هوندا، مازدا، سوبارو، ميتسوبيشي، لكزس) من الخارج، تم استبدال قطعة فريدة واحدة فيها بقطعة من سيارة أخرى (الشبك، طقم الشمعات، الإسطبات الخلفية، الجناح أو العادم). سيارة المتبرّع بالقطعة من نفس السكوب، والقطعة بدون شعار الشركة (ODD_PIECE_ANSWER_LEAK).",
       "playerSolve": "افحص تصميم السيارة اليابانية وحدّد القطعة الخارجية الدخيلة.",
       "modality": "image",
       "evidenceType": "image",
@@ -99,16 +99,19 @@ facts over volatile specs. Arabic terms must match established usage.
       "answerModes": ["odd_piece"],
       "status": "active",
       "variants": [
-        { "key": "front-grille", "name": "الشبك الأمامي", "brief": "استبدال الشبك الأمامي بقطعة من سيارة أخرى" },
+        { "key": "front-grille", "name": "الشبك الأمامي", "brief": "استبدال الشبك الأمامي بقطعة من سيارة أخرى — بدون شعار الشركة على الشبك" },
         { "key": "taillights-pair", "name": "الإسطبات الخلفية", "brief": "استبدال الإسطبات الخلفية الشهيرة (مثل GT-R أو سوبرا) كزوج" },
-        { "key": "rear-wing", "name": "الجناح الخلفي", "brief": "استبدال الجناح الخلفي لسيارة رياضية يابانية" }
+        { "key": "rear-wing", "name": "الجناح الخلفي", "brief": "استبدال الجناح الخلفي لسيارة رياضية يابانية" },
+        { "key": "wheel-rim", "name": "الجنط", "brief": "استبدال الجنوط بجنوط سيارة أخرى من نفس السكوب، وكل الجنوط الظاهرة مستبدلة" },
+        { "key": "exhaust-tips", "name": "مخارج العادم", "brief": "استبدال مخارج العادم بتصميم سيارة أخرى من نفس السكوب" },
+        { "key": "side-mirror", "name": "المراية الجانبية", "brief": "استبدال المراية الجانبية بمراية سيارة أخرى من نفس السكوب" }
       ],
       "capacity": 80
     },
     {
       "familyKey": "odd-piece-interior-swap",
       "name": "القطعة الدخيلة — داخلي",
-      "description": "صورة حقيقية لمقصورة سيارة يابانية من الداخل، تم استبدال قطعة فريدة واحدة فيها بقطعة من مقصورة سيارة أخرى (الدركسون، الشاشة الوسطية، أو عصا القير).",
+      "description": "صورة حقيقية لمقصورة سيارة يابانية من الداخل، تم استبدال قطعة فريدة واحدة فيها بقطعة من مقصورة سيارة أخرى (الدركسون، الشاشة الوسطية، أو عصا القير). سيارة المتبرّع بالقطعة من نفس السكوب، والقطعة بدون شعار الشركة (ODD_PIECE_ANSWER_LEAK).",
       "playerSolve": "قارن تصميم المقصورة وحدّد القطعة الدخيلة داخل الكابينة.",
       "modality": "image",
       "evidenceType": "image",
@@ -122,7 +125,7 @@ facts over volatile specs. Arabic terms must match established usage.
       "answerModes": ["odd_piece"],
       "status": "active",
       "variants": [
-        { "key": "steering-wheel", "name": "الدركسون", "brief": "استبدال عجلة القيادة بدون شعار فاضح" },
+        { "key": "steering-wheel", "name": "الدركسون", "brief": "استبدال عجلة القيادة، وشعار وسط الدركسون مغطى أو خارج اللقطة" },
         { "key": "infotainment-screen", "name": "الشاشة الوسطية", "brief": "استبدال الشاشة الوسطية بنظام من سيارة أخرى" },
         { "key": "gear-selector", "name": "عصا القير", "brief": "استبدال ناقل الحركة الوسطي" }
       ],
@@ -152,7 +155,7 @@ facts over volatile specs. Arabic terms must match established usage.
     },
     {
       "familyKey": "engineering-odd-one",
-      "name": "الدخيل المنطقي",
+      "name": "وش اللي ما يركب مع البقية؟",
       "description": "أربع سيارات يابانية تشترك ثلاث منها في نوع محرك (مثل Rotary أو Boxer أو 2JZ) أو نظام دفع (AWD/RWD/FWD) أو شركة أم، وتختلف واحدة فقط.",
       "playerSolve": "حدد القاسم الميكانيكي المشترك بين ثلاث سيارات يابانية واستبعد الرابعة.",
       "modality": "text",
@@ -175,7 +178,7 @@ facts over volatile specs. Arabic terms must match established usage.
     {
       "familyKey": "moniker-and-heritage",
       "name": "الألقاب والهوية التاريخية",
-      "description": "ربط لقب أو ثقافة JDM شهيرة بالسيارة اليابانية الصحيحة (قودزيلا، التويوتا 86، محرك الروتاري، الراليات).",
+      "description": "ربط لقب أو ثقافة JDM شهيرة بالسيارة اليابانية الصحيحة (قودزيلا، التويوتا 86، محرك الروتاري، الراليات). اللقب أو الشارة لازم تكون لموديل واحد بس؛ لقب يحمله أكثر من موديل (Type R على سيفيك وإنتغرا، نيسمو على أكثر من نيسان) ما يُسأل عنه إلا إذا الخيارات فيها واحد بس من أصحابه.",
       "playerSolve": "اربط اللقب أو الإرث الياباني بالسيارة التي اشتهر بها.",
       "modality": "text",
       "evidenceType": "none",
@@ -218,7 +221,7 @@ facts over volatile specs. Arabic terms must match established usage.
     {
       "familyKey": "bomb-car-brand",
       "name": "وش شركة السيارة؟",
-      "description": "صورة واحدة لسيارة يابانية أو تفصيلة واضحة (شبك، إسطب، مقصورة بدون شعار مقروء)، وصيغة السؤال صريحة دائماً: «وش شركة السيارة؟». الجواب اسم الشركة فقط (تويوتا، نيسان، هوندا، مازدا، سوبارو، ميتسوبيشي، لكزس).",
+      "description": "صورة واحدة لسيارة يابانية أو تفصيلة واضحة (شبك، إسطب، مقصورة بدون شعار مقروء)، وصيغة السؤال صريحة دائماً: «وش شركة السيارة؟». الجواب اسم الشركة فقط (تويوتا، نيسان، هوندا، مازدا، سوبارو، ميتسوبيشي، لكزس). ممنوع يظهر في الصورة شعار الشركة أو اسمها أو اسم الموديل مقروءًا: الجواب يصير مطبوعًا داخل الصورة وترفضه المراجعة البصرية (نفس درس شعار النادي في دوري الأبطال).",
       "playerSolve": "ميّز لغة تصميم الشركة اليابانية واكتب اسم الشركة فقط.",
       "modality": "image",
       "evidenceType": "image",
@@ -232,16 +235,16 @@ facts over volatile specs. Arabic terms must match established usage.
       "answerModes": ["match"],
       "status": "active",
       "variants": [
-        { "key": "full-exterior", "name": "السيارة الكاملة", "brief": "صورة خارجية — السؤال: وش شركة السيارة؟" },
-        { "key": "detail-crop", "name": "بصمة الشبك أو الإضاءة", "brief": "لقطة مقصوصة للشبك أو الإسطب — السؤال: وش شركة السيارة؟" },
-        { "key": "cockpit", "name": "من داخل المقصورة", "brief": "مقصورة بدون شعار — السؤال: وش شركة السيارة؟" }
+        { "key": "full-exterior", "name": "السيارة الكاملة", "brief": "صورة خارجية من زاوية جانبية أو خلفية، ما يظهر فيها شعار الشركة ولا اسمها ولا اسم الموديل", "prompt": "وش شركة السيارة؟" },
+        { "key": "detail-crop", "name": "بصمة الشبك أو الإضاءة", "brief": "لقطة مقصوصة لإسطب أو شمعة أو خط تصميم مميز، والشعار خارج اللقطة", "prompt": "وش شركة السيارة؟" },
+        { "key": "cockpit", "name": "من داخل المقصورة", "brief": "مقصورة بدون شعار — السؤال: وش شركة السيارة؟", "prompt": "وش شركة السيارة؟", "status": "paused", "pausedReason": "صور المقصورة المجلوبة يظهر فيها غالبًا شعار الدركسون في المنتصف؛ تُفتح بعد مراجعة أول دفعة أو برفع صورة يدويًا." }
       ],
       "capacity": 120
     },
     {
       "familyKey": "bomb-badge-division",
       "name": "الشعار أو قسم الأداء",
-      "description": "صورة لشعار شركة يابانية بدون نص أو شعار قسم رياضي (Nismo، TRD، GR، STI، Type R، Ralliart)، بصيغة سؤال صريحة: «هالشعار لأي شركة؟» أو «وش اسم القسم الرياضي؟».",
+      "description": "صورة لشعار شركة سيارات بدون أي نص مكتوب، والسؤال من الـ prompt حرفيًا. الشعار اللي مكتوب فيه اسم الشركة أو القسم ما يصلح، لأن الجواب يصير مطبوعًا في الصورة.",
       "playerSolve": "تعرّف على الشعار أو القسم الرياضي واكتب الاسم المختصر.",
       "modality": "image",
       "evidenceType": "image",
@@ -255,36 +258,15 @@ facts over volatile specs. Arabic terms must match established usage.
       "answerModes": ["match"],
       "status": "active",
       "variants": [
-        { "key": "performance-badge", "name": "قسم الأداء", "brief": "شعار قسم رياضي ياباني — السؤال: وش اسم القسم الرياضي؟" }
+        { "key": "marque-emblem", "name": "شعار الشركة", "brief": "شعار الشركة بدون أي نص مكتوب — الشعار اللي فيه اسم الشركة مكتوب ما يصلح", "prompt": "هالشعار لأي شركة؟" },
+        { "key": "performance-badge", "name": "قسم الأداء", "brief": "شعار قسم رياضي ياباني — السؤال: وش اسم القسم الرياضي؟", "prompt": "وش اسم القسم الرياضي؟", "status": "paused", "pausedReason": "شعارات الأقسام الرياضية في هذا السكوب مكتوب فيها اسم القسم نفسه (مثل AMG وM وRS وNISMO وSTI وType R وN)، فالجواب مطبوع داخل الصورة." }
       ],
       "capacity": 60
     },
     {
-      "familyKey": "bomb-country-of-origin",
-      "name": "وش البلد المصنّع؟",
-      "description": "تحديد البلد المصنّع من صورة السيارة أو الشعار.",
-      "playerSolve": "اذكر بلد منشأ السيارة.",
-      "modality": "image",
-      "evidenceType": "image",
-      "scalability": "LOW",
-      "mechanicFit": {
-        "odd-piece": "DO_NOT_FORCE",
-        "read-your-opponent": "DO_NOT_FORCE",
-        "bomb": "DO_NOT_FORCE",
-        "closest": "DO_NOT_FORCE"
-      },
-      "answerModes": ["match"],
-      "status": "paused",
-      "pausedReason": "جميع سيارات سكوب السيارات اليابانية من اليابان، فتكون الإجابة مكشوفة مسبقاً.",
-      "variants": [
-        { "key": "car-country", "name": "بلد السيارة", "brief": "موقوفة في السكوبات أحادية البلد" }
-      ],
-      "capacity": 10
-    },
-    {
       "familyKey": "bomb-iconic-model",
       "name": "وش موديل السيارة؟",
-      "description": "تُستخدم بجرعة محدودة وفقط للموديلات اليابانية الأيقونية ذات الاسم الواحد الواضح (سوبرا، لاندكروزر، باترول، هايلكس، سيفيك، سيلفيا...) وبصيغة صريحة «وش موديل السيارة؟».",
+      "description": "تُستخدم بجرعة محدودة وفقط للموديلات اليابانية الأيقونية ذات الاسم الواحد الواضح (سوبرا، لاندكروزر، باترول، هايلكس، سيفيك، سيلفيا...) وبصيغة صريحة «وش موديل السيارة؟». شارة الموديل أو اسمه المكتوب على السيارة مقصوصة أو غير مقروءة.",
       "playerSolve": "تعرّف على الموديل الياباني الأيقوني ذي الاسم الواحد الواضح.",
       "modality": "image",
       "evidenceType": "image",
@@ -298,7 +280,7 @@ facts over volatile specs. Arabic terms must match established usage.
       "answerModes": ["match"],
       "status": "active",
       "variants": [
-        { "key": "single-word-icon", "name": "موديل أيقوني واضح", "brief": "صورة موديل ياباني باسم واحد — السؤال: وش موديل السيارة؟" }
+        { "key": "single-word-icon", "name": "موديل أيقوني واضح", "brief": "صورة موديل ياباني باسم واحد — السؤال: وش موديل السيارة؟", "prompt": "وش موديل السيارة؟" }
       ],
       "capacity": 40
     },
@@ -321,7 +303,7 @@ facts over volatile specs. Arabic terms must match established usage.
       "status": "active",
       "variants": [
         { "key": "debut-year", "name": "سنة الإطلاق", "brief": "سنة إطلاق أيقونة يابانية معروفة", "closestSliderMode": "numeric-range" },
-        { "key": "iconic-performance", "name": "رقم أداء أيقوني", "brief": "رقم ثابت وموثّق لسيارة يابانية أيقونية", "closestSliderMode": "numeric-range" }
+        { "key": "iconic-performance", "name": "رقم أداء أيقوني", "brief": "رقم ثابت وموثّق لسيارة يابانية أيقونية", "closestSliderMode": "numeric-range", "status": "paused", "pausedReason": "أرقام القوة والأداء من الـ Weak territories في هذا السكوب (horsepower by model year)." }
       ],
       "capacity": 80
     },
@@ -343,13 +325,12 @@ facts over volatile specs. Arabic terms must match established usage.
       "answerModes": ["closest"],
       "status": "active",
       "variants": [
-        { "key": "timeline-anchors", "name": "خط زمني بين سيارتين", "brief": "موضع إطلاق موديل ياباني بين مرساتين زمنيتين", "closestSliderMode": "between-anchors" },
-        { "key": "scale-anchors", "name": "مقارنة بين مرجعين", "brief": "موضع قوة أو سرعة سيارة يابانية بين مرجعين معروفين", "closestSliderMode": "between-anchors" }
+        { "key": "timeline-anchors", "name": "خط زمني بين سيارتين", "brief": "موضع إطلاق موديل ياباني بين مرساتين زمنيتين — حدث غير سنة إطلاق الموديل الأول (جيل جديد، فوز سباق، استحواذ، رقم قياسي)، حتى لا يكرر «سنة الإطلاق» في الأقرب عدديًا", "closestSliderMode": "between-anchors" }
       ],
       "capacity": 80
     },
     {
-      "familyKey": "car-colour-recall",
+      "familyKey": "character-colour-recall",
       "name": "تذكّر اللون",
       "description": "تُعرض صورة حقيقية لسيارة يابانية بلونها الأيقوني المشبّع (أزرق سوبارو World Rally Blue، أزرق R34 Bayside Blue، أحمر مازدا Soul Red، أصفر هوندا Phoenix Yellow) لمدة 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة اللون 0..360°.",
       "playerSolve": "ثبّت درجة لون هيكل السيارة خلال 3 ثوانٍ ثم اختر أقرب درجة على دائرة الألوان.",
