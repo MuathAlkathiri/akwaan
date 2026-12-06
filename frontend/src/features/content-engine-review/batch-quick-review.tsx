@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { hueColour } from "@/features/live-game-session/closest-colour";
 import { getMediaUrl } from "@/lib/api/media-url";
 import * as api from "./api";
 import { audioClipToWav } from "./audio-clip-to-wav";
@@ -52,6 +53,19 @@ const isAudioSlot = (slot: CandidateMediaSlot | undefined): boolean =>
         /\.(wav|mp3|ogg)(\?|$)/i.test(slot.asset?.url ?? "")),
   );
 
+type ClosestSliderMeta = { mode?: string };
+
+const closestSliderOf = (candidate: ReviewCandidate): ClosestSliderMeta | undefined =>
+  (candidate.draft?.mechanicPayload as { closestSlider?: ClosestSliderMeta } | undefined)
+    ?.closestSlider;
+
+/** «تذكّر اللون»: the answer is a hue, shown beside it as the colour played. */
+const colourHueOf = (candidate: ReviewCandidate): number | null =>
+  closestSliderOf(candidate)?.mode === "colour-hue" &&
+  typeof candidate.draft?.answerPayload?.correctValue === "number"
+    ? candidate.draft.answerPayload.correctValue
+    : null;
+
 function answerOf(candidate: ReviewCandidate): string {
   const payload = candidate.draft?.answerPayload;
   if (!payload) return "—";
@@ -60,6 +74,9 @@ function answerOf(candidate: ReviewCandidate): string {
     const right = payload.options.find((option) => option.id === payload.correctOptionId);
     return right?.label?.ar ?? "—";
   }
+  // The swatch beside it is the answer; the degrees are for the reviewer.
+  const hue = colourHueOf(candidate);
+  if (hue !== null) return `تذكّر اللون · ${hue}°`;
   if (typeof payload.correctValue === "number") return String(payload.correctValue);
   return "—";
 }
@@ -347,8 +364,18 @@ export function BatchQuickReview({
                 </p>
               )}
               <p className="font-semibold leading-heading">{candidate.draft?.prompt?.ar ?? "—"}</p>
-              <p className="rounded bg-muted px-2 py-1 text-small" data-testid="batch-card-answer">
-                {answerOf(candidate)}
+              <p className="flex items-center gap-2 rounded bg-muted px-2 py-1 text-small" data-testid="batch-card-answer">
+                {colourHueOf(candidate) !== null && (
+                  // Drawn exactly as the game draws the answer (hueColour), so
+                  // the reviewer compares the picture with the colour played.
+                  <span
+                    aria-hidden
+                    data-testid="batch-card-colour"
+                    className="inline-block h-6 w-12 shrink-0 rounded border border-black/20"
+                    style={{ backgroundColor: hueColour(colourHueOf(candidate)!) }}
+                  />
+                )}
+                <span>{answerOf(candidate)}</span>
               </p>
               {!eligible && !isRejected && picture && reasons.length > 0 && (
                 <p className="text-caption text-brand-bronze">{reasons[0]}</p>
