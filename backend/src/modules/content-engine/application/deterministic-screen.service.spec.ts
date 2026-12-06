@@ -1902,6 +1902,78 @@ describe('DeterministicScreenService — Content Engine V2 Slice 2C Deduplicatio
       expect(res2.findings.some((f) => f.code.includes('OVERLAP'))).toBe(false);
     });
 
+    it('does not call a question a repeat when an unapproved one only shares its answer (D-007)', () => {
+      // Staging batch 6b15ab57 (2026-12-06): an RYO ultimate question was
+      // labelled «مكرر» against an old, undecided Bomb picture of the hero.
+      service.registerHistoricalRecords([
+        {
+          id: 'settled-cap-picture',
+          sourceType: 'SETTLED_CANDIDATE',
+          scopeKey: 'marvel-rivals',
+          draft: {
+            prompt: { ar: 'من هذه الشخصية؟' },
+            answerPayload: {
+              mode: 'match',
+              acceptedAnswers: ['Captain America', 'كابتن أمريكا'],
+            },
+          },
+        },
+      ]);
+      const candidate = {
+        prompt: { ar: 'مين البطل اللي ألتمته يرمي درع دائري يرتد بين الأعداء؟' },
+        answerPayload: {
+          mode: 'multiple_choice',
+          options: [
+            { id: 'a', label: { ar: 'Captain America' } },
+            { id: 'b', label: { ar: 'Hulk' } },
+            { id: 'c', label: { ar: 'Magneto' } },
+            { id: 'd', label: { ar: 'Groot' } },
+          ],
+          correctOptionId: 'a',
+        },
+      };
+      const res = service.screen(candidate, null, {
+        scopeKey: 'marvel-rivals',
+      });
+      expect(res.passed).toBe(true);
+      expect(
+        res.findings.filter((f) => f.code === 'REPEAT_OF_UNAPPROVED_CANDIDATE'),
+      ).toEqual([]);
+    });
+
+    it('still calls the same question asked again a repeat of an unapproved one', () => {
+      const draft = {
+        prompt: { ar: 'ما هي عاصمة ألمانيا؟' },
+        answerPayload: {
+          mode: 'multiple_choice',
+          options: [
+            { id: '1', label: { ar: 'برلين' } },
+            { id: '2', label: { ar: 'ميونيخ' } },
+            { id: '3', label: { ar: 'هامبورغ' } },
+            { id: '4', label: { ar: 'فرانكفورت' } },
+          ],
+          correctOptionId: '1',
+        },
+      };
+      service.registerHistoricalRecords([
+        {
+          id: 'settled-germany',
+          sourceType: 'SETTLED_CANDIDATE',
+          scopeKey: 'capitals',
+          draft,
+        },
+      ]);
+      const res = service.screen(
+        { ...draft, prompt: { ar: 'ما عاصمة ألمانيا؟' } },
+        null,
+        { scopeKey: 'capitals' },
+      );
+      expect(res.passed).toBe(true);
+      expect(
+        res.findings.some((f) => f.code === 'REPEAT_OF_UNAPPROVED_CANDIDATE'),
+      ).toBe(true);
+    });
+
     it('blocks identical factual task even when distractors vary (DUPLICATE_HISTORICAL_CONTENT)', () => {
       service.registerHistoricalRecords([
         {
