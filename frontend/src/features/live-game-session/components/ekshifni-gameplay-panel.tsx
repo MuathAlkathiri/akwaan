@@ -475,7 +475,7 @@ export function EkshifniGameplayPanel({
       {view.phase === "completed" ? (
         recap
       ) : (
-        <div className="grid min-h-0 flex-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="grid min-h-0 flex-1 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
           {/* The shared board is the hero. A phone renders no picture at all —
               the server sends it none. */}
           <main

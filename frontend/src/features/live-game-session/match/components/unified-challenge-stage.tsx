@@ -13,7 +13,12 @@ import { QuestionBackdrop } from "./question-backdrop";
 import { localizeMatchError } from "../errors/match-errors";
 import type { MatchActor } from "../types";
 
-const SELF_FRAMED_MODES: ReadonlySet<string> = new Set([
+/**
+ * Challenges that draw the approved context strip themselves, each with its own
+ * turn chip in its own panel. The Match-wide «دور …» band would only say it
+ * twice, a whole row higher up, on a screen that needs that row back.
+ */
+export const SELF_FRAMED_MODES: ReadonlySet<string> = new Set([
   "marhala",
   "moving-xo",
   "top-5",

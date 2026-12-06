@@ -350,7 +350,7 @@ export function FirstNoteGameplayPanel({
         {recap}
 
         {view.phase !== "preparing" && view.phase !== "completed" && (
-          <div className="grid min-h-0 flex-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
+          <div className="grid min-h-0 flex-1 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
             <main
               className={cn(
                 "flex min-h-[420px] flex-col items-center justify-center gap-4 rounded-[28px] bg-brand-paper px-[34px] py-7 text-center shadow-[7px_8px_0_hsl(var(--brand-navy))]",
