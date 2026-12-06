@@ -55,6 +55,7 @@ export const AUDIT_ACTIONS: Record<string, AuditActionInfo> = {
     DELETION,
   ),
   'ContentItemsController.uploadAsset': content('رفع صورة'),
+  'ContentItemsController.uploadAudio': content('رفع مقطع صوتي'),
   'ContentItemsController.create': content('أضاف سؤال'),
   'ContentItemsController.update': content('عدّل سؤال'),
   'ContentItemsController.permanentDelete': content(
