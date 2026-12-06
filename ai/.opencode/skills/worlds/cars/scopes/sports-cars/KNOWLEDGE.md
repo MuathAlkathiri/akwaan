@@ -1,55 +1,42 @@
-# Scope Knowledge Profile: supercars
+# Scope Knowledge Profile: sports-cars
 
 ## Identity / Boundaries
-Defines exactly what belongs in supercars and what crosses into other scopes.
+Defines exactly what belongs in sports-cars and what crosses into other scopes.
 
 ## Experience-Native Knowledge
-What fans of supercars know from playing/watching, not from reading wikis.
+What fans of sports-cars know from playing/watching, not from reading wikis.
 
 ## Strong Content Territories
-Strong: Engine sounds, distinct taillight signatures, iconic hypercar silhouettes.
+Strong: Engine sounds, distinct taillight signatures, iconic sports-car and hypercar silhouettes, door styles.
 
 ## Weak / Boring Territories
 Weak: Exact 0-60 fractions of a second, generic trim levels.
 
 ## Evidence Opportunities
-Where to find the best IMAGE / AUDIO / TEXT for supercars.
+Where to find the best IMAGE / AUDIO / TEXT for sports-cars.
 
 ## Terminology / Aliases
-Canonical names and acceptable variants for supercars.
+Canonical names and acceptable variants for sports-cars.
 
 ## Ambiguity Traps
-Common pitfalls (e.g., remakes, reboots, localized names) specific to supercars.
+Common pitfalls (e.g., remakes, reboots, localized names) specific to sports-cars.
 
 ## Scope-Specific Taste
-Questions must feel like a satisfying supercars moment.
+Questions must feel like a satisfying sports-cars moment.
 
-### Legacy Taxonomy Data:
-# Scope: Supercars
-
-- `scopeId`: `cars.supercars`
-- `worldId`: `cars`
-- Boundary: Supercars and hypercars — iconic models, engines, top speeds,
-  power, design identity, doors, technologies, limited production, flagships.
-- Included: Ferrari, Lamborghini, McLaren, Bugatti, Pagani, Koenigsegg, and
-  additional major supercar/hypercar makers where appropriate.
-- Excluded: volatile resale/auction/market prices, unofficial top-speed claims,
-  speculative performance figures, disputed measurements.
-- `excludedChallengeTypeIds`: []
-- Pattern exclusions: none.
-- Safety: when sources disagree materially, avoid the item. Define exact model
-  and variant for all specs. Use historically fixed production counts only.
-
-# Supercars Knowledge
+# Sports Cars Knowledge
 
 ## Identity and Vocabulary
 
-Durable sets include supercar makers, iconic models, engines, and design
-identity.
+Durable sets include sports-car, supercar and hypercar makers, iconic models,
+engines, and design identity. Arabic display name: «سيارات رياضية».
 
 ## Safe Entity Sets
 
-- Manufacturers: Ferrari, Lamborghini, McLaren, Bugatti, Pagani, Koenigsegg.
+- Manufacturers: Ferrari, Lamborghini, McLaren, Bugatti, Pagani, Koenigsegg,
+  Aston Martin, Lotus.
+- Sports flagships of mainstream makers (as sports cars only): Porsche 911,
+  Nissan GT-R, Chevrolet Corvette, Ford GT, Honda NSX, Toyota Supra.
 - Iconic models: Ferrari F40, LaFerrari, 488, F8, SF90; Lamborghini Aventador,
   Huracán, Countach, Miura; McLaren P1, F1, 720S; Bugatti Veyron, Chiron;
   Pagani Zonda, Huayra; Koenigsegg Agera, Jesko, CCX.
@@ -72,18 +59,18 @@ exact variant for power/displacement. Arabic terms must match established usage.
 
 ## Machine-Readable Family Catalog
 
-الكتلة أدناه هي الصورة المهيكلة لعوائل سكوب **السوبركارز (`cars.supercars`)**. أعمدتها الأربعة هي لوح عالم السيارات (§3.1): توقيع العالم «القطعة الدخيلة» (`odd-piece`) مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. في القنبلة يُمنع السؤال المبهم «وش هالسيارة؟» ويجب تحديد المطلوب صراحةً (الشركة / البلد المصنّع / الموديل).
+الكتلة أدناه هي الصورة المهيكلة لعوائل سكوب **السيارات الرياضية (`cars.sports-cars`)**. أعمدتها الأربعة هي لوح عالم السيارات (§3.1): توقيع العالم «القطعة الدخيلة» (`odd-piece`) مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. في القنبلة يُمنع السؤال المبهم «وش هالسيارة؟» ويجب تحديد المطلوب صراحةً (الشركة / البلد المصنّع / الموديل).
 
 ```akwaan-families
 {
   "version": 1,
-  "scope": "cars.supercars",
+  "scope": "cars.sports-cars",
   "families": [
     {
       "familyKey": "odd-piece-exterior-swap",
       "name": "القطعة الدخيلة — خارجي",
-      "description": "صورة حقيقية لسيارة سوبركار أو هايبركار (فيراري، لامبورغيني، ماكلارين، بوقاتي، باغاني، كوينيجسيج) من الخارج، تم استبدال قطعة فريدة واحدة فيها بقطعة من سيارة أخرى (الشبك، طقم الشمعات، الإسطبات الخلفية، الدفيوزر أو الجناح).",
-      "playerSolve": "افحص الخطوط التصميمية للسوبركار وحدّد القطعة الخارجية الدخيلة.",
+      "description": "صورة حقيقية لسيارة رياضية أو سوبركار أو هايبركار (فيراري، لامبورغيني، بورش، ماكلارين، بوقاتي، أستون مارتن، باغاني، كوينيجسيج) من الخارج، تم استبدال قطعة فريدة واحدة فيها بقطعة من سيارة أخرى.",
+      "playerSolve": "افحص الخطوط التصميمية للسيارة الرياضية وحدّد القطعة الخارجية الدخيلة.",
       "modality": "image",
       "evidenceType": "image",
       "scalability": "HIGH",
@@ -96,7 +83,7 @@ exact variant for power/displacement. Arabic terms must match established usage.
       "answerModes": ["odd_piece"],
       "status": "active",
       "variants": [
-        { "key": "front-grille", "name": "الشبك أو الصدام الأمامي", "brief": "استبدال فتحة التهوية أو الشبك الأمامي بقطعة من سوبركار أخرى" },
+        { "key": "front-grille", "name": "الشبك أو الصدام الأمامي", "brief": "استبدال فتحة التهوية أو الشبك الأمامي بقطعة من سيارة رياضية أخرى" },
         { "key": "taillights-pair", "name": "الإسطبات الخلفية", "brief": "استبدال الإسطبات الخلفية الأيقونية كزوج" },
         { "key": "rear-diffuser", "name": "الدفيوزر أو العادم", "brief": "استبدال العادم الوسطي أو الدفيوزر الخلفي" }
       ],
@@ -105,8 +92,8 @@ exact variant for power/displacement. Arabic terms must match established usage.
     {
       "familyKey": "odd-piece-interior-swap",
       "name": "القطعة الدخيلة — داخلي",
-      "description": "صورة حقيقية لمقصورة سوبركار من الداخل، تم استبدال قطعة فريدة واحدة فيها بقطعة من مقصورة سيارة أخرى (الدركسون، الشاشة الوسطية، أو عصا/أزرار القير).",
-      "playerSolve": "قارن تصميم كابينة السوبركار وحدّد القطعة الدخيلة.",
+      "description": "صورة حقيقية لمقصورة سيارة رياضية أو سوبركار من الداخل، تم استبدال قطعة فريدة واحدة فيها بقطعة من مقصورة سيارة أخرى (الدركسون، الشاشة الوسطية، أو الكونسول).",
+      "playerSolve": "قارن تصميم المقصورة الرياضية وحدّد القطعة الدخيلة.",
       "modality": "image",
       "evidenceType": "image",
       "scalability": "HIGH",
@@ -127,8 +114,8 @@ exact variant for power/displacement. Arabic terms must match established usage.
     {
       "familyKey": "automotive-timeline",
       "name": "الأقدم أم الأحدث",
-      "description": "مقارنة زمنية بين أربع سوبركارز أو هايبركارز أيقونية (F40، ميورا، ماكلارين F1، فايرون، لافيراري، أفنتادور): أيها صدر أولاً أو جاء بعد الآخر.",
-      "playerSolve": "رتّب أساطير السوبركارز ذهنياً حسب حقبتها الزمنية.",
+      "description": "مقارنة زمنية بين أربع سيارات رياضية أو سوبركارز أيقونية (F40، ميورا، ماكلارين F1، فايرون، لافيراري، أفنتادور، 911 GT3): أيها صدر أولاً أو جاء بعد الآخر.",
+      "playerSolve": "رتّب أساطير السيارات الرياضية ذهنياً حسب حقبتها الزمنية.",
       "modality": "text",
       "evidenceType": "none",
       "scalability": "HIGH",
@@ -141,16 +128,16 @@ exact variant for power/displacement. Arabic terms must match established usage.
       "answerModes": ["multiple_choice"],
       "status": "active",
       "variants": [
-        { "key": "first-debut", "name": "أول ظهور", "brief": "أي سوبركار ظهرت أولاً" },
-        { "key": "hypercar-trinity", "name": "حقب الهايبركار", "brief": "التمييز الزمني بين أجيال الهايبركارز" }
+        { "key": "first-debut", "name": "أول ظهور", "brief": "أي سيارة رياضية أيقونية ظهرت أولاً" },
+        { "key": "hypercar-trinity", "name": "حقب الهايبركار", "brief": "التمييز الزمني بين أجيال السوبركارز والهايبركارز" }
       ],
       "capacity": 100
     },
     {
       "familyKey": "engineering-odd-one",
       "name": "الدخيل المنطقي",
-      "description": "أربع سوبركارز تشترك ثلاث منها في بلد المنشأ أو نوع المحرك (V12 تنفس طبيعي، W16، هايبرد) أو أسلوب فتح الأبواب، وتختلف واحدة فقط.",
-      "playerSolve": "حدد القاسم الهندسي أو الجغرافي المشترك بين ثلاث سوبركارز واستبعد الرابعة.",
+      "description": "أربع سيارات رياضية تشترك ثلاث منها في بلد المنشأ أو نوع المحرك (V12 تنفس طبيعي، W16، هايبرد) أو أسلوب فتح الأبواب، وتختلف واحدة فقط.",
+      "playerSolve": "حدد القاسم الهندسي أو الجغرافي المشترك بين ثلاث سيارات رياضية واستبعد الرابعة.",
       "modality": "text",
       "evidenceType": "none",
       "scalability": "HIGH",
@@ -163,7 +150,7 @@ exact variant for power/displacement. Arabic terms must match established usage.
       "answerModes": ["multiple_choice"],
       "status": "active",
       "variants": [
-        { "key": "country-origin", "name": "بلد المنشأ", "brief": "ثلاث سوبركارز من نفس البلد وواحدة من بلد آخر" },
+        { "key": "country-origin", "name": "بلد المنشأ", "brief": "ثلاث سيارات رياضية من نفس البلد وواحدة من بلد آخر" },
         { "key": "engine-doors", "name": "المحرك أو الأبواب", "brief": "ثلاث تشترك في نوع المحرك أو أسلوب الأبواب وواحدة تختلف" }
       ],
       "capacity": 100
@@ -171,8 +158,8 @@ exact variant for power/displacement. Arabic terms must match established usage.
     {
       "familyKey": "moniker-and-heritage",
       "name": "الألقاب والهوية التاريخية",
-      "description": "ربط إنجاز تاريخي موثّق أو أصل تسمية شهيرة بالسوبركار الصحيحة (مثل تسميات ثيران لامبورغيني، أول سيارة كسرت حاجز 400 كم/س، المقعد الوسطي في ماكلارين F1).",
-      "playerSolve": "اربط الحقيقة التاريخية أو أصل التسمية بالسوبركار الصحيحة.",
+      "description": "ربط إنجاز تاريخي موثّق أو أصل تسمية شهيرة بالسيارة الرياضية الصحيحة (تسميات ثيران لامبورغيني، أول سيارة كسرت 400 كم/س، المقعد الوسطي في ماكلارين F1).",
+      "playerSolve": "اربط الحقيقة التاريخية أو أصل التسمية بالسيارة الصحيحة.",
       "modality": "text",
       "evidenceType": "none",
       "scalability": "HIGH",
@@ -185,15 +172,15 @@ exact variant for power/displacement. Arabic terms must match established usage.
       "answerModes": ["multiple_choice"],
       "status": "active",
       "variants": [
-        { "key": "naming-heritage", "name": "أصل التسمية والإرث", "brief": "حقيقة راسخة وموثّقة عن سوبركار أسطورية" }
+        { "key": "naming-heritage", "name": "أصل التسمية والإرث", "brief": "حقيقة راسخة وموثّقة عن سيارة رياضية أسطورية" }
       ],
       "capacity": 80
     },
     {
       "familyKey": "rival-showdown",
       "name": "صدام الغريمات",
-      "description": "مقارنة مباشرة بين غريمات السوبركارز والهايبركارز (فيراري ضد لامبورغيني ضد ماكلارين، أو بوقاتي ضد كوينيجسيج).",
-      "playerSolve": "قارن بين الغريمات وحدّد السوبركار التي تنفرد بالصفة المطلوبة.",
+      "description": "مقارنة مباشرة بين غريمات السيارات الرياضية والهايبركارز (فيراري ضد لامبورغيني ضد ماكلارين، بوقاتي ضد كوينيجسيج).",
+      "playerSolve": "قارن بين الغريمات وحدّد السيارة التي تنفرد بالصفة المطلوبة.",
       "modality": "text",
       "evidenceType": "none",
       "scalability": "HIGH",
@@ -214,8 +201,8 @@ exact variant for power/displacement. Arabic terms must match established usage.
     {
       "familyKey": "bomb-car-brand",
       "name": "وش شركة السيارة؟",
-      "description": "صورة واحدة لسوبركار أو تفصيلة واضحة (شبك، إسطب، عادم، مقصورة بدون شعار مقروء)، وصيغة السؤال صريحة دائماً: «وش شركة السيارة؟». الجواب اسم الشركة فقط (فيراري، لامبورغيني، ماكلارين، بوقاتي، باغاني، كوينيجسيج).",
-      "playerSolve": "ميّز لغة تصميم السوبركار واكتب اسم الشركة فقط.",
+      "description": "صورة واحدة لسيارة رياضية أو تفصيلة واضحة (شبك، إسطب، عادم، مقصورة بدون شعار مقروء)، وصيغة السؤال صريحة دائماً: «وش شركة السيارة؟». الجواب اسم الشركة فقط (فيراري، لامبورغيني، ماكلارين، بوقاتي، باغاني، كوينيجسيج، أستون مارتن، بورش).",
+      "playerSolve": "ميّز لغة تصميم السيارة الرياضية واكتب اسم الشركة فقط.",
       "modality": "image",
       "evidenceType": "image",
       "scalability": "HIGH",
@@ -236,9 +223,9 @@ exact variant for power/displacement. Arabic terms must match established usage.
     },
     {
       "familyKey": "bomb-badge-division",
-      "name": "الشعار بدون نص",
-      "description": "صورة لشعار شركة سوبركار بدون نص مكتوب، بصيغة سؤال صريحة: «هالشعار لأي شركة؟».",
-      "playerSolve": "ميّز شعار شركة السوبركار واكتب اسمها بسرعة.",
+      "name": "هالشعار لأي شركة؟",
+      "description": "صورة لشعار شركة سيارات رياضية بدون نص مكتوب، بصيغة سؤال صريحة: «هالشعار لأي شركة؟».",
+      "playerSolve": "ميّز شعار الشركة الرياضية واكتب اسمها بسرعة.",
       "modality": "image",
       "evidenceType": "image",
       "scalability": "MEDIUM",
@@ -251,15 +238,15 @@ exact variant for power/displacement. Arabic terms must match established usage.
       "answerModes": ["match"],
       "status": "active",
       "variants": [
-        { "key": "marque-emblem", "name": "شعار الشركة", "brief": "شعار شركة سوبركار بدون نص — السؤال: هالشعار لأي شركة؟" }
+        { "key": "marque-emblem", "name": "شعار الشركة", "brief": "شعار شركة رياضية بدون نص — السؤال: هالشعار لأي شركة؟" }
       ],
-      "capacity": 40
+      "capacity": 45
     },
     {
       "familyKey": "bomb-country-of-origin",
       "name": "وش البلد المصنّع؟",
-      "description": "صورة سوبركار أو شعار، بصيغة سؤال صريحة: «وش البلد المصنّع لهالسيارة؟». الجواب اسم الدولة فقط (إيطاليا، بريطانيا، فرنسا، السويد، ألمانيا، أمريكا).",
-      "playerSolve": "اربط السوبركار ببلدها الأصلي واكتب اسم الدولة.",
+      "description": "صورة سيارة رياضية أو شعار، بصيغة سؤال صريحة: «وش البلد المصنّع لهالسيارة؟». الجواب اسم الدولة فقط (إيطاليا، بريطانيا، فرنسا، السويد، ألمانيا، أمريكا، اليابان).",
+      "playerSolve": "اربط السيارة الرياضية ببلدها الأصلي واكتب اسم الدولة.",
       "modality": "image",
       "evidenceType": "image",
       "scalability": "HIGH",
@@ -272,15 +259,15 @@ exact variant for power/displacement. Arabic terms must match established usage.
       "answerModes": ["match"],
       "status": "active",
       "variants": [
-        { "key": "car-country", "name": "بلد السوبركار", "brief": "صورة سوبركار — السؤال: وش البلد المصنّع لهالسيارة؟" }
+        { "key": "car-country", "name": "بلد السيارة الرياضية", "brief": "صورة سيارة رياضية — السؤال: وش البلد المصنّع لهالسيارة؟" }
       ],
       "capacity": 80
     },
     {
       "familyKey": "bomb-iconic-model",
       "name": "وش موديل السيارة؟",
-      "description": "تُستخدم بجرعة محدودة وفقط لموديلات السوبركارز ذات الاسم الواحد الواضح (شيرون، فايرون، أفنتادور، هوراكان، أوروس، زوندا، جيسكو...) وبصيغة صريحة «وش موديل السيارة؟» وممنوع الأكواد الرقمية المربكة.",
-      "playerSolve": "تعرّف على موديل السوبركار الأيقوني ذي الاسم الواحد الواضح.",
+      "description": "تُستخدم بجرعة محدودة وفقط لموديلات السيارات الرياضية ذات الاسم الواحد الواضح (شيرون، فايرون، أفنتادور، هوراكان، أوروس، زوندا، جيسكو...) وبصيغة صريحة «وش موديل السيارة؟» وممنوع الأكواد الرقمية المربكة.",
+      "playerSolve": "تعرّف على موديل السيارة الرياضية الأيقوني ذي الاسم الواحد الواضح.",
       "modality": "image",
       "evidenceType": "image",
       "scalability": "MEDIUM",
@@ -293,14 +280,14 @@ exact variant for power/displacement. Arabic terms must match established usage.
       "answerModes": ["match"],
       "status": "active",
       "variants": [
-        { "key": "single-word-icon", "name": "موديل أيقوني واضح", "brief": "صورة سوبركار باسم واحد — السؤال: وش موديل السيارة؟" }
+        { "key": "single-word-icon", "name": "موديل أيقوني واضح", "brief": "صورة سيارة رياضية باسم واحد — السؤال: وش موديل السيارة؟" }
       ],
       "capacity": 40
     },
     {
       "familyKey": "numeric-car-estimate",
       "name": "الأقرب رقمياً",
-      "description": "تقدير رقم تاريخي ثابت وموثّق في عالم السوبركارز (سنة إطلاق F40 أو فايرون، عدد الوحدات المحدودة الموثّق تاريخياً، أو سرعة رسمية مسجّلة وموثّقة).",
+      "description": "تقدير رقم تاريخي ثابت وموثّق في عالم السيارات الرياضية (سنة إطلاق F40 أو فايرون، عدد الوحدات المحدودة الموثّق تاريخياً، أو سرعة رسمية مسجّلة وموثّقة).",
       "playerSolve": "قدّر الرقم التاريخي أو الأدائي الأقرب.",
       "modality": "numeric-estimation",
       "evidenceType": "none",
@@ -315,7 +302,7 @@ exact variant for power/displacement. Arabic terms must match established usage.
       "answerModes": ["closest"],
       "status": "active",
       "variants": [
-        { "key": "debut-year", "name": "سنة الإطلاق", "brief": "سنة إطلاق سوبركار أيقونية", "closestSliderMode": "numeric-range" },
+        { "key": "debut-year", "name": "سنة الإطلاق", "brief": "سنة إطلاق سيارة رياضية أيقونية", "closestSliderMode": "numeric-range" },
         { "key": "production-count", "name": "عدد الإنتاج المحدود", "brief": "عدد نسخ إصدار محدود موثّق تاريخياً", "closestSliderMode": "numeric-range" }
       ],
       "capacity": 80
@@ -323,7 +310,7 @@ exact variant for power/displacement. Arabic terms must match established usage.
     {
       "familyKey": "order-position",
       "name": "بين مرجعين",
-      "description": "موضع سوبركار أو رقم قياسي تاريخي بين مرساتين معروفتين بدون أرقام في السؤال.",
+      "description": "موضع سيارة رياضية أو رقم قياسي تاريخي بين مرساتين معروفتين بدون أرقام في السؤال.",
       "playerSolve": "ثبّت المرساتين على طرفي الخط ثم قدّر الموضع الصحيح بينهما.",
       "modality": "position-estimation",
       "evidenceType": "none",
@@ -338,16 +325,16 @@ exact variant for power/displacement. Arabic terms must match established usage.
       "answerModes": ["closest"],
       "status": "active",
       "variants": [
-        { "key": "timeline-anchors", "name": "خط زمني بين سوبركارز", "brief": "موضع إطلاق سوبركار بين مرساتين زمنيتين", "closestSliderMode": "between-anchors" },
-        { "key": "scale-anchors", "name": "مقارنة بين مرجعين", "brief": "موضع سرعة أو قوة سوبركار بين مرجعين معروفين", "closestSliderMode": "between-anchors" }
+        { "key": "timeline-anchors", "name": "خط زمني بين سيارات رياضية", "brief": "موضع إطلاق سيارة رياضية بين مرساتين زمنيتين", "closestSliderMode": "between-anchors" },
+        { "key": "scale-anchors", "name": "مقارنة بين مرجعين", "brief": "موضع سرعة أو قوة سيارة رياضية بين مرجعين معروفين", "closestSliderMode": "between-anchors" }
       ],
       "capacity": 80
     },
     {
       "familyKey": "car-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض صورة حقيقية لسوبركار بلونها الأيقوني المشبّع (أحمر فيراري Rosso Corsa، أصفر/أخضر لامبورغيني، برتقالي ماكلارين Papaya، أزرق بوقاتي) لمدة 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة اللون 0..360°.",
-      "playerSolve": "ثبّت درجة لون هيكل السوبركار خلال 3 ثوانٍ ثم اختر أقرب درجة على دائرة الألوان.",
+      "description": "تُعرض صورة حقيقية لسيارة رياضية بلونها الأيقوني المشبّع (أحمر فيراري Rosso Corsa، أصفر/أخضر لامبورغيني، برتقالي ماكلارين Papaya، أخضر أستون مارتن، أزرق بوقاتي) لمدة 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة اللون 0..360°.",
+      "playerSolve": "ثبّت درجة لون هيكل السيارة خلال 3 ثوانٍ ثم اختر أقرب درجة على دائرة الألوان.",
       "modality": "image",
       "evidenceType": "image",
       "closestSliderMode": "colour-hue",
@@ -361,7 +348,7 @@ exact variant for power/displacement. Arabic terms must match established usage.
       "answerModes": ["closest"],
       "status": "active",
       "variants": [
-        { "key": "iconic-paint", "name": "لون الهيكل الأيقوني", "brief": "لون طلاء سوبركار أيقوني مشبّع (ممنوع الأبيض/الأسود/الرمادي)", "closestSliderMode": "colour-hue" }
+        { "key": "iconic-paint", "name": "لون الهيكل الأيقوني", "brief": "لون طلاء رياضي أيقوني مشبّع (ممنوع الأبيض/الأسود/الرمادي)", "closestSliderMode": "colour-hue" }
       ],
       "capacity": 80
     }
