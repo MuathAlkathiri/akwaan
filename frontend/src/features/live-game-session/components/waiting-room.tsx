@@ -224,6 +224,11 @@ export function WaitingRoom() {
     <section
       dir="rtl"
       data-testid="waiting-room"
+      // Already laid out against the viewport (the QR sizes itself to the
+      // screen's height, the roster scrolls inside its column), so FitStage
+      // may shrink it but must not blow it up: zoomed past 1 its panels were
+      // squeezed until the steps under the QR ran into each other.
+      data-fit-max-zoom="1"
       className="flex min-h-0 flex-1 flex-col gap-5"
     >
       {/* What this room is for, before anybody reads a team: which Worlds, in
@@ -279,7 +284,10 @@ export function WaitingRoom() {
           <h1 className="font-display text-display font-black text-[hsl(var(--brand-navy))]">
             امسحوا الرمز واختاروا فريقكم
           </h1>
-          <div className="flex min-h-0 flex-col items-center gap-[22px]">
+          {/* Never shrinks below its content: squeezed, the steps overflowed
+              onto «مسحة وحدة…» below them where nothing could see it. Too tall
+              now shows as overflow, which FitStage answers by zooming out. */}
+          <div className="flex shrink-0 flex-col items-center gap-[22px]">
             <div
               data-testid="waiting-room-qr"
               data-join-code={access.data?.enabled ? access.data.joinCode : ""}

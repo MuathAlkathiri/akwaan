@@ -121,6 +121,18 @@ describe("FitStage", () => {
     );
   });
 
+  it("never grows a stage past the cap it declares", () => {
+    wideScreen();
+    render(
+      <FitStage>
+        <section data-fit-max-zoom="1">غرفة الانتظار</section>
+      </FitStage>,
+    );
+    // Room to spare, as above — but the waiting room is already laid out
+    // against the viewport, and growing it squeezed its panels.
+    expect(screen.getByTestId("fit-stage").dataset.fitZoom).toBe("1.00");
+  });
+
   it("zooms a tall stage to the largest size that fits, without scrolling", () => {
     wideScreen();
     const layout = layOut(600, 800);
