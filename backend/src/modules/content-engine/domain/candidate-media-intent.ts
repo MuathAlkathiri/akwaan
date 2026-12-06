@@ -154,6 +154,11 @@ export interface CandidateAudioIntent {
   subjectAr?: string;
   cue: string;
   sourceContext: string;
+  /**
+   * The Scope's Fandom wiki, copied from its `pictureSubject`: where the
+   * engine looks for this clip's original file to offer the reviewer.
+   */
+  fandomWiki?: string;
 }
 
 export function audioIntentOf(
@@ -177,6 +182,10 @@ export function audioIntentOf(
     sourceContext,
     ...(typeof intent.subjectAr === 'string' && intent.subjectAr.trim()
       ? { subjectAr: intent.subjectAr.trim() }
+      : {}),
+    ...(typeof intent.fandomWiki === 'string' &&
+    FANDOM_WIKI_SUBDOMAIN_PATTERN.test(intent.fandomWiki.trim().toLowerCase())
+      ? { fandomWiki: intent.fandomWiki.trim().toLowerCase() }
       : {}),
   };
 }

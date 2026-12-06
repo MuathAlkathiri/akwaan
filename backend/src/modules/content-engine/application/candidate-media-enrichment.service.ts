@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import {
+  audioIntentOf,
   CandidateMediaIntent,
   mediaIntentOf,
 } from '../domain/candidate-media-intent';
@@ -23,7 +24,11 @@ import {
   resolveMediaRequirements,
 } from '../domain/media-requirements';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
-import { FandomWikiDiscoveryProvider } from '../infrastructure/fandom-wiki.discovery';
+import {
+  FANDOM_WIKI_PROVIDER,
+  FandomAudioFile,
+  FandomWikiDiscoveryProvider,
+} from '../infrastructure/fandom-wiki.discovery';
 import { MediaDiscoveryService } from './media-discovery.service';
 import {
   MEDIA_LIBRARY_PROVIDER,
@@ -33,6 +38,8 @@ import { MediaVisualCheckService } from './media-visual-check.service';
 
 /** One image attached and up to three more to choose from. */
 export const ENRICHMENT_DISCOVERY_LIMIT = 4;
+/** Wiki clips offered to an audio slot for the reviewer to listen to. */
+const AUDIO_SUGGESTION_LIMIT = 6;
 /** Web results offered when nothing trustworthy was found. One paid request. */
 const WEB_SUGGESTION_LIMIT = 6;
 /** Between download attempts, so a batch is never a burst at one host. */
@@ -133,6 +140,24 @@ export class CandidateMediaEnrichmentService {
       // Only a slot that is still waiting. One that holds an asset, a decision
       // or an acknowledgment belongs to whoever put it there.
       if (!slot || slot.status !== 'planned' || slot.asset?.url) continue;
+      if (requirement.mediaType === 'audio') {
+        const offered = await this.offerAudio(input.authoring, requirement.slotKey);
+        if (!offered) continue;
+        if (
+          slot.failureReason !== offered.failureReason ||
+          JSON.stringify(slot.suggestions ?? []) !==
+            JSON.stringify(offered.suggestions)
+        ) {
+          plan[index] = {
+            ...slot,
+            suggestions: offered.suggestions,
+            failureReason: offered.failureReason,
+          };
+          touched = true;
+        }
+        unresolved.push(requirement.slotKey);
+        continue;
+      }
       if (
         requirement.mediaType !== 'image' ||
         !requirement.acquisition.includes('retrieve')
@@ -505,6 +530,51 @@ export class CandidateMediaEnrichmentService {
       },
       resolved,
       unresolved,
+    };
+  }
+
+  /**
+   * Finds the original clip an audio slot asks for on the Scope's wiki and
+   * offers it (D-130). Nothing is downloaded: Render is refused by Fandom's
+   * CDN, so the reviewer's browser plays the files and sends up the one they
+   * choose. Null when the slot has nothing to look for, leaving it untouched.
+   */
+  private async offerAudio(
+    authoring: unknown,
+    slotKey: string,
+  ): Promise<{
+    suggestions: CandidateMediaSuggestion[];
+    failureReason: string;
+  } | null> {
+    const intent = audioIntentOf(authoring, slotKey);
+    if (!intent?.fandomWiki || !this.fandom) return null;
+    let files: FandomAudioFile[] = [];
+    try {
+      files = await this.fandom.searchAudioOnWiki(
+        intent.fandomWiki,
+        intent.subject,
+        { limit: AUDIO_SUGGESTION_LIMIT },
+      );
+    } catch (error) {
+      this.logger.warn(
+        `audio search on ${intent.fandomWiki} failed: ${error instanceof Error ? error.message : String(error)}`,
+      );
+      return { suggestions: [], failureReason: 'AUDIO_SEARCH_FAILED' };
+    }
+    return {
+      suggestions: files.map((file) => ({
+        provider: FANDOM_WIKI_PROVIDER,
+        title: file.title,
+        downloadUrl: file.url,
+        pageUrl: file.pageUrl,
+        width: 0,
+        height: 0,
+        licenceNote: `${intent.fandomWiki}.fandom.com`,
+        previewUrl: file.url,
+        mediaType: 'audio' as const,
+        mimetype: file.mimetype,
+      })),
+      failureReason: files.length ? 'AUDIO_PICK_REQUIRED' : 'AUDIO_NOT_FOUND',
     };
   }
 
