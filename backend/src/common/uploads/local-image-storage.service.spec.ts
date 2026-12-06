@@ -183,3 +183,74 @@ describe('reading a stored asset back by its url', () => {
     }
   });
 });
+
+describe('LocalImageStorageService audio uploads', () => {
+  const { mkdtempSync, readFileSync } = require('fs') as typeof import('fs');
+  const { tmpdir } = require('os') as typeof import('os');
+  const { join } = require('path') as typeof import('path');
+
+  const clip = {
+    originalname: 'voice.mp3',
+    mimetype: 'audio/mpeg',
+    size: 2048,
+    buffer: Buffer.from('mp3-bytes'),
+  };
+
+  it.each([
+    ['voice.mp3', 'audio/mpeg'],
+    ['voice.m4a', 'audio/x-m4a'],
+    ['voice.m4a', 'audio/mp4'],
+    ['voice.wav', 'audio/wav'],
+    ['voice.ogg', 'audio/ogg'],
+    ['voice.webm', 'audio/webm'],
+  ])('accepts supported audio %s (%s)', (originalname, mimetype) => {
+    const service = new LocalImageStorageService({} as never);
+    expect(() =>
+      service.validateAudio({ ...clip, originalname, mimetype }),
+    ).not.toThrow();
+  });
+
+  it.each([
+    ['voice.flac', 'audio/flac'],
+    ['voice.mp3', 'image/png'],
+    ['voice.png', 'image/png'],
+  ])('rejects %s (%s)', (originalname, mimetype) => {
+    const service = new LocalImageStorageService({} as never);
+    expect(() =>
+      service.validateAudio({ ...clip, originalname, mimetype }),
+    ).toThrow(BadRequestException);
+  });
+
+  it('rejects audio larger than 10MB', () => {
+    const service = new LocalImageStorageService({} as never);
+    expect(() =>
+      service.validateAudio({ ...clip, size: 10 * 1024 * 1024 + 1 }),
+    ).toThrow(BadRequestException);
+  });
+
+  it('stores the clip under /uploads and mirrors it', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'uploads-audio-'));
+    const put = jest.fn(async () => undefined);
+    const service = new LocalImageStorageService(
+      { get: (key: string) => (key === 'UPLOADS_DIR' ? root : undefined) } as never,
+      { enabled: true, put, remove: async () => undefined, publicUrl: () => undefined } as never,
+    );
+    const stored = await service.saveAudio(clip, {
+      directory: ['clips', 'audio'],
+      filenamePrefix: 'content-item-audio',
+    });
+    expect(stored.url).toMatch(
+      /^\/uploads\/clips\/audio\/content-item-audio-.+\.mp3$/,
+    );
+    expect(
+      readFileSync(join(root, 'clips', 'audio', stored.filename)).toString(),
+    ).toBe('mp3-bytes');
+    expect(put).toHaveBeenCalledWith(
+      `clips/audio/${stored.filename}`,
+      clip.buffer,
+      'audio/mpeg',
+    );
+    const readBack = await service.readByUrl(stored.url);
+    expect(readBack?.mimetype).toBe('audio/mpeg');
+  });
+});

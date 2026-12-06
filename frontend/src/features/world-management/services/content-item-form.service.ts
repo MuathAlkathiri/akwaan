@@ -824,6 +824,8 @@ export interface AnswerFormState {
   closestVoiceMaxRecordSeconds: string;
   /** `voice-mimic` only: optional reference transcript when `clipKind === 'speech'`. */
   closestVoiceTargetTranscript: string;
+  /** `voice-mimic` only: measured length of the reference clip, in seconds. */
+  closestVoiceClipSeconds: string;
   /**
    * How the number is read. Explicit, never inferred from magnitude — a count of
    * 1930 and the year 1930 are the same number.
@@ -865,6 +867,7 @@ export function emptyAnswerState(
       CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
     ),
     closestVoiceTargetTranscript: "",
+    closestVoiceClipSeconds: "",
     closestDisplayFormat: "number",
     closestMin: "",
     closestMax: "",
@@ -957,6 +960,7 @@ export function toContentItemForm(item: ContentItem): ContentItemFormValues {
             clipKind?: ClosestVoiceClipKind;
             maxRecordSeconds?: number;
             targetTranscript?: string;
+            clipSeconds?: number;
             unit?: string;
             displayFormat?: "number" | "calendar-year";
             leftAnchor?: string;
@@ -1025,6 +1029,10 @@ export function toContentItemForm(item: ContentItem): ContentItemFormValues {
           ? String(CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS)
           : String(closestSlider.maxRecordSeconds),
       closestVoiceTargetTranscript: closestSlider?.targetTranscript ?? "",
+      closestVoiceClipSeconds:
+        typeof closestSlider?.clipSeconds === "number"
+          ? String(closestSlider.clipSeconds)
+          : "",
       closestMin:
         closestSlider?.min === undefined
           ? closestSlider?.mode === "voice-mimic"
@@ -1456,6 +1464,15 @@ export function buildContentItemPayload(values: ContentItemFormValues) {
                           toNumber(
                             values.answer.closestVoiceMaxRecordSeconds,
                           ) ?? CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
+                        ...((toNumber(values.answer.closestVoiceClipSeconds) ??
+                          0) > 0
+                          ? {
+                              clipSeconds: Math.min(
+                                30,
+                                toNumber(values.answer.closestVoiceClipSeconds)!,
+                              ),
+                            }
+                          : {}),
                         ...(values.answer.closestVoiceClipKind === "speech" &&
                         values.answer.closestVoiceTargetTranscript.trim()
                           ? {

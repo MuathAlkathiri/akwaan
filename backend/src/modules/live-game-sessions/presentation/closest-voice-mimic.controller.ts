@@ -33,7 +33,10 @@ import {
   VOICE_MIMIC_CLIP_MAX_BYTES,
   VoiceMimicClipStore,
 } from '../application/voice-mimic-clip.store';
-import { VoiceMimicJudgeService } from '../application/voice-mimic-judge.service';
+import {
+  VoiceMimicJudgeService,
+  VoiceMimicJudgeUnavailableError,
+} from '../application/voice-mimic-judge.service';
 import {
   CLOSEST_MODE_KEY,
   ClosestRuntimeItem,
@@ -317,15 +320,27 @@ export class ClosestVoiceMimicController {
       };
     }
 
-    const judged = await this.judge.judge({
-      referenceAudioUrl: extractReferenceAudioUrl(currentItem.media),
-      attemptBuffer: decoded.buffer,
-      attemptMimeType: decoded.mimeType,
-      clipKind: currentItem.slider.clipKind ?? 'speech',
-      promptAr: extractPromptAr(currentItem.prompt),
-      targetTranscript: currentItem.slider.targetTranscript,
-      attemptDurationMs: body.durationMs,
-    });
+    let judged;
+    try {
+      judged = await this.judge.judge({
+        referenceAudioUrl: extractReferenceAudioUrl(currentItem.media),
+        attemptBuffer: decoded.buffer,
+        attemptMimeType: decoded.mimeType,
+        clipKind: currentItem.slider.clipKind ?? 'speech',
+        promptAr: extractPromptAr(currentItem.prompt),
+        targetTranscript: currentItem.slider.targetTranscript,
+        attemptDurationMs: body.durationMs,
+      });
+    } catch (error) {
+      // Nothing is recorded: the team keeps its take and can send it again.
+      if (error instanceof VoiceMimicJudgeUnavailableError) {
+        throw new LiveSessionDomainError(
+          'VOICE_MIMIC_JUDGE_UNAVAILABLE',
+          'The voice judge is unavailable right now; send the take again',
+        );
+      }
+      throw error;
+    }
 
     const clipId = this.clips.save({
       sessionId,

@@ -53,6 +53,13 @@ export class WorldContentAssetMutator {
     return this.save(file, 'content-items');
   }
 
+  async uploadContentItemAudio(file: UploadedImageFile) {
+    return this.storage.saveAudio(file, {
+      directory: ['world-content', 'content-items', 'audio'],
+      filenamePrefix: 'content-item-audio',
+    });
+  }
+
   private save(file: UploadedImageFile, kind: WorldContentAssetKind) {
     return this.storage.save(file, {
       directory: ['world-content', kind],

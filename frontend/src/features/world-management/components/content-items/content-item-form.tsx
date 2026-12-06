@@ -39,7 +39,11 @@ import {
 import { offeredToAuthors } from "../../services/world-content-forms";
 import { FormIssueList } from "../shared";
 import { UploadField } from "../shared/upload-field";
-import { uploadContentItemAsset } from "../../api/world-content.api";
+import { AudioUploadField } from "../shared/audio-upload-field";
+import {
+  uploadContentItemAsset,
+  uploadContentItemAudio,
+} from "../../api/world-content.api";
 import { AnswerPayloadFields } from "./answer-payload-fields";
 import { Top5Fields } from "./top5-fields";
 import { RakkibhaFields } from "./rakkibha-fields";
@@ -712,10 +716,41 @@ export function ContentItemForm({
           }}
         />
       )}
+      {values.mediaType === "audio" && (
+        <AudioUploadField
+          label="ملف الصوت"
+          existingUrl={values.mediaUrls.find((url) => url.trim())}
+          disabled={uploading}
+          onUpload={async (file) => {
+            setUploading(true);
+            try {
+              const asset = await uploadContentItemAudio(file);
+              set({ mediaUrls: [asset.url] });
+            } finally {
+              setUploading(false);
+            }
+          }}
+          onClear={() => set({ mediaUrls: [] })}
+          onDuration={(seconds) => {
+            // The game listens to the clip before recording opens; its length
+            // decides how long that is.
+            if (values.answer.closestVoiceClipSeconds !== String(seconds)) {
+              set({
+                answer: {
+                  ...values.answer,
+                  closestVoiceClipSeconds: String(seconds),
+                },
+              });
+            }
+          }}
+        />
+      )}
       {values.mediaType !== "none" && values.mediaType !== "image" && (
         <div>
           <label className="mb-1.5 block text-small font-medium">
-            روابط الوسائط (سطر لكل رابط)
+            {values.mediaType === "audio"
+              ? "أو رابط الصوت (اختياري)"
+              : "روابط الوسائط (سطر لكل رابط)"}
           </label>
           <Textarea
             rows={2}

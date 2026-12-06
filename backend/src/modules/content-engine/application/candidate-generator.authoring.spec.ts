@@ -864,7 +864,7 @@ describe('buildPrompt', () => {
     expect(PROMPT_VERSIONS).toEqual({
       multiple_choice: 'mc-v4',
       closest: 'closest-v6',
-      match: 'combo-v3',
+      match: 'combo-v4',
       // توب ٥ has a version and no schema, which is the point of it: every
       // family of it is composed from a ranked table, the batch is fully
       // composed, and the model is never called. The version exists only so

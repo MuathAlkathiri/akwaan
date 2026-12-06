@@ -210,6 +210,14 @@ export const uploadContentItemAsset = (file: File) => {
   );
 };
 
+export const uploadContentItemAudio = (file: File) => {
+  const form = new FormData();
+  form.append("asset", file);
+  return unwrap<{ url: string; path: string; filename: string }>(
+    apiClient.post("/admin/content-items/upload-audio", form),
+  );
+};
+
 export const updateContentItem = (contentItemId: string, data: Payload) =>
   unwrap<ContentItem>(
     apiClient.patch(`/admin/content-items/${contentItemId}`, data),

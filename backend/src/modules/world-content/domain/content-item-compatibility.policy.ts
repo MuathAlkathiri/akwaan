@@ -38,6 +38,7 @@ import {
 } from './world-content.constants';
 import { issue } from './world-content.errors';
 import { COMBO_STAGES, isComboStage } from './combo-content.policy';
+import { answerKeyPayloadProblems } from './answer-autocomplete.policy';
 import { readBombItem } from './bomb-content.policy';
 import {
   isMarhalaDifficulty,
@@ -66,6 +67,7 @@ import {
   CLOSEST_VOICE_MIMIC_MAX_SCORE,
   CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS,
   CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS,
+  CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS,
   CLOSEST_VALUE_DISPLAY_FORMATS,
   ClosestValueDisplayFormat,
 } from './world-content.types';
@@ -143,6 +145,7 @@ export class ContentItemCompatibilityPolicy {
     blockers.push(...this.validateLaqathaPayload(input.item, referenced));
     blockers.push(...this.validateFirstNotePayload(input.item, referenced));
     blockers.push(...this.validateComboPayload(input.item, referenced));
+    blockers.push(...this.validateAnswerKeyPayload(input.item));
     blockers.push(...this.validateBombItem(input.item, referenced));
     blockers.push(...this.validateMarhalaPayload(input.item, referenced));
     blockers.push(...this.validateOddPiecePayload(input.item, referenced));
@@ -180,6 +183,21 @@ export class ContentItemCompatibilityPolicy {
       ];
     }
     return [];
+  }
+
+  /**
+   * The optional explicit link to the answer library used by answer
+   * autocomplete. Generic: any mechanic's item may carry it, and an item
+   * without it keeps playing exactly as before.
+   */
+  private validateAnswerKeyPayload(item: ContentItemView): WorldContentIssue[] {
+    return answerKeyPayloadProblems(
+      item.mechanicPayload as Record<string, unknown> | undefined,
+    ).map((message) =>
+      issue('ANSWER_KEY_INVALID', message, {
+        contentItemId: item.id,
+      }),
+    );
   }
 
   /**
@@ -1263,6 +1281,20 @@ export class ContentItemCompatibilityPolicy {
           issue(
             'CLOSEST_VOICE_RECORD_SECONDS_INVALID',
             `A voice-mimic maxRecordSeconds must be a whole number of seconds from ${CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS} to ${CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS}`,
+          ),
+        );
+      const clipSeconds = slider.clipSeconds;
+      if (
+        clipSeconds !== undefined &&
+        (typeof clipSeconds !== 'number' ||
+          !Number.isFinite(clipSeconds) ||
+          clipSeconds <= 0 ||
+          clipSeconds > CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS)
+      )
+        issues.push(
+          issue(
+            'CLOSEST_VOICE_CLIP_SECONDS_INVALID',
+            `A voice-mimic clipSeconds must be above 0 and at most ${CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS}`,
           ),
         );
       const hasAudioAsset =

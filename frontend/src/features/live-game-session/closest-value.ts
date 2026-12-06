@@ -19,6 +19,8 @@ export interface ClosestSlider {
   maxRecordSeconds?: number;
   /** `voice-mimic` only: optional phrase hint shown for speech clips. */
   targetTranscript?: string;
+  /** `voice-mimic` only: measured length of the reference clip. */
+  clipSeconds?: number;
 }
 
 /**

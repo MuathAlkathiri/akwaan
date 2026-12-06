@@ -23,6 +23,7 @@ import { toSafeQuestionMedia } from './safe-question-media';
 import {
   CLOSEST_COLOUR_REVEAL_DEFAULT_SECONDS,
   CLOSEST_VOICE_MIMIC_TIMER_SECONDS,
+  closestVoiceMimicListenSeconds,
   ContentItemMedia,
 } from '../../world-content/domain/world-content.types';
 
@@ -64,14 +65,19 @@ export interface ClosestRuntimeItem {
     maxRecordSeconds?: number;
     /** `voice-mimic` only: optional target words/phrase for speech clips. */
     targetTranscript?: string;
+    /** `voice-mimic` only: measured length of the reference clip. */
+    clipSeconds?: number;
   };
 }
 
 export function closestItemTimerSeconds(
   item?: Partial<ClosestRuntimeItem> | null,
 ): number {
+  // A voice question listens to its clip first; the 20 recording seconds
+  // start only once it has played.
   return item?.slider?.mode === 'voice-mimic'
-    ? CLOSEST_VOICE_MIMIC_TIMER_SECONDS
+    ? closestVoiceMimicListenSeconds(item.slider.clipSeconds) +
+        CLOSEST_VOICE_MIMIC_TIMER_SECONDS
     : CLOSEST_TIMER_SECONDS;
 }
 
@@ -699,6 +705,20 @@ function publicState(
                       (item.slider.revealSeconds ??
                         CLOSEST_COLOUR_REVEAL_DEFAULT_SECONDS)) *
                       1000,
+                ).toISOString()
+              : null,
+        }
+      : {}),
+    // «تقليد الصوت»: when recording opens, after the clip has played. Derived
+    // from the same server deadline, so every screen locks and unlocks
+    // together and a reload cannot open it early.
+    ...(item.slider?.mode === 'voice-mimic'
+      ? {
+          recordOpensAt:
+            typeof valid.deadlineAt === 'string'
+              ? new Date(
+                  new Date(valid.deadlineAt).getTime() -
+                    CLOSEST_VOICE_MIMIC_TIMER_SECONDS * 1000,
                 ).toISOString()
               : null,
         }

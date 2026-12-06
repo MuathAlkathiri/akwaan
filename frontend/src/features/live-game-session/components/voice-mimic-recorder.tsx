@@ -19,6 +19,7 @@ import {
   CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS,
 } from "../closest-value";
 import { MobileActionArea } from "../match/components/mobile-action-area";
+import { takeToWav } from "./voice-mimic-wav";
 
 export interface VoiceMimicSubmissionPayload {
   audioBase64?: string;
@@ -33,6 +34,11 @@ export interface VoiceMimicRecorderProps {
   targetTranscript?: string;
   referenceAudioUrl?: string | null;
   remainingMs?: number;
+  /**
+   * ms until recording opens (the room is still hearing the clip); null while
+   * the server has not armed it; 0 or undefined once recording is open.
+   */
+  listeningMs?: number | null;
   disabled?: boolean;
   submitting?: boolean;
   errorMessage?: string | null;
@@ -121,6 +127,7 @@ export function VoiceMimicRecorder({
   targetTranscript,
   referenceAudioUrl,
   remainingMs,
+  listeningMs,
   disabled = false,
   submitting = false,
   errorMessage,
@@ -182,10 +189,12 @@ export function VoiceMimicRecorder({
     setEncoding(true);
     setLocalError(null);
     try {
-      const audioBase64 = await blobToBase64(recorded.blob);
+      // WAV lets the server measure the take's real voice before judging it.
+      const wav = await takeToWav(recorded.blob, maxSeconds);
+      const audioBase64 = await blobToBase64(wav ?? recorded.blob);
       await onSubmitRef.current({
         audioBase64,
-        mimeType: recorded.mimeType,
+        mimeType: wav ? "audio/wav" : recorded.mimeType,
         durationMs: recorded.durationMs,
       });
     } catch {
@@ -197,7 +206,7 @@ export function VoiceMimicRecorder({
         setEncoding(false);
       }
     }
-  }, []);
+  }, [maxSeconds]);
 
   const stopRecording = useCallback(() => {
     clearTimers();
@@ -219,8 +228,10 @@ export function VoiceMimicRecorder({
     }
   }, [clearTimers]);
 
+  const listening = listeningMs === null || (listeningMs ?? 0) > 0;
+
   const startRecording = useCallback(async () => {
-    if (disabled || submitting || encoding) return;
+    if (disabled || submitting || encoding || listening) return;
     if (attemptsUsed >= CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS) return;
 
     if (!isRecordingSupported()) {
@@ -376,6 +387,7 @@ export function VoiceMimicRecorder({
     clearTimers,
     disabled,
     encoding,
+    listening,
     maxMs,
     pauseAudioElement,
     stopRecording,
@@ -534,21 +546,21 @@ export function VoiceMimicRecorder({
     <div
       dir="rtl"
       data-testid="voice-mimic-recorder"
-      className="flex min-h-0 flex-1 flex-col gap-3"
+      className="flex min-h-0 flex-1 flex-col gap-2"
     >
-      <div className="flex flex-1 flex-col items-center justify-center gap-3">
-        {/* Mode hint & attempt badge */}
-        <div className="flex flex-wrap items-center justify-center gap-2">
+      <div className="flex flex-1 flex-col items-center justify-center gap-2.5">
+        {/* One line: what is judged, which take, and the clip again. */}
+        <div className="flex flex-wrap items-center justify-center gap-1.5">
           <span
             data-testid="voice-mimic-clip-kind"
-            className="inline-flex items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 py-1 text-small font-extrabold text-[hsl(var(--brand-navy))]"
+            className="inline-flex items-center gap-1 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-2.5 py-0.5 text-xs font-extrabold text-[hsl(var(--brand-navy))]"
           >
-            <Mic className="size-3.5" aria-hidden />
+            <Mic className="size-3" aria-hidden />
             {clipKindHint}
           </span>
           <span
             data-testid="voice-mimic-attempt-counter"
-            className="inline-flex items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-3 py-1 text-small font-extrabold text-[hsl(var(--brand-navy))]"
+            className="inline-flex items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2.5 py-0.5 text-xs font-extrabold text-[hsl(var(--brand-navy))]"
           >
             محاولة{" "}
             <span className="akwaan-numeral mx-1">{displayAttempt}</span> من{" "}
@@ -556,53 +568,51 @@ export function VoiceMimicRecorder({
               {CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS}
             </span>
           </span>
+          {referenceAudioUrl && (
+            <>
+              <audio
+                ref={referenceAudioRef}
+                src={referenceAudioUrl}
+                preload="auto"
+                onPlay={() => setIsPlayingReference(true)}
+                onPause={() => setIsPlayingReference(false)}
+                onEnded={() => setIsPlayingReference(false)}
+              />
+              <button
+                type="button"
+                disabled={isRecording || busy}
+                onClick={toggleReferenceAudio}
+                data-testid="voice-mimic-reference-replay"
+                className="inline-flex items-center gap-1 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-2.5 py-0.5 text-xs font-extrabold text-[hsl(var(--brand-navy))] transition-colors active:bg-brand-lavender disabled:opacity-50"
+              >
+                {isPlayingReference ? (
+                  <>
+                    <Pause className="size-3" aria-hidden />
+                    إيقاف المقطع
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="size-3" aria-hidden />
+                    اسمع المقطع
+                  </>
+                )}
+              </button>
+            </>
+          )}
         </div>
 
         {/* Optional target transcript for speech clips */}
         {targetTranscript && (
           <div
             data-testid="voice-mimic-transcript"
-            className="w-full rounded-[16px] border-2 border-dashed border-brand-dash bg-white px-4 py-2.5 text-center"
+            className="w-full rounded-[14px] border-2 border-dashed border-brand-dash bg-white px-3 py-1.5 text-center"
           >
             <p className="text-xs font-bold text-brand-slate">
               الجملة المطلوبة
             </p>
-            <p className="mt-0.5 font-display text-body font-extrabold text-[hsl(var(--brand-navy))]">
+            <p className="font-display text-body font-extrabold text-[hsl(var(--brand-navy))]">
               <BidiText>{`«${targetTranscript}»`}</BidiText>
             </p>
-          </div>
-        )}
-
-        {/* Reference clip replay button */}
-        {referenceAudioUrl && (
-          <div className="flex items-center justify-center">
-            <audio
-              ref={referenceAudioRef}
-              src={referenceAudioUrl}
-              preload="auto"
-              onPlay={() => setIsPlayingReference(true)}
-              onPause={() => setIsPlayingReference(false)}
-              onEnded={() => setIsPlayingReference(false)}
-            />
-            <button
-              type="button"
-              disabled={isRecording || busy}
-              onClick={toggleReferenceAudio}
-              data-testid="voice-mimic-reference-replay"
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-4 py-1.5 text-small font-extrabold text-[hsl(var(--brand-navy))] transition-colors active:bg-brand-lavender disabled:opacity-50"
-            >
-              {isPlayingReference ? (
-                <>
-                  <Pause className="size-4" aria-hidden />
-                  إيقاف الصوت المرجعي
-                </>
-              ) : (
-                <>
-                  <Volume2 className="size-4" aria-hidden />
-                  اسمع المقطع المرجعي
-                </>
-              )}
-            </button>
           </div>
         )}
 
@@ -746,17 +756,47 @@ export function VoiceMimicRecorder({
               )}
             </div>
           </div>
+        ) : listening ? (
+          <div
+            role="status"
+            data-testid="voice-mimic-listening"
+            className="flex w-full flex-col items-center gap-2 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-5 py-4 text-center"
+          >
+            <Volume2
+              className="size-8 animate-pulse text-[hsl(var(--brand-navy))]"
+              aria-hidden
+            />
+            <p className="font-display text-body font-extrabold text-[hsl(var(--brand-navy))]">
+              اسمع المقطع زين…
+            </p>
+            <p className="text-small font-bold text-brand-slate">
+              التسجيل يفتح بعد{" "}
+              <span className="akwaan-numeral">
+                {Math.max(1, Math.ceil((listeningMs ?? 0) / 1000))}
+              </span>{" "}
+              ث
+            </p>
+            <button
+              type="button"
+              disabled={disabled}
+              onClick={handleSkipClick}
+              data-testid="voice-mimic-skip"
+              className="text-xs font-bold text-brand-slate underline underline-offset-4 disabled:opacity-50"
+            >
+              تخطي (0%)
+            </button>
+          </div>
         ) : (
-          <div className="flex flex-col items-center gap-3">
+          <div className="flex flex-col items-center gap-2">
             <button
               type="button"
               disabled={disabled}
               onClick={() => void startRecording()}
               data-testid="voice-mimic-record-button"
               aria-label="ابدأ التسجيل"
-              className="grid size-24 place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_3px_0_hsl(var(--brand-navy))] disabled:cursor-not-allowed disabled:opacity-55"
+              className="grid size-20 place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_3px_0_hsl(var(--brand-navy))] disabled:cursor-not-allowed disabled:opacity-55"
             >
-              <Mic className="size-10" aria-hidden />
+              <Mic className="size-9" aria-hidden />
             </button>
             <p className="font-display text-body font-extrabold text-[hsl(var(--brand-navy))]">
               اضغط وسجّل تقليدك (حتى{" "}

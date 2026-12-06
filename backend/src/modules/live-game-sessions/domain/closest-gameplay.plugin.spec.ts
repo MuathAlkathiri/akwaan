@@ -611,10 +611,40 @@ describe('Closest gameplay', () => {
       };
     };
 
-    it('uses a 20-second deadline for voice-mimic on activatePresentation and advance-closest-item', () => {
+    it('listens to the clip before the 20 recording seconds start', () => {
+      // An unmeasured clip is assumed 8 s long, plus 1 s to load it.
       expect(closestItemTimerSeconds(voiceItem())).toBe(
-        CLOSEST_VOICE_MIMIC_TIMER_SECONDS,
+        9 + CLOSEST_VOICE_MIMIC_TIMER_SECONDS,
       );
+      const measured = voiceItem();
+      measured.slider = { ...measured.slider, clipSeconds: 3.2 } as never;
+      expect(closestItemTimerSeconds(measured)).toBe(
+        5 + CLOSEST_VOICE_MIMIC_TIMER_SECONDS,
+      );
+    });
+
+    it('tells every screen when recording opens, from the server deadline', () => {
+      const state = {
+        ...buildAssignedRuntime([
+          voiceItem('voice-0'),
+          { ...item, id: 'item-2' },
+          { ...item, id: 'item-3' },
+        ]),
+        deadlineAt: '2026-01-01T00:01:29.000Z',
+      };
+      expect(
+        CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeState(state as never)
+          .recordOpensAt,
+      ).toBe('2026-01-01T00:01:09.000Z');
+      expect(
+        CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeState({
+          ...state,
+          deadlineAt: undefined,
+        } as never).recordOpensAt,
+      ).toBeNull();
+    });
+
+    it('arms the listening window plus 20 seconds on activatePresentation and advance-closest-item', () => {
       expect(closestItemTimerSeconds(item)).toBe(CLOSEST_TIMER_SECONDS);
 
       const activateAt = new Date('2026-01-01T00:01:00.000Z');
@@ -628,9 +658,9 @@ describe('Closest gameplay', () => {
         activateAt,
         {} as never,
       ) as Record<string, unknown>;
-      expect(activated.deadlineAt).toBe('2026-01-01T00:01:20.000Z');
+      expect(activated.deadlineAt).toBe('2026-01-01T00:01:29.000Z');
 
-      // Advancing from a numeric item (index 0) into a voice-mimic item (index 1) arms 20s.
+      // Advancing from a numeric item (index 0) into a voice-mimic item (index 1) arms 9 + 20 s.
       const revealedNumeric = {
         ...buildAssignedRuntime(
           [{ ...item, id: 'item-1' }, voiceItem('voice-1'), { ...item, id: 'item-3' }],
@@ -655,7 +685,7 @@ describe('Closest gameplay', () => {
         },
       );
       expect(advancedToVoice.runtimeState.deadlineAt).toBe(
-        '2026-01-01T00:02:20.000Z',
+        '2026-01-01T00:02:29.000Z',
       );
 
       // Advancing from the voice-mimic item (index 1) back to a numeric item (index 2) arms 45s.

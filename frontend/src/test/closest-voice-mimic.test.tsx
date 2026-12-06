@@ -119,6 +119,8 @@ const makeRuntime = (modeState: Record<string, unknown> = {}) =>
       currentItemIndex: 0,
       phase: "collecting",
       deadlineAt: DEADLINE,
+      // Recording already open: the clip has been heard.
+      recordOpensAt: "2020-01-01T00:00:00.000Z",
       actorTeamId: "team-1",
       isAssignedActor: true,
       assignmentSequence: 3,
@@ -278,6 +280,40 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
       expect(
         screen.getByTestId("voice-mimic-reference-replay"),
       ).toBeTruthy();
+    });
+
+    it("locks recording while the room is still hearing the clip", () => {
+      render(
+        <VoiceMimicRecorder
+          clipKind="speech"
+          listeningMs={4200}
+          onSubmit={vi.fn()}
+        />,
+      );
+      expect(screen.queryByTestId("voice-mimic-record-button")).toBeNull();
+      const listening = screen.getByTestId("voice-mimic-listening");
+      expect(listening.textContent).toContain("5");
+      // A team can still pass on the item while it listens.
+      expect(screen.getByTestId("voice-mimic-skip")).toBeTruthy();
+    });
+
+    it("stays locked until the server has armed the clock", () => {
+      render(
+        <VoiceMimicRecorder
+          clipKind="speech"
+          listeningMs={null}
+          onSubmit={vi.fn()}
+        />,
+      );
+      expect(screen.getByTestId("voice-mimic-listening")).toBeTruthy();
+    });
+
+    it("opens recording once the clip has played", () => {
+      render(
+        <VoiceMimicRecorder clipKind="speech" listeningMs={0} onSubmit={vi.fn()} />,
+      );
+      expect(screen.getByTestId("voice-mimic-record-button")).toBeTruthy();
+      expect(screen.queryByTestId("voice-mimic-listening")).toBeNull();
     });
 
     it("shows sound-effect hint when clipKind is sound-effect", () => {

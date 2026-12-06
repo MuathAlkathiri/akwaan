@@ -45,6 +45,11 @@ import { ContentItem } from '../../world-content/schemas/content-item.schema';
 import { ContentItemStatus } from '../../world-content/domain/world-content.constants';
 import { Scope } from '../../world-content/schemas/scope.schema';
 import { World } from '../../world-content/schemas/world.schema';
+import { AnswerAlias } from '../../world-content/schemas/answer-alias.schema';
+import {
+  AnswerLibraryEntry,
+  resolveAnswerLibraryEntry,
+} from '../../world-content/domain/answer-autocomplete.policy';
 import {
   extractContentIdentity,
   compareContentIdentities,
@@ -278,6 +283,12 @@ export interface DeterministicScreenSession {
     rawPrompt: string;
   }>;
   exemplarPhrases: string[][];
+  /**
+   * The answer-library names that apply to this Scope (its own and the
+   * World-wide ones), loaded with the historical inventory. Empty or absent
+   * means the Scope has no library and no answer-key rule applies.
+   */
+  answerLibrary?: AnswerLibraryEntry[];
 }
 
 export const INCOMPLETE_HISTORICAL_FINDING_CODES = [
@@ -415,6 +426,14 @@ const mechanicRetiredPhrases = (profile?: string): string[][] => {
  */
 export const CLOSEST_ANCHOR_CENTRE_BAND = 0.1;
 
+/** Answer-library hold reasons for answer autocomplete (design 2026-12-05). */
+export const ANSWER_KEY_NOT_IN_LIBRARY = 'ANSWER_KEY_NOT_IN_LIBRARY';
+export const ANSWER_KEY_AMBIGUOUS = 'ANSWER_KEY_AMBIGUOUS';
+export const ANSWER_KIND_MISMATCH = 'ANSWER_KIND_MISMATCH';
+export const ANSWER_KEY_FORMS_MISMATCH = 'ANSWER_KEY_FORMS_MISMATCH';
+/** Above this many names, the library is too large to list to the generator. */
+export const ANSWER_LIBRARY_PROMPT_CEILING = 400;
+
 /** The World whose items are solved from the prompt rather than recalled. */
 const PUZZLES_WORLD_KEY = 'puzzles';
 
@@ -488,6 +507,9 @@ export class DeterministicScreenService {
     @Optional()
     @InjectModel(Scope.name)
     private readonly scopes?: Model<Scope>,
+    @Optional()
+    @InjectModel(AnswerAlias.name)
+    private readonly answerAliases?: Model<AnswerAlias>,
   ) {}
 
   private readonly defaultSession: DeterministicScreenSession = {
@@ -672,6 +694,51 @@ export class DeterministicScreenService {
     target.historicalScopeStatus = undefined;
     target.scopeKey = undefined;
     target.worldKey = undefined;
+    target.answerLibrary = undefined;
+  }
+
+  /**
+   * The answer-library names a Scope's candidates are linked against, for
+   * answer autocomplete. Best effort: a library that cannot be read leaves the
+   * answer-key rule off for this batch rather than holding every candidate.
+   */
+  private async loadAnswerLibrary(
+    worldId: unknown,
+    scopeId: unknown,
+    mongoSession?: ClientSession,
+  ): Promise<AnswerLibraryEntry[] | undefined> {
+    if (!this.answerAliases) return undefined;
+    try {
+      const rows = await useMongoSession(
+        this.answerAliases.find(
+          {
+            worldId,
+            $or: [
+              { scopeIds: scopeId },
+              { scopeIds: { $exists: false } },
+              { scopeIds: { $size: 0 } },
+            ],
+          },
+          { canonicalKey: 1, forms: 1, scopeIds: 1, kind: 1 },
+        ),
+        mongoSession,
+      )
+        .limit(ANSWER_LIBRARY_PROMPT_CEILING + 1)
+        .lean()
+        .exec();
+      if (!Array.isArray(rows) || rows.length > ANSWER_LIBRARY_PROMPT_CEILING)
+        return undefined;
+      return rows.map((row) => ({
+        canonicalKey: String(row.canonicalKey),
+        forms: [...(row.forms ?? [])],
+        ...(row.scopeIds?.length
+          ? { scopeIds: row.scopeIds.map((id) => String(id)) }
+          : {}),
+        ...(row.kind ? { kind: row.kind } : {}),
+      }));
+    } catch {
+      return undefined;
+    }
   }
 
   /**
@@ -759,6 +826,11 @@ export class DeterministicScreenService {
       }
 
       const scopeDoc = target.scope;
+      targetSession.answerLibrary = await this.loadAnswerLibrary(
+        target.world._id,
+        scopeDoc._id,
+        mongoSession,
+      );
 
       const boundedLimit = Math.min(Math.max(limit, 1), 1000);
       const queryLimit = boundedLimit + 1; // Limit-plus-one to detect truncation explicitly
@@ -1206,7 +1278,12 @@ export class DeterministicScreenService {
                   ...this.screenMatchAnswers(prompt, payload.acceptedAnswers),
                   ...this.screenPromptHygiene(prompt),
                 ]
-              : this.screenCombo(draft, prompt, payload.acceptedAnswers)),
+              : this.screenCombo(
+                  draft,
+                  prompt,
+                  payload.acceptedAnswers,
+                  this.getActiveSession(screenOptions).answerLibrary,
+                )),
       );
       findings.push(...this.screenFamilyCompliance(draft, authoring));
       findings.push(...this.deferredNotes());
@@ -1517,8 +1594,10 @@ export class DeterministicScreenService {
     draft: Record<string, unknown>,
     prompt: string,
     rawAnswers: unknown,
+    answerLibrary?: readonly AnswerLibraryEntry[],
   ): ScreenFinding[] {
     const findings = this.screenMatchAnswers(prompt, rawAnswers);
+    findings.push(...this.screenAnswerKey(draft, rawAnswers, answerLibrary));
 
     const stage = (
       draft.mechanicPayload as { comboStage?: unknown } | undefined
@@ -1538,6 +1617,84 @@ export class DeterministicScreenService {
     }
 
     findings.push(...this.screenPromptHygiene(prompt));
+    return findings;
+  }
+
+  /**
+   * Answer autocomplete's link to the Scope's answer library.
+   *
+   * Only when the Scope has a library. A candidate is held when the key the
+   * generator named is not in it, when its answers match more than one name
+   * (the runtime could not tell which one is meant), or when its kind is not
+   * the library's kind for that name. A candidate with no key whose answers
+   * match no name is fine: its answer is not a library name, and it plays as
+   * free text.
+   */
+  private screenAnswerKey(
+    draft: Record<string, unknown>,
+    rawAnswers: unknown,
+    answerLibrary?: readonly AnswerLibraryEntry[],
+  ): ScreenFinding[] {
+    if (!answerLibrary?.length) return [];
+    const payload = draft.mechanicPayload as
+      { answerKey?: unknown; answerKind?: unknown } | undefined;
+    const acceptedAnswers = Array.isArray(rawAnswers)
+      ? rawAnswers.filter(
+          (answer): answer is string => typeof answer === 'string',
+        )
+      : [];
+    const resolution = resolveAnswerLibraryEntry(
+      { answerKey: payload?.answerKey, acceptedAnswers },
+      answerLibrary,
+    );
+    if (resolution.status === 'unknown-key') {
+      return [
+        blocking(
+          ANSWER_KEY_NOT_IN_LIBRARY,
+          `مفتاح الإجابة «${String(payload?.answerKey)}» غير موجود في الإجابات البديلة لهذا النطاق — أضف الاسم للمكتبة أو صحّح المفتاح.`,
+        ),
+      ];
+    }
+    if (resolution.status === 'ambiguous') {
+      return [
+        blocking(
+          ANSWER_KEY_AMBIGUOUS,
+          `الإجابات المقبولة تطابق أكثر من اسم في الإجابات البديلة (${resolution.keys.join('، ')}) — حدّد المفتاح الصحيح أو نظّف الإجابات.`,
+        ),
+      ];
+    }
+    if (resolution.status !== 'resolved') return [];
+    const findings: ScreenFinding[] = [];
+    const kind = payload?.answerKind;
+    if (
+      typeof kind === 'string' &&
+      kind &&
+      resolution.entry.kind &&
+      kind !== resolution.entry.kind
+    ) {
+      findings.push(
+        blocking(
+          ANSWER_KIND_MISMATCH,
+          `نوع الإجابة «${kind}» لا يطابق نوع «${resolution.entry.canonicalKey}» في الإجابات البديلة («${resolution.entry.kind}») — صحّح النوع أو المفتاح.`,
+        ),
+      );
+    }
+    if (
+      resolution.by === 'key' &&
+      acceptedAnswers.length &&
+      !acceptedAnswers.some((answer) =>
+        resolution.entry.forms.some(
+          (form) => normalizeAnswer(form) === normalizeAnswer(answer),
+        ),
+      )
+    ) {
+      findings.push(
+        warning(
+          ANSWER_KEY_FORMS_MISMATCH,
+          `ولا إجابة مقبولة تطابق صيغ «${resolution.entry.canonicalKey}» في الإجابات البديلة — تأكد أن المفتاح يدل على نفس الاسم.`,
+        ),
+      );
+    }
     return findings;
   }
 

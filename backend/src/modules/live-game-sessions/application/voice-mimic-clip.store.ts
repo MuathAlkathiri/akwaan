@@ -2,7 +2,8 @@ import { randomUUID } from 'crypto';
 import { Injectable } from '@nestjs/common';
 import { LiveSessionDomainError } from '../domain/live-session.errors';
 
-export const VOICE_MIMIC_CLIP_MAX_BYTES = 350 * 1024;
+// A 10 s take as 16 kHz mono PCM WAV is ~320 KB; headroom for a slow stop.
+export const VOICE_MIMIC_CLIP_MAX_BYTES = 420 * 1024;
 export const VOICE_MIMIC_CLIP_TTL_MS = 5 * 60 * 1000;
 export const VOICE_MIMIC_CLIP_MAX_ENTRIES = 200;
 
