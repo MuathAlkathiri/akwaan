@@ -68,3 +68,307 @@ are deterministic and safe.
 M package vs M car, AMG-line vs AMG model, Audi S vs RS, and Porsche generation
 designations are high risk. Use exact names. Prefer stable identity facts over
 volatile specs. Arabic terms must match established usage.
+
+
+---
+
+## Machine-Readable Family Catalog
+
+الكتلة أدناه هي الصورة المهيكلة لعوائل سكوب **السيارات الألمانية (`cars.german-cars`)**. أعمدتها الأربعة هي لوح عالم السيارات (§3.1): توقيع العالم «القطعة الدخيلة» (`odd-piece`) مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. في القنبلة يُمنع السؤال المبهم «وش هالسيارة؟» ويجب تحديد المطلوب صراحةً؛ وعائلة «وش البلد المصنّع؟» موقوفة هنا لأن جميع سيارات السكوب ألمانية.
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "cars.german-cars",
+  "families": [
+    {
+      "familyKey": "odd-piece-exterior-swap",
+      "name": "القطعة الدخيلة — خارجي",
+      "description": "صورة حقيقية لسيارة ألمانية (BMW، مرسيدس، بورش، أودي، فولكس واجن) من الخارج، تم استبدال قطعة فريدة واحدة فيها بقطعة من سيارة أخرى (الشبك الأمامي، طقم الشمعات، الإسطبات الخلفية، الدفيوزر أو العادم).",
+      "playerSolve": "افحص لغة التصميم الألمانية وحدّد القطعة الخارجية الدخيلة.",
+      "modality": "image",
+      "evidenceType": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "odd-piece": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": ["odd_piece"],
+      "status": "active",
+      "variants": [
+        { "key": "front-grille", "name": "الشبك الأمامي", "brief": "استبدال شبك BMW/مرسيدس/أودي بقطعة من سيارة أخرى" },
+        { "key": "headlights-pair", "name": "طقم الشمعات الأمامية", "brief": "استبدال الشمعات الأمامية كزوج متطابق" },
+        { "key": "taillights-pair", "name": "الإسطبات الخلفية", "brief": "استبدال الإسطبات الخلفية كزوج متطابق" }
+      ],
+      "capacity": 80
+    },
+    {
+      "familyKey": "odd-piece-interior-swap",
+      "name": "القطعة الدخيلة — داخلي",
+      "description": "صورة حقيقية لمقصورة سيارة ألمانية من الداخل، تم استبدال قطعة فريدة واحدة فيها بقطعة من مقصورة سيارة أخرى (الدركسون، الشاشة الوسطية، عصا القير، أو لوحة العدادات).",
+      "playerSolve": "قارن تصميم المقصورة الألمانية وحدّد القطعة الدخيلة داخل الكابينة.",
+      "modality": "image",
+      "evidenceType": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "odd-piece": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": ["odd_piece"],
+      "status": "active",
+      "variants": [
+        { "key": "steering-wheel", "name": "الدركسون", "brief": "استبدال عجلة القيادة بدون شعار فاضح" },
+        { "key": "infotainment-screen", "name": "الشاشة الوسطية", "brief": "استبدال الشاشة الوسطية بنظام من سيارة أخرى" },
+        { "key": "gear-selector", "name": "عصا القير", "brief": "استبدال ناقل الحركة الوسطي" }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "automotive-timeline",
+      "name": "الأقدم أم الأحدث",
+      "description": "مقارنة زمنية بين أربع سيارات أو أجيال ألمانية أيقونية (911، G-Class، Golf GTI، M3، R8): أيها صدر أولاً أو جاء بعد الآخر.",
+      "playerSolve": "رتّب الأيقونات الألمانية ذهنياً حسب حقبتها الزمنية.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "odd-piece": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": ["multiple_choice"],
+      "status": "active",
+      "variants": [
+        { "key": "first-debut", "name": "أول ظهور", "brief": "أي أيقونة ألمانية ظهرت أولاً" },
+        { "key": "generation-order", "name": "ترتيب الأجيال", "brief": "التمييز بين أجيال مشهورة مثل E30/E46 أو 991/992" }
+      ],
+      "capacity": 100
+    },
+    {
+      "familyKey": "engineering-odd-one",
+      "name": "الدخيل المنطقي",
+      "description": "أربع سيارات ألمانية تشترك ثلاث منها في قسم أداء أو نظام دفع أو مكان محرك أو مجموعة مالكة، وتختلف واحدة فقط.",
+      "playerSolve": "حدد القاسم الهندسي أو التنظيمي المشترك بين ثلاث سيارات ألمانية واستبعد الرابعة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "odd-piece": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": ["multiple_choice"],
+      "status": "active",
+      "variants": [
+        { "key": "drivetrain-layout", "name": "الدفع وموقع المحرك", "brief": "ثلاث تشترك في الدفع أو موقع المحرك وواحدة تختلف" },
+        { "key": "division-group", "name": "المجموعة أو القسم", "brief": "التمييز بين مجموعة VW ومنافساتها أو بين أقسام M/AMG/RS" }
+      ],
+      "capacity": 100
+    },
+    {
+      "familyKey": "moniker-and-heritage",
+      "name": "الألقاب والهوية التاريخية",
+      "description": "ربط لقب أو رمز ألماني شهير بالسيارة أو الشركة الصحيحة (مثل كواترو، النوربورغرينغ، الخنفساء، الجي كلاس).",
+      "playerSolve": "اربط الإرث أو اللقب الألماني بالسيارة التي اشتهر بها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "odd-piece": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": ["multiple_choice"],
+      "status": "active",
+      "variants": [
+        { "key": "german-icon", "name": "هوية تاريخية", "brief": "حقيقة تاريخية أو لقب راسخ في السيارات الألمانية" }
+      ],
+      "capacity": 80
+    },
+    {
+      "familyKey": "rival-showdown",
+      "name": "صدام الغريمات",
+      "description": "مقارنة مباشرة بين غريمات ألمانية في نفس الفئة (M3 ضد C63 ضد RS4، أو S-Class ضد الفئة السابعة ضد A8).",
+      "playerSolve": "قارن بين الغريمات الألمانيات وحدّد السيارة التي تنفرد بالصفة المطلوبة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "odd-piece": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": ["multiple_choice"],
+      "status": "active",
+      "variants": [
+        { "key": "performance-trio", "name": "ثلاثي الأداء", "brief": "مقارنة بين M و AMG و RS" },
+        { "key": "flagship-rivals", "name": "السيارات الرائدة", "brief": "مقارنة بين الفئات العليا الألمانية" }
+      ],
+      "capacity": 100
+    },
+    {
+      "familyKey": "bomb-car-brand",
+      "name": "وش شركة السيارة؟",
+      "description": "صورة واحدة لسيارة ألمانية أو تفصيلة واضحة (شبك، إسطب، مقصورة بدون شعار مقروء)، وصيغة السؤال صريحة دائماً: «وش شركة السيارة؟». الجواب اسم الشركة فقط (بي إم دبليو، مرسيدس، بورش، أودي، فولكس واجن).",
+      "playerSolve": "ميّز لغة تصميم الشركة الألمانية واكتب اسم الشركة فقط.",
+      "modality": "image",
+      "evidenceType": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "odd-piece": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": ["match"],
+      "status": "active",
+      "variants": [
+        { "key": "full-exterior", "name": "السيارة الكاملة", "brief": "صورة خارجية — السؤال: وش شركة السيارة؟" },
+        { "key": "detail-crop", "name": "بصمة الشبك أو الإضاءة", "brief": "لقطة مقصوصة للشبك أو الإسطب — السؤال: وش شركة السيارة؟" },
+        { "key": "cockpit", "name": "من داخل المقصورة", "brief": "مقصورة بدون شعار — السؤال: وش شركة السيارة؟" }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "bomb-badge-division",
+      "name": "الشعار أو قسم الأداء",
+      "description": "صورة لشعار شركة ألمانية بدون نص أو شعار قسم رياضي (AMG، M، RS، Quattro، Brabus)، بصيغة سؤال صريحة: «هالشعار لأي شركة؟» أو «وش اسم القسم الرياضي؟».",
+      "playerSolve": "تعرّف على الشعار أو القسم الرياضي واكتب الاسم المختصر.",
+      "modality": "image",
+      "evidenceType": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "odd-piece": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": ["match"],
+      "status": "active",
+      "variants": [
+        { "key": "performance-badge", "name": "قسم الأداء", "brief": "شعار قسم رياضي ألماني — السؤال: وش اسم القسم الرياضي؟" }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "bomb-country-of-origin",
+      "name": "وش البلد المصنّع؟",
+      "description": "تحديد البلد المصنّع من صورة السيارة أو الشعار.",
+      "playerSolve": "اذكر بلد منشأ السيارة.",
+      "modality": "image",
+      "evidenceType": "image",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "odd-piece": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": ["match"],
+      "status": "paused",
+      "pausedReason": "جميع سيارات سكوب السيارات الألمانية من ألمانيا، فتكون الإجابة مكشوفة مسبقاً.",
+      "variants": [
+        { "key": "car-country", "name": "بلد السيارة", "brief": "موقوفة في السكوبات أحادية البلد" }
+      ],
+      "capacity": 10
+    },
+    {
+      "familyKey": "bomb-iconic-model",
+      "name": "وش موديل السيارة؟",
+      "description": "تُستخدم بجرعة محدودة وفقط للموديلات الألمانية الأيقونية الواضحة بالاسم الواحد (باناميرا، كايين، تايكان، قولف، بيتل...) وبصيغة صريحة «وش موديل هالـ بورش/فولكس واجن؟» مع منع الفئات الرقمية المربكة.",
+      "playerSolve": "تعرّف على الموديل الألماني الأيقوني ذي الاسم الواحد الواضح.",
+      "modality": "image",
+      "evidenceType": "image",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "odd-piece": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "GOOD",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": ["match"],
+      "status": "active",
+      "variants": [
+        { "key": "single-word-icon", "name": "موديل أيقوني واضح", "brief": "صورة موديل ألماني باسم واحد — السؤال: وش موديل السيارة؟" }
+      ],
+      "capacity": 40
+    },
+    {
+      "familyKey": "numeric-car-estimate",
+      "name": "الأقرب رقمياً",
+      "description": "تقدير رقم أيقوني ثابت في تاريخ السيارات الألمانية (سنة إطلاق أول بورش 911 أو قولف GTI أو أول M3، أو رقم أداء أيقوني موثّق).",
+      "playerSolve": "قدّر السنة أو الرقم الأيقوني الأقرب.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "odd-piece": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": ["closest"],
+      "status": "active",
+      "variants": [
+        { "key": "debut-year", "name": "سنة الإطلاق", "brief": "سنة إطلاق أيقونة ألمانية معروفة", "closestSliderMode": "numeric-range" },
+        { "key": "iconic-performance", "name": "رقم أداء أيقوني", "brief": "رقم ثابت وموثّق لسيارة ألمانية أيقونية", "closestSliderMode": "numeric-range" }
+      ],
+      "capacity": 80
+    },
+    {
+      "familyKey": "order-position",
+      "name": "بين مرجعين",
+      "description": "موضع سيارة ألمانية أو حدث في تاريخها بين مرساتين معروفتين بدون أرقام في السؤال.",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط ثم قدّر الموضع الصحيح بينهما.",
+      "modality": "position-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "odd-piece": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": ["closest"],
+      "status": "active",
+      "variants": [
+        { "key": "timeline-anchors", "name": "خط زمني بين سيارتين", "brief": "موضع إطلاق موديل ألماني بين مرساتين زمنيتين", "closestSliderMode": "between-anchors" },
+        { "key": "scale-anchors", "name": "مقارنة بين مرجعين", "brief": "موضع قوة أو سرعة سيارة ألمانية بين مرجعين معروفين", "closestSliderMode": "between-anchors" }
+      ],
+      "capacity": 80
+    },
+    {
+      "familyKey": "car-colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض صورة حقيقية لسيارة ألمانية بلون طلاء مشبّع (مثل أخضر بورش Lizard Green أو أزرق BMW Laguna Seca أو أصفر Audi Imola) لمدة 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة اللون 0..360°.",
+      "playerSolve": "ثبّت درجة لون هيكل السيارة خلال 3 ثوانٍ ثم اختر أقرب درجة على دائرة الألوان.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "odd-piece": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": ["closest"],
+      "status": "active",
+      "variants": [
+        { "key": "iconic-paint", "name": "لون الهيكل الأيقوني", "brief": "لون طلاء مشبّع لسيارة ألمانية معروفة (ممنوع الأبيض/الأسود/الرمادي)", "closestSliderMode": "colour-hue" }
+      ],
+      "capacity": 60
+    }
+  ]
+}
+```
