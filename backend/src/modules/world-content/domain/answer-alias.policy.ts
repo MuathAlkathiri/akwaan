@@ -32,6 +32,31 @@ export interface AnswerAliasEntry {
   canonicalKey: string;
   forms: readonly string[];
   reviewedEquivalences?: readonly ReviewedEquivalence[];
+  /** The Scopes the name belongs to; none means every Scope of the World. */
+  scopeIds?: readonly string[];
+}
+
+/**
+ * Two library names can clash only where they both apply. The same name may
+ * mean different characters in two Scopes (نيفا in Attack on Titan and in
+ * Dragon Ball); a World-wide name applies to every Scope, so it overlaps all.
+ */
+export function aliasScopesOverlap(
+  a: readonly string[] | undefined,
+  b: readonly string[] | undefined,
+): boolean {
+  if (!a?.length || !b?.length) return true;
+  return a.some((scopeId) => b.includes(scopeId));
+}
+
+/** The names that apply to one Scope: its own and the World-wide ones. */
+export function aliasesForScope<T extends { scopeIds?: readonly string[] }>(
+  entries: readonly T[],
+  scopeId: string,
+): T[] {
+  return entries.filter(
+    (entry) => !entry.scopeIds?.length || entry.scopeIds.includes(scopeId),
+  );
 }
 
 export function validateAliasEntry(entry: AnswerAliasEntry): string[] {

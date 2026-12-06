@@ -11,6 +11,7 @@ import {
   ANSWER_ALIAS_CATALOG_CEILING,
   ANSWER_ALIAS_KINDS,
   ANSWER_ALIAS_MAX_SCOPES,
+  aliasScopesOverlap,
   isAnswerAliasKind,
   validateAliasEntry,
 } from '../../world-content/domain/answer-alias.policy';
@@ -177,6 +178,7 @@ export class AnswerAliasAdminService {
       ...this.entry(input),
       ...(await this.classification(id, input)),
     };
+    await this.assertKeyFree(id, entry.canonicalKey, entry.scopeIds);
     try {
       return await this.aliases.create({
         worldId: id,
@@ -186,7 +188,7 @@ export class AnswerAliasAdminService {
     } catch (error) {
       if (this.duplicate(error))
         throw new ConflictException(
-          'Answer alias key already exists in this World',
+          'Answer alias key already exists in this Scope',
         );
       throw error;
     }
@@ -212,19 +214,14 @@ export class AnswerAliasAdminService {
       .limit(ANSWER_ALIAS_CATALOG_CEILING + 1)
       .lean()
       .exec();
-    const keys = new Map(
-      existing.map((row) => [
-        row.canonicalKey,
-        {
-          kind: row.kind,
-          forms: row.forms,
-          scopeIds: row.scopeIds?.map(String) ?? [],
-        },
-      ]),
-    );
-    const spellings = new Set(
-      existing.flatMap((row) => row.forms.map(normalizeAnswer)),
-    );
+    // Every name already in the World, and each one this file adds, with the
+    // Scopes it applies to. A clash needs a shared spelling where both apply.
+    const known = existing.map((row) => ({
+      canonicalKey: row.canonicalKey,
+      kind: row.kind,
+      forms: row.forms.map(normalizeAnswer),
+      scopeIds: row.scopeIds?.map(String) ?? [],
+    }));
     const writes: Array<
       AnswerAliasEntryWrite & { worldId: Types.ObjectId; createdBy: string }
     > = [];
@@ -263,34 +260,45 @@ export class AnswerAliasAdminService {
           : [new Types.ObjectId(row.scopeId).toHexString()];
       for (const scope of scopes) scopeIds.add(scope);
       const forms = entry.forms.map(normalizeAnswer);
-      const previous = keys.get(entry.canonicalKey);
-      if (
-        previous?.kind === 'character' &&
-        previous.scopeIds.join() === scopes.join() &&
-        previous.forms.length === forms.length &&
-        previous.forms.every((form) => forms.includes(normalizeAnswer(form)))
-      ) {
+      const same = known.find(
+        (name) =>
+          name.canonicalKey === entry.canonicalKey &&
+          name.kind === 'character' &&
+          name.scopeIds.join() === scopes.join() &&
+          name.forms.length === forms.length &&
+          name.forms.every((form) => forms.includes(form)),
+      );
+      if (same) {
         skipped++;
         continue;
       }
-      if (previous || forms.some((form) => spellings.has(form))) {
+      const clash = known.some(
+        (name) =>
+          aliasScopesOverlap(name.scopeIds, scopes) &&
+          (name.canonicalKey === entry.canonicalKey ||
+            name.forms.some((form) => forms.includes(form))),
+      );
+      if (clash) {
         throw new ConflictException({
           code: 'ANSWER_ALIAS_IMPORT_COLLISION',
           details: { row: index + 1 },
         });
       }
 
-      keys.set(entry.canonicalKey, {
+      known.push({
+        canonicalKey: entry.canonicalKey,
         kind: 'character',
         forms,
         scopeIds: scopes,
       });
-      for (const form of forms) spellings.add(form);
       writes.push({
         ...entry,
         worldId: id,
         kind: 'character',
-        scopeIds: scopes.map((scope) => new Types.ObjectId(scope)),
+        // A World-wide name stores no scopeIds, like one saved by hand.
+        ...(scopes.length
+          ? { scopeIds: scopes.map((scope) => new Types.ObjectId(scope)) }
+          : {}),
         createdBy: actorId,
       });
     }
@@ -338,10 +346,22 @@ export class AnswerAliasAdminService {
     const unset: Record<string, ''> = {};
     if (input.kind === null || input.kind === '') unset.kind = '';
     if (input.scopeIds === null) unset.scopeIds = '';
+    const _id = new Types.ObjectId(aliasId);
+    // An edit that leaves the Scopes alone keeps the stored ones.
+    let scopeIds = classification.scopeIds;
+    if (!scopeIds && !unset.scopeIds) {
+      const stored = await this.aliases
+        .findOne({ _id, worldId: id }, { scopeIds: 1 })
+        .lean()
+        .exec();
+      if (!stored) throw new NotFoundException('Answer alias not found');
+      scopeIds = stored.scopeIds;
+    }
+    await this.assertKeyFree(id, entry.canonicalKey, scopeIds, _id);
     try {
       const result = await this.aliases
         .findOneAndUpdate(
-          { _id: new Types.ObjectId(aliasId), worldId: id },
+          { _id, worldId: id },
           {
             $set: { ...entry, ...classification, note: entry.note ?? '' },
             ...(Object.keys(unset).length ? { $unset: unset } : {}),
@@ -354,7 +374,7 @@ export class AnswerAliasAdminService {
     } catch (error) {
       if (this.duplicate(error))
         throw new ConflictException(
-          'Answer alias key already exists in this World',
+          'Answer alias key already exists in this Scope',
         );
       throw error;
     }
@@ -372,6 +392,37 @@ export class AnswerAliasAdminService {
       .exec();
     if (!result) throw new NotFoundException('Answer alias not found');
     return { deleted: true };
+  }
+
+  /**
+   * The unique index holds one key per Scope. What it cannot see is a
+   * World-wide name against a scoped one with the same key: both apply in that
+   * Scope, so they clash. Two Scopes that do not share a Scope never clash.
+   */
+  private async assertKeyFree(
+    worldId: Types.ObjectId,
+    canonicalKey: string,
+    scopeIds: readonly Types.ObjectId[] | undefined,
+    exceptId?: Types.ObjectId,
+  ) {
+    const clash = await this.aliases.exists({
+      worldId,
+      canonicalKey,
+      ...(exceptId ? { _id: { $ne: exceptId } } : {}),
+      ...(scopeIds?.length
+        ? {
+            $or: [
+              { scopeIds: { $in: [...scopeIds] } },
+              { scopeIds: { $exists: false } },
+              { scopeIds: { $size: 0 } },
+            ],
+          }
+        : {}),
+    });
+    if (clash)
+      throw new ConflictException(
+        'Answer alias key already exists in this Scope',
+      );
   }
 
   private duplicate(error: unknown): boolean {

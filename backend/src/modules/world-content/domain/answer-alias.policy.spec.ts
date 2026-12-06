@@ -1,4 +1,6 @@
 import {
+  aliasesForScope,
+  aliasScopesOverlap,
   expandAcceptedAnswers,
   validateAliasEntry,
 } from './answer-alias.policy';
@@ -52,5 +54,24 @@ describe('answer alias policy', () => {
     expect(
       validateAliasEntry({ canonicalKey: 'hunter', forms: ['hunter', ''] }),
     ).toContain('forms must contain nonempty answers');
+  });
+});
+
+describe('alias Scopes', () => {
+  it('lets two Scopes hold the same name apart; World-wide overlaps all', () => {
+    expect(aliasScopesOverlap(['a'], ['b'])).toBe(false);
+    expect(aliasScopesOverlap(['a', 'b'], ['b'])).toBe(true);
+    expect(aliasScopesOverlap([], ['b'])).toBe(true);
+    expect(aliasScopesOverlap(undefined, undefined)).toBe(true);
+  });
+
+  it('expands an answer only with the names of its own Scope', () => {
+    const entries = [
+      { canonicalKey: 'نيفا', forms: ['نيفا', 'Nifa'], scopeIds: ['aot'] },
+      { canonicalKey: 'نيفا', forms: ['نيفا', 'Niva'], scopeIds: ['db'] },
+    ];
+    expect(
+      expandAcceptedAnswers(['نيفا'], aliasesForScope(entries, 'aot')).expanded,
+    ).toEqual(['نيفا', 'Nifa']);
   });
 });

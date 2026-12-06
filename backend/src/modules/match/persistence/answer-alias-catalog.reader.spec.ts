@@ -21,7 +21,7 @@ describe('AnswerAliasCatalogReader', () => {
     expect(await reader.forWorld(worldId)).toEqual(rows);
     expect(find).toHaveBeenCalledWith(
       { worldId: new Types.ObjectId(worldId) },
-      { canonicalKey: 1, forms: 1, reviewedEquivalences: 1 },
+      { canonicalKey: 1, forms: 1, reviewedEquivalences: 1, scopeIds: 1 },
     );
     expect(limit).toHaveBeenCalledWith(ANSWER_ALIAS_CATALOG_CEILING + 1);
     expect(maxTimeMS).toHaveBeenCalledWith(ANSWER_GUARD_READ_TIMEOUT_MS);

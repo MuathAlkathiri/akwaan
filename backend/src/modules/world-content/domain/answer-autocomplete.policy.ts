@@ -1,5 +1,6 @@
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
+  aliasesForScope,
   AnswerAliasKind,
   isAnswerAliasKind,
   validateAliasEntry,
@@ -126,7 +127,10 @@ export function buildAnswerAutocomplete(input: {
   library: readonly AnswerLibraryEntry[];
   minPool?: number;
 }): AnswerAutocompleteQuestion | undefined {
-  const resolution = resolveAnswerLibraryEntry(input, input.library);
+  // Resolve among this Scope's names only: the same name in another Scope is
+  // another character, not an ambiguity.
+  const library = aliasesForScope(input.library, input.scopeId);
+  const resolution = resolveAnswerLibraryEntry(input, library);
   if (resolution.status !== 'resolved') return undefined;
   const { entry } = resolution;
   const kind = entry.kind;
@@ -134,7 +138,7 @@ export function buildAnswerAutocomplete(input: {
   if (input.answerKind !== undefined && input.answerKind !== kind)
     return undefined;
   if (!appliesToScope(entry, input.scopeId)) return undefined;
-  const pool = input.library.filter(
+  const pool = library.filter(
     (candidate) =>
       candidate.kind === (kind as AnswerAliasKind) &&
       appliesToScope(candidate, input.scopeId) &&
