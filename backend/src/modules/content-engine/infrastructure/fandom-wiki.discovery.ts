@@ -9,7 +9,7 @@ export const FANDOM_WIKI_PROVIDER = 'fandom-wiki';
 const TARGET_THUMB_WIDTH = 1280;
 const ALLOWED_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const BLOCKED_TITLE_PATTERN =
-  /(?:stat|hexagon|chart|radar|cosplay|kanji|symbol|logo|cover|volume|chapter|banner|icon|mobile|sprite|chibi|manga)/i;
+  /(?:stat|hexagon|chart|radar|cosplay|kanji|symbol|logo|cover|volume|chapter|banner|icon|mobile|sprite|chibi|manga|wanted|bounty|poster|live[_ -]?action|netflix)/i;
 
 interface FandomImageInfo {
   url?: unknown;

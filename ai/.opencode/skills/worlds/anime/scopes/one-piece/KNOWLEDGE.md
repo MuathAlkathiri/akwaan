@@ -1,28 +1,48 @@
 # Scope Knowledge Profile: one-piece
 
 ## Identity / Boundaries
-Defines exactly what belongs in one-piece and what crosses into other scopes.
+- Scope `anime.one-piece` covers the canonical Toei TV anime continuity of *One Piece* through adapted Egghead episodes (D-110 — no spoiler cap on adapted anime, strictly no unadapted manga).
+- **Strictly excluded:** unadapted manga events and characters (Elbaf, Loki, God's Knights, manga-only Egghead reveals), Netflix live-action series, video games, non-canon movie plots (e.g., *Film Red* / *Strong World* / *Stampede* plot events), and TV filler arcs (Warship Island, G-8, Spa Island, Silver Mine, etc.).
+- Single-anime scope: never ask which anime a character belongs to or mix in characters from other anime worlds.
 
 ## Experience-Native Knowledge
-What fans of one-piece know from playing/watching, not from reading wikis.
+- What real *One Piece* fans carry in memory from watching the series: iconic epithets (`صياد القراصنة`, `جراح الموت`, `ملك الظلام`, `الشبح السماوي`), Devil Fruits and signature named attacks, pirate crews, ships, Marine ranks, Yonko/Warlord lineups by era, legendary arcs (Alabasta, Enies Lobby, Marineford, Dressrosa, Whole Cake Island, Wano, adapted Egghead), and unforgettable speeches/quotes.
 
 ## Strong Content Territories
-Strong: Devil Fruit visuals, Jolly Rogers, unique laughs (Zahaha).
+- **Bomb (`character-frame`):** Clean, iconic adapted Toei anime frames of memorable characters across eras (Straw Hats, Yonko, Warlords, Admirals, Supernovas, key arc allies & villains).
+- **RYO (`read-your-opponent`) & Combo:** Devil Fruits & anime-confirmed awakenings (`devil-fruit-owner`), signature named attacks (`technique-owner`), iconic epithets (`epithet-to-character`), pirate crews (`crew-member`) cleanly split from Marines/World Government/Revolutionary Army (`faction-member`), named blades & relics (`weapon-or-relic`), mentor-student lineages (`mentor-student`), legendary quotes (`quote-speaker`), era-pinned Marine/pirate ranks (`rank-or-tier`), 4-option chronological debut order (`first-appearance-order`), and specific Haki/fighting forms (`haki-or-form`).
+- **Closest (`closest`):** Journey sequence placement between two well-known anchors (`order-position` using `between-anchors`), era-pinned or retired fixed bounties in million Berries (`bounty-estimate` using `numeric-references`), and completed non-drifting large figures ≥ 15 (`anime-estimation` using `numeric-references`).
 
 ## Weak / Boring Territories
-Weak: Bounty numbers (they change), exact island arrival dates.
+- Live or unlabeled bounties without an explicit arc snapshot (bounties change constantly across arcs).
+- Exact episode numbers, chapter numbers, TV broadcast dates, and movie release years.
+- Wiki/SBS trivia such as exact character ages, heights, blood types, and favorite foods.
+- Filler-arc characters/villains, minor fodder Marines/pirates, and lookalike clones or generic background designs.
 
 ## Evidence Opportunities
-Where to find the best IMAGE / AUDIO / TEXT for one-piece.
+- **Primary image source:** `onepiece.fandom.com` via `pictureSubject` (`realm: "in-anime"`, `fandomWiki: "onepiece"`) with Brave anime screenshot fallback.
+- **Strictly blocked visuals:** wanted/bounty posters (they print the character's name directly on the image), manga scans, Netflix live-action stills, real-world cosplayers, stat/power charts, fan art, and subtitled or watermarked frames.
+- **Fact verification:** Keep `factualClaims` concise, concrete, and written in clean English (e.g., `"Trafalgar Law ate the Ope Ope no Mi, a Paramecia-type Devil Fruit."`) so web/wiki fact-checking resolves unambiguously.
 
 ## Terminology / Aliases
-Canonical names and acceptable variants for one-piece.
+- Use natural, conversational Saudi Arabic phrasing (D-001 / D-124) — avoid textbook MSA stiffness or awkward literal translations.
+- Stick to established Arabic *One Piece* fandom spellings:
+  - **Straw Hats:** `لوفي`، `زورو`، `سانجي`، `نامي`، `أوسوب`، `تشوبر`، `نيكو روبين` (أو `روبين`)، `فرانكي`، `بروك`، `جينبي` / `جيمبي`.
+  - **Major characters:** `ترافالغار لو`، `دوفلامينغو`، `كروكودايل`، `كاتاكوري`، `شانكس`، `ميهوك`، `ريلي`، `اللحية البيضاء`، `اللحية السوداء`، `أكاينو`، `أوكيجي`، `كيزارو`، `فوجيتورا`، `ريوكوغيو`.
+  - **Core institutions & terms:** `اليونكو`، `التشيبوكاي`، `سايفر بول` (`CP9` / `CP0`)، `الهاكي` (`هاكي التسليح`، `هاكي الملاحظة`، `هاكي الملوك`).
 
 ## Ambiguity Traps
-Common pitfalls (e.g., remakes, reboots, localized names) specific to one-piece.
+- **Changing titles, ranks, and memberships:** Yonko lineups, Seven Warlords (now abolished), Marine Admirals/Fleet Admirals, and crew rosters shift across eras — **always pin the arc or era** (e.g., `قبل السنتين`، `في حرب المارينفورد`، `بعد آرك وانو`).
+- **Transferred Devil Fruits:** Always name the era or user context for fruits that changed owners: `ميرا ميرا` (إيس ← سابو)، `غورا غورا` (اللحية البيضاء ← اللحية السوداء)، `سوكي سوكي` (أبسالوم ← شيريو)، `باري باري` (كروزومي سيميمارو ← بارتولوميو)، `ماني ماني` (كروزومي هيغوراشي ← بون كلاي)، `سورو سورو` (كارميل ← بيغ مام).
+- **Transferred swords:** Always pin the wielder/era for `إنما` (أودين ← زورو)، `شوسوي` (ريوما ← زورو ← أُعيد لوانو)، `أمي نو هاباكيري` (أودين ← مومونوسكي).
+- **Secret identities & aliases:** Do not conflate disguised aliases with separate characters unless the question explicitly tests the alias (`سوجيكينغ` / أوسوب، `لوسي` / لوفي وسابو، `كوموراساكي` / هيوري، `كامازو` / كيلر).
+- **Luffy's Devil Fruit dual naming:** Known throughout most of the series as `غومو غومو` (المطاط) and revealed in Wano as `هيتو هيتو: نموذج نيكا` — handle explicitly so neither name contradicts the other.
+- **Fakeout deaths:** Never use survived fakeout deaths as "died" in `odd-one-out.fate` or trivia (`بيل`، `كينيمون`، `باوند`، `سابو`، `ساول`).
 
 ## Scope-Specific Taste
-Questions must feel like a satisfying one-piece moment.
+- Every question should feel like a genuine *One Piece* fandom moment — clever, fair, and immediately grounded in the anime.
+- **RYO (D-043):** Always strictly 4 plausible, same-tier options with one indisputable answer and healthy 40–80% uncertainty (no giveaway trivia like "Who is the captain of the Straw Hats?" and no cross-tier filler distractors).
+- **Bomb:** Clean, high-resolution, recognizable anime frames with zero wanted posters, zero live-action stills, and zero embedded text.
 
 ### Legacy Taxonomy Data:
 # One Piece Knowledge
@@ -78,7 +98,7 @@ record the spoiler endpoint and source date with every unstable claim.
 | 8 | `character-to-work` | الشخصية لأي عمل | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
-| 11 | `first-appearance-order` | أيهما ظهر قبل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 11 | `first-appearance-order` | أيهم ظهر أولًا | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
 | 13 | `scene-recall` | وش هذا المشهد؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
 | 14 | `card-quote` | بطاقة الجملة | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Bomb: Match (typed or spoken) |
@@ -91,9 +111,10 @@ record the spoiler endpoint and source date with every unstable claim.
 | 21 | `release-year` | سنة الصدور | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 | 22 | `order-position` | موضعه في التسلسل | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 23 | `devil-fruit-owner` | الفاكهة وصاحبها | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
-| 24 | `bounty-estimate` | المكافأة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
+| 24 | `bounty-estimate` | المكافأة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 | 25 | `crew-member` | الطاقم | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 26 | `haki-or-form` | الهاكي والأشكال | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider (With Reference Anchors) |
 
 ---
 
@@ -111,14 +132,41 @@ record the spoiler endpoint and source date with every unstable claim.
     "titleAr": "ون بيس",
     "fandomWiki": "onepiece",
     "example": "Roronoa Zoro, One Piece",
-    "realWorldExample": "Roronoa Zoro cosplayer or wanted poster text"
+    "realWorldExample": "Roronoa Zoro cosplayer, Netflix live-action actor, or wanted bounty poster with printed name",
+    "unpicturable": [
+      {
+        "kind": "wanted-poster",
+        "terms": [
+          "wanted poster",
+          "bounty poster",
+          "wanted",
+          "ملصق مطلوب",
+          "ملصق مكافأة",
+          "بوستر مكافأة"
+        ],
+        "reason": "One Piece wanted/bounty posters print the character's full name directly across the poster, leaking the answer immediately.",
+        "instead": "a clean Toei anime screenshot showing the character directly in an episode scene with no wanted poster border or text."
+      },
+      {
+        "kind": "live-action",
+        "terms": [
+          "live action",
+          "live-action",
+          "netflix",
+          "لايف أكشن",
+          "نتفليكس"
+        ],
+        "reason": "Netflix live-action adaptation stills are outside the canonical Toei anime continuity for anime.one-piece.",
+        "instead": "an authentic animated frame from the canonical Toei One Piece TV anime through adapted Egghead episodes."
+      }
+    ]
   },
   "families": [
     {
       "familyKey": "epithet-to-character",
       "name": "اللقب للشخصية",
-      "description": "لقب اشتهرت به شخصية، واللاعب يسمّيها.",
-      "playerSolve": "الألقاب قليلة ومميزة؛ اربط اللقب بالقدرة أو بالمظهر.",
+      "description": "لقب شهير اشتهرت به شخصية في أنمي ون بيس (بصياغة سعودية طبيعية، وأربعة خيارات متقاربة في اقرأ خصمك بدون تلميحات مزدوجة وبدون محتوى مانجا غير مقتبس).",
+      "playerSolve": "الألقاب في ون بيس تعكس الفاكهة أو السمعة أو السلاح؛ اربط اللقب بصاحبه وميّزه بين أقرانه.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -134,23 +182,23 @@ record the spoiler endpoint and source date with every unstable claim.
       "variants": [
         {
           "key": "hero",
-          "name": "بطل",
-          "brief": "لقب شخصية رئيسية"
+          "name": "بطل أو حليف",
+          "brief": "لقب معروف لعضو طاقم أو حليف رئيسي (مثل «جراح الموت» أو «روح السماء») مع 4 خيارات من نفس الفئة وبعيدًا عن الألقاب البديهية المكشوفة"
         },
         {
           "key": "villain",
           "name": "خصم",
-          "brief": "لقب عدو"
+          "brief": "لقب خصم أو تشيبوكاي أو قائد يونكو في الأنمي المقتبس (مثل «الشبح السماوي» أو «الجفاف») مع 4 خيارات متكافئة"
         },
         {
           "key": "mentor",
-          "name": "معلّم",
-          "brief": "لقب شخصية معلّمة"
+          "name": "معلّم أو أسطورة",
+          "brief": "لقب شخصية معلّمة أو أسطورة بحرية/قرصان (مثل «ملك الظلام» أو «بطل البحرية» أو «السيف الأعظم») مع تثبيت السياق عند الحاجة"
         },
         {
           "key": "side",
           "name": "شخصية ثانوية",
-          "brief": "لقب شخصية جانبية"
+          "brief": "لقب شخصية جانبية معروفة لدى المتابعين (سوبرنوفا، قائد أسطول، نائب أدميرال) بـ 4 خيارات من نفس الطبقة"
         }
       ],
       "capacity": 200
@@ -158,8 +206,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "technique-owner",
       "name": "صاحب التقنية",
-      "description": "اسم تقنية أو قدرة، واللاعب يسمّي صاحبها.",
-      "playerSolve": "التقنية تحمل أسلوب صاحبها؛ ابدأ من العنصر فيها.",
+      "description": "اسم هجمة أو تقنية حصرية لشخصية واحدة في أنمي ون بيس المقتبس (بصياغة سعودية سلسة، وأربعة خيارات من نفس الفئة، وممنوع التقنيات المشتركة أو تقنيات المانجا غير المقتبسة).",
+      "playerSolve": "اسم الهجمة في ون بيس يفضح أسلوب القتال أو الفاكهة أو لغة الشخصية.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -176,22 +224,24 @@ record the spoiler endpoint and source date with every unstable claim.
         {
           "key": "signature",
           "name": "التقنية الأشهر",
-          "brief": "تقنية ارتبطت بشخصية"
+          "brief": "هجمة باسم مميّز وحصري لشخصية واحدة (مثل Room / Shambles للو، أو Diable Jambe لسانجي، أو Birdcage لدوفلامينغو) مع 4 خيارات من نفس المستوى"
         },
         {
           "key": "rare",
           "name": "تقنية نادرة",
-          "brief": "تقنية ظهرت قليلًا"
+          "brief": "هجمة ظهرت في معارك معدودة وتُميّز المتابع المتعمق (حصرية لصاحبها فقط وبـ 4 خيارات متقاربة)"
         },
         {
           "key": "shared",
           "name": "تقنية مشتركة",
-          "brief": "تقنية يعرفها أكثر من واحد"
+          "brief": "تقنية يعرفها أكثر من واحد",
+          "status": "paused",
+          "pausedReason": "فخ تعدد الإجابات الصحيحة في اقرأ خصمك (مثل غالاكسي/كاموساري/روكوشيكي المشتركة بين أكثر من شخصية)."
         },
         {
           "key": "final",
-          "name": "التقنية الأخيرة",
-          "brief": "تقنية في مواجهة حاسمة"
+          "name": "التقنية الحاسمة",
+          "brief": "هجمة قاضية حصرية في مواجهة كبرى بالأنمي المقتبس (مثل King Kong Gun أو Damned Punk أو Bajrang Gun) مع 4 خيارات متقاربة"
         }
       ],
       "capacity": 200
@@ -199,8 +249,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "quote-speaker",
       "name": "من قال هذي الجملة",
-      "description": "جملة بقيت في ذاكرة المتابعين، واللاعب يسمّي قائلها.",
-      "playerSolve": "نبرة الجملة تدل على صاحبها قبل معناها.",
+      "description": "جملة أيقونية قالها شخص واحد بعينه في أنمي ون بيس المقتبس (بصياغة عربية دقيقة ومألوفة للمتابعين، و4 خيارات متقاربة بدون جمل ردّدها أكثر من شخص).",
+      "playerSolve": "نبرة الجملة وموقفها العاطفي أو الفلسفي يدلان على قائلها فورًا.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -216,23 +266,23 @@ record the spoiler endpoint and source date with every unstable claim.
       "variants": [
         {
           "key": "oath",
-          "name": "قسَم",
-          "brief": "جملة عهد أو وعد"
+          "name": "قسَم أو حلم",
+          "brief": "جملة عهد أو حلم شهير قالها شخص واحد فقط في الأنمي (مثل قسم زورو بعد هزيمته أمام ميهوك أو حلم اللحية السوداء) مع 4 خيارات plausible"
         },
         {
           "key": "farewell",
-          "name": "وداع",
-          "brief": "جملة في لحظة فراق"
+          "name": "وداع أو لحظة مؤثرة",
+          "brief": "جملة في لحظة فراق أو تضحية شهيرة (مثل خطاب الدكتور هيرولوك أو وداع إيس أو «أريد أن أعيش» لروبين) بلا تلميح يفضح الإجابة"
         },
         {
           "key": "challenge",
-          "name": "تحدٍّ",
-          "brief": "جملة في مواجهة"
+          "name": "تحدٍّ أو خطاب معركة",
+          "brief": "جملة تحدٍّ أو فلسفة شهيرة في مواجهة (مثل خطاب دوفلامينغو عن العدالة في المارينفورد أو إعلان اللحية البيضاء) بـ 4 خيارات من نفس الوزن"
         },
         {
           "key": "meme",
           "name": "جملة متداولة",
-          "brief": "جملة انتشرت بين المتابعين"
+          "brief": "جملة أيقونية متداولة بين جمهور ون بيس (مثل «لم يحدث شيء» لزورو أو «هل سبق وتعرّضت للركل بسرعة الضوء؟» لكيزارو) حصرية لقائل واحد"
         }
       ],
       "capacity": 200
@@ -240,8 +290,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "weapon-or-relic",
       "name": "السلاح وصاحبه",
-      "description": "سلاح أو أداة، واللاعب يسمّي صاحبها.",
-      "playerSolve": "السلاح يوصف بشكله واسمه معًا؛ أحدهما يكفي.",
+      "description": "سلاح مسمّى أو أداة شهيرة في أنمي ون بيس، واللاعب يحدد صاحبها (مع إلزام تثبيت الحقبة للسيوف المنقولة مثل إنما وشوسوي وأمي نو هاباكيري، و4 خيارات متقاربة).",
+      "playerSolve": "السيوف والأسلحة المسمّاة في ون بيس ترتبط بأسلوب قتال صاحبها ورتبته.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -258,22 +308,22 @@ record the spoiler endpoint and source date with every unstable claim.
         {
           "key": "blade",
           "name": "سيف",
-          "brief": "سلاح حادّ"
+          "brief": "سيف معروف لشخصية واحدة (مثل يورو لميهوك، غريفون لشانكس، كيكوكو للو، رايجو لشيريو) أو سيف منقول مع تثبيت الحقبة بوضوح"
         },
         {
           "key": "relic",
-          "name": "أداة",
-          "brief": "غرض ذو قوة"
+          "name": "أداة أو سلاح خاص",
+          "brief": "أداة قتالية أو غرض مميّز (مثل الكليما تاكت لنامي، الكابوتو لأوسوب، رمح موغورا لكاتاكوري، عصا كايدو هاسايكاي) بـ 4 خيارات من نفس الفئة"
         },
         {
           "key": "named",
           "name": "سلاح له اسم",
-          "brief": "سلاح يُنادى باسمه"
+          "brief": "سلاح يُعرف باسمه الخاص في الأنمي (مثل موراكوموغيري للحية البيضاء، نابوليون لبيغ مام، إيس لغول دي روجر) بـ 4 خيارات متكافئة"
         },
         {
           "key": "inherited",
-          "name": "موروث",
-          "brief": "سلاح انتقل بين شخصيتين"
+          "name": "سلاح موروث",
+          "brief": "سلاح انتقل بين شخصيتين (مثل وادو إيتشيمونجي، إنما، شوسوي، أمي نو هاباكيري) مع تحديد واضح لمن حمله أولًا أو لمن آل إليه في آرك معيّن"
         }
       ],
       "capacity": 200
@@ -281,8 +331,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "mentor-student",
       "name": "من علّم من",
-      "description": "علاقة تعليم بين شخصيتين، واللاعب يكمّل الطرف الناقص.",
-      "playerSolve": "تتبّع الأسلوب: التلميذ يرث طريقة معلّمه.",
+      "description": "علاقة تدريب أو تعليم واضحة ومباشرة في أنمي ون بيس المقتبس (خاصة تدريب السنتين أو معلّمي الطفولة)، بـ 4 خيارات متقاربة وإجابة واحدة حاسمة.",
+      "playerSolve": "تذكّر وين تدرب كل عضو خلال السنتين أو من أسّس أسلوبه القتالي في طفولته.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -299,22 +349,22 @@ record the spoiler endpoint and source date with every unstable claim.
         {
           "key": "teacher",
           "name": "المعلّم",
-          "brief": "من علّم الشخصية"
+          "brief": "من درّب شخصية معيّنة في مرحلة محددة (مثل هيركليسون لأوسوب، ميهوك لزورو، ريلي للوفي، زيف لسانجي، إيفانكوف، هيوغورو في أودون) بـ 4 خيارات plausible"
         },
         {
           "key": "student",
           "name": "التلميذ",
-          "brief": "من تعلّم منها"
+          "brief": "أي شخصية تدرّبت على يد معلّم معروف (مثل غارب وكوبي/هيلميبو، أو كوشيرو، أو توم مع فرانكي وآيسبرغ) مع ضمان خيار صحيح واحد فقط"
         },
         {
           "key": "rival-pair",
-          "name": "ندّان",
-          "brief": "شخصيتان تدرّبتا معًا"
+          "name": "رفيقا تدريب",
+          "brief": "شخصية شاركت أخرى نفس المعلّم أو مدرسة التدريب (مثل كوبي وهيلميبو، أو سابو وكوالا في الجيش الثوري) بـ 4 خيارات متكافئة"
         },
         {
           "key": "inherited-style",
           "name": "أسلوب موروث",
-          "brief": "أسلوب انتقل بالتعليم"
+          "brief": "أسلوب قتال أو مهارة انتقلت بالتعليم المباشر (مثل هاسشوكن، كاراتيه البرمائيين، الساق السوداء، الريوؤو) مع تثبيت العلاقة بدقة"
         }
       ],
       "capacity": 200
@@ -322,8 +372,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "faction-member",
       "name": "الانتماء",
-      "description": "شخصية وفرقتها أو طاقمها.",
-      "playerSolve": "الزي والرمز يحددان الانتماء قبل الاسم.",
+      "description": "انتماء شخصية لتنظيم أو مؤسسة غير قراصنية في ون بيس (البحرية، سايفر بول CP9/CP0، الجيش الثوري، الباروك ووركس، جيرما 66، الأغماد التسعة، SWORD) مع تثبيت الحقبة — أطقم القراصنة مكانها عائلة crew-member فقط (D-114).",
+      "playerSolve": "اربط الشخصية بجهتها الرسمية أو السرية وتثبّت من الحقبة إن كانت انتقلت أو انشقت.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -340,22 +390,24 @@ record the spoiler endpoint and source date with every unstable claim.
         {
           "key": "crew",
           "name": "الطاقم",
-          "brief": "الفريق الذي تنتمي له"
+          "brief": "الفريق الذي تنتمي له",
+          "status": "paused",
+          "pausedReason": "أطقم القراصنة مخصصة لعائلة crew-member (#25) لمنع التكرار (D-114)؛ هذه العائلة للمؤسسات والتنظيمات غير القراصنية."
         },
         {
           "key": "enemy-group",
-          "name": "تنظيم معادٍ",
-          "brief": "جماعة خصوم"
+          "name": "تنظيم أو منظمة",
+          "brief": "منظمة غير طاقم قرصنة (مثل سايفر بول CP9/CP0، باروك ووركس، كروس غيلد، الجيش الثوري) مع تثبيت الحقبة و4 خيارات متقاربة"
         },
         {
           "key": "squad",
-          "name": "فرقة",
-          "brief": "وحدة داخل تنظيم"
+          "name": "وحدة أو فرقة",
+          "brief": "وحدة داخل البحرية أو مملكة (مثل وحدة SWORD، الأغماد التسعة في وانو، الحرس الملكي، قادة الجيش الثوري) مع 4 خيارات من نفس النطاق"
         },
         {
           "key": "family",
-          "name": "عائلة",
-          "brief": "انتماء عائلي"
+          "name": "عائلة أو عشيرة",
+          "brief": "انتماء عائلي معروف في القصة (مثل عائلة فينسموك، كوزوكي، نيفيرتاري، دونكيهوتي، شارلوت، كوروزومي) بـ 4 خيارات متقاربة"
         }
       ],
       "capacity": 200
@@ -363,8 +415,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "name-fragment",
       "name": "إكمال الاسم",
-      "description": "جزء من اسم شخصية، واللاعب يكمّله.",
-      "playerSolve": "الاسم المتداول بين المتابعين هو المطلوب.",
+      "description": "إكمال جزء من اسم شخصية شهيرة في ون بيس أو ربط اسمها الحقيقي باسمها الحركي/المستعار (بصياغة سعودية طبيعية و4 خيارات متقاربة بدون خيارات بديهية).",
+      "playerSolve": "الأسماء في ون بيس تحمل عائلات أو أسماء وسطى شهيرة أو أسماء حركية مثل وكلاء باروك ووركس.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -381,22 +433,22 @@ record the spoiler endpoint and source date with every unstable claim.
         {
           "key": "family-name",
           "name": "اسم العائلة",
-          "brief": "العائلة معطاة"
+          "brief": "اسم العائلة أو اللقب العائلي لشخصية معروفة (مثل إدوارد نيوجيت، مارشال دي تيتش، بورتغاس دي إيس، دونكيهوتي روسينانتي، بارثولوميو كوما) بـ 4 خيارات متكافئة"
         },
         {
           "key": "first-name",
-          "name": "الاسم الأول",
-          "brief": "الاسم الشخصي"
+          "name": "الاسم الأول أو الحقيقي",
+          "brief": "الاسم الأول الحقيقي لأدميرال أو شخصية تُعرف بلقبها (مثل ساكازوكي لأكاينو، كوزان لأوكيجي، بورسالينو لكيزارو، إيشو لفوجيتورا، أراماكي لريوكوغيو)"
         },
         {
           "key": "full",
-          "name": "الاسم الكامل",
-          "brief": "الاسم الرسمي"
+          "name": "الاسم الرسمي الكامل",
+          "brief": "جزء ناقص من اسم رسمي شهير في الأنمي (مثل ترافالغار دي واتر لو، كوتي فلام لفرانكي، غيكو موريا) مع 4 خيارات متقاربة"
         },
         {
           "key": "alias",
-          "name": "الاسم المستعار",
-          "brief": "اسم آخر للشخصية"
+          "name": "الاسم المستعار أو الحركي",
+          "brief": "الاسم الحركي أو التنكّري لشخصية (مثل مستر 0 لكروكودايل، ميس أول صنداي لروبين، سوجيكينغ لأوسوب، كوموراساكي لهيوري، كامازو لكيلر، سوباماسك/أوسوبا ماسك لسانجي — تجنّب لوسي لازدواجيته بين لوفي وسابو إلا بتحديد الآرك)"
         }
       ],
       "capacity": 200
@@ -404,6 +456,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "character-to-work",
       "name": "الشخصية لأي عمل",
+      "status": "paused",
+      "pausedReason": "لا معنى لها داخل سكوب عمل واحد (anime.one-piece).",
       "description": "شخصية، واللاعب يحدد العمل الذي تنتمي له.",
       "playerSolve": "المظهر والأسلوب يدلان على العمل حتى بلا اسم.",
       "modality": "text",
@@ -445,8 +499,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "odd-one-out",
       "name": "الشاذ من أربعة",
-      "description": "أربع شخصيات أو عناصر تجمعها صفة إلا واحدًا.",
-      "playerSolve": "استنتج الصفة من ثلاثة ثم امشِ على الرابع.",
+      "description": "أربع شخصيات أو عناصر من ون بيس تجمعها صفة واضحة وحاسمة إلا واحدًا (لا بد أن تكون الـ 4 خيارات من نفس الطبقة وبنسبة شك حقيقية، وممنوع استخدام الوفيات المزيّفة مثل بيل أو كينيمون أو باوند أو سابو أو ساول).",
+      "playerSolve": "اكتشف القاسم المشترك بين ثلاثة (نوع الفاكهة، الانتماء، المصير، الجيل) ثم استبعد الرابع.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -461,23 +515,25 @@ record the spoiler endpoint and source date with every unstable claim.
       "variants": [
         {
           "key": "faction",
-          "name": "الانتماء",
-          "brief": "من ينتمي لجهة أخرى"
+          "name": "الانتماء أو المنصب",
+          "brief": "ثلاث شخصيات تشترك في منصب أو جيل أو انتماء (مثل الجيل الأسوأ، التشيبوكاي السابقون، قادة يونكو، أدميرالات البحرية) وواحد لا ينتمي لها — مع تثبيت الحقبة عند الحاجة"
         },
         {
           "key": "power",
-          "name": "القدرة",
-          "brief": "من يملك قدرة مختلفة"
+          "name": "نوع القدرة أو الفاكهة",
+          "brief": "ثلاث شخصيات تشترك في نوع فاكهة (لوجيا / باراميشيا / زوان أسطورية) أو سمة قتالية محددة وواحد يختلف عنها (تجنّب التباس غومو غومو/نيكا وتأكد من التصنيف المعتمد في الأنمي)"
         },
         {
           "key": "fate",
-          "name": "المصير",
-          "brief": "من خالف مصير البقية"
+          "name": "المصير المؤكّد",
+          "brief": "اختلاف حاسم ومؤكّد في المصير بالأنمي المقتبس (مثل من قُتل فعلًا في المارينفورد أو الماضي المؤكّد: إيس، اللحية البيضاء، أودين، كورازون، بيدرو، ياسوي — ممنوع تمامًا الوفيات المزيّفة مثل بيل أو كينيمون أو باوند أو سابو أو ساول)"
         },
         {
           "key": "work",
           "name": "العمل",
-          "brief": "من ينتمي لعمل آخر"
+          "brief": "من ينتمي لعمل آخر",
+          "status": "paused",
+          "pausedReason": "سكوب ون بيس عمل واحد، لا يوجد عمل آخر."
         }
       ],
       "capacity": 200
@@ -485,8 +541,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "rank-or-tier",
       "name": "الرتبة أو الدرجة",
-      "description": "رتبة أو تصنيف داخل العمل، واللاعب يحدد صاحبه.",
-      "playerSolve": "نظام الرتب ثابت في كل عمل؛ ابدأ من أعلاه.",
+      "description": "رتبة بحرية أو منصب قيادي أو تصنيف رسمي في عالم ون بيس (مثل أدميرال أسطول، تشيبوكاي، يونكو، قائد كوارث، جنرال حلوى، درجة سيف) مع إلزام تثبيت الحقبة الزمنية و4 خيارات متكافئة.",
+      "playerSolve": "نظام الرتب والمناصب يتغيّر بعد السنتين وبعد وانو؛ انتبه للحقبة المذكورة في السؤال.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -502,32 +558,32 @@ record the spoiler endpoint and source date with every unstable claim.
       "variants": [
         {
           "key": "top",
-          "name": "الأعلى",
-          "brief": "أعلى رتبة"
+          "name": "أعلى رتبة أو منصب",
+          "brief": "من شغل أعلى رتبة أو منصب في حقبة محددة (مثل أدميرال الأسطول قبل السنتين سينغوكو وبعدها أكاينو، أو اليونكو قبل المارينفورد/بعد وانو)"
         },
         {
           "key": "entry",
-          "name": "المبتدئ",
-          "brief": "رتبة البداية"
+          "name": "رتبة بداية أو تصنيف محدد",
+          "brief": "رتبة شخصية في مرحلة محددة (مثل نائب أدميرال، عميد بحري، كابتن بحري في آرك معيّن، أو تصنيف سيف ضمن الـ 12 سيفًا الأعلى درجة)"
         },
         {
           "key": "promotion",
-          "name": "ترقية",
-          "brief": "تغيّر رتبة شخصية"
+          "name": "ترقية أو انتقال منصب",
+          "brief": "تغيّر رتبة أو منصب شخصية في حدث معروف بالأنمي (مثل تعيين فوجيتورا وريوكوغيو، ترقية سموكر بعد السنتين، صعود باغي ولوفي لليونكو بعد وانو)"
         },
         {
           "key": "unique",
-          "name": "رتبة فريدة",
-          "brief": "رتبة لا يحملها غيره"
+          "name": "منصب فريد",
+          "brief": "منصب أو لقب قيادي فريد في المؤسسة أو الطاقم (مثل قائد أسطول، كبير مفتشي البحرية، قائد أركان الجيش الثوري، زعيم إمبل داون) مع تثبيت الحقبة"
         }
       ],
       "capacity": 200
     },
     {
       "familyKey": "first-appearance-order",
-      "name": "أيهما ظهر قبل",
-      "description": "شخصيتان أو حدثان، واللاعب يرتّبهما بالظهور.",
-      "playerSolve": "اربط كل واحد بالقوس الذي ظهر فيه ثم قارن.",
+      "name": "أيهم ظهر أولًا",
+      "description": "أربعة خيارات متباعدة بوضوح في خط قصة أنمي ون بيس (دائمًا 4 خيارات متنافية — ممنوع خيارين نهائيًا وفق D-043)، واللاعب يحدد أيهم ظهر أو وقع أولًا في الأنمي المقتبس (ممنوع مفارقات الحلقات 1–4 بين المانجا والأنمي وممنوع الظهور كظل أو مجرد ذكر بالاسم).",
+      "playerSolve": "اربط كل خيار بالآرك الذي ظهر فيه فعليًا على الشاشة، ثم قارن الترتيب الزمني للرحلة.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -541,24 +597,24 @@ record the spoiler endpoint and source date with every unstable claim.
       ],
       "variants": [
         {
-          "key": "two-characters",
-          "name": "شخصيتان",
-          "brief": "أيهما ظهرت أولًا"
+          "key": "characters",
+          "name": "أربع شخصيات",
+          "brief": "أي شخصية من بين 4 خيارات ظهرت فعليًا أولًا في الأنمي (ظهور حقيقي لا ظل ولا مجرد ذكر، مع تجنّب حلقات 1–4 حيث يختلف ترتيب المانجا والأنمي)"
         },
         {
-          "key": "two-powers",
-          "name": "قدرتان",
-          "brief": "أي قدرة ظهرت أولًا"
+          "key": "powers",
+          "name": "أربع قدرات أو تحوّلات",
+          "brief": "أي قدرة أو تحوّل أو نوع هاكي من بين 4 خيارات ظهر واستُخدم أولًا على الشاشة في الأنمي المقتبس (مثل الغير الثاني مقابل الغير الرابع، أو فاكهة لوجيا معيّنة)"
         },
         {
-          "key": "two-arcs",
-          "name": "قوسان",
-          "brief": "أي قوس جاء أولًا"
+          "key": "arcs",
+          "name": "أربعة أقواس أو جزر",
+          "brief": "أي جزيرة أو آرك من بين 4 خيارات وصل إليه طاقم قبعة القش أولًا في رحلتهم (4 خيارات متباعدة من الجراند لاين والعالم الجديد بدون فيلر)"
         },
         {
-          "key": "two-enemies",
-          "name": "خصمان",
-          "brief": "أي خصم ظهر أولًا"
+          "key": "enemies",
+          "name": "أربعة خصوم",
+          "brief": "أي خصم رئيسي من بين 4 خيارات ظهر فعليًا أولًا في الأنمي المقتبس (4 خصوم من أقواس مختلفة بوضوح بدون فلاشباك غامض أو ظلال)"
         }
       ],
       "capacity": 200
@@ -566,8 +622,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "character-frame",
       "name": "مين هذي الشخصية؟",
-      "description": "لقطة لشخصية، والسؤال سطر مجرّد: إيش اسمها. الصورة وحدها هي السؤال.",
-      "playerSolve": "اعرفها من الشكل فورًا؛ ما فيه تلميح في النص.",
+      "description": "لقطة أنمي أصلية نظيفة من أنمي ون بيس (تُوي أنميشن عبر الحلقات المقتبسة حتى إيغهيد فقط) لشخصية مميّزة، والسؤال سطر مجرّد ثابت: «مين هذي الشخصية؟» الصورة وحدها هي السؤال — ممنوع ملصقات المطلوبين (Wanted Posters) وممنوع اللايف أكشن وصفحات المانجا وشخصيات إلباف غير المقتبسة.",
+      "playerSolve": "اعرفها من الشكل والتفاصيل فورًا؛ ما فيه أي تلميح في النص.",
       "modality": "image",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -583,22 +639,26 @@ record the spoiler endpoint and source date with every unstable claim.
         {
           "key": "clear",
           "name": "لقطة واضحة",
-          "brief": "الشخصية ظاهرة كاملة"
+          "prompt": "مين هذي الشخصية؟",
+          "brief": "لقطة أنمي أصلية واضحة ونظيفة لشخصية معروفة في ون بيس (بلا ملصق مكافأة وبلا لايف أكشن وبلا نص أو ترجمة)"
         },
         {
           "key": "face",
           "name": "الوجه",
-          "brief": "لقطة قريبة"
+          "prompt": "مين هذي الشخصية؟",
+          "brief": "لقطة أنمي قريبة واضحة لوجه شخصية مميّزة من ون بيس في الحلقات المقتبسة (بدون ملصق مطلوب وبدون قص مشوّه)"
         },
         {
           "key": "battle",
           "name": "في مواجهة",
-          "brief": "لقطة من قتال"
+          "prompt": "مين هذي الشخصية؟",
+          "brief": "لقطة أنمي نظيفة لشخصية من ون بيس أثناء قتال أو وضعية أيقونية (بلا نص مؤثرات أو ترجمة أو لايف أكشن)"
         },
         {
           "key": "early",
-          "name": "في بدايتها",
-          "brief": "شكلها في أول العمل"
+          "name": "قبل السنتين أو في بدايتها",
+          "prompt": "مين هذي الشخصية؟",
+          "brief": "لقطة أنمي واضحة لشخصية من ون بيس بتصميمها الأيقوني في الأزرق الشرقي أو الجراند لاين (بدون ملصق مكافأة وبدون شخصيات مانجا غير مقتبسة)"
         }
       ],
       "capacity": 200
@@ -606,6 +666,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "scene-recall",
       "name": "وش هذا المشهد؟",
+      "status": "paused",
+      "pausedReason": "0/7 صالحة في تجربة القنبلة على ناروتو (6b146529): صيغة «وش هذا المشهد؟» لا تطابق إجابة اسم كيان واحد في القنبلة وتحتاج إعادة تصميم بصياغات محددة.",
       "description": "لقطة من مشهد، والسؤال سطر مجرّد. اللاعب يسمّي الحدث أو مكانه.",
       "playerSolve": "المكان والألوان يدلان على القوس.",
       "modality": "image",
@@ -646,6 +708,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "card-quote",
       "name": "بطاقة الجملة",
+      "status": "paused",
+      "pausedReason": "معرّفة composed-visual ولا يوجد لها composer في المحرك حاليًا.",
       "description": "بطاقة يرسمها المحرك فيها جملة واحدة، واللاعب يسمّي قائلها. بلا صورة من العمل.",
       "playerSolve": "نبرة الجملة تدل على صاحبها.",
       "modality": "composed-visual",
@@ -686,6 +750,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "card-technique",
       "name": "بطاقة التقنية",
+      "status": "paused",
+      "pausedReason": "معرّفة composed-visual ولا يوجد لها composer في المحرك حاليًا.",
       "description": "بطاقة يرسمها المحرك فيها اسم تقنية، واللاعب يسمّي صاحبها. بلا صورة من العمل.",
       "playerSolve": "اسم التقنية يحمل أسلوب صاحبها.",
       "modality": "composed-visual",
@@ -726,6 +792,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "card-epithet",
       "name": "بطاقة اللقب",
+      "status": "paused",
+      "pausedReason": "معرّفة composed-visual ولا يوجد لها composer في المحرك حاليًا.",
       "description": "بطاقة يرسمها المحرك فيها لقب، واللاعب يسمّي صاحبه. بلا صورة من العمل.",
       "playerSolve": "اللقب يصف قدرة أو مظهرًا.",
       "modality": "composed-visual",
@@ -766,6 +834,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "character-age",
       "name": "عمر الشخصية",
+      "status": "paused",
+      "pausedReason": "تريفيا SBS/Databook ضعيفة ونسبة خطأ الموديل فيها عالية جدًا بلا dataset موثّق.",
       "description": "عمر شخصية في لحظة معروفة من العمل.",
       "playerSolve": "قارنها بشخصية تعرف عمرها في نفس القوس.",
       "modality": "text",
@@ -806,6 +876,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "count-in-world",
       "name": "كم عددهم",
+      "status": "paused",
+      "pausedReason": "تميل لأعداد صغيرة بديهية ومؤشرات ضيّقة؛ الأعداد التقديرية الكبيرة المكتملة (≥ 15) نُقلت إلى anime-estimation.",
       "description": "عدد عناصر معروفة داخل العالم.",
       "playerSolve": "العدد غالبًا ثابت ومذكور؛ قرّبه من نظام العمل.",
       "modality": "text",
@@ -846,6 +918,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "power-number",
       "name": "رقم من العالم",
+      "status": "paused",
+      "pausedReason": "ون بيس لا يعتمد نظام أرقام قوة مستمر (الدوريكي ظهر في آرك واحد فقط)، والمكافآت تغطيها عائلة bounty-estimate.",
       "description": "رقم يذكره العمل نفسه عن قوة أو قيمة.",
       "playerSolve": "قارنه برقم شخصية أخرى تعرفه.",
       "modality": "text",
@@ -886,6 +960,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "size-or-height",
       "name": "الحجم أو الطول",
+      "status": "paused",
+      "pausedReason": "أطوال SBS تريفيا ويكي ضعيفة والمقاسات داخل مشاهد الأنمي متقلّبة بلا dataset موثّق.",
       "description": "طول أو حجم شخصية أو كائن أو بناء.",
       "playerSolve": "قِسه على شيء تعرف حجمه في نفس المشهد.",
       "modality": "text",
@@ -926,6 +1002,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "release-year",
       "name": "سنة الصدور",
+      "status": "paused",
+      "pausedReason": "تواريخ البث والإصدار لعمل واحد ضعيفة حسب WORLD.md ونطاقها محدود جدًا.",
       "description": "سنة صدور العمل أو أحد مواسمه.",
       "playerSolve": "ثبّت الحقبة أولًا ثم ضيّق داخلها.",
       "modality": "text",
@@ -966,9 +1044,10 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "order-position",
       "name": "موضعه في التسلسل",
-      "description": "موضع حدث أو شخصية على خط العمل، بين مرساتين.",
-      "playerSolve": "ثبّت الطرفين ثم قدّر الموضع بينهما.",
-      "modality": "text",
+      "description": "موضع آرك أو انضمام عضو أو تحوّل أو معركة شهيرة على خط رحلة ون بيس بين مرساتين معروفتين (بدون ذكر أرقام حلقات أو فصول، وتجنّب تمامًا أن يكون الجواب في المنتصف بالضبط أو عند أحد الطرفين).",
+      "playerSolve": "ثبّت المحطتين في طرفي المؤشر ثم قدّر وين صار الحدث المطلوب بينهما في رحلة طاقم قبعة القش.",
+      "modality": "position-estimation",
+      "closestSliderMode": "between-anchors",
       "scalability": "HIGH",
       "mechanicFit": {
         "combo": "DO_NOT_FORCE",
@@ -983,22 +1062,26 @@ record the spoiler endpoint and source date with every unstable claim.
         {
           "key": "arc",
           "name": "بين قوسين",
-          "brief": "موضع قوس في القصة"
+          "brief": "موضع جزيرة أو آرك شهير بين قوسين معروفين على خط رحلة ون بيس (مثل سكايبيا بين ألاباستا والمارينفورد، أو زو بين دريسروزا ووانو — بلا أرقام حلقات وبعيدًا عن المنتصف والطرفين)",
+          "closestSliderMode": "between-anchors"
         },
         {
-          "key": "debut",
-          "name": "بين ظهورين",
-          "brief": "موضع ظهور شخصية"
+          "key": "crew-join",
+          "name": "انضمام للطاقم",
+          "brief": "موضع انضمام أحد أعضاء قبعة القش أو حلفائهم الكبار بين محطتين معروفتين في الرحلة (مثل انضمام فرانكي أو بروك أو تشوبر بين حدثين كبيرين — بلا أرقام حلقات وبعيدًا عن المنتصف)",
+          "closestSliderMode": "between-anchors"
         },
         {
           "key": "power-up",
           "name": "بين تطورين",
-          "brief": "موضع تطور قدرة"
+          "brief": "موضع ظهور تحوّل أو تقنية مفصلية لأول مرة (مثل الغير الثاني، الغير الرابع باوندمان، استيقاظ لو وكيد، الغير الخامس في أونيغاشيما) بين حدثين معروفين بلا أرقام حلقات",
+          "closestSliderMode": "between-anchors"
         },
         {
-          "key": "loss",
-          "name": "بين خسارتين",
-          "brief": "موضع هزيمة"
+          "key": "battle",
+          "name": "بين مواجهتين",
+          "brief": "موضع معركة كبرى في ون بيس (مثل لوفي ضد لوتشي، لوفي ضد كاتاكوري، زورو ضد كينغ، لوفي ضد كروكودايل) بين مواجهتين أو قوسين معروفين وبعيدًا عن المنتصف والطرفين",
+          "closestSliderMode": "between-anchors"
         }
       ],
       "capacity": 200
@@ -1006,8 +1089,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "devil-fruit-owner",
       "name": "الفاكهة وصاحبها",
-      "description": "فاكهة شيطان باسمها أو بقدرتها، واللاعب يسمّي صاحبها.",
-      "playerSolve": "نوع الفاكهة يحدد نمط القدرة.",
+      "description": "فاكهة شيطان باسمها أو قدرتها في أنمي ون بيس المقتبس، واللاعب يسمّي صاحبها (مع إلزام تثبيت الحقبة للفاكهة المنقولة مثل ميرا ميرا وغورا غورا وسوكي سوكي وباري باري وماني ماني وسورو سورو، وتجنّب التباس غومو غومو/نيكا، و4 خيارات متقاربة).",
+      "playerSolve": "نوع الفاكهة وطريقة عملها في المعركة تقودك مباشرة لمستخدمها في تلك الحقبة.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -1024,22 +1107,22 @@ record the spoiler endpoint and source date with every unstable claim.
         {
           "key": "paramecia",
           "name": "باراميشيا",
-          "brief": "فاكهة من نوع باراميشيا"
+          "brief": "فاكهة باراميشيا مميّزة (مثل أوبي أوبي للو، إيتو إيتو لدوفلامينغو، موشي موشي لكاتاكوري، نيكيو نيكيو لكوما) مع تثبيت الحقبة للفاكهة المنقولة و4 خيارات متكافئة"
         },
         {
           "key": "logia",
           "name": "لوجيا",
-          "brief": "فاكهة عنصرية"
+          "brief": "فاكهة لوجيا عنصرية في الأنمي المقتبس (مثل سونا سونا لكروكودايل، غورو غورو لإينيل، بيكا بيكا لكيزارو، ماغو ماغو لأكاينو، موري موري لريوكوغيو) مع تثبيت الحقبة للمنقولة"
         },
         {
           "key": "zoan",
           "name": "زوان",
-          "brief": "فاكهة تحوّل حيواني"
+          "brief": "فاكهة زوان عادية أو قديمة أو أسطورية في الأنمي المقتبس (مثل طائر العنقاء لماركو، التنين الأزرق لكايدو، بوذا لسينغوكو، الفهد للوتشي) بـ 4 خيارات من نفس الطبقة"
         },
         {
           "key": "awakened",
           "name": "مستيقظة",
-          "brief": "فاكهة بلغت الاستيقاظ"
+          "brief": "فاكهة أُكّد استيقاظها صراحة في الأنمي المقتبس فقط (مثل دوفلامينغو، كاتاكوري، ترافالغار لو، يوستاس كيد، لوفي، روب لوتشي، كاكو — ممنوع التكهنات أو الاستيقاظ غير المؤكّد في الأنمي)"
         }
       ],
       "capacity": 200
@@ -1047,9 +1130,10 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "bounty-estimate",
       "name": "المكافأة",
-      "description": "قيمة المكافأة على رأس شخصية.",
-      "playerSolve": "قارنها بمكافأة شخصية تعرف رقمها.",
+      "description": "قيمة مكافأة رسمية موثّقة في أنمي ون بيس بوحدة «مليون بيري» بمؤشر يحمل أمثلة مرجعية عند الطرفين — إلزامي تثبيت لحظة المكافأة (أول مكافأة، أو بعد آرك محدد، أو مكافأة ثابتة لشخصية متوفاة/مجمّدة)؛ ممنوع تمامًا المكافآت الحية بلا تاريخ، وممنوع التقريب أو تغيير الرقم الرسمي، وممنوع مكافآت تشوبر الساخرة الأقل من مليون بيري.",
+      "playerSolve": "قارن المكافأة في تلك الحقبة بالمرجعين على طرفي المؤشر وبمستوى القرصان وقتها.",
       "modality": "text",
+      "closestSliderMode": "numeric-references",
       "scalability": "HIGH",
       "mechanicFit": {
         "combo": "DO_NOT_FORCE",
@@ -1062,24 +1146,28 @@ record the spoiler endpoint and source date with every unstable claim.
       ],
       "variants": [
         {
-          "key": "captain",
-          "name": "قائد",
-          "brief": "مكافأة قائد طاقم"
-        },
-        {
-          "key": "crew",
-          "name": "فرد طاقم",
-          "brief": "مكافأة عضو"
-        },
-        {
-          "key": "first",
+          "key": "first-bounty",
           "name": "أول مكافأة",
-          "brief": "أول رقم وُضع عليه"
+          "brief": "أول مكافأة رسمية وُضعت على شخصية بوحدة مليون بيري (مثل لوفي 30، زورو 60، سانجي 77، نيكو روبين 79، أرلونغ 20، فرانكي 44 — بالرقم الدقيق بلا تقريب وممنوع تشوبر)",
+          "closestSliderMode": "numeric-references"
         },
         {
-          "key": "highest",
-          "name": "الأعلى",
-          "brief": "أعلى مكافأة معروفة"
+          "key": "arc-snapshot",
+          "name": "مكافأة بعد آرك محدد",
+          "brief": "مكافأة شخصية مُثبّتة صراحة بعد آرك محدد (مثل لوفي بعد إينيس لوبي 300، بعد دريسروزا 500، بعد الكعكة الكاملة 1500، بعد وانو 3000 مليون بيري — ممنوع أي سؤال بلا اسم آرك وممنوع التقريب)",
+          "closestSliderMode": "numeric-references"
+        },
+        {
+          "key": "fixed-legend",
+          "name": "مكافأة ثابتة أو متقاعدة",
+          "brief": "مكافأة نهائية ثابتة لشخصية متوفاة أو مجمّدة تاريخيًا بوحدة مليون بيري (مثل غول دي روجر 5564.8، اللحية البيضاء 5046، إيس 550، كروكودايل قبل التجميد 81، دوفلامينغو قبل التجميد 340 — بالرقم الرسمي الدقيق)",
+          "closestSliderMode": "numeric-references"
+        },
+        {
+          "key": "emperor-commander",
+          "name": "قادة اليونكو واليونكو",
+          "brief": "مكافأة موثّقة بالأنمي المقتبس لقائد يونكو أو يونكو في آرك محدد بوحدة مليون بيري (مثل كاتاكوري 1057، كينغ 1390، كوين 1320، جاك 1000، ماركو 1374، شانكس 4048.9 — بالرقم الرسمي الدقيق وبعيدًا عن المنتصف)",
+          "closestSliderMode": "numeric-references"
         }
       ],
       "capacity": 200
@@ -1087,8 +1175,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "crew-member",
       "name": "الطاقم",
-      "description": "شخصية وطاقمها.",
-      "playerSolve": "العلم والزي يحددان الطاقم.",
+      "description": "شخصية وطاقم القراصنة الذي تنتمي له في أنمي ون بيس المقتبس (خاصة بقراصنة وأطقم القراصنة فقط، مع تثبيت الحقبة للعضويات المتغيّرة و4 خيارات متقاربة — البحرية والمنظمات الحكومية مكانها عائلة faction-member وفق D-114).",
+      "playerSolve": "العلم، السفينة، ودور الشخصية في الآرك يربطونها بطاقم القراصنة الصحيح.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -1104,23 +1192,25 @@ record the spoiler endpoint and source date with every unstable claim.
       "variants": [
         {
           "key": "straw-hat",
-          "name": "طاقم رئيسي",
-          "brief": "أعضاء الطاقم الرئيسي"
+          "name": "قبعة القش والأسطول",
+          "brief": "أعضاء طاقم قبعة القش أو قادة أسطول قبعة القش الكبير (مثل بارتولوميو، كافنديش، ساي، ليو، هايرودين) مع 4 خيارات متقاربة بعيدًا عن البديهيات المكشوفة"
         },
         {
           "key": "rival",
-          "name": "طاقم منافس",
-          "brief": "طاقم خصم"
+          "name": "طاقم قراصنة منافس",
+          "brief": "شخصية وطاقم قراصنة معروف (مثل طاقم القلب، طاقم كيد، قراصنة الشعر الأحمر، قراصنة الوحوش، قراصنة اللحية السوداء، قراصنة بيغ مام) بـ 4 خيارات من نفس الفئة"
         },
         {
           "key": "marine",
           "name": "البحرية",
-          "brief": "منتسب للبحرية"
+          "brief": "منتسب للبحرية",
+          "status": "paused",
+          "pausedReason": "البحرية والمنظمات الحكومية مخصصة لعائلة faction-member (#6) لمنع التكرار (D-114)."
         },
         {
           "key": "former",
-          "name": "سابق",
-          "brief": "انتمى ثم غادر"
+          "name": "عضو سابق في طاقم",
+          "brief": "شخصية انتمت لطاقم قراصنة ثم غادرته أو انتقلت لطاقم آخر (مثل جينبي وقراصنة الشمس، تيتش وطاقم اللحية البيضاء، باغي وشانكس مع روجر، أوكيجي مع اللحية السوداء) مع تثبيت الحقبة بدقة"
         }
       ],
       "capacity": 200
@@ -1128,8 +1218,8 @@ record the spoiler endpoint and source date with every unstable claim.
     {
       "familyKey": "haki-or-form",
       "name": "الهاكي والأشكال",
-      "description": "نوع هاكي أو شكل قتالي، واللاعب يسمّي من يتقنه.",
-      "playerSolve": "كل نوع ظهر مع شخصيات معدودة.",
+      "description": "تقنية هاكي متقدمة بعينها أو تحوّل/أسلوب قتالي فريد في أنمي ون بيس المقتبس (بـ 4 خيارات متقاربة — ممنوع تمامًا الأسئلة العامة مثل «من يملك هاكي التسليح؟» لأن عشرات الشخصيات تملكه؛ يجب تخصيص مهارة مميّزة أو تحوّل حصري أو إنجاز محدّد في الأنمي المقتبس).",
+      "playerSolve": "المهارات المتقدمة في الهاكي والتحوّلات المسمّاة تقتصر على شخصيات محددة جدًا في الأنمي.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -1145,23 +1235,68 @@ record the spoiler endpoint and source date with every unstable claim.
       "variants": [
         {
           "key": "armament",
-          "name": "التسليح",
-          "brief": "هاكي التسليح"
+          "name": "التسليح المتقدم",
+          "brief": "تطبيق محدد ومميّز لهاكي التسليح أو الريوؤو أو النصل الأسود في الأنمي المقتبس (مثل من علّم لوفي الريوؤو في أودون، أو من اشتهر بلقب «فيرغو الخيزران الشيطاني» بتغطية كامل الجسد) مع إجابة حصرية واحدة فقط"
         },
         {
           "key": "observation",
-          "name": "الملاحظة",
-          "brief": "هاكي الملاحظة"
+          "name": "الملاحظة المتقدمة",
+          "brief": "استخدام فريد لهاكي الملاحظة أو رؤية المستقبل في الأنمي المقتبس (مثل مانترا سكايبيا مع إينيل، رؤية المستقبل لكاتاكوري في الكعكة الكاملة، إيقاظ أوسوب للملاحظة في دريسروزا) بـ 4 خيارات متقاربة"
         },
         {
           "key": "conquerors",
-          "name": "الملوك",
-          "brief": "هاكي الملوك"
+          "name": "هاكي الملوك",
+          "brief": "سؤال دقيق عن مستخدم مؤكّد لهاكي الملوك أو تغليفه في الأنمي المقتبس مع 3 خيارات أخرى لشخصيات قوية لم يثبت امتلاكها لهاكي الملوك (أو تحديد الحدث الأول لاستخدامه)"
         },
         {
           "key": "form",
-          "name": "شكل قتالي",
-          "brief": "أسلوب قتال باسمه"
+          "name": "تحوّل أو شكل قتالي",
+          "brief": "تحوّل أو نمط قتالي حصري باسمه (مثل باوندمان، سنيكمان، تانكمان، مونستر بوينت لتشوبر، إيفريت جامب لسانجي، أشورا لزورو، نونام/سولونغ لقبيلة المينك) مع 4 خيارات متكافئة"
+        }
+      ],
+      "capacity": 200
+    },
+    {
+      "familyKey": "anime-estimation",
+      "name": "تقديرات من عالم الأنمي",
+      "description": "أرقام تقديرية ممتعة وموثّقة ومكتملة (لا تتغير مع استمرار العرض) من عالم أنمي ون بيس، دائمًا ≥ 15 وبمؤشر يحمل أمثلة مرجعية عند الطرفين — ممنوع تمامًا الأرقام الحية المتغيرة (إجمالي حلقات ون بيس أو عدد الأفلام المستمر)، وممنوع المكافآت (تغطيها bounty-estimate)، وممنوع أعمار وأطوال SBS.",
+      "playerSolve": "استعن بالمرجعين على طرفي المؤشر وحدسك بحجم الآرك أو المعركة أو الفترة الزمنية في القصة.",
+      "modality": "text",
+      "closestSliderMode": "numeric-references",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "combo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "completed-arc-length",
+          "name": "طول آرك مكتمل",
+          "brief": "عدد حلقات آرك مكتمل ونهائي في أنمي ون بيس (مثل آرك وانو 191 حلقة، دريسروزا 118، الكعكة الكاملة 95، إينيس لوبي 46، ألاباستا 39، المارينفورد 33 — ممنوع تمامًا إجمالي حلقات المسلسل أو آرك إيغهيد المستمر)",
+          "closestSliderMode": "numeric-references"
+        },
+        {
+          "key": "battle-scale",
+          "name": "حجم معركة أو جيش",
+          "brief": "أعداد كبيرة مذكورة صراحة وثابتة في الأنمي المقتبس (مثل 5,640 مقاتلًا في أسطول قبعة القش الكبير، 30,000 في جيش كايدو بأونيغاشيما، 5,400 في تحالف الساموراي، 100,000 جندي بحرية في المارينفورد، 100,000 في جيش هودي جونز)",
+          "closestSliderMode": "numeric-references"
+        },
+        {
+          "key": "lore-spans",
+          "name": "مدد وأرقام تاريخية",
+          "brief": "مدد زمنية وأرقام تاريخية ثابتة في عالم ون بيس ≥ 15 (مثل 800 سنة منذ القرن المفقود، 50 سنة قضاها بروك في المثلث الفلوريان، 100 سنة مدة قتال دوري وبروغي في ليتل غاردن، 20 سنة نبوءة توكي في وانو، 400 سنة قصة نولاند)",
+          "closestSliderMode": "numeric-references"
+        },
+        {
+          "key": "pre-timeskip-milestones",
+          "name": "محطات مكتملة قبل السنتين",
+          "brief": "أرقام محطات تاريخية مكتملة لا تتغير أبدًا (مثل عدد حلقات ما قبل السنتين حتى نهاية آرك ما بعد الحرب 516 حلقة، أو 85 ابنًا وابنة لبيغ مام، أو 50 سفينة في أسطول دون كريغ، أو 43 طاقمًا حليفًا للحية البيضاء في المارينفورد)",
+          "closestSliderMode": "numeric-references"
         }
       ],
       "capacity": 200

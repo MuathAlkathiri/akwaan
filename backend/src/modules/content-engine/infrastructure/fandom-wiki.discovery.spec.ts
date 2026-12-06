@@ -120,4 +120,78 @@ describe('FandomWikiDiscoveryProvider', () => {
       credit: 'naruto.fandom.com',
     });
   });
+
+  it('filters out One Piece wanted/bounty posters and Netflix live-action stills while keeping clean anime frames', async () => {
+    const fetchFn = jest.fn(async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        query: {
+          pages: {
+            '1': {
+              index: 1,
+              title: 'File:Luffy_Wanted_Poster.png',
+              imageinfo: [
+                {
+                  url: 'https://static.wikia.nocookie.net/onepiece/images/1/11/Luffy_Wanted_Poster.png',
+                  width: 1000,
+                  height: 1400,
+                  mime: 'image/png',
+                },
+              ],
+            },
+            '2': {
+              index: 2,
+              title: 'File:Zoro_Live_Action_Netflix.jpg',
+              imageinfo: [
+                {
+                  url: 'https://static.wikia.nocookie.net/onepiece/images/2/22/Zoro_Live_Action_Netflix.jpg',
+                  width: 1280,
+                  height: 720,
+                  mime: 'image/jpeg',
+                },
+              ],
+            },
+            '3': {
+              index: 3,
+              title: 'File:Roronoa_Zoro_Anime_Post_Timeskip.png',
+              imageinfo: [
+                {
+                  url: 'https://static.wikia.nocookie.net/onepiece/images/3/33/Roronoa_Zoro_Anime_Post_Timeskip.png',
+                  descriptionurl:
+                    'https://onepiece.fandom.com/wiki/File:Roronoa_Zoro_Anime_Post_Timeskip.png',
+                  thumburl:
+                    'https://static.wikia.nocookie.net/onepiece/images/3/33/Roronoa_Zoro_Anime_Post_Timeskip.png/revision/latest/scale-to-width-down/1280',
+                  thumbwidth: 1280,
+                  thumbheight: 720,
+                  width: 1920,
+                  height: 1080,
+                  mime: 'image/png',
+                },
+              ],
+            },
+          },
+        },
+      }),
+    }));
+
+    const provider = new FandomWikiDiscoveryProvider({
+      fetchImpl: fetchFn as unknown as typeof fetch,
+    });
+    const results = await provider.searchOnWiki(
+      'onepiece',
+      'Roronoa Zoro, One Piece',
+      { limit: 4, title: 'One Piece' },
+    );
+
+    expect(results).toHaveLength(1);
+    expect(results[0]).toMatchObject({
+      provider: FANDOM_WIKI_PROVIDER,
+      title: 'Roronoa_Zoro_Anime_Post_Timeskip.png',
+      width: 1280,
+      height: 720,
+      originalMimetype: 'image/png',
+      credit: 'onepiece.fandom.com',
+    });
+  });
 });

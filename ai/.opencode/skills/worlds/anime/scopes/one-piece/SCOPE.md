@@ -11,7 +11,7 @@
 - Pattern exclusions: classifications based on unstable allegiance without an explicit era.
 - Safety: do not expose later identities or outcomes through media or metadata.
 
-## Approved Canonical Families (26 Families — V1)
+## Approved Canonical Families (27 Families — V1)
 
 | # | Family | Arabic | Media | Answer Modes |
 |---|---|---|---|---|
@@ -25,7 +25,7 @@
 | 8 | `character-to-work` | الشخصية لأي عمل | Text Layout | `multiple_choice, match` |
 | 9 | `odd-one-out` | الشاذ من أربعة | Text Layout | `multiple_choice` |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | Text Layout | `multiple_choice, match` |
-| 11 | `first-appearance-order` | أيهما ظهر قبل | Text Layout | `multiple_choice` |
+| 11 | `first-appearance-order` | أيهم ظهر أولًا | Text Layout | `multiple_choice` |
 | 12 | `character-frame` | مين هذي الشخصية؟ | Image | `match` |
 | 13 | `scene-recall` | وش هذا المشهد؟ | Image | `match` |
 | 14 | `card-quote` | بطاقة الجملة | Composed picture | `match` |
@@ -41,3 +41,4 @@
 | 24 | `bounty-estimate` | المكافأة | Text only | `closest` |
 | 25 | `crew-member` | الطاقم | Text Layout | `multiple_choice, match` |
 | 26 | `haki-or-form` | الهاكي والأشكال | Text Layout | `multiple_choice, match` |
+| 27 | `anime-estimation` | تقديرات من عالم الأنمي | Text only | `closest` |
