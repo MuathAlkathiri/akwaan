@@ -33,6 +33,13 @@ const MIME_BY_EXTENSION: Record<string, string> = {
 };
 
 /**
+ * Hosts that return HTTP 403 to cloud datacenter IPs (staging job `6b156238`):
+ * browsers can preview thumbnails, but every server-side download or Admin
+ * "Choose" click fails with `HTTP_STATUS_NOT_OK: image request returned HTTP 403`.
+ */
+const CLOUD_BLOCKED_IMAGE_HOST = /(?:^|\.)wikia\.nocookie\.net$/i;
+
+/**
  * General web image search, through the Brave Search API.
  *
  * It finds nearly anything — which is the point and the problem. A result is
@@ -66,10 +73,12 @@ export class BraveImageSearchDiscoveryProvider implements MediaDiscoveryProvider
   ): Promise<DiscoveredMedia[]> {
     const subject = phrase.replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
     const url = new URL(API_URL);
+    const limit = Math.min(Math.max(options.limit, 1), 50);
+    const fetchCount = Math.min(limit * 2, 50);
     url.search = new URLSearchParams({
       // A club's name alone finds match photos; its mark has to be asked for.
       q: options.kind === 'club-or-brand-mark' ? `${subject} logo` : subject,
-      count: String(Math.min(Math.max(options.limit, 1), 50)),
+      count: String(fetchCount),
       safesearch: 'strict',
       spellcheck: 'false',
     }).toString();
@@ -88,6 +97,7 @@ export class BraveImageSearchDiscoveryProvider implements MediaDiscoveryProvider
 
     const found: DiscoveredMedia[] = [];
     for (const result of results as BraveImageResult[]) {
+      if (found.length >= limit) break;
       const imageUrl = text(result?.properties?.url);
       const pageUrl = text(result?.url);
       const width = positive(result?.properties?.width);
@@ -95,8 +105,15 @@ export class BraveImageSearchDiscoveryProvider implements MediaDiscoveryProvider
       // Without a size the image cannot be judged fit for a TV; skip it.
       if (!imageUrl || !pageUrl || !width || !height) continue;
       if (!/^https:\/\//i.test(imageUrl)) continue;
+      let parsedImageUrl: URL;
+      try {
+        parsedImageUrl = new URL(imageUrl);
+      } catch {
+        continue;
+      }
+      if (CLOUD_BLOCKED_IMAGE_HOST.test(parsedImageUrl.hostname)) continue;
       const extension = /\.([a-z0-9]+)(?:[?#]|$)/i
-        .exec(new URL(imageUrl).pathname)?.[1]
+        .exec(parsedImageUrl.pathname)?.[1]
         ?.toLowerCase();
       const preview = text(result?.thumbnail?.src);
       found.push({
