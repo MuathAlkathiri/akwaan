@@ -366,6 +366,106 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "pausedFor": [
         "read-your-opponent"
       ]
+    },
+    {
+      "familyKey": "voice-mimic",
+      "name": "تقليد الصوت",
+      "description": "مقطع صوتي قصير (3–8 ثوانٍ) من ماينكرافت، ويقلّده اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والأداء (0–100%). أصوات الموبات ممتعة للتقليد (مثل فحيح الـCreeper، أو صرخة الـGhast، أو «همم» الـVillager، أو عواء الـWolf). (D-129، D-134).",
+      "playerSolve": "اسمع نبرة المقطع الأصلي وإيقاعه وقلّده بأقرب إحساس. الصوت أصلي من اللعبة: المحرك يدوّر عليه في ويكي اللعبة ويعرضه على المراجع. نوع المقطع sound-effect. اكتب audioSubject بالضبط بصيغة اسم ملف الويكي: «<Mob> idle1» أو «Creeper fuse» أو «Wolf howl1» (D-133).",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "mob-sound",
+          "name": "صوت موب",
+          "brief": "صوت موب معروف، نوع sound-effect",
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 40
+    },
+    {
+      "familyKey": "colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض صورة من ماينكرافت بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة بلوك أو عنصر أو موب لونه ثابت في اللعبة (مثل الـCreeper الأخضر، أو الدايموند، أو الزمرد، أو الريدستون، أو اللابيس، أو الأميثيست). ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. المحرك يقيس درجة اللون من الصورة المجلوبة (D-134).",
+      "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان. السؤال بكلام القيمرز، وأسماء البلوكات والموبات بالإنجليزي (D-124، D-126).",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "block-item",
+          "name": "لون بلوك أو عنصر",
+          "brief": "خام أو بلوك أو عنصر لونه مميز وثابت",
+          "closestSliderMode": "colour-hue"
+        },
+        {
+          "key": "mob",
+          "name": "لون موب",
+          "brief": "موب لونه مميز وثابت (ممنوع الموبات اللي لونها عشوائي مثل الخروف)",
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 60,
+      "imageAcquisition": "retrieve"
+    },
+    {
+      "familyKey": "order-position",
+      "name": "موضعه في التسلسل",
+      "description": "موضع شي من ماينكرافت على خط زمني بين مرساتين معروفتين، بدون أي أرقام أو سنوات في السؤال. الموب أو البلوك أو البيوم: متى انضاف للعبة على خط التحديثات، بين تحديثين معروفين (مثل Adventure Update وTrails & Tales، أو Nether Update وTricky Trials). ممنوع القوائم الصغيرة (أقل من 8 عناصر بين المرساتين) وممنوع صياغة «قبل/بعد مباشرة» (D-134).",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط ثم قدّر وين يقع المطلوب بينهما. أسماء التحديثات والموبات بالإنجليزي بكلام القيمرز (D-124، D-126).",
+      "modality": "position-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "mob",
+          "name": "بين تحديثين: موب",
+          "brief": "متى انضاف موب معروف (مثل Warden، Axolotl، Bee، Piglin)",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "block-biome",
+          "name": "بين تحديثين: بلوك أو بيوم",
+          "brief": "متى انضاف بلوك أو بيوم معروف (مثل Netherite، Cherry Grove، Deep Dark)",
+          "closestSliderMode": "between-anchors"
+        }
+      ],
+      "capacity": 80
     }
   ]
 }

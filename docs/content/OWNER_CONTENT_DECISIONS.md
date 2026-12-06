@@ -1109,6 +1109,20 @@ whole file into a prompt.
 
 ---
 
+### D-134 · مين أقرب موحّد في كل العوالم: أربعة أنواع، وكل سكوب ياخذ اللي يركب عليه
+
+- date: 2026-12-06
+- provenance: owner, chat («نضيف قرار التوحيد الجديد في كل تحديات مين اقرب نضيف ٤ انواع … هذي ثابته بتكون في كل العوالم ولو في سكوب ماتضبط عليه وحده منهم عادي مو لازم نحشرها غصب»؛ ثم «Approve the map»)
+- applies: world=*; scope=*; mechanic=closest; family=*
+- type: hard-rule
+- status: active
+- enforced: catalog (`order-position` / `colour-recall` / `voice-mimic` بـ`closestSliderMode`)؛ `video-games-family-catalog.spec.ts` (`CLOSEST_MODES`)؛ parity specs لكرة القدم؛ `ContentItemCompatibilityPolicy` و`MatchContentSelector` (سقف voice-mimic من D-129)
+- decision: تحدي «مين أقرب» في كل عالم يتكوّن من أربعة أنواع ثابتة: **(1) الأقرب عدديًا** (`numeric-range` / `numeric-references`)، **(2) بين مرساتين** (`between-anchors`: موضع على خط بين طرفين معروفين بدون أرقام)، **(3) تقليد الصوت** (`voice-mimic`، D-129)، **(4) تذكّر اللون** (`colour-hue`). كل سكوب ياخذ الأنواع اللي تركب عليه بشكل ممتاز بس؛ النوع اللي ما يضبط ما يُحشر. خريطة 2026-12-06 المعتمدة: فيديو قيمز — أوفرواتش ومارفل رايفلز وفالورانت: لون + صوت (العدد موقوف لين يجي dataset)؛ ماينكرافت: عدد + مرساتين + لون + صوت؛ كول أوف ديوتي: عدد + مرساتين؛ GTA وقود أوف وور: عدد + مرساتين + لون؛ ريزدنت إيفل: مرساتين + لون؛ فيفا: عدد + مرساتين + لون. كرة القدم (السكوبات التسعة): عدد + مرساتين + لون القميص أو الشعار، وتقليد الصوت (تعليق مشهور) موقوف لين يصير فيه مصدر صوت. الأنمي فيه الأربعة من قبل. الألغاز ما تتغيّر (اللون والعدد موجودين، والصوت ما يناسب).
+- rationale: توحيد تجربة مين أقرب بين العوالم وتنويع الجولة الواحدة، بدون إجبار نوع على سكوب ما يناسبه.
+- note: الصوت لتقليد الصوت يجي من ويكي Fandom حق السكوب (D-130). اللون يجي من صورة يجيبها المحرك ويقيس درجتها. العوالم اللي ما لها كتالوج بعد تاخذ القاعدة لما تنبني عوائلها. أول دفعة مين أقرب على staging لكل سكوب هي اللي تحكم على العائلات الجديدة.
+
+---
+
 ## Open questions for the owner
 
 Collected by `python3 decisions.py --status open,conflict`. As of v2 (2026-12-03): none open. Decisions whose enforcement lags the repo are listed in `ai/content-skills/FOLLOW_UPS.md`.

@@ -40,3 +40,6 @@
 | 26 | `coach-photo` | مين هذا المدرب؟ | Image | `multiple_choice, match` |
 | 27 | `trophy-photo` | أي بطولة هذا كأسها؟ | Image | `multiple_choice, match` |
 | 28 | `ballon-dor-club` | نادي صاحب الكرة الذهبية | Text Layout | `multiple_choice` |
+| 29 | `order-position` | موضعه في التسلسل | Text only | `closest` |
+| 30 | `colour-recall` | تذكّر اللون | Image | `closest` |
+| 31 | `voice-mimic` | تقليد الصوت | Audio | `closest` |

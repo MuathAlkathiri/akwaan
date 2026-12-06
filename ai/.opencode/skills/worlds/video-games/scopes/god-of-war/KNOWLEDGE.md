@@ -298,6 +298,71 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
         "marhala",
         "bomb"
       ]
+    },
+    {
+      "familyKey": "order-position",
+      "name": "موضعه في التسلسل",
+      "description": "موضع شي من قود أوف وور على خط زمني بين مرساتين معروفتين، بدون أي أرقام أو سنوات في السؤال. الجزء أو الحدث: وين يقع بين جزأين على خط الإصدار، أو على خط قصة كريتوس. ممنوع القوائم الصغيرة (أقل من 8 عناصر بين المرساتين) وممنوع صياغة «قبل/بعد مباشرة» (D-134).",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط ثم قدّر وين يقع المطلوب بينهما.",
+      "modality": "position-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "release",
+          "name": "بين إصدارين",
+          "brief": "موضع جزء (منها أجزاء الجوال والـPSP) بين جزأين متباعدين في الإصدار",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "story",
+          "name": "على خط القصة",
+          "brief": "موضع جزء أو حدث كبير في قصة كريتوس بين بدايتها (Ascension) ونهايتها (Valhalla)",
+          "closestSliderMode": "between-anchors"
+        }
+      ],
+      "capacity": 40
+    },
+    {
+      "familyKey": "colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض صورة من قود أوف وور بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون ثابت ومعروف (مثل وشم كريتوس الأحمر، أو فأس Leviathan الأزرق المثلّج، أو نار Blades of Chaos). ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. المحرك يقيس درجة اللون من الصورة المجلوبة (D-134).",
+      "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "signature",
+          "name": "لون مميز",
+          "brief": "لون سلاح أو وشم أو درع معروف في الصورة",
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 30,
+      "imageAcquisition": "retrieve"
     }
   ]
 }
