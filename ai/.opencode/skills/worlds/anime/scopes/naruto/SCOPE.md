@@ -25,7 +25,7 @@
 | 8 | `character-to-work` | الشخصية لأي عمل | Text Layout | `multiple_choice, match` |
 | 9 | `odd-one-out` | الشاذ من أربعة | Text Layout | `multiple_choice` |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | Text Layout | `multiple_choice, match` |
-| 11 | `first-appearance-order` | أيهما ظهر قبل | Text Layout | `multiple_choice` |
+| 11 | `first-appearance-order` | أيهم ظهر أولًا | Text Layout | `multiple_choice` |
 | 12 | `character-frame` | مين هذي الشخصية؟ | Image | `match` |
 | 13 | `scene-recall` | وش هذا المشهد؟ | Image | `match` |
 | 14 | `card-quote` | بطاقة الجملة | Composed picture | `match` |

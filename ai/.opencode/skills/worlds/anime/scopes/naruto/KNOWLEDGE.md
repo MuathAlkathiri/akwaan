@@ -71,7 +71,7 @@ material and licensed guides; retain Arabic and romanized accepted forms.
 | 8 | `character-to-work` | الشخصية لأي عمل | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
 | 9 | `odd-one-out` | الشاذ من أربعة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 10 | `rank-or-tier` | الرتبة أو الدرجة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) · الكومبو: Match (typed or spoken) |
-| 11 | `first-appearance-order` | أيهما ظهر قبل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 11 | `first-appearance-order` | أيهم ظهر أولًا | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
 | 12 | `character-frame` | مين هذي الشخصية؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
 | 13 | `scene-recall` | وش هذا المشهد؟ | **GOOD** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Image | Bomb: Match (typed or spoken) |
 | 14 | `card-quote` | بطاقة الجملة | **EXCELLENT** | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Bomb: Match (typed or spoken) |
@@ -525,9 +525,9 @@ material and licensed guides; retain Arabic and romanized accepted forms.
     },
     {
       "familyKey": "first-appearance-order",
-      "name": "أيهما ظهر قبل",
-      "description": "شخصيتان أو حدثان، واللاعب يرتّبهما بالظهور.",
-      "playerSolve": "اربط كل واحد بالقوس الذي ظهر فيه ثم قارن.",
+      "name": "أيهم ظهر أولًا",
+      "description": "أربع شخصيات أو تقنيات أو أقواس أو خصوم من أنمي ناروتو، واللاعب يختار أي واحد من الأربعة ظهر أولًا في الأنمي (4 خيارات متنافية دائمًا التزامًا بـ D-043 — ممنوع سؤال خيارين فقط).",
+      "playerSolve": "اربط كل واحد من الأربعة بالقوس الذي ظهر فيه فعليًا في الأنمي ثم اختر الأسبق.",
       "modality": "text",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -542,23 +542,23 @@ material and licensed guides; retain Arabic and romanized accepted forms.
       "variants": [
         {
           "key": "two-characters",
-          "name": "شخصيتان",
-          "brief": "أيهما ظهرت أولًا"
+          "name": "أربع شخصيات",
+          "brief": "4 شخصيات ظهرت في أقواس مختلفة بوضوح، والسؤال: أي واحد من هذولي الأربعة ظهر أولًا في أنمي ناروتو؟"
         },
         {
           "key": "two-powers",
-          "name": "قدرتان",
-          "brief": "أي قدرة ظهرت أولًا"
+          "name": "أربع تقنيات أو قدرات",
+          "brief": "4 تقنيات أو تحوّلات مسمّاة ظهرت في أقواس مختلفة، والسؤال: أي تقنية من هذولي ظهرت أولًا في الأنمي؟"
         },
         {
           "key": "two-arcs",
-          "name": "قوسان",
-          "brief": "أي قوس جاء أولًا"
+          "name": "أربعة أقواس",
+          "brief": "4 أقواس رئيسية من أنمي ناروتو وناروتو شيبودن، والسؤال: أي آرك من هذولي جاء أولًا؟"
         },
         {
           "key": "two-enemies",
-          "name": "خصمان",
-          "brief": "أي خصم ظهر أولًا"
+          "name": "أربعة خصوم",
+          "brief": "4 خصوم رئيسيين من أقواس مختلفة بوضوح، والسؤال: أي خصم من هذولي ظهر أولًا في الأنمي؟"
         }
       ],
       "capacity": 200

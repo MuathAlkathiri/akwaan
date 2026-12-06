@@ -288,18 +288,36 @@ export class CandidateMediaEnrichmentService {
       let found: DiscoveredMedia[];
       let webAsked = false;
       if (inGame) {
+        // Ask Brave web search first for both `in-game` and `in-anime` Scopes:
+        // Fandom's `static.wikia.nocookie.net` CDN blocks cloud datacenter IPs
+        // (staging jobs `6b148136` & `6b15437f`), so putting Fandom first
+        // filled all 6 slots and starved Brave, even though Brave's non-Wikia
+        // anime results passed vision check and mirrored cleanly.
+        const rawWebFound = await this.webSearch(intent);
+        const isWikiaHost = (item: DiscoveredMedia): boolean => {
+          try {
+            return /(?:^|\.)wikia\.nocookie\.net$/i.test(
+              new URL(item.downloadUrl).hostname,
+            );
+          } catch {
+            return false;
+          }
+        };
+        const webFound = [
+          ...rawWebFound.filter((item) => !isWikiaHost(item)),
+          ...rawWebFound.filter((item) => isWikiaHost(item)),
+        ];
         const fandomFound =
-          inGame.realm === 'in-anime' && inGame.fandomWiki && this.fandom
+          webFound.length < WEB_SUGGESTION_LIMIT &&
+          inGame.realm === 'in-anime' &&
+          inGame.fandomWiki &&
+          this.fandom
             ? await this.fandomSearch(intent, inGame.fandomWiki, inGame.title)
             : [];
-        const webFound =
-          fandomFound.length < WEB_SUGGESTION_LIMIT
-            ? await this.webSearch(intent)
-            : [];
-        const seenUrls = new Set(fandomFound.map((item) => item.downloadUrl));
+        const seenUrls = new Set(webFound.map((item) => item.downloadUrl));
         found = [
-          ...fandomFound,
-          ...webFound.filter((item) => !seenUrls.has(item.downloadUrl)),
+          ...webFound,
+          ...fandomFound.filter((item) => !seenUrls.has(item.downloadUrl)),
         ].slice(0, WEB_SUGGESTION_LIMIT);
         webAsked = true;
         if (found.length === 0) {
