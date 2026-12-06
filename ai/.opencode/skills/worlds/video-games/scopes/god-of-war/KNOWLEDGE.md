@@ -117,7 +117,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
         "match"
       ],
       "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. القنبلة الحالية تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
+      "pausedReason": "فحص ويكي قود أوف وور (2026-12-06): كل الويكي فيه 15 ملف صوت بس، ما تكفي عائلة. تنتظر مصدر صوت أوسع. القنبلة تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
       "pausedFor": [
         "read-your-opponent"
       ],

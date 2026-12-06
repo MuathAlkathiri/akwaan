@@ -70,6 +70,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
     "realm": "in-game",
     "title": "Minecraft",
     "titleAr": "ماينكرافت",
+    "fandomWiki": "minecraft",
     "example": "Woodland Mansion, Minecraft Java Edition"
   },
   "families": [
@@ -99,8 +100,8 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
     {
       "familyKey": "recognize-sound",
       "name": "اعرف الصوت",
-      "description": "صوت Mob أو Block أو حدث مسموع مميز",
-      "playerSolve": "صوت Mob أو Block أو حدث مسموع مميز",
+      "description": "صوت موب مميز من ثانية أو ثانيتين، والسؤال «الصوت هذا لأي موب؟». الإجابة اسم الموب (D-133).",
+      "playerSolve": "صوت موب معروف من داخل اللعبة (مثل فحيح الـCreeper قبل ما ينفجر، أو صوت الـEnderman، أو عواء الـWolf، أو صوت الـGhast)، والسؤال «الصوت هذا لأي موب؟». الإجابة اسم الموب بالإنجليزي كما يقوله القيمرز (D-124، D-126)، والخيارات الثلاثة الباقية موبات من نفس النوع (عدائية مع عدائية، مسالمة مع مسالمة). تجنّب الموبات اللي أصواتها شبه بعض (Zombie وHusk وDrowned، أو Skeleton وStray) في نفس السؤال. الصوت أصلي من اللعبة: المحرك يدوّر عليه في ويكي ماينكرافت ويعرضه على المراجع. اكتب audioSubject بالضبط بصيغة اسم ملف الويكي: «<Mob> idle1» أو «<Mob> hurt1» أو «<Mob> death»، مثل «Enderman idle1» أو «Wolf howl1» أو «Creeper fuse» (D-133).",
       "modality": "audio",
       "mechanicFit": {
         "marhala": "EXCELLENT",
@@ -111,8 +112,7 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تحتاج وسيطًا أصليًا ومسار حقوق ومراجعة للعرض قبل توليدها. اعتماد التصميم لا يوفّر الوسيط. القنبلة الحالية تمنع الصوت؛ زوايا الصوت للمرحلة فقط.",
+      "status": "active",
       "pausedFor": [
         "read-your-opponent"
       ],
