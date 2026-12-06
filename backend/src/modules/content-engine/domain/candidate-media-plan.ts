@@ -128,6 +128,14 @@ export interface CandidateMediaSuggestion {
   licenceNote: string;
   previewUrl?: string;
   visualCheck?: MediaVisualCheck;
+  /**
+   * `audio` for a clip offered to an audio slot (D-130): width and height are
+   * 0, and the reviewer's browser fetches and sends up the chosen file.
+   * Absent means an image, as every suggestion was before.
+   */
+  mediaType?: 'audio';
+  /** The audio file's own type, as its host reported it. */
+  mimetype?: string;
 }
 
 /**

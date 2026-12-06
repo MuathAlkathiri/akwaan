@@ -1,6 +1,7 @@
 import {
   FANDOM_WIKI_PROVIDER,
   FandomWikiDiscoveryProvider,
+  fandomAudioPhrases,
   fandomSearchPhrase,
 } from './fandom-wiki.discovery';
 
@@ -201,6 +202,105 @@ describe('FandomWikiDiscoveryProvider', () => {
       height: 1080,
       originalMimetype: 'image/png',
       credit: 'onepiece.fandom.com',
+    });
+  });
+
+  describe('audio (D-130)', () => {
+    it('searches the exact line first, then without punctuation, then the hero', () => {
+      expect(fandomAudioPhrases("Cassidy - It's high noon!")).toEqual([
+        "Cassidy - It's high noon!",
+        'Cassidy - It s high noon',
+        'Cassidy',
+      ]);
+      expect(fandomAudioPhrases('  ')).toEqual([]);
+    });
+
+    it('offers only audio files, each once, and never downloads them', async () => {
+      const page = (
+        index: number,
+        title: string,
+        mime: string,
+        url: string,
+      ) => ({
+        index,
+        title,
+        imageinfo: [
+          {
+            url,
+            mime,
+            size: 26584,
+            descriptionurl: `https://overwatch.fandom.com/wiki/${title}`,
+          },
+        ],
+      });
+      const fetchFn = jest.fn(async () => ({
+        ok: true,
+        status: 200,
+        json: async () => ({
+          query: {
+            pages: {
+              '1': page(
+                1,
+                'File:D.Va - Nerf this.ogg',
+                'application/ogg',
+                'https://static.wikia.nocookie.net/a.ogg',
+              ),
+              '2': page(
+                2,
+                'File:D.Va Spray.png',
+                'image/png',
+                'https://static.wikia.nocookie.net/b.png',
+              ),
+              '3': page(
+                3,
+                'File:D.Va intro.webm',
+                'video/webm',
+                'https://static.wikia.nocookie.net/c.webm',
+              ),
+            },
+          },
+        }),
+      }));
+      const provider = new FandomWikiDiscoveryProvider({
+        fetchImpl: fetchFn as unknown as typeof fetch,
+      });
+      const found = await provider.searchAudioOnWiki(
+        'overwatch',
+        'D.Va - Nerf this',
+        {
+          limit: 6,
+        },
+      );
+      expect(found).toEqual([
+        {
+          title: 'D.Va - Nerf this.ogg',
+          url: 'https://static.wikia.nocookie.net/a.ogg',
+          pageUrl:
+            'https://overwatch.fandom.com/wiki/File:D.Va - Nerf this.ogg',
+          mimetype: 'application/ogg',
+          byteSize: 26584,
+          matchedPhrase: 'D.Va - Nerf this',
+        },
+      ]);
+      const asked = (fetchFn.mock.calls as unknown as [URL | string][]).map(
+        ([url]) => String(url),
+      );
+      expect(
+        asked.every((url) =>
+          url.startsWith('https://overwatch.fandom.com/api.php'),
+        ),
+      ).toBe(true);
+    });
+
+    it('refuses an invalid wiki without calling fetch', async () => {
+      const fetchFn = jest.fn();
+      const provider = new FandomWikiDiscoveryProvider({
+        fetchImpl: fetchFn as unknown as typeof fetch,
+      });
+      expect(
+        await provider.searchAudioOnWiki('evil.com/x', 'D.Va', { limit: 3 }),
+      ).toEqual([]);
+      expect(fetchFn).not.toHaveBeenCalled();
     });
   });
 });

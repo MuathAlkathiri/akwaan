@@ -1062,10 +1062,10 @@ whole file into a prompt.
 - applies: world=video-games; scope=overwatch; mechanic=marhala,bomb; family=recognize-sound,who-said-it,visual-recognition
 - type: design
 - status: active
-- enforced: catalog prose (`overwatch/KNOWLEDGE.md`: visual-recognition وrecognize-sound وwho-said-it)؛ `video-games-family-catalog.spec.ts`؛ human (المراجع يرفع MP3 لكل سؤال صوت)
+- enforced: catalog prose (`overwatch/KNOWLEDGE.md`: visual-recognition وrecognize-sound وwho-said-it)؛ `video-games-family-catalog.spec.ts`؛ بحث الصوت في الويكي (`FandomWikiDiscoveryProvider.searchAudioOnWiki`، `CandidateMediaEnrichmentService.offerAudio`)؛ human (المراجع يختار المقطع ويعتمده)
 - decision: (1) ما نسأل «وش اسم هذي القدرة» من صورة. القدرة تُعرض **صوتًا** (مثل صوت قنبلة D.Va)، والسؤال «الألتمت هذا لأي بطل؟»، والإجابة اسم البطل. (2) عائلة جديدة «من القائل؟»: جملة بطل (voice line) مكتوبة بالنص حرفيًا كما في اللعبة، والسؤال من القائل. نبدأ بجمل الرسبن (أول ما يرسبن البطل) عشان ما تكون صعبة جدًا. (3) السؤالان للمرحلة فقط، بأربع خيارات (D-123). القنبلة تبقى صورة بس (§23.4)، فـvisual-recognition في القنبلة صارت عن البطل (هويته أو معلومة ثابتة عنه مثل دولته)، لا عن اسم القدرة.
 - rationale: معاذ: «اسئلة وش اسم هذي القدرة ابغاها ماتبحث عن صورة، تبحث عن صوتية لان غالبًا الصور بيكون فيها اسم القدرة، وبدال مانسأل وش اسم القدرة نسأل القدرة هذي لأي شخصيه». «ممكن نجيب فويس لاين لشخصيه بس يكون مكتوب بالنص ونسأل من القائل». «نختار في البدايه صوتيات الشخصيات اول ماترسبن عشان ماتكون جدًا صعبه». لما خُيّر بين المرحلة بس والقنبلة والمرحلة، اختار المرحلة بس.
-- note: المحرك ما يدوّر على صوت؛ يكتب أي مقطع مطلوب (audioSubject/audioCue) والمراجع يرفع الـMP3 من صفحة المراجعة. عن باقي دفعة القنبلة قال معاذ: «باقي الدفعه الاسئلة ممتازه».
+- note: المحرك ما يدوّر على صوت؛ يكتب أي مقطع مطلوب (audioSubject/audioCue) والمراجع يرفع الـMP3 من صفحة المراجعة. **تحديث 2026-12-06 (معاذ: «Build audio search»):** المحرك صار يدوّر على المقطع في ويكي السكوب (`pictureSubject.fandomWiki`) ويعرض الأصوات على خانة الصوت، والمراجع يسمعها ويضغط «استخدم هذا الصوت». المتصفح هو اللي يجيب الملف ويحوّله WAV ويرفعه، لأن Fandom يحجب Render. عن باقي دفعة القنبلة قال معاذ: «باقي الدفعه الاسئلة ممتازه».
 
 ---
 

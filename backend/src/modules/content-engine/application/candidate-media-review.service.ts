@@ -129,7 +129,7 @@ export class CandidateMediaReviewService {
       if (!known) {
         throw new BadRequestException({
           code: 'MEDIA_DERIVED_SOURCE_UNKNOWN',
-          message: 'derivedFromUrl must name an image this slot proposed',
+          message: 'derivedFromUrl must name a file this slot proposed',
         });
       }
       derivedFrom = dto.derivedFromUrl;
@@ -138,10 +138,13 @@ export class CandidateMediaReviewService {
     // Bytes are verified and stored (content-addressed, mirrored) before any
     // candidate write. If the write then loses a race, the stored file is a
     // harmless shared object that a retry reuses.
-    if (requirement.mediaType === 'audio' && file.mimetype !== 'audio/mpeg') {
+    if (
+      requirement.mediaType === 'audio' &&
+      !['audio/mpeg', 'audio/wav', 'audio/x-wav'].includes(file.mimetype)
+    ) {
       throw new BadRequestException({
         code: 'MEDIA_TYPE_MISMATCH',
-        message: 'Audio slots accept MP3 files only',
+        message: 'Audio slots accept MP3 or WAV files only',
       });
     }
     if (requirement.mediaType === 'audio' && !this.audio) {

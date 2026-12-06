@@ -8,6 +8,7 @@ import {
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as api from "@/features/content-engine-review/api";
+import { audioClipToWav } from "@/features/content-engine-review/audio-clip-to-wav";
 import { CandidateMediaPanel } from "@/features/content-engine-review/candidate-media-panel";
 import { ContentEngineReviewWorkspace } from "@/features/content-engine-review/content-engine-review-workspace";
 import type {
@@ -15,6 +16,10 @@ import type {
   CandidateMediaSlot,
   ReviewCandidate,
 } from "@/features/content-engine-review/types";
+
+vi.mock("@/features/content-engine-review/audio-clip-to-wav", () => ({
+  audioClipToWav: vi.fn(),
+}));
 
 /**
  * §30.22 Phase 3B-1 — Review Studio media panel. Media-governed candidates are
@@ -261,7 +266,7 @@ describe("Candidate media panel", () => {
     );
     expect(
       within(slotCard()).getByLabelText(`ملف صوت للخانة ${SLOT}`),
-    ).toHaveAttribute("accept", "audio/mpeg,.mp3");
+    ).toHaveAttribute("accept", "audio/mpeg,.mp3,audio/wav,.wav");
     expect(
       within(slotCard()).getByRole("button", { name: "استبدال الصوت" }),
     ).toBeInTheDocument();
@@ -1271,5 +1276,86 @@ describe("Media review completion (§30.22 Phase 3B-3)", () => {
     expect(slotCard().className).not.toEqual(
       screen.getByTestId("media-slot-display-art").className,
     );
+  });
+
+  describe("wiki sound suggestions (D-130)", () => {
+    const WIKI = "https://static.wikia.nocookie.net/ow/D.Va_-_Nerf_this.ogg";
+    const audioCandidate = () =>
+      candidate({
+        mediaPlan: [
+          {
+            slotKey: SLOT,
+            purpose: "gameplay",
+            required: true,
+            status: "planned",
+            failureReason: "AUDIO_PICK_REQUIRED",
+            suggestions: [
+              {
+                provider: "fandom-wiki",
+                title: "D.Va - Nerf this.ogg",
+                downloadUrl: WIKI,
+                pageUrl: "https://overwatch.fandom.com/wiki/File:D.Va_-_Nerf_this.ogg",
+                width: 0,
+                height: 0,
+                licenceNote: "overwatch.fandom.com",
+                previewUrl: WIKI,
+                mediaType: "audio",
+                mimetype: "application/ogg",
+              },
+            ],
+          },
+        ],
+        mediaReadiness: readiness({
+          slots: [{ ...descriptor, mediaType: "audio" }],
+        }),
+      });
+
+    it("plays each wiki clip and shows no image grid for them", () => {
+      renderPanel(audioCandidate());
+      const list = screen.getByTestId("media-audio-suggestions");
+      expect(list).toHaveTextContent("D.Va - Nerf this.ogg");
+      expect(list.querySelector("audio")).toHaveAttribute("src", WIKI);
+      expect(screen.queryByTestId("media-suggestions")).toBeNull();
+      expect(slotCard()).toHaveTextContent("لقينا أصوات في الويكي");
+    });
+
+    it("converts the chosen clip in the browser and uploads it, naming its source", async () => {
+      const wav = new File(["RIFF"], "D.Va_-_Nerf_this.wav", {
+        type: "audio/wav",
+      });
+      vi.mocked(audioClipToWav).mockResolvedValue(wav);
+      vi.spyOn(api, "attachCandidateMedia").mockResolvedValue(
+        candidate({ mediaReviewRevision: 2 }),
+      );
+      renderPanel(audioCandidate());
+      fireEvent.click(
+        within(slotCard()).getByRole("button", { name: "استخدم هذا الصوت" }),
+      );
+      await waitFor(() =>
+        expect(api.attachCandidateMedia).toHaveBeenCalledWith(
+          "media-1",
+          SLOT,
+          1,
+          wav,
+          WIKI,
+        ),
+      );
+      expect(audioClipToWav).toHaveBeenCalledWith(WIKI, "D.Va - Nerf this.ogg");
+    });
+
+    it("shows why a clip could not be fetched, and uploads nothing", async () => {
+      vi.mocked(audioClipToWav).mockRejectedValue(
+        new Error("المتصفح ما قدر يفك الملف."),
+      );
+      vi.spyOn(api, "attachCandidateMedia");
+      renderPanel(audioCandidate());
+      fireEvent.click(
+        within(slotCard()).getByRole("button", { name: "استخدم هذا الصوت" }),
+      );
+      await waitFor(() =>
+        expect(slotCard()).toHaveTextContent("المتصفح ما قدر يفك الملف."),
+      );
+      expect(api.attachCandidateMedia).not.toHaveBeenCalled();
+    });
   });
 });

@@ -10,8 +10,46 @@ const ALLOWED_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const BLOCKED_TITLE_PATTERN =
   /(?:stat|hexagon|chart|radar|cosplay|kanji|symbol|logo|cover|volume|chapter|banner|icon|mobile|sprite|chibi|manga|wanted|bounty|poster|live[_ -]?action|netflix)/i;
 
+/** Audio files a wiki hosts for a game's voice lines and ability sounds. */
+const AUDIO_MIMES = new Set([
+  'application/ogg',
+  'audio/ogg',
+  'audio/mpeg',
+  'audio/mp3',
+  'audio/wav',
+  'audio/x-wav',
+]);
+
+/** One audio file a wiki hosts, offered to the reviewer to listen to. */
+export interface FandomAudioFile {
+  title: string;
+  url: string;
+  pageUrl: string;
+  mimetype: string;
+  byteSize: number | null;
+  matchedPhrase: string;
+}
+
+/**
+ * The phrases to search a game wiki's File namespace with for one sound,
+ * most specific first: the subject as written, then without its punctuation
+ * and quotes (wiki file names drop `!` and `'`), then the part before a dash
+ * or colon (the hero alone), so a near-miss still offers that hero's lines.
+ */
+export function fandomAudioPhrases(subject: string): string[] {
+  const cleaned = subject.replace(/\s+/g, ' ').trim();
+  if (!cleaned) return [];
+  const bare = cleaned
+    .replace(/[«»"“”‘’'!?.,;()]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const head = cleaned.split(/\s[-–—:]\s|:/)[0]?.trim() ?? '';
+  return [...new Set([cleaned, bare, head].filter((phrase) => phrase))];
+}
+
 interface FandomImageInfo {
   url?: unknown;
+  size?: unknown;
   descriptionurl?: unknown;
   thumburl?: unknown;
   thumbwidth?: unknown;
@@ -153,6 +191,79 @@ export class FandomWikiDiscoveryProvider {
         credit: `${wiki}.fandom.com`,
         previewUrl: originalUrl,
       });
+    }
+    return found;
+  }
+
+  /**
+   * Searches a game wiki's File namespace for the audio file of one sound.
+   *
+   * Render cannot download from Fandom's CDN (it refuses datacenter addresses,
+   * staging jobs `6b148136` and `6b15437f`), so nothing is fetched here: the
+   * files are offered to the reviewer, whose browser plays one and sends the
+   * chosen clip up (the CDN answers any origin).
+   */
+  async searchAudioOnWiki(
+    wikiSubdomain: string,
+    subject: string,
+    options: { limit: number; signal?: AbortSignal },
+  ): Promise<FandomAudioFile[]> {
+    const wiki = (wikiSubdomain ?? '').trim().toLowerCase();
+    if (!wiki || !FANDOM_WIKI_SUBDOMAIN_PATTERN.test(wiki)) return [];
+    const limit = Math.min(Math.max(options.limit, 1), 10);
+    const found: FandomAudioFile[] = [];
+    const seen = new Set<string>();
+    for (const phrase of fandomAudioPhrases(subject)) {
+      if (found.length >= limit) break;
+      const url = new URL(`https://${wiki}.fandom.com/api.php`);
+      url.search = new URLSearchParams({
+        action: 'query',
+        generator: 'search',
+        gsrnamespace: '6',
+        gsrsearch: phrase,
+        gsrlimit: '25',
+        prop: 'imageinfo',
+        iiprop: 'url|size|mime',
+        format: 'json',
+      }).toString();
+      const payload = await discoveryJson(
+        url,
+        `Fandom Wiki (${wiki})`,
+        this.options,
+        options.signal,
+      );
+      const pages = (
+        payload as { query?: { pages?: Record<string, FandomPage> } }
+      )?.query?.pages;
+      if (!pages || typeof pages !== 'object') continue;
+      const ordered = Object.values(pages).sort(
+        (a, b) =>
+          (typeof a.index === 'number' ? a.index : Number.MAX_SAFE_INTEGER) -
+          (typeof b.index === 'number' ? b.index : Number.MAX_SAFE_INTEGER),
+      );
+      for (const page of ordered) {
+        if (found.length >= limit) break;
+        const pageTitle = text(page?.title);
+        const info = Array.isArray(page?.imageinfo)
+          ? page.imageinfo[0]
+          : undefined;
+        const mime = text(info?.mime)?.toLowerCase();
+        const fileUrl = text(info?.url);
+        if (!pageTitle || !info || !mime || !AUDIO_MIMES.has(mime)) continue;
+        if (!fileUrl || !/^https:\/\//i.test(fileUrl) || seen.has(fileUrl))
+          continue;
+        seen.add(fileUrl);
+        found.push({
+          title: pageTitle.replace(/^File:/i, ''),
+          url: fileUrl,
+          pageUrl:
+            text(info.descriptionurl) ??
+            `https://${wiki}.fandom.com/wiki/${encodeURIComponent(pageTitle.replace(/ /g, '_'))}`,
+          mimetype: mime,
+          byteSize: positive(info.size),
+          matchedPhrase: phrase,
+        });
+      }
     }
     return found;
   }
