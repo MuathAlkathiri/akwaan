@@ -64,12 +64,14 @@ const unresolved: FactVerificationResult = {
 const run = async (
   rows: Record<string, unknown>[],
   sourced: (row: unknown) => FactVerificationResult | null,
+  fc: (row: unknown) => FactVerificationResult | null = () => null,
 ) => {
   const updateOne: jest.Mock = jest.fn(() => ({
     exec: async () => ({ matchedCount: 1 }),
   }));
   const facts = { verify: jest.fn(async () => unresolved) };
   const sourcedNumbers = { verify: jest.fn(sourced) };
+  const fcCards = { verify: jest.fn(async (row: unknown) => fc(row)) };
   const service = new ContentEngineOrchestratorService(
     {
       find: () => ({
@@ -104,6 +106,7 @@ const run = async (
     { get: () => undefined } as never,
     undefined as never,
     sourcedNumbers as never,
+    fcCards as never,
   );
   await service.run({
     jobId: 'job-1',
@@ -118,7 +121,7 @@ const run = async (
     updateOne.mock.calls.find(
       (call) => call[0]._id === id && call[1].$set.factVerification,
     )?.[1].$set;
-  return { facts, sourcedNumbers, written };
+  return { facts, sourcedNumbers, fcCards, written };
 };
 
 describe('fact stage for sourced-number items', () => {
@@ -169,5 +172,35 @@ describe('fact stage for sourced-number items', () => {
       factVerification: contradicted,
       status: 'fact_blocked',
     });
+  });
+});
+
+describe('fact stage for FC card items', () => {
+  it('takes the card set’s verdict and skips the web check for an FC card item', async () => {
+    const { facts, written } = await run(
+      [
+        {
+          _id: 'fc1',
+          status: 'screened_pass',
+          authoring: { fcCard: { cardId: 'fc27:266928' } },
+          factualClaims: ['fc27:266928 is the FC27 Gold Rare card of …'],
+        },
+        {
+          _id: 'm1',
+          status: 'screened_pass',
+          authoring: {},
+          factualClaims: ['a model-written claim'],
+        },
+      ],
+      () => null,
+      (row) =>
+        (row as { authoring?: { fcCard?: unknown } }).authoring?.fcCard
+          ? supported
+          : null,
+    );
+    expect(written('fc1')?.factVerification).toBe(supported);
+    expect(written('fc1')?.status).toBeUndefined();
+    expect(written('m1')?.factVerification).toBe(unresolved);
+    expect(facts.verify).toHaveBeenCalledTimes(1);
   });
 });
