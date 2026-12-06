@@ -164,6 +164,8 @@ export interface CatalogPictureSubject {
   /** The game or series, as players know it: "Grand Theft Auto". */
   title: string;
   titleAr?: string;
+  /** Optional Fandom wiki subdomain, e.g. "overwatch": where its sounds are found (D-130). */
+  fandomWiki?: string;
   /** One well-formed `imageSubject` for this Scope. */
   example?: string;
   /** The real-world counterpart that must not be asked for instead. */

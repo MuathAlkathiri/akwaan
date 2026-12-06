@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import * as api from "./api";
+import { audioClipToWav } from "./audio-clip-to-wav";
 import {
   MediaEventHistory,
   MediaPreview,
@@ -31,7 +32,7 @@ import type {
  */
 
 const ACCEPTED_IMAGE_TYPES = "image/jpeg,image/png,image/webp";
-const ACCEPTED_AUDIO_TYPES = "audio/mpeg,.mp3";
+const ACCEPTED_AUDIO_TYPES = "audio/mpeg,.mp3,audio/wav,.wav";
 
 const REJECTION_REASONS: Array<{ code: string; label: string }> = [
   { code: "WRONG_SUBJECT", label: "الوسيط لا يطابق السؤال" },
@@ -59,6 +60,12 @@ const RIGHTS_LABELS: Record<string, string> = {
 };
 
 const FAILURE_REASON_LABELS: Record<string, string> = {
+  AUDIO_PICK_REQUIRED:
+    "لقينا أصوات في الويكي. اسمعها تحت واختر اللي يطابق السؤال.",
+  AUDIO_NOT_FOUND:
+    "ما لقينا المقطع في الويكي. ارفع ملف MP3 أو WAV من عندك.",
+  AUDIO_SEARCH_FAILED:
+    "البحث في الويكي ما اشتغل هالمرة. ارفع ملف MP3 أو WAV من عندك.",
   MEDIA_UPLOAD_REQUIRED:
     "الوسيط الأصلي مطلوب. ارفعه ثم راجعه قبل اعتماد السؤال.",
   MEDIA_DISCOVERY_NO_CONFIDENT_MATCH:
@@ -76,6 +83,7 @@ const PROVIDER_LABELS: Record<string, string> = {
   wikidata: "ويكي بيانات",
   "wikimedia-commons": "ويكيميديا كومنز",
   "brave-search": "بحث الويب",
+  "fandom-wiki": "ويكي فاندوم",
 };
 
 const CONFLICT_NOTICE =
@@ -342,6 +350,7 @@ function MediaSlotCard({
       action:
         | { kind: "attach"; file: File }
         | { kind: "suggestion"; downloadUrl: string }
+        | { kind: "audioSuggestion"; downloadUrl: string; title: string }
         | { kind: "approve" }
         | { kind: "reject"; reasonCode: string; explanation: string }
         | { kind: "acknowledge"; note: string },
@@ -353,6 +362,17 @@ function MediaSlotCard({
             slotKey,
             revision,
             action.file,
+          );
+        case "audioSuggestion":
+          // The server cannot fetch from the wiki's CDN; this browser can.
+          return audioClipToWav(action.downloadUrl, action.title).then((wav) =>
+            api.attachCandidateMedia(
+              candidate.candidateId,
+              slotKey,
+              revision,
+              wav,
+              action.downloadUrl,
+            ),
           );
         case "suggestion":
           return api.chooseCandidateMediaSuggestion(
@@ -410,6 +430,12 @@ function MediaSlotCard({
   );
   const uploadSupported = descriptor ? descriptor.uploadSupported : false;
   const busy = mutation.isPending;
+  const audioSuggestions = (slot?.suggestions ?? []).filter(
+    (suggestion) => suggestion.mediaType === "audio",
+  );
+  const imageSuggestions = (slot?.suggestions ?? []).filter(
+    (suggestion) => suggestion.mediaType !== "audio",
+  );
 
   return (
     <article
@@ -587,10 +613,67 @@ function MediaSlotCard({
 
       {assetUrl && <VisualCheckNote check={slot?.visualCheck} attached />}
 
-      {!locked && (slot?.suggestions?.length ?? 0) > 0 && (
+      {!locked && audioSuggestions.length > 0 && (
+        <section className="mt-3" data-testid="media-audio-suggestions">
+          <h4 className="mb-1 text-small font-semibold">
+            أصوات مقترحة من الويكي ({audioSuggestions.length})
+          </h4>
+          <p className="mb-2 text-caption text-muted-foreground">
+            اسمع المقطع واختر اللي يطابق السؤال. المتصفح يجيبه ويرفعه، وبعدها
+            راجعه واعتمده.
+          </p>
+          <ul className="space-y-2">
+            {audioSuggestions.map((suggestion) => (
+              <li
+                key={suggestion.downloadUrl}
+                className="space-y-1 rounded-md border bg-background p-2"
+                data-testid="media-audio-suggestion"
+              >
+                <p className="truncate text-small" title={suggestion.title}>
+                  {suggestion.title}
+                </p>
+                <audio
+                  controls
+                  preload="none"
+                  src={suggestion.previewUrl ?? suggestion.downloadUrl}
+                  className="w-full"
+                />
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={busy || !uploadSupported}
+                    onClick={() =>
+                      mutation.mutate({
+                        kind: "audioSuggestion",
+                        downloadUrl: suggestion.downloadUrl,
+                        title: suggestion.title,
+                      })
+                    }
+                  >
+                    {assetUrl ? "استبدل بهذا الصوت" : "استخدم هذا الصوت"}
+                  </Button>
+                  <a
+                    href={suggestion.pageUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="text-caption underline"
+                  >
+                    {PROVIDER_LABELS[suggestion.provider] ??
+                      suggestion.provider}
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {!locked && imageSuggestions.length > 0 && (
         <section className="mt-3" data-testid="media-suggestions">
           <h4 className="mb-1 text-small font-semibold">
-            صور مقترحة ({slot?.suggestions?.length})
+            صور مقترحة ({imageSuggestions.length})
           </h4>
           <p className="mb-2 text-caption text-muted-foreground">
             {assetUrl
@@ -598,7 +681,7 @@ function MediaSlotCard({
               : "اختر الصورة اللي تناسب السؤال، وبعدها راجعها واعتمدها."}
           </p>
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {slot?.suggestions?.map((suggestion) => (
+            {imageSuggestions.map((suggestion) => (
               <li
                 key={suggestion.downloadUrl}
                 className="space-y-1 rounded-md border bg-background p-2"

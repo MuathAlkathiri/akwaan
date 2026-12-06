@@ -924,11 +924,22 @@ export function parsePictureSubject(
     const titleAr = text('titleAr');
     const example = text('example');
     const realWorldExample = text('realWorldExample');
+    const fandomWiki = text('fandomWiki').toLowerCase();
     if (!subject || subject.realm !== 'in-game' || !title) {
       throw new FamilyResolutionError(
         'INVALID_PICTURE_SUBJECT',
         source,
         'pictureSubject must be { "realm": "in-game", "title": "<game>" }',
+      );
+    }
+    if (
+      subject.fandomWiki !== undefined &&
+      (!fandomWiki || !/^[a-z0-9][a-z0-9-]*$/i.test(fandomWiki))
+    ) {
+      throw new FamilyResolutionError(
+        'INVALID_PICTURE_SUBJECT',
+        source,
+        'pictureSubject.fandomWiki must be a valid Fandom subdomain slug',
       );
     }
     const unpicturable = parseUnpicturable(subject.unpicturable, source);
@@ -943,6 +954,7 @@ export function parsePictureSubject(
       realm: 'in-game',
       title,
       ...(titleAr ? { titleAr } : {}),
+      ...(fandomWiki ? { fandomWiki } : {}),
       ...(example ? { example } : {}),
       ...(realWorldExample ? { realWorldExample } : {}),
       ...(unpicturable ? { unpicturable } : {}),

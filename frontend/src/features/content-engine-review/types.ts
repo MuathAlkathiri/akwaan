@@ -125,6 +125,9 @@ export interface CandidateMediaSuggestion {
   licenceNote: string;
   previewUrl?: string;
   visualCheck?: MediaVisualCheck;
+  /** `audio`: a wiki clip offered to an audio slot (D-130); width/height are 0. */
+  mediaType?: "audio";
+  mimetype?: string;
 }
 
 /** What a model saw when it looked at the image for the answer written on it. */

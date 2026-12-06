@@ -95,6 +95,39 @@ export function isMp3Bytes(bytes: Buffer): boolean {
   return false;
 }
 
+/**
+ * A RIFF/WAVE file holding uncompressed PCM. The review page sends a wiki clip
+ * this way (D-130): the browser decodes the wiki's Ogg and writes plain PCM,
+ * which every phone's browser plays.
+ */
+export function isPcmWavBytes(bytes: Buffer): boolean {
+  if (!bytes || bytes.length < 44) return false;
+  if (bytes.subarray(0, 4).toString('ascii') !== 'RIFF') return false;
+  if (bytes.subarray(8, 12).toString('ascii') !== 'WAVE') return false;
+  let offset = 12;
+  while (offset + 8 <= bytes.length) {
+    const id = bytes.subarray(offset, offset + 4).toString('ascii');
+    const size = bytes.readUInt32LE(offset + 4);
+    if (id === 'fmt ') {
+      if (size < 16 || offset + 8 + 16 > bytes.length) return false;
+      const format = bytes.readUInt16LE(offset + 8);
+      const channels = bytes.readUInt16LE(offset + 10);
+      const sampleRate = bytes.readUInt32LE(offset + 12);
+      const bits = bytes.readUInt16LE(offset + 22);
+      return (
+        format === 1 &&
+        channels >= 1 &&
+        channels <= 2 &&
+        sampleRate >= 8000 &&
+        sampleRate <= 96000 &&
+        bits === 16
+      );
+    }
+    offset += 8 + size + (size % 2);
+  }
+  return false;
+}
+
 @Injectable()
 export class EngineAudioIngestionService {
   constructor(
@@ -107,16 +140,18 @@ export class EngineAudioIngestionService {
       return {
         status: 'failed',
         failureReason: 'AUDIO_SIZE_INVALID',
-        detail: 'MP3 audio must be between 1 byte and 5 MB',
+        detail: 'Audio must be between 1 byte and 5 MB',
       };
     }
-    if (!isMp3Bytes(bytes)) {
+    const wav = !isMp3Bytes(bytes) && isPcmWavBytes(bytes);
+    if (!wav && !isMp3Bytes(bytes)) {
       return {
         status: 'failed',
         failureReason: 'AUDIO_BYTES_INVALID',
-        detail: 'Asset must contain a valid MP3 audio frame',
+        detail: 'Asset must be a valid MP3 or 16-bit PCM WAV file',
       };
     }
+    const mimetype = wav ? 'audio/wav' : 'audio/mpeg';
     try {
       const raw = this.config
         .get<string>(ENGINE_MEDIA_REQUIRE_OBJECT_STORAGE)
@@ -125,15 +160,15 @@ export class EngineAudioIngestionService {
       const stored = await this.storage.saveContentAddressed(bytes, {
         directory: ENGINE_IMAGE_DIRECTORY,
         filenamePrefix: ENGINE_IMAGE_FILENAME_PREFIX,
-        extension: '.mp3',
-        mimetype: 'audio/mpeg',
+        extension: wav ? '.wav' : '.mp3',
+        mimetype,
         requireObjectStorage: !['false', '0', 'no', 'off'].includes(raw ?? ''),
       });
       return {
         status: 'resolved',
         asset: {
           url: stored.url,
-          mimetype: 'audio/mpeg',
+          mimetype,
           sha256: stored.sha256,
         },
         provenance: {

@@ -100,6 +100,7 @@ import {
 import { WikimediaCommonsDiscoveryProvider } from './infrastructure/wikimedia-commons.discovery';
 import { WikidataDiscoveryProvider } from './infrastructure/wikidata.discovery';
 import { BraveImageSearchDiscoveryProvider } from './infrastructure/brave-image-search.discovery';
+import { FandomWikiDiscoveryProvider } from './infrastructure/fandom-wiki.discovery';
 import { MediaRightsModule } from '../media-rights/media-rights.module';
 import { EnginePricingService } from './domain/engine-pricing.service';
 import { EngineJobAdminService } from './application/engine-job-admin.service';
@@ -327,6 +328,16 @@ import {
             : []),
         ];
       },
+    },
+    {
+      provide: FandomWikiDiscoveryProvider,
+      inject: [ConfigService],
+      useFactory: (config: ConfigService): FandomWikiDiscoveryProvider =>
+        new FandomWikiDiscoveryProvider({
+          userAgent:
+            config.get<string>(ENGINE_MEDIA_DISCOVERY_USER_AGENT)?.trim() ||
+            undefined,
+        }),
     },
     MediaDiscoveryService,
     MediaVisualCheckService,
