@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { hueColour } from "@/features/live-game-session/closest-colour";
 import { getMediaUrl } from "@/lib/api/media-url";
 import * as api from "./api";
 import { audioClipToWav } from "./audio-clip-to-wav";
@@ -79,6 +80,7 @@ function answerOf(candidate: ReviewCandidate): string {
   }
   const slider = closestSliderOf(candidate);
   if (slider?.mode === "colour-hue" && typeof payload.correctValue === "number") {
+    // The swatch beside it is the answer; the degrees are for the reviewer.
     return `تذكّر اللون · ${payload.correctValue}°`;
   }
   if (slider?.mode === "voice-mimic") {
@@ -445,10 +447,13 @@ export function BatchQuickReview({
               <p className="font-semibold leading-heading">{candidate.draft?.prompt?.ar ?? "—"}</p>
               <p className="flex items-center gap-2 rounded bg-muted px-2 py-1 text-small" data-testid="batch-card-answer">
                 {colourHue !== null && (
+                  // Drawn exactly as the game draws the answer (hueColour), so
+                  // the reviewer compares the picture with the colour played.
                   <span
                     aria-hidden
-                    className="inline-block size-4 shrink-0 rounded-full border border-black/20"
-                    style={{ backgroundColor: `hsl(${colourHue}, 85%, 50%)` }}
+                    data-testid="batch-card-colour"
+                    className="inline-block h-6 w-12 shrink-0 rounded border border-black/20"
+                    style={{ backgroundColor: hueColour(colourHue) }}
                   />
                 )}
                 <span>{answerOf(candidate)}</span>
