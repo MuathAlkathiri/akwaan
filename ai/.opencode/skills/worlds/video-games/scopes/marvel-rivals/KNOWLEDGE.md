@@ -286,6 +286,65 @@
       "status": "active",
       "evidenceType": "none",
       "capacity": 30
+    },
+    {
+      "familyKey": "voice-mimic",
+      "name": "تقليد الصوت",
+      "description": "مقطع صوتي قصير (3–8 ثوانٍ) من مارفل رايفلز، ويقلّده اللاعبون بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للنبرة والأداء (0–100%). صرخات الألتمت ممتعة للتقليد (مثل ألتمت Groot أو Hela أو Star-Lord). (D-129، D-134).",
+      "playerSolve": "اسمع نبرة المقطع الأصلي وإيقاعه وقلّده بأقرب إحساس. الصوت أصلي من اللعبة: المحرك يدوّر عليه في ويكي اللعبة ويعرضه على المراجع. اكتب audioSubject بالضبط بصيغة اسم ملف الويكي: «<Hero> - Ultimate Self and Enemy» مثل «Hela - Ultimate Self and Enemy». أسماء الويكي لبعض الأبطال مختلفة: «Hulk Hero» لهلك، و«CD Cloak» و«CD Dagger» لـCloak & Dagger (D-131).",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "ultimate-line",
+          "name": "صرخة الألتمت",
+          "brief": "صرخة الألتمت لبطل معروف، نوع speech",
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 40
+    },
+    {
+      "familyKey": "colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض صورة من مارفل رايفلز بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واضحة ومشبّعة على دائرة الألوان 0..360°. القطعة لون مميز لبطل في سكنه الأساسي (مثل بدلة Spider-Man الحمراء، أو جلد Hulk الأخضر، أو رداء Loki الأخضر، أو طاقة Scarlet Witch الحمراء). ممنوع الأسود والأبيض والرمادي والبني الباهت، وممنوع ذكر اسم اللون في السؤال. المحرك يقيس درجة اللون من الصورة المجلوبة (D-134).",
+      "playerSolve": "ثبّت لون القطعة المطلوبة في الصورة خلال 3 ثوانٍ ثم اختر أقرب درجة لها على دائرة الألوان.",
+      "modality": "image",
+      "evidenceType": "image",
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "hero-signature",
+          "name": "لون البطل",
+          "brief": "اللون المميز لزي أو قدرة بطل في سكنه الأساسي",
+          "closestSliderMode": "colour-hue"
+        }
+      ],
+      "capacity": 60,
+      "imageAcquisition": "retrieve"
     }
   ]
 }

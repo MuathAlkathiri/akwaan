@@ -286,6 +286,41 @@ publisher material, supported by reliable gameplay evidence when needed.
         "marhala",
         "read-your-opponent"
       ]
+    },
+    {
+      "familyKey": "order-position",
+      "name": "موضعه في التسلسل",
+      "description": "موضع شي من كول أوف ديوتي على خط زمني بين مرساتين معروفتين، بدون أي أرقام أو سنوات في السؤال. الجزء أو الطور: وين يقع بين جزأين معروفين على خط إصدارات السلسلة (مثل بين Call of Duty 2 وBlack Ops 6)، أو أول ظهور لطور معروف (Zombies، Warzone، Gunfight). ممنوع القوائم الصغيرة (أقل من 8 عناصر بين المرساتين) وممنوع صياغة «قبل/بعد مباشرة» (D-134).",
+      "playerSolve": "ثبّت المرساتين على طرفي الخط ثم قدّر وين يقع المطلوب بينهما.",
+      "modality": "position-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "between-anchors",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "game",
+          "name": "بين جزأين",
+          "brief": "موضع جزء من السلسلة الأساسية بين جزأين متباعدين",
+          "closestSliderMode": "between-anchors"
+        },
+        {
+          "key": "mode-debut",
+          "name": "أول ظهور لطور",
+          "brief": "أول جزء ظهر فيه طور أو ميزة معروفة، بين جزأين متباعدين",
+          "closestSliderMode": "between-anchors"
+        }
+      ],
+      "capacity": 60
     }
   ]
 }

@@ -10,15 +10,15 @@ import { isCraftingGridSlot } from './minecraft-crafting';
 const ROOT = resolve(__dirname, '../../../../..');
 const BASE = 'ai/.opencode/skills/worlds/video-games/scopes';
 const COUNTS: Record<string, number> = {
-  'marvel-rivals': 10,
-  valorant: 7,
-  'call-of-duty': 8,
-  minecraft: 11,
-  gta: 11,
-  overwatch: 8,
-  fifa: 5,
-  'god-of-war': 7,
-  'resident-evil': 4,
+  'marvel-rivals': 12,
+  valorant: 9,
+  'call-of-duty': 9,
+  minecraft: 14,
+  gta: 13,
+  overwatch: 10,
+  fifa: 7,
+  'god-of-war': 9,
+  'resident-evil': 6,
 };
 const SHARED = [
   'place-and-map',
@@ -107,6 +107,33 @@ const AUDIO_UPLOAD_OPENED = new Set([
   'minecraft/recognize-sound',
 ]);
 
+/**
+ * مين أقرب's unified types (D-134): between-anchors, colour-hue and
+ * voice-mimic, on every Scope where the owner's map said they fit. Pictures
+ * come from the retrieve path, sounds from the Scope's wiki (D-130).
+ */
+const CLOSEST_MODES: Record<string, string[]> = {
+  overwatch: ['colour-recall', 'voice-mimic'],
+  'marvel-rivals': ['colour-recall', 'voice-mimic'],
+  valorant: ['colour-recall', 'voice-mimic'],
+  minecraft: ['order-position', 'colour-recall', 'voice-mimic'],
+  'call-of-duty': ['order-position'],
+  gta: ['order-position', 'colour-recall'],
+  'god-of-war': ['order-position', 'colour-recall'],
+  'resident-evil': ['order-position', 'colour-recall'],
+  fifa: ['order-position', 'colour-recall'],
+};
+const CLOSEST_MODE_OF: Record<string, string> = {
+  'order-position': 'between-anchors',
+  'colour-recall': 'colour-hue',
+  'voice-mimic': 'voice-mimic',
+};
+const CLOSEST_MODES_OPENED = new Set(
+  Object.entries(CLOSEST_MODES).flatMap(([scope, keys]) =>
+    keys.map((key) => `${scope}/${key}`),
+  ),
+);
+
 describe('approved Video Games family catalogs', () => {
   const manifest = JSON.parse(
     readFileSync(resolve(ROOT, 'ai/.opencode/authoring-manifest.json'), 'utf8'),
@@ -115,7 +142,7 @@ describe('approved Video Games family catalogs', () => {
     scopes: Record<string, unknown>;
   };
 
-  it('registers exactly the nine approved scopes and 71 scoped families', () => {
+  it('registers exactly the nine approved scopes and 89 scoped families', () => {
     expect(manifest.worlds['video-games'].scopes).toEqual(
       Object.keys(COUNTS).sort(),
     );
@@ -171,6 +198,18 @@ describe('approved Video Games family catalogs', () => {
           (scope === 'fifa' && isFcCardFamily(family.familyKey)) ||
           isCraftingGridSlot(scope, family.familyKey);
         const retrieved = RETRIEVE_OPENED.has(`${scope}/${family.familyKey}`);
+        if (CLOSEST_MODES_OPENED.has(`${scope}/${family.familyKey}`)) {
+          expect(family.status).toBe('active');
+          expect(family.pausedReason).toBeUndefined();
+          expect(drawable).toEqual(['closest']);
+          expect(family.closestSliderMode).toBe(
+            CLOSEST_MODE_OF[family.familyKey],
+          );
+          if (family.evidenceType === 'image') {
+            expect(family.imageAcquisition).toBe('retrieve');
+          }
+          continue;
+        }
         if (AUDIO_UPLOAD_OPENED.has(`${scope}/${family.familyKey}`)) {
           expect(family.status).toBe('active');
           expect(family.pausedReason).toBeUndefined();
@@ -213,7 +252,7 @@ describe('approved Video Games family catalogs', () => {
         }
       }
     }
-    expect(total).toBe(71);
+    expect(total).toBe(89);
     expect(sharedUses).toBe(28);
   });
 
@@ -440,6 +479,74 @@ describe('approved Video Games family catalogs', () => {
     },
   );
 
+  it.each(Object.entries(CLOSEST_MODES))(
+    'draws %s مين أقرب across its unified types (D-134)',
+    (scope, keys) => {
+      const source = `${BASE}/${scope}/KNOWLEDGE.md`;
+      const text = readFileSync(resolve(ROOT, source), 'utf8');
+      const families = parseFamilyBlock(text, source, {
+        worldKey: 'video-games',
+        scopeKey: scope,
+      });
+      const result = allocateCreativeSlots({
+        worldKey: 'video-games',
+        scopeKey: scope,
+        mechanicKey: 'closest',
+        count: 24,
+        difficultyQuotas: { medium: 24 },
+        catalog: {
+          version: 1,
+          worldKey: 'video-games',
+          scopeKey: scope,
+          families,
+          digest: computeFamilyCatalogDigest(families),
+          structuredSources: [source],
+        },
+        seed: `d-134-${scope}`,
+      });
+      const drawn = new Set(result.slots.map((slot) => slot.familyKey));
+      for (const key of keys) {
+        expect(drawn).toContain(key);
+        for (const slot of result.slots.filter((s) => s.familyKey === key)) {
+          expect(slot.closestSliderMode).toBe(CLOSEST_MODE_OF[key]);
+        }
+      }
+      // Sounds come from the Scope's wiki, like recognize-sound (D-130).
+      if (keys.includes('voice-mimic')) {
+        expect(parsePictureSubject(text, source)?.fandomWiki).toBeTruthy();
+      }
+      // None of them reaches another challenge (D-114).
+      for (const mechanicKey of ['marhala', 'read-your-opponent', 'bomb']) {
+        let other: ReturnType<typeof allocateCreativeSlots>;
+        try {
+          other = allocateCreativeSlots({
+          worldKey: 'video-games',
+          scopeKey: scope,
+          mechanicKey,
+          count: 6,
+          difficultyQuotas: { medium: 6 },
+          catalog: {
+            version: 1,
+            worldKey: 'video-games',
+            scopeKey: scope,
+            families,
+            digest: computeFamilyCatalogDigest(families),
+            structuredSources: [source],
+          },
+          seed: `d-134-${scope}-${mechanicKey}`,
+          });
+        } catch (error) {
+          // A challenge with no open family here throws; nothing leaked in.
+          expect(String(error)).toContain('NO_COMPATIBLE_FAMILIES');
+          continue;
+        }
+        for (const slot of other.slots) {
+          expect(keys).not.toContain(slot.familyKey);
+        }
+      }
+    },
+  );
+
   it('replaces the old GTA catalog and keeps unsupported media paused', () => {
     const source = `${BASE}/gta/KNOWLEDGE.md`;
     const families = parseFamilyBlock(
@@ -455,6 +562,7 @@ describe('approved Video Games family catalogs', () => {
     );
     for (const family of families) {
       if (RETRIEVE_OPENED.has(`gta/${family.familyKey}`)) continue;
+      if (CLOSEST_MODES_OPENED.has(`gta/${family.familyKey}`)) continue;
       if (family.modality === 'image' || family.modality === 'audio') {
         expect(family.status).toBe('paused');
         expect(family.pausedReason).toBeTruthy();
@@ -548,8 +656,8 @@ describe('approved Video Games family catalogs', () => {
         worldKey: 'video-games',
         scopeKey: scope,
         mechanicKey: 'closest',
-        count: 12,
-        difficultyQuotas: { medium: 12 },
+        count: 36,
+        difficultyQuotas: { medium: 36 },
         catalog: {
           version: 1,
           worldKey: 'video-games',
@@ -560,18 +668,23 @@ describe('approved Video Games family catalogs', () => {
         },
         seed: `approved-angles-${scope}`,
       });
+      // The D-134 types share مين أقرب; this holds the numeric ones.
+      const numericSlots = result.slots.filter(
+        (slot) => !CLOSEST_MODES_OPENED.has(`${scope}/${slot.familyKey}`),
+      );
+      expect(numericSlots.length).toBeGreaterThan(2);
 
-      expect(new Set(result.slots.map((slot) => slot.familyKey))).toEqual(
+      expect(new Set(numericSlots.map((slot) => slot.familyKey))).toEqual(
         new Set(familyKeys),
       );
       if (familyKeys.length === 1) {
         // GTA and God of War run one template until Data verifies more
         // (sourced numbers: the other templates are paused).
         expect(
-          new Set(result.slots.slice(0, 3).map((slot) => slot.variantKey)).size,
+          new Set(numericSlots.slice(0, 3).map((slot) => slot.variantKey)).size,
         ).toBe(scope === 'gta' || scope === 'god-of-war' ? 1 : 3);
       }
-      for (const slot of result.slots) {
+      for (const slot of numericSlots) {
         const family = families.find(
           (item) => item.familyKey === slot.familyKey,
         );
@@ -651,10 +764,14 @@ describe('approved Video Games family catalogs', () => {
         catalog,
         seed: `fc-gate-1-${mechanicKey}`,
       });
-      expect(new Set(result.slots.map((slot) => slot.familyKey))).toEqual(
+      // مين أقرب also draws the D-134 types; the FC home stays one family.
+      const homeSlots = result.slots.filter(
+        (slot) => !CLOSEST_MODES_OPENED.has(`fifa/${slot.familyKey}`),
+      );
+      expect(new Set(homeSlots.map((slot) => slot.familyKey))).toEqual(
         new Set([home.family]),
       );
-      expect(new Set(result.slots.map((slot) => slot.variantKey))).toEqual(
+      expect(new Set(homeSlots.map((slot) => slot.variantKey))).toEqual(
         new Set(home.variants),
       );
     }
