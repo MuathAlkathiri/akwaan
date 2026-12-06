@@ -55,6 +55,7 @@ export const AUDIT_ACTIONS: Record<string, AuditActionInfo> = {
     DELETION,
   ),
   'ContentItemsController.uploadAsset': content('رفع صورة'),
+  'ContentItemsController.uploadAudio': content('رفع مقطع صوتي'),
   'ContentItemsController.create': content('أضاف سؤال'),
   'ContentItemsController.update': content('عدّل سؤال'),
   'ContentItemsController.permanentDelete': content(
@@ -112,6 +113,9 @@ export const AUDIT_ACTIONS: Record<string, AuditActionInfo> = {
   'ContentEngineAnswerAliasController.create': engine('أضاف إجابة بديلة'),
   'ContentEngineAnswerAliasController.update': engine('عدّل إجابة بديلة'),
   'ContentEngineAnswerAliasController.remove': engine('حذف إجابة بديلة'),
+  'ContentEngineAnswerAliasController.importCharacters': engine(
+    'استورد أسماء شخصيات',
+  ),
 
   // Sales
   'DiscountCodesAdminController.create': sales('أنشأ كود خصم'),
