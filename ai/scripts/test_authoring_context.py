@@ -31,7 +31,7 @@ class TestAuthoringContext(unittest.TestCase):
         scopes = self.manifest["scopes"]
         
         self.assertEqual(len(worlds), 13, "Should have exactly 13 worlds")
-        self.assertEqual(len(scopes), 71, "Should have exactly 71 scopes")
+        self.assertEqual(len(scopes), 75, "Should have exactly 75 scopes")
         
         total_scopes = 0
         for w, wdata in worlds.items():
@@ -39,7 +39,7 @@ class TestAuthoringContext(unittest.TestCase):
             for s in wdata["scopes"]:
                 self.assertIn(f"{w}/{s}", scopes)
         
-        self.assertEqual(total_scopes, 71, "Sum of per-world scopes must equal 71")
+        self.assertEqual(total_scopes, 75, "Sum of per-world scopes must equal 75")
         
         for s_slug, s_data in scopes.items():
             self.assertTrue(os.path.exists(s_data["scopePath"]))

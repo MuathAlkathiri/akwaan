@@ -237,8 +237,10 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
   // توب ٥ stood here until 2026-11-30, when it became generatable: every
   // family of it is composed from a ranked table the engine holds, so the
   // mechanic needed an answer mode even though the model never authors one.
-  // A mechanic with no authored answer mode at all takes its place.
-  it.each(['odd-piece'])(
+  // A mechanic with no authored answer mode at all takes its place. القطعة
+  // الدخيلة held it until 2026-12-07, when the engine learned to author it;
+  // اكشفني has no authored answer mode yet.
+  it.each(['ekshifni'])(
     'keeps %s authoring-resolvable but blocks generation capability',
     async (mechanicKey) => {
       const { service, budget } = build(mechanicKey);
@@ -318,7 +320,7 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
     expect(result.diagnostic).toBeUndefined();
   });
 
-  it.each(['odd-piece'])(
+  it.each(['ekshifni'])(
     'rejects unsupported %s before job persistence when preflight is skipped',
     async (mechanicKey) => {
       const jobs = {
