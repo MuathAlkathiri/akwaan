@@ -458,7 +458,7 @@ export function BatchQuickReview({
                 )}
                 <span>{answerOf(candidate)}</span>
               </p>
-              {!eligible && !isRejected && picture && reasons.length > 0 && (
+              {!eligible && !isRejected && (picture || !slot) && reasons.length > 0 && (
                 <p className="text-caption text-brand-bronze">{reasons[0]}</p>
               )}
               {result && (

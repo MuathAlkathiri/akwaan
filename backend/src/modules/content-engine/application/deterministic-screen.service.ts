@@ -2799,6 +2799,12 @@ export class DeterministicScreenService {
         );
       } else if (comparison.result === 'POTENTIAL_OVERLAP') {
         if (record.sourceType === 'SETTLED_CANDIDATE') {
+          // Same answer, different question: not a repeat (D-007, «same
+          // answer is fine»). Marked «مكرر» it sent the reviewer looking for a
+          // duplicate that is not there (staging batch 6b15ab57: RYO ultimate
+          // questions against old Bomb pictures of the same hero).
+          if (comparison.reasonCode === 'UNCERTAIN_FACTUAL_RELATIONSHIP')
+            continue;
           findings.push(
             warning(
               'REPEAT_OF_UNAPPROVED_CANDIDATE',
