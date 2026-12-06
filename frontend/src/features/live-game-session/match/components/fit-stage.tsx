@@ -79,6 +79,15 @@ export function FitStage({
         reshaped = true;
         return;
       }
+      // A stage already laid out against the viewport caps how far it grows.
+      const capped = Number(
+        element.querySelector<HTMLElement>("[data-fit-max-zoom]")?.dataset
+          .fitMaxZoom,
+      );
+      const maxZoom =
+        capped > 0
+          ? Math.max(FIT_STAGE_MIN_ZOOM, Math.min(FIT_STAGE_MAX_ZOOM, capped))
+          : FIT_STAGE_MAX_ZOOM;
       const current = Number(element.dataset.fitZoom);
       const search = reshaped || !current;
       reshaped = false;
@@ -90,9 +99,9 @@ export function FitStage({
       element.style.overflowY = "hidden";
 
       let zoom: number;
-      apply(FIT_STAGE_MAX_ZOOM);
+      apply(maxZoom);
       if (fits()) {
-        zoom = FIT_STAGE_MAX_ZOOM;
+        zoom = maxZoom;
       } else {
         apply(FIT_STAGE_MIN_ZOOM);
         if (!fits()) {
@@ -101,7 +110,7 @@ export function FitStage({
           // Width reflows as the zoom changes, so the height is not
           // proportional to it: search rather than divide.
           let low = FIT_STAGE_MIN_ZOOM;
-          let high = FIT_STAGE_MAX_ZOOM;
+          let high = maxZoom;
           for (let step = 0; step < SEARCH_STEPS; step += 1) {
             const middle = (low + high) / 2;
             apply(middle);
