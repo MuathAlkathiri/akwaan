@@ -9,6 +9,9 @@ import {
   sanitizeProviderErrorText,
 } from '../domain/media-acquisition.ports';
 import { FalQueueError, runFalQueueRequest } from './fal-queue.client';
+import { nearestFalAspectRatio } from '../domain/odd-piece-edit-frame';
+
+export { nearestFalAspectRatio };
 
 const DEFAULT_EDIT_PROVIDER = 'openrouter';
 const DEFAULT_EDIT_TIMEOUT_MS = 240_000;
@@ -107,41 +110,6 @@ function sniffImageMimetype(bytes: Buffer, fallback = 'image/png'): string {
 
 const isFalMaskInpaintModel = (model: string): boolean =>
   /\/fill|inpaint/i.test(model);
-
-/** Ratios fal nano-banana/edit accepts besides 'auto'. */
-const FAL_EDIT_ASPECT_RATIOS = [
-  '21:9',
-  '16:9',
-  '3:2',
-  '4:3',
-  '5:4',
-  '1:1',
-  '4:5',
-  '3:4',
-  '2:3',
-  '9:16',
-] as const;
-
-/**
- * The supported ratio closest to the photo's own shape. With 'auto' the
- * model sometimes returns 4:3 for a 1.85 photo, and the pixel lock then
- * refuses the result for changing the frame.
- */
-export function nearestFalAspectRatio(width: number, height: number): string {
-  if (!(width > 0) || !(height > 0)) return 'auto';
-  const target = Math.log(width / height);
-  let best = 'auto';
-  let bestDistance = Number.POSITIVE_INFINITY;
-  for (const ratio of FAL_EDIT_ASPECT_RATIOS) {
-    const [w, h] = ratio.split(':').map(Number);
-    const distance = Math.abs(Math.log(w / h) - target);
-    if (distance < bestDistance) {
-      best = ratio;
-      bestDistance = distance;
-    }
-  }
-  return best;
-}
 
 async function readFalAspectRatio(bytes: Buffer): Promise<string> {
   try {

@@ -49,12 +49,20 @@ import {
 } from '../domain/odd-piece-mask-geometry';
 import { oddPieceMaxMaskAreaRatio } from '../domain/odd-piece-mask-cap';
 import {
+  clipMaskToBoxes,
+  cropBinaryMask,
+  isRetryableProviderFailure,
+  maskBounds,
+  planOddPieceEditCrop,
+} from '../domain/odd-piece-edit-frame';
+import {
   buildOddPieceHotspotImage,
   buildOddPieceV2SlotDraftPatch,
 } from '../domain/odd-piece-v2-draft.builder';
 import {
   compositeMaskedEditRgba,
   decodeMaskPng,
+  encodePng,
   resizeBinaryMaskNearest,
   RgbaImage,
 } from '../domain/pixel-lock-compositor';
@@ -98,6 +106,18 @@ const MAX_ODD_PIECE_VISION_CHECKS = 10;
 // nano-banana returns standard ratios (3:2, 4:3, 16:9); only the masked part is
 // pasted back, so a few percent of stretch is invisible.
 const MAX_EDITED_ASPECT_RATIO_DELTA = 0.06;
+
+function encodeBinaryMaskPng(mask: BinaryMask2D): Buffer {
+  const data = new Uint8Array(mask.width * mask.height * 4);
+  for (let i = 0; i < mask.data.length; i += 1) {
+    const v = mask.data[i] > 0 ? 255 : 0;
+    data[i * 4] = v;
+    data[i * 4 + 1] = v;
+    data[i * 4 + 2] = v;
+    data[i * 4 + 3] = 255;
+  }
+  return encodePng({ width: mask.width, height: mask.height, data });
+}
 
 async function decodeBinaryMask(
   maskBytes: Buffer,
@@ -949,67 +969,102 @@ export class OddPieceMediaEnrichmentService {
       }
     }
 
-    // 2a. Part Segmentation
-    const segReservationId = `${input.jobId}:${input.candidateId}:odd-piece:segmentation`;
-    if (
-      !(await reservePaidCall({
-        reservationId: segReservationId,
-        stage: 'media_segmentation',
-        provider: this.segmentation.providerName,
-        model: this.segmentation.modelName,
-      }))
-    ) {
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
-    }
+    const bail = () => ({
+      changed,
+      mediaPlan: currentPlan,
+      draftSetPatch,
+      estimatedCostMicros,
+      warnings,
+    });
 
-    let segResult: Awaited<
-      ReturnType<ImageSegmentationProvider['segmentPart']>
-    >;
-    try {
-      segResult = await this.segmentation.segmentPart({
-        imageBytes: originalBytes,
-        imageMimetype: originalMimetype,
-        partPrompt: input.intent.segmentationPrompt,
-      });
-    } catch (err) {
-      const rejected =
-        (err as { definitelyNotBilled?: unknown })?.definitelyNotBilled ===
-        true;
-      if (!rejected) {
-        estimatedCostMicros += segCostMicros;
+    /**
+     * One paid provider call with its own budget reservation; a timeout,
+     * dropped connection, rate limit or 5xx gets one more attempt under a
+     * separate reservation.
+     */
+    const budget = this.budget!;
+    const segmentation = this.segmentation!;
+    const editing = this.editing!;
+    let editReservationId = '';
+    const runPaidCall = async <T>(params: {
+      reservationId: string;
+      stage: 'media_segmentation' | 'media_edit';
+      provider: string;
+      model: string;
+      costMicros: number;
+      fallbackCode: string;
+      call: () => Promise<T>;
+    }): Promise<T | null> => {
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        const reservationId =
+          attempt === 0 ? params.reservationId : `${params.reservationId}:retry`;
+        if (
+          !(await reservePaidCall({
+            reservationId,
+            stage: params.stage,
+            provider: params.provider,
+            model: params.model,
+          }))
+        ) {
+          return null;
+        }
+        try {
+          const result = await params.call();
+          estimatedCostMicros += params.costMicros;
+          if (params.stage === 'media_edit') editReservationId = reservationId;
+          await budget
+            .settle({ reservationId, imageCount: 1 })
+            .catch(() => undefined);
+          return result;
+        } catch (err) {
+          const rejected =
+            (err as { definitelyNotBilled?: unknown })?.definitelyNotBilled ===
+            true;
+          if (!rejected) {
+            estimatedCostMicros += params.costMicros;
+          }
+          await budget
+            .settle({
+              reservationId,
+              ...(rejected ? { providerRejected: true } : { timedOut: true }),
+            })
+            .catch(() => undefined);
+          const code =
+            err instanceof MediaProviderError ? err.code : params.fallbackCode;
+          const message = err instanceof Error ? err.message : String(err);
+          if (attempt === 0 && isRetryableProviderFailure(code, message)) {
+            this.logger.warn({
+              event: 'engine_odd_piece_provider_retry',
+              jobId: input.jobId,
+              candidateId: input.candidateId,
+              stage: params.stage,
+              code,
+            });
+            continue;
+          }
+          failSlot(modifiedReq, code, message);
+          return null;
+        }
       }
-      await this.budget
-        .settle({
-          reservationId: segReservationId,
-          ...(rejected ? { providerRejected: true } : { timedOut: true }),
-        })
-        .catch(() => undefined);
-      failSlot(
-        modifiedReq,
-        err instanceof MediaProviderError ? err.code : 'SEGMENTATION_FAILED',
-        err instanceof Error ? err.message : String(err),
-      );
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
-    }
-    estimatedCostMicros += segCostMicros;
-    await this.budget
-      .settle({
-        reservationId: segReservationId,
-        imageCount: 1,
-      })
-      .catch(() => undefined);
+      return null;
+    };
+
+    // 2a. Part Segmentation
+    const segResult = await runPaidCall({
+      reservationId: `${input.jobId}:${input.candidateId}:odd-piece:segmentation`,
+      stage: 'media_segmentation',
+      provider: this.segmentation.providerName,
+      model: this.segmentation.modelName,
+      costMicros: segCostMicros,
+      fallbackCode: 'SEGMENTATION_FAILED',
+      call: () =>
+        segmentation.segmentPart({
+          imageBytes: originalBytes,
+          imageMimetype: originalMimetype,
+          partPrompt: input.intent.segmentationPrompt,
+        }),
+    });
+    if (!segResult) return bail();
 
     // 2b. Decode Mask + Resize to original size + Extract Normalized Hotspot Polygon BEFORE paying for edit
     let binaryMask: BinaryMask2D;
@@ -1036,6 +1091,12 @@ export class OddPieceMediaEnrichmentService {
       };
     }
 
+    const clip = clipMaskToBoxes(
+      binaryMask,
+      originalSlot?.visualCheck?.oddPieceCheck?.partBoxes ?? [],
+    );
+    binaryMask = clip.mask;
+
     const maxAreaRatio = oddPieceMaxMaskAreaRatio({
       partIdentity: input.intent.intruderPartIdentity,
       partFrameShare: originalSlot?.visualCheck?.oddPieceCheck?.partFrameShare,
@@ -1060,71 +1121,53 @@ export class OddPieceMediaEnrichmentService {
       part: input.intent.intruderPartIdentity,
       areaRatio: Number(polygonResult.areaRatio.toFixed(4)),
       maxAreaRatio: Number(maxAreaRatio.toFixed(4)),
+      maskSource: clip.source,
     });
 
-    // 2c. Cloud Localized Image Edit
-    const editReservationId = `${input.jobId}:${input.candidateId}:odd-piece:edit`;
-    if (
-      !(await reservePaidCall({
-        reservationId: editReservationId,
-        stage: 'media_edit',
-        provider: this.editing.providerName,
-        model: this.editing.modelName,
-      }))
-    ) {
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
+    // 2c. Cloud Localized Image Edit. The edit model only returns fixed
+    // frame shapes, so it sees a crop of the photo with a supported shape
+    // that holds the whole mask; the edited crop is pasted back below.
+    const editCrop = planOddPieceEditCrop({
+      width: originalWidth,
+      height: originalHeight,
+      maskBounds: maskBounds(binaryMask),
+    });
+    let editInputBytes = originalBytes;
+    let editInputMimetype = originalMimetype;
+    let editMaskBytes = encodeBinaryMaskPng(binaryMask);
+    if (editCrop) {
+      try {
+        editInputBytes = await sharp(originalBytes)
+          .extract(editCrop)
+          .png()
+          .toBuffer();
+        editInputMimetype = 'image/png';
+        editMaskBytes = encodeBinaryMaskPng(cropBinaryMask(binaryMask, editCrop));
+      } catch {
+        failSlot(modifiedReq, 'PIXEL_LOCK_DECODE_FAILED', 'Edit crop failed');
+        return bail();
+      }
     }
 
-    let editResult: Awaited<ReturnType<ImageEditingProvider['editImage']>>;
-    try {
-      editResult = await this.editing.editImage({
-        originalImageBytes: originalBytes,
-        originalMimetype,
-        maskPngBytes: segResult.maskPngBytes,
-        referenceImageBytes,
-        referenceMimetype,
-        instruction: input.intent.editInstruction,
-        editedRegion: input.intent.intruderPartIdentity,
-      });
-    } catch (err) {
-      const rejected =
-        (err as { definitelyNotBilled?: unknown })?.definitelyNotBilled ===
-        true;
-      if (!rejected) {
-        estimatedCostMicros += editCostMicros;
-      }
-      await this.budget
-        .settle({
-          reservationId: editReservationId,
-          ...(rejected ? { providerRejected: true } : { timedOut: true }),
-        })
-        .catch(() => undefined);
-      failSlot(
-        modifiedReq,
-        err instanceof MediaProviderError ? err.code : 'IMAGE_EDIT_FAILED',
-        err instanceof Error ? err.message : String(err),
-      );
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
-    }
-    estimatedCostMicros += editCostMicros;
-    await this.budget
-      .settle({
-        reservationId: editReservationId,
-        imageCount: 1,
-      })
-      .catch(() => undefined);
+    const editResult = await runPaidCall({
+      reservationId: `${input.jobId}:${input.candidateId}:odd-piece:edit`,
+      stage: 'media_edit',
+      provider: this.editing.providerName,
+      model: this.editing.modelName,
+      costMicros: editCostMicros,
+      fallbackCode: 'IMAGE_EDIT_FAILED',
+      call: () =>
+        editing.editImage({
+          originalImageBytes: editInputBytes,
+          originalMimetype: editInputMimetype,
+          maskPngBytes: editMaskBytes,
+          referenceImageBytes,
+          referenceMimetype,
+          instruction: input.intent.editInstruction,
+          editedRegion: input.intent.intruderPartIdentity,
+        }),
+    });
+    if (!editResult) return bail();
 
     // 2d. Deterministic Pixel-Lock Compositing & Post-Edit QA (always via sharp RGBA)
     let origRgba: RgbaImage;
@@ -1167,56 +1210,63 @@ export class OddPieceMediaEnrichmentService {
       };
     }
 
-    const origAspect = origRgba.width / origRgba.height;
+    // The frame the edit model was given: the crop, or the whole photo.
+    const frame = editCrop ?? {
+      left: 0,
+      top: 0,
+      width: origRgba.width,
+      height: origRgba.height,
+    };
+    const frameAspect = frame.width / frame.height;
     const editedAspect = editedWidth / editedHeight;
-    const aspectDelta = Math.abs(editedAspect - origAspect) / origAspect;
+    const aspectDelta = Math.abs(editedAspect - frameAspect) / frameAspect;
     if (aspectDelta > MAX_EDITED_ASPECT_RATIO_DELTA) {
       failSlot(
         modifiedReq,
         'ODD_PIECE_IMAGE_DIMENSIONS_MISMATCH',
-        `Edited image ${editedWidth}x${editedHeight} aspect ratio differs from original ${origRgba.width}x${origRgba.height} by ${(aspectDelta * 100).toFixed(1)}% (max 6%)`,
+        `Edited image ${editedWidth}x${editedHeight} aspect ratio differs from ${editCrop ? 'edit crop' : 'original'} ${frame.width}x${frame.height} by ${(aspectDelta * 100).toFixed(1)}% (max 6%)`,
       );
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
+      return bail();
     }
 
     let editedRgba: RgbaImage;
     try {
       let editedPipeline = sharp(editResult.imageBytes);
-      if (editedWidth !== origRgba.width || editedHeight !== origRgba.height) {
-        editedPipeline = editedPipeline.resize(
-          origRgba.width,
-          origRgba.height,
-          { fit: 'fill' },
-        );
+      if (editedWidth !== frame.width || editedHeight !== frame.height) {
+        editedPipeline = editedPipeline.resize(frame.width, frame.height, {
+          fit: 'fill',
+        });
       }
-      const editedDecoded = await editedPipeline
+      const editedFrame = await editedPipeline
         .ensureAlpha()
         .raw()
-        .toBuffer({ resolveWithObject: true });
+        .toBuffer();
+      const fullBytes = editCrop
+        ? await sharp(originalBytes)
+            .ensureAlpha()
+            .composite([
+              {
+                input: editedFrame,
+                raw: { width: frame.width, height: frame.height, channels: 4 },
+                left: frame.left,
+                top: frame.top,
+              },
+            ])
+            .raw()
+            .toBuffer({ resolveWithObject: true })
+        : { data: editedFrame, info: { width: frame.width, height: frame.height } };
       editedRgba = {
-        width: editedDecoded.info.width,
-        height: editedDecoded.info.height,
+        width: fullBytes.info.width,
+        height: fullBytes.info.height,
         data: new Uint8Array(
-          editedDecoded.data.buffer,
-          editedDecoded.data.byteOffset,
-          editedDecoded.data.byteLength,
+          fullBytes.data.buffer,
+          fullBytes.data.byteOffset,
+          fullBytes.data.byteLength,
         ),
       };
     } catch {
       failSlot(modifiedReq, 'PIXEL_LOCK_DECODE_FAILED');
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
+      return bail();
     }
 
     const alignedMask =
@@ -1277,6 +1327,12 @@ export class OddPieceMediaEnrichmentService {
         finalModifiedBytes = await sharp(rawBuffer, rawInput)
           .flatten()
           .jpeg({ quality: 85, mozjpeg: true, chromaSubsampling: '4:4:4' })
+          .toBuffer();
+      }
+      if (finalModifiedBytes.length > this.maxModifiedImageBytes) {
+        finalModifiedBytes = await sharp(rawBuffer, rawInput)
+          .flatten()
+          .jpeg({ quality: 75, mozjpeg: true })
           .toBuffer();
       }
     } catch {

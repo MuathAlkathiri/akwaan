@@ -7,6 +7,7 @@ import {
   MediaVisualCheck,
   OddPieceOriginalVisualCheckDetails,
 } from '../domain/candidate-media-plan';
+import { sanitizeNormalizedBoxes } from '../domain/odd-piece-edit-frame';
 import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
 import type { PictureSubjectRealm } from '../domain/canonical-family.types';
 import {
@@ -113,6 +114,7 @@ const ODD_PIECE_ORIGINAL_VISION_SCHEMA = {
     'partFrameShare',
     'targetIsMainSubject',
     'revealingText',
+    'partBoxes',
     'reason',
   ],
   properties: {
@@ -125,6 +127,21 @@ const ODD_PIECE_ORIGINAL_VISION_SCHEMA = {
     partFrameShare: { type: 'number', minimum: 0, maximum: 1 },
     targetIsMainSubject: { type: 'boolean' },
     revealingText: { type: 'boolean' },
+    partBoxes: {
+      type: 'array',
+      maxItems: 6,
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['x', 'y', 'width', 'height'],
+        properties: {
+          x: { type: 'number' },
+          y: { type: 'number' },
+          width: { type: 'number' },
+          height: { type: 'number' },
+        },
+      },
+    },
     reason: { type: 'string' },
   },
 } as const;
@@ -614,6 +631,7 @@ export class MediaVisualCheckService {
         partFrameShare?: unknown;
         targetIsMainSubject?: unknown;
         revealingText?: unknown;
+        partBoxes?: unknown;
         reason?: unknown;
       };
       if (
@@ -642,6 +660,7 @@ export class MediaVisualCheckService {
         partFrameShare: verdict.partFrameShare,
         targetIsMainSubject: verdict.targetIsMainSubject,
         revealingText: verdict.revealingText,
+        partBoxes: sanitizeNormalizedBoxes(verdict.partBoxes),
       };
       const reason =
         typeof verdict.reason === 'string'
@@ -961,6 +980,7 @@ export class MediaVisualCheckService {
       `- "partFrameShare": estimated fraction (0 to 1) of the total image area occupied by the target part (for example 0.08 for 8% of the frame; 0 if hidden or barely visible in the distance).`,
       '- "targetIsMainSubject": true if the target vehicle (or its cockpit interior) is the clear main subject of the photo; people, spectators, buildings, or other cars in the background are acceptable. False ONLY if another vehicle competes for attention, it is a multi-car lineup/collage, or the target vehicle is distant or not the main subject.',
       FACTORY_TEXT_RULE,
+      `- "partBoxes": one tight box per visible instance of the target part (${partLabel}) — each headlight, each taillight, each wheel rim — as {x, y, width, height} fractions of the image width and height, x/y at the top-left corner. Box only the part itself, never the bumper, body panel or the whole car. Empty array if the part is not visible.`,
       '- "reason": one short sentence explaining the deciding observation.',
     ].join('\n');
   }

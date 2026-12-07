@@ -156,6 +156,8 @@ export interface OddPieceOriginalVisualCheckDetails {
   partFrameShare: number;
   targetIsMainSubject: boolean;
   revealingText: boolean;
+  /** Tight boxes around each instance of the part, normalized [0, 1]. */
+  partBoxes?: Array<{ x: number; y: number; width: number; height: number }>;
 }
 
 export interface MediaVisualCheck {

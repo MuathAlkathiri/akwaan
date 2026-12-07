@@ -1223,8 +1223,8 @@ describe('OddPieceMediaEnrichmentService', () => {
       ).mock.calls[1][0] as { bytes: Buffer };
       expect(ingestedFallback.bytes.length).toBeLessThanOrEqual(betweenCap);
 
-      // Case 2: Cap sits below Q85 -> fails IMAGE_TOO_LARGE with byte size in failureDetail
-      const tooSmallCap = Math.floor(q85Ref.length / 2);
+      // Case 2: Cap sits below even the quality-75 fallback -> fails IMAGE_TOO_LARGE
+      const tooSmallCap = 1_000;
       const tooBigHarness = buildHarness(
         {},
         {
@@ -1387,12 +1387,23 @@ describe('OddPieceMediaEnrichmentService', () => {
         jobId: 'job-fail-1',
         intent: { ...INTENT, intruderSearchQuery: undefined },
       });
+      // A timeout is retried once under its own reservation; both charged.
       expect(segFailHarness.budget!.settle).toHaveBeenCalledWith({
         reservationId: 'job-fail-1:cand-seg-timeout:odd-piece:segmentation',
         timedOut: true,
       });
+      expect(segFailHarness.budget!.settle).toHaveBeenCalledWith({
+        reservationId:
+          'job-fail-1:cand-seg-timeout:odd-piece:segmentation:retry',
+        timedOut: true,
+      });
+      expect(segFailHarness.segmentation.segmentPart).toHaveBeenCalledTimes(2);
       expect(segFailHarness.editing.editImage).not.toHaveBeenCalled();
-      expect(segFailOut.estimatedCostMicros).toBe(20_000);
+      expect(segFailOut.estimatedCostMicros).toBe(40_000);
+      expect(
+        segFailOut.mediaPlan.find((s) => s.slotKey === 'modified-image')
+          ?.failureReason,
+      ).toBe('SEGMENTATION_TIMEOUT');
 
       // 2. Standard fal edit failure -> segmentation reported, edit charged (timedOut: true)
       const editFailHarness = buildHarness(
@@ -1450,6 +1461,154 @@ describe('OddPieceMediaEnrichmentService', () => {
       });
       expect(rejectedOut.estimatedCostMicros).toBe(20_000);
     });
+  });
+
+  it('retries a provider 5xx on the edit once and succeeds on the second try', async () => {
+    let calls = 0;
+    const harness = buildHarness();
+    const realEdit = harness.editing.editImage as jest.Mock;
+    const succeed = realEdit.getMockImplementation()!;
+    realEdit.mockImplementation(async (arg: unknown) => {
+      calls += 1;
+      if (calls === 1) {
+        throw new MediaProviderError(
+          'IMAGE_EDIT_HTTP_ERROR',
+          'Image editing provider responded 503: busy',
+        );
+      }
+      return succeed(arg);
+    });
+
+    const out = await harness.service.enrichCandidate({
+      candidateId: 'cand-edit-retry',
+      jobId: 'job-retry',
+      intent: { ...INTENT, intruderSearchQuery: undefined },
+    });
+
+    expect(realEdit).toHaveBeenCalledTimes(2);
+    expect(harness.budget!.settle).toHaveBeenCalledWith({
+      reservationId: 'job-retry:cand-edit-retry:odd-piece:edit:retry',
+      imageCount: 1,
+    });
+    expect(
+      out.mediaPlan.find((s) => s.slotKey === 'modified-image')?.status,
+    ).toBe('resolved');
+  });
+
+  it('clips a whole-front mask to the part box and edits a supported-shape crop', async () => {
+    // 100x60 (1.67) is between 3:2 and 16:9; the edit sees a 100x56 16:9 crop.
+    const widePng = makeSolidPng(100, 60, [40, 60, 80, 255]);
+    const wholeFrontMask = makeRectMaskPng(100, 60, 5, 5, 95, 55);
+    const editCalls: Array<{ originalImageBytes: Buffer; maskPngBytes: Buffer }> = [];
+    const harness = buildHarness(
+      {},
+      {
+        downloader: {
+          fetchImage: jest.fn(async (url: string) => ({
+            bytes: widePng,
+            image: {
+              mimetype: 'image/png' as const,
+              extension: '.png' as const,
+              width: 100,
+              height: 60,
+            },
+            requestedUrl: url,
+            finalUrl: url,
+            redirects: [],
+            contentType: 'image/png',
+          })),
+        } as unknown as ImageDownloadService,
+        segmentation: {
+          providerName: 'fal',
+          modelName: 'grounded-sam-2',
+          segmentPart: jest.fn(async () => ({
+            maskPngBytes: wholeFrontMask,
+            width: 100,
+            height: 60,
+            confidence: 0.9,
+            provider: 'fal',
+            model: 'grounded-sam-2',
+          })),
+        },
+        editing: {
+          providerName: 'openrouter',
+          modelName: 'gemini-2.5-flash-image',
+          editImage: jest.fn(async (arg) => {
+            editCalls.push(arg);
+            // The model returns a larger frame of the same 16:9 shape.
+            return {
+              imageBytes: makeSolidPng(160, 90, [220, 40, 30, 255]),
+              mimetype: 'image/png',
+              provider: 'openrouter',
+              model: 'gemini-2.5-flash-image',
+            };
+          }),
+        },
+        visualCheck: {
+          isAvailable: jest.fn(() => true),
+          checkOddPieceOriginal: jest.fn(async () => ({
+            ...PASSING_CHECK,
+            oddPieceCheck: {
+              ...PASSING_CHECK.oddPieceCheck!,
+              partFrameShare: 0.05,
+              partBoxes: [{ x: 0.6, y: 0.3, width: 0.2, height: 0.2 }],
+            },
+          })),
+        },
+      },
+    );
+
+    const out = await harness.service.enrichCandidate({
+      candidateId: 'cand-crop',
+      jobId: 'job-crop',
+      intent: { ...INTENT, intruderSearchQuery: undefined },
+    });
+
+    const slot = out.mediaPlan.find((s) => s.slotKey === 'modified-image');
+    expect(slot?.failureDetail ?? null).toBeNull();
+    expect(slot?.status).toBe('resolved');
+    expect(slot?.asset?.width).toBe(100);
+    expect(slot?.asset?.height).toBe(60);
+
+    const sent = await sharp(editCalls[0].originalImageBytes).metadata();
+    expect(sent.width).toBe(100);
+    expect(sent.height).toBe(56);
+    const sentMask = await sharp(editCalls[0].maskPngBytes).metadata();
+    expect(sentMask.height).toBe(56);
+
+    // Only the box area (plus margin) changed; the rest of the front did not.
+    const ingested = (harness.ingestion.ingestBytes as jest.Mock).mock
+      .calls[1][0] as { bytes: Buffer };
+    const { data, info } = await sharp(ingested.bytes)
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const red = (x: number, y: number) => data[(y * info.width + x) * info.channels];
+    expect(red(70, 24)).toBeGreaterThan(150); // inside the box
+    expect(red(20, 30)).toBeLessThan(80); // inside the old mask, outside the box
+  });
+
+  it('does not retry a 4xx edit rejection', async () => {
+    const harness = buildHarness(
+      {},
+      {
+        editing: {
+          providerName: 'openrouter',
+          modelName: 'gemini-2.5-flash-image',
+          editImage: jest.fn(async () => {
+            throw new MediaProviderError(
+              'IMAGE_EDIT_HTTP_ERROR',
+              'Image editing provider responded 422: bad input',
+            );
+          }),
+        },
+      },
+    );
+    await harness.service.enrichCandidate({
+      candidateId: 'cand-edit-422',
+      jobId: 'job-422',
+      intent: { ...INTENT, intruderSearchQuery: undefined },
+    });
+    expect(harness.editing.editImage).toHaveBeenCalledTimes(1);
   });
 
   describe('vehicle-photo library first', () => {

@@ -514,6 +514,12 @@ describe('MediaVisualCheckService', () => {
       partFrameShare: 0.09,
       targetIsMainSubject: true,
       revealingText: false,
+      partBoxes: [
+        { x: 0.2, y: 0.4, width: 0.15, height: 0.08 },
+        { x: 0.65, y: 0.4, width: 0.15, height: 0.08 },
+        { x: 0.9, y: 0.95, width: 0.3, height: 0.3 },
+        { x: 0.5, y: 0.5, width: 0, height: 0.1 },
+      ],
       reason:
         'Rear view of a sixth-gen Camaro SS with taillights clearly visible; spectators in background.',
     };
@@ -532,6 +538,12 @@ describe('MediaVisualCheckService', () => {
           viewMatches: true,
           partVisible: true,
           partFrameShare: 0.09,
+          // Boxes are clipped to the frame; empty ones are dropped.
+          partBoxes: [
+            { x: 0.2, y: 0.4, width: 0.15, height: 0.08 },
+            { x: 0.65, y: 0.4, width: 0.15, height: 0.08 },
+            { x: 0.9, y: 0.95, width: expect.closeTo(0.1), height: expect.closeTo(0.05) },
+          ],
           targetIsMainSubject: true,
           revealingText: false,
         },
@@ -554,6 +566,7 @@ describe('MediaVisualCheckService', () => {
         'partFrameShare',
         'targetIsMainSubject',
         'revealingText',
+        'partBoxes',
         'reason',
       ]);
       expect(budget.reserve).toHaveBeenCalledWith(
