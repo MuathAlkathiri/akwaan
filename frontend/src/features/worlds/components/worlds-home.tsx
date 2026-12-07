@@ -41,9 +41,9 @@ import {
   usePlayableScopes,
   usePlayableWorlds,
 } from "../hooks/use-player-catalog";
+import { worldSignatureFromScopes } from "../utils/world-signature";
 import { playableWorlds, upcomingWorlds } from "../utils/featured-worlds";
 import { isSelectableScope } from "../utils/scopes";
-import { worldSignatureLabel } from "../utils/world-signature";
 import type { PlayableWorld } from "../types";
 import { ChallengePill, STICKER } from "@/components/akwaan/sticker";
 import { WorldDisc, WorldShadow } from "./world-disc";
@@ -759,7 +759,7 @@ function WorldSelectCard({
   onSelect: () => void;
   onRemove?: () => void;
 }) {
-  const signature = worldSignatureLabel(world);
+  const signature = worldSignatureFromScopes(usePlayableScopes(world.id).data);
   return (
     <div className="relative mx-auto flex w-full max-w-[14rem] flex-col items-center gap-2.5">
       <button
@@ -812,20 +812,32 @@ function WorldSelectCard({
         <WorldShadow />
       </button>
 
-      {/* A fixed height, so the challenge pill sits on one baseline across the
-          row. A two-line name used to push its own pill down and the row read
-          as though it had been dropped. */}
-      <div className="flex min-h-[4.5rem] flex-col items-center gap-1.5 text-center">
-        <span className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
-          {world.name}
+      {/* Every caption is the same three rows, so no card in the row is taller
+          than another and the pills share one baseline: the name gets two lines
+          (a one-line name sits on the lower, right above its pill), the pill
+          one row whether or not it has arrived yet, and the chosen Scopes two
+          lines that stay empty until the World is picked. */}
+      <div
+        data-testid="world-caption"
+        className="flex w-full flex-col items-center gap-1.5 text-center"
+      >
+        <span className="flex h-[2lh] items-end justify-center font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
+          <span className="line-clamp-2">{world.name}</span>
         </span>
-        {signature && <ChallengePill>{signature}</ChallengePill>}
-        {selected && (
-          <WorldCardScopes
-            worldId={world.id}
-            selectedScopeIds={selectedScopeIds}
-          />
-        )}
+        <span
+          data-testid="world-signature"
+          className="flex min-h-[1.625rem] items-center justify-center"
+        >
+          {signature && <ChallengePill>{signature}</ChallengePill>}
+        </span>
+        <span className="block h-[2lh] text-small">
+          {selected && (
+            <WorldCardScopes
+              worldId={world.id}
+              selectedScopeIds={selectedScopeIds}
+            />
+          )}
+        </span>
       </div>
 
       {selected && onRemove && (
@@ -1081,7 +1093,9 @@ function WorldScopeOverlay({
           : selectedScopeIds,
     );
   const complete = selectedScopeIds.length === SCOPES_PER_OCCURRENCE;
-  const signature = worldSignatureLabel(state.world);
+  const signature = worldSignatureFromScopes(
+    usePlayableScopes(state.world.id).data,
+  );
 
   useEffect(() => {
     headingRef.current?.focus();

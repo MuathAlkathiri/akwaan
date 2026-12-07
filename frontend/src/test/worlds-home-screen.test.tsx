@@ -116,6 +116,22 @@ const scope = (index: number, worldId = football.id): PlayableScope => ({
   ],
 });
 
+/** Each World's own challenge, as its Scopes' board slots carry it. */
+const SIGNATURES: Record<string, [slug: string, displayName: string]> = {
+  football: ["top-5", "أفضل 5"],
+  anime: ["combo", "الكومبو"],
+  "video-games": ["marhala", "المرحلة"],
+  history: ["first-note", "من أول نغمة"],
+};
+
+const signatureSlot = (challengeTypeSlug: string, displayName: string) => ({
+  slotKey: "slot_2",
+  challengeTypeSlug,
+  family: "signature",
+  displayName,
+  sortOrder: 1,
+});
+
 beforeEach(() => {
   window.sessionStorage.clear();
   mocks.push.mockClear();
@@ -140,10 +156,17 @@ beforeEach(() => {
   };
   mocks.push.mockReset();
   mocks.scopes = mocks.worlds.data.flatMap((entry, worldIndex) =>
-    Array.from({ length: entry.id === football.id ? 5 : 4 }, (_, index) => ({
-      ...scope(index + 1, entry.id),
-      id: `scope-${worldIndex + 1}-${index + 1}`,
-    })),
+    Array.from({ length: entry.id === football.id ? 5 : 4 }, (_, index) => {
+      const base = scope(index + 1, entry.id);
+      const signature = SIGNATURES[entry.slug];
+      return {
+        ...base,
+        id: `scope-${worldIndex + 1}-${index + 1}`,
+        usableSlots: signature
+          ? [...base.usableSlots, signatureSlot(...signature)]
+          : base.usableSlots,
+      };
+    }),
   );
 });
 
@@ -178,6 +201,40 @@ describe("home is a dashboard of Worlds", () => {
     );
     // A World's signature label still renders (anime → الكومبو).
     expect(screen.getAllByText("الكومبو").length).toBeGreaterThan(0);
+  });
+
+  it("gives every World its own challenge, read from its Scopes, in a caption of one shape", () => {
+    renderHome();
+    // The chip comes from the signature slot, not from the World's name, so
+    // «تاريخ» (no name alias anywhere) still shows the challenge its Scopes carry.
+    for (const [name, label] of [
+      ["كرة القدم", "أفضل 5"],
+      ["أنمي", "الكومبو"],
+      ["ألعاب الفيديو", "المرحلة"],
+      ["تاريخ", "من أول نغمة"],
+    ] as const) {
+      const card = screen.getByRole("button", { name }).parentElement!;
+      expect(within(card).getByTestId("world-signature")).toHaveTextContent(label);
+    }
+    // Every caption reserves the same rows, so none is taller than another.
+    const captions = screen.getAllByTestId("world-caption");
+    expect(captions).toHaveLength(4);
+    for (const caption of captions) {
+      expect(caption.children).toHaveLength(3);
+      expect(caption.children[0]).toHaveClass("h-[2lh]");
+      expect(caption.children[1]).toHaveClass("min-h-[1.625rem]");
+      expect(caption.children[2]).toHaveClass("h-[2lh]");
+    }
+  });
+
+  it("shows no chip, but keeps the row, for a World whose Scopes carry no signature", () => {
+    mocks.scopes = mocks.scopes.map((entry) => ({
+      ...entry,
+      usableSlots: entry.usableSlots.filter((slot) => slot.family !== "signature"),
+    }));
+    renderHome();
+    const card = screen.getByRole("button", { name: "تاريخ" }).parentElement!;
+    expect(within(card).getByTestId("world-signature")).toBeEmptyDOMElement();
   });
 
   it("opens a World over the home page, which stays behind out of reach", () => {
