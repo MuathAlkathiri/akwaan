@@ -316,6 +316,14 @@ const INLINE_VISION_HOST_PATTERN = /(?:^|\.)wikia\.nocookie\.net$/i;
 const INLINE_VISION_MAX_BYTES = 5 * 1024 * 1024;
 const INLINE_VISION_MAX_DIM = 768;
 
+/**
+ * Text that is part of the car itself never counts as revealing: only text
+ * added around or onto the photo does (owner feedback 2026-12-07 — grille
+ * lettering, tailgate stamping and dashboard model script were rejected).
+ */
+const FACTORY_TEXT_RULE =
+  '- "revealingText": true ONLY for text that is NOT part of the car as it left the factory and that names the vehicle: overlaid captions, watermarks, auto-show placards or spec boards, dealer signs, banners, display stands, or aftermarket stickers. Everything the manufacturer put on the car is false: emblems, badges, brand or model lettering on the grille, hood, tailgate, trunk, doors or wheels (e.g. "CHEVROLET", "SILVERADO", "BRONCO", "AMG"), model script on the dashboard, seats or steering wheel, and digital screens showing the brand. Ordinary license plates are false.';
+
 @Injectable()
 export class MediaVisualCheckService {
   constructor(
@@ -912,7 +920,7 @@ export class MediaVisualCheckService {
       'You are cataloguing a photograph for an automotive visual quiz media library ("Cars Odd Piece").',
       'Inspect the photograph carefully and return JSON with these fields:',
       '- "isSingleCarMainSubject": true ONLY if this is a real-world photograph of ONE real car (or its cabin interior) as the clear main subject. False for CGI/renders/drawings/toys/diecast/video-game screenshots, multi-car lineups or collages, distant cars, or non-car photos.',
-      '- "revealingText": true if overlaid captions, watermarks, banners, or prominent signs name the vehicle. Normal factory car emblems/badges and ordinary license plates are false.',
+      FACTORY_TEXT_RULE,
       '- "make": canonical English manufacturer name (e.g. "Ford", "BMW", "Chevrolet", "Mercedes-Benz", "Toyota"). Empty string "" if you cannot reliably identify the car.',
       '- "model": canonical English model name (e.g. "F-150", "M4", "Corvette", "C63", "Land Cruiser"). Empty string "" if unknown.',
       '- "generation": canonical generation code or label if identifiable (e.g. "13th gen", "C7", "G82", "S550", "W205", "300"), or null if unsure.',
@@ -947,7 +955,7 @@ export class MediaVisualCheckService {
       `- "partVisible": true ONLY if the target part (${partLabel}) is clearly visible, unobstructed, and inside the frame.`,
       `- "partFrameShare": estimated fraction (0 to 1) of the total image area occupied by the target part (for example 0.08 for 8% of the frame; 0 if hidden or barely visible in the distance).`,
       '- "targetIsMainSubject": true if the target vehicle (or its cockpit interior) is the clear main subject of the photo; people, spectators, buildings, or other cars in the background are acceptable. False ONLY if another vehicle competes for attention, it is a multi-car lineup/collage, or the target vehicle is distant or not the main subject.',
-      '- "revealingText": true if overlaid captions, watermarks, banners, or signs name the vehicle or give away an answer. Normal factory car emblems/badges and ordinary license plates are false.',
+      FACTORY_TEXT_RULE,
       '- "reason": one short sentence explaining the deciding observation.',
     ].join('\n');
   }
