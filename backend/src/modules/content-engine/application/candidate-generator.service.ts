@@ -59,6 +59,10 @@ import { isCraftingGridSlot } from '../domain/minecraft-crafting';
 import { sourcedNumberFamilyOf } from '../domain/sourced-numbers';
 import { isFcCardFamily } from '../domain/fc-card-angles';
 import { isComposedFamily } from '../domain/composed-visuals';
+import {
+  filterOddPieceFactualClaims,
+  selectOddPiecePrompt,
+} from '../domain/odd-piece-prompt';
 import { EngineBudgetService } from './engine-budget.service';
 import { GenerationJobService } from './generation-job.service';
 /**
@@ -760,7 +764,6 @@ export const ODD_PIECE_CANDIDATE_SCHEMA: Record<string, unknown> = {
         additionalProperties: false,
         required: [
           'concept',
-          'prompt',
           'difficulty',
           'targetVehicleIdentity',
           'targetVehicleLabel',
@@ -777,11 +780,6 @@ export const ODD_PIECE_CANDIDATE_SCHEMA: Record<string, unknown> = {
         ],
         properties: {
           concept: { type: 'string' },
-          prompt: {
-            type: 'string',
-            description:
-              'Short Arabic gameplay prompt asking players to spot the foreign part. MUST NEVER mention either vehicle name or the intruder part name.',
-          },
           difficulty: { type: 'string', enum: ['easy', 'medium', 'hard'] },
           targetVehicleIdentity: { type: 'string' },
           targetVehicleLabel: { type: 'string' },
@@ -802,7 +800,12 @@ export const ODD_PIECE_CANDIDATE_SCHEMA: Record<string, unknown> = {
           intruderSearchQuery: { type: 'string' },
           segmentationPrompt: { type: 'string' },
           editInstruction: { type: 'string' },
-          factualClaims: { type: 'array', items: { type: 'string' } },
+          factualClaims: {
+            type: 'array',
+            items: { type: 'string' },
+            description:
+              'Concise English factual claims about the real vehicles ONLY, for automated web verification. May ONLY state: (a) what car/generation the host vehicle is, and (b) that the intruder part design comes from the named intruder vehicle. NEVER make claims about the image, photo, edit, composite, or what is changed or unchanged.',
+          },
         },
       },
     },
@@ -813,8 +816,8 @@ export const ODD_PIECE_TASK_GUIDANCE = [
   '## ODD PIECE V2 (SINGLE-IMAGE HOTSPOT) TASK',
   'القطعة الدخيلة V2 shows ONE coherent real photograph of a host vehicle (exterior or interior) with EXACTLY ONE real foreign automotive part from a DIFFERENT vehicle composited seamlessly into it.',
   'NEVER choose a part that appears twice in the same view if only one would be changed. Prefer unique focal parts (front grille, steering wheel, center infotainment screen, gear shifter, rear diffuser, or full headlight/taillight pair).',
-  'The Arabic prompt must NEVER name the host vehicle, the intruder vehicle, or the intruder part.',
   'Both targetSearchQuery and intruderSearchQuery must be clean English queries suitable for authentic Wikimedia Commons photographs.',
+  'FACTUAL CLAIMS (car-only): factualClaims may ONLY state (a) what car/generation the host vehicle is, and (b) that the intruder part design comes from the named intruder vehicle, in concise English. NEVER make claims about the image, the photo, the edit, or what is changed or unchanged.',
 ].join('\n');
 
 export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
@@ -1552,8 +1555,12 @@ export function composeGenerationPrompt(
     ...(context.exemplars ? ['## 6. EXEMPLARS', context.exemplars] : []),
     '## TASK',
     `Author exactly ${count} candidate items for the mechanic above, inside this Scope.`,
-    'Return JSON matching the provided schema. Arabic prompt text. No commentary.',
-    'The correct answer must never appear in the prompt text.',
+    answerMode === 'odd_piece'
+      ? 'Return JSON matching the provided schema. No commentary.'
+      : 'Return JSON matching the provided schema. Arabic prompt text. No commentary.',
+    ...(answerMode === 'odd_piece'
+      ? []
+      : ['The correct answer must never appear in the prompt text.']),
     formattedPlan,
     answerMode === 'closest'
       ? CLOSEST_TASK_GUIDANCE
@@ -2840,13 +2847,13 @@ export class CandidateGeneratorService {
     const value = item as Record<string, unknown>;
     const text = (raw: unknown): string =>
       typeof raw === 'string' ? raw.trim() : '';
-    const factualClaims = Array.isArray(value.factualClaims)
+    const rawFactualClaims = Array.isArray(value.factualClaims)
       ? (value.factualClaims as unknown[]).filter(
           (claim): claim is string =>
             typeof claim === 'string' && Boolean(claim.trim()),
         )
       : [];
-    if (!factualClaims.length) {
+    if (!rawFactualClaims.length) {
       throw new CandidateParseError(
         'CANDIDATE_FACTUAL_CLAIMS_REQUIRED',
         'every candidate must state its answer-critical claim',
@@ -2911,10 +2918,19 @@ export class CandidateGeneratorService {
       );
     }
 
+    const factualClaims = filterOddPieceFactualClaims(rawFactualClaims, {
+      targetVehicleLabel,
+      intruderVehicleLabel,
+    });
+    const promptAr = selectOddPiecePrompt({
+      targetVehicleIdentity,
+      intruderPartIdentity,
+    });
+
     return {
       factualClaims,
       draft: {
-        prompt: { ar: text(value.prompt) },
+        prompt: { ar: promptAr },
         answerPayload: { mode: 'odd_piece' },
         mechanicPayload: {
           variant: 'odd-piece',

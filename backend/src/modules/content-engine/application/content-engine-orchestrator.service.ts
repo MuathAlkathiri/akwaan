@@ -28,6 +28,7 @@ import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import type { CandidateMediaSlot } from '../domain/candidate-media-plan';
 import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
 import { ODD_PIECE_SLUG } from '../../world-content/domain/world-content.constants';
+import { oddPieceLibrarySignature } from '../domain/odd-piece-prompt';
 import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
 import {
   GenerationSpecValidationError,
@@ -392,6 +393,12 @@ export class ContentEngineOrchestratorService {
           try {
             existingPrompts = (session?.historicalRecords ?? [])
               .map((record) => {
+                const mode = (
+                  record.draft as { answerPayload?: { mode?: unknown } }
+                )?.answerPayload?.mode;
+                if (mode === 'odd_piece') {
+                  return oddPieceLibrarySignature(record.draft) ?? '';
+                }
                 const prompt = (record.draft as { prompt?: { ar?: unknown } })
                   ?.prompt?.ar;
                 return typeof prompt === 'string' ? prompt : '';
