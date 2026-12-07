@@ -62,6 +62,8 @@ export interface CandidateMediaProvenance {
   byteSize?: number;
   /** The Admin who supplied the asset, for manual uploads. */
   actorId?: string;
+  /** Library entry id when the asset was selected from `engine_media_library`. */
+  libraryEntryId?: string;
 }
 
 /**

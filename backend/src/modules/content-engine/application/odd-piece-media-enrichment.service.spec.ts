@@ -21,6 +21,10 @@ import {
 } from '../infrastructure/engine-image-ingestion.service';
 import { ImageDownloadService } from '../../ai-agent/infrastructure/assets/image-download.service';
 import { EngineBudgetService } from './engine-budget.service';
+import {
+  MediaLibraryEntryView,
+  MediaLibraryService,
+} from './media-library.service';
 import { MediaVisualCheckService } from './media-visual-check.service';
 import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
 
@@ -134,6 +138,9 @@ describe('OddPieceMediaEnrichmentService', () => {
       budget?:
         | Pick<EngineBudgetService, 'reserve' | 'settle'>
         | null;
+      library?: Pick<MediaLibraryService, 'findVehiclePhotos'>;
+      readStoredBytes?: jest.Mock;
+      candidatesModel?: { find: jest.Mock };
     } = {},
   ) => {
     const pricingMap = JSON.stringify({
@@ -176,6 +183,12 @@ describe('OddPieceMediaEnrichmentService', () => {
           },
         };
       }),
+      readStoredBytes:
+        overrides.readStoredBytes ??
+        jest.fn(async () => ({
+          bytes: originalPng,
+          mimetype: 'image/png',
+        })),
     } as unknown as EngineImageIngestionService;
 
     const downloader =
@@ -273,6 +286,8 @@ describe('OddPieceMediaEnrichmentService', () => {
       editing,
       visualCheck as unknown as MediaVisualCheckService | undefined,
       budget as unknown as EngineBudgetService | undefined,
+      overrides.library as unknown as MediaLibraryService | undefined,
+      overrides.candidatesModel as never,
     );
 
     return {
@@ -1412,6 +1427,233 @@ describe('OddPieceMediaEnrichmentService', () => {
         providerRejected: true,
       });
       expect(rejectedOut.estimatedCostMicros).toBe(20_000);
+    });
+  });
+
+  describe('vehicle-photo library first', () => {
+    const makeLibraryEntry = (
+      id: string,
+      over: Partial<MediaLibraryEntryView> = {},
+    ): MediaLibraryEntryView => ({
+      id,
+      name: `vehicle-photo:${id.padEnd(16, '0')}`,
+      nameAr: null,
+      aliases: [],
+      kind: 'vehicle-photo',
+      asset: {
+        url: `/uploads/world-content/content-items/engine-${id.padEnd(64, 'a')}.png`,
+        mimetype: 'image/png',
+        width: 100,
+        height: 80,
+        sha256: id.padEnd(64, 'a'),
+      },
+      vehicle: {
+        make: 'BMW',
+        model: 'M4',
+        generation: 'G82',
+        yearFrom: 2021,
+        yearTo: 2025,
+        identityKey: 'bmw-m4-g82',
+        view: 'exterior-front',
+        visibleParts: ['front-grille', 'headlights-pair'],
+        tagStatus: 'tagged',
+        tagReason: 'Clear front three-quarter photo of BMW M4 G82.',
+        taggedBy: 'vision',
+        taggedAt: '2026-12-07T00:00:00.000Z',
+      },
+      createdByEmail: 'owner@akwaan.test',
+      createdAt: '2026-12-07T00:00:00.000Z',
+      ...over,
+    });
+
+    it('uses a matching library photo before Commons, reads bytes from storage directly, and records library provenance', async () => {
+      const libEntry = makeLibraryEntry('lib1');
+      const library = {
+        findVehiclePhotos: jest.fn(async () => [libEntry]),
+      };
+      const readStoredBytes = jest.fn(async () => ({
+        bytes: originalPng,
+        mimetype: 'image/png',
+      }));
+
+      const { service, discovery, downloader, visualCheck } = buildHarness(
+        {},
+        { library, readStoredBytes },
+      );
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-lib-1',
+        jobId: 'job-lib-1',
+        scopeKey: 'german-cars',
+        intent: { ...INTENT, intruderSearchQuery: undefined },
+      });
+
+      expect(outcome.changed).toBe(true);
+      expect(library.findVehiclePhotos).toHaveBeenCalledWith({
+        targetVehicleIdentity: INTENT.targetVehicleIdentity,
+        targetVehicleLabel: INTENT.targetVehicleLabel,
+        viewType: INTENT.viewType,
+        intruderPartIdentity: INTENT.intruderPartIdentity,
+      });
+      expect(readStoredBytes).toHaveBeenCalledWith(libEntry.asset.url);
+      expect(visualCheck!.checkOddPieceOriginal).toHaveBeenCalledTimes(1);
+      expect(discovery.discoverImages).not.toHaveBeenCalled();
+      expect(downloader.fetchImage).not.toHaveBeenCalled();
+
+      const originalSlot = outcome.mediaPlan.find(
+        (s) => s.slotKey === 'original-image',
+      );
+      expect(originalSlot).toMatchObject({
+        status: 'resolved',
+        asset: libEntry.asset,
+        provenance: {
+          acquisition: 'upload',
+          provider: 'library',
+          libraryEntryId: 'lib1',
+          sourceUrl: 'library://lib1',
+        },
+      });
+      const modifiedSlot = outcome.mediaPlan.find(
+        (s) => s.slotKey === 'modified-image',
+      );
+      expect(modifiedSlot?.status).toBe('resolved');
+
+      const draftPayload = {
+        variant: 'odd-piece' as const,
+        version: 2 as const,
+        difficulty: 'medium' as const,
+        targetVehicleIdentity: INTENT.targetVehicleIdentity,
+        targetVehicleLabel: INTENT.targetVehicleLabel,
+        intruderVehicleIdentity: INTENT.intruderVehicleIdentity,
+        intruderVehicleLabel: INTENT.intruderVehicleLabel,
+        intruderPartIdentity: INTENT.intruderPartIdentity,
+        intruderPartLabel: INTENT.intruderPartLabel,
+        originalImage: outcome.draftSetPatch['draft.mechanicPayload.originalImage'],
+        modifiedImage: outcome.draftSetPatch['draft.mechanicPayload.modifiedImage'],
+        hotspot: outcome.draftSetPatch['draft.mechanicPayload.hotspot'],
+      };
+      expect(validateOddPieceHotspotPayload(draftPayload as never)).toEqual([]);
+    });
+
+    it('prefers library photos not yet used by recent candidates', async () => {
+      const usedEntry = makeLibraryEntry('libused');
+      const freshEntry = makeLibraryEntry('libfresh');
+      const library = {
+        findVehiclePhotos: jest.fn(async () => [usedEntry, freshEntry]),
+      };
+      const queryChain = {
+        select: () => queryChain,
+        sort: () => queryChain,
+        limit: () => queryChain,
+        lean: () => queryChain,
+        exec: async () => [
+          {
+            mediaPlan: [{ asset: { url: usedEntry.asset.url } }],
+          },
+        ],
+      };
+      const candidatesModel = {
+        find: jest.fn(() => queryChain),
+      };
+
+      const { service, discovery } = buildHarness(
+        {},
+        { library, candidatesModel },
+      );
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-lib-2',
+        jobId: 'job-lib-2',
+        scopeKey: 'german-cars',
+        intent: { ...INTENT, intruderSearchQuery: undefined },
+      });
+
+      const originalSlot = outcome.mediaPlan.find(
+        (s) => s.slotKey === 'original-image',
+      );
+      expect(originalSlot?.provenance?.libraryEntryId).toBe('libfresh');
+      expect(discovery.discoverImages).not.toHaveBeenCalled();
+    });
+
+    it('falls back to Commons discovery when library photos fail vision check and counts library checks toward the 10-check cap', async () => {
+      const libA = makeLibraryEntry('liba');
+      const libB = makeLibraryEntry('libb');
+      const library = {
+        findVehiclePhotos: jest.fn(async () => [libA, libB]),
+      };
+      const checkOddPieceOriginal = jest
+        .fn()
+        .mockResolvedValueOnce({
+          status: 'off-subject',
+          evidence: 'wrong generation',
+        })
+        .mockResolvedValueOnce({
+          status: 'off-subject',
+          evidence: 'part too small',
+        })
+        .mockResolvedValueOnce(PASSING_CHECK);
+
+      const { service, discovery, downloader } = buildHarness(
+        {},
+        {
+          library,
+          visualCheck: {
+            isAvailable: jest.fn(() => true),
+            checkOddPieceOriginal,
+          },
+        },
+      );
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-fallback-1',
+        jobId: 'job-fallback-1',
+        scopeKey: 'german-cars',
+        intent: { ...INTENT, intruderSearchQuery: undefined },
+      });
+
+      expect(checkOddPieceOriginal).toHaveBeenCalledTimes(3);
+      expect(discovery.discoverImages).toHaveBeenCalled();
+      expect(downloader.fetchImage).toHaveBeenCalled();
+      const originalSlot = outcome.mediaPlan.find(
+        (s) => s.slotKey === 'original-image',
+      );
+      expect(originalSlot?.provenance?.provider).toBe('wikimedia-commons');
+
+      // Cap check: 10 library photos all failing exhausts the 10-check cap so Commons is not called
+      const tenEntries = Array.from({ length: 10 }, (_, idx) =>
+        makeLibraryEntry(`lib${idx}`),
+      );
+      const tenLibrary = {
+        findVehiclePhotos: jest.fn(async () => tenEntries),
+      };
+      const rejectAll = jest.fn(async () => ({
+        status: 'off-subject' as const,
+        evidence: 'wrong generation',
+      }));
+      const capped = buildHarness(
+        {},
+        {
+          library: tenLibrary,
+          visualCheck: {
+            isAvailable: jest.fn(() => true),
+            checkOddPieceOriginal: rejectAll,
+          },
+        },
+      );
+      const cappedOutcome = await capped.service.enrichCandidate({
+        candidateId: 'cand-cap-1',
+        jobId: 'job-cap-1',
+        scopeKey: 'german-cars',
+        intent: { ...INTENT, intruderSearchQuery: undefined },
+      });
+      expect(rejectAll).toHaveBeenCalledTimes(10);
+      expect(capped.discovery.discoverImages).not.toHaveBeenCalled();
+      expect(
+        cappedOutcome.mediaPlan.find((s) => s.slotKey === 'original-image'),
+      ).toMatchObject({
+        status: 'failed',
+        failureReason: 'ODD_PIECE_NO_MATCHING_PHOTO',
+      });
     });
   });
 });

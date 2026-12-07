@@ -1,3 +1,4 @@
+import { BudgetExceededError } from '../domain/content-engine.constants';
 import {
   MediaVisualCheckService,
   VISION_HIGH_DETAIL_PROMPT_TOKENS,
@@ -652,6 +653,118 @@ describe('MediaVisualCheckService', () => {
         await failed.service.checkOddPieceOriginal(oddPieceInput),
       ).toEqual({ status: 'unchecked' });
       expect(failed.budget.settle).toHaveBeenCalled();
+    });
+  });
+
+  describe('tagVehiclePhoto', () => {
+    const sampleBytes = Buffer.from([0xff, 0xd8, 0xff, 0xd9]);
+    const scope = {
+      jobId: 'media-library-import:batch-1',
+      reservationKey: 'vehicle-tag:0:abcdef123456',
+    };
+    const passingTagReply = {
+      make: 'Chevrolet',
+      model: 'Corvette',
+      generation: 'C7',
+      yearFrom: 2014,
+      yearTo: 2019,
+      view: 'exterior-front',
+      visibleParts: ['front-grille', 'headlights-pair', 'not-a-real-part'],
+      isSingleCarMainSubject: true,
+      revealingText: false,
+      reason: 'Clear front three-quarter photograph of a C7 Corvette.',
+    };
+
+    it('reserves and settles budget with high-detail vision and maps tagged metadata', async () => {
+      const { service, budget, provider } = build({ reply: passingTagReply });
+      const result = await service.tagVehiclePhoto(
+        sampleBytes,
+        'image/jpeg',
+        scope,
+      );
+
+      expect(budget.reserve).toHaveBeenCalledWith(
+        expect.objectContaining({
+          reservationId:
+            'media-library-import:batch-1:media-vision:vehicle-tag:0:abcdef123456',
+          jobId: 'media-library-import:batch-1',
+          stage: 'media_vision',
+          expected: {
+            promptTokens: VISION_HIGH_DETAIL_PROMPT_TOKENS,
+            maxOutputTokens: VISION_MAX_OUTPUT_TOKENS,
+          },
+        }),
+      );
+      expect(budget.settle).toHaveBeenCalledWith({
+        reservationId:
+          'media-library-import:batch-1:media-vision:vehicle-tag:0:abcdef123456',
+        usage: { promptTokens: 2900, completionTokens: 30 },
+      });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, unknown>,
+      ];
+      expect(sent.imageDetail).toBe('high');
+      expect(result).toEqual({
+        status: 'tagged',
+        make: 'Chevrolet',
+        model: 'Corvette',
+        generation: 'C7',
+        yearFrom: 2014,
+        yearTo: 2019,
+        identityKey: 'chevrolet-corvette-c7',
+        view: 'exterior-front',
+        visibleParts: ['front-grille', 'headlights-pair'],
+        isSingleCarMainSubject: true,
+        revealingText: false,
+        reason: 'Clear front three-quarter photograph of a C7 Corvette.',
+      });
+    });
+
+    it.each([
+      [
+        'not a single car main subject',
+        { isSingleCarMainSubject: false },
+        'not a single car main subject',
+      ],
+      [
+        'revealing text overlay',
+        { revealingText: true },
+        'revealing text or watermark',
+      ],
+      [
+        'unidentified vehicle',
+        { make: '', model: '' },
+        'car could not be identified',
+      ],
+      [
+        'unclassified camera view',
+        { view: null },
+        'camera view could not be classified',
+      ],
+    ])('rejects when %s', async (_label, patch, expectedReason) => {
+      const { service } = build({ reply: { ...passingTagReply, ...patch } });
+      const result = await service.tagVehiclePhoto(
+        sampleBytes,
+        'image/jpeg',
+        scope,
+      );
+      expect(result.status).toBe('rejected');
+      expect(result.reason).toContain(expectedReason);
+    });
+
+    it('flags budgetExceeded when EngineBudgetService refuses reservation', async () => {
+      const { service, budget, provider } = build({ reply: passingTagReply });
+      budget.reserve.mockRejectedValueOnce(
+        new BudgetExceededError('batch', 10_000, 0),
+      );
+      const result = await service.tagVehiclePhoto(
+        sampleBytes,
+        'image/jpeg',
+        scope,
+      );
+      expect(result.status).toBe('unavailable');
+      expect(result.budgetExceeded).toBe(true);
+      expect(provider.generateText).not.toHaveBeenCalled();
     });
   });
 });

@@ -85,6 +85,7 @@ export interface CandidateMediaSlot {
     retrievedAt?: string;
     byteSize?: number;
     actorId?: string;
+    libraryEntryId?: string;
   } | null;
   rights?: {
     status: MediaRightsStatus;
@@ -406,6 +407,39 @@ export interface SpendingSummary {
   }>;
 }
 
+export type VehiclePhotoView =
+  | "exterior-front"
+  | "exterior-rear"
+  | "exterior-side"
+  | "interior-cockpit";
+
+export interface VehiclePhotoMetadata {
+  make: string;
+  model: string;
+  generation: string | null;
+  yearFrom: number | null;
+  yearTo: number | null;
+  identityKey: string;
+  view: VehiclePhotoView | null;
+  visibleParts: string[];
+  tagStatus: "tagged" | "rejected";
+  tagReason: string;
+  taggedBy: "vision";
+  taggedAt: string;
+}
+
+export interface VehiclePhotoImportSummary {
+  imported: number;
+  duplicates: number;
+  rejected: Array<{ file: string; reason: string }>;
+  tagged: Array<{
+    file: string;
+    identityKey: string;
+    view: VehiclePhotoView;
+    visibleParts: string[];
+  }>;
+}
+
 /** A picture the Admin chose, once, to stand for a named subject. */
 export interface MediaLibraryEntry {
   id: string;
@@ -419,6 +453,12 @@ export interface MediaLibraryEntry {
     width: number;
     height: number;
     sha256: string;
+  };
+  vehicle?: VehiclePhotoMetadata;
+  provenance?: {
+    provider: string;
+    uploadedBy?: string;
+    originalFilename?: string;
   };
   createdByEmail: string;
   createdAt: string | null;
