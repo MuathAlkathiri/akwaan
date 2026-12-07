@@ -159,8 +159,8 @@ never from obscurity:
   wheel from a clearly different maker.
 - **Medium — same class, medium part.** A rival's tail-light, exhaust layout or
   steering wheel.
-- **Hard — same maker or sibling model, small part.** A gear selector, mirror
-  cap or light signature from a closely related car. It must still be decidable
+- **Hard — same maker or sibling model, small part.** A light signature or
+  rear diffuser from a closely related car. It must still be decidable
   from design detail by someone who knows the cars, not a coin flip.
 
 Vary the part across a Challenge's three puzzles: three grilles in a row is a
@@ -182,6 +182,15 @@ are invalid.
 image and the original. No second edit, however small. The changed part must
 not also appear unchanged elsewhere in the frame — a car showing both its own
 wheel and the intruder wheel answers itself.
+
+**Wheels are one part.** A wheel-rim swap replaces *every* wheel visible in the
+photograph with the intruder's design, so the set is judged against the car's
+own wheel design, never by comparing one wheel with its siblings. Judge a
+wheel-rim item as a single, valid part like a grille or a headlight pair.
+
+**Interior: the steering wheel only.** Centre screens and gear selectors are
+paused: a screen swap shows up as different screen content rather than a
+different part, and a gear selector is usually small or hidden by the seats.
 
 **Visual fairness — the core rule of this mechanic.** The changed part must be
 findable by *automotive knowledge alone*. It must never be findable by:

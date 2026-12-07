@@ -823,7 +823,7 @@ export const ODD_PIECE_TASK_GUIDANCE = [
   'Both targetSearchQuery and intruderSearchQuery must be clean English queries suitable for authentic Wikimedia Commons photographs.',
   'factualClaims: return an empty array — the engine writes the factual claims itself.',
   'Prefer exterior views (front-grille, headlights-pair, taillights-pair, wheel-rim, rear-diffuser): those edits read instantly at phone size.',
-  'Use interior-cockpit only when the OWNER PHOTO LIBRARY below lists that exact host with an interior-cockpit view, and only for steering-wheel or infotainment-screen. Do not use gear-selector.',
+  'Use interior-cockpit only when the OWNER PHOTO LIBRARY below lists that exact host with an interior-cockpit view, and only for steering-wheel. Do not use infotainment-screen or gear-selector: those edits barely show in the photo.',
   "The intruder part must look clearly different in shape and design from the host's own part (e.g. a Mustang tri-bar taillight on a Camaro), never a near-identical sibling part.",
 ].join('\n');
 
