@@ -47,6 +47,7 @@ describe('MediaLibraryService — vehicle-photo import & lookup', () => {
 
   const buildHarness = (options: {
     existingBySha?: Set<string>;
+    rejectedBySha?: Set<string>;
     tagReplies?: VehiclePhotoTagResult[];
     visualAvailable?: boolean;
     findRows?: Record<string, unknown>[];
@@ -63,7 +64,13 @@ describe('MediaLibraryService — vehicle-photo import & lookup', () => {
         const sha = shaQuery?.['asset.sha256'] as string | undefined;
         const found =
           sha && existingBySha.has(sha)
-            ? { _id: 'existing-1', kind: VEHICLE_PHOTO_KIND }
+            ? {
+                _id: 'existing-1',
+                kind: VEHICLE_PHOTO_KIND,
+                ...(options.rejectedBySha?.has(sha)
+                  ? { vehicle: { tagStatus: 'rejected' } }
+                  : {}),
+              }
             : null;
         return chain(found);
       }),
@@ -241,6 +248,22 @@ describe('MediaLibraryService — vehicle-photo import & lookup', () => {
     // Only the single novel image was stored and vision-tagged
     expect(ingestion.ingestBytes).toHaveBeenCalledTimes(1);
     expect(visualCheck.tagVehiclePhoto).toHaveBeenCalledTimes(1);
+  });
+
+  it('re-tags a photo that an earlier import rejected instead of skipping it', async () => {
+    const shaA = createHash('sha256').update(imgA).digest('hex');
+    const { service, entries, visualCheck, storedDocs } = buildHarness({
+      existingBySha: new Set([shaA]),
+      rejectedBySha: new Set([shaA]),
+    });
+    const zip = Buffer.from(zipSync({ 'retry.png': new Uint8Array(imgA) }));
+
+    const summary = await service.importVehiclePhotosZip({ buffer: zip }, actor);
+    expect(summary.duplicates).toBe(0);
+    expect(summary.imported).toBe(1);
+    expect(entries.deleteOne).toHaveBeenCalledWith({ _id: 'existing-1' });
+    expect(visualCheck.tagVehiclePhoto).toHaveBeenCalledTimes(1);
+    expect(storedDocs[0]).toMatchObject({ vehicle: { tagStatus: 'tagged' } });
   });
 
   it('persists vision-rejected photos with tagStatus rejected and reports them in summary.rejected', async () => {

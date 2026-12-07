@@ -599,8 +599,16 @@ export class MediaLibraryService {
         .lean()
         .exec();
       if (existing) {
-        duplicates += 1;
-        return;
+        // A photo the tagger rejected earlier is tagged again on re-import, so
+        // improved tagging rules apply without deleting rows by hand first.
+        const wasRejected =
+          (existing as { vehicle?: { tagStatus?: string } }).vehicle
+            ?.tagStatus === 'rejected';
+        if (!wasRejected) {
+          duplicates += 1;
+          return;
+        }
+        await this.entries.deleteOne({ _id: existing._id }).exec();
       }
 
       const ingested = await this.ingestion.ingestBytes({
