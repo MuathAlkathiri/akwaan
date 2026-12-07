@@ -1,15 +1,20 @@
 import { ConfigService } from '@nestjs/config';
+import { Logger } from '@nestjs/common';
 import { validateOddPieceHotspotPayload } from '../../world-content/domain/odd-piece-content.policy';
 import { EnginePricingService } from '../domain/engine-pricing.service';
 import {
   ImageEditingProvider,
   ImageSegmentationProvider,
+  MediaDiscoveryCandidate,
   MediaDiscoveryProvider,
+  MediaProviderError,
   OddPieceMediaIntent,
 } from '../domain/media-acquisition.ports';
+import { MediaVisualCheck } from '../domain/candidate-media-plan';
 import { encodePng, RgbaImage } from '../domain/pixel-lock-compositor';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
 import { ImageDownloadService } from '../../ai-agent/infrastructure/assets/image-download.service';
+import { MediaVisualCheckService } from './media-visual-check.service';
 import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
 
 const makeSolidPng = (
@@ -69,6 +74,36 @@ const INTENT: OddPieceMediaIntent = {
   editInstruction: 'Replace front grille with Mercedes-AMG Panamericana grille',
 };
 
+const PASSING_CHECK: MediaVisualCheck = {
+  status: 'clear',
+  evidence: 'Clear front exterior shot of BMW M4 G82 with grille visible.',
+  oddPieceCheck: {
+    showsTargetVehicle: true,
+    generationMatches: true,
+    viewMatches: true,
+    partVisible: true,
+    partFrameShare: 0.12,
+    singleVehicleFocus: true,
+    revealingText: false,
+  },
+};
+
+const makeCandidate = (
+  idx: number,
+  overrides: Partial<MediaDiscoveryCandidate> = {},
+): MediaDiscoveryCandidate => ({
+  imageUrl: `https://upload.wikimedia.org/car-${idx}.png`,
+  sourcePageUrl: `https://commons.wikimedia.org/wiki/File:Car-${idx}.png`,
+  title: `File:Car-${idx}.png`,
+  width: 1600,
+  height: 1200,
+  mimetype: 'image/png',
+  licence: 'CC BY-SA 4.0',
+  artist: 'Photographer',
+  provider: 'wikimedia-commons',
+  ...overrides,
+});
+
 describe('OddPieceMediaEnrichmentService', () => {
   const originalPng = makeSolidPng(100, 80, [40, 60, 80, 255]);
   // Edited image deliberately has different dimensions & shifted background to
@@ -83,6 +118,12 @@ describe('OddPieceMediaEnrichmentService', () => {
       maskPng?: Buffer;
       editedBytes?: Buffer;
       discovery?: MediaDiscoveryProvider;
+      editing?: ImageEditingProvider;
+      segmentation?: ImageSegmentationProvider;
+      visualCheck?:
+        | Pick<MediaVisualCheckService, 'isAvailable' | 'checkOddPieceOriginal'>
+        | null;
+      downloader?: ImageDownloadService;
     } = {},
   ) => {
     const pricingMap = JSON.stringify({
@@ -124,21 +165,23 @@ describe('OddPieceMediaEnrichmentService', () => {
       }),
     } as unknown as EngineImageIngestionService;
 
-    const downloader = {
-      fetchImage: jest.fn(async () => ({
-        bytes: originalPng,
-        image: {
-          mimetype: 'image/png' as const,
-          extension: '.png' as const,
-          width: 100,
-          height: 80,
-        },
-        requestedUrl: 'https://upload.wikimedia.org/car.png',
-        finalUrl: 'https://upload.wikimedia.org/car.png',
-        redirects: [],
-        contentType: 'image/png',
-      })),
-    } as unknown as ImageDownloadService;
+    const downloader =
+      overrides.downloader ??
+      ({
+        fetchImage: jest.fn(async (url: string) => ({
+          bytes: originalPng,
+          image: {
+            mimetype: 'image/png' as const,
+            extension: '.png' as const,
+            width: 100,
+            height: 80,
+          },
+          requestedUrl: url,
+          finalUrl: url,
+          redirects: [],
+          contentType: 'image/png',
+        })),
+      } as unknown as ImageDownloadService);
 
     const discovery: MediaDiscoveryProvider = overrides.discovery ?? {
       providerName: 'wikimedia-commons',
@@ -157,7 +200,7 @@ describe('OddPieceMediaEnrichmentService', () => {
       ]),
     };
 
-    const segmentation: ImageSegmentationProvider = {
+    const segmentation: ImageSegmentationProvider = overrides.segmentation ?? {
       providerName: 'fal',
       modelName: 'grounded-sam-2',
       segmentPart: jest.fn(async () => ({
@@ -170,7 +213,7 @@ describe('OddPieceMediaEnrichmentService', () => {
       })),
     };
 
-    const editing: ImageEditingProvider = {
+    const editing: ImageEditingProvider = overrides.editing ?? {
       providerName: 'openrouter',
       modelName: 'gemini-2.5-flash-image',
       editImage: jest.fn(async () => ({
@@ -181,6 +224,14 @@ describe('OddPieceMediaEnrichmentService', () => {
       })),
     };
 
+    const visualCheck =
+      overrides.visualCheck === null
+        ? undefined
+        : (overrides.visualCheck ?? {
+            isAvailable: jest.fn(() => true),
+            checkOddPieceOriginal: jest.fn(async () => PASSING_CHECK),
+          });
+
     const service = new OddPieceMediaEnrichmentService(
       config,
       ingestion,
@@ -189,9 +240,18 @@ describe('OddPieceMediaEnrichmentService', () => {
       discovery,
       segmentation,
       editing,
+      visualCheck as unknown as MediaVisualCheckService | undefined,
     );
 
-    return { service, discovery, segmentation, editing, ingestion };
+    return {
+      service,
+      discovery,
+      segmentation,
+      editing,
+      ingestion,
+      downloader,
+      visualCheck,
+    };
   };
 
   it('runs full cloud pipeline (discover -> segment -> polygon -> edit -> pixel-lock -> QA) and produces a canonical V2 payload with 0 issues', async () => {
@@ -413,5 +473,277 @@ describe('OddPieceMediaEnrichmentService', () => {
       status: 'failed',
       failureReason: 'MEDIA_DISCOVERY_NO_CANDIDATES',
     });
+  });
+
+  it('collects candidates across all discovery queries, deduplicates by URL, caps at 8, skips failing photos, and picks the first passing photo', async () => {
+    const discoverImages = jest
+      .fn()
+      .mockResolvedValueOnce([
+        makeCandidate(1),
+        makeCandidate(2),
+        makeCandidate(3),
+        makeCandidate(4),
+      ])
+      .mockResolvedValueOnce([
+        makeCandidate(2), // duplicate of query 1
+        makeCandidate(5),
+        makeCandidate(6),
+      ])
+      .mockResolvedValueOnce([
+        makeCandidate(7),
+        makeCandidate(8),
+        makeCandidate(9), // exceeds 8 cap
+        makeCandidate(10),
+      ]);
+
+    const checkOddPieceOriginal = jest
+      .fn()
+      .mockResolvedValueOnce({
+        status: 'off-subject',
+        evidence: 'wrong vehicle — museum interior in Manila',
+      })
+      .mockResolvedValueOnce({
+        status: 'off-subject',
+        evidence: 'wrong generation — 1969 Camaro instead of 2016',
+      })
+      .mockResolvedValueOnce(PASSING_CHECK);
+
+    const { service, downloader, segmentation, editing } = buildHarness(
+      {},
+      {
+        discovery: { providerName: 'wikimedia-commons', discoverImages },
+        visualCheck: {
+          isAvailable: jest.fn(() => true),
+          checkOddPieceOriginal,
+        },
+      },
+    );
+
+    const outcome = await service.enrichCandidate({
+      candidateId: 'cand-vision-pick',
+      jobId: 'job-1',
+      intent: {
+        ...INTENT,
+        viewType: 'interior-cockpit',
+        targetVehicleIdentity: 'ford-f150-2021',
+        targetSearchQuery: 'Ford F-150 2021 interior photograph',
+        intruderSearchQuery: undefined,
+      },
+      mediaPlan: [],
+    });
+
+    // Ran all 3 queries to collect candidates (not stopping after query 1)
+    expect(discoverImages).toHaveBeenCalledTimes(3);
+    // Checked candidates 1, 2 (rejected) then 3 (accepted)
+    expect(checkOddPieceOriginal).toHaveBeenCalledTimes(3);
+    expect(
+      (downloader.fetchImage as jest.Mock).mock.calls.map(([u]) => u),
+    ).toEqual([
+      'https://upload.wikimedia.org/car-1.png',
+      'https://upload.wikimedia.org/car-2.png',
+      'https://upload.wikimedia.org/car-3.png',
+    ]);
+
+    const origSlot = outcome.mediaPlan.find(
+      (s) => s.slotKey === 'original-image',
+    );
+    expect(origSlot?.status).toBe('resolved');
+    expect(origSlot?.provenance?.sourceUrl).toBe(
+      'https://commons.wikimedia.org/wiki/File:Car-3.png',
+    );
+    expect(origSlot?.visualCheck).toEqual(PASSING_CHECK);
+    expect(segmentation.segmentPart).toHaveBeenCalledTimes(1);
+    expect(editing.editImage).toHaveBeenCalledTimes(1);
+  });
+
+  it('caps deduplicated discovery candidates at 8 and fails closed with ODD_PIECE_NO_MATCHING_PHOTO without paid calls when none pass', async () => {
+    const discoverImages = jest
+      .fn()
+      .mockResolvedValueOnce([
+        makeCandidate(1),
+        makeCandidate(2),
+        makeCandidate(3),
+        makeCandidate(4),
+        makeCandidate(5),
+      ])
+      .mockResolvedValueOnce([
+        makeCandidate(5), // duplicate
+        makeCandidate(6),
+        makeCandidate(7),
+        makeCandidate(8),
+        makeCandidate(9),
+      ])
+      .mockResolvedValueOnce([makeCandidate(10)]);
+
+    const checkOddPieceOriginal = jest.fn(async ({ reservationKey }) => ({
+      status: 'off-subject' as const,
+      evidence: `wrong view (${reservationKey})`,
+    }));
+
+    const { service, segmentation, editing } = buildHarness(
+      {},
+      {
+        discovery: { providerName: 'wikimedia-commons', discoverImages },
+        visualCheck: {
+          isAvailable: jest.fn(() => true),
+          checkOddPieceOriginal,
+        },
+      },
+    );
+
+    const outcome = await service.enrichCandidate({
+      candidateId: 'cand-none-pass',
+      jobId: 'job-1',
+      intent: {
+        ...INTENT,
+        viewType: 'interior-cockpit',
+        targetVehicleIdentity: 'ford-f150-2021',
+        targetSearchQuery: 'Ford F-150 2021 interior photograph',
+        intruderSearchQuery: undefined,
+      },
+      mediaPlan: [],
+    });
+
+    // Stopped at 8 candidates; never called 3rd query or checked candidate 9
+    expect(checkOddPieceOriginal).toHaveBeenCalledTimes(8);
+    expect(segmentation.segmentPart).not.toHaveBeenCalled();
+    expect(editing.editImage).not.toHaveBeenCalled();
+    expect(outcome.estimatedCostMicros).toBe(0);
+
+    const origSlot = outcome.mediaPlan.find(
+      (s) => s.slotKey === 'original-image',
+    );
+    expect(origSlot).toMatchObject({
+      status: 'failed',
+      failureReason: 'ODD_PIECE_NO_MATCHING_PHOTO',
+    });
+    expect(origSlot?.failureDetail).toContain('wrong view');
+    expect((origSlot?.failureDetail ?? '').length).toBeLessThanOrEqual(300);
+  });
+
+  it('fails closed with ODD_PIECE_PHOTO_CHECK_UNAVAILABLE when vision check is disabled or missing, making no paid calls', async () => {
+    for (const visualCheck of [
+      null,
+      {
+        isAvailable: jest.fn(() => false),
+        checkOddPieceOriginal: jest.fn(),
+      },
+    ]) {
+      const { service, discovery, segmentation, editing } = buildHarness(
+        {},
+        { visualCheck },
+      );
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-check-off',
+        jobId: 'job-1',
+        intent: INTENT,
+      });
+
+      expect(outcome.estimatedCostMicros).toBe(0);
+      expect(discovery.discoverImages).not.toHaveBeenCalled();
+      expect(segmentation.segmentPart).not.toHaveBeenCalled();
+      expect(editing.editImage).not.toHaveBeenCalled();
+      expect(
+        outcome.mediaPlan.find((s) => s.slotKey === 'original-image'),
+      ).toMatchObject({
+        status: 'failed',
+        failureReason: 'ODD_PIECE_PHOTO_CHECK_UNAVAILABLE',
+      });
+    }
+  });
+
+  it('fails closed with ODD_PIECE_PHOTO_CHECK_UNAVAILABLE when every vision check returns unchecked (never uses unchecked photo)', async () => {
+    const checkOddPieceOriginal = jest.fn(async () => ({
+      status: 'unchecked' as const,
+    }));
+    const { service, segmentation, editing } = buildHarness(
+      {},
+      {
+        visualCheck: {
+          isAvailable: jest.fn(() => true),
+          checkOddPieceOriginal,
+        },
+      },
+    );
+
+    const outcome = await service.enrichCandidate({
+      candidateId: 'cand-unchecked',
+      jobId: 'job-1',
+      intent: INTENT,
+    });
+
+    expect(outcome.estimatedCostMicros).toBe(0);
+    expect(segmentation.segmentPart).not.toHaveBeenCalled();
+    expect(editing.editImage).not.toHaveBeenCalled();
+    expect(
+      outcome.mediaPlan.find((s) => s.slotKey === 'original-image'),
+    ).toMatchObject({
+      status: 'failed',
+      failureReason: 'ODD_PIECE_PHOTO_CHECK_UNAVAILABLE',
+    });
+  });
+
+  it('logs failed slots and stores sanitized failureDetail (stripping data URIs and keys) on provider error', async () => {
+    const warnSpy = jest
+      .spyOn(Logger.prototype, 'warn')
+      .mockImplementation(() => undefined);
+    try {
+      const editing: ImageEditingProvider = {
+        providerName: 'fal',
+        modelName: 'fal-ai/flux-pro/v1/fill',
+        editImage: jest.fn(async () => {
+          throw new MediaProviderError(
+            'IMAGE_EDIT_HTTP_ERROR',
+            'Image editing provider responded 422: bad image data:image/jpeg;base64,AAAA1234BBBB and Authorization: Bearer sk-or-v1-secret123456789',
+          );
+        }),
+      };
+
+      const { service } = buildHarness(
+        {
+          ENGINE_MODEL_PRICING: JSON.stringify({
+            'fal/grounded-sam-2': { perImageMicros: 20_000 },
+            'fal/fal-ai/flux-pro/v1/fill': { perImageMicros: 150_000 },
+          }),
+        },
+        { editing },
+      );
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-edit-fail',
+        jobId: 'job-99',
+        intent: { ...INTENT, intruderSearchQuery: undefined },
+      });
+
+      const modifiedSlot = outcome.mediaPlan.find(
+        (s) => s.slotKey === 'modified-image',
+      );
+      expect(modifiedSlot).toMatchObject({
+        status: 'failed',
+        failureReason: 'IMAGE_EDIT_HTTP_ERROR',
+      });
+      expect(modifiedSlot?.failureDetail).toContain('422');
+      expect(modifiedSlot?.failureDetail).not.toContain('data:image/jpeg');
+      expect(modifiedSlot?.failureDetail).not.toContain('AAAA1234BBBB');
+      expect(modifiedSlot?.failureDetail).not.toContain(
+        'sk-or-v1-secret123456789',
+      );
+      expect((modifiedSlot?.failureDetail ?? '').length).toBeLessThanOrEqual(
+        300,
+      );
+
+      expect(warnSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          event: 'engine_odd_piece_slot_failed',
+          jobId: 'job-99',
+          candidateId: 'cand-edit-fail',
+          slotKey: 'modified-image',
+          code: 'IMAGE_EDIT_HTTP_ERROR',
+        }),
+      );
+    } finally {
+      warnSpy.mockRestore();
+    }
   });
 });

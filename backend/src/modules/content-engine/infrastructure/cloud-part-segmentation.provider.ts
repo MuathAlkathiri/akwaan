@@ -5,6 +5,7 @@ import {
   MediaProviderError,
   PartSegmentationInput,
   PartSegmentationResult,
+  sanitizeProviderErrorText,
 } from '../domain/media-acquisition.ports';
 
 const DEFAULT_SEGMENTATION_MODEL = 'grounded-sam-2';
@@ -153,16 +154,20 @@ export class CloudPartSegmentationProvider
         error instanceof Error &&
         (error.name === 'AbortError' ||
           error.message.toLowerCase().includes('abort'));
+      const sanitizedReason = sanitizeProviderErrorText(
+        error instanceof Error ? error.message : String(error),
+        { maxLen: 300, secrets: [apiKey] },
+      );
       this.logger.warn({
         event: 'engine_segmentation_request_failed',
         provider,
         model,
         isAbort,
-        reason: error instanceof Error ? error.message : String(error),
+        reason: sanitizedReason,
       });
       throw new MediaProviderError(
         isAbort ? 'SEGMENTATION_TIMEOUT' : 'SEGMENTATION_NETWORK_ERROR',
-        `Segmentation request failed: ${error instanceof Error ? error.message : String(error)}`,
+        `Segmentation request failed: ${sanitizedReason}`,
         error,
       );
     } finally {
@@ -171,9 +176,20 @@ export class CloudPartSegmentationProvider
 
     if (!response.ok) {
       const body = await response.text().catch(() => '');
+      const sanitizedBody = sanitizeProviderErrorText(body, {
+        maxLen: 300,
+        secrets: [apiKey],
+      });
+      this.logger.warn({
+        event: 'engine_segmentation_http_error',
+        provider,
+        model,
+        status: response.status,
+        body: sanitizedBody,
+      });
       throw new MediaProviderError(
         'SEGMENTATION_HTTP_ERROR',
-        `Segmentation provider responded ${response.status}: ${body.slice(0, 400)}`,
+        `Segmentation provider responded ${response.status}: ${sanitizedBody}`,
       );
     }
 

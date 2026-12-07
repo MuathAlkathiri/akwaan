@@ -1,3 +1,4 @@
+import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { MediaProviderError } from '../domain/media-acquisition.ports';
 import { CloudImageEditingProvider } from './cloud-image-editing.provider';
@@ -251,6 +252,66 @@ describe('CloudImageEditingProvider', () => {
       expect(error).toBeInstanceOf(MediaProviderError);
       expect((error as MediaProviderError).code).toBe('IMAGE_EDIT_HTTP_ERROR');
       expect((error as Error).message).not.toContain('edit-secret-key-xyz');
+    }
+  });
+
+  it('logs sanitized engine_image_edit_http_error (no data URIs or keys, <=300 chars) on non-OK response', async () => {
+    const warnSpy = jest
+      .spyOn(Logger.prototype, 'warn')
+      .mockImplementation(() => undefined);
+    try {
+      const noisyBody =
+        '{"error":"invalid image data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwC",' +
+        '"auth":"Key edit-secret-key-xyz","token":"sk-or-v1-abcdefghijklm",' +
+        `"detail":"${'x'.repeat(400)}"}`;
+      const errProvider = new CloudImageEditingProvider(
+        makeConfig({
+          ENGINE_IMAGE_EDIT_PROVIDER: 'fal',
+          ENGINE_IMAGE_EDIT_MODEL: 'fal-ai/flux-pro/v1/fill',
+        }),
+        jest.fn(async () => ({
+          ok: false,
+          status: 422,
+          text: async () => noisyBody,
+        })) as unknown as typeof fetch,
+      );
+
+      let thrown: MediaProviderError | undefined;
+      try {
+        await errProvider.editImage(baseInput);
+      } catch (err) {
+        thrown = err as MediaProviderError;
+      }
+
+      expect(thrown).toBeInstanceOf(MediaProviderError);
+      expect(thrown?.code).toBe('IMAGE_EDIT_HTTP_ERROR');
+      expect(thrown?.message).not.toContain('data:image/png');
+      expect(thrown?.message).not.toContain('iVBORw0KGgo');
+      expect(thrown?.message).not.toContain('edit-secret-key-xyz');
+      expect(thrown?.message).not.toContain('sk-or-v1-abcdefghijklm');
+
+      expect(warnSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          event: 'engine_image_edit_http_error',
+          provider: 'fal',
+          model: 'fal-ai/flux-pro/v1/fill',
+          status: 422,
+        }),
+      );
+      const logged = warnSpy.mock.calls.find(
+        ([arg]) =>
+          typeof arg === 'object' &&
+          arg !== null &&
+          (arg as { event?: string }).event === 'engine_image_edit_http_error',
+      )?.[0] as { body: string };
+      expect(logged.body.length).toBeLessThanOrEqual(300);
+      expect(logged.body).not.toContain('data:image/png');
+      expect(logged.body).not.toContain('iVBORw0KGgo');
+      expect(logged.body).toContain('[base64]');
+      expect(logged.body).not.toContain('edit-secret-key-xyz');
+      expect(logged.body).not.toContain('sk-or-v1-abcdefghijklm');
+    } finally {
+      warnSpy.mockRestore();
     }
   });
 });

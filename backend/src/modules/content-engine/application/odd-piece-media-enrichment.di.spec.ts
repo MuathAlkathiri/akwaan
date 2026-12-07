@@ -1,8 +1,10 @@
 import { ConfigService } from '@nestjs/config';
 import { Test } from '@nestjs/testing';
 import { ImageDownloadService } from '../../ai-agent/infrastructure/assets/image-download.service';
+import { ENGINE_MEDIA_DISCOVERY_PROVIDER } from '../domain/media-acquisition.ports';
 import { EnginePricingService } from '../domain/engine-pricing.service';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
+import { MediaVisualCheckService } from './media-visual-check.service';
 import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
 
 /**
@@ -50,6 +52,55 @@ describe('OddPieceMediaEnrichmentService (Nest injection)', () => {
     ).toMatchObject({
       status: 'failed',
       failureReason: 'MEDIA_RETRIEVAL_NOT_CONFIGURED',
+    });
+  });
+
+  it('receives MediaVisualCheckService through Nest DI via explicit token', async () => {
+    const config = new ConfigService({
+      CONTENT_ENGINE_ENABLED: 'true',
+      ENGINE_MEDIA_ENRICHMENT_ENABLED: 'true',
+    });
+    const isAvailable = jest.fn(() => true);
+    const discoverImages = jest.fn(async () => []);
+    const moduleRef = await Test.createTestingModule({
+      providers: [
+        OddPieceMediaEnrichmentService,
+        { provide: ConfigService, useValue: config },
+        { provide: EngineImageIngestionService, useValue: {} },
+        { provide: ImageDownloadService, useValue: {} },
+        { provide: EnginePricingService, useValue: {} },
+        {
+          provide: ENGINE_MEDIA_DISCOVERY_PROVIDER,
+          useValue: { providerName: 'wikimedia-commons', discoverImages },
+        },
+        {
+          provide: MediaVisualCheckService,
+          useValue: { isAvailable, checkOddPieceOriginal: jest.fn() },
+        },
+      ],
+    }).compile();
+    const service = moduleRef.get(OddPieceMediaEnrichmentService);
+
+    const outcome = await service.enrichCandidate({
+      candidateId: 'c2',
+      jobId: 'j1',
+      scopeKey: 'american-cars',
+      mediaPlan: [],
+      mediaReviewRevision: 0,
+      intent: {
+        targetSearchQuery: 'Ford Mustang S550 side view',
+        targetVehicleIdentity: 'ford-mustang-s550-2015',
+        viewType: 'exterior-side',
+      } as never,
+    });
+
+    expect(isAvailable).toHaveBeenCalled();
+    expect(discoverImages).toHaveBeenCalled();
+    expect(
+      outcome.mediaPlan.find((s) => s.slotKey === 'original-image'),
+    ).toMatchObject({
+      status: 'failed',
+      failureReason: 'MEDIA_DISCOVERY_NO_CANDIDATES',
     });
   });
 });
