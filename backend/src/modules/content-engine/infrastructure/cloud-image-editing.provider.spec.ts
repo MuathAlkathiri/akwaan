@@ -1,7 +1,11 @@
 import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { MediaProviderError } from '../domain/media-acquisition.ports';
-import { CloudImageEditingProvider } from './cloud-image-editing.provider';
+import sharp from 'sharp';
+import {
+  CloudImageEditingProvider,
+  nearestFalAspectRatio,
+} from './cloud-image-editing.provider';
 
 const SAMPLE_PNG = Buffer.from([
   0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d,
@@ -631,5 +635,64 @@ describe('CloudImageEditingProvider', () => {
     } finally {
       warnSpy.mockRestore();
     }
+  });
+});
+
+describe('nearestFalAspectRatio', () => {
+  it('maps a photo to the closest ratio fal accepts', () => {
+    expect(nearestFalAspectRatio(1600, 867)).toBe('16:9');
+    expect(nearestFalAspectRatio(1600, 1200)).toBe('4:3');
+    expect(nearestFalAspectRatio(1500, 1000)).toBe('3:2');
+    expect(nearestFalAspectRatio(1000, 1000)).toBe('1:1');
+    expect(nearestFalAspectRatio(900, 1600)).toBe('9:16');
+    expect(nearestFalAspectRatio(3000, 1000)).toBe('21:9');
+  });
+
+  it('falls back to auto when the size is unknown', () => {
+    expect(nearestFalAspectRatio(0, 600)).toBe('auto');
+    expect(nearestFalAspectRatio(Number.NaN, 600)).toBe('auto');
+  });
+
+  it('sends the photo ratio to the fal instruction model', async () => {
+    const wide = await sharp({
+      create: { width: 160, height: 87, channels: 3, background: '#888' },
+    })
+      .jpeg()
+      .toBuffer();
+    const bodies: Array<Record<string, unknown>> = [];
+    const fetchFn = jest.fn(async (url: string, init?: RequestInit) => {
+      if (init?.body) bodies.push(JSON.parse(String(init.body)));
+      if (url.startsWith('data:')) {
+        return new Response(SAMPLE_PNG, {
+          headers: { 'content-type': 'image/png' },
+        });
+      }
+      return new Response(
+        JSON.stringify({
+          images: [
+            {
+              url: `data:image/png;base64,${SAMPLE_PNG.toString('base64')}`,
+            },
+          ],
+        }),
+        { headers: { 'content-type': 'application/json' } },
+      );
+    }) as unknown as typeof fetch;
+    const provider = new CloudImageEditingProvider(
+      makeConfig({
+        ENGINE_IMAGE_EDIT_PROVIDER: 'fal',
+        ENGINE_IMAGE_EDIT_API_URL: 'https://fal.run/fal-ai/nano-banana/edit',
+        ENGINE_IMAGE_EDIT_MODEL: 'fal-ai/nano-banana/edit',
+      }),
+      fetchFn,
+      { pollIntervalMs: 0 },
+    );
+
+    // The fake fal queue never completes; only the submitted body matters.
+    await provider
+      .editImage({ ...baseInput, originalImageBytes: wide })
+      .catch(() => undefined);
+
+    expect(bodies[0]?.aspect_ratio).toBe('16:9');
   });
 });

@@ -105,7 +105,7 @@ exact variant for power/displacement. Arabic terms must match established usage.
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": ["odd_piece"],
-      "status": "active",
+      "status": "paused", "pausedReason": "تبديل قطع المقصورة (الشاشة ثم الدركسون) طلع ضعيف في ثلاث دفعات على الستيجنق: نموذج التعديل يشيل الشعار ويخلي الشكل نفسه. القطعة الدخيلة خارجية فقط لين يتحسن التعديل.",
       "variants": [
         { "key": "steering-wheel", "name": "الدركسون", "brief": "استبدال عجلة القيادة، وشعار وسط الدركسون مغطى أو خارج اللقطة" },
         { "key": "center-console", "name": "الكونسول الوسطي", "brief": "استبدال وحدة التحكم الوسطية أو أزرار القير" }
