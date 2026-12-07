@@ -1,5 +1,6 @@
 import { ConfigService } from '@nestjs/config';
 import { Logger } from '@nestjs/common';
+import sharp from 'sharp';
 import { validateOddPieceHotspotPayload } from '../../world-content/domain/odd-piece-content.policy';
 import { EnginePricingService } from '../domain/engine-pricing.service';
 import {
@@ -814,5 +815,256 @@ describe('OddPieceMediaEnrichmentService', () => {
     } finally {
       warnSpy.mockRestore();
     }
+  });
+
+  it('always pixel-locks non-PNG and odd-size edit results (within 2% aspect ratio) to original dimensions, runs QA, and encodes PNG', async () => {
+    const originalJpeg = await sharp(originalPng).jpeg({ quality: 95 }).toBuffer();
+    // 121x96 has aspect 1.2604 vs 100x80 aspect 1.25 (~0.83% diff, within 2%), encoded as WebP
+    const oddSizeEditedWebp = await sharp(makeSolidPng(121, 96, [220, 40, 30, 255]))
+      .webp({ quality: 95 })
+      .toBuffer();
+
+    const downloader = {
+      fetchImage: jest.fn(async (url: string) => ({
+        bytes: originalJpeg,
+        image: {
+          mimetype: 'image/jpeg' as const,
+          extension: '.jpg' as const,
+          width: 100,
+          height: 80,
+        },
+        requestedUrl: url,
+        finalUrl: url,
+        redirects: [],
+        contentType: 'image/jpeg',
+      })),
+    } as unknown as ImageDownloadService;
+
+    const { service, ingestion } = buildHarness(
+      {},
+      {
+        downloader,
+        editedBytes: oddSizeEditedWebp,
+      },
+    );
+
+    const outcome = await service.enrichCandidate({
+      candidateId: 'cand-non-png-odd-size',
+      jobId: 'job-1',
+      intent: { ...INTENT, intruderSearchQuery: undefined },
+    });
+
+    const modifiedSlot = outcome.mediaPlan.find(
+      (s) => s.slotKey === 'modified-image',
+    );
+    expect(modifiedSlot?.status).toBe('resolved');
+
+    // Second ingestBytes call is the modified image: must be PNG at exact original 100x80
+    const modifiedIngestArg = (ingestion.ingestBytes as jest.Mock).mock
+      .calls[1][0] as { bytes: Buffer };
+    const modifiedMeta = await sharp(modifiedIngestArg.bytes).metadata();
+    expect(modifiedMeta.format).toBe('png');
+    expect(modifiedMeta.width).toBe(100);
+    expect(modifiedMeta.height).toBe(80);
+
+    // Pixel-lock verification: corner (0,0) matches original JPEG decoded pixel verbatim;
+    // center of mask (45,35) carries edited red pixel.
+    const origRaw = (
+      await sharp(originalJpeg).ensureAlpha().raw().toBuffer()
+    );
+    const modRaw = await sharp(modifiedIngestArg.bytes)
+      .ensureAlpha()
+      .raw()
+      .toBuffer();
+    expect([modRaw[0], modRaw[1], modRaw[2], modRaw[3]]).toEqual([
+      origRaw[0],
+      origRaw[1],
+      origRaw[2],
+      origRaw[3],
+    ]);
+    const centerIdx = (35 * 100 + 45) * 4;
+    expect(modRaw[centerIdx]).toBeGreaterThan(180);
+    expect(modRaw[centerIdx + 2]).toBeLessThan(80);
+  });
+
+  it('fails with ODD_PIECE_IMAGE_DIMENSIONS_MISMATCH and both sizes in failureDetail when edited aspect ratio differs by more than 2%', async () => {
+    // Original is 100x80 (1.25), edited is 100x100 (1.0 -> 20% aspect mismatch)
+    const wrongAspectEdited = makeSolidPng(100, 100, [220, 40, 30, 255]);
+    const { service } = buildHarness({}, { editedBytes: wrongAspectEdited });
+
+    const outcome = await service.enrichCandidate({
+      candidateId: 'cand-aspect-mismatch',
+      jobId: 'job-1',
+      intent: { ...INTENT, intruderSearchQuery: undefined },
+    });
+
+    const modifiedSlot = outcome.mediaPlan.find(
+      (s) => s.slotKey === 'modified-image',
+    );
+    expect(modifiedSlot).toMatchObject({
+      status: 'failed',
+      failureReason: 'ODD_PIECE_IMAGE_DIMENSIONS_MISMATCH',
+    });
+    expect(modifiedSlot?.failureDetail).toContain('100x100');
+    expect(modifiedSlot?.failureDetail).toContain('100x80');
+  });
+
+  it('resizes a differently sized segmentation mask with nearest-neighbour to match original size before compositing and QA', async () => {
+    // Mask is half resolution (50x40) covering [15..33, 10..28] -> scales to [30..66, 20..56] on 100x80
+    const halfResMaskPng = makeRectMaskPng(50, 40, 15, 10, 33, 28);
+    const { service } = buildHarness({}, { maskPng: halfResMaskPng });
+
+    const outcome = await service.enrichCandidate({
+      candidateId: 'cand-mask-resize',
+      jobId: 'job-1',
+      intent: { ...INTENT, intruderSearchQuery: undefined },
+    });
+
+    const modifiedSlot = outcome.mediaPlan.find(
+      (s) => s.slotKey === 'modified-image',
+    );
+    expect(modifiedSlot?.status).toBe('resolved');
+    expect(
+      outcome.draftSetPatch['draft.mechanicPayload.hotspot'],
+    ).toBeDefined();
+  });
+
+  it('runs Commons category deepcat queries before free-text queries when a vehicle category is resolved', async () => {
+    const resolveVehicleCategory = jest.fn(async () => 'Chevrolet Corvette C7');
+    const discoverImages = jest
+      .fn()
+      .mockResolvedValueOnce([
+        makeCandidate(1, { title: 'File:Corvette_C7_interior_1.jpg' }),
+      ])
+      .mockResolvedValue([]);
+
+    const { service } = buildHarness(
+      {},
+      {
+        discovery: {
+          providerName: 'wikimedia-commons',
+          resolveVehicleCategory,
+          discoverImages,
+        },
+      },
+    );
+
+    const outcome = await service.enrichCandidate({
+      candidateId: 'cand-deepcat-first',
+      jobId: 'job-1',
+      intent: {
+        ...INTENT,
+        viewType: 'interior-cockpit',
+        targetVehicleIdentity: 'chevrolet-corvette-c7-2014',
+        targetSearchQuery: 'Chevrolet Corvette C7 interior photograph',
+        intruderSearchQuery: undefined,
+      },
+    });
+
+    expect(resolveVehicleCategory).toHaveBeenCalledWith(
+      'chevrolet-corvette-c7-2014',
+    );
+    const queried = discoverImages.mock.calls.map(([q]) => q.query);
+    expect(queried.slice(0, 3)).toEqual([
+      'deepcat:"Chevrolet Corvette C7" interior',
+      'deepcat:"Chevrolet Corvette C7" dashboard',
+      'deepcat:"Chevrolet Corvette C7" cockpit',
+    ]);
+    expect(queried.slice(3)).toEqual([
+      'Chevrolet Corvette C7 interior photograph',
+      'Chevrolet Corvette C7 interior',
+      'chevrolet corvette c7 dashboard',
+      'chevrolet corvette c7 cockpit',
+    ]);
+    expect(
+      outcome.mediaPlan.find((s) => s.slotKey === 'original-image')?.status,
+    ).toBe('resolved');
+  });
+
+  it('falls back to existing free-text queries when category resolution or deepcat search fails on Commons', async () => {
+    // Case 1: category resolution rejects
+    const discoverOnCatErr = jest
+      .fn()
+      .mockResolvedValueOnce([
+        makeCandidate(1, { title: 'File:Corvette_C7_interior.jpg' }),
+      ])
+      .mockResolvedValue([]);
+    const harness1 = buildHarness(
+      {},
+      {
+        discovery: {
+          providerName: 'wikimedia-commons',
+          resolveVehicleCategory: jest.fn(async () => {
+            throw new MediaProviderError('DISCOVERY_HTTP_ERROR', '429');
+          }),
+          discoverImages: discoverOnCatErr,
+        },
+      },
+    );
+    const out1 = await harness1.service.enrichCandidate({
+      candidateId: 'cand-cat-fallback',
+      jobId: 'job-1',
+      intent: {
+        ...INTENT,
+        viewType: 'interior-cockpit',
+        targetVehicleIdentity: 'chevrolet-corvette-c7-2014',
+        targetSearchQuery: 'Chevrolet Corvette C7 interior',
+        intruderSearchQuery: undefined,
+      },
+    });
+    expect(
+      out1.mediaPlan.find((s) => s.slotKey === 'original-image')?.status,
+    ).toBe('resolved');
+    expect(discoverOnCatErr.mock.calls[0][0].query).toBe(
+      'Chevrolet Corvette C7 interior',
+    );
+
+    // Case 2: deepcat search fails with rate-limit / invalid JSON -> falls back to free-text
+    const discoverOnDeepcatErr = jest.fn(async ({ query }: { query: string }) => {
+      if (query.startsWith('deepcat:')) {
+        throw new MediaProviderError(
+          'DISCOVERY_INVALID_RESPONSE',
+          'Wikimedia Commons returned invalid JSON',
+        );
+      }
+      if (query === 'Chevrolet Corvette C7 interior') {
+        return [makeCandidate(2, { title: 'File:Corvette_C7_cockpit.jpg' })];
+      }
+      return [];
+    });
+    const harness2 = buildHarness(
+      {},
+      {
+        discovery: {
+          providerName: 'wikimedia-commons',
+          resolveVehicleCategory: jest.fn(async () => 'Chevrolet Corvette C7'),
+          discoverImages: discoverOnDeepcatErr,
+        },
+      },
+    );
+    const out2 = await harness2.service.enrichCandidate({
+      candidateId: 'cand-deepcat-fallback',
+      jobId: 'job-1',
+      intent: {
+        ...INTENT,
+        viewType: 'interior-cockpit',
+        targetVehicleIdentity: 'chevrolet-corvette-c7-2014',
+        targetSearchQuery: 'Chevrolet Corvette C7 interior',
+        intruderSearchQuery: undefined,
+      },
+    });
+    expect(
+      out2.mediaPlan.find((s) => s.slotKey === 'original-image')?.status,
+    ).toBe('resolved');
+    expect(
+      discoverOnDeepcatErr.mock.calls.some(([q]) =>
+        q.query.startsWith('deepcat:'),
+      ),
+    ).toBe(true);
+    expect(
+      discoverOnDeepcatErr.mock.calls.some(
+        ([q]) => q.query === 'Chevrolet Corvette C7 interior',
+      ),
+    ).toBe(true);
   });
 });

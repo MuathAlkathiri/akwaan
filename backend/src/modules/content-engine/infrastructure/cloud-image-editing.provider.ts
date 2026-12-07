@@ -104,6 +104,24 @@ function sniffImageMimetype(bytes: Buffer, fallback = 'image/png'): string {
   return fallback;
 }
 
+const isFalMaskInpaintModel = (model: string): boolean =>
+  /\/fill|inpaint/i.test(model);
+
+function buildFalInstructionEditPrompt(params: {
+  editedRegion: string;
+  instruction: string;
+  hasReferenceImage: boolean;
+}): string {
+  const region = params.editedRegion.trim() || 'target part';
+  const donorGuidance = params.hasReferenceImage
+    ? ' Image 2 shows the donor part to copy the design from.'
+    : '';
+  return (
+    `Change only the ${region} of the car in image 1. Keep the car, angle, framing, lighting, background, and every other part identical.${donorGuidance} Do not add any text, logos, or badges.\n` +
+    params.instruction
+  );
+}
+
 export class CloudImageEditingProvider implements ImageEditingProvider {
   private readonly logger = new Logger(CloudImageEditingProvider.name);
 
@@ -511,18 +529,35 @@ export class CloudImageEditingProvider implements ImageEditingProvider {
     }
 
     if (provider === 'fal') {
+      if (isFalMaskInpaintModel(model)) {
+        return {
+          model,
+          prompt: params.instruction,
+          edited_region: params.editedRegion,
+          image_url: params.originalDataUri,
+          mask_url: params.maskDataUri,
+          ...(params.referenceDataUri
+            ? {
+                reference_image_url: params.referenceDataUri,
+                image_urls: [params.originalDataUri, params.referenceDataUri],
+              }
+            : {}),
+        };
+      }
+
       return {
-        model,
-        prompt: params.instruction,
-        edited_region: params.editedRegion,
-        image_url: params.originalDataUri,
-        mask_url: params.maskDataUri,
-        ...(params.referenceDataUri
-          ? {
-              reference_image_url: params.referenceDataUri,
-              image_urls: [params.originalDataUri, params.referenceDataUri],
-            }
-          : {}),
+        prompt: buildFalInstructionEditPrompt({
+          editedRegion: params.editedRegion,
+          instruction: params.instruction,
+          hasReferenceImage: Boolean(params.referenceDataUri),
+        }),
+        image_urls: params.referenceDataUri
+          ? [params.originalDataUri, params.referenceDataUri]
+          : [params.originalDataUri],
+        num_images: 1,
+        output_format: 'png',
+        aspect_ratio: 'auto',
+        limit_generations: true,
       };
     }
 

@@ -6,6 +6,7 @@ import {
   decodeMaskPng,
   decodePng,
   encodePng,
+  resizeBinaryMaskNearest,
   resizeRgbaBilinear,
   RgbaImage,
 } from './pixel-lock-compositor';
@@ -268,6 +269,27 @@ describe('pixel-lock-compositor', () => {
         expect(down.data[i * 4 + 1]).toBe(45);
         expect(down.data[i * 4 + 2]).toBe(67);
         expect(down.data[i * 4 + 3]).toBe(250);
+      }
+    });
+  });
+
+  describe('resizeBinaryMaskNearest', () => {
+    it('returns the same mask when dimensions already match', () => {
+      const mask = makeRectMask(20, 16, 4, 4, 12, 12);
+      expect(resizeBinaryMaskNearest(mask, 20, 16)).toBe(mask);
+    });
+
+    it('scales mask dimensions with nearest-neighbour preserving crisp binary values', () => {
+      const mask = makeRectMask(10, 8, 2, 2, 6, 6);
+      const upscaled = resizeBinaryMaskNearest(mask, 20, 16);
+
+      expect(upscaled.width).toBe(20);
+      expect(upscaled.height).toBe(16);
+      for (let y = 0; y < 16; y += 1) {
+        for (let x = 0; x < 20; x += 1) {
+          const expected = x >= 4 && x < 12 && y >= 4 && y < 12 ? 1 : 0;
+          expect(upscaled.data[y * 20 + x]).toBe(expected);
+        }
       }
     });
   });

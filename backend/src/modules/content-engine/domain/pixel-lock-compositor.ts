@@ -156,6 +156,54 @@ export function resizeRgbaBilinear(
   return { width: targetWidth, height: targetHeight, data: out };
 }
 
+/**
+ * Resizes a binary mask using nearest-neighbour sampling so mask edges stay
+ * crisp (`0` or `1`) at the target image dimensions.
+ */
+export function resizeBinaryMaskNearest(
+  src: BinaryMask2D,
+  targetWidth: number,
+  targetHeight: number,
+): BinaryMask2D {
+  assertValidBinaryMask(src, 'mask');
+  if (
+    !Number.isInteger(targetWidth) ||
+    !Number.isInteger(targetHeight) ||
+    targetWidth <= 0 ||
+    targetHeight <= 0
+  ) {
+    throw new Error(
+      `target dimensions must be positive integers (got ${targetWidth}x${targetHeight})`,
+    );
+  }
+  if (src.width === targetWidth && src.height === targetHeight) {
+    return src;
+  }
+
+  const out = new Uint8Array(targetWidth * targetHeight);
+  const srcW = src.width;
+  const srcH = src.height;
+  const srcData = src.data;
+
+  for (let y = 0; y < targetHeight; y += 1) {
+    const srcY = Math.min(
+      srcH - 1,
+      Math.floor(((y + 0.5) * srcH) / targetHeight),
+    );
+    const srcRow = srcY * srcW;
+    const dstRow = y * targetWidth;
+    for (let x = 0; x < targetWidth; x += 1) {
+      const srcX = Math.min(
+        srcW - 1,
+        Math.floor(((x + 0.5) * srcW) / targetWidth),
+      );
+      out[dstRow + x] = srcData[srcRow + srcX] > 0 ? 1 : 0;
+    }
+  }
+
+  return { width: targetWidth, height: targetHeight, data: out };
+}
+
 function resizeBinaryMaskBilinear(
   src: BinaryMask2D,
   targetWidth: number,

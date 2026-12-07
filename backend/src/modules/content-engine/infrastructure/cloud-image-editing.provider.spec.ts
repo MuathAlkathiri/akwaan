@@ -155,11 +155,15 @@ describe('CloudImageEditingProvider', () => {
       'https://queue.fal.run/fal-ai/flux-pro/v1/fill/requests/fal-req-77/cancel';
 
     let capturedHeaders: Record<string, string> | undefined;
+    let capturedSubmitBody: Record<string, unknown> | undefined;
     let pollStep = 0;
 
     const fetchFn = jest.fn(async (url: string, init?: RequestInit) => {
       if (url === queueSubmitUrl) {
         capturedHeaders = init?.headers as Record<string, string>;
+        capturedSubmitBody = JSON.parse(
+          String(init?.body),
+        ) as Record<string, unknown>;
         return {
           ok: true,
           status: 200,
@@ -227,12 +231,129 @@ describe('CloudImageEditingProvider', () => {
 
     const result = await provider.editImage(baseInput);
     expect(capturedHeaders?.authorization).toBe('Key edit-secret-key-xyz');
+    // Mask/inpaint fill model keeps image_url + mask_url body unchanged
+    expect(capturedSubmitBody).toMatchObject({
+      model: 'fal-ai/flux-pro/v1/fill',
+      prompt: baseInput.instruction,
+      edited_region: baseInput.editedRegion,
+      image_url: expect.stringMatching(/^data:image\/jpeg;base64,/),
+      mask_url: expect.stringMatching(/^data:image\/png;base64,/),
+      reference_image_url: expect.stringMatching(/^data:image\/jpeg;base64,/),
+      image_urls: [
+        expect.stringMatching(/^data:image\/jpeg;base64,/),
+        expect.stringMatching(/^data:image\/jpeg;base64,/),
+      ],
+    });
     expect(result.imageBytes.equals(SAMPLE_PNG)).toBe(true);
     expect(result.mimetype).toBe('image/png');
     expect(result.provider).toBe('fal');
     expect(result.requestId).toBe('fal-req-77');
     // submit + 3 status polls + result + CDN image download
     expect(fetchFn).toHaveBeenCalledTimes(6);
+  });
+
+  it('builds nano-banana /edit body with image_urls, no mask/model/edited_region, and explicit prompt prefix', async () => {
+    const submitUrl = 'https://queue.fal.run/fal-ai/nano-banana/edit';
+    const statusUrl =
+      'https://queue.fal.run/fal-ai/nano-banana/edit/requests/nb-req-1/status';
+    const responseUrl =
+      'https://queue.fal.run/fal-ai/nano-banana/edit/requests/nb-req-1';
+
+    const capturedBodies: Array<Record<string, unknown>> = [];
+    const fetchFn = jest.fn(async (url: string, init?: RequestInit) => {
+      if (url === submitUrl) {
+        capturedBodies.push(
+          JSON.parse(String(init?.body)) as Record<string, unknown>,
+        );
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            status: 'IN_QUEUE',
+            request_id: 'nb-req-1',
+            status_url: statusUrl,
+            response_url: responseUrl,
+          }),
+        } as unknown as Response;
+      }
+      if (url === statusUrl) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ status: 'COMPLETED', request_id: 'nb-req-1' }),
+        } as unknown as Response;
+      }
+      if (url === responseUrl) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            images: [
+              {
+                url: `data:image/png;base64,${SAMPLE_PNG.toString('base64')}`,
+                content_type: 'image/png',
+              },
+            ],
+            description: 'Replaced front grille',
+          }),
+        } as unknown as Response;
+      }
+      throw new Error(`Unexpected URL: ${url}`);
+    }) as unknown as typeof fetch;
+
+    const provider = new CloudImageEditingProvider(
+      makeConfig({
+        ENGINE_IMAGE_EDIT_PROVIDER: 'fal',
+        ENGINE_IMAGE_EDIT_API_URL: 'https://fal.run/fal-ai/nano-banana/edit',
+        ENGINE_IMAGE_EDIT_MODEL: 'fal-ai/nano-banana/edit',
+      }),
+      fetchFn,
+      { pollIntervalMs: 0 },
+    );
+
+    // 1. With reference image
+    const withRef = await provider.editImage(baseInput);
+    expect(withRef.imageBytes.equals(SAMPLE_PNG)).toBe(true);
+    expect(withRef.model).toBe('fal-ai/nano-banana/edit');
+
+    const bodyWithRef = capturedBodies[0];
+    expect(bodyWithRef).toEqual({
+      prompt: expect.any(String),
+      image_urls: [
+        `data:image/jpeg;base64,${SAMPLE_JPEG.toString('base64')}`,
+        `data:image/jpeg;base64,${Buffer.from('intruder-ref-jpeg').toString('base64')}`,
+      ],
+      num_images: 1,
+      output_format: 'png',
+      aspect_ratio: 'auto',
+      limit_generations: true,
+    });
+    expect(bodyWithRef).not.toHaveProperty('model');
+    expect(bodyWithRef).not.toHaveProperty('mask_url');
+    expect(bodyWithRef).not.toHaveProperty('edited_region');
+    expect(bodyWithRef).not.toHaveProperty('image_url');
+    const promptWithRef = String(bodyWithRef.prompt);
+    expect(promptWithRef).toContain('front grille');
+    expect(promptWithRef).toContain('image 1');
+    expect(promptWithRef).toContain('Image 2');
+    expect(promptWithRef).toContain('donor part');
+    expect(promptWithRef).toContain('Do not add any text, logos, or badges');
+    expect(promptWithRef.endsWith(baseInput.instruction)).toBe(true);
+
+    // 2. Without reference image -> single-element image_urls and no image 2 clause
+    await provider.editImage({
+      ...baseInput,
+      referenceImageBytes: undefined,
+      referenceMimetype: undefined,
+    });
+    const bodyWithoutRef = capturedBodies[1];
+    expect(bodyWithoutRef.image_urls).toEqual([
+      `data:image/jpeg;base64,${SAMPLE_JPEG.toString('base64')}`,
+    ]);
+    expect(String(bodyWithoutRef.prompt)).not.toContain('Image 2');
+    expect(String(bodyWithoutRef.prompt).endsWith(baseInput.instruction)).toBe(
+      true,
+    );
   });
 
   it('throws IMAGE_EDIT_FAILED with sanitized error and logs request_id when fal queue COMPLETED carries error', async () => {

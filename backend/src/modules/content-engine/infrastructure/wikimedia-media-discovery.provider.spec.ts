@@ -358,4 +358,78 @@ describe('WikimediaMediaDiscoveryProvider', () => {
       code: 'DISCOVERY_TIMEOUT',
     });
   });
+
+  describe('resolveVehicleCategory', () => {
+    it('queries Commons namespace 14 with User-Agent and picks Category:Chevrolet Corvette C7 over in competition', async () => {
+      let seenUrl = '';
+      let seenHeaders: Record<string, string> = {};
+      const fetchFn = jest.fn(async (url: string, init?: RequestInit) => {
+        seenUrl = url;
+        seenHeaders = (init?.headers ?? {}) as Record<string, string>;
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            query: {
+              search: [
+                { ns: 14, title: 'Category:Chevrolet Corvette C7 in competition' },
+                { ns: 14, title: 'Category:Chevrolet Corvette C7 convertibles' },
+                { ns: 14, title: 'Category:Chevrolet Corvette C7' },
+              ],
+            },
+          }),
+        } as unknown as Response;
+      }) as unknown as typeof fetch;
+
+      const provider = new WikimediaMediaDiscoveryProvider({ fetchFn });
+      const category = await provider.resolveVehicleCategory(
+        'chevrolet-corvette-c7-2014',
+      );
+
+      expect(category).toBe('Chevrolet Corvette C7');
+      const parsed = new URL(seenUrl);
+      expect(parsed.searchParams.get('action')).toBe('query');
+      expect(parsed.searchParams.get('list')).toBe('search');
+      expect(parsed.searchParams.get('srnamespace')).toBe('14');
+      expect(parsed.searchParams.get('srsearch')).toBe(
+        'intitle:"chevrolet corvette c7"',
+      );
+      expect(seenHeaders['User-Agent']).toBe('AkwaanContentEngine/1.0');
+    });
+
+    it('returns null (never throws) on rate-limit HTTP error, empty/non-JSON body, or network failure', async () => {
+      const rateLimited = new WikimediaMediaDiscoveryProvider({
+        fetchFn: jest.fn(async () => ({
+          ok: false,
+          status: 429,
+          text: async () => 'Too Many Requests',
+        })) as unknown as typeof fetch,
+      });
+      expect(
+        await rateLimited.resolveVehicleCategory('chevrolet-corvette-c7-2014'),
+      ).toBeNull();
+
+      const invalidJson = new WikimediaMediaDiscoveryProvider({
+        fetchFn: jest.fn(async () => ({
+          ok: true,
+          status: 200,
+          json: async () => {
+            throw new SyntaxError('Unexpected end of JSON input');
+          },
+        })) as unknown as typeof fetch,
+      });
+      expect(
+        await invalidJson.resolveVehicleCategory('chevrolet-corvette-c7-2014'),
+      ).toBeNull();
+
+      const networkErr = new WikimediaMediaDiscoveryProvider({
+        fetchFn: jest.fn(async () => {
+          throw new Error('ECONNRESET');
+        }) as unknown as typeof fetch,
+      });
+      expect(
+        await networkErr.resolveVehicleCategory('chevrolet-corvette-c7-2014'),
+      ).toBeNull();
+    });
+  });
 });
