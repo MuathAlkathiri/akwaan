@@ -1,9 +1,15 @@
 import { ConfigService } from '@nestjs/config';
 import { Test } from '@nestjs/testing';
 import { ImageDownloadService } from '../../ai-agent/infrastructure/assets/image-download.service';
-import { ENGINE_MEDIA_DISCOVERY_PROVIDER } from '../domain/media-acquisition.ports';
+import { BudgetExceededError } from '../domain/content-engine.constants';
+import {
+  ENGINE_IMAGE_EDITING_PROVIDER,
+  ENGINE_IMAGE_SEGMENTATION_PROVIDER,
+  ENGINE_MEDIA_DISCOVERY_PROVIDER,
+} from '../domain/media-acquisition.ports';
 import { EnginePricingService } from '../domain/engine-pricing.service';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
+import { EngineBudgetService } from './engine-budget.service';
 import { MediaVisualCheckService } from './media-visual-check.service';
 import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
 
@@ -101,6 +107,102 @@ describe('OddPieceMediaEnrichmentService (Nest injection)', () => {
     ).toMatchObject({
       status: 'failed',
       failureReason: 'MEDIA_DISCOVERY_NO_CANDIDATES',
+    });
+  });
+
+  it('receives EngineBudgetService through Nest DI via explicit token and enforces budget before paid calls', async () => {
+    const config = new ConfigService({
+      CONTENT_ENGINE_ENABLED: 'true',
+      ENGINE_MEDIA_ENRICHMENT_ENABLED: 'true',
+      ENGINE_IMAGE_SEGMENTATION_ENABLED: 'true',
+      ENGINE_IMAGE_EDITING_ENABLED: 'true',
+      ENGINE_MODEL_PRICING: JSON.stringify({
+        'fal/grounded-sam-2': { perImageMicros: 20_000 },
+        'fal/fal-ai/nano-banana/edit': { perImageMicros: 150_000 },
+      }),
+    });
+    const reserve = jest.fn(async () => {
+      throw new BudgetExceededError('batch', 20_000, 0);
+    });
+    const segmentPart = jest.fn();
+    const editImage = jest.fn();
+
+    const moduleRef = await Test.createTestingModule({
+      providers: [
+        OddPieceMediaEnrichmentService,
+        { provide: ConfigService, useValue: config },
+        { provide: EngineImageIngestionService, useValue: {} },
+        { provide: ImageDownloadService, useValue: {} },
+        { provide: EnginePricingService, useValue: new EnginePricingService(config) },
+        {
+          provide: ENGINE_IMAGE_SEGMENTATION_PROVIDER,
+          useValue: {
+            providerName: 'fal',
+            modelName: 'grounded-sam-2',
+            segmentPart,
+          },
+        },
+        {
+          provide: ENGINE_IMAGE_EDITING_PROVIDER,
+          useValue: {
+            providerName: 'fal',
+            modelName: 'fal-ai/nano-banana/edit',
+            editImage,
+          },
+        },
+        {
+          provide: EngineBudgetService,
+          useValue: { reserve, settle: jest.fn() },
+        },
+      ],
+    }).compile();
+    const service = moduleRef.get(OddPieceMediaEnrichmentService);
+
+    const outcome = await service.enrichCandidate({
+      candidateId: 'c3',
+      jobId: 'j1',
+      scopeKey: 'american-cars',
+      mediaPlan: [
+        {
+          slotKey: 'original-image',
+          purpose: 'gameplay',
+          required: true,
+          status: 'resolved',
+          asset: {
+            url: '/uploads/world-content/content-items/orig.jpg',
+            width: 100,
+            height: 80,
+          },
+        },
+      ],
+      mediaReviewRevision: 1,
+      existingOriginalBytes: Buffer.from([1, 2, 3]),
+      existingOriginalMimetype: 'image/jpeg',
+      intent: {
+        targetSearchQuery: 'Ford Mustang',
+        segmentationPrompt: 'front grille',
+        editInstruction: 'Swap grille',
+        intruderPartIdentity: 'front-grille',
+      } as never,
+    });
+
+    expect(reserve).toHaveBeenCalledWith(
+      expect.objectContaining({
+        reservationId: 'j1:c3:odd-piece:segmentation',
+        jobId: 'j1',
+        stage: 'media_segmentation',
+        provider: 'fal',
+        model: 'grounded-sam-2',
+        expected: { images: 1 },
+      }),
+    );
+    expect(segmentPart).not.toHaveBeenCalled();
+    expect(editImage).not.toHaveBeenCalled();
+    expect(
+      outcome.mediaPlan.find((s) => s.slotKey === 'modified-image'),
+    ).toMatchObject({
+      status: 'failed',
+      failureReason: 'BATCH_CAP_EXCEEDED',
     });
   });
 });
