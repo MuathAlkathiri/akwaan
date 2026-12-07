@@ -46,6 +46,7 @@ import { isSelectableScope } from "../utils/scopes";
 import type { PlayableWorld } from "../types";
 import { ChallengePill, STICKER } from "@/components/akwaan/sticker";
 import { WorldDisc, WorldShadow } from "./world-disc";
+import { useFitText } from "./scope-capsule";
 import { useAuth } from "@/components/auth/auth-provider";
 import { useWorldRemaining } from "../api/world-remaining";
 import { GoldPill, Spark } from "@/components/akwaan/sticker";
@@ -775,6 +776,8 @@ function WorldSelectCard({
   onRemove?: () => void;
 }) {
   const signature = worldSignatureFromScopes(usePlayableScopes(world.id).data);
+  const nameRef = useRef<HTMLSpanElement>(null);
+  useFitText(nameRef, world.name);
   return (
     <div className="relative mx-auto flex w-full max-w-[14rem] flex-col items-center gap-2.5">
       <button
@@ -828,16 +831,26 @@ function WorldSelectCard({
       </button>
 
       {/* Every caption is the same three rows, so no card in the row is taller
-          than another and the pills share one baseline: the name gets two lines
-          (a one-line name sits on the lower, right above its pill), the pill
-          one row whether or not it has arrived yet, and the chosen Scopes two
-          lines that stay empty until the World is picked. */}
+          than another: the name on one line, the challenge pill's row (kept
+          while it loads), and the four Scope slots, two to a row. */}
       <div
         data-testid="world-caption"
         className="flex w-full flex-col items-center gap-1.5 text-center"
       >
-        <span className="flex h-[2lh] items-end justify-center font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
-          <span className="line-clamp-2">{world.name}</span>
+        {/* One line, always whole, at the full size when it fits and stepped
+            down only as far as a long name needs («عالم الالعاب الالكترونية»).
+            The row keeps the full size's height and seats the name on its
+            floor, so every name in the row shares one baseline. */}
+        <span
+          data-testid="world-name"
+          className="flex h-[1lh] w-full items-end justify-center font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]"
+        >
+          <span
+            ref={nameRef}
+            className="block w-full overflow-hidden whitespace-nowrap px-1 text-center"
+          >
+            {world.name}
+          </span>
         </span>
         <span
           data-testid="world-signature"
@@ -845,14 +858,10 @@ function WorldSelectCard({
         >
           {signature && <ChallengePill>{signature}</ChallengePill>}
         </span>
-        <span className="block h-[2lh] text-small">
-          {selected && (
-            <WorldCardScopes
-              worldId={world.id}
-              selectedScopeIds={selectedScopeIds}
-            />
-          )}
-        </span>
+        <WorldScopeChips
+          worldId={world.id}
+          selectedScopeIds={selected ? selectedScopeIds : []}
+        />
       </div>
 
       {selected && onRemove && (
@@ -869,22 +878,65 @@ function WorldSelectCard({
   );
 }
 
-/** The chosen Scopes of a selected World, by name, for the World card. */
-function WorldCardScopes({
+/**
+ * Pale brand tints for the chosen Scopes, by pick order — the board's Scope
+ * stickers wear the same set. They tell four Scopes apart; they are not state,
+ * and team blue and pink stay out so a Scope never reads as one side's.
+ */
+const SCOPE_TINTS = [
+  "bg-[hsl(var(--brand-purple)/.16)]",
+  "bg-[hsl(var(--brand-cyan)/.2)]",
+  "bg-[hsl(var(--brand-gold)/.28)]",
+  "bg-[hsl(var(--brand-navy)/.07)]",
+] as const;
+
+/**
+ * The World's four Scope slots, two to a row: a sticker for each Scope the
+ * player picked, in pick order, and a dashed empty slot for each still to
+ * pick. Always four and always the same size, so every caption in the row is
+ * the same height whether its World is chosen or not. A name is never cut
+ * off: each chip holds two short lines and the name wraps into them.
+ */
+function WorldScopeChips({
   worldId,
   selectedScopeIds,
 }: {
   worldId: string;
   selectedScopeIds: string[];
 }) {
-  const scopes = usePlayableScopes(worldId);
-  const names = (scopes.data ?? [])
-    .filter((scope) => selectedScopeIds.includes(scope.id))
-    .map((scope) => scope.name);
+  const scopes = usePlayableScopes(worldId).data ?? [];
+  const names = new Map(scopes.map((scope) => [scope.id, scope.name]));
+  const chosen = selectedScopeIds.flatMap((id) => {
+    const name = names.get(id);
+    return name ? [{ id, name }] : [];
+  });
   return (
-    <span className="line-clamp-2 px-1 text-small font-bold text-muted-foreground">
-      {names.length ? names.join("، ") : `${selectedScopeIds.length} نطاقات`}
-    </span>
+    <ul
+      data-testid="world-scope-chips"
+      aria-label="النطاقات المختارة"
+      className="m-0 grid w-full list-none grid-cols-2 gap-1.5 p-0"
+    >
+      {Array.from({ length: SCOPES_PER_OCCURRENCE }, (_, index) => {
+        const scope = chosen[index];
+        return (
+          <li
+            key={scope?.id ?? `empty-${index}`}
+            data-filled={scope ? "true" : "false"}
+            className={cn(
+              "grid h-[calc(2lh+0.5rem)] place-items-center rounded-xl px-1.5 text-center text-[0.75rem] font-bold leading-tight",
+              scope
+                ? cn(
+                    "border-2 border-[hsl(var(--brand-navy))] text-[hsl(var(--brand-navy))] shadow-[2px_2px_0_hsl(var(--brand-navy))]",
+                    SCOPE_TINTS[index % SCOPE_TINTS.length],
+                  )
+                : "border-2 border-dashed border-brand-dash",
+            )}
+          >
+            {scope && <span>{scope.name}</span>}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

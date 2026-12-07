@@ -221,9 +221,16 @@ describe("home is a dashboard of Worlds", () => {
     expect(captions).toHaveLength(4);
     for (const caption of captions) {
       expect(caption.children).toHaveLength(3);
-      expect(caption.children[0]).toHaveClass("h-[2lh]");
+      // The name: one line, never wrapped, never cut with an ellipsis.
+      expect(caption.children[0]).toHaveClass("h-[1lh]");
+      expect(within(caption).getByTestId("world-name").firstElementChild).toHaveClass(
+        "whitespace-nowrap",
+      );
       expect(caption.children[1]).toHaveClass("min-h-[1.625rem]");
-      expect(caption.children[2]).toHaveClass("h-[2lh]");
+      // Four Scope slots, all empty before the World is chosen.
+      const slots = within(caption).getAllByRole("listitem");
+      expect(slots).toHaveLength(4);
+      expect(slots.every((slot) => slot.dataset.filled === "false")).toBe(true);
     }
   });
 
@@ -314,9 +321,25 @@ describe("home is a dashboard of Worlds", () => {
     expect(
       within(screen.getByRole("button", { name: "كرة القدم" })).getByText("1"),
     ).toBeInTheDocument();
+    // The four picks become four stickers, in pick order, every name whole.
+    const card = screen.getByRole("button", { name: "كرة القدم" }).parentElement!;
+    const slots = within(within(card).getByTestId("world-scope-chips")).getAllByRole(
+      "listitem",
+    );
+    expect(slots.map((slot) => slot.textContent)).toEqual([
+      "نطاق 1",
+      "نطاق 2",
+      "نطاق 3",
+      "نطاق 4",
+    ]);
+    expect(slots.every((slot) => slot.dataset.filled === "true")).toBe(true);
+    // A World not chosen keeps its four empty slots, so the row stays even.
+    const other = screen.getByRole("button", { name: "أنمي" }).parentElement!;
     expect(
-      screen.getByText("نطاق 1، نطاق 2، نطاق 3، نطاق 4"),
-    ).toBeInTheDocument();
+      within(within(other).getByTestId("world-scope-chips"))
+        .getAllByRole("listitem")
+        .every((slot) => slot.dataset.filled === "false"),
+    ).toBe(true);
     expect(mocks.push).not.toHaveBeenCalled();
   });
 
