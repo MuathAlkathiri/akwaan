@@ -1344,6 +1344,9 @@ export class DeterministicScreenService {
           ),
         );
       }
+      findings.push(
+        ...this.screenDeduplication(draft, authoring, screenOptions),
+      );
       findings.push(...this.screenFamilyCompliance(draft, authoring));
       findings.push(...this.deferredNotes());
       return {
