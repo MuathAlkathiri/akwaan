@@ -1337,3 +1337,66 @@ describe('ContentIdentityPolicy: an FC card question is its card', () => {
     ).not.toBe('DISTINCT_FC_CARD');
   });
 });
+
+describe('Odd Piece V2 shared neutral prompt deduplication', () => {
+  const sharedPrompt = 'في هالصورة قطعة دخيلة من سيارة ثانية، حدّدها.';
+  const oddPiece = (
+    targetVehicleIdentity: string,
+    intruderVehicleIdentity: string,
+    intruderPartIdentity: string,
+    prompt = sharedPrompt,
+  ): RawContentItemInput => ({
+    prompt,
+    scopeKey: 'cars',
+    answerPayload: { mode: ChallengeAnswerMode.ODD_PIECE },
+    mechanicPayload: {
+      variant: 'odd-piece',
+      version: 2,
+      targetVehicleIdentity,
+      intruderVehicleIdentity,
+      intruderPartIdentity,
+    },
+  });
+
+  const compare = (a: RawContentItemInput, b: RawContentItemInput) =>
+    compareContentIdentities(
+      extractContentIdentity(a),
+      extractContentIdentity(b),
+    );
+
+  it('marks two items with the same fixed prompt and different host vehicles as DISTINCT', () => {
+    const res = compare(
+      oddPiece('ford-mustang-s550', 'tesla-model-3', 'center-screen'),
+      oddPiece('porsche-911-992', 'tesla-model-3', 'center-screen'),
+    );
+    expect(res.result).toBe('DISTINCT');
+    expect(res.reasonCode).toBe('DISTINCT_SEMANTIC_TARGET');
+  });
+
+  it('marks two items with the same fixed prompt and same host vehicle but different intruder/part as DISTINCT', () => {
+    const diffPart = compare(
+      oddPiece('ford-mustang-s550', 'tesla-model-3', 'center-screen'),
+      oddPiece('ford-mustang-s550', 'porsche-911-992', 'steering-wheel'),
+    );
+    expect(diffPart.result).toBe('DISTINCT');
+    expect(diffPart.reasonCode).toBe('DISTINCT_PUZZLE_PAYLOAD');
+  });
+
+  it('marks two items with identical host + intruder + part as DUPLICATE even if fixed prompts differ', () => {
+    const dup = compare(
+      oddPiece(
+        'ford-mustang-s550',
+        'tesla-model-3',
+        'center-screen',
+        'في هالصورة قطعة دخيلة من سيارة ثانية، حدّدها.',
+      ),
+      oddPiece(
+        'ford-mustang-s550',
+        'tesla-model-3',
+        'center-screen',
+        'فيه قطعة في الصورة ما تنتمي لهالسيارة، حدّدها.',
+      ),
+    );
+    expect(dup.result).toBe('DUPLICATE');
+  });
+});
