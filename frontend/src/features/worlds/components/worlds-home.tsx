@@ -33,7 +33,6 @@ import { PRIMARY_SOCIAL_LINK } from "@/lib/social";
 import { cn } from "@/lib/utils";
 import { JourneyShell } from "./journey-shell";
 import { JourneyError } from "./journey-error";
-import { getMediaUrl } from "@/lib/api/media-url";
 import { ScopeOrbit, ScopeTray } from "./scope-orbit";
 import { fetchPlayableScopes } from "../api/player-catalog.api";
 import {
@@ -41,9 +40,9 @@ import {
   usePlayableScopes,
   usePlayableWorlds,
 } from "../hooks/use-player-catalog";
+import { worldSignatureFromScopes } from "../utils/world-signature";
 import { playableWorlds, upcomingWorlds } from "../utils/featured-worlds";
 import { isSelectableScope } from "../utils/scopes";
-import { worldSignatureLabel } from "../utils/world-signature";
 import type { PlayableWorld } from "../types";
 import { ChallengePill, STICKER } from "@/components/akwaan/sticker";
 import { WorldDisc, WorldShadow } from "./world-disc";
@@ -388,18 +387,34 @@ export function WorldsHome() {
                         ))}
                       </ul>
                       {PRIMARY_SOCIAL_LINK && (
-                        <p className="mt-7 text-center text-body font-bold text-brand-slate">
-                          في بالك عالم تبي نضيفه بعده؟{" "}
+                        <div
+                          data-testid="suggest-world"
+                          className={cn(
+                            "mx-auto mt-8 flex max-w-[40rem] flex-wrap items-center justify-center gap-x-5 gap-y-3",
+                            "rounded-[22px] bg-brand-lavender px-6 py-4 text-center",
+                            STICKER.base,
+                          )}
+                        >
+                          <p className="m-0 font-display text-lead font-extrabold text-[hsl(var(--brand-navy))]">
+                            في بالك عالم تبي نضيفه بعده؟
+                          </p>
                           <a
                             href={PRIMARY_SOCIAL_LINK.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[hsl(var(--brand-navy))] underline decoration-[hsl(var(--brand-gold))] decoration-2 underline-offset-4 hover:text-[hsl(var(--brand-purple))]"
+                            className={cn(
+                              "inline-flex min-h-11 items-center gap-2 rounded-full bg-[hsl(var(--brand-gold))] px-5",
+                              "text-body font-extrabold text-[hsl(var(--brand-navy))]",
+                              "transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transform-none",
+                              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))] focus-visible:ring-offset-2",
+                              STICKER.small,
+                            )}
                           >
-                            اقترحه علينا في {PRIMARY_SOCIAL_LINK.label}{" "}
+                            <Spark className="size-3 shrink-0" />
+                            اقترحه علينا في {PRIMARY_SOCIAL_LINK.label}
                             <span dir="ltr">{PRIMARY_SOCIAL_LINK.handle}</span>
                           </a>
-                        </p>
+                        </div>
                       )}
                     </>
                   )}
@@ -759,7 +774,7 @@ function WorldSelectCard({
   onSelect: () => void;
   onRemove?: () => void;
 }) {
-  const signature = worldSignatureLabel(world);
+  const signature = worldSignatureFromScopes(usePlayableScopes(world.id).data);
   return (
     <div className="relative mx-auto flex w-full max-w-[14rem] flex-col items-center gap-2.5">
       <button
@@ -812,20 +827,32 @@ function WorldSelectCard({
         <WorldShadow />
       </button>
 
-      {/* A fixed height, so the challenge pill sits on one baseline across the
-          row. A two-line name used to push its own pill down and the row read
-          as though it had been dropped. */}
-      <div className="flex min-h-[4.5rem] flex-col items-center gap-1.5 text-center">
-        <span className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
-          {world.name}
+      {/* Every caption is the same three rows, so no card in the row is taller
+          than another and the pills share one baseline: the name gets two lines
+          (a one-line name sits on the lower, right above its pill), the pill
+          one row whether or not it has arrived yet, and the chosen Scopes two
+          lines that stay empty until the World is picked. */}
+      <div
+        data-testid="world-caption"
+        className="flex w-full flex-col items-center gap-1.5 text-center"
+      >
+        <span className="flex h-[2lh] items-end justify-center font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
+          <span className="line-clamp-2">{world.name}</span>
         </span>
-        {signature && <ChallengePill>{signature}</ChallengePill>}
-        {selected && (
-          <WorldCardScopes
-            worldId={world.id}
-            selectedScopeIds={selectedScopeIds}
-          />
-        )}
+        <span
+          data-testid="world-signature"
+          className="flex min-h-[1.625rem] items-center justify-center"
+        >
+          {signature && <ChallengePill>{signature}</ChallengePill>}
+        </span>
+        <span className="block h-[2lh] text-small">
+          {selected && (
+            <WorldCardScopes
+              worldId={world.id}
+              selectedScopeIds={selectedScopeIds}
+            />
+          )}
+        </span>
       </div>
 
       {selected && onRemove && (
@@ -867,9 +894,9 @@ function ComingSoonCard({
   world: PlayableWorld;
   index: number;
 }) {
-  // Artwork is the admin's to supply, here as everywhere. With none, the
-  // dashed disc stands on its own.
-  const art = getMediaUrl(world.icon?.url) || getMediaUrl(world.banner?.url);
+  // One plate for every World that is not open yet, whatever artwork the
+  // admin has already uploaded for it. A World's own picture is its arrival:
+  // showing it here made one upcoming card look finished beside the others.
   return (
     <div
       aria-disabled
@@ -879,13 +906,11 @@ function ComingSoonCard({
          a button that does nothing is worse than no button. */
       className="flex w-full items-center gap-4 rounded-[20px] border-2 border-dashed border-brand-dash bg-white px-5 py-[18px]"
     >
-      <span className="relative grid size-[5.25rem] shrink-0 place-items-center overflow-hidden rounded-full border-2 border-dashed border-brand-dash bg-brand-wash">
-        {art ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={art} alt="" className="size-full object-cover" />
-        ) : (
-          <Spark className="size-6 opacity-35" />
-        )}
+      <span
+        data-testid="upcoming-world-plate"
+        className="relative grid size-[5.25rem] shrink-0 place-items-center overflow-hidden rounded-full border-2 border-dashed border-brand-dash bg-brand-wash"
+      >
+        <Spark className="size-6 opacity-35" />
       </span>
       <span className="flex min-w-0 flex-1 flex-col items-start gap-2">
         <span className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
@@ -1081,7 +1106,9 @@ function WorldScopeOverlay({
           : selectedScopeIds,
     );
   const complete = selectedScopeIds.length === SCOPES_PER_OCCURRENCE;
-  const signature = worldSignatureLabel(state.world);
+  const signature = worldSignatureFromScopes(
+    usePlayableScopes(state.world.id).data,
+  );
 
   useEffect(() => {
     headingRef.current?.focus();
