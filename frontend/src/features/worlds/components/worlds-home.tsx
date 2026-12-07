@@ -33,7 +33,6 @@ import { PRIMARY_SOCIAL_LINK } from "@/lib/social";
 import { cn } from "@/lib/utils";
 import { JourneyShell } from "./journey-shell";
 import { JourneyError } from "./journey-error";
-import { getMediaUrl } from "@/lib/api/media-url";
 import { ScopeOrbit, ScopeTray } from "./scope-orbit";
 import { fetchPlayableScopes } from "../api/player-catalog.api";
 import {
@@ -388,18 +387,34 @@ export function WorldsHome() {
                         ))}
                       </ul>
                       {PRIMARY_SOCIAL_LINK && (
-                        <p className="mt-7 text-center text-body font-bold text-brand-slate">
-                          في بالك عالم تبي نضيفه بعده؟{" "}
+                        <div
+                          data-testid="suggest-world"
+                          className={cn(
+                            "mx-auto mt-8 flex max-w-[40rem] flex-wrap items-center justify-center gap-x-5 gap-y-3",
+                            "rounded-[22px] bg-brand-lavender px-6 py-4 text-center",
+                            STICKER.base,
+                          )}
+                        >
+                          <p className="m-0 font-display text-lead font-extrabold text-[hsl(var(--brand-navy))]">
+                            في بالك عالم تبي نضيفه بعده؟
+                          </p>
                           <a
                             href={PRIMARY_SOCIAL_LINK.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[hsl(var(--brand-navy))] underline decoration-[hsl(var(--brand-gold))] decoration-2 underline-offset-4 hover:text-[hsl(var(--brand-purple))]"
+                            className={cn(
+                              "inline-flex min-h-11 items-center gap-2 rounded-full bg-[hsl(var(--brand-gold))] px-5",
+                              "text-body font-extrabold text-[hsl(var(--brand-navy))]",
+                              "transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transform-none",
+                              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))] focus-visible:ring-offset-2",
+                              STICKER.small,
+                            )}
                           >
-                            اقترحه علينا في {PRIMARY_SOCIAL_LINK.label}{" "}
+                            <Spark className="size-3 shrink-0" />
+                            اقترحه علينا في {PRIMARY_SOCIAL_LINK.label}
                             <span dir="ltr">{PRIMARY_SOCIAL_LINK.handle}</span>
                           </a>
-                        </p>
+                        </div>
                       )}
                     </>
                   )}
@@ -879,9 +894,9 @@ function ComingSoonCard({
   world: PlayableWorld;
   index: number;
 }) {
-  // Artwork is the admin's to supply, here as everywhere. With none, the
-  // dashed disc stands on its own.
-  const art = getMediaUrl(world.icon?.url) || getMediaUrl(world.banner?.url);
+  // One plate for every World that is not open yet, whatever artwork the
+  // admin has already uploaded for it. A World's own picture is its arrival:
+  // showing it here made one upcoming card look finished beside the others.
   return (
     <div
       aria-disabled
@@ -891,13 +906,11 @@ function ComingSoonCard({
          a button that does nothing is worse than no button. */
       className="flex w-full items-center gap-4 rounded-[20px] border-2 border-dashed border-brand-dash bg-white px-5 py-[18px]"
     >
-      <span className="relative grid size-[5.25rem] shrink-0 place-items-center overflow-hidden rounded-full border-2 border-dashed border-brand-dash bg-brand-wash">
-        {art ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={art} alt="" className="size-full object-cover" />
-        ) : (
-          <Spark className="size-6 opacity-35" />
-        )}
+      <span
+        data-testid="upcoming-world-plate"
+        className="relative grid size-[5.25rem] shrink-0 place-items-center overflow-hidden rounded-full border-2 border-dashed border-brand-dash bg-brand-wash"
+      >
+        <Spark className="size-6 opacity-35" />
       </span>
       <span className="flex min-w-0 flex-1 flex-col items-start gap-2">
         <span className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
