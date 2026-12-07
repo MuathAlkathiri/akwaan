@@ -145,6 +145,17 @@ export interface CandidateMediaSuggestion {
  * shows the named subject (and, for a game Scope, shows it inside the game),
  * the model said it does not. Advisory: a person still reviews every image.
  */
+/** Structured vision-check verdict for a Cars Odd Piece original photo. */
+export interface OddPieceOriginalVisualCheckDetails {
+  showsTargetVehicle: boolean;
+  generationMatches: boolean | 'unsure';
+  viewMatches: boolean;
+  partVisible: boolean;
+  partFrameShare: number;
+  singleVehicleFocus: boolean;
+  revealingText: boolean;
+}
+
 export interface MediaVisualCheck {
   status: 'clear' | 'leaks' | 'unchecked' | 'off-subject';
   /** The text seen in the image, or why it gives the answer away. */
@@ -153,6 +164,8 @@ export interface MediaVisualCheck {
   extractedHue?: number;
   /** Representative `#RRGGBB` hex colour sampled for `colour-hue` items. */
   extractedHex?: string;
+  /** Structured verdict from `checkOddPieceOriginal` for Cars Odd Piece originals. */
+  oddPieceCheck?: OddPieceOriginalVisualCheckDetails;
 }
 
 export interface CandidateMediaSlot {
@@ -170,6 +183,8 @@ export interface CandidateMediaSlot {
   rightsAcknowledgement?: CandidateMediaRightsAcknowledgement | null;
   review?: CandidateMediaReview | null;
   failureReason?: string | null;
+  /** Sanitized diagnostic detail for a failed slot (max ~300 chars, no secrets or data URIs). */
+  failureDetail?: string | null;
 }
 
 export type MediaFindingCode =
@@ -716,6 +731,7 @@ export function replaceMediaSlotAsset(
     asset: CandidateMediaAsset;
     provenance: CandidateMediaProvenance;
     rights: CandidateMediaRights;
+    visualCheck?: MediaVisualCheck | null;
   },
 ): {
   mediaPlan: CandidateMediaSlot[];
@@ -750,6 +766,10 @@ export function replaceMediaSlotAsset(
     rightsAcknowledgement: null,
     review: null,
     failureReason: null,
+    failureDetail: null,
+    ...(input.visualCheck !== undefined
+      ? { visualCheck: input.visualCheck }
+      : {}),
   };
   const previous = index === -1 ? null : plan[index];
   if (index === -1) plan.push(next);

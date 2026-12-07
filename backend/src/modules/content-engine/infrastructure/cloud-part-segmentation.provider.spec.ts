@@ -1,3 +1,4 @@
+import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { MediaProviderError } from '../domain/media-acquisition.ports';
 import { CloudPartSegmentationProvider } from './cloud-part-segmentation.provider';
@@ -218,5 +219,65 @@ describe('CloudPartSegmentationProvider', () => {
         partPrompt: 'hood',
       }),
     ).rejects.toMatchObject({ code: 'SEGMENTATION_TIMEOUT' });
+  });
+
+  it('logs sanitized engine_segmentation_http_error (no data URIs or keys, <=300 chars) on non-OK response', async () => {
+    const warnSpy = jest
+      .spyOn(Logger.prototype, 'warn')
+      .mockImplementation(() => undefined);
+    try {
+      const noisyBody =
+        '{"detail":"bad data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD and Key seg-secret-key-123 and fal_secret1234567890 ' +
+        'y'.repeat(400) +
+        '"}';
+      const provider = new CloudPartSegmentationProvider(
+        makeConfig(),
+        jest.fn(async () => ({
+          ok: false,
+          status: 400,
+          text: async () => noisyBody,
+        })) as unknown as typeof fetch,
+      );
+
+      let thrown: MediaProviderError | undefined;
+      try {
+        await provider.segmentPart({
+          imageBytes: Buffer.from('car'),
+          imageMimetype: 'image/jpeg',
+          partPrompt: 'hood',
+        });
+      } catch (err) {
+        thrown = err as MediaProviderError;
+      }
+
+      expect(thrown).toBeInstanceOf(MediaProviderError);
+      expect(thrown?.code).toBe('SEGMENTATION_HTTP_ERROR');
+      expect(thrown?.message).not.toContain('data:image/jpeg');
+      expect(thrown?.message).not.toContain('seg-secret-key-123');
+      expect(thrown?.message).not.toContain('fal_secret1234567890');
+
+      const logged = warnSpy.mock.calls.find(
+        ([arg]) =>
+          typeof arg === 'object' &&
+          arg !== null &&
+          (arg as { event?: string }).event ===
+            'engine_segmentation_http_error',
+      )?.[0] as {
+        provider: string;
+        model: string;
+        status: number;
+        body: string;
+      };
+      expect(logged).toBeDefined();
+      expect(logged.provider).toBe('fal');
+      expect(logged.model).toBe('grounded-sam-2');
+      expect(logged.status).toBe(400);
+      expect(logged.body.length).toBeLessThanOrEqual(300);
+      expect(logged.body).not.toContain('data:image/jpeg');
+      expect(logged.body).not.toContain('seg-secret-key-123');
+      expect(logged.body).not.toContain('fal_secret1234567890');
+    } finally {
+      warnSpy.mockRestore();
+    }
   });
 });

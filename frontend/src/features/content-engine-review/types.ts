@@ -110,6 +110,7 @@ export interface CandidateMediaSlot {
     explanation?: string | null;
   } | null;
   failureReason?: string | null;
+  failureDetail?: string | null;
   visualCheck?: MediaVisualCheck | null;
   /** Other images discovery found for this slot; one can be chosen instead. */
   suggestions?: CandidateMediaSuggestion[] | null;
@@ -132,7 +133,7 @@ export interface CandidateMediaSuggestion {
 
 /** What a model saw when it looked at the image for the answer written on it. */
 export interface MediaVisualCheck {
-  status: "clear" | "leaks" | "unchecked";
+  status: "clear" | "leaks" | "unchecked" | "off-subject";
   evidence?: string;
 }
 

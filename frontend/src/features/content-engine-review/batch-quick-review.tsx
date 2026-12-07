@@ -36,6 +36,33 @@ const REASONS: Array<[string, string]> = [
   ["UNSAFE_OR_INAPPROPRIATE", "غير لائقة"],
 ];
 
+const ODD_PIECE_FAILURE_LABELS: Record<string, string> = {
+  ODD_PIECE_NO_MATCHING_PHOTO: "ما لقينا صورة مطابقة للسيارة المطلوبة",
+  MASK_AREA_TOO_SMALL: "القطعة المطلوبة غير واضحة في الصورة",
+  IMAGE_EDIT_HTTP_ERROR: "فشل تعديل الصورة عند المزوّد",
+  ODD_PIECE_PHOTO_CHECK_UNAVAILABLE: "فحص الصورة غير مفعّل",
+  SEGMENTATION_HTTP_ERROR: "فشل تحديد القطعة عند المزوّد",
+  SEGMENTATION_TIMEOUT: "انتهت مهلة تحديد القطعة عند المزوّد",
+  IMAGE_EDIT_TIMEOUT: "انتهت مهلة تعديل الصورة عند المزوّد",
+  MEDIA_DISCOVERY_NO_CANDIDATES: "ما لقينا صورة مطابقة للسيارة المطلوبة",
+};
+
+const oddPieceFailureLabel = (code?: string | null): string =>
+  ODD_PIECE_FAILURE_LABELS[code?.trim() ?? ""] ?? "تجهيز الصورة فشل";
+
+const isOddPieceCandidate = (candidate: ReviewCandidate): boolean =>
+  candidate.job?.mechanicKey === "odd-piece" ||
+  (candidate.mediaPlan ?? []).some(
+    (slot) => slot.slotKey === "original-image" || slot.slotKey === "modified-image",
+  );
+
+const failedOddPieceSlot = (candidate: ReviewCandidate): CandidateMediaSlot | undefined => {
+  if (!isOddPieceCandidate(candidate)) return undefined;
+  return (candidate.mediaPlan ?? []).find(
+    (slot) => slot.purpose === "gameplay" && slot.required && slot.status === "failed",
+  );
+};
+
 const gameplaySlot = (candidate: ReviewCandidate): CandidateMediaSlot | undefined =>
   (candidate.mediaPlan ?? []).find((slot) => slot.purpose === "gameplay" && slot.required);
 
@@ -152,9 +179,23 @@ export function BatchQuickReview({
   const [running, setRunning] = useState<string | null>(null);
   const [choosing, setChoosing] = useState<string | null>(null);
 
-  const ready = pending.filter((candidate) => !rejected.has(candidate.candidateId) && canGoInOneClick(candidate));
+  const ready = pending.filter(
+    (candidate) =>
+      !rejected.has(candidate.candidateId) &&
+      !failedOddPieceSlot(candidate) &&
+      canGoInOneClick(candidate),
+  );
   const marked = pending.filter((candidate) => rejected.has(candidate.candidateId));
-  const waiting = pending.filter((candidate) => !rejected.has(candidate.candidateId) && !canGoInOneClick(candidate));
+  const broken = pending.filter(
+    (candidate) =>
+      !rejected.has(candidate.candidateId) && Boolean(failedOddPieceSlot(candidate)),
+  );
+  const waiting = pending.filter(
+    (candidate) =>
+      !rejected.has(candidate.candidateId) &&
+      !failedOddPieceSlot(candidate) &&
+      !canGoInOneClick(candidate),
+  );
 
   const toggle = (candidateId: string) =>
     setRejected((current) => {
@@ -292,6 +333,7 @@ export function BatchQuickReview({
             {ready.length} جاهز للاعتماد
             {marked.length ? ` · ${marked.length} للرفض` : ""}
             {waiting.length ? ` · ${waiting.length} يحتاج صورة أو صوت أو مراجعة تفصيلية` : ""}
+            {broken.length ? ` · ${broken.length} فشل تجهيز صورته` : ""}
           </p>
         </div>
         <Button
@@ -319,7 +361,8 @@ export function BatchQuickReview({
               ? candidate.draft.answerPayload.correctValue
               : null;
           const isRejected = rejected.has(candidate.candidateId);
-          const eligible = canGoInOneClick(candidate);
+          const failedSlot = failedOddPieceSlot(candidate);
+          const eligible = !failedSlot && canGoInOneClick(candidate);
           const result = outcomes[candidate.candidateId];
           const reasons = candidate.reviewEligibility?.quickReview?.reasons ?? [];
           const audio = isAudioSlot(slot, candidate);
@@ -332,11 +375,28 @@ export function BatchQuickReview({
             <article
               key={candidate.candidateId}
               data-testid={`batch-card-${candidate.candidateId}`}
+              data-media-failed={failedSlot ? "true" : undefined}
               className={`flex flex-col gap-2 rounded-lg border p-3 ${
-                isRejected ? "border-destructive/60 bg-destructive/5 opacity-70" : eligible ? "" : "border-dashed"
+                isRejected
+                  ? "border-destructive/60 bg-destructive/5 opacity-70"
+                  : failedSlot
+                    ? "border-destructive/60 bg-destructive/5"
+                    : eligible
+                      ? ""
+                      : "border-dashed"
               }`}
             >
-              {picture && audio ? (
+              {failedSlot ? (
+                <div
+                  data-testid="batch-card-media-failed"
+                  className="space-y-1 rounded-md border border-destructive/40 bg-destructive/10 p-3"
+                >
+                  <p className="text-caption font-semibold text-destructive">فشل تجهيز الصورة</p>
+                  <p className="text-small text-destructive">
+                    {oddPieceFailureLabel(failedSlot.failureReason)}
+                  </p>
+                </div>
+              ) : picture && audio ? (
                 <audio
                   controls
                   preload="none"
@@ -458,7 +518,7 @@ export function BatchQuickReview({
                 )}
                 <span>{answerOf(candidate)}</span>
               </p>
-              {!eligible && !isRejected && (picture || !slot) && reasons.length > 0 && (
+              {!eligible && !isRejected && !failedSlot && (picture || !slot) && reasons.length > 0 && (
                 <p className="text-caption text-brand-bronze">{reasons[0]}</p>
               )}
               {result && (

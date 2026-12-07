@@ -116,3 +116,55 @@ export class MediaProviderError extends Error {
     this.name = 'MediaProviderError';
   }
 }
+
+const DATA_URI_PATTERN =
+  /data:[a-z0-9.+/-]+(?:;[a-z0-9=+-]+)*;base64,\s*[A-Za-z0-9+/=]+(?:\r?\n[A-Za-z0-9+/=]+)*|data:[^\s"'}\])<>]+/gi;
+const MONGO_URI_PATTERN = /mongodb(?:\+srv)?:\/\/[^\s"',}\])<>]+/gi;
+const AUTH_SCHEME_PATTERN =
+  /\b(?:Bearer|Key|Basic)\s+[A-Za-z0-9._:/+=-]{6,}/gi;
+const KNOWN_KEY_PREFIX_PATTERN =
+  /\b(?:sk-or-v1-[A-Za-z0-9_-]{8,}|sk-ant-[A-Za-z0-9_-]{8,}|sk-[A-Za-z0-9_-]{12,}|fal_[A-Za-z0-9_-]{8,}|AIza[A-Za-z0-9_-]{10,}|key_[A-Za-z0-9_-]{8,}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}:[0-9a-f]{16,})\b/gi;
+const SECRET_FIELD_PATTERN =
+  /((?:api[_-]?key|secret|token|authorization|password|passwd)["']?\s*[:=]\s*["']?)(?!\[redacted)[^\s"',}&;\])]+/gi;
+const LONG_BASE64_PATTERN = /[A-Za-z0-9+/=]{40,}/g;
+
+const escapeRegex = (value: string): string =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * Strips `data:` URIs, bare base64 runs, auth tokens, API keys, and Mongo URIs
+ * from provider error messages or HTTP bodies, then truncates to `maxLen`
+ * characters.
+ */
+export function sanitizeProviderErrorText(
+  raw: string | null | undefined,
+  options: { maxLen?: number; secrets?: ReadonlyArray<string | undefined> } = {},
+): string {
+  if (!raw) return '';
+  const maxLen = options.maxLen ?? 300;
+  let text = String(raw);
+
+  if (options.secrets) {
+    for (const secret of options.secrets) {
+      const trimmed = secret?.trim();
+      if (trimmed && trimmed.length >= 4) {
+        text = text.replace(
+          new RegExp(escapeRegex(trimmed), 'g'),
+          '[redacted-key]',
+        );
+      }
+    }
+  }
+
+  text = text
+    .replace(DATA_URI_PATTERN, '[data-uri]')
+    .replace(MONGO_URI_PATTERN, '[redacted-uri]')
+    .replace(AUTH_SCHEME_PATTERN, '[redacted-auth]')
+    .replace(KNOWN_KEY_PREFIX_PATTERN, '[redacted-key]')
+    .replace(SECRET_FIELD_PATTERN, '$1[redacted-key]')
+    .replace(LONG_BASE64_PATTERN, '[base64]')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  return text.length > maxLen ? text.slice(0, maxLen) : text;
+}

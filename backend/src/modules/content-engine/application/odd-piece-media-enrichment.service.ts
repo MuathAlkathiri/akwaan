@@ -1,10 +1,11 @@
-import { Inject, Injectable, Optional } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { oddPieceDiscoveryQueries } from '../domain/odd-piece-discovery-queries';
 import { ConfigService } from '@nestjs/config';
 import { inspectImageBytes } from '../../../infrastructure/media/image-bytes.inspector';
 import { ImageDownloadService } from '../../ai-agent/infrastructure/assets/image-download.service';
 import {
   CandidateMediaSlot,
+  MediaVisualCheck,
   replaceMediaSlotAsset,
 } from '../domain/candidate-media-plan';
 import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
@@ -15,10 +16,13 @@ import {
   ENGINE_MEDIA_DISCOVERY_PROVIDER,
   ImageEditingProvider,
   ImageSegmentationProvider,
+  MediaDiscoveryCandidate,
   MediaDiscoveryProvider,
   MediaProviderError,
   OddPieceMediaIntent,
+  sanitizeProviderErrorText,
 } from '../domain/media-acquisition.ports';
+import { MediaVisualCheckService } from './media-visual-check.service';
 import {
   MEDIA_REQUIREMENTS,
   MediaSlotRequirement,
@@ -74,6 +78,8 @@ const isSettled = (slot: CandidateMediaSlot | undefined): boolean =>
         slot.rightsAcknowledgement),
   );
 
+const MAX_ODD_PIECE_DISCOVERY_CANDIDATES = 8;
+
 const isPngBytes = (buf: Buffer): boolean =>
   buf.length >= 8 &&
   buf[0] === 0x89 &&
@@ -99,6 +105,8 @@ const isPngBytes = (buf: Buffer): boolean =>
  */
 @Injectable()
 export class OddPieceMediaEnrichmentService {
+  private readonly logger = new Logger(OddPieceMediaEnrichmentService.name);
+
   constructor(
     // The token is named: `ConfigService | undefined` is emitted as `Object`,
     // so without it Nest injected nothing and every switch read as off.
@@ -117,6 +125,9 @@ export class OddPieceMediaEnrichmentService {
     @Optional()
     @Inject(ENGINE_IMAGE_EDITING_PROVIDER)
     private readonly editing?: ImageEditingProvider,
+    @Optional()
+    @Inject(MediaVisualCheckService)
+    private readonly visualCheck?: MediaVisualCheckService,
   ) {}
 
   async enrichCandidate(
@@ -155,7 +166,11 @@ export class OddPieceMediaEnrichmentService {
     const failSlot = (
       req: MediaSlotRequirement,
       reason: string,
+      detail?: string | null,
     ): void => {
+      const sanitizedDetail = sanitizeProviderErrorText(detail, {
+        maxLen: 300,
+      });
       const idx = currentPlan.findIndex((s) => s.slotKey === req.slotKey);
       const nextSlot: CandidateMediaSlot = {
         slotKey: req.slotKey,
@@ -163,10 +178,19 @@ export class OddPieceMediaEnrichmentService {
         required: req.required,
         status: 'failed',
         failureReason: reason,
+        ...(sanitizedDetail ? { failureDetail: sanitizedDetail } : {}),
       };
       if (idx >= 0) currentPlan[idx] = nextSlot;
       else currentPlan.push(nextSlot);
       changed = true;
+      this.logger.warn({
+        event: 'engine_odd_piece_slot_failed',
+        jobId: input.jobId,
+        candidateId: input.candidateId,
+        slotKey: req.slotKey,
+        code: reason,
+        ...(sanitizedDetail ? { detail: sanitizedDetail } : {}),
+      });
     };
 
     if (!flags.enrichment) {
@@ -202,20 +226,42 @@ export class OddPieceMediaEnrichmentService {
         };
       }
 
-      let discovered: Awaited<
-        ReturnType<MediaDiscoveryProvider['discoverImages']>
-      > = [];
+      if (!this.visualCheck || !this.visualCheck.isAvailable()) {
+        failSlot(
+          originalReq,
+          'ODD_PIECE_PHOTO_CHECK_UNAVAILABLE',
+          'Vision photo check is disabled or unavailable',
+        );
+        return {
+          changed,
+          mediaPlan: currentPlan,
+          draftSetPatch,
+          estimatedCostMicros,
+          warnings,
+        };
+      }
+
+      const discovered: MediaDiscoveryCandidate[] = [];
+      const seenImageUrls = new Set<string>();
       try {
-        // Commons matches every word, so a query that finds nothing is
-        // retried in looser forms that keep the car and the angle.
+        // Collect candidates across all discovery queries, deduplicated by
+        // imageUrl, up to 8 total so vision checking can skip wrong photos.
         for (const query of oddPieceDiscoveryQueries(input.intent)) {
-          discovered = await this.discovery.discoverImages({
+          if (discovered.length >= MAX_ODD_PIECE_DISCOVERY_CANDIDATES) break;
+          const batch = await this.discovery.discoverImages({
             query,
             minWidth: 1024,
             minHeight: 600,
             limit: 5,
           });
-          if (discovered.length > 0) break;
+          if (!Array.isArray(batch)) continue;
+          for (const item of batch) {
+            const url = item?.imageUrl?.trim();
+            if (!url || seenImageUrls.has(url)) continue;
+            seenImageUrls.add(url);
+            discovered.push(item);
+            if (discovered.length >= MAX_ODD_PIECE_DISCOVERY_CANDIDATES) break;
+          }
         }
       } catch (err) {
         failSlot(
@@ -223,6 +269,7 @@ export class OddPieceMediaEnrichmentService {
           err instanceof MediaProviderError
             ? err.code
             : 'MEDIA_DISCOVERY_FAILED',
+          err instanceof Error ? err.message : String(err),
         );
         return {
           changed,
@@ -244,17 +291,91 @@ export class OddPieceMediaEnrichmentService {
         };
       }
 
-      const chosen = discovered[0];
-      let fetchedBytes: Buffer;
-      let fetchedMimetype: string;
-      try {
-        const fetched = await this.downloader.fetchImage(chosen.imageUrl, {
-          maxBytes: ENGINE_IMAGE_MAX_BYTES,
+      let chosen: MediaDiscoveryCandidate | undefined;
+      let fetchedBytes: Buffer | undefined;
+      let fetchedMimetype: string | undefined;
+      let chosenVisualCheck: MediaVisualCheck | undefined;
+      const rejectionReasons: string[] = [];
+      let evaluatedRejectCount = 0;
+      let uncheckedCount = 0;
+      let downloadFailCount = 0;
+
+      for (let idx = 0; idx < discovered.length; idx++) {
+        const candidate = discovered[idx];
+        let downloadedBytes: Buffer;
+        let downloadedMimetype: string;
+        try {
+          const fetched = await this.downloader.fetchImage(candidate.imageUrl, {
+            maxBytes: ENGINE_IMAGE_MAX_BYTES,
+          });
+          downloadedBytes = fetched.bytes;
+          downloadedMimetype = fetched.image.mimetype;
+        } catch (err) {
+          downloadFailCount += 1;
+          rejectionReasons.push(
+            `download failed: ${sanitizeProviderErrorText(err instanceof Error ? err.message : String(err), { maxLen: 80 }) || 'error'}`,
+          );
+          continue;
+        }
+
+        const verdict = await this.visualCheck.checkOddPieceOriginal({
+          jobId: input.jobId,
+          reservationKey: `${input.candidateId}:original-image:${idx}`,
+          imageBytes: downloadedBytes,
+          imageMimetype: downloadedMimetype,
+          targetVehicleIdentity: input.intent.targetVehicleIdentity,
+          targetVehicleLabel: input.intent.targetVehicleLabel,
+          viewType: input.intent.viewType,
+          intruderPartIdentity: input.intent.intruderPartIdentity,
+          partDescription:
+            input.intent.segmentationPrompt?.trim() ||
+            input.intent.intruderPartIdentity.replace(/-/g, ' '),
         });
-        fetchedBytes = fetched.bytes;
-        fetchedMimetype = fetched.image.mimetype;
-      } catch {
-        failSlot(originalReq, 'ORIGINAL_IMAGE_DOWNLOAD_FAILED');
+
+        if (verdict.status === 'clear') {
+          chosen = candidate;
+          fetchedBytes = downloadedBytes;
+          fetchedMimetype = downloadedMimetype;
+          chosenVisualCheck = verdict;
+          break;
+        }
+
+        if (verdict.status === 'unchecked') {
+          uncheckedCount += 1;
+          rejectionReasons.push('photo check unavailable');
+          continue;
+        }
+
+        evaluatedRejectCount += 1;
+        rejectionReasons.push(verdict.evidence || verdict.status);
+      }
+
+      if (!chosen || !fetchedBytes || !fetchedMimetype || !chosenVisualCheck) {
+        if (
+          uncheckedCount > 0 &&
+          evaluatedRejectCount === 0 &&
+          downloadFailCount === 0
+        ) {
+          failSlot(
+            originalReq,
+            'ODD_PIECE_PHOTO_CHECK_UNAVAILABLE',
+            'Vision photo check returned unchecked for all candidates',
+          );
+        } else {
+          const uniqueReasons: string[] = [];
+          for (const reason of rejectionReasons) {
+            const clean = reason.trim();
+            if (clean && !uniqueReasons.includes(clean)) {
+              uniqueReasons.push(clean);
+            }
+          }
+          failSlot(
+            originalReq,
+            'ODD_PIECE_NO_MATCHING_PHOTO',
+            uniqueReasons.join('; ') ||
+              `Rejected all ${discovered.length} discovered photos`,
+          );
+        }
         return {
           changed,
           mediaPlan: currentPlan,
@@ -296,6 +417,7 @@ export class OddPieceMediaEnrichmentService {
             sourceUrl: chosen.sourcePageUrl,
           },
           rights: ingested.rights,
+          visualCheck: chosenVisualCheck,
         },
       );
       currentPlan = nextState.mediaPlan;
@@ -435,6 +557,7 @@ export class OddPieceMediaEnrichmentService {
       failSlot(
         modifiedReq,
         err instanceof MediaProviderError ? err.code : 'SEGMENTATION_FAILED',
+        err instanceof Error ? err.message : String(err),
       );
       return {
         changed,
@@ -489,6 +612,7 @@ export class OddPieceMediaEnrichmentService {
       failSlot(
         modifiedReq,
         err instanceof MediaProviderError ? err.code : 'IMAGE_EDIT_FAILED',
+        err instanceof Error ? err.message : String(err),
       );
       return {
         changed,

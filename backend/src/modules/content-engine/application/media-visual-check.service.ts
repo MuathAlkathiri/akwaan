@@ -3,7 +3,11 @@ import { ConfigService } from '@nestjs/config';
 import sharp from 'sharp';
 import { AiProvider } from '../../ai-agent/domain/ai-provider.interface';
 import { ImageDownloadService } from '../../ai-agent/infrastructure/assets/image-download.service';
-import { MediaVisualCheck } from '../domain/candidate-media-plan';
+import {
+  MediaVisualCheck,
+  OddPieceOriginalVisualCheckDetails,
+} from '../domain/candidate-media-plan';
+import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
 import type { PictureSubjectRealm } from '../domain/canonical-family.types';
 import {
   ENGINE_AI_PROVIDER,
@@ -14,6 +18,13 @@ import { EngineBudgetService } from './engine-budget.service';
 
 /** A `low`-detail image is a fixed charge of this order, whatever its size. */
 const VISION_PROMPT_TOKENS = 3_400;
+/**
+ * High-detail vision prompt-token reservation ceiling for a single image
+ * (Cars Odd Piece original verification needs resolution to judge vehicle
+ * generation and small parts like exhaust tips or gear selectors). Settled at
+ * actual usage.
+ */
+export const VISION_HIGH_DETAIL_PROMPT_TOKENS = 6_000;
 /**
  * `max_tokens` bounds a reasoning model's thinking and its answer together.
  * At 200 a reasoning vision model (staging, 2026-12-04, claude-haiku via
@@ -80,6 +91,46 @@ const SUBJECT_COLOUR_VISION_SCHEMA = {
     reason: { type: 'string' },
   },
 } as const;
+
+const ODD_PIECE_ORIGINAL_VISION_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: [
+    'showsTargetVehicle',
+    'generationMatches',
+    'viewMatches',
+    'partVisible',
+    'partFrameShare',
+    'singleVehicleFocus',
+    'revealingText',
+    'reason',
+  ],
+  properties: {
+    showsTargetVehicle: { type: 'boolean' },
+    generationMatches: {
+      anyOf: [{ type: 'boolean' }, { type: 'string', enum: ['unsure'] }],
+    },
+    viewMatches: { type: 'boolean' },
+    partVisible: { type: 'boolean' },
+    partFrameShare: { type: 'number', minimum: 0, maximum: 1 },
+    singleVehicleFocus: { type: 'boolean' },
+    revealingText: { type: 'boolean' },
+    reason: { type: 'string' },
+  },
+} as const;
+
+const ODD_PIECE_MIN_PART_FRAME_SHARE = 0.02;
+
+const ODD_PIECE_VIEW_DESCRIPTIONS: Record<
+  OddPieceMediaIntent['viewType'],
+  string
+> = {
+  'exterior-front': 'front exterior view of the vehicle',
+  'exterior-rear': 'rear exterior view of the vehicle',
+  'exterior-side': 'side exterior profile view of the vehicle',
+  'interior-cockpit':
+    'interior cockpit / dashboard / steering area view inside the vehicle',
+};
 
 /**
  * Converts a `#RRGGBB` hex colour to an integer HSL hue in `0..359`, or
@@ -153,6 +204,20 @@ export interface MediaVisualCheckInput {
   colourTargetPart?: string;
 }
 
+export interface OddPieceOriginalVisualCheckInput {
+  jobId: string;
+  /** Unique per image looked at within the job; names the ledger entry. */
+  reservationKey: string;
+  imageBytes: Buffer;
+  imageMimetype: string;
+  targetVehicleIdentity: string;
+  targetVehicleLabel: string;
+  viewType: OddPieceMediaIntent['viewType'];
+  intruderPartIdentity: string;
+  /** English description of the target part (e.g. segmentationPrompt). */
+  partDescription: string;
+}
+
 /**
  * Looks at one image and says whether it gives the answer away in writing.
  *
@@ -208,6 +273,27 @@ export class MediaVisualCheckService {
     }
   }
 
+  private async encodeBytesForVision(
+    bytes: Buffer,
+    mimetype: string,
+  ): Promise<string> {
+    try {
+      const resized = await sharp(bytes)
+        .rotate()
+        .resize({
+          width: INLINE_VISION_MAX_DIM,
+          height: INLINE_VISION_MAX_DIM,
+          fit: 'inside',
+          withoutEnlargement: true,
+        })
+        .jpeg({ quality: 80 })
+        .toBuffer();
+      return `data:image/jpeg;base64,${resized.toString('base64')}`;
+    } catch {
+      return `data:${mimetype || 'image/jpeg'};base64,${bytes.toString('base64')}`;
+    }
+  }
+
   private async resolveImageForVision(imageUrl: string): Promise<string | null> {
     if (!this.needsInlineFetch(imageUrl) || !this.downloader) {
       return imageUrl;
@@ -217,21 +303,7 @@ export class MediaVisualCheckService {
         maxBytes: INLINE_VISION_MAX_BYTES,
         timeoutMs: 12_000,
       });
-      try {
-        const resized = await sharp(fetched.bytes)
-          .rotate()
-          .resize({
-            width: INLINE_VISION_MAX_DIM,
-            height: INLINE_VISION_MAX_DIM,
-            fit: 'inside',
-            withoutEnlargement: true,
-          })
-          .jpeg({ quality: 80 })
-          .toBuffer();
-        return `data:image/jpeg;base64,${resized.toString('base64')}`;
-      } catch {
-        return `data:${fetched.image.mimetype};base64,${fetched.bytes.toString('base64')}`;
-      }
+      return this.encodeBytesForVision(fetched.bytes, fetched.image.mimetype);
     } catch {
       return null;
     }
@@ -374,6 +446,206 @@ export class MediaVisualCheckService {
     } catch {
       return { status: 'unchecked' };
     }
+  }
+
+  /**
+   * Verifies a candidate original photo for Cars Odd Piece before any paid
+   * segmentation or editing call. Uses the same AI provider, vision model,
+   * budget reservation/settlement, and JSON schema pattern as `check()`, with
+   * `high` image detail so vehicle generation and small parts can be judged.
+   */
+  async checkOddPieceOriginal(
+    input: OddPieceOriginalVisualCheckInput,
+  ): Promise<MediaVisualCheck> {
+    if (!this.provider || !this.isAvailable()) return { status: 'unchecked' };
+    const model =
+      this.config.get<string>(ENGINE_MEDIA_VISION_MODEL)?.trim() ||
+      this.config.get<string>('ENGINE_QUALITY_MODEL')?.trim();
+    if (!model) return { status: 'unchecked' };
+    if (!input.imageBytes || input.imageBytes.length === 0) {
+      return { status: 'unchecked' };
+    }
+
+    const imageForVision = await this.encodeBytesForVision(
+      input.imageBytes,
+      input.imageMimetype,
+    );
+
+    const reservationId = `${input.jobId}:media-vision:${input.reservationKey}`;
+    try {
+      await this.budget.reserve({
+        reservationId,
+        jobId: input.jobId,
+        stage: 'media_vision',
+        provider: this.config.get<string>('ENGINE_PROVIDER_NAME') ?? 'fake',
+        model,
+        expected: {
+          promptTokens: VISION_HIGH_DETAIL_PROMPT_TOKENS,
+          maxOutputTokens: VISION_MAX_OUTPUT_TOKENS,
+        },
+      });
+    } catch {
+      return { status: 'unchecked' };
+    }
+
+    let raw: string;
+    try {
+      const response = await this.provider.generateText({
+        model,
+        prompt: this.oddPieceOriginalPrompt(input),
+        images: [imageForVision],
+        imageDetail: 'high',
+        responseSchema: ODD_PIECE_ORIGINAL_VISION_SCHEMA as unknown as Record<
+          string,
+          unknown
+        >,
+        omitTemperature: true,
+        reasoningEffort: null,
+        maxOutputTokens: VISION_MAX_OUTPUT_TOKENS,
+        timeoutMs: 30_000,
+      });
+      raw = response.text;
+      await this.budget.settle({ reservationId, usage: response.usage });
+    } catch (error) {
+      const failure = error as {
+        definitelyNotBilled?: unknown;
+        billableUsage?: { promptTokens: number; completionTokens: number };
+      };
+      const rejected = failure?.definitelyNotBilled === true;
+      await this.budget
+        .settle({
+          reservationId,
+          ...(rejected
+            ? { providerRejected: true }
+            : failure?.billableUsage
+              ? { usage: failure.billableUsage }
+              : { timedOut: true }),
+        })
+        .catch(() => undefined);
+      return { status: 'unchecked' };
+    }
+
+    if (typeof raw !== 'string' || !raw.trim()) return { status: 'unchecked' };
+    try {
+      const verdict = JSON.parse(raw) as {
+        showsTargetVehicle?: unknown;
+        generationMatches?: unknown;
+        viewMatches?: unknown;
+        partVisible?: unknown;
+        partFrameShare?: unknown;
+        singleVehicleFocus?: unknown;
+        revealingText?: unknown;
+        reason?: unknown;
+      };
+      if (
+        typeof verdict.showsTargetVehicle !== 'boolean' ||
+        !(
+          typeof verdict.generationMatches === 'boolean' ||
+          verdict.generationMatches === 'unsure'
+        ) ||
+        typeof verdict.viewMatches !== 'boolean' ||
+        typeof verdict.partVisible !== 'boolean' ||
+        typeof verdict.partFrameShare !== 'number' ||
+        !Number.isFinite(verdict.partFrameShare) ||
+        verdict.partFrameShare < 0 ||
+        verdict.partFrameShare > 1 ||
+        typeof verdict.singleVehicleFocus !== 'boolean' ||
+        typeof verdict.revealingText !== 'boolean'
+      ) {
+        return { status: 'unchecked' };
+      }
+
+      const oddPieceCheck: OddPieceOriginalVisualCheckDetails = {
+        showsTargetVehicle: verdict.showsTargetVehicle,
+        generationMatches: verdict.generationMatches,
+        viewMatches: verdict.viewMatches,
+        partVisible: verdict.partVisible,
+        partFrameShare: verdict.partFrameShare,
+        singleVehicleFocus: verdict.singleVehicleFocus,
+        revealingText: verdict.revealingText,
+      };
+      const reason =
+        typeof verdict.reason === 'string'
+          ? verdict.reason.trim().slice(0, 300)
+          : '';
+
+      const accepted =
+        oddPieceCheck.showsTargetVehicle &&
+        oddPieceCheck.generationMatches !== false &&
+        oddPieceCheck.viewMatches &&
+        oddPieceCheck.partVisible &&
+        oddPieceCheck.partFrameShare >= ODD_PIECE_MIN_PART_FRAME_SHARE &&
+        oddPieceCheck.singleVehicleFocus &&
+        !oddPieceCheck.revealingText;
+
+      if (accepted) {
+        return {
+          status: 'clear',
+          ...(reason ? { evidence: reason } : {}),
+          oddPieceCheck,
+        };
+      }
+
+      const issues: string[] = [];
+      if (!oddPieceCheck.showsTargetVehicle) issues.push('wrong vehicle');
+      if (oddPieceCheck.generationMatches === false) {
+        issues.push('wrong generation');
+      }
+      if (!oddPieceCheck.viewMatches) issues.push('wrong view');
+      if (!oddPieceCheck.partVisible) {
+        issues.push('part not visible');
+      } else if (
+        oddPieceCheck.partFrameShare < ODD_PIECE_MIN_PART_FRAME_SHARE
+      ) {
+        issues.push(
+          `part too small (${(oddPieceCheck.partFrameShare * 100).toFixed(1)}%)`,
+        );
+      }
+      if (!oddPieceCheck.singleVehicleFocus) {
+        issues.push('not single vehicle focus');
+      }
+      if (oddPieceCheck.revealingText) issues.push('revealing text');
+
+      const evidence = [issues.join(', '), reason]
+        .filter(Boolean)
+        .join(' — ')
+        .slice(0, 300);
+
+      return {
+        status:
+          oddPieceCheck.revealingText && oddPieceCheck.showsTargetVehicle
+            ? 'leaks'
+            : 'off-subject',
+        ...(evidence ? { evidence } : {}),
+        oddPieceCheck,
+      };
+    } catch {
+      return { status: 'unchecked' };
+    }
+  }
+
+  private oddPieceOriginalPrompt(
+    input: OddPieceOriginalVisualCheckInput,
+  ): string {
+    const viewDesc = ODD_PIECE_VIEW_DESCRIPTIONS[input.viewType];
+    const partLabel = input.partDescription?.trim()
+      ? `${input.intruderPartIdentity} (${input.partDescription.trim()})`
+      : input.intruderPartIdentity;
+    return [
+      'You are checking whether a candidate photograph is suitable as the authentic base image for a Cars "Odd Piece" visual quiz question.',
+      `Target vehicle: ${input.targetVehicleLabel} (identity: ${input.targetVehicleIdentity})`,
+      `Required viewType: ${input.viewType} — ${viewDesc}`,
+      `Required target part to edit later: ${partLabel}`,
+      'Inspect the photograph carefully and return JSON with these fields:',
+      '- "showsTargetVehicle": true ONLY if the photograph clearly shows this target vehicle (make and model). False if it shows a different vehicle, a museum/building/room, a landscape, an unrelated object, or you cannot tell.',
+      '- "generationMatches": true if the vehicle generation/model-year era matches the target vehicle identity/label; false if it is clearly a different generation or era (for example a classic 1969 model instead of a 2016 model); "unsure" if you cannot tell the exact generation.',
+      `- "viewMatches": true ONLY if the camera angle clearly matches ${input.viewType} (${viewDesc}).`,
+      `- "partVisible": true ONLY if the target part (${partLabel}) is clearly visible, unobstructed, and inside the frame.`,
+      `- "partFrameShare": estimated fraction (0 to 1) of the total image area occupied by the target part (for example 0.08 for 8% of the frame; 0 if hidden or barely visible in the distance).`,
+      '- "singleVehicleFocus": true ONLY if this single vehicle (or its cockpit interior) is the main close-up subject of the photo. False for distant landscapes, wide scenes with tiny vehicles, crowded parking lots, or multi-car collages.',
+      '- "revealingText": true if overlaid captions, watermarks, banners, or signs name the vehicle or give away an answer. Normal factory car emblems/badges and ordinary license plates are false.',
+      '- "reason": one short sentence explaining the deciding observation.',
+    ].join('\n');
   }
 
   private prompt(input: MediaVisualCheckInput): string {

@@ -5,6 +5,7 @@ import {
   ImageEditingProvider,
   ImageEditResult,
   MediaProviderError,
+  sanitizeProviderErrorText,
 } from '../domain/media-acquisition.ports';
 
 const DEFAULT_EDIT_PROVIDER = 'openrouter';
@@ -218,16 +219,20 @@ export class CloudImageEditingProvider implements ImageEditingProvider {
         error instanceof Error &&
         (error.name === 'AbortError' ||
           error.message.toLowerCase().includes('abort'));
+      const sanitizedReason = sanitizeProviderErrorText(
+        error instanceof Error ? error.message : String(error),
+        { maxLen: 300, secrets: [apiKey] },
+      );
       this.logger.warn({
         event: 'engine_image_edit_request_failed',
         provider: typedProvider,
         model,
         isAbort,
-        reason: error instanceof Error ? error.message : String(error),
+        reason: sanitizedReason,
       });
       throw new MediaProviderError(
         isAbort ? 'IMAGE_EDIT_TIMEOUT' : 'IMAGE_EDIT_NETWORK_ERROR',
-        `Image editing request failed: ${error instanceof Error ? error.message : String(error)}`,
+        `Image editing request failed: ${sanitizedReason}`,
         error,
       );
     } finally {
@@ -236,9 +241,20 @@ export class CloudImageEditingProvider implements ImageEditingProvider {
 
     if (!response.ok) {
       const body = await response.text().catch(() => '');
+      const sanitizedBody = sanitizeProviderErrorText(body, {
+        maxLen: 300,
+        secrets: [apiKey],
+      });
+      this.logger.warn({
+        event: 'engine_image_edit_http_error',
+        provider: typedProvider,
+        model,
+        status: response.status,
+        body: sanitizedBody,
+      });
       throw new MediaProviderError(
         'IMAGE_EDIT_HTTP_ERROR',
-        `Image editing provider responded ${response.status}: ${body.slice(0, 400)}`,
+        `Image editing provider responded ${response.status}: ${sanitizedBody}`,
       );
     }
 

@@ -1,5 +1,6 @@
 import {
   MediaVisualCheckService,
+  VISION_HIGH_DETAIL_PROMPT_TOKENS,
   VISION_MAX_OUTPUT_TOKENS,
   hexToChromaticHue,
 } from './media-visual-check.service';
@@ -488,6 +489,130 @@ describe('MediaVisualCheckService', () => {
           colourTargetPart: 'orange jumpsuit jacket',
         }),
       ).toMatchObject({ status: 'off-subject' });
+    });
+  });
+
+  describe('checkOddPieceOriginal', () => {
+    const oddPieceInput = {
+      jobId: 'job-1',
+      reservationKey: 'cand-1:original-image:0',
+      imageBytes: Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+      imageMimetype: 'image/png',
+      targetVehicleIdentity: 'chevrolet-camaro-ss-2016',
+      targetVehicleLabel: '2016 Chevrolet Camaro SS',
+      viewType: 'exterior-rear' as const,
+      intruderPartIdentity: 'rear-taillights',
+      partDescription: 'rear taillights',
+    };
+
+    const passingReply = {
+      showsTargetVehicle: true,
+      generationMatches: true,
+      viewMatches: true,
+      partVisible: true,
+      partFrameShare: 0.09,
+      singleVehicleFocus: true,
+      revealingText: false,
+      reason: 'Rear view of a sixth-gen Camaro SS with taillights clearly visible.',
+    };
+
+    it('accepts a passing photo, sends high-detail inline image with strict schema, and settles budget', async () => {
+      const { service, provider, budget } = build({ reply: passingReply });
+
+      const result = await service.checkOddPieceOriginal(oddPieceInput);
+
+      expect(result).toEqual({
+        status: 'clear',
+        evidence: passingReply.reason,
+        oddPieceCheck: {
+          showsTargetVehicle: true,
+          generationMatches: true,
+          viewMatches: true,
+          partVisible: true,
+          partFrameShare: 0.09,
+          singleVehicleFocus: true,
+          revealingText: false,
+        },
+      });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.imageDetail).toBe('high');
+      expect(sent.images[0]).toMatch(/^data:image\/(jpeg|png);base64,/);
+      expect(sent.prompt).toContain('2016 Chevrolet Camaro SS');
+      expect(sent.prompt).toContain('exterior-rear');
+      expect(sent.prompt).toContain('rear-taillights');
+      expect(sent.responseSchema.required).toEqual([
+        'showsTargetVehicle',
+        'generationMatches',
+        'viewMatches',
+        'partVisible',
+        'partFrameShare',
+        'singleVehicleFocus',
+        'revealingText',
+        'reason',
+      ]);
+      expect(budget.reserve).toHaveBeenCalledWith(
+        expect.objectContaining({
+          reservationId: 'job-1:media-vision:cand-1:original-image:0',
+          stage: 'media_vision',
+          expected: expect.objectContaining({
+            promptTokens: VISION_HIGH_DETAIL_PROMPT_TOKENS,
+          }),
+        }),
+      );
+      expect(budget.settle).toHaveBeenCalledWith({
+        reservationId: 'job-1:media-vision:cand-1:original-image:0',
+        usage: { promptTokens: 2900, completionTokens: 30 },
+      });
+    });
+
+    it('accepts generationMatches === "unsure" when all other checks pass', async () => {
+      const { service } = build({
+        reply: { ...passingReply, generationMatches: 'unsure' },
+      });
+      const result = await service.checkOddPieceOriginal(oddPieceInput);
+      expect(result.status).toBe('clear');
+      expect(result.oddPieceCheck?.generationMatches).toBe('unsure');
+    });
+
+    it.each([
+      ['wrong vehicle', { showsTargetVehicle: false }, 'off-subject'],
+      ['wrong generation', { generationMatches: false }, 'off-subject'],
+      ['wrong view', { viewMatches: false }, 'off-subject'],
+      ['part hidden', { partVisible: false }, 'off-subject'],
+      ['part too small (<0.02)', { partFrameShare: 0.015 }, 'off-subject'],
+      ['multiple cars / landscape', { singleVehicleFocus: false }, 'off-subject'],
+      ['revealing text overlay', { revealingText: true }, 'leaks'],
+    ])(
+      'rejects when %s',
+      async (_label, patch, expectedStatus) => {
+        const { service } = build({ reply: { ...passingReply, ...patch } });
+        const result = await service.checkOddPieceOriginal(oddPieceInput);
+        expect(result.status).toBe(expectedStatus);
+        expect(result.evidence).toBeTruthy();
+      },
+    );
+
+    it('returns unchecked without reserving when disabled or on malformed/provider error', async () => {
+      const off = build({
+        values: { ...ON, ENGINE_MEDIA_VISION_CHECK_ENABLED: 'false' },
+      });
+      expect(await off.service.checkOddPieceOriginal(oddPieceInput)).toEqual({
+        status: 'unchecked',
+      });
+      expect(off.budget.reserve).not.toHaveBeenCalled();
+
+      const badJson = build({ reply: { showsTargetVehicle: true } });
+      expect(
+        await badJson.service.checkOddPieceOriginal(oddPieceInput),
+      ).toEqual({ status: 'unchecked' });
+
+      const failed = build({ fail: new Error('network error') });
+      expect(
+        await failed.service.checkOddPieceOriginal(oddPieceInput),
+      ).toEqual({ status: 'unchecked' });
+      expect(failed.budget.settle).toHaveBeenCalled();
     });
   });
 });
