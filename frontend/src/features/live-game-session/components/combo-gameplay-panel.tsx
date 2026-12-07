@@ -271,7 +271,7 @@ export function ComboGameplayPanel({
                 >
                   سؤال إجباري · ما فيه تثبيت
                   {view.breakRevealedByTeamId
-                    ? ` · ${breaker} كسر الكومبو`
+                    ? ` · ${breaker} ورّطهم`
                     : ""}
                 </p>
               ) : (
@@ -350,7 +350,7 @@ export function ComboGameplayPanel({
                   className={NAVY_PILL}
                   data-testid="combo-arm-break"
                 >
-                  فعّل كسر الكومبو
+                  ورّطهم
                 </button>
                 <p className="text-body font-bold text-brand-slate">
                   شحنة وحدة بس، وما يدرون إلا بعد ما يجاوبون.
@@ -362,7 +362,7 @@ export function ComboGameplayPanel({
                 className="rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-4 py-3 text-lead font-bold"
                 data-testid="combo-armed-acknowledgement"
               >
-                فعّلتوا الكسر. يبان لهم بس لو جاوبوا هالسؤال صح.
+                ورّطتوهم. يبان لهم بس لو جاوبوا هالسؤال صح.
               </p>
             )}
           </main>
@@ -426,10 +426,10 @@ export function ComboGameplayPanel({
             data-testid="combo-break-reveal"
           >
             <span className="inline-flex min-h-[52px] -rotate-3 items-center self-start rounded-full border-[3px] border-white bg-[hsl(var(--brand-gold))] px-6 font-display text-h2 font-black text-[hsl(var(--brand-navy))]">
-              كسر الكومبو!
+              تورّطتوا!
             </span>
             <h2 className="font-display text-display font-black leading-heading">
-              {breaker} قفّل عليكم التثبيت
+              {breaker} ورّطكم: ما فيه تثبيت هالمرة
             </h2>
             <p className="text-h3 text-[#D9D5EC]">
               جاوبتوا صح، بس ما فيه «ثبّت» هالمرة: سؤال إجباري. لو جاوبتوه صح
@@ -625,7 +625,9 @@ function ComboLadder({
         >
           <span className="inline-flex items-center gap-2">
             <TeamDot className={opponent.dot} size={12} />
-            كسر الكومبو عند الخصم
+            {view.charges[opponent.id] === "spent"
+              ? "الخصم استخدم «ورّطهم»"
+              : "الخصم يقدر يورّطكم"}
           </span>
           <span>
             {view.charges[opponent.id] === "spent" ? "انصرف" : "باقي"}
@@ -634,6 +636,16 @@ function ComboLadder({
       )}
     </aside>
   );
+}
+
+/** Perspective-aware headline for a run that lost its banked points. */
+function runEndHeadline(
+  run: { endedBy?: string; brokenByTeamId?: string | null } | undefined,
+  isActiveTeam: boolean,
+): string {
+  if (run?.endedBy === "timeout") return isActiveTeam ? "خلص وقتكم" : "خلص وقتهم";
+  if (run?.brokenByTeamId) return isActiveTeam ? "تورّطتوا" : "تورّطوا";
+  return isActiveTeam ? "غلطتوا" : "غلطوا";
 }
 
 function PhoneComboController({
@@ -877,12 +889,12 @@ function PhoneComboController({
           >
             <div className="flex flex-1 flex-col items-center justify-center gap-3">
               <span className="inline-flex min-h-[34px] -rotate-3 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-small font-extrabold">
-                كسر الكومبو!
+                {view.isActiveTeam ? "تورّطتوا!" : "ورّطتوهم!"}
               </span>
               <p className="font-display text-h3 font-black">
                 {view.isActiveTeam
-                  ? "الخصم قفّل عليكم التثبيت"
-                  : "قفّلتوا عليهم التثبيت"}
+                  ? "الخصم ورّطكم: ما فيه تثبيت هالمرة"
+                  : "ورّطتوهم: ما فيه تثبيت لهم هالمرة"}
               </p>
               <p className="text-body text-brand-slate">
                 {view.isActiveTeam ? (
@@ -933,11 +945,12 @@ function PhoneComboController({
                     عندكم شحنة وحدة
                   </span>
                   <p className="font-display text-h2 font-black">
-                    كسر الكومبو
+                    ورّطهم
                   </p>
                   <p className="text-body text-brand-slate">
-                    لو جاوبوا هالسؤال صح ينمنعون من التثبيت وينجبرون على سؤال
-                    زيادة. ما يدرون إنكم فعّلتوه إلا بعد ما يجاوبون.
+                    لو جاوبوا هالسؤال صح، ما يقدرون يثبّتون، وينجبرون على سؤال
+                    زيادة: صح <bdi dir="ltr">+2</bdi>، غلط يروح رصيدهم كله. ما
+                    يدرون إلا بعد ما يجاوبون.
                   </p>
                 </div>
                 <MobileActionArea>
@@ -951,7 +964,7 @@ function PhoneComboController({
                     )}
                     data-testid="combo-phone-force"
                   >
-                    {sending === "force" ? "نفعّله…" : "فعّل الكسر على هالسؤال"}
+                    {sending === "force" ? "نورّطهم…" : "ورّطهم"}
                   </button>
                   <p className="text-small text-brand-slate">
                     تنصرف الشحنة حتى لو غلطوا من نفسهم.
@@ -968,7 +981,7 @@ function PhoneComboController({
                 className="mt-auto rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender p-4 font-bold"
                 data-testid="combo-phone-force-sent"
               >
-                فعّلتوا الكسر. ننتظر إجابتهم…
+                ورّطتوهم. ننتظر إجابتهم…
               </p>
             )}
           </section>
@@ -982,7 +995,7 @@ function PhoneComboController({
             {broken ? (
               <>
                 <p className="font-display text-h2 font-black">
-                  انكسر الكومبو
+                  {runEndHeadline(latestRun, view.isActiveTeam)}
                 </p>
                 <p className="font-bold text-brand-slate">
                   راح الرصيد اللي ما تثبّت

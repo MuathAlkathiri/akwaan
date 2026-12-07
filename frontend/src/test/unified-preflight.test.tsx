@@ -2,11 +2,6 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { PublishedTutorial } from "@/features/challenge-explainer/tutorial-scenario";
-let publishedTutorial: PublishedTutorial | null = null;
-vi.mock("@/features/challenge-explainer/use-published-tutorial", () => ({
-  usePublishedTutorial: () => ({ data: publishedTutorial }),
-}));
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { MatchStageRouter } from "@/features/live-game-session/match/match-stage-router";
 import type {
@@ -292,7 +287,6 @@ beforeEach(() => {
   vi.mocked(toast.success).mockClear();
   vi.mocked(toast.error).mockClear();
   window.sessionStorage.clear();
-  publishedTutorial = null;
   mocks.prepare.mockResolvedValue({ sessionId: "session-1" });
   mocks.launch.mockResolvedValue({ sessionId: "session-1" });
   mocks.cancel.mockResolvedValue({ sessionId: "session-1" });
@@ -595,22 +589,50 @@ describe("challenge preflight", () => {
     }
   });
 
-  it("names the missing published example and keeps launch available", () => {
-    renderRouter(match({ stage: "preflight", preflight: readyPreflight() }));
-    expect(screen.getByTestId("explainer-closed")).toHaveTextContent(
-      "ما فيه مثال منشور",
+  it("renders the bomb card's numerals in an LTR bdi", () => {
+    renderRouter(
+      match({
+        stage: "preflight",
+        preflight: { ...readyPreflight(), challengeKey: "bomb" },
+      }),
     );
+    const chips = screen.getAllByTestId("challenge-card-chip");
+    const bdi = chips.map((chip) => chip.querySelector("bdi")).find(Boolean);
+    expect(bdi).toHaveTextContent("−5");
+    expect(bdi).toHaveAttribute("dir", "ltr");
+  });
+
+  it("shows the challenge card instead of the tutorial", () => {
+    renderRouter(match({ stage: "preflight", preflight: readyPreflight() }));
+    expect(screen.getByTestId("challenge-card")).toHaveTextContent(
+      "قرّبوا من الجواب: رقم، لون، تقليد صوت، أو موضع بين طرفين.",
+    );
+    expect(screen.getAllByTestId("challenge-card-chip")).toHaveLength(3);
+    expect(screen.queryByTestId("explainer-closed")).toBeNull();
     expect(screen.getByTestId("preflight-start")).toBeEnabled();
   });
-  it("offers a reminder on a repeated encounter in this match", () => {
+
+  it("shows the same card on a repeated encounter", () => {
     const value = match({ stage: "preflight", preflight: readyPreflight() });
     value.unified.board.positions[0].status = "completed";
     renderRouter(value);
-    fireEvent.click(screen.getByRole("button", { name: "ذكّرني بالقواعد" }));
-    expect(screen.getByTestId("explainer-closed")).toHaveTextContent(
-      "ما فيه مثال منشور",
-    );
+    expect(screen.getByTestId("challenge-card")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "ذكّرني بالقواعد" })).toBeNull();
   });
+
+  it("falls back to the name and description for an unknown challenge", () => {
+    renderRouter(
+      match({
+        stage: "preflight",
+        preflight: { ...readyPreflight(), challengeKey: "unknown-x" },
+      }),
+    );
+    expect(screen.getByTestId("challenge-card")).toHaveTextContent(
+      "كل فريق يرسل تقديره",
+    );
+    expect(screen.queryAllByTestId("challenge-card-chip")).toHaveLength(0);
+  });
+
   describe("launch feedback", () => {
     it("cannot re-fire the launch while one is already pending", async () => {
       const user = userEvent.setup();
@@ -625,6 +647,16 @@ describe("challenge preflight", () => {
       expect(start.hasAttribute("disabled")).toBe(true);
       await user.click(start);
       expect(mocks.launch).toHaveBeenCalledTimes(1);
+    });
+
+    it("keeps the start button behaviour while launching", async () => {
+      const user = userEvent.setup();
+      mocks.launch.mockReturnValue(new Promise(() => {}));
+      renderRouter(match({ stage: "preflight", preflight: readyPreflight() }));
+      const start = screen.getByTestId("preflight-start");
+      await user.click(start);
+      await waitFor(() => expect(start).toHaveAttribute("aria-busy", "true"));
+      expect(start).toHaveTextContent("نبدأ الحين…");
     });
 
     it("clears the pending state when the launch is rejected", async () => {

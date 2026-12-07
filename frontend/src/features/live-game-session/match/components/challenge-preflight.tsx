@@ -15,13 +15,13 @@ import { ScannableQr } from "@/components/akwaan/scannable-qr";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { STATE_ACTION } from "@/components/akwaan/state-card";
 import { STICKER } from "@/components/akwaan/sticker";
-import { InlineMechanicTutorial } from "@/features/challenge-explainer/components/inline-mechanic-tutorial";
 import { teamNames } from "@/features/challenge-explainer/scene-projection";
 import { teamIdentity, TEAM_SLOT_ORDER } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { LiveSessionContext } from "../../hooks/live-session-context";
 import type { PreflightTeam, UnifiedPreflight } from "../types";
 import { CaptainControl } from "./captain-control";
+import { ChallengeCard } from "./challenge-card";
 
 interface TeamPanelPlayer {
   id: string;
@@ -33,7 +33,6 @@ interface TeamPanelPlayer {
 
 export function ChallengePreflight({
   preflight,
-  sessionId,
   worldImageUrl,
   launching,
   cancelling,
@@ -53,10 +52,6 @@ export function ChallengePreflight({
 }) {
   const snapshot = useContext(LiveSessionContext)?.snapshot;
   const match = snapshot?.match;
-  const repeat = match?.unified.board.positions.some(
-    (p) =>
-      p.challengeKey === preflight.challengeKey && p.status === "completed",
-  );
   const [qr, setQr] = useState(false);
   const [copied, setCopied] = useState(false);
   const [openTeamId, setOpenTeamId] = useState<string | null>(null);
@@ -214,24 +209,13 @@ export function ChallengePreflight({
         </div>
       </header>
 
-      {/* The explainer owns the middle of the screen, open or closed, so the
-          bottom bar stays where the host is already looking for it. */}
-      <div className="flex min-h-0 flex-1 flex-col">
-        <InlineMechanicTutorial
-          key={sessionId + preflight.positionKey}
-          mechanicKey={preflight.challengeKey}
-          worldId={preflight.worldId}
-          worldName={preflight.worldName}
-          occurrenceIndex={preflight.occurrenceIndex}
-          challengeName={preflight.challengeName}
-          {...(preflight.description
-            ? { description: preflight.description }
-            : {})}
-          matchId={match?.id}
-          repeatEncounter={!!repeat}
-          launching={launching}
-        />
-      </div>
+      <ChallengeCard
+        challengeKey={preflight.challengeKey}
+        challengeName={preflight.challengeName}
+        {...(preflight.description
+          ? { description: preflight.description }
+          : {})}
+      />
 
       {/* The approved bottom bar: a pill per team, the join code, and the one
           button that starts the challenge. */}
