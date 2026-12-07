@@ -60,7 +60,11 @@ import { sourcedNumberFamilyOf } from '../domain/sourced-numbers';
 import { isFcCardFamily } from '../domain/fc-card-angles';
 import { isComposedFamily } from '../domain/composed-visuals';
 import {
-  filterOddPieceFactualClaims,
+  formatVehiclePhotoLibrary,
+  VehiclePhotoHostSummary,
+} from '../domain/vehicle-photo';
+import {
+  buildOddPieceFactualClaims,
   selectOddPiecePrompt,
 } from '../domain/odd-piece-prompt';
 import { EngineBudgetService } from './engine-budget.service';
@@ -804,7 +808,7 @@ export const ODD_PIECE_CANDIDATE_SCHEMA: Record<string, unknown> = {
             type: 'array',
             items: { type: 'string' },
             description:
-              'Concise English factual claims about the real vehicles ONLY, for automated web verification. May ONLY state: (a) what car/generation the host vehicle is, and (b) that the intruder part design comes from the named intruder vehicle. NEVER make claims about the image, photo, edit, composite, or what is changed or unchanged.',
+              'Return an empty array: the engine writes the factual claims itself.',
           },
         },
       },
@@ -817,7 +821,10 @@ export const ODD_PIECE_TASK_GUIDANCE = [
   'القطعة الدخيلة V2 shows ONE coherent real photograph of a host vehicle (exterior or interior) with EXACTLY ONE real foreign automotive part from a DIFFERENT vehicle composited seamlessly into it.',
   'NEVER choose a part that appears twice in the same view if only one would be changed. Prefer unique focal parts (front grille, steering wheel, center infotainment screen, gear shifter, rear diffuser, or full headlight/taillight pair).',
   'Both targetSearchQuery and intruderSearchQuery must be clean English queries suitable for authentic Wikimedia Commons photographs.',
-  'FACTUAL CLAIMS (car-only): factualClaims may ONLY state (a) what car/generation the host vehicle is, and (b) that the intruder part design comes from the named intruder vehicle, in concise English. NEVER make claims about the image, the photo, the edit, or what is changed or unchanged.',
+  'factualClaims: return an empty array — the engine writes the factual claims itself.',
+  'Prefer exterior views (front-grille, headlights-pair, taillights-pair, wheel-rim, rear-diffuser): those edits read instantly at phone size.',
+  'Use interior-cockpit only when the OWNER PHOTO LIBRARY below lists that exact host with an interior-cockpit view, and only for steering-wheel or infotainment-screen. Do not use gear-selector.',
+  "The intruder part must look clearly different in shape and design from the host's own part (e.g. a Mustang tri-bar taillight on a Camaro), never a near-identical sibling part.",
 ].join('\n');
 
 export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
@@ -1351,6 +1358,8 @@ export interface GenerateInput {
   existingPrompts?: readonly string[];
   /** The Scope's answer-library names; see `formatAnswerLibrary`. */
   answerLibrary?: readonly AnswerLibraryPromptEntry[];
+  /** Odd piece only: cars the owner's photo library can supply. */
+  vehiclePhotoLibrary?: readonly VehiclePhotoHostSummary[];
   /**
    * `metadata.entityId` of what the library already holds, so a number taken
    * from a dataset is not asked again in a later batch.
@@ -1431,6 +1440,8 @@ export function formatAnswerLibrary(
 }
 export interface BuildPromptOptions {
   existingPrompts?: readonly string[];
+  /** Odd piece only: cars the owner's photo library can supply. */
+  vehiclePhotoLibrary?: readonly VehiclePhotoHostSummary[];
   /** Combo only: the Scope's answer-library names; see `formatAnswerLibrary`. */
   answerLibrary?: readonly AnswerLibraryPromptEntry[];
   difficulty?: RyoRequestedDifficulty | string | null;
@@ -1569,7 +1580,12 @@ export function composeGenerationPrompt(
           ? BOMB_TASK_GUIDANCE
           : COMBO_TASK_GUIDANCE
         : answerMode === 'odd_piece'
-          ? ODD_PIECE_TASK_GUIDANCE
+          ? [
+              ODD_PIECE_TASK_GUIDANCE,
+              formatVehiclePhotoLibrary(options?.vehiclePhotoLibrary),
+            ]
+              .filter(Boolean)
+              .join('\n\n')
           : context.mechanicKey === MOVING_XO_SLUG
           ? MOVING_XO_TASK_GUIDANCE
           : context.mechanicKey === MARHALA_SLUG
@@ -2063,6 +2079,7 @@ export class CandidateGeneratorService {
       generationPlan: promptPlan,
       existingPrompts: input.existingPrompts,
       answerLibrary: input.answerLibrary,
+      vehiclePhotoLibrary: input.vehiclePhotoLibrary,
     });
     // Reserved *and* sent, so actual output cost cannot exceed what the cap
     // approved. Sized with headroom: a bound tight enough to truncate the JSON
@@ -2847,19 +2864,6 @@ export class CandidateGeneratorService {
     const value = item as Record<string, unknown>;
     const text = (raw: unknown): string =>
       typeof raw === 'string' ? raw.trim() : '';
-    const rawFactualClaims = Array.isArray(value.factualClaims)
-      ? (value.factualClaims as unknown[]).filter(
-          (claim): claim is string =>
-            typeof claim === 'string' && Boolean(claim.trim()),
-        )
-      : [];
-    if (!rawFactualClaims.length) {
-      throw new CandidateParseError(
-        'CANDIDATE_FACTUAL_CLAIMS_REQUIRED',
-        'every candidate must state its answer-critical claim',
-      );
-    }
-
     const difficulty = text(value.difficulty);
     if (!['easy', 'medium', 'hard'].includes(difficulty)) {
       throw new CandidateParseError(
@@ -2918,7 +2922,7 @@ export class CandidateGeneratorService {
       );
     }
 
-    const factualClaims = filterOddPieceFactualClaims(rawFactualClaims, {
+    const factualClaims = buildOddPieceFactualClaims({
       targetVehicleLabel,
       intruderVehicleLabel,
     });

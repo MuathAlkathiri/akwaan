@@ -30,6 +30,8 @@ import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
 import { ODD_PIECE_SLUG } from '../../world-content/domain/world-content.constants';
 import { oddPieceLibrarySignature } from '../domain/odd-piece-prompt';
 import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
+import { MediaLibraryService } from './media-library.service';
+import type { VehiclePhotoHostSummary } from '../domain/vehicle-photo';
 import {
   GenerationSpecValidationError,
   GenerationSpecification,
@@ -118,6 +120,8 @@ export class ContentEngineOrchestratorService {
     private readonly fcCards?: FcCardQuestionService,
     @Optional()
     private readonly oddPieceMedia?: OddPieceMediaEnrichmentService,
+    @Optional()
+    private readonly mediaLibrary?: MediaLibraryService,
   ) {}
 
   async runNext(owner: string): Promise<{ jobId: string } | null> {
@@ -571,6 +575,17 @@ export class ContentEngineOrchestratorService {
       });
 
       if (!rows.length) {
+        // Odd piece: the cars the owner has real photos of, so hosts are
+        // picked from them. Best effort — an unreadable library costs a hint.
+        let vehiclePhotoLibrary: VehiclePhotoHostSummary[] = [];
+        if (job.mechanicKey === ODD_PIECE_SLUG && this.mediaLibrary) {
+          try {
+            vehiclePhotoLibrary =
+              await this.mediaLibrary.listVehiclePhotoHosts();
+          } catch {
+            vehiclePhotoLibrary = [];
+          }
+        }
         await this.generator.generate({
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
@@ -581,6 +596,7 @@ export class ContentEngineOrchestratorService {
           existingPrompts,
           existingEntityIds,
           ...(answerLibrary.length ? { answerLibrary } : {}),
+          ...(vehiclePhotoLibrary.length ? { vehiclePhotoLibrary } : {}),
           ...(provenance.spec
             ? {
                 generationSpec: provenance.spec,

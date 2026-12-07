@@ -429,3 +429,55 @@ describe('MediaLibraryService — vehicle-photo import & lookup', () => {
     expect(matches.map((m) => m.id)).toEqual(['v-exact', 'v-old']);
   });
 });
+
+describe('MediaLibraryService.listVehiclePhotoHosts', () => {
+  const make = (aggregateResult: unknown) => {
+    const entries = {
+      aggregate: jest.fn(() => ({
+        exec: () =>
+          aggregateResult instanceof Error
+            ? Promise.reject(aggregateResult)
+            : Promise.resolve(aggregateResult),
+      })),
+    };
+    return {
+      entries,
+      service: new MediaLibraryService(entries as never, {} as never),
+    };
+  };
+
+  it('flattens parts, sorts views and keeps only rows with make and model', async () => {
+    const { service, entries } = make([
+      {
+        _id: { make: 'Chevrolet', model: 'Silverado', generation: 'T1XX' },
+        yearFrom: 2019,
+        yearTo: 2024,
+        views: ['interior-cockpit', 'exterior-front'],
+        parts: [['front-grille', 'wheel-rim'], ['steering-wheel', 'wheel-rim']],
+        photoCount: 3,
+      },
+      { _id: { make: '', model: 'X', generation: null }, yearFrom: null, yearTo: null, views: [], parts: [], photoCount: 1 },
+    ]);
+    await expect(service.listVehiclePhotoHosts()).resolves.toEqual([
+      {
+        make: 'Chevrolet',
+        model: 'Silverado',
+        generation: 'T1XX',
+        yearFrom: 2019,
+        yearTo: 2024,
+        views: ['exterior-front', 'interior-cockpit'],
+        parts: ['front-grille', 'steering-wheel', 'wheel-rim'],
+        photoCount: 3,
+      },
+    ]);
+    const pipeline = entries.aggregate.mock.calls[0] as unknown as [Array<Record<string, unknown>>];
+    expect(pipeline[0][0]).toEqual({
+      $match: { kind: VEHICLE_PHOTO_KIND, 'vehicle.tagStatus': 'tagged', 'vehicle.view': { $ne: null } },
+    });
+  });
+
+  it('returns an empty list when the database fails', async () => {
+    const { service } = make(new Error('db down'));
+    await expect(service.listVehiclePhotoHosts()).resolves.toEqual([]);
+  });
+});

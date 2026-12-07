@@ -339,3 +339,28 @@ describe('extractVehiclePhotoZip', () => {
     );
   });
 });
+
+describe('formatVehiclePhotoLibrary', () => {
+  const { formatVehiclePhotoLibrary } =
+    jest.requireActual<typeof import('./vehicle-photo')>('./vehicle-photo');
+
+  it('returns null when there is nothing usable', () => {
+    expect(formatVehiclePhotoLibrary([])).toBeNull();
+    expect(formatVehiclePhotoLibrary(undefined)).toBeNull();
+    expect(
+      formatVehiclePhotoLibrary([
+        { make: 'Ford', model: 'F-150', generation: null, yearFrom: null, yearTo: null, views: [], parts: [], photoCount: 1 },
+      ]),
+    ).toBeNull();
+  });
+
+  it('lists each car with years, views and parts, then the host rules', () => {
+    const text = formatVehiclePhotoLibrary([
+      { make: 'Ford', model: 'F-150', generation: null, yearFrom: 2015, yearTo: null, views: ['exterior-rear'], parts: ['taillights-pair'], photoCount: 2 },
+      { make: 'Kia', model: 'Stinger', generation: null, yearFrom: null, yearTo: null, views: ['exterior-front'], parts: [], photoCount: 1 },
+    ]) as string;
+    expect(text).toContain('- Ford F-150 (2015–?): views exterior-rear; parts taillights-pair');
+    expect(text).toContain('- Kia Stinger: views exterior-front; parts none');
+    expect(text).toMatch(/Choose the HOST vehicle from this list/);
+  });
+});
