@@ -30,12 +30,12 @@ export interface RyoDecisionCopy {
 export const RYO_DECISION_PRESENTATION: Record<RyoDecision, RyoDecisionCopy> = {
   trust: {
     title: "شاكك فيهم",
-    description: "ما أظنهم يعرفون الجواب. غلطوا +1 · عرفوا −1.",
+    description: "ما أظنهم يعرفون. غلطوا: +1 لكم · عرفوا: −1 عليكم و+1 لهم.",
     revealLabel: "شاكك فيهم",
   },
   steal: {
     title: "متأكد منهم",
-    description: "أكيد يعرفون الجواب. عرفوا +1 · غلطوا −1.",
+    description: "أكيد يعرفون. عرفوا: +1 لكم · غلطوا: −1 عليكم.",
     revealLabel: "متأكد منهم",
   },
 };

@@ -51,6 +51,7 @@ import {
 } from '../../src/modules/live-game-sessions/domain/gameplay-runtime.repository';
 import {
   RYO_MODE_KEY,
+  RYO_REVEAL_HOLD_SECONDS,
   RYO_TIMER_SECONDS,
 } from '../../src/modules/live-game-sessions/domain/ryo-gameplay.plugin';
 import { LIVE_SESSION_TRANSITION_PUBLISHER } from '../../src/modules/live-game-sessions/application/live-session-transition.publisher';
@@ -460,6 +461,33 @@ describe('RYO deadline lifecycle integration', () => {
       );
     return past;
   };
+
+  /**
+   * Move the persisted reveal hold into the past — the same compression as
+   * `expireDeadlineInMongo`, for the beat between items rather than the item.
+   */
+  const expireRevealHoldInMongo = async (sessionId: string) => {
+    const document = await rawRuntime(sessionId);
+    const past = new Date(Date.now() - 5_000).toISOString();
+    await database
+      .collection('gameplay_runtimes')
+      .updateOne(
+        { _id: document!._id },
+        { $set: { 'state.runtimeState.deadlineAt': past } },
+      );
+    return past;
+  };
+
+  /** Whether the runtime is holding a resolved item's reveal. */
+  const holdingReveal = (
+    document: { state?: { runtimeState?: { phase?: unknown } } } | null,
+  ) => document?.state?.runtimeState?.phase === 'between_items';
+
+  /** Expire whatever is armed right now: the item's window or its reveal. */
+  const expireCurrentInMongo = async (sessionId: string) =>
+    holdingReveal(await rawRuntime(sessionId))
+      ? expireRevealHoldInMongo(sessionId)
+      : expireDeadlineInMongo(sessionId);
 
   const settle = async (ms = 1200) =>
     new Promise((resolve) => setTimeout(resolve, ms));
@@ -1107,6 +1135,16 @@ describe('RYO deadline lifecycle integration', () => {
     await converge(sessionId);
     await settle();
 
+    // The resolved item holds its reveal, and that hold is what is armed now.
+    const held = (await rawRuntime(sessionId))!;
+    expect(holdingReveal(held)).toBe(true);
+    expect(held.state.activeRound.interaction.status).toBe('resolved');
+    expect(scheduler.armedKeyFor(sessionId)).toContain('advance-ryo-item');
+
+    await expireRevealHoldInMongo(sessionId);
+    await converge(sessionId);
+    await settle();
+
     const second = (await rawRuntime(sessionId))!;
     if (['completed', 'cancelled'].includes(String(second.status))) {
       // A challenge that finished instead of advancing must leave nothing armed.
@@ -1433,8 +1471,9 @@ describe('RYO deadline lifecycle integration', () => {
       before!.state.activeRound.interaction.prompt.deadlineAt,
     ).toBeTruthy();
 
-    // Three items, each abandoned at its deadline. Nobody submits anything.
-    for (let item = 0; item < 3; item += 1) {
+    // Three items, each abandoned at its deadline and each followed by its
+    // reveal running out. Nobody submits or presses anything.
+    for (let step = 0; step < 6; step += 1) {
       const current = await rawRuntime(sessionId);
       if (
         !current ||
@@ -1442,7 +1481,7 @@ describe('RYO deadline lifecycle integration', () => {
       ) {
         break;
       }
-      await expireDeadlineInMongo(sessionId);
+      await expireCurrentInMongo(sessionId);
       await converge(sessionId);
       await settle();
     }
@@ -1465,7 +1504,7 @@ describe('RYO deadline lifecycle integration', () => {
     await launchRyo(sessionId);
     await activateRyo(sessionId, participants);
 
-    for (let item = 0; item < 3; item += 1) {
+    for (let step = 0; step < 6; step += 1) {
       const current = await rawRuntime(sessionId);
       if (
         !current ||
@@ -1473,7 +1512,7 @@ describe('RYO deadline lifecycle integration', () => {
       ) {
         break;
       }
-      await expireDeadlineInMongo(sessionId);
+      await expireCurrentInMongo(sessionId);
       await converge(sessionId);
       await settle();
     }
@@ -1551,13 +1590,114 @@ describe('RYO deadline lifecycle integration', () => {
     // client reconnected; the sweep alone did this.
     expect(advanced || terminal).toBe(true);
     const interaction = after!.state.activeRound?.interaction;
-    if (interaction && !terminal) {
+    if (holdingReveal(after)) {
+      // Settled, and now holding its reveal with a hold that ends ahead.
+      expect(interaction.status).toBe('resolved');
+      expect(
+        new Date(String(after!.state.runtimeState.deadlineAt)).getTime(),
+      ).toBeGreaterThan(Date.now() - 1_000);
+    } else if (interaction && !terminal) {
       // Any interaction still open belongs to the *next* item and carries its
       // own future deadline, not the expired one.
       expect(
         new Date(String(interaction.prompt.deadlineAt)).getTime(),
       ).toBeGreaterThan(Date.now() - 1_000);
     }
+  }, 120_000);
+
+  /** The host's «التالي», over the same HTTP route every mode command uses. */
+  const advanceRyo = async (sessionId: string) => {
+    const document = (await rawRuntime(sessionId))!;
+    return bearer(
+      http().post(`/live-game-sessions/${sessionId}/runtime/commands`),
+    ).send({
+      commandId: randomUUID(),
+      expectedSessionRevision: await sessionRevision(sessionId),
+      expectedRuntimeRevision: Number(document.state.revision),
+      commandType: 'advance-ryo-item',
+      payload: {},
+    });
+  };
+
+  it('holds each resolved item on its reveal until the host moves on', async () => {
+    const { sessionId, participants } = await startSession();
+    await createUnified(sessionId);
+    await launchRyo(sessionId);
+    await activateRyo(sessionId, participants);
+
+    // Nothing to move past while an item is still being answered.
+    expect((await advanceRyo(sessionId)).status).toBeGreaterThanOrEqual(400);
+
+    await expireDeadlineInMongo(sessionId);
+    await converge(sessionId);
+    const held = await waitForRuntime(
+      sessionId,
+      (document) => holdingReveal(document),
+      'the resolved item to hold its reveal',
+    );
+    // The outcome stays in the snapshot every surface reads: that is the reveal.
+    expect(held.state.activeRound.interaction.status).toBe('resolved');
+    expect(held.state.activeRound.interaction.outcome).toBeTruthy();
+    expect(Number(held.state.runtimeState.currentItemIndex)).toBe(1);
+    const holdEndsAt = new Date(
+      String(held.state.runtimeState.deadlineAt),
+    ).getTime();
+    expect(holdEndsAt - Date.now()).toBeGreaterThan(
+      RYO_REVEAL_HOLD_SECONDS * 1000 - 5_000,
+    );
+    const read = app.get(GetGameplayRuntime);
+    const projected = (await read.execute(sessionId, participants[0])) as {
+      gameplay: { modeState: Record<string, unknown> };
+    };
+    expect(projected.gameplay.modeState.revealEndsAt).toBe(
+      held.state.runtimeState.deadlineAt,
+    );
+
+    // The host cuts the reveal short: item 2 opens with a full window.
+    const beforeAdvance = Date.now();
+    expect((await advanceRyo(sessionId)).status).toBe(201);
+    const second = (await rawRuntime(sessionId))!;
+    expect(holdingReveal(second)).toBe(false);
+    expect(second.state.runtimeState.deadlineAt).toBeUndefined();
+    expect(second.state.activeRound.modeState.itemIndex).toBe(1);
+    expect(second.state.activeRound.interaction.status).toBe('open');
+    expect(
+      new Date(
+        second.state.activeRound.interaction.prompt.deadlineAt as never,
+      ).getTime() - beforeAdvance,
+    ).toBeGreaterThanOrEqual(RYO_TIMER_SECONDS * 1000 - 1_000);
+    expect(app.get(GameplayDeadlineScheduler).armedKeyFor(sessionId)).toContain(
+      String(second.state.activeRound.interaction.id),
+    );
+    // A second press, racing the first, changes nothing.
+    expect((await advanceRyo(sessionId)).status).toBeGreaterThanOrEqual(400);
+  }, 120_000);
+
+  it('ends the challenge only once the last reveal is moved past', async () => {
+    const { sessionId, participants } = await startSession();
+    await createUnified(sessionId);
+    await launchRyo(sessionId);
+    await activateRyo(sessionId, participants);
+
+    for (let item = 0; item < 3; item += 1) {
+      await expireDeadlineInMongo(sessionId);
+      await converge(sessionId);
+      await waitForRuntime(
+        sessionId,
+        (document) => holdingReveal(document),
+        `item ${item + 1} to hold its reveal`,
+      );
+      if (item < 2) expect((await advanceRyo(sessionId)).status).toBe(201);
+    }
+    // The third reveal is on screen and the challenge is not over yet.
+    const lastReveal = (await rawRuntime(sessionId))!;
+    expect(lastReveal.status).toBe('round-active');
+    expect(lastReveal.state.activeRound.interaction.outcome).toBeTruthy();
+
+    expect((await advanceRyo(sessionId)).status).toBe(201);
+    const after = (await rawRuntime(sessionId))!;
+    expect(after.status).toBe('completed');
+    expect(after.state.completedRounds).toHaveLength(1);
   }, 120_000);
 
   it('lets exactly one of an answer and a timeout win the same item', async () => {

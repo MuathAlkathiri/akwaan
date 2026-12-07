@@ -1,7 +1,9 @@
 import {
   GameplayCommandPayload,
+  GameplayCommandResult,
   GameplayModePlugin,
   GameplayModeState,
+  GameplayPluginContext,
 } from './gameplay-mode.plugin';
 import { GameplayPromptState } from './gameplay-interaction';
 import { ryoReadMatchedOutcome } from '../../scoring/domain/ryo-read';
@@ -33,6 +35,44 @@ export const RYO_TIMER_SECONDS = 60;
 export const RYO_REPLAY_COOLDOWN_SECONDS = Number(
   process.env.RYO_REPLAY_COOLDOWN_SECONDS ?? 2,
 );
+
+/**
+ * How long a resolved item's reveal holds before play moves on by itself.
+ *
+ * The reveal is staged — the right answer, then the other team's read, then
+ * where the point went — and the room needs the whole of it, so the next item
+ * no longer opens in the transaction that resolved this one. The host can cut
+ * it short with `advance-ryo-item`; otherwise the deadline scheduler issues the
+ * same command when this window ends.
+ */
+export const RYO_REVEAL_HOLD_SECONDS = Number(
+  process.env.RYO_REVEAL_HOLD_SECONDS ?? 9,
+);
+
+/** Opens the next item, or ends the challenge, after a reveal. */
+export const RYO_ADVANCE_COMMAND = 'advance-ryo-item';
+
+/** The runtime phase that holds a resolved item's reveal on screen. */
+export const RYO_REVEAL_PHASE = 'between_items';
+
+/**
+ * Holds the runtime on the reveal of the item that just resolved.
+ *
+ * `deadlineAt` is what the deadline scheduler reads (`source: 'runtime-state'`),
+ * so the room moves on even when nobody presses anything.
+ */
+export function holdRyoReveal(
+  state: GameplayModeState,
+  now: Date,
+): GameplayModeState {
+  return {
+    ...state,
+    phase: RYO_REVEAL_PHASE,
+    deadlineAt: new Date(
+      now.getTime() + RYO_REVEAL_HOLD_SECONDS * 1000,
+    ).toISOString(),
+  };
+}
 
 /** The `SafeQuestionMedia.type` value that denotes playable audio. */
 const AUDIO_MEDIA_KIND = 'audio';
@@ -251,9 +291,14 @@ function ryoLastResolvedAt(state: GameplayModeState): string | undefined {
 
 export function advanceRyoChallengeState(
   state: GameplayModeState,
-  scoreEvent: Record<string, unknown>,
+  scoreEvent: Record<string, unknown> | Record<string, unknown>[],
   result: GameplayModeState,
 ): GameplayModeState {
+  // An item can mint more than one event: the deciding team's read always,
+  // and the answering team's point when it was doubted and right anyway
+  // («شاكك فيهم» + a correct answer). Every one is kept — only the first used
+  // to be, which silently dropped that second point.
+  const minted = Array.isArray(scoreEvent) ? scoreEvent : [scoreEvent];
   const events = parse<Record<string, unknown>[]>(
     state.scoreEventsJson ?? '[]',
     'score events',
@@ -262,8 +307,14 @@ export function advanceRyoChallengeState(
     state.resultsJson ?? '[]',
     'results',
   );
-  events.push(scoreEvent);
-  results.push({ ...result, scoreEventJson: JSON.stringify(scoreEvent) });
+  events.push(...minted);
+  results.push({
+    ...result,
+    // The deciding team's event, kept under its old name: it times the reveal
+    // and older readers expect exactly one.
+    scoreEventJson: JSON.stringify(minted[0]),
+    itemScoreEventsJson: JSON.stringify(minted),
+  });
   const currentItemIndex = Number(state.currentItemIndex ?? 0) + 1;
   return validateRuntime({
     ...state,
@@ -382,6 +433,95 @@ function actorSubmission(
   return valid;
 }
 
+/**
+ * Moves past the reveal the runtime is holding: the next item, or the end.
+ *
+ * Refused outside the hold, so a late host press racing the scheduler (or the
+ * other way round) changes nothing the second time. The item itself is opened
+ * by the session layer from `nextInteraction`, through this plugin's own
+ * `preparePrompt`, in the same transaction.
+ */
+function advanceRyoPastReveal(
+  context: GameplayPluginContext,
+  command: { runtimeState: GameplayModeState; roundState: GameplayModeState },
+): GameplayCommandResult {
+  const runtimeState = validateRuntime(command.runtimeState ?? {});
+  if (runtimeState.phase !== RYO_REVEAL_PHASE) {
+    throw new LiveSessionDomainError(
+      'RYO_ADVANCE_UNAVAILABLE',
+      'There is no reveal to move past',
+    );
+  }
+  const round = (command.roundState ?? {}) as GameplayModeState;
+  const nextIndex = Number(runtimeState.currentItemIndex ?? 0);
+  const { deadlineAt: _held, ...released } = runtimeState;
+  void _held;
+  if (nextIndex >= 3) {
+    return {
+      runtimeState: { ...released, phase: 'completed' },
+      roundState: validateRound({ ...round, phase: 'completed' }),
+      eventType: 'ryo-reveal-finished',
+      eventPayload: { itemIndex: nextIndex - 1 },
+      effects: [],
+    };
+  }
+  const teams = parse<string[]>(runtimeState.teamIdsJson, 'teams');
+  const items = parse<Record<string, unknown>[]>(
+    runtimeState.itemsJson,
+    'items',
+  );
+  const answeringTeamId = ryoAnsweringTeam(
+    teams,
+    String(runtimeState.startingTeamId),
+    nextIndex,
+  );
+  const opposingTeamId = teams.find((id) => id !== answeringTeamId)!;
+  // Both teams act once per item, so both rotations advance here — and a
+  // player who has since disconnected is skipped rather than left holding an
+  // action nobody can take.
+  const opened = openRyoItemAssignments({
+    state: ryoAssignments(runtimeState),
+    answeringTeamId,
+    opposingTeamId,
+    participants: context.eligibleParticipants ?? [],
+    now: context.now ?? new Date(),
+  });
+  const advanced = withRyoAssignments(
+    { ...released, phase: 'collecting' },
+    opened.state,
+  );
+  // Fair-start for an audio item: the clip starts buffering only once the
+  // screen has it, so the item is held until its surfaces acknowledge. A text
+  // item has everything in the snapshot that opens it and opens at once.
+  const awaitingAudio = ryoItemHasAudio(advanced, nextIndex);
+  return {
+    runtimeState: advanced,
+    roundState: {
+      phase: 'collecting',
+      itemIndex: nextIndex,
+      answeringTeamId,
+      opposingTeamId,
+      answererParticipantId: opened.answererParticipantId,
+      deciderParticipantId: opened.deciderParticipantId,
+    },
+    eventType: 'ryo-item-advanced',
+    eventPayload: { itemIndex: nextIndex },
+    effects: [],
+    prepareNextPresentation: awaitingAudio,
+    nextInteraction: {
+      activeTeamId: answeringTeamId,
+      activeParticipantId: opened.answererParticipantId,
+      awaitingPresentationActivation: awaitingAudio,
+      input: {
+        itemJson: JSON.stringify({ ...items[nextIndex], itemIndex: nextIndex }),
+        opposingTeamId,
+        answererParticipantId: opened.answererParticipantId,
+        deciderParticipantId: opened.deciderParticipantId,
+      },
+    },
+  };
+}
+
 export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: RYO_MODE_KEY,
   version: 1,
@@ -415,9 +555,16 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       return undefined;
     }
   },
-  // No `deadline` declaration on purpose: "اقرأ خصمك" puts its clock on the
-  // interaction prompt (`RYO_TIMER_SECONDS`), and every interaction deadline is
-  // enforced by the reducer without being declared.
+  // The answering window lives on the interaction prompt (`RYO_TIMER_SECONDS`)
+  // and is enforced without being declared. What is declared is the *reveal*
+  // hold between items: while the runtime sits in `between_items` its
+  // `deadlineAt` is the moment play moves on by itself. Outside that phase the
+  // field is absent, so the interaction's own deadline is the one armed.
+  deadline: {
+    source: 'runtime-state',
+    commandType: 'advance-ryo-item',
+    activePhases: [RYO_REVEAL_PHASE],
+  },
   createInitialRuntimeState: (context) =>
     validateRuntime(context.initialState ?? {}),
   createInitialRoundState(context) {
@@ -436,35 +583,43 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   validateRuntimeState: validateRuntime,
   validateRoundState: validateRound,
   /**
-   * One mode command, and only one.
+   * Two mode commands.
    *
    * Answers and decisions are *interaction submissions*, not mode commands —
    * they are collected blind and resolved together. Replay is neither: it
    * changes nothing that is scored, so putting it on the mode-command path
-   * keeps the submission set exactly as it was.
+   * keeps the submission set exactly as it was. Advancing past a reveal is the
+   * host's (or, when the hold ends, the scheduler's under the host's identity).
    */
   command: (type) =>
-    type === 'request-ryo-replay'
+    type === 'advance-ryo-item'
       ? {
           type,
-          authorization: 'controller-or-connected-player',
+          authorization: 'controller',
           allowedRoundStatuses: ['active'],
-          validatePayload: (payload) => {
-            const value = payload as { itemIndex?: unknown };
-            if (
-              typeof value?.itemIndex !== 'number' ||
-              !Number.isInteger(value.itemIndex) ||
-              value.itemIndex < 0
-            ) {
-              throw new LiveSessionDomainError(
-                'INVALID_GAMEPLAY_COMMAND',
-                'A replay request must name the item it is replaying',
-              );
-            }
-            return { itemIndex: value.itemIndex };
-          },
+          validatePayload: () => ({}),
         }
-      : undefined,
+      : type === 'request-ryo-replay'
+        ? {
+            type,
+            authorization: 'controller-or-connected-player',
+            allowedRoundStatuses: ['active'],
+            validatePayload: (payload) => {
+              const value = payload as { itemIndex?: unknown };
+              if (
+                typeof value?.itemIndex !== 'number' ||
+                !Number.isInteger(value.itemIndex) ||
+                value.itemIndex < 0
+              ) {
+                throw new LiveSessionDomainError(
+                  'INVALID_GAMEPLAY_COMMAND',
+                  'A replay request must name the item it is replaying',
+                );
+              }
+              return { itemIndex: value.itemIndex };
+            },
+          }
+        : undefined,
   /**
    * Authorise one replay of the current clip.
    *
@@ -474,6 +629,9 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
    * shared screen, not a lifecycle event.
    */
   handleCommand(context, command) {
+    if (command.type === RYO_ADVANCE_COMMAND) {
+      return advanceRyoPastReveal(context, command);
+    }
     if (command.type !== 'request-ryo-replay') {
       throw new LiveSessionDomainError(
         'MODE_COMMAND_UNAVAILABLE',
@@ -602,6 +760,12 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       currentItemIndex: valid.currentItemIndex ?? 0,
       startingTeamId: valid.startingTeamId,
       phase: valid.phase ?? 'intro',
+      // When a held reveal moves on by itself, so the host's «التالي» can
+      // show how long is left. Present only while the reveal is held.
+      ...(valid.phase === RYO_REVEAL_PHASE &&
+      typeof valid.deadlineAt === 'string'
+        ? { revealEndsAt: valid.deadlineAt }
+        : {}),
       scoreEventsJson: valid.scoreEventsJson ?? '[]',
       resultsJson: valid.resultsJson ?? '[]',
       // The cooldown the server actually enforces, published so a client can

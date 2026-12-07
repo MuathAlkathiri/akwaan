@@ -1,6 +1,7 @@
 import request from 'supertest';
 import { INestApplication } from '@nestjs/common';
 import { Connection } from 'mongoose';
+import { advancePastRyoReveal } from '../helpers/ryo-reveal';
 import { createIntegrationTestApp } from '../helpers/test-app';
 import {
   connectTestDatabase,
@@ -419,6 +420,8 @@ describe('Unified Match preflight integration', () => {
         afterAnswer.activeRound!.interaction!.revision,
       payload: { kind: 'decision', decision: 'trust' },
     });
+    // The item now holds its reveal; the host moves on, as at a real table.
+    await advancePastRyoReveal(app, sessionId, controllerId, sessionRevision);
   };
 
   it('prepares without starting anything, then launches only once phones are ready', async () => {

@@ -161,10 +161,10 @@ describe("the read-your-opponent choice terminology", () => {
     render(<RyoGameplayPanel runtime={ryoRuntime({ role: "opposing" })} />);
     const controls = screen.getByTestId("ryo-decision-controls");
     expect(
-      within(controls).getByText("ما أظنهم يعرفون الجواب. غلطوا +1 · عرفوا −1."),
+      within(controls).getByText("ما أظنهم يعرفون. غلطوا: +1 لكم · عرفوا: −1 عليكم و+1 لهم."),
     ).toBeTruthy();
     expect(
-      within(controls).getByText("أكيد يعرفون الجواب. عرفوا +1 · غلطوا −1."),
+      within(controls).getByText("أكيد يعرفون. عرفوا: +1 لكم · غلطوا: −1 عليكم."),
     ).toBeTruthy();
     // The description sits inside the same button as its title.
     const trustButton = controls.querySelector('[data-decision="trust"]');
