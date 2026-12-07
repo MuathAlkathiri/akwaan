@@ -1,5 +1,6 @@
 import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import sharp from 'sharp';
 import {
   ImageEditInput,
   ImageEditingProvider,
@@ -106,6 +107,54 @@ function sniffImageMimetype(bytes: Buffer, fallback = 'image/png'): string {
 
 const isFalMaskInpaintModel = (model: string): boolean =>
   /\/fill|inpaint/i.test(model);
+
+/** Ratios fal nano-banana/edit accepts besides 'auto'. */
+const FAL_EDIT_ASPECT_RATIOS = [
+  '21:9',
+  '16:9',
+  '3:2',
+  '4:3',
+  '5:4',
+  '1:1',
+  '4:5',
+  '3:4',
+  '2:3',
+  '9:16',
+] as const;
+
+/**
+ * The supported ratio closest to the photo's own shape. With 'auto' the
+ * model sometimes returns 4:3 for a 1.85 photo, and the pixel lock then
+ * refuses the result for changing the frame.
+ */
+export function nearestFalAspectRatio(width: number, height: number): string {
+  if (!(width > 0) || !(height > 0)) return 'auto';
+  const target = Math.log(width / height);
+  let best = 'auto';
+  let bestDistance = Number.POSITIVE_INFINITY;
+  for (const ratio of FAL_EDIT_ASPECT_RATIOS) {
+    const [w, h] = ratio.split(':').map(Number);
+    const distance = Math.abs(Math.log(w / h) - target);
+    if (distance < bestDistance) {
+      best = ratio;
+      bestDistance = distance;
+    }
+  }
+  return best;
+}
+
+async function readFalAspectRatio(bytes: Buffer): Promise<string> {
+  try {
+    const meta = await sharp(bytes).metadata();
+    // EXIF orientations 5-8 swap width and height.
+    const swapped = (meta.orientation ?? 1) >= 5;
+    const width = swapped ? meta.height : meta.width;
+    const height = swapped ? meta.width : meta.height;
+    return nearestFalAspectRatio(width ?? 0, height ?? 0);
+  } catch {
+    return 'auto';
+  }
+}
 
 function buildFalInstructionEditPrompt(params: {
   editedRegion: string;
@@ -227,6 +276,10 @@ export class CloudImageEditingProvider implements ImageEditingProvider {
       originalDataUri,
       maskDataUri,
       referenceDataUri,
+      aspectRatio:
+        typedProvider === 'fal'
+          ? await readFalAspectRatio(input.originalImageBytes)
+          : 'auto',
     });
 
     const timeoutMs = this.getTimeoutMs();
@@ -493,6 +546,7 @@ export class CloudImageEditingProvider implements ImageEditingProvider {
       originalDataUri: string;
       maskDataUri: string;
       referenceDataUri?: string;
+      aspectRatio: string;
     },
   ): Record<string, unknown> {
     if (provider === 'openrouter') {
@@ -556,7 +610,7 @@ export class CloudImageEditingProvider implements ImageEditingProvider {
           : [params.originalDataUri],
         num_images: 1,
         output_format: 'png',
-        aspect_ratio: 'auto',
+        aspect_ratio: params.aspectRatio,
         limit_generations: true,
       };
     }

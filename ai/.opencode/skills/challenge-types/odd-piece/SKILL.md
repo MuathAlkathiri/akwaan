@@ -164,7 +164,7 @@ never from obscurity:
   from design detail by someone who knows the cars, not a coin flip.
 
 Vary the part across a Challenge's three puzzles: three grilles in a row is a
-drill, not a game. Exterior and interior photographs are both valid.
+drill, not a game. Use exterior photographs only (see below).
 
 ## Content Safety Rules
 
@@ -188,9 +188,10 @@ photograph with the intruder's design, so the set is judged against the car's
 own wheel design, never by comparing one wheel with its siblings. Judge a
 wheel-rim item as a single, valid part like a grille or a headlight pair.
 
-**Interior: the steering wheel only.** Centre screens and gear selectors are
-paused: a screen swap shows up as different screen content rather than a
-different part, and a gear selector is usually small or hidden by the seats.
+**Exterior only.** Cabin swaps are paused: steering wheels, centre screens
+and gear selectors all came back as the same part with the badge removed, or
+as different screen content rather than a different part. An interior item is
+not valid until the edit model improves.
 
 **Visual fairness — the core rule of this mechanic.** The changed part must be
 findable by *automotive knowledge alone*. It must never be findable by:

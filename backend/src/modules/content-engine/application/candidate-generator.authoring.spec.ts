@@ -985,7 +985,7 @@ describe('buildPrompt', () => {
       // composed, and the model is never called. The version exists only so
       // the request hash changes when the composition does.
       top_5: 'top5-v1',
-      odd_piece: 'odd-piece-v4',
+      odd_piece: 'odd-piece-v5',
     });
     expect(RYO_CANDIDATE_SCHEMA).toBeDefined();
     expect(CLOSEST_CANDIDATE_SCHEMA).toBeDefined();
@@ -2002,7 +2002,7 @@ describe('odd-piece fixed wording and car-only claims', () => {
     );
     expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/factualClaims: return an empty array/);
     expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/Prefer exterior views/);
-    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/Do not use infotainment-screen or gear-selector/);
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/Exterior only: never use viewType interior-cockpit/);
   });
 
   it('always sets draft.prompt.ar from the fixed pool and ignores any model-provided prompt', () => {
