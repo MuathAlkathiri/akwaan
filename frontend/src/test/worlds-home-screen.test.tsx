@@ -220,17 +220,15 @@ describe("home is a dashboard of Worlds", () => {
     const captions = screen.getAllByTestId("world-caption");
     expect(captions).toHaveLength(4);
     for (const caption of captions) {
-      expect(caption.children).toHaveLength(3);
+      // Two rows only: the name and the challenge pill. No Scope slots.
+      expect(caption.children).toHaveLength(2);
       // The name: one line, never wrapped, never cut with an ellipsis.
       expect(caption.children[0]).toHaveClass("h-[1lh]");
       expect(within(caption).getByTestId("world-name").firstElementChild).toHaveClass(
         "whitespace-nowrap",
       );
       expect(caption.children[1]).toHaveClass("min-h-[1.625rem]");
-      // Four Scope slots, all empty before the World is chosen.
-      const slots = within(caption).getAllByRole("listitem");
-      expect(slots).toHaveLength(4);
-      expect(slots.every((slot) => slot.dataset.filled === "false")).toBe(true);
+      expect(within(caption).queryAllByRole("listitem")).toHaveLength(0);
     }
   });
 
@@ -321,25 +319,14 @@ describe("home is a dashboard of Worlds", () => {
     expect(
       within(screen.getByRole("button", { name: "كرة القدم" })).getByText("1"),
     ).toBeInTheDocument();
-    // The four picks become four stickers, in pick order, every name whole.
-    const card = screen.getByRole("button", { name: "كرة القدم" }).parentElement!;
-    const slots = within(within(card).getByTestId("world-scope-chips")).getAllByRole(
-      "listitem",
+    // The picks ride the World's pill in the selection bar, as one quiet
+    // line in pick order, and nowhere under the globe.
+    const bar = screen.getByTestId("world-selection-sidebar");
+    expect(within(bar).getByTestId("selected-scope-names")).toHaveTextContent(
+      "نطاق 1 · نطاق 2 · نطاق 3 · نطاق 4",
     );
-    expect(slots.map((slot) => slot.textContent)).toEqual([
-      "نطاق 1",
-      "نطاق 2",
-      "نطاق 3",
-      "نطاق 4",
-    ]);
-    expect(slots.every((slot) => slot.dataset.filled === "true")).toBe(true);
-    // A World not chosen keeps its four empty slots, so the row stays even.
-    const other = screen.getByRole("button", { name: "أنمي" }).parentElement!;
-    expect(
-      within(within(other).getByTestId("world-scope-chips"))
-        .getAllByRole("listitem")
-        .every((slot) => slot.dataset.filled === "false"),
-    ).toBe(true);
+    expect(within(bar).getAllByTestId("selected-scope-names")).toHaveLength(1);
+    expect(screen.queryByTestId("world-scope-chips")).toBeNull();
     expect(mocks.push).not.toHaveBeenCalled();
   });
 
