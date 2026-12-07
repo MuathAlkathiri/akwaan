@@ -7,10 +7,11 @@ import {
   PartSegmentationResult,
   sanitizeProviderErrorText,
 } from '../domain/media-acquisition.ports';
+import { FalQueueError, runFalQueueRequest } from './fal-queue.client';
 
 const DEFAULT_SEGMENTATION_MODEL = 'grounded-sam-2';
 const DEFAULT_SEGMENTATION_PROVIDER = 'fal';
-const DEFAULT_SEGMENTATION_TIMEOUT_MS = 45_000;
+const DEFAULT_SEGMENTATION_TIMEOUT_MS = 180_000;
 
 const PNG_MAGIC_4 = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
 
@@ -67,6 +68,7 @@ export class CloudPartSegmentationProvider
   constructor(
     private readonly config: ConfigService,
     private readonly fetchFn: typeof fetch = fetch,
+    private readonly options: { pollIntervalMs?: number } = {},
   ) {}
 
   get providerName(): string {
@@ -89,6 +91,19 @@ export class CloudPartSegmentationProvider
     return Number.isFinite(parsed) && parsed > 0
       ? parsed
       : DEFAULT_SEGMENTATION_TIMEOUT_MS;
+  }
+
+  private getPollIntervalMs(): number | undefined {
+    if (
+      this.options.pollIntervalMs !== undefined &&
+      Number.isFinite(this.options.pollIntervalMs) &&
+      this.options.pollIntervalMs >= 0
+    ) {
+      return this.options.pollIntervalMs;
+    }
+    const raw = this.config.get<string>('ENGINE_FAL_QUEUE_POLL_INTERVAL_MS');
+    const parsed = raw !== undefined ? Number(raw) : NaN;
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : undefined;
   }
 
   async segmentPart(
@@ -127,81 +142,31 @@ export class CloudPartSegmentationProvider
     const provider = this.providerName;
     const model = this.modelName;
     const timeoutMs = this.getTimeoutMs();
-
-    const authHeader =
-      provider.toLowerCase() === 'fal' ? `Key ${apiKey}` : `Bearer ${apiKey}`;
-
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-
-    let response: Response;
-    try {
-      response = await this.fetchFn(apiUrl, {
-        method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-          authorization: authHeader,
-        },
-        body: JSON.stringify({
-          image_url: dataUri,
-          prompt: partPrompt,
-          model,
-        }),
-        signal: controller.signal,
-      });
-    } catch (error) {
-      const isAbort =
-        error instanceof Error &&
-        (error.name === 'AbortError' ||
-          error.message.toLowerCase().includes('abort'));
-      const sanitizedReason = sanitizeProviderErrorText(
-        error instanceof Error ? error.message : String(error),
-        { maxLen: 300, secrets: [apiKey] },
-      );
-      this.logger.warn({
-        event: 'engine_segmentation_request_failed',
-        provider,
-        model,
-        isAbort,
-        reason: sanitizedReason,
-      });
-      throw new MediaProviderError(
-        isAbort ? 'SEGMENTATION_TIMEOUT' : 'SEGMENTATION_NETWORK_ERROR',
-        `Segmentation request failed: ${sanitizedReason}`,
-        error,
-      );
-    } finally {
-      clearTimeout(timer);
-    }
-
-    if (!response.ok) {
-      const body = await response.text().catch(() => '');
-      const sanitizedBody = sanitizeProviderErrorText(body, {
-        maxLen: 300,
-        secrets: [apiKey],
-      });
-      this.logger.warn({
-        event: 'engine_segmentation_http_error',
-        provider,
-        model,
-        status: response.status,
-        body: sanitizedBody,
-      });
-      throw new MediaProviderError(
-        'SEGMENTATION_HTTP_ERROR',
-        `Segmentation provider responded ${response.status}: ${sanitizedBody}`,
-      );
-    }
+    const requestBody = {
+      image_url: dataUri,
+      prompt: partPrompt,
+      model,
+    };
 
     let payload: SegmentationResponsePayload;
-    try {
-      payload = (await response.json()) as SegmentationResponsePayload;
-    } catch (error) {
-      throw new MediaProviderError(
-        'SEGMENTATION_INVALID_RESPONSE',
-        'Segmentation provider returned invalid JSON',
-        error,
-      );
+    if (provider.toLowerCase() === 'fal') {
+      payload = await this.segmentViaFalQueue({
+        apiUrl,
+        apiKey,
+        provider,
+        model,
+        timeoutMs,
+        requestBody,
+      });
+    } else {
+      payload = await this.segmentSync({
+        apiUrl,
+        apiKey,
+        provider,
+        model,
+        timeoutMs,
+        requestBody,
+      });
     }
 
     const extracted = this.extractMaskSource(payload);
@@ -254,6 +219,196 @@ export class CloudPartSegmentationProvider
       provider,
       model,
     };
+  }
+
+  private async segmentViaFalQueue(params: {
+    apiUrl: string;
+    apiKey: string;
+    provider: string;
+    model: string;
+    timeoutMs: number;
+    requestBody: Record<string, unknown>;
+  }): Promise<SegmentationResponsePayload> {
+    try {
+      const { payload } = await runFalQueueRequest<SegmentationResponsePayload>(
+        {
+          apiUrl: params.apiUrl,
+          apiKey: params.apiKey,
+          body: params.requestBody,
+          timeoutMs: params.timeoutMs,
+          pollIntervalMs: this.getPollIntervalMs(),
+          fetchFn: this.fetchFn,
+        },
+      );
+      return payload;
+    } catch (error) {
+      if (!(error instanceof FalQueueError)) throw error;
+      const { stage, requestId, lastStatus, httpStatus, sanitizedBody, errorType, sanitizedError, cause } =
+        error.details;
+      const requestTag = requestId ? ` (request_id=${requestId})` : '';
+
+      if (error.kind === 'HTTP_ERROR') {
+        this.logger.warn({
+          event: 'engine_segmentation_http_error',
+          provider: params.provider,
+          model: params.model,
+          stage,
+          ...(requestId ? { request_id: requestId } : {}),
+          status: httpStatus,
+          body: sanitizedBody ?? '',
+        });
+        throw new MediaProviderError(
+          'SEGMENTATION_HTTP_ERROR',
+          `Segmentation provider responded ${httpStatus}${requestTag}: ${sanitizedBody ?? ''}`,
+          error,
+        );
+      }
+
+      if (error.kind === 'FAILED') {
+        this.logger.warn({
+          event: 'engine_segmentation_failed',
+          provider: params.provider,
+          model: params.model,
+          stage,
+          ...(requestId ? { request_id: requestId } : {}),
+          ...(errorType ? { error_type: errorType } : {}),
+          error: sanitizedError ?? '',
+        });
+        throw new MediaProviderError(
+          'SEGMENTATION_FAILED',
+          `Segmentation failed${requestTag}: ${sanitizedError ?? ''}`,
+          error,
+        );
+      }
+
+      if (error.kind === 'TIMEOUT') {
+        const message = `Segmentation timed out after ${params.timeoutMs}ms (request_id=${requestId ?? 'none'}, last_status=${lastStatus ?? 'unknown'})`;
+        this.logger.warn({
+          event: 'engine_segmentation_request_failed',
+          provider: params.provider,
+          model: params.model,
+          stage,
+          isAbort: true,
+          ...(requestId ? { request_id: requestId } : {}),
+          ...(lastStatus ? { last_status: lastStatus } : {}),
+          reason: message,
+        });
+        throw new MediaProviderError(
+          'SEGMENTATION_TIMEOUT',
+          message,
+          cause ?? error,
+        );
+      }
+
+      if (error.kind === 'INVALID_RESPONSE') {
+        this.logger.warn({
+          event: 'engine_segmentation_invalid_response',
+          provider: params.provider,
+          model: params.model,
+          stage,
+          ...(requestId ? { request_id: requestId } : {}),
+          reason: error.message,
+        });
+        throw new MediaProviderError(
+          'SEGMENTATION_INVALID_RESPONSE',
+          `Segmentation provider returned invalid JSON${requestTag}`,
+          cause ?? error,
+        );
+      }
+
+      this.logger.warn({
+        event: 'engine_segmentation_request_failed',
+        provider: params.provider,
+        model: params.model,
+        stage,
+        isAbort: false,
+        ...(requestId ? { request_id: requestId } : {}),
+        ...(lastStatus ? { last_status: lastStatus } : {}),
+        reason: error.message,
+      });
+      throw new MediaProviderError(
+        'SEGMENTATION_NETWORK_ERROR',
+        `Segmentation request failed${requestTag}: ${error.message}`,
+        cause ?? error,
+      );
+    }
+  }
+
+  private async segmentSync(params: {
+    apiUrl: string;
+    apiKey: string;
+    provider: string;
+    model: string;
+    timeoutMs: number;
+    requestBody: Record<string, unknown>;
+  }): Promise<SegmentationResponsePayload> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), params.timeoutMs);
+
+    let response: Response;
+    try {
+      response = await this.fetchFn(params.apiUrl, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          authorization: `Bearer ${params.apiKey}`,
+        },
+        body: JSON.stringify(params.requestBody),
+        signal: controller.signal,
+      });
+    } catch (error) {
+      const isAbort =
+        error instanceof Error &&
+        (error.name === 'AbortError' ||
+          error.message.toLowerCase().includes('abort'));
+      const sanitizedReason = sanitizeProviderErrorText(
+        error instanceof Error ? error.message : String(error),
+        { maxLen: 300, secrets: [params.apiKey] },
+      );
+      this.logger.warn({
+        event: 'engine_segmentation_request_failed',
+        provider: params.provider,
+        model: params.model,
+        isAbort,
+        reason: sanitizedReason,
+      });
+      throw new MediaProviderError(
+        isAbort ? 'SEGMENTATION_TIMEOUT' : 'SEGMENTATION_NETWORK_ERROR',
+        `Segmentation request failed: ${sanitizedReason}`,
+        error,
+      );
+    } finally {
+      clearTimeout(timer);
+    }
+
+    if (!response.ok) {
+      const body = await response.text().catch(() => '');
+      const sanitizedBody = sanitizeProviderErrorText(body, {
+        maxLen: 300,
+        secrets: [params.apiKey],
+      });
+      this.logger.warn({
+        event: 'engine_segmentation_http_error',
+        provider: params.provider,
+        model: params.model,
+        status: response.status,
+        body: sanitizedBody,
+      });
+      throw new MediaProviderError(
+        'SEGMENTATION_HTTP_ERROR',
+        `Segmentation provider responded ${response.status}: ${sanitizedBody}`,
+      );
+    }
+
+    try {
+      return (await response.json()) as SegmentationResponsePayload;
+    } catch (error) {
+      throw new MediaProviderError(
+        'SEGMENTATION_INVALID_RESPONSE',
+        'Segmentation provider returned invalid JSON',
+        error,
+      );
+    }
   }
 
   private extractMaskSource(payload: SegmentationResponsePayload): {

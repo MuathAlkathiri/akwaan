@@ -145,16 +145,52 @@ describe('CloudImageEditingProvider', () => {
     expect(result.requestId).toBe('gen-edit-inline');
   });
 
-  it('supports Fal-style { images: [{ url }] } and { image: { url } } responses via download', async () => {
+  it('supports Fal queue (submit -> IN_QUEUE -> IN_PROGRESS -> COMPLETED -> result) and downloads edited image', async () => {
+    const queueSubmitUrl = 'https://queue.fal.run/fal-ai/flux-pro/v1/fill';
+    const queueStatusUrl =
+      'https://queue.fal.run/fal-ai/flux-pro/v1/fill/requests/fal-req-77/status';
+    const queueResponseUrl =
+      'https://queue.fal.run/fal-ai/flux-pro/v1/fill/requests/fal-req-77';
+    const queueCancelUrl =
+      'https://queue.fal.run/fal-ai/flux-pro/v1/fill/requests/fal-req-77/cancel';
+
     let capturedHeaders: Record<string, string> | undefined;
+    let pollStep = 0;
+
     const fetchFn = jest.fn(async (url: string, init?: RequestInit) => {
-      if (url === 'https://fal.run/fal-ai/flux-pro/v1/fill') {
+      if (url === queueSubmitUrl) {
         capturedHeaders = init?.headers as Record<string, string>;
         return {
           ok: true,
           status: 200,
           json: async () => ({
+            status: 'IN_QUEUE',
             request_id: 'fal-req-77',
+            status_url: queueStatusUrl,
+            response_url: queueResponseUrl,
+            cancel_url: queueCancelUrl,
+          }),
+        } as unknown as Response;
+      }
+      if (url === queueStatusUrl) {
+        pollStep += 1;
+        const status =
+          pollStep === 1
+            ? 'IN_QUEUE'
+            : pollStep === 2
+              ? 'IN_PROGRESS'
+              : 'COMPLETED';
+        return {
+          ok: true,
+          status: status === 'COMPLETED' ? 200 : 202,
+          json: async () => ({ status, request_id: 'fal-req-77' }),
+        } as unknown as Response;
+      }
+      if (url === queueResponseUrl) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
             images: [
               {
                 url: 'https://cdn.fal.media/edited/result.png',
@@ -186,6 +222,7 @@ describe('CloudImageEditingProvider', () => {
         ENGINE_IMAGE_EDIT_MODEL: 'fal-ai/flux-pro/v1/fill',
       }),
       fetchFn,
+      { pollIntervalMs: 0 },
     );
 
     const result = await provider.editImage(baseInput);
@@ -194,6 +231,166 @@ describe('CloudImageEditingProvider', () => {
     expect(result.mimetype).toBe('image/png');
     expect(result.provider).toBe('fal');
     expect(result.requestId).toBe('fal-req-77');
+    // submit + 3 status polls + result + CDN image download
+    expect(fetchFn).toHaveBeenCalledTimes(6);
+  });
+
+  it('throws IMAGE_EDIT_FAILED with sanitized error and logs request_id when fal queue COMPLETED carries error', async () => {
+    const warnSpy = jest
+      .spyOn(Logger.prototype, 'warn')
+      .mockImplementation(() => undefined);
+    try {
+      const queueSubmitUrl = 'https://queue.fal.run/fal-ai/flux-pro/v1/fill';
+      const queueStatusUrl =
+        'https://queue.fal.run/fal-ai/flux-pro/v1/fill/requests/fal-err-88/status';
+      const queueResponseUrl =
+        'https://queue.fal.run/fal-ai/flux-pro/v1/fill/requests/fal-err-88';
+      const queueCancelUrl =
+        'https://queue.fal.run/fal-ai/flux-pro/v1/fill/requests/fal-err-88/cancel';
+
+      const fetchFn = jest.fn(async (url: string) => {
+        if (url === queueSubmitUrl) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              status: 'IN_QUEUE',
+              request_id: 'fal-err-88',
+              status_url: queueStatusUrl,
+              response_url: queueResponseUrl,
+              cancel_url: queueCancelUrl,
+            }),
+          } as unknown as Response;
+        }
+        if (url === queueStatusUrl) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              status: 'COMPLETED',
+              request_id: 'fal-err-88',
+              error_type: 'content_policy_violation',
+              error: 'Rejected input containing edit-secret-key-xyz',
+            }),
+          } as unknown as Response;
+        }
+        throw new Error(`Unexpected URL: ${url}`);
+      }) as unknown as typeof fetch;
+
+      const provider = new CloudImageEditingProvider(
+        makeConfig({
+          ENGINE_IMAGE_EDIT_PROVIDER: 'fal',
+          ENGINE_IMAGE_EDIT_API_URL: 'https://fal.run/fal-ai/flux-pro/v1/fill',
+          ENGINE_IMAGE_EDIT_MODEL: 'fal-ai/flux-pro/v1/fill',
+        }),
+        fetchFn,
+        { pollIntervalMs: 0 },
+      );
+
+      let thrown: MediaProviderError | undefined;
+      try {
+        await provider.editImage(baseInput);
+      } catch (err) {
+        thrown = err as MediaProviderError;
+      }
+
+      expect(thrown).toBeInstanceOf(MediaProviderError);
+      expect(thrown?.code).toBe('IMAGE_EDIT_FAILED');
+      expect(thrown?.message).toContain('fal-err-88');
+      expect(thrown?.message).toContain('content_policy_violation:');
+      expect(thrown?.message).not.toContain('edit-secret-key-xyz');
+      expect(warnSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          event: 'engine_image_edit_failed',
+          provider: 'fal',
+          model: 'fal-ai/flux-pro/v1/fill',
+          request_id: 'fal-err-88',
+          error_type: 'content_policy_violation',
+        }),
+      );
+    } finally {
+      warnSpy.mockRestore();
+    }
+  });
+
+  it('cancels via PUT cancel_url and throws IMAGE_EDIT_TIMEOUT with request_id and last status on fal queue timeout', async () => {
+    const warnSpy = jest
+      .spyOn(Logger.prototype, 'warn')
+      .mockImplementation(() => undefined);
+    try {
+      const queueSubmitUrl = 'https://queue.fal.run/fal-ai/flux-pro/v1/fill';
+      const queueStatusUrl =
+        'https://queue.fal.run/fal-ai/flux-pro/v1/fill/requests/fal-to-55/status';
+      const queueResponseUrl =
+        'https://queue.fal.run/fal-ai/flux-pro/v1/fill/requests/fal-to-55';
+      const queueCancelUrl =
+        'https://queue.fal.run/fal-ai/flux-pro/v1/fill/requests/fal-to-55/cancel';
+
+      let cancelCalled = false;
+      const fetchFn = jest.fn(async (url: string, init?: RequestInit) => {
+        if (url === queueSubmitUrl) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              status: 'IN_QUEUE',
+              request_id: 'fal-to-55',
+              status_url: queueStatusUrl,
+              response_url: queueResponseUrl,
+              cancel_url: queueCancelUrl,
+            }),
+          } as unknown as Response;
+        }
+        if (url === queueStatusUrl) {
+          return {
+            ok: true,
+            status: 202,
+            json: async () => ({
+              status: 'IN_PROGRESS',
+              request_id: 'fal-to-55',
+            }),
+          } as unknown as Response;
+        }
+        if (url === queueCancelUrl && init?.method === 'PUT') {
+          cancelCalled = true;
+          return { ok: true, status: 200 } as unknown as Response;
+        }
+        throw new Error(`Unexpected URL: ${url}`);
+      }) as unknown as typeof fetch;
+
+      const provider = new CloudImageEditingProvider(
+        makeConfig({
+          ENGINE_IMAGE_EDIT_PROVIDER: 'fal',
+          ENGINE_IMAGE_EDIT_API_URL: 'https://fal.run/fal-ai/flux-pro/v1/fill',
+          ENGINE_IMAGE_EDIT_MODEL: 'fal-ai/flux-pro/v1/fill',
+          ENGINE_IMAGE_EDIT_TIMEOUT_MS: '30',
+        }),
+        fetchFn,
+        { pollIntervalMs: 5 },
+      );
+
+      let thrown: MediaProviderError | undefined;
+      try {
+        await provider.editImage(baseInput);
+      } catch (err) {
+        thrown = err as MediaProviderError;
+      }
+
+      expect(cancelCalled).toBe(true);
+      expect(thrown).toBeInstanceOf(MediaProviderError);
+      expect(thrown?.code).toBe('IMAGE_EDIT_TIMEOUT');
+      expect(thrown?.message).toContain('fal-to-55');
+      expect(thrown?.message).toMatch(/IN_QUEUE|IN_PROGRESS/);
+      expect(warnSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          event: 'engine_image_edit_request_failed',
+          isAbort: true,
+          request_id: 'fal-to-55',
+        }),
+      );
+    } finally {
+      warnSpy.mockRestore();
+    }
   });
 
   it('supports direct { imageBase64, mimetype } response for custom provider', async () => {

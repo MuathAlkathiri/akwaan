@@ -7,9 +7,10 @@ import {
   MediaProviderError,
   sanitizeProviderErrorText,
 } from '../domain/media-acquisition.ports';
+import { FalQueueError, runFalQueueRequest } from './fal-queue.client';
 
 const DEFAULT_EDIT_PROVIDER = 'openrouter';
-const DEFAULT_EDIT_TIMEOUT_MS = 90_000;
+const DEFAULT_EDIT_TIMEOUT_MS = 240_000;
 const SUPPORTED_EDIT_PROVIDERS = new Set(['openrouter', 'fal', 'custom']);
 
 type SupportedEditProvider = 'openrouter' | 'fal' | 'custom';
@@ -109,6 +110,7 @@ export class CloudImageEditingProvider implements ImageEditingProvider {
   constructor(
     private readonly config: ConfigService,
     private readonly fetchFn: typeof fetch = fetch,
+    private readonly options: { pollIntervalMs?: number } = {},
   ) {}
 
   get providerName(): string {
@@ -132,6 +134,19 @@ export class CloudImageEditingProvider implements ImageEditingProvider {
     return Number.isFinite(parsed) && parsed > 0
       ? parsed
       : DEFAULT_EDIT_TIMEOUT_MS;
+  }
+
+  private getPollIntervalMs(): number | undefined {
+    if (
+      this.options.pollIntervalMs !== undefined &&
+      Number.isFinite(this.options.pollIntervalMs) &&
+      this.options.pollIntervalMs >= 0
+    ) {
+      return this.options.pollIntervalMs;
+    }
+    const raw = this.config.get<string>('ENGINE_FAL_QUEUE_POLL_INTERVAL_MS');
+    const parsed = raw !== undefined ? Number(raw) : NaN;
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : undefined;
   }
 
   async editImage(input: ImageEditInput): Promise<ImageEditResult> {
@@ -196,22 +211,194 @@ export class CloudImageEditingProvider implements ImageEditingProvider {
       referenceDataUri,
     });
 
-    const authHeader =
-      typedProvider === 'fal' ? `Key ${apiKey}` : `Bearer ${apiKey}`;
-
     const timeoutMs = this.getTimeoutMs();
+
+    let payload: ImageEditResponsePayload;
+    let requestId: string | undefined;
+    if (typedProvider === 'fal') {
+      const queued = await this.editViaFalQueue({
+        apiUrl,
+        apiKey,
+        provider: typedProvider,
+        model,
+        timeoutMs,
+        requestBody,
+      });
+      payload = queued.payload;
+      requestId =
+        payload.id ??
+        payload.request_id ??
+        payload.requestId ??
+        queued.requestId ??
+        undefined;
+    } else {
+      const sync = await this.editSync({
+        apiUrl,
+        apiKey,
+        provider: typedProvider,
+        model,
+        timeoutMs,
+        requestBody,
+      });
+      payload = sync.payload;
+      requestId = sync.requestId;
+    }
+
+    const extracted = await this.extractImageFromPayload(payload, timeoutMs);
+    if (!extracted || extracted.bytes.length === 0) {
+      throw new MediaProviderError(
+        'IMAGE_EDIT_EMPTY_RESPONSE',
+        'Image editing provider response contained no edited image',
+      );
+    }
+
+    return {
+      imageBytes: extracted.bytes,
+      mimetype: extracted.mimetype,
+      provider: typedProvider,
+      model,
+      ...(requestId ? { requestId } : {}),
+    };
+  }
+
+  private async editViaFalQueue(params: {
+    apiUrl: string;
+    apiKey: string;
+    provider: SupportedEditProvider;
+    model: string;
+    timeoutMs: number;
+    requestBody: Record<string, unknown>;
+  }): Promise<{ payload: ImageEditResponsePayload; requestId?: string }> {
+    try {
+      return await runFalQueueRequest<ImageEditResponsePayload>({
+        apiUrl: params.apiUrl,
+        apiKey: params.apiKey,
+        body: params.requestBody,
+        timeoutMs: params.timeoutMs,
+        pollIntervalMs: this.getPollIntervalMs(),
+        fetchFn: this.fetchFn,
+      });
+    } catch (error) {
+      if (!(error instanceof FalQueueError)) throw error;
+      const {
+        stage,
+        requestId,
+        lastStatus,
+        httpStatus,
+        sanitizedBody,
+        errorType,
+        sanitizedError,
+        cause,
+      } = error.details;
+      const requestTag = requestId ? ` (request_id=${requestId})` : '';
+
+      if (error.kind === 'HTTP_ERROR') {
+        this.logger.warn({
+          event: 'engine_image_edit_http_error',
+          provider: params.provider,
+          model: params.model,
+          stage,
+          ...(requestId ? { request_id: requestId } : {}),
+          status: httpStatus,
+          body: sanitizedBody ?? '',
+        });
+        throw new MediaProviderError(
+          'IMAGE_EDIT_HTTP_ERROR',
+          `Image editing provider responded ${httpStatus}${requestTag}: ${sanitizedBody ?? ''}`,
+          error,
+        );
+      }
+
+      if (error.kind === 'FAILED') {
+        this.logger.warn({
+          event: 'engine_image_edit_failed',
+          provider: params.provider,
+          model: params.model,
+          stage,
+          ...(requestId ? { request_id: requestId } : {}),
+          ...(errorType ? { error_type: errorType } : {}),
+          error: sanitizedError ?? '',
+        });
+        throw new MediaProviderError(
+          'IMAGE_EDIT_FAILED',
+          `Image editing failed${requestTag}: ${sanitizedError ?? ''}`,
+          error,
+        );
+      }
+
+      if (error.kind === 'TIMEOUT') {
+        const message = `Image editing timed out after ${params.timeoutMs}ms (request_id=${requestId ?? 'none'}, last_status=${lastStatus ?? 'unknown'})`;
+        this.logger.warn({
+          event: 'engine_image_edit_request_failed',
+          provider: params.provider,
+          model: params.model,
+          stage,
+          isAbort: true,
+          ...(requestId ? { request_id: requestId } : {}),
+          ...(lastStatus ? { last_status: lastStatus } : {}),
+          reason: message,
+        });
+        throw new MediaProviderError(
+          'IMAGE_EDIT_TIMEOUT',
+          message,
+          cause ?? error,
+        );
+      }
+
+      if (error.kind === 'INVALID_RESPONSE') {
+        this.logger.warn({
+          event: 'engine_image_edit_invalid_response',
+          provider: params.provider,
+          model: params.model,
+          stage,
+          ...(requestId ? { request_id: requestId } : {}),
+          reason: error.message,
+        });
+        throw new MediaProviderError(
+          'IMAGE_EDIT_INVALID_RESPONSE',
+          `Image editing provider returned invalid JSON${requestTag}`,
+          cause ?? error,
+        );
+      }
+
+      this.logger.warn({
+        event: 'engine_image_edit_request_failed',
+        provider: params.provider,
+        model: params.model,
+        stage,
+        isAbort: false,
+        ...(requestId ? { request_id: requestId } : {}),
+        ...(lastStatus ? { last_status: lastStatus } : {}),
+        reason: error.message,
+      });
+      throw new MediaProviderError(
+        'IMAGE_EDIT_NETWORK_ERROR',
+        `Image editing request failed${requestTag}: ${error.message}`,
+        cause ?? error,
+      );
+    }
+  }
+
+  private async editSync(params: {
+    apiUrl: string;
+    apiKey: string;
+    provider: SupportedEditProvider;
+    model: string;
+    timeoutMs: number;
+    requestBody: Record<string, unknown>;
+  }): Promise<{ payload: ImageEditResponsePayload; requestId?: string }> {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const timer = setTimeout(() => controller.abort(), params.timeoutMs);
 
     let response: Response;
     try {
-      response = await this.fetchFn(apiUrl, {
+      response = await this.fetchFn(params.apiUrl, {
         method: 'POST',
         headers: {
           'content-type': 'application/json',
-          authorization: authHeader,
+          authorization: `Bearer ${params.apiKey}`,
         },
-        body: JSON.stringify(requestBody),
+        body: JSON.stringify(params.requestBody),
         signal: controller.signal,
       });
     } catch (error) {
@@ -221,12 +408,12 @@ export class CloudImageEditingProvider implements ImageEditingProvider {
           error.message.toLowerCase().includes('abort'));
       const sanitizedReason = sanitizeProviderErrorText(
         error instanceof Error ? error.message : String(error),
-        { maxLen: 300, secrets: [apiKey] },
+        { maxLen: 300, secrets: [params.apiKey] },
       );
       this.logger.warn({
         event: 'engine_image_edit_request_failed',
-        provider: typedProvider,
-        model,
+        provider: params.provider,
+        model: params.model,
         isAbort,
         reason: sanitizedReason,
       });
@@ -243,12 +430,12 @@ export class CloudImageEditingProvider implements ImageEditingProvider {
       const body = await response.text().catch(() => '');
       const sanitizedBody = sanitizeProviderErrorText(body, {
         maxLen: 300,
-        secrets: [apiKey],
+        secrets: [params.apiKey],
       });
       this.logger.warn({
         event: 'engine_image_edit_http_error',
-        provider: typedProvider,
-        model,
+        provider: params.provider,
+        model: params.model,
         status: response.status,
         body: sanitizedBody,
       });
@@ -276,21 +463,7 @@ export class CloudImageEditingProvider implements ImageEditingProvider {
       response.headers?.get?.('x-request-id') ??
       undefined;
 
-    const extracted = await this.extractImageFromPayload(payload, timeoutMs);
-    if (!extracted || extracted.bytes.length === 0) {
-      throw new MediaProviderError(
-        'IMAGE_EDIT_EMPTY_RESPONSE',
-        'Image editing provider response contained no edited image',
-      );
-    }
-
-    return {
-      imageBytes: extracted.bytes,
-      mimetype: extracted.mimetype,
-      provider: typedProvider,
-      model,
-      ...(requestId ? { requestId } : {}),
-    };
+    return { payload, requestId };
   }
 
   private buildRequestBody(

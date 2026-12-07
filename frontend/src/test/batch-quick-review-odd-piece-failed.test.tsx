@@ -126,4 +126,46 @@ describe("BatchQuickReview — broken odd-piece cards", () => {
     expect(within(section).getByText(/1 للرفض/)).toBeInTheDocument();
     expect(within(section).getByText(/2 فشل تجهيز صورته/)).toBeInTheDocument();
   });
+
+  it("maps SEGMENTATION_FAILED and IMAGE_EDIT_FAILED to Arabic provider failure labels", () => {
+    const segFailed = makeOddPieceCandidate({
+      candidateId: "odd-seg-failed",
+      mediaPlan: [
+        {
+          slotKey: "modified-image",
+          purpose: "gameplay",
+          required: true,
+          status: "failed",
+          failureReason: "SEGMENTATION_FAILED",
+        },
+      ],
+    });
+    const editFailed = makeOddPieceCandidate({
+      candidateId: "odd-edit-failed",
+      mediaPlan: [
+        {
+          slotKey: "modified-image",
+          purpose: "gameplay",
+          required: true,
+          status: "failed",
+          failureReason: "IMAGE_EDIT_FAILED",
+        },
+      ],
+    });
+
+    render(
+      <BatchQuickReview
+        candidates={[segFailed, editFailed]}
+        onChanged={vi.fn()}
+        onOpenDetail={vi.fn()}
+      />,
+    );
+
+    expect(
+      within(screen.getByTestId("batch-card-odd-seg-failed")).getByTestId("batch-card-media-failed"),
+    ).toHaveTextContent("فشل تحديد القطعة عند المزوّد");
+    expect(
+      within(screen.getByTestId("batch-card-odd-edit-failed")).getByTestId("batch-card-media-failed"),
+    ).toHaveTextContent("فشل تعديل الصورة عند المزوّد");
+  });
 });

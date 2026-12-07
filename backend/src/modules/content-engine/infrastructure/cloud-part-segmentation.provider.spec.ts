@@ -33,6 +33,69 @@ const makeConfig = (overrides: Record<string, string | undefined> = {}) =>
     },
   }) as unknown as ConfigService;
 
+const QUEUE_SUBMIT_URL = 'https://queue.fal.run/fal-ai/grounded-sam-2';
+const QUEUE_STATUS_URL =
+  'https://queue.fal.run/fal-ai/grounded-sam-2/requests/seg-req-1/status';
+const QUEUE_RESPONSE_URL =
+  'https://queue.fal.run/fal-ai/grounded-sam-2/requests/seg-req-1';
+const QUEUE_CANCEL_URL =
+  'https://queue.fal.run/fal-ai/grounded-sam-2/requests/seg-req-1/cancel';
+
+function makeFalQueueFetch(
+  resultPayload: Record<string, unknown>,
+  options: {
+    statuses?: Array<Record<string, unknown>>;
+    extraRoutes?: (
+      url: string,
+      init?: RequestInit,
+    ) => Promise<Response> | undefined;
+    onSubmit?: (url: string, init?: RequestInit) => void;
+  } = {},
+): typeof fetch {
+  const statuses = options.statuses ?? [
+    { status: 'IN_QUEUE', request_id: 'seg-req-1' },
+    { status: 'IN_PROGRESS', request_id: 'seg-req-1' },
+    { status: 'COMPLETED', request_id: 'seg-req-1' },
+  ];
+  let statusIdx = 0;
+
+  return jest.fn(async (url: string, init?: RequestInit) => {
+    if (url === QUEUE_SUBMIT_URL) {
+      options.onSubmit?.(url, init);
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          status: 'IN_QUEUE',
+          request_id: 'seg-req-1',
+          status_url: QUEUE_STATUS_URL,
+          response_url: QUEUE_RESPONSE_URL,
+          cancel_url: QUEUE_CANCEL_URL,
+        }),
+      } as unknown as Response;
+    }
+    if (url === QUEUE_STATUS_URL) {
+      const entry = statuses[Math.min(statusIdx, statuses.length - 1)];
+      statusIdx += 1;
+      return {
+        ok: true,
+        status: entry.status === 'COMPLETED' ? 200 : 202,
+        json: async () => entry,
+      } as unknown as Response;
+    }
+    if (url === QUEUE_RESPONSE_URL) {
+      return {
+        ok: true,
+        status: 200,
+        json: async () => resultPayload,
+      } as unknown as Response;
+    }
+    const extra = options.extraRoutes?.(url, init);
+    if (extra) return extra;
+    throw new Error(`Unexpected URL: ${url}`);
+  }) as unknown as typeof fetch;
+}
+
 describe('CloudPartSegmentationProvider', () => {
   it('fails closed with SEGMENTATION_NOT_CONFIGURED when URL or API key is missing', async () => {
     const fetchFn = jest.fn() as unknown as typeof fetch;
@@ -40,6 +103,7 @@ describe('CloudPartSegmentationProvider', () => {
     const missingUrl = new CloudPartSegmentationProvider(
       makeConfig({ ENGINE_SEGMENTATION_API_URL: undefined }),
       fetchFn,
+      { pollIntervalMs: 0 },
     );
     await expect(
       missingUrl.segmentPart({
@@ -54,6 +118,7 @@ describe('CloudPartSegmentationProvider', () => {
     const missingKey = new CloudPartSegmentationProvider(
       makeConfig({ ENGINE_SEGMENTATION_API_KEY: '   ' }),
       fetchFn,
+      { pollIntervalMs: 0 },
     );
     await expect(
       missingKey.segmentPart({
@@ -68,33 +133,41 @@ describe('CloudPartSegmentationProvider', () => {
     expect(fetchFn).not.toHaveBeenCalled();
   });
 
-  it('sends data URI payload and decodes a base64 data URI PNG mask response', async () => {
+  it('uses fal queue (submit -> IN_QUEUE -> IN_PROGRESS -> COMPLETED -> result) and decodes base64 PNG mask', async () => {
     const maskPng = makeValidPngBuffer(1280, 720);
     const maskDataUri = `data:image/png;base64,${maskPng.toString('base64')}`;
 
+    let capturedSubmitUrl: string | undefined;
     let capturedBody: Record<string, unknown> | undefined;
     let capturedHeaders: Record<string, string> | undefined;
 
-    const fetchFn = jest.fn(async (_url: string, init?: RequestInit) => {
-      capturedHeaders = init?.headers as Record<string, string>;
-      capturedBody = JSON.parse(String(init?.body)) as Record<string, unknown>;
-      return {
-        ok: true,
-        status: 200,
-        json: async () => ({
-          mask_image: { url: maskDataUri },
-          confidence: 0.94,
-        }),
-      } as unknown as Response;
-    }) as unknown as typeof fetch;
+    const fetchFn = makeFalQueueFetch(
+      {
+        mask_image: { url: maskDataUri },
+        confidence: 0.94,
+      },
+      {
+        onSubmit: (url, init) => {
+          capturedSubmitUrl = url;
+          capturedHeaders = init?.headers as Record<string, string>;
+          capturedBody = JSON.parse(String(init?.body)) as Record<
+            string,
+            unknown
+          >;
+        },
+      },
+    );
 
-    const provider = new CloudPartSegmentationProvider(makeConfig(), fetchFn);
+    const provider = new CloudPartSegmentationProvider(makeConfig(), fetchFn, {
+      pollIntervalMs: 0,
+    });
     const result = await provider.segmentPart({
       imageBytes: Buffer.from('raw-image-bytes'),
       imageMimetype: 'image/jpeg',
       partPrompt: 'steering wheel',
     });
 
+    expect(capturedSubmitUrl).toBe(QUEUE_SUBMIT_URL);
     expect(capturedHeaders?.authorization).toBe('Key seg-secret-key-123');
     expect(capturedBody?.prompt).toBe('steering wheel');
     expect(capturedBody?.image_url).toBe(
@@ -107,65 +180,202 @@ describe('CloudPartSegmentationProvider', () => {
     expect(result.confidence).toBe(0.94);
     expect(result.provider).toBe('fal');
     expect(result.model).toBe('grounded-sam-2');
+    // 1 submit + 3 polls + 1 result fetch
+    expect(fetchFn).toHaveBeenCalledTimes(5);
   });
 
-  it('downloads mask image bytes when provider returns a remote mask URL', async () => {
+  it('keeps queue.fal.run URL as is and downloads remote mask URL returned by result', async () => {
     const maskPng = makeValidPngBuffer(1920, 1080);
 
-    const fetchFn = jest.fn(async (url: string) => {
-      if (url === 'https://fal.run/fal-ai/grounded-sam-2') {
-        return {
-          ok: true,
-          status: 200,
-          json: async () => ({
-            mask_image: {
-              url: 'https://cdn.fal.media/masks/wheel-mask.png',
-              width: 1920,
-              height: 1080,
-            },
-            score: 0.88,
-          }),
-        } as unknown as Response;
-      }
-      if (url === 'https://cdn.fal.media/masks/wheel-mask.png') {
-        return {
-          ok: true,
-          status: 200,
-          arrayBuffer: async () =>
-            maskPng.buffer.slice(
-              maskPng.byteOffset,
-              maskPng.byteOffset + maskPng.byteLength,
-            ),
-        } as unknown as Response;
-      }
-      throw new Error(`Unexpected URL: ${url}`);
-    }) as unknown as typeof fetch;
+    const fetchFn = makeFalQueueFetch(
+      {
+        mask_image: {
+          url: 'https://cdn.fal.media/masks/wheel-mask.png',
+          width: 1920,
+          height: 1080,
+        },
+        score: 0.88,
+      },
+      {
+        statuses: [{ status: 'COMPLETED', request_id: 'seg-req-1' }],
+        extraRoutes: (url) => {
+          if (url === 'https://cdn.fal.media/masks/wheel-mask.png') {
+            return Promise.resolve({
+              ok: true,
+              status: 200,
+              arrayBuffer: async () =>
+                maskPng.buffer.slice(
+                  maskPng.byteOffset,
+                  maskPng.byteOffset + maskPng.byteLength,
+                ),
+            } as unknown as Response);
+          }
+          return undefined;
+        },
+      },
+    );
 
-    const provider = new CloudPartSegmentationProvider(makeConfig(), fetchFn);
+    const provider = new CloudPartSegmentationProvider(
+      makeConfig({
+        ENGINE_SEGMENTATION_API_URL: QUEUE_SUBMIT_URL,
+      }),
+      fetchFn,
+      { pollIntervalMs: 0 },
+    );
     const result = await provider.segmentPart({
       imageBytes: Buffer.from('car-photo'),
       imageMimetype: 'image/png',
       partPrompt: 'rear taillight',
     });
 
-    expect(fetchFn).toHaveBeenCalledTimes(2);
+    // submit + 1 poll + result + mask download
+    expect(fetchFn).toHaveBeenCalledTimes(4);
     expect(result.maskPngBytes.equals(maskPng)).toBe(true);
     expect(result.width).toBe(1920);
     expect(result.height).toBe(1080);
     expect(result.confidence).toBe(0.88);
   });
 
+  it('throws SEGMENTATION_FAILED and logs request_id when fal queue COMPLETED carries error', async () => {
+    const warnSpy = jest
+      .spyOn(Logger.prototype, 'warn')
+      .mockImplementation(() => undefined);
+    try {
+      const fetchFn = makeFalQueueFetch(
+        {},
+        {
+          statuses: [
+            { status: 'IN_PROGRESS', request_id: 'seg-req-1' },
+            {
+              status: 'COMPLETED',
+              request_id: 'seg-req-1',
+              error_type: 'model_runtime_error',
+              error:
+                'Mask failed with Key seg-secret-key-123 and data:image/jpeg;base64,/9j/4AAQ',
+            },
+          ],
+        },
+      );
+
+      const provider = new CloudPartSegmentationProvider(
+        makeConfig(),
+        fetchFn,
+        { pollIntervalMs: 0 },
+      );
+
+      let thrown: MediaProviderError | undefined;
+      try {
+        await provider.segmentPart({
+          imageBytes: Buffer.from('car-photo'),
+          imageMimetype: 'image/jpeg',
+          partPrompt: 'front grille',
+        });
+      } catch (err) {
+        thrown = err as MediaProviderError;
+      }
+
+      expect(thrown).toBeInstanceOf(MediaProviderError);
+      expect(thrown?.code).toBe('SEGMENTATION_FAILED');
+      expect(thrown?.message).toContain('seg-req-1');
+      expect(thrown?.message).toContain('model_runtime_error:');
+      expect(thrown?.message).not.toContain('seg-secret-key-123');
+      expect(thrown?.message).not.toContain('data:image/jpeg');
+
+      expect(warnSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          event: 'engine_segmentation_failed',
+          provider: 'fal',
+          model: 'grounded-sam-2',
+          request_id: 'seg-req-1',
+          error_type: 'model_runtime_error',
+        }),
+      );
+    } finally {
+      warnSpy.mockRestore();
+    }
+  });
+
+  it('cancels on timeout and throws SEGMENTATION_TIMEOUT with request_id and last status', async () => {
+    const warnSpy = jest
+      .spyOn(Logger.prototype, 'warn')
+      .mockImplementation(() => undefined);
+    try {
+      let cancelCalled = false;
+      const fetchFn = jest.fn(async (url: string, init?: RequestInit) => {
+        if (url === QUEUE_SUBMIT_URL) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              status: 'IN_QUEUE',
+              request_id: 'seg-timeout-9',
+              status_url: QUEUE_STATUS_URL,
+              response_url: QUEUE_RESPONSE_URL,
+              cancel_url: QUEUE_CANCEL_URL,
+            }),
+          } as unknown as Response;
+        }
+        if (url === QUEUE_STATUS_URL) {
+          return {
+            ok: true,
+            status: 202,
+            json: async () => ({
+              status: 'IN_PROGRESS',
+              request_id: 'seg-timeout-9',
+            }),
+          } as unknown as Response;
+        }
+        if (url === QUEUE_CANCEL_URL && init?.method === 'PUT') {
+          cancelCalled = true;
+          return { ok: true, status: 200 } as unknown as Response;
+        }
+        throw new Error(`Unexpected URL: ${url}`);
+      }) as unknown as typeof fetch;
+
+      const provider = new CloudPartSegmentationProvider(
+        makeConfig({ ENGINE_SEGMENTATION_TIMEOUT_MS: '30' }),
+        fetchFn,
+        { pollIntervalMs: 5 },
+      );
+
+      let thrown: MediaProviderError | undefined;
+      try {
+        await provider.segmentPart({
+          imageBytes: Buffer.from('car'),
+          imageMimetype: 'image/jpeg',
+          partPrompt: 'hood',
+        });
+      } catch (err) {
+        thrown = err as MediaProviderError;
+      }
+
+      expect(cancelCalled).toBe(true);
+      expect(thrown).toBeInstanceOf(MediaProviderError);
+      expect(thrown?.code).toBe('SEGMENTATION_TIMEOUT');
+      expect(thrown?.message).toContain('seg-timeout-9');
+      expect(thrown?.message).toMatch(/IN_QUEUE|IN_PROGRESS/);
+      expect(warnSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          event: 'engine_segmentation_request_failed',
+          isAbort: true,
+          request_id: 'seg-timeout-9',
+        }),
+      );
+    } finally {
+      warnSpy.mockRestore();
+    }
+  });
+
   it('rejects non-PNG or empty mask payloads with SEGMENTATION_INVALID_MASK', async () => {
     const notPng = Buffer.from('<html>not a png</html>');
-    const fetchFn = jest.fn(async () => ({
-      ok: true,
-      status: 200,
-      json: async () => ({
-        maskBase64: notPng.toString('base64'),
-      }),
-    })) as unknown as typeof fetch;
+    const fetchFn = makeFalQueueFetch(
+      { maskBase64: notPng.toString('base64') },
+      { statuses: [{ status: 'COMPLETED', request_id: 'seg-req-1' }] },
+    );
 
-    const provider = new CloudPartSegmentationProvider(makeConfig(), fetchFn);
+    const provider = new CloudPartSegmentationProvider(makeConfig(), fetchFn, {
+      pollIntervalMs: 0,
+    });
     await expect(
       provider.segmentPart({
         imageBytes: Buffer.from('car-photo'),
@@ -178,47 +388,42 @@ describe('CloudPartSegmentationProvider', () => {
     });
   });
 
-  it('surfaces HTTP errors and timeouts as MediaProviderError', async () => {
-    const httpErrFetch = jest.fn(async () => ({
-      ok: false,
-      status: 422,
-      text: async () => 'Invalid prompt',
-    })) as unknown as typeof fetch;
+  it('keeps synchronous POST unchanged for non-fal providers', async () => {
+    const maskPng = makeValidPngBuffer(800, 600);
+    const maskDataUri = `data:image/png;base64,${maskPng.toString('base64')}`;
 
-    const httpProvider = new CloudPartSegmentationProvider(
-      makeConfig(),
-      httpErrFetch,
-    );
-    await expect(
-      httpProvider.segmentPart({
-        imageBytes: Buffer.from('car'),
-        imageMimetype: 'image/jpeg',
-        partPrompt: 'hood',
-      }),
-    ).rejects.toMatchObject({ code: 'SEGMENTATION_HTTP_ERROR' });
+    let capturedUrl: string | undefined;
+    let capturedHeaders: Record<string, string> | undefined;
 
-    const abortErr = new Error('aborted');
-    abortErr.name = 'AbortError';
-    const timeoutProvider = new CloudPartSegmentationProvider(
-      makeConfig(),
-      jest.fn(async () => {
-        throw abortErr;
-      }) as unknown as typeof fetch,
+    const fetchFn = jest.fn(async (url: string, init?: RequestInit) => {
+      capturedUrl = url;
+      capturedHeaders = init?.headers as Record<string, string>;
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ mask_image: { url: maskDataUri } }),
+      } as unknown as Response;
+    }) as unknown as typeof fetch;
+
+    const provider = new CloudPartSegmentationProvider(
+      makeConfig({
+        ENGINE_SEGMENTATION_PROVIDER: 'custom',
+        ENGINE_SEGMENTATION_API_URL: 'https://seg.internal.example/v1/segment',
+      }),
+      fetchFn,
     );
-    await expect(
-      timeoutProvider.segmentPart({
-        imageBytes: Buffer.from('car'),
-        imageMimetype: 'image/jpeg',
-        partPrompt: 'hood',
-      }),
-    ).rejects.toBeInstanceOf(MediaProviderError);
-    await expect(
-      timeoutProvider.segmentPart({
-        imageBytes: Buffer.from('car'),
-        imageMimetype: 'image/jpeg',
-        partPrompt: 'hood',
-      }),
-    ).rejects.toMatchObject({ code: 'SEGMENTATION_TIMEOUT' });
+
+    const result = await provider.segmentPart({
+      imageBytes: Buffer.from('car-photo'),
+      imageMimetype: 'image/jpeg',
+      partPrompt: 'front grille',
+    });
+
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+    expect(capturedUrl).toBe('https://seg.internal.example/v1/segment');
+    expect(capturedHeaders?.authorization).toBe('Bearer seg-secret-key-123');
+    expect(result.maskPngBytes.equals(maskPng)).toBe(true);
+    expect(result.provider).toBe('custom');
   });
 
   it('logs sanitized engine_segmentation_http_error (no data URIs or keys, <=300 chars) on non-OK response', async () => {
@@ -237,6 +442,7 @@ describe('CloudPartSegmentationProvider', () => {
           status: 400,
           text: async () => noisyBody,
         })) as unknown as typeof fetch,
+        { pollIntervalMs: 0 },
       );
 
       let thrown: MediaProviderError | undefined;
