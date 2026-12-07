@@ -83,7 +83,7 @@ const PASSING_CHECK: MediaVisualCheck = {
     viewMatches: true,
     partVisible: true,
     partFrameShare: 0.12,
-    singleVehicleFocus: true,
+    targetIsMainSubject: true,
     revealingText: false,
   },
 };
@@ -466,6 +466,8 @@ describe('OddPieceMediaEnrichmentService', () => {
       'Ford Mustang S550 interior dashboard photograph',
       'Ford Mustang S550 interior dashboard',
       'ford mustang s550 interior',
+      'ford mustang s550 dashboard',
+      'ford mustang s550 cockpit',
     ]);
     expect(
       outcome.mediaPlan.find((s) => s.slotKey === 'original-image'),
@@ -475,26 +477,23 @@ describe('OddPieceMediaEnrichmentService', () => {
     });
   });
 
-  it('collects candidates across all discovery queries, deduplicates by URL, caps at 8, skips failing photos, and picks the first passing photo', async () => {
+  it('collects candidates across all discovery queries, deduplicates by URL, prioritizes matching titles, drops wrong-view titles, and picks the first passing photo', async () => {
     const discoverImages = jest
       .fn()
       .mockResolvedValueOnce([
-        makeCandidate(1),
-        makeCandidate(2),
-        makeCandidate(3),
-        makeCandidate(4),
+        makeCandidate(1, { title: 'File:Ford_F-150_front.jpg' }), // dropped for interior
+        makeCandidate(2, { title: 'File:Ford_F-150_plain.jpg' }), // neutral -> checked after matching titles
+        makeCandidate(3, { title: 'File:Ford_F-150_dashboard.jpg' }), // matching -> checked 1st
       ])
       .mockResolvedValueOnce([
-        makeCandidate(2), // duplicate of query 1
-        makeCandidate(5),
-        makeCandidate(6),
+        makeCandidate(2, { title: 'File:Ford_F-150_plain.jpg' }), // duplicate of query 1
+        makeCandidate(4, { title: 'File:Ford_F-150_cockpit.jpg' }), // matching -> checked 2nd
       ])
       .mockResolvedValueOnce([
-        makeCandidate(7),
-        makeCandidate(8),
-        makeCandidate(9), // exceeds 8 cap
-        makeCandidate(10),
-      ]);
+        makeCandidate(5, { title: 'File:Ford_F-150_interior.jpg' }), // matching -> checked 3rd
+      ])
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([]);
 
     const checkOddPieceOriginal = jest
       .fn()
@@ -504,7 +503,7 @@ describe('OddPieceMediaEnrichmentService', () => {
       })
       .mockResolvedValueOnce({
         status: 'off-subject',
-        evidence: 'wrong generation — 1969 Camaro instead of 2016',
+        evidence: 'wrong generation — 1969 truck instead of 2021',
       })
       .mockResolvedValueOnce(PASSING_CHECK);
 
@@ -532,16 +531,16 @@ describe('OddPieceMediaEnrichmentService', () => {
       mediaPlan: [],
     });
 
-    // Ran all 3 queries to collect candidates (not stopping after query 1)
-    expect(discoverImages).toHaveBeenCalledTimes(3);
-    // Checked candidates 1, 2 (rejected) then 3 (accepted)
+    // Ran all 5 interior queries to collect candidates (not stopping after query 1)
+    expect(discoverImages).toHaveBeenCalledTimes(5);
+    // Checked matching-title candidates 3, 4 (rejected) then 5 (accepted); never downloaded dropped candidate 1 or neutral candidate 2
     expect(checkOddPieceOriginal).toHaveBeenCalledTimes(3);
     expect(
       (downloader.fetchImage as jest.Mock).mock.calls.map(([u]) => u),
     ).toEqual([
-      'https://upload.wikimedia.org/car-1.png',
-      'https://upload.wikimedia.org/car-2.png',
       'https://upload.wikimedia.org/car-3.png',
+      'https://upload.wikimedia.org/car-4.png',
+      'https://upload.wikimedia.org/car-5.png',
     ]);
 
     const origSlot = outcome.mediaPlan.find(
@@ -549,31 +548,50 @@ describe('OddPieceMediaEnrichmentService', () => {
     );
     expect(origSlot?.status).toBe('resolved');
     expect(origSlot?.provenance?.sourceUrl).toBe(
-      'https://commons.wikimedia.org/wiki/File:Car-3.png',
+      'https://commons.wikimedia.org/wiki/File:Car-5.png',
     );
     expect(origSlot?.visualCheck).toEqual(PASSING_CHECK);
     expect(segmentation.segmentPart).toHaveBeenCalledTimes(1);
     expect(editing.editImage).toHaveBeenCalledTimes(1);
   });
 
-  it('caps deduplicated discovery candidates at 8 and fails closed with ODD_PIECE_NO_MATCHING_PHOTO without paid calls when none pass', async () => {
+  it('caps collected candidates at 16 across queries and stops paid vision checks at 10 (download failures do not count)', async () => {
+    const batch1 = Array.from({ length: 8 }, (_, i) => makeCandidate(i + 1));
+    const batch2 = [
+      makeCandidate(8), // duplicate
+      ...Array.from({ length: 8 }, (_, i) => makeCandidate(i + 9)),
+    ]; // brings unique total to 16 (car-1..car-16)
+    const batch3 = [makeCandidate(17), makeCandidate(18)]; // must not be queried once 16 collected
+
     const discoverImages = jest
       .fn()
-      .mockResolvedValueOnce([
-        makeCandidate(1),
-        makeCandidate(2),
-        makeCandidate(3),
-        makeCandidate(4),
-        makeCandidate(5),
-      ])
-      .mockResolvedValueOnce([
-        makeCandidate(5), // duplicate
-        makeCandidate(6),
-        makeCandidate(7),
-        makeCandidate(8),
-        makeCandidate(9),
-      ])
-      .mockResolvedValueOnce([makeCandidate(10)]);
+      .mockResolvedValueOnce(batch1)
+      .mockResolvedValueOnce(batch2)
+      .mockResolvedValueOnce(batch3);
+
+    // First 2 downloads fail -> must NOT count toward the 10 vision-check cap
+    let downloadAttempt = 0;
+    const downloader = {
+      fetchImage: jest.fn(async (url: string) => {
+        downloadAttempt += 1;
+        if (downloadAttempt <= 2) {
+          throw new Error('HTTP 503');
+        }
+        return {
+          bytes: originalPng,
+          image: {
+            mimetype: 'image/png' as const,
+            extension: '.png' as const,
+            width: 100,
+            height: 80,
+          },
+          requestedUrl: url,
+          finalUrl: url,
+          redirects: [],
+          contentType: 'image/png',
+        };
+      }),
+    } as unknown as ImageDownloadService;
 
     const checkOddPieceOriginal = jest.fn(async ({ reservationKey }) => ({
       status: 'off-subject' as const,
@@ -584,6 +602,7 @@ describe('OddPieceMediaEnrichmentService', () => {
       {},
       {
         discovery: { providerName: 'wikimedia-commons', discoverImages },
+        downloader,
         visualCheck: {
           isAvailable: jest.fn(() => true),
           checkOddPieceOriginal,
@@ -604,8 +623,11 @@ describe('OddPieceMediaEnrichmentService', () => {
       mediaPlan: [],
     });
 
-    // Stopped at 8 candidates; never called 3rd query or checked candidate 9
-    expect(checkOddPieceOriginal).toHaveBeenCalledTimes(8);
+    // Stopped discovery as soon as 16 unique candidates were collected (after query 2)
+    expect(discoverImages).toHaveBeenCalledTimes(2);
+    // 2 failed downloads + 10 successful downloads that were vision-checked = 12 fetches, 10 paid vision checks
+    expect(downloader.fetchImage).toHaveBeenCalledTimes(12);
+    expect(checkOddPieceOriginal).toHaveBeenCalledTimes(10);
     expect(segmentation.segmentPart).not.toHaveBeenCalled();
     expect(editing.editImage).not.toHaveBeenCalled();
     expect(outcome.estimatedCostMicros).toBe(0);
@@ -619,6 +641,53 @@ describe('OddPieceMediaEnrichmentService', () => {
     });
     expect(origSlot?.failureDetail).toContain('wrong view');
     expect((origSlot?.failureDetail ?? '').length).toBeLessThanOrEqual(300);
+  });
+
+  it('fails with ODD_PIECE_NO_MATCHING_PHOTO without downloads or vision checks when all discovered titles name a wrong view', async () => {
+    const discoverImages = jest
+      .fn()
+      .mockResolvedValue([
+        makeCandidate(1, { title: 'File:Corvette_front.jpg' }),
+        makeCandidate(2, { title: 'File:Corvette_interior.jpg' }),
+      ]);
+    const checkOddPieceOriginal = jest.fn();
+
+    const { service, downloader, segmentation, editing } = buildHarness(
+      {},
+      {
+        discovery: { providerName: 'wikimedia-commons', discoverImages },
+        visualCheck: {
+          isAvailable: jest.fn(() => true),
+          checkOddPieceOriginal,
+        },
+      },
+    );
+
+    const outcome = await service.enrichCandidate({
+      candidateId: 'cand-all-dropped',
+      jobId: 'job-1',
+      intent: {
+        ...INTENT,
+        viewType: 'exterior-rear',
+        targetVehicleIdentity: 'chevrolet-corvette-c8-2020',
+        targetSearchQuery: 'Chevrolet Corvette C8 rear',
+        intruderSearchQuery: undefined,
+      },
+      mediaPlan: [],
+    });
+
+    expect(downloader.fetchImage).not.toHaveBeenCalled();
+    expect(checkOddPieceOriginal).not.toHaveBeenCalled();
+    expect(segmentation.segmentPart).not.toHaveBeenCalled();
+    expect(editing.editImage).not.toHaveBeenCalled();
+    const origSlot = outcome.mediaPlan.find(
+      (s) => s.slotKey === 'original-image',
+    );
+    expect(origSlot).toMatchObject({
+      status: 'failed',
+      failureReason: 'ODD_PIECE_NO_MATCHING_PHOTO',
+    });
+    expect(origSlot?.failureDetail).toContain('wrong view in file title');
   });
 
   it('fails closed with ODD_PIECE_PHOTO_CHECK_UNAVAILABLE when vision check is disabled or missing, making no paid calls', async () => {

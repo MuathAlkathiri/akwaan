@@ -1,5 +1,8 @@
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
-import { oddPieceDiscoveryQueries } from '../domain/odd-piece-discovery-queries';
+import {
+  oddPieceDiscoveryQueries,
+  prioritizeOddPieceDiscoveryCandidates,
+} from '../domain/odd-piece-discovery-queries';
 import { ConfigService } from '@nestjs/config';
 import { inspectImageBytes } from '../../../infrastructure/media/image-bytes.inspector';
 import { ImageDownloadService } from '../../ai-agent/infrastructure/assets/image-download.service';
@@ -78,7 +81,8 @@ const isSettled = (slot: CandidateMediaSlot | undefined): boolean =>
         slot.rightsAcknowledgement),
   );
 
-const MAX_ODD_PIECE_DISCOVERY_CANDIDATES = 8;
+const MAX_ODD_PIECE_DISCOVERY_CANDIDATES = 16;
+const MAX_ODD_PIECE_VISION_CHECKS = 10;
 
 const isPngBytes = (buf: Buffer): boolean =>
   buf.length >= 8 &&
@@ -245,14 +249,15 @@ export class OddPieceMediaEnrichmentService {
       const seenImageUrls = new Set<string>();
       try {
         // Collect candidates across all discovery queries, deduplicated by
-        // imageUrl, up to 8 total so vision checking can skip wrong photos.
+        // imageUrl, up to 16 total so title filtering and vision checking have
+        // enough candidates to find a matching photo.
         for (const query of oddPieceDiscoveryQueries(input.intent)) {
           if (discovered.length >= MAX_ODD_PIECE_DISCOVERY_CANDIDATES) break;
           const batch = await this.discovery.discoverImages({
             query,
             minWidth: 1024,
             minHeight: 600,
-            limit: 5,
+            limit: 8,
           });
           if (!Array.isArray(batch)) continue;
           for (const item of batch) {
@@ -291,6 +296,11 @@ export class OddPieceMediaEnrichmentService {
         };
       }
 
+      const candidates = prioritizeOddPieceDiscoveryCandidates(
+        discovered,
+        input.intent.viewType,
+      );
+
       let chosen: MediaDiscoveryCandidate | undefined;
       let fetchedBytes: Buffer | undefined;
       let fetchedMimetype: string | undefined;
@@ -299,9 +309,11 @@ export class OddPieceMediaEnrichmentService {
       let evaluatedRejectCount = 0;
       let uncheckedCount = 0;
       let downloadFailCount = 0;
+      let visionChecksRun = 0;
 
-      for (let idx = 0; idx < discovered.length; idx++) {
-        const candidate = discovered[idx];
+      for (let idx = 0; idx < candidates.length; idx++) {
+        if (visionChecksRun >= MAX_ODD_PIECE_VISION_CHECKS) break;
+        const candidate = candidates[idx];
         let downloadedBytes: Buffer;
         let downloadedMimetype: string;
         try {
@@ -318,6 +330,7 @@ export class OddPieceMediaEnrichmentService {
           continue;
         }
 
+        visionChecksRun += 1;
         const verdict = await this.visualCheck.checkOddPieceOriginal({
           jobId: input.jobId,
           reservationKey: `${input.candidateId}:original-image:${idx}`,
@@ -373,7 +386,9 @@ export class OddPieceMediaEnrichmentService {
             originalReq,
             'ODD_PIECE_NO_MATCHING_PHOTO',
             uniqueReasons.join('; ') ||
-              `Rejected all ${discovered.length} discovered photos`,
+              (candidates.length === 0
+                ? `Skipped all ${discovered.length} discovered photos due to wrong view in file title`
+                : `Rejected all ${candidates.length} discovered photos`),
           );
         }
         return {

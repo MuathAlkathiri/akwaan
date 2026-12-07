@@ -152,7 +152,7 @@ export interface OddPieceOriginalVisualCheckDetails {
   viewMatches: boolean;
   partVisible: boolean;
   partFrameShare: number;
-  singleVehicleFocus: boolean;
+  targetIsMainSubject: boolean;
   revealingText: boolean;
 }
 

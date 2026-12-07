@@ -21,7 +21,7 @@ const VISION_PROMPT_TOKENS = 3_400;
 /**
  * High-detail vision prompt-token reservation ceiling for a single image
  * (Cars Odd Piece original verification needs resolution to judge vehicle
- * generation and small parts like exhaust tips or gear selectors). Settled at
+ * generation and parts like taillights or gear selectors). Settled at
  * actual usage.
  */
 export const VISION_HIGH_DETAIL_PROMPT_TOKENS = 6_000;
@@ -101,7 +101,7 @@ const ODD_PIECE_ORIGINAL_VISION_SCHEMA = {
     'viewMatches',
     'partVisible',
     'partFrameShare',
-    'singleVehicleFocus',
+    'targetIsMainSubject',
     'revealingText',
     'reason',
   ],
@@ -113,7 +113,7 @@ const ODD_PIECE_ORIGINAL_VISION_SCHEMA = {
     viewMatches: { type: 'boolean' },
     partVisible: { type: 'boolean' },
     partFrameShare: { type: 'number', minimum: 0, maximum: 1 },
-    singleVehicleFocus: { type: 'boolean' },
+    targetIsMainSubject: { type: 'boolean' },
     revealingText: { type: 'boolean' },
     reason: { type: 'string' },
   },
@@ -533,7 +533,7 @@ export class MediaVisualCheckService {
         viewMatches?: unknown;
         partVisible?: unknown;
         partFrameShare?: unknown;
-        singleVehicleFocus?: unknown;
+        targetIsMainSubject?: unknown;
         revealingText?: unknown;
         reason?: unknown;
       };
@@ -549,7 +549,7 @@ export class MediaVisualCheckService {
         !Number.isFinite(verdict.partFrameShare) ||
         verdict.partFrameShare < 0 ||
         verdict.partFrameShare > 1 ||
-        typeof verdict.singleVehicleFocus !== 'boolean' ||
+        typeof verdict.targetIsMainSubject !== 'boolean' ||
         typeof verdict.revealingText !== 'boolean'
       ) {
         return { status: 'unchecked' };
@@ -561,7 +561,7 @@ export class MediaVisualCheckService {
         viewMatches: verdict.viewMatches,
         partVisible: verdict.partVisible,
         partFrameShare: verdict.partFrameShare,
-        singleVehicleFocus: verdict.singleVehicleFocus,
+        targetIsMainSubject: verdict.targetIsMainSubject,
         revealingText: verdict.revealingText,
       };
       const reason =
@@ -575,7 +575,7 @@ export class MediaVisualCheckService {
         oddPieceCheck.viewMatches &&
         oddPieceCheck.partVisible &&
         oddPieceCheck.partFrameShare >= ODD_PIECE_MIN_PART_FRAME_SHARE &&
-        oddPieceCheck.singleVehicleFocus &&
+        oddPieceCheck.targetIsMainSubject &&
         !oddPieceCheck.revealingText;
 
       if (accepted) {
@@ -601,8 +601,8 @@ export class MediaVisualCheckService {
           `part too small (${(oddPieceCheck.partFrameShare * 100).toFixed(1)}%)`,
         );
       }
-      if (!oddPieceCheck.singleVehicleFocus) {
-        issues.push('not single vehicle focus');
+      if (!oddPieceCheck.targetIsMainSubject) {
+        issues.push('target not main subject');
       }
       if (oddPieceCheck.revealingText) issues.push('revealing text');
 
@@ -642,7 +642,7 @@ export class MediaVisualCheckService {
       `- "viewMatches": true ONLY if the camera angle clearly matches ${input.viewType} (${viewDesc}).`,
       `- "partVisible": true ONLY if the target part (${partLabel}) is clearly visible, unobstructed, and inside the frame.`,
       `- "partFrameShare": estimated fraction (0 to 1) of the total image area occupied by the target part (for example 0.08 for 8% of the frame; 0 if hidden or barely visible in the distance).`,
-      '- "singleVehicleFocus": true ONLY if this single vehicle (or its cockpit interior) is the main close-up subject of the photo. False for distant landscapes, wide scenes with tiny vehicles, crowded parking lots, or multi-car collages.',
+      '- "targetIsMainSubject": true if the target vehicle (or its cockpit interior) is the clear main subject of the photo; people, spectators, buildings, or other cars in the background are acceptable. False ONLY if another vehicle competes for attention, it is a multi-car lineup/collage, or the target vehicle is distant or not the main subject.',
       '- "revealingText": true if overlaid captions, watermarks, banners, or signs name the vehicle or give away an answer. Normal factory car emblems/badges and ordinary license plates are false.',
       '- "reason": one short sentence explaining the deciding observation.',
     ].join('\n');

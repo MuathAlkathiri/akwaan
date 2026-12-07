@@ -511,12 +511,13 @@ describe('MediaVisualCheckService', () => {
       viewMatches: true,
       partVisible: true,
       partFrameShare: 0.09,
-      singleVehicleFocus: true,
+      targetIsMainSubject: true,
       revealingText: false,
-      reason: 'Rear view of a sixth-gen Camaro SS with taillights clearly visible.',
+      reason:
+        'Rear view of a sixth-gen Camaro SS with taillights clearly visible; spectators in background.',
     };
 
-    it('accepts a passing photo, sends high-detail inline image with strict schema, and settles budget', async () => {
+    it('accepts a passing photo (including background spectators/cars when target is main subject), sends high-detail inline image with strict schema, and settles budget', async () => {
       const { service, provider, budget } = build({ reply: passingReply });
 
       const result = await service.checkOddPieceOriginal(oddPieceInput);
@@ -530,7 +531,7 @@ describe('MediaVisualCheckService', () => {
           viewMatches: true,
           partVisible: true,
           partFrameShare: 0.09,
-          singleVehicleFocus: true,
+          targetIsMainSubject: true,
           revealingText: false,
         },
       });
@@ -542,13 +543,15 @@ describe('MediaVisualCheckService', () => {
       expect(sent.prompt).toContain('2016 Chevrolet Camaro SS');
       expect(sent.prompt).toContain('exterior-rear');
       expect(sent.prompt).toContain('rear-taillights');
+      expect(sent.prompt).toContain('targetIsMainSubject');
+      expect(sent.prompt).toContain('in the background are acceptable');
       expect(sent.responseSchema.required).toEqual([
         'showsTargetVehicle',
         'generationMatches',
         'viewMatches',
         'partVisible',
         'partFrameShare',
-        'singleVehicleFocus',
+        'targetIsMainSubject',
         'revealingText',
         'reason',
       ]);
@@ -577,20 +580,20 @@ describe('MediaVisualCheckService', () => {
     });
 
     it.each([
-      ['wrong vehicle', { showsTargetVehicle: false }, 'off-subject'],
-      ['wrong generation', { generationMatches: false }, 'off-subject'],
-      ['wrong view', { viewMatches: false }, 'off-subject'],
-      ['part hidden', { partVisible: false }, 'off-subject'],
-      ['part too small (<0.02)', { partFrameShare: 0.015 }, 'off-subject'],
-      ['multiple cars / landscape', { singleVehicleFocus: false }, 'off-subject'],
-      ['revealing text overlay', { revealingText: true }, 'leaks'],
+      ['wrong vehicle', { showsTargetVehicle: false }, 'off-subject', 'wrong vehicle'],
+      ['wrong generation', { generationMatches: false }, 'off-subject', 'wrong generation'],
+      ['wrong view', { viewMatches: false }, 'off-subject', 'wrong view'],
+      ['part hidden', { partVisible: false }, 'off-subject', 'part not visible'],
+      ['part too small (<0.02)', { partFrameShare: 0.015 }, 'off-subject', 'part too small'],
+      ['competing vehicle / not main subject', { targetIsMainSubject: false }, 'off-subject', 'target not main subject'],
+      ['revealing text overlay', { revealingText: true }, 'leaks', 'revealing text'],
     ])(
       'rejects when %s',
-      async (_label, patch, expectedStatus) => {
+      async (_label, patch, expectedStatus, expectedReason) => {
         const { service } = build({ reply: { ...passingReply, ...patch } });
         const result = await service.checkOddPieceOriginal(oddPieceInput);
         expect(result.status).toBe(expectedStatus);
-        expect(result.evidence).toBeTruthy();
+        expect(result.evidence).toContain(expectedReason);
       },
     );
 

@@ -1,4 +1,7 @@
-import type { OddPieceMediaIntent } from './media-acquisition.ports';
+import type {
+  MediaDiscoveryCandidate,
+  OddPieceMediaIntent,
+} from './media-acquisition.ports';
 
 /**
  * Words the generator adds to a search that describe the photo rather than
@@ -10,19 +13,111 @@ const PHOTO_WORDS =
   /(?:^|\s)(?:photograph|photo|image|picture|view|profile|close-up|closeup|shot|three-quarter)(?=\s|$)/gi;
 
 /**
- * The angle a question needs. It is kept in every fallback: a cockpit part
- * cannot be edited into a side photo, so a wrong-angle hit is worse than none.
+ * Angle words tried in order with the car's identity (without year). Every
+ * fallback keeps an angle word: a cockpit part cannot be edited into a side
+ * photo, so a wrong-angle hit is worse than none.
  */
-const VIEW_WORD: Record<OddPieceMediaIntent['viewType'], string> = {
-  'exterior-front': 'front',
-  'exterior-rear': 'rear',
-  'exterior-side': 'side',
-  'interior-cockpit': 'interior',
+const VIEW_SYNONYMS: Record<
+  OddPieceMediaIntent['viewType'],
+  readonly string[]
+> = {
+  'exterior-front': ['front'],
+  'exterior-rear': ['rear', 'back'],
+  'exterior-side': ['side'],
+  'interior-cockpit': ['interior', 'dashboard', 'cockpit'],
 };
 
 const YEAR = /^(?:19|20)\d\d$/;
 
 const squash = (text: string): string => text.replace(/\s+/g, ' ').trim();
+
+const INTERIOR_TITLE_WORDS = new Set([
+  'interior',
+  'dashboard',
+  'cockpit',
+  'cabin',
+  'steering',
+  'console',
+  'infotainment',
+  'instrument',
+  'speedometer',
+]);
+
+const REQUIRED_VIEW_TITLE_WORDS: Record<
+  OddPieceMediaIntent['viewType'],
+  ReadonlySet<string>
+> = {
+  'exterior-front': new Set(['front', 'grille', 'headlight', 'headlights']),
+  'exterior-rear': new Set([
+    'rear',
+    'back',
+    'taillight',
+    'taillights',
+    'tailgate',
+  ]),
+  'exterior-side': new Set(['side', 'profile']),
+  'interior-cockpit': INTERIOR_TITLE_WORDS,
+};
+
+const CONFLICTING_VIEW_TITLE_WORDS: Record<
+  OddPieceMediaIntent['viewType'],
+  ReadonlySet<string>
+> = {
+  'exterior-front': new Set([
+    ...INTERIOR_TITLE_WORDS,
+    'rear',
+    'back',
+    'taillight',
+    'taillights',
+    'tailgate',
+    'trunk',
+  ]),
+  'exterior-rear': new Set([
+    ...INTERIOR_TITLE_WORDS,
+    'front',
+    'grille',
+    'headlight',
+    'headlights',
+  ]),
+  // Commons names three-quarter shots "front left side" / "rear right side",
+  // and those show the side, front and rear well: only the cabin conflicts.
+  'exterior-side': new Set([...INTERIOR_TITLE_WORDS]),
+  'interior-cockpit': new Set([
+    'exterior',
+    'front',
+    'rear',
+    'back',
+    'side',
+    'profile',
+    'fender',
+    'bumper',
+    'hood',
+    'grille',
+    'headlight',
+    'headlights',
+    'taillight',
+    'taillights',
+    'tailgate',
+    'trunk',
+  ]),
+};
+
+const FILE_PREFIX_RE = /^file:/i;
+const FILE_EXTENSION_RE = /\.(?:jpe?g|png|webp|gif|tiff?|svg)$/i;
+
+const titleTokens = (title: string): string[] =>
+  title
+    .trim()
+    .replace(FILE_PREFIX_RE, '')
+    .replace(FILE_EXTENSION_RE, '')
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+
+const hasAnyToken = (
+  tokens: readonly string[],
+  words: ReadonlySet<string>,
+): boolean => tokens.some((token) => words.has(token));
 
 /**
  * The searches to try for the target car's photo, most specific first, with
@@ -30,8 +125,9 @@ const squash = (text: string): string => text.replace(/\s+/g, ' ').trim();
  *
  * 1. the generator's query as written;
  * 2. the same query without the photo words;
- * 3. the car's identity without its year, plus the angle
- *    (`ford-mustang-s550-2015`, interior → "ford mustang s550 interior").
+ * 3. the car's identity without its year, plus each view synonym for `viewType`
+ *    (`ford-mustang-s550-2015`, interior → "ford mustang s550 interior",
+ *    "ford mustang s550 dashboard", "ford mustang s550 cockpit").
  */
 export function oddPieceDiscoveryQueries(
   intent: Pick<
@@ -53,13 +149,61 @@ export function oddPieceDiscoveryQueries(
   add(intent.targetSearchQuery ?? '');
   add((intent.targetSearchQuery ?? '').replace(PHOTO_WORDS, ' '));
 
-  const view = VIEW_WORD[intent.viewType];
+  const synonyms = VIEW_SYNONYMS[intent.viewType] ?? [];
   const identityWords = (intent.targetVehicleIdentity ?? '')
     .split('-')
     .map((word) => word.trim())
     .filter((word) => word && !YEAR.test(word));
-  if (view && identityWords.length > 0) {
-    add([...identityWords, view].join(' '));
+  if (identityWords.length > 0) {
+    for (const view of synonyms) {
+      add([...identityWords, view].join(' '));
+    }
   }
   return queries;
+}
+
+/**
+ * Pre-filters and ranks discovered Commons candidates by file title before any
+ * image download or paid vision call:
+ *
+ * - Drops candidates whose title clearly names a different view (e.g. "front"
+ *   or "interior" when `exterior-rear` is required; exterior words when
+ *   `interior-cockpit` is required; any interior word when an exterior view is
+ *   required).
+ * - Places candidates whose title names the required view ahead of neutral
+ *   titles, preserving relative discovery order within each tier.
+ */
+export function prioritizeOddPieceDiscoveryCandidates<
+  T extends Pick<MediaDiscoveryCandidate, 'title'>,
+>(candidates: readonly T[], viewType: OddPieceMediaIntent['viewType']): T[] {
+  const requiredWords = REQUIRED_VIEW_TITLE_WORDS[viewType];
+  const conflictingWords = CONFLICTING_VIEW_TITLE_WORDS[viewType];
+  if (!requiredWords || !conflictingWords) {
+    return [...candidates];
+  }
+
+  const matched: T[] = [];
+  const neutral: T[] = [];
+
+  for (const candidate of candidates) {
+    const tokens = titleTokens(candidate.title ?? '');
+    const hasInterior = hasAnyToken(tokens, INTERIOR_TITLE_WORDS);
+    const hasRequired = hasAnyToken(tokens, requiredWords);
+    const hasConflicting = hasAnyToken(tokens, conflictingWords);
+
+    if (viewType !== 'interior-cockpit' && hasInterior) {
+      continue;
+    }
+    if (!hasRequired && hasConflicting) {
+      continue;
+    }
+
+    if (hasRequired) {
+      matched.push(candidate);
+    } else {
+      neutral.push(candidate);
+    }
+  }
+
+  return [...matched, ...neutral];
 }
