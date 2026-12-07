@@ -29,7 +29,198 @@ const VIEW_SYNONYMS: Record<
 
 const YEAR = /^(?:19|20)\d\d$/;
 
+const CATEGORY_PREFIX_RE = /^category:/i;
+const MAX_BENIGN_CATEGORY_EXTRA_TOKENS = 2;
+
+const DISALLOWED_CATEGORY_EXTRA_TOKENS = new Set([
+  'competition',
+  'racing',
+  'race',
+  'motorsport',
+  'motorsports',
+  'rally',
+  'drift',
+  'convertible',
+  'convertibles',
+  'roadster',
+  'roadsters',
+  'spider',
+  'spyder',
+  'cabriolet',
+  'cabriolets',
+  'interior',
+  'interiors',
+  'exterior',
+  'exteriors',
+  'engine',
+  'engines',
+  'wheel',
+  'wheels',
+  'logo',
+  'logos',
+  'emblem',
+  'emblems',
+  'badge',
+  'badges',
+  'police',
+  'taxi',
+  'taxis',
+  'concept',
+  'concepts',
+  'prototype',
+  'prototypes',
+  'scale',
+  'toy',
+  'toys',
+  'diecast',
+  'damaged',
+  'crash',
+  'crashed',
+  'wrecked',
+  'modified',
+  'tuned',
+  'custom',
+  'customized',
+  'replica',
+  'replicas',
+  'art',
+  'drawing',
+  'drawings',
+  'by',
+  'in',
+  'at',
+  'on',
+  'of',
+  'from',
+  'with',
+  'for',
+]);
+
 const squash = (text: string): string => text.replace(/\s+/g, ' ').trim();
+
+/**
+ * Extracts make + model words from a hyphenated vehicle identity slug,
+ * dropping 4-digit year tokens (e.g. `chevrolet-corvette-c7-2014` ->
+ * `['chevrolet', 'corvette', 'c7']`).
+ */
+export function extractVehicleIdentityWords(
+  targetVehicleIdentity: string,
+): string[] {
+  return (targetVehicleIdentity ?? '')
+    .split('-')
+    .map((word) => word.trim())
+    .filter((word) => word && !YEAR.test(word));
+}
+
+/**
+ * Builds `deepcat:"<Category>" <view>` file-search queries using the canonical
+ * view synonyms for `viewType`. Strips any leading `Category:` prefix.
+ */
+export function oddPieceDeepcatQueries(
+  categoryName: string,
+  viewType: OddPieceMediaIntent['viewType'],
+): string[] {
+  const cleanCategory = squash(
+    (categoryName ?? '').replace(CATEGORY_PREFIX_RE, '').replace(/"/g, ''),
+  );
+  if (!cleanCategory) return [];
+  const synonyms = VIEW_SYNONYMS[viewType] ?? [];
+  return synonyms.map((view) => `deepcat:"${cleanCategory}" ${view}`);
+}
+
+/**
+ * Picks the cleanest Commons category name (without `Category:` prefix) from a
+ * namespace-14 search result list for `targetVehicleIdentity`:
+ * - Requires at least make + one model word in the identity.
+ * - Requires the category title to contain the make and every model word.
+ * - Rejects sub-categories with extra qualifier words such as "in competition",
+ *   "convertibles", "racing", "by", "at the", etc.
+ * - Prefers the fewest extra words (exact make + model title first).
+ * - Returns `null` if nothing fits.
+ */
+export function selectBestVehicleCategory(
+  titles: readonly string[],
+  targetVehicleIdentity: string,
+): string | null {
+  const identityWords = extractVehicleIdentityWords(targetVehicleIdentity).map(
+    (word) => word.toLowerCase(),
+  );
+  if (identityWords.length < 2) return null;
+
+  let best: { name: string; extraCount: number } | null = null;
+
+  for (const rawTitle of titles) {
+    const name = squash((rawTitle ?? '').replace(CATEGORY_PREFIX_RE, ''));
+    if (!name) continue;
+
+    const tokens = name
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter(Boolean);
+    if (tokens.length < identityWords.length) continue;
+
+    const consumed = new Set<number>();
+    let allMatched = true;
+
+    for (const word of identityWords) {
+      let matchedIdx = -1;
+      for (let i = 0; i < tokens.length; i += 1) {
+        if (!consumed.has(i) && tokens[i] === word) {
+          matchedIdx = i;
+          break;
+        }
+      }
+      if (matchedIdx >= 0) {
+        consumed.add(matchedIdx);
+        continue;
+      }
+
+      // Support hyphen/space splits such as `f150` matching `F-150` (`f` + `150`).
+      let pairIdx = -1;
+      for (let i = 0; i + 1 < tokens.length; i += 1) {
+        if (
+          !consumed.has(i) &&
+          !consumed.has(i + 1) &&
+          `${tokens[i]}${tokens[i + 1]}` === word
+        ) {
+          pairIdx = i;
+          break;
+        }
+      }
+      if (pairIdx >= 0) {
+        consumed.add(pairIdx);
+        consumed.add(pairIdx + 1);
+        continue;
+      }
+
+      allMatched = false;
+      break;
+    }
+
+    if (!allMatched) continue;
+
+    const extraTokens = tokens.filter((_, idx) => !consumed.has(idx));
+    if (extraTokens.length > MAX_BENIGN_CATEGORY_EXTRA_TOKENS) continue;
+    if (
+      extraTokens.some((token) => DISALLOWED_CATEGORY_EXTRA_TOKENS.has(token))
+    ) {
+      continue;
+    }
+
+    if (
+      !best ||
+      extraTokens.length < best.extraCount ||
+      (extraTokens.length === best.extraCount &&
+        (name.length < best.name.length ||
+          (name.length === best.name.length &&
+            name.localeCompare(best.name) < 0)))
+    ) {
+      best = { name, extraCount: extraTokens.length };
+    }
+  }
+
+  return best?.name ?? null;
+}
 
 const INTERIOR_TITLE_WORDS = new Set([
   'interior',
@@ -150,10 +341,9 @@ export function oddPieceDiscoveryQueries(
   add((intent.targetSearchQuery ?? '').replace(PHOTO_WORDS, ' '));
 
   const synonyms = VIEW_SYNONYMS[intent.viewType] ?? [];
-  const identityWords = (intent.targetVehicleIdentity ?? '')
-    .split('-')
-    .map((word) => word.trim())
-    .filter((word) => word && !YEAR.test(word));
+  const identityWords = extractVehicleIdentityWords(
+    intent.targetVehicleIdentity ?? '',
+  );
   if (identityWords.length > 0) {
     for (const view of synonyms) {
       add([...identityWords, view].join(' '));

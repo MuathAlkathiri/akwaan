@@ -1,6 +1,8 @@
 import {
+  oddPieceDeepcatQueries,
   oddPieceDiscoveryQueries,
   prioritizeOddPieceDiscoveryCandidates,
+  selectBestVehicleCategory,
 } from './odd-piece-discovery-queries';
 
 describe('oddPieceDiscoveryQueries', () => {
@@ -181,5 +183,71 @@ describe('prioritizeOddPieceDiscoveryCandidates', () => {
     expect(
       prioritizeOddPieceDiscoveryCandidates(input, 'interior-cockpit'),
     ).toEqual([]);
+  });
+});
+
+describe('selectBestVehicleCategory & oddPieceDeepcatQueries', () => {
+  it('picks Category:Chevrolet Corvette C7 over competition/convertible/racing/by/at the subcategories', () => {
+    const titles = [
+      'Category:Chevrolet Corvette C7 in competition',
+      'Category:Chevrolet Corvette C7 convertibles',
+      'Category:Chevrolet Corvette C7 racing',
+      'Category:Chevrolet Corvette C7 by year',
+      'Category:Chevrolet Corvette C7 at the 2014 Geneva Motor Show',
+      'Category:Chevrolet Corvette C7 interior',
+      'Category:Chevrolet Corvette C7',
+      'Category:Chevrolet Corvette C7 Stingray',
+    ];
+    expect(
+      selectBestVehicleCategory(titles, 'chevrolet-corvette-c7-2014'),
+    ).toBe('Chevrolet Corvette C7');
+  });
+
+  it('matches hyphenated models like F-150 and parenthesized generations like BMW M4 (G82)', () => {
+    expect(
+      selectBestVehicleCategory(
+        ['Category:Ford F-150 in competition', 'Category:Ford F-150'],
+        'ford-f150-2021',
+      ),
+    ).toBe('Ford F-150');
+    expect(
+      selectBestVehicleCategory(
+        ['Category:BMW M4 (G82)', 'Category:BMW M4'],
+        'bmw-m4-g82-2021',
+      ),
+    ).toBe('BMW M4 (G82)');
+  });
+
+  it('returns null when only disallowed or incomplete categories exist', () => {
+    expect(
+      selectBestVehicleCategory(
+        [
+          'Category:Chevrolet Corvette C7 in competition',
+          'Category:Chevrolet Corvette C7 convertibles',
+          'Category:Chevrolet Corvette',
+          'Category:Corvette C7',
+        ],
+        'chevrolet-corvette-c7-2014',
+      ),
+    ).toBeNull();
+  });
+
+  it('builds deepcat queries using view synonyms and strips Category: prefix', () => {
+    expect(
+      oddPieceDeepcatQueries(
+        'Category:Chevrolet Corvette C7',
+        'interior-cockpit',
+      ),
+    ).toEqual([
+      'deepcat:"Chevrolet Corvette C7" interior',
+      'deepcat:"Chevrolet Corvette C7" dashboard',
+      'deepcat:"Chevrolet Corvette C7" cockpit',
+    ]);
+    expect(
+      oddPieceDeepcatQueries('Chevrolet Corvette C7', 'exterior-rear'),
+    ).toEqual([
+      'deepcat:"Chevrolet Corvette C7" rear',
+      'deepcat:"Chevrolet Corvette C7" back',
+    ]);
   });
 });

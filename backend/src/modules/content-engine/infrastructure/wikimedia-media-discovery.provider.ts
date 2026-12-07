@@ -5,6 +5,10 @@ import {
   MediaDiscoveryQuery,
   MediaProviderError,
 } from '../domain/media-acquisition.ports';
+import {
+  extractVehicleIdentityWords,
+  selectBestVehicleCategory,
+} from '../domain/odd-piece-discovery-queries';
 
 const DEFAULT_API_URL = 'https://commons.wikimedia.org/w/api.php';
 const DEFAULT_TIMEOUT_MS = 15_000;
@@ -78,9 +82,15 @@ interface WikimediaPage {
   imageinfo?: WikimediaImageInfo[];
 }
 
+interface WikimediaSearchEntry {
+  ns?: number;
+  title?: string;
+}
+
 interface WikimediaQueryResponse {
   query?: {
     pages?: Record<string, WikimediaPage>;
+    search?: WikimediaSearchEntry[];
   };
 }
 
@@ -264,6 +274,70 @@ export class WikimediaMediaDiscoveryProvider implements MediaDiscoveryProvider {
 
     candidates.sort((a, b) => this.compareCandidates(a, b));
     return candidates.slice(0, limit);
+  }
+
+  /**
+   * Resolves the best Commons category name (without the `Category:` prefix)
+   * for a vehicle identity via namespace-14 search. Any HTTP, network, or
+   * rate-limit/non-JSON failure returns `null` so callers fall back cleanly.
+   */
+  async resolveVehicleCategory(
+    targetVehicleIdentity: string,
+  ): Promise<string | null> {
+    const identityWords = extractVehicleIdentityWords(targetVehicleIdentity);
+    if (identityWords.length < 2) {
+      return null;
+    }
+
+    const params = new URLSearchParams({
+      action: 'query',
+      list: 'search',
+      srnamespace: '14',
+      srsearch: `intitle:"${identityWords.join(' ')}"`,
+      srlimit: '20',
+      format: 'json',
+      origin: '*',
+    });
+
+    const url = `${this.apiUrl}?${params.toString()}`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), this.timeoutMs);
+
+    try {
+      const response = await this.fetchFn(url, {
+        method: 'GET',
+        headers: {
+          'User-Agent': this.userAgent,
+          Accept: 'application/json',
+        },
+        signal: controller.signal,
+      });
+      if (!response.ok) {
+        this.logger.warn({
+          event: 'wikimedia_category_resolution_http_error',
+          status: response.status,
+          targetVehicleIdentity,
+        });
+        return null;
+      }
+
+      const payload = (await response.json()) as WikimediaQueryResponse;
+      const titles = Array.isArray(payload?.query?.search)
+        ? payload.query.search
+            .map((entry) => entry?.title?.trim())
+            .filter((title): title is string => Boolean(title))
+        : [];
+      return selectBestVehicleCategory(titles, targetVehicleIdentity);
+    } catch (error) {
+      this.logger.warn({
+        event: 'wikimedia_category_resolution_failed',
+        targetVehicleIdentity,
+        reason: error instanceof Error ? error.message : String(error),
+      });
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   private resolveAllowedMimeTypes(requested?: string[]): Set<string> {

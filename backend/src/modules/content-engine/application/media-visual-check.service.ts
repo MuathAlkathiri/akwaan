@@ -125,11 +125,14 @@ const ODD_PIECE_VIEW_DESCRIPTIONS: Record<
   OddPieceMediaIntent['viewType'],
   string
 > = {
-  'exterior-front': 'front exterior view of the vehicle',
-  'exterior-rear': 'rear exterior view of the vehicle',
-  'exterior-side': 'side exterior profile view of the vehicle',
+  'exterior-front':
+    'front or front three-quarter exterior view of the vehicle (as long as the requested part is clearly visible)',
+  'exterior-rear':
+    'rear or rear three-quarter exterior view of the vehicle (as long as the requested part is clearly visible)',
+  'exterior-side':
+    'side profile, front three-quarter, or rear three-quarter exterior view of the vehicle (as long as the requested part is clearly visible)',
   'interior-cockpit':
-    'interior cockpit / dashboard / steering area view inside the vehicle',
+    'interior cockpit / dashboard / steering area view inside the vehicle (strictly interior — exterior views are false)',
 };
 
 /**
@@ -631,6 +634,10 @@ export class MediaVisualCheckService {
     const partLabel = input.partDescription?.trim()
       ? `${input.intruderPartIdentity} (${input.partDescription.trim()})`
       : input.intruderPartIdentity;
+    const viewRule =
+      input.viewType === 'interior-cockpit'
+        ? `- "viewMatches": true ONLY if the camera is strictly inside the cabin matching ${input.viewType} (${viewDesc}). Exterior shots or views looking through a window from outside are false.`
+        : `- "viewMatches": true if the camera angle matches ${input.viewType} (${viewDesc}). Accept allowed three-quarter views whenever the target part (${partLabel}) is clearly visible.`;
     return [
       'You are checking whether a candidate photograph is suitable as the authentic base image for a Cars "Odd Piece" visual quiz question.',
       `Target vehicle: ${input.targetVehicleLabel} (identity: ${input.targetVehicleIdentity})`,
@@ -639,7 +646,7 @@ export class MediaVisualCheckService {
       'Inspect the photograph carefully and return JSON with these fields:',
       '- "showsTargetVehicle": true ONLY if the photograph clearly shows this target vehicle (make and model). False if it shows a different vehicle, a museum/building/room, a landscape, an unrelated object, or you cannot tell.',
       '- "generationMatches": true if the vehicle generation/model-year era matches the target vehicle identity/label; false if it is clearly a different generation or era (for example a classic 1969 model instead of a 2016 model); "unsure" if you cannot tell the exact generation.',
-      `- "viewMatches": true ONLY if the camera angle clearly matches ${input.viewType} (${viewDesc}).`,
+      viewRule,
       `- "partVisible": true ONLY if the target part (${partLabel}) is clearly visible, unobstructed, and inside the frame.`,
       `- "partFrameShare": estimated fraction (0 to 1) of the total image area occupied by the target part (for example 0.08 for 8% of the frame; 0 if hidden or barely visible in the distance).`,
       '- "targetIsMainSubject": true if the target vehicle (or its cockpit interior) is the clear main subject of the photo; people, spectators, buildings, or other cars in the background are acceptable. False ONLY if another vehicle competes for attention, it is a multi-car lineup/collage, or the target vehicle is distant or not the main subject.',

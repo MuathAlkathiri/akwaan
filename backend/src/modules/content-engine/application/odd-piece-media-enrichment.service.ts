@@ -1,10 +1,11 @@
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
+import sharp from 'sharp';
 import {
+  oddPieceDeepcatQueries,
   oddPieceDiscoveryQueries,
   prioritizeOddPieceDiscoveryCandidates,
 } from '../domain/odd-piece-discovery-queries';
 import { ConfigService } from '@nestjs/config';
-import { inspectImageBytes } from '../../../infrastructure/media/image-bytes.inspector';
 import { ImageDownloadService } from '../../ai-agent/infrastructure/assets/image-download.service';
 import {
   CandidateMediaSlot,
@@ -32,6 +33,7 @@ import {
   resolveMediaRequirements,
 } from '../domain/media-requirements';
 import {
+  BinaryMask2D,
   extractNormalizedPolygonFromMask,
   validateOddPiecePostEdit,
 } from '../domain/odd-piece-mask-geometry';
@@ -42,8 +44,7 @@ import {
 import {
   compositeMaskedEditRgba,
   decodeMaskPng,
-  decodePng,
-  encodePng,
+  resizeBinaryMaskNearest,
   RgbaImage,
 } from '../domain/pixel-lock-compositor';
 import {
@@ -83,13 +84,35 @@ const isSettled = (slot: CandidateMediaSlot | undefined): boolean =>
 
 const MAX_ODD_PIECE_DISCOVERY_CANDIDATES = 16;
 const MAX_ODD_PIECE_VISION_CHECKS = 10;
+// nano-banana returns standard ratios (3:2, 4:3, 16:9); only the masked part is
+// pasted back, so a few percent of stretch is invisible.
+const MAX_EDITED_ASPECT_RATIO_DELTA = 0.06;
 
-const isPngBytes = (buf: Buffer): boolean =>
-  buf.length >= 8 &&
-  buf[0] === 0x89 &&
-  buf[1] === 0x50 &&
-  buf[2] === 0x4e &&
-  buf[3] === 0x47;
+async function decodeBinaryMask(
+  maskBytes: Buffer,
+  threshold = 128,
+): Promise<BinaryMask2D> {
+  try {
+    return decodeMaskPng(maskBytes, threshold);
+  } catch {
+    const { data, info } = await sharp(maskBytes)
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const pixelCount = info.width * info.height;
+    const maskData = new Uint8Array(pixelCount);
+    for (let i = 0; i < pixelCount; i += 1) {
+      const offset = i * 4;
+      const luma =
+        0.299 * data[offset] +
+        0.587 * data[offset + 1] +
+        0.114 * data[offset + 2];
+      const effective = (luma * data[offset + 3]) / 255;
+      maskData[i] = effective >= threshold ? 1 : 0;
+    }
+    return { width: info.width, height: info.height, data: maskData };
+  }
+}
 
 /**
  * End-to-end cloud media enrichment pipeline for Cars Odd Piece V2
@@ -247,6 +270,69 @@ export class OddPieceMediaEnrichmentService {
 
       const discovered: MediaDiscoveryCandidate[] = [];
       const seenImageUrls = new Set<string>();
+      const addCandidates = (batch: unknown): void => {
+        if (!Array.isArray(batch)) return;
+        for (const item of batch as MediaDiscoveryCandidate[]) {
+          const url = item?.imageUrl?.trim();
+          if (!url || seenImageUrls.has(url)) continue;
+          seenImageUrls.add(url);
+          discovered.push(item);
+          if (discovered.length >= MAX_ODD_PIECE_DISCOVERY_CANDIDATES) break;
+        }
+      };
+
+      // Try Commons vehicle-category deepcat searches BEFORE free-text queries.
+      // Commons may rate-limit (empty/non-JSON body); treat any failure here as
+      // "no results" and fall back to the free-text queries.
+      if (this.discovery.resolveVehicleCategory) {
+        let vehicleCategory: string | null = null;
+        try {
+          vehicleCategory = await this.discovery.resolveVehicleCategory(
+            input.intent.targetVehicleIdentity,
+          );
+        } catch (err) {
+          this.logger.warn({
+            event: 'engine_odd_piece_category_resolution_failed',
+            jobId: input.jobId,
+            candidateId: input.candidateId,
+            vehicleIdentity: input.intent.targetVehicleIdentity,
+            reason: sanitizeProviderErrorText(
+              err instanceof Error ? err.message : String(err),
+              { maxLen: 200 },
+            ),
+          });
+        }
+
+        if (vehicleCategory) {
+          for (const query of oddPieceDeepcatQueries(
+            vehicleCategory,
+            input.intent.viewType,
+          )) {
+            if (discovered.length >= MAX_ODD_PIECE_DISCOVERY_CANDIDATES) break;
+            try {
+              const batch = await this.discovery.discoverImages({
+                query,
+                minWidth: 1024,
+                minHeight: 600,
+                limit: 8,
+              });
+              addCandidates(batch);
+            } catch (err) {
+              this.logger.warn({
+                event: 'engine_odd_piece_deepcat_search_failed',
+                jobId: input.jobId,
+                candidateId: input.candidateId,
+                query,
+                reason: sanitizeProviderErrorText(
+                  err instanceof Error ? err.message : String(err),
+                  { maxLen: 200 },
+                ),
+              });
+            }
+          }
+        }
+      }
+
       try {
         // Collect candidates across all discovery queries, deduplicated by
         // imageUrl, up to 16 total so title filtering and vision checking have
@@ -259,30 +345,35 @@ export class OddPieceMediaEnrichmentService {
             minHeight: 600,
             limit: 8,
           });
-          if (!Array.isArray(batch)) continue;
-          for (const item of batch) {
-            const url = item?.imageUrl?.trim();
-            if (!url || seenImageUrls.has(url)) continue;
-            seenImageUrls.add(url);
-            discovered.push(item);
-            if (discovered.length >= MAX_ODD_PIECE_DISCOVERY_CANDIDATES) break;
-          }
+          addCandidates(batch);
         }
       } catch (err) {
-        failSlot(
-          originalReq,
-          err instanceof MediaProviderError
-            ? err.code
-            : 'MEDIA_DISCOVERY_FAILED',
-          err instanceof Error ? err.message : String(err),
-        );
-        return {
-          changed,
-          mediaPlan: currentPlan,
-          draftSetPatch,
-          estimatedCostMicros,
-          warnings,
-        };
+        if (discovered.length === 0) {
+          failSlot(
+            originalReq,
+            err instanceof MediaProviderError
+              ? err.code
+              : 'MEDIA_DISCOVERY_FAILED',
+            err instanceof Error ? err.message : String(err),
+          );
+          return {
+            changed,
+            mediaPlan: currentPlan,
+            draftSetPatch,
+            estimatedCostMicros,
+            warnings,
+          };
+        }
+        this.logger.warn({
+          event: 'engine_odd_piece_fallback_search_failed',
+          jobId: input.jobId,
+          candidateId: input.candidateId,
+          collectedCount: discovered.length,
+          reason: sanitizeProviderErrorText(
+            err instanceof Error ? err.message : String(err),
+            { maxLen: 200 },
+          ),
+        });
       }
 
       if (discovered.length === 0) {
@@ -583,10 +674,20 @@ export class OddPieceMediaEnrichmentService {
       };
     }
 
-    // 2b. Decode Mask + Extract Normalized Hotspot Polygon BEFORE paying for edit
-    let binaryMask: ReturnType<typeof decodeMaskPng>;
+    // 2b. Decode Mask + Resize to original size + Extract Normalized Hotspot Polygon BEFORE paying for edit
+    let binaryMask: BinaryMask2D;
     try {
-      binaryMask = decodeMaskPng(segResult.maskPngBytes);
+      binaryMask = await decodeBinaryMask(segResult.maskPngBytes);
+      if (
+        binaryMask.width !== originalWidth ||
+        binaryMask.height !== originalHeight
+      ) {
+        binaryMask = resizeBinaryMaskNearest(
+          binaryMask,
+          originalWidth,
+          originalHeight,
+        );
+      }
     } catch {
       failSlot(modifiedReq, 'SEGMENTATION_MASK_DECODE_FAILED');
       return {
@@ -638,80 +739,162 @@ export class OddPieceMediaEnrichmentService {
       };
     }
 
-    // 2d. Deterministic Pixel-Lock Compositing & Post-Edit QA (for PNG pairs)
-    let finalModifiedBytes = editResult.imageBytes;
-    if (isPngBytes(originalBytes) && isPngBytes(editResult.imageBytes)) {
-      let origRgba: RgbaImage;
-      let editedRgba: RgbaImage;
-      try {
-        origRgba = decodePng(originalBytes);
-        editedRgba = decodePng(editResult.imageBytes);
-      } catch {
-        failSlot(modifiedReq, 'PIXEL_LOCK_DECODE_FAILED');
-        return {
-          changed,
-          mediaPlan: currentPlan,
-          draftSetPatch,
-          estimatedCostMicros,
-          warnings,
-        };
-      }
+    // 2d. Deterministic Pixel-Lock Compositing & Post-Edit QA (always via sharp RGBA)
+    let origRgba: RgbaImage;
+    let editedWidth: number;
+    let editedHeight: number;
+    try {
+      const origDecoded = await sharp(originalBytes)
+        .ensureAlpha()
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      origRgba = {
+        width: origDecoded.info.width,
+        height: origDecoded.info.height,
+        data: new Uint8Array(
+          origDecoded.data.buffer,
+          origDecoded.data.byteOffset,
+          origDecoded.data.byteLength,
+        ),
+      };
 
-      const composited = compositeMaskedEditRgba(
-        origRgba,
-        editedRgba,
-        binaryMask,
-        { featherRadiusPx: 3 },
+      const editedMeta = await sharp(editResult.imageBytes).metadata();
+      if (
+        !editedMeta.width ||
+        !editedMeta.height ||
+        editedMeta.width <= 0 ||
+        editedMeta.height <= 0
+      ) {
+        throw new Error('Edited image dimensions missing');
+      }
+      editedWidth = editedMeta.width;
+      editedHeight = editedMeta.height;
+    } catch {
+      failSlot(modifiedReq, 'PIXEL_LOCK_DECODE_FAILED');
+      return {
+        changed,
+        mediaPlan: currentPlan,
+        draftSetPatch,
+        estimatedCostMicros,
+        warnings,
+      };
+    }
+
+    const origAspect = origRgba.width / origRgba.height;
+    const editedAspect = editedWidth / editedHeight;
+    const aspectDelta = Math.abs(editedAspect - origAspect) / origAspect;
+    if (aspectDelta > MAX_EDITED_ASPECT_RATIO_DELTA) {
+      failSlot(
+        modifiedReq,
+        'ODD_PIECE_IMAGE_DIMENSIONS_MISMATCH',
+        `Edited image ${editedWidth}x${editedHeight} aspect ratio differs from original ${origRgba.width}x${origRgba.height} by ${(aspectDelta * 100).toFixed(1)}% (max 6%)`,
       );
+      return {
+        changed,
+        mediaPlan: currentPlan,
+        draftSetPatch,
+        estimatedCostMicros,
+        warnings,
+      };
+    }
 
-      const qa = validateOddPiecePostEdit({
-        original: origRgba,
-        edited: composited,
-        mask: binaryMask,
-        polygon: polygonResult.polygon,
-        tolerance: polygonResult.defaultTolerance,
-        featherRadiusPx: 3,
-      });
-      if (!qa.passed) {
-        failSlot(modifiedReq, qa.issues[0]?.code ?? 'POST_EDIT_QA_FAILED');
-        return {
-          changed,
-          mediaPlan: currentPlan,
-          draftSetPatch,
-          estimatedCostMicros,
-          warnings,
-        };
+    let editedRgba: RgbaImage;
+    try {
+      let editedPipeline = sharp(editResult.imageBytes);
+      if (editedWidth !== origRgba.width || editedHeight !== origRgba.height) {
+        editedPipeline = editedPipeline.resize(
+          origRgba.width,
+          origRgba.height,
+          { fit: 'fill' },
+        );
       }
-      finalModifiedBytes = encodePng(composited);
-    } else {
-      // Non-PNG pair: still enforce exact dimension parity fail-closed.
-      try {
-        const inspected = inspectImageBytes(finalModifiedBytes, {
-          maxBytes: ENGINE_IMAGE_MAX_BYTES,
-        });
-        if (
-          inspected.width !== originalWidth ||
-          inspected.height !== originalHeight
-        ) {
-          failSlot(modifiedReq, 'ODD_PIECE_IMAGE_DIMENSIONS_MISMATCH');
-          return {
-            changed,
-            mediaPlan: currentPlan,
-            draftSetPatch,
-            estimatedCostMicros,
-            warnings,
-          };
-        }
-      } catch {
-        failSlot(modifiedReq, 'MODIFIED_IMAGE_INSPECTION_FAILED');
-        return {
-          changed,
-          mediaPlan: currentPlan,
-          draftSetPatch,
-          estimatedCostMicros,
-          warnings,
-        };
-      }
+      const editedDecoded = await editedPipeline
+        .ensureAlpha()
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      editedRgba = {
+        width: editedDecoded.info.width,
+        height: editedDecoded.info.height,
+        data: new Uint8Array(
+          editedDecoded.data.buffer,
+          editedDecoded.data.byteOffset,
+          editedDecoded.data.byteLength,
+        ),
+      };
+    } catch {
+      failSlot(modifiedReq, 'PIXEL_LOCK_DECODE_FAILED');
+      return {
+        changed,
+        mediaPlan: currentPlan,
+        draftSetPatch,
+        estimatedCostMicros,
+        warnings,
+      };
+    }
+
+    const alignedMask =
+      binaryMask.width === origRgba.width &&
+      binaryMask.height === origRgba.height
+        ? binaryMask
+        : resizeBinaryMaskNearest(binaryMask, origRgba.width, origRgba.height);
+
+    const composited = compositeMaskedEditRgba(
+      origRgba,
+      editedRgba,
+      alignedMask,
+      { featherRadiusPx: 3 },
+    );
+
+    const qa = validateOddPiecePostEdit({
+      original: origRgba,
+      edited: composited,
+      mask: alignedMask,
+      polygon: polygonResult.polygon,
+      tolerance: polygonResult.defaultTolerance,
+      featherRadiusPx: 3,
+    });
+    if (!qa.passed) {
+      failSlot(
+        modifiedReq,
+        qa.issues[0]?.code ?? 'POST_EDIT_QA_FAILED',
+        qa.issues[0]?.message,
+      );
+      return {
+        changed,
+        mediaPlan: currentPlan,
+        draftSetPatch,
+        estimatedCostMicros,
+        warnings,
+      };
+    }
+
+    let finalModifiedBytes: Buffer;
+    try {
+      finalModifiedBytes = await sharp(
+        Buffer.from(
+          composited.data.buffer,
+          composited.data.byteOffset,
+          composited.data.byteLength,
+        ),
+        {
+          raw: {
+            width: composited.width,
+            height: composited.height,
+            channels: 4,
+          },
+        },
+      )
+        .png({ compressionLevel: 9 })
+        .toBuffer();
+    } catch {
+      failSlot(modifiedReq, 'PIXEL_LOCK_ENCODE_FAILED');
+      return {
+        changed,
+        mediaPlan: currentPlan,
+        draftSetPatch,
+        estimatedCostMicros,
+        warnings,
+      };
     }
 
     // 2e. Ingest Modified Image & Emit Canonical V2 Draft Patch

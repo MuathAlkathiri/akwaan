@@ -579,6 +579,42 @@ describe('MediaVisualCheckService', () => {
       expect(result.oddPieceCheck?.generationMatches).toBe('unsure');
     });
 
+    it('accepts three-quarter views for exterior-front, exterior-rear, and exterior-side while keeping interior-cockpit strict', async () => {
+      const promptFor = async (
+        viewType:
+          | 'exterior-front'
+          | 'exterior-rear'
+          | 'exterior-side'
+          | 'interior-cockpit',
+      ): Promise<string> => {
+        const { service, provider } = build({ reply: passingReply });
+        await service.checkOddPieceOriginal({ ...oddPieceInput, viewType });
+        return (
+          provider.generateText.mock.calls[0] as unknown as [
+            { prompt: string },
+          ]
+        )[0].prompt;
+      };
+
+      const frontPrompt = await promptFor('exterior-front');
+      expect(frontPrompt).toMatch(/front or front three-quarter/i);
+      expect(frontPrompt).toMatch(/clearly visible/i);
+
+      const rearPrompt = await promptFor('exterior-rear');
+      expect(rearPrompt).toMatch(/rear or rear three-quarter/i);
+      expect(rearPrompt).toMatch(/clearly visible/i);
+
+      const sidePrompt = await promptFor('exterior-side');
+      expect(sidePrompt).toMatch(
+        /side profile, front three-quarter, or rear three-quarter/i,
+      );
+      expect(sidePrompt).toMatch(/clearly visible/i);
+
+      const interiorPrompt = await promptFor('interior-cockpit');
+      expect(interiorPrompt).toMatch(/strictly inside the cabin/i);
+      expect(interiorPrompt).not.toMatch(/three-quarter/i);
+    });
+
     it.each([
       ['wrong vehicle', { showsTargetVehicle: false }, 'off-subject', 'wrong vehicle'],
       ['wrong generation', { generationMatches: false }, 'off-subject', 'wrong generation'],

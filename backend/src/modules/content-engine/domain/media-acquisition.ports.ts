@@ -41,6 +41,15 @@ export interface MediaDiscoveryProvider {
   discoverImages(
     query: MediaDiscoveryQuery,
   ): Promise<MediaDiscoveryCandidate[]>;
+  /**
+   * Optional: resolves the best Wikimedia Commons category name (without the
+   * `Category:` prefix) for a vehicle identity so callers can scope file
+   * searches with `deepcat:"..."`. Returns `null` when unavailable or when no
+   * suitable category matches; must not fail callers on rate limits.
+   */
+  resolveVehicleCategory?(
+    targetVehicleIdentity: string,
+  ): Promise<string | null>;
 }
 
 export interface PartSegmentationInput {
