@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   readRevealMoment,
   REVEAL_ADAPTERS,
+  REVEAL_EXCEPTIONS,
   REVEAL_PENDING,
 } from "@/features/live-game-session/match/reveal/read-reveal-moment";
 import { revealKey } from "@/features/live-game-session/match/reveal/reveal-moment";
@@ -715,82 +716,6 @@ describe("la-tahriqha", () => {
   });
 });
 
-describe("read-your-opponent", () => {
-  const result = (over: Record<string, unknown> = {}, event = {}) => ({
-    phase: "between_items",
-    currentItemIndex: 1,
-    resultsJson: JSON.stringify([
-      {
-        selectedAnswer: "باريس",
-        correctAnswer: "باريس",
-        correct: true,
-        decision: "trust",
-        itemIndex: 0,
-        promptText: "عاصمة فرنسا؟",
-        answeringTeamId: A,
-        opposingTeamId: B,
-        answererParticipantId: "p-1",
-        deciderParticipantId: "p-2",
-        readMatchedOutcome: false,
-        scoreEventJson: JSON.stringify({
-          id: "event-1",
-          matchId: "session-1",
-          challengeSessionId: "runtime-1",
-          scoringRuleId: "ryo-payoff-matrix",
-          createdAt: AT,
-          teamId: B,
-          delta: -1,
-          reason: "ryo.trust.wrong",
-          ...event,
-        }),
-        ...over,
-      },
-    ]),
-  });
-
-  it("read-your-opponent: the answering team's verdict and the answer", () => {
-    expect(read("read-your-opponent", result())).toEqual({
-      key: `read-your-opponent:0:${AT}`,
-      resolvedAt: AT,
-      verdict: "correct",
-      correctAnswer: "باريس",
-      teamId: A,
-      submittedAnswer: "باريس",
-    });
-  });
-
-  it("read-your-opponent: points show when the score event is the answering team's", () => {
-    const moment = read(
-      "read-your-opponent",
-      result({}, { teamId: A, delta: 1, reason: "ryo.trust.vindicated" }),
-    );
-    expect(moment?.points).toBe(1);
-  });
-
-  it("read-your-opponent: a wrong answer is wrong", () => {
-    const moment = read(
-      "read-your-opponent",
-      result({ selectedAnswer: "لندن", correct: false }),
-    );
-    expect(moment?.verdict).toBe("wrong");
-    expect(moment?.correctAnswer).toBe("باريس");
-  });
-
-  it("read-your-opponent: no answer is nobody", () => {
-    const moment = read(
-      "read-your-opponent",
-      result({ selectedAnswer: null, correct: false }),
-    );
-    expect(moment?.verdict).toBe("nobody");
-  });
-
-  it("read-your-opponent: no item resolved yet reads nothing", () => {
-    expect(
-      read("read-your-opponent", { phase: "item", resultsJson: "[]" }),
-    ).toBeUndefined();
-  });
-});
-
 describe("moving-xo", () => {
   const last = (over: Record<string, unknown> = {}) => ({
     phase: "placement",
@@ -957,12 +882,16 @@ describe("registry", () => {
       "ekshifni",
       "odd-piece",
       "la-tahriqha",
-      "read-your-opponent",
       "moving-xo",
       "bomb",
     ]) {
       expect(REVEAL_ADAPTERS[key], key).toBeTypeOf("function");
     }
     expect([...REVEAL_PENDING]).toEqual([]);
+  });
+
+  it("اقرأ خصمك draws its own staged reveal instead of the shared card", () => {
+    expect(REVEAL_ADAPTERS["read-your-opponent"]).toBeUndefined();
+    expect(REVEAL_EXCEPTIONS["read-your-opponent"]).toBeTruthy();
   });
 });

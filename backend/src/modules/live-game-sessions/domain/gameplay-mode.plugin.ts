@@ -192,6 +192,8 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   // ركّبها.
   'submit-candidate',
   'expire-race',
+  // اقرأ خصمك: past an item's reveal, by the host or when the hold ends.
+  'advance-ryo-item',
   // مين أقرب.
   'submit-estimate',
   'advance-closest-item',
@@ -336,6 +338,18 @@ export interface GameplayCommandResult {
    * acknowledged — otherwise the next acknowledgement activates as usual.
    */
   activatePresentationIfReady?: boolean;
+  /**
+   * The command opens the next item of an interaction mechanic (اقرأ خصمك after
+   * its reveal). The session layer prepares the prompt from `input` through the
+   * plugin's own `interaction.preparePrompt`, in the same transaction, and opens
+   * it unless the item is held for its presentation surfaces.
+   */
+  nextInteraction?: {
+    activeTeamId: string;
+    activeParticipantId?: string;
+    input: GameplayCommandPayload;
+    awaitingPresentationActivation: boolean;
+  };
 }
 
 export interface GameplayPresentationActivationResult {

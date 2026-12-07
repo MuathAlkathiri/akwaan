@@ -128,6 +128,9 @@ export function BombHolderSetup({
               مين يمسك القنبلة؟
             </p>
             <p className="text-small font-bold text-muted-foreground">
+              اللي تختارونه يجاوب لحاله، وساعتكم تمشي وهو يفكر.
+            </p>
+            <p className="text-small font-bold text-muted-foreground">
               تقدر تختار نفسك. ما يبدأ الوقت لين يختار الفريقين.
             </p>
           </header>

@@ -239,6 +239,12 @@ export function OneClueGameplayPanel({
           >
           {phone ? (
             <div className="shrink-0" data-testid="one-clue-answer-controls">
+              <p
+                data-testid="one-clue-phone-lock-hint"
+                className="mb-2 text-center text-small font-bold text-muted-foreground"
+              >
+                عندكم محاولة وحدة. كل ما استنيتوا دليل، قلّت النقاط.
+              </p>
               <Input
                 autoComplete="off"
                 value={answer}

@@ -283,3 +283,119 @@ describe("اقرأ خصمك — the phone's fair-start surface", () => {
     });
   });
 });
+describe("اقرأ خصمك reveal held between items", () => {
+  /** Item 1 resolved and held: the outcome stays on the resolved interaction. */
+  const heldRuntime = (availableActions: string[]) =>
+    ({
+      ...activatedRuntime,
+      modeState: {
+        currentItemIndex: 1,
+        phase: "between_items",
+        revealEndsAt: "2026-01-01T00:00:16.000Z",
+        resultsJson: JSON.stringify([
+          {
+            itemIndex: 0,
+            scoreEventJson: JSON.stringify({
+              teamId: "team-b",
+              delta: 1,
+              createdAt: "2026-01-01T00:00:05.000Z",
+            }),
+          },
+        ]),
+      },
+      activeRound: {
+        ...activatedRuntime.activeRound!,
+        modeState: {
+          phase: "resolved",
+          itemIndex: 0,
+          answeringTeamId: "team-a",
+          opposingTeamId: "team-b",
+        },
+        interaction: {
+          ...activatedRuntime.activeRound!.interaction!,
+          status: "resolved",
+          outcome: {
+            payload: {
+              correct: false,
+              selectedAnswer: "البرازيل",
+              correctAnswer: "الأرجنتين",
+              decision: "trust",
+              readMatchedOutcome: true,
+              itemIndex: 0,
+              answeringTeamId: "team-a",
+              opposingTeamId: "team-b",
+            },
+          },
+        },
+      },
+      availableActions,
+    }) as unknown as GameplayRuntimeSnapshot;
+
+  it("shows the staged reveal instead of the next question, and the host can move on", () => {
+    render(<RyoGameplayPanel runtime={heldRuntime(["mode:advance-ryo-item"])} />);
+    expect(screen.getByTestId("ryo-staged-reveal")).toHaveAttribute(
+      "data-beat",
+      "point",
+    );
+    expect(screen.getByText("السؤال 1 من 3")).toBeInTheDocument();
+    expect(screen.getByTestId("ryo-reveal-point")).toHaveTextContent(
+      "صقور الرياض",
+    );
+    const next = screen.getByTestId("ryo-reveal-next");
+    expect(next).toHaveTextContent("(6)");
+    next.click();
+    next.click();
+    expect(mocks.gameplayCommand).toHaveBeenCalledTimes(1);
+    expect(mocks.gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
+      roundId: "round-1",
+      commandType: "advance-ryo-item",
+      payload: {},
+    });
+  });
+
+  it("offers no «التالي» to a screen the server does not let advance", () => {
+    render(<RyoGameplayPanel runtime={heldRuntime([])} />);
+    expect(screen.getByTestId("ryo-staged-reveal")).toBeInTheDocument();
+    expect(screen.queryByTestId("ryo-reveal-next")).toBeNull();
+  });
+});
+
+describe("اقرأ خصمك rule line on the TV", () => {
+  const RULE = "تتوقعون إنهم يعرفون الجواب؟ قراءة صح +1، غلط −1.";
+
+  /** Same item, with the reading team's decision already submitted. */
+  const decisionLockedRuntime = {
+    ...activatedRuntime,
+    activeRound: {
+      ...activatedRuntime.activeRound!,
+      interaction: {
+        ...activatedRuntime.activeRound!.interaction!,
+        submissions: [{ payload: { kind: "decision" } }],
+      },
+    },
+  } as unknown as GameplayRuntimeSnapshot;
+
+  it("tells the room how the read scores while the reading team decides", () => {
+    render(<RyoGameplayPanel runtime={activatedRuntime} />);
+    expect(screen.getByTestId("ryo-tv-rule")).toHaveTextContent(RULE);
+  });
+
+  it("drops the rule line once the read is locked", () => {
+    render(<RyoGameplayPanel runtime={decisionLockedRuntime} />);
+    expect(screen.queryByTestId("ryo-tv-rule")).toBeNull();
+  });
+
+  it("drops the rule line during the reveal hold", () => {
+    render(
+      <RyoGameplayPanel
+        runtime={
+          {
+            ...activatedRuntime,
+            modeState: { currentItemIndex: 1, phase: "between_items" },
+          } as unknown as GameplayRuntimeSnapshot
+        }
+      />,
+    );
+    expect(screen.queryByTestId("ryo-tv-rule")).toBeNull();
+  });
+});

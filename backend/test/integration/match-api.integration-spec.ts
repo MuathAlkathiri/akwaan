@@ -1,6 +1,7 @@
 import request from 'supertest';
 import { INestApplication } from '@nestjs/common';
 import { Connection } from 'mongoose';
+import { advancePastRyoReveal } from '../helpers/ryo-reveal';
 import { createIntegrationTestApp } from '../helpers/test-app';
 import {
   connectTestDatabase,
@@ -511,6 +512,8 @@ describe('Match API integration', () => {
         afterAnswer.activeRound!.interaction!.revision,
       payload: { kind: 'decision', decision: 'trust' },
     });
+    // The item now holds its reveal; the host moves on, as at a real table.
+    await advancePastRyoReveal(app, sessionId, controllerId, sessionRevision);
   };
 
   it('drives a Match from an empty session to a bound RYO challenge', async () => {
