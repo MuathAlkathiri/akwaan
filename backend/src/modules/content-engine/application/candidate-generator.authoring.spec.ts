@@ -985,7 +985,7 @@ describe('buildPrompt', () => {
       // composed, and the model is never called. The version exists only so
       // the request hash changes when the composition does.
       top_5: 'top5-v1',
-      odd_piece: 'odd-piece-v5',
+      odd_piece: 'odd-piece-v6',
     });
     expect(RYO_CANDIDATE_SCHEMA).toBeDefined();
     expect(CLOSEST_CANDIDATE_SCHEMA).toBeDefined();
@@ -2053,6 +2053,29 @@ describe('odd-piece fixed wording and car-only claims', () => {
       'The Ford Mustang S550 (2015) is a real production car model.',
       'The Tesla Model 3 (2017) is a real production car model.',
     ]);
+  });
+
+  it('always asks for a side view for a wheel-rim swap', () => {
+    const [wheel] = parseOddPiece([
+      baseOddPieceCandidate({
+        intruderPartIdentity: 'wheel-rim',
+        viewType: 'exterior-front',
+      }),
+    ]);
+    const [grille] = parseOddPiece([
+      baseOddPieceCandidate({
+        intruderPartIdentity: 'front-grille',
+        viewType: 'exterior-front',
+      }),
+    ]);
+    const intent = (parsed: { authoring?: Record<string, unknown> }) =>
+      parsed.authoring?.oddPieceMediaIntent as { viewType: string };
+
+    expect(intent(wheel).viewType).toBe('exterior-side');
+    expect(intent(grille).viewType).toBe('exterior-front');
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(
+      /wheel-rim always uses viewType exterior-side/,
+    );
   });
 
   it('accepts a candidate with an empty factualClaims array', () => {

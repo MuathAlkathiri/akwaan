@@ -823,6 +823,7 @@ export const ODD_PIECE_TASK_GUIDANCE = [
   'Both targetSearchQuery and intruderSearchQuery must be clean English queries suitable for authentic Wikimedia Commons photographs.',
   'factualClaims: return an empty array — the engine writes the factual claims itself.',
   'Prefer exterior views (front-grille, headlights-pair, taillights-pair, wheel-rim, rear-diffuser): those edits read instantly at phone size.',
+  'wheel-rim always uses viewType exterior-side: the rim face must be seen from the side or a three-quarter angle, never a straight-on front or rear shot.',
   'Exterior only: never use viewType interior-cockpit. Cabin swaps (screen, steering wheel, gear selector) came out as the same part with the logo removed.',
   "The intruder part must look clearly different in shape and design from the host's own part (e.g. a Mustang tri-bar taillight on a Camaro), never a near-identical sibling part.",
 ].join('\n');
@@ -2957,7 +2958,10 @@ export class CandidateGeneratorService {
           intruderVehicleLabel,
           intruderPartIdentity,
           intruderPartLabel,
-          viewType,
+          // A wheel's design only reads from the side or a three-quarter
+          // angle; straight-on front/rear photos hide the rim face.
+          viewType:
+            intruderPartIdentity === 'wheel-rim' ? 'exterior-side' : viewType,
           targetSearchQuery,
           ...(intruderSearchQuery ? { intruderSearchQuery } : {}),
           segmentationPrompt,

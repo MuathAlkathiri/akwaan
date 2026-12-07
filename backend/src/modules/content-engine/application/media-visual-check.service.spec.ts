@@ -580,6 +580,26 @@ describe('MediaVisualCheckService', () => {
       expect(result.oddPieceCheck?.generationMatches).toBe('unsure');
     });
 
+    it('asks for the rim face only on wheel-rim checks', async () => {
+      const promptFor = async (intruderPartIdentity: string) => {
+        const { service, provider } = build({ reply: passingReply });
+        await service.checkOddPieceOriginal({
+          ...oddPieceInput,
+          intruderPartIdentity,
+        });
+        return (
+          provider.generateText.mock.calls[0] as unknown as [
+            { prompt: string },
+          ]
+        )[0].prompt;
+      };
+
+      expect(await promptFor('wheel-rim')).toMatch(
+        /straight-on front or rear shot where the wheels show mostly as tyre edges is false/,
+      );
+      expect(await promptFor('front-grille')).not.toMatch(/rim face/);
+    });
+
     it('accepts three-quarter views for exterior-front, exterior-rear, and exterior-side while keeping interior-cockpit strict', async () => {
       const promptFor = async (
         viewType:
