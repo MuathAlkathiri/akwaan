@@ -209,6 +209,7 @@ const canonicalJson = (value: unknown): string => {
 const ODD_PIECE_MEDIA_FAILURE_LABELS: Record<string, string> = {
   ODD_PIECE_NO_MATCHING_PHOTO: 'ما لقينا صورة مطابقة للسيارة المطلوبة',
   MASK_AREA_TOO_SMALL: 'القطعة المطلوبة غير واضحة في الصورة',
+  MASK_AREA_TOO_LARGE: 'منطقة التعديل أكبر من القطعة نفسها، فوقفنا قبل التعديل',
   IMAGE_EDIT_HTTP_ERROR: 'فشل تعديل الصورة عند المزوّد',
   IMAGE_EDIT_FAILED: 'فشل تعديل الصورة عند المزوّد',
   ODD_PIECE_PHOTO_CHECK_UNAVAILABLE: 'فحص الصورة غير مفعّل',

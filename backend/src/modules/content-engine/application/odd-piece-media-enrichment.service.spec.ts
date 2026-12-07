@@ -120,7 +120,7 @@ describe('OddPieceMediaEnrichmentService', () => {
   // Edited image deliberately has different dimensions & shifted background to
   // prove Pixel-Lock resizes and restores background pixels verbatim!
   const editedPng = makeSolidPng(120, 96, [220, 40, 30, 255]);
-  const validMaskPng = makeRectMaskPng(100, 80, 30, 20, 65, 55);
+  const validMaskPng = makeRectMaskPng(100, 80, 30, 20, 60, 50);
   const tinyMaskPng = makeRectMaskPng(100, 80, 48, 48, 50, 50);
 
   const buildHarness = (
@@ -406,6 +406,28 @@ describe('OddPieceMediaEnrichmentService', () => {
     );
     expect(modifiedSlot?.status).toBe('failed');
     expect(modifiedSlot?.failureReason).toBe('MASK_AREA_TOO_SMALL');
+  });
+
+  it('aborts BEFORE paying for the edit when a grille mask covers far more than a grille', async () => {
+    // 50x40 of 100x80 = 25%: above the 15% front-grille cap.
+    const { service, editing } = buildHarness(
+      {},
+      { maskPng: makeRectMaskPng(100, 80, 20, 20, 70, 60) },
+    );
+
+    const outcome = await service.enrichCandidate({
+      candidateId: 'cand-wide-mask',
+      jobId: 'job-1',
+      intent: INTENT,
+    });
+
+    expect(editing.editImage).not.toHaveBeenCalled();
+    const modifiedSlot = outcome.mediaPlan.find(
+      (s) => s.slotKey === 'modified-image',
+    );
+    expect(modifiedSlot?.status).toBe('failed');
+    expect(modifiedSlot?.failureReason).toBe('MASK_AREA_TOO_LARGE');
+    expect(modifiedSlot?.failureDetail).toMatch(/0\.2500 exceeds maximum 0\.15/);
   });
 
   it('never overwrites a human-settled original-image slot', async () => {
@@ -960,8 +982,8 @@ describe('OddPieceMediaEnrichmentService', () => {
   });
 
   it('resizes a differently sized segmentation mask with nearest-neighbour to match original size before compositing and QA', async () => {
-    // Mask is half resolution (50x40) covering [15..33, 10..28] -> scales to [30..66, 20..56] on 100x80
-    const halfResMaskPng = makeRectMaskPng(50, 40, 15, 10, 33, 28);
+    // Mask is half resolution (50x40) covering [15..30, 10..25] -> scales to [30..60, 20..50] on 100x80
+    const halfResMaskPng = makeRectMaskPng(50, 40, 15, 10, 30, 25);
     const { service } = buildHarness({}, { maskPng: halfResMaskPng });
 
     const outcome = await service.enrichCandidate({
@@ -1140,7 +1162,7 @@ describe('OddPieceMediaEnrichmentService', () => {
       const height = 160;
       const noisyOrig = makeNoisyPng(width, height, 42);
       const noisyEdit = makeNoisyPng(width, height, 999);
-      const noisyMask = makeRectMaskPng(width, height, 50, 40, 140, 120);
+      const noisyMask = makeRectMaskPng(width, height, 50, 40, 120, 100);
 
       // Measure real Q92 and Q85 byte sizes for this deterministic noisy image
       const q92Ref = await sharp(noisyOrig)

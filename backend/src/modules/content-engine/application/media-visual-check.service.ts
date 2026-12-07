@@ -953,6 +953,11 @@ export class MediaVisualCheckService {
       '- "generationMatches": true if the vehicle generation/model-year era matches the target vehicle identity/label; false if it is clearly a different generation or era (for example a classic 1969 model instead of a 2016 model); "unsure" if you cannot tell the exact generation.',
       viewRule,
       `- "partVisible": true ONLY if the target part (${partLabel}) is clearly visible, unobstructed, and inside the frame.`,
+      ...(input.intruderPartIdentity === 'wheel-rim'
+        ? [
+            '  For wheel-rim: true ONLY if the rim face (its spoke design) of at least one wheel is clearly seen from the side or a three-quarter angle. A straight-on front or rear shot where the wheels show mostly as tyre edges is false.',
+          ]
+        : []),
       `- "partFrameShare": estimated fraction (0 to 1) of the total image area occupied by the target part (for example 0.08 for 8% of the frame; 0 if hidden or barely visible in the distance).`,
       '- "targetIsMainSubject": true if the target vehicle (or its cockpit interior) is the clear main subject of the photo; people, spectators, buildings, or other cars in the background are acceptable. False ONLY if another vehicle competes for attention, it is a multi-car lineup/collage, or the target vehicle is distant or not the main subject.',
       FACTORY_TEXT_RULE,

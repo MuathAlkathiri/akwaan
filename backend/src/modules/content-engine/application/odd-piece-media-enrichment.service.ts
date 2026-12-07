@@ -47,6 +47,7 @@ import {
   extractNormalizedPolygonFromMask,
   validateOddPiecePostEdit,
 } from '../domain/odd-piece-mask-geometry';
+import { oddPieceMaxMaskAreaRatio } from '../domain/odd-piece-mask-cap';
 import {
   buildOddPieceHotspotImage,
   buildOddPieceV2SlotDraftPatch,
@@ -1035,9 +1036,15 @@ export class OddPieceMediaEnrichmentService {
       };
     }
 
-    const polygonResult = extractNormalizedPolygonFromMask(binaryMask);
+    const maxAreaRatio = oddPieceMaxMaskAreaRatio({
+      partIdentity: input.intent.intruderPartIdentity,
+      partFrameShare: originalSlot?.visualCheck?.oddPieceCheck?.partFrameShare,
+    });
+    const polygonResult = extractNormalizedPolygonFromMask(binaryMask, {
+      maxAreaRatio,
+    });
     if (!polygonResult.ok) {
-      failSlot(modifiedReq, polygonResult.code);
+      failSlot(modifiedReq, polygonResult.code, polygonResult.message);
       return {
         changed,
         mediaPlan: currentPlan,
@@ -1046,6 +1053,14 @@ export class OddPieceMediaEnrichmentService {
         warnings,
       };
     }
+
+    this.logger.log({
+      event: 'odd_piece_mask_area',
+      candidateId: input.candidateId,
+      part: input.intent.intruderPartIdentity,
+      areaRatio: Number(polygonResult.areaRatio.toFixed(4)),
+      maxAreaRatio: Number(maxAreaRatio.toFixed(4)),
+    });
 
     // 2c. Cloud Localized Image Edit
     const editReservationId = `${input.jobId}:${input.candidateId}:odd-piece:edit`;

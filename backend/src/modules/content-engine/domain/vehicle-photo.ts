@@ -515,7 +515,7 @@ export function formatVehiclePhotoLibrary(
     ...lines,
     'Rules:',
     '- Choose the HOST vehicle from this list whenever it contains a car that belongs to this Scope. Use the same make and model names as listed (photos are matched by name), and a host year inside the listed years.',
-    '- Pick a viewType and intruderPartIdentity that the listed views and parts for that host support. Three-quarter photos are stored as exterior-front/exterior-rear; wheel-rim works with any exterior view listed.',
+    '- Pick a viewType and intruderPartIdentity that the listed views and parts for that host support. Three-quarter photos are stored as exterior-front/exterior-rear; wheel-rim needs a side or three-quarter photo (viewType exterior-side), never a straight-on front or rear shot.',
     '- Only fall back to a car outside this list if the list has no car from this Scope.',
     '- Spread hosts across the list; do not reuse the same host twice in one batch.',
   ].join('\n');
