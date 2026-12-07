@@ -1,5 +1,9 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument, SchemaTypes } from 'mongoose';
+import type {
+  EngineMediaLibraryProvenance,
+  EngineMediaLibraryVehicle,
+} from '../domain/vehicle-photo';
 
 /**
  * A picture an Admin has chosen, once, to stand for a named subject.
@@ -16,7 +20,7 @@ export class EngineMediaLibraryDocument {
   @Prop({ type: String, required: true }) name!: string;
   @Prop({ type: String, default: null }) nameAr!: string | null;
   @Prop({ type: [String], default: [] }) aliases!: string[];
-  /** One of `BOMB_IMAGE_KINDS`; the same subject can have a crest and a photo. */
+  /** One of `BOMB_IMAGE_KINDS`, or `'vehicle-photo'` for odd-piece car photos. */
   @Prop({ type: String, required: true }) kind!: string;
   /**
    * Every name the subject goes by, reduced to comparable words. Matching is
@@ -30,6 +34,12 @@ export class EngineMediaLibraryDocument {
     height: number;
     sha256: string;
   };
+  /** Optional vehicle tagging metadata; set only for `kind: 'vehicle-photo'`. */
+  @Prop({ type: SchemaTypes.Mixed, default: undefined })
+  vehicle?: EngineMediaLibraryVehicle;
+  /** Optional source provenance (e.g. bulk owner ZIP import). */
+  @Prop({ type: SchemaTypes.Mixed, default: undefined })
+  provenance?: EngineMediaLibraryProvenance;
   @Prop({ type: String, required: true }) createdBy!: string;
   @Prop({ type: String, required: true }) createdByEmail!: string;
 }
@@ -43,3 +53,9 @@ export const EngineMediaLibrarySchema = SchemaFactory.createForClass(
 EngineMediaLibrarySchema.index({ kind: 1, keys: 1 });
 EngineMediaLibrarySchema.index({ kind: 1, name: 1 }, { unique: true });
 EngineMediaLibrarySchema.index({ createdAt: -1 });
+EngineMediaLibrarySchema.index({
+  kind: 1,
+  'vehicle.make': 1,
+  'vehicle.model': 1,
+  'vehicle.view': 1,
+});

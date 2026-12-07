@@ -10,6 +10,7 @@ import {
 import { EnginePricingService } from '../domain/engine-pricing.service';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
 import { EngineBudgetService } from './engine-budget.service';
+import { MediaLibraryService } from './media-library.service';
 import { MediaVisualCheckService } from './media-visual-check.service';
 import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
 
@@ -204,5 +205,59 @@ describe('OddPieceMediaEnrichmentService (Nest injection)', () => {
       status: 'failed',
       failureReason: 'BATCH_CAP_EXCEEDED',
     });
+  });
+
+  it('receives MediaLibraryService through Nest DI via explicit token and queries it before Commons', async () => {
+    const config = new ConfigService({
+      CONTENT_ENGINE_ENABLED: 'true',
+      ENGINE_MEDIA_ENRICHMENT_ENABLED: 'true',
+    });
+    const findVehiclePhotos = jest.fn(async () => []);
+    const discoverImages = jest.fn(async () => []);
+    const moduleRef = await Test.createTestingModule({
+      providers: [
+        OddPieceMediaEnrichmentService,
+        { provide: ConfigService, useValue: config },
+        { provide: EngineImageIngestionService, useValue: {} },
+        { provide: ImageDownloadService, useValue: {} },
+        { provide: EnginePricingService, useValue: {} },
+        {
+          provide: ENGINE_MEDIA_DISCOVERY_PROVIDER,
+          useValue: { providerName: 'wikimedia-commons', discoverImages },
+        },
+        {
+          provide: MediaVisualCheckService,
+          useValue: { isAvailable: () => true, checkOddPieceOriginal: jest.fn() },
+        },
+        {
+          provide: MediaLibraryService,
+          useValue: { findVehiclePhotos },
+        },
+      ],
+    }).compile();
+    const service = moduleRef.get(OddPieceMediaEnrichmentService);
+
+    await service.enrichCandidate({
+      candidateId: 'c4',
+      jobId: 'j1',
+      scopeKey: 'american-cars',
+      mediaPlan: [],
+      mediaReviewRevision: 0,
+      intent: {
+        targetSearchQuery: 'Ford Mustang S550 front view',
+        targetVehicleIdentity: 'ford-mustang-s550-2015',
+        targetVehicleLabel: 'Ford Mustang S550',
+        viewType: 'exterior-front',
+        intruderPartIdentity: 'front-grille',
+      } as never,
+    });
+
+    expect(findVehiclePhotos).toHaveBeenCalledWith({
+      targetVehicleIdentity: 'ford-mustang-s550-2015',
+      targetVehicleLabel: 'Ford Mustang S550',
+      viewType: 'exterior-front',
+      intruderPartIdentity: 'front-grille',
+    });
+    expect(discoverImages).toHaveBeenCalled();
   });
 });

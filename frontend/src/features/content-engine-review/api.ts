@@ -6,6 +6,7 @@ import type {
   QualityRubric,
   ReviewCandidate,
   SpendingSummary,
+  VehiclePhotoImportSummary,
 } from "./types";
 import type {
   ChallengeType,
@@ -759,6 +760,16 @@ export const adoptMediaLibraryPicture = (input: {
 
 export const removeMediaLibraryEntry = (id: string) =>
   unwrap<{ id: string }>(apiClient.delete(`${LIBRARY_PATH}/${encodeURIComponent(id)}`));
+
+export const importVehiclePhotosZip = (file: File) => {
+  const form = new FormData();
+  form.append("file", file);
+  return unwrap<VehiclePhotoImportSummary>(
+    apiClient.post(`${LIBRARY_PATH}/vehicle-photos/import`, form, {
+      timeout: 300_000,
+    }),
+  );
+};
 
 /** How a set of engine batches ended: what reached the owner, and what they kept. */
 export interface EngineAcceptanceStats {

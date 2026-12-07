@@ -1,4 +1,6 @@
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
 import sharp from 'sharp';
 import {
   oddPieceDeepcatQueries,
@@ -19,6 +21,9 @@ import {
 import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import { EnginePricingService } from '../domain/engine-pricing.service';
 import { EngineBudgetService } from './engine-budget.service';
+import { MediaLibraryService } from './media-library.service';
+import { rankVehiclePhotoEntries } from '../domain/vehicle-photo';
+import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import {
   ENGINE_IMAGE_EDITING_PROVIDER,
   ENGINE_IMAGE_SEGMENTATION_PROVIDER,
@@ -168,7 +173,40 @@ export class OddPieceMediaEnrichmentService {
     @Optional()
     @Inject(EngineBudgetService)
     private readonly budget?: EngineBudgetService,
+    @Optional()
+    @Inject(MediaLibraryService)
+    private readonly library?: MediaLibraryService,
+    @Optional()
+    @InjectModel(EngineCandidateDocument.name)
+    private readonly candidates?: Model<EngineCandidateDocument>,
   ) {}
+
+  private async usedLibraryUrlsFor(
+    assetUrls: readonly string[],
+  ): Promise<ReadonlySet<string>> {
+    if (!this.candidates || assetUrls.length <= 1) return new Set();
+    try {
+      const rows = await this.candidates
+        .find({ 'mediaPlan.asset.url': { $in: [...assetUrls] } })
+        .select({ 'mediaPlan.asset.url': 1 })
+        .sort({ updatedAt: -1 })
+        .limit(200)
+        .lean()
+        .exec();
+      const used = new Set<string>();
+      for (const row of rows) {
+        const plan = Array.isArray(row.mediaPlan) ? row.mediaPlan : [];
+        for (const slot of plan) {
+          const url = (slot as { asset?: { url?: unknown } } | null)?.asset
+            ?.url;
+          if (typeof url === 'string' && url) used.add(url);
+        }
+      }
+      return used;
+    } catch {
+      return new Set();
+    }
+  }
 
   async enrichCandidate(
     input: OddPieceEnrichmentInput,
@@ -255,7 +293,7 @@ export class OddPieceMediaEnrichmentService {
     let originalHeight: number | undefined = originalSlot?.asset?.height;
 
     if (!isSettled(originalSlot)) {
-      if (!this.discovery) {
+      if (!this.discovery && !this.library) {
         failSlot(originalReq, 'MEDIA_RETRIEVAL_NOT_CONFIGURED');
         return {
           changed,
@@ -281,116 +319,146 @@ export class OddPieceMediaEnrichmentService {
         };
       }
 
-      const discovered: MediaDiscoveryCandidate[] = [];
-      const seenImageUrls = new Set<string>();
-      const addCandidates = (batch: unknown): void => {
-        if (!Array.isArray(batch)) return;
-        for (const item of batch as MediaDiscoveryCandidate[]) {
-          const url = item?.imageUrl?.trim();
-          if (!url || seenImageUrls.has(url)) continue;
-          seenImageUrls.add(url);
-          discovered.push(item);
-          if (discovered.length >= MAX_ODD_PIECE_DISCOVERY_CANDIDATES) break;
-        }
-      };
+      const rejectionReasons: string[] = [];
+      let evaluatedRejectCount = 0;
+      let uncheckedCount = 0;
+      let downloadFailCount = 0;
+      let visionChecksRun = 0;
+      let libraryResolved = false;
 
-      // Try Commons vehicle-category deepcat searches BEFORE free-text queries.
-      // Commons may rate-limit (empty/non-JSON body); treat any failure here as
-      // "no results" and fall back to the free-text queries.
-      if (this.discovery.resolveVehicleCategory) {
-        let vehicleCategory: string | null = null;
-        try {
-          vehicleCategory = await this.discovery.resolveVehicleCategory(
-            input.intent.targetVehicleIdentity,
+      // 1a. Try the owner's tagged vehicle-photo library BEFORE Commons discovery.
+      if (
+        this.library &&
+        input.intent.targetVehicleIdentity &&
+        input.intent.intruderPartIdentity &&
+        input.intent.viewType
+      ) {
+        const vehicleQuery = {
+          targetVehicleIdentity: input.intent.targetVehicleIdentity,
+          targetVehicleLabel: input.intent.targetVehicleLabel,
+          viewType: input.intent.viewType,
+          intruderPartIdentity: input.intent.intruderPartIdentity,
+        };
+        let libraryMatches = await this.library.findVehiclePhotos(vehicleQuery);
+        if (libraryMatches.length > 1) {
+          const usedUrls = await this.usedLibraryUrlsFor(
+            libraryMatches.map((entry) => entry.asset.url),
           );
-        } catch (err) {
-          this.logger.warn({
-            event: 'engine_odd_piece_category_resolution_failed',
-            jobId: input.jobId,
-            candidateId: input.candidateId,
-            vehicleIdentity: input.intent.targetVehicleIdentity,
-            reason: sanitizeProviderErrorText(
-              err instanceof Error ? err.message : String(err),
-              { maxLen: 200 },
-            ),
-          });
-        }
-
-        if (vehicleCategory) {
-          for (const query of oddPieceDeepcatQueries(
-            vehicleCategory,
-            input.intent.viewType,
-          )) {
-            if (discovered.length >= MAX_ODD_PIECE_DISCOVERY_CANDIDATES) break;
-            try {
-              const batch = await this.discovery.discoverImages({
-                query,
-                minWidth: 1024,
-                minHeight: 600,
-                limit: 8,
-              });
-              addCandidates(batch);
-            } catch (err) {
-              this.logger.warn({
-                event: 'engine_odd_piece_deepcat_search_failed',
-                jobId: input.jobId,
-                candidateId: input.candidateId,
-                query,
-                reason: sanitizeProviderErrorText(
-                  err instanceof Error ? err.message : String(err),
-                  { maxLen: 200 },
-                ),
-              });
-            }
+          if (usedUrls.size > 0) {
+            libraryMatches = rankVehiclePhotoEntries(
+              libraryMatches,
+              vehicleQuery,
+              usedUrls,
+            );
           }
         }
+
+        for (const libEntry of libraryMatches) {
+          if (visionChecksRun >= MAX_ODD_PIECE_VISION_CHECKS) break;
+          const stored = await this.ingestion.readStoredBytes?.(
+            libEntry.asset.url,
+          );
+          if (!stored?.bytes?.length) {
+            rejectionReasons.push('library photo bytes unavailable');
+            continue;
+          }
+
+          const libMimetype = stored.mimetype || libEntry.asset.mimetype;
+          visionChecksRun += 1;
+          const verdict = await this.visualCheck.checkOddPieceOriginal({
+            jobId: input.jobId,
+            reservationKey: `${input.candidateId}:original-image:lib:${libEntry.id}`,
+            imageBytes: stored.bytes,
+            imageMimetype: libMimetype,
+            targetVehicleIdentity: input.intent.targetVehicleIdentity,
+            targetVehicleLabel: input.intent.targetVehicleLabel,
+            viewType: input.intent.viewType,
+            intruderPartIdentity: input.intent.intruderPartIdentity,
+            partDescription:
+              input.intent.segmentationPrompt?.trim() ||
+              input.intent.intruderPartIdentity.replace(/-/g, ' '),
+          });
+
+          if (verdict.status === 'clear') {
+            const sourceUrl = `library://${libEntry.id}`;
+            const nextState = replaceMediaSlotAsset(
+              { mediaPlan: currentPlan, mediaReviewRevision },
+              {
+                requirement: originalReq,
+                expectedMediaReviewRevision: mediaReviewRevision,
+                asset: libEntry.asset,
+                provenance: {
+                  acquisition: 'upload',
+                  provider: 'library',
+                  libraryEntryId: libEntry.id,
+                  sourceUrl,
+                  licenceNote: 'owner-supplied',
+                },
+                rights: { status: 'UNKNOWN', source: 'unrecorded' },
+                visualCheck: verdict,
+              },
+            );
+            currentPlan = nextState.mediaPlan;
+            mediaReviewRevision = nextState.mediaReviewRevision;
+            originalSlot = currentPlan.find(
+              (s) => s.slotKey === 'original-image',
+            );
+            originalBytes = stored.bytes;
+            originalMimetype = libMimetype;
+            originalSourceUrl = sourceUrl;
+            originalWidth = libEntry.asset.width;
+            originalHeight = libEntry.asset.height;
+
+            const originalV2Image = buildOddPieceHotspotImage({
+              url: libEntry.asset.url,
+              width: libEntry.asset.width,
+              height: libEntry.asset.height,
+              assetOrigin: 'authentic',
+              sourceUrl,
+              licenceNote: 'owner-supplied',
+            });
+            Object.assign(
+              draftSetPatch,
+              buildOddPieceV2SlotDraftPatch('original-image', originalV2Image),
+            );
+            changed = true;
+            libraryResolved = true;
+            break;
+          }
+
+          if (verdict.status === 'unchecked') {
+            uncheckedCount += 1;
+            rejectionReasons.push('photo check unavailable');
+            continue;
+          }
+
+          evaluatedRejectCount += 1;
+          rejectionReasons.push(verdict.evidence || verdict.status);
+        }
       }
 
-      try {
-        // Collect candidates across all discovery queries, deduplicated by
-        // imageUrl, up to 16 total so title filtering and vision checking have
-        // enough candidates to find a matching photo.
-        for (const query of oddPieceDiscoveryQueries(input.intent)) {
-          if (discovered.length >= MAX_ODD_PIECE_DISCOVERY_CANDIDATES) break;
-          const batch = await this.discovery.discoverImages({
-            query,
-            minWidth: 1024,
-            minHeight: 600,
-            limit: 8,
-          });
-          addCandidates(batch);
-        }
-      } catch (err) {
-        if (discovered.length === 0) {
+      if (!libraryResolved && !this.discovery) {
+        if (
+          uncheckedCount > 0 &&
+          evaluatedRejectCount === 0 &&
+          downloadFailCount === 0
+        ) {
           failSlot(
             originalReq,
-            err instanceof MediaProviderError
-              ? err.code
-              : 'MEDIA_DISCOVERY_FAILED',
-            err instanceof Error ? err.message : String(err),
+            'ODD_PIECE_PHOTO_CHECK_UNAVAILABLE',
+            'Vision photo check returned unchecked for all candidates',
           );
-          return {
-            changed,
-            mediaPlan: currentPlan,
-            draftSetPatch,
-            estimatedCostMicros,
-            warnings,
-          };
+        } else if (rejectionReasons.length > 0) {
+          failSlot(
+            originalReq,
+            'ODD_PIECE_NO_MATCHING_PHOTO',
+            [...new Set(rejectionReasons.map((r) => r.trim()).filter(Boolean))].join(
+              '; ',
+            ),
+          );
+        } else {
+          failSlot(originalReq, 'MEDIA_RETRIEVAL_NOT_CONFIGURED');
         }
-        this.logger.warn({
-          event: 'engine_odd_piece_fallback_search_failed',
-          jobId: input.jobId,
-          candidateId: input.candidateId,
-          collectedCount: discovered.length,
-          reason: sanitizeProviderErrorText(
-            err instanceof Error ? err.message : String(err),
-            { maxLen: 200 },
-          ),
-        });
-      }
-
-      if (discovered.length === 0) {
-        failSlot(originalReq, 'MEDIA_DISCOVERY_NO_CANDIDATES');
         return {
           changed,
           mediaPlan: currentPlan,
@@ -400,74 +468,7 @@ export class OddPieceMediaEnrichmentService {
         };
       }
 
-      const candidates = prioritizeOddPieceDiscoveryCandidates(
-        discovered,
-        input.intent.viewType,
-      );
-
-      let chosen: MediaDiscoveryCandidate | undefined;
-      let fetchedBytes: Buffer | undefined;
-      let fetchedMimetype: string | undefined;
-      let chosenVisualCheck: MediaVisualCheck | undefined;
-      const rejectionReasons: string[] = [];
-      let evaluatedRejectCount = 0;
-      let uncheckedCount = 0;
-      let downloadFailCount = 0;
-      let visionChecksRun = 0;
-
-      for (let idx = 0; idx < candidates.length; idx++) {
-        if (visionChecksRun >= MAX_ODD_PIECE_VISION_CHECKS) break;
-        const candidate = candidates[idx];
-        let downloadedBytes: Buffer;
-        let downloadedMimetype: string;
-        try {
-          const fetched = await this.downloader.fetchImage(candidate.imageUrl, {
-            maxBytes: ENGINE_IMAGE_MAX_BYTES,
-          });
-          downloadedBytes = fetched.bytes;
-          downloadedMimetype = fetched.image.mimetype;
-        } catch (err) {
-          downloadFailCount += 1;
-          rejectionReasons.push(
-            `download failed: ${sanitizeProviderErrorText(err instanceof Error ? err.message : String(err), { maxLen: 80 }) || 'error'}`,
-          );
-          continue;
-        }
-
-        visionChecksRun += 1;
-        const verdict = await this.visualCheck.checkOddPieceOriginal({
-          jobId: input.jobId,
-          reservationKey: `${input.candidateId}:original-image:${idx}`,
-          imageBytes: downloadedBytes,
-          imageMimetype: downloadedMimetype,
-          targetVehicleIdentity: input.intent.targetVehicleIdentity,
-          targetVehicleLabel: input.intent.targetVehicleLabel,
-          viewType: input.intent.viewType,
-          intruderPartIdentity: input.intent.intruderPartIdentity,
-          partDescription:
-            input.intent.segmentationPrompt?.trim() ||
-            input.intent.intruderPartIdentity.replace(/-/g, ' '),
-        });
-
-        if (verdict.status === 'clear') {
-          chosen = candidate;
-          fetchedBytes = downloadedBytes;
-          fetchedMimetype = downloadedMimetype;
-          chosenVisualCheck = verdict;
-          break;
-        }
-
-        if (verdict.status === 'unchecked') {
-          uncheckedCount += 1;
-          rejectionReasons.push('photo check unavailable');
-          continue;
-        }
-
-        evaluatedRejectCount += 1;
-        rejectionReasons.push(verdict.evidence || verdict.status);
-      }
-
-      if (!chosen || !fetchedBytes || !fetchedMimetype || !chosenVisualCheck) {
+      if (!libraryResolved && visionChecksRun >= MAX_ODD_PIECE_VISION_CHECKS) {
         if (
           uncheckedCount > 0 &&
           evaluatedRejectCount === 0 &&
@@ -479,20 +480,12 @@ export class OddPieceMediaEnrichmentService {
             'Vision photo check returned unchecked for all candidates',
           );
         } else {
-          const uniqueReasons: string[] = [];
-          for (const reason of rejectionReasons) {
-            const clean = reason.trim();
-            if (clean && !uniqueReasons.includes(clean)) {
-              uniqueReasons.push(clean);
-            }
-          }
           failSlot(
             originalReq,
             'ODD_PIECE_NO_MATCHING_PHOTO',
-            uniqueReasons.join('; ') ||
-              (candidates.length === 0
-                ? `Skipped all ${discovered.length} discovered photos due to wrong view in file title`
-                : `Rejected all ${candidates.length} discovered photos`),
+            [...new Set(rejectionReasons.map((r) => r.trim()).filter(Boolean))].join(
+              '; ',
+            ) || 'Rejected all library photos',
           );
         }
         return {
@@ -504,63 +497,304 @@ export class OddPieceMediaEnrichmentService {
         };
       }
 
-      const ingested = await this.ingestion.ingestBytes({
-        bytes: fetchedBytes,
-        acquisition: 'retrieve' as unknown as 'upload',
-        provenance: {
-          provider: chosen.provider,
+      if (!libraryResolved && this.discovery) {
+        const discovered: MediaDiscoveryCandidate[] = [];
+        const seenImageUrls = new Set<string>();
+        const addCandidates = (batch: unknown): void => {
+          if (!Array.isArray(batch)) return;
+          for (const item of batch as MediaDiscoveryCandidate[]) {
+            const url = item?.imageUrl?.trim();
+            if (!url || seenImageUrls.has(url)) continue;
+            seenImageUrls.add(url);
+            discovered.push(item);
+            if (discovered.length >= MAX_ODD_PIECE_DISCOVERY_CANDIDATES) break;
+          }
+        };
+
+        // Try Commons vehicle-category deepcat searches BEFORE free-text queries.
+        // Commons may rate-limit (empty/non-JSON body); treat any failure here as
+        // "no results" and fall back to the free-text queries.
+        if (this.discovery.resolveVehicleCategory) {
+          let vehicleCategory: string | null = null;
+          try {
+            vehicleCategory = await this.discovery.resolveVehicleCategory(
+              input.intent.targetVehicleIdentity,
+            );
+          } catch (err) {
+            this.logger.warn({
+              event: 'engine_odd_piece_category_resolution_failed',
+              jobId: input.jobId,
+              candidateId: input.candidateId,
+              vehicleIdentity: input.intent.targetVehicleIdentity,
+              reason: sanitizeProviderErrorText(
+                err instanceof Error ? err.message : String(err),
+                { maxLen: 200 },
+              ),
+            });
+          }
+
+          if (vehicleCategory) {
+            for (const query of oddPieceDeepcatQueries(
+              vehicleCategory,
+              input.intent.viewType,
+            )) {
+              if (discovered.length >= MAX_ODD_PIECE_DISCOVERY_CANDIDATES)
+                break;
+              try {
+                const batch = await this.discovery.discoverImages({
+                  query,
+                  minWidth: 1024,
+                  minHeight: 600,
+                  limit: 8,
+                });
+                addCandidates(batch);
+              } catch (err) {
+                this.logger.warn({
+                  event: 'engine_odd_piece_deepcat_search_failed',
+                  jobId: input.jobId,
+                  candidateId: input.candidateId,
+                  query,
+                  reason: sanitizeProviderErrorText(
+                    err instanceof Error ? err.message : String(err),
+                    { maxLen: 200 },
+                  ),
+                });
+              }
+            }
+          }
+        }
+
+        try {
+          // Collect candidates across all discovery queries, deduplicated by
+          // imageUrl, up to 16 total so title filtering and vision checking have
+          // enough candidates to find a matching photo.
+          for (const query of oddPieceDiscoveryQueries(input.intent)) {
+            if (discovered.length >= MAX_ODD_PIECE_DISCOVERY_CANDIDATES) break;
+            const batch = await this.discovery.discoverImages({
+              query,
+              minWidth: 1024,
+              minHeight: 600,
+              limit: 8,
+            });
+            addCandidates(batch);
+          }
+        } catch (err) {
+          if (discovered.length === 0) {
+            failSlot(
+              originalReq,
+              err instanceof MediaProviderError
+                ? err.code
+                : 'MEDIA_DISCOVERY_FAILED',
+              err instanceof Error ? err.message : String(err),
+            );
+            return {
+              changed,
+              mediaPlan: currentPlan,
+              draftSetPatch,
+              estimatedCostMicros,
+              warnings,
+            };
+          }
+          this.logger.warn({
+            event: 'engine_odd_piece_fallback_search_failed',
+            jobId: input.jobId,
+            candidateId: input.candidateId,
+            collectedCount: discovered.length,
+            reason: sanitizeProviderErrorText(
+              err instanceof Error ? err.message : String(err),
+              { maxLen: 200 },
+            ),
+          });
+        }
+
+        if (discovered.length === 0) {
+          if (rejectionReasons.length > 0) {
+            failSlot(
+              originalReq,
+              'ODD_PIECE_NO_MATCHING_PHOTO',
+              [
+                ...new Set(
+                  rejectionReasons.map((r) => r.trim()).filter(Boolean),
+                ),
+              ].join('; '),
+            );
+          } else {
+            failSlot(originalReq, 'MEDIA_DISCOVERY_NO_CANDIDATES');
+          }
+          return {
+            changed,
+            mediaPlan: currentPlan,
+            draftSetPatch,
+            estimatedCostMicros,
+            warnings,
+          };
+        }
+
+        const candidates = prioritizeOddPieceDiscoveryCandidates(
+          discovered,
+          input.intent.viewType,
+        );
+
+        let chosen: MediaDiscoveryCandidate | undefined;
+        let fetchedBytes: Buffer | undefined;
+        let fetchedMimetype: string | undefined;
+        let chosenVisualCheck: MediaVisualCheck | undefined;
+
+        for (let idx = 0; idx < candidates.length; idx++) {
+          if (visionChecksRun >= MAX_ODD_PIECE_VISION_CHECKS) break;
+          const candidate = candidates[idx];
+          let downloadedBytes: Buffer;
+          let downloadedMimetype: string;
+          try {
+            const fetched = await this.downloader.fetchImage(
+              candidate.imageUrl,
+              {
+                maxBytes: ENGINE_IMAGE_MAX_BYTES,
+              },
+            );
+            downloadedBytes = fetched.bytes;
+            downloadedMimetype = fetched.image.mimetype;
+          } catch (err) {
+            downloadFailCount += 1;
+            rejectionReasons.push(
+              `download failed: ${sanitizeProviderErrorText(err instanceof Error ? err.message : String(err), { maxLen: 80 }) || 'error'}`,
+            );
+            continue;
+          }
+
+          visionChecksRun += 1;
+          const verdict = await this.visualCheck.checkOddPieceOriginal({
+            jobId: input.jobId,
+            reservationKey: `${input.candidateId}:original-image:${idx}`,
+            imageBytes: downloadedBytes,
+            imageMimetype: downloadedMimetype,
+            targetVehicleIdentity: input.intent.targetVehicleIdentity,
+            targetVehicleLabel: input.intent.targetVehicleLabel,
+            viewType: input.intent.viewType,
+            intruderPartIdentity: input.intent.intruderPartIdentity,
+            partDescription:
+              input.intent.segmentationPrompt?.trim() ||
+              input.intent.intruderPartIdentity.replace(/-/g, ' '),
+          });
+
+          if (verdict.status === 'clear') {
+            chosen = candidate;
+            fetchedBytes = downloadedBytes;
+            fetchedMimetype = downloadedMimetype;
+            chosenVisualCheck = verdict;
+            break;
+          }
+
+          if (verdict.status === 'unchecked') {
+            uncheckedCount += 1;
+            rejectionReasons.push('photo check unavailable');
+            continue;
+          }
+
+          evaluatedRejectCount += 1;
+          rejectionReasons.push(verdict.evidence || verdict.status);
+        }
+
+        if (
+          !chosen ||
+          !fetchedBytes ||
+          !fetchedMimetype ||
+          !chosenVisualCheck
+        ) {
+          if (
+            uncheckedCount > 0 &&
+            evaluatedRejectCount === 0 &&
+            downloadFailCount === 0
+          ) {
+            failSlot(
+              originalReq,
+              'ODD_PIECE_PHOTO_CHECK_UNAVAILABLE',
+              'Vision photo check returned unchecked for all candidates',
+            );
+          } else {
+            const uniqueReasons: string[] = [];
+            for (const reason of rejectionReasons) {
+              const clean = reason.trim();
+              if (clean && !uniqueReasons.includes(clean)) {
+                uniqueReasons.push(clean);
+              }
+            }
+            failSlot(
+              originalReq,
+              'ODD_PIECE_NO_MATCHING_PHOTO',
+              uniqueReasons.join('; ') ||
+                (candidates.length === 0
+                  ? `Skipped all ${discovered.length} discovered photos due to wrong view in file title`
+                  : `Rejected all ${candidates.length} discovered photos`),
+            );
+          }
+          return {
+            changed,
+            mediaPlan: currentPlan,
+            draftSetPatch,
+            estimatedCostMicros,
+            warnings,
+          };
+        }
+
+        const ingested = await this.ingestion.ingestBytes({
+          bytes: fetchedBytes,
+          acquisition: 'retrieve' as unknown as 'upload',
+          provenance: {
+            provider: chosen.provider,
+            sourceUrl: chosen.sourcePageUrl,
+            licenceNote: chosen.licence ?? undefined,
+          },
+        });
+        if (ingested.status !== 'resolved') {
+          failSlot(originalReq, ingested.failureReason);
+          return {
+            changed,
+            mediaPlan: currentPlan,
+            draftSetPatch,
+            estimatedCostMicros,
+            warnings,
+          };
+        }
+
+        const nextState = replaceMediaSlotAsset(
+          { mediaPlan: currentPlan, mediaReviewRevision },
+          {
+            requirement: originalReq,
+            expectedMediaReviewRevision: mediaReviewRevision,
+            asset: ingested.asset,
+            provenance: {
+              ...ingested.provenance,
+              acquisition: 'retrieve',
+              sourceUrl: chosen.sourcePageUrl,
+            },
+            rights: ingested.rights,
+            visualCheck: chosenVisualCheck,
+          },
+        );
+        currentPlan = nextState.mediaPlan;
+        mediaReviewRevision = nextState.mediaReviewRevision;
+        originalSlot = currentPlan.find((s) => s.slotKey === 'original-image');
+        originalBytes = fetchedBytes;
+        originalMimetype = fetchedMimetype;
+        originalSourceUrl = chosen.sourcePageUrl;
+        originalWidth = ingested.asset.width;
+        originalHeight = ingested.asset.height;
+
+        const originalV2Image = buildOddPieceHotspotImage({
+          url: ingested.asset.url,
+          width: ingested.asset.width,
+          height: ingested.asset.height,
+          assetOrigin: 'authentic',
           sourceUrl: chosen.sourcePageUrl,
           licenceNote: chosen.licence ?? undefined,
-        },
-      });
-      if (ingested.status !== 'resolved') {
-        failSlot(originalReq, ingested.failureReason);
-        return {
-          changed,
-          mediaPlan: currentPlan,
+        });
+        Object.assign(
           draftSetPatch,
-          estimatedCostMicros,
-          warnings,
-        };
+          buildOddPieceV2SlotDraftPatch('original-image', originalV2Image),
+        );
+        changed = true;
       }
-
-      const nextState = replaceMediaSlotAsset(
-        { mediaPlan: currentPlan, mediaReviewRevision },
-        {
-          requirement: originalReq,
-          expectedMediaReviewRevision: mediaReviewRevision,
-          asset: ingested.asset,
-          provenance: {
-            ...ingested.provenance,
-            acquisition: 'retrieve',
-            sourceUrl: chosen.sourcePageUrl,
-          },
-          rights: ingested.rights,
-          visualCheck: chosenVisualCheck,
-        },
-      );
-      currentPlan = nextState.mediaPlan;
-      mediaReviewRevision = nextState.mediaReviewRevision;
-      originalSlot = currentPlan.find((s) => s.slotKey === 'original-image');
-      originalBytes = fetchedBytes;
-      originalMimetype = fetchedMimetype;
-      originalSourceUrl = chosen.sourcePageUrl;
-      originalWidth = ingested.asset.width;
-      originalHeight = ingested.asset.height;
-
-      const originalV2Image = buildOddPieceHotspotImage({
-        url: ingested.asset.url,
-        width: ingested.asset.width,
-        height: ingested.asset.height,
-        assetOrigin: 'authentic',
-        sourceUrl: chosen.sourcePageUrl,
-        licenceNote: chosen.licence ?? undefined,
-      });
-      Object.assign(
-        draftSetPatch,
-        buildOddPieceV2SlotDraftPatch('original-image', originalV2Image),
-      );
-      changed = true;
     }
 
     // ------------------------------------------------------------------

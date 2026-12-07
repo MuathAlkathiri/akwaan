@@ -1,6 +1,8 @@
+import { createHash, randomUUID } from 'node:crypto';
 import {
   BadRequestException,
   ConflictException,
+  Inject,
   Injectable,
   NotFoundException,
   Optional,
@@ -9,6 +11,11 @@ import {
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, isValidObjectId } from 'mongoose';
+import sharp from 'sharp';
+import {
+  ImageInspectionError,
+  inspectImageBytes,
+} from '../../../infrastructure/media/image-bytes.inspector';
 import { AuthenticatedUser } from '../../auth/auth.types';
 import { BOMB_IMAGE_KINDS } from '../domain/candidate-media-intent';
 import {
@@ -17,11 +24,34 @@ import {
   subjectTokens,
 } from '../domain/media-discovery';
 import { FACE_SUBJECTS } from '../domain/football/player-faces';
-import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
+import {
+  compatibleVehicleViews,
+  EngineMediaLibraryProvenance,
+  EngineMediaLibraryVehicle,
+  rankVehiclePhotoEntries,
+  VEHICLE_PHOTO_KIND,
+  VEHICLE_PHOTO_MAX_LONG_SIDE,
+  VEHICLE_PHOTO_MAX_SINGLE_RAW_BYTES,
+  vehiclePhotoEntryName,
+  VehiclePhotoMatchQuery,
+  VehiclePhotoView,
+} from '../domain/vehicle-photo';
+import {
+  extractVehiclePhotoZip,
+  VehiclePhotoZipError,
+} from '../domain/vehicle-photo-zip';
+import {
+  ENGINE_IMAGE_MAX_BYTES,
+  EngineImageIngestionService,
+} from '../infrastructure/engine-image-ingestion.service';
 import { MediaDiscoveryService } from './media-discovery.service';
+import { MediaVisualCheckService } from './media-visual-check.service';
 import { EngineMediaLibraryDocument } from '../schemas/engine-media-library.schema';
 
 export const MEDIA_LIBRARY_PROVIDER = 'media-library';
+export const VEHICLE_PHOTO_IMPORT_PROVIDER = 'owner-import';
+export const VEHICLE_PHOTO_IMPORT_CONCURRENCY = 3;
+export const VEHICLE_PHOTO_IMPORT_TIMEOUT_MS = 180_000;
 
 export interface MediaLibraryEntryView {
   id: string;
@@ -30,8 +60,22 @@ export interface MediaLibraryEntryView {
   aliases: string[];
   kind: string;
   asset: EngineMediaLibraryDocument['asset'];
+  vehicle?: EngineMediaLibraryVehicle;
+  provenance?: EngineMediaLibraryProvenance;
   createdByEmail: string;
   createdAt: string | null;
+}
+
+export interface VehiclePhotoImportSummary {
+  imported: number;
+  duplicates: number;
+  rejected: Array<{ file: string; reason: string }>;
+  tagged: Array<{
+    file: string;
+    identityKey: string;
+    view: VehiclePhotoView;
+    visibleParts: string[];
+  }>;
 }
 
 /** One picture a provider offers for a subject, for a person to choose from. */
@@ -72,6 +116,9 @@ const STORAGE_FAILURES = new Set([
  */
 @Injectable()
 export class MediaLibraryService {
+  /** Overridable in unit tests to bound bulk-import execution deterministically. */
+  vehicleImportTimeoutMs = VEHICLE_PHOTO_IMPORT_TIMEOUT_MS;
+
   constructor(
     @InjectModel(EngineMediaLibraryDocument.name)
     private readonly entries: Model<EngineMediaLibraryDocument>,
@@ -81,6 +128,9 @@ export class MediaLibraryService {
      * takes uploads, which is what it did before suggestions existed.
      */
     @Optional() private readonly discovery?: MediaDiscoveryService,
+    @Optional()
+    @Inject(MediaVisualCheckService)
+    private readonly visualCheck?: MediaVisualCheckService,
   ) {}
 
   async list(): Promise<MediaLibraryEntryView[]> {
@@ -423,6 +473,289 @@ export class MediaLibraryService {
     return this.view(created.toObject());
   }
 
+  /**
+   * Bulk-imports a ZIP of car photos into the `vehicle-photo` library kind,
+   * downscaling oversized images, deduplicating by SHA-256, and automatically
+   * tagging each photo via vision under a dedicated `EngineBudgetService` scope.
+   *
+   * Rejected photos are persisted with `tagStatus: 'rejected'` and `tagReason`
+   * so admins can inspect and delete them in the UI, and so re-uploading the
+   * same ZIP skips them as duplicates without spending vision budget again.
+   */
+  async importVehiclePhotosZip(
+    file: { buffer?: Buffer; originalname?: string } | undefined,
+    actor: AuthenticatedUser,
+  ): Promise<VehiclePhotoImportSummary> {
+    if (!file?.buffer?.length) {
+      throw new BadRequestException({
+        code: 'VEHICLE_ZIP_REQUIRED',
+        message: 'A ZIP file containing car photos is required',
+      });
+    }
+    if (!this.visualCheck || !this.visualCheck.isAvailable()) {
+      throw new ServiceUnavailableException({
+        code: 'VEHICLE_PHOTO_TAGGING_UNAVAILABLE',
+        message: 'Vision photo tagging is disabled or unavailable',
+      });
+    }
+
+    let extracted: ReturnType<typeof extractVehiclePhotoZip>;
+    try {
+      extracted = extractVehiclePhotoZip(file.buffer);
+    } catch (error) {
+      if (error instanceof VehiclePhotoZipError) {
+        throw new BadRequestException({
+          code: error.code,
+          message: error.message,
+        });
+      }
+      throw error;
+    }
+
+    const importJobId = `media-library-import:${randomUUID()}`;
+    const deadline = Date.now() + this.vehicleImportTimeoutMs;
+
+    let imported = 0;
+    let duplicates = 0;
+    const rejected: Array<{ file: string; reason: string }> = [
+      ...extracted.skipped,
+    ];
+    const tagged: VehiclePhotoImportSummary['tagged'] = [];
+    const seenSha256 = new Set<string>();
+    let budgetExhausted = false;
+    let nextIndex = 0;
+
+    const processOne = async (idx: number): Promise<void> => {
+      const item = extracted.images[idx];
+      if (budgetExhausted) {
+        rejected.push({ file: item.filename, reason: 'Budget cap exceeded' });
+        return;
+      }
+      if (Date.now() >= deadline) {
+        rejected.push({
+          file: item.filename,
+          reason: 'Import time limit reached',
+        });
+        return;
+      }
+
+      let inspected: ReturnType<typeof inspectImageBytes>;
+      try {
+        inspected = inspectImageBytes(item.bytes, {
+          maxBytes: VEHICLE_PHOTO_MAX_SINGLE_RAW_BYTES,
+        });
+      } catch (error) {
+        rejected.push({
+          file: item.filename,
+          reason:
+            error instanceof ImageInspectionError
+              ? error.message
+              : 'Invalid image file',
+        });
+        return;
+      }
+
+      let preparedBytes = item.bytes;
+      let preparedMimetype: string = inspected.mimetype;
+      if (
+        Math.max(inspected.width, inspected.height) >
+          VEHICLE_PHOTO_MAX_LONG_SIDE ||
+        item.bytes.length > ENGINE_IMAGE_MAX_BYTES
+      ) {
+        try {
+          preparedBytes = await sharp(item.bytes)
+            .rotate()
+            .resize({
+              width: VEHICLE_PHOTO_MAX_LONG_SIDE,
+              height: VEHICLE_PHOTO_MAX_LONG_SIDE,
+              fit: 'inside',
+              withoutEnlargement: true,
+            })
+            .jpeg({ quality: 90 })
+            .toBuffer();
+          preparedMimetype = 'image/jpeg';
+        } catch {
+          rejected.push({
+            file: item.filename,
+            reason: 'Failed to downscale image',
+          });
+          return;
+        }
+      }
+
+      const sha256 = createHash('sha256').update(preparedBytes).digest('hex');
+      if (seenSha256.has(sha256)) {
+        duplicates += 1;
+        return;
+      }
+      seenSha256.add(sha256);
+
+      const entryName = vehiclePhotoEntryName(sha256);
+      const existing = await this.entries
+        .findOne({
+          kind: VEHICLE_PHOTO_KIND,
+          $or: [{ name: entryName }, { 'asset.sha256': sha256 }],
+        })
+        .lean()
+        .exec();
+      if (existing) {
+        duplicates += 1;
+        return;
+      }
+
+      const ingested = await this.ingestion.ingestBytes({
+        bytes: preparedBytes,
+        acquisition: 'upload',
+        provenance: { provider: VEHICLE_PHOTO_IMPORT_PROVIDER },
+      });
+      if (ingested.status !== 'resolved') {
+        rejected.push({
+          file: item.filename,
+          reason: ingested.detail || ingested.failureReason,
+        });
+        return;
+      }
+
+      if (budgetExhausted) {
+        rejected.push({ file: item.filename, reason: 'Budget cap exceeded' });
+        return;
+      }
+
+      const tag = await this.visualCheck!.tagVehiclePhoto(
+        preparedBytes,
+        preparedMimetype,
+        {
+          jobId: importJobId,
+          reservationKey: `vehicle-tag:${idx}:${sha256.slice(0, 12)}`,
+        },
+      );
+      if (tag.status === 'unavailable') {
+        if (tag.budgetExceeded) budgetExhausted = true;
+        rejected.push({ file: item.filename, reason: tag.reason });
+        return;
+      }
+
+      const taggedAt = new Date().toISOString();
+      const vehicle: EngineMediaLibraryVehicle = {
+        make: tag.make,
+        model: tag.model,
+        generation: tag.generation,
+        yearFrom: tag.yearFrom,
+        yearTo: tag.yearTo,
+        identityKey: tag.identityKey,
+        view: tag.view,
+        visibleParts: tag.visibleParts,
+        tagStatus: tag.status,
+        tagReason: tag.reason,
+        taggedBy: 'vision',
+        taggedAt,
+      };
+      const keys =
+        tag.status === 'tagged'
+          ? [
+              ...new Set(
+                [
+                  tag.identityKey,
+                  libraryKey(`${tag.make} ${tag.model}`),
+                  ...(tag.generation
+                    ? [libraryKey(`${tag.make} ${tag.model} ${tag.generation}`)]
+                    : []),
+                ].filter(Boolean),
+              ),
+            ]
+          : [entryName];
+
+      const provenance: EngineMediaLibraryProvenance = {
+        provider: VEHICLE_PHOTO_IMPORT_PROVIDER,
+        uploadedBy: actor.email || actor.id,
+        originalFilename: item.filename,
+      };
+
+      try {
+        await this.entries.create({
+          name: entryName,
+          nameAr: null,
+          aliases: [],
+          kind: VEHICLE_PHOTO_KIND,
+          keys,
+          asset: ingested.asset,
+          vehicle,
+          provenance,
+          createdBy: actor.id,
+          createdByEmail: actor.email,
+        });
+      } catch (error) {
+        const isDuplicate =
+          (error as { code?: number })?.code === 11000 ||
+          /duplicate key|E11000/i.test(
+            error instanceof Error ? error.message : String(error),
+          );
+        if (isDuplicate) {
+          duplicates += 1;
+          return;
+        }
+        throw error;
+      }
+
+      if (tag.status === 'tagged' && tag.view) {
+        imported += 1;
+        tagged.push({
+          file: item.filename,
+          identityKey: tag.identityKey,
+          view: tag.view,
+          visibleParts: tag.visibleParts,
+        });
+      } else {
+        rejected.push({ file: item.filename, reason: tag.reason });
+      }
+    };
+
+    const workerCount = Math.min(
+      VEHICLE_PHOTO_IMPORT_CONCURRENCY,
+      extracted.images.length,
+    );
+    const workers = Array.from({ length: workerCount }, async () => {
+      while (nextIndex < extracted.images.length) {
+        const idx = nextIndex;
+        nextIndex += 1;
+        await processOne(idx);
+      }
+    });
+    await Promise.all(workers);
+
+    return { imported, duplicates, rejected, tagged };
+  }
+
+  /**
+   * Finds tagged `vehicle-photo` entries matching an odd-piece media intent,
+   * ordered by view exactness, generation/year fit, unused status, and model
+   * overlap. Never throws: falls back cleanly to Commons discovery on DB errors.
+   */
+  async findVehiclePhotos(
+    query: VehiclePhotoMatchQuery,
+    usedAssetUrls?: ReadonlySet<string>,
+  ): Promise<MediaLibraryEntryView[]> {
+    const requiredPart = query.intruderPartIdentity?.trim().toLowerCase();
+    if (!requiredPart || !query.targetVehicleIdentity?.trim()) return [];
+    const views = compatibleVehicleViews(query.viewType);
+    try {
+      const rows = await this.entries
+        .find({
+          kind: VEHICLE_PHOTO_KIND,
+          'vehicle.tagStatus': 'tagged',
+          'vehicle.view': { $in: [...views] },
+          'vehicle.visibleParts': requiredPart,
+        })
+        .limit(200)
+        .lean()
+        .exec();
+      const viewsList = rows.map((row) => this.view(row));
+      return rankVehiclePhotoEntries(viewsList, query, usedAssetUrls);
+    } catch {
+      return [];
+    }
+  }
+
   /** Removes the entry only. Candidates that already use the picture keep it. */
   async remove(id: string): Promise<{ id: string }> {
     if (!isValidObjectId(id)) {
@@ -474,6 +807,8 @@ export class MediaLibraryService {
       aliases: row.aliases ?? [],
       kind: row.kind,
       asset: row.asset,
+      ...(row.vehicle ? { vehicle: row.vehicle } : {}),
+      ...(row.provenance ? { provenance: row.provenance } : {}),
       createdByEmail: row.createdByEmail,
       createdAt: row.createdAt ? new Date(row.createdAt).toISOString() : null,
     };

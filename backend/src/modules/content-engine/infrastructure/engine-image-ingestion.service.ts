@@ -150,6 +150,13 @@ export class EngineImageIngestionService {
     }
   }
 
+  /** Reads an already-stored engine image directly from local disk or object storage. */
+  async readStoredBytes(
+    url: string,
+  ): Promise<{ bytes: Buffer; mimetype: string } | null> {
+    return this.storage.readByUrl(url);
+  }
+
   private async store(
     bytes: Buffer,
     image: {
