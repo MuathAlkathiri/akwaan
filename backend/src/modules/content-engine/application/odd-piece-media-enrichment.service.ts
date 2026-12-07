@@ -12,8 +12,13 @@ import {
   MediaVisualCheck,
   replaceMediaSlotAsset,
 } from '../domain/candidate-media-plan';
+import {
+  BudgetExceededError,
+  PricingUnavailableError,
+} from '../domain/content-engine.constants';
 import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import { EnginePricingService } from '../domain/engine-pricing.service';
+import { EngineBudgetService } from './engine-budget.service';
 import {
   ENGINE_IMAGE_EDITING_PROVIDER,
   ENGINE_IMAGE_SEGMENTATION_PROVIDER,
@@ -123,16 +128,21 @@ async function decodeBinaryMask(
  * 2. Discover & ingest authentic `original-image` (unless human-settled).
  * 3. Optionally fetch intruder reference image bytes (SSRF-guarded).
  * 4. Verify per-image pricing fail-closed before any paid segmentation/edit call.
- * 5. Segment target part -> extract & validate normalized hotspot polygon BEFORE
- *    paying for image editing (saves budget on bad masks).
- * 6. Cloud reference-guided localized edit -> deterministic pixel-lock composite
- *    (when PNG/RGBA) -> Post-Edit QA -> ingest `modified-image`.
+ * 5. Reserve & settle budget via `EngineBudgetService` around part segmentation ->
+ *    extract & validate normalized hotspot polygon BEFORE paying for image editing
+ *    (saves budget on bad masks).
+ * 6. Reserve & settle budget around cloud reference-guided localized edit ->
+ *    deterministic pixel-lock composite (via sharp RGBA) -> Post-Edit QA ->
+ *    high-quality JPEG encoding (Q92, fallback Q85) -> ingest `modified-image`.
  * 7. Emit canonical `mediaPlan` + complete V2 `draftSetPatch` (`originalImage`,
  *    `modifiedImage`, `hotspot`) ready for `validateOddPieceHotspotPayload`.
  */
 @Injectable()
 export class OddPieceMediaEnrichmentService {
   private readonly logger = new Logger(OddPieceMediaEnrichmentService.name);
+
+  /** Overridable in unit tests to exercise JPEG size fallback deterministically. */
+  maxModifiedImageBytes = ENGINE_IMAGE_MAX_BYTES;
 
   constructor(
     // The token is named: `ConfigService | undefined` is emitted as `Object`,
@@ -155,6 +165,9 @@ export class OddPieceMediaEnrichmentService {
     @Optional()
     @Inject(MediaVisualCheckService)
     private readonly visualCheck?: MediaVisualCheckService,
+    @Optional()
+    @Inject(EngineBudgetService)
+    private readonly budget?: EngineBudgetService,
   ) {}
 
   async enrichCandidate(
@@ -599,6 +612,21 @@ export class OddPieceMediaEnrichmentService {
       };
     }
 
+    if (!this.budget) {
+      failSlot(
+        modifiedReq,
+        'MEDIA_BUDGET_UNAVAILABLE',
+        'EngineBudgetService is not configured',
+      );
+      return {
+        changed,
+        mediaPlan: currentPlan,
+        draftSetPatch,
+        estimatedCostMicros,
+        warnings,
+      };
+    }
+
     // Fail-closed pricing check BEFORE any paid segmentation/edit API call.
     let segCostMicros: number;
     let editCostMicros: number;
@@ -623,6 +651,44 @@ export class OddPieceMediaEnrichmentService {
         warnings,
       };
     }
+
+    const reservePaidCall = async (params: {
+      reservationId: string;
+      stage: 'media_segmentation' | 'media_edit';
+      provider: string;
+      model: string;
+    }): Promise<boolean> => {
+      try {
+        await this.budget!.reserve({
+          reservationId: params.reservationId,
+          jobId: input.jobId,
+          stage: params.stage,
+          provider: params.provider,
+          model: params.model,
+          expected: { images: 1 },
+        });
+        return true;
+      } catch (err) {
+        if (err instanceof BudgetExceededError) {
+          failSlot(
+            modifiedReq,
+            err.scope === 'monthly'
+              ? 'MONTHLY_BUDGET_EXCEEDED'
+              : 'BATCH_CAP_EXCEEDED',
+            err.message,
+          );
+        } else if (err instanceof PricingUnavailableError) {
+          failSlot(modifiedReq, 'MEDIA_PRICING_UNAVAILABLE', err.message);
+        } else {
+          failSlot(
+            modifiedReq,
+            'BUDGET_RESERVATION_FAILED',
+            err instanceof Error ? err.message : String(err),
+          );
+        }
+        return false;
+      }
+    };
 
     // Optional: fetch intruder reference image bytes (best-effort, SSRF-guarded).
     let referenceImageBytes: Buffer | undefined;
@@ -649,17 +715,46 @@ export class OddPieceMediaEnrichmentService {
     }
 
     // 2a. Part Segmentation
+    const segReservationId = `${input.jobId}:${input.candidateId}:odd-piece:segmentation`;
+    if (
+      !(await reservePaidCall({
+        reservationId: segReservationId,
+        stage: 'media_segmentation',
+        provider: this.segmentation.providerName,
+        model: this.segmentation.modelName,
+      }))
+    ) {
+      return {
+        changed,
+        mediaPlan: currentPlan,
+        draftSetPatch,
+        estimatedCostMicros,
+        warnings,
+      };
+    }
+
     let segResult: Awaited<
       ReturnType<ImageSegmentationProvider['segmentPart']>
     >;
     try {
-      estimatedCostMicros += segCostMicros;
       segResult = await this.segmentation.segmentPart({
         imageBytes: originalBytes,
         imageMimetype: originalMimetype,
         partPrompt: input.intent.segmentationPrompt,
       });
     } catch (err) {
+      const rejected =
+        (err as { definitelyNotBilled?: unknown })?.definitelyNotBilled ===
+        true;
+      if (!rejected) {
+        estimatedCostMicros += segCostMicros;
+      }
+      await this.budget
+        .settle({
+          reservationId: segReservationId,
+          ...(rejected ? { providerRejected: true } : { timedOut: true }),
+        })
+        .catch(() => undefined);
       failSlot(
         modifiedReq,
         err instanceof MediaProviderError ? err.code : 'SEGMENTATION_FAILED',
@@ -673,6 +768,13 @@ export class OddPieceMediaEnrichmentService {
         warnings,
       };
     }
+    estimatedCostMicros += segCostMicros;
+    await this.budget
+      .settle({
+        reservationId: segReservationId,
+        imageCount: 1,
+      })
+      .catch(() => undefined);
 
     // 2b. Decode Mask + Resize to original size + Extract Normalized Hotspot Polygon BEFORE paying for edit
     let binaryMask: BinaryMask2D;
@@ -712,9 +814,26 @@ export class OddPieceMediaEnrichmentService {
     }
 
     // 2c. Cloud Localized Image Edit
+    const editReservationId = `${input.jobId}:${input.candidateId}:odd-piece:edit`;
+    if (
+      !(await reservePaidCall({
+        reservationId: editReservationId,
+        stage: 'media_edit',
+        provider: this.editing.providerName,
+        model: this.editing.modelName,
+      }))
+    ) {
+      return {
+        changed,
+        mediaPlan: currentPlan,
+        draftSetPatch,
+        estimatedCostMicros,
+        warnings,
+      };
+    }
+
     let editResult: Awaited<ReturnType<ImageEditingProvider['editImage']>>;
     try {
-      estimatedCostMicros += editCostMicros;
       editResult = await this.editing.editImage({
         originalImageBytes: originalBytes,
         originalMimetype,
@@ -725,6 +844,18 @@ export class OddPieceMediaEnrichmentService {
         editedRegion: input.intent.intruderPartIdentity,
       });
     } catch (err) {
+      const rejected =
+        (err as { definitelyNotBilled?: unknown })?.definitelyNotBilled ===
+        true;
+      if (!rejected) {
+        estimatedCostMicros += editCostMicros;
+      }
+      await this.budget
+        .settle({
+          reservationId: editReservationId,
+          ...(rejected ? { providerRejected: true } : { timedOut: true }),
+        })
+        .catch(() => undefined);
       failSlot(
         modifiedReq,
         err instanceof MediaProviderError ? err.code : 'IMAGE_EDIT_FAILED',
@@ -738,6 +869,13 @@ export class OddPieceMediaEnrichmentService {
         warnings,
       };
     }
+    estimatedCostMicros += editCostMicros;
+    await this.budget
+      .settle({
+        reservationId: editReservationId,
+        imageCount: 1,
+      })
+      .catch(() => undefined);
 
     // 2d. Deterministic Pixel-Lock Compositing & Post-Edit QA (always via sharp RGBA)
     let origRgba: RgbaImage;
@@ -868,26 +1006,47 @@ export class OddPieceMediaEnrichmentService {
       };
     }
 
+    const rawBuffer = Buffer.from(
+      composited.data.buffer,
+      composited.data.byteOffset,
+      composited.data.byteLength,
+    );
+    const rawInput = {
+      raw: {
+        width: composited.width,
+        height: composited.height,
+        channels: 4 as const,
+      },
+    };
     let finalModifiedBytes: Buffer;
     try {
-      finalModifiedBytes = await sharp(
-        Buffer.from(
-          composited.data.buffer,
-          composited.data.byteOffset,
-          composited.data.byteLength,
-        ),
-        {
-          raw: {
-            width: composited.width,
-            height: composited.height,
-            channels: 4,
-          },
-        },
-      )
-        .png({ compressionLevel: 9 })
+      finalModifiedBytes = await sharp(rawBuffer, rawInput)
+        .flatten()
+        .jpeg({ quality: 92, mozjpeg: true, chromaSubsampling: '4:4:4' })
         .toBuffer();
+      if (finalModifiedBytes.length > this.maxModifiedImageBytes) {
+        finalModifiedBytes = await sharp(rawBuffer, rawInput)
+          .flatten()
+          .jpeg({ quality: 85, mozjpeg: true, chromaSubsampling: '4:4:4' })
+          .toBuffer();
+      }
     } catch {
       failSlot(modifiedReq, 'PIXEL_LOCK_ENCODE_FAILED');
+      return {
+        changed,
+        mediaPlan: currentPlan,
+        draftSetPatch,
+        estimatedCostMicros,
+        warnings,
+      };
+    }
+
+    if (finalModifiedBytes.length > this.maxModifiedImageBytes) {
+      failSlot(
+        modifiedReq,
+        'IMAGE_TOO_LARGE',
+        `Modified JPEG is ${finalModifiedBytes.length} bytes after quality 85 fallback (max ${this.maxModifiedImageBytes})`,
+      );
       return {
         changed,
         mediaPlan: currentPlan,
@@ -904,12 +1063,17 @@ export class OddPieceMediaEnrichmentService {
       provenance: {
         provider: editResult.provider,
         model: editResult.model,
+        reservationId: editReservationId,
         derivedFromSlot: 'original-image',
         sourceUrl: originalSourceUrl ?? 'derived://original-image',
       },
     });
     if (ingestedModified.status !== 'resolved') {
-      failSlot(modifiedReq, ingestedModified.failureReason);
+      failSlot(
+        modifiedReq,
+        ingestedModified.failureReason,
+        ingestedModified.detail,
+      );
       return {
         changed,
         mediaPlan: currentPlan,

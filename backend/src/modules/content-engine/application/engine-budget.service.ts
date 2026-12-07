@@ -20,13 +20,17 @@ import {
 import { EngineCostEntryDocument } from '../schemas/engine-cost-entry.schema';
 import { EngineJobDocument } from '../schemas/engine-job.schema';
 
+export type ReserveExpected =
+  | { promptTokens: number; maxOutputTokens: number; images?: never }
+  | { images: number; promptTokens?: never; maxOutputTokens?: never };
+
 export interface ReserveInput {
   reservationId: string;
   jobId: string;
   stage: string;
   provider: string;
   model: string;
-  expected: { promptTokens: number; maxOutputTokens: number };
+  expected: ReserveExpected;
   now?: Date;
 }
 
@@ -34,6 +38,8 @@ export interface SettleInput {
   reservationId: string;
   /** Absent means the provider reported nothing. */
   usage?: TokenUsage;
+  /** Actual billed image/call count for per-image or per-call priced models. */
+  imageCount?: number;
   /** True when the call timed out and billing is genuinely unknown. */
   timedOut?: boolean;
   /**
@@ -326,11 +332,18 @@ export class EngineBudgetService {
     const jobKey = `job:${input.jobId}`;
 
     // Fail closed on unknown pricing *first*: no ledger row, no reservation.
-    const amount = this.pricing.estimateMicros(
-      input.provider,
-      input.model,
-      input.expected,
-    );
+    const amount =
+      typeof input.expected.images === 'number'
+        ? this.pricing.imageCostMicros(
+            input.provider,
+            input.model,
+            input.expected.images,
+          )
+        : this.pricing.estimateMicros(
+            input.provider,
+            input.model,
+            input.expected as { promptTokens: number; maxOutputTokens: number },
+          );
 
     const batchCap = this.batchCapMicros();
     if (amount > batchCap) {
@@ -480,7 +493,12 @@ export class EngineBudgetService {
     if (entry.status !== 'reserved') return null; // already settled
 
     const rejected = Boolean(input.providerRejected);
-    const usageKnown = Boolean(input.usage) && !input.timedOut && !rejected;
+    const hasImageCount =
+      typeof input.imageCount === 'number' &&
+      Number.isFinite(input.imageCount) &&
+      input.imageCount > 0;
+    const usageKnown =
+      (Boolean(input.usage) || hasImageCount) && !input.timedOut && !rejected;
     const usageSource: UsageSource = rejected
       ? 'provider-rejected'
       : input.timedOut
@@ -495,8 +513,18 @@ export class EngineBudgetService {
     const actualMicros = rejected
       ? 0
       : usageKnown
-        ? this.pricing.costMicros(entry.provider, entry.model, input.usage!)
+        ? hasImageCount
+          ? this.pricing.imageCostMicros(
+              entry.provider,
+              entry.model,
+              input.imageCount!,
+            )
+          : this.pricing.costMicros(entry.provider, entry.model, input.usage!)
         : entry.reservedMicros;
+
+    const reportedUsage =
+      (input.usage as Record<string, number> | undefined) ??
+      (usageKnown && hasImageCount ? { images: input.imageCount! } : null);
 
     const exceededReservation = actualMicros > entry.reservedMicros;
 
@@ -514,7 +542,7 @@ export class EngineBudgetService {
               usageKnown,
               usageSource,
               exceededReservation,
-              reportedUsage: (input.usage as Record<string, number>) ?? null,
+              reportedUsage,
               providerDiagnostics: input.diagnostics ?? null,
             },
           },

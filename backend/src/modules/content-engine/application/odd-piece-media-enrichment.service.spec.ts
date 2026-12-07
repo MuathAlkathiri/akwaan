@@ -1,7 +1,9 @@
 import { ConfigService } from '@nestjs/config';
 import { Logger } from '@nestjs/common';
 import sharp from 'sharp';
+import { inspectImageBytes } from '../../../infrastructure/media/image-bytes.inspector';
 import { validateOddPieceHotspotPayload } from '../../world-content/domain/odd-piece-content.policy';
+import { BudgetExceededError } from '../domain/content-engine.constants';
 import { EnginePricingService } from '../domain/engine-pricing.service';
 import {
   ImageEditingProvider,
@@ -13,8 +15,12 @@ import {
 } from '../domain/media-acquisition.ports';
 import { MediaVisualCheck } from '../domain/candidate-media-plan';
 import { encodePng, RgbaImage } from '../domain/pixel-lock-compositor';
-import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
+import {
+  ENGINE_IMAGE_MAX_BYTES,
+  EngineImageIngestionService,
+} from '../infrastructure/engine-image-ingestion.service';
 import { ImageDownloadService } from '../../ai-agent/infrastructure/assets/image-download.service';
+import { EngineBudgetService } from './engine-budget.service';
 import { MediaVisualCheckService } from './media-visual-check.service';
 import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
 
@@ -125,6 +131,9 @@ describe('OddPieceMediaEnrichmentService', () => {
         | Pick<MediaVisualCheckService, 'isAvailable' | 'checkOddPieceOriginal'>
         | null;
       downloader?: ImageDownloadService;
+      budget?:
+        | Pick<EngineBudgetService, 'reserve' | 'settle'>
+        | null;
     } = {},
   ) => {
     const pricingMap = JSON.stringify({
@@ -146,19 +155,22 @@ describe('OddPieceMediaEnrichmentService', () => {
       ingestBytes: jest.fn(async ({ bytes, acquisition, provenance }) => {
         ingestCounter += 1;
         const hash = `abc${ingestCounter}`.padEnd(64, '0');
+        const inspected = inspectImageBytes(bytes, {
+          maxBytes: ENGINE_IMAGE_MAX_BYTES,
+        });
         return {
           status: 'resolved' as const,
           asset: {
-            url: `/uploads/world-content/content-items/engine-${hash}.png`,
-            mimetype: 'image/png',
-            width: 100,
-            height: 80,
+            url: `/uploads/world-content/content-items/engine-${hash}${inspected.extension}`,
+            mimetype: inspected.mimetype,
+            width: inspected.width,
+            height: inspected.height,
             sha256: hash,
           },
           provenance: { acquisition, ...provenance },
           rights: { status: 'UNKNOWN' as const, source: 'unrecorded' as const },
           storage: {
-            objectKey: `world-content/content-items/engine-${hash}.png`,
+            objectKey: `world-content/content-items/engine-${hash}${inspected.extension}`,
             mirrored: true,
             reusedLocalFile: false,
           },
@@ -233,6 +245,24 @@ describe('OddPieceMediaEnrichmentService', () => {
             checkOddPieceOriginal: jest.fn(async () => PASSING_CHECK),
           });
 
+    const budget =
+      overrides.budget === null
+        ? undefined
+        : (overrides.budget ?? {
+            reserve: jest.fn(async (req) => ({
+              reservedMicros: pricing.imageCostMicros(
+                req.provider,
+                req.model,
+                req.expected.images ?? 1,
+              ),
+            })),
+            settle: jest.fn(async () => ({
+              actualMicros: 0,
+              usageSource: 'reported' as const,
+              exceededReservation: false,
+            })),
+          });
+
     const service = new OddPieceMediaEnrichmentService(
       config,
       ingestion,
@@ -242,6 +272,7 @@ describe('OddPieceMediaEnrichmentService', () => {
       segmentation,
       editing,
       visualCheck as unknown as MediaVisualCheckService | undefined,
+      budget as unknown as EngineBudgetService | undefined,
     );
 
     return {
@@ -252,6 +283,7 @@ describe('OddPieceMediaEnrichmentService', () => {
       ingestion,
       downloader,
       visualCheck,
+      budget,
     };
   };
 
@@ -817,9 +849,9 @@ describe('OddPieceMediaEnrichmentService', () => {
     }
   });
 
-  it('always pixel-locks non-PNG and odd-size edit results (within 2% aspect ratio) to original dimensions, runs QA, and encodes PNG', async () => {
+  it('always pixel-locks non-PNG and odd-size edit results (within 6% aspect ratio) to original dimensions, runs QA, and encodes high-quality JPEG stored as .jpg / image/jpeg', async () => {
     const originalJpeg = await sharp(originalPng).jpeg({ quality: 95 }).toBuffer();
-    // 121x96 has aspect 1.2604 vs 100x80 aspect 1.25 (~0.83% diff, within 2%), encoded as WebP
+    // 121x96 has aspect 1.2604 vs 100x80 aspect 1.25 (~0.83% diff, within 6%), encoded as WebP
     const oddSizeEditedWebp = await sharp(makeSolidPng(121, 96, [220, 40, 30, 255]))
       .webp({ quality: 95 })
       .toBuffer();
@@ -858,30 +890,33 @@ describe('OddPieceMediaEnrichmentService', () => {
       (s) => s.slotKey === 'modified-image',
     );
     expect(modifiedSlot?.status).toBe('resolved');
+    expect(modifiedSlot?.asset?.mimetype).toBe('image/jpeg');
+    expect(modifiedSlot?.asset?.url).toMatch(/\.jpg$/);
+    expect(modifiedSlot?.asset?.width).toBe(100);
+    expect(modifiedSlot?.asset?.height).toBe(80);
 
-    // Second ingestBytes call is the modified image: must be PNG at exact original 100x80
+    // Second ingestBytes call is the modified image: must be JPEG at exact original 100x80, under limit
     const modifiedIngestArg = (ingestion.ingestBytes as jest.Mock).mock
       .calls[1][0] as { bytes: Buffer };
+    expect(modifiedIngestArg.bytes.length).toBeLessThanOrEqual(
+      ENGINE_IMAGE_MAX_BYTES,
+    );
     const modifiedMeta = await sharp(modifiedIngestArg.bytes).metadata();
-    expect(modifiedMeta.format).toBe('png');
+    expect(modifiedMeta.format).toBe('jpeg');
     expect(modifiedMeta.width).toBe(100);
     expect(modifiedMeta.height).toBe(80);
 
-    // Pixel-lock verification: corner (0,0) matches original JPEG decoded pixel verbatim;
+    // Pixel-lock verification: corner (0,0) matches original JPEG decoded pixel within JPEG rounding;
     // center of mask (45,35) carries edited red pixel.
-    const origRaw = (
-      await sharp(originalJpeg).ensureAlpha().raw().toBuffer()
-    );
+    const origRaw = await sharp(originalJpeg).ensureAlpha().raw().toBuffer();
     const modRaw = await sharp(modifiedIngestArg.bytes)
       .ensureAlpha()
       .raw()
       .toBuffer();
-    expect([modRaw[0], modRaw[1], modRaw[2], modRaw[3]]).toEqual([
-      origRaw[0],
-      origRaw[1],
-      origRaw[2],
-      origRaw[3],
-    ]);
+    for (let c = 0; c < 3; c += 1) {
+      expect(Math.abs(modRaw[c] - origRaw[c])).toBeLessThanOrEqual(3);
+    }
+    expect(modRaw[3]).toBe(255);
     const centerIdx = (35 * 100 + 45) * 4;
     expect(modRaw[centerIdx]).toBeGreaterThan(180);
     expect(modRaw[centerIdx + 2]).toBeLessThan(80);
@@ -1066,5 +1101,317 @@ describe('OddPieceMediaEnrichmentService', () => {
         ([q]) => q.query === 'Chevrolet Corvette C7 interior',
       ),
     ).toBe(true);
+  });
+
+  describe('JPEG encoding & size cap fallback', () => {
+    const makeNoisyPng = (width: number, height: number, seed: number): Buffer => {
+      const data = new Uint8Array(width * height * 4);
+      let state = seed >>> 0;
+      const nextByte = () => {
+        state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+        return (state >>> 24) & 0xff;
+      };
+      for (let i = 0; i < width * height; i++) {
+        data[i * 4] = nextByte();
+        data[i * 4 + 1] = nextByte();
+        data[i * 4 + 2] = nextByte();
+        data[i * 4 + 3] = 255;
+      }
+      return encodePng({ width, height, data } as RgbaImage);
+    };
+
+    it('retries once at JPEG quality 85 when quality 92 exceeds maxModifiedImageBytes, and fails IMAGE_TOO_LARGE with byte size if still too big', async () => {
+      const width = 200;
+      const height = 160;
+      const noisyOrig = makeNoisyPng(width, height, 42);
+      const noisyEdit = makeNoisyPng(width, height, 999);
+      const noisyMask = makeRectMaskPng(width, height, 50, 40, 140, 120);
+
+      // Measure real Q92 and Q85 byte sizes for this deterministic noisy image
+      const q92Ref = await sharp(noisyOrig)
+        .flatten()
+        .jpeg({ quality: 92, mozjpeg: true, chromaSubsampling: '4:4:4' })
+        .toBuffer();
+      const q85Ref = await sharp(noisyOrig)
+        .flatten()
+        .jpeg({ quality: 85, mozjpeg: true, chromaSubsampling: '4:4:4' })
+        .toBuffer();
+      expect(q92Ref.length).toBeGreaterThan(q85Ref.length);
+
+      const makeDownloader = () =>
+        ({
+          fetchImage: jest.fn(async (url: string) => ({
+            bytes: noisyOrig,
+            image: {
+              mimetype: 'image/png' as const,
+              extension: '.png' as const,
+              width,
+              height,
+            },
+            requestedUrl: url,
+            finalUrl: url,
+            redirects: [],
+            contentType: 'image/png',
+          })),
+        }) as unknown as ImageDownloadService;
+
+      // Case 1: Cap sits between Q85 and Q92 -> Q92 exceeds, Q85 fallback succeeds
+      const betweenCap = Math.floor((q92Ref.length + q85Ref.length) / 2);
+      const fallbackHarness = buildHarness(
+        {},
+        {
+          downloader: makeDownloader(),
+          maskPng: noisyMask,
+          editedBytes: noisyEdit,
+        },
+      );
+      fallbackHarness.service.maxModifiedImageBytes = betweenCap;
+
+      const fallbackOutcome = await fallbackHarness.service.enrichCandidate({
+        candidateId: 'cand-jpeg-fallback',
+        jobId: 'job-1',
+        intent: { ...INTENT, intruderSearchQuery: undefined },
+      });
+
+      const fallbackSlot = fallbackOutcome.mediaPlan.find(
+        (s) => s.slotKey === 'modified-image',
+      );
+      expect(fallbackSlot?.status).toBe('resolved');
+      expect(fallbackSlot?.asset?.mimetype).toBe('image/jpeg');
+      expect(fallbackSlot?.asset?.url).toMatch(/\.jpg$/);
+      expect(fallbackSlot?.asset?.width).toBe(width);
+      expect(fallbackSlot?.asset?.height).toBe(height);
+      const ingestedFallback = (
+        fallbackHarness.ingestion.ingestBytes as jest.Mock
+      ).mock.calls[1][0] as { bytes: Buffer };
+      expect(ingestedFallback.bytes.length).toBeLessThanOrEqual(betweenCap);
+
+      // Case 2: Cap sits below Q85 -> fails IMAGE_TOO_LARGE with byte size in failureDetail
+      const tooSmallCap = Math.floor(q85Ref.length / 2);
+      const tooBigHarness = buildHarness(
+        {},
+        {
+          downloader: makeDownloader(),
+          maskPng: noisyMask,
+          editedBytes: noisyEdit,
+        },
+      );
+      tooBigHarness.service.maxModifiedImageBytes = tooSmallCap;
+
+      const tooBigOutcome = await tooBigHarness.service.enrichCandidate({
+        candidateId: 'cand-jpeg-too-large',
+        jobId: 'job-1',
+        intent: { ...INTENT, intruderSearchQuery: undefined },
+      });
+
+      const tooBigSlot = tooBigOutcome.mediaPlan.find(
+        (s) => s.slotKey === 'modified-image',
+      );
+      expect(tooBigSlot?.status).toBe('failed');
+      expect(tooBigSlot?.failureReason).toBe('IMAGE_TOO_LARGE');
+      expect(tooBigSlot?.failureDetail).toMatch(/\d+ bytes/);
+      // Original image was ingested once, modified image was never ingested
+      expect(tooBigHarness.ingestion.ingestBytes).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('Engine budget integration for fal segmentation & edit', () => {
+    it('reserves and settles both segmentation and edit calls through EngineBudgetService with stable keys and stages', async () => {
+      const { service, budget } = buildHarness();
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-budget-ok',
+        jobId: 'job-budget-1',
+        intent: { ...INTENT, intruderSearchQuery: undefined },
+      });
+
+      expect(outcome.estimatedCostMicros).toBe(170_000);
+      expect(budget!.reserve).toHaveBeenNthCalledWith(1, {
+        reservationId: 'job-budget-1:cand-budget-ok:odd-piece:segmentation',
+        jobId: 'job-budget-1',
+        stage: 'media_segmentation',
+        provider: 'fal',
+        model: 'grounded-sam-2',
+        expected: { images: 1 },
+      });
+      expect(budget!.settle).toHaveBeenNthCalledWith(1, {
+        reservationId: 'job-budget-1:cand-budget-ok:odd-piece:segmentation',
+        imageCount: 1,
+      });
+      expect(budget!.reserve).toHaveBeenNthCalledWith(2, {
+        reservationId: 'job-budget-1:cand-budget-ok:odd-piece:edit',
+        jobId: 'job-budget-1',
+        stage: 'media_edit',
+        provider: 'openrouter',
+        model: 'gemini-2.5-flash-image',
+        expected: { images: 1 },
+      });
+      expect(budget!.settle).toHaveBeenNthCalledWith(2, {
+        reservationId: 'job-budget-1:cand-budget-ok:odd-piece:edit',
+        imageCount: 1,
+      });
+      const modifiedSlot = outcome.mediaPlan.find(
+        (s) => s.slotKey === 'modified-image',
+      );
+      expect(modifiedSlot?.provenance?.reservationId).toBe(
+        'job-budget-1:cand-budget-ok:odd-piece:edit',
+      );
+    });
+
+    it.each([
+      ['batch' as const, 'BATCH_CAP_EXCEEDED'],
+      ['monthly' as const, 'MONTHLY_BUDGET_EXCEEDED'],
+    ])(
+      'fails slot with %s cap code and makes no paid call when segmentation reservation is refused (%s)',
+      async (scope, expectedCode) => {
+        const reserve = jest.fn(async () => {
+          throw new BudgetExceededError(scope, 20_000, 5_000);
+        });
+        const settle = jest.fn();
+        const { service, segmentation, editing } = buildHarness(
+          {},
+          { budget: { reserve, settle } },
+        );
+
+        const outcome = await service.enrichCandidate({
+          candidateId: `cand-cap-${scope}`,
+          jobId: 'job-cap-1',
+          intent: { ...INTENT, intruderSearchQuery: undefined },
+        });
+
+        expect(segmentation.segmentPart).not.toHaveBeenCalled();
+        expect(editing.editImage).not.toHaveBeenCalled();
+        expect(settle).not.toHaveBeenCalled();
+        expect(outcome.estimatedCostMicros).toBe(0);
+        const modifiedSlot = outcome.mediaPlan.find(
+          (s) => s.slotKey === 'modified-image',
+        );
+        expect(modifiedSlot?.status).toBe('failed');
+        expect(modifiedSlot?.failureReason).toBe(expectedCode);
+        expect(modifiedSlot?.failureDetail).toContain('budget would be exceeded');
+      },
+    );
+
+    it('fails slot with BATCH_CAP_EXCEEDED and skips edit call when edit reservation is refused after segmentation succeeded', async () => {
+      const reserve = jest
+        .fn()
+        .mockResolvedValueOnce({ reservedMicros: 20_000 })
+        .mockRejectedValueOnce(new BudgetExceededError('batch', 150_000, 10_000));
+      const settle = jest.fn(async () => ({
+        actualMicros: 20_000,
+        usageSource: 'reported' as const,
+        exceededReservation: false,
+      }));
+      const { service, segmentation, editing } = buildHarness(
+        {},
+        { budget: { reserve, settle } },
+      );
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-edit-cap',
+        jobId: 'job-cap-2',
+        intent: { ...INTENT, intruderSearchQuery: undefined },
+      });
+
+      expect(segmentation.segmentPart).toHaveBeenCalledTimes(1);
+      expect(editing.editImage).not.toHaveBeenCalled();
+      expect(settle).toHaveBeenCalledTimes(1);
+      expect(settle).toHaveBeenCalledWith({
+        reservationId: 'job-cap-2:cand-edit-cap:odd-piece:segmentation',
+        imageCount: 1,
+      });
+      expect(outcome.estimatedCostMicros).toBe(20_000);
+      const modifiedSlot = outcome.mediaPlan.find(
+        (s) => s.slotKey === 'modified-image',
+      );
+      expect(modifiedSlot?.status).toBe('failed');
+      expect(modifiedSlot?.failureReason).toBe('BATCH_CAP_EXCEEDED');
+    });
+
+    it('settles failed segmentation/edit calls conservatively with timedOut: true (charged) unless definitelyNotBilled is explicitly true', async () => {
+      // 1. Standard fal segmentation failure -> charged (timedOut: true), edit never called
+      const segFailHarness = buildHarness(
+        {},
+        {
+          segmentation: {
+            providerName: 'fal',
+            modelName: 'grounded-sam-2',
+            segmentPart: jest.fn(async () => {
+              throw new MediaProviderError(
+                'SEGMENTATION_TIMEOUT',
+                'fal queue timed out',
+              );
+            }),
+          },
+        },
+      );
+      const segFailOut = await segFailHarness.service.enrichCandidate({
+        candidateId: 'cand-seg-timeout',
+        jobId: 'job-fail-1',
+        intent: { ...INTENT, intruderSearchQuery: undefined },
+      });
+      expect(segFailHarness.budget!.settle).toHaveBeenCalledWith({
+        reservationId: 'job-fail-1:cand-seg-timeout:odd-piece:segmentation',
+        timedOut: true,
+      });
+      expect(segFailHarness.editing.editImage).not.toHaveBeenCalled();
+      expect(segFailOut.estimatedCostMicros).toBe(20_000);
+
+      // 2. Standard fal edit failure -> segmentation reported, edit charged (timedOut: true)
+      const editFailHarness = buildHarness(
+        {},
+        {
+          editing: {
+            providerName: 'openrouter',
+            modelName: 'gemini-2.5-flash-image',
+            editImage: jest.fn(async () => {
+              throw new MediaProviderError('IMAGE_EDIT_FAILED', 'fal failed');
+            }),
+          },
+        },
+      );
+      const editFailOut = await editFailHarness.service.enrichCandidate({
+        candidateId: 'cand-edit-timeout',
+        jobId: 'job-fail-2',
+        intent: { ...INTENT, intruderSearchQuery: undefined },
+      });
+      expect(editFailHarness.budget!.settle).toHaveBeenNthCalledWith(1, {
+        reservationId: 'job-fail-2:cand-edit-timeout:odd-piece:segmentation',
+        imageCount: 1,
+      });
+      expect(editFailHarness.budget!.settle).toHaveBeenNthCalledWith(2, {
+        reservationId: 'job-fail-2:cand-edit-timeout:odd-piece:edit',
+        timedOut: true,
+      });
+      expect(editFailOut.estimatedCostMicros).toBe(170_000);
+
+      // 3. Explicitly unbilled rejection (definitelyNotBilled: true) -> providerRejected: true
+      const rejectedErr = Object.assign(
+        new MediaProviderError('IMAGE_EDIT_HTTP_ERROR', '400 invalid input'),
+        { definitelyNotBilled: true },
+      );
+      const rejectedHarness = buildHarness(
+        {},
+        {
+          editing: {
+            providerName: 'openrouter',
+            modelName: 'gemini-2.5-flash-image',
+            editImage: jest.fn(async () => {
+              throw rejectedErr;
+            }),
+          },
+        },
+      );
+      const rejectedOut = await rejectedHarness.service.enrichCandidate({
+        candidateId: 'cand-edit-rejected',
+        jobId: 'job-fail-3',
+        intent: { ...INTENT, intruderSearchQuery: undefined },
+      });
+      expect(rejectedHarness.budget!.settle).toHaveBeenNthCalledWith(2, {
+        reservationId: 'job-fail-3:cand-edit-rejected:odd-piece:edit',
+        providerRejected: true,
+      });
+      expect(rejectedOut.estimatedCostMicros).toBe(20_000);
+    });
   });
 });
