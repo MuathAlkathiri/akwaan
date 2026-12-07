@@ -339,7 +339,6 @@ export function WorldsHome() {
                             world={world}
                             selected={Boolean(occurrence)}
                             order={order}
-                            selectedScopeIds={occurrence?.selectedScopeIds ?? []}
                             remaining={remaining.data?.get(world.id)}
                             disabled={
                               selectedCount >= OCCURRENCE_COUNT && !occurrence
@@ -759,7 +758,6 @@ function WorldSelectCard({
   world,
   selected,
   order,
-  selectedScopeIds,
   disabled,
   remaining,
   onSelect,
@@ -768,7 +766,6 @@ function WorldSelectCard({
   world: PlayableWorld;
   selected: boolean;
   order?: number;
-  selectedScopeIds: string[];
   disabled: boolean;
   /** Questions this World still owes the player, when we know it. */
   remaining?: number;
@@ -830,9 +827,9 @@ function WorldSelectCard({
         <WorldShadow />
       </button>
 
-      {/* Every caption is the same three rows, so no card in the row is taller
-          than another: the name on one line, the challenge pill's row (kept
-          while it loads), and the four Scope slots, two to a row. */}
+      {/* Every caption is the same two rows, so no card in the row is taller
+          than another: the name on one line, then the challenge pill's row
+          (kept while it loads). The picked Scopes live in the selection bar. */}
       <div
         data-testid="world-caption"
         className="flex w-full flex-col items-center gap-1.5 text-center"
@@ -858,10 +855,6 @@ function WorldSelectCard({
         >
           {signature && <ChallengePill>{signature}</ChallengePill>}
         </span>
-        <WorldScopeChips
-          worldId={world.id}
-          selectedScopeIds={selected ? selectedScopeIds : []}
-        />
       </div>
 
       {selected && onRemove && (
@@ -875,68 +868,6 @@ function WorldSelectCard({
         </button>
       )}
     </div>
-  );
-}
-
-/**
- * Pale brand tints for the chosen Scopes, by pick order — the board's Scope
- * stickers wear the same set. They tell four Scopes apart; they are not state,
- * and team blue and pink stay out so a Scope never reads as one side's.
- */
-const SCOPE_TINTS = [
-  "bg-[hsl(var(--brand-purple)/.16)]",
-  "bg-[hsl(var(--brand-cyan)/.2)]",
-  "bg-[hsl(var(--brand-gold)/.28)]",
-  "bg-[hsl(var(--brand-navy)/.07)]",
-] as const;
-
-/**
- * The World's four Scope slots, two to a row: a sticker for each Scope the
- * player picked, in pick order, and a dashed empty slot for each still to
- * pick. Always four and always the same size, so every caption in the row is
- * the same height whether its World is chosen or not. A name is never cut
- * off: each chip holds two short lines and the name wraps into them.
- */
-function WorldScopeChips({
-  worldId,
-  selectedScopeIds,
-}: {
-  worldId: string;
-  selectedScopeIds: string[];
-}) {
-  const scopes = usePlayableScopes(worldId).data ?? [];
-  const names = new Map(scopes.map((scope) => [scope.id, scope.name]));
-  const chosen = selectedScopeIds.flatMap((id) => {
-    const name = names.get(id);
-    return name ? [{ id, name }] : [];
-  });
-  return (
-    <ul
-      data-testid="world-scope-chips"
-      aria-label="النطاقات المختارة"
-      className="m-0 grid w-full list-none grid-cols-2 gap-1.5 p-0"
-    >
-      {Array.from({ length: SCOPES_PER_OCCURRENCE }, (_, index) => {
-        const scope = chosen[index];
-        return (
-          <li
-            key={scope?.id ?? `empty-${index}`}
-            data-filled={scope ? "true" : "false"}
-            className={cn(
-              "grid h-[calc(2lh+0.5rem)] place-items-center rounded-xl px-1.5 text-center text-[0.75rem] font-bold leading-tight",
-              scope
-                ? cn(
-                    "border-2 border-[hsl(var(--brand-navy))] text-[hsl(var(--brand-navy))] shadow-[2px_2px_0_hsl(var(--brand-navy))]",
-                    SCOPE_TINTS[index % SCOPE_TINTS.length],
-                  )
-                : "border-2 border-dashed border-brand-dash",
-            )}
-          >
-            {scope && <span>{scope.name}</span>}
-          </li>
-        );
-      })}
-    </ul>
   );
 }
 
@@ -1048,9 +979,9 @@ function WorldSelectionSidebar({
               (entry) => entry.id === occurrence.worldId,
             );
             return (
-              <li key={occurrence.occurrenceIndex}>
+              <li key={occurrence.occurrenceIndex} className="max-w-full">
                 {world ? (
-                  <span className="inline-flex min-h-14 items-center gap-2.5 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white py-0 pe-4 ps-2.5">
+                  <span className="inline-flex min-h-14 max-w-full items-center gap-2.5 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white py-0 pe-4 ps-2.5">
                     <span className="grid size-[1.625rem] shrink-0 place-items-center rounded-full bg-[hsl(var(--brand-navy))] text-small font-extrabold text-white">
                       {index + 1}
                     </span>
@@ -1058,9 +989,15 @@ function WorldSelectionSidebar({
                       type="button"
                       onClick={() => onEdit(world, occurrence.occurrenceIndex)}
                       aria-label={`تعديل ${world.name}`}
-                      className="whitespace-nowrap text-body font-bold text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:underline"
+                      className="flex min-w-0 flex-col items-start py-1.5 text-start focus-visible:outline-none focus-visible:underline"
                     >
-                      {world.name}
+                      <span className="whitespace-nowrap text-body font-bold text-[hsl(var(--brand-navy))]">
+                        {world.name}
+                      </span>
+                      <SelectedScopeNames
+                        worldId={world.id}
+                        selectedScopeIds={occurrence.selectedScopeIds}
+                      />
                     </button>
                   </span>
                 ) : (
@@ -1113,6 +1050,37 @@ function WorldSelectionSidebar({
         )}
       </div>
     </aside>
+  );
+}
+
+/**
+ * The Scopes picked for a World, as one quiet line under its name in the
+ * selection bar: «تركيب وتدوير · اكتشف الخطأ · …». Plain text, no chips —
+ * the bar is a summary, not a second picker. It wraps to two lines on a
+ * narrow screen and only then clips; the full list is the line's title.
+ */
+function SelectedScopeNames({
+  worldId,
+  selectedScopeIds,
+}: {
+  worldId: string;
+  selectedScopeIds: string[];
+}) {
+  const scopes = usePlayableScopes(worldId).data ?? [];
+  const names = selectedScopeIds.flatMap((id) => {
+    const name = scopes.find((scope) => scope.id === id)?.name;
+    return name ? [name] : [];
+  });
+  if (names.length === 0) return null;
+  const line = names.join(" · ");
+  return (
+    <span
+      data-testid="selected-scope-names"
+      title={line}
+      className="line-clamp-2 max-w-[17rem] text-small font-semibold leading-snug text-brand-slate"
+    >
+      {line}
+    </span>
   );
 }
 
