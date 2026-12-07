@@ -950,16 +950,18 @@ function WorldSelectionSidebar({
       data-pinned={selectedCount > 0 ? "true" : "false"}
       className={cn(
         selectedCount > 0 && "sticky bottom-4 z-20",
-        "flex flex-wrap items-center justify-between gap-x-6 gap-y-4",
-        "rounded-[22px] bg-brand-lavender px-5 py-4",
+        // One row from a laptop up: count, the three pills, the button at the
+        // far (left) end. Only a phone may wrap, and the pills shrink first.
+        "flex flex-wrap items-center justify-between gap-x-6 gap-y-3 lg:flex-nowrap",
+        "rounded-[22px] bg-brand-lavender px-5 py-3",
         STICKER.base,
       )}
       data-testid="world-selection-sidebar"
       dir="rtl"
       aria-label="العوالم المختارة"
     >
-      <div className="flex flex-wrap items-center gap-x-[18px] gap-y-3.5">
-        <span className="inline-flex items-baseline gap-2 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
+      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-[18px] gap-y-2.5 lg:flex-nowrap">
+        <span className="inline-flex shrink-0 items-baseline gap-2 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
           عوالمك{" "}
           {/* Written tight, as «0/3». The mockup spaces the slash out, but a
               test has long pinned this counter as one string, and the spacing
@@ -973,15 +975,18 @@ function WorldSelectionSidebar({
           </span>
         </span>
 
-        <ol className="m-0 flex list-none flex-wrap items-center gap-3 p-0">
+        <ol className="m-0 flex min-w-0 flex-1 list-none flex-wrap items-center gap-2.5 p-0 lg:flex-nowrap">
           {draft.occurrences.map((occurrence, index) => {
             const world = worlds.find(
               (entry) => entry.id === occurrence.worldId,
             );
             return (
-              <li key={occurrence.occurrenceIndex} className="max-w-full">
+              <li
+                key={occurrence.occurrenceIndex}
+                className="min-w-0 max-w-full lg:max-w-[17rem] lg:flex-1"
+              >
                 {world ? (
-                  <span className="inline-flex min-h-14 max-w-full items-center gap-2.5 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white py-0 pe-4 ps-2.5">
+                  <span className="flex min-h-14 w-full items-center gap-2.5 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white py-0 pe-4 ps-2.5">
                     <span className="grid size-[1.625rem] shrink-0 place-items-center rounded-full bg-[hsl(var(--brand-navy))] text-small font-extrabold text-white">
                       {index + 1}
                     </span>
@@ -989,9 +994,9 @@ function WorldSelectionSidebar({
                       type="button"
                       onClick={() => onEdit(world, occurrence.occurrenceIndex)}
                       aria-label={`تعديل ${world.name}`}
-                      className="flex min-w-0 flex-col items-start py-1.5 text-start focus-visible:outline-none focus-visible:underline"
+                      className="flex min-w-0 flex-1 flex-col items-start py-1 text-start focus-visible:outline-none focus-visible:underline"
                     >
-                      <span className="whitespace-nowrap text-body font-bold text-[hsl(var(--brand-navy))]">
+                      <span className="max-w-full truncate text-body font-bold leading-snug text-[hsl(var(--brand-navy))]">
                         {world.name}
                       </span>
                       <SelectedScopeNames
@@ -1004,11 +1009,11 @@ function WorldSelectionSidebar({
                   /* The empty slot is dashed and carries its number, so three
                      slots read as three places rather than as one control
                      that has not been used yet. */
-                  <span className="inline-flex min-h-14 items-center gap-2.5 rounded-2xl border-[3px] border-dashed border-brand-dash px-4 text-brand-plum">
+                  <span className="flex min-h-14 w-full items-center gap-2.5 rounded-2xl border-[3px] border-dashed border-brand-dash px-4 text-brand-plum">
                     <span className="grid size-[1.625rem] shrink-0 place-items-center rounded-full bg-brand-dash text-small font-extrabold text-[hsl(var(--brand-navy))]">
                       {index + 1}
                     </span>
-                    <span className="whitespace-nowrap text-body font-semibold">
+                    <span className="truncate text-body font-semibold">
                       {index === selectedCount ? "اختر العالم الجاي" : "فاضي"}
                     </span>
                   </span>
@@ -1019,7 +1024,7 @@ function WorldSelectionSidebar({
         </ol>
       </div>
 
-      <div className="flex flex-col items-stretch gap-2">
+      <div className="flex shrink-0 flex-col items-stretch gap-2">
         <GoldPill
           data-testid="worlds-home-start"
           disabled={!ready || submitting}
@@ -1056,8 +1061,9 @@ function WorldSelectionSidebar({
 /**
  * The Scopes picked for a World, as one quiet line under its name in the
  * selection bar: «تركيب وتدوير · اكتشف الخطأ · …». Plain text, no chips —
- * the bar is a summary, not a second picker. It wraps to two lines on a
- * narrow screen and only then clips; the full list is the line's title.
+ * the bar is a summary, not a second picker. Always one line, so the bar
+ * keeps its height: it ends in «…» when it runs out of pill, and the full
+ * list is the line's title.
  */
 function SelectedScopeNames({
   worldId,
@@ -1077,7 +1083,7 @@ function SelectedScopeNames({
     <span
       data-testid="selected-scope-names"
       title={line}
-      className="line-clamp-2 max-w-[17rem] text-small font-semibold leading-snug text-brand-slate"
+      className="block w-full truncate text-small font-semibold leading-snug text-brand-slate"
     >
       {line}
     </span>

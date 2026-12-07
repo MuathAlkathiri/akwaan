@@ -326,6 +326,16 @@ describe("home is a dashboard of Worlds", () => {
       "نطاق 1 · نطاق 2 · نطاق 3 · نطاق 4",
     );
     expect(within(bar).getAllByTestId("selected-scope-names")).toHaveLength(1);
+    // One quiet line that ends in «…» rather than growing the bar; the full
+    // list stays in its title.
+    const picks = within(bar).getByTestId("selected-scope-names");
+    expect(picks).toHaveClass("truncate");
+    expect(picks).toHaveAttribute("title", "نطاق 1 · نطاق 2 · نطاق 3 · نطاق 4");
+    // The bar is one row from a laptop up, its button at the far end.
+    expect(bar).toHaveClass("lg:flex-nowrap");
+    expect(bar.lastElementChild).toContainElement(
+      screen.getByTestId("worlds-home-start"),
+    );
     expect(screen.queryByTestId("world-scope-chips")).toBeNull();
     expect(mocks.push).not.toHaveBeenCalled();
   });
