@@ -34,7 +34,9 @@ import {
   VEHICLE_PHOTO_MAX_SINGLE_RAW_BYTES,
   vehiclePhotoEntryName,
   VehiclePhotoMatchQuery,
+  VehiclePhotoHostSummary,
   VehiclePhotoView,
+  VehiclePhotoVisiblePart,
 } from '../domain/vehicle-photo';
 import {
   extractVehiclePhotoZip,
@@ -732,6 +734,62 @@ export class MediaLibraryService {
     await Promise.all(workers);
 
     return { imported, duplicates, rejected, tagged };
+  }
+
+  /**
+   * Cars the owner's tagged photo library can supply, grouped by make, model
+   * and generation, for the odd-piece generator. Never throws.
+   */
+  async listVehiclePhotoHosts(): Promise<VehiclePhotoHostSummary[]> {
+    try {
+      const rows = await this.entries
+        .aggregate<{
+          _id: { make: string; model: string; generation: string | null };
+          yearFrom: number | null;
+          yearTo: number | null;
+          views: VehiclePhotoView[];
+          parts: VehiclePhotoVisiblePart[][];
+          photoCount: number;
+        }>([
+          {
+            $match: {
+              kind: VEHICLE_PHOTO_KIND,
+              'vehicle.tagStatus': 'tagged',
+              'vehicle.view': { $ne: null },
+            },
+          },
+          {
+            $group: {
+              _id: {
+                make: '$vehicle.make',
+                model: '$vehicle.model',
+                generation: '$vehicle.generation',
+              },
+              yearFrom: { $min: '$vehicle.yearFrom' },
+              yearTo: { $max: '$vehicle.yearTo' },
+              views: { $addToSet: '$vehicle.view' },
+              parts: { $addToSet: '$vehicle.visibleParts' },
+              photoCount: { $sum: 1 },
+            },
+          },
+          { $sort: { '_id.make': 1, '_id.model': 1 } },
+        ])
+        .exec();
+      return rows
+        .filter((row) => row._id?.make && row._id?.model)
+        .map((row) => ({
+          make: row._id.make,
+          model: row._id.model,
+          generation: row._id.generation ?? null,
+          yearFrom: row.yearFrom ?? null,
+          yearTo: row.yearTo ?? null,
+          views: [...row.views].sort(),
+          parts: [...new Set(row.parts.flat())].sort(),
+          photoCount: row.photoCount,
+        }));
+    } catch {
+      return [];
+    }
   }
 
   /**

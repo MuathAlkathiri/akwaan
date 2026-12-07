@@ -985,7 +985,7 @@ describe('buildPrompt', () => {
       // composed, and the model is never called. The version exists only so
       // the request hash changes when the composition does.
       top_5: 'top5-v1',
-      odd_piece: 'odd-piece-v2',
+      odd_piece: 'odd-piece-v3',
     });
     expect(RYO_CANDIDATE_SCHEMA).toBeDefined();
     expect(CLOSEST_CANDIDATE_SCHEMA).toBeDefined();
@@ -1995,15 +1995,14 @@ describe('odd-piece fixed wording and car-only claims', () => {
       Object.keys(itemSchema.properties).sort(),
     );
     expect(itemSchema.properties.factualClaims.description).toMatch(
-      /real vehicles ONLY/i,
-    );
-    expect(itemSchema.properties.factualClaims.description).toMatch(
-      /NEVER make claims about the image/i,
+      /empty array/i,
     );
     expect(ODD_PIECE_TASK_GUIDANCE).not.toContain(
       'The Arabic prompt must NEVER name',
     );
-    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/FACTUAL CLAIMS \(car-only\)/i);
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/factualClaims: return an empty array/);
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/Prefer exterior views/);
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/Do not use gear-selector/);
   });
 
   it('always sets draft.prompt.ar from the fixed pool and ignores any model-provided prompt', () => {
@@ -2040,36 +2039,67 @@ describe('odd-piece fixed wording and car-only claims', () => {
     );
   });
 
-  it('drops edit-state factualClaims while keeping real car claims', () => {
+  it('ignores model claims and writes one existence claim per vehicle', () => {
     const [parsed] = parseOddPiece([
       baseOddPieceCandidate({
         factualClaims: [
-          'The photographed interior is a Ford Mustang S550 (2015 model year).',
-          'The vertical center touchscreen belongs to the Tesla Model 3 (2017 model year), not to the Mustang.',
-          'The changed part is only the center screen; the rest of the dashboard is unchanged.',
-          'Only the headlight pair is changed; the grille and bumper are unchanged.',
+          'The 2019 Silverado 1500 is the third generation.',
+          'The intruder wheel design comes from the 2015 Ford F-150.',
         ],
       }),
     ]);
 
     expect(parsed.factualClaims).toEqual([
-      'The photographed interior is a Ford Mustang S550 (2015 model year).',
-      'The vertical center touchscreen belongs to the Tesla Model 3 (2017 model year), not to the Mustang.',
+      'The Ford Mustang S550 (2015) is a real production car model.',
+      'The Tesla Model 3 (2017) is a real production car model.',
     ]);
   });
 
-  it('adds the deterministic fallback claim when all model claims are dropped by the edit-state filter', () => {
+  it('accepts a candidate with an empty factualClaims array', () => {
     const [parsed] = parseOddPiece([
-      baseOddPieceCandidate({
-        factualClaims: [
-          'The changed part is only the center screen; the rest of the dashboard is unchanged.',
-          'The image was edited with a swapped touchscreen.',
-        ],
-      }),
+      baseOddPieceCandidate({ factualClaims: [] }),
     ]);
+    expect(parsed.factualClaims).toHaveLength(2);
+  });
 
-    expect(parsed.factualClaims).toEqual([
-      'The Ford Mustang S550 (2015) and the Tesla Model 3 (2017) are different vehicle models.',
-    ]);
+  it('adds the owner photo library to the odd-piece prompt only when it has cars', () => {
+    const library = [
+      {
+        make: 'Chevrolet',
+        model: 'Silverado',
+        generation: 'T1XX',
+        yearFrom: 2019,
+        yearTo: 2024,
+        views: ['exterior-front' as const, 'interior-cockpit' as const],
+        parts: ['front-grille' as const, 'steering-wheel' as const],
+        photoCount: 4,
+      },
+    ];
+    const withLibrary = service().buildPrompt(
+      context({ worldKey: 'cars', mechanicKey: 'odd-piece' }),
+      5,
+      'odd_piece',
+      { vehiclePhotoLibrary: library },
+    );
+    expect(withLibrary).toContain('## OWNER PHOTO LIBRARY');
+    expect(withLibrary).toContain(
+      '- Chevrolet Silverado (T1XX, 2019–2024): views exterior-front, interior-cockpit; parts front-grille, steering-wheel',
+    );
+
+    const without = service().buildPrompt(
+      context({ worldKey: 'cars', mechanicKey: 'odd-piece' }),
+      5,
+      'odd_piece',
+      { vehiclePhotoLibrary: [] },
+    );
+    expect(without).not.toContain('## OWNER PHOTO LIBRARY');
+
+    const otherMode = service().buildPrompt(
+      context({ worldKey: 'cars' }),
+      5,
+      'multiple_choice',
+      { vehiclePhotoLibrary: library },
+    );
+    expect(otherMode).not.toContain('## OWNER PHOTO LIBRARY');
   });
 });

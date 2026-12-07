@@ -31,39 +31,23 @@ export function selectOddPiecePrompt(input: {
 }
 
 /**
- * Safety-net filter for odd-piece factual claims: drops any claim that talks
- * about the edited image / photo state (which cannot be web-verified before
- * the image exists and is already guaranteed by the pixel-lock compositor).
+ * Odd-piece fact claims are written by the engine, never by the model: one
+ * existence claim per vehicle. Players only answer *where* the odd part is;
+ * generation numbers and "this part comes from car X" are not player-facing
+ * and cannot be web-proven for an AI edit (staging batch 6b171072 blocked 3/5
+ * items on exactly those claims).
  */
-export const ODD_PIECE_EDIT_STATE_CLAIM_PATTERN =
-  /\b(only|unchanged|changed|rest of|remain(s|ing)?|edit(ed|ing)?|composit(e|ed|ing)?|swap(ped|ping)?|replac(ed|ing)?|photos?|images?|pictures?)\b/i;
-
-export function buildOddPieceFallbackClaim(input: {
+export function buildOddPieceFactualClaims(input: {
   targetVehicleLabel: string;
   intruderVehicleLabel: string;
-}): string {
-  return `The ${input.targetVehicleLabel.trim()} and the ${input.intruderVehicleLabel.trim()} are different vehicle models.`;
-}
-
-/**
- * Keeps only real-world car/part claims and drops edit/photo-state claims.
- * Falls back to a single deterministic car-only claim if every model claim was
- * dropped.
- */
-export function filterOddPieceFactualClaims(
-  claims: readonly string[],
-  input: {
-    targetVehicleLabel: string;
-    intruderVehicleLabel: string;
-  },
-): string[] {
-  const kept = claims
-    .map((claim) => claim.trim())
-    .filter(
-      (claim) =>
-        Boolean(claim) && !ODD_PIECE_EDIT_STATE_CLAIM_PATTERN.test(claim),
-    );
-  return kept.length ? kept : [buildOddPieceFallbackClaim(input)];
+}): string[] {
+  const target = input.targetVehicleLabel.trim();
+  const intruder = input.intruderVehicleLabel.trim();
+  const claims = [`The ${target} is a real production car model.`];
+  if (intruder && intruder.toLowerCase() !== target.toLowerCase()) {
+    claims.push(`The ${intruder} is a real production car model.`);
+  }
+  return claims;
 }
 
 /**

@@ -474,3 +474,49 @@ export function rankVehiclePhotoEntries<
 
   return scored.map((item) => item.entry);
 }
+
+/** One host car the owner's photo library can supply, for the generator. */
+export interface VehiclePhotoHostSummary {
+  make: string;
+  model: string;
+  generation: string | null;
+  yearFrom: number | null;
+  yearTo: number | null;
+  views: VehiclePhotoView[];
+  parts: VehiclePhotoVisiblePart[];
+  photoCount: number;
+}
+
+export const VEHICLE_PHOTO_LIBRARY_PROMPT_MAX_LINES = 200;
+
+/**
+ * Generator section listing the cars the owner already has real photos of,
+ * so odd-piece hosts are chosen from them (staging batch 6b171072 picked five
+ * hosts with no library photo and fell back to Commons for all of them).
+ * Returns null when there is nothing to show.
+ */
+export function formatVehiclePhotoLibrary(
+  entries: readonly VehiclePhotoHostSummary[] | null | undefined,
+): string | null {
+  const lines = (entries ?? [])
+    .filter((entry) => entry.make && entry.model && entry.views.length)
+    .slice(0, VEHICLE_PHOTO_LIBRARY_PROMPT_MAX_LINES)
+    .map((entry) => {
+      const years =
+        entry.yearFrom || entry.yearTo
+          ? `${entry.yearFrom ?? '?'}–${entry.yearTo ?? '?'}`
+          : '';
+      const detail = [entry.generation, years].filter(Boolean).join(', ');
+      return `- ${entry.make} ${entry.model}${detail ? ` (${detail})` : ''}: views ${entry.views.join(', ')}; parts ${entry.parts.join(', ') || 'none'}`;
+    });
+  if (!lines.length) return null;
+  return [
+    '## OWNER PHOTO LIBRARY (real photos already on hand)',
+    ...lines,
+    'Rules:',
+    '- Choose the HOST vehicle from this list whenever it contains a car that belongs to this Scope. Use the same make and model names as listed (photos are matched by name), and a host year inside the listed years.',
+    '- Pick a viewType and intruderPartIdentity that the listed views and parts for that host support. Three-quarter photos are stored as exterior-front/exterior-rear; wheel-rim works with any exterior view listed.',
+    '- Only fall back to a car outside this list if the list has no car from this Scope.',
+    '- Spread hosts across the list; do not reuse the same host twice in one batch.',
+  ].join('\n');
+}

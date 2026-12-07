@@ -1,7 +1,6 @@
 import {
   ODD_PIECE_PROMPT_POOL,
-  buildOddPieceFallbackClaim,
-  filterOddPieceFactualClaims,
+  buildOddPieceFactualClaims,
   oddPieceLibrarySignature,
   selectOddPiecePrompt,
 } from './odd-piece-prompt';
@@ -54,54 +53,26 @@ describe('odd-piece-prompt', () => {
     });
   });
 
-  describe('filterOddPieceFactualClaims', () => {
-    it('drops edit/photo-state claims and keeps real-world car claims', () => {
-      const claims = [
-        // Real claims from staging job 6b16e11da5c86bd1e52599c0
-        'The photographed interior is a Ford Mustang S550 (2015 model year).',
-        'The vertical center touchscreen belongs to the Tesla Model 3 (2017 model year), not to the Mustang.',
-        'The changed part is only the center screen; the rest of the dashboard is unchanged.',
-        'Only the headlight pair is changed; the grille and bumper are unchanged.',
-        'The steering wheel was swapped from a Porsche 911.',
-        'The grille was composited onto the front bumper.',
-        'The rest of the interior remains original.',
-        'The photo has an edited dashboard.',
-        'The image shows a replaced infotainment screen.',
-        'The picture has a foreign part.',
-      ];
-
+  describe('buildOddPieceFactualClaims', () => {
+    it('writes one existence claim per vehicle and nothing about generations or part provenance', () => {
       expect(
-        filterOddPieceFactualClaims(claims, {
-          targetVehicleLabel: 'Ford Mustang S550 (2015)',
-          intruderVehicleLabel: 'Tesla Model 3 (2017)',
+        buildOddPieceFactualClaims({
+          targetVehicleLabel: 'Chevrolet Silverado 1500 (2019)',
+          intruderVehicleLabel: ' Ford F-150 (2015) ',
         }),
       ).toEqual([
-        'The photographed interior is a Ford Mustang S550 (2015 model year).',
-        'The vertical center touchscreen belongs to the Tesla Model 3 (2017 model year), not to the Mustang.',
+        'The Chevrolet Silverado 1500 (2019) is a real production car model.',
+        'The Ford F-150 (2015) is a real production car model.',
       ]);
     });
 
-    it('falls back to a single deterministic English car-only claim when all claims are dropped', () => {
-      const filtered = filterOddPieceFactualClaims(
-        [
-          'The changed part is only the center screen; the rest of the dashboard is unchanged.',
-          'Only the headlight pair is changed; the grille and bumper are unchanged.',
-        ],
-        {
-          targetVehicleLabel: 'Ford Mustang S550',
-          intruderVehicleLabel: 'Tesla Model 3',
-        },
-      );
-
-      expect(filtered).toEqual([
-        buildOddPieceFallbackClaim({
-          targetVehicleLabel: 'Ford Mustang S550',
-          intruderVehicleLabel: 'Tesla Model 3',
+    it('writes a single claim when both labels name the same car', () => {
+      expect(
+        buildOddPieceFactualClaims({
+          targetVehicleLabel: 'Ford Mustang',
+          intruderVehicleLabel: 'ford mustang',
         }),
-      ]);
-      expect(filtered).toEqual([
-        'The Ford Mustang S550 and the Tesla Model 3 are different vehicle models.',
-      ]);
+      ).toEqual(['The Ford Mustang is a real production car model.']);
     });
   });
 
