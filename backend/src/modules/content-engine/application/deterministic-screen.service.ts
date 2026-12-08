@@ -17,6 +17,7 @@ import {
 } from './candidate-generator.service';
 import {
   BOMB_SLUG,
+  FIRST_NOTE_SLUG,
   MARHALA_SLUG,
   MOVING_XO_SLUG,
 } from '../../world-content/domain/world-content.constants';
@@ -1270,6 +1271,13 @@ export class DeterministicScreenService {
                 ...this.screenMarhalaBand(draft, authoring),
                 ...this.screenPromptHygiene(prompt),
               ]
+            : screenOptions?.mechanicKey === FIRST_NOTE_SLUG
+              ? // من أول نغمة: a typed song title and one pre-auction clue
+                // that must not hand the title out before a note is heard.
+                [
+                  ...this.screenMatchAnswers(prompt, payload.acceptedAnswers),
+                  ...this.screenFirstNoteClue(draft, payload.acceptedAnswers),
+                ]
             : screenOptions?.mechanicKey === MOVING_XO_SLUG
               ? // إكس أو takes a typed answer as it is: one text input on the
                 // phone, graded against the accepted answers. Nothing of
@@ -2202,6 +2210,41 @@ export class DeterministicScreenService {
     }
 
     return findings;
+  }
+
+  /** من أول نغمة: the clue exists and does not carry the song title. */
+  private screenFirstNoteClue(
+    draft: Record<string, unknown>,
+    rawAnswers: unknown,
+  ): ScreenFinding[] {
+    const clue = (
+      draft.mechanicPayload as { contextualClue?: { ar?: unknown } } | undefined
+    )?.contextualClue?.ar;
+    const clueText = typeof clue === 'string' ? clue.trim() : '';
+    if (!clueText) {
+      return [
+        blocking(
+          'FIRST_NOTE_CLUE_MISSING',
+          'من أول نغمة needs one pre-auction clue',
+        ),
+      ];
+    }
+    const clueKey = normalizeAnswer(clueText);
+    const leaks = (Array.isArray(rawAnswers) ? rawAnswers : []).some(
+      (answer) => {
+        const key =
+          typeof answer === 'string' ? normalizeAnswer(answer.trim()) : '';
+        return Boolean(key) && clueKey.includes(key);
+      },
+    );
+    return leaks
+      ? [
+          blocking(
+            'FIRST_NOTE_CLUE_REVEALS_TITLE',
+            'the pre-auction clue contains the song title',
+          ),
+        ]
+      : [];
   }
 
   private screenPromptHygiene(prompt: string): ScreenFinding[] {
