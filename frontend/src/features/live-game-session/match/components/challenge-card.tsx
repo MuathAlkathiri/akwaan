@@ -1,4 +1,3 @@
-import { Sparkle } from "lucide-react";
 import { STICKER } from "@/components/akwaan/sticker";
 import { cn } from "@/lib/utils";
 import { challengeCardCopy } from "../challenge-card.presentation";
@@ -36,13 +35,9 @@ export function ChallengeCard({
         STICKER.base,
         // `my-auto` centres it in the room it is given; never `justify-center`
         // on the parent, which pushes an overflowing card off both ends.
-        "mx-auto my-auto flex w-full max-w-4xl flex-none flex-col items-center gap-4 rounded-[24px] bg-white px-5 py-5 text-center text-brand-navy shadow-[6px_7px_0_hsl(var(--brand-gold))] sm:gap-5 sm:px-8 sm:py-7",
+        "mx-auto my-auto flex w-full max-w-4xl flex-none flex-col items-center gap-3.5 rounded-[24px] bg-white px-5 py-4 text-center text-brand-navy shadow-[6px_7px_0_hsl(var(--brand-gold))] sm:gap-4 sm:px-8 sm:py-5",
       )}
     >
-      <span className="inline-flex items-center gap-2 rounded-full bg-brand-lavender px-3.5 py-1 text-small font-extrabold">
-        <Sparkle className="size-4 shrink-0" aria-hidden />
-        كيف تلعبونه
-      </span>
       <p className="max-w-3xl text-lead font-bold leading-snug sm:text-h3">
         {withNumerals(copy ? copy.line : description!)}
       </p>
@@ -57,7 +52,9 @@ export function ChallengeCard({
                 "inline-flex min-h-[44px] items-center rounded-full bg-brand-paper px-4 text-body font-bold sm:min-h-[48px] sm:px-5",
               )}
             >
-              {withNumerals(chip)}
+              {/* One span, so the chip's flex box does not split «3 أسئلة»
+                  into items and drop the space between them. */}
+              <span>{withNumerals(chip)}</span>
             </li>
           ))}
         </ul>
