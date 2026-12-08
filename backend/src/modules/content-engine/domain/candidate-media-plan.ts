@@ -158,6 +158,8 @@ export interface OddPieceOriginalVisualCheckDetails {
   revealingText: boolean;
   /** Tight boxes around each instance of the part, normalized [0, 1]. */
   partBoxes?: Array<{ x: number; y: number; width: number; height: number }>;
+  /** The target's own badge on the part; kept pixel-for-pixel after the edit. */
+  badgeBoxes?: Array<{ x: number; y: number; width: number; height: number }>;
 }
 
 export interface MediaVisualCheck {

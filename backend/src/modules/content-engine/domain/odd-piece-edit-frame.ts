@@ -275,6 +275,119 @@ export function clipMaskToBoxes(
   return { mask: { width, height, data: clipped }, source: 'segmentation' };
 }
 
+/** A pixel counts as changed when its mean RGB difference passes this. */
+const CHANGED_PIXEL_DELTA = 30;
+/** Each instance of the part needs at least this share of its pixels changed. */
+export const MIN_INSTANCE_CHANGED_SHARE = 0.1;
+/**
+ * Grilles are fine chrome mesh: a model that redraws the same grille moves
+ * every slat a little, which reads as change pixel by pixel. After blurring
+ * away detail finer than this share of the box, the overall shape must still
+ * differ on at least GRILLE_MIN_SHAPE_CHANGE_SHARE of the box.
+ */
+export const GRILLE_SHAPE_BLUR_SHARE = 0.06;
+export const GRILLE_MIN_SHAPE_CHANGE_SHARE = 0.1;
+export const SHAPE_CHANGED_PIXEL_DELTA = 20;
+
+/** Pixel rectangle of a normalized box, clipped to the image. */
+export function normalizedBoxToRect(
+  box: NormalizedBox,
+  width: number,
+  height: number,
+): PixelRect | null {
+  const left = Math.max(0, Math.floor(box.x * width));
+  const top = Math.max(0, Math.floor(box.y * height));
+  const right = Math.min(width, Math.ceil((box.x + box.width) * width));
+  const bottom = Math.min(height, Math.ceil((box.y + box.height) * height));
+  if (right - left < 4 || bottom - top < 4) return null;
+  return { left, top, width: right - left, height: bottom - top };
+}
+
+/** Boxes holding fewer edit pixels than this are too small to judge. */
+const MIN_INSTANCE_PIXELS = 50;
+
+export interface InstanceChange {
+  box: NormalizedBox;
+  pixels: number;
+  changedShare: number;
+}
+
+/**
+ * For each part box, the share of edit-area pixels inside it that really
+ * changed. Catches a pair where only one lamp or one wheel was redrawn, and
+ * edits so faint that nobody could spot them.
+ */
+export function measureInstanceChanges(input: {
+  original: { width: number; height: number; data: Uint8Array };
+  edited: { width: number; height: number; data: Uint8Array };
+  mask: BinaryMask2D;
+  boxes: readonly NormalizedBox[];
+}): InstanceChange[] {
+  const { original, edited, mask, boxes } = input;
+  const { width, height } = mask;
+  const changes: InstanceChange[] = [];
+  for (const box of boxes) {
+    const r = boxToPixels(box, width, height, true);
+    let pixels = 0;
+    let changed = 0;
+    for (let y = r.y0; y < r.y1; y += 1) {
+      for (let x = r.x0; x < r.x1; x += 1) {
+        const i = y * width + x;
+        if (!mask.data[i]) continue;
+        pixels += 1;
+        const o = i * 4;
+        const delta =
+          (Math.abs(original.data[o] - edited.data[o]) +
+            Math.abs(original.data[o + 1] - edited.data[o + 1]) +
+            Math.abs(original.data[o + 2] - edited.data[o + 2])) /
+          3;
+        if (delta > CHANGED_PIXEL_DELTA) changed += 1;
+      }
+    }
+    changes.push({ box, pixels, changedShare: pixels ? changed / pixels : 0 });
+  }
+  return changes;
+}
+
+/** Instances big enough to judge that did not change enough. */
+export function unchangedInstances(
+  changes: readonly InstanceChange[],
+): InstanceChange[] {
+  return changes.filter(
+    (c) =>
+      c.pixels >= MIN_INSTANCE_PIXELS &&
+      c.changedShare < MIN_INSTANCE_CHANGED_SHARE,
+  );
+}
+
+/** Where an instance sits, as the viewer sees it, for redo feedback. */
+export function describeInstancePosition(box: NormalizedBox): string {
+  const cx = box.x + box.width / 2;
+  if (cx < 0.4) return 'left';
+  if (cx > 0.6) return 'right';
+  return 'centre';
+}
+
+/**
+ * The edit area minus the car's own badge (plus a small margin), so the
+ * original badge pixels survive the composite whatever the model drew there.
+ */
+export function carveBoxesFromMask(
+  mask: BinaryMask2D,
+  boxes: readonly NormalizedBox[],
+): BinaryMask2D {
+  if (boxes.length === 0) return mask;
+  const { width, height } = mask;
+  const data = new Uint8Array(mask.data);
+  for (const box of boxes) {
+    const r = boxToPixels(box, width, height, true);
+    for (let y = r.y0; y < r.y1; y += 1) {
+      data.fill(0, y * width + r.x0, y * width + r.x1);
+    }
+  }
+  return { width, height, data };
+}
+
 /**
  * True for failures a second attempt can fix: timeouts, dropped
  * connections, rate limits and provider-side 5xx errors.

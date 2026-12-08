@@ -50,6 +50,15 @@ import {
 import { oddPieceMaxMaskAreaRatio } from '../domain/odd-piece-mask-cap';
 import {
   clipMaskToBoxes,
+  carveBoxesFromMask,
+  describeInstancePosition,
+  measureInstanceChanges,
+  normalizedBoxToRect,
+  GRILLE_MIN_SHAPE_CHANGE_SHARE,
+  GRILLE_SHAPE_BLUR_SHARE,
+  SHAPE_CHANGED_PIXEL_DELTA,
+  unchangedInstances,
+  type InstanceChange,
   cropBinaryMask,
   isRetryableProviderFailure,
   maskBounds,
@@ -1150,12 +1159,62 @@ export class OddPieceMediaEnrichmentService {
     }
 
     const polygon = polygonResult;
+    const isGrille = input.intent.intruderPartIdentity === 'front-grille';
+    /** Grille boxes whose overall shape, fine detail blurred away, kept. */
+    const grilleShapeUnchanged = async (
+      original: RgbaImage,
+      edited: RgbaImage,
+      boxes: readonly { x: number; y: number; width: number; height: number }[],
+    ): Promise<InstanceChange[]> => {
+      const out: InstanceChange[] = [];
+      for (const box of boxes) {
+        const rect = normalizedBoxToRect(box, original.width, original.height);
+        if (!rect) continue;
+        const sigma = Math.max(
+          0.3,
+          GRILLE_SHAPE_BLUR_SHARE * Math.min(rect.width, rect.height),
+        );
+        const blurred = (img: RgbaImage) =>
+          sharp(Buffer.from(img.data.buffer, img.data.byteOffset, img.data.byteLength), {
+            raw: { width: img.width, height: img.height, channels: 4 },
+          })
+            .extract(rect)
+            .removeAlpha()
+            .blur(sigma)
+            .raw()
+            .toBuffer();
+        try {
+          const [a, b] = await Promise.all([blurred(original), blurred(edited)]);
+          let changed = 0;
+          const pixels = a.length / 3;
+          for (let i = 0; i < a.length; i += 3) {
+            const d =
+              (Math.abs(a[i] - b[i]) +
+                Math.abs(a[i + 1] - b[i + 1]) +
+                Math.abs(a[i + 2] - b[i + 2])) /
+              3;
+            if (d > SHAPE_CHANGED_PIXEL_DELTA) changed += 1;
+          }
+          const changedShare = pixels ? changed / pixels : 0;
+          if (changedShare < GRILLE_MIN_SHAPE_CHANGE_SHARE) {
+            out.push({ box, pixels, changedShare });
+          }
+        } catch {
+          // A measuring failure never blocks; the vision check still runs.
+        }
+      }
+      return out;
+    };
+    const partBoxes = originalSlot?.visualCheck?.oddPieceCheck?.partBoxes ?? [];
+    const badgeBoxes =
+      originalSlot?.visualCheck?.oddPieceCheck?.badgeBoxes ?? [];
     const produceModified = async (
       attempt: number,
       feedback?: string,
     ): Promise<{
       bytes: Buffer;
       editResult: Awaited<ReturnType<ImageEditingProvider['editImage']>>;
+      unchanged: InstanceChange[];
     } | null> => {
       const editResult = await runPaidCall({
         reservationId: `${input.jobId}:${input.candidateId}:odd-piece:edit${attempt === 0 ? '' : ':redo'}`,
@@ -1279,17 +1338,20 @@ export class OddPieceMediaEnrichmentService {
           ? binaryMask
           : resizeBinaryMaskNearest(binaryMask, origRgba.width, origRgba.height);
 
+      // The car's own badge keeps its original pixels, whatever the model
+      // drew over it: no donor logo where the badge sits.
+      const compositeMask = carveBoxesFromMask(alignedMask, badgeBoxes);
       const composited = compositeMaskedEditRgba(
         origRgba,
         editedRgba,
-        alignedMask,
+        compositeMask,
         { featherRadiusPx: 3 },
       );
 
       const qa = validateOddPiecePostEdit({
         original: origRgba,
         edited: composited,
-        mask: alignedMask,
+        mask: compositeMask,
         polygon: polygon.polygon,
         tolerance: polygon.defaultTolerance,
         featherRadiusPx: 3,
@@ -1347,7 +1409,20 @@ export class OddPieceMediaEnrichmentService {
         return null;
       }
 
-      return { bytes: finalModifiedBytes, editResult };
+      const unchanged = unchangedInstances(
+        measureInstanceChanges({
+          original: origRgba,
+          edited: composited,
+          mask: compositeMask,
+          boxes: partBoxes,
+        }),
+      );
+      if (unchanged.length === 0 && isGrille) {
+        unchanged.push(
+          ...(await grilleShapeUnchanged(origRgba, composited, partBoxes)),
+        );
+      }
+      return { bytes: finalModifiedBytes, editResult, unchanged };
     };
 
     // Close-up of the part, for the before/after check.
@@ -1373,39 +1448,69 @@ export class OddPieceMediaEnrichmentService {
         .toBuffer();
     const originalCloseUp = await closeUp(originalBytes).catch(() => null);
 
+    const partName = input.intent.intruderPartIdentity.replace(/-/g, ' ');
+    let donorLogoFallback = false;
     let produced = await produceModified(0);
     if (!produced) return bail();
     for (let attempt = 0; attempt < 2; attempt += 1) {
-      if (!originalCloseUp || !this.visualCheck?.checkOddPieceEdit) break;
-      const editedCloseUp = await closeUp(produced.bytes).catch(() => null);
-      if (!editedCloseUp) break;
-      const verdict = await this.visualCheck.checkOddPieceEdit({
-        jobId: input.jobId,
-        reservationKey: `${input.candidateId}:modified-image:check${attempt === 0 ? '' : ':redo'}`,
-        originalBytes: originalCloseUp,
-        editedBytes: editedCloseUp,
-        mimetype: 'image/jpeg',
-        targetVehicleLabel: input.intent.targetVehicleLabel,
-        intruderVehicleLabel: input.intent.intruderVehicleLabel,
-        intruderPartIdentity: input.intent.intruderPartIdentity,
-      });
+      const suffix = attempt === 0 ? '' : ':redo';
+      let issues: string[] = [];
+      let reason: string | undefined;
+      let checkedBy: 'pixels' | 'vision' | 'none' = 'none';
+      if (produced.unchanged.length > 0) {
+        // Measured, not guessed: an instance of the part barely changed.
+        checkedBy = 'pixels';
+        issues = produced.unchanged.map(
+          (c) =>
+            `the ${describeInstancePosition(c.box)} ${partName} was not changed (only ${Math.round(c.changedShare * 100)}% of it differs) — redraw it clearly in the new design`,
+        );
+      } else if (originalCloseUp && this.visualCheck?.checkOddPieceEdit) {
+        const editedCloseUp = await closeUp(produced.bytes).catch(() => null);
+        if (editedCloseUp) {
+          const verdict = await this.visualCheck.checkOddPieceEdit({
+            jobId: input.jobId,
+            reservationKey: `${input.candidateId}:modified-image:check${suffix}`,
+            originalBytes: originalCloseUp,
+            editedBytes: editedCloseUp,
+            mimetype: 'image/jpeg',
+            targetVehicleLabel: input.intent.targetVehicleLabel,
+            intruderVehicleLabel: input.intent.intruderVehicleLabel,
+            intruderPartIdentity: input.intent.intruderPartIdentity,
+          });
+          checkedBy = 'vision';
+          if (verdict.status === 'rejected') {
+            issues = verdict.issues;
+            reason = verdict.reason;
+          }
+        }
+      }
       this.logger.log({
         event: 'odd_piece_edit_check',
         candidateId: input.candidateId,
         attempt,
-        status: verdict.status,
-        issues: verdict.issues,
+        checkedBy,
+        issues,
       });
-      if (verdict.status !== 'rejected') break;
+      if (issues.length === 0) break;
       if (attempt === 1) {
+        // A grille that came out right except for the donor's logo is kept
+        // as an easy question rather than lost; any other fault fails.
+        if (
+          isGrille &&
+          issues.length === 1 &&
+          issues[0] === 'added logo or text'
+        ) {
+          donorLogoFallback = true;
+          break;
+        }
         failSlot(
           modifiedReq,
           'ODD_PIECE_EDIT_REJECTED',
-          [verdict.issues.join(', '), verdict.reason].filter(Boolean).join(' — '),
+          [issues.join(', '), reason].filter(Boolean).join(' — '),
         );
         return bail();
       }
-      const redo = await produceModified(1, verdict.issues.join(', '));
+      const redo = await produceModified(1, issues.join('; '));
       if (!redo) return bail();
       produced = redo;
     }
@@ -1467,6 +1572,14 @@ export class OddPieceMediaEnrichmentService {
         tolerance: polygonResult.defaultTolerance,
       }),
     );
+    if (donorLogoFallback) {
+      draftSetPatch['draft.mechanicPayload.difficulty'] = 'easy';
+      warnings.push('ODD_PIECE_DONOR_LOGO_VISIBLE');
+      this.logger.log({
+        event: 'odd_piece_donor_logo_fallback',
+        candidateId: input.candidateId,
+      });
+    }
     changed = true;
 
     return {

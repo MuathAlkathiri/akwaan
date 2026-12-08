@@ -520,6 +520,7 @@ describe('MediaVisualCheckService', () => {
         { x: 0.9, y: 0.95, width: 0.3, height: 0.3 },
         { x: 0.5, y: 0.5, width: 0, height: 0.1 },
       ],
+      badgeBoxes: [{ x: 0.45, y: 0.42, width: 0.08, height: 0.05 }],
       reason:
         'Rear view of a sixth-gen Camaro SS with taillights clearly visible; spectators in background.',
     };
@@ -544,6 +545,7 @@ describe('MediaVisualCheckService', () => {
             { x: 0.65, y: 0.4, width: 0.15, height: 0.08 },
             { x: 0.9, y: 0.95, width: expect.closeTo(0.1), height: expect.closeTo(0.05) },
           ],
+          badgeBoxes: [{ x: 0.45, y: 0.42, width: 0.08, height: 0.05 }],
           targetIsMainSubject: true,
           revealingText: false,
         },
@@ -557,6 +559,7 @@ describe('MediaVisualCheckService', () => {
       expect(sent.prompt).toContain('exterior-rear');
       expect(sent.prompt).toContain('rear-taillights');
       expect(sent.prompt).toContain('targetIsMainSubject');
+      expect(sent.prompt).toContain('badgeBoxes');
       expect(sent.prompt).toContain('in the background are acceptable');
       expect(sent.responseSchema.required).toEqual([
         'showsTargetVehicle',
@@ -567,6 +570,7 @@ describe('MediaVisualCheckService', () => {
         'targetIsMainSubject',
         'revealingText',
         'partBoxes',
+        'badgeBoxes',
         'reason',
       ]);
       expect(budget.reserve).toHaveBeenCalledWith(
@@ -701,6 +705,8 @@ describe('MediaVisualCheckService', () => {
       intruderPartIdentity: 'front-grille',
     };
     const goodReply = {
+      originalDesign: 'seven vertical slots with honeycomb mesh',
+      editedDesign: 'wide trapezoid with horizontal bars',
       partShapeChanged: true,
       onlyLightingChanged: false,
       addedLogoOrText: false,

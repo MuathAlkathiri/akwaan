@@ -115,6 +115,7 @@ const ODD_PIECE_ORIGINAL_VISION_SCHEMA = {
     'targetIsMainSubject',
     'revealingText',
     'partBoxes',
+    'badgeBoxes',
     'reason',
   ],
   properties: {
@@ -142,6 +143,21 @@ const ODD_PIECE_ORIGINAL_VISION_SCHEMA = {
         },
       },
     },
+    badgeBoxes: {
+      type: 'array',
+      maxItems: 2,
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['x', 'y', 'width', 'height'],
+        properties: {
+          x: { type: 'number' },
+          y: { type: 'number' },
+          width: { type: 'number' },
+          height: { type: 'number' },
+        },
+      },
+    },
     reason: { type: 'string' },
   },
 } as const;
@@ -150,6 +166,8 @@ const ODD_PIECE_EDIT_VISION_SCHEMA = {
   type: 'object',
   additionalProperties: false,
   required: [
+    'originalDesign',
+    'editedDesign',
     'partShapeChanged',
     'onlyLightingChanged',
     'addedLogoOrText',
@@ -157,6 +175,8 @@ const ODD_PIECE_EDIT_VISION_SCHEMA = {
     'reason',
   ],
   properties: {
+    originalDesign: { type: 'string' },
+    editedDesign: { type: 'string' },
     partShapeChanged: { type: 'boolean' },
     onlyLightingChanged: { type: 'boolean' },
     addedLogoOrText: { type: 'boolean' },
@@ -628,7 +648,9 @@ export class MediaVisualCheckService {
     const prompt = [
       `Image 1 is a close-up of the ${part} of a ${input.targetVehicleLabel}. Image 2 is the same close-up after an edit that was meant to give it the ${part} design of a ${input.intruderVehicleLabel}. Players will later try to spot the changed part by car knowledge alone.`,
       'Compare the two images and return JSON:',
-      `- "partShapeChanged": true if the ${part} in image 2 has a clearly different physical shape or structure (outline, slats, mesh, light graphics, spokes), not only a different colour or brightness.`,
+      `- "originalDesign": describe the ${part} design in image 1 in a few words (outline, number and shape of slats/slots/bars, mesh pattern, light graphics, spoke count).`,
+      `- "editedDesign": describe the ${part} design in image 2 the same way, from what you see, not from what the edit was meant to do.`,
+      `- "partShapeChanged": true only if the two descriptions name clearly different designs that a car fan would notice at phone size (different outline, a different number or shape of slats, a different mesh, different light graphics, a different spoke pattern). The same design redrawn, sharpened or re-textured is NOT a change, and neither is a change to a different part (for example the lower intake under a grille).`,
       '- "onlyLightingChanged": true if the main difference is that lamps are switched on, off, brighter or dimmer, while their shape is about the same.',
       '- "addedLogoOrText": true if image 2 shows any emblem, logo, brand name, model name or lettering on or near the part that is NOT in image 1 (including a changed, garbled or different badge). The same badge as image 1 in the same place is fine.',
       `- "damageOutsidePart": true if the body, bumper, plate or other parts around the ${part} look smeared, blurred, warped, doubled or cut in image 2.`,
@@ -784,6 +806,7 @@ export class MediaVisualCheckService {
         targetIsMainSubject?: unknown;
         revealingText?: unknown;
         partBoxes?: unknown;
+        badgeBoxes?: unknown;
         reason?: unknown;
       };
       if (
@@ -813,6 +836,7 @@ export class MediaVisualCheckService {
         targetIsMainSubject: verdict.targetIsMainSubject,
         revealingText: verdict.revealingText,
         partBoxes: sanitizeNormalizedBoxes(verdict.partBoxes),
+        badgeBoxes: sanitizeNormalizedBoxes(verdict.badgeBoxes).slice(0, 2),
       };
       const reason =
         typeof verdict.reason === 'string'
@@ -1133,6 +1157,7 @@ export class MediaVisualCheckService {
       '- "targetIsMainSubject": true if the target vehicle (or its cockpit interior) is the clear main subject of the photo; people, spectators, buildings, or other cars in the background are acceptable. False ONLY if another vehicle competes for attention, it is a multi-car lineup/collage, or the target vehicle is distant or not the main subject.',
       FACTORY_TEXT_RULE,
       `- "partBoxes": one tight box per visible instance of the target part (${partLabel}) — each headlight, each taillight, each wheel rim — as {x, y, width, height} fractions of the image width and height, x/y at the top-left corner. Box only the part itself, never the bumper, body panel or the whole car. Empty array if the part is not visible.`,
+      `- "badgeBoxes": a tight box around the target car's own badge, emblem or wordmark when it sits on or inside the ${partLabel} (for example the logo in the middle of a grille), in the same fractions. Empty array if the part carries no badge.`,
       '- "reason": one short sentence explaining the deciding observation.',
     ].join('\n');
   }
