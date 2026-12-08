@@ -432,4 +432,43 @@ describe('VoiceMimicJudgeService', () => {
     expect(result.source).toBe('ai');
     expect(result.score).toBe(70);
   });
+
+  it("uses the game's own OpenRouter key before the content engine's", async () => {
+    const fetchMock = jest.fn(
+      async (
+        _url: string,
+        init: { body: string; headers: Record<string, string> },
+      ) => {
+        const body = JSON.parse(init.body) as {
+          messages: Array<{ content: Array<{ text?: string }> }>;
+        };
+        return openRouterReply(
+          (body.messages[0].content[0].text ?? '').includes(
+            'ONE short recording',
+          )
+            ? { hasHumanVoice: true, transcript: 'Believe it' }
+            : {
+                referenceTranscript: 'Believe it',
+                isGenuineAttempt: true,
+                voice: 5,
+                delivery: 5,
+                rhythm: 5,
+              },
+        );
+      },
+    );
+    global.fetch = fetchMock as never;
+    const service = new VoiceMimicJudgeService(
+      makeConfig({
+        OPENROUTER_API_KEY: 'engine-key',
+        VOICE_MIMIC_OPENROUTER_API_KEY: 'game-key',
+      }),
+    );
+    await service.judge(input(voicedTake()));
+    const auth = fetchMock.mock.calls.map(
+      ([, init]) => (init as { headers: Record<string, string> }).headers,
+    );
+    expect(JSON.stringify(auth)).toContain('game-key');
+    expect(JSON.stringify(auth)).not.toContain('engine-key');
+  });
 });

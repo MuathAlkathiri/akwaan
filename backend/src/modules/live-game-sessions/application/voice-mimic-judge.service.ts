@@ -518,7 +518,13 @@ export class VoiceMimicJudgeService {
 
   private providers(): JudgeProvider[] {
     const providers: JudgeProvider[] = [];
-    const openRouterKey = this.config.get<string>('OPENROUTER_API_KEY')?.trim();
+    // The game's own OpenRouter key, so its balance is not the content
+    // engine's: on 2026-12-07 generation spent the shared balance under
+    // OpenRouter's audio minimum and every take failed. Falls back to the
+    // shared key while the game's own is not set.
+    const openRouterKey =
+      this.config.get<string>('VOICE_MIMIC_OPENROUTER_API_KEY')?.trim() ||
+      this.config.get<string>('OPENROUTER_API_KEY')?.trim();
     const geminiKey = this.config.get<string>('GEMINI_API_KEY')?.trim();
     const configured = this.config
       .get<string>('VOICE_MIMIC_JUDGE_MODEL')
