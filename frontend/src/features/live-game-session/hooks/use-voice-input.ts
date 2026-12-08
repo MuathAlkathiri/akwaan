@@ -94,12 +94,21 @@ const MAX_ALTERNATIVES = 3;
 const RESTART_DELAY_MS = 250;
 /**
  * After a whole-turn listener has handed over an answer, the mic opens again
- * this soon. A wrong answer leaves the clock running: the player's next try is
- * usually already on its way, and a mic that waits for a "recognised" beat to
- * finish before it listens again loses it. Not zero, so the engine that just
- * finished has a moment to let go of the microphone.
+ * as soon as the engine that heard it has ENDED — not on a timer. A wrong
+ * answer leaves the clock running, so the next try must be heard; but a new
+ * recogniser started while the last one still holds the microphone is refused
+ * by the browser (2026-12-08 playtest: a 60 ms timer left القنبلة's mic dead
+ * for the rest of the turn). This is the beat after that end.
  */
-const AFTER_ANSWER_RESTART_MS = 60;
+const AFTER_ANSWER_RESTART_MS = 30;
+/** If the engine never reports its end, it is let go after this long. */
+const END_WAIT_MS = 800;
+/**
+ * A permission refusal after this hook has already heard the player is the
+ * browser refusing an overlapping start, not the player saying no. It is
+ * retried this many times in a row before it is believed.
+ */
+const MAX_REFUSALS_AFTER_HEARING = 3;
 
 export const DEFAULT_VOICE_LANG = "ar-SA";
 
@@ -152,6 +161,10 @@ export function useVoiceInput({
   const autoListenRef = useRef(autoListen);
   // Set when an answer was just handed over, so the next listen comes at once.
   const quickRestartRef = useRef(false);
+  // The microphone has worked in this hook's life: a later refusal is the
+  // browser, not the player.
+  const heardBeforeRef = useRef(false);
+  const refusalsRef = useRef(0);
 
   useEffect(() => {
     callbackRef.current = onFinalTranscript;
@@ -241,16 +254,45 @@ export function useVoiceInput({
     // Set by any error but no-speech: the end that follows an error must leave
     // the error showing, not turn a half-heard reading into an answer.
     let failed = false;
+    // Whether the microphone had already worked before THIS engine started.
+    // What this engine itself hears does not count: a refusal in the same
+    // session is still the player's word.
+    const heardEarlier = heardBeforeRef.current;
+    // Set when this engine has reported its end: only then is the
+    // microphone free for the next one.
+    let ended = false;
+    let answeredWhileRunning = false;
+    const listenAgain = () => {
+      clearTimer();
+      quickRestartRef.current = true;
+      setState("idle");
+    };
     const deliver = (finalTranscript: string, alternatives: string[]) => {
       finalHandledRef.current = true;
       setTranscript(finalTranscript);
       if (autoListenRef.current) {
         // A whole-turn listener (القنبلة) has no confirmation step to show:
-        // the answer goes now and the mic opens again straight away. Whatever
-        // the server makes of it, the player's next word must be heard.
+        // the answer goes now, and the mic opens again the moment this
+        // engine lets go of it. Whatever the server makes of the answer, the
+        // player's next word must be heard.
         callbackRef.current(finalTranscript, alternatives);
-        quickRestartRef.current = true;
-        setState("idle");
+        if (ended) {
+          listenAgain();
+        } else {
+          answeredWhileRunning = true;
+          clearTimer();
+          clearTimerRef.current = window.setTimeout(() => {
+            // The engine never said it ended: let it go and move on.
+            if (recognitionRef.current === recognition) {
+              recognition.onresult = null;
+              recognition.onerror = null;
+              recognition.onend = null;
+              recognition.abort();
+              recognitionRef.current = undefined;
+            }
+            listenAgain();
+          }, END_WAIT_MS);
+        }
         return;
       }
       setState("processing");
@@ -300,6 +342,8 @@ export function useVoiceInput({
         }
       }
       if (latestTranscript) {
+        heardBeforeRef.current = true;
+        refusalsRef.current = 0;
         lastReading = latestTranscript;
         setTranscript(latestTranscript);
       }
@@ -313,12 +357,20 @@ export function useVoiceInput({
       recognitionRef.current = undefined;
       finalHandledRef.current = false;
       if (event.error !== "no-speech") failed = true;
+      const refused =
+        event.error === "not-allowed" || event.error === "service-not-allowed";
       if (event.error === "no-speech") {
         setState("no-speech");
       } else if (
-        event.error === "not-allowed" ||
-        event.error === "service-not-allowed"
+        refused &&
+        heardEarlier &&
+        refusalsRef.current < MAX_REFUSALS_AFTER_HEARING
       ) {
+        // The mic worked a moment ago: this is the browser refusing a start
+        // that overlapped the last engine. Recover like any engine error.
+        refusalsRef.current += 1;
+        setState("error");
+      } else if (refused) {
         setState("permission-denied");
       } else {
         setState("error");
@@ -326,7 +378,14 @@ export function useVoiceInput({
     };
 
     recognition.onend = () => {
-      recognitionRef.current = undefined;
+      ended = true;
+      if (recognitionRef.current === recognition) {
+        recognitionRef.current = undefined;
+      }
+      if (answeredWhileRunning) {
+        listenAgain();
+        return;
+      }
       if (failed) return;
       if (!finalHandledRef.current && lastReading) {
         deliver(lastReading, []);
@@ -345,7 +404,7 @@ export function useVoiceInput({
       recognitionRef.current = undefined;
       setState("error");
     }
-  }, [connection, enabled, lang, stop]);
+  }, [clearTimer, connection, enabled, lang, stop]);
 
   const startRef = useRef(start);
   useEffect(() => {

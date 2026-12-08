@@ -273,6 +273,10 @@ describe('VoiceMimicJudgeService', () => {
     // The transcription never sees the reference; the comparison sees both.
     expect(audioCounts).toEqual([1, 2]);
     expect(bodies[0].model).toBe('google/gemini-3.8-flash');
+    // Room for the model's thinking before the JSON verdict.
+    expect(
+      (bodies[0] as unknown as { max_tokens: number }).max_tokens,
+    ).toBeGreaterThanOrEqual(2048);
   });
 
   it('falls through to the next model when one is unavailable', async () => {
