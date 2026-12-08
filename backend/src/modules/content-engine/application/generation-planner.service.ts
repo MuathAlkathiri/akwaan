@@ -684,9 +684,12 @@ export class GenerationPlannerService {
     mechanicKey: string,
     worldKey: string,
   ): GenerationPlanMediaIntent {
-    const isMediaNative = ['marhala', 'bomb', 'odd-piece'].includes(
-      mechanicKey,
-    );
+    const isMediaNative = [
+      'marhala',
+      'bomb',
+      'odd-piece',
+      'first-note',
+    ].includes(mechanicKey);
     return {
       gameplayMediaRequired: isMediaNative,
       displayArtworkPolicy: `World Question Fallback for ${worldKey} only when gameplay media is absent. Display artwork must never reveal answers or distract from gameplay.`,

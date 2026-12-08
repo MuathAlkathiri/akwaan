@@ -104,6 +104,16 @@ const closestSliderOf = (candidate: ReviewCandidate): ClosestSliderMeta | undefi
   (candidate.draft?.mechanicPayload as { closestSlider?: ClosestSliderMeta } | undefined)
     ?.closestSlider;
 
+/** من أول نغمة's pre-auction clue as the game shows it: «الفنان: محمد عبده». */
+function firstNoteClueOf(candidate: ReviewCandidate): string | null {
+  const payload = candidate.draft?.mechanicPayload as
+    | { variant?: string; contextualClue?: { ar?: string }; clueLabel?: { ar?: string } }
+    | undefined;
+  const clue = payload?.variant === "first-note" ? payload.contextualClue?.ar?.trim() : "";
+  if (!clue) return null;
+  return `${payload?.clueLabel?.ar ?? "التلميح"}: ${clue}`;
+}
+
 function answerOf(candidate: ReviewCandidate): string {
   const payload = candidate.draft?.answerPayload;
   if (!payload) return "—";
@@ -511,6 +521,12 @@ export function BatchQuickReview({
                 </p>
               )}
               <p className="font-semibold leading-heading">{candidate.draft?.prompt?.ar ?? "—"}</p>
+              {firstNoteClueOf(candidate) && (
+                // من أول نغمة: the one clue both teams see before bidding.
+                <p className="text-small text-muted-foreground" data-testid="batch-card-first-note-clue">
+                  {firstNoteClueOf(candidate)}
+                </p>
+              )}
               <p className="flex items-center gap-2 rounded bg-muted px-2 py-1 text-small" data-testid="batch-card-answer">
                 {colourHue !== null && (
                   // Drawn exactly as the game draws the answer (hueColour), so
