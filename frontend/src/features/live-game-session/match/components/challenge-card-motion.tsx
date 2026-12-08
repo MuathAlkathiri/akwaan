@@ -17,6 +17,9 @@ import {
   Num,
   ORIGIN,
   pop,
+  think,
+  blink,
+  Face,
   Stage,
   tap,
   Tick,
@@ -62,18 +65,10 @@ const READ_YOUR_OPPONENT: ChallengeMotion = {
         <rect data-a="ryo-pick" x="122" y="54" width="54" height="16" rx="8" strokeWidth="2" className={`${FILL.t1} ${NAVY}`} />
         <circle data-a="ryo-tap" cx="168" cy="98" r="7" opacity="0" className={FILL.navy} />
         {/* Your team, watching their faces. */}
-        <circle cx="52" cy="66" r="34" strokeWidth="2.5" className={`${FILL.t2} ${NAVY}`} />
-        <circle cx="38" cy="60" r="10" strokeWidth="2" className={`${FILL.white} ${NAVY}`} />
-        <circle cx="66" cy="60" r="10" strokeWidth="2" className={`${FILL.white} ${NAVY}`} />
-        <g data-a="ryo-pupils" className={FILL.navy}>
-          <circle cx="43" cy="60" r="4.5" />
-          <circle cx="71" cy="60" r="4.5" />
-        </g>
-        <path data-a="ryo-brow" d="M27 45 l14 4 M77 45 l-14 4" strokeWidth="3" strokeLinecap="round" className={NAVY} />
-        <path d="M42 84 q10 5 20 0" fill="none" strokeWidth="2.5" strokeLinecap="round" className={NAVY} />
+        <Face x={52} y={70} r={30} team={2} a="ryo-you" />
         <g data-a="ryo-hmm">
-          <circle cx="90" cy="22" r="13" strokeWidth="2" className={`${FILL.white} ${NAVY}`} />
-          <Word x={90} y={28} size={17} tone="purple">؟</Word>
+          <circle cx="96" cy="24" r="13" strokeWidth="2" className={`${FILL.white} ${NAVY}`} />
+          <Word x={96} y={30} size={17} tone="purple">؟</Word>
         </g>
       </Stage>
     ),
@@ -104,17 +99,19 @@ const READ_YOUR_OPPONENT: ChallengeMotion = {
       // 1 · they answer, you watch their faces
       .call(show(0))
       .set([a("ryo-hmm"), a("ryo-tap"), a("ryo-pick")], { opacity: 0 })
-      .set(a("ryo-pupils"), { x: -5, y: 0 })
-      .to(a("ryo-pupils"), { x: 0, duration: 0.35 })
+      .set(a("ryo-you-face"), { x: -8, y: 0 })
+      .to(a("ryo-you-face"), { x: 0, duration: 0.35 })
       .to(a("ryo-tap"), { opacity: 1, duration: 0.15 }, "+=.15")
       .fromTo(a("ryo-tap"), { attr: { cx: 168, cy: 98 } }, { attr: { cx: 149, cy: 62 }, duration: 0.45, immediateRender: false })
       .to(a("ryo-pick"), { opacity: 1, duration: 0.15 })
       .to(a("ryo-tap"), { opacity: 0, duration: 0.2 })
-      .to(a("ryo-pupils"), { x: -7, y: 2, duration: 0.3 }, "+=.1")
-      .to(a("ryo-pupils"), { x: 0, y: 0, duration: 0.3 })
-      .to(a("ryo-brow"), { y: -3, duration: 0.2 }, "<");
+      .to(a("ryo-you-face"), { x: 12, y: 2, duration: 0.3 }, "+=.1")
+      .to(a("ryo-you-face"), { x: 0, y: 0, duration: 0.3 });
+    think(tl, "ryo-you", "<");
     pop(tl, a("ryo-hmm"));
-    tl.to(a("ryo-brow"), { y: 0, duration: 0.2 }, "+=.5")
+    blink(tl, "ryo-you", "+=.3");
+    tl.to({}, { duration: 0.3 })
+
       // 2 · tap «متأكد», then «شاكك»
       .call(show(1))
       .set([a("ryo-trust-on"), a("ryo-doubt-on")], { opacity: 0 });

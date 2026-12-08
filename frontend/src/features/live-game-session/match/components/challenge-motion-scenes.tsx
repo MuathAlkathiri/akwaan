@@ -18,6 +18,10 @@ import {
   tap,
   Tick,
   Word,
+  blink,
+  cheer,
+  think,
+  worry,
   type Tone,
 } from "./challenge-motion-kit";
 
@@ -100,7 +104,7 @@ const BOMB: ChallengeMotion = {
     play: (
       <Stage>
         <path d="M152 40 Q100 -4 48 40" fill="none" strokeWidth={2} strokeDasharray="4 5" strokeLinecap="round" opacity={0.4} className={NAVY} />
-        <Face x={152} y={84} r={22} team={1} />
+        <Face x={152} y={84} r={22} team={1} a="bomb-us" />
         <Face x={48} y={84} r={22} team={2} a="bomb-them" />
         <Tick x={182} y={52} r={11} a="bomb-right" />
         <Bomb x={48} y={42} r={11} a="bomb-bomb" />
@@ -131,7 +135,7 @@ const BOMB: ChallengeMotion = {
     win: (
       <Stage>
         <Face x={176} y={38} r={12} team={1} />
-        <Face x={176} y={86} r={12} team={2} />
+        <Face x={176} y={86} r={12} team={2} a="bomb-loser" />
         <Bar x={36} y={30} w={124} h={16} tone="white" />
         <rect data-a="bomb-t1" x={38} y={32} width={84} height={12} rx={6} className={FILL.t1} />
         <Bar x={36} y={78} w={124} h={16} tone="white" />
@@ -147,10 +151,11 @@ const BOMB: ChallengeMotion = {
       .set(a("bomb-right"), { opacity: 0 });
     hold(tl, 0.3);
     pop(tl, a("bomb-right"));
+    cheer(tl, "bomb-us", "<");
     tl.to(a("bomb-bomb"), { x: 0, duration: 0.8, ease: "none" }, "+=.15")
       .to(a("bomb-bomb"), { y: -28, duration: 0.4, ease: "power1.out" }, "<")
       .to(a("bomb-bomb"), { y: 0, duration: 0.4, ease: "power1.in" }, ">");
-    shake(tl, a("bomb-them"));
+    worry(tl, "bomb-them");
     hold(tl, 0.6);
 
     tl.call(show(1))
@@ -176,6 +181,7 @@ const BOMB: ChallengeMotion = {
       .to(a("bomb-t2"), { attr: { width: 0 }, duration: 1.4, ease: "none" }, "<");
     shake(tl, a("bomb-held"), "-=.6");
     pop(tl, a("bomb-lost"));
+    worry(tl, "bomb-loser", "<");
     hold(tl, 0.9);
   },
 };
@@ -198,10 +204,10 @@ const CLOSEST: ChallengeMotion = {
           </Word>
         </g>
         <g data-a="cl-g1">
-          <Face x={150} y={104} r={9} team={1} />
+          <Face x={150} y={104} r={9} team={1} a="cl-f1" />
         </g>
         <g data-a="cl-g2">
-          <Face x={80} y={104} r={9} team={2} />
+          <Face x={80} y={104} r={9} team={2} a="cl-f2" />
         </g>
       </Stage>
     ),
@@ -238,8 +244,8 @@ const CLOSEST: ChallengeMotion = {
         </g>
         <circle cx={87} cy={76} r={4} className={FILL.navy} />
         <circle cx={140} cy={76} r={4} className={FILL.navy} />
-        <Face x={87} y={98} r={11} team={1} />
-        <Face x={140} y={98} r={11} team={2} />
+        <Face x={87} y={98} r={11} team={1} a="cl-far" />
+        <Face x={140} y={98} r={11} team={2} a="cl-near" />
         <Num x={174} y={58} size={28} a="cl-plus">
           +1
         </Num>
@@ -252,6 +258,9 @@ const CLOSEST: ChallengeMotion = {
       .fromTo(a("cl-pin"), { y: -80 }, { y: 0, duration: 0.8, ease: "bounce.out", immediateRender: false });
     pop(tl, a("cl-g1"), "+=.2");
     pop(tl, a("cl-g2"), "+=.15");
+    think(tl, "cl-f1", "+=.1");
+    think(tl, "cl-f2", "<.15");
+    blink(tl, "cl-f1", "+=.1");
     hold(tl, 0.9);
 
     tl.call(show(1)).set([a("cl-n1"), a("cl-k1"), a("cl-n2"), a("cl-k2")], { opacity: 0 });
@@ -271,6 +280,8 @@ const CLOSEST: ChallengeMotion = {
         "+=.2",
       );
     pop(tl, a("cl-plus"), "+=.1");
+    cheer(tl, "cl-near", "<");
+    blink(tl, "cl-far", "<.3");
     hold(tl, 1);
   },
 };
@@ -284,7 +295,7 @@ function Card({
   h = 44,
   trap,
   a: name,
-  faceA,
+  backA,
 }: {
   x: number;
   y: number;
@@ -292,17 +303,32 @@ function Card({
   h?: number;
   trap?: boolean;
   a?: string;
-  faceA?: string;
+  /** A face-down back laid over the card, hidden at rest; a timeline flips it. */
+  backA?: string;
 }) {
   return (
     <g data-a={name}>
-      <rect x={x} y={y} width={w} height={h} rx={6} strokeWidth={2.5} className={cn(FILL.lavender, NAVY)} />
-      <Star x={x + w / 2} y={y + h / 2} r={w * 0.24} />
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        rx={6}
+        strokeWidth={2.5}
+        className={cn(trap ? FILL.coral : FILL.lavender, NAVY)}
+      />
       {trap ? (
-        <g data-a={faceA}>
-          <rect x={x} y={y} width={w} height={h} rx={6} strokeWidth={2.5} className={cn(FILL.coral, NAVY)} />
-          <Word x={x + w / 2} y={y + h / 2 + 8} size={w * 0.75} tone="white">
-            !
+        <Word x={x + w / 2} y={y + h / 2 + w * 0.27} size={w * 0.75} tone="white">
+          !
+        </Word>
+      ) : (
+        <Star x={x + w / 2} y={y + h / 2} r={w * 0.24} />
+      )}
+      {backA ? (
+        <g data-a={backA} opacity={0}>
+          <rect x={x} y={y} width={w} height={h} rx={6} strokeWidth={2.5} className={cn(FILL.purple, NAVY)} />
+          <Word x={x + w / 2} y={y + h / 2 + w * 0.2} size={w * 0.55} tone="white">
+            ؟
           </Word>
         </g>
       ) : null}
@@ -310,48 +336,66 @@ function Card({
   );
 }
 
-const TOP_FIVE_X = [156, 120, 84, 48, 12];
+/** Turns a card over: shrink to an edge, swap the face, open again. */
+const flip = (tl: Timeline, card: string, back: string, position?: string) =>
+  tl
+    .to(card, { scaleX: 0, ...ORIGIN, duration: 0.15, ease: "power1.in" }, position)
+    .set(back, { opacity: 0 })
+    .to(card, { scaleX: 1, duration: 0.2, ease: "back.out(2)" });
 
 const TOP_FIVE: ChallengeMotion = {
   stages: {
     play: (
       <Stage>
-        {TOP_FIVE_X.map((x, i) => (
-          <Card key={x} x={x} y={36} trap={i === 3} a={`t5-card-${i}`} faceA="t5-trap" />
+        <Face x={168} y={82} r={20} team={1} a="t5-us" />
+        <Face x={34} y={84} r={20} team={2} />
+        <g data-a="t5-turn">
+          <rect x={140} y={14} width={52} height={24} rx={12} strokeWidth={2.5} className={cn(FILL.gold, NAVY)} />
+          <Word x={166} y={31} size={12}>
+            دوركم
+          </Word>
+        </g>
+        {[8, 4, 0].map((d) => (
+          <rect
+            key={d}
+            x={70 + d}
+            y={44 - d}
+            width={28}
+            height={40}
+            rx={6}
+            strokeWidth={2.5}
+            className={cn(FILL.purple, NAVY)}
+          />
         ))}
+        <Word x={84} y={70} size={16} tone="white">
+          ؟
+        </Word>
+        <Card x={110} y={50} w={26} h={38} a="t5-dealt" backA="t5-dealt-back" />
       </Stage>
     ),
     answer: (
       <Stage>
-        <Phone x={66} y={4} w={68} h={112} />
-        {[
-          [102, 22],
-          [74, 22],
-          [102, 64],
-          [74, 64],
-        ].map(([x, y], i) => (
-          <g key={i} data-a={i === 3 ? "t5-pick" : undefined}>
-            <rect x={x} y={y} width={24} height={34} rx={5} strokeWidth={2} className={cn(FILL.lavender, NAVY)} />
-            <rect
-              data-a={i === 3 ? "t5-pick-on" : undefined}
-              x={x}
-              y={y}
-              width={24}
-              height={34}
-              rx={5}
-              strokeWidth={3}
-              opacity={i === 3 ? 1 : 0}
-              className={cn(FILL.gold, NAVY)}
-            />
-            <Star x={x + 12} y={y + 17} r={6} />
-          </g>
-        ))}
+        <Phone x={60} y={4} w={80} h={112} />
+        <Card x={86} y={16} w={28} h={40} trap a="t5-card" />
+        <Btn x={66} y={62} w={68} h={20} label="احتفظ" rest="mint-tint" on="mint" size={11} />
+        <Btn
+          x={66}
+          y={88}
+          w={68}
+          h={20}
+          label="دسّها"
+          on="gold"
+          size={11}
+          a="t5-pass"
+          onA="t5-pass-on"
+          pressed
+        />
         <Finger a="t5-finger" />
       </Stage>
     ),
     win: (
       <Stage>
-        <Face x={160} y={88} r={20} team={1} />
+        <Face x={160} y={88} r={20} team={1} a="t5-keep" />
         <Face x={40} y={88} r={20} team={2} a="t5-them" />
         <Card x={147} y={14} w={26} h={38} a="t5-good" />
         <Card x={27} y={14} w={26} h={38} trap a="t5-bad" />
@@ -362,25 +406,31 @@ const TOP_FIVE: ChallengeMotion = {
     ),
   },
   timeline: (tl, show) => {
-    tl.call(show(0)).set(a("t5-trap"), { opacity: 0 });
-    TOP_FIVE_X.forEach((x, i) => {
-      tl.fromTo(
-        a(`t5-card-${i}`),
-        { x: 85 - x, y: 30, opacity: 0, rotation: -12 },
-        { x: 0, y: 0, opacity: 1, rotation: 0, duration: 0.35, immediateRender: false },
-        i === 0 ? "+=.1" : "-=.2",
-      );
+    tl.call(show(0))
+      .set(a("t5-turn"), { opacity: 0 })
+      .set(a("t5-dealt"), { x: -40, y: -6, opacity: 0 })
+      .set(a("t5-dealt-back"), { opacity: 1 });
+    pop(tl, a("t5-turn"), "+=.2");
+    blink(tl, "t5-us", "<.2");
+    tl.to(a("t5-dealt"), { opacity: 1, duration: 0.1 }, "+=.2").to(a("t5-dealt"), {
+      x: 0,
+      y: 0,
+      duration: 0.5,
     });
-    tl.to(a("t5-card-3"), { scaleX: 0, ...ORIGIN, duration: 0.15, ease: "power1.in" }, "+=.4")
-      .set(a("t5-trap"), { opacity: 1 })
-      .to(a("t5-card-3"), { scaleX: 1, duration: 0.2, ease: "back.out(2)" });
-    hold(tl, 0.9);
+    flip(tl, a("t5-dealt"), a("t5-dealt-back"), "+=.2");
+    think(tl, "t5-us", "+=.1");
+    hold(tl, 0.4);
 
     tl.call(show(1))
-      .set(a("t5-pick-on"), { opacity: 0 })
-      .set(a("t5-finger"), { x: 160, y: 112, opacity: 0 });
-    tap(tl, a("t5-pick"), a("t5-pick-on"), 86, 81, a("t5-finger"));
-    tl.to(a("t5-finger"), { opacity: 0, duration: 0.3 }, "+=.5");
+      .set(a("t5-pass-on"), { opacity: 0 })
+      .set(a("t5-card"), { x: 0, opacity: 1 })
+      .set(a("t5-finger"), { x: 170, y: 116, opacity: 0 });
+    pop(tl, a("t5-card"), "+=.2");
+    tap(tl, a("t5-pass"), a("t5-pass-on"), 124, 104, a("t5-finger"));
+    tl.to(a("t5-card"), { x: -90, opacity: 0, duration: 0.45, ease: "power2.in" }, "+=.15")
+      .to(a("t5-finger"), { opacity: 0, duration: 0.3 }, "<")
+      .set(a("t5-card"), { x: 0 });
+    pop(tl, a("t5-card"), "+=.3");
     hold(tl, 0.3);
 
     tl.call(show(2))
@@ -388,8 +438,9 @@ const TOP_FIVE: ChallengeMotion = {
       .fromTo(a("t5-good"), { x: -60, y: 20 }, { x: 0, y: 0, duration: 0.6, immediateRender: false })
       .fromTo(a("t5-bad"), { x: 60, y: 20 }, { x: 0, y: 0, duration: 0.6, immediateRender: false }, "<");
     pop(tl, a("t5-plus"));
-    shake(tl, a("t5-them"), "<");
-    hold(tl, 1);
+    cheer(tl, "t5-keep", "<");
+    worry(tl, "t5-them", "<");
+    hold(tl, 0.4);
   },
 };
 
@@ -630,7 +681,7 @@ const FIRST_NOTE: ChallengeMotion = {
             5 ثواني
           </Word>
         </g>
-        <Face x={174} y={84} r={14} team={2} />
+        <Face x={174} y={84} r={14} team={2} a="fn-quick" />
         <g data-a="fn-c2">
           <rect x={66} y={70} width={88} height={28} rx={14} strokeWidth={2.5} className={cn(FILL.white, NAVY)} />
           <Word x={110} y={89} size={13}>
@@ -647,7 +698,7 @@ const FIRST_NOTE: ChallengeMotion = {
     ),
     win: (
       <Stage>
-        <Face x={176} y={36} r={12} team={2} />
+        <Face x={176} y={36} r={12} team={2} a="fn-win" />
         <Bar x={136} y={29} w={26} h={14} tone="t2" a="fn-short" />
         {[112, 90, 68].map((x, i) => (
           <Star key={x} x={x} y={36} r={9} a={`fn-s${i}`} />
@@ -674,6 +725,7 @@ const FIRST_NOTE: ChallengeMotion = {
     pop(tl, a("fn-c1"), "+=.2");
     pop(tl, a("fn-c2"), "+=.25");
     pop(tl, a("fn-first"), "+=.3");
+    cheer(tl, "fn-quick", "<");
     hold(tl, 1);
 
     const stars = [0, 1, 2, 3].map((i) => a(`fn-s${i}`));
@@ -685,6 +737,7 @@ const FIRST_NOTE: ChallengeMotion = {
         { scaleX: 1, duration: 0.8, ease: "none", immediateRender: false },
       );
     stars.forEach((star, i) => pop(tl, star, i === 0 ? "+=.1" : "+=.08"));
+    cheer(tl, "fn-win", "-=.3");
     hold(tl, 1);
   },
 };
@@ -932,24 +985,45 @@ const LA_TAHRIQHA: ChallengeMotion = {
 
 /* ── المرحلة ──────────────────────────────────────────────────────────── */
 
+/** A die showing 1–6, the steps a difficulty moves you on the board. */
+const PIPS: Record<number, [number, number][]> = {
+  1: [[0, 0]],
+  3: [[-1, -1], [0, 0], [1, 1]],
+  6: [[-1, -1], [-1, 0], [-1, 1], [1, -1], [1, 0], [1, 1]],
+};
+
+function Die({ x, y, s, n, a: name }: { x: number; y: number; s: number; n: 1 | 3 | 6; a?: string }) {
+  const step = s * 0.27;
+  return (
+    <g data-a={name}>
+      <rect x={x - s / 2} y={y - s / 2} width={s} height={s} rx={s * 0.22} strokeWidth={2.2} className={cn(FILL.white, NAVY)} />
+      {PIPS[n].map(([col, row]) => (
+        <circle key={`${col}${row}`} cx={x + col * step} cy={y + row * step} r={s * 0.09} className={FILL.navy} />
+      ))}
+    </g>
+  );
+}
+
 const LEVELS = [
-  { label: "سهل", tone: "mint-tint", dots: 1 },
-  { label: "وسط", tone: "lavender", dots: 2 },
-  { label: "صعب", tone: "coral-tint", dots: 3 },
+  { label: "سهل", tone: "mint-tint", die: 1 },
+  { label: "وسط", tone: "lavender", die: 3 },
+  { label: "صعب", tone: "coral-tint", die: 6 },
 ] as const;
+
+/** The board in «how you win»: seven squares, read right to left. */
+const MH_STEP = 24;
+const mhSquare = (i: number) => 172 - i * MH_STEP;
 
 const MARHALA: ChallengeMotion = {
   stages: {
     play: (
       <Stage>
-        {LEVELS.map(({ label, tone, dots }, i) => {
+        {LEVELS.map(({ label, tone, die }, i) => {
           const x = 134 - i * 60;
           return (
             <g key={label} data-a={`mh-l${i}`}>
-              <Btn x={x} y={40} w={52} h={32} label={label} rest={tone} size={13} />
-              {Array.from({ length: dots }, (_, d) => (
-                <circle key={d} cx={x + 26 + (d - (dots - 1) / 2) * 11} cy={88} r={4} className={FILL.navy} />
-              ))}
+              <Btn x={x} y={26} w={52} h={30} label={label} rest={tone} size={13} />
+              <Die x={x + 26} y={84} s={28} n={die} />
             </g>
           );
         })}
@@ -957,22 +1031,24 @@ const MARHALA: ChallengeMotion = {
     ),
     answer: (
       <Stage>
-        <Phone x={66} y={4} w={68} h={112} />
-        {LEVELS.map(({ label, tone }, i) => (
-          <Btn
-            key={label}
-            x={74}
-            y={24 + i * 29}
-            w={52}
-            h={23}
-            label={label}
-            rest={tone}
-            on="gold"
-            size={11}
-            a={i === 2 ? "mh-hard" : undefined}
-            onA={i === 2 ? "mh-hard-on" : undefined}
-            pressed={i === 2}
-          />
+        <Phone x={60} y={4} w={80} h={112} />
+        {LEVELS.map(({ label, tone, die }, i) => (
+          <g key={label}>
+            <Btn
+              x={68}
+              y={22 + i * 30}
+              w={44}
+              h={24}
+              label={label}
+              rest={tone}
+              on="gold"
+              size={11}
+              a={i === 2 ? "mh-hard" : undefined}
+              onA={i === 2 ? "mh-hard-on" : undefined}
+              pressed={i === 2}
+            />
+            <Die x={124} y={34 + i * 30} s={18} n={die} />
+          </g>
         ))}
         <Finger a="mh-finger" />
       </Stage>
@@ -980,24 +1056,25 @@ const MARHALA: ChallengeMotion = {
     win: (
       <Stage>
         <g>
-          <rect x={136} y={8} width={50} height={24} rx={12} strokeWidth={2.5} className={cn(FILL["coral-tint"], NAVY)} />
-          <Word x={161} y={25} size={12}>
+          <rect x={134} y={8} width={52} height={26} rx={13} strokeWidth={2.5} className={cn(FILL["coral-tint"], NAVY)} />
+          <Word x={160} y={26} size={12}>
             صعب
           </Word>
         </g>
-        {[0, 1, 2, 3, 4, 5].map((i) => (
+        <Die x={112} y={21} s={24} n={6} a="mh-die" />
+        {Array.from({ length: 7 }, (_, i) => (
           <rect
             key={i}
-            x={160 - i * 28}
-            y={66}
-            width={24}
-            height={24}
-            rx={6}
-            strokeWidth={2.5}
-            className={cn(i === 5 ? FILL.gold : FILL.white, NAVY)}
+            x={mhSquare(i) - 10}
+            y={80}
+            width={20}
+            height={20}
+            rx={5}
+            strokeWidth={2.2}
+            className={cn(i === 6 ? FILL.gold : FILL.white, NAVY)}
           />
         ))}
-        <Face x={88} y={52} r={11} team={1} a="mh-token" />
+        <Face x={mhSquare(6)} y={60} r={13} team={1} a="mh-token" />
       </Stage>
     ),
   },
@@ -1011,127 +1088,178 @@ const MARHALA: ChallengeMotion = {
     tl.call(show(1))
       .set(a("mh-hard-on"), { opacity: 0 })
       .set(a("mh-finger"), { x: 160, y: 116, opacity: 0 });
-    tap(tl, a("mh-hard"), a("mh-hard-on"), 119, 99, a("mh-finger"));
+    tap(tl, a("mh-hard"), a("mh-hard-on"), 104, 92, a("mh-finger"));
     tl.to(a("mh-finger"), { opacity: 0, duration: 0.3 }, "+=.5");
     hold(tl, 0.3);
 
-    tl.call(show(2)).set(a("mh-token"), { x: 84, y: 0 });
+    tl.call(show(2))
+      .set(a("mh-token"), { x: 6 * MH_STEP, y: 0 })
+      .fromTo(
+        a("mh-die"),
+        { rotation: -200, scale: 0.4, ...ORIGIN },
+        { rotation: 0, scale: 1, duration: 0.6, ease: "back.out(1.6)", immediateRender: false },
+        "+=.2",
+      );
+    for (let step = 5; step >= 0; step -= 1) {
+      tl.to(a("mh-token"), { x: step * MH_STEP, duration: 0.22, ease: "none" }, "+=.04")
+        .to(a("mh-token"), { y: -12, duration: 0.11, ease: "power1.out" }, "<")
+        .to(a("mh-token"), { y: 0, duration: 0.11, ease: "power1.in" }, ">");
+    }
+    cheer(tl, "mh-token", "+=.05");
     hold(tl, 0.3);
-    [56, 28, 0].forEach((x) => {
-      tl.to(a("mh-token"), { x, duration: 0.32, ease: "none" }, "+=.08")
-        .to(a("mh-token"), { y: -16, duration: 0.16, ease: "power1.out" }, "<")
-        .to(a("mh-token"), { y: 0, duration: 0.16, ease: "power1.in" }, ">");
-    });
-    hold(tl, 1);
   },
 };
 
 /* ── القطعة الغريبة ────────────────────────────────────────────────────── */
 
-function Tiles({
-  x,
-  y,
-  size,
-  gap,
-  cols,
-  rows,
-  odd,
-}: {
-  x: number;
-  y: number;
-  size: number;
-  gap: number;
-  cols: number;
-  rows: number;
-  odd: number;
-}) {
+/** The front wheel, whose rim is the one that does not belong. */
+const ODD_WHEEL = [148, 90] as const;
+
+function Rim({ x, y, odd }: { x: number; y: number; odd?: boolean }) {
+  if (odd) {
+    return (
+      <g>
+        <circle cx={x} cy={y} r={10} strokeWidth={2} className={cn(FILL.gold, NAVY)} />
+        <Star x={x} y={y} r={6} />
+      </g>
+    );
+  }
   return (
     <g>
-      {Array.from({ length: cols * rows }, (_, i) => {
-        const tx = x + (i % cols) * (size + gap);
-        const ty = y + Math.floor(i / cols) * (size + gap);
-        const c = size / 2;
+      <circle cx={x} cy={y} r={10} strokeWidth={2} className={cn(FILL.white, NAVY)} />
+      {[0, 72, 144, 216, 288].map((deg) => {
+        const t = (deg * Math.PI) / 180;
         return (
-          <g key={i}>
-            <rect x={tx} y={ty} width={size} height={size} rx={8} strokeWidth={2.5} className={cn(FILL.white, NAVY)} />
-            {i === odd ? (
-              <path
-                d={`M${tx + c} ${ty + c * 0.45} l${c * 0.55} ${c * 1.05} h${-c * 1.1} z`}
-                strokeWidth={2}
-                strokeLinejoin="round"
-                className={cn(FILL.gold, NAVY)}
-              />
-            ) : (
-              <circle cx={tx + c} cy={ty + c} r={c * 0.5} strokeWidth={2} className={cn(FILL.cyan, NAVY)} />
-            )}
-          </g>
+          <line
+            key={deg}
+            x1={x}
+            y1={y}
+            x2={x + 8 * Math.sin(t)}
+            y2={y - 8 * Math.cos(t)}
+            strokeWidth={2}
+            strokeLinecap="round"
+            className={NAVY}
+          />
         );
       })}
+      <circle cx={x} cy={y} r={2.5} className={FILL.navy} />
     </g>
   );
 }
 
-const OP_TILE = 42;
-const OP_STEP = 48;
-/** The odd tile's centre in the opening picture (row 1, leftmost). */
-const OP_ODD = [30 + OP_TILE / 2, 14 + OP_STEP + OP_TILE / 2] as const;
+/**
+ * A car seen from the side, ordinary except for one part: its front rim. The
+ * odd-piece rounds change one thing in a real photo (a headlight, the grille,
+ * a rim), so the picture shows exactly that.
+ */
+function Car({
+  x = 0,
+  y = 0,
+  scale = 1,
+  ring,
+}: {
+  x?: number;
+  y?: number;
+  scale?: number;
+  ring?: { a: string; tone: "gold" | "mint" };
+}) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <path
+        d="M18 90 V72 Q18 62 30 60 L58 56 L78 38 Q83 33 90 33 H126 Q133 33 138 39 L154 56 L172 59 Q184 61 184 73 V90 Z"
+        strokeWidth={2.5}
+        strokeLinejoin="round"
+        className={cn(FILL.purple, NAVY)}
+      />
+      <path d="M84 42 L68 56 H104 V42 Z" strokeWidth={2} strokeLinejoin="round" className={cn(FILL.white, NAVY)} />
+      <path d="M110 42 V56 H146 L132 42 Z" strokeWidth={2} strokeLinejoin="round" className={cn(FILL.white, NAVY)} />
+      <line x1={107} y1={58} x2={107} y2={84} strokeWidth={2} className={NAVY} />
+      <ellipse cx={179} cy={68} rx={4} ry={5} strokeWidth={2} className={cn(FILL.gold, NAVY)} />
+      <rect x={18} y={64} width={5} height={9} rx={2} className={FILL.coral} />
+      {[54, ODD_WHEEL[0]].map((cx) => (
+        <g key={cx}>
+          <circle cx={cx} cy={ODD_WHEEL[1]} r={17} strokeWidth={2.5} className={cn(FILL.navy, NAVY)} />
+          <Rim x={cx} y={ODD_WHEEL[1]} odd={cx === ODD_WHEEL[0]} />
+        </g>
+      ))}
+      {ring ? (
+        <circle
+          data-a={ring.a}
+          cx={ODD_WHEEL[0]}
+          cy={ODD_WHEEL[1]}
+          r={23}
+          fill="none"
+          strokeWidth={5}
+          className={ring.tone === "gold" ? "stroke-brand-gold" : "stroke-brand-mint"}
+        />
+      ) : null}
+    </g>
+  );
+}
+
+/** Where the odd rim sits once a car is placed with `x`, `y`, `scale`. */
+const oddAt = (x: number, y: number, scale: number) =>
+  [x + ODD_WHEEL[0] * scale, y + ODD_WHEEL[1] * scale] as const;
+
+const OP_ANSWER = { x: 2, y: 26, scale: 0.6 };
+const OP_WIN = { x: 0, y: 14, scale: 0.72 };
 
 const ODD_PIECE: ChallengeMotion = {
   stages: {
     play: (
       <Stage>
-        <Tiles x={30} y={14} size={OP_TILE} gap={OP_STEP - OP_TILE} cols={3} rows={2} odd={3} />
+        <line x1={8} y1={108} x2={192} y2={108} strokeWidth={2.5} strokeLinecap="round" className={NAVY} />
+        <Car />
         <g data-a="op-glass">
           <line
-            x1={OP_ODD[0] + 13}
-            y1={OP_ODD[1] + 13}
-            x2={OP_ODD[0] + 26}
-            y2={OP_ODD[1] + 26}
+            x1={ODD_WHEEL[0] + 15}
+            y1={ODD_WHEEL[1] + 15}
+            x2={ODD_WHEEL[0] + 26}
+            y2={ODD_WHEEL[1] + 26}
             strokeWidth={6}
             strokeLinecap="round"
             className={NAVY}
           />
-          <circle cx={OP_ODD[0]} cy={OP_ODD[1]} r={18} strokeWidth={4} fill="white" fillOpacity={0.25} className={NAVY} />
+          <circle cx={ODD_WHEEL[0]} cy={ODD_WHEEL[1]} r={21} strokeWidth={4} fill="white" fillOpacity={0.25} className={NAVY} />
         </g>
       </Stage>
     ),
     answer: (
       <Stage>
-        <Buzzer x={152} y={58} r={30} a="op-buzz" ring="op-ring" />
-        <Tiles x={18} y={26} size={32} gap={6} cols={2} rows={2} odd={2} />
-        <rect data-a="op-touch" x={14} y={60} width={40} height={40} rx={10} fill="none" strokeWidth={4} className="stroke-brand-gold" />
+        <Buzzer x={164} y={56} r={26} a="op-buzz" ring="op-ring" />
+        <Car {...OP_ANSWER} ring={{ a: "op-touch", tone: "gold" }} />
         <Finger a="op-finger" />
       </Stage>
     ),
     win: (
       <Stage>
-        <Tiles x={16} y={18} size={36} gap={6} cols={3} rows={2} odd={3} />
-        <rect data-a="op-found" x={11} y={55} width={46} height={46} rx={11} fill="none" strokeWidth={5} className="stroke-brand-mint" />
-        <Num x={166} y={70} size={36} a="op-plus">
+        <Car {...OP_WIN} ring={{ a: "op-found", tone: "mint" }} />
+        <Num x={168} y={66} size={36} a="op-plus">
           +1
         </Num>
       </Stage>
     ),
   },
   timeline: (tl, show) => {
-    const [ox, oy] = OP_ODD;
-    tl.call(show(0)).set(a("op-glass"), { x: 147 - ox, y: 35 - oy });
+    const [ox, oy] = ODD_WHEEL;
+    tl.call(show(0)).set(a("op-glass"), { x: 54 - ox, y: 0 });
     [
-      [99 - ox, 35 - oy],
-      [99 - ox, 0],
+      [95 - ox, 50 - oy],
+      [178 - ox, 68 - oy],
       [0, 0],
-    ].forEach(([x, y]) => tl.to(a("op-glass"), { x, y, duration: 0.5, ease: "power1.inOut" }, "+=.25"));
+    ].forEach(([x, y]) => tl.to(a("op-glass"), { x, y, duration: 0.5, ease: "power1.inOut" }, "+=.3"));
     tl.to(a("op-glass"), { scale: 1.15, ...ORIGIN, duration: 0.18, repeat: 1, yoyo: true }, "+=.1");
     hold(tl, 0.8);
 
+    const [tx, ty] = oddAt(OP_ANSWER.x, OP_ANSWER.y, OP_ANSWER.scale);
     tl.call(show(1))
       .set(a("op-touch"), { opacity: 0 })
       .set(a("op-finger"), { x: 190, y: 116, opacity: 0 })
-      .to(a("op-finger"), { opacity: 1, x: 152, y: 62, duration: 0.45 }, "+=.2")
+      .to(a("op-finger"), { opacity: 1, x: 172, y: 66, duration: 0.45 }, "+=.2")
       .to(a("op-buzz"), { scale: 0.9, ...ORIGIN, duration: 0.1 })
       .to(a("op-buzz"), { scale: 1, duration: 0.2 });
     ring(tl, a("op-ring"), "<");
-    tl.to(a("op-finger"), { x: 34, y: 80, duration: 0.6, ease: "power2.inOut" }, "+=.2");
+    tl.to(a("op-finger"), { x: tx, y: ty, duration: 0.6, ease: "power2.inOut" }, "+=.2");
     pop(tl, a("op-touch"));
     tl.to(a("op-finger"), { opacity: 0, duration: 0.3 }, "+=.4");
     hold(tl, 0.3);

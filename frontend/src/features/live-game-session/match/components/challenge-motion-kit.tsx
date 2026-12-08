@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { PLAYER_CHARACTERS } from "../../components/player-characters";
 
 /**
  * The pieces every «كيف تنلعب» picture is drawn from: a stage, a team's face,
@@ -115,7 +116,17 @@ export function Num({
   );
 }
 
-/** A team, as a round face with two eyes. */
+/** Which Akwaan character stands for each team in the pictures. */
+const TEAM_CHARACTER = { 1: "astronaut", 2: "alien" } as const;
+
+/**
+ * A team, as one of the Akwaan characters (the ones players pick when they
+ * join), filled in the team's colour. `r` is roughly its radius on the stage.
+ *
+ * Named characters carry three things a timeline moves to give them a mood:
+ * `<name>-face` (blinks, glances), `<name>-joy` (sparkles) and `<name>-sweat`
+ * (a drop of worry). See `blink`, `cheer`, `worry` and `think`.
+ */
 export function Face({
   x,
   y,
@@ -129,23 +140,39 @@ export function Face({
   team: 1 | 2;
   a?: string;
 }) {
-  const eye = r * 0.26;
+  const character = PLAYER_CHARACTERS[TEAM_CHARACTER[team]];
+  const s = (r * 2.6) / 120;
+  const d = r * 0.3;
   return (
     <g data-a={name}>
-      <circle cx={x} cy={y} r={r} strokeWidth={2.5} className={cn(FILL[team === 1 ? "t1" : "t2"], NAVY)} />
-      {[-1, 1].map((side) => (
-        <g key={side}>
-          <circle cx={x + side * r * 0.38} cy={y - r * 0.12} r={eye} strokeWidth={1.8} className={cn(FILL.white, NAVY)} />
-          <circle cx={x + side * r * 0.38} cy={y - r * 0.12} r={eye * 0.45} className={FILL.navy} />
-        </g>
-      ))}
-      <path
-        d={`M${x - r * 0.3} ${y + r * 0.38} q${r * 0.3} ${r * 0.22} ${r * 0.6} 0`}
-        fill="none"
-        strokeWidth={2.2}
+      <g
+        transform={`translate(${x - 60 * s} ${y - 60 * s}) scale(${s})`}
+        strokeWidth={4.5}
+        strokeLinejoin="round"
         strokeLinecap="round"
-        className={NAVY}
-      />
+      >
+        <g transform="translate(5 5)" className={cn(FILL.navy, NAVY)}>
+          {character.body}
+        </g>
+        <g className={cn(FILL[team === 1 ? "t1" : "t2"], NAVY)}>{character.body}</g>
+        <g data-a={name ? `${name}-face` : undefined}>{character.face}</g>
+      </g>
+      {name ? (
+        <>
+          <g data-a={`${name}-joy`} opacity={0}>
+            <Star x={x + r * 1.05} y={y - r * 0.9} r={r * 0.3} />
+            <Star x={x - r * 1.1} y={y - r * 0.6} r={r * 0.22} />
+          </g>
+          <path
+            data-a={`${name}-sweat`}
+            d={`M${x + r * 0.95} ${y - r * 0.95} q${d * 0.9} ${d * 1.2} 0 ${d * 1.6} q${-d * 0.9} ${-d * 0.4} 0 ${-d * 1.6} z`}
+            opacity={0}
+            strokeWidth={1.8}
+            strokeLinejoin="round"
+            className={cn(FILL.cyan, NAVY)}
+          />
+        </>
+      ) : null}
     </g>
   );
 }
@@ -343,4 +370,49 @@ export function tap(
     .to(btn, { scale: 0.92, ...ORIGIN, duration: 0.12 })
     .to(on, { opacity: 1, duration: 0.12 }, "<")
     .to(btn, { scale: 1, duration: 0.2 });
+}
+
+/* ── Moods for a named `Face` ─────────────────────────────────────────── */
+
+export function blink(tl: Timeline, name: string, position?: string | number) {
+  return tl.to(
+    a(`${name}-face`),
+    { scaleY: 0.12, ...ORIGIN, duration: 0.07, repeat: 1, yoyo: true, ease: "none" },
+    position,
+  );
+}
+
+/** A happy hop with sparkles. */
+export function cheer(tl: Timeline, name: string, position?: string | number) {
+  return tl
+    .to(a(name), { y: -8, duration: 0.15, repeat: 3, yoyo: true, ease: "power1.out" }, position)
+    .fromTo(
+      a(`${name}-joy`),
+      { opacity: 0, scale: 0.3, ...ORIGIN },
+      { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false },
+      "<",
+    )
+    .to(a(`${name}-joy`), { opacity: 0, duration: 0.25 }, "<+.8");
+}
+
+/** A worried shake with a drop of sweat. */
+export function worry(tl: Timeline, name: string, position?: string | number) {
+  return tl
+    .to(a(name), { rotation: 8, ...ORIGIN, duration: 0.07, repeat: 5, yoyo: true, ease: "sine.inOut" }, position)
+    .fromTo(
+      a(`${name}-sweat`),
+      { opacity: 0, y: -4 },
+      { opacity: 1, y: 0, duration: 0.25, immediateRender: false },
+      "<",
+    )
+    .to(a(`${name}-sweat`), { opacity: 0, y: 6, duration: 0.3 }, "<+.8");
+}
+
+/** A slow tilt of the head, thinking it over. */
+export function think(tl: Timeline, name: string, position?: string | number) {
+  return tl.to(
+    a(name),
+    { rotation: -9, ...ORIGIN, duration: 0.35, repeat: 1, yoyo: true, ease: "sine.inOut" },
+    position,
+  );
 }
