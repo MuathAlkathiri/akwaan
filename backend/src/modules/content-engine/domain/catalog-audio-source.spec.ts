@@ -36,7 +36,16 @@ describe('catalog audioSource', () => {
   });
 
   it('declares song-preview in every Music Scope', () => {
-    for (const scope of ['saudi-music', 'gulf-music', 'egyptian-music', 'international-music']) {
+    for (const scope of [
+      'saudi-music',
+      'gulf-music',
+      'egyptian-music',
+      'international-music',
+      'levantine-music',
+      'iraqi-music',
+      'sheilat',
+      'maghreb-music',
+    ]) {
       const path = join(
         __dirname,
         '../../../../../ai/.opencode/skills/worlds/music/scopes',
