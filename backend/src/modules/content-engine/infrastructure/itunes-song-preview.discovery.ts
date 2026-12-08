@@ -1,0 +1,173 @@
+import { Injectable } from '@nestjs/common';
+
+export const ITUNES_SONG_PREVIEW_PROVIDER = 'itunes-preview' as const;
+
+/**
+ * The rights note every clip from here carries (owner decision D-012: rights
+ * are advisory, never assumed). Apple publishes these previews to promote the
+ * track; using a few seconds of one in a game is not a licence anyone granted.
+ */
+export const ITUNES_PREVIEW_LICENCE_NOTE =
+  'Apple iTunes 30-second preview — promotional; rights advisory, not cleared (D-012)';
+
+const SEARCH_URL = 'https://itunes.apple.com/search';
+const PREVIEW_URL_PATTERN =
+  /^https:\/\/audio-ssl\.itunes\.apple\.com\/itunes-assets\/[A-Za-z0-9._~%/+-]+\.(m4a|aac|mp3)$/i;
+const DEFAULT_USER_AGENT =
+  'Mozilla/5.0 (compatible; AkwaanContentEngine/1.0; +https://playakwaan.com)';
+const SEARCH_TIMEOUT_MS = 8_000;
+const DOWNLOAD_TIMEOUT_MS = 12_000;
+/** A 30-second AAC preview is ~0.5–1.2 MB; anything far larger is not one. */
+export const ITUNES_PREVIEW_MAX_BYTES = 3 * 1024 * 1024;
+const MAX_LIMIT = 10;
+
+/**
+ * Versions a question about "the song" never means: a remix, a cover, a live
+ * take, a karaoke track. Matched as whole words in the track or collection
+ * name, in English and Arabic.
+ */
+const NOT_THE_ORIGINAL =
+  /\b(remix|mix|live|cover|karaoke|instrumental|acoustic|sped up|slowed|reverb|8d|tribute|edit)\b|ريمكس|مباشر|حفلة|حفل|كاريوكي|موسيقى فقط|توزيع جديد/i;
+
+export interface SongPreviewQuery {
+  /** What to search for: the song and its artist, e.g. "Al Amaken Mohammed Abdu". */
+  term: string;
+  /** Optional Arabic search used when the Latin one finds nothing. */
+  termAr?: string;
+  /** Storefront: `sa` carries the Arabic catalogue best. */
+  country?: string;
+}
+
+export interface SongPreview {
+  trackName: string;
+  artistName: string;
+  collectionName?: string;
+  previewUrl: string;
+  trackViewUrl: string;
+  releaseYear?: number;
+}
+
+export interface SongPreviewOptions {
+  userAgent?: string;
+  fetchImpl?: typeof fetch;
+}
+
+export function isItunesPreviewUrl(url: string): boolean {
+  return PREVIEW_URL_PATTERN.test(url.trim());
+}
+
+function isOriginalVersion(trackName: string, collectionName?: string): boolean {
+  return !NOT_THE_ORIGINAL.test(`${trackName} ${collectionName ?? ''}`);
+}
+
+/**
+ * Finds a song's official 30-second preview through the iTunes Search API —
+ * free, keyless, and the source the Music World's first audio came from
+ * (roadmap §25.9). It only finds candidates: which part of the preview holds
+ * the moment a question asks for, and whether it is the right song at all, is
+ * decided by listening to it (`MediaAudioCheckService.locateSongPart`).
+ */
+@Injectable()
+export class ItunesSongPreviewDiscoveryProvider {
+  private readonly userAgent: string;
+  private readonly fetchImpl: typeof fetch;
+
+  constructor(options: SongPreviewOptions = {}) {
+    this.userAgent = options.userAgent ?? DEFAULT_USER_AGENT;
+    this.fetchImpl = options.fetchImpl ?? fetch;
+  }
+
+  async searchSongs(
+    query: SongPreviewQuery,
+    options: { limit?: number } = {},
+  ): Promise<SongPreview[]> {
+    const limit = Math.min(Math.max(options.limit ?? 5, 1), MAX_LIMIT);
+    const terms = [query.term, query.termAr]
+      .map((term) => term?.replace(/\s+/g, ' ').trim())
+      .filter((term): term is string => Boolean(term));
+    for (const term of terms) {
+      const found = await this.search(term, query.country ?? 'sa', limit);
+      if (found.length) return found;
+    }
+    return [];
+  }
+
+  private async search(
+    term: string,
+    country: string,
+    limit: number,
+  ): Promise<SongPreview[]> {
+    const url = new URL(SEARCH_URL);
+    url.searchParams.set('term', term);
+    url.searchParams.set('media', 'music');
+    url.searchParams.set('entity', 'song');
+    url.searchParams.set('country', country);
+    // Ask for more than needed: remixes and live takes are dropped below.
+    url.searchParams.set('limit', String(Math.min(limit * 3, 25)));
+    const response = await this.request(url.toString(), SEARCH_TIMEOUT_MS);
+    if (!response.ok) {
+      throw new Error(`iTunes search HTTP ${response.status}`);
+    }
+    const data = (await response.json()) as {
+      results?: Array<Record<string, unknown>>;
+    };
+    const seen = new Set<string>();
+    const songs: SongPreview[] = [];
+    for (const row of data.results ?? []) {
+      const str = (key: string) =>
+        typeof row[key] === 'string' ? (row[key] as string).trim() : '';
+      const previewUrl = str('previewUrl');
+      const trackName = str('trackName');
+      const artistName = str('artistName');
+      const collectionName = str('collectionName') || undefined;
+      if (!trackName || !artistName || !isItunesPreviewUrl(previewUrl)) continue;
+      if (!isOriginalVersion(trackName, collectionName)) continue;
+      const key = `${trackName}|${artistName}`.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const year = Number.parseInt(str('releaseDate').slice(0, 4), 10);
+      songs.push({
+        trackName,
+        artistName,
+        ...(collectionName ? { collectionName } : {}),
+        previewUrl,
+        trackViewUrl: str('trackViewUrl') || previewUrl,
+        ...(Number.isFinite(year) ? { releaseYear: year } : {}),
+      });
+      if (songs.length >= limit) break;
+    }
+    return songs;
+  }
+
+  async fetchPreviewBytes(url: string): Promise<Buffer> {
+    if (!isItunesPreviewUrl(url)) {
+      throw new Error('not an iTunes preview URL');
+    }
+    const response = await this.request(url, DOWNLOAD_TIMEOUT_MS);
+    if (!response.ok) {
+      throw new Error(`iTunes preview HTTP ${response.status}`);
+    }
+    const declared = Number(response.headers.get('content-length') ?? 0);
+    if (declared > ITUNES_PREVIEW_MAX_BYTES) {
+      throw new Error(`iTunes preview too large (${declared} bytes)`);
+    }
+    const bytes = Buffer.from(await response.arrayBuffer());
+    if (bytes.length > ITUNES_PREVIEW_MAX_BYTES) {
+      throw new Error(`iTunes preview too large (${bytes.length} bytes)`);
+    }
+    return bytes;
+  }
+
+  private async request(url: string, timeoutMs: number): Promise<Response> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await this.fetchImpl(url, {
+        headers: { 'User-Agent': this.userAgent, Accept: '*/*' },
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+}

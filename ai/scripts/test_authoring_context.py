@@ -96,8 +96,8 @@ class TestAuthoringContext(unittest.TestCase):
         # odd-piece + cars + german-cars -> PASS
         self.assertEqual(run_resolver("odd-piece", "cars", "german-cars").returncode, 0)
         
-        # first-note + music + arabic-music -> PASS
-        self.assertEqual(run_resolver("first-note", "music", "arabic-music").returncode, 0)
+        # first-note + music + egyptian-music -> PASS
+        self.assertEqual(run_resolver("first-note", "music", "egyptian-music").returncode, 0)
         
         # laqatha + movies + marvel -> PASS
         self.assertEqual(run_resolver("laqatha", "movies", "marvel").returncode, 0)

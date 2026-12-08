@@ -162,6 +162,17 @@ export function isFamilyPausedFor(
 export type PictureSubjectRealm = 'in-game' | 'in-anime';
 
 /**
+ * Where the engine fetches this Scope's audio clips. `song-preview`: the clip
+ * is part of a real song, found as the song's official store preview, heard to
+ * find the part the question names, and cut to it (the Music World). Absent,
+ * clips come from the Scope's Fandom wiki or a reviewer, as before.
+ */
+export type CatalogAudioSource = 'song-preview';
+export const CATALOG_AUDIO_SOURCES: readonly CatalogAudioSource[] = [
+  'song-preview',
+];
+
+/**
  * What a picture the engine finds for this Scope must show. A Scope about a
  * game sets `realm: "in-game"`, and a Scope about an anime sets
  * `realm: "in-anime"`: the subject is a character, place, weapon, or item as
@@ -210,6 +221,8 @@ export interface CanonicalFamilyCatalog {
   families: CanonicalFamily[];
   /** Read from the block's `pictureSubject`; outside the families digest. */
   pictureSubject?: CatalogPictureSubject;
+  /** Read from the block's `audioSource`; outside the families digest. */
+  audioSource?: CatalogAudioSource;
   /** SHA-256 digest over the canonical normalized representation of families. */
   digest: string;
   /** Canonical repo-relative sources that contributed structured family blocks. */

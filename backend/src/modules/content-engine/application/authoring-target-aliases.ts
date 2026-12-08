@@ -26,6 +26,8 @@ export const CANONICAL_WORLD_ALIASES: Record<string, readonly string[]> = {
     'world-1787503939420',
     'عالم المعلومات',
   ],
+  // Music's runtime World carries its canonical slug (roadmap §25.6).
+  music: ['music', 'الأغاني', 'عالم الأغاني', 'عالم الاغاني', 'اغاني'],
 };
 
 export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
@@ -64,6 +66,17 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
   'korean-cars': ['korean-cars', 'scope-1794604104363', 'سيارات كورية'],
   'sports-cars': ['sports-cars', 'scope-1788035732770', 'سيارات رياضية'],
   'chinese-cars': ['chinese-cars', 'scope-1794604119861', 'سيارات صينية'],
+  // Music — the four Scopes reconciled in Production 2026-09-03 (roadmap
+  // §25.1, §25.6) keep their canonical slugs. egyptian-music supersedes the
+  // retired pan-Arab arabic-music Scope.
+  'saudi-music': ['saudi-music', 'أغاني سعودية', 'اغاني سعودية'],
+  'gulf-music': ['gulf-music', 'أغاني خليجية', 'اغاني خليجية'],
+  'egyptian-music': ['egyptian-music', 'أغاني مصرية', 'اغاني مصرية'],
+  'international-music': [
+    'international-music',
+    'أغاني أجنبية',
+    'اغاني اجنبية',
+  ],
   'wordplay-letters': [
     'wordplay-letters',
     'تلاعب بالكلمات',

@@ -68,3 +68,316 @@ Volatile chart/streaming statistics, live personnel changes, and lyric
 ownership are high risk. Prefer official artist material; date-bound any
 time-sensitive fact. Arabic transliterations must match common usage
 (e.g. "مايكل جاكسون" not a novel spelling).
+
+
+---
+
+## Machine-Readable Family Catalog
+
+الكتلة أدناه هي الصورة المهيكلة لعوائل سكوب **الأغاني الأجنبية (`music.international-music`)**. أعمدتها الأربعة هي لوح عالم الأغاني (§3.1): توقيع العالم «من أول نغمة» (`first-note`، يدوي — المحرك ما يولّده) مع النواة المشتركة — اقرأ خصمك ومين أقرب والقنبلة. القنبلة صورة حقيقية فقط والصوت ممنوع فيها (§25.4)، والسؤال في كل عائلة قنبلة هو `prompt` الـ variant حرفيًا. اختار المالك هذه العوائل يوم 2026-12-08. مقاطع «تقليد الصوت» يجيبها المحرك من معاينة الأغنية الرسمية في iTunes (`audioSource: song-preview`)، وحقوقها استرشادية وليست مُخلاة (D-012).
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "music.international-music",
+  "audioSource": "song-preview",
+  "families": [
+    {
+      "familyKey": "artist-nickname",
+      "name": "لقب الفنان",
+      "description": "لقب مشهور لـفنان أجنبي من السكوب، واللاعب يختار صاحبه من 4 فنانين («ملك البوب» → مايكل جاكسون، «ملكة البوب» → مادونا، «ملك الروك آند رول» → إلفيس بريسلي). اللقب لازم يكون لفنان واحد بس؛ لقب يتشاركه أكثر من فنان ما ينسأل إلا إذا الخيارات فيها واحد بس من أصحابه.",
+      "playerSolve": "اربط اللقب بصاحبه، أو استبعد اللي ما ينطبق عليهم.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "nickname-to-artist",
+          "name": "من اللقب للفنان",
+          "brief": "اللقب في السؤال والخيارات أربعة فنانين من السكوب"
+        },
+        {
+          "key": "artist-to-nickname",
+          "name": "من الفنان للقب",
+          "brief": "اسم الفنان في السؤال والخيارات أربعة ألقاب، ثلاثة منها لفنانين آخرين من السكوب"
+        }
+      ],
+      "capacity": 40
+    },
+    {
+      "familyKey": "song-artist",
+      "name": "صاحب الأغنية",
+      "description": "أغنية مشهورة من الأغاني الأجنبية، واللاعب يختار مين غنّاها من 4 فنانين (مثل «Thriller» لمايكل جاكسون). الأغنية لازم تكون منسوبة لفنان واحد بلا خلاف؛ الأغاني المعادة أو اللي غنّاها أكثر من فنان ما تنسأل. الفنانون في السكوب: مايكل جاكسون، مادونا، ليدي غاغا، أديل، ذا ويكند، إد شيران، تايلور سويفت، فرقة كوين، البيتلز، كولدبلاي.",
+      "playerSolve": "تذكّر صوت الأغنية ومين يغنيها، أو استبعد الفنانين اللي ما يشبه أسلوبهم.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "song-to-artist",
+          "name": "مين غنّاها؟",
+          "brief": "اسم الأغنية في السؤال والخيارات أربعة فنانين"
+        },
+        {
+          "key": "artist-to-song",
+          "name": "أي أغنية له؟",
+          "brief": "اسم الفنان في السؤال والخيارات أربع أغاني، ثلاث منها لفنانين آخرين من نفس السكوب"
+        },
+        {
+          "key": "duet-partner",
+          "name": "مع مين غنّاها؟",
+          "brief": "دويتو مشهور: الأغنية وأحد الفنانين في السؤال، والخيارات أربعة فنانين"
+        }
+      ],
+      "capacity": 150
+    },
+    {
+      "familyKey": "title-completion",
+      "name": "كمّل اسم الأغنية",
+      "description": "بداية عنوان أغنية مشهورة، واللاعب يختار الكلمة أو الكلمتين اللي تكمّله من 4 خيارات. عنوان الأغنية فقط وليس كلماتها، والجزء الظاهر أقصاه 4 كلمات (لا مقاطع من كلمات الأغاني). الخيارات الغلط كلمات معقولة تنفع لعنوان أغنية.",
+      "playerSolve": "اسمع العنوان في راسك وكمّله، أو استبعد اللي ما يركب على وزنه.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "complete-last-word",
+          "name": "الكلمة الأخيرة",
+          "brief": "العنوان ناقص كلمته الأخيرة"
+        },
+        {
+          "key": "complete-first-word",
+          "name": "الكلمة الأولى",
+          "brief": "العنوان ناقص كلمته الأولى"
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "release-year",
+      "name": "سنة نزول الأغنية",
+      "description": "سنة نزول أغنية أو ألبوم مشهور من الأغاني الأجنبية، على مسطرة سنوات. السنة لازم تكون ثابتة ومتفق عليها (أول إصدار، مو إعادة توزيع).",
+      "playerSolve": "ثبّت الحقبة من صوت الأغنية وأسلوبها، وبعدها ضيّق.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "song-year",
+          "name": "سنة الأغنية",
+          "brief": "سنة نزول أغنية مشهورة"
+        },
+        {
+          "key": "album-year",
+          "name": "سنة الألبوم",
+          "brief": "سنة نزول ألبوم مشهور"
+        },
+        {
+          "key": "debut-year",
+          "name": "بداية الفنان",
+          "brief": "سنة أول أغنية أو أول ألبوم لفنان مشهور"
+        }
+      ],
+      "capacity": 150
+    },
+    {
+      "familyKey": "artist-age-career",
+      "name": "عمر الفنان ومسيرته",
+      "description": "رقم من حياة فنان مشهور يتخمّن على المسطرة (عمر مايكل جاكسون لما نزل «Thriller»، أو كم سنة استمرت فرقة البيتلز). الرقم ثابت وموثّق، ومو عدد مشاهدات أو مبيعات أو متابعين.",
+      "playerSolve": "تذكّر حقبة الفنان وقدّر العمر أو المدة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "age-at-hit",
+          "name": "عمره وقت أشهر أغنية",
+          "brief": "عمر الفنان لما نزلت أغنية مشهورة له"
+        },
+        {
+          "key": "age-at-death",
+          "name": "عمره لما توفى",
+          "brief": "لفنان متوفى فقط، وبأسلوب محترم"
+        },
+        {
+          "key": "career-length",
+          "name": "طول المسيرة",
+          "brief": "كم سنة بين أول وآخر إصدار، أو بين بداية الفنان وسنة محددة تُذكر في السؤال"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "voice-mimic",
+      "name": "تقليد الصوت",
+      "description": "مقطع شهير من أغنية أجنبية معروفة (مقطع «Bohemian Rhapsody» أو صرخة مايكل جاكسون المميزة)، مدته 3–8 ثوانٍ، ويقلّد اللاعبون نفس البارت بالتسجيل ويحكم الذكاء الاصطناعي الأقرب للحن والنبرة والكلمات (0–100%). البارت لازم يكون أيقوني ومعروف عند الكل (غالبًا الكورس، لأن معاينة الأغنية 30 ثانية من وسطها)، ومو مقطع طويل من الكلمات. المحرك يجيب المقطع بنفسه: يدوّر الأغنية في iTunes، ويسمع المعاينة ويحدد مكان البارت، ويقصّه.",
+      "playerSolve": "اسمع البارت المشهور وغنّه بنفس اللحن والنبرة.",
+      "modality": "audio",
+      "evidenceType": "audio",
+      "closestSliderMode": "voice-mimic",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "iconic-hook",
+          "name": "البارت المشهور",
+          "brief": "اللازمة أو المقطع اللي يعرفه الكل من الأغنية، بنوع speech ومدة 3–8 ثوانٍ",
+          "closestSliderMode": "voice-mimic"
+        },
+        {
+          "key": "song-intro",
+          "name": "مطلع الأغنية",
+          "brief": "أول جملة مغنّاة في أغنية مشهورة، بنوع speech ومدة 3–8 ثوانٍ",
+          "closestSliderMode": "voice-mimic"
+        },
+        {
+          "key": "vocal-signature",
+          "name": "آهة أو صرخة مميزة",
+          "brief": "آهة طرب أو صرخة أو موّال قصير يميّز الفنان، بنوع sound-effect ومدة 3–7 ثوانٍ",
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 60
+    },
+    {
+      "familyKey": "artist-photo",
+      "name": "مين هذا الفنان؟",
+      "description": "صورة حقيقية لـفنان أجنبي مشهور، واللاعب يقول اسمه. الصورة بدون أي كتابة تذكر اسمه (لا غلاف ألبوم ولا لافتة حفلة فيها الاسم). الفنانون في السكوب: مايكل جاكسون، مادونا، ليدي غاغا، أديل، ذا ويكند، إد شيران، تايلور سويفت، فرقة كوين، البيتلز، كولدبلاي.",
+      "playerSolve": "الوجه يكفي؛ قل الاسم المشهور.",
+      "modality": "image",
+      "evidenceType": "image",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "male-artist",
+          "name": "فنان",
+          "brief": "صورة فنان من السكوب",
+          "prompt": "مين هذا الفنان؟"
+        },
+        {
+          "key": "female-artist",
+          "name": "فنانة",
+          "brief": "صورة فنانة من السكوب",
+          "prompt": "مين هذي الفنانة؟"
+        },
+        {
+          "key": "young-artist",
+          "name": "الفنان في بدايته",
+          "brief": "صورة قديمة لفنان مشهور في أول مسيرته",
+          "prompt": "مين هذا الفنان؟"
+        },
+        {
+          "key": "on-stage",
+          "name": "على المسرح",
+          "brief": "صورة الفنان وهو يغني في حفلة، بدون لافتة فيها اسمه",
+          "prompt": "مين هذا الفنان؟"
+        }
+      ],
+      "capacity": 120
+    },
+    {
+      "familyKey": "band-photo",
+      "name": "وش اسم هالفرقة؟",
+      "description": "صورة حقيقية لفرقة أجنبية مشهورة (كوين، البيتلز، كولدبلاي، ABBA، ميامي ساوند ماشين…) بأعضائها، واللاعب يقول اسم الفرقة. الصورة بدون أي كتابة تذكر اسم الفرقة.",
+      "playerSolve": "اعرف الفرقة من أعضائها أو من شكل صورتها المشهورة.",
+      "modality": "image",
+      "evidenceType": "image",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "first-note": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "band-group-photo",
+          "name": "صورة الفرقة كاملة",
+          "brief": "صورة جماعية لأعضاء الفرقة",
+          "prompt": "وش اسم هالفرقة؟"
+        },
+        {
+          "key": "band-on-stage",
+          "name": "الفرقة على المسرح",
+          "brief": "صورة الفرقة في حفلة، بدون لافتة فيها اسمها",
+          "prompt": "وش اسم هالفرقة؟"
+        }
+      ],
+      "capacity": 40
+    }
+  ]
+}
+```
