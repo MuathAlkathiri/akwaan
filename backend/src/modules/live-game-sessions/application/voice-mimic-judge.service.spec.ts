@@ -360,4 +360,115 @@ describe('VoiceMimicJudgeService', () => {
       'generativelanguage.googleapis.com',
     );
   });
+
+  it('asks Gemini first when both keys are set, so the OpenRouter balance cannot silence it', async () => {
+    const fetchMock = jest.fn(async (url: string, init: { body: string }) => {
+      if (!url.includes('generativelanguage.googleapis.com')) {
+        throw new Error(`unexpected call to ${url}`);
+      }
+      const body = JSON.parse(init.body) as {
+        contents: Array<{ parts: Array<{ text?: string }> }>;
+        generationConfig: { maxOutputTokens: number };
+      };
+      // Thinking counts against this limit on Gemini 3.8 Flash.
+      expect(body.generationConfig.maxOutputTokens).toBeGreaterThanOrEqual(
+        2048,
+      );
+      const prompt = body.contents[0].parts[0].text ?? '';
+      const payload = prompt.includes('ONE short recording')
+        ? { hasHumanVoice: true, transcript: 'Believe it' }
+        : {
+            referenceTranscript: 'Believe it',
+            isGenuineAttempt: true,
+            voice: 8,
+            delivery: 8,
+            rhythm: 8,
+          };
+      return {
+        ok: true,
+        json: async () => ({
+          candidates: [
+            { content: { parts: [{ text: JSON.stringify(payload) }] } },
+          ],
+        }),
+      };
+    });
+    global.fetch = fetchMock as never;
+    const service = new VoiceMimicJudgeService(
+      makeConfig({ GEMINI_API_KEY: 'g', OPENROUTER_API_KEY: 'k' }),
+    );
+    const result = await service.judge(input(voicedTake()));
+    expect(result.score).toBe(88);
+    expect(String(fetchMock.mock.calls[0][0])).toContain(
+      'models/gemini-3.8-flash:generateContent',
+    );
+  });
+
+  it('falls back to OpenRouter when Gemini refuses', async () => {
+    const fetchMock = jest.fn(async (url: string, init: { body: string }) => {
+      if (url.includes('generativelanguage.googleapis.com')) {
+        return { ok: false, status: 402, text: async () => 'no credit' };
+      }
+      const body = JSON.parse(init.body) as {
+        messages: Array<{ content: Array<{ text?: string }> }>;
+      };
+      return openRouterReply(
+        (body.messages[0].content[0].text ?? '').includes('ONE short recording')
+          ? { hasHumanVoice: true, transcript: 'Believe it' }
+          : {
+              referenceTranscript: 'Believe it',
+              isGenuineAttempt: true,
+              voice: 5,
+              delivery: 5,
+              rhythm: 5,
+            },
+      );
+    });
+    global.fetch = fetchMock as never;
+    const service = new VoiceMimicJudgeService(
+      makeConfig({ GEMINI_API_KEY: 'g', OPENROUTER_API_KEY: 'k' }),
+    );
+    const result = await service.judge(input(voicedTake()));
+    expect(result.source).toBe('ai');
+    expect(result.score).toBe(70);
+  });
+
+  it("uses the game's own OpenRouter key before the content engine's", async () => {
+    const fetchMock = jest.fn(
+      async (
+        _url: string,
+        init: { body: string; headers: Record<string, string> },
+      ) => {
+        const body = JSON.parse(init.body) as {
+          messages: Array<{ content: Array<{ text?: string }> }>;
+        };
+        return openRouterReply(
+          (body.messages[0].content[0].text ?? '').includes(
+            'ONE short recording',
+          )
+            ? { hasHumanVoice: true, transcript: 'Believe it' }
+            : {
+                referenceTranscript: 'Believe it',
+                isGenuineAttempt: true,
+                voice: 5,
+                delivery: 5,
+                rhythm: 5,
+              },
+        );
+      },
+    );
+    global.fetch = fetchMock as never;
+    const service = new VoiceMimicJudgeService(
+      makeConfig({
+        OPENROUTER_API_KEY: 'engine-key',
+        VOICE_MIMIC_OPENROUTER_API_KEY: 'game-key',
+      }),
+    );
+    await service.judge(input(voicedTake()));
+    const auth = fetchMock.mock.calls.map(
+      ([, init]) => (init as { headers: Record<string, string> }).headers,
+    );
+    expect(JSON.stringify(auth)).toContain('game-key');
+    expect(JSON.stringify(auth)).not.toContain('engine-key');
+  });
 });
