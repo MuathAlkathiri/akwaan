@@ -99,6 +99,8 @@ function makeFixture(overrides?: {
     }),
   };
 
+  // Extra runtime fields a test fills in after the fixture is built.
+  const runtimeExtras: Record<string, unknown> = {};
   const runtime = {
     id: 'runtime-1',
     revision: 7,
@@ -130,6 +132,7 @@ function makeFixture(overrides?: {
         resultsJson: '[]',
         teamActionJson: serializeTeamActionAssignments(assignments),
         deadlineAt: '2026-01-01T00:00:20.000Z',
+        ...runtimeExtras,
       },
     }),
   };
@@ -146,6 +149,7 @@ function makeFixture(overrides?: {
       commentAr: 'أداء خرافي! جبت النبرة صح!',
       source: 'ai',
     }),
+    compareTakes: jest.fn().mockResolvedValue(null),
   } as unknown as VoiceMimicJudgeService;
   const clips = new VoiceMimicClipStore();
   const submitCommand = {
@@ -178,6 +182,7 @@ function makeFixture(overrides?: {
     submitCommand,
     participantCredentials,
     jwt,
+    runtimeExtras,
   };
 }
 
@@ -250,6 +255,79 @@ describe('ClosestVoiceMimicController', () => {
         },
       }),
     );
+  });
+
+  describe('head-to-head with the take already in', () => {
+    const rivalBytes = Buffer.from('team-b-take');
+    const send = (controller: ClosestVoiceMimicController) =>
+      controller.submitVoiceMimic(
+        'session-1',
+        {
+          roundId: 'round-1',
+          audioBase64: Buffer.from('team-a-take').toString('base64'),
+          mimeType: 'audio/wav',
+          assignmentSequence: 1,
+        },
+        { actor: actorA1 },
+      );
+    const withRival = (judgeSource: 'ai' | 'dsp-fallback', rivalScore = 90) => {
+      const fixture = makeFixture({ answers: { 'team-b': rivalScore } });
+      const clipId = fixture.clips.save({
+        sessionId: 'session-1',
+        teamId: 'team-b',
+        buffer: rivalBytes,
+        mimeType: 'audio/wav',
+      });
+      fixture.runtimeExtras.voiceMetaJson = JSON.stringify({
+        'team-b': { clipId, commentAr: 'تعليق الفريق الثاني', judgeSource },
+      });
+      return fixture;
+    };
+
+    it('lifts this take past the rival when the side-by-side listen prefers it, keeping its comment', async () => {
+      const { controller, judge, submitCommand } = withRival('ai');
+      (judge.compareTakes as jest.Mock).mockResolvedValueOnce('second');
+
+      const response = await send(controller);
+
+      expect(judge.compareTakes).toHaveBeenCalledWith(
+        expect.objectContaining({
+          referenceAudioUrl: '/uploads/ref-commentator.mp3',
+          first: { buffer: rivalBytes, mimeType: 'audio/wav' },
+          second: expect.objectContaining({ mimeType: 'audio/wav' }),
+        }),
+      );
+      expect(response.score).toBe(91);
+      expect(response.commentAr).toBe('أداء خرافي! جبت النبرة صح!');
+      expect(submitCommand.execute).toHaveBeenCalledWith(
+        expect.objectContaining({
+          commandType: 'submit-estimate',
+          payload: expect.objectContaining({
+            value: 91,
+            voiceCommentAr: 'أداء خرافي! جبت النبرة صح!',
+          }),
+        }),
+      );
+    });
+
+    it('keeps the independent score when the listen is unsure', async () => {
+      const { controller } = withRival('ai');
+      const response = await send(controller);
+      expect(response.score).toBe(86);
+    });
+
+    it('does not compare against a take the model never heard', async () => {
+      const { controller, judge } = withRival('dsp-fallback', 0);
+      const response = await send(controller);
+      expect(judge.compareTakes).not.toHaveBeenCalled();
+      expect(response.score).toBe(86);
+    });
+
+    it('does not compare the first take of an item', async () => {
+      const { controller, judge } = makeFixture();
+      await send(controller);
+      expect(judge.compareTakes).not.toHaveBeenCalled();
+    });
   });
 
   it('submits score 0 without invoking AI judge when skip is true or audio is empty', async () => {

@@ -34,6 +34,7 @@ import {
   VoiceMimicClipStore,
 } from '../application/voice-mimic-clip.store';
 import {
+  settleHeadToHead,
   VoiceMimicJudgeService,
   VoiceMimicJudgeUnavailableError,
 } from '../application/voice-mimic-judge.service';
@@ -333,17 +334,39 @@ export class ClosestVoiceMimicController {
           : {},
     });
 
+    // The other team's take, when it is already in and was heard by the
+    // model: the two are then compared side by side, while this take is
+    // judged, so the head-to-head adds no waiting.
+    const rival = this.rivalTake(sessionId, modeState, teams, teamId, answers);
+    const referenceAudioUrl = extractReferenceAudioUrl(currentItem.media);
+    const clipKind = currentItem.slider.clipKind ?? 'speech';
+    const promptAr = extractPromptAr(currentItem.prompt);
+
     let judged;
+    let headToHead: 'first' | 'second' | null = null;
     try {
-      judged = await this.judge.judge({
-        referenceAudioUrl: extractReferenceAudioUrl(currentItem.media),
-        attemptBuffer: decoded.buffer,
-        attemptMimeType: decoded.mimeType,
-        clipKind: currentItem.slider.clipKind ?? 'speech',
-        promptAr: extractPromptAr(currentItem.prompt),
-        targetTranscript: currentItem.slider.targetTranscript,
-        attemptDurationMs: body.durationMs,
-      });
+      [judged, headToHead] = await Promise.all([
+        this.judge.judge({
+          referenceAudioUrl,
+          attemptBuffer: decoded.buffer,
+          attemptMimeType: decoded.mimeType,
+          clipKind,
+          promptAr,
+          targetTranscript: currentItem.slider.targetTranscript,
+          attemptDurationMs: body.durationMs,
+        }),
+        rival
+          ? this.judge
+              .compareTakes({
+                referenceAudioUrl,
+                first: rival.clip,
+                second: { buffer: decoded.buffer, mimeType: decoded.mimeType },
+                clipKind,
+                promptAr,
+              })
+              .catch(() => null)
+          : Promise.resolve(null),
+      ]);
     } catch (error) {
       // Nothing is recorded: the team gets its remaining time back and can
       // send the same take again.
@@ -364,6 +387,19 @@ export class ClosestVoiceMimicController {
         );
       }
       throw error;
+    }
+
+    // Each take keeps its own comment; only this take's number moves, and
+    // only when the side-by-side listen disagrees with the two scores.
+    if (rival && judged.source === 'ai') {
+      judged = {
+        ...judged,
+        score: settleHeadToHead({
+          firstScore: rival.score,
+          secondScore: judged.score,
+          winner: headToHead,
+        }),
+      };
     }
 
     const clipId = this.clips.save({
@@ -391,6 +427,33 @@ export class ClosestVoiceMimicController {
       clipId,
       snapshot,
     };
+  }
+
+  /** The other team's model-judged take on this item, if it is still held. */
+  private rivalTake(
+    sessionId: string,
+    modeState: Record<string, unknown>,
+    teams: string[],
+    teamId: string,
+    answers: Record<string, number>,
+  ): { score: number; clip: { buffer: Buffer; mimeType: string } } | null {
+    const rivalTeamId = teams.find((id) => id !== teamId);
+    if (!rivalTeamId || typeof answers[rivalTeamId] !== 'number') return null;
+    let meta: Record<string, { clipId?: unknown; judgeSource?: unknown }>;
+    try {
+      meta = JSON.parse(String(modeState.voiceMetaJson ?? '{}'));
+    } catch {
+      return null;
+    }
+    const rivalMeta = meta?.[rivalTeamId];
+    if (
+      rivalMeta?.judgeSource !== 'ai' ||
+      typeof rivalMeta.clipId !== 'string'
+    ) {
+      return null;
+    }
+    const clip = this.clips.get(sessionId, rivalMeta.clipId);
+    return clip ? { score: answers[rivalTeamId], clip } : null;
   }
 
   @Get('voice-mimic-clips/:clipId')
