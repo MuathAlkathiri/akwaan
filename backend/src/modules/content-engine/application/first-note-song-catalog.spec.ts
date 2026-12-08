@@ -1,0 +1,448 @@
+import { ConfigService } from '@nestjs/config';
+import { CandidateMediaSlot } from '../domain/candidate-media-plan';
+import { firstNoteArtistsOf } from '../domain/first-note-artists';
+import type { ArtistSong } from '../infrastructure/itunes-song-preview.discovery';
+import { CandidateMediaEnrichmentService } from './candidate-media-enrichment.service';
+import {
+  CandidateGeneratorService,
+  FIRST_NOTE_PROMPT_AR,
+  withoutClueLabel,
+} from './candidate-generator.service';
+import { DeterministicScreenService } from './deterministic-screen.service';
+import {
+  FirstNoteSongCatalogService,
+  formatFirstNoteSongCatalog,
+  type FirstNoteSongCatalog,
+} from './first-note-song-catalog.service';
+
+/**
+ * من أول نغمة from the song catalog (owner, 2026-12-08): the engine lists the
+ * store's songs of the owner's chosen artists, the model picks one by id, and
+ * the clip is cut from that exact track.
+ */
+
+const PREVIEW = (id: number) =>
+  `https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview/${id}.m4a`;
+
+const track = (
+  trackId: number,
+  releaseYear: number,
+  over: Partial<ArtistSong> = {},
+): ArtistSong => ({
+  trackId,
+  artistId: 1,
+  trackName: `Song ${trackId}`,
+  artistName: 'Ayed',
+  collectionName: `Album ${trackId}`,
+  previewUrl: PREVIEW(trackId),
+  trackViewUrl: `https://music.apple.com/sa/song/${trackId}`,
+  releaseYear,
+  ...over,
+});
+
+const store = (songs: (artistId: number) => ArtistSong[]) => ({
+  listArtistSongs: jest.fn(async (artist: { artistId: number }) =>
+    songs(artist.artistId),
+  ),
+});
+
+const catalogService = (
+  songs: (artistId: number) => ArtistSong[],
+  options: { random?: () => number } = {},
+) => {
+  const fake = store(songs);
+  const service = new FirstNoteSongCatalogService(fake, {
+    sleep: async () => undefined,
+    random: options.random ?? (() => 0),
+  });
+  return { service, fake };
+};
+
+describe('من أول نغمة artist registry', () => {
+  it('holds the owner-chosen artists in four tiers for the four Scopes', () => {
+    for (const scope of [
+      'saudi-music',
+      'gulf-music',
+      'egyptian-music',
+      'international-music',
+    ]) {
+      const tiers = firstNoteArtistsOf(scope);
+      expect(tiers).not.toBeNull();
+      for (const tier of ['trend', 'famous', 'mid', 'classic'] as const) {
+        expect(tiers![tier]?.length).toBeGreaterThan(0);
+        for (const artist of tiers![tier]!) {
+          expect(Number.isInteger(artist.artistId)).toBe(true);
+          expect(artist.nameAr).toMatch(/\S/);
+        }
+      }
+    }
+    expect(firstNoteArtistsOf('iraqi-music')).toBeNull();
+  });
+});
+
+describe('من أول نغمة song catalog', () => {
+  it('lists songs only from the tiers the plan asks for, within each tier’s years', async () => {
+    const { service } = catalogService((artistId) => [
+      track(artistId * 10 + 1, 2025),
+      track(artistId * 10 + 2, 2018),
+      track(artistId * 10 + 3, 1995),
+    ]);
+    const catalog = await service.build({
+      scopeKey: 'saudi-music',
+      count: 2,
+      variantKeys: ['trend', 'classic'],
+    });
+    const tiers = new Set(catalog!.songs.map((song) => song.tier));
+    expect([...tiers].sort()).toEqual(['classic', 'trend']);
+    for (const song of catalog!.songs.filter((s) => s.tier === 'trend')) {
+      expect(song.track.releaseYear).toBeGreaterThanOrEqual(2024);
+    }
+    // Classic has no floor: the 1995 song is offered.
+    expect(
+      catalog!.songs.some(
+        (song) => song.tier === 'classic' && song.track.releaseYear === 1995,
+      ),
+    ).toBe(true);
+    expect(catalog!.songs[0].id).toBe('S01');
+  });
+
+  it('leaves out songs the library already asked', async () => {
+    const { service } = catalogService(() => [
+      track(501, 2025),
+      track(502, 2025),
+    ]);
+    const catalog = await service.build({
+      scopeKey: 'saudi-music',
+      count: 1,
+      variantKeys: ['trend'],
+      usedEntityIds: ['itunes:track:501'],
+    });
+    expect(catalog!.songs.map((song) => song.track.trackId)).not.toContain(501);
+  });
+
+  it('reads each artist from the store once, then from its cache', async () => {
+    const { service, fake } = catalogService(() => [track(7, 2025)]);
+    const input = {
+      scopeKey: 'saudi-music',
+      count: 1,
+      variantKeys: ['trend'],
+    };
+    await service.build(input);
+    const calls = fake.listArtistSongs.mock.calls.length;
+    await service.build(input);
+    expect(fake.listArtistSongs.mock.calls.length).toBe(calls);
+  });
+
+  it('stops calling the store for the batch once it refuses (429)', async () => {
+    const fake = {
+      listArtistSongs: jest.fn(async () => {
+        throw new Error('iTunes artist search HTTP 429');
+      }),
+    };
+    const service = new FirstNoteSongCatalogService(fake, {
+      sleep: async () => undefined,
+    });
+    const catalog = await service.build({
+      scopeKey: 'saudi-music',
+      count: 4,
+      variantKeys: ['trend', 'big-hit', 'mid-fame', 'classic'],
+    });
+    expect(catalog).toBeNull();
+    expect(fake.listArtistSongs).toHaveBeenCalledTimes(1);
+  });
+
+  it('has nothing to offer a Scope with no chosen artists', async () => {
+    const { service, fake } = catalogService(() => [track(1, 2025)]);
+    expect(service.covers('iraqi-music')).toBe(false);
+    expect(
+      await service.build({
+        scopeKey: 'iraqi-music',
+        count: 2,
+        variantKeys: [],
+      }),
+    ).toBeNull();
+    expect(fake.listArtistSongs).not.toHaveBeenCalled();
+  });
+
+  it('shows the model ids, artists and titles grouped by tier', async () => {
+    const { service } = catalogService(() => [track(11, 2025)]);
+    const catalog = await service.build({
+      scopeKey: 'saudi-music',
+      count: 1,
+      variantKeys: ['trend'],
+    });
+    const text = formatFirstNoteSongCatalog(catalog);
+    expect(text).toContain('## SONG CATALOG');
+    expect(text).toContain('### TREND');
+    expect(text).toMatch(/S01 \| .+ \| Song 11 \| Album 11 \| 2025/);
+  });
+});
+
+const CATALOG: FirstNoteSongCatalog = {
+  songs: [
+    {
+      id: 'S01',
+      tier: 'trend',
+      artist: {
+        name: 'Ayed',
+        nameAr: 'عايض',
+        itunesName: 'Ayed',
+        artistId: 1,
+      },
+      track: track(101, 2025, {
+        trackName: 'Tabeeb (feat. X)',
+        collectionName: 'Tabeeb - Single',
+      }),
+    },
+    {
+      id: 'S02',
+      tier: 'classic',
+      artist: {
+        name: 'Talal Maddah',
+        nameAr: 'طلال مداح',
+        itunesName: 'Talal Maddah',
+        artistId: 2,
+      },
+      track: track(202, 2009, {
+        trackName: 'Maqadir',
+        artistName: 'Talal Maddah',
+        collectionName: 'Greatest',
+      }),
+    },
+  ],
+};
+
+const generator = () =>
+  new CandidateGeneratorService(
+    {} as never,
+    {} as never,
+    {} as never,
+    { get: () => undefined } as unknown as ConfigService,
+  );
+
+const picked = (over: Record<string, unknown> = {}) => ({
+  concept: 'ترند هالموسم',
+  songId: 'S01',
+  songTitleAr: 'طبيب',
+  clueKind: 'artist',
+  contextualClue: 'عايض',
+  acceptedAnswers: ['طبيب'],
+  factualClaims: ['طبيب أغنية لعايض'],
+  ...over,
+});
+
+const parse = (items: unknown[]) =>
+  generator().parse(
+    JSON.stringify({ candidates: items }),
+    items.length,
+    'match',
+    { mechanicKey: 'first-note', songCatalog: CATALOG },
+  );
+
+describe('من أول نغمة picked from the catalog', () => {
+  it('takes the title, year and exact preview from the chosen track', () => {
+    const [candidate] = parse([picked()]);
+    expect(candidate.draft).toEqual({
+      prompt: { ar: FIRST_NOTE_PROMPT_AR },
+      answerPayload: { mode: 'match', acceptedAnswers: ['طبيب', 'Tabeeb'] },
+      mechanicPayload: {
+        variant: 'first-note',
+        contextualClue: { ar: 'عايض' },
+        clueLabel: { ar: 'الفنان' },
+      },
+      metadata: { entityId: 'itunes:track:101' },
+    });
+    expect(candidate.authoring).toEqual(
+      expect.objectContaining({
+        releaseYear: 2025,
+        releaseYearFloor: 2024,
+        fameTier: 'TREND',
+      }),
+    );
+    expect(candidate.authoring?.audioIntent?.songTrack).toEqual(
+      expect.objectContaining({ trackId: 101, previewUrl: PREVIEW(101) }),
+    );
+  });
+
+  it('writes the year clue itself and keeps era for classics', () => {
+    const [year, eraClassic, again] = parse([
+      picked({ clueKind: 'year', contextualClue: 'سنة 2019' }),
+      picked({ songId: 'S02', clueKind: 'era', contextualClue: 'السبعينات' }),
+      picked({ songId: 'S02', clueKind: 'album', contextualClue: 'Greatest' }),
+    ]);
+    expect(year.draft.mechanicPayload).toEqual(
+      expect.objectContaining({
+        contextualClue: { ar: '2025' },
+        clueLabel: { ar: 'سنة الإصدار' },
+      }),
+    );
+    expect(eraClassic.authoring?.releaseYearFloor).toBeNull();
+    expect(eraClassic.draft.mechanicPayload).toEqual(
+      expect.objectContaining({
+        contextualClue: { ar: 'السبعينات' },
+        clueLabel: { ar: 'الحقبة' },
+      }),
+    );
+    // S02 a second time is held back, whatever its clue.
+    expect(again.authoring?.songCatalogMiss).toBe('S02 (twice)');
+  });
+
+  it('turns an era clue on a recent song into the artist', () => {
+    const [candidate] = parse([
+      picked({ clueKind: 'era', contextualClue: 'حقبة الترند الحالية' }),
+    ]);
+    expect(candidate.draft.mechanicPayload).toEqual(
+      expect.objectContaining({
+        contextualClue: { ar: 'عايض' },
+        clueLabel: { ar: 'الفنان' },
+      }),
+    );
+  });
+
+  it('never names the album of a single, and never a year for a classic', () => {
+    const [single, classicYear] = parse([
+      picked({ clueKind: 'album', contextualClue: 'Tabeeb' }),
+      picked({ songId: 'S02', clueKind: 'year', contextualClue: '2009' }),
+    ]);
+    expect(single.draft.mechanicPayload).toEqual(
+      expect.objectContaining({ clueLabel: { ar: 'الفنان' } }),
+    );
+    expect(classicYear.draft.mechanicPayload).toEqual(
+      expect.objectContaining({
+        contextualClue: { ar: 'طلال مداح' },
+        clueLabel: { ar: 'الفنان' },
+      }),
+    );
+  });
+
+  it('drops a label the model wrote in front of its clue', () => {
+    expect(withoutClueLabel('الفنانة: بلقيس')).toBe('بلقيس');
+    expect(withoutClueLabel('الحقبة - الثمانينات')).toBe('الثمانينات');
+    expect(withoutClueLabel('الثمانينات')).toBe('الثمانينات');
+  });
+
+  it('holds back an id the catalog does not hold, not the batch', () => {
+    const [bad, good] = parse([picked({ songId: 'S99' }), picked()]);
+    expect(bad.authoring?.songCatalogMiss).toBe('S99');
+    expect(good.authoring?.songCatalogMiss).toBeUndefined();
+
+    const service = new DeterministicScreenService({
+      get: () => undefined,
+    } as unknown as ConfigService);
+    service.beginBatch();
+    const codes = service
+      .screen(bad.draft, bad.authoring as never, { mechanicKey: 'first-note' })
+      .findings.filter((finding) => finding.severity === 'blocking')
+      .map((finding) => finding.code);
+    expect(codes).toContain('FIRST_NOTE_SONG_NOT_IN_CATALOG');
+  });
+
+  it('lets a classic through the screen whatever its store year', () => {
+    const [candidate] = parse([picked({ songId: 'S02', clueKind: 'artist' })]);
+    const service = new DeterministicScreenService({
+      get: () => undefined,
+    } as unknown as ConfigService);
+    service.beginBatch();
+    const codes = service
+      .screen(candidate.draft, candidate.authoring as never, {
+        mechanicKey: 'first-note',
+      })
+      .findings.filter((finding) => finding.severity === 'blocking')
+      .map((finding) => finding.code);
+    expect(codes).not.toContain('FIRST_NOTE_SONG_TOO_OLD');
+  });
+});
+
+describe('من أول نغمة clip from the chosen track', () => {
+  const build = (searchResults: unknown[] = []) => {
+    const previewMp3 = Buffer.alloc(600_000, 1);
+    const trimmer = {
+      isAvailable: () => true,
+      toMp3: jest.fn(async () => previewMp3),
+      cutMp3: jest.fn(async () => Buffer.from('opening')),
+    };
+    const songPreviews = {
+      searchSongs: jest.fn(async () => searchResults),
+      fetchPreviewBytes: jest.fn(async () => Buffer.from('aac')),
+    };
+    const ingestBytes = jest.fn(async () => ({
+      status: 'resolved',
+      asset: {
+        url: '/uploads/world-content/content-items/engine-opening.mp3',
+        mimetype: 'audio/mpeg',
+        sha256: 'd'.repeat(64),
+      },
+      provenance: { acquisition: 'upload', provider: 'admin-upload' },
+      rights: { status: 'UNKNOWN', source: 'unrecorded' },
+      storage: { objectKey: 'k', mirrored: true, reusedLocalFile: false },
+    }));
+    const service = new CandidateMediaEnrichmentService(
+      {
+        discover: jest.fn(),
+        isAvailable: () => false,
+        hasFallback: () => false,
+      } as never,
+      { ingestRemote: jest.fn() } as never,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      { isAvailable: () => false } as never,
+      { ingestBytes } as never,
+      songPreviews as never,
+      trimmer as never,
+    );
+    return { service, songPreviews };
+  };
+  const slot = (): CandidateMediaSlot => ({
+    slotKey: 'song-audio',
+    purpose: 'gameplay',
+    required: true,
+    status: 'planned',
+  });
+
+  it('cuts the clip from the catalog track without searching', async () => {
+    const { service, songPreviews } = build();
+    const outcome = await service.enrich({
+      mechanicKey: 'first-note',
+      scopeKey: 'saudi-music',
+      authoring: parse([picked()])[0].authoring,
+      mediaPlan: [slot()],
+    });
+    expect(songPreviews.searchSongs).not.toHaveBeenCalled();
+    expect(songPreviews.fetchPreviewBytes).toHaveBeenCalledWith(PREVIEW(101));
+    expect(outcome.resolved).toEqual(['song-audio']);
+  });
+
+  it('never takes a search result whose title is another song', async () => {
+    const { service, songPreviews } = build([
+      {
+        trackName: 'Ya Msafer Wahdak',
+        artistName: 'Mohammad Abdu',
+        previewUrl: PREVIEW(9),
+        trackViewUrl: 'https://music.apple.com/sa/song/9',
+        releaseYear: 2020,
+      },
+    ]);
+    const outcome = await service.enrich({
+      mechanicKey: 'first-note',
+      scopeKey: 'iraqi-music',
+      authoring: {
+        audioIntent: {
+          slotKey: 'song-audio',
+          subject: 'Al Amaken - Mohammed Abdu',
+          cue: 'the opening',
+          sourceContext: 'official',
+          songPreview: true,
+          openingClipSeconds: 15,
+          minReleaseYear: 2015,
+        },
+      },
+      mediaPlan: [slot()],
+    });
+    expect(songPreviews.fetchPreviewBytes).not.toHaveBeenCalled();
+    expect(
+      (outcome.set.mediaPlan as CandidateMediaSlot[])[0].failureReason,
+    ).toBe('AUDIO_NOT_FOUND');
+  });
+});

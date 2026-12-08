@@ -29,6 +29,10 @@ const MAX_LIMIT = 10;
 const NOT_THE_ORIGINAL =
   /\b(remix|mix|live|cover|karaoke|instrumental|acoustic|sped up|slowed|reverb|8d|tribute|edit)\b|ريمكس|مباشر|حفلة|حفل|كاريوكي|موسيقى فقط|توزيع جديد/i;
 
+/** Session albums («جلسات»): the store's Gulf catalogue is full of them. */
+const SESSION_TAKE =
+  /\b(jalsat|jalsa|jalsah|jalset|galasah|galsat)\b|جلسة|جلسات/i;
+
 export interface SongPreviewQuery {
   /** What to search for: the song and its artist, e.g. "Al Amaken Mohammed Abdu". */
   term: string;
@@ -45,6 +49,13 @@ export interface SongPreview {
   previewUrl: string;
   trackViewUrl: string;
   releaseYear?: number;
+}
+
+/** One song of an artist's store catalogue, with the ids that pin it. */
+export interface ArtistSong extends SongPreview {
+  trackId: number;
+  artistId: number;
+  trackSeconds?: number;
 }
 
 export interface SongPreviewOptions {
@@ -133,6 +144,73 @@ export class ItunesSongPreviewDiscoveryProvider {
         previewUrl,
         trackViewUrl: str('trackViewUrl') || previewUrl,
         ...(Number.isFinite(year) ? { releaseYear: year } : {}),
+      });
+      if (songs.length >= limit) break;
+    }
+    return songs;
+  }
+
+  /**
+   * An artist's songs as the store ranks them, kept only when the store
+   * credits them to that artist id (a search by name also returns duets,
+   * namesakes and tributes). Originals with a preview only, one per title.
+   */
+  async listArtistSongs(
+    artist: { artistId: number; name: string },
+    options: { country?: string; limit?: number } = {},
+  ): Promise<ArtistSong[]> {
+    const url = new URL(SEARCH_URL);
+    url.searchParams.set('term', artist.name);
+    url.searchParams.set('media', 'music');
+    url.searchParams.set('entity', 'song');
+    url.searchParams.set('attribute', 'artistTerm');
+    url.searchParams.set('country', options.country ?? 'sa');
+    url.searchParams.set('limit', '50');
+    const response = await this.request(url.toString(), SEARCH_TIMEOUT_MS);
+    if (!response.ok) {
+      throw new Error(`iTunes artist search HTTP ${response.status}`);
+    }
+    const data = (await response.json()) as {
+      results?: Array<Record<string, unknown>>;
+    };
+    const limit = Math.max(options.limit ?? 25, 1);
+    const seen = new Set<string>();
+    const songs: ArtistSong[] = [];
+    for (const row of data.results ?? []) {
+      if (row.artistId !== artist.artistId) continue;
+      const str = (key: string) =>
+        typeof row[key] === 'string' ? (row[key] as string).trim() : '';
+      const trackId = row.trackId;
+      const previewUrl = str('previewUrl');
+      const trackName = str('trackName');
+      const artistName = str('artistName');
+      const collectionName = str('collectionName') || undefined;
+      if (typeof trackId !== 'number' || !Number.isInteger(trackId)) continue;
+      if (!trackName || !artistName || !isItunesPreviewUrl(previewUrl))
+        continue;
+      if (!isOriginalVersion(trackName, collectionName)) continue;
+      // A جلسة is a session take of a song, not its studio recording.
+      if (SESSION_TAKE.test(`${trackName} ${collectionName ?? ''}`)) continue;
+      const key = trackName
+        .toLowerCase()
+        .replace(/\([^)]*\)|\[[^\]]*\]/g, '')
+        .replace(/[^\p{L}\p{N}]+/gu, '');
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      const year = Number.parseInt(str('releaseDate').slice(0, 4), 10);
+      const millis = row.trackTimeMillis;
+      songs.push({
+        trackId,
+        artistId: artist.artistId,
+        trackName,
+        artistName,
+        ...(collectionName ? { collectionName } : {}),
+        previewUrl,
+        trackViewUrl: str('trackViewUrl') || previewUrl,
+        ...(Number.isFinite(year) ? { releaseYear: year } : {}),
+        ...(typeof millis === 'number' && millis > 0
+          ? { trackSeconds: Math.round(millis / 1000) }
+          : {}),
       });
       if (songs.length >= limit) break;
     }

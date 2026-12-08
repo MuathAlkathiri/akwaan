@@ -2218,8 +2218,28 @@ export class DeterministicScreenService {
   private screenFirstNoteYear(
     authoring: Record<string, unknown> | null | undefined,
   ): ScreenFinding[] {
-    const year = (authoring as { releaseYear?: unknown } | null | undefined)
-      ?.releaseYear;
+    const record = (authoring ?? {}) as {
+      releaseYear?: unknown;
+      releaseYearFloor?: unknown;
+      songCatalogMiss?: unknown;
+    };
+    if (typeof record.songCatalogMiss === 'string') {
+      return [
+        blocking(
+          'FIRST_NOTE_SONG_NOT_IN_CATALOG',
+          `song id "${record.songCatalogMiss}" is not in the batch's song catalog`,
+        ),
+      ];
+    }
+    const year = record.releaseYear;
+    // A catalog song carries its tier's floor; null is the classic tier.
+    const floor =
+      record.releaseYearFloor === null
+        ? null
+        : typeof record.releaseYearFloor === 'number'
+          ? record.releaseYearFloor
+          : FIRST_NOTE_MIN_RELEASE_YEAR;
+    if (floor === null) return [];
     if (typeof year !== 'number' || !Number.isInteger(year)) {
       return [
         blocking(
@@ -2228,11 +2248,11 @@ export class DeterministicScreenService {
         ),
       ];
     }
-    return year < FIRST_NOTE_MIN_RELEASE_YEAR
+    return year < floor
       ? [
           blocking(
             'FIRST_NOTE_SONG_TOO_OLD',
-            `released ${year}; من أول نغمة takes songs from ${FIRST_NOTE_MIN_RELEASE_YEAR} on`,
+            `released ${year}; this tier takes songs from ${floor} on`,
           ),
         ]
       : [];

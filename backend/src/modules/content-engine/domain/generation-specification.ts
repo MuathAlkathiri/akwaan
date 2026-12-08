@@ -105,7 +105,7 @@ export const PROMPT_VERSIONS: Record<GeneratorAnswerMode, string> = {
 const MECHANIC_PROMPT_VERSIONS: Partial<Record<GeneratorMechanicKey, string>> =
   {
     bomb: 'bomb-v5',
-    'first-note': 'first-note-v2',
+    'first-note': 'first-note-v3',
     marhala: 'marhala-v6',
     'moving-xo': 'moving-xo-v3',
   };
