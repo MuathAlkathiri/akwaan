@@ -165,6 +165,12 @@ export interface CandidateAudioIntent {
    * the part is, and cuts it. `subject` names the song and its artist.
    */
   songPreview?: boolean;
+  /**
+   * من أول نغمة: the clip is the preview's opening this many seconds long (the
+   * auction ceiling), taken as it is. No part is located: the auction decides
+   * how much of it a team hears.
+   */
+  openingClipSeconds?: number;
 }
 
 export function audioIntentOf(
@@ -194,6 +200,11 @@ export function audioIntentOf(
       ? { fandomWiki: intent.fandomWiki.trim().toLowerCase() }
       : {}),
     ...(intent.songPreview === true ? { songPreview: true } : {}),
+    ...(typeof intent.openingClipSeconds === 'number' &&
+    Number.isFinite(intent.openingClipSeconds) &&
+    intent.openingClipSeconds > 0
+      ? { openingClipSeconds: intent.openingClipSeconds }
+      : {}),
   };
 }
 

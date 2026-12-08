@@ -4224,10 +4224,15 @@ export class ContentEngineReviewService {
         'combo',
         'moving-xo',
         'marhala',
+        'first-note',
       ].includes(job.mechanicKey)
     )
       reasons.push('تتطلب الميكانيكية مراجعة تفصيلية.');
-    if (job?.mechanicKey === 'bomb' || job?.mechanicKey === 'combo') {
+    if (
+      job?.mechanicKey === 'bomb' ||
+      job?.mechanicKey === 'combo' ||
+      job?.mechanicKey === 'first-note'
+    ) {
       const accepted = draft?.answerPayload as
         { mode?: string; acceptedAnswers?: unknown } | undefined;
       if (
@@ -4239,6 +4244,14 @@ export class ContentEngineReviewService {
         )
       )
         reasons.push('الإجابات المقبولة غير مكتملة.');
+    }
+    if (job?.mechanicKey === 'first-note') {
+      const clue = (
+        candidate.draft?.mechanicPayload as
+          { contextualClue?: { ar?: unknown } } | undefined
+      )?.contextualClue?.ar;
+      if (typeof clue !== 'string' || !clue.trim())
+        reasons.push('تلميح ما قبل المزاد ناقص.');
     }
     if (job?.mechanicKey === 'combo') {
       const stage = (

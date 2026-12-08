@@ -95,6 +95,9 @@ export interface MediaRequirementEntry {
   slots: readonly MediaSlotRequirement[];
 }
 
+/** من أول نغمة's one media slot: the song clip. */
+export const FIRST_NOTE_AUDIO_SLOT = 'song-audio';
+
 /** القنبلة's one media slot. */
 export const BOMB_IMAGE_SLOT = 'item-image';
 
@@ -153,16 +156,18 @@ export const MEDIA_REQUIREMENTS: readonly MediaRequirementEntry[] = [
     ],
   },
   {
-    // من أول نغمة: exactly one playable audio asset.
+    // من أول نغمة: exactly one playable audio asset. The engine fetches the
+    // song's store preview and keeps its opening (the auction ceiling); a
+    // reviewer can still upload one instead.
     mechanicKey: FIRST_NOTE_SLUG,
     slots: [
       {
-        slotKey: 'song-audio',
+        slotKey: FIRST_NOTE_AUDIO_SLOT,
         purpose: 'gameplay',
         required: true,
         mediaType: 'audio',
         targetPath: 'media',
-        acquisition: ['upload'],
+        acquisition: ['retrieve', 'upload'],
         aspectPolicy: 'native',
       },
     ],

@@ -39,11 +39,14 @@ import {
 } from '../domain/generation-specification';
 import {
   BOMB_SLUG,
+  FIRST_NOTE_MAX_BID_SECONDS,
+  FIRST_NOTE_SLUG,
   MARHALA_OPTION_COUNT,
   MARHALA_SLUG,
   MOVING_XO_SLUG,
 } from '../../world-content/domain/world-content.constants';
 import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
+import { FIRST_NOTE_AUDIO_SLOT } from '../domain/media-requirements';
 import {
   BOMB_IMAGE_KINDS,
   BombImageKind,
@@ -955,6 +958,111 @@ export const BOMB_TASK_GUIDANCE = [
   'Vary the subjects across the batch: do not return several items about the same person, club or place.',
   'An answer is still ONE short name whatever the angle: a club, a country, a city, a person. If the honest answer is a number, a date or a sentence, pick another angle.',
 ].join('\n');
+/** What a من أول نغمة pre-auction clue tells the table (roadmap §16.6). */
+export const FIRST_NOTE_CLUE_KINDS = [
+  'artist',
+  'year',
+  'album',
+  'era',
+  'other',
+] as const;
+export type FirstNoteClueKind = (typeof FIRST_NOTE_CLUE_KINDS)[number];
+/** The label a clue kind is shown under, above the clue itself. */
+export const FIRST_NOTE_CLUE_LABELS: Record<FirstNoteClueKind, string> = {
+  artist: 'الفنان',
+  year: 'سنة الإصدار',
+  album: 'الألبوم',
+  era: 'الحقبة',
+  other: 'التلميح',
+};
+/** The player-facing prompt every من أول نغمة item carries. */
+export const FIRST_NOTE_PROMPT_AR = 'وش اسم الأغنية؟';
+export const FIRST_NOTE_CANDIDATE_SCHEMA: Record<string, unknown> = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['candidates'],
+  properties: {
+    candidates: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: [
+          'concept',
+          'songTitle',
+          'songTitleAr',
+          'artist',
+          'artistAr',
+          'clueKind',
+          'contextualClue',
+          'acceptedAnswers',
+          'factualClaims',
+        ],
+        properties: {
+          concept: {
+            type: 'string',
+            description:
+              'Why this song belongs in this Scope and why a follower of it knows it within a few seconds of hearing it.',
+          },
+          songTitle: {
+            type: 'string',
+            description:
+              'The song title as a music store lists it, in Latin script (transliterated for an Arabic song: "Al Amaken"). Used to find the official recording.',
+          },
+          songTitleAr: {
+            type: 'string',
+            description:
+              'The song title in Arabic script as fans write it. For a song known only by an English title, the English title again.',
+          },
+          artist: {
+            type: 'string',
+            description:
+              'The performing artist as a music store lists them, in Latin script ("Mohammed Abdu").',
+          },
+          artistAr: {
+            type: 'string',
+            description: 'The performing artist in Arabic script.',
+          },
+          clueKind: {
+            type: 'string',
+            enum: [...FIRST_NOTE_CLUE_KINDS],
+            description:
+              'What the pre-auction clue tells: artist, year (release year), album, era (decade or period), or other.',
+          },
+          contextualClue: {
+            type: 'string',
+            description:
+              'The one Arabic clue shown before bidding ("محمد عبده", "2004", "التسعينات"). Short. It must give enough context to bid on and must NOT contain the title or any word of it, nor make the title derivable without hearing the song.',
+          },
+          acceptedAnswers: {
+            type: 'array',
+            minItems: 1,
+            maxItems: 10,
+            items: { type: 'string' },
+            description:
+              'The song title, graded by text match. First the title as fans write it in Arabic, then genuinely different forms a correct player would type: a well-known short form, the English title for a song known by it. Never the artist. Do not list variants that differ only in أ/إ/آ, ة/ه, ى/ي, diacritics, punctuation, case or a leading ال — grading folds those.',
+          },
+          factualClaims: {
+            type: 'array',
+            items: { type: 'string' },
+            description:
+              'The claims the item rests on: who performs the song, and the fact the clue states.',
+          },
+        },
+      },
+    },
+  },
+};
+export const FIRST_NOTE_TASK_GUIDANCE = [
+  '## FIRST NOTE TASK',
+  `من أول نغمة is an auction. Both teams see one clue, then bid on how few seconds of the song they need to name it (${FIRST_NOTE_MAX_BID_SECONDS} at most). The winner hears exactly that many seconds and types the title.`,
+  'Each item is ONE real, released song. You write no question: you choose the song, its clue and its accepted answers. The engine fetches the official recording and cuts the clip itself.',
+  'Choose songs people in this Scope recognise from their sound within seconds: hits, anthems, songs every wedding and car radio played. An album track only a specialist knows is wrong for this mechanic, however good the song is.',
+  "Name the ORIGINAL studio recording by its performing artist. Never a cover, remix, live version or a song known mainly through someone else's version.",
+  'Vary the clue across the batch: artist, release year, album, era. Not every item the artist. The clue is what makes bidding a judgement call, so it must narrow the field without naming the song: never a word of the title, never a lyric, never a clue that only fits one song.',
+  'Vary the songs too: no two items by the same artist in one batch unless the Scope is about one artist, and spread the eras.',
+  'The answer is the song title, typed. If the song is known by two genuinely different titles, list both. If people would not agree on how to write its title, choose another song.',
+].join('\n');
 /** Steps a slider may fall back to, roundest first. */
 const CLOSEST_ROUND_STEPS = [
   1000, 500, 250, 200, 100, 50, 25, 20, 10, 5, 2, 1,
@@ -1516,7 +1624,10 @@ export function composeGenerationPrompt(
       : answerMode === 'match'
         ? // Match mechanics have separate authoring difficulty contracts.
           resolveRequestedDifficulty(
-            context.mechanicKey === BOMB_SLUG ? BOMB_SLUG : 'combo',
+            context.mechanicKey === BOMB_SLUG ||
+              context.mechanicKey === FIRST_NOTE_SLUG
+              ? context.mechanicKey
+              : 'combo',
             options?.difficulty,
           )
         : answerMode === 'odd_piece'
@@ -1588,7 +1699,9 @@ export function composeGenerationPrompt(
       : answerMode === 'match'
         ? context.mechanicKey === BOMB_SLUG
           ? BOMB_TASK_GUIDANCE
-          : COMBO_TASK_GUIDANCE
+          : context.mechanicKey === FIRST_NOTE_SLUG
+            ? FIRST_NOTE_TASK_GUIDANCE
+            : COMBO_TASK_GUIDANCE
         : answerMode === 'odd_piece'
           ? [
               ODD_PIECE_TASK_GUIDANCE,
@@ -1628,6 +1741,7 @@ export function composeGenerationPrompt(
     // its library key at authoring time.
     ...(answerMode === 'match' &&
     context.mechanicKey !== BOMB_SLUG &&
+    context.mechanicKey !== FIRST_NOTE_SLUG &&
     context.mechanicKey !== MARHALA_SLUG &&
     context.mechanicKey !== MOVING_XO_SLUG &&
     formatAnswerLibrary(options?.answerLibrary)
@@ -2147,7 +2261,9 @@ export class CandidateGeneratorService {
         : answerMode === 'match'
           ? input.context.mechanicKey === BOMB_SLUG
             ? BOMB_CANDIDATE_SCHEMA
-            : COMBO_CANDIDATE_SCHEMA
+            : input.context.mechanicKey === FIRST_NOTE_SLUG
+              ? FIRST_NOTE_CANDIDATE_SCHEMA
+              : COMBO_CANDIDATE_SCHEMA
           : answerMode === 'odd_piece'
             ? ODD_PIECE_CANDIDATE_SCHEMA
             : input.context.mechanicKey === MOVING_XO_SLUG
@@ -2889,6 +3005,123 @@ export class CandidateGeneratorService {
       },
     };
   }
+  /**
+   * من أول نغمة: one song. The prompt is fixed — the player always names the
+   * song — so the model's work is the song, its clue and its answers. The clip
+   * is the opening of the song's store preview, cut to the auction ceiling by
+   * the media stage; the auction decides how much of it is heard.
+   */
+  private parseFirstNote(item: unknown): ParsedCandidate {
+    const value = item as {
+      concept?: unknown;
+      songTitle?: unknown;
+      songTitleAr?: unknown;
+      artist?: unknown;
+      artistAr?: unknown;
+      clueKind?: unknown;
+      contextualClue?: unknown;
+      acceptedAnswers?: unknown;
+      factualClaims?: unknown;
+    };
+    const factualClaims = Array.isArray(value.factualClaims)
+      ? value.factualClaims.filter(
+          (claim): claim is string =>
+            typeof claim === 'string' && Boolean(claim.trim()),
+        )
+      : [];
+    if (!factualClaims.length) {
+      throw new CandidateParseError(
+        'CANDIDATE_FACTUAL_CLAIMS_REQUIRED',
+        'every candidate must state its answer-critical claim',
+      );
+    }
+    const songTitle = text(value.songTitle);
+    const artist = text(value.artist);
+    if (!songTitle || !artist) {
+      throw new CandidateParseError(
+        'FIRST_NOTE_SONG_REQUIRED',
+        'every من أول نغمة candidate must name its song and artist',
+      );
+    }
+    const clue = text(value.contextualClue);
+    if (!clue) {
+      throw new CandidateParseError(
+        'FIRST_NOTE_CLUE_REQUIRED',
+        'every من أول نغمة candidate needs its pre-auction clue',
+      );
+    }
+    const seen = new Set<string>();
+    const acceptedAnswers: string[] = [];
+    for (const raw of Array.isArray(value.acceptedAnswers)
+      ? value.acceptedAnswers
+      : []) {
+      const answer = text(raw);
+      if (!answer) continue;
+      const key = normalizeAnswer(answer);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      acceptedAnswers.push(answer);
+    }
+    if (
+      !acceptedAnswers.length ||
+      acceptedAnswers.length > COMBO_MAX_ACCEPTED_ANSWERS
+    ) {
+      throw new CandidateParseError(
+        'FIRST_NOTE_ACCEPTED_ANSWERS_INVALID',
+        `acceptedAnswers must hold 1 to ${COMBO_MAX_ACCEPTED_ANSWERS} distinct non-empty answers`,
+      );
+    }
+    // The clue is shown before anyone has heard a note: a clue holding the
+    // title is the answer handed out for free.
+    const clueKey = normalizeAnswer(clue);
+    if (
+      acceptedAnswers.some((answer) => {
+        const key = normalizeAnswer(answer);
+        return Boolean(key) && clueKey.includes(key);
+      })
+    ) {
+      throw new CandidateParseError(
+        'FIRST_NOTE_CLUE_REVEALS_TITLE',
+        'the pre-auction clue must not contain the song title',
+      );
+    }
+    const clueKind = (FIRST_NOTE_CLUE_KINDS as readonly string[]).includes(
+      text(value.clueKind) ?? '',
+    )
+      ? (text(value.clueKind) as FirstNoteClueKind)
+      : 'other';
+    const songTitleAr = text(value.songTitleAr);
+    const artistAr = text(value.artistAr);
+    const audioIntent: CandidateAudioIntent = {
+      slotKey: FIRST_NOTE_AUDIO_SLOT,
+      subject: `${songTitle} - ${artist}`,
+      ...(songTitleAr || artistAr
+        ? {
+            subjectAr: `${songTitleAr ?? songTitle} - ${artistAr ?? artist}`,
+          }
+        : {}),
+      cue: 'the opening of the official studio recording',
+      sourceContext: `official studio recording by ${artist}`,
+      songPreview: true,
+      openingClipSeconds: FIRST_NOTE_MAX_BID_SECONDS,
+    };
+    return {
+      factualClaims,
+      draft: {
+        prompt: { ar: FIRST_NOTE_PROMPT_AR },
+        answerPayload: { mode: 'match', acceptedAnswers },
+        mechanicPayload: {
+          variant: 'first-note',
+          contextualClue: { ar: clue },
+          clueLabel: { ar: FIRST_NOTE_CLUE_LABELS[clueKind] },
+        },
+      },
+      authoring: {
+        ...(text(value.concept) ? { concept: text(value.concept) } : {}),
+        audioIntent,
+      },
+    };
+  }
   private parseOddPiece(item: unknown): ParsedCandidate {
     const value = item as Record<string, unknown>;
     const text = (raw: unknown): string =>
@@ -3583,7 +3816,9 @@ export class CandidateGeneratorService {
       const parseOne =
         options?.mechanicKey === BOMB_SLUG
           ? (item: unknown) => this.parseBomb(item)
-          : (item: unknown) => this.parseCombo(item);
+          : options?.mechanicKey === FIRST_NOTE_SLUG
+            ? (item: unknown) => this.parseFirstNote(item)
+            : (item: unknown) => this.parseCombo(item);
       return orderedCandidates.map((item, ordinal) =>
         composedOrdinals?.has(ordinal) ? discarded(item, ordinal) : parseOne(item),
       );

@@ -68,6 +68,10 @@ export const MECHANIC_ANSWER_MODES = {
   'top-5': 'top_5',
   // القطعة الدخيلة V2: single modified car photograph + hotspot polygon.
   'odd-piece': 'odd_piece',
+  // من أول نغمة: one song, typed and graded by text match, heard through an
+  // auction over how few seconds of it a team needs. The model names the song
+  // and its pre-auction clue; the engine fetches the clip.
+  'first-note': 'match',
 } as const;
 
 export type GeneratorMechanicKey = keyof typeof MECHANIC_ANSWER_MODES;
@@ -101,6 +105,7 @@ export const PROMPT_VERSIONS: Record<GeneratorAnswerMode, string> = {
 const MECHANIC_PROMPT_VERSIONS: Partial<Record<GeneratorMechanicKey, string>> =
   {
     bomb: 'bomb-v5',
+    'first-note': 'first-note-v1',
     marhala: 'marhala-v6',
     'moving-xo': 'moving-xo-v3',
   };
