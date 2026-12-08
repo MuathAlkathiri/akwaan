@@ -307,6 +307,48 @@ associations are deterministic and safe for flagship material.
         }
       ],
       "capacity": 80
+    },
+    {
+      "familyKey": "song-opening",
+      "name": "من أول نغمة",
+      "description": "شيلة مشهورة يعرفها المتابع من أول ثواني منها (غريب آل مخلص، فهد بن فصلا، بدر العزي، نادر الشراري، شبل الدواسر وغيرهم من المنشدين المعروفين). المحرك يجيب المقطع من أول المعاينة الرسمية للأغنية (أقصاه 15 ثانية)، والمزاد يحدد كم ثانية تنسمع. قبل المزاد يظهر تلميح واحد بس (الفنان أو سنة الإصدار أو الألبوم أو الحقبة) وما يكشف اسم الأغنية. التسجيل الأصلي فقط؛ لا ريمكس ولا كوفر ولا لايف.",
+      "playerSolve": "اسمع أقل عدد ثواني تقدر تعرف منها الأغنية، وزايد على قد ثقتك.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "first-note": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "artist-clue",
+          "name": "تلميح: الفنان",
+          "brief": "التلميح اسم الفنان، والأغنية من أشهر أغانيه"
+        },
+        {
+          "key": "year-clue",
+          "name": "تلميح: سنة الإصدار",
+          "brief": "التلميح سنة نزول الأغنية"
+        },
+        {
+          "key": "era-clue",
+          "name": "تلميح: الحقبة",
+          "brief": "التلميح العقد أو الفترة (الثمانينات، بداية الألفين)"
+        },
+        {
+          "key": "album-clue",
+          "name": "تلميح: الألبوم",
+          "brief": "التلميح اسم الألبوم إذا كان معروف وما فيه اسم الأغنية"
+        }
+      ],
+      "capacity": 100
     }
   ]
 }
