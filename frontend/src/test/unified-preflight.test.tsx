@@ -327,7 +327,7 @@ describe("challenge preflight", () => {
     expect(mocks.resync).toHaveBeenCalled();
   });
 
-  it("opens the join QR on demand and shows each team by its own name", async () => {
+  it("keeps the join QR open while players are missing, and lets the host fold it", async () => {
     renderRouter(match({ stage: "preflight", preflight: preflight() }));
     // The names the host gave the teams, never the defaults.
     expect(
@@ -339,9 +339,8 @@ describe("challenge preflight", () => {
     expect(screen.getByTestId("preflight-band")).not.toHaveTextContent(
       "الفريق الأول",
     );
+    // Nobody is ready yet, so the QR is already showing in the teams card.
     const join = screen.getByRole("button", { name: "انضمام" });
-    expect(join).toHaveAttribute("aria-expanded", "false");
-    fireEvent.click(join);
     expect(join).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByTestId("preflight-join-qr")).toHaveAttribute(
       "data-join-code",
@@ -350,11 +349,27 @@ describe("challenge preflight", () => {
     expect(screen.getByTestId("preflight-join-code")).toHaveTextContent(
       "ABC123",
     );
-    expect(
-      screen.getByRole("button", { name: "نسخ الرابط" }),
-    ).toBeInTheDocument();
+    // It folds into the card, never over the page.
+    expect(screen.queryByRole("dialog")).toBeNull();
     fireEvent.click(join);
+    expect(join).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByTestId("preflight-join-qr")).toBeNull();
+    fireEvent.click(join);
+    expect(screen.getByTestId("preflight-join-qr")).toBeInTheDocument();
+  });
+
+  it("folds the join QR away once everyone is ready", () => {
+    renderRouter(
+      match({
+        stage: "preflight",
+        preflight: preflight({ readyToLaunch: true }),
+      }),
+    );
+    const join = screen.getByRole("button", { name: "انضمام" });
+    expect(join).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByTestId("preflight-join-qr")).toBeNull();
+    fireEvent.click(join);
+    expect(screen.getByTestId("preflight-join-qr")).toBeInTheDocument();
   });
 
   it("opens a team side panel listing players, captain, readiness and host-start note", () => {
@@ -719,6 +734,29 @@ describe("challenge preflight", () => {
     );
     expect(screen.queryByTestId("explainer-closed")).toBeNull();
     expect(screen.getByTestId("preflight-start")).toBeEnabled();
+  });
+
+  it("tells «اقرأ خصمك» in pictures with short captions, the full rules spoken", () => {
+    renderRouter(
+      match({
+        stage: "preflight",
+        preflight: { ...readyPreflight(), challengeKey: "read-your-opponent" },
+      }),
+    );
+    const card = screen.getByTestId("challenge-card");
+    expect(card).toHaveAttribute("data-motion", "on");
+    const tiles = screen.getAllByTestId("challenge-card-tile");
+    expect(tiles).toHaveLength(3);
+    expect(tiles[0]!.querySelector("svg")).not.toBeNull();
+    expect(tiles[0]).toHaveTextContent("هم يجاوبون، وأنتم تقرونهم");
+    expect(tiles[2]).toHaveTextContent("قريتوهم صح؟ نقطة لكم");
+    // No «انتبهوا» line on screen; a screen reader still hears every rule.
+    expect(screen.queryByTestId("challenge-card-heads")).toBeNull();
+    expect(screen.getByTestId("challenge-card-rules")).toHaveTextContent(
+      "شكّيتوا فيهم وطلعوا عارفين؟ هم بعد ياخذون نقطة.",
+    );
+    // Without a motion preference to read (as in tests) nothing is lifted.
+    expect(tiles.some((tile) => tile.dataset.active)).toBe(false);
   });
 
   it("shows the same card on a repeated encounter", () => {

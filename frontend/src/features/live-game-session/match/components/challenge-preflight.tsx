@@ -1,19 +1,10 @@
 "use client";
 
-import {
-  ArrowRight,
-  Check,
-  ChevronUp,
-  Copy,
-  Crown,
-  QrCode,
-  X,
-} from "lucide-react";
+import { ArrowRight, ChevronDown, Crown, QrCode, X } from "lucide-react";
 import { useContext, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { ScannableQr } from "@/components/akwaan/scannable-qr";
 import { getMediaUrl } from "@/lib/api/media-url";
-import { STATE_ACTION } from "@/components/akwaan/state-card";
 import { STICKER } from "@/components/akwaan/sticker";
 import { teamIdentity, TEAM_SLOT_ORDER } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
@@ -55,8 +46,12 @@ export function ChallengePreflight({
   const canChangeCaptain = useContext(CaptainControlContext);
   const [captainPending, setCaptainPending] = useState(false);
   const match = snapshot?.match;
-  const [qr, setQr] = useState(false);
-  const [copied, setCopied] = useState(false);
+  // The join QR opens on its own while a team is still missing players and
+  // folds away once everyone is ready; the host can open or close it any time,
+  // and that choice holds until the room's readiness changes again.
+  const [qrChoice, setQrChoice] = useState<boolean | null>(null);
+  useEffect(() => setQrChoice(null), [preflight.readyToLaunch]);
+  const qr = Boolean(preflight.join) && (qrChoice ?? !preflight.readyToLaunch);
   const [openTeamId, setOpenTeamId] = useState<string | null>(null);
 
   const starting = preflight.teams.findIndex(
@@ -72,15 +67,6 @@ export function ChallengePreflight({
     openTeamIndex >= 0 ? preflight.teams[openTeamIndex] : undefined;
 
   useEffect(() => {
-    if (!qr) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setQr(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [qr]);
-
-  useEffect(() => {
     if (!openTeamId) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpenTeamId(null);
@@ -93,18 +79,6 @@ export function ChallengePreflight({
     preflight.join && typeof window !== "undefined"
       ? new URL(preflight.join.joinPath, window.location.origin).href
       : preflight.join?.joinPath;
-
-  const copyJoinLink = async () => {
-    if (!joinUrl) return;
-    try {
-      await navigator.clipboard?.writeText(joinUrl);
-      setCopied(true);
-      toast.success("تم نسخ الرابط");
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      /* The room code stays visible if clipboard access is blocked. */
-    }
-  };
 
   const chooseCaptain = async (teamId: string, participantId: string | null) => {
     if (!snapshot || captainPending) return;
@@ -197,25 +171,27 @@ export function ChallengePreflight({
           who starts on the other. */}
       <header
         data-testid="preflight-band"
-        className="relative min-h-[132px] flex-none overflow-hidden rounded-[22px] border-[3px] border-brand-navy bg-brand-navy text-white shadow-[6px_7px_0_hsl(var(--brand-gold))] sm:h-[150px] md:h-[116px] md:min-h-0"
+        className="relative min-h-[112px] flex-none overflow-hidden rounded-[22px] border-[3px] border-brand-navy bg-brand-navy text-white shadow-[6px_7px_0_hsl(var(--brand-gold))] sm:h-[120px] md:h-[100px] md:min-h-0"
       >
         {bannerUrl && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={bannerUrl}
             alt=""
-            className="absolute inset-y-0 right-0 h-full w-3/5 object-cover"
+            className="absolute inset-0 size-full object-cover"
           />
         )}
         <span
           aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(90deg,hsl(var(--brand-navy))_0%,hsl(var(--brand-navy))_42%,hsl(var(--brand-navy)/0.55)_68%,hsl(var(--brand-navy)/0.1)_100%)]"
+          // The name reads on the right over solid navy; the World's picture
+          // opens out toward the left.
+          className="absolute inset-0 bg-[linear-gradient(270deg,hsl(var(--brand-navy))_0%,hsl(var(--brand-navy))_28%,hsl(var(--brand-navy)/0.7)_45%,hsl(var(--brand-navy)/0.12)_75%,transparent_100%)]"
         />
-        <div className="relative flex min-h-[132px] flex-col items-end justify-center gap-2.5 px-5 py-4 text-end sm:absolute sm:inset-0 sm:px-8 sm:py-0 md:min-h-0 md:gap-2">
+        <div className="relative flex min-h-[112px] flex-col items-start justify-center gap-2.5 px-5 py-4 text-start sm:absolute sm:inset-0 sm:px-8 sm:py-0 md:min-h-0 md:gap-2">
           <h1 className="font-display text-display font-black leading-tight">
             {preflight.challengeName}
           </h1>
-          <div className="flex flex-wrap justify-end gap-2">
+          <div className="flex flex-wrap gap-2">
             {preflight.worldName && (
               <span className="inline-flex min-h-[30px] items-center whitespace-nowrap rounded-full border border-white/30 bg-white/10 px-3 text-small font-bold">
                 {preflight.worldName}
@@ -239,149 +215,180 @@ export function ChallengePreflight({
         </div>
       </header>
 
-      <ChallengeCard
-        challengeKey={preflight.challengeKey}
-        {...(preflight.description
-          ? { description: preflight.description }
-          : {})}
-      />
+      {/* How to play beside the teams and the join QR; on a phone the teams
+          come first, since the host holds the phone up for the others. */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_300px] md:gap-5">
+        <ChallengeCard
+          challengeKey={preflight.challengeKey}
+          {...(preflight.description
+            ? { description: preflight.description }
+            : {})}
+        />
 
-      {/* The teams, side by side: who has joined and who is still missing. */}
-      <div
-        data-testid="preflight-bottom-bar"
-        className="grid grid-cols-1 gap-3 sm:grid-cols-2"
-      >
-        {preflight.teams.map((team, i) => {
-          const players = resolvePlayers(team);
-          const slots = Math.max(
-            team.maximum ?? team.minimum,
-            players.length,
-            1,
-          );
-          const readyCount = players.filter((player) => player.ready).length;
-          const captain = players.find((player) => player.isCaptain);
-          const missing = Math.max(
-            0,
-            Math.max(team.minimum, players.length) - readyCount,
-          );
-          return (
-            <button
-              type="button"
-              key={team.teamId}
-              aria-label={`تفاصيل ${team.teamName}`}
-              aria-expanded={openTeamId === team.teamId}
-              data-testid={`preflight-team-status-${team.teamId}`}
-              onClick={() =>
-                setOpenTeamId((current) =>
-                  current === team.teamId ? null : team.teamId,
-                )
-              }
-              className={cn(
-                STICKER.small,
-                "flex min-h-[60px] min-w-0 items-center gap-3 rounded-[18px] bg-white px-4 text-brand-navy transition-transform hover:-translate-y-0.5",
-              )}
-            >
-              <i
-                aria-hidden
+        <section
+          aria-labelledby="preflight-teams-title"
+          data-testid="preflight-bottom-bar"
+          className={cn(
+            STICKER.base,
+            "flex flex-col gap-3 rounded-[22px] bg-brand-paper px-4 py-4 text-brand-navy max-md:order-first",
+          )}
+        >
+          <h2
+            id="preflight-teams-title"
+            className="font-display text-body font-extrabold"
+          >
+            الفرق
+          </h2>
+          {preflight.teams.map((team, i) => {
+            const players = resolvePlayers(team);
+            const slots = Math.max(
+              team.maximum ?? team.minimum,
+              players.length,
+              1,
+            );
+            const readyCount = players.filter((player) => player.ready).length;
+            const captain = players.find((player) => player.isCaptain);
+            const missing = Math.max(
+              0,
+              Math.max(team.minimum, players.length) - readyCount,
+            );
+            return (
+              <button
+                type="button"
+                key={team.teamId}
+                aria-label={`تفاصيل ${team.teamName}`}
+                aria-expanded={openTeamId === team.teamId}
+                data-testid={`preflight-team-status-${team.teamId}`}
+                onClick={() =>
+                  setOpenTeamId((current) =>
+                    current === team.teamId ? null : team.teamId,
+                  )
+                }
                 className={cn(
-                  "size-3.5 shrink-0 rounded-full border-2 border-brand-navy",
-                  teamIdentity(TEAM_SLOT_ORDER[i % TEAM_SLOT_ORDER.length]).dot,
+                  "flex min-h-[58px] min-w-0 items-center gap-2.5 rounded-2xl border-[2.5px] border-brand-navy px-3 py-2 text-brand-navy transition-transform hover:-translate-y-0.5",
+                  i % 2 === 0
+                    ? "bg-[hsl(var(--team-1-base)/0.08)] shadow-[3px_4px_0_hsl(var(--team-1-base))]"
+                    : "bg-[hsl(var(--team-2-base)/0.08)] shadow-[3px_4px_0_hsl(var(--team-2-base))]",
                 )}
-              />
-              <span className="flex min-w-0 flex-1 flex-col items-start">
-                <span className="w-full truncate text-start font-display text-body font-extrabold">
-                  {team.teamName}
-                </span>
-                {/* Who decides for the team. Changed from the team's panel. */}
-                <span
-                  data-testid={`preflight-team-captain-${team.teamId}`}
-                  className="inline-flex max-w-full items-center gap-1 text-small font-bold text-brand-slate"
-                >
-                  <Crown
-                    className="size-3.5 shrink-0 fill-brand-gold text-brand-navy"
-                    aria-hidden
-                  />
-                  <span className="truncate">
-                    {captain ? <bdi>{captain.displayName}</bdi> : "بالتناوب"}
+              >
+                <i
+                  aria-hidden
+                  className={cn(
+                    "size-3.5 shrink-0 rounded-full border-2 border-brand-navy",
+                    teamIdentity(TEAM_SLOT_ORDER[i % TEAM_SLOT_ORDER.length])
+                      .dot,
+                  )}
+                />
+                <span className="flex min-w-0 flex-1 flex-col items-start">
+                  <span className="w-full truncate text-start font-display text-body font-extrabold">
+                    {team.teamName}
+                  </span>
+                  {/* Who decides for the team. Changed from the team's panel. */}
+                  <span
+                    data-testid={`preflight-team-captain-${team.teamId}`}
+                    className="inline-flex max-w-full items-center gap-1 text-small font-bold text-brand-slate"
+                  >
+                    <Crown
+                      className="size-3.5 shrink-0 fill-brand-gold text-brand-navy"
+                      aria-hidden
+                    />
+                    <span className="truncate">
+                      {captain ? <bdi>{captain.displayName}</bdi> : "بالتناوب"}
+                    </span>
                   </span>
                 </span>
-              </span>
-              <span aria-hidden className="inline-flex max-[420px]:hidden">
-                {Array.from({ length: slots }).map((_, slot) => (
+                <span className="flex shrink-0 flex-col items-end gap-1">
+                  {preflight.requiresPhones && (
+                    <bdi
+                      dir="ltr"
+                      className="akwaan-numeral whitespace-nowrap text-small font-bold"
+                    >
+                      {team.connectedCount} / {slots}
+                    </bdi>
+                  )}
                   <span
-                    key={slot}
                     className={cn(
-                      "size-7 shrink-0 rounded-full border-2 border-brand-navy",
-                      slot > 0 && "-ms-2",
-                      slot < team.connectedCount
-                        ? "bg-[#E3DAF6]"
-                        : "border-dashed border-brand-dash bg-white",
+                      "inline-flex min-h-[24px] items-center whitespace-nowrap rounded-full border-2 border-brand-navy px-2 text-small font-bold",
+                      team.ready ? "bg-brand-mint" : "bg-brand-gold",
                     )}
-                  />
-                ))}
-              </span>
-              <bdi
-                dir="ltr"
-                className="akwaan-numeral shrink-0 whitespace-nowrap text-small font-bold"
-              >
-                {team.connectedCount} / {slots}
-              </bdi>
-              <span
-                className={cn(
-                  "inline-flex min-h-[28px] shrink-0 items-center whitespace-nowrap rounded-full border-2 border-brand-navy px-2.5 text-small font-bold",
-                  team.ready ? "bg-brand-mint" : "bg-brand-gold",
-                )}
-              >
-                {team.ready ? (
-                  "الكل جاهز"
-                ) : missing === 1 ? (
-                  "باقي لاعب واحد"
-                ) : missing === 2 ? (
-                  "باقي لاعبين"
-                ) : missing > 2 ? (
-                  <>
-                    باقي{" "}
-                    <bdi dir="ltr" className="akwaan-numeral">
-                      {missing}
-                    </bdi>{" "}
-                    لاعبين
-                  </>
-                ) : (
-                  "ننتظر اللاعبين"
-                )}
-              </span>
-              <ChevronUp className="size-4 shrink-0 max-sm:hidden" aria-hidden />
-            </button>
-          );
-        })}
-      </div>
+                  >
+                    {team.ready ? (
+                      "جاهز"
+                    ) : missing === 1 ? (
+                      "باقي لاعب"
+                    ) : missing === 2 ? (
+                      "باقي لاعبين"
+                    ) : missing > 2 ? (
+                      <>
+                        باقي{" "}
+                        <bdi dir="ltr" className="akwaan-numeral">
+                          {missing}
+                        </bdi>{" "}
+                        لاعبين
+                      </>
+                    ) : (
+                      "ننتظر اللاعبين"
+                    )}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
 
-      {(preflight.requiresPhones || preflight.join) && (
-        <div className="flex justify-center">
-          <button
-            type="button"
-            aria-label="انضمام"
-            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border-2 border-brand-navy bg-brand-lavender px-4 text-small font-bold text-brand-navy transition-transform hover:-translate-y-0.5 disabled:opacity-50"
-            disabled={!preflight.join}
-            aria-expanded={qr}
-            onClick={() => setQr(!qr)}
-          >
-            <QrCode className="size-5" aria-hidden />
-            انضمام من الجوال
-            {preflight.join && (
-              <>
-                <span aria-hidden>·</span>
-                <bdi
-                  dir="ltr"
-                  className="akwaan-numeral font-mono font-extrabold tracking-[0.12em]"
-                >
-                  {preflight.join.joinCode}
-                </bdi>
-              </>
-            )}
-          </button>
-        </div>
-      )}
+          {(preflight.requiresPhones || preflight.join) && (
+            <>
+              {/* The QR folds into the card instead of covering the page. */}
+              <div
+                id="preflight-join-drawer"
+                className={cn(
+                  "grid transition-[grid-template-rows] duration-300 motion-reduce:transition-none",
+                  qr ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+                )}
+              >
+                <div className="grid place-items-center overflow-hidden">
+                  {qr && preflight.join && joinUrl && (
+                    <div
+                      data-testid="preflight-join-qr"
+                      data-join-code={preflight.join.joinCode}
+                      className="my-1 rounded-2xl border-[2.5px] border-brand-navy bg-white p-2"
+                    >
+                      <ScannableQr value={joinUrl} size={176} />
+                    </div>
+                  )}
+                </div>
+              </div>
+              <button
+                type="button"
+                aria-label="انضمام"
+                aria-expanded={qr}
+                aria-controls="preflight-join-drawer"
+                disabled={!preflight.join}
+                onClick={() => setQrChoice(!qr)}
+                className="mt-auto inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border-[2.5px] border-brand-navy bg-brand-lavender px-4 font-display text-small font-extrabold text-brand-navy shadow-[3px_4px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5 disabled:opacity-50"
+              >
+                <QrCode className="size-5" aria-hidden />
+                انضمام
+                {preflight.join && (
+                  <bdi
+                    dir="ltr"
+                    data-testid="preflight-join-code"
+                    className="akwaan-numeral font-mono font-extrabold tracking-[0.12em]"
+                  >
+                    {preflight.join.joinCode}
+                  </bdi>
+                )}
+                <ChevronDown
+                  className={cn(
+                    "size-4 transition-transform motion-reduce:transition-none",
+                    qr && "rotate-180",
+                  )}
+                  aria-hidden
+                />
+              </button>
+            </>
+          )}
+        </section>
+      </div>
 
       {error && (
         <p
@@ -393,10 +400,10 @@ export function ChallengePreflight({
       )}
 
       {/* The last row: the button that starts the challenge in the middle,
-          with what it is waiting for above it; back to the board and the
-          captain quietly at the side. */}
-      <div className="grid grid-cols-1 items-end gap-3 pt-1 sm:grid-cols-[1fr_auto_1fr]">
-        <div className="flex items-center gap-2 max-sm:order-2 max-sm:justify-center">
+          with what it is waiting for above it; back to the board quietly at
+          the side. On a phone the start button stays pinned to the bottom. */}
+      <div className="grid grid-cols-1 items-end gap-3 pt-1 max-sm:contents sm:grid-cols-[1fr_auto_1fr]">
+        <div className="flex items-center gap-2 max-sm:order-last max-sm:justify-center">
           <button
             type="button"
             disabled={launching || cancelling}
@@ -408,7 +415,7 @@ export function ChallengePreflight({
             {cancelling ? "نرجع للوحة…" : "ارجع للوحة"}
           </button>
         </div>
-        <div className="flex flex-col items-center gap-1.5">
+        <div className="flex flex-col items-center gap-1.5 max-sm:sticky max-sm:bottom-0 max-sm:z-10 max-sm:bg-[linear-gradient(transparent,white_24%)] max-sm:pb-3 max-sm:pt-6">
           <span
             data-testid="preflight-start-status"
             className="text-small font-bold text-brand-slate"
@@ -439,77 +446,6 @@ export function ChallengePreflight({
         </div>
         <div aria-hidden className="max-sm:hidden" />
       </div>
-
-      {/* Joining opens over the screen, never inside it: the page beneath
-          keeps its size instead of shrinking to make room. */}
-      {qr && preflight.join && joinUrl && (
-        <div
-          className="fixed inset-0 z-50 grid place-items-center bg-[hsl(var(--brand-navy)/0.45)] p-4"
-          onClick={() => setQr(false)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="انضموا من الجوال"
-            dir="rtl"
-            data-testid="preflight-join-qr"
-            data-join-code={preflight.join.joinCode}
-            onClick={(event) => event.stopPropagation()}
-            className="flex w-full max-w-[440px] flex-col items-center gap-3.5 rounded-[24px] border-[3px] border-brand-navy bg-brand-paper p-5 text-center text-brand-navy shadow-[6px_7px_0_hsl(var(--brand-gold))] sm:p-6"
-          >
-            <div className="flex w-full items-center justify-between">
-              <h2 className="font-display text-h3 font-extrabold">
-                انضموا من الجوال
-              </h2>
-              <button
-                type="button"
-                aria-label="إغلاق بطاقة الانضمام"
-                onClick={() => setQr(false)}
-                className="grid size-10 place-items-center rounded-full border-2 border-brand-navy bg-white"
-              >
-                <X className="size-4" aria-hidden />
-              </button>
-            </div>
-
-            <ScannableQr value={joinUrl} size={240} />
-
-            <div className="flex flex-col items-center gap-1">
-              <span className="text-small font-bold text-brand-slate">
-                أو اكتبوا كود الغرفة
-              </span>
-              <bdi
-                dir="ltr"
-                data-testid="preflight-join-code"
-                className="akwaan-numeral rounded-xl border-2 border-brand-navy bg-brand-lavender px-5 py-1.5 font-mono text-h2 font-black tracking-[0.2em] text-brand-navy"
-              >
-                {preflight.join.joinCode}
-              </bdi>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => void copyJoinLink()}
-              className={cn(
-                STATE_ACTION.secondary,
-                STICKER.small,
-                "w-full gap-2",
-              )}
-            >
-              {copied ? (
-                <>
-                  <Check className="size-4" aria-hidden />
-                  تم نسخ الرابط
-                </>
-              ) : (
-                <>
-                  <Copy className="size-4" aria-hidden />
-                  نسخ الرابط
-                </>
-              )}
-            </button>
-          </div>
-        </div>
-      )}
 
       {openTeam && (
         <div
