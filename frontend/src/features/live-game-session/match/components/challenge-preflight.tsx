@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ChevronDown, Crown, QrCode, X } from "lucide-react";
+import { ArrowRight, Crown, QrCode, Users, X } from "lucide-react";
 import { useContext, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { ScannableQr } from "@/components/akwaan/scannable-qr";
@@ -46,12 +46,13 @@ export function ChallengePreflight({
   const canChangeCaptain = useContext(CaptainControlContext);
   const [captainPending, setCaptainPending] = useState(false);
   const match = snapshot?.match;
-  // The join QR opens on its own while a team is still missing players and
-  // folds away once everyone is ready; the host can open or close it any time,
-  // and that choice holds until the room's readiness changes again.
-  const [qrChoice, setQrChoice] = useState<boolean | null>(null);
-  useEffect(() => setQrChoice(null), [preflight.readyToLaunch]);
-  const qr = Boolean(preflight.join) && (qrChoice ?? !preflight.readyToLaunch);
+  // The teams card shows the players; the join QR shows only when the host
+  // asks for it, and folds back once everyone is ready.
+  const [qrOpen, setQrOpen] = useState(false);
+  useEffect(() => {
+    if (preflight.readyToLaunch) setQrOpen(false);
+  }, [preflight.readyToLaunch]);
+  const qr = Boolean(preflight.join) && qrOpen;
   const [openTeamId, setOpenTeamId] = useState<string | null>(null);
 
   const starting = preflight.teams.findIndex(
@@ -364,31 +365,36 @@ export function ChallengePreflight({
             <>
               <button
                 type="button"
-                aria-label="انضمام"
+                aria-label={qr ? "اللاعبين" : "انضمام"}
                 aria-expanded={qr}
                 aria-controls="preflight-join-drawer"
                 disabled={!preflight.join}
-                onClick={() => setQrChoice(!qr)}
+                data-testid="preflight-join-toggle"
+                onClick={() => setQrOpen(!qr)}
                 className="mt-auto inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border-[2.5px] border-brand-navy bg-brand-lavender px-4 font-display text-small font-extrabold text-brand-navy shadow-[3px_4px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5 disabled:opacity-50"
               >
-                <QrCode className="size-5" aria-hidden />
-                انضمام
-                {preflight.join && (
-                  <bdi
-                    dir="ltr"
-                    data-testid="preflight-join-code"
-                    className="akwaan-numeral font-mono font-extrabold tracking-[0.12em]"
-                  >
-                    {preflight.join.joinCode}
-                  </bdi>
+                {/* The button names where it takes you: to the QR, or back to
+                    the players. */}
+                {qr ? (
+                  <>
+                    <Users className="size-5" aria-hidden />
+                    اللاعبين
+                  </>
+                ) : (
+                  <>
+                    <QrCode className="size-5" aria-hidden />
+                    انضمام
+                    {preflight.join && (
+                      <bdi
+                        dir="ltr"
+                        data-testid="preflight-join-code"
+                        className="akwaan-numeral font-mono font-extrabold tracking-[0.12em]"
+                      >
+                        {preflight.join.joinCode}
+                      </bdi>
+                    )}
+                  </>
                 )}
-                <ChevronDown
-                  className={cn(
-                    "size-4 transition-transform motion-reduce:transition-none",
-                    qr && "rotate-180",
-                  )}
-                  aria-hidden
-                />
               </button>
             </>
           )}
