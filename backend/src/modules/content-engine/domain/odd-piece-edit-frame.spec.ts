@@ -40,19 +40,22 @@ describe('planOddPieceEditCrop', () => {
     ).toBeNull();
   });
 
-  it('crops a 1600x982 photo to exactly 3:2 around the mask', () => {
+  it('zooms a 1600x982 photo to a 3:2 window around the mask', () => {
     const crop = planOddPieceEditCrop({
       width: 1600,
       height: 982,
       maskBounds: { left: 1300, top: 400, width: 200, height: 100 },
     })!;
-    expect(crop.height).toBe(982);
-    expect(crop.width).toBe(1473);
     expect(crop.width / crop.height).toBeCloseTo(1.5, 2);
-    // Mask sits near the right edge, so the crop is pushed right.
-    expect(crop.left).toBe(1600 - 1473);
+    // Zoomed: much smaller than the frame, but still holds the whole mask.
+    expect(crop.width).toBeLessThan(1600 * 0.5);
+    expect(crop.height).toBeGreaterThanOrEqual(982 * 0.45);
     expect(crop.left).toBeLessThanOrEqual(1300);
     expect(crop.left + crop.width).toBeGreaterThanOrEqual(1500);
+    expect(crop.top).toBeLessThanOrEqual(400);
+    expect(crop.top + crop.height).toBeGreaterThanOrEqual(500);
+    // Mask sits near the right edge, so the window is clamped to it.
+    expect(crop.left + crop.width).toBe(1600);
   });
 
   it('centres the crop when there is no mask', () => {

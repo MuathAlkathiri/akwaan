@@ -146,6 +146,25 @@ const ODD_PIECE_ORIGINAL_VISION_SCHEMA = {
   },
 } as const;
 
+const ODD_PIECE_EDIT_VISION_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: [
+    'partShapeChanged',
+    'onlyLightingChanged',
+    'addedLogoOrText',
+    'damageOutsidePart',
+    'reason',
+  ],
+  properties: {
+    partShapeChanged: { type: 'boolean' },
+    onlyLightingChanged: { type: 'boolean' },
+    addedLogoOrText: { type: 'boolean' },
+    damageOutsidePart: { type: 'boolean' },
+    reason: { type: 'string' },
+  },
+} as const;
+
 const ODD_PIECE_MIN_PART_FRAME_SHARE = 0.02;
 
 const VEHICLE_PHOTO_TAG_SCHEMA = {
@@ -283,6 +302,25 @@ export interface OddPieceOriginalVisualCheckInput {
   intruderPartIdentity: string;
   /** English description of the target part (e.g. segmentationPrompt). */
   partDescription: string;
+}
+
+export interface OddPieceEditVisualCheckInput {
+  jobId: string;
+  reservationKey: string;
+  /** Close-up of the part in the original photo. */
+  originalBytes: Buffer;
+  /** The same close-up after the edit. */
+  editedBytes: Buffer;
+  mimetype: string;
+  targetVehicleLabel: string;
+  intruderVehicleLabel: string;
+  intruderPartIdentity: string;
+}
+
+export interface OddPieceEditVisualCheck {
+  status: 'clear' | 'rejected' | 'unchecked';
+  issues: string[];
+  reason?: string;
 }
 
 export interface VehiclePhotoTagScope {
@@ -541,6 +579,120 @@ export class MediaVisualCheckService {
       return { status: 'clear' };
     } catch {
       return { status: 'unchecked' };
+    }
+  }
+
+  /**
+   * Compares a close-up of the part before and after the edit. Rejects an
+   * edit that adds a logo or lettering (it would name the intruder), only
+   * switches lights on or off, does not change the part's shape, or smears
+   * the body around it. Never blocks when vision is unavailable.
+   */
+  async checkOddPieceEdit(
+    input: OddPieceEditVisualCheckInput,
+  ): Promise<OddPieceEditVisualCheck> {
+    const unchecked: OddPieceEditVisualCheck = { status: 'unchecked', issues: [] };
+    if (!this.provider || !this.isAvailable()) return unchecked;
+    const model =
+      this.config.get<string>(ENGINE_MEDIA_VISION_MODEL)?.trim() ||
+      this.config.get<string>('ENGINE_QUALITY_MODEL')?.trim();
+    if (!model || !input.originalBytes?.length || !input.editedBytes?.length) {
+      return unchecked;
+    }
+    const before = await this.encodeBytesForVision(
+      input.originalBytes,
+      input.mimetype,
+    );
+    const after = await this.encodeBytesForVision(
+      input.editedBytes,
+      input.mimetype,
+    );
+    const reservationId = `${input.jobId}:media-vision:${input.reservationKey}`;
+    try {
+      await this.budget.reserve({
+        reservationId,
+        jobId: input.jobId,
+        stage: 'media_vision',
+        provider: this.config.get<string>('ENGINE_PROVIDER_NAME') ?? 'fake',
+        model,
+        expected: {
+          promptTokens: VISION_HIGH_DETAIL_PROMPT_TOKENS * 2,
+          maxOutputTokens: VISION_MAX_OUTPUT_TOKENS,
+        },
+      });
+    } catch {
+      return unchecked;
+    }
+
+    const part = input.intruderPartIdentity.replace(/-/g, ' ');
+    const prompt = [
+      `Image 1 is a close-up of the ${part} of a ${input.targetVehicleLabel}. Image 2 is the same close-up after an edit that was meant to give it the ${part} design of a ${input.intruderVehicleLabel}. Players will later try to spot the changed part by car knowledge alone.`,
+      'Compare the two images and return JSON:',
+      `- "partShapeChanged": true if the ${part} in image 2 has a clearly different physical shape or structure (outline, slats, mesh, light graphics, spokes), not only a different colour or brightness.`,
+      '- "onlyLightingChanged": true if the main difference is that lamps are switched on, off, brighter or dimmer, while their shape is about the same.',
+      '- "addedLogoOrText": true if image 2 shows any emblem, logo, brand name, model name or lettering on or near the part that is NOT in image 1 (including a changed, garbled or different badge). The same badge as image 1 in the same place is fine.',
+      `- "damageOutsidePart": true if the body, bumper, plate or other parts around the ${part} look smeared, blurred, warped, doubled or cut in image 2.`,
+      '- "reason": one short sentence naming the deciding observation.',
+    ].join('\n');
+
+    let raw: string;
+    try {
+      const response = await this.provider.generateText({
+        model,
+        prompt,
+        images: [before, after],
+        imageDetail: 'high',
+        responseSchema: ODD_PIECE_EDIT_VISION_SCHEMA as unknown as Record<
+          string,
+          unknown
+        >,
+        omitTemperature: true,
+        reasoningEffort: null,
+        maxOutputTokens: VISION_MAX_OUTPUT_TOKENS,
+        timeoutMs: 30_000,
+      });
+      raw = response.text;
+      await this.budget.settle({ reservationId, usage: response.usage });
+    } catch (error) {
+      const rejected =
+        (error as { definitelyNotBilled?: unknown })?.definitelyNotBilled ===
+        true;
+      await this.budget
+        .settle({
+          reservationId,
+          ...(rejected ? { providerRejected: true } : { timedOut: true }),
+        })
+        .catch(() => undefined);
+      return unchecked;
+    }
+
+    try {
+      const verdict = JSON.parse(raw) as Record<string, unknown>;
+      const flags = [
+        'partShapeChanged',
+        'onlyLightingChanged',
+        'addedLogoOrText',
+        'damageOutsidePart',
+      ] as const;
+      if (flags.some((key) => typeof verdict[key] !== 'boolean')) {
+        return unchecked;
+      }
+      const issues: string[] = [];
+      if (verdict.addedLogoOrText) issues.push('added logo or text');
+      if (verdict.onlyLightingChanged) issues.push('only the lighting changed');
+      if (!verdict.partShapeChanged) issues.push('part shape not changed');
+      if (verdict.damageOutsidePart) issues.push('damage around the part');
+      const reason =
+        typeof verdict.reason === 'string'
+          ? verdict.reason.trim().slice(0, 300)
+          : undefined;
+      return {
+        status: issues.length === 0 ? 'clear' : 'rejected',
+        issues,
+        ...(reason ? { reason } : {}),
+      };
+    } catch {
+      return unchecked;
     }
   }
 

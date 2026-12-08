@@ -133,10 +133,16 @@ function buildFalInstructionEditPrompt(params: {
   const donorGuidance = params.hasReferenceImage
     ? ' Image 2 shows the donor part to copy the design from.'
     : '';
-  return (
-    `Change only the ${region} of the car in image 1. Keep the car, angle, framing, lighting, background, and every other part identical.${donorGuidance} Do not add any text, logos, or badges.\n` +
-    params.instruction
-  );
+  return [
+    `Change only the ${region} of the car in image 1: give it the shape and design of the donor part described below. Keep the car, angle, framing, lighting, background, and every other part identical.${donorGuidance}`,
+    'Rules:',
+    `- The new ${region} must differ in its physical shape and structure, not only in colour or brightness.`,
+    "- If the original part carries the car's own badge or emblem, keep that exact badge in the same place. Never add the donor car's logo, emblem, brand name, model name or any other text.",
+    '- Keep every light in the same on/off state and brightness as in image 1: an unlit lamp stays unlit, a lit lamp stays lit.',
+    '- Replace every visible instance of the part (both lamps of a pair, every visible wheel) with the same new design.',
+    `- Match image 1's sharpness, grain, reflections and colour. Leave the bumper, body panels, number plate and everything outside the ${region} unchanged.`,
+    params.instruction,
+  ].join('\n');
 }
 
 export class CloudImageEditingProvider implements ImageEditingProvider {

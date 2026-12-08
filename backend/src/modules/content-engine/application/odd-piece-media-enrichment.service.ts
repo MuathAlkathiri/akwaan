@@ -1149,217 +1149,267 @@ export class OddPieceMediaEnrichmentService {
       }
     }
 
-    const editResult = await runPaidCall({
-      reservationId: `${input.jobId}:${input.candidateId}:odd-piece:edit`,
-      stage: 'media_edit',
-      provider: this.editing.providerName,
-      model: this.editing.modelName,
-      costMicros: editCostMicros,
-      fallbackCode: 'IMAGE_EDIT_FAILED',
-      call: () =>
-        editing.editImage({
-          originalImageBytes: editInputBytes,
-          originalMimetype: editInputMimetype,
-          maskPngBytes: editMaskBytes,
-          referenceImageBytes,
-          referenceMimetype,
-          instruction: input.intent.editInstruction,
-          editedRegion: input.intent.intruderPartIdentity,
-        }),
-    });
-    if (!editResult) return bail();
+    const polygon = polygonResult;
+    const produceModified = async (
+      attempt: number,
+      feedback?: string,
+    ): Promise<{
+      bytes: Buffer;
+      editResult: Awaited<ReturnType<ImageEditingProvider['editImage']>>;
+    } | null> => {
+      const editResult = await runPaidCall({
+        reservationId: `${input.jobId}:${input.candidateId}:odd-piece:edit${attempt === 0 ? '' : ':redo'}`,
+        stage: 'media_edit',
+        provider: editing.providerName,
+        model: editing.modelName,
+        costMicros: editCostMicros,
+        fallbackCode: 'IMAGE_EDIT_FAILED',
+        call: () =>
+          editing.editImage({
+            originalImageBytes: editInputBytes,
+            originalMimetype: editInputMimetype,
+            maskPngBytes: editMaskBytes,
+            referenceImageBytes,
+            referenceMimetype,
+            instruction: feedback
+              ? `${input.intent.editInstruction}\nA previous attempt was rejected: ${feedback}. Fix exactly that.`
+              : input.intent.editInstruction,
+            editedRegion: input.intent.intruderPartIdentity,
+          }),
+      });
+      if (!editResult) return null;
 
-    // 2d. Deterministic Pixel-Lock Compositing & Post-Edit QA (always via sharp RGBA)
-    let origRgba: RgbaImage;
-    let editedWidth: number;
-    let editedHeight: number;
-    try {
-      const origDecoded = await sharp(originalBytes)
-        .ensureAlpha()
-        .raw()
-        .toBuffer({ resolveWithObject: true });
-      origRgba = {
-        width: origDecoded.info.width,
-        height: origDecoded.info.height,
-        data: new Uint8Array(
-          origDecoded.data.buffer,
-          origDecoded.data.byteOffset,
-          origDecoded.data.byteLength,
-        ),
-      };
+      // 2d. Deterministic Pixel-Lock Compositing & Post-Edit QA (always via sharp RGBA)
+      let origRgba: RgbaImage;
+      let editedWidth: number;
+      let editedHeight: number;
+      try {
+        const origDecoded = await sharp(originalBytes)
+          .ensureAlpha()
+          .raw()
+          .toBuffer({ resolveWithObject: true });
+        origRgba = {
+          width: origDecoded.info.width,
+          height: origDecoded.info.height,
+          data: new Uint8Array(
+            origDecoded.data.buffer,
+            origDecoded.data.byteOffset,
+            origDecoded.data.byteLength,
+          ),
+        };
 
-      const editedMeta = await sharp(editResult.imageBytes).metadata();
-      if (
-        !editedMeta.width ||
-        !editedMeta.height ||
-        editedMeta.width <= 0 ||
-        editedMeta.height <= 0
-      ) {
-        throw new Error('Edited image dimensions missing');
+        const editedMeta = await sharp(editResult.imageBytes).metadata();
+        if (
+          !editedMeta.width ||
+          !editedMeta.height ||
+          editedMeta.width <= 0 ||
+          editedMeta.height <= 0
+        ) {
+          throw new Error('Edited image dimensions missing');
+        }
+        editedWidth = editedMeta.width;
+        editedHeight = editedMeta.height;
+      } catch {
+        failSlot(modifiedReq, 'PIXEL_LOCK_DECODE_FAILED');
+        return null;
       }
-      editedWidth = editedMeta.width;
-      editedHeight = editedMeta.height;
-    } catch {
-      failSlot(modifiedReq, 'PIXEL_LOCK_DECODE_FAILED');
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
+
+      // The frame the edit model was given: the crop, or the whole photo.
+      const frame = editCrop ?? {
+        left: 0,
+        top: 0,
+        width: origRgba.width,
+        height: origRgba.height,
       };
-    }
-
-    // The frame the edit model was given: the crop, or the whole photo.
-    const frame = editCrop ?? {
-      left: 0,
-      top: 0,
-      width: origRgba.width,
-      height: origRgba.height,
-    };
-    const frameAspect = frame.width / frame.height;
-    const editedAspect = editedWidth / editedHeight;
-    const aspectDelta = Math.abs(editedAspect - frameAspect) / frameAspect;
-    if (aspectDelta > MAX_EDITED_ASPECT_RATIO_DELTA) {
-      failSlot(
-        modifiedReq,
-        'ODD_PIECE_IMAGE_DIMENSIONS_MISMATCH',
-        `Edited image ${editedWidth}x${editedHeight} aspect ratio differs from ${editCrop ? 'edit crop' : 'original'} ${frame.width}x${frame.height} by ${(aspectDelta * 100).toFixed(1)}% (max 6%)`,
-      );
-      return bail();
-    }
-
-    let editedRgba: RgbaImage;
-    try {
-      let editedPipeline = sharp(editResult.imageBytes);
-      if (editedWidth !== frame.width || editedHeight !== frame.height) {
-        editedPipeline = editedPipeline.resize(frame.width, frame.height, {
-          fit: 'fill',
-        });
+      const frameAspect = frame.width / frame.height;
+      const editedAspect = editedWidth / editedHeight;
+      const aspectDelta = Math.abs(editedAspect - frameAspect) / frameAspect;
+      if (aspectDelta > MAX_EDITED_ASPECT_RATIO_DELTA) {
+        failSlot(
+          modifiedReq,
+          'ODD_PIECE_IMAGE_DIMENSIONS_MISMATCH',
+          `Edited image ${editedWidth}x${editedHeight} aspect ratio differs from ${editCrop ? 'edit crop' : 'original'} ${frame.width}x${frame.height} by ${(aspectDelta * 100).toFixed(1)}% (max 6%)`,
+        );
+        return null;
       }
-      const editedFrame = await editedPipeline
-        .ensureAlpha()
-        .raw()
-        .toBuffer();
-      const fullBytes = editCrop
-        ? await sharp(originalBytes)
-            .ensureAlpha()
-            .composite([
-              {
-                input: editedFrame,
-                raw: { width: frame.width, height: frame.height, channels: 4 },
-                left: frame.left,
-                top: frame.top,
-              },
-            ])
-            .raw()
-            .toBuffer({ resolveWithObject: true })
-        : { data: editedFrame, info: { width: frame.width, height: frame.height } };
-      editedRgba = {
-        width: fullBytes.info.width,
-        height: fullBytes.info.height,
-        data: new Uint8Array(
-          fullBytes.data.buffer,
-          fullBytes.data.byteOffset,
-          fullBytes.data.byteLength,
-        ),
-      };
-    } catch {
-      failSlot(modifiedReq, 'PIXEL_LOCK_DECODE_FAILED');
-      return bail();
-    }
 
-    const alignedMask =
-      binaryMask.width === origRgba.width &&
-      binaryMask.height === origRgba.height
-        ? binaryMask
-        : resizeBinaryMaskNearest(binaryMask, origRgba.width, origRgba.height);
+      let editedRgba: RgbaImage;
+      try {
+        let editedPipeline = sharp(editResult.imageBytes);
+        if (editedWidth !== frame.width || editedHeight !== frame.height) {
+          editedPipeline = editedPipeline.resize(frame.width, frame.height, {
+            fit: 'fill',
+          });
+        }
+        const editedFrame = await editedPipeline
+          .ensureAlpha()
+          .raw()
+          .toBuffer();
+        const fullBytes = editCrop
+          ? await sharp(originalBytes)
+              .ensureAlpha()
+              .composite([
+                {
+                  input: editedFrame,
+                  raw: { width: frame.width, height: frame.height, channels: 4 },
+                  left: frame.left,
+                  top: frame.top,
+                },
+              ])
+              .raw()
+              .toBuffer({ resolveWithObject: true })
+          : { data: editedFrame, info: { width: frame.width, height: frame.height } };
+        editedRgba = {
+          width: fullBytes.info.width,
+          height: fullBytes.info.height,
+          data: new Uint8Array(
+            fullBytes.data.buffer,
+            fullBytes.data.byteOffset,
+            fullBytes.data.byteLength,
+          ),
+        };
+      } catch {
+        failSlot(modifiedReq, 'PIXEL_LOCK_DECODE_FAILED');
+        return null;
+      }
 
-    const composited = compositeMaskedEditRgba(
-      origRgba,
-      editedRgba,
-      alignedMask,
-      { featherRadiusPx: 3 },
-    );
+      const alignedMask =
+        binaryMask.width === origRgba.width &&
+        binaryMask.height === origRgba.height
+          ? binaryMask
+          : resizeBinaryMaskNearest(binaryMask, origRgba.width, origRgba.height);
 
-    const qa = validateOddPiecePostEdit({
-      original: origRgba,
-      edited: composited,
-      mask: alignedMask,
-      polygon: polygonResult.polygon,
-      tolerance: polygonResult.defaultTolerance,
-      featherRadiusPx: 3,
-    });
-    if (!qa.passed) {
-      failSlot(
-        modifiedReq,
-        qa.issues[0]?.code ?? 'POST_EDIT_QA_FAILED',
-        qa.issues[0]?.message,
+      const composited = compositeMaskedEditRgba(
+        origRgba,
+        editedRgba,
+        alignedMask,
+        { featherRadiusPx: 3 },
       );
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
-    }
 
-    const rawBuffer = Buffer.from(
-      composited.data.buffer,
-      composited.data.byteOffset,
-      composited.data.byteLength,
-    );
-    const rawInput = {
-      raw: {
-        width: composited.width,
-        height: composited.height,
-        channels: 4 as const,
-      },
-    };
-    let finalModifiedBytes: Buffer;
-    try {
-      finalModifiedBytes = await sharp(rawBuffer, rawInput)
-        .flatten()
-        .jpeg({ quality: 92, mozjpeg: true, chromaSubsampling: '4:4:4' })
-        .toBuffer();
-      if (finalModifiedBytes.length > this.maxModifiedImageBytes) {
+      const qa = validateOddPiecePostEdit({
+        original: origRgba,
+        edited: composited,
+        mask: alignedMask,
+        polygon: polygon.polygon,
+        tolerance: polygon.defaultTolerance,
+        featherRadiusPx: 3,
+      });
+      if (!qa.passed) {
+        failSlot(
+          modifiedReq,
+          qa.issues[0]?.code ?? 'POST_EDIT_QA_FAILED',
+          qa.issues[0]?.message,
+        );
+        return null;
+      }
+
+      const rawBuffer = Buffer.from(
+        composited.data.buffer,
+        composited.data.byteOffset,
+        composited.data.byteLength,
+      );
+      const rawInput = {
+        raw: {
+          width: composited.width,
+          height: composited.height,
+          channels: 4 as const,
+        },
+      };
+      let finalModifiedBytes: Buffer;
+      try {
         finalModifiedBytes = await sharp(rawBuffer, rawInput)
           .flatten()
-          .jpeg({ quality: 85, mozjpeg: true, chromaSubsampling: '4:4:4' })
+          .jpeg({ quality: 92, mozjpeg: true, chromaSubsampling: '4:4:4' })
           .toBuffer();
+        if (finalModifiedBytes.length > this.maxModifiedImageBytes) {
+          finalModifiedBytes = await sharp(rawBuffer, rawInput)
+            .flatten()
+            .jpeg({ quality: 85, mozjpeg: true, chromaSubsampling: '4:4:4' })
+            .toBuffer();
+        }
+        if (finalModifiedBytes.length > this.maxModifiedImageBytes) {
+          finalModifiedBytes = await sharp(rawBuffer, rawInput)
+            .flatten()
+            .jpeg({ quality: 75, mozjpeg: true })
+            .toBuffer();
+        }
+      } catch {
+        failSlot(modifiedReq, 'PIXEL_LOCK_ENCODE_FAILED');
+        return null;
       }
-      if (finalModifiedBytes.length > this.maxModifiedImageBytes) {
-        finalModifiedBytes = await sharp(rawBuffer, rawInput)
-          .flatten()
-          .jpeg({ quality: 75, mozjpeg: true })
-          .toBuffer();
-      }
-    } catch {
-      failSlot(modifiedReq, 'PIXEL_LOCK_ENCODE_FAILED');
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
-    }
 
-    if (finalModifiedBytes.length > this.maxModifiedImageBytes) {
-      failSlot(
-        modifiedReq,
-        'IMAGE_TOO_LARGE',
-        `Modified JPEG is ${finalModifiedBytes.length} bytes after quality 85 fallback (max ${this.maxModifiedImageBytes})`,
-      );
-      return {
-        changed,
-        mediaPlan: currentPlan,
-        draftSetPatch,
-        estimatedCostMicros,
-        warnings,
-      };
+      if (finalModifiedBytes.length > this.maxModifiedImageBytes) {
+        failSlot(
+          modifiedReq,
+          'IMAGE_TOO_LARGE',
+          `Modified JPEG is ${finalModifiedBytes.length} bytes after quality 85 fallback (max ${this.maxModifiedImageBytes})`,
+        );
+        return null;
+      }
+
+      return { bytes: finalModifiedBytes, editResult };
+    };
+
+    // Close-up of the part, for the before/after check.
+    const partBounds = maskBounds(binaryMask);
+    const zoom = partBounds
+      ? (() => {
+          const padX = Math.max(partBounds.width, 64);
+          const padY = Math.max(partBounds.height, 64);
+          const left = Math.max(0, partBounds.left - padX);
+          const top = Math.max(0, partBounds.top - padY);
+          return {
+            left,
+            top,
+            width: Math.min(originalWidth, partBounds.left + partBounds.width + padX) - left,
+            height: Math.min(originalHeight, partBounds.top + partBounds.height + padY) - top,
+          };
+        })()
+      : null;
+    const closeUp = async (bytes: Buffer) =>
+      (zoom ? sharp(bytes).extract(zoom) : sharp(bytes))
+        .resize({ width: 1024, height: 1024, fit: 'inside', withoutEnlargement: true })
+        .jpeg({ quality: 90 })
+        .toBuffer();
+    const originalCloseUp = await closeUp(originalBytes).catch(() => null);
+
+    let produced = await produceModified(0);
+    if (!produced) return bail();
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      if (!originalCloseUp || !this.visualCheck?.checkOddPieceEdit) break;
+      const editedCloseUp = await closeUp(produced.bytes).catch(() => null);
+      if (!editedCloseUp) break;
+      const verdict = await this.visualCheck.checkOddPieceEdit({
+        jobId: input.jobId,
+        reservationKey: `${input.candidateId}:modified-image:check${attempt === 0 ? '' : ':redo'}`,
+        originalBytes: originalCloseUp,
+        editedBytes: editedCloseUp,
+        mimetype: 'image/jpeg',
+        targetVehicleLabel: input.intent.targetVehicleLabel,
+        intruderVehicleLabel: input.intent.intruderVehicleLabel,
+        intruderPartIdentity: input.intent.intruderPartIdentity,
+      });
+      this.logger.log({
+        event: 'odd_piece_edit_check',
+        candidateId: input.candidateId,
+        attempt,
+        status: verdict.status,
+        issues: verdict.issues,
+      });
+      if (verdict.status !== 'rejected') break;
+      if (attempt === 1) {
+        failSlot(
+          modifiedReq,
+          'ODD_PIECE_EDIT_REJECTED',
+          [verdict.issues.join(', '), verdict.reason].filter(Boolean).join(' — '),
+        );
+        return bail();
+      }
+      const redo = await produceModified(1, verdict.issues.join(', '));
+      if (!redo) return bail();
+      produced = redo;
     }
+    const { bytes: finalModifiedBytes, editResult } = produced;
 
     // 2e. Ingest Modified Image & Emit Canonical V2 Draft Patch
     const ingestedModified = await this.ingestion.ingestBytes({

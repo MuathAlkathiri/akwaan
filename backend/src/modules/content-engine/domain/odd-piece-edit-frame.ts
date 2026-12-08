@@ -53,15 +53,20 @@ export interface PixelRect {
   height: number;
 }
 
-/** Below this the edit model's output already fits the 6% pixel-lock tolerance. */
-const CROP_NOT_NEEDED_DELTA = 0.02;
+/** Context kept around the part on every side, as a share of its size. */
+const CROP_CONTEXT_SHARE = 0.9;
+/** The crop never gets smaller than this share of the photo's shorter side. */
+const CROP_MIN_SHORT_SIDE_SHARE = 0.45;
 
 /**
- * The largest crop of the photo with exactly a supported ratio that still
- * holds the whole mask, or null when no crop is needed or none fits.
+ * The frame the edit model sees: a supported-ratio window around the
+ * part with some context, or null when the whole photo already fits.
  *
- * Only the edit sees the crop: the edited crop is pasted back into the
- * full photo before the pixel lock, so the stored original never changes.
+ * The edit model returns about one megapixel whatever it is given, so a
+ * window around a small part comes back sharper than the whole photo
+ * would. Only the edit sees the crop: the edited window is pasted back
+ * into the full photo before the pixel lock, so the original never
+ * changes.
  */
 export function planOddPieceEditCrop(input: {
   width: number;
@@ -73,39 +78,44 @@ export function planOddPieceEditCrop(input: {
   const ratio = nearestFalAspectRatio(width, height);
   if (ratio === 'auto') return null;
   const target = ratioValue(ratio);
-  const current = width / height;
-  if (Math.abs(current - target) / target <= CROP_NOT_NEEDED_DELTA) {
-    return null;
+
+  // Largest window of the supported ratio inside the photo.
+  let maxW = width;
+  let maxH = height;
+  if (width / height > target) maxW = Math.round(height * target);
+  else maxH = Math.round(width / target);
+
+  const bounds = input.maskBounds;
+  let cropW = maxW;
+  let cropH = maxH;
+  if (bounds) {
+    const needW = bounds.width * (1 + 2 * CROP_CONTEXT_SHARE);
+    const needH = bounds.height * (1 + 2 * CROP_CONTEXT_SHARE);
+    const minH = Math.min(width, height) * CROP_MIN_SHORT_SIDE_SHARE;
+    let h = Math.max(needH, needW / target, minH);
+    if (h > maxH) h = maxH;
+    cropH = Math.round(h);
+    cropW = Math.min(maxW, Math.round(cropH * target));
+    if (bounds.width > cropW || bounds.height > cropH) return null;
   }
 
-  let cropWidth = width;
-  let cropHeight = height;
-  if (current > target) {
-    cropWidth = Math.round(height * target);
-  } else {
-    cropHeight = Math.round(width / target);
-  }
+  const fullFrame = cropW >= width - 1 && cropH >= height - 1;
+  if (fullFrame) return null;
 
-  const place = (
-    full: number,
-    size: number,
-    start: number | undefined,
-    span: number | undefined,
-  ): number | null => {
+  const place = (full: number, size: number, start?: number, span?: number) => {
     if (size >= full) return 0;
     if (start === undefined || span === undefined) {
       return Math.floor((full - size) / 2);
     }
-    if (span > size) return null;
     const centred = Math.round(start + span / 2 - size / 2);
     return Math.min(Math.max(centred, 0), full - size);
   };
-
-  const bounds = input.maskBounds;
-  const left = place(width, cropWidth, bounds?.left, bounds?.width);
-  const top = place(height, cropHeight, bounds?.top, bounds?.height);
-  if (left === null || top === null) return null;
-  return { left, top, width: cropWidth, height: cropHeight };
+  return {
+    left: place(width, cropW, bounds?.left, bounds?.width),
+    top: place(height, cropH, bounds?.top, bounds?.height),
+    width: cropW,
+    height: cropH,
+  };
 }
 
 /** Bounding rectangle of all foreground pixels, or null for an empty mask. */

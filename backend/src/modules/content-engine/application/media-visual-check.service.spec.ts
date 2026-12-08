@@ -689,6 +689,70 @@ describe('MediaVisualCheckService', () => {
     });
   });
 
+  describe('checkOddPieceEdit', () => {
+    const editInput = {
+      jobId: 'job-1',
+      reservationKey: 'cand-1:modified-image:check',
+      originalBytes: Buffer.from([0xff, 0xd8, 0xff, 0x01]),
+      editedBytes: Buffer.from([0xff, 0xd8, 0xff, 0x02]),
+      mimetype: 'image/jpeg',
+      targetVehicleLabel: '2016 Chevrolet Camaro SS',
+      intruderVehicleLabel: '2018 Ford Mustang GT',
+      intruderPartIdentity: 'front-grille',
+    };
+    const goodReply = {
+      partShapeChanged: true,
+      onlyLightingChanged: false,
+      addedLogoOrText: false,
+      damageOutsidePart: false,
+      reason: 'The grille has a new hexagonal mesh.',
+    };
+
+    it('clears a clean edit and sends both images', async () => {
+      const { service, provider, budget } = build({ reply: goodReply });
+      expect(await service.checkOddPieceEdit(editInput)).toEqual({
+        status: 'clear',
+        issues: [],
+        reason: goodReply.reason,
+      });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.images).toHaveLength(2);
+      expect(budget.settle).toHaveBeenCalled();
+    });
+
+    it.each([
+      ['a logo was added', { addedLogoOrText: true }, 'added logo or text'],
+      ['only lighting changed', { onlyLightingChanged: true }, 'only the lighting changed'],
+      ['the shape did not change', { partShapeChanged: false }, 'part shape not changed'],
+      ['the area around was damaged', { damageOutsidePart: true }, 'damage around the part'],
+    ])('rejects when %s', async (_label, patch, issue) => {
+      const { service } = build({ reply: { ...goodReply, ...patch } });
+      const result = await service.checkOddPieceEdit(editInput);
+      expect(result.status).toBe('rejected');
+      expect(result.issues).toContain(issue);
+    });
+
+    it('never blocks: unchecked when off, malformed or failing', async () => {
+      const off = build({
+        values: { ...ON, ENGINE_MEDIA_VISION_CHECK_ENABLED: 'false' },
+      });
+      expect((await off.service.checkOddPieceEdit(editInput)).status).toBe(
+        'unchecked',
+      );
+      expect(off.budget.reserve).not.toHaveBeenCalled();
+      const bad = build({ reply: { partShapeChanged: true } });
+      expect((await bad.service.checkOddPieceEdit(editInput)).status).toBe(
+        'unchecked',
+      );
+      const failed = build({ fail: new Error('network error') });
+      expect((await failed.service.checkOddPieceEdit(editInput)).status).toBe(
+        'unchecked',
+      );
+    });
+  });
+
   describe('tagVehiclePhoto', () => {
     const sampleBytes = Buffer.from([0xff, 0xd8, 0xff, 0xd9]);
     const scope = {

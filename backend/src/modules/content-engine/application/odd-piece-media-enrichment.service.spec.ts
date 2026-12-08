@@ -132,7 +132,8 @@ describe('OddPieceMediaEnrichmentService', () => {
       editing?: ImageEditingProvider;
       segmentation?: ImageSegmentationProvider;
       visualCheck?:
-        | Pick<MediaVisualCheckService, 'isAvailable' | 'checkOddPieceOriginal'>
+        | (Pick<MediaVisualCheckService, 'isAvailable' | 'checkOddPieceOriginal'> &
+            Partial<Pick<MediaVisualCheckService, 'checkOddPieceEdit'>>)
         | null;
       downloader?: ImageDownloadService;
       budget?:
@@ -345,6 +346,109 @@ describe('OddPieceMediaEnrichmentService', () => {
     };
 
     expect(validateOddPieceHotspotPayload(payload)).toEqual([]);
+  });
+
+  describe('post-edit check', () => {
+    const rejected = {
+      status: 'rejected' as const,
+      issues: ['added logo or text'],
+      reason: 'A Ford oval sits on the new grille.',
+    };
+    const clear = { status: 'clear' as const, issues: [] };
+
+    it('redoes a rejected edit once with the feedback and keeps the clean redo', async () => {
+      const checkOddPieceEdit = jest
+        .fn()
+        .mockResolvedValueOnce(rejected)
+        .mockResolvedValueOnce(clear);
+      const { service, editing } = buildHarness(
+        {},
+        {
+          visualCheck: {
+            isAvailable: jest.fn(() => true),
+            checkOddPieceOriginal: jest.fn(async () => PASSING_CHECK),
+            checkOddPieceEdit,
+          },
+        },
+      );
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-redo',
+        jobId: 'job-redo',
+        intent: INTENT,
+      });
+
+      expect(editing.editImage).toHaveBeenCalledTimes(2);
+      const [, redoCall] = (editing.editImage as jest.Mock).mock.calls;
+      expect(redoCall[0].instruction).toContain(
+        'A previous attempt was rejected: added logo or text',
+      );
+      expect(checkOddPieceEdit).toHaveBeenCalledTimes(2);
+      expect(checkOddPieceEdit.mock.calls[0][0].reservationKey).toBe(
+        'cand-redo:modified-image:check',
+      );
+      expect(checkOddPieceEdit.mock.calls[1][0].reservationKey).toBe(
+        'cand-redo:modified-image:check:redo',
+      );
+      expect(
+        outcome.mediaPlan.find((s) => s.slotKey === 'modified-image')?.status,
+      ).toBe('resolved');
+    });
+
+    it('fails the slot when the redo is rejected too', async () => {
+      const checkOddPieceEdit = jest.fn(async () => rejected);
+      const { service, editing } = buildHarness(
+        {},
+        {
+          visualCheck: {
+            isAvailable: jest.fn(() => true),
+            checkOddPieceOriginal: jest.fn(async () => PASSING_CHECK),
+            checkOddPieceEdit,
+          },
+        },
+      );
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-rej',
+        jobId: 'job-rej',
+        intent: INTENT,
+      });
+
+      expect(editing.editImage).toHaveBeenCalledTimes(2);
+      const slot = outcome.mediaPlan.find((s) => s.slotKey === 'modified-image');
+      expect(slot?.status).toBe('failed');
+      expect(slot?.failureReason).toBe('ODD_PIECE_EDIT_REJECTED');
+      expect(slot?.failureDetail).toContain('added logo or text');
+      expect(slot?.failureDetail).toContain('Ford oval');
+    });
+
+    it('keeps the first edit when the check could not run', async () => {
+      const checkOddPieceEdit = jest.fn(async () => ({
+        status: 'unchecked' as const,
+        issues: [],
+      }));
+      const { service, editing } = buildHarness(
+        {},
+        {
+          visualCheck: {
+            isAvailable: jest.fn(() => true),
+            checkOddPieceOriginal: jest.fn(async () => PASSING_CHECK),
+            checkOddPieceEdit,
+          },
+        },
+      );
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-unc',
+        jobId: 'job-unc',
+        intent: INTENT,
+      });
+
+      expect(editing.editImage).toHaveBeenCalledTimes(1);
+      expect(
+        outcome.mediaPlan.find((s) => s.slotKey === 'modified-image')?.status,
+      ).toBe('resolved');
+    });
   });
 
   it('fails closed without calling providers when media enrichment flag is off', async () => {
@@ -1496,7 +1600,7 @@ describe('OddPieceMediaEnrichmentService', () => {
   });
 
   it('clips a whole-front mask to the part box and edits a supported-shape crop', async () => {
-    // 100x60 (1.67) is between 3:2 and 16:9; the edit sees a 100x56 16:9 crop.
+    // The edit sees a zoomed, supported-ratio window around the part box.
     const widePng = makeSolidPng(100, 60, [40, 60, 80, 255]);
     const wholeFrontMask = makeRectMaskPng(100, 60, 5, 5, 95, 55);
     const editCalls: Array<{ originalImageBytes: Buffer; maskPngBytes: Buffer }> = [];
@@ -1571,10 +1675,13 @@ describe('OddPieceMediaEnrichmentService', () => {
     expect(slot?.asset?.height).toBe(60);
 
     const sent = await sharp(editCalls[0].originalImageBytes).metadata();
-    expect(sent.width).toBe(100);
-    expect(sent.height).toBe(56);
+    expect(sent.width!).toBeLessThan(100);
+    expect(sent.height!).toBeLessThan(60);
+    const ratio = sent.width! / sent.height!;
+    expect([4 / 3, 3 / 2, 16 / 9].some((r) => Math.abs(ratio - r) < 0.03)).toBe(true);
     const sentMask = await sharp(editCalls[0].maskPngBytes).metadata();
-    expect(sentMask.height).toBe(56);
+    expect(sentMask.width).toBe(sent.width);
+    expect(sentMask.height).toBe(sent.height);
 
     // Only the box area (plus margin) changed; the rest of the front did not.
     const ingested = (harness.ingestion.ingestBytes as jest.Mock).mock
