@@ -7,6 +7,7 @@ import {
   MediaVisualCheck,
   OddPieceOriginalVisualCheckDetails,
 } from '../domain/candidate-media-plan';
+import { sanitizeNormalizedBoxes } from '../domain/odd-piece-edit-frame';
 import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
 import type { PictureSubjectRealm } from '../domain/canonical-family.types';
 import {
@@ -113,6 +114,8 @@ const ODD_PIECE_ORIGINAL_VISION_SCHEMA = {
     'partFrameShare',
     'targetIsMainSubject',
     'revealingText',
+    'partBoxes',
+    'badgeBoxes',
     'reason',
   ],
   properties: {
@@ -125,6 +128,59 @@ const ODD_PIECE_ORIGINAL_VISION_SCHEMA = {
     partFrameShare: { type: 'number', minimum: 0, maximum: 1 },
     targetIsMainSubject: { type: 'boolean' },
     revealingText: { type: 'boolean' },
+    partBoxes: {
+      type: 'array',
+      maxItems: 6,
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['x', 'y', 'width', 'height'],
+        properties: {
+          x: { type: 'number' },
+          y: { type: 'number' },
+          width: { type: 'number' },
+          height: { type: 'number' },
+        },
+      },
+    },
+    badgeBoxes: {
+      type: 'array',
+      maxItems: 2,
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['x', 'y', 'width', 'height'],
+        properties: {
+          x: { type: 'number' },
+          y: { type: 'number' },
+          width: { type: 'number' },
+          height: { type: 'number' },
+        },
+      },
+    },
+    reason: { type: 'string' },
+  },
+} as const;
+
+const ODD_PIECE_EDIT_VISION_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: [
+    'originalDesign',
+    'editedDesign',
+    'partShapeChanged',
+    'onlyLightingChanged',
+    'addedLogoOrText',
+    'damageOutsidePart',
+    'reason',
+  ],
+  properties: {
+    originalDesign: { type: 'string' },
+    editedDesign: { type: 'string' },
+    partShapeChanged: { type: 'boolean' },
+    onlyLightingChanged: { type: 'boolean' },
+    addedLogoOrText: { type: 'boolean' },
+    damageOutsidePart: { type: 'boolean' },
     reason: { type: 'string' },
   },
 } as const;
@@ -266,6 +322,25 @@ export interface OddPieceOriginalVisualCheckInput {
   intruderPartIdentity: string;
   /** English description of the target part (e.g. segmentationPrompt). */
   partDescription: string;
+}
+
+export interface OddPieceEditVisualCheckInput {
+  jobId: string;
+  reservationKey: string;
+  /** Close-up of the part in the original photo. */
+  originalBytes: Buffer;
+  /** The same close-up after the edit. */
+  editedBytes: Buffer;
+  mimetype: string;
+  targetVehicleLabel: string;
+  intruderVehicleLabel: string;
+  intruderPartIdentity: string;
+}
+
+export interface OddPieceEditVisualCheck {
+  status: 'clear' | 'rejected' | 'unchecked';
+  issues: string[];
+  reason?: string;
 }
 
 export interface VehiclePhotoTagScope {
@@ -528,6 +603,122 @@ export class MediaVisualCheckService {
   }
 
   /**
+   * Compares a close-up of the part before and after the edit. Rejects an
+   * edit that adds a logo or lettering (it would name the intruder), only
+   * switches lights on or off, does not change the part's shape, or smears
+   * the body around it. Never blocks when vision is unavailable.
+   */
+  async checkOddPieceEdit(
+    input: OddPieceEditVisualCheckInput,
+  ): Promise<OddPieceEditVisualCheck> {
+    const unchecked: OddPieceEditVisualCheck = { status: 'unchecked', issues: [] };
+    if (!this.provider || !this.isAvailable()) return unchecked;
+    const model =
+      this.config.get<string>(ENGINE_MEDIA_VISION_MODEL)?.trim() ||
+      this.config.get<string>('ENGINE_QUALITY_MODEL')?.trim();
+    if (!model || !input.originalBytes?.length || !input.editedBytes?.length) {
+      return unchecked;
+    }
+    const before = await this.encodeBytesForVision(
+      input.originalBytes,
+      input.mimetype,
+    );
+    const after = await this.encodeBytesForVision(
+      input.editedBytes,
+      input.mimetype,
+    );
+    const reservationId = `${input.jobId}:media-vision:${input.reservationKey}`;
+    try {
+      await this.budget.reserve({
+        reservationId,
+        jobId: input.jobId,
+        stage: 'media_vision',
+        provider: this.config.get<string>('ENGINE_PROVIDER_NAME') ?? 'fake',
+        model,
+        expected: {
+          promptTokens: VISION_HIGH_DETAIL_PROMPT_TOKENS * 2,
+          maxOutputTokens: VISION_MAX_OUTPUT_TOKENS,
+        },
+      });
+    } catch {
+      return unchecked;
+    }
+
+    const part = input.intruderPartIdentity.replace(/-/g, ' ');
+    const prompt = [
+      `Image 1 is a close-up of the ${part} of a ${input.targetVehicleLabel}. Image 2 is the same close-up after an edit that was meant to give it the ${part} design of a ${input.intruderVehicleLabel}. Players will later try to spot the changed part by car knowledge alone.`,
+      'Compare the two images and return JSON:',
+      `- "originalDesign": describe the ${part} design in image 1 in a few words (outline, number and shape of slats/slots/bars, mesh pattern, light graphics, spoke count).`,
+      `- "editedDesign": describe the ${part} design in image 2 the same way, from what you see, not from what the edit was meant to do.`,
+      `- "partShapeChanged": true only if the two descriptions name clearly different designs that a car fan would notice at phone size (different outline, a different number or shape of slats, a different mesh, different light graphics, a different spoke pattern). The same design redrawn, sharpened or re-textured is NOT a change, and neither is a change to a different part (for example the lower intake under a grille).`,
+      '- "onlyLightingChanged": true if the main difference is that lamps are switched on, off, brighter or dimmer, while their shape is about the same.',
+      '- "addedLogoOrText": true if image 2 shows any emblem, logo, brand name, model name or lettering on or near the part that is NOT in image 1 (including a changed, garbled or different badge). The same badge as image 1 in the same place is fine.',
+      `- "damageOutsidePart": true if the body, bumper, plate or other parts around the ${part} look smeared, blurred, warped, doubled or cut in image 2.`,
+      '- "reason": one short sentence naming the deciding observation.',
+    ].join('\n');
+
+    let raw: string;
+    try {
+      const response = await this.provider.generateText({
+        model,
+        prompt,
+        images: [before, after],
+        imageDetail: 'high',
+        responseSchema: ODD_PIECE_EDIT_VISION_SCHEMA as unknown as Record<
+          string,
+          unknown
+        >,
+        omitTemperature: true,
+        reasoningEffort: null,
+        maxOutputTokens: VISION_MAX_OUTPUT_TOKENS,
+        timeoutMs: 30_000,
+      });
+      raw = response.text;
+      await this.budget.settle({ reservationId, usage: response.usage });
+    } catch (error) {
+      const rejected =
+        (error as { definitelyNotBilled?: unknown })?.definitelyNotBilled ===
+        true;
+      await this.budget
+        .settle({
+          reservationId,
+          ...(rejected ? { providerRejected: true } : { timedOut: true }),
+        })
+        .catch(() => undefined);
+      return unchecked;
+    }
+
+    try {
+      const verdict = JSON.parse(raw) as Record<string, unknown>;
+      const flags = [
+        'partShapeChanged',
+        'onlyLightingChanged',
+        'addedLogoOrText',
+        'damageOutsidePart',
+      ] as const;
+      if (flags.some((key) => typeof verdict[key] !== 'boolean')) {
+        return unchecked;
+      }
+      const issues: string[] = [];
+      if (verdict.addedLogoOrText) issues.push('added logo or text');
+      if (verdict.onlyLightingChanged) issues.push('only the lighting changed');
+      if (!verdict.partShapeChanged) issues.push('part shape not changed');
+      if (verdict.damageOutsidePart) issues.push('damage around the part');
+      const reason =
+        typeof verdict.reason === 'string'
+          ? verdict.reason.trim().slice(0, 300)
+          : undefined;
+      return {
+        status: issues.length === 0 ? 'clear' : 'rejected',
+        issues,
+        ...(reason ? { reason } : {}),
+      };
+    } catch {
+      return unchecked;
+    }
+  }
+
+  /**
    * Verifies a candidate original photo for Cars Odd Piece before any paid
    * segmentation or editing call. Uses the same AI provider, vision model,
    * budget reservation/settlement, and JSON schema pattern as `check()`, with
@@ -614,6 +805,8 @@ export class MediaVisualCheckService {
         partFrameShare?: unknown;
         targetIsMainSubject?: unknown;
         revealingText?: unknown;
+        partBoxes?: unknown;
+        badgeBoxes?: unknown;
         reason?: unknown;
       };
       if (
@@ -642,6 +835,8 @@ export class MediaVisualCheckService {
         partFrameShare: verdict.partFrameShare,
         targetIsMainSubject: verdict.targetIsMainSubject,
         revealingText: verdict.revealingText,
+        partBoxes: sanitizeNormalizedBoxes(verdict.partBoxes),
+        badgeBoxes: sanitizeNormalizedBoxes(verdict.badgeBoxes).slice(0, 2),
       };
       const reason =
         typeof verdict.reason === 'string'
@@ -961,6 +1156,8 @@ export class MediaVisualCheckService {
       `- "partFrameShare": estimated fraction (0 to 1) of the total image area occupied by the target part (for example 0.08 for 8% of the frame; 0 if hidden or barely visible in the distance).`,
       '- "targetIsMainSubject": true if the target vehicle (or its cockpit interior) is the clear main subject of the photo; people, spectators, buildings, or other cars in the background are acceptable. False ONLY if another vehicle competes for attention, it is a multi-car lineup/collage, or the target vehicle is distant or not the main subject.',
       FACTORY_TEXT_RULE,
+      `- "partBoxes": one tight box per visible instance of the target part (${partLabel}) — each headlight, each taillight, each wheel rim — as {x, y, width, height} fractions of the image width and height, x/y at the top-left corner. Box only the part itself, never the bumper, body panel or the whole car. Empty array if the part is not visible.`,
+      `- "badgeBoxes": a tight box around the target car's own badge, emblem or wordmark when it sits on or inside the ${partLabel} (for example the logo in the middle of a grille), in the same fractions. Empty array if the part carries no badge.`,
       '- "reason": one short sentence explaining the deciding observation.',
     ].join('\n');
   }

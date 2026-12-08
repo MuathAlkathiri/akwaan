@@ -823,6 +823,8 @@ export const ODD_PIECE_TASK_GUIDANCE = [
   'Both targetSearchQuery and intruderSearchQuery must be clean English queries suitable for authentic Wikimedia Commons photographs.',
   'factualClaims: return an empty array — the engine writes the factual claims itself.',
   'Prefer exterior views (front-grille, headlights-pair, taillights-pair, wheel-rim, rear-diffuser): those edits read instantly at phone size.',
+  'Never take the intruder from the target\'s own platform twin or badge-engineered sibling (Chevrolet Tahoe / GMC Yukon / Cadillac Escalade / Chevrolet Suburban, Chevrolet Silverado / GMC Sierra, Dodge Challenger / Dodge Charger, Toyota 86 / Subaru BRZ, Hyundai / Kia twins): their parts look too alike to spot. Pick an intruder from a different maker whose part has a clearly different shape.',
+  'For a front-grille swap, take the intruder from the same body class as the target (SUV with SUV, pickup with pickup, sedan with sedan, sports car with sports car), so the new grille still fits the car\'s proportions.',
   'wheel-rim always uses viewType exterior-side: the rim face must be seen from the side or a three-quarter angle, never a straight-on front or rear shot.',
   'Exterior only: never use viewType interior-cockpit. Cabin swaps (screen, steering wheel, gear selector) came out as the same part with the logo removed.',
   "The intruder part must look clearly different in shape and design from the host's own part (e.g. a Mustang tri-bar taillight on a Camaro), never a near-identical sibling part.",

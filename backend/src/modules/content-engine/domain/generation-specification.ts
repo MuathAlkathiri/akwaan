@@ -71,7 +71,7 @@ export const PROMPT_VERSIONS: Record<GeneratorAnswerMode, string> = {
   closest: 'closest-v6',
   match: 'combo-v4',
   top_5: 'top5-v1',
-  odd_piece: 'odd-piece-v6',
+  odd_piece: 'odd-piece-v7',
 };
 
 /**

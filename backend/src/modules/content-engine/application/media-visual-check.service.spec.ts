@@ -514,6 +514,13 @@ describe('MediaVisualCheckService', () => {
       partFrameShare: 0.09,
       targetIsMainSubject: true,
       revealingText: false,
+      partBoxes: [
+        { x: 0.2, y: 0.4, width: 0.15, height: 0.08 },
+        { x: 0.65, y: 0.4, width: 0.15, height: 0.08 },
+        { x: 0.9, y: 0.95, width: 0.3, height: 0.3 },
+        { x: 0.5, y: 0.5, width: 0, height: 0.1 },
+      ],
+      badgeBoxes: [{ x: 0.45, y: 0.42, width: 0.08, height: 0.05 }],
       reason:
         'Rear view of a sixth-gen Camaro SS with taillights clearly visible; spectators in background.',
     };
@@ -532,6 +539,13 @@ describe('MediaVisualCheckService', () => {
           viewMatches: true,
           partVisible: true,
           partFrameShare: 0.09,
+          // Boxes are clipped to the frame; empty ones are dropped.
+          partBoxes: [
+            { x: 0.2, y: 0.4, width: 0.15, height: 0.08 },
+            { x: 0.65, y: 0.4, width: 0.15, height: 0.08 },
+            { x: 0.9, y: 0.95, width: expect.closeTo(0.1), height: expect.closeTo(0.05) },
+          ],
+          badgeBoxes: [{ x: 0.45, y: 0.42, width: 0.08, height: 0.05 }],
           targetIsMainSubject: true,
           revealingText: false,
         },
@@ -545,6 +559,7 @@ describe('MediaVisualCheckService', () => {
       expect(sent.prompt).toContain('exterior-rear');
       expect(sent.prompt).toContain('rear-taillights');
       expect(sent.prompt).toContain('targetIsMainSubject');
+      expect(sent.prompt).toContain('badgeBoxes');
       expect(sent.prompt).toContain('in the background are acceptable');
       expect(sent.responseSchema.required).toEqual([
         'showsTargetVehicle',
@@ -554,6 +569,8 @@ describe('MediaVisualCheckService', () => {
         'partFrameShare',
         'targetIsMainSubject',
         'revealingText',
+        'partBoxes',
+        'badgeBoxes',
         'reason',
       ]);
       expect(budget.reserve).toHaveBeenCalledWith(
@@ -673,6 +690,72 @@ describe('MediaVisualCheckService', () => {
         await failed.service.checkOddPieceOriginal(oddPieceInput),
       ).toEqual({ status: 'unchecked' });
       expect(failed.budget.settle).toHaveBeenCalled();
+    });
+  });
+
+  describe('checkOddPieceEdit', () => {
+    const editInput = {
+      jobId: 'job-1',
+      reservationKey: 'cand-1:modified-image:check',
+      originalBytes: Buffer.from([0xff, 0xd8, 0xff, 0x01]),
+      editedBytes: Buffer.from([0xff, 0xd8, 0xff, 0x02]),
+      mimetype: 'image/jpeg',
+      targetVehicleLabel: '2016 Chevrolet Camaro SS',
+      intruderVehicleLabel: '2018 Ford Mustang GT',
+      intruderPartIdentity: 'front-grille',
+    };
+    const goodReply = {
+      originalDesign: 'seven vertical slots with honeycomb mesh',
+      editedDesign: 'wide trapezoid with horizontal bars',
+      partShapeChanged: true,
+      onlyLightingChanged: false,
+      addedLogoOrText: false,
+      damageOutsidePart: false,
+      reason: 'The grille has a new hexagonal mesh.',
+    };
+
+    it('clears a clean edit and sends both images', async () => {
+      const { service, provider, budget } = build({ reply: goodReply });
+      expect(await service.checkOddPieceEdit(editInput)).toEqual({
+        status: 'clear',
+        issues: [],
+        reason: goodReply.reason,
+      });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.images).toHaveLength(2);
+      expect(budget.settle).toHaveBeenCalled();
+    });
+
+    it.each([
+      ['a logo was added', { addedLogoOrText: true }, 'added logo or text'],
+      ['only lighting changed', { onlyLightingChanged: true }, 'only the lighting changed'],
+      ['the shape did not change', { partShapeChanged: false }, 'part shape not changed'],
+      ['the area around was damaged', { damageOutsidePart: true }, 'damage around the part'],
+    ])('rejects when %s', async (_label, patch, issue) => {
+      const { service } = build({ reply: { ...goodReply, ...patch } });
+      const result = await service.checkOddPieceEdit(editInput);
+      expect(result.status).toBe('rejected');
+      expect(result.issues).toContain(issue);
+    });
+
+    it('never blocks: unchecked when off, malformed or failing', async () => {
+      const off = build({
+        values: { ...ON, ENGINE_MEDIA_VISION_CHECK_ENABLED: 'false' },
+      });
+      expect((await off.service.checkOddPieceEdit(editInput)).status).toBe(
+        'unchecked',
+      );
+      expect(off.budget.reserve).not.toHaveBeenCalled();
+      const bad = build({ reply: { partShapeChanged: true } });
+      expect((await bad.service.checkOddPieceEdit(editInput)).status).toBe(
+        'unchecked',
+      );
+      const failed = build({ fail: new Error('network error') });
+      expect((await failed.service.checkOddPieceEdit(editInput)).status).toBe(
+        'unchecked',
+      );
     });
   });
 

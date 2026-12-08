@@ -341,7 +341,9 @@ describe('CloudImageEditingProvider', () => {
     expect(promptWithRef).toContain('image 1');
     expect(promptWithRef).toContain('Image 2');
     expect(promptWithRef).toContain('donor part');
-    expect(promptWithRef).toContain('Do not add any text, logos, or badges');
+    expect(promptWithRef).toContain("Never add the donor car's logo");
+    expect(promptWithRef).toContain('same on/off state');
+    expect(promptWithRef).toContain('every visible instance');
     expect(promptWithRef.endsWith(baseInput.instruction)).toBe(true);
 
     // 2. Without reference image -> single-element image_urls and no image 2 clause
