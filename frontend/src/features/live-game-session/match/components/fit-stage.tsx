@@ -30,7 +30,7 @@ const SEARCH_STEPS = 8;
  * resolve against the real region.
  *
  * It refits when the region changes size or the stage changes shape. A change
- * of text alone — the countdown ticking, a score — only refits if the stage no
+ * of size or text alone — the countdown ticking, a score — only refits if the stage no
  * longer fits. Refitting on every tick reset the zoom, overflowed the region
  * for a moment and made macOS flash its scrollbar once a second.
  *
@@ -136,6 +136,11 @@ export function FitStage({
     fit();
     const resize = new ResizeObserver(reshape);
     resize.observe(element.parentElement ?? element);
+    // Content that grows or shrinks without a DOM change (a panel opening by
+    // transition, a font arriving) refits only if it no longer fits — the same
+    // rule as new text, so a stage clipped while probing is never left so.
+    const content = new ResizeObserver(schedule);
+    for (const child of Array.from(element.children)) content.observe(child);
     const mutations = new MutationObserver((records) => {
       if (records.some((record) => record.type === "childList"))
         reshaped = true;
@@ -152,6 +157,7 @@ export function FitStage({
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
       resize.disconnect();
+      content.disconnect();
       mutations.disconnect();
       element.removeEventListener("load", reshape, true);
       wide.removeEventListener("change", reshape);
