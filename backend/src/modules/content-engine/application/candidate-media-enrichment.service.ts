@@ -1022,6 +1022,17 @@ export class CandidateMediaEnrichmentService {
       assetUrl: string;
     };
   }> {
+    // A store result older than the floor is an older song of the same name
+    // (or the song itself is too old to ask about): never its clip.
+    const floor = intent.minReleaseYear;
+    const recent = floor
+      ? songs.filter(
+          (song) => song.releaseYear === undefined || song.releaseYear >= floor,
+        )
+      : songs;
+    if (!recent.length) {
+      return { suggestions: [], failureReason: 'SONG_TOO_OLD' };
+    }
     const titles = [intent.subject, intent.subjectAr]
       .map((subject) => songTitleKey(subject?.split(/\s+[-–—]\s+/)[0]))
       .filter(Boolean);
@@ -1033,8 +1044,8 @@ export class CandidateMediaEnrichmentService {
       );
     };
     const ordered = [
-      ...songs.filter((song) => matches(song.trackName)),
-      ...songs.filter((song) => !matches(song.trackName)),
+      ...recent.filter((song) => matches(song.trackName)),
+      ...recent.filter((song) => !matches(song.trackName)),
     ].slice(0, SONG_PREVIEW_MAX_CHECKS);
     for (const song of ordered) {
       const clipTitle = `${song.trackName} — ${song.artistName}`;

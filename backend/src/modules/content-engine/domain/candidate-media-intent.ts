@@ -171,6 +171,11 @@ export interface CandidateAudioIntent {
    * how much of it a team hears.
    */
   openingClipSeconds?: number;
+  /**
+   * من أول نغمة: store results released before this year are not the song
+   * (or the song is too old to ask about). Absent means any year.
+   */
+  minReleaseYear?: number;
 }
 
 export function audioIntentOf(
@@ -204,6 +209,10 @@ export function audioIntentOf(
     Number.isFinite(intent.openingClipSeconds) &&
     intent.openingClipSeconds > 0
       ? { openingClipSeconds: intent.openingClipSeconds }
+      : {}),
+    ...(typeof intent.minReleaseYear === 'number' &&
+    Number.isInteger(intent.minReleaseYear)
+      ? { minReleaseYear: intent.minReleaseYear }
       : {}),
   };
 }
