@@ -985,7 +985,7 @@ describe('buildPrompt', () => {
       // composed, and the model is never called. The version exists only so
       // the request hash changes when the composition does.
       top_5: 'top5-v1',
-      odd_piece: 'odd-piece-v7',
+      odd_piece: 'odd-piece-v8',
     });
     expect(RYO_CANDIDATE_SCHEMA).toBeDefined();
     expect(CLOSEST_CANDIDATE_SCHEMA).toBeDefined();
@@ -2077,6 +2077,12 @@ describe('odd-piece fixed wording and car-only claims', () => {
       /wheel-rim always uses viewType exterior-side/,
     );
     expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/platform twin/);
+    // Donor parts must differ in a big trait, not colour; grilles only on
+    // cars with a real upper grille; labels pair generation and year.
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/Contrast test/);
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/two five-spoke wheels fail/);
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/plain black lower mesh/);
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/generation code and the model year/);
   });
 
   it('accepts a candidate with an empty factualClaims array', () => {

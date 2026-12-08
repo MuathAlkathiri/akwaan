@@ -829,6 +829,10 @@ export const ODD_PIECE_TASK_GUIDANCE = [
   'wheel-rim always uses viewType exterior-side: the rim face must be seen from the side or a three-quarter angle, never a straight-on front or rear shot.',
   'Exterior only: never use viewType interior-cockpit. Cabin swaps (screen, steering wheel, gear selector) came out as the same part with the logo removed.',
   "The intruder part must look clearly different in shape and design from the host's own part (e.g. a Mustang tri-bar taillight on a Camaro), never a near-identical sibling part.",
+  'Contrast test before you choose: name the host part\'s design and the intruder part\'s design in a few words each; they must differ in a big trait a fan sees at phone size, never only in colour, finish or size. Wheels: a different spoke count or style (five-spoke vs mesh vs many thin spokes vs off-road beadlock); two five-spoke wheels fail. Lights: a different light signature (tri-bar vs C-clamp vs single full-width bar vs round vs split). Grilles: a different outline or slat direction (vertical slots vs horizontal bars vs honeycomb mesh vs kidney pair).',
+  'front-grille only when the target has a large upper grille that defines its face (trucks, SUVs, most sedans). Never on cars whose only grille is a plain black lower mesh (Corvette, most mid-engine and sports cars, electric cars with a closed nose).',
+  'editInstruction must name the intruder design traits that differ (e.g. "three vertical LED bars in each lamp", "eight thin split spokes"), not only the donor car\'s name.',
+  'Vehicle labels must be exact: the generation code and the model year must belong together (the year falls inside that generation\'s production years). Ford F-150 13th gen is 2015–2020 and 14th gen is 2021 on; Dodge Challenger third generation is LC, Dodge Charger is LX/LD. If unsure of a code, write the generation number and a year you are sure of instead.',
 ].join('\n');
 
 export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
