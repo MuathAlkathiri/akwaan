@@ -2,6 +2,7 @@ import { ConfigService } from '@nestjs/config';
 import {
   measureVoiceActivity,
   scoreVoiceMimic,
+  settleHeadToHead,
   transcriptSimilarity,
   VoiceMimicJudgeService,
   VoiceMimicJudgeUnavailableError,
@@ -474,5 +475,115 @@ describe('VoiceMimicJudgeService', () => {
     );
     expect(JSON.stringify(auth)).toContain('game-key');
     expect(JSON.stringify(auth)).not.toContain('engine-key');
+  });
+});
+
+describe('settleHeadToHead', () => {
+  it('lifts the second take just past the first when it was closer', () => {
+    expect(
+      settleHeadToHead({ firstScore: 53, secondScore: 49, winner: 'second' }),
+    ).toBe(54);
+  });
+
+  it('drops the second take just under the first when the first was closer', () => {
+    expect(
+      settleHeadToHead({ firstScore: 49, secondScore: 53, winner: 'first' }),
+    ).toBe(48);
+  });
+
+  it('keeps scores that already agree with the verdict', () => {
+    expect(
+      settleHeadToHead({ firstScore: 40, secondScore: 70, winner: 'second' }),
+    ).toBe(70);
+    expect(
+      settleHeadToHead({ firstScore: 70, secondScore: 40, winner: 'first' }),
+    ).toBe(40);
+  });
+
+  it('keeps the score when the model was unsure', () => {
+    expect(
+      settleHeadToHead({ firstScore: 53, secondScore: 49, winner: null }),
+    ).toBe(49);
+  });
+
+  it('stays inside 0..100', () => {
+    expect(
+      settleHeadToHead({ firstScore: 100, secondScore: 90, winner: 'second' }),
+    ).toBe(100);
+    expect(
+      settleHeadToHead({ firstScore: 0, secondScore: 10, winner: 'first' }),
+    ).toBe(0);
+  });
+});
+
+describe('VoiceMimicJudgeService.compareTakes', () => {
+  const originalFetch = global.fetch;
+  afterEach(() => {
+    global.fetch = originalFetch;
+  });
+
+  const first = { buffer: Buffer.alloc(512, 1), mimeType: 'audio/wav' };
+  const second = { buffer: Buffer.alloc(512, 2), mimeType: 'audio/wav' };
+  const firstData = first.buffer.toString('base64');
+
+  /** Answers as a model that hears `closer` as the better take, in any order. */
+  function judgeWhoPrefers(closer: 'first' | 'second' | 'slot-1') {
+    return jest.fn(async (_url: string, init: { body: string }) => {
+      const body = JSON.parse(init.body) as {
+        messages: Array<{
+          content: Array<{
+            type: string;
+            text?: string;
+            input_audio?: { data: string };
+          }>;
+        }>;
+      };
+      const content = body.messages[0].content;
+      const take1 = content[content.findIndex((p) => p.text === 'TAKE 1:') + 1];
+      const firstInSlot1 = take1.input_audio?.data === firstData;
+      const slot =
+        closer === 'slot-1' ? 1 : (closer === 'first') === firstInSlot1 ? 1 : 2;
+      return openRouterReply({ closer: slot });
+    });
+  }
+
+  const ask = (service: VoiceMimicJudgeService) =>
+    service.compareTakes({
+      referenceAudioBuffer: Buffer.alloc(2048, 3),
+      referenceMimeType: 'audio/mpeg',
+      first,
+      second,
+      clipKind: 'speech',
+    });
+
+  it('names the closer take when both listening orders agree', async () => {
+    const fetchMock = judgeWhoPrefers('second');
+    global.fetch = fetchMock as never;
+    const service = new VoiceMimicJudgeService(
+      makeConfig({ OPENROUTER_API_KEY: 'k' }),
+    );
+    await expect(ask(service)).resolves.toBe('second');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('is unsure when the model just prefers whichever take came first', async () => {
+    global.fetch = judgeWhoPrefers('slot-1') as never;
+    const service = new VoiceMimicJudgeService(
+      makeConfig({ OPENROUTER_API_KEY: 'k' }),
+    );
+    await expect(ask(service)).resolves.toBeNull();
+  });
+
+  it('is unsure when no model answers', async () => {
+    global.fetch = jest.fn(async () => ({
+      ok: false,
+      status: 402,
+      text: async () => 'no credit',
+      json: async () => ({}),
+    })) as never;
+    const service = new VoiceMimicJudgeService(
+      makeConfig({ OPENROUTER_API_KEY: 'k' }),
+    );
+    await expect(ask(service)).resolves.toBeNull();
   });
 });
