@@ -1,6 +1,10 @@
+import { Gamepad2, Hand, Trophy, Zap, type LucideIcon } from "lucide-react";
 import { STICKER } from "@/components/akwaan/sticker";
 import { cn } from "@/lib/utils";
-import { challengeCardCopy } from "../challenge-card.presentation";
+import {
+  CHALLENGE_CARD_TILES,
+  challengeCardCopy,
+} from "../challenge-card.presentation";
 
 /** Numbers stay left-to-right inside Arabic text so «−5» does not flip. */
 function withNumerals(text: string) {
@@ -16,8 +20,37 @@ function withNumerals(text: string) {
 }
 
 /**
- * The static pre-challenge card: one sentence and three chips, no animation.
- * The challenge's name is the band's above it, so the card does not repeat it.
+ * One colour per tile position, the same on every challenge, so the colour
+ * says "this is the how-you-win tile" rather than anything about the content.
+ * Brand purple, cyan and gold only: blue and pink are the teams, mint and coral
+ * are right and wrong.
+ */
+const TILE_LOOK: Record<
+  (typeof CHALLENGE_CARD_TILES)[number]["key"],
+  { icon: LucideIcon; tile: string; badge: string }
+> = {
+  play: {
+    icon: Gamepad2,
+    tile: "bg-[hsl(var(--brand-purple)/0.14)] shadow-[3px_4px_0_hsl(var(--brand-purple))]",
+    badge: "bg-brand-purple",
+  },
+  answer: {
+    icon: Hand,
+    tile: "bg-[hsl(var(--brand-cyan)/0.18)] shadow-[3px_4px_0_hsl(var(--brand-cyan))]",
+    badge: "bg-brand-cyan",
+  },
+  win: {
+    icon: Trophy,
+    tile: "bg-[hsl(var(--brand-gold)/0.24)] shadow-[3px_4px_0_hsl(var(--brand-gold))]",
+    badge: "bg-brand-gold",
+  },
+};
+
+/**
+ * The static pre-challenge card: «كيف تنلعب» in three tiles — what you do, how
+ * you answer, how you win — and, for a challenge with a twist, one «انتبهوا»
+ * line. The challenge's name is the band's above it, so the card does not
+ * repeat it.
  */
 export function ChallengeCard({
   challengeKey,
@@ -29,36 +62,72 @@ export function ChallengeCard({
   const copy = challengeCardCopy(challengeKey);
   if (!copy && !description) return null;
   return (
-    <div
+    <section
       data-testid="challenge-card"
+      aria-label="كيف تنلعب"
       className={cn(
         STICKER.base,
-        // `my-auto` centres it in the room it is given; never `justify-center`
-        // on the parent, which pushes an overflowing card off both ends.
-        "mx-auto my-auto flex w-full max-w-4xl flex-none flex-col items-center gap-3.5 rounded-[24px] bg-white px-5 py-4 text-center text-brand-navy shadow-[6px_7px_0_hsl(var(--brand-gold))] sm:gap-4 sm:px-8 sm:py-5",
+        "flex w-full flex-col gap-4 rounded-[22px] bg-brand-paper px-4 py-4 text-brand-navy sm:px-6 sm:py-5",
       )}
     >
-      <p className="max-w-3xl text-lead font-bold leading-snug sm:text-h3">
-        {withNumerals(copy ? copy.line : description!)}
-      </p>
-      {copy && (
-        <ul className="flex list-none flex-wrap justify-center gap-2.5 p-0 sm:gap-3">
-          {copy.chips.map((chip) => (
-            <li
-              key={chip}
-              data-testid="challenge-card-chip"
-              className={cn(
-                STICKER.small,
-                "inline-flex min-h-[44px] items-center rounded-full bg-brand-paper px-4 text-body font-bold sm:min-h-[48px] sm:px-5",
-              )}
+      {copy ? (
+        <>
+          <ul className="grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-3">
+            {CHALLENGE_CARD_TILES.map(({ key, label }) => {
+              const look = TILE_LOOK[key];
+              const Icon = look.icon;
+              return (
+                <li
+                  key={key}
+                  data-testid="challenge-card-tile"
+                  data-tile={key}
+                  className={cn(
+                    "flex items-center gap-3 rounded-2xl border-[2.5px] border-brand-navy px-3.5 py-3 text-start sm:flex-col sm:items-center sm:gap-2 sm:px-3 sm:py-4 sm:text-center",
+                    look.tile,
+                  )}
+                >
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "grid size-12 shrink-0 place-items-center rounded-full border-[2.5px] border-brand-navy text-brand-navy sm:size-14",
+                      look.badge,
+                    )}
+                  >
+                    <Icon className="size-6 sm:size-7" strokeWidth={2.4} />
+                  </span>
+                  <div className="flex min-w-0 flex-col gap-0.5">
+                    <span className="text-small font-bold text-brand-slate">
+                      {label}
+                    </span>
+                    <span className="font-display text-body font-extrabold leading-snug">
+                      {withNumerals(copy[key])}
+                    </span>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          {copy.heads && (
+            <p
+              data-testid="challenge-card-heads"
+              className="flex items-start gap-2.5 rounded-2xl border-2 border-dashed border-brand-navy bg-white px-4 py-3 text-body font-bold leading-snug"
             >
-              {/* One span, so the chip's flex box does not split «3 أسئلة»
-                  into items and drop the space between them. */}
-              <span>{withNumerals(chip)}</span>
-            </li>
-          ))}
-        </ul>
+              <Zap
+                className="mt-0.5 size-5 shrink-0 text-brand-navy"
+                aria-hidden
+              />
+              <span>
+                <span className="font-extrabold">انتبهوا: </span>
+                {withNumerals(copy.heads)}
+              </span>
+            </p>
+          )}
+        </>
+      ) : (
+        <p className="text-center text-lead font-bold leading-snug">
+          {withNumerals(description!)}
+        </p>
       )}
-    </div>
+    </section>
   );
 }

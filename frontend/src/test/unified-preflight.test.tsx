@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { MatchStageRouter } from "@/features/live-game-session/match/match-stage-router";
+import { CaptainControlContext } from "@/features/live-game-session/match/components/captain-control";
 import type {
   LiveSessionMatchSnapshot,
   MatchSlotKey,
@@ -29,7 +30,16 @@ const mocks = vi.hoisted(() => ({
   launch: vi.fn(),
   cancel: vi.fn(),
   resync: vi.fn(),
+  setCaptain: vi.fn(),
 }));
+
+vi.mock(
+  "@/features/live-game-session/api/live-session-api",
+  async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    setTeamCaptain: mocks.setCaptain,
+  }),
+);
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
@@ -409,6 +419,16 @@ describe("challenge preflight", () => {
       </QueryClientProvider>,
     );
 
+    // Each team card says who decides for it, or that it rotates.
+    expect(
+      screen.getByTestId("preflight-team-captain-team-a"),
+    ).toHaveTextContent("أحمد");
+    expect(
+      screen.getByTestId("preflight-team-captain-team-b"),
+    ).toHaveTextContent("بالتناوب");
+    // Without the shell's permission, no one can change the captain.
+    expect(screen.queryByTestId("preflight-make-captain-p2")).toBeNull();
+
     const pillButton = screen.getByTestId("preflight-team-status-team-a");
     fireEvent.click(pillButton);
 
@@ -424,6 +444,87 @@ describe("challenge preflight", () => {
     fireEvent.click(screen.getByRole("button", { name: "إغلاق" }));
     expect(screen.queryByTestId("preflight-team-panel")).toBeNull();
   });
+  it("lets the host make a player captain from the team panel", async () => {
+    mocks.setCaptain.mockResolvedValue(undefined);
+    const snapshot = {
+      sessionId: "session-1",
+      mode: { key: "core-timed-turns", version: 1 },
+      status: "active",
+      revision: 4,
+      serverTimestamp: "2026-08-06T00:00:00.000Z",
+      round: { number: 1 },
+      teams: [
+        {
+          id: "team-a",
+          name: "الفريق الأول",
+          active: true,
+          captainParticipantId: "p1",
+        },
+        { id: "team-b", name: "الفريق الثاني", active: true },
+      ],
+      participants: [
+        {
+          id: "p1",
+          teamId: "team-a",
+          displayName: "أحمد",
+          role: "team-player",
+          ready: true,
+          connected: true,
+          presence: "connected",
+        },
+        {
+          id: "p2",
+          teamId: "team-a",
+          displayName: "منى",
+          role: "team-player",
+          ready: true,
+          connected: true,
+          presence: "connected",
+        },
+      ],
+      availableActions: [],
+      match: match({ stage: "preflight", preflight: preflight() }),
+    } as unknown as LiveSessionSnapshot;
+
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <LiveSessionContext.Provider
+          value={
+            { snapshot, resync: mocks.resync, sessionId: "session-1" } as never
+          }
+        >
+          <CaptainControlContext.Provider value>
+            <MatchStageRouter actor="controller" />
+          </CaptainControlContext.Provider>
+        </LiveSessionContext.Provider>
+      </QueryClientProvider>,
+    );
+
+    fireEvent.click(screen.getByTestId("preflight-team-status-team-a"));
+    // The current captain has no button; everyone else does.
+    expect(screen.queryByTestId("preflight-make-captain-p1")).toBeNull();
+    fireEvent.click(screen.getByTestId("preflight-make-captain-p2"));
+    await waitFor(() =>
+      expect(mocks.setCaptain).toHaveBeenCalledWith(
+        "session-1",
+        "team-a",
+        "p2",
+        4,
+      ),
+    );
+    expect(mocks.resync).toHaveBeenCalled();
+
+    fireEvent.click(screen.getByTestId("preflight-captain-rotate"));
+    await waitFor(() =>
+      expect(mocks.setCaptain).toHaveBeenLastCalledWith(
+        "session-1",
+        "team-a",
+        null,
+        4,
+      ),
+    );
+  });
+
   it("keeps Start disabled until the server says ready", () => {
     renderRouter(match({ stage: "preflight", preflight: preflight() }));
 
@@ -600,18 +701,18 @@ describe("challenge preflight", () => {
         preflight: { ...readyPreflight(), challengeKey: "bomb" },
       }),
     );
-    const chips = screen.getAllByTestId("challenge-card-chip");
-    const bdi = chips.map((chip) => chip.querySelector("bdi")).find(Boolean);
-    expect(bdi).toHaveTextContent("−5");
+    const tiles = screen.getAllByTestId("challenge-card-tile");
+    const bdi = tiles.map((tile) => tile.querySelector("bdi")).find(Boolean);
+    expect(bdi).toHaveTextContent("5");
     expect(bdi).toHaveAttribute("dir", "ltr");
   });
 
   it("shows the challenge card instead of the tutorial", () => {
     renderRouter(match({ stage: "preflight", preflight: readyPreflight() }));
     expect(screen.getByTestId("challenge-card")).toHaveTextContent(
-      "قرّبوا من الجواب: رقم، لون، تقليد صوت، أو موضع بين طرفين.",
+      "خمّنوا أقرب شي للجواب: رقم، لون، تقليد صوت، أو مكان بين طرفين",
     );
-    expect(screen.getAllByTestId("challenge-card-chip")).toHaveLength(3);
+    expect(screen.getAllByTestId("challenge-card-tile")).toHaveLength(3);
     // The band names the challenge; the card below never repeats it.
     expect(screen.getByTestId("challenge-card")).not.toHaveTextContent(
       readyPreflight().challengeName,
@@ -638,7 +739,7 @@ describe("challenge preflight", () => {
     expect(screen.getByTestId("challenge-card")).toHaveTextContent(
       "كل فريق يرسل تقديره",
     );
-    expect(screen.queryAllByTestId("challenge-card-chip")).toHaveLength(0);
+    expect(screen.queryAllByTestId("challenge-card-tile")).toHaveLength(0);
   });
 
   describe("launch feedback", () => {
