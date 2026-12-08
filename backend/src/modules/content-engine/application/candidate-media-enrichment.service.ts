@@ -1071,18 +1071,50 @@ export class CandidateMediaEnrichmentService {
     if (!ordered.length) {
       return { suggestions: [], failureReason: 'AUDIO_NOT_FOUND' };
     }
+    let failure = 'SONG_PART_NOT_FOUND';
     for (const song of ordered) {
       const clipTitle = `${song.trackName} — ${song.artistName}`;
       let clip: Buffer;
+      let startSeconds = 0;
       try {
         const preview = await this.trimmer!.toMp3(
           await this.songPreviews!.fetchPreviewBytes(song.previewUrl),
         );
         const previewSeconds =
           (preview.length * 8) / TRIMMED_MP3_BITS_PER_SECOND;
+        // A preview that opens on a long instrumental intro would give the
+        // auction fifteen seconds of music with no song in it. Start a
+        // second before the voice comes in, keeping the full window inside
+        // the preview. With no listener configured, the opening as it is.
+        if (this.audioCheck?.isAvailable()) {
+          const vocals = await this.audioCheck.locateVocalStart({
+            jobId: input.check?.jobId,
+            reservationKey: `${input.check?.candidateId ?? 'cand'}:${requirement.slotKey}:vocals:${createHash('sha256').update(song.previewUrl).digest('hex').slice(0, 12)}`,
+            audioBytes: preview,
+            mimetype: 'audio/mpeg',
+            clipTitle,
+            songTitle: song.trackName,
+            artist: song.artistName,
+            previewSeconds,
+          });
+          if (vocals.status !== 'located') {
+            failure =
+              vocals.status === 'silent'
+                ? 'SONG_NO_VOCALS'
+                : 'VOCALS_NOT_LOCATED';
+            continue;
+          }
+          startSeconds = Math.max(
+            0,
+            Math.min(
+              Math.floor((vocals.startSeconds ?? 0) - 1),
+              Math.floor(previewSeconds - seconds),
+            ),
+          );
+        }
         clip = await this.trimmer!.cutMp3(preview, {
-          startSeconds: 0,
-          durationSeconds: Math.min(seconds, previewSeconds),
+          startSeconds,
+          durationSeconds: Math.min(seconds, previewSeconds - startSeconds),
         });
       } catch (error) {
         this.logger.warn(
@@ -1103,7 +1135,7 @@ export class CandidateMediaEnrichmentService {
             acquisition: 'retrieve',
             provider: ITUNES_SONG_PREVIEW_PROVIDER,
             sourceUrl: song.trackViewUrl,
-            licenceNote: `${ITUNES_PREVIEW_LICENCE_NOTE} · ${clipTitle} · opening ${seconds}s`,
+            licenceNote: `${ITUNES_PREVIEW_LICENCE_NOTE} · ${clipTitle} · ${startSeconds ? `from ${startSeconds}s, ` : 'opening '}${seconds}s`,
           },
           rights: ingested.rights,
         },
@@ -1118,7 +1150,7 @@ export class CandidateMediaEnrichmentService {
         },
       };
     }
-    return { suggestions: [], failureReason: 'SONG_PART_NOT_FOUND' };
+    return { suggestions: [], failureReason: failure };
   }
 
   private async fandomSearch(
