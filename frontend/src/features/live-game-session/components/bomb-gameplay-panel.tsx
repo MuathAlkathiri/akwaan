@@ -306,6 +306,14 @@ export function BombGameplayPanel({
   // The one command in flight. Its verdict comes from its own acknowledgement,
   // never from whatever else the session happens to report meanwhile.
   const pendingRef = useRef<PendingCommand>();
+  // A spoken answer that arrived while the one before it was still being
+  // judged. Spamming tries is part of القنبلة; dropping one because the
+  // previous verdict had not come back yet is not. Only the latest is kept,
+  // and it is sent the moment the previous one is answered wrong.
+  const queuedRef = useRef<{ value: string; alternatives: string[] }>();
+  const submitAnswerRef = useRef<
+    (value: string, alternatives?: string[], spoken?: boolean) => void
+  >(() => {});
   const [acknowledged, setAcknowledged] = useState(0);
   const [notice, setNotice] = useState<AnswerNotice>();
   // What the server judged wrong, in the player's own words. With the mic on,
@@ -367,6 +375,9 @@ export function BombGameplayPanel({
   useEffect(() => {
     sendingRef.current = false;
     pendingRef.current = undefined;
+    // A try queued for the question that just moved on is not an answer to
+    // the next one.
+    queuedRef.current = undefined;
     setSending(false);
     setNotice(undefined);
   }, [itemIndex, activeTeamId, phase, canSubmit, canSkip, roundId]);
@@ -397,6 +408,20 @@ export function BombGameplayPanel({
     // Disabling the field closed the phone keyboard; a player who has to
     // try again should not have to tap the field to get it back.
     if (outcome) window.setTimeout(() => answerInputRef.current?.focus(), 0);
+    // The next spoken try, if one came in meanwhile, goes now. A move of the
+    // question clears the queue before this runs, so it never answers the
+    // wrong item.
+    if (outcome === "incorrect" || outcome === undefined) {
+      window.setTimeout(() => {
+        const queued = queuedRef.current;
+        queuedRef.current = undefined;
+        if (queued) {
+          submitAnswerRef.current(queued.value, queued.alternatives, true);
+        }
+      }, 0);
+    } else {
+      queuedRef.current = undefined;
+    }
   }, []);
 
   // The server processed the command and answered at `ackRevision`. A wrong
@@ -483,9 +508,17 @@ export function BombGameplayPanel({
   );
 
   const submitAnswer = useCallback(
-    (value: string, alternatives: string[] = []) => {
+    (value: string, alternatives: string[] = [], spoken = false) => {
       const trimmed = value.trim();
-      if (!trimmed || !answerEnabled || sendingRef.current) return;
+      if (!trimmed || !answerEnabled) return;
+      if (sendingRef.current) {
+        // A second tap of the same typed answer is not a second try; a new
+        // spoken one is.
+        if (spoken && trimmed !== pendingRef.current?.text) {
+          queuedRef.current = { value: trimmed, alternatives };
+        }
+        return;
+      }
       sendingRef.current = true;
       setSending(true);
       setNotice(undefined);
@@ -521,6 +554,16 @@ export function BombGameplayPanel({
     [answerEnabled, follow, gameplayCommand, roundId, release],
   );
 
+  useEffect(() => {
+    submitAnswerRef.current = submitAnswer;
+  }, [submitAnswer]);
+
+  const submitSpokenAnswer = useCallback(
+    (value: string, alternatives: string[]) =>
+      submitAnswer(value, alternatives, true),
+    [submitAnswer],
+  );
+
   const skipItem = useCallback(() => {
     if (!canSkip || connection !== "connected" || sendingRef.current) return;
     sendingRef.current = true;
@@ -541,7 +584,7 @@ export function BombGameplayPanel({
     enabled: answerEnabled,
     connection,
     lifecycleKey: `${roundId}:${activeTeamId ?? ""}:${itemIndex}:${phase}`,
-    onAnswer: submitAnswer,
+    onAnswer: submitSpokenAnswer,
     onSkip: skipItem,
   });
 

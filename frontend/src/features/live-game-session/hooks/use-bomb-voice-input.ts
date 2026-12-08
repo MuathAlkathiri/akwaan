@@ -29,6 +29,63 @@ function normalizeVoiceCommand(value: string): string {
     .trim();
 }
 
+/**
+ * Sounds a player makes while finding the name, and nothing else. A reading
+ * made only of these is the engine cutting the player off mid-thought
+ * («اممم…» then a pause), not an answer: sending it would be marked wrong.
+ *
+ * Deliberately short. The server decides what an answer means, and it also
+ * looks past these and past lead-ins («هذا», «اعتقد انه») inside a sentence;
+ * this list only stops a reading that holds no attempt at all from leaving.
+ */
+const HESITATION_WORDS = new Set([
+  "ام",
+  "امم",
+  "اممم",
+  "امممم",
+  "مم",
+  "ممم",
+  "مممم",
+  "اه",
+  "ااه",
+  "اااه",
+  "اوه",
+  "اووه",
+  "هم",
+  "همم",
+  "هممم",
+  "يي",
+  "ييي",
+  "هذا",
+  "هذي",
+  "هذه",
+  "um",
+  "umm",
+  "uh",
+  "uhm",
+  "hmm",
+  "oh",
+  "ah",
+]);
+
+function normalizeSpokenWord(value: string): string {
+  return value
+    .normalize("NFKC")
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .toLowerCase();
+}
+
+/** True when everything heard was hesitation: nothing for the server to judge. */
+export function isOnlyHesitation(transcript: string): boolean {
+  const words = transcript
+    .split(/[^\p{L}\p{N}]+/u)
+    .map(normalizeSpokenWord)
+    .filter(Boolean);
+  return words.length > 0 && words.every((word) => HESITATION_WORDS.has(word));
+}
+
 /** Kept as Bomb's own name so its callers and tests read unchanged. */
 export type BombVoiceState = VoiceInputState;
 
@@ -54,6 +111,8 @@ export function useBombVoiceInput({
         onSkip();
         return;
       }
+      // Cut off mid-thought: the mic is already listening again for the name.
+      if (isOnlyHesitation(finalTranscript)) return;
       onAnswer(finalTranscript, alternatives);
     },
     [onAnswer, onSkip],

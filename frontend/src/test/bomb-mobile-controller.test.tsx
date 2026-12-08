@@ -415,6 +415,63 @@ describe("the answer lock opens on this command's own outcome", () => {
     );
   });
 
+  it("sends a spoken try that came in while the last one was judged, once it was wrong", async () => {
+    const cmd = vi.fn();
+    const { rerender } = renderPhone(runtimeOf(), cmd);
+    voiceMock.onAnswer?.("الهلال", []);
+    // The player is already saying the next name.
+    voiceMock.onAnswer?.("الاتحاد", []);
+    expect(cmd).toHaveBeenCalledTimes(1);
+    act(() =>
+      deliveryOf(cmd).onOutcome({ status: "accepted", runtimeRevision: 5 }),
+    );
+    rerender(phoneTree(afterWrongAnswer(), cmd));
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+    expect(cmd).toHaveBeenCalledTimes(2);
+    expect(cmd).toHaveBeenLastCalledWith(
+      "gameplay-command",
+      expect.objectContaining({
+        payload: { answer: "الاتحاد" },
+      }),
+      expect.anything(),
+    );
+  });
+
+  it("drops a queued spoken try when the question moves on", async () => {
+    const cmd = vi.fn();
+    const { rerender } = renderPhone(runtimeOf(), cmd);
+    voiceMock.onAnswer?.("الهلال", []);
+    voiceMock.onAnswer?.("الاتحاد", []);
+    act(() =>
+      deliveryOf(cmd).onOutcome({ status: "accepted", runtimeRevision: 5 }),
+    );
+    rerender(
+      phoneTree(
+        runtimeOf(
+          { revision: 5, currentItem: { index: 2, totalItems: 10 } },
+          ACTOR_ACTIONS,
+          { itemIndex: 2 },
+        ),
+        cmd,
+      ),
+    );
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+    expect(cmd).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not queue a second tap of the same typed answer", async () => {
+    const cmd = vi.fn();
+    const { rerender } = renderPhone(runtimeOf(), cmd);
+    send("أوساكا");
+    fireEvent.click(screen.getByTestId("bomb-phone-submit"));
+    act(() =>
+      deliveryOf(cmd).onOutcome({ status: "accepted", runtimeRevision: 5 }),
+    );
+    rerender(phoneTree(afterWrongAnswer(), cmd));
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+    expect(cmd).toHaveBeenCalledTimes(1);
+  });
+
   it("waits for the state the server answered with before reading its verdict", () => {
     const cmd = vi.fn();
     const { rerender } = renderPhone(runtimeOf(), cmd);

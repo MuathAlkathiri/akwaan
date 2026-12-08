@@ -92,6 +92,14 @@ const RESET_DELAY_MS = 1_200;
 const MAX_ALTERNATIVES = 3;
 /** Long enough that a restart is not a busy loop, short enough to feel live. */
 const RESTART_DELAY_MS = 250;
+/**
+ * After a whole-turn listener has handed over an answer, the mic opens again
+ * this soon. A wrong answer leaves the clock running: the player's next try is
+ * usually already on its way, and a mic that waits for a "recognised" beat to
+ * finish before it listens again loses it. Not zero, so the engine that just
+ * finished has a moment to let go of the microphone.
+ */
+const AFTER_ANSWER_RESTART_MS = 60;
 
 export const DEFAULT_VOICE_LANG = "ar-SA";
 
@@ -141,10 +149,17 @@ export function useVoiceInput({
   const finalHandledRef = useRef(false);
   const clearTimerRef = useRef<number>();
   const callbackRef = useRef(onFinalTranscript);
+  const autoListenRef = useRef(autoListen);
+  // Set when an answer was just handed over, so the next listen comes at once.
+  const quickRestartRef = useRef(false);
 
   useEffect(() => {
     callbackRef.current = onFinalTranscript;
   }, [onFinalTranscript]);
+
+  useEffect(() => {
+    autoListenRef.current = autoListen;
+  }, [autoListen]);
 
   const clearTimer = useCallback(() => {
     if (clearTimerRef.current) {
@@ -229,6 +244,15 @@ export function useVoiceInput({
     const deliver = (finalTranscript: string, alternatives: string[]) => {
       finalHandledRef.current = true;
       setTranscript(finalTranscript);
+      if (autoListenRef.current) {
+        // A whole-turn listener (القنبلة) has no confirmation step to show:
+        // the answer goes now and the mic opens again straight away. Whatever
+        // the server makes of it, the player's next word must be heard.
+        callbackRef.current(finalTranscript, alternatives);
+        quickRestartRef.current = true;
+        setState("idle");
+        return;
+      }
       setState("processing");
       clearTimerRef.current = window.setTimeout(() => {
         setState("recognized");
@@ -353,7 +377,13 @@ export function useVoiceInput({
     // re-renders on every clock tick: if the restart depended on `start`'s
     // identity, any future change that made `start` churn would clear and
     // re-arm the timer faster than it could fire, and the mic would never open.
-    const timer = window.setTimeout(() => startRef.current(), RESTART_DELAY_MS);
+    const delay = quickRestartRef.current
+      ? AFTER_ANSWER_RESTART_MS
+      : RESTART_DELAY_MS;
+    const timer = window.setTimeout(() => {
+      quickRestartRef.current = false;
+      startRef.current();
+    }, delay);
     return () => window.clearTimeout(timer);
   }, [autoListen, connection, enabled, muted, state]);
 

@@ -1927,6 +1927,26 @@ export class DeterministicScreenService {
   ): ScreenFinding[] {
     const findings = this.screenMatchAnswers(prompt, rawAnswers);
 
+    // Bomb is answered out loud and the phone listens in Arabic: a name it
+    // hears is written in Arabic letters. Answers in Latin letters only are
+    // left to sound matching, which cannot tell short names apart.
+    const answers = Array.isArray(rawAnswers)
+      ? rawAnswers.filter(
+          (answer): answer is string => typeof answer === 'string',
+        )
+      : [];
+    if (
+      answers.some((answer) => /[A-Za-z]/.test(answer)) &&
+      !answers.some((answer) => /[\u0600-\u06ff]/u.test(answer))
+    ) {
+      findings.push(
+        warning(
+          'BOMB_ANSWER_HAS_NO_ARABIC_SPELLING',
+          'every accepted answer is in Latin letters; add the usual Arabic spelling, because a spoken answer reaches the server in Arabic letters',
+        ),
+      );
+    }
+
     if ([...prompt].length >= BOMB_MAX_PROMPT_LENGTH) {
       findings.push(
         blocking(

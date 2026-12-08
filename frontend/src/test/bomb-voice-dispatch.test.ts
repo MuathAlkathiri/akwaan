@@ -87,6 +87,22 @@ describe("Bomb decides what a sentence means", () => {
     expect(onAnswer).not.toHaveBeenCalled();
   });
 
+  it.each(["اممم", "امم…", "اوه هذا", "hmm"])(
+    "sends nothing when all it heard was hesitation (%s)",
+    (text) => {
+      const { onAnswer, onSkip } = setup();
+      speak(text);
+      expect(onAnswer).not.toHaveBeenCalled();
+      expect(onSkip).not.toHaveBeenCalled();
+    },
+  );
+
+  it("still sends a name said after a hesitation", () => {
+    const { onAnswer } = setup();
+    speak("اممم الهلال");
+    expect(onAnswer).toHaveBeenCalledWith("اممم الهلال", []);
+  });
+
   it("sends anything else as an answer, verbatim", () => {
     const { onAnswer, onSkip } = setup();
     speak("طوكيو");
