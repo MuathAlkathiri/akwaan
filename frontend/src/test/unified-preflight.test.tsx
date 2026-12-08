@@ -317,14 +317,18 @@ describe("challenge preflight", () => {
     expect(mocks.resync).toHaveBeenCalled();
   });
 
-  it("opens the join QR on demand and shows both fixed team names", async () => {
+  it("opens the join QR on demand and shows each team by its own name", async () => {
     renderRouter(match({ stage: "preflight", preflight: preflight() }));
+    // The names the host gave the teams, never the defaults.
     expect(
       screen.getByTestId("preflight-team-status-team-a"),
-    ).toHaveTextContent("الفريق الأول");
+    ).toHaveTextContent("أسود الشمال");
     expect(
       screen.getByTestId("preflight-team-status-team-b"),
-    ).toHaveTextContent("الفريق الثاني");
+    ).toHaveTextContent("صقور الرياض");
+    expect(screen.getByTestId("preflight-band")).not.toHaveTextContent(
+      "الفريق الأول",
+    );
     const join = screen.getByRole("button", { name: "انضمام" });
     expect(join).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(join);
@@ -608,6 +612,10 @@ describe("challenge preflight", () => {
       "قرّبوا من الجواب: رقم، لون، تقليد صوت، أو موضع بين طرفين.",
     );
     expect(screen.getAllByTestId("challenge-card-chip")).toHaveLength(3);
+    // The band names the challenge; the card below never repeats it.
+    expect(screen.getByTestId("challenge-card")).not.toHaveTextContent(
+      readyPreflight().challengeName,
+    );
     expect(screen.queryByTestId("explainer-closed")).toBeNull();
     expect(screen.getByTestId("preflight-start")).toBeEnabled();
   });

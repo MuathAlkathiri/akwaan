@@ -15,7 +15,6 @@ import { ScannableQr } from "@/components/akwaan/scannable-qr";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { STATE_ACTION } from "@/components/akwaan/state-card";
 import { STICKER } from "@/components/akwaan/sticker";
-import { teamNames } from "@/features/challenge-explainer/scene-projection";
 import { teamIdentity, TEAM_SLOT_ORDER } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { LiveSessionContext } from "../../hooks/live-session-context";
@@ -144,7 +143,7 @@ export function ChallengePreflight({
   const bannerUrl = worldImageUrl ? getMediaUrl(worldImageUrl) : undefined;
   // Named on the start button, so the host knows who the room is waiting for.
   const pending = preflight.teams
-    .map((team, index) => ({ team, name: teamNames[index] ?? team.teamName }))
+    .map((team) => ({ team, name: team.teamName }))
     .filter((entry) => !entry.team.ready);
   const waitingFor = preflight.readyToLaunch
     ? undefined
@@ -194,7 +193,7 @@ export function ChallengePreflight({
                     ).dot,
                   )}
                 />
-                {teamNames[starting]} يبدأ
+                {preflight.teams[starting]!.teamName} يبدأ
               </span>
             )}
             <div className="flex flex-col items-start">
@@ -209,13 +208,16 @@ export function ChallengePreflight({
         </div>
       </header>
 
-      <ChallengeCard
-        challengeKey={preflight.challengeKey}
-        challengeName={preflight.challengeName}
-        {...(preflight.description
-          ? { description: preflight.description }
-          : {})}
-      />
+      {/* The room between the band and the bottom bar. On a short screen the
+          card scrolls inside it rather than spilling under either of them. */}
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto py-1">
+        <ChallengeCard
+          challengeKey={preflight.challengeKey}
+          {...(preflight.description
+            ? { description: preflight.description }
+            : {})}
+        />
+      </div>
 
       {/* The approved bottom bar: a pill per team, the join code, and the one
           button that starts the challenge. */}
@@ -239,7 +241,7 @@ export function ChallengePreflight({
             <button
               type="button"
               key={team.teamId}
-              aria-label={`تفاصيل ${teamNames[i] ?? team.teamName}`}
+              aria-label={`تفاصيل ${team.teamName}`}
               aria-expanded={openTeamId === team.teamId}
               data-testid={`preflight-team-status-${team.teamId}`}
               onClick={() =>
@@ -257,7 +259,7 @@ export function ChallengePreflight({
                 )}
               />
               <span className="truncate font-display text-body font-extrabold">
-                {teamNames[i] ?? team.teamName}
+                {team.teamName}
               </span>
               <span aria-hidden className="inline-flex">
                 {Array.from({ length: slots }).map((_, slot) => (
@@ -441,7 +443,7 @@ export function ChallengePreflight({
           <aside
             role="dialog"
             aria-modal="true"
-            aria-label={`لاعبو ${teamNames[openTeamIndex] ?? openTeam.teamName}`}
+            aria-label={`لاعبو ${openTeam.teamName}`}
             data-testid="preflight-team-panel"
             dir="rtl"
             className="flex h-full w-full max-w-sm flex-col gap-4 border-s-[3px] border-brand-navy bg-brand-paper p-5 text-brand-navy shadow-2xl"
@@ -454,7 +456,7 @@ export function ChallengePreflight({
                   className={`size-3.5 rounded-full border border-brand-navy ${teamIdentity(TEAM_SLOT_ORDER[openTeamIndex % TEAM_SLOT_ORDER.length]).dot}`}
                 />
                 <h2 className="font-display text-h3 font-extrabold">
-                  {teamNames[openTeamIndex] ?? openTeam.teamName}
+                  {openTeam.teamName}
                 </h2>
                 <span className="rounded-full border-2 border-brand-navy bg-white px-2.5 py-0.5 text-small font-bold">
                   <bdi dir="ltr" className="akwaan-numeral">

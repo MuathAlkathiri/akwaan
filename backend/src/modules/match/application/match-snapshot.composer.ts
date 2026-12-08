@@ -116,6 +116,10 @@ export class MatchSnapshotComposer
     snapshot.match = await this.project(
       (await this.reconcileIfPending(snapshot, match)) ?? match,
       actor,
+      // A team renamed in the waiting room after the Match was set up is
+      // renamed on the session, not on the Match's own copy: the session is
+      // the live name every screen should show.
+      new Map((snapshot.teams ?? []).map((team) => [team.id, team.name])),
     );
   }
 
@@ -180,6 +184,7 @@ export class MatchSnapshotComposer
   private async project(
     match: Match,
     actor: LiveSessionActor,
+    liveTeamNames: ReadonlyMap<string, string> = new Map(),
   ): Promise<LiveSessionMatchProjection> {
     const presentation = MATCH_STAGE_PRESENTATION[match.stage];
     const isController = actor.kind === 'user';
@@ -237,7 +242,7 @@ export class MatchSnapshotComposer
       },
       standings: match.teams.map((team) => ({
         ...this.score(match, team.id),
-        name: team.name,
+        name: liveTeamNames.get(team.id) || team.name,
       })),
       ...(match.pendingResult
         ? { challengeResult: this.challengeResult(match.pendingResult) }

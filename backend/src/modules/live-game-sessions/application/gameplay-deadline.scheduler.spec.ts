@@ -261,6 +261,35 @@ describe('GameplayDeadlineScheduler interaction deadlines', () => {
     expect(resolve).not.toHaveBeenCalled();
     expect(submit).toHaveBeenCalledWith(
       expect.objectContaining({ commandType: 'expire-closest-item' }),
+      { serverOwned: true },
+    );
+    scheduler.onModuleDestroy();
+  });
+
+  // القطعة الدخيلة's expiries are `internal`: no client may send them. The
+  // timer is the server itself, so it must say so — without the provenance the
+  // answer window never closed and the second team was locked out for good.
+  it('sends an internal expiry as the server, not as the host', async () => {
+    const { scheduler, submit } = harness(
+      runtimeState({
+        modeKey: 'odd-piece',
+        modeVersion: 2,
+        runtimeState: {
+          phase: 'answering',
+          deadlineAt: DEADLINE,
+          presentationReadyParticipantIdsJson: '[]',
+        },
+      }),
+    );
+
+    await scheduler.schedule('session-1');
+    await jest.advanceTimersByTimeAsync(30_100);
+
+    expect(submit).toHaveBeenCalledWith(
+      expect.objectContaining({
+        commandType: 'expire-odd-piece-hotspot-answer',
+      }),
+      { serverOwned: true },
     );
     scheduler.onModuleDestroy();
   });
@@ -437,6 +466,7 @@ describe('GameplayDeadlineScheduler and the Bomb clock', () => {
 
     expect(submit).toHaveBeenCalledWith(
       expect.objectContaining({ commandType: 'expire-team' }),
+      { serverOwned: true },
     );
     scheduler.onModuleDestroy();
   });
