@@ -210,6 +210,7 @@ export class SubmitGameplayCommand {
         command.actor,
         session.serialize(),
         runtimeState,
+        provenance,
       );
       if (
         !definition.allowedRoundStatuses.includes(
