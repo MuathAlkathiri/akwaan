@@ -349,11 +349,19 @@ describe("challenge preflight", () => {
     expect(screen.getByTestId("preflight-join-code")).toHaveTextContent(
       "ABC123",
     );
-    // It folds into the card, never over the page.
+    // It opens inside the card, never over the page, and on a screen it
+    // covers the team list in place: the list keeps its space, so the slide's
+    // height does not change and FitStage keeps its zoom.
     expect(screen.queryByRole("dialog")).toBeNull();
+    expect(
+      screen.getByTestId("preflight-team-status-team-a").className,
+    ).toContain("md:invisible");
     fireEvent.click(join);
     expect(join).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByTestId("preflight-join-qr")).toBeNull();
+    expect(
+      screen.getByTestId("preflight-team-status-team-a").className,
+    ).not.toContain("md:invisible");
     fireEvent.click(join);
     expect(screen.getByTestId("preflight-join-qr")).toBeInTheDocument();
   });

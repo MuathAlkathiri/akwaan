@@ -233,130 +233,135 @@ export function ChallengePreflight({
             "flex flex-col gap-3 rounded-[22px] bg-brand-paper px-4 py-4 text-brand-navy max-md:order-first",
           )}
         >
-          <h2
-            id="preflight-teams-title"
-            className="font-display text-body font-extrabold"
-          >
-            الفرق
-          </h2>
-          {preflight.teams.map((team, i) => {
-            const players = resolvePlayers(team);
-            const slots = Math.max(
-              team.maximum ?? team.minimum,
-              players.length,
-              1,
-            );
-            const readyCount = players.filter((player) => player.ready).length;
-            const captain = players.find((player) => player.isCaptain);
-            const missing = Math.max(
-              0,
-              Math.max(team.minimum, players.length) - readyCount,
-            );
-            return (
-              <button
-                type="button"
-                key={team.teamId}
-                aria-label={`تفاصيل ${team.teamName}`}
-                aria-expanded={openTeamId === team.teamId}
-                data-testid={`preflight-team-status-${team.teamId}`}
-                onClick={() =>
-                  setOpenTeamId((current) =>
-                    current === team.teamId ? null : team.teamId,
-                  )
-                }
-                className={cn(
-                  "flex min-h-[58px] min-w-0 items-center gap-2.5 rounded-2xl border-[2.5px] border-brand-navy px-3 py-2 text-brand-navy transition-transform hover:-translate-y-0.5",
-                  i % 2 === 0
-                    ? "bg-[hsl(var(--team-1-base)/0.08)] shadow-[3px_4px_0_hsl(var(--team-1-base))]"
-                    : "bg-[hsl(var(--team-2-base)/0.08)] shadow-[3px_4px_0_hsl(var(--team-2-base))]",
-                )}
-              >
-                <i
-                  aria-hidden
+          {/* On a screen the QR opens over the team list, in the same space,
+              so opening it never changes the slide's height: FitStage keeps
+              its zoom and the card beside it keeps its shape. On a phone it
+              takes the list's place in the flow. */}
+          <div className="relative flex flex-1 flex-col gap-3 md:min-h-[184px]">
+            <h2
+              id="preflight-teams-title"
+              className={cn(
+                "font-display text-body font-extrabold",
+                qr && "md:invisible",
+              )}
+            >
+              الفرق
+            </h2>
+            {preflight.teams.map((team, i) => {
+              const players = resolvePlayers(team);
+              const slots = Math.max(
+                team.maximum ?? team.minimum,
+                players.length,
+                1,
+              );
+              const readyCount = players.filter((player) => player.ready).length;
+              const captain = players.find((player) => player.isCaptain);
+              const missing = Math.max(
+                0,
+                Math.max(team.minimum, players.length) - readyCount,
+              );
+              return (
+                <button
+                  type="button"
+                  key={team.teamId}
+                  aria-label={`تفاصيل ${team.teamName}`}
+                  aria-expanded={openTeamId === team.teamId}
+                  data-testid={`preflight-team-status-${team.teamId}`}
+                  onClick={() =>
+                    setOpenTeamId((current) =>
+                      current === team.teamId ? null : team.teamId,
+                    )
+                  }
                   className={cn(
-                    "size-3.5 shrink-0 rounded-full border-2 border-brand-navy",
-                    teamIdentity(TEAM_SLOT_ORDER[i % TEAM_SLOT_ORDER.length])
-                      .dot,
+                    "flex min-h-[58px] min-w-0 items-center gap-2.5 rounded-2xl border-[2.5px] border-brand-navy px-3 py-2 text-brand-navy transition-transform hover:-translate-y-0.5",
+                    qr && "max-md:hidden md:invisible",
+                    i % 2 === 0
+                      ? "bg-[hsl(var(--team-1-base)/0.08)] shadow-[3px_4px_0_hsl(var(--team-1-base))]"
+                      : "bg-[hsl(var(--team-2-base)/0.08)] shadow-[3px_4px_0_hsl(var(--team-2-base))]",
                   )}
-                />
-                <span className="flex min-w-0 flex-1 flex-col items-start">
-                  <span className="w-full truncate text-start font-display text-body font-extrabold">
-                    {team.teamName}
-                  </span>
-                  {/* Who decides for the team. Changed from the team's panel. */}
-                  <span
-                    data-testid={`preflight-team-captain-${team.teamId}`}
-                    className="inline-flex max-w-full items-center gap-1 text-small font-bold text-brand-slate"
-                  >
-                    <Crown
-                      className="size-3.5 shrink-0 fill-brand-gold text-brand-navy"
-                      aria-hidden
-                    />
-                    <span className="truncate">
-                      {captain ? <bdi>{captain.displayName}</bdi> : "بالتناوب"}
+                >
+                  <i
+                    aria-hidden
+                    className={cn(
+                      "size-3.5 shrink-0 rounded-full border-2 border-brand-navy",
+                      teamIdentity(TEAM_SLOT_ORDER[i % TEAM_SLOT_ORDER.length])
+                        .dot,
+                    )}
+                  />
+                  <span className="flex min-w-0 flex-1 flex-col items-start">
+                    <span className="w-full truncate text-start font-display text-body font-extrabold">
+                      {team.teamName}
+                    </span>
+                    {/* Who decides for the team. Changed from the team's panel. */}
+                    <span
+                      data-testid={`preflight-team-captain-${team.teamId}`}
+                      className="inline-flex max-w-full items-center gap-1 text-small font-bold text-brand-slate"
+                    >
+                      <Crown
+                        className="size-3.5 shrink-0 fill-brand-gold text-brand-navy"
+                        aria-hidden
+                      />
+                      <span className="truncate">
+                        {captain ? <bdi>{captain.displayName}</bdi> : "بالتناوب"}
+                      </span>
                     </span>
                   </span>
-                </span>
-                <span className="flex shrink-0 flex-col items-end gap-1">
-                  {preflight.requiresPhones && (
-                    <bdi
-                      dir="ltr"
-                      className="akwaan-numeral whitespace-nowrap text-small font-bold"
+                  <span className="flex shrink-0 flex-col items-end gap-1">
+                    {preflight.requiresPhones && (
+                      <bdi
+                        dir="ltr"
+                        className="akwaan-numeral whitespace-nowrap text-small font-bold"
+                      >
+                        {team.connectedCount} / {slots}
+                      </bdi>
+                    )}
+                    <span
+                      className={cn(
+                        "inline-flex min-h-[24px] items-center whitespace-nowrap rounded-full border-2 border-brand-navy px-2 text-small font-bold",
+                        team.ready ? "bg-brand-mint" : "bg-brand-gold",
+                      )}
                     >
-                      {team.connectedCount} / {slots}
-                    </bdi>
-                  )}
-                  <span
-                    className={cn(
-                      "inline-flex min-h-[24px] items-center whitespace-nowrap rounded-full border-2 border-brand-navy px-2 text-small font-bold",
-                      team.ready ? "bg-brand-mint" : "bg-brand-gold",
-                    )}
-                  >
-                    {team.ready ? (
-                      "جاهز"
-                    ) : missing === 1 ? (
-                      "باقي لاعب"
-                    ) : missing === 2 ? (
-                      "باقي لاعبين"
-                    ) : missing > 2 ? (
-                      <>
-                        باقي{" "}
-                        <bdi dir="ltr" className="akwaan-numeral">
-                          {missing}
-                        </bdi>{" "}
-                        لاعبين
-                      </>
-                    ) : (
-                      "ننتظر اللاعبين"
-                    )}
+                      {team.ready ? (
+                        "جاهز"
+                      ) : missing === 1 ? (
+                        "باقي لاعب"
+                      ) : missing === 2 ? (
+                        "باقي لاعبين"
+                      ) : missing > 2 ? (
+                        <>
+                          باقي{" "}
+                          <bdi dir="ltr" className="akwaan-numeral">
+                            {missing}
+                          </bdi>{" "}
+                          لاعبين
+                        </>
+                      ) : (
+                        "ننتظر اللاعبين"
+                      )}
+                    </span>
                   </span>
-                </span>
-              </button>
-            );
-          })}
+                </button>
+              );
+            })}
+
+            {qr && preflight.join && joinUrl && (
+              <div
+                id="preflight-join-drawer"
+                className="grid place-items-center bg-brand-paper md:absolute md:inset-0"
+              >
+                <div
+                  data-testid="preflight-join-qr"
+                  data-join-code={preflight.join.joinCode}
+                  className="rounded-2xl border-[2.5px] border-brand-navy bg-white p-2"
+                >
+                  <ScannableQr value={joinUrl} size={160} />
+                </div>
+              </div>
+            )}
+          </div>
 
           {(preflight.requiresPhones || preflight.join) && (
             <>
-              {/* The QR folds into the card instead of covering the page. */}
-              <div
-                id="preflight-join-drawer"
-                className={cn(
-                  "grid transition-[grid-template-rows] duration-300 motion-reduce:transition-none",
-                  qr ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
-                )}
-              >
-                <div className="grid place-items-center overflow-hidden">
-                  {qr && preflight.join && joinUrl && (
-                    <div
-                      data-testid="preflight-join-qr"
-                      data-join-code={preflight.join.joinCode}
-                      className="my-1 rounded-2xl border-[2.5px] border-brand-navy bg-white p-2"
-                    >
-                      <ScannableQr value={joinUrl} size={176} />
-                    </div>
-                  )}
-                </div>
-              </div>
               <button
                 type="button"
                 aria-label="انضمام"
