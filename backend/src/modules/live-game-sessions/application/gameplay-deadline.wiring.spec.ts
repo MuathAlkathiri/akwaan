@@ -54,7 +54,9 @@ const DEADLINE_CONTRACT: Record<
 > = {
   'core-round-runtime': { kind: 'interaction' },
   bomb: { kind: 'session-clock' },
-  'read-your-opponent': { kind: 'interaction' },
+  // The reveal hold between items. The answering window itself is still the
+  // interaction's (`prompt.deadlineAt`), armed whenever the hold is not.
+  'read-your-opponent': { kind: 'runtime-state' },
   'top-5': { kind: 'none' },
   rakkibha: { kind: 'runtime-state' },
   closest: { kind: 'runtime-state' },

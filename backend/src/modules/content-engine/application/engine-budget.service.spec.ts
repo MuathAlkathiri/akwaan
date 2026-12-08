@@ -1,5 +1,8 @@
 import { ConfigService } from '@nestjs/config';
-import { BudgetExceededError } from '../domain/content-engine.constants';
+import {
+  BudgetExceededError,
+  PricingUnavailableError,
+} from '../domain/content-engine.constants';
 import { EngineBudgetService } from './engine-budget.service';
 import { EnginePricingService } from '../domain/engine-pricing.service';
 
@@ -46,6 +49,12 @@ describe('EngineBudgetService Job-Level Budget Enforcement', () => {
       }),
       costMicros: jest.fn((provider, model, usage) => {
         return (usage.promptTokens ?? 0) + (usage.completionTokens ?? 0);
+      }),
+      imageCostMicros: jest.fn((provider, model, count = 1) => {
+        const key = `${provider}/${model}`;
+        if (key === 'fal/grounded-sam-2') return 20_000 * count;
+        if (key === 'fal/fal-ai/nano-banana/edit') return 150_000 * count;
+        throw new PricingUnavailableError(provider, model);
       }),
     } as unknown as EnginePricingService;
 
@@ -643,6 +652,125 @@ describe('EngineBudgetService Job-Level Budget Enforcement', () => {
 
       const monthlySnapshot = await service.snapshot(now);
       expect(monthlySnapshot.reservedMicros).toBe(300_000);
+    });
+  });
+
+  describe('Per-image / per-call reservations (fal segmentation & edit)', () => {
+    it('reserves and settles per-image calls against both job and monthly caps', async () => {
+      const jobId = 'job-odd-piece-1';
+      const now = new Date('2026-12-07T12:00:00Z');
+
+      const segReserve = await service.reserve({
+        reservationId: `${jobId}:cand-1:odd-piece:segmentation`,
+        jobId,
+        stage: 'media_segmentation',
+        provider: 'fal',
+        model: 'grounded-sam-2',
+        expected: { images: 1 },
+        now,
+      });
+      expect(segReserve.reservedMicros).toBe(20_000);
+
+      const segSettle = await service.settle({
+        reservationId: `${jobId}:cand-1:odd-piece:segmentation`,
+        imageCount: 1,
+      });
+      expect(segSettle).toEqual({
+        actualMicros: 20_000,
+        usageSource: 'reported',
+        exceededReservation: false,
+      });
+
+      const editReserve = await service.reserve({
+        reservationId: `${jobId}:cand-1:odd-piece:edit`,
+        jobId,
+        stage: 'media_edit',
+        provider: 'fal',
+        model: 'fal-ai/nano-banana/edit',
+        expected: { images: 1 },
+        now,
+      });
+      expect(editReserve.reservedMicros).toBe(150_000);
+
+      const editSettle = await service.settle({
+        reservationId: `${jobId}:cand-1:odd-piece:edit`,
+        imageCount: 1,
+      });
+      expect(editSettle).toEqual({
+        actualMicros: 150_000,
+        usageSource: 'reported',
+        exceededReservation: false,
+      });
+
+      const jobSnap = await service.jobBudgetSnapshot(jobId);
+      expect(jobSnap.spentMicros).toBe(170_000);
+      expect(jobSnap.reservedMicros).toBe(0);
+      expect(jobSnap.availableMicros).toBe(330_000);
+
+      const spend = await service.spentForJob(jobId);
+      expect(spend.spentMicros).toBe(170_000);
+      expect(spend.calls).toBe(2);
+    });
+
+    it('refuses per-image reservation when batch cap would be exceeded', async () => {
+      createService({
+        ENGINE_MONTHLY_CAP_SAR: '5.00',
+        ENGINE_BATCH_CAP_SAR: '0.10', // 100,000 micros < 150,000 micros edit cost
+      });
+
+      await expect(
+        service.reserve({
+          reservationId: 'job-cap:cand-1:odd-piece:edit',
+          jobId: 'job-cap',
+          stage: 'media_edit',
+          provider: 'fal',
+          model: 'fal-ai/nano-banana/edit',
+          expected: { images: 1 },
+        }),
+      ).rejects.toThrow(BudgetExceededError);
+    });
+
+    it('settles failed per-image calls at reserved amount on timedOut and at zero on providerRejected', async () => {
+      const jobId = 'job-odd-fail';
+      await service.reserve({
+        reservationId: `${jobId}:cand-1:odd-piece:edit`,
+        jobId,
+        stage: 'media_edit',
+        provider: 'fal',
+        model: 'fal-ai/nano-banana/edit',
+        expected: { images: 1 },
+      });
+      const timedOut = await service.settle({
+        reservationId: `${jobId}:cand-1:odd-piece:edit`,
+        timedOut: true,
+      });
+      expect(timedOut).toEqual({
+        actualMicros: 150_000,
+        usageSource: 'unknown-timeout',
+        exceededReservation: false,
+      });
+
+      await service.reserve({
+        reservationId: `${jobId}:cand-2:odd-piece:segmentation`,
+        jobId,
+        stage: 'media_segmentation',
+        provider: 'fal',
+        model: 'grounded-sam-2',
+        expected: { images: 1 },
+      });
+      const rejected = await service.settle({
+        reservationId: `${jobId}:cand-2:odd-piece:segmentation`,
+        providerRejected: true,
+      });
+      expect(rejected).toEqual({
+        actualMicros: 0,
+        usageSource: 'provider-rejected',
+        exceededReservation: false,
+      });
+
+      const snap = await service.jobBudgetSnapshot(jobId);
+      expect(snap.spentMicros).toBe(150_000);
+      expect(snap.reservedMicros).toBe(0);
     });
   });
 });

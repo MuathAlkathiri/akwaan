@@ -43,6 +43,7 @@ import { BOMB_MODE_KEY } from '../domain/bomb-gameplay.plugin';
 import { COMBO_MODE_KEY } from '../domain/combo-gameplay.plugin';
 import { CLOSEST_MODE_KEY } from '../domain/closest-gameplay.plugin';
 import { ONE_CLUE_MODE_KEY } from '../domain/one-clue-gameplay.plugin';
+import { RYO_MODE_KEY } from '../domain/ryo-gameplay.plugin';
 import {
   findEligibleTeamParticipant,
   isEligibleTeamParticipant,
@@ -209,6 +210,7 @@ export class SubmitGameplayCommand {
         command.actor,
         session.serialize(),
         runtimeState,
+        provenance,
       );
       if (
         !definition.allowedRoundStatuses.includes(
@@ -378,12 +380,18 @@ export class SubmitGameplayCommand {
         // Before a mechanic's first activation the session has no active team
         // yet; the team a mechanic's own assignment names is then the one to
         // record (Bomb's chosen starting holder), so the holder lands too.
+        //
+        // A command that opens an interaction item names that item's team
+        // outright: the item's prompt is prepared for it below.
         activeTeamId:
-          session.serialize().activeTeamId ?? handled.assignment?.teamId,
+          handled.nextInteraction?.activeTeamId ??
+          session.serialize().activeTeamId ??
+          handled.assignment?.teamId,
         // A mechanic that names its own next decision-maker wins over the
         // "first connected player on the active team" fallback: the fallback
         // exists for mechanics that have no such concept.
         activeParticipantId:
+          handled.nextInteraction?.activeParticipantId ??
           handled.assignment?.participantId ??
           resolveGameplayCommandRepresentative(
             session.serialize(),
@@ -419,6 +427,18 @@ export class SubmitGameplayCommand {
           now,
         );
       }
+      if (handled.nextInteraction) {
+        this.openNextInteraction(
+          plugin,
+          session,
+          runtime,
+          round.id,
+          handled.nextInteraction,
+          command,
+          now,
+        );
+      }
+      this.completeRyoIfTerminal(runtime, command, now);
       const terminal =
         this.completeBombIfTerminal(session, runtime, command, now) ||
         this.completeTop5IfTerminal(runtime, command, now) ||
@@ -789,6 +809,79 @@ export class SubmitGameplayCommand {
       command.actor.actorId,
       now,
     );
+    return true;
+  }
+
+  /**
+   * Prepares — and, unless it is held for its surfaces, opens — the item a mode
+   * command asked for (اقرأ خصمك after its reveal), through the plugin's own
+   * `preparePrompt`, in the transaction that advanced the mode state.
+   */
+  private openNextInteraction(
+    plugin: GameplayModePlugin,
+    session: LiveGameSession,
+    runtime: import('../domain/gameplay-runtime').GameplayRuntime,
+    roundId: string,
+    next: NonNullable<GameplayCommandResult['nextInteraction']>,
+    command: GameplayRuntimeCommand,
+    now: Date,
+  ): void {
+    if (!plugin.interaction) {
+      throw new LiveSessionDomainError(
+        'GAMEPLAY_INTERACTION_UNSUPPORTED',
+        'This mechanic has no interaction to open',
+      );
+    }
+    runtime.prepareInteraction(
+      plugin.interaction.preparePrompt(
+        {
+          sessionId: session.id,
+          runtimeId: runtime.id,
+          roundId,
+          activeTeamId: next.activeTeamId,
+          awaitingPresentationActivation: next.awaitingPresentationActivation,
+        },
+        next.input,
+        now,
+      ),
+      `${command.commandId}:prompt`,
+      'system',
+      now,
+    );
+    if (next.awaitingPresentationActivation) return;
+    runtime.mutateInteraction(
+      `${command.commandId}:open`,
+      'system',
+      now,
+      (value) => value.open(now),
+      'interaction-opened',
+    );
+  }
+
+  /** اقرأ خصمك ends when the last item's reveal is moved past, not before. */
+  private completeRyoIfTerminal(
+    runtime: import('../domain/gameplay-runtime').GameplayRuntime,
+    command: GameplayRuntimeCommand,
+    now: Date,
+  ): boolean {
+    if (runtime.modeKey !== RYO_MODE_KEY) return false;
+    const state = runtime.serialize();
+    if (state.runtimeState.phase !== 'completed') return false;
+    const round = state.activeRound;
+    if (round) {
+      runtime.completeRound({
+        roundId: round.id,
+        commandId: `${command.commandId}:round-complete`,
+        actorId: 'system',
+        reason: 'ryo-three-items-completed',
+        result: {
+          scoreEventsJson: state.runtimeState.scoreEventsJson,
+          resultsJson: state.runtimeState.resultsJson,
+        },
+        now,
+      });
+    }
+    runtime.complete(`${command.commandId}:challenge`, 'system', now);
     return true;
   }
 

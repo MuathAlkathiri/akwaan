@@ -116,6 +116,22 @@ const scope = (index: number, worldId = football.id): PlayableScope => ({
   ],
 });
 
+/** Each World's own challenge, as its Scopes' board slots carry it. */
+const SIGNATURES: Record<string, [slug: string, displayName: string]> = {
+  football: ["top-5", "أفضل 5"],
+  anime: ["combo", "الكومبو"],
+  "video-games": ["marhala", "المرحلة"],
+  history: ["first-note", "من أول نغمة"],
+};
+
+const signatureSlot = (challengeTypeSlug: string, displayName: string) => ({
+  slotKey: "slot_2",
+  challengeTypeSlug,
+  family: "signature",
+  displayName,
+  sortOrder: 1,
+});
+
 beforeEach(() => {
   window.sessionStorage.clear();
   mocks.push.mockClear();
@@ -140,10 +156,17 @@ beforeEach(() => {
   };
   mocks.push.mockReset();
   mocks.scopes = mocks.worlds.data.flatMap((entry, worldIndex) =>
-    Array.from({ length: entry.id === football.id ? 5 : 4 }, (_, index) => ({
-      ...scope(index + 1, entry.id),
-      id: `scope-${worldIndex + 1}-${index + 1}`,
-    })),
+    Array.from({ length: entry.id === football.id ? 5 : 4 }, (_, index) => {
+      const base = scope(index + 1, entry.id);
+      const signature = SIGNATURES[entry.slug];
+      return {
+        ...base,
+        id: `scope-${worldIndex + 1}-${index + 1}`,
+        usableSlots: signature
+          ? [...base.usableSlots, signatureSlot(...signature)]
+          : base.usableSlots,
+      };
+    }),
   );
 });
 
@@ -178,6 +201,45 @@ describe("home is a dashboard of Worlds", () => {
     );
     // A World's signature label still renders (anime → الكومبو).
     expect(screen.getAllByText("الكومبو").length).toBeGreaterThan(0);
+  });
+
+  it("gives every World its own challenge, read from its Scopes, in a caption of one shape", () => {
+    renderHome();
+    // The chip comes from the signature slot, not from the World's name, so
+    // «تاريخ» (no name alias anywhere) still shows the challenge its Scopes carry.
+    for (const [name, label] of [
+      ["كرة القدم", "أفضل 5"],
+      ["أنمي", "الكومبو"],
+      ["ألعاب الفيديو", "المرحلة"],
+      ["تاريخ", "من أول نغمة"],
+    ] as const) {
+      const card = screen.getByRole("button", { name }).parentElement!;
+      expect(within(card).getByTestId("world-signature")).toHaveTextContent(label);
+    }
+    // Every caption reserves the same rows, so none is taller than another.
+    const captions = screen.getAllByTestId("world-caption");
+    expect(captions).toHaveLength(4);
+    for (const caption of captions) {
+      // Two rows only: the name and the challenge pill. No Scope slots.
+      expect(caption.children).toHaveLength(2);
+      // The name: one line, never wrapped, never cut with an ellipsis.
+      expect(caption.children[0]).toHaveClass("h-[1lh]");
+      expect(within(caption).getByTestId("world-name").firstElementChild).toHaveClass(
+        "whitespace-nowrap",
+      );
+      expect(caption.children[1]).toHaveClass("min-h-[1.625rem]");
+      expect(within(caption).queryAllByRole("listitem")).toHaveLength(0);
+    }
+  });
+
+  it("shows no chip, but keeps the row, for a World whose Scopes carry no signature", () => {
+    mocks.scopes = mocks.scopes.map((entry) => ({
+      ...entry,
+      usableSlots: entry.usableSlots.filter((slot) => slot.family !== "signature"),
+    }));
+    renderHome();
+    const card = screen.getByRole("button", { name: "تاريخ" }).parentElement!;
+    expect(within(card).getByTestId("world-signature")).toBeEmptyDOMElement();
   });
 
   it("opens a World over the home page, which stays behind out of reach", () => {
@@ -257,9 +319,24 @@ describe("home is a dashboard of Worlds", () => {
     expect(
       within(screen.getByRole("button", { name: "كرة القدم" })).getByText("1"),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText("نطاق 1، نطاق 2، نطاق 3، نطاق 4"),
-    ).toBeInTheDocument();
+    // The picks ride the World's pill in the selection bar, as one quiet
+    // line in pick order, and nowhere under the globe.
+    const bar = screen.getByTestId("world-selection-sidebar");
+    expect(within(bar).getByTestId("selected-scope-names")).toHaveTextContent(
+      "نطاق 1 · نطاق 2 · نطاق 3 · نطاق 4",
+    );
+    expect(within(bar).getAllByTestId("selected-scope-names")).toHaveLength(1);
+    // One quiet line that ends in «…» rather than growing the bar; the full
+    // list stays in its title.
+    const picks = within(bar).getByTestId("selected-scope-names");
+    expect(picks).toHaveClass("truncate");
+    expect(picks).toHaveAttribute("title", "نطاق 1 · نطاق 2 · نطاق 3 · نطاق 4");
+    // The bar is one row from a laptop up, its button at the far end.
+    expect(bar).toHaveClass("lg:flex-nowrap");
+    expect(bar.lastElementChild).toContainElement(
+      screen.getByTestId("worlds-home-start"),
+    );
+    expect(screen.queryByTestId("world-scope-chips")).toBeNull();
     expect(mocks.push).not.toHaveBeenCalled();
   });
 

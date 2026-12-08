@@ -95,7 +95,7 @@ export function ScopeCapsule({
  * Steps the font down until the text fits its box on one line. A no-op where
  * nothing is laid out (tests) and for any name that already fits.
  */
-function useFitText(
+export function useFitText(
   ref: RefObject<HTMLElement | null>,
   text: string,
 ) {

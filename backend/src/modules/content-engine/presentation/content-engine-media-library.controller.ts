@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -9,6 +10,7 @@ import {
   UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBearerAuth, ApiConsumes, ApiTags } from '@nestjs/swagger';
 import {
   AuthenticatedUser,
@@ -20,6 +22,7 @@ import { RolesGuard } from '../../../common/guards/roles.guard';
 import { UserRole } from '../../users/schemas/user.schema';
 import { worldContentAssetInterceptor } from '../../world-content/presentation/world-content.http';
 import { MediaLibraryService } from '../application/media-library.service';
+import { VEHICLE_PHOTO_MAX_ZIP_BYTES } from '../domain/vehicle-photo';
 import {
   MediaLibraryAdoptDto,
   MediaLibraryEntryDto,
@@ -27,6 +30,28 @@ import {
 } from './content-engine-media-library.dto';
 
 const envelope = <T>(data: T) => ({ data });
+
+const vehiclePhotosZipInterceptor = FileInterceptor('file', {
+  limits: { fileSize: VEHICLE_PHOTO_MAX_ZIP_BYTES },
+  fileFilter: (_request, file, callback) => {
+    const isZipName = /\.zip$/i.test(file.originalname ?? '');
+    const isZipMime =
+      /^(application\/(x-)?zip(-compressed)?|application\/octet-stream|multipart\/x-zip)$/i.test(
+        file.mimetype ?? '',
+      );
+    if (!isZipName && !isZipMime) {
+      callback(
+        new BadRequestException({
+          code: 'VEHICLE_ZIP_INVALID',
+          message: 'File must be a .zip archive',
+        }),
+        false,
+      );
+      return;
+    }
+    callback(null, true);
+  },
+});
 
 @ApiTags('Content Engine Media Library')
 @ApiBearerAuth()
@@ -65,6 +90,17 @@ export class ContentEngineMediaLibraryController {
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return envelope(await this.library.adoptSuggestion(dto, user));
+  }
+
+  @Post('vehicle-photos/import')
+  @UseInterceptors(vehiclePhotosZipInterceptor)
+  @ApiConsumes('multipart/form-data')
+  async importVehiclePhotos(
+    @UploadedFile()
+    file: { buffer?: Buffer; originalname?: string } | undefined,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return envelope(await this.library.importVehiclePhotosZip(file, user));
   }
 
   @Post()

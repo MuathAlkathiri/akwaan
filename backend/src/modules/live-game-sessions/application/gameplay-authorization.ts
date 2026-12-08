@@ -16,8 +16,12 @@ export class GameplayAuthorization {
     actor: LiveSessionActor,
     session: LiveGameSessionState,
     runtime: GameplayRuntimeState,
+    provenance?: { serverOwned?: boolean },
   ): boolean {
-    if (requirement === 'internal') return false;
+    // An internal command is the server's own — a deadline it enforces. No
+    // actor may send one; only in-process server code, which says so through
+    // a provenance no socket or HTTP body can set.
+    if (requirement === 'internal') return provenance?.serverOwned === true;
     const controller =
       actor.kind === 'user' && session.controllerActorId === actor.actorId;
     if (requirement === 'controller') return controller;
@@ -65,8 +69,9 @@ export class GameplayAuthorization {
     actor: LiveSessionActor,
     session: LiveGameSessionState,
     runtime: GameplayRuntimeState,
+    provenance?: { serverOwned?: boolean },
   ): void {
-    if (!this.can(requirement, actor, session, runtime)) {
+    if (!this.can(requirement, actor, session, runtime, provenance)) {
       throw new LiveSessionForbiddenError();
     }
   }

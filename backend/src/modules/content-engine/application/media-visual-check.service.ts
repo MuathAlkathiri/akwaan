@@ -3,17 +3,38 @@ import { ConfigService } from '@nestjs/config';
 import sharp from 'sharp';
 import { AiProvider } from '../../ai-agent/domain/ai-provider.interface';
 import { ImageDownloadService } from '../../ai-agent/infrastructure/assets/image-download.service';
-import { MediaVisualCheck } from '../domain/candidate-media-plan';
+import {
+  MediaVisualCheck,
+  OddPieceOriginalVisualCheckDetails,
+} from '../domain/candidate-media-plan';
+import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
 import type { PictureSubjectRealm } from '../domain/canonical-family.types';
 import {
+  BudgetExceededError,
   ENGINE_AI_PROVIDER,
   ENGINE_MEDIA_VISION_MODEL,
 } from '../domain/content-engine.constants';
+import {
+  buildVehicleIdentityKey,
+  isValidVehiclePhotoView,
+  normalizeVisibleParts,
+  VEHICLE_PHOTO_VIEWS,
+  VEHICLE_PHOTO_VISIBLE_PARTS,
+  VehiclePhotoView,
+  VehiclePhotoVisiblePart,
+} from '../domain/vehicle-photo';
 import { mediaVisionCheckEnabled } from '../domain/engine-media-flags';
 import { EngineBudgetService } from './engine-budget.service';
 
 /** A `low`-detail image is a fixed charge of this order, whatever its size. */
 const VISION_PROMPT_TOKENS = 3_400;
+/**
+ * High-detail vision prompt-token reservation ceiling for a single image
+ * (Cars Odd Piece original verification needs resolution to judge vehicle
+ * generation and parts like taillights or gear selectors). Settled at
+ * actual usage.
+ */
+export const VISION_HIGH_DETAIL_PROMPT_TOKENS = 6_000;
 /**
  * `max_tokens` bounds a reasoning model's thinking and its answer together.
  * At 200 a reasoning vision model (staging, 2026-12-04, claude-haiku via
@@ -80,6 +101,86 @@ const SUBJECT_COLOUR_VISION_SCHEMA = {
     reason: { type: 'string' },
   },
 } as const;
+
+const ODD_PIECE_ORIGINAL_VISION_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: [
+    'showsTargetVehicle',
+    'generationMatches',
+    'viewMatches',
+    'partVisible',
+    'partFrameShare',
+    'targetIsMainSubject',
+    'revealingText',
+    'reason',
+  ],
+  properties: {
+    showsTargetVehicle: { type: 'boolean' },
+    generationMatches: {
+      anyOf: [{ type: 'boolean' }, { type: 'string', enum: ['unsure'] }],
+    },
+    viewMatches: { type: 'boolean' },
+    partVisible: { type: 'boolean' },
+    partFrameShare: { type: 'number', minimum: 0, maximum: 1 },
+    targetIsMainSubject: { type: 'boolean' },
+    revealingText: { type: 'boolean' },
+    reason: { type: 'string' },
+  },
+} as const;
+
+const ODD_PIECE_MIN_PART_FRAME_SHARE = 0.02;
+
+const VEHICLE_PHOTO_TAG_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: [
+    'make',
+    'model',
+    'generation',
+    'yearFrom',
+    'yearTo',
+    'view',
+    'visibleParts',
+    'isSingleCarMainSubject',
+    'revealingText',
+    'reason',
+  ],
+  properties: {
+    make: { type: 'string' },
+    model: { type: 'string' },
+    generation: { anyOf: [{ type: 'string' }, { type: 'null' }] },
+    yearFrom: { anyOf: [{ type: 'integer' }, { type: 'null' }] },
+    yearTo: { anyOf: [{ type: 'integer' }, { type: 'null' }] },
+    view: {
+      anyOf: [
+        { type: 'string', enum: [...VEHICLE_PHOTO_VIEWS] },
+        { type: 'null' },
+      ],
+    },
+    visibleParts: {
+      type: 'array',
+      items: { type: 'string', enum: [...VEHICLE_PHOTO_VISIBLE_PARTS] },
+    },
+    isSingleCarMainSubject: { type: 'boolean' },
+    revealingText: { type: 'boolean' },
+    reason: { type: 'string' },
+  },
+} as const;
+
+const ODD_PIECE_VIEW_DESCRIPTIONS: Record<
+  OddPieceMediaIntent['viewType'],
+  string
+> = {
+  'exterior-front':
+    'front or front three-quarter exterior view of the vehicle (as long as the requested part is clearly visible)',
+  'exterior-rear':
+    'rear or rear three-quarter exterior view of the vehicle (as long as the requested part is clearly visible)',
+  'exterior-side':
+    'side profile, front three-quarter, or rear three-quarter exterior view of the vehicle (as long as the requested part is clearly visible)',
+  'interior-cockpit':
+    'interior cockpit / dashboard / steering area view inside the vehicle (strictly interior — exterior views are false)',
+};
 
 /**
  * Converts a `#RRGGBB` hex colour to an integer HSL hue in `0..359`, or
@@ -153,6 +254,41 @@ export interface MediaVisualCheckInput {
   colourTargetPart?: string;
 }
 
+export interface OddPieceOriginalVisualCheckInput {
+  jobId: string;
+  /** Unique per image looked at within the job; names the ledger entry. */
+  reservationKey: string;
+  imageBytes: Buffer;
+  imageMimetype: string;
+  targetVehicleIdentity: string;
+  targetVehicleLabel: string;
+  viewType: OddPieceMediaIntent['viewType'];
+  intruderPartIdentity: string;
+  /** English description of the target part (e.g. segmentationPrompt). */
+  partDescription: string;
+}
+
+export interface VehiclePhotoTagScope {
+  jobId: string;
+  reservationKey: string;
+}
+
+export interface VehiclePhotoTagResult {
+  status: 'tagged' | 'rejected' | 'unavailable';
+  make: string;
+  model: string;
+  generation: string | null;
+  yearFrom: number | null;
+  yearTo: number | null;
+  identityKey: string;
+  view: VehiclePhotoView | null;
+  visibleParts: VehiclePhotoVisiblePart[];
+  isSingleCarMainSubject: boolean;
+  revealingText: boolean;
+  reason: string;
+  budgetExceeded?: boolean;
+}
+
 /**
  * Looks at one image and says whether it gives the answer away in writing.
  *
@@ -179,6 +315,14 @@ export interface MediaVisualCheckInput {
 const INLINE_VISION_HOST_PATTERN = /(?:^|\.)wikia\.nocookie\.net$/i;
 const INLINE_VISION_MAX_BYTES = 5 * 1024 * 1024;
 const INLINE_VISION_MAX_DIM = 768;
+
+/**
+ * Text that is part of the car itself never counts as revealing: only text
+ * added around or onto the photo does (owner feedback 2026-12-07 — grille
+ * lettering, tailgate stamping and dashboard model script were rejected).
+ */
+const FACTORY_TEXT_RULE =
+  '- "revealingText": true ONLY for text that is NOT part of the car as it left the factory and that names the vehicle: overlaid captions, watermarks, auto-show placards or spec boards, dealer signs, banners, display stands, or aftermarket stickers. Everything the manufacturer put on the car is false: emblems, badges, brand or model lettering on the grille, hood, tailgate, trunk, doors or wheels (e.g. "CHEVROLET", "SILVERADO", "BRONCO", "AMG"), model script on the dashboard, seats or steering wheel, and digital screens showing the brand. Ordinary license plates are false.';
 
 @Injectable()
 export class MediaVisualCheckService {
@@ -208,6 +352,27 @@ export class MediaVisualCheckService {
     }
   }
 
+  private async encodeBytesForVision(
+    bytes: Buffer,
+    mimetype: string,
+  ): Promise<string> {
+    try {
+      const resized = await sharp(bytes)
+        .rotate()
+        .resize({
+          width: INLINE_VISION_MAX_DIM,
+          height: INLINE_VISION_MAX_DIM,
+          fit: 'inside',
+          withoutEnlargement: true,
+        })
+        .jpeg({ quality: 80 })
+        .toBuffer();
+      return `data:image/jpeg;base64,${resized.toString('base64')}`;
+    } catch {
+      return `data:${mimetype || 'image/jpeg'};base64,${bytes.toString('base64')}`;
+    }
+  }
+
   private async resolveImageForVision(imageUrl: string): Promise<string | null> {
     if (!this.needsInlineFetch(imageUrl) || !this.downloader) {
       return imageUrl;
@@ -217,21 +382,7 @@ export class MediaVisualCheckService {
         maxBytes: INLINE_VISION_MAX_BYTES,
         timeoutMs: 12_000,
       });
-      try {
-        const resized = await sharp(fetched.bytes)
-          .rotate()
-          .resize({
-            width: INLINE_VISION_MAX_DIM,
-            height: INLINE_VISION_MAX_DIM,
-            fit: 'inside',
-            withoutEnlargement: true,
-          })
-          .jpeg({ quality: 80 })
-          .toBuffer();
-        return `data:image/jpeg;base64,${resized.toString('base64')}`;
-      } catch {
-        return `data:${fetched.image.mimetype};base64,${fetched.bytes.toString('base64')}`;
-      }
+      return this.encodeBytesForVision(fetched.bytes, fetched.image.mimetype);
     } catch {
       return null;
     }
@@ -374,6 +525,444 @@ export class MediaVisualCheckService {
     } catch {
       return { status: 'unchecked' };
     }
+  }
+
+  /**
+   * Verifies a candidate original photo for Cars Odd Piece before any paid
+   * segmentation or editing call. Uses the same AI provider, vision model,
+   * budget reservation/settlement, and JSON schema pattern as `check()`, with
+   * `high` image detail so vehicle generation and small parts can be judged.
+   */
+  async checkOddPieceOriginal(
+    input: OddPieceOriginalVisualCheckInput,
+  ): Promise<MediaVisualCheck> {
+    if (!this.provider || !this.isAvailable()) return { status: 'unchecked' };
+    const model =
+      this.config.get<string>(ENGINE_MEDIA_VISION_MODEL)?.trim() ||
+      this.config.get<string>('ENGINE_QUALITY_MODEL')?.trim();
+    if (!model) return { status: 'unchecked' };
+    if (!input.imageBytes || input.imageBytes.length === 0) {
+      return { status: 'unchecked' };
+    }
+
+    const imageForVision = await this.encodeBytesForVision(
+      input.imageBytes,
+      input.imageMimetype,
+    );
+
+    const reservationId = `${input.jobId}:media-vision:${input.reservationKey}`;
+    try {
+      await this.budget.reserve({
+        reservationId,
+        jobId: input.jobId,
+        stage: 'media_vision',
+        provider: this.config.get<string>('ENGINE_PROVIDER_NAME') ?? 'fake',
+        model,
+        expected: {
+          promptTokens: VISION_HIGH_DETAIL_PROMPT_TOKENS,
+          maxOutputTokens: VISION_MAX_OUTPUT_TOKENS,
+        },
+      });
+    } catch {
+      return { status: 'unchecked' };
+    }
+
+    let raw: string;
+    try {
+      const response = await this.provider.generateText({
+        model,
+        prompt: this.oddPieceOriginalPrompt(input),
+        images: [imageForVision],
+        imageDetail: 'high',
+        responseSchema: ODD_PIECE_ORIGINAL_VISION_SCHEMA as unknown as Record<
+          string,
+          unknown
+        >,
+        omitTemperature: true,
+        reasoningEffort: null,
+        maxOutputTokens: VISION_MAX_OUTPUT_TOKENS,
+        timeoutMs: 30_000,
+      });
+      raw = response.text;
+      await this.budget.settle({ reservationId, usage: response.usage });
+    } catch (error) {
+      const failure = error as {
+        definitelyNotBilled?: unknown;
+        billableUsage?: { promptTokens: number; completionTokens: number };
+      };
+      const rejected = failure?.definitelyNotBilled === true;
+      await this.budget
+        .settle({
+          reservationId,
+          ...(rejected
+            ? { providerRejected: true }
+            : failure?.billableUsage
+              ? { usage: failure.billableUsage }
+              : { timedOut: true }),
+        })
+        .catch(() => undefined);
+      return { status: 'unchecked' };
+    }
+
+    if (typeof raw !== 'string' || !raw.trim()) return { status: 'unchecked' };
+    try {
+      const verdict = JSON.parse(raw) as {
+        showsTargetVehicle?: unknown;
+        generationMatches?: unknown;
+        viewMatches?: unknown;
+        partVisible?: unknown;
+        partFrameShare?: unknown;
+        targetIsMainSubject?: unknown;
+        revealingText?: unknown;
+        reason?: unknown;
+      };
+      if (
+        typeof verdict.showsTargetVehicle !== 'boolean' ||
+        !(
+          typeof verdict.generationMatches === 'boolean' ||
+          verdict.generationMatches === 'unsure'
+        ) ||
+        typeof verdict.viewMatches !== 'boolean' ||
+        typeof verdict.partVisible !== 'boolean' ||
+        typeof verdict.partFrameShare !== 'number' ||
+        !Number.isFinite(verdict.partFrameShare) ||
+        verdict.partFrameShare < 0 ||
+        verdict.partFrameShare > 1 ||
+        typeof verdict.targetIsMainSubject !== 'boolean' ||
+        typeof verdict.revealingText !== 'boolean'
+      ) {
+        return { status: 'unchecked' };
+      }
+
+      const oddPieceCheck: OddPieceOriginalVisualCheckDetails = {
+        showsTargetVehicle: verdict.showsTargetVehicle,
+        generationMatches: verdict.generationMatches,
+        viewMatches: verdict.viewMatches,
+        partVisible: verdict.partVisible,
+        partFrameShare: verdict.partFrameShare,
+        targetIsMainSubject: verdict.targetIsMainSubject,
+        revealingText: verdict.revealingText,
+      };
+      const reason =
+        typeof verdict.reason === 'string'
+          ? verdict.reason.trim().slice(0, 300)
+          : '';
+
+      const accepted =
+        oddPieceCheck.showsTargetVehicle &&
+        oddPieceCheck.generationMatches !== false &&
+        oddPieceCheck.viewMatches &&
+        oddPieceCheck.partVisible &&
+        oddPieceCheck.partFrameShare >= ODD_PIECE_MIN_PART_FRAME_SHARE &&
+        oddPieceCheck.targetIsMainSubject &&
+        !oddPieceCheck.revealingText;
+
+      if (accepted) {
+        return {
+          status: 'clear',
+          ...(reason ? { evidence: reason } : {}),
+          oddPieceCheck,
+        };
+      }
+
+      const issues: string[] = [];
+      if (!oddPieceCheck.showsTargetVehicle) issues.push('wrong vehicle');
+      if (oddPieceCheck.generationMatches === false) {
+        issues.push('wrong generation');
+      }
+      if (!oddPieceCheck.viewMatches) issues.push('wrong view');
+      if (!oddPieceCheck.partVisible) {
+        issues.push('part not visible');
+      } else if (
+        oddPieceCheck.partFrameShare < ODD_PIECE_MIN_PART_FRAME_SHARE
+      ) {
+        issues.push(
+          `part too small (${(oddPieceCheck.partFrameShare * 100).toFixed(1)}%)`,
+        );
+      }
+      if (!oddPieceCheck.targetIsMainSubject) {
+        issues.push('target not main subject');
+      }
+      if (oddPieceCheck.revealingText) issues.push('revealing text');
+
+      const evidence = [issues.join(', '), reason]
+        .filter(Boolean)
+        .join(' — ')
+        .slice(0, 300);
+
+      return {
+        status:
+          oddPieceCheck.revealingText && oddPieceCheck.showsTargetVehicle
+            ? 'leaks'
+            : 'off-subject',
+        ...(evidence ? { evidence } : {}),
+        oddPieceCheck,
+      };
+    } catch {
+      return { status: 'unchecked' };
+    }
+  }
+
+  /**
+   * Tags an owner-imported car photograph for the `vehicle-photo` media
+   * library using the same vision provider, high detail, JSON schema, and
+   * `EngineBudgetService` reservation/settlement pattern as
+   * `checkOddPieceOriginal`.
+   */
+  async tagVehiclePhoto(
+    bytes: Buffer,
+    mimetype: string,
+    scope: VehiclePhotoTagScope,
+  ): Promise<VehiclePhotoTagResult> {
+    const unavailable = (
+      reason: string,
+      budgetExceeded = false,
+    ): VehiclePhotoTagResult => ({
+      status: 'unavailable',
+      make: '',
+      model: '',
+      generation: null,
+      yearFrom: null,
+      yearTo: null,
+      identityKey: '',
+      view: null,
+      visibleParts: [],
+      isSingleCarMainSubject: false,
+      revealingText: false,
+      reason,
+      ...(budgetExceeded ? { budgetExceeded: true } : {}),
+    });
+
+    if (!this.provider || !this.isAvailable()) {
+      return unavailable('Vision tagging is disabled or unavailable');
+    }
+    const model =
+      this.config.get<string>(ENGINE_MEDIA_VISION_MODEL)?.trim() ||
+      this.config.get<string>('ENGINE_QUALITY_MODEL')?.trim();
+    if (!model) {
+      return unavailable('Vision model is not configured');
+    }
+    if (!bytes || bytes.length === 0) {
+      return unavailable('Image bytes are empty');
+    }
+
+    const imageForVision = await this.encodeBytesForVision(bytes, mimetype);
+    const reservationId = `${scope.jobId}:media-vision:${scope.reservationKey}`;
+
+    try {
+      await this.budget.reserve({
+        reservationId,
+        jobId: scope.jobId,
+        stage: 'media_vision',
+        provider: this.config.get<string>('ENGINE_PROVIDER_NAME') ?? 'fake',
+        model,
+        expected: {
+          promptTokens: VISION_HIGH_DETAIL_PROMPT_TOKENS,
+          maxOutputTokens: VISION_MAX_OUTPUT_TOKENS,
+        },
+      });
+    } catch (error) {
+      if (error instanceof BudgetExceededError) {
+        return unavailable(`Budget exceeded: ${error.message}`, true);
+      }
+      return unavailable(
+        error instanceof Error ? error.message : 'Budget reservation failed',
+      );
+    }
+
+    let raw: string;
+    try {
+      const response = await this.provider.generateText({
+        model,
+        prompt: this.vehiclePhotoTagPrompt(),
+        images: [imageForVision],
+        imageDetail: 'high',
+        responseSchema: VEHICLE_PHOTO_TAG_SCHEMA as unknown as Record<
+          string,
+          unknown
+        >,
+        omitTemperature: true,
+        reasoningEffort: null,
+        maxOutputTokens: VISION_MAX_OUTPUT_TOKENS,
+        timeoutMs: 30_000,
+      });
+      raw = response.text;
+      await this.budget.settle({ reservationId, usage: response.usage });
+    } catch (error) {
+      const failure = error as {
+        definitelyNotBilled?: unknown;
+        billableUsage?: { promptTokens: number; completionTokens: number };
+      };
+      const rejected = failure?.definitelyNotBilled === true;
+      await this.budget
+        .settle({
+          reservationId,
+          ...(rejected
+            ? { providerRejected: true }
+            : failure?.billableUsage
+              ? { usage: failure.billableUsage }
+              : { timedOut: true }),
+        })
+        .catch(() => undefined);
+      return unavailable('Vision tagging call failed');
+    }
+
+    if (typeof raw !== 'string' || !raw.trim()) {
+      return unavailable('Vision model returned empty output');
+    }
+
+    try {
+      const parsed = JSON.parse(raw) as {
+        make?: unknown;
+        model?: unknown;
+        generation?: unknown;
+        yearFrom?: unknown;
+        yearTo?: unknown;
+        view?: unknown;
+        visibleParts?: unknown;
+        isSingleCarMainSubject?: unknown;
+        revealingText?: unknown;
+        reason?: unknown;
+      };
+      if (
+        typeof parsed.isSingleCarMainSubject !== 'boolean' ||
+        typeof parsed.revealingText !== 'boolean'
+      ) {
+        return unavailable('Vision model returned malformed tagging fields');
+      }
+
+      const make = typeof parsed.make === 'string' ? parsed.make.trim() : '';
+      const carModel =
+        typeof parsed.model === 'string' ? parsed.model.trim() : '';
+      const generation =
+        typeof parsed.generation === 'string' && parsed.generation.trim()
+          ? parsed.generation.trim()
+          : null;
+      const parseYear = (v: unknown): number | null =>
+        typeof v === 'number' &&
+        Number.isInteger(v) &&
+        v >= 1900 &&
+        v <= 2100
+          ? v
+          : null;
+      let yearFrom = parseYear(parsed.yearFrom);
+      let yearTo = parseYear(parsed.yearTo);
+      if (yearFrom !== null && yearTo !== null && yearFrom > yearTo) {
+        [yearFrom, yearTo] = [yearTo, yearFrom];
+      }
+
+      const view = isValidVehiclePhotoView(parsed.view) ? parsed.view : null;
+      const visibleParts = normalizeVisibleParts(
+        Array.isArray(parsed.visibleParts) ? parsed.visibleParts : [],
+      );
+      const identityKey = buildVehicleIdentityKey(make, carModel, generation);
+      const rawReason =
+        typeof parsed.reason === 'string'
+          ? parsed.reason.trim().slice(0, 300)
+          : '';
+
+      const issues: string[] = [];
+      if (!parsed.isSingleCarMainSubject) {
+        issues.push('not a single car main subject');
+      }
+      if (parsed.revealingText) {
+        issues.push('revealing text or watermark');
+      }
+      if (!make || !carModel || !identityKey) {
+        issues.push('car could not be identified');
+      }
+      if (!view) {
+        issues.push('camera view could not be classified');
+      }
+
+      if (issues.length > 0) {
+        const reason = [issues.join(', '), rawReason]
+          .filter(Boolean)
+          .join(' — ')
+          .slice(0, 300);
+        return {
+          status: 'rejected',
+          make,
+          model: carModel,
+          generation,
+          yearFrom,
+          yearTo,
+          identityKey,
+          view,
+          visibleParts,
+          isSingleCarMainSubject: parsed.isSingleCarMainSubject,
+          revealingText: parsed.revealingText,
+          reason: reason || 'Photo rejected by vision tagging',
+        };
+      }
+
+      return {
+        status: 'tagged',
+        make,
+        model: carModel,
+        generation,
+        yearFrom,
+        yearTo,
+        identityKey,
+        view,
+        visibleParts,
+        isSingleCarMainSubject: true,
+        revealingText: false,
+        reason: rawReason || 'Tagged successfully',
+      };
+    } catch {
+      return unavailable('Vision model returned unparseable JSON');
+    }
+  }
+
+  private vehiclePhotoTagPrompt(): string {
+    return [
+      'You are cataloguing a photograph for an automotive visual quiz media library ("Cars Odd Piece").',
+      'Inspect the photograph carefully and return JSON with these fields:',
+      '- "isSingleCarMainSubject": true ONLY if this is a real-world photograph of ONE real car (or its cabin interior) as the clear main subject. False for CGI/renders/drawings/toys/diecast/video-game screenshots, multi-car lineups or collages, distant cars, or non-car photos.',
+      FACTORY_TEXT_RULE,
+      '- "make": canonical English manufacturer name (e.g. "Ford", "BMW", "Chevrolet", "Mercedes-Benz", "Toyota"). Empty string "" if you cannot reliably identify the car.',
+      '- "model": canonical English model name (e.g. "F-150", "M4", "Corvette", "C63", "Land Cruiser"). Empty string "" if unknown.',
+      '- "generation": canonical generation code or label if identifiable (e.g. "13th gen", "C7", "G82", "S550", "W205", "300"), or null if unsure.',
+      '- "yearFrom": integer start model year for this generation/facelift (e.g. 2015), or null if unsure.',
+      '- "yearTo": integer end model year for this generation/facelift (e.g. 2020), or null if unsure.',
+      '- "view": one of "exterior-front", "exterior-rear", "exterior-side", "interior-cockpit", or null if not a car view. For three-quarter shots, pick the dominant end ("exterior-front" for front three-quarter, "exterior-rear" for rear three-quarter); use "exterior-side" only for a pure side profile; use "interior-cockpit" only when the camera is inside the cabin.',
+      `- "visibleParts": array of part keys from [${VEHICLE_PHOTO_VISIBLE_PARTS.join(', ')}] that are clearly visible, unobstructed, and large enough to edit (each occupying at least 2% of the total image frame area). Exclude parts that are cropped out, hidden, or tiny.`,
+      '- "reason": one short sentence explaining the identification or rejection.',
+    ].join('\n');
+  }
+
+  private oddPieceOriginalPrompt(
+    input: OddPieceOriginalVisualCheckInput,
+  ): string {
+    const viewDesc = ODD_PIECE_VIEW_DESCRIPTIONS[input.viewType];
+    const partLabel = input.partDescription?.trim()
+      ? `${input.intruderPartIdentity} (${input.partDescription.trim()})`
+      : input.intruderPartIdentity;
+    const viewRule =
+      input.viewType === 'interior-cockpit'
+        ? `- "viewMatches": true ONLY if the camera is strictly inside the cabin matching ${input.viewType} (${viewDesc}). Exterior shots or views looking through a window from outside are false.`
+        : `- "viewMatches": true if the camera angle matches ${input.viewType} (${viewDesc}). Accept allowed three-quarter views whenever the target part (${partLabel}) is clearly visible.`;
+    return [
+      'You are checking whether a candidate photograph is suitable as the authentic base image for a Cars "Odd Piece" visual quiz question.',
+      `Target vehicle: ${input.targetVehicleLabel} (identity: ${input.targetVehicleIdentity})`,
+      `Required viewType: ${input.viewType} — ${viewDesc}`,
+      `Required target part to edit later: ${partLabel}`,
+      'Inspect the photograph carefully and return JSON with these fields:',
+      '- "showsTargetVehicle": true ONLY if the photograph clearly shows this target vehicle (make and model). False if it shows a different vehicle, a museum/building/room, a landscape, an unrelated object, or you cannot tell.',
+      '- "generationMatches": true if the vehicle generation/model-year era matches the target vehicle identity/label; false if it is clearly a different generation or era (for example a classic 1969 model instead of a 2016 model); "unsure" if you cannot tell the exact generation.',
+      viewRule,
+      `- "partVisible": true ONLY if the target part (${partLabel}) is clearly visible, unobstructed, and inside the frame.`,
+      ...(input.intruderPartIdentity === 'wheel-rim'
+        ? [
+            '  For wheel-rim: true ONLY if the rim face (its spoke design) of at least one wheel is clearly seen from the side or a three-quarter angle. A straight-on front or rear shot where the wheels show mostly as tyre edges is false.',
+          ]
+        : []),
+      `- "partFrameShare": estimated fraction (0 to 1) of the total image area occupied by the target part (for example 0.08 for 8% of the frame; 0 if hidden or barely visible in the distance).`,
+      '- "targetIsMainSubject": true if the target vehicle (or its cockpit interior) is the clear main subject of the photo; people, spectators, buildings, or other cars in the background are acceptable. False ONLY if another vehicle competes for attention, it is a multi-car lineup/collage, or the target vehicle is distant or not the main subject.',
+      FACTORY_TEXT_RULE,
+      '- "reason": one short sentence explaining the deciding observation.',
+    ].join('\n');
   }
 
   private prompt(input: MediaVisualCheckInput): string {

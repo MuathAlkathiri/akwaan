@@ -3491,4 +3491,63 @@ describe('Closest colour-hue and voice-mimic screening', () => {
     expect(findingCodes).toContain('CLOSEST_VOICE_AUDIO_INTENT_REQUIRED');
     expect(findingCodes).toContain('CLOSEST_VOICE_MIMIC_CLIP_KIND_INVALID');
   });
+
+  describe('odd-piece batch deduplication with shared fixed prompts', () => {
+    const makeOddPieceDraft = (
+      targetVehicleIdentity: string,
+      intruderVehicleIdentity: string,
+      intruderPartIdentity: string,
+      prompt = 'في هالصورة قطعة دخيلة من سيارة ثانية، حدّدها.',
+    ) => ({
+      prompt: { ar: prompt },
+      answerPayload: { mode: 'odd_piece' },
+      mechanicPayload: {
+        variant: 'odd-piece',
+        version: 2,
+        difficulty: 'medium',
+        targetVehicleIdentity,
+        targetVehicleLabel: targetVehicleIdentity,
+        intruderVehicleIdentity,
+        intruderVehicleLabel: intruderVehicleIdentity,
+        intruderPartIdentity,
+        intruderPartLabel: intruderPartIdentity,
+      },
+    });
+
+    it('passes distinct odd-piece items that share the exact same fixed prompt and blocks identical vehicle+intruder+part triples', () => {
+      const session = service.createSession({
+        worldKey: 'cars',
+        scopeKey: 'cars-general',
+      });
+      service.registerHistoricalRecords([], session);
+      service.beginBatch('', '', {
+        worldKey: 'cars',
+        scopeKey: 'cars-general',
+        session,
+      });
+
+      const first = service.screen(
+        makeOddPieceDraft('ford-mustang-s550', 'tesla-model-3', 'center-screen'),
+        null,
+        { candidateId: 'c1', worldKey: 'cars', scopeKey: 'cars-general', session },
+      );
+      const second = service.screen(
+        makeOddPieceDraft('ford-mustang-s550', 'porsche-911-992', 'steering-wheel'),
+        null,
+        { candidateId: 'c2', worldKey: 'cars', scopeKey: 'cars-general', session },
+      );
+      const third = service.screen(
+        makeOddPieceDraft('ford-mustang-s550', 'tesla-model-3', 'center-screen'),
+        null,
+        { candidateId: 'c3', worldKey: 'cars', scopeKey: 'cars-general', session },
+      );
+
+      expect(first.passed).toBe(true);
+      expect(second.passed).toBe(true);
+      expect(second.findings.map((f) => f.code)).not.toContain('DUPLICATE_IN_BATCH');
+      expect(second.findings.map((f) => f.code)).not.toContain('POTENTIAL_OVERLAP_IN_BATCH');
+      expect(third.passed).toBe(false);
+      expect(third.findings.map((f) => f.code)).toContain('DUPLICATE_IN_BATCH');
+    });
+  });
 });

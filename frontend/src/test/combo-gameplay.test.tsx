@@ -134,7 +134,10 @@ describe("الكومبو — shared screen", () => {
       />,
     );
     expect(screen.getByTestId("combo-charge-team-beta")).toHaveTextContent(
-      "انصرف",
+      "الخصم استخدم «ورّطهم»",
+    );
+    expect(screen.getByTestId("combo-charge-team-beta")).not.toHaveTextContent(
+      "يقدر يورّطكم",
     );
   });
 });
@@ -211,7 +214,7 @@ describe("الكومبو — the running team", () => {
   });
 });
 
-describe("الكومبو — كسر الكومبو secrecy", () => {
+describe("الكومبو — ورّطهم secrecy", () => {
   it("offers the break to the opposing team and arms it with no payload", async () => {
     render(<ComboGameplayPanel runtime={runtime(opposingTeamState())} />);
     await userEvent.click(screen.getByTestId("combo-arm-break"));
@@ -279,7 +282,7 @@ describe("الكومبو — surviving the break", () => {
       />,
     );
     expect(screen.getByTestId("combo-break-reveal")).toHaveTextContent(
-      "بيتا قفّل عليكم التثبيت",
+      "بيتا ورّطكم: ما فيه تثبيت هالمرة",
     );
     // Removing cash-out is the whole ability; the server rejects it here too.
     expect(screen.queryByTestId("combo-cash-out")).toBeNull();
@@ -299,7 +302,7 @@ describe("الكومبو — surviving the break", () => {
     );
     const banner = screen.getByTestId("combo-forced-banner");
     expect(banner).toHaveTextContent("سؤال إجباري");
-    expect(banner).toHaveTextContent("بيتا كسر الكومبو");
+    expect(banner).toHaveTextContent("بيتا ورّطهم");
     expect(screen.queryByTestId("combo-cash-out")).toBeNull();
     // The bonus is not paid until this question is answered, so the streak on
     // screen is still the pre-bonus figure the server sent. Previewing the
@@ -336,7 +339,7 @@ describe("الكومبو — run handover and result", () => {
     );
     expect(screen.getByTestId("combo-recap-team-alpha")).toHaveTextContent("3");
     expect(screen.getByTestId("combo-recap-team-alpha")).toHaveTextContent(
-      "انكسر الكومبو",
+      "تورّطوا وراح الرصيد",
     );
     expect(screen.getByTestId("combo-recap-team-alpha")).toHaveTextContent(
       "على يد بيتا",

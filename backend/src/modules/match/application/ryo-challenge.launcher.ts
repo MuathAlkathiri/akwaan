@@ -157,11 +157,18 @@ export class RyoChallengeLauncher
     const results = this.parseList(runtime.runtimeState?.resultsJson);
     const totals = new Map<string, number>();
     const items = results.map((result, index) => {
-      const event = this.parseEvent(result.scoreEventJson);
-      const teamId =
-        typeof event?.teamId === 'string' ? event.teamId : undefined;
-      const delta = typeof event?.delta === 'number' ? event.delta : 0;
-      if (teamId) totals.set(teamId, (totals.get(teamId) ?? 0) + delta);
+      // Every event the item minted. A record from before an item could carry
+      // two (the answering team's «شاكك فيهم» point) has only the one.
+      const listed = this.parseList(result.itemScoreEventsJson);
+      const single = this.parseEvent(result.scoreEventJson);
+      const events = listed.length ? listed : single ? [single] : [];
+      const mechanicPoints: Array<{ teamId: string; points: number }> = [];
+      for (const event of events) {
+        if (typeof event.teamId !== 'string') continue;
+        const delta = typeof event.delta === 'number' ? event.delta : 0;
+        totals.set(event.teamId, (totals.get(event.teamId) ?? 0) + delta);
+        mechanicPoints.push({ teamId: event.teamId, points: delta });
+      }
       return {
         itemIndex: Number(result.itemIndex ?? index),
         prompt: result.promptText ?? null,
@@ -175,7 +182,7 @@ export class RyoChallengeLauncher
         decision: result.decision ?? null,
         // Renamed from `points`: these are payoff swings inside the mechanic,
         // not Match points, and one name must not mean both.
-        mechanicPoints: teamId ? [{ teamId, points: delta }] : [],
+        mechanicPoints,
       };
     });
     const ranked = [...totals.entries()].sort(

@@ -81,8 +81,8 @@ function outcomeOf(
   return {
     Icon: Zap,
     text: run.brokenByTeamId
-      ? `كسره ${teamName(snapshot, run.brokenByTeamId)}`
-      : "انكسر الكومبو",
+      ? `ورّطهم ${teamName(snapshot, run.brokenByTeamId)}`
+      : "غلطوا وراح الرصيد",
     lost: true,
   };
 }

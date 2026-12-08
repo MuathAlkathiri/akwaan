@@ -1,5 +1,7 @@
+import { BudgetExceededError } from '../domain/content-engine.constants';
 import {
   MediaVisualCheckService,
+  VISION_HIGH_DETAIL_PROMPT_TOKENS,
   VISION_MAX_OUTPUT_TOKENS,
   hexToChromaticHue,
 } from './media-visual-check.service';
@@ -488,6 +490,301 @@ describe('MediaVisualCheckService', () => {
           colourTargetPart: 'orange jumpsuit jacket',
         }),
       ).toMatchObject({ status: 'off-subject' });
+    });
+  });
+
+  describe('checkOddPieceOriginal', () => {
+    const oddPieceInput = {
+      jobId: 'job-1',
+      reservationKey: 'cand-1:original-image:0',
+      imageBytes: Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+      imageMimetype: 'image/png',
+      targetVehicleIdentity: 'chevrolet-camaro-ss-2016',
+      targetVehicleLabel: '2016 Chevrolet Camaro SS',
+      viewType: 'exterior-rear' as const,
+      intruderPartIdentity: 'rear-taillights',
+      partDescription: 'rear taillights',
+    };
+
+    const passingReply = {
+      showsTargetVehicle: true,
+      generationMatches: true,
+      viewMatches: true,
+      partVisible: true,
+      partFrameShare: 0.09,
+      targetIsMainSubject: true,
+      revealingText: false,
+      reason:
+        'Rear view of a sixth-gen Camaro SS with taillights clearly visible; spectators in background.',
+    };
+
+    it('accepts a passing photo (including background spectators/cars when target is main subject), sends high-detail inline image with strict schema, and settles budget', async () => {
+      const { service, provider, budget } = build({ reply: passingReply });
+
+      const result = await service.checkOddPieceOriginal(oddPieceInput);
+
+      expect(result).toEqual({
+        status: 'clear',
+        evidence: passingReply.reason,
+        oddPieceCheck: {
+          showsTargetVehicle: true,
+          generationMatches: true,
+          viewMatches: true,
+          partVisible: true,
+          partFrameShare: 0.09,
+          targetIsMainSubject: true,
+          revealingText: false,
+        },
+      });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, any>,
+      ];
+      expect(sent.imageDetail).toBe('high');
+      expect(sent.images[0]).toMatch(/^data:image\/(jpeg|png);base64,/);
+      expect(sent.prompt).toContain('2016 Chevrolet Camaro SS');
+      expect(sent.prompt).toContain('exterior-rear');
+      expect(sent.prompt).toContain('rear-taillights');
+      expect(sent.prompt).toContain('targetIsMainSubject');
+      expect(sent.prompt).toContain('in the background are acceptable');
+      expect(sent.responseSchema.required).toEqual([
+        'showsTargetVehicle',
+        'generationMatches',
+        'viewMatches',
+        'partVisible',
+        'partFrameShare',
+        'targetIsMainSubject',
+        'revealingText',
+        'reason',
+      ]);
+      expect(budget.reserve).toHaveBeenCalledWith(
+        expect.objectContaining({
+          reservationId: 'job-1:media-vision:cand-1:original-image:0',
+          stage: 'media_vision',
+          expected: expect.objectContaining({
+            promptTokens: VISION_HIGH_DETAIL_PROMPT_TOKENS,
+          }),
+        }),
+      );
+      expect(budget.settle).toHaveBeenCalledWith({
+        reservationId: 'job-1:media-vision:cand-1:original-image:0',
+        usage: { promptTokens: 2900, completionTokens: 30 },
+      });
+    });
+
+    it('accepts generationMatches === "unsure" when all other checks pass', async () => {
+      const { service } = build({
+        reply: { ...passingReply, generationMatches: 'unsure' },
+      });
+      const result = await service.checkOddPieceOriginal(oddPieceInput);
+      expect(result.status).toBe('clear');
+      expect(result.oddPieceCheck?.generationMatches).toBe('unsure');
+    });
+
+    it('asks for the rim face only on wheel-rim checks', async () => {
+      const promptFor = async (intruderPartIdentity: string) => {
+        const { service, provider } = build({ reply: passingReply });
+        await service.checkOddPieceOriginal({
+          ...oddPieceInput,
+          intruderPartIdentity,
+        });
+        return (
+          provider.generateText.mock.calls[0] as unknown as [
+            { prompt: string },
+          ]
+        )[0].prompt;
+      };
+
+      expect(await promptFor('wheel-rim')).toMatch(
+        /straight-on front or rear shot where the wheels show mostly as tyre edges is false/,
+      );
+      expect(await promptFor('front-grille')).not.toMatch(/rim face/);
+    });
+
+    it('accepts three-quarter views for exterior-front, exterior-rear, and exterior-side while keeping interior-cockpit strict', async () => {
+      const promptFor = async (
+        viewType:
+          | 'exterior-front'
+          | 'exterior-rear'
+          | 'exterior-side'
+          | 'interior-cockpit',
+      ): Promise<string> => {
+        const { service, provider } = build({ reply: passingReply });
+        await service.checkOddPieceOriginal({ ...oddPieceInput, viewType });
+        return (
+          provider.generateText.mock.calls[0] as unknown as [
+            { prompt: string },
+          ]
+        )[0].prompt;
+      };
+
+      const frontPrompt = await promptFor('exterior-front');
+      expect(frontPrompt).toMatch(/front or front three-quarter/i);
+      expect(frontPrompt).toMatch(/clearly visible/i);
+
+      const rearPrompt = await promptFor('exterior-rear');
+      expect(rearPrompt).toMatch(/rear or rear three-quarter/i);
+      expect(rearPrompt).toMatch(/clearly visible/i);
+
+      const sidePrompt = await promptFor('exterior-side');
+      expect(sidePrompt).toMatch(
+        /side profile, front three-quarter, or rear three-quarter/i,
+      );
+      expect(sidePrompt).toMatch(/clearly visible/i);
+
+      const interiorPrompt = await promptFor('interior-cockpit');
+      expect(interiorPrompt).toMatch(/strictly inside the cabin/i);
+      expect(interiorPrompt).not.toMatch(/three-quarter/i);
+    });
+
+    it.each([
+      ['wrong vehicle', { showsTargetVehicle: false }, 'off-subject', 'wrong vehicle'],
+      ['wrong generation', { generationMatches: false }, 'off-subject', 'wrong generation'],
+      ['wrong view', { viewMatches: false }, 'off-subject', 'wrong view'],
+      ['part hidden', { partVisible: false }, 'off-subject', 'part not visible'],
+      ['part too small (<0.02)', { partFrameShare: 0.015 }, 'off-subject', 'part too small'],
+      ['competing vehicle / not main subject', { targetIsMainSubject: false }, 'off-subject', 'target not main subject'],
+      ['revealing text overlay', { revealingText: true }, 'leaks', 'revealing text'],
+    ])(
+      'rejects when %s',
+      async (_label, patch, expectedStatus, expectedReason) => {
+        const { service } = build({ reply: { ...passingReply, ...patch } });
+        const result = await service.checkOddPieceOriginal(oddPieceInput);
+        expect(result.status).toBe(expectedStatus);
+        expect(result.evidence).toContain(expectedReason);
+      },
+    );
+
+    it('returns unchecked without reserving when disabled or on malformed/provider error', async () => {
+      const off = build({
+        values: { ...ON, ENGINE_MEDIA_VISION_CHECK_ENABLED: 'false' },
+      });
+      expect(await off.service.checkOddPieceOriginal(oddPieceInput)).toEqual({
+        status: 'unchecked',
+      });
+      expect(off.budget.reserve).not.toHaveBeenCalled();
+
+      const badJson = build({ reply: { showsTargetVehicle: true } });
+      expect(
+        await badJson.service.checkOddPieceOriginal(oddPieceInput),
+      ).toEqual({ status: 'unchecked' });
+
+      const failed = build({ fail: new Error('network error') });
+      expect(
+        await failed.service.checkOddPieceOriginal(oddPieceInput),
+      ).toEqual({ status: 'unchecked' });
+      expect(failed.budget.settle).toHaveBeenCalled();
+    });
+  });
+
+  describe('tagVehiclePhoto', () => {
+    const sampleBytes = Buffer.from([0xff, 0xd8, 0xff, 0xd9]);
+    const scope = {
+      jobId: 'media-library-import:batch-1',
+      reservationKey: 'vehicle-tag:0:abcdef123456',
+    };
+    const passingTagReply = {
+      make: 'Chevrolet',
+      model: 'Corvette',
+      generation: 'C7',
+      yearFrom: 2014,
+      yearTo: 2019,
+      view: 'exterior-front',
+      visibleParts: ['front-grille', 'headlights-pair', 'not-a-real-part'],
+      isSingleCarMainSubject: true,
+      revealingText: false,
+      reason: 'Clear front three-quarter photograph of a C7 Corvette.',
+    };
+
+    it('reserves and settles budget with high-detail vision and maps tagged metadata', async () => {
+      const { service, budget, provider } = build({ reply: passingTagReply });
+      const result = await service.tagVehiclePhoto(
+        sampleBytes,
+        'image/jpeg',
+        scope,
+      );
+
+      expect(budget.reserve).toHaveBeenCalledWith(
+        expect.objectContaining({
+          reservationId:
+            'media-library-import:batch-1:media-vision:vehicle-tag:0:abcdef123456',
+          jobId: 'media-library-import:batch-1',
+          stage: 'media_vision',
+          expected: {
+            promptTokens: VISION_HIGH_DETAIL_PROMPT_TOKENS,
+            maxOutputTokens: VISION_MAX_OUTPUT_TOKENS,
+          },
+        }),
+      );
+      expect(budget.settle).toHaveBeenCalledWith({
+        reservationId:
+          'media-library-import:batch-1:media-vision:vehicle-tag:0:abcdef123456',
+        usage: { promptTokens: 2900, completionTokens: 30 },
+      });
+      const [sent] = provider.generateText.mock.calls[0] as unknown as [
+        Record<string, unknown>,
+      ];
+      expect(sent.imageDetail).toBe('high');
+      expect(result).toEqual({
+        status: 'tagged',
+        make: 'Chevrolet',
+        model: 'Corvette',
+        generation: 'C7',
+        yearFrom: 2014,
+        yearTo: 2019,
+        identityKey: 'chevrolet-corvette-c7',
+        view: 'exterior-front',
+        visibleParts: ['front-grille', 'headlights-pair'],
+        isSingleCarMainSubject: true,
+        revealingText: false,
+        reason: 'Clear front three-quarter photograph of a C7 Corvette.',
+      });
+    });
+
+    it.each([
+      [
+        'not a single car main subject',
+        { isSingleCarMainSubject: false },
+        'not a single car main subject',
+      ],
+      [
+        'revealing text overlay',
+        { revealingText: true },
+        'revealing text or watermark',
+      ],
+      [
+        'unidentified vehicle',
+        { make: '', model: '' },
+        'car could not be identified',
+      ],
+      [
+        'unclassified camera view',
+        { view: null },
+        'camera view could not be classified',
+      ],
+    ])('rejects when %s', async (_label, patch, expectedReason) => {
+      const { service } = build({ reply: { ...passingTagReply, ...patch } });
+      const result = await service.tagVehiclePhoto(
+        sampleBytes,
+        'image/jpeg',
+        scope,
+      );
+      expect(result.status).toBe('rejected');
+      expect(result.reason).toContain(expectedReason);
+    });
+
+    it('flags budgetExceeded when EngineBudgetService refuses reservation', async () => {
+      const { service, budget, provider } = build({ reply: passingTagReply });
+      budget.reserve.mockRejectedValueOnce(
+        new BudgetExceededError('batch', 10_000, 0),
+      );
+      const result = await service.tagVehiclePhoto(
+        sampleBytes,
+        'image/jpeg',
+        scope,
+      );
+      expect(result.status).toBe('unavailable');
+      expect(result.budgetExceeded).toBe(true);
+      expect(provider.generateText).not.toHaveBeenCalled();
     });
   });
 });

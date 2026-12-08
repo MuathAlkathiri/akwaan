@@ -19,18 +19,16 @@ describe('media requirements registry', () => {
     'any-scope',
   ];
 
-  it('governs the two generatable mechanics that need a picture, so no other candidate is retroactively gated', () => {
-    // القنبلة needs one everywhere; إكس أو المتحرك only in the three Scopes
-    // that are visual by definition. The rest are text-only. One of them
-    // drifting into this registry would gate approval on an asset nobody is
-    // required to supply; this list changing is a decision, not a side effect.
+  it('governs the generatable mechanics that need a picture, so no other candidate is retroactively gated', () => {
+    // القنبلة and القطعة الدخيلة need pictures everywhere; إكس أو المتحرك only
+    // in the three Scopes that are visual by definition. The rest are text-only.
     const governed = Object.keys(MECHANIC_ANSWER_MODES).filter((mechanicKey) =>
       scopes.some(
         (scopeKey) =>
           resolveMediaRequirements({ mechanicKey, scopeKey }).length > 0,
       ),
     );
-    expect(governed).toEqual(['bomb', 'moving-xo']);
+    expect(governed).toEqual(['bomb', 'moving-xo', 'odd-piece']);
     expect(
       resolveMediaRequirements({
         mechanicKey: 'moving-xo',

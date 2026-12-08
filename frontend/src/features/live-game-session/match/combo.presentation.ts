@@ -237,7 +237,9 @@ export function comboRunOf(
 
 /** Why a run ended, in the product's words. */
 export function describeComboRunEnd(run: ComboRunResult): string {
-  if (run.endedBy === "combo-break") return "انكسر الكومبو";
+  if (run.endedBy === "combo-break") {
+    return run.brokenByTeamId ? "تورّطوا وراح الرصيد" : "غلطوا وراح الرصيد";
+  }
   if (run.endedBy === "cash-out") return "ثبّتوا رصيدهم";
   if (run.endedBy === "timeout") return "خلص الوقت";
   return "كمّلوا الأسئلة كلها";

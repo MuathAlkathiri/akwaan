@@ -59,6 +59,14 @@ import { isCraftingGridSlot } from '../domain/minecraft-crafting';
 import { sourcedNumberFamilyOf } from '../domain/sourced-numbers';
 import { isFcCardFamily } from '../domain/fc-card-angles';
 import { isComposedFamily } from '../domain/composed-visuals';
+import {
+  formatVehiclePhotoLibrary,
+  VehiclePhotoHostSummary,
+} from '../domain/vehicle-photo';
+import {
+  buildOddPieceFactualClaims,
+  selectOddPiecePrompt,
+} from '../domain/odd-piece-prompt';
 import { EngineBudgetService } from './engine-budget.service';
 import { GenerationJobService } from './generation-job.service';
 /**
@@ -748,6 +756,78 @@ export const BOMB_ANGLES = [
   'succession',
 ] as const;
 export type BombAngle = (typeof BOMB_ANGLES)[number];
+export const ODD_PIECE_CANDIDATE_SCHEMA: Record<string, unknown> = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['candidates'],
+  properties: {
+    candidates: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: [
+          'concept',
+          'difficulty',
+          'targetVehicleIdentity',
+          'targetVehicleLabel',
+          'intruderVehicleIdentity',
+          'intruderVehicleLabel',
+          'intruderPartIdentity',
+          'intruderPartLabel',
+          'viewType',
+          'targetSearchQuery',
+          'intruderSearchQuery',
+          'segmentationPrompt',
+          'editInstruction',
+          'factualClaims',
+        ],
+        properties: {
+          concept: { type: 'string' },
+          difficulty: { type: 'string', enum: ['easy', 'medium', 'hard'] },
+          targetVehicleIdentity: { type: 'string' },
+          targetVehicleLabel: { type: 'string' },
+          intruderVehicleIdentity: { type: 'string' },
+          intruderVehicleLabel: { type: 'string' },
+          intruderPartIdentity: { type: 'string' },
+          intruderPartLabel: { type: 'string' },
+          viewType: {
+            type: 'string',
+            enum: [
+              'exterior-front',
+              'exterior-rear',
+              'exterior-side',
+              'interior-cockpit',
+            ],
+          },
+          targetSearchQuery: { type: 'string' },
+          intruderSearchQuery: { type: 'string' },
+          segmentationPrompt: { type: 'string' },
+          editInstruction: { type: 'string' },
+          factualClaims: {
+            type: 'array',
+            items: { type: 'string' },
+            description:
+              'Return an empty array: the engine writes the factual claims itself.',
+          },
+        },
+      },
+    },
+  },
+};
+
+export const ODD_PIECE_TASK_GUIDANCE = [
+  '## ODD PIECE V2 (SINGLE-IMAGE HOTSPOT) TASK',
+  'القطعة الدخيلة V2 shows ONE coherent real photograph of a host vehicle (exterior or interior) with EXACTLY ONE real foreign automotive part from a DIFFERENT vehicle composited seamlessly into it.',
+  'NEVER choose a part that appears twice in the same view if only one would be changed. Prefer unique focal parts (front grille, steering wheel, center infotainment screen, gear shifter, rear diffuser, or full headlight/taillight pair).',
+  'Both targetSearchQuery and intruderSearchQuery must be clean English queries suitable for authentic Wikimedia Commons photographs.',
+  'factualClaims: return an empty array — the engine writes the factual claims itself.',
+  'Prefer exterior views (front-grille, headlights-pair, taillights-pair, wheel-rim, rear-diffuser): those edits read instantly at phone size.',
+  'wheel-rim always uses viewType exterior-side: the rim face must be seen from the side or a three-quarter angle, never a straight-on front or rear shot.',
+  'Exterior only: never use viewType interior-cockpit. Cabin swaps (screen, steering wheel, gear selector) came out as the same part with the logo removed.',
+  "The intruder part must look clearly different in shape and design from the host's own part (e.g. a Mustang tri-bar taillight on a Camaro), never a near-identical sibling part.",
+].join('\n');
+
 export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
   type: 'object',
   additionalProperties: false,
@@ -1279,6 +1359,8 @@ export interface GenerateInput {
   existingPrompts?: readonly string[];
   /** The Scope's answer-library names; see `formatAnswerLibrary`. */
   answerLibrary?: readonly AnswerLibraryPromptEntry[];
+  /** Odd piece only: cars the owner's photo library can supply. */
+  vehiclePhotoLibrary?: readonly VehiclePhotoHostSummary[];
   /**
    * `metadata.entityId` of what the library already holds, so a number taken
    * from a dataset is not asked again in a later batch.
@@ -1359,6 +1441,8 @@ export function formatAnswerLibrary(
 }
 export interface BuildPromptOptions {
   existingPrompts?: readonly string[];
+  /** Odd piece only: cars the owner's photo library can supply. */
+  vehiclePhotoLibrary?: readonly VehiclePhotoHostSummary[];
   /** Combo only: the Scope's answer-library names; see `formatAnswerLibrary`. */
   answerLibrary?: readonly AnswerLibraryPromptEntry[];
   difficulty?: RyoRequestedDifficulty | string | null;
@@ -1428,7 +1512,9 @@ export function composeGenerationPrompt(
             context.mechanicKey === BOMB_SLUG ? BOMB_SLUG : 'combo',
             options?.difficulty,
           )
-        : // Three mechanics author in options. اقرأ خصمك and المرحلة each
+        : answerMode === 'odd_piece'
+          ? resolveRequestedDifficulty('odd-piece', options?.difficulty)
+          : // Three mechanics author in options. اقرأ خصمك and المرحلة each
           // take their own difficulty mix; إكس أو المتحرك has one level.
           resolveRequestedDifficulty(
             context.mechanicKey === MOVING_XO_SLUG
@@ -1481,8 +1567,12 @@ export function composeGenerationPrompt(
     ...(context.exemplars ? ['## 6. EXEMPLARS', context.exemplars] : []),
     '## TASK',
     `Author exactly ${count} candidate items for the mechanic above, inside this Scope.`,
-    'Return JSON matching the provided schema. Arabic prompt text. No commentary.',
-    'The correct answer must never appear in the prompt text.',
+    answerMode === 'odd_piece'
+      ? 'Return JSON matching the provided schema. No commentary.'
+      : 'Return JSON matching the provided schema. Arabic prompt text. No commentary.',
+    ...(answerMode === 'odd_piece'
+      ? []
+      : ['The correct answer must never appear in the prompt text.']),
     formattedPlan,
     answerMode === 'closest'
       ? CLOSEST_TASK_GUIDANCE
@@ -1490,7 +1580,14 @@ export function composeGenerationPrompt(
         ? context.mechanicKey === BOMB_SLUG
           ? BOMB_TASK_GUIDANCE
           : COMBO_TASK_GUIDANCE
-        : context.mechanicKey === MOVING_XO_SLUG
+        : answerMode === 'odd_piece'
+          ? [
+              ODD_PIECE_TASK_GUIDANCE,
+              formatVehiclePhotoLibrary(options?.vehiclePhotoLibrary),
+            ]
+              .filter(Boolean)
+              .join('\n\n')
+          : context.mechanicKey === MOVING_XO_SLUG
           ? MOVING_XO_TASK_GUIDANCE
           : context.mechanicKey === MARHALA_SLUG
             ? MARHALA_TASK_GUIDANCE
@@ -1983,6 +2080,7 @@ export class CandidateGeneratorService {
       generationPlan: promptPlan,
       existingPrompts: input.existingPrompts,
       answerLibrary: input.answerLibrary,
+      vehiclePhotoLibrary: input.vehiclePhotoLibrary,
     });
     // Reserved *and* sent, so actual output cost cannot exceed what the cap
     // approved. Sized with headroom: a bound tight enough to truncate the JSON
@@ -2036,7 +2134,9 @@ export class CandidateGeneratorService {
           ? input.context.mechanicKey === BOMB_SLUG
             ? BOMB_CANDIDATE_SCHEMA
             : COMBO_CANDIDATE_SCHEMA
-          : input.context.mechanicKey === MOVING_XO_SLUG
+          : answerMode === 'odd_piece'
+            ? ODD_PIECE_CANDIDATE_SCHEMA
+            : input.context.mechanicKey === MOVING_XO_SLUG
             ? MOVING_XO_CANDIDATE_SCHEMA
             : input.context.mechanicKey === MARHALA_SLUG
               ? MARHALA_CANDIDATE_SCHEMA
@@ -2761,6 +2861,116 @@ export class CandidateGeneratorService {
       },
     };
   }
+  private parseOddPiece(item: unknown): ParsedCandidate {
+    const value = item as Record<string, unknown>;
+    const text = (raw: unknown): string =>
+      typeof raw === 'string' ? raw.trim() : '';
+    const difficulty = text(value.difficulty);
+    if (!['easy', 'medium', 'hard'].includes(difficulty)) {
+      throw new CandidateParseError(
+        'ODD_PIECE_DIFFICULTY_INVALID',
+        'difficulty must be easy, medium, or hard',
+      );
+    }
+
+    const viewType = text(value.viewType);
+    if (
+      ![
+        'exterior-front',
+        'exterior-rear',
+        'exterior-side',
+        'interior-cockpit',
+      ].includes(viewType)
+    ) {
+      throw new CandidateParseError(
+        'ODD_PIECE_VIEW_TYPE_INVALID',
+        'viewType must be exterior-front, exterior-rear, exterior-side, or interior-cockpit',
+      );
+    }
+
+    const targetVehicleIdentity = text(value.targetVehicleIdentity);
+    const targetVehicleLabel = text(value.targetVehicleLabel);
+    const intruderVehicleIdentity = text(value.intruderVehicleIdentity);
+    const intruderVehicleLabel = text(value.intruderVehicleLabel);
+    const intruderPartIdentity = text(value.intruderPartIdentity);
+    const intruderPartLabel = text(value.intruderPartLabel);
+    const targetSearchQuery = text(value.targetSearchQuery);
+    const intruderSearchQuery = text(value.intruderSearchQuery);
+    const segmentationPrompt = text(value.segmentationPrompt);
+    const editInstruction = text(value.editInstruction);
+
+    if (
+      !targetVehicleIdentity ||
+      !targetVehicleLabel ||
+      !intruderVehicleIdentity ||
+      !intruderVehicleLabel ||
+      !intruderPartIdentity ||
+      !intruderPartLabel ||
+      !targetSearchQuery ||
+      !segmentationPrompt ||
+      !editInstruction
+    ) {
+      throw new CandidateParseError(
+        'ODD_PIECE_FIELDS_REQUIRED',
+        'odd-piece candidate requires vehicle identities, part identity, and media intent fields',
+      );
+    }
+
+    if (targetVehicleIdentity === intruderVehicleIdentity) {
+      throw new CandidateParseError(
+        'ODD_PIECE_IDENTITIES_MUST_DIFFER',
+        'target and intruder vehicles must be different identities',
+      );
+    }
+
+    const factualClaims = buildOddPieceFactualClaims({
+      targetVehicleLabel,
+      intruderVehicleLabel,
+    });
+    const promptAr = selectOddPiecePrompt({
+      targetVehicleIdentity,
+      intruderPartIdentity,
+    });
+
+    return {
+      factualClaims,
+      draft: {
+        prompt: { ar: promptAr },
+        answerPayload: { mode: 'odd_piece' },
+        mechanicPayload: {
+          variant: 'odd-piece',
+          version: 2,
+          difficulty,
+          targetVehicleIdentity,
+          targetVehicleLabel,
+          intruderVehicleIdentity,
+          intruderVehicleLabel,
+          intruderPartIdentity,
+          intruderPartLabel,
+        },
+      },
+      authoring: {
+        ...(text(value.concept) ? { concept: text(value.concept) } : {}),
+        oddPieceMediaIntent: {
+          targetVehicleIdentity,
+          targetVehicleLabel,
+          intruderVehicleIdentity,
+          intruderVehicleLabel,
+          intruderPartIdentity,
+          intruderPartLabel,
+          // A wheel's design only reads from the side or a three-quarter
+          // angle; straight-on front/rear photos hide the rim face.
+          viewType:
+            intruderPartIdentity === 'wheel-rim' ? 'exterior-side' : viewType,
+          targetSearchQuery,
+          ...(intruderSearchQuery ? { intruderSearchQuery } : {}),
+          segmentationPrompt,
+          editInstruction,
+        },
+      } as ParsedCandidate['authoring'],
+    };
+  }
+
   private parseClosest(item: unknown): ParsedCandidate {
     const value = item as AuthoredImageFields & {
       concept?: unknown;
@@ -3348,6 +3558,13 @@ export class CandidateGeneratorService {
           : (item: unknown) => this.parseCombo(item);
       return orderedCandidates.map((item, ordinal) =>
         composedOrdinals?.has(ordinal) ? discarded(item, ordinal) : parseOne(item),
+      );
+    }
+    if (answerMode === 'odd_piece') {
+      return orderedCandidates.map((item, ordinal) =>
+        composedOrdinals?.has(ordinal)
+          ? discarded(item, ordinal)
+          : this.parseOddPiece(item),
       );
     }
     // توب ٥ has no authored shape: every family of it is composed from a

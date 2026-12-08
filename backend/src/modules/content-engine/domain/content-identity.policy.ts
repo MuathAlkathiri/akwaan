@@ -1405,6 +1405,27 @@ export function compareContentIdentities(
     }
   }
 
+  // 4.2b Odd Piece V2: every item shares one of a small pool of neutral
+  // prompts, so identity lives in (targetVehicleIdentity, intruderVehicleIdentity,
+  // intruderPartIdentity). Different host cars fall through to 4.5
+  // (DISTINCT_SEMANTIC_TARGET); same host car with a different intruder or part
+  // is a distinct puzzle rather than an ambiguous overlap.
+  if (
+    a.mechanicPayload.answerMode === ChallengeAnswerMode.ODD_PIECE &&
+    b.mechanicPayload.answerMode === ChallengeAnswerMode.ODD_PIECE &&
+    targetMatch !== 'MISMATCH' &&
+    payloadMatch === 'MISMATCH'
+  ) {
+    return {
+      result: 'DISTINCT',
+      reasonCode: 'DISTINCT_PUZZLE_PAYLOAD',
+      explanation:
+        'Odd-piece items share the same host vehicle but differ in intruder vehicle or intruder part.',
+      dimensions,
+      isCrossScope,
+    };
+  }
+
   // 4.3 Clue Progression Mechanics (One Clue, Laqatha)
   if (
     (a.mechanicPayload.answerMode === ChallengeAnswerMode.ONE_CLUE ||

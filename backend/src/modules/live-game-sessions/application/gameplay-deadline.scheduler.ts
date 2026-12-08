@@ -883,7 +883,12 @@ export class GameplayDeadlineScheduler
           roundId: round.id,
           commandType: pending.commandType,
           payload: {},
-        });
+        },
+        // The timer is the server itself. A mechanic whose expiry no client
+        // may send (`internal`) is otherwise refused here, forever — the
+        // window never closes and the game hangs.
+        { serverOwned: true },
+        );
       }
       this.failures.delete(sessionId);
       this.lastResolved.set(sessionId, {

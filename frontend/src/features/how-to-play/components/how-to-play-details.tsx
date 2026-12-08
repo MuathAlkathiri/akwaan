@@ -68,6 +68,19 @@ const STRUCTURE = [
   },
 ] as const;
 
+/** «اقرأ خصمك» payoff, mirroring RyoPayoffMatrixRule on the backend. */
+const RYO_SCORING_ROWS: {
+  read: string;
+  answered: string;
+  opposing: string;
+  answering: string;
+}[] = [
+  { read: "متأكد منهم", answered: "عرفوا ✅", opposing: "+1", answering: "—" },
+  { read: "متأكد منهم", answered: "غلطوا ❌", opposing: "−1", answering: "—" },
+  { read: "شاكك فيهم", answered: "غلطوا ❌", opposing: "+1", answering: "—" },
+  { read: "شاكك فيهم", answered: "عرفوا ✅", opposing: "−1", answering: "+1" },
+];
+
 const CHALLENGES: {
   Icon: LucideIcon;
   title: string;
@@ -77,7 +90,7 @@ const CHALLENGES: {
   {
     Icon: Eye,
     title: "اقرأ خصمك",
-    copy: "فريق يجاوب بسرية، والفريق الثاني — في نفس الوقت — يقرر: يثق فيهم، أو يراهن إنهم غلطوا ويسرق. الكشف يصير مرة وحدة: الإجابة وقرار الخصم معًا.",
+    copy: "فريق يجاوب على السؤال، والفريق الثاني في نفس الوقت يقرأهم: «متأكد منهم» إنهم يعرفون الجواب، أو «شاكك فيهم». بعد كل سؤال ينكشف الجواب الصحيح، ثم قرار الخصم، ثم لمين راحت النقطة.",
     surface: "bg-[hsl(var(--brand-purple))] text-white",
   },
   {
@@ -280,10 +293,37 @@ export function HowToPlayDetails() {
           </p>
           <Fold>
           <p>
-            في «اقرأ خصمك» النقطة معلّقة بقراءتك لخصمك مثل ما هي معلّقة
-            بالإجابة: لو قرأته صح تكسب نقطة، ولو قرأته غلط تخسر نقطة. وإذا
-            وثقت فيهم وطلعوا صح فعلًا، الفريق المجاوب يأخذ نقطته كذلك.
+            في «اقرأ خصمك» النقطة على قراءتك للخصم، مو على الإجابة: إذا
+            قريتهم صح تكسب نقطة، وإذا قريتهم غلط تخسر نقطة. وإذا شكّيت فيهم
+            وطلعوا يعرفون، ياخذون هم بعد نقطة — عشان كذا الفريق المجاوب يكسب
+            دايم إذا جاوب صح.
           </p>
+          <table
+            data-testid="ryo-scoring-table"
+            className="w-full border-collapse text-start text-small"
+          >
+            <thead>
+              <tr className="border-b-2 border-brand-dash">
+                <th className="py-1.5 text-start font-extrabold">قرار الخصم</th>
+                <th className="py-1.5 text-start font-extrabold">الفريق المجاوب</th>
+                <th className="py-1.5 text-start font-extrabold">الخصم</th>
+                <th className="py-1.5 text-start font-extrabold">المجاوب</th>
+              </tr>
+            </thead>
+            <tbody>
+              {RYO_SCORING_ROWS.map((row) => (
+                <tr
+                  key={`${row.read}-${row.answered}`}
+                  className="border-b border-dashed border-brand-dash"
+                >
+                  <td className="py-1.5 font-bold">{row.read}</td>
+                  <td className="py-1.5">{row.answered}</td>
+                  <td className="akwaan-numeral py-1.5 font-extrabold">{row.opposing}</td>
+                  <td className="akwaan-numeral py-1.5 font-extrabold">{row.answering}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
           <p>
             في بقية التحديات، النقطة تروح للفريق اللي ينجح في الجولة، وفيه
             نقطة إضافية للفريق اللي يكمل جولات التحدي الثلاث كلها — هذي

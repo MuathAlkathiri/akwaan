@@ -18,6 +18,8 @@ import {
   formatExistingContent,
   MOVING_XO_CANDIDATE_SCHEMA,
   MOVING_XO_TASK_GUIDANCE,
+  ODD_PIECE_CANDIDATE_SCHEMA,
+  ODD_PIECE_TASK_GUIDANCE,
   CLOSEST_TASK_GUIDANCE,
   CandidateGeneratorService,
   OUTPUT_TOKENS_PER_CANDIDATE,
@@ -28,6 +30,10 @@ import {
   imageIntentFrom,
 } from './candidate-generator.service';
 import { ProviderOutputTokensExhaustedError } from '../domain/content-engine.constants';
+import {
+  ODD_PIECE_PROMPT_POOL,
+  selectOddPiecePrompt,
+} from '../domain/odd-piece-prompt';
 import { ResolvedAuthoringContext } from './authoring-context.service';
 import { promptVersionFor } from '../domain/generation-specification';
 
@@ -979,6 +985,7 @@ describe('buildPrompt', () => {
       // composed, and the model is never called. The version exists only so
       // the request hash changes when the composition does.
       top_5: 'top5-v1',
+      odd_piece: 'odd-piece-v6',
     });
     expect(RYO_CANDIDATE_SCHEMA).toBeDefined();
     expect(CLOSEST_CANDIDATE_SCHEMA).toBeDefined();
@@ -1931,5 +1938,191 @@ describe('parseCandidateJsonObject and truncation diagnostics', () => {
         providerUsage: { completionTokens: 320 },
       }),
     ).toThrow(/len=44 \| finish=stop \| completion=320 \| tail=.*broken tail marker/);
+  });
+});
+
+describe('odd-piece fixed wording and car-only claims', () => {
+  const parseOddPiece = (candidates: Record<string, unknown>[]) => {
+    const svc = service() as unknown as {
+      parse: (
+        raw: string,
+        count: number,
+        mode: 'odd_piece',
+      ) => Array<{
+        factualClaims: string[];
+        draft: Record<string, unknown>;
+        authoring?: Record<string, unknown>;
+      }>;
+    };
+    return svc.parse(JSON.stringify({ candidates }), candidates.length, 'odd_piece');
+  };
+
+  const baseOddPieceCandidate = (over: Record<string, unknown> = {}) => ({
+    concept: 'Ford Mustang S550 interior with Tesla Model 3 touchscreen',
+    difficulty: 'medium',
+    targetVehicleIdentity: 'ford-mustang-s550-2015',
+    targetVehicleLabel: 'Ford Mustang S550 (2015)',
+    intruderVehicleIdentity: 'tesla-model-3-2017',
+    intruderVehicleLabel: 'Tesla Model 3 (2017)',
+    intruderPartIdentity: 'center-touchscreen',
+    intruderPartLabel: 'Center touchscreen',
+    viewType: 'interior-cockpit',
+    targetSearchQuery: 'Ford Mustang S550 interior dashboard',
+    intruderSearchQuery: 'Tesla Model 3 center touchscreen',
+    segmentationPrompt: 'center console screen',
+    editInstruction: 'Replace center screen with Tesla Model 3 touchscreen',
+    factualClaims: [
+      'The Ford Mustang S550 was introduced for the 2015 model year.',
+      'The vertical center touchscreen belongs to the Tesla Model 3 (2017 model year), not to the Mustang.',
+    ],
+    ...over,
+  });
+
+  it('schema no longer requires or declares prompt for odd-piece and keeps strict required/properties parity', () => {
+    const itemSchema = (
+      (ODD_PIECE_CANDIDATE_SCHEMA.properties as Record<string, unknown>)
+        .candidates as {
+        items: {
+          required: string[];
+          properties: Record<string, { description?: string }>;
+        };
+      }
+    ).items;
+
+    expect(itemSchema.required).not.toContain('prompt');
+    expect(itemSchema.properties).not.toHaveProperty('prompt');
+    expect([...itemSchema.required].sort()).toEqual(
+      Object.keys(itemSchema.properties).sort(),
+    );
+    expect(itemSchema.properties.factualClaims.description).toMatch(
+      /empty array/i,
+    );
+    expect(ODD_PIECE_TASK_GUIDANCE).not.toContain(
+      'The Arabic prompt must NEVER name',
+    );
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/factualClaims: return an empty array/);
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/Prefer exterior views/);
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(/Exterior only: never use viewType interior-cockpit/);
+  });
+
+  it('always sets draft.prompt.ar from the fixed pool and ignores any model-provided prompt', () => {
+    const leakyPrompt = 'وسط المقصورة فيه مفتاح تحكم مختلف عن بقية الكونسول، أشر عليه.';
+    const [parsed] = parseOddPiece([
+      baseOddPieceCandidate({ prompt: leakyPrompt }),
+    ]);
+    const promptAr = (parsed.draft.prompt as { ar: string }).ar;
+
+    expect(ODD_PIECE_PROMPT_POOL).toContain(promptAr);
+    expect(promptAr).not.toBe(leakyPrompt);
+    expect(promptAr).toBe(
+      selectOddPiecePrompt({
+        targetVehicleIdentity: 'ford-mustang-s550-2015',
+        intruderPartIdentity: 'center-touchscreen',
+      }),
+    );
+  });
+
+  it('chooses the fixed prompt deterministically from targetVehicleIdentity + intruderPartIdentity', () => {
+    const [a] = parseOddPiece([
+      baseOddPieceCandidate({
+        intruderVehicleIdentity: 'tesla-model-3-2017',
+      }),
+    ]);
+    const [b] = parseOddPiece([
+      baseOddPieceCandidate({
+        intruderVehicleIdentity: 'porsche-taycan-2020',
+      }),
+    ]);
+
+    expect((a.draft.prompt as { ar: string }).ar).toBe(
+      (b.draft.prompt as { ar: string }).ar,
+    );
+  });
+
+  it('ignores model claims and writes one existence claim per vehicle', () => {
+    const [parsed] = parseOddPiece([
+      baseOddPieceCandidate({
+        factualClaims: [
+          'The 2019 Silverado 1500 is the third generation.',
+          'The intruder wheel design comes from the 2015 Ford F-150.',
+        ],
+      }),
+    ]);
+
+    expect(parsed.factualClaims).toEqual([
+      'The Ford Mustang S550 (2015) is a real production car model.',
+      'The Tesla Model 3 (2017) is a real production car model.',
+    ]);
+  });
+
+  it('always asks for a side view for a wheel-rim swap', () => {
+    const [wheel] = parseOddPiece([
+      baseOddPieceCandidate({
+        intruderPartIdentity: 'wheel-rim',
+        viewType: 'exterior-front',
+      }),
+    ]);
+    const [grille] = parseOddPiece([
+      baseOddPieceCandidate({
+        intruderPartIdentity: 'front-grille',
+        viewType: 'exterior-front',
+      }),
+    ]);
+    const intent = (parsed: { authoring?: Record<string, unknown> }) =>
+      parsed.authoring?.oddPieceMediaIntent as { viewType: string };
+
+    expect(intent(wheel).viewType).toBe('exterior-side');
+    expect(intent(grille).viewType).toBe('exterior-front');
+    expect(ODD_PIECE_TASK_GUIDANCE).toMatch(
+      /wheel-rim always uses viewType exterior-side/,
+    );
+  });
+
+  it('accepts a candidate with an empty factualClaims array', () => {
+    const [parsed] = parseOddPiece([
+      baseOddPieceCandidate({ factualClaims: [] }),
+    ]);
+    expect(parsed.factualClaims).toHaveLength(2);
+  });
+
+  it('adds the owner photo library to the odd-piece prompt only when it has cars', () => {
+    const library = [
+      {
+        make: 'Chevrolet',
+        model: 'Silverado',
+        generation: 'T1XX',
+        yearFrom: 2019,
+        yearTo: 2024,
+        views: ['exterior-front' as const, 'interior-cockpit' as const],
+        parts: ['front-grille' as const, 'steering-wheel' as const],
+        photoCount: 4,
+      },
+    ];
+    const withLibrary = service().buildPrompt(
+      context({ worldKey: 'cars', mechanicKey: 'odd-piece' }),
+      5,
+      'odd_piece',
+      { vehiclePhotoLibrary: library },
+    );
+    expect(withLibrary).toContain('## OWNER PHOTO LIBRARY');
+    expect(withLibrary).toContain(
+      '- Chevrolet Silverado (T1XX, 2019–2024): views exterior-front, interior-cockpit; parts front-grille, steering-wheel',
+    );
+
+    const without = service().buildPrompt(
+      context({ worldKey: 'cars', mechanicKey: 'odd-piece' }),
+      5,
+      'odd_piece',
+      { vehiclePhotoLibrary: [] },
+    );
+    expect(without).not.toContain('## OWNER PHOTO LIBRARY');
+
+    const otherMode = service().buildPrompt(
+      context({ worldKey: 'cars' }),
+      5,
+      'multiple_choice',
+      { vehiclePhotoLibrary: library },
+    );
+    expect(otherMode).not.toContain('## OWNER PHOTO LIBRARY');
   });
 });

@@ -47,6 +47,8 @@ export const MECHANIC_ANSWER_MODES = {
   // model writes nothing — but the mechanic still has to be generatable for a
   // job to exist at all.
   'top-5': 'top_5',
+  // القطعة الدخيلة V2: single modified car photograph + hotspot polygon.
+  'odd-piece': 'odd_piece',
 } as const;
 
 export type GeneratorMechanicKey = keyof typeof MECHANIC_ANSWER_MODES;
@@ -69,6 +71,7 @@ export const PROMPT_VERSIONS: Record<GeneratorAnswerMode, string> = {
   closest: 'closest-v6',
   match: 'combo-v4',
   top_5: 'top5-v1',
+  odd_piece: 'odd-piece-v6',
 };
 
 /**

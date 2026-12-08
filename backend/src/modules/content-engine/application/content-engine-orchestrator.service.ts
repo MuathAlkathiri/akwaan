@@ -26,6 +26,12 @@ import {
 import { CandidateMediaEnrichmentService } from './candidate-media-enrichment.service';
 import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import type { CandidateMediaSlot } from '../domain/candidate-media-plan';
+import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
+import { ODD_PIECE_SLUG } from '../../world-content/domain/world-content.constants';
+import { oddPieceLibrarySignature } from '../domain/odd-piece-prompt';
+import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
+import { MediaLibraryService } from './media-library.service';
+import type { VehiclePhotoHostSummary } from '../domain/vehicle-photo';
 import {
   GenerationSpecValidationError,
   GenerationSpecification,
@@ -112,6 +118,10 @@ export class ContentEngineOrchestratorService {
     private readonly sourcedNumbers?: SourcedNumberQuestionService,
     @Optional()
     private readonly fcCards?: FcCardQuestionService,
+    @Optional()
+    private readonly oddPieceMedia?: OddPieceMediaEnrichmentService,
+    @Optional()
+    private readonly mediaLibrary?: MediaLibraryService,
   ) {}
 
   async runNext(owner: string): Promise<{ jobId: string } | null> {
@@ -387,6 +397,12 @@ export class ContentEngineOrchestratorService {
           try {
             existingPrompts = (session?.historicalRecords ?? [])
               .map((record) => {
+                const mode = (
+                  record.draft as { answerPayload?: { mode?: unknown } }
+                )?.answerPayload?.mode;
+                if (mode === 'odd_piece') {
+                  return oddPieceLibrarySignature(record.draft) ?? '';
+                }
                 const prompt = (record.draft as { prompt?: { ar?: unknown } })
                   ?.prompt?.ar;
                 return typeof prompt === 'string' ? prompt : '';
@@ -559,6 +575,17 @@ export class ContentEngineOrchestratorService {
       });
 
       if (!rows.length) {
+        // Odd piece: the cars the owner has real photos of, so hosts are
+        // picked from them. Best effort — an unreadable library costs a hint.
+        let vehiclePhotoLibrary: VehiclePhotoHostSummary[] = [];
+        if (job.mechanicKey === ODD_PIECE_SLUG && this.mediaLibrary) {
+          try {
+            vehiclePhotoLibrary =
+              await this.mediaLibrary.listVehiclePhotoHosts();
+          } catch {
+            vehiclePhotoLibrary = [];
+          }
+        }
         await this.generator.generate({
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
@@ -569,6 +596,7 @@ export class ContentEngineOrchestratorService {
           existingPrompts,
           existingEntityIds,
           ...(answerLibrary.length ? { answerLibrary } : {}),
+          ...(vehiclePhotoLibrary.length ? { vehiclePhotoLibrary } : {}),
           ...(provenance.spec
             ? {
                 generationSpec: provenance.spec,
@@ -986,10 +1014,42 @@ export class ContentEngineOrchestratorService {
         ? { mediaPlan: outcome.mediaPlan }
         : {};
 
-      // Finding the image. Off unless enrichment and a discovery provider are
-      // both switched on; and whatever it finds arrives unreviewed, so the
-      // candidate stays blocked on a person either way.
+      const oddPieceIntent = (
+        (row.authoring as Record<string, unknown> | undefined)
+          ?.oddPieceMediaIntent ??
+        (row.draft as Record<string, unknown> | undefined)?.oddPieceMediaIntent
+      ) as OddPieceMediaIntent | undefined;
+
       if (
+        mayEnrich &&
+        job.mechanicKey === ODD_PIECE_SLUG &&
+        flags.enrichment &&
+        this.oddPieceMedia &&
+        oddPieceIntent &&
+        typeof oddPieceIntent.targetSearchQuery === 'string'
+      ) {
+        await this.jobs.renew({
+          jobId: job.jobId,
+          leaseEpoch: job.leaseEpoch,
+        });
+        const enriched = await this.oddPieceMedia.enrichCandidate({
+          candidateId: String(row._id),
+          jobId: job.jobId,
+          scopeKey: job.scopeKey,
+          mediaPlan: outcome.mediaPlan ?? stored,
+          mediaReviewRevision:
+            typeof row.mediaReviewRevision === 'number'
+              ? row.mediaReviewRevision
+              : 0,
+          intent: oddPieceIntent,
+        });
+        if (enriched.changed) {
+          Object.assign(changes, {
+            mediaPlan: enriched.mediaPlan,
+            ...enriched.draftSetPatch,
+          });
+        }
+      } else if (
         mayEnrich &&
         flags.enrichment &&
         this.mediaEnrichment?.isAvailable()

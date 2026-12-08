@@ -33,7 +33,6 @@ import { PRIMARY_SOCIAL_LINK } from "@/lib/social";
 import { cn } from "@/lib/utils";
 import { JourneyShell } from "./journey-shell";
 import { JourneyError } from "./journey-error";
-import { getMediaUrl } from "@/lib/api/media-url";
 import { ScopeOrbit, ScopeTray } from "./scope-orbit";
 import { fetchPlayableScopes } from "../api/player-catalog.api";
 import {
@@ -41,12 +40,13 @@ import {
   usePlayableScopes,
   usePlayableWorlds,
 } from "../hooks/use-player-catalog";
+import { worldSignatureFromScopes } from "../utils/world-signature";
 import { playableWorlds, upcomingWorlds } from "../utils/featured-worlds";
 import { isSelectableScope } from "../utils/scopes";
-import { worldSignatureLabel } from "../utils/world-signature";
 import type { PlayableWorld } from "../types";
 import { ChallengePill, STICKER } from "@/components/akwaan/sticker";
 import { WorldDisc, WorldShadow } from "./world-disc";
+import { useFitText } from "./scope-capsule";
 import { useAuth } from "@/components/auth/auth-provider";
 import { useWorldRemaining } from "../api/world-remaining";
 import { GoldPill, Spark } from "@/components/akwaan/sticker";
@@ -339,7 +339,6 @@ export function WorldsHome() {
                             world={world}
                             selected={Boolean(occurrence)}
                             order={order}
-                            selectedScopeIds={occurrence?.selectedScopeIds ?? []}
                             remaining={remaining.data?.get(world.id)}
                             disabled={
                               selectedCount >= OCCURRENCE_COUNT && !occurrence
@@ -388,18 +387,34 @@ export function WorldsHome() {
                         ))}
                       </ul>
                       {PRIMARY_SOCIAL_LINK && (
-                        <p className="mt-7 text-center text-body font-bold text-brand-slate">
-                          في بالك عالم تبي نضيفه بعده؟{" "}
+                        <div
+                          data-testid="suggest-world"
+                          className={cn(
+                            "mx-auto mt-8 flex max-w-[40rem] flex-wrap items-center justify-center gap-x-5 gap-y-3",
+                            "rounded-[22px] bg-brand-lavender px-6 py-4 text-center",
+                            STICKER.base,
+                          )}
+                        >
+                          <p className="m-0 font-display text-lead font-extrabold text-[hsl(var(--brand-navy))]">
+                            في بالك عالم تبي نضيفه بعده؟
+                          </p>
                           <a
                             href={PRIMARY_SOCIAL_LINK.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[hsl(var(--brand-navy))] underline decoration-[hsl(var(--brand-gold))] decoration-2 underline-offset-4 hover:text-[hsl(var(--brand-purple))]"
+                            className={cn(
+                              "inline-flex min-h-11 items-center gap-2 rounded-full bg-[hsl(var(--brand-gold))] px-5",
+                              "text-body font-extrabold text-[hsl(var(--brand-navy))]",
+                              "transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transform-none",
+                              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-navy))] focus-visible:ring-offset-2",
+                              STICKER.small,
+                            )}
                           >
-                            اقترحه علينا في {PRIMARY_SOCIAL_LINK.label}{" "}
+                            <Spark className="size-3 shrink-0" />
+                            اقترحه علينا في {PRIMARY_SOCIAL_LINK.label}
                             <span dir="ltr">{PRIMARY_SOCIAL_LINK.handle}</span>
                           </a>
-                        </p>
+                        </div>
                       )}
                     </>
                   )}
@@ -493,7 +508,7 @@ function AkwaanHero() {
             }}
           >
             <DoorOpen className="size-5" aria-hidden />
-            ادخل بكود غرفة
+            ادخل للغرفة
           </GoldPill>
           <Link
             href="/how-to-play"
@@ -743,7 +758,6 @@ function WorldSelectCard({
   world,
   selected,
   order,
-  selectedScopeIds,
   disabled,
   remaining,
   onSelect,
@@ -752,14 +766,15 @@ function WorldSelectCard({
   world: PlayableWorld;
   selected: boolean;
   order?: number;
-  selectedScopeIds: string[];
   disabled: boolean;
   /** Questions this World still owes the player, when we know it. */
   remaining?: number;
   onSelect: () => void;
   onRemove?: () => void;
 }) {
-  const signature = worldSignatureLabel(world);
+  const signature = worldSignatureFromScopes(usePlayableScopes(world.id).data);
+  const nameRef = useRef<HTMLSpanElement>(null);
+  useFitText(nameRef, world.name);
   return (
     <div className="relative mx-auto flex w-full max-w-[14rem] flex-col items-center gap-2.5">
       <button
@@ -812,20 +827,34 @@ function WorldSelectCard({
         <WorldShadow />
       </button>
 
-      {/* A fixed height, so the challenge pill sits on one baseline across the
-          row. A two-line name used to push its own pill down and the row read
-          as though it had been dropped. */}
-      <div className="flex min-h-[4.5rem] flex-col items-center gap-1.5 text-center">
-        <span className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
-          {world.name}
+      {/* Every caption is the same two rows, so no card in the row is taller
+          than another: the name on one line, then the challenge pill's row
+          (kept while it loads). The picked Scopes live in the selection bar. */}
+      <div
+        data-testid="world-caption"
+        className="flex w-full flex-col items-center gap-1.5 text-center"
+      >
+        {/* One line, always whole, at the full size when it fits and stepped
+            down only as far as a long name needs («عالم الالعاب الالكترونية»).
+            The row keeps the full size's height and seats the name on its
+            floor, so every name in the row shares one baseline. */}
+        <span
+          data-testid="world-name"
+          className="flex h-[1lh] w-full items-end justify-center font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]"
+        >
+          <span
+            ref={nameRef}
+            className="block w-full overflow-hidden whitespace-nowrap px-1 text-center"
+          >
+            {world.name}
+          </span>
         </span>
-        {signature && <ChallengePill>{signature}</ChallengePill>}
-        {selected && (
-          <WorldCardScopes
-            worldId={world.id}
-            selectedScopeIds={selectedScopeIds}
-          />
-        )}
+        <span
+          data-testid="world-signature"
+          className="flex min-h-[1.625rem] items-center justify-center"
+        >
+          {signature && <ChallengePill>{signature}</ChallengePill>}
+        </span>
       </div>
 
       {selected && onRemove && (
@@ -842,34 +871,15 @@ function WorldSelectCard({
   );
 }
 
-/** The chosen Scopes of a selected World, by name, for the World card. */
-function WorldCardScopes({
-  worldId,
-  selectedScopeIds,
-}: {
-  worldId: string;
-  selectedScopeIds: string[];
-}) {
-  const scopes = usePlayableScopes(worldId);
-  const names = (scopes.data ?? [])
-    .filter((scope) => selectedScopeIds.includes(scope.id))
-    .map((scope) => scope.name);
-  return (
-    <span className="line-clamp-2 px-1 text-small font-bold text-muted-foreground">
-      {names.length ? names.join("، ") : `${selectedScopeIds.length} نطاقات`}
-    </span>
-  );
-}
-
 function ComingSoonCard({
   world,
 }: {
   world: PlayableWorld;
   index: number;
 }) {
-  // Artwork is the admin's to supply, here as everywhere. With none, the
-  // dashed disc stands on its own.
-  const art = getMediaUrl(world.icon?.url) || getMediaUrl(world.banner?.url);
+  // One plate for every World that is not open yet, whatever artwork the
+  // admin has already uploaded for it. A World's own picture is its arrival:
+  // showing it here made one upcoming card look finished beside the others.
   return (
     <div
       aria-disabled
@@ -879,13 +889,11 @@ function ComingSoonCard({
          a button that does nothing is worse than no button. */
       className="flex w-full items-center gap-4 rounded-[20px] border-2 border-dashed border-brand-dash bg-white px-5 py-[18px]"
     >
-      <span className="relative grid size-[5.25rem] shrink-0 place-items-center overflow-hidden rounded-full border-2 border-dashed border-brand-dash bg-brand-wash">
-        {art ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={art} alt="" className="size-full object-cover" />
-        ) : (
-          <Spark className="size-6 opacity-35" />
-        )}
+      <span
+        data-testid="upcoming-world-plate"
+        className="relative grid size-[5.25rem] shrink-0 place-items-center overflow-hidden rounded-full border-2 border-dashed border-brand-dash bg-brand-wash"
+      >
+        <Spark className="size-6 opacity-35" />
       </span>
       <span className="flex min-w-0 flex-1 flex-col items-start gap-2">
         <span className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
@@ -942,16 +950,18 @@ function WorldSelectionSidebar({
       data-pinned={selectedCount > 0 ? "true" : "false"}
       className={cn(
         selectedCount > 0 && "sticky bottom-4 z-20",
-        "flex flex-wrap items-center justify-between gap-x-6 gap-y-4",
-        "rounded-[22px] bg-brand-lavender px-5 py-4",
+        // One row from a laptop up: count, the three pills, the button at the
+        // far (left) end. Only a phone may wrap, and the pills shrink first.
+        "flex flex-wrap items-center justify-between gap-x-6 gap-y-3 lg:flex-nowrap",
+        "rounded-[22px] bg-brand-lavender px-5 py-3",
         STICKER.base,
       )}
       data-testid="world-selection-sidebar"
       dir="rtl"
       aria-label="العوالم المختارة"
     >
-      <div className="flex flex-wrap items-center gap-x-[18px] gap-y-3.5">
-        <span className="inline-flex items-baseline gap-2 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
+      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-[18px] gap-y-2.5 lg:flex-nowrap">
+        <span className="inline-flex shrink-0 items-baseline gap-2 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
           عوالمك{" "}
           {/* Written tight, as «0/3». The mockup spaces the slash out, but a
               test has long pinned this counter as one string, and the spacing
@@ -965,15 +975,18 @@ function WorldSelectionSidebar({
           </span>
         </span>
 
-        <ol className="m-0 flex list-none flex-wrap items-center gap-3 p-0">
+        <ol className="m-0 flex min-w-0 flex-1 list-none flex-wrap items-center gap-2.5 p-0 lg:flex-nowrap">
           {draft.occurrences.map((occurrence, index) => {
             const world = worlds.find(
               (entry) => entry.id === occurrence.worldId,
             );
             return (
-              <li key={occurrence.occurrenceIndex}>
+              <li
+                key={occurrence.occurrenceIndex}
+                className="min-w-0 max-w-full lg:max-w-[17rem] lg:flex-1"
+              >
                 {world ? (
-                  <span className="inline-flex min-h-14 items-center gap-2.5 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white py-0 pe-4 ps-2.5">
+                  <span className="flex min-h-14 w-full items-center gap-2.5 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white py-0 pe-4 ps-2.5">
                     <span className="grid size-[1.625rem] shrink-0 place-items-center rounded-full bg-[hsl(var(--brand-navy))] text-small font-extrabold text-white">
                       {index + 1}
                     </span>
@@ -981,20 +994,26 @@ function WorldSelectionSidebar({
                       type="button"
                       onClick={() => onEdit(world, occurrence.occurrenceIndex)}
                       aria-label={`تعديل ${world.name}`}
-                      className="whitespace-nowrap text-body font-bold text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:underline"
+                      className="flex min-w-0 flex-1 flex-col items-start py-1 text-start focus-visible:outline-none focus-visible:underline"
                     >
-                      {world.name}
+                      <span className="max-w-full truncate text-body font-bold leading-snug text-[hsl(var(--brand-navy))]">
+                        {world.name}
+                      </span>
+                      <SelectedScopeNames
+                        worldId={world.id}
+                        selectedScopeIds={occurrence.selectedScopeIds}
+                      />
                     </button>
                   </span>
                 ) : (
                   /* The empty slot is dashed and carries its number, so three
                      slots read as three places rather than as one control
                      that has not been used yet. */
-                  <span className="inline-flex min-h-14 items-center gap-2.5 rounded-2xl border-[3px] border-dashed border-brand-dash px-4 text-brand-plum">
+                  <span className="flex min-h-14 w-full items-center gap-2.5 rounded-2xl border-[3px] border-dashed border-brand-dash px-4 text-brand-plum">
                     <span className="grid size-[1.625rem] shrink-0 place-items-center rounded-full bg-brand-dash text-small font-extrabold text-[hsl(var(--brand-navy))]">
                       {index + 1}
                     </span>
-                    <span className="whitespace-nowrap text-body font-semibold">
+                    <span className="truncate text-body font-semibold">
                       {index === selectedCount ? "اختر العالم الجاي" : "فاضي"}
                     </span>
                   </span>
@@ -1005,7 +1024,7 @@ function WorldSelectionSidebar({
         </ol>
       </div>
 
-      <div className="flex flex-col items-stretch gap-2">
+      <div className="flex shrink-0 flex-col items-stretch gap-2">
         <GoldPill
           data-testid="worlds-home-start"
           disabled={!ready || submitting}
@@ -1036,6 +1055,38 @@ function WorldSelectionSidebar({
         )}
       </div>
     </aside>
+  );
+}
+
+/**
+ * The Scopes picked for a World, as one quiet line under its name in the
+ * selection bar: «تركيب وتدوير · اكتشف الخطأ · …». Plain text, no chips —
+ * the bar is a summary, not a second picker. Always one line, so the bar
+ * keeps its height: it ends in «…» when it runs out of pill, and the full
+ * list is the line's title.
+ */
+function SelectedScopeNames({
+  worldId,
+  selectedScopeIds,
+}: {
+  worldId: string;
+  selectedScopeIds: string[];
+}) {
+  const scopes = usePlayableScopes(worldId).data ?? [];
+  const names = selectedScopeIds.flatMap((id) => {
+    const name = scopes.find((scope) => scope.id === id)?.name;
+    return name ? [name] : [];
+  });
+  if (names.length === 0) return null;
+  const line = names.join(" · ");
+  return (
+    <span
+      data-testid="selected-scope-names"
+      title={line}
+      className="block w-full truncate text-small font-semibold leading-snug text-brand-slate"
+    >
+      {line}
+    </span>
   );
 }
 
@@ -1081,7 +1132,9 @@ function WorldScopeOverlay({
           : selectedScopeIds,
     );
   const complete = selectedScopeIds.length === SCOPES_PER_OCCURRENCE;
-  const signature = worldSignatureLabel(state.world);
+  const signature = worldSignatureFromScopes(
+    usePlayableScopes(state.world.id).data,
+  );
 
   useEffect(() => {
     headingRef.current?.focus();

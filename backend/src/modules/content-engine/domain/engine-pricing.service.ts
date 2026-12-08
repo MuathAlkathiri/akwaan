@@ -12,11 +12,15 @@ export interface TokenUsage {
 
 export interface ModelRate {
   /** Micros of SAR per million input tokens. */
-  inputMicrosPerMillion: number;
+  inputMicrosPerMillion?: number;
   /** Micros of SAR per million output tokens. */
-  outputMicrosPerMillion: number;
+  outputMicrosPerMillion?: number;
   /** Defaults to the output rate when a provider bills reasoning as output. */
   reasoningMicrosPerMillion?: number;
+  /** Micros of SAR per generated or edited image. */
+  perImageMicros?: number;
+  /** Micros of SAR per non-token API call (e.g. segmentation). */
+  perCallMicros?: number;
 }
 
 /**
@@ -72,6 +76,12 @@ export class EnginePricingService {
    */
   costMicros(provider: string, model: string, usage: TokenUsage): number {
     const rate = this.rate(provider, model);
+    if (
+      rate.inputMicrosPerMillion == null ||
+      rate.outputMicrosPerMillion == null
+    ) {
+      throw new PricingUnavailableError(provider, model);
+    }
     const reasoningRate =
       rate.reasoningMicrosPerMillion ?? rate.outputMicrosPerMillion;
     const micros =
@@ -80,6 +90,22 @@ export class EnginePricingService {
         (usage.reasoningTokens ?? 0) * reasoningRate) /
       1_000_000;
     return Math.ceil(micros);
+  }
+
+  /**
+   * Cost in micros for per-image or per-call models (e.g. image editing,
+   * generation, or segmentation), rounded **up**.
+   */
+  imageCostMicros(provider: string, model: string, count = 1): number {
+    if (!Number.isFinite(count) || count <= 0) {
+      throw new PricingUnavailableError(provider, model);
+    }
+    const rate = this.rate(provider, model);
+    const unitRate = rate.perImageMicros ?? rate.perCallMicros;
+    if (unitRate == null || !Number.isFinite(unitRate)) {
+      throw new PricingUnavailableError(provider, model);
+    }
+    return Math.ceil(unitRate * count);
   }
 
   /**

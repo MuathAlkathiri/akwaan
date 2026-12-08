@@ -267,7 +267,27 @@ describe("completed الكومبو challenge", () => {
     );
     // Named the breaker, because the summary recorded who it was.
     expect(screen.getByTestId(`combo-outcome-${TEAM_B}`)).toHaveTextContent(
-      "كسره أسود الشمال",
+      "ورّطهم أسود الشمال",
+    );
+  });
+
+  it("words a plain wrong answer without a breaker as غلطوا", () => {
+    renderResult(
+      comboResult({
+        points: { [TEAM_A]: 0, [TEAM_B]: 0 },
+        runs: [
+          {
+            teamId: TEAM_A,
+            bankedPoints: 0,
+            questionsAnswered: 2,
+            endedBy: "combo-break",
+            brokenByTeamId: null,
+          },
+        ],
+      }),
+    );
+    expect(screen.getByTestId(`combo-outcome-${TEAM_A}`)).toHaveTextContent(
+      "غلطوا وراح الرصيد",
     );
   });
 
@@ -293,7 +313,7 @@ describe("completed الكومبو challenge", () => {
     expect(screen.queryByTestId(`combo-outcome-${TEAM_B}`)).toBeNull();
     expect(screen.queryByTestId(`combo-trail-${TEAM_B}`)).toBeNull();
     const body = screen.getByTestId("combo-challenge-result").textContent ?? "";
-    expect(body).not.toContain("انكسر الكومبو");
+    expect(body).not.toContain("تورّطوا وراح الرصيد");
     expect(body).not.toContain("كمّلوا الكومبو للنهاية");
   });
 

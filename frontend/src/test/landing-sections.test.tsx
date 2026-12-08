@@ -95,24 +95,38 @@ function renderHeader() {
 }
 
 describe("the how to play walkthrough", () => {
-  it("opens on the hero the navigation promises", () => {
-    renderPage();
-
-    expect(
-      screen.getByRole("heading", { level: 1, name: "كيف تلعب أكوان؟" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText("شاشة وحدة للكل، وجوال لكل لاعب — في دقيقة وحدة."),
-    ).toBeInTheDocument();
-  });
-
-  it("keeps the explainer video behind one click, so nothing autoplays on arrival", async () => {
+  it("opens on the title alone, with no line beside it", () => {
     const { container } = renderPage();
 
-    expect(container.querySelector("video")).toBeNull();
-    fireEvent.click(screen.getByTestId("how-to-play-stage-play"));
-    const video = await screen.findByTestId("how-to-play-video");
+    const title = screen.getByRole("heading", {
+      level: 1,
+      name: "كيف تلعب أكوان؟",
+    });
+    expect(title).toBeInTheDocument();
+    expect(container.textContent).not.toContain("في دقيقة وحدة");
+  });
+
+  it("shows the video's own first frame until play, then the video itself", () => {
+    const play = vi
+      .spyOn(HTMLMediaElement.prototype, "play")
+      .mockResolvedValue(undefined);
+    renderPage();
+
+    // Mounted from the start with its poster, so there is never an empty box,
+    // but nothing downloads or plays until asked.
+    const video = screen.getByTestId("how-to-play-video") as HTMLVideoElement;
     expect(video).toHaveAttribute("src", "/video/how-to-play.mp4");
+    expect(video).toHaveAttribute("poster", "/video/how-to-play-poster.jpg");
+    expect(video).toHaveAttribute("preload", "none");
+    expect(video.autoplay).toBe(false);
+    expect(video.controls).toBe(false);
+
+    fireEvent.click(screen.getByTestId("how-to-play-stage-play"));
+
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId("how-to-play-stage-play")).toBeNull();
+    expect(video.controls).toBe(true);
+    play.mockRestore();
   });
 
   it("tells the four steps in the order a group lives them", () => {
