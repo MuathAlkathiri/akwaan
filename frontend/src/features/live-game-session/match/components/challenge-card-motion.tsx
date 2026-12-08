@@ -1,8 +1,30 @@
 "use client";
 
 import gsap from "gsap";
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import type { ChallengeCardTileKey } from "../challenge-card.presentation";
+import {
+  a,
+  Btn,
+  Cross,
+  Finger,
+  Num,
+  ORIGIN,
+  pop,
+  Stage,
+  tap,
+  Tick,
+  Word,
+  FILL,
+  NAVY,
+} from "./challenge-motion-kit";
+import { SCENES } from "./challenge-motion-scenes";
 
 /**
  * The pre-challenge card's three tiles told as short pictures instead of
@@ -10,9 +32,10 @@ import type { ChallengeCardTileKey } from "../challenge-card.presentation";
  * them in order, lifting the tile that is playing, so the three read as one
  * story: what you do, how you answer, how you win.
  *
- * The pictures are built from the same few pieces (a team's face, a phone, a
- * button, a tick and a cross, a +1 and a −1), so a new challenge composes its
- * three from them rather than drawing from scratch.
+ * The pictures are built from the same few pieces (`challenge-motion-kit`),
+ * so a new challenge composes its three from them rather than drawing from
+ * scratch. Names given to `data-a` must be unique across a challenge's three
+ * pictures: the timeline finds them anywhere in the card.
  *
  * Motion is a nicety, never the message: under `prefers-reduced-motion`, or
  * where the browser cannot say (tests), the pictures stand still on their
@@ -24,140 +47,110 @@ export interface ChallengeMotion {
   timeline: (tl: gsap.core.Timeline, show: (tile: number) => () => void) => void;
 }
 
-const NAVY = "stroke-brand-navy";
-
 /* ── Read your opponent ──────────────────────────────────────────────── */
 
-const ryoPlay = (
-  <svg viewBox="0 0 200 120" aria-hidden className="size-full">
-    {/* Their team answering on a card of three options. */}
-    <rect x="112" y="16" width="74" height="88" rx="12" strokeWidth="2.5" className={`fill-team-1-tint ${NAVY}`} />
-    <circle cx="149" cy="12" r="9" strokeWidth="2.5" className={`fill-team-1-base ${NAVY}`} />
-    {[32, 54, 76].map((y) => (
-      <rect key={y} x="122" y={y} width="54" height="16" rx="8" strokeWidth="2" className={`fill-white ${NAVY}`} />
-    ))}
-    <rect data-a="pick" x="122" y="54" width="54" height="16" rx="8" strokeWidth="2" opacity="0" className={`fill-team-1-base ${NAVY}`} />
-    <circle data-a="tap" cx="168" cy="98" r="7" opacity="0" className="fill-brand-navy" />
-    {/* Your team, watching their faces. */}
-    <circle cx="52" cy="66" r="34" strokeWidth="2.5" className={`fill-team-2-base ${NAVY}`} />
-    <circle cx="38" cy="60" r="10" strokeWidth="2" className={`fill-white ${NAVY}`} />
-    <circle cx="66" cy="60" r="10" strokeWidth="2" className={`fill-white ${NAVY}`} />
-    <g data-a="pupils" className="fill-brand-navy">
-      <circle cx="38" cy="60" r="4.5" />
-      <circle cx="66" cy="60" r="4.5" />
-    </g>
-    <path data-a="brow" d="M27 45 l14 4 M77 45 l-14 4" strokeWidth="3" strokeLinecap="round" className={NAVY} />
-    <path d="M42 84 q10 5 20 0" fill="none" strokeWidth="2.5" strokeLinecap="round" className={NAVY} />
-    <g data-a="hmm">
-      <circle cx="90" cy="22" r="13" strokeWidth="2" className={`fill-white ${NAVY}`} />
-      <text x="90" y="28" textAnchor="middle" fontSize="17" fontWeight="800" className="fill-brand-purple">
-        ؟
-      </text>
-    </g>
-  </svg>
-);
-
-const ryoAnswer = (
-  <svg viewBox="0 0 200 120" aria-hidden className="size-full">
-    <rect x="62" y="6" width="76" height="108" rx="14" strokeWidth="2.5" className={`fill-white ${NAVY}`} />
-    <rect x="88" y="12" width="24" height="4" rx="2" className="fill-brand-navy" />
-    <g data-a="trust">
-      <rect x="70" y="30" width="60" height="30" rx="10" strokeWidth="2" className={`fill-brand-mint-tint ${NAVY}`} />
-      <rect data-a="trust-on" x="70" y="30" width="60" height="30" rx="10" strokeWidth="3" opacity="0" className={`fill-brand-mint ${NAVY}`} />
-      <text x="100" y="50" textAnchor="middle" fontSize="12" fontWeight="700" className="fill-brand-navy">
-        متأكد
-      </text>
-    </g>
-    <g data-a="doubt">
-      <rect x="70" y="70" width="60" height="30" rx="10" strokeWidth="2" className={`fill-brand-coral-tint ${NAVY}`} />
-      <rect data-a="doubt-on" x="70" y="70" width="60" height="30" rx="10" strokeWidth="3" opacity="0" className={`fill-brand-coral ${NAVY}`} />
-      <text x="100" y="90" textAnchor="middle" fontSize="12" fontWeight="700" className="fill-brand-navy">
-        شاكك
-      </text>
-    </g>
-    <g data-a="finger" opacity="0" className="fill-brand-navy">
-      <circle cx="0" cy="0" r="11" opacity="0.18" />
-      <circle cx="0" cy="0" r="6" />
-    </g>
-  </svg>
-);
-
-const ryoWin = (
-  <svg viewBox="0 0 200 120" aria-hidden className="size-full">
-    <g data-a="chip">
-      <rect x="20" y="16" width="66" height="26" rx="13" strokeWidth="2" className={`fill-brand-mint ${NAVY}`} />
-      <text x="53" y="34" textAnchor="middle" fontSize="12" fontWeight="700" className="fill-brand-navy">
-        متأكد
-      </text>
-    </g>
-    <g data-a="right">
-      <circle cx="53" cy="78" r="24" strokeWidth="2.5" className={`fill-brand-mint ${NAVY}`} />
-      <path d="M42 78 l8 8 l15 -16" fill="none" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" className={NAVY} />
-    </g>
-    <g data-a="wrong" opacity="0">
-      <circle cx="53" cy="78" r="24" strokeWidth="2.5" className={`fill-brand-coral ${NAVY}`} />
-      <path d="M44 69 l18 18 M62 69 l-18 18" strokeWidth="4" strokeLinecap="round" className={NAVY} />
-    </g>
-    <text data-a="plus" x="140" y="82" textAnchor="middle" fontSize="40" fontWeight="900" direction="ltr" strokeWidth="1.2" className={`fill-brand-mint ${NAVY}`}>
-      +1
-    </text>
-    <text data-a="minus" x="140" y="82" textAnchor="middle" fontSize="40" fontWeight="900" direction="ltr" strokeWidth="1.2" opacity="0" className={`fill-brand-coral ${NAVY}`}>
-      −1
-    </text>
-  </svg>
-);
-
 const READ_YOUR_OPPONENT: ChallengeMotion = {
-  stages: { play: ryoPlay, answer: ryoAnswer, win: ryoWin },
+  stages: {
+    play: (
+      <Stage>
+        {/* Their team answering on a card of three options. */}
+        <rect x="112" y="16" width="74" height="88" rx="12" strokeWidth="2.5" className={`${FILL["t1-tint"]} ${NAVY}`} />
+        <circle cx="149" cy="12" r="9" strokeWidth="2.5" className={`${FILL.t1} ${NAVY}`} />
+        {[32, 54, 76].map((y) => (
+          <rect key={y} x="122" y={y} width="54" height="16" rx="8" strokeWidth="2" className={`${FILL.white} ${NAVY}`} />
+        ))}
+        <rect data-a="ryo-pick" x="122" y="54" width="54" height="16" rx="8" strokeWidth="2" className={`${FILL.t1} ${NAVY}`} />
+        <circle data-a="ryo-tap" cx="168" cy="98" r="7" opacity="0" className={FILL.navy} />
+        {/* Your team, watching their faces. */}
+        <circle cx="52" cy="66" r="34" strokeWidth="2.5" className={`${FILL.t2} ${NAVY}`} />
+        <circle cx="38" cy="60" r="10" strokeWidth="2" className={`${FILL.white} ${NAVY}`} />
+        <circle cx="66" cy="60" r="10" strokeWidth="2" className={`${FILL.white} ${NAVY}`} />
+        <g data-a="ryo-pupils" className={FILL.navy}>
+          <circle cx="43" cy="60" r="4.5" />
+          <circle cx="71" cy="60" r="4.5" />
+        </g>
+        <path data-a="ryo-brow" d="M27 45 l14 4 M77 45 l-14 4" strokeWidth="3" strokeLinecap="round" className={NAVY} />
+        <path d="M42 84 q10 5 20 0" fill="none" strokeWidth="2.5" strokeLinecap="round" className={NAVY} />
+        <g data-a="ryo-hmm">
+          <circle cx="90" cy="22" r="13" strokeWidth="2" className={`${FILL.white} ${NAVY}`} />
+          <Word x={90} y={28} size={17} tone="purple">؟</Word>
+        </g>
+      </Stage>
+    ),
+    answer: (
+      <Stage>
+        <rect x="62" y="6" width="76" height="108" rx="14" strokeWidth="2.5" className={`${FILL.white} ${NAVY}`} />
+        <rect x="88" y="12" width="24" height="4" rx="2" className={FILL.navy} />
+        <Btn x={70} y={30} w={60} h={30} label="متأكد" rest="mint-tint" on="mint" a="ryo-trust" onA="ryo-trust-on" />
+        <Btn x={70} y={70} w={60} h={30} label="شاكك" rest="coral-tint" on="coral" a="ryo-doubt" onA="ryo-doubt-on" />
+        <Finger a="ryo-finger" />
+      </Stage>
+    ),
+    win: (
+      <Stage>
+        <g data-a="ryo-chip">
+          <rect x="20" y="16" width="66" height="26" rx="13" strokeWidth="2" className={`${FILL.mint} ${NAVY}`} />
+          <Word x={53} y={34}>متأكد</Word>
+        </g>
+        <Tick x={53} y={78} r={24} a="ryo-right" />
+        <Cross x={53} y={78} r={24} a="ryo-wrong" hidden />
+        <Num x={140} y={84} size={40} a="ryo-plus">+1</Num>
+        <Num x={140} y={84} size={40} tone="coral" a="ryo-minus" hidden>−1</Num>
+      </Stage>
+    ),
+  },
   timeline: (tl, show) => {
-    const c = { transformOrigin: "50% 50%" };
-    const a = (name: string) => `[data-a="${name}"]`;
-    tl.set(a("finger"), { x: 175, y: 112 })
+    tl.set(a("ryo-finger"), { x: 175, y: 112 })
       // 1 · they answer, you watch their faces
       .call(show(0))
-      .set([a("hmm"), a("tap"), a("pick")], { opacity: 0 })
-      .set(a("pupils"), { x: 0, y: 0 })
-      .to(a("pupils"), { x: 5, duration: 0.35 })
-      .to(a("tap"), { opacity: 1, duration: 0.15 }, "+=.15")
-      .fromTo(a("tap"), { attr: { cx: 168, cy: 98 } }, { attr: { cx: 149, cy: 62 }, duration: 0.45 })
-      .to(a("pick"), { opacity: 1, duration: 0.15 })
-      .to(a("tap"), { opacity: 0, duration: 0.2 })
-      .to(a("pupils"), { x: -2, y: 2, duration: 0.3 }, "+=.1")
-      .to(a("pupils"), { x: 5, y: 0, duration: 0.3 })
-      .to(a("brow"), { y: -3, duration: 0.2 }, "<")
-      .fromTo(a("hmm"), { opacity: 0, scale: 0.3, ...c }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(3)", immediateRender: false })
-      .to(a("brow"), { y: 0, duration: 0.2 }, "+=.5")
+      .set([a("ryo-hmm"), a("ryo-tap"), a("ryo-pick")], { opacity: 0 })
+      .set(a("ryo-pupils"), { x: -5, y: 0 })
+      .to(a("ryo-pupils"), { x: 0, duration: 0.35 })
+      .to(a("ryo-tap"), { opacity: 1, duration: 0.15 }, "+=.15")
+      .fromTo(a("ryo-tap"), { attr: { cx: 168, cy: 98 } }, { attr: { cx: 149, cy: 62 }, duration: 0.45, immediateRender: false })
+      .to(a("ryo-pick"), { opacity: 1, duration: 0.15 })
+      .to(a("ryo-tap"), { opacity: 0, duration: 0.2 })
+      .to(a("ryo-pupils"), { x: -7, y: 2, duration: 0.3 }, "+=.1")
+      .to(a("ryo-pupils"), { x: 0, y: 0, duration: 0.3 })
+      .to(a("ryo-brow"), { y: -3, duration: 0.2 }, "<");
+    pop(tl, a("ryo-hmm"));
+    tl.to(a("ryo-brow"), { y: 0, duration: 0.2 }, "+=.5")
       // 2 · tap «متأكد», then «شاكك»
       .call(show(1))
-      .set([a("trust-on"), a("doubt-on")], { opacity: 0 })
-      .to(a("finger"), { opacity: 1, x: 110, y: 52, duration: 0.5 })
-      .to(a("trust"), { scale: 0.92, ...c, duration: 0.12 })
-      .to(a("trust-on"), { opacity: 1, duration: 0.12 }, "<")
-      .to(a("trust"), { scale: 1, duration: 0.2 })
-      .to(a("finger"), { x: 110, y: 92, duration: 0.45 }, "+=.4")
-      .set(a("trust-on"), { opacity: 0 })
-      .to(a("doubt"), { scale: 0.92, ...c, duration: 0.12 })
-      .to(a("doubt-on"), { opacity: 1, duration: 0.12 }, "<")
-      .to(a("doubt"), { scale: 1, duration: 0.2 })
-      .to(a("finger"), { opacity: 0, x: 175, y: 112, duration: 0.4 }, "+=.4")
+      .set([a("ryo-trust-on"), a("ryo-doubt-on")], { opacity: 0 });
+    tap(tl, a("ryo-trust"), a("ryo-trust-on"), 122, 54, a("ryo-finger"));
+    tl.to(a("ryo-finger"), { x: 122, y: 94, duration: 0.45 }, "+=.4")
+      .set(a("ryo-trust-on"), { opacity: 0 })
+      .to(a("ryo-doubt"), { scale: 0.92, ...ORIGIN, duration: 0.12 })
+      .to(a("ryo-doubt-on"), { opacity: 1, duration: 0.12 }, "<")
+      .to(a("ryo-doubt"), { scale: 1, duration: 0.2 })
+      .to(a("ryo-finger"), { opacity: 0, x: 175, y: 112, duration: 0.4 }, "+=.4")
       // 3 · a right read is +1, a wrong one −1
       .call(show(2))
-      .set([a("plus"), a("minus"), a("wrong")], { opacity: 0 })
-      .set(a("right"), { opacity: 1 })
-      .fromTo(a("chip"), { scale: 0.4, ...c }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false })
-      .fromTo(a("right"), { scale: 0, ...c }, { scale: 1, duration: 0.35, ease: "back.out(2.5)", immediateRender: false })
-      .fromTo(a("plus"), { opacity: 0, y: 14, scale: 0.6, ...c }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(3)", immediateRender: false })
-      .to(a("plus"), { opacity: 0, y: -12, duration: 0.3 }, "+=.7")
-      .to(a("right"), { opacity: 0, scale: 0.6, duration: 0.2 }, "<")
-      .fromTo(a("wrong"), { opacity: 0, scale: 0, ...c }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)", immediateRender: false })
-      .fromTo(a("minus"), { opacity: 0, y: 14, scale: 0.6, ...c }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(3)", immediateRender: false })
-      .to({}, { duration: 0.9 });
+      .set([a("ryo-plus"), a("ryo-minus"), a("ryo-wrong")], { opacity: 0 })
+      .set(a("ryo-right"), { opacity: 1 });
+    pop(tl, a("ryo-chip"));
+    pop(tl, a("ryo-right"));
+    pop(tl, a("ryo-plus"));
+    tl.to(a("ryo-plus"), { opacity: 0, y: -12, duration: 0.3 }, "+=.7").to(
+      a("ryo-right"),
+      { opacity: 0, scale: 0.6, duration: 0.2 },
+      "<",
+    );
+    pop(tl, a("ryo-wrong"));
+    pop(tl, a("ryo-minus"));
+    tl.to({}, { duration: 0.9 })
+      // Leave the last frame as the still picture shows it.
+      .set(a("ryo-minus"), { opacity: 0, y: 0 })
+      .set(a("ryo-wrong"), { opacity: 0 })
+      .set([a("ryo-plus"), a("ryo-right")], { opacity: 1, y: 0, scale: 1 });
   },
 };
 
 /** The challenges whose card is told in pictures. The rest keep sentences. */
 export const CHALLENGE_MOTION: Record<string, ChallengeMotion> = {
   "read-your-opponent": READ_YOUR_OPPONENT,
+  ...SCENES,
 };
 
 export function challengeMotion(key: string): ChallengeMotion | undefined {

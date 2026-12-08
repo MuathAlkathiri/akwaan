@@ -327,7 +327,7 @@ describe("challenge preflight", () => {
     expect(mocks.resync).toHaveBeenCalled();
   });
 
-  it("keeps the join QR open while players are missing, and lets the host fold it", async () => {
+  it("shows the players first and the join QR only on demand", async () => {
     renderRouter(match({ stage: "preflight", preflight: preflight() }));
     // The names the host gave the teams, never the defaults.
     expect(
@@ -339,14 +339,24 @@ describe("challenge preflight", () => {
     expect(screen.getByTestId("preflight-band")).not.toHaveTextContent(
       "الفريق الأول",
     );
-    // Nobody is ready yet, so the QR is already showing in the teams card.
-    const join = screen.getByRole("button", { name: "انضمام" });
-    expect(join).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByTestId("preflight-join-qr")).toHaveAttribute(
-      "data-join-code",
+    // Players are what the card shows, even while some are missing.
+    const toggle = screen.getByTestId("preflight-join-toggle");
+    expect(toggle).toHaveAccessibleName("انضمام");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByTestId("preflight-join-qr")).toBeNull();
+    expect(screen.getByTestId("preflight-join-code")).toHaveTextContent(
       "ABC123",
     );
-    expect(screen.getByTestId("preflight-join-code")).toHaveTextContent(
+    expect(
+      screen.getByTestId("preflight-team-status-team-a").className,
+    ).not.toContain("md:invisible");
+    // A click shows the QR, and the button now leads back to the players.
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(toggle).toHaveAccessibleName("اللاعبين");
+    expect(toggle).toHaveTextContent("اللاعبين");
+    expect(screen.getByTestId("preflight-join-qr")).toHaveAttribute(
+      "data-join-code",
       "ABC123",
     );
     // It opens inside the card, never over the page, and on a screen it
@@ -356,27 +366,22 @@ describe("challenge preflight", () => {
     expect(
       screen.getByTestId("preflight-team-status-team-a").className,
     ).toContain("md:invisible");
-    fireEvent.click(join);
-    expect(join).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAccessibleName("انضمام");
     expect(screen.queryByTestId("preflight-join-qr")).toBeNull();
-    expect(
-      screen.getByTestId("preflight-team-status-team-a").className,
-    ).not.toContain("md:invisible");
-    fireEvent.click(join);
-    expect(screen.getByTestId("preflight-join-qr")).toBeInTheDocument();
   });
 
-  it("folds the join QR away once everyone is ready", () => {
+  it("keeps the QR on demand once everyone is ready", () => {
     renderRouter(
       match({
         stage: "preflight",
         preflight: preflight({ readyToLaunch: true }),
       }),
     );
-    const join = screen.getByRole("button", { name: "انضمام" });
-    expect(join).toHaveAttribute("aria-expanded", "false");
+    const toggle = screen.getByTestId("preflight-join-toggle");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByTestId("preflight-join-qr")).toBeNull();
-    fireEvent.click(join);
+    fireEvent.click(toggle);
     expect(screen.getByTestId("preflight-join-qr")).toBeInTheDocument();
   });
 
