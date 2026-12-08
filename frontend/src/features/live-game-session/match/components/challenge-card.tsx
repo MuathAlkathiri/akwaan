@@ -67,7 +67,7 @@ export function ChallengeCard({
       aria-label="كيف تنلعب"
       className={cn(
         STICKER.base,
-        "flex w-full flex-col gap-4 rounded-[22px] bg-brand-paper px-4 py-4 text-brand-navy sm:px-6 sm:py-5",
+        "flex w-full flex-col gap-4 rounded-[22px] bg-brand-paper px-4 py-4 text-brand-navy sm:px-6 sm:py-5 md:gap-3 md:px-5 md:py-4",
       )}
     >
       {copy ? (
@@ -82,18 +82,18 @@ export function ChallengeCard({
                   data-testid="challenge-card-tile"
                   data-tile={key}
                   className={cn(
-                    "flex items-center gap-3 rounded-2xl border-[2.5px] border-brand-navy px-3.5 py-3 text-start sm:flex-col sm:items-center sm:gap-2 sm:px-3 sm:py-4 sm:text-center",
+                    "flex items-center gap-3 rounded-2xl border-[2.5px] border-brand-navy px-3.5 py-3 text-start",
                     look.tile,
                   )}
                 >
                   <span
                     aria-hidden
                     className={cn(
-                      "grid size-12 shrink-0 place-items-center rounded-full border-[2.5px] border-brand-navy text-brand-navy sm:size-14",
+                      "grid size-12 shrink-0 place-items-center rounded-full border-[2.5px] border-brand-navy text-brand-navy",
                       look.badge,
                     )}
                   >
-                    <Icon className="size-6 sm:size-7" strokeWidth={2.4} />
+                    <Icon className="size-6" strokeWidth={2.4} />
                   </span>
                   <div className="flex min-w-0 flex-col gap-0.5">
                     <span className="text-small font-bold text-brand-slate">
@@ -110,7 +110,7 @@ export function ChallengeCard({
           {copy.heads && (
             <p
               data-testid="challenge-card-heads"
-              className="flex items-start gap-2.5 rounded-2xl border-2 border-dashed border-brand-navy bg-white px-4 py-3 text-body font-bold leading-snug"
+              className="flex items-start gap-2.5 rounded-2xl border-2 border-dashed border-brand-navy bg-white px-4 py-3 text-body font-bold leading-snug md:py-2.5"
             >
               <Zap
                 className="mt-0.5 size-5 shrink-0 text-brand-navy"
