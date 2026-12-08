@@ -118,6 +118,7 @@ import { FandomWikiDiscoveryProvider } from './infrastructure/fandom-wiki.discov
 import { MyInstantsAudioDiscoveryProvider } from './infrastructure/myinstants-audio.discovery';
 import { ItunesSongPreviewDiscoveryProvider } from './infrastructure/itunes-song-preview.discovery';
 import { AudioTrimmerService } from './infrastructure/audio-trimmer.service';
+import { FirstNoteSongCatalogService } from './application/first-note-song-catalog.service';
 import { MediaRightsModule } from '../media-rights/media-rights.module';
 import { EnginePricingService } from './domain/engine-pricing.service';
 import { EngineJobAdminService } from './application/engine-job-admin.service';
@@ -446,6 +447,16 @@ import {
     {
       provide: AudioTrimmerService,
       useFactory: (): AudioTrimmerService => new AudioTrimmerService(),
+    },
+    {
+      // من أول نغمة songs come from the store's catalogue of each Scope's
+      // chosen artists. Off with the song-preview source.
+      provide: FirstNoteSongCatalogService,
+      inject: [ItunesSongPreviewDiscoveryProvider],
+      useFactory: (
+        store: ItunesSongPreviewDiscoveryProvider | null,
+      ): FirstNoteSongCatalogService | null =>
+        store ? new FirstNoteSongCatalogService(store) : null,
     },
     MediaDiscoveryService,
     MediaVisualCheckService,

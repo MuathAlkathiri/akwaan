@@ -884,6 +884,19 @@ export class CandidateMediaEnrichmentService {
       return none('SONG_AUDIO_UNAVAILABLE');
     }
 
+    // The song was chosen from the engine's catalog: its clip comes from
+    // that exact track, never from a search that may land on another song.
+    if (opening && intent.songTrack) {
+      return this.attachSongOpening(
+        input,
+        requirement,
+        plan,
+        revision,
+        intent,
+        [intent.songTrack],
+        opening,
+      );
+    }
     let songs: Awaited<
       ReturnType<ItunesSongPreviewDiscoveryProvider['searchSongs']>
     >;
@@ -1024,7 +1037,8 @@ export class CandidateMediaEnrichmentService {
   }> {
     // A store result older than the floor is an older song of the same name
     // (or the song itself is too old to ask about): never its clip.
-    const floor = intent.minReleaseYear;
+    const exact = Boolean(intent.songTrack);
+    const floor = exact ? undefined : intent.minReleaseYear;
     const recent = floor
       ? songs.filter(
           (song) => song.releaseYear === undefined || song.releaseYear >= floor,
@@ -1036,17 +1050,27 @@ export class CandidateMediaEnrichmentService {
     const titles = [intent.subject, intent.subjectAr]
       .map((subject) => songTitleKey(subject?.split(/\s+[-–—]\s+/)[0]))
       .filter(Boolean);
+    // A search result is the song only when its title is the song's title.
+    // The first staging batch attached the top result whatever it was, and
+    // a short title ("Ya") was "contained" in many: wrong songs shipped.
     const matches = (trackName: string) => {
       const key = songTitleKey(trackName);
       return (
         Boolean(key) &&
-        titles.some((title) => key.includes(title) || title.includes(key))
+        titles.some(
+          (title) =>
+            key === title ||
+            (Math.min(key.length, title.length) >= 6 &&
+              (key.includes(title) || title.includes(key))),
+        )
       );
     };
-    const ordered = [
-      ...recent.filter((song) => matches(song.trackName)),
-      ...recent.filter((song) => !matches(song.trackName)),
-    ].slice(0, SONG_PREVIEW_MAX_CHECKS);
+    const ordered = (
+      exact ? recent : recent.filter((song) => matches(song.trackName))
+    ).slice(0, SONG_PREVIEW_MAX_CHECKS);
+    if (!ordered.length) {
+      return { suggestions: [], failureReason: 'AUDIO_NOT_FOUND' };
+    }
     for (const song of ordered) {
       const clipTitle = `${song.trackName} — ${song.artistName}`;
       let clip: Buffer;

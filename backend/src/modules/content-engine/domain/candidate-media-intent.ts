@@ -176,6 +176,51 @@ export interface CandidateAudioIntent {
    * (or the song is too old to ask about). Absent means any year.
    */
   minReleaseYear?: number;
+  /**
+   * من أول نغمة: the exact store track the song was chosen from (the engine's
+   * song catalog). When present the clip is cut from this preview and nothing
+   * else: no search, no closest title, no fallback to another result.
+   */
+  songTrack?: CandidateSongTrack;
+}
+
+/** One store track, as the من أول نغمة song catalog recorded it. */
+export interface CandidateSongTrack {
+  trackId: number;
+  trackName: string;
+  artistName: string;
+  collectionName?: string;
+  previewUrl: string;
+  trackViewUrl: string;
+  releaseYear?: number;
+}
+
+function songTrackOf(raw: unknown): CandidateSongTrack | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const track = raw as Record<string, unknown>;
+  const str = (key: string): string =>
+    typeof track[key] === 'string' ? (track[key] as string).trim() : '';
+  const trackId = track.trackId;
+  if (typeof trackId !== 'number' || !Number.isInteger(trackId)) return null;
+  const previewUrl = str('previewUrl');
+  if (
+    !str('trackName') ||
+    !str('artistName') ||
+    !/^https:\/\//.test(previewUrl)
+  )
+    return null;
+  return {
+    trackId,
+    trackName: str('trackName'),
+    artistName: str('artistName'),
+    ...(str('collectionName') ? { collectionName: str('collectionName') } : {}),
+    previewUrl,
+    trackViewUrl: str('trackViewUrl') || previewUrl,
+    ...(typeof track.releaseYear === 'number' &&
+    Number.isInteger(track.releaseYear)
+      ? { releaseYear: track.releaseYear }
+      : {}),
+  };
 }
 
 export function audioIntentOf(
@@ -192,6 +237,7 @@ export function audioIntentOf(
   const sourceContext =
     typeof intent.sourceContext === 'string' ? intent.sourceContext.trim() : '';
   if (!subject || !cue || !sourceContext) return null;
+  const songTrack = songTrackOf(intent.songTrack);
   return {
     slotKey,
     subject,
@@ -214,6 +260,7 @@ export function audioIntentOf(
     Number.isInteger(intent.minReleaseYear)
       ? { minReleaseYear: intent.minReleaseYear }
       : {}),
+    ...(songTrack ? { songTrack } : {}),
   };
 }
 

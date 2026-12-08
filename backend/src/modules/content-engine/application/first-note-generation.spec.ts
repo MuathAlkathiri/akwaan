@@ -54,7 +54,7 @@ const parse = (items: unknown[]) =>
 describe('من أول نغمة generation', () => {
   it('is generatable in the match answer mode on its own prompt revision', () => {
     expect(generatorAnswerModeFor('first-note')).toBe('match');
-    expect(promptVersionFor('first-note')).toBe('first-note-v2');
+    expect(promptVersionFor('first-note')).toBe('first-note-v3');
     expect(
       (
         FIRST_NOTE_CANDIDATE_SCHEMA as {

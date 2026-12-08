@@ -72,6 +72,16 @@ import {
   selectOddPiecePrompt,
 } from '../domain/odd-piece-prompt';
 import { EngineBudgetService } from './engine-budget.service';
+import {
+  FirstNoteSongCatalogService,
+  firstNoteEntityId,
+  formatFirstNoteSongCatalog,
+  type FirstNoteSongCatalog,
+} from './first-note-song-catalog.service';
+import {
+  FIRST_NOTE_TIER_LABELS,
+  FIRST_NOTE_TIER_MIN_YEAR,
+} from '../domain/first-note-artists';
 import { GenerationJobService } from './generation-job.service';
 /**
  * Output tokens allowed per requested candidate.
@@ -976,6 +986,19 @@ export const FIRST_NOTE_CLUE_LABELS: Record<FirstNoteClueKind, string> = {
   other: 'التلميح',
 };
 /**
+ * A clue the model wrote with its own label in front («الفنان: عايض»): the
+ * card already shows the label above it, so it read twice.
+ */
+export function withoutClueLabel(clue: string | undefined): string | undefined {
+  const stripped = clue
+    ?.replace(
+      /^\s*(الفنانة|الفنان|المطربة|المطرب|سنة الإصدار|السنة|الألبوم|الحقبة|التلميح)\s*[:：\-–—]\s*/u,
+      '',
+    )
+    .trim();
+  return stripped || undefined;
+}
+/**
  * The oldest release year a من أول نغمة song may have (owner, 2026-12-08: the
  * first engine batch came back old and dull). The auction is about a song the
  * table hears on the radio today, not the canon.
@@ -1077,6 +1100,85 @@ export const FIRST_NOTE_TASK_GUIDANCE = [
   'Vary the clue across the batch: artist, release year, album, era. Not every item the artist. The clue is what makes bidding a judgement call, so it must narrow the field without naming the song: never a word of the title, never a lyric, never a clue that only fits one song.',
   'Vary the songs too: no two items by the same artist in one batch unless the Scope is about one artist, and spread the eras.',
   'The answer is the song title, typed. If the song is known by two genuinely different titles, list both. If people would not agree on how to write its title, choose another song.',
+].join('\n');
+/**
+ * من أول نغمة with a song catalog: the engine lists the store's songs of the
+ * Scope's chosen artists and the model picks one by id. Title, artist, year
+ * and clip all come from that one track.
+ */
+export const FIRST_NOTE_CATALOG_CANDIDATE_SCHEMA: Record<string, unknown> = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['candidates'],
+  properties: {
+    candidates: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: [
+          'concept',
+          'songId',
+          'songTitleAr',
+          'clueKind',
+          'contextualClue',
+          'acceptedAnswers',
+          'factualClaims',
+        ],
+        properties: {
+          concept: {
+            type: 'string',
+            description:
+              'Why a follower of this Scope knows this song within a few seconds of hearing it.',
+          },
+          songId: {
+            type: 'string',
+            description:
+              'The id of the chosen song in the SONG CATALOG ("S07").',
+          },
+          songTitleAr: {
+            type: 'string',
+            description:
+              'The song title in Arabic script as fans write it. For a song known only by an English title, the English title again.',
+          },
+          clueKind: {
+            type: 'string',
+            enum: [...FIRST_NOTE_CLUE_KINDS],
+            description:
+              'artist or year: the engine writes the clue from the catalog. album: only when the album is a real album, not a single. era: CLASSIC songs only. other: a short fact about the song.',
+          },
+          contextualClue: {
+            type: 'string',
+            description:
+              'The clue text for album, era or other ("الثمانينات"). For artist or year write the same thing the catalog shows; the engine replaces it. Never a word of the title, never a label like «الفنان:».',
+          },
+          acceptedAnswers: {
+            type: 'array',
+            minItems: 1,
+            maxItems: 10,
+            items: { type: 'string' },
+            description:
+              'The song title, graded by text match. First the title as fans write it in Arabic, then genuinely different forms a correct player would type. Never the artist. The engine adds the store title itself.',
+          },
+          factualClaims: {
+            type: 'array',
+            items: { type: 'string' },
+            description:
+              'The claims the item rests on: who performs the song, and the fact the clue states.',
+          },
+        },
+      },
+    },
+  },
+};
+export const FIRST_NOTE_CATALOG_TASK_GUIDANCE = [
+  '## FIRST NOTE TASK',
+  `من أول نغمة is an auction. Both teams see one clue, then bid on how few seconds of the song they need to name it (${FIRST_NOTE_MAX_BID_SECONDS} at most). The winner hears exactly that many seconds and types the title.`,
+  'Each item is ONE song from the SONG CATALOG below, named by its id. You write no question: you choose the song, its clue and its accepted answers. The engine takes the clip from that exact recording.',
+  "Each slot names its fame tier in its Direction (TREND, BIG HIT, MID FAME, CLASSIC); choose from that tier's list. Prefer the songs people actually know: a hit, never an album filler track.",
+  'Clues: artist (the engine writes the artist name), year (the engine writes the store year; never for CLASSIC songs), album (only a real album, not a single), era (CLASSIC songs only, as a decade: «الثمانينات»), other (a short fact). Vary the clue kind across the batch. A clue never holds a word of the title, a lyric, or a label like «الفنان:».',
+  'Vary the artists: no two items by the same artist in one batch.',
+  'The answer is the song title, typed. If people would not agree on how to write its title in Arabic, choose another song.',
 ].join('\n');
 /** Steps a slider may fall back to, roundest first. */
 const CLOSEST_ROUND_STEPS = [
@@ -1571,6 +1673,8 @@ export function formatAnswerLibrary(
 }
 export interface BuildPromptOptions {
   existingPrompts?: readonly string[];
+  /** من أول نغمة only: the songs this batch picks from. */
+  songCatalog?: FirstNoteSongCatalog | null;
   /** Odd piece only: cars the owner's photo library can supply. */
   vehiclePhotoLibrary?: readonly VehiclePhotoHostSummary[];
   /** Combo only: the Scope's answer-library names; see `formatAnswerLibrary`. */
@@ -1715,7 +1819,12 @@ export function composeGenerationPrompt(
         ? context.mechanicKey === BOMB_SLUG
           ? BOMB_TASK_GUIDANCE
           : context.mechanicKey === FIRST_NOTE_SLUG
-            ? FIRST_NOTE_TASK_GUIDANCE
+            ? options?.songCatalog?.songs.length
+              ? [
+                  FIRST_NOTE_CATALOG_TASK_GUIDANCE,
+                  formatFirstNoteSongCatalog(options.songCatalog),
+                ].join('\n\n')
+              : FIRST_NOTE_TASK_GUIDANCE
             : COMBO_TASK_GUIDANCE
         : answerMode === 'odd_piece'
           ? [
@@ -1817,6 +1926,18 @@ export interface CandidateAuthoring {
   audioIntent?: CandidateAudioIntent;
   /** من أول نغمة: the year the song came out, held to a floor by the screen. */
   releaseYear?: number;
+  /**
+   * من أول نغمة from the song catalog: the floor `releaseYear` is held to for
+   * this song's fame tier. `null` means none (the classic tier).
+   */
+  releaseYearFloor?: number | null;
+  /** من أول نغمة: the fame tier of the catalog song chosen. */
+  fameTier?: string;
+  /**
+   * من أول نغمة: the model named a song id the batch's catalog does not hold.
+   * The item is held back; the rest of the batch is not.
+   */
+  songCatalogMiss?: string;
   /** For `colour-hue` Closest items: visible part whose hex hue is measured from the retrieved picture. */
   colourTargetPart?: string;
   /** Which Closest direction this item takes. Absent on pre-2g candidates. */
@@ -1948,6 +2069,7 @@ export class CandidateGeneratorService {
     @Optional() private readonly fcCards?: FcCardQuestionService,
     @Optional() private readonly sourcedNumbers?: SourcedNumberQuestionService,
     @Optional() private readonly craftingGrids?: MinecraftCraftingQuestionService,
+    @Optional() private readonly songCatalogs?: FirstNoteSongCatalogService,
   ) {}
   maxBatchSize(): number {
     return resolveMaxBatchSize(this.config);
@@ -2177,6 +2299,30 @@ export class CandidateGeneratorService {
         `no unused recipe fits slot(s) ${crafting.unplanned.join(', ')} — the dataset is missing or every askable slot is already in the library`,
       );
     }
+    // من أول نغمة: the songs come from the store's catalogue of the Scope's
+    // chosen artists, read before the model is asked. A Scope with chosen
+    // artists whose catalogue cannot be read fails here, before any spend,
+    // rather than letting the model name songs from memory.
+    let songCatalog: FirstNoteSongCatalog | null = null;
+    if (
+      input.context.mechanicKey === FIRST_NOTE_SLUG &&
+      this.songCatalogs?.covers(input.context.scopeKey)
+    ) {
+      songCatalog = await this.songCatalogs.build({
+        scopeKey: input.context.scopeKey,
+        count,
+        variantKeys: plannedSlots
+          .slice(0, count)
+          .map((slot) => slot?.variantKey),
+        usedEntityIds: input.existingEntityIds,
+      });
+      if (!songCatalog) {
+        throw new CandidateParseError(
+          'FIRST_NOTE_CATALOG_UNAVAILABLE',
+          'the store returned no usable song for any chosen artist of this Scope',
+        );
+      }
+    }
     const promptPlan =
       (fc.plans.size || sourced.plans.size || crafting.plans.size) &&
       input.generationPlan?.slots
@@ -2221,6 +2367,7 @@ export class CandidateGeneratorService {
       existingPrompts: input.existingPrompts,
       answerLibrary: input.answerLibrary,
       vehiclePhotoLibrary: input.vehiclePhotoLibrary,
+      songCatalog,
     });
     // Reserved *and* sent, so actual output cost cannot exceed what the cap
     // approved. Sized with headroom: a bound tight enough to truncate the JSON
@@ -2279,7 +2426,9 @@ export class CandidateGeneratorService {
           ? input.context.mechanicKey === BOMB_SLUG
             ? BOMB_CANDIDATE_SCHEMA
             : input.context.mechanicKey === FIRST_NOTE_SLUG
-              ? FIRST_NOTE_CANDIDATE_SCHEMA
+              ? songCatalog
+                ? FIRST_NOTE_CATALOG_CANDIDATE_SCHEMA
+                : FIRST_NOTE_CANDIDATE_SCHEMA
               : COMBO_CANDIDATE_SCHEMA
           : answerMode === 'odd_piece'
             ? ODD_PIECE_CANDIDATE_SCHEMA
@@ -2383,6 +2532,7 @@ export class CandidateGeneratorService {
       : this.parse(raw, count, answerMode, {
           requireSlotIdentity: hasCreativeSlots,
           mechanicKey: input.context.mechanicKey,
+          songCatalog,
           // The slots the engine draws. Their model output is discarded a few
           // lines below, so holding it to the mechanic's contract can only
           // throw away the rest of a paid batch.
@@ -3061,7 +3211,7 @@ export class CandidateGeneratorService {
         'every من أول نغمة candidate must name its song and artist',
       );
     }
-    const clue = text(value.contextualClue);
+    const clue = withoutClueLabel(text(value.contextualClue));
     if (!clue) {
       throw new CandidateParseError(
         'FIRST_NOTE_CLUE_REQUIRED',
@@ -3132,6 +3282,160 @@ export class CandidateGeneratorService {
       authoring: {
         ...(text(value.concept) ? { concept: text(value.concept) } : {}),
         ...(Number.isFinite(releaseYear) ? { releaseYear } : {}),
+        audioIntent,
+      },
+    };
+  }
+  /**
+   * من أول نغمة from the batch's song catalog: the model named a song by id.
+   * Title, artist, year and the clip's preview come from that store track;
+   * the model's part is the Arabic title, the answers and the clue kind. An
+   * id the catalog does not hold, or one already used, holds back that item
+   * only.
+   */
+  private parseFirstNoteFromCatalog(
+    item: unknown,
+    catalog: FirstNoteSongCatalog,
+    picked: Set<string>,
+  ): ParsedCandidate {
+    const value = item as {
+      concept?: unknown;
+      songId?: unknown;
+      songTitleAr?: unknown;
+      clueKind?: unknown;
+      contextualClue?: unknown;
+      acceptedAnswers?: unknown;
+      factualClaims?: unknown;
+    };
+    const factualClaims = Array.isArray(value.factualClaims)
+      ? value.factualClaims.filter(
+          (claim): claim is string =>
+            typeof claim === 'string' && Boolean(claim.trim()),
+        )
+      : [];
+    if (!factualClaims.length) {
+      throw new CandidateParseError(
+        'CANDIDATE_FACTUAL_CLAIMS_REQUIRED',
+        'every candidate must state its answer-critical claim',
+      );
+    }
+    const songId = (text(value.songId) ?? '').toUpperCase();
+    const song = catalog.songs.find((entry) => entry.id === songId);
+    const songTitleAr = text(value.songTitleAr);
+    const answers = [
+      ...(Array.isArray(value.acceptedAnswers) ? value.acceptedAnswers : []),
+      ...(song ? [song.track.trackName.replace(/\s*[([].*$/, '')] : []),
+    ];
+    const seen = new Set<string>();
+    const acceptedAnswers: string[] = [];
+    for (const raw of answers) {
+      const answer = text(raw);
+      if (!answer) continue;
+      const key = normalizeAnswer(answer);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      acceptedAnswers.push(answer);
+    }
+    if (!acceptedAnswers.length) {
+      throw new CandidateParseError(
+        'FIRST_NOTE_ACCEPTED_ANSWERS_INVALID',
+        'acceptedAnswers must hold at least one non-empty answer',
+      );
+    }
+    acceptedAnswers.splice(COMBO_MAX_ACCEPTED_ANSWERS);
+    const miss = !song
+      ? songId || '(none)'
+      : picked.has(songId)
+        ? `${songId} (twice)`
+        : '';
+    if (song && !miss) picked.add(songId);
+    if (!song || miss) {
+      const clue = withoutClueLabel(text(value.contextualClue)) ?? '';
+      return {
+        factualClaims,
+        draft: {
+          prompt: { ar: FIRST_NOTE_PROMPT_AR },
+          answerPayload: { mode: 'match', acceptedAnswers },
+          mechanicPayload: {
+            variant: 'first-note',
+            contextualClue: { ar: clue },
+            clueLabel: { ar: FIRST_NOTE_CLUE_LABELS.other },
+          },
+        },
+        authoring: {
+          ...(text(value.concept) ? { concept: text(value.concept) } : {}),
+          songCatalogMiss: miss || '(none)',
+        },
+      };
+    }
+    const { track, artist, tier } = song;
+    const isSingle =
+      !track.collectionName ||
+      /-\s*(single|ep)\s*$/i.test(track.collectionName);
+    let clueKind: FirstNoteClueKind = (
+      FIRST_NOTE_CLUE_KINDS as readonly string[]
+    ).includes(text(value.clueKind) ?? '')
+      ? (text(value.clueKind) as FirstNoteClueKind)
+      : 'artist';
+    // The store's year for an old song is usually a reissue's; an era is
+    // vague for anything recent; a single has no album to name.
+    if (clueKind === 'year' && (tier === 'classic' || !track.releaseYear))
+      clueKind = 'artist';
+    if (clueKind === 'era' && tier !== 'classic') clueKind = 'artist';
+    if (clueKind === 'album' && isSingle) clueKind = 'artist';
+    const modelClue = withoutClueLabel(text(value.contextualClue));
+    if (
+      (clueKind === 'other' || clueKind === 'era' || clueKind === 'album') &&
+      !modelClue
+    )
+      clueKind = 'artist';
+    const clue =
+      clueKind === 'artist'
+        ? artist.nameAr
+        : clueKind === 'year'
+          ? String(track.releaseYear)
+          : modelClue!;
+    const audioIntent: CandidateAudioIntent = {
+      slotKey: FIRST_NOTE_AUDIO_SLOT,
+      subject: `${track.trackName} - ${track.artistName}`,
+      subjectAr: `${songTitleAr ?? track.trackName} - ${artist.nameAr}`,
+      cue: 'the opening of the official studio recording',
+      sourceContext: `store track ${track.trackId} by ${track.artistName}`,
+      songPreview: true,
+      openingClipSeconds: FIRST_NOTE_MAX_BID_SECONDS,
+      songTrack: {
+        trackId: track.trackId,
+        trackName: track.trackName,
+        artistName: track.artistName,
+        ...(track.collectionName
+          ? { collectionName: track.collectionName }
+          : {}),
+        previewUrl: track.previewUrl,
+        trackViewUrl: track.trackViewUrl,
+        ...(track.releaseYear !== undefined
+          ? { releaseYear: track.releaseYear }
+          : {}),
+      },
+    };
+    return {
+      factualClaims,
+      draft: {
+        prompt: { ar: FIRST_NOTE_PROMPT_AR },
+        answerPayload: { mode: 'match', acceptedAnswers },
+        mechanicPayload: {
+          variant: 'first-note',
+          contextualClue: { ar: clue },
+          clueLabel: { ar: FIRST_NOTE_CLUE_LABELS[clueKind] },
+        },
+        metadata: { entityId: firstNoteEntityId(track.trackId) },
+      },
+      authoring: {
+        ...(text(value.concept) ? { concept: text(value.concept) } : {}),
+        ...(track.releaseYear !== undefined
+          ? { releaseYear: track.releaseYear }
+          : {}),
+        releaseYearFloor: FIRST_NOTE_TIER_MIN_YEAR[tier],
+        fameTier: FIRST_NOTE_TIER_LABELS[tier],
         audioIntent,
       },
     };
@@ -3591,6 +3895,8 @@ export class CandidateGeneratorService {
       composedOrdinals?: ReadonlySet<number>;
       /** Of those, the slots whose raw model item is kept for the engine. */
       rawOrdinals?: ReadonlySet<number>;
+      /** من أول نغمة: the catalog the batch's songs were picked from. */
+      songCatalog?: FirstNoteSongCatalog | null;
       providerDiagnostics?: Record<string, unknown>;
       providerUsage?: {
         promptTokens?: number;
@@ -3827,11 +4133,19 @@ export class CandidateGeneratorService {
       );
     }
     if (answerMode === 'match') {
+      const pickedSongIds = new Set<string>();
       const parseOne =
         options?.mechanicKey === BOMB_SLUG
           ? (item: unknown) => this.parseBomb(item)
           : options?.mechanicKey === FIRST_NOTE_SLUG
-            ? (item: unknown) => this.parseFirstNote(item)
+            ? (item: unknown) =>
+                options?.songCatalog?.songs.length
+                  ? this.parseFirstNoteFromCatalog(
+                      item,
+                      options.songCatalog,
+                      pickedSongIds,
+                    )
+                  : this.parseFirstNote(item)
             : (item: unknown) => this.parseCombo(item);
       return orderedCandidates.map((item, ordinal) =>
         composedOrdinals?.has(ordinal) ? discarded(item, ordinal) : parseOne(item),
