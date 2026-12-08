@@ -208,9 +208,11 @@ export function ChallengePreflight({
         </div>
       </header>
 
-      {/* The room between the band and the bottom bar. On a short screen the
-          card scrolls inside it rather than spilling under either of them. */}
-      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto py-1">
+      {/* The room between the band and the bottom bar. It never scrolls and
+          never shrinks below the card: the Match stage zooms the whole screen
+          to fit (FitStage), and a room that scrolled would hide the card from
+          that measurement and leave it clipped instead. */}
+      <div className="flex flex-1 flex-col py-1">
         <ChallengeCard
           challengeKey={preflight.challengeKey}
           {...(preflight.description
@@ -322,26 +324,6 @@ export function ChallengePreflight({
           </button>
         )}
 
-        <button
-          type="button"
-          aria-busy={launching}
-          data-testid="preflight-start"
-          className={cn(
-            "ms-auto inline-flex min-h-[68px] shrink-0 items-center gap-3 rounded-full border-[3px] px-8",
-            preflight.readyToLaunch && !launching && !cancelling
-              ? "border-brand-navy bg-brand-gold text-brand-navy shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5"
-              : "border-brand-dash bg-brand-mist text-brand-plum",
-          )}
-          disabled={!preflight.readyToLaunch || launching || cancelling}
-          onClick={onLaunch}
-        >
-          <span className="font-display text-h3 font-extrabold">
-            {launching ? "نبدأ الحين…" : "ابدأ التحدي"}
-          </span>
-          {!launching && waitingFor && (
-            <span className="text-small font-semibold">بانتظار {waitingFor}</span>
-          )}
-        </button>
       </footer>
 
       {qr && preflight.join && joinUrl && (
@@ -417,7 +399,10 @@ export function ChallengePreflight({
         </p>
       )}
 
-      <div className="flex items-center justify-between gap-3 pt-1">
+      {/* The last row: back to the board and the captain on one side, the
+          button that starts the challenge on the other. One row, not two, so
+          the card above keeps its room on a short screen. */}
+      <div className="flex flex-none flex-wrap items-center gap-3">
         <button
           type="button"
           disabled={launching || cancelling}
@@ -433,6 +418,28 @@ export function ChallengePreflight({
           {cancelling ? "نرجع للوحة…" : "ارجع للوحة"}
         </button>
         {match && preflight.requiresPhones && <CaptainControl compact />}
+        <div className="ms-auto">
+          <button
+            type="button"
+            aria-busy={launching}
+            data-testid="preflight-start"
+            className={cn(
+              "inline-flex min-h-[64px] shrink-0 items-center gap-3 rounded-full border-[3px] px-8",
+              preflight.readyToLaunch && !launching && !cancelling
+                ? "border-brand-navy bg-brand-gold text-brand-navy shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5"
+                : "border-brand-dash bg-brand-mist text-brand-plum",
+            )}
+            disabled={!preflight.readyToLaunch || launching || cancelling}
+            onClick={onLaunch}
+          >
+            <span className="font-display text-h3 font-extrabold">
+              {launching ? "نبدأ الحين…" : "ابدأ التحدي"}
+            </span>
+            {!launching && waitingFor && (
+              <span className="text-small font-semibold">بانتظار {waitingFor}</span>
+            )}
+          </button>
+        </div>
       </div>
 
       {openTeam && (
