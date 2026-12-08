@@ -560,6 +560,8 @@ describe('MediaVisualCheckService', () => {
       expect(sent.prompt).toContain('rear-taillights');
       expect(sent.prompt).toContain('targetIsMainSubject');
       expect(sent.prompt).toContain('badgeBoxes');
+      expect(sent.prompt).toContain('between or above the taillights');
+      expect(sent.responseSchema.properties.badgeBoxes.maxItems).toBe(4);
       expect(sent.prompt).toContain('in the background are acceptable');
       expect(sent.responseSchema.required).toEqual([
         'showsTargetVehicle',
@@ -707,6 +709,8 @@ describe('MediaVisualCheckService', () => {
     const goodReply = {
       originalDesign: 'seven vertical slots with honeycomb mesh',
       editedDesign: 'wide trapezoid with horizontal bars',
+      originalBadges: 'bowtie in the middle of the grille',
+      editedBadges: 'bowtie in the middle of the grille',
       partShapeChanged: true,
       onlyLightingChanged: false,
       addedLogoOrText: false,
@@ -725,6 +729,11 @@ describe('MediaVisualCheckService', () => {
         Record<string, any>,
       ];
       expect(sent.images).toHaveLength(2);
+      expect(sent.prompt).toContain('originalBadges');
+      expect(sent.prompt).toContain('merged with another brand');
+      expect(sent.responseSchema.required).toEqual(
+        expect.arrayContaining(['originalBadges', 'editedBadges']),
+      );
       expect(budget.settle).toHaveBeenCalled();
     });
 

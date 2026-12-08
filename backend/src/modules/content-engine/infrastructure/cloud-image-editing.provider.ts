@@ -131,7 +131,7 @@ function buildFalInstructionEditPrompt(params: {
 }): string {
   const region = params.editedRegion.trim() || 'target part';
   const donorGuidance = params.hasReferenceImage
-    ? ' Image 2 shows the donor part to copy the design from.'
+    ? " Image 2 is a close-up of the real donor part, cut from a photo of the donor car (its badge is blurred out). Copy that part's exact outline, inner design and light graphics onto the car in image 1, refitted to image 1's angle, size, perspective and lighting. Do not copy image 2's background, blur or colour of the surrounding body."
     : '';
   return [
     `Change only the ${region} of the car in image 1: give it the shape and design of the donor part described below. Keep the car, angle, framing, lighting, background, and every other part identical.${donorGuidance}`,
