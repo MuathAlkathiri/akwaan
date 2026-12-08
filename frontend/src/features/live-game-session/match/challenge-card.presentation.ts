@@ -4,7 +4,8 @@
  * Every challenge answers the same three questions in the same order, so the
  * room learns the card once and then reads any challenge at a glance:
  * what you do, how you answer, and how you win. A challenge with a twist the
- * three lines cannot carry adds one «انتبهوا» line under them.
+ * three lines cannot carry adds one «انتبهوا» line, read to screen readers
+ * with the rest; the screen itself shows the three tiles only.
  *
  * The voice is friendly Saudi speech, and no line is written as a formula
  * («قراءة صح = نقطة»): it says what happens, the way a friend would.
@@ -25,6 +26,25 @@ export const CHALLENGE_CARD_TILES = [
   { key: "answer", label: "كيف تجاوبون؟" },
   { key: "win", label: "كيف تكسبون؟" },
 ] as const;
+
+export type ChallengeCardTileKey = (typeof CHALLENGE_CARD_TILES)[number]["key"];
+
+/**
+ * A challenge told in pictures (see `challenge-card-motion.tsx`) puts four or
+ * five words under each picture instead of the sentence: the picture already
+ * shows the rest. Its full copy above stays the card's spoken description, so a
+ * screen reader still hears every rule, «انتبهوا» included.
+ */
+export const CHALLENGE_CARD_CAPTIONS: Record<
+  string,
+  Record<ChallengeCardTileKey, string>
+> = {
+  "read-your-opponent": {
+    play: "هم يجاوبون، وأنتم تقرونهم",
+    answer: "متأكدين منهم؟ ولا شاكّين؟",
+    win: "قريتوهم صح؟ نقطة لكم",
+  },
+};
 
 export const CHALLENGE_CARD_COPY: Record<string, ChallengeCardCopy> = {
   "read-your-opponent": {

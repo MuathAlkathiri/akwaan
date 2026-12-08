@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  CHALLENGE_CARD_CAPTIONS,
   CHALLENGE_CARD_TILES,
   challengeCardCopy,
 } from "../features/live-game-session/match/challenge-card.presentation";
@@ -52,6 +53,17 @@ describe("challenge card copy", () => {
     expect(challengeCardCopy("odd-piece")!.win).toBe(
       "لقيتوها؟ النقطة لكم. غلطتوا؟ الفرصة تروح لهم",
     );
+  });
+
+  it("keeps picture captions to a few words, never a formula", () => {
+    for (const [key, captions] of Object.entries(CHALLENGE_CARD_CAPTIONS)) {
+      expect(challengeCardCopy(key), key).toBeDefined();
+      for (const tile of CHALLENGE_CARD_TILES) {
+        const text = captions[tile.key];
+        expect(text.split(/\s+/).length, `${key}.${tile.key}`).toBeLessThanOrEqual(5);
+        expect(text, key).not.toContain("=");
+      }
+    }
   });
 
   it("returns undefined for an unknown key", () => {
