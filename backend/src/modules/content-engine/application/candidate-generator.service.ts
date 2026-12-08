@@ -975,6 +975,14 @@ export const FIRST_NOTE_CLUE_LABELS: Record<FirstNoteClueKind, string> = {
   era: 'الحقبة',
   other: 'التلميح',
 };
+/**
+ * The oldest release year a من أول نغمة song may have (owner, 2026-12-08: the
+ * first engine batch came back old and dull). The auction is about a song the
+ * table hears on the radio today, not the canon.
+ */
+export const FIRST_NOTE_MIN_RELEASE_YEAR = 2015;
+/** Songs from this year on count as current, for the trend tier. */
+export const FIRST_NOTE_TREND_FROM_YEAR = 2024;
 /** The player-facing prompt every من أول نغمة item carries. */
 export const FIRST_NOTE_PROMPT_AR = 'وش اسم الأغنية؟';
 export const FIRST_NOTE_CANDIDATE_SCHEMA: Record<string, unknown> = {
@@ -993,6 +1001,7 @@ export const FIRST_NOTE_CANDIDATE_SCHEMA: Record<string, unknown> = {
           'songTitleAr',
           'artist',
           'artistAr',
+          'releaseYear',
           'clueKind',
           'contextualClue',
           'acceptedAnswers',
@@ -1022,6 +1031,10 @@ export const FIRST_NOTE_CANDIDATE_SCHEMA: Record<string, unknown> = {
           artistAr: {
             type: 'string',
             description: 'The performing artist in Arabic script.',
+          },
+          releaseYear: {
+            type: 'integer',
+            description: `The year the original recording was released. ${FIRST_NOTE_MIN_RELEASE_YEAR} or later; an older song is rejected.`,
           },
           clueKind: {
             type: 'string',
@@ -1057,7 +1070,9 @@ export const FIRST_NOTE_TASK_GUIDANCE = [
   '## FIRST NOTE TASK',
   `من أول نغمة is an auction. Both teams see one clue, then bid on how few seconds of the song they need to name it (${FIRST_NOTE_MAX_BID_SECONDS} at most). The winner hears exactly that many seconds and types the title.`,
   'Each item is ONE real, released song. You write no question: you choose the song, its clue and its accepted answers. The engine fetches the official recording and cuts the clip itself.',
-  'Choose songs people in this Scope recognise from their sound within seconds: hits, anthems, songs every wedding and car radio played. An album track only a specialist knows is wrong for this mechanic, however good the song is.',
+  `RECENT SONGS ONLY: every song was released in ${FIRST_NOTE_MIN_RELEASE_YEAR} or later. No classics, no golden-era songs, nothing older however famous: the table must hear a song they play today. Put the year in releaseYear.`,
+  `Each slot names its fame tier in its Direction; follow it. TREND — a current song (${FIRST_NOTE_TREND_FROM_YEAR} or later) that is everywhere right now: TikTok sounds, radio, weddings this season. BIG HIT — a song from ${FIRST_NOTE_MIN_RELEASE_YEAR} on that almost everyone who follows this Scope knows. MID FAME — a song from ${FIRST_NOTE_MIN_RELEASE_YEAR} on that fans know well but that was not the year's biggest hit: the one that makes bidding a gamble.`,
+  'Never an album track only a specialist knows, in any tier.',
   "Name the ORIGINAL studio recording by its performing artist. Never a cover, remix, live version or a song known mainly through someone else's version.",
   'Vary the clue across the batch: artist, release year, album, era. Not every item the artist. The clue is what makes bidding a judgement call, so it must narrow the field without naming the song: never a word of the title, never a lyric, never a clue that only fits one song.',
   'Vary the songs too: no two items by the same artist in one batch unless the Scope is about one artist, and spread the eras.',
@@ -1800,6 +1815,8 @@ export interface CandidateAuthoring {
   mediaIntent?: CandidateMediaIntent;
   /** Exact original clip a reviewer must upload for an audio family. */
   audioIntent?: CandidateAudioIntent;
+  /** من أول نغمة: the year the song came out, held to a floor by the screen. */
+  releaseYear?: number;
   /** For `colour-hue` Closest items: visible part whose hex hue is measured from the retrieved picture. */
   colourTargetPart?: string;
   /** Which Closest direction this item takes. Absent on pre-2g candidates. */
@@ -3018,6 +3035,7 @@ export class CandidateGeneratorService {
       songTitleAr?: unknown;
       artist?: unknown;
       artistAr?: unknown;
+      releaseYear?: unknown;
       clueKind?: unknown;
       contextualClue?: unknown;
       acceptedAnswers?: unknown;
@@ -3071,20 +3089,14 @@ export class CandidateGeneratorService {
         `acceptedAnswers must hold 1 to ${COMBO_MAX_ACCEPTED_ANSWERS} distinct non-empty answers`,
       );
     }
-    // The clue is shown before anyone has heard a note: a clue holding the
-    // title is the answer handed out for free.
-    const clueKey = normalizeAnswer(clue);
-    if (
-      acceptedAnswers.some((answer) => {
-        const key = normalizeAnswer(answer);
-        return Boolean(key) && clueKey.includes(key);
-      })
-    ) {
-      throw new CandidateParseError(
-        'FIRST_NOTE_CLUE_REVEALS_TITLE',
-        'the pre-auction clue must not contain the song title',
-      );
-    }
+    // A clue holding the title, or a song older than the floor, blocks only
+    // that item: the deterministic screen holds it back. Throwing here would
+    // fail the whole batch over one bad song.
+    const releaseYear =
+      typeof value.releaseYear === 'number' &&
+      Number.isInteger(value.releaseYear)
+        ? value.releaseYear
+        : Number.parseInt(String(value.releaseYear ?? ''), 10);
     const clueKind = (FIRST_NOTE_CLUE_KINDS as readonly string[]).includes(
       text(value.clueKind) ?? '',
     )
@@ -3104,6 +3116,7 @@ export class CandidateGeneratorService {
       sourceContext: `official studio recording by ${artist}`,
       songPreview: true,
       openingClipSeconds: FIRST_NOTE_MAX_BID_SECONDS,
+      minReleaseYear: FIRST_NOTE_MIN_RELEASE_YEAR,
     };
     return {
       factualClaims,
@@ -3118,6 +3131,7 @@ export class CandidateGeneratorService {
       },
       authoring: {
         ...(text(value.concept) ? { concept: text(value.concept) } : {}),
+        ...(Number.isFinite(releaseYear) ? { releaseYear } : {}),
         audioIntent,
       },
     };

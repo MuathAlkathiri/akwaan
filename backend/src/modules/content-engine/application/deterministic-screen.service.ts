@@ -12,6 +12,7 @@ import {
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
   BOMB_MAX_PROMPT_LENGTH,
+  FIRST_NOTE_MIN_RELEASE_YEAR,
   COMBO_MAX_ACCEPTED_ANSWERS,
   MARHALA_OPTION_COUNT,
 } from './candidate-generator.service';
@@ -1277,6 +1278,7 @@ export class DeterministicScreenService {
                 [
                   ...this.screenMatchAnswers(prompt, payload.acceptedAnswers),
                   ...this.screenFirstNoteClue(draft, payload.acceptedAnswers),
+                  ...this.screenFirstNoteYear(authoring),
                 ]
             : screenOptions?.mechanicKey === MOVING_XO_SLUG
               ? // إكس أو takes a typed answer as it is: one text input on the
@@ -2210,6 +2212,30 @@ export class DeterministicScreenService {
     }
 
     return findings;
+  }
+
+  /** من أول نغمة: recent songs only (owner, 2026-12-08). */
+  private screenFirstNoteYear(
+    authoring: Record<string, unknown> | null | undefined,
+  ): ScreenFinding[] {
+    const year = (authoring as { releaseYear?: unknown } | null | undefined)
+      ?.releaseYear;
+    if (typeof year !== 'number' || !Number.isInteger(year)) {
+      return [
+        blocking(
+          'FIRST_NOTE_RELEASE_YEAR_MISSING',
+          "من أول نغمة needs the song's release year",
+        ),
+      ];
+    }
+    return year < FIRST_NOTE_MIN_RELEASE_YEAR
+      ? [
+          blocking(
+            'FIRST_NOTE_SONG_TOO_OLD',
+            `released ${year}; من أول نغمة takes songs from ${FIRST_NOTE_MIN_RELEASE_YEAR} on`,
+          ),
+        ]
+      : [];
   }
 
   /** من أول نغمة: the clue exists and does not carry the song title. */

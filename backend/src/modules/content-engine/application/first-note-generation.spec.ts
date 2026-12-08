@@ -33,6 +33,7 @@ const authored = (over: Record<string, unknown> = {}) => ({
   songTitleAr: 'الأماكن',
   artist: 'Mohammed Abdu',
   artistAr: 'محمد عبده',
+  releaseYear: 2016,
   clueKind: 'artist',
   contextualClue: 'محمد عبده',
   acceptedAnswers: ['الأماكن', 'الاماكن', 'Al Amaken'],
@@ -53,7 +54,7 @@ const parse = (items: unknown[]) =>
 describe('من أول نغمة generation', () => {
   it('is generatable in the match answer mode on its own prompt revision', () => {
     expect(generatorAnswerModeFor('first-note')).toBe('match');
-    expect(promptVersionFor('first-note')).toBe('first-note-v1');
+    expect(promptVersionFor('first-note')).toBe('first-note-v2');
     expect(
       (
         FIRST_NOTE_CANDIDATE_SCHEMA as {
@@ -103,7 +104,9 @@ describe('من أول نغمة generation', () => {
       sourceContext: 'official studio recording by Mohammed Abdu',
       songPreview: true,
       openingClipSeconds: 15,
+      minReleaseYear: 2015,
     });
+    expect(candidate.authoring?.releaseYear).toBe(2016);
   });
 
   it('labels the clue by its kind', () => {
@@ -115,10 +118,16 @@ describe('من أول نغمة generation', () => {
     );
   });
 
-  it('refuses a clue that carries the title, and an item with no song', () => {
-    expect(() =>
-      parse([authored({ contextualClue: 'الأماكن لمحمد عبده' })]),
-    ).toThrow(/clue must not contain the song title/);
+  it('leaves a leaky clue or an old song to the screen, so one item never fails the batch', () => {
+    const [leaky, old] = parse([
+      authored({ contextualClue: 'الأماكن لمحمد عبده' }),
+      authored({ releaseYear: 1999 }),
+    ]);
+    expect(leaky.draft.mechanicPayload).toBeDefined();
+    expect(old.authoring?.releaseYear).toBe(1999);
+  });
+
+  it('refuses an item with no song', () => {
     expect(() => parse([authored({ songTitle: '' })])).toThrow(
       /must name its song and artist/,
     );
@@ -126,7 +135,7 @@ describe('من أول نغمة generation', () => {
 });
 
 describe('من أول نغمة screen', () => {
-  const screen = (clue: string) => {
+  const screen = (clue: string, releaseYear: unknown = 2020) => {
     const service = new DeterministicScreenService({
       get: () => undefined,
     } as unknown as ConfigService);
@@ -141,7 +150,7 @@ describe('من أول نغمة screen', () => {
             contextualClue: { ar: clue },
           },
         },
-        null,
+        { releaseYear },
         { mechanicKey: 'first-note' },
       )
       .findings.filter((finding) => finding.severity === 'blocking')
@@ -153,15 +162,28 @@ describe('من أول نغمة screen', () => {
     expect(screen('أغنية الاماكن')).toContain('FIRST_NOTE_CLUE_REVEALS_TITLE');
     expect(screen('')).toContain('FIRST_NOTE_CLUE_MISSING');
   });
+
+  it('holds back a song older than 2015, or one with no year', () => {
+    expect(screen('محمد عبده', 2015)).not.toContain('FIRST_NOTE_SONG_TOO_OLD');
+    expect(screen('محمد عبده', 2009)).toContain('FIRST_NOTE_SONG_TOO_OLD');
+    expect(screen('محمد عبده', null)).toContain(
+      'FIRST_NOTE_RELEASE_YEAR_MISSING',
+    );
+  });
 });
 
 describe('من أول نغمة clip', () => {
   const PREVIEW_URL =
     'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview/x.m4a';
-  const song = (trackName: string, previewUrl = PREVIEW_URL) => ({
+  const song = (
+    trackName: string,
+    previewUrl = PREVIEW_URL,
+    releaseYear?: number,
+  ) => ({
     trackName,
     artistName: 'Mohammad Abdu',
     previewUrl,
+    ...(releaseYear ? { releaseYear } : {}),
     trackViewUrl: `https://music.apple.com/sa/song/${encodeURIComponent(trackName)}`,
   });
   const build = (
@@ -264,6 +286,23 @@ describe('من أول نغمة clip', () => {
     await enrich(service);
     expect(songPreviews.fetchPreviewBytes).toHaveBeenCalledTimes(1);
     expect(songPreviews.fetchPreviewBytes).toHaveBeenCalledWith(PREVIEW_URL);
+  });
+
+  it('skips store results older than 2015, and says so when nothing newer is left', async () => {
+    const newer = 'https://audio-ssl.itunes.apple.com/newer.m4a';
+    const mixed = build([
+      song('Al Amaken', PREVIEW_URL, 1991),
+      song('Al Amaken', newer, 2019),
+    ]);
+    await enrich(mixed.service);
+    expect(mixed.songPreviews.fetchPreviewBytes).toHaveBeenCalledWith(newer);
+
+    const onlyOld = build([song('Al Amaken', PREVIEW_URL, 1991)]);
+    const outcome = await enrich(onlyOld.service);
+    expect(onlyOld.songPreviews.fetchPreviewBytes).not.toHaveBeenCalled();
+    expect(
+      (outcome.set.mediaPlan as CandidateMediaSlot[])[0].failureReason,
+    ).toBe('SONG_TOO_OLD');
   });
 
   it('says nothing was found when the store has no preview', async () => {
