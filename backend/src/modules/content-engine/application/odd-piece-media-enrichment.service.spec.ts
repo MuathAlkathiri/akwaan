@@ -306,6 +306,40 @@ describe('OddPieceMediaEnrichmentService', () => {
     };
   };
 
+  it('records the second lamp of a pair as a second answer area', async () => {
+    const data = new Uint8Array(100 * 80 * 4);
+    for (let y = 0; y < 80; y++) {
+      for (let x = 0; x < 100; x++) {
+        const inside =
+          (x >= 10 && x < 30 && y >= 30 && y < 50) ||
+          (x >= 65 && x < 82 && y >= 32 && y < 48);
+        const i = (y * 100 + x) * 4;
+        data[i] = data[i + 1] = data[i + 2] = inside ? 255 : 0;
+        data[i + 3] = 255;
+      }
+    }
+    const { service } = buildHarness(
+      {},
+      { maskPng: encodePng({ width: 100, height: 80, data } as RgbaImage) },
+    );
+
+    const outcome = await service.enrichCandidate({
+      candidateId: 'cand-pair',
+      jobId: 'job-pair',
+      scopeKey: 'german-cars',
+      intent: { ...INTENT, intruderPartIdentity: 'headlights-pair' },
+    });
+
+    const hotspot = outcome.draftSetPatch['draft.mechanicPayload.hotspot'] as {
+      polygon: { x: number; y: number }[];
+      secondaryPolygon?: { x: number; y: number }[];
+    };
+    expect(hotspot.secondaryPolygon).toBeDefined();
+    const xs = (p: { x: number }[]) => p.map((point) => point.x);
+    expect(Math.max(...xs(hotspot.polygon))).toBeLessThan(0.35);
+    expect(Math.min(...xs(hotspot.secondaryPolygon!))).toBeGreaterThan(0.6);
+  });
+
   it('runs full cloud pipeline (discover -> segment -> polygon -> edit -> pixel-lock -> QA) and produces a canonical V2 payload with 0 issues', async () => {
     const { service, editing } = buildHarness();
 

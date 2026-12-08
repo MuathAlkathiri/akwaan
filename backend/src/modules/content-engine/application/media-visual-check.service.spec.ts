@@ -715,6 +715,7 @@ describe('MediaVisualCheckService', () => {
       onlyLightingChanged: false,
       addedLogoOrText: false,
       damageOutsidePart: false,
+      visiblePatchOrSeam: false,
       reason: 'The grille has a new hexagonal mesh.',
     };
 
@@ -742,6 +743,7 @@ describe('MediaVisualCheckService', () => {
       ['only lighting changed', { onlyLightingChanged: true }, 'only the lighting changed'],
       ['the shape did not change', { partShapeChanged: false }, 'part shape not changed'],
       ['the area around was damaged', { damageOutsidePart: true }, 'damage around the part'],
+      ['a patch or seam shows', { visiblePatchOrSeam: true }, 'visible patch or seam on the part'],
     ])('rejects when %s', async (_label, patch, issue) => {
       const { service } = build({ reply: { ...goodReply, ...patch } });
       const result = await service.checkOddPieceEdit(editInput);

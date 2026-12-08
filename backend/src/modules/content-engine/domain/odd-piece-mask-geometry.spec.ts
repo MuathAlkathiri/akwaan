@@ -110,6 +110,31 @@ describe('odd-piece-mask-geometry', () => {
       );
     });
 
+    it('returns the second instance of a paired part as a second answer area', () => {
+      const mask = createBlankMask(100, 100);
+      fillRect(mask, 10, 40, 30, 60); // left lamp (largest)
+      fillRect(mask, 70, 42, 88, 58); // right lamp
+      const result = extractNormalizedPolygonFromMask(mask);
+      expect(result.ok).toBe(true);
+      if (!result.ok) return;
+      expect(pointInNormalizedPolygon({ x: 0.2, y: 0.5 }, result.polygon)).toBe(true);
+      expect(result.secondaryPolygon).toBeDefined();
+      expect(validateNormalizedPolygon(result.secondaryPolygon)).toEqual([]);
+      expect(
+        pointInNormalizedPolygon({ x: 0.79, y: 0.5 }, result.secondaryPolygon!),
+      ).toBe(true);
+    });
+
+    it('ignores a second blob too small to be the other instance', () => {
+      const mask = createBlankMask(100, 100);
+      fillRect(mask, 10, 40, 30, 60);
+      fillRect(mask, 80, 80, 84, 84);
+      const result = extractNormalizedPolygonFromMask(mask);
+      expect(result.ok).toBe(true);
+      if (!result.ok) return;
+      expect(result.secondaryPolygon).toBeUndefined();
+    });
+
     it('preserves concave L-shape geometry and passes validateNormalizedPolygon', () => {
       const mask = createBlankMask(100, 100);
       // Vertical bar: x in [20..35), y in [20..70)

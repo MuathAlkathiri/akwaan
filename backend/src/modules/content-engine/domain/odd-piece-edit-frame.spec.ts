@@ -6,6 +6,7 @@ import {
   nearestFalAspectRatio,
   planOddPieceEditCrop,
   sanitizeNormalizedBoxes,
+  restoreBadgesSoftly,
 } from './odd-piece-edit-frame';
 import type { BinaryMask2D } from './odd-piece-mask-geometry';
 
@@ -155,5 +156,42 @@ describe('isRetryableProviderFailure', () => {
       ),
     ).toBe(false);
     expect(isRetryableProviderFailure('MASK_AREA_TOO_LARGE', '')).toBe(false);
+  });
+});
+
+describe('restoreBadgesSoftly', () => {
+  const solid = (v: number) => {
+    const data = new Uint8Array(100 * 100 * 4);
+    for (let i = 0; i < data.length; i += 4) {
+      data[i] = v;
+      data[i + 1] = v;
+      data[i + 2] = v;
+      data[i + 3] = 255;
+    }
+    return { width: 100, height: 100, data };
+  };
+  const at = (img: { data: Uint8Array }, x: number, y: number) =>
+    img.data[(y * 100 + x) * 4];
+  const box = { x: 0.4, y: 0.4, width: 0.2, height: 0.2 };
+
+  it('brings the original badge back in the middle and leaves the edit outside', () => {
+    const out = restoreBadgesSoftly(solid(200), solid(20), [box]);
+    expect(at(out, 50, 50)).toBe(200);
+    expect(at(out, 20, 20)).toBe(20);
+  });
+
+  it('fades at the edge instead of a hard rectangle', () => {
+    const out = restoreBadgesSoftly(solid(200), solid(20), [box]);
+    // Box corner: outside the oval, so the edit stays.
+    expect(at(out, 40, 40)).toBe(20);
+    // Just past the oval's edge on the axis: a blend, not either image.
+    const edge = at(out, 60, 50);
+    expect(edge).toBeGreaterThan(20);
+    expect(edge).toBeLessThan(200);
+  });
+
+  it('returns the edit untouched with no badges', () => {
+    const edited = solid(20);
+    expect(restoreBadgesSoftly(solid(200), edited, [])).toBe(edited);
   });
 });
