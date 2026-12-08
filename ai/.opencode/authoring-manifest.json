@@ -192,7 +192,7 @@
     "music": {
       "profile": "ai/.opencode/skills/worlds/music/WORLD.md",
       "scopes": [
-        "arabic-music",
+        "egyptian-music",
         "gulf-music",
         "international-music",
         "saudi-music"
@@ -501,11 +501,11 @@
       "knowledgePath": "ai/.opencode/skills/worlds/movies/scopes/movies-mix/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/movies/scopes/movies-mix/EXEMPLARS.md"
     },
-    "music/arabic-music": {
+    "music/egyptian-music": {
       "world": "music",
-      "scopePath": "ai/.opencode/skills/worlds/music/scopes/arabic-music/SCOPE.md",
-      "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/arabic-music/KNOWLEDGE.md",
-      "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/arabic-music/EXEMPLARS.md"
+      "scopePath": "ai/.opencode/skills/worlds/music/scopes/egyptian-music/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/egyptian-music/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/egyptian-music/EXEMPLARS.md"
     },
     "music/gulf-music": {
       "world": "music",

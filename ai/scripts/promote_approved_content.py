@@ -596,6 +596,7 @@ CANONICAL_WORLD_ALIASES: dict[str, tuple[str, ...]] = {
     "movies": ("movies", "world-1787503885931", "عالم الافلام", "عالم الأفلام"),
     "cars": ("cars", "world-1787503872700", "عالم السيارات"),
     "general-knowledge": ("general-knowledge", "world-1787503939420", "عالم المعلومات"),
+    "music": ("music", "الأغاني", "عالم الأغاني", "عالم الاغاني", "اغاني"),
 }
 
 CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
@@ -618,6 +619,11 @@ CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
     "korean-cars": ("korean-cars", "scope-1794604104363", "سيارات كورية"),
     "sports-cars": ("sports-cars", "scope-1788035732770", "سيارات رياضية"),
     "chinese-cars": ("chinese-cars", "scope-1794604119861", "سيارات صينية"),
+    # Music — canonical slugs reconciled in Production 2026-09-03 (§25.6).
+    "saudi-music": ("saudi-music", "أغاني سعودية", "اغاني سعودية"),
+    "gulf-music": ("gulf-music", "أغاني خليجية", "اغاني خليجية"),
+    "egyptian-music": ("egyptian-music", "أغاني مصرية", "اغاني مصرية"),
+    "international-music": ("international-music", "أغاني أجنبية", "اغاني اجنبية"),
 }
 
 CANONICAL_CHALLENGE_TYPE_ALIASES: dict[str, tuple[str, ...]] = {
