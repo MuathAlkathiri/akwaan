@@ -185,17 +185,19 @@ export function ChallengePreflight({
   return (
     <section
       dir="rtl"
-      // A preflight is a short screen: it is drawn at its own size and only
-      // ever zoomed down to fit, never blown up to fill a large display.
-      data-fit-max-zoom="1"
-      className="mx-auto my-auto flex w-full max-w-[880px] flex-col gap-4 py-2 text-brand-navy"
+      // On a laptop or a television the preflight is one fixed slide, about
+      // 1080×560, that FitStage zooms whole — down on a short laptop window, up
+      // on a television — so it keeps its shape on every screen. It is wide
+      // and short on purpose: a screen is landscape, and a tall column on one
+      // is drawn small with empty sides. A phone keeps its natural flow.
+      className="mx-auto my-auto flex w-full max-w-[1080px] flex-col gap-4 py-2 text-brand-navy md:gap-3 md:py-1"
       data-testid="challenge-preflight"
     >
       {/* The band: the World's picture on one side, the challenge's name and
           who starts on the other. */}
       <header
         data-testid="preflight-band"
-        className="relative min-h-[132px] flex-none overflow-hidden rounded-[22px] border-[3px] border-brand-navy bg-brand-navy text-white shadow-[6px_7px_0_hsl(var(--brand-gold))] sm:h-[150px]"
+        className="relative min-h-[132px] flex-none overflow-hidden rounded-[22px] border-[3px] border-brand-navy bg-brand-navy text-white shadow-[6px_7px_0_hsl(var(--brand-gold))] sm:h-[150px] md:h-[116px] md:min-h-0"
       >
         {bannerUrl && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -209,7 +211,7 @@ export function ChallengePreflight({
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(90deg,hsl(var(--brand-navy))_0%,hsl(var(--brand-navy))_42%,hsl(var(--brand-navy)/0.55)_68%,hsl(var(--brand-navy)/0.1)_100%)]"
         />
-        <div className="relative flex min-h-[132px] flex-col items-end justify-center gap-2.5 px-5 py-4 text-end sm:absolute sm:inset-0 sm:px-8 sm:py-0">
+        <div className="relative flex min-h-[132px] flex-col items-end justify-center gap-2.5 px-5 py-4 text-end sm:absolute sm:inset-0 sm:px-8 sm:py-0 md:min-h-0 md:gap-2">
           <h1 className="font-display text-display font-black leading-tight">
             {preflight.challengeName}
           </h1>
