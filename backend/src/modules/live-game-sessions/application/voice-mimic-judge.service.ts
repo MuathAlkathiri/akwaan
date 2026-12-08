@@ -52,7 +52,20 @@ const DEFAULT_OPENROUTER_MODELS = [
   'google/gemini-3.8-flash',
   '~google/gemini-flash-latest',
 ];
-const DEFAULT_GEMINI_MODEL = 'gemini-flash-latest';
+/**
+ * Direct Gemini API, tried before OpenRouter: it is billed on its own Google
+ * account, so content generation spending the OpenRouter balance can never
+ * silence the game's judge (2026-12-07: every take failed with HTTP 402 once
+ * the shared balance fell under OpenRouter's audio minimum). Same model the
+ * scoring was calibrated on, then the rolling alias as a fallback.
+ */
+const DEFAULT_GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-flash-latest'];
+/**
+ * Gemini counts thinking against the output limit and returns empty text when
+ * thinking uses it all; 3.8 Flash thinks at "medium" by default. Room for the
+ * thinking the calibration ran with, plus the short JSON verdict.
+ */
+const GEMINI_MAX_OUTPUT_TOKENS = 2048;
 
 /** A take with less real voice than this is not an attempt. */
 export const VOICE_MIMIC_MIN_VOICED_MS = 500;
@@ -510,6 +523,24 @@ export class VoiceMimicJudgeService {
     const configured = this.config
       .get<string>('VOICE_MIMIC_JUDGE_MODEL')
       ?.trim();
+    const configuredGemini = this.config
+      .get<string>('VOICE_MIMIC_GEMINI_MODEL')
+      ?.trim();
+    if (geminiKey) {
+      const models = configuredGemini
+        ? [
+            configuredGemini,
+            ...DEFAULT_GEMINI_MODELS.filter((m) => m !== configuredGemini),
+          ]
+        : DEFAULT_GEMINI_MODELS;
+      for (const model of models) {
+        providers.push({
+          name: `gemini:${model}`,
+          ask: (prompt, clips) =>
+            this.askGemini(geminiKey, model, prompt, clips),
+        });
+      }
+    }
     if (openRouterKey) {
       const models = configured
         ? [
@@ -524,15 +555,6 @@ export class VoiceMimicJudgeService {
             this.askOpenRouter(openRouterKey, model, prompt, clips),
         });
       }
-    }
-    if (geminiKey) {
-      const model = configured?.startsWith('google/')
-        ? configured.replace(/^google\//, '')
-        : DEFAULT_GEMINI_MODEL;
-      providers.push({
-        name: `gemini:${model}`,
-        ask: (prompt, clips) => this.askGemini(geminiKey, model, prompt, clips),
-      });
     }
     return providers;
   }
@@ -612,7 +634,7 @@ export class VoiceMimicJudgeService {
         contents: [{ role: 'user', parts }],
         generationConfig: {
           temperature: 0,
-          maxOutputTokens: 600,
+          maxOutputTokens: GEMINI_MAX_OUTPUT_TOKENS,
           responseMimeType: 'application/json',
         },
       },
