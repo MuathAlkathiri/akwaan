@@ -619,11 +619,16 @@ CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
     "korean-cars": ("korean-cars", "scope-1794604104363", "سيارات كورية"),
     "sports-cars": ("sports-cars", "scope-1788035732770", "سيارات رياضية"),
     "chinese-cars": ("chinese-cars", "scope-1794604119861", "سيارات صينية"),
-    # Music — canonical slugs reconciled in Production 2026-09-03 (§25.6).
+    # Music — canonical slugs reconciled in Production 2026-09-03 (§25.6),
+    # plus expansion scopes (levantine, iraqi, sheilat, maghreb).
     "saudi-music": ("saudi-music", "أغاني سعودية", "اغاني سعودية"),
     "gulf-music": ("gulf-music", "أغاني خليجية", "اغاني خليجية"),
     "egyptian-music": ("egyptian-music", "أغاني مصرية", "اغاني مصرية"),
     "international-music": ("international-music", "أغاني أجنبية", "اغاني اجنبية"),
+    "levantine-music": ("levantine-music", "أغاني شامية", "اغاني شامية"),
+    "iraqi-music": ("iraqi-music", "أغاني عراقية", "اغاني عراقية"),
+    "sheilat": ("sheilat", "شيلات", "الشيلات"),
+    "maghreb-music": ("maghreb-music", "أغاني مغاربية", "اغاني مغاربية"),
 }
 
 CANONICAL_CHALLENGE_TYPE_ALIASES: dict[str, tuple[str, ...]] = {

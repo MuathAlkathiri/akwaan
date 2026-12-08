@@ -77,6 +77,10 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
     'أغاني أجنبية',
     'اغاني اجنبية',
   ],
+  'levantine-music': ['levantine-music', 'أغاني شامية', 'اغاني شامية'],
+  'iraqi-music': ['iraqi-music', 'أغاني عراقية', 'اغاني عراقية'],
+  sheilat: ['sheilat', 'شيلات', 'الشيلات'],
+  'maghreb-music': ['maghreb-music', 'أغاني مغاربية', 'اغاني مغاربية'],
   'wordplay-letters': [
     'wordplay-letters',
     'تلاعب بالكلمات',

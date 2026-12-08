@@ -195,7 +195,11 @@
         "egyptian-music",
         "gulf-music",
         "international-music",
-        "saudi-music"
+        "iraqi-music",
+        "levantine-music",
+        "maghreb-music",
+        "saudi-music",
+        "sheilat"
       ]
     },
     "puzzles": {
@@ -519,11 +523,35 @@
       "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/international-music/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/international-music/EXEMPLARS.md"
     },
+    "music/iraqi-music": {
+      "world": "music",
+      "scopePath": "ai/.opencode/skills/worlds/music/scopes/iraqi-music/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/iraqi-music/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/iraqi-music/EXEMPLARS.md"
+    },
+    "music/levantine-music": {
+      "world": "music",
+      "scopePath": "ai/.opencode/skills/worlds/music/scopes/levantine-music/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/levantine-music/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/levantine-music/EXEMPLARS.md"
+    },
+    "music/maghreb-music": {
+      "world": "music",
+      "scopePath": "ai/.opencode/skills/worlds/music/scopes/maghreb-music/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/maghreb-music/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/maghreb-music/EXEMPLARS.md"
+    },
     "music/saudi-music": {
       "world": "music",
       "scopePath": "ai/.opencode/skills/worlds/music/scopes/saudi-music/SCOPE.md",
       "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/saudi-music/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/saudi-music/EXEMPLARS.md"
+    },
+    "music/sheilat": {
+      "world": "music",
+      "scopePath": "ai/.opencode/skills/worlds/music/scopes/sheilat/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/sheilat/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/sheilat/EXEMPLARS.md"
     },
     "puzzles/observation-illusions": {
       "world": "puzzles",
