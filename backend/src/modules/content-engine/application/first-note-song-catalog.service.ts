@@ -67,7 +67,8 @@ export class FirstNoteSongCatalogService {
     private readonly store: Pick<
       ItunesSongPreviewDiscoveryProvider,
       'listArtistSongs'
-    >,
+    > &
+      Partial<Pick<ItunesSongPreviewDiscoveryProvider, 'arabicNames'>>,
     options: FirstNoteSongCatalogOptions = {},
   ) {
     this.spacingMs = options.spacingMs ?? 3_200;
@@ -147,6 +148,24 @@ export class FirstNoteSongCatalogService {
       }
     }
     return songs.length ? { songs } : null;
+  }
+
+  /**
+   * The Arabic title and album Apple Music shows for a chosen track. Best
+   * effort: empty when the page cannot be read.
+   */
+  async arabicNames(
+    trackId: number,
+  ): Promise<{ title?: string; album?: string }> {
+    if (!this.store.arabicNames) return {};
+    try {
+      return await this.store.arabicNames(trackId);
+    } catch (error) {
+      this.logger.warn(
+        `song catalog: Arabic names of ${trackId} unavailable (${error instanceof Error ? error.message : String(error)})`,
+      );
+      return {};
+    }
   }
 
   /**

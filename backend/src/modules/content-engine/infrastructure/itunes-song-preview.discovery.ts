@@ -11,6 +11,7 @@ export const ITUNES_PREVIEW_LICENCE_NOTE =
   'Apple iTunes 30-second preview — promotional; rights advisory, not cleared (D-012)';
 
 const SEARCH_URL = 'https://itunes.apple.com/search';
+const SONG_PAGE_URL = 'https://music.apple.com';
 const PREVIEW_URL_PATTERN =
   /^https:\/\/audio-ssl\.itunes\.apple\.com\/itunes-assets\/[A-Za-z0-9._~%/+-]+\.(m4a|aac|mp3)$/i;
 const DEFAULT_USER_AGENT =
@@ -215,6 +216,50 @@ export class ItunesSongPreviewDiscoveryProvider {
       if (songs.length >= limit) break;
     }
     return songs;
+  }
+
+  /**
+   * The Arabic title and album Apple Music shows for a track. The Search API
+   * gives Arabic songs in Latin letters whatever the language asked, and a
+   * model writing them back in Arabic guesses («Awajeh Al Maana» came back
+   * «عواجة المعنى» for «اوجه المعني»). The song page carries the real names
+   * in its structured data. Empty when the page cannot be read.
+   */
+  async arabicNames(
+    trackId: number,
+    country = 'sa',
+  ): Promise<{ title?: string; album?: string }> {
+    const url = `${SONG_PAGE_URL}/${country}/song/${trackId}?l=ar`;
+    const response = await this.request(url, SEARCH_TIMEOUT_MS);
+    if (!response.ok) {
+      throw new Error(`Apple Music song page HTTP ${response.status}`);
+    }
+    const html = await response.text();
+    const match =
+      /<script[^>]*id=["']?schema:song["']?[^>]*>([\s\S]*?)<\/script>/i.exec(
+        html,
+      ) ??
+      /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i.exec(
+        html,
+      );
+    if (!match) return {};
+    let data: Record<string, unknown>;
+    try {
+      data = JSON.parse(match[1]) as Record<string, unknown>;
+    } catch {
+      return {};
+    }
+    const recording = (data.audio ?? data) as {
+      name?: unknown;
+      inAlbum?: { name?: unknown };
+    };
+    const clean = (value: unknown): string | undefined =>
+      typeof value === 'string'
+        ? value.replace(/[\u200e\u200f\u202a-\u202e]/g, '').trim() || undefined
+        : undefined;
+    const title = clean(recording.name);
+    const album = clean(recording.inAlbum?.name);
+    return { ...(title ? { title } : {}), ...(album ? { album } : {}) };
   }
 
   async fetchPreviewBytes(url: string): Promise<Buffer> {

@@ -2557,6 +2557,9 @@ export class CandidateGeneratorService {
           providerDiagnostics,
           providerUsage,
         });
+    if (songCatalog && this.songCatalogs) {
+      await this.withArabicSongNames(parsed, this.songCatalogs);
+    }
     if (input.context.mechanicKey === MARHALA_SLUG) {
       const quotas =
         resolvedDifficulty === 'mixed'
@@ -3439,6 +3442,63 @@ export class CandidateGeneratorService {
         audioIntent,
       },
     };
+  }
+  /**
+   * من أول نغمة from the catalog: the store's Arabic names replace what the
+   * model wrote back from Latin letters. The title leads the accepted
+   * answers; an album clue names the album as Apple Music writes it, and a
+   * single (album named as the song) falls back to the artist.
+   */
+  private async withArabicSongNames(
+    parsed: ParsedCandidate[],
+    catalogs: FirstNoteSongCatalogService,
+  ): Promise<void> {
+    for (const candidate of parsed) {
+      const intent = candidate.authoring?.audioIntent;
+      const track = intent?.songTrack;
+      if (!intent || !track) continue;
+      const names = await catalogs.arabicNames(track.trackId);
+      const arabic = (value: string | undefined) =>
+        value && /[\u0600-\u06FF]/.test(value) ? value : undefined;
+      const title = arabic(names.title);
+      const album = arabic(names.album);
+      const answerPayload = candidate.draft.answerPayload as {
+        acceptedAnswers?: string[];
+      };
+      if (title && answerPayload.acceptedAnswers) {
+        const key = normalizeAnswer(title);
+        const rest = answerPayload.acceptedAnswers.filter(
+          (answer) => normalizeAnswer(answer) !== key,
+        );
+        answerPayload.acceptedAnswers = [title, ...rest].slice(
+          0,
+          COMBO_MAX_ACCEPTED_ANSWERS,
+        );
+        intent.subjectAr = `${title} - ${(intent.subjectAr ?? '').split(' - ').slice(1).join(' - ') || track.artistName}`;
+      }
+      const mechanicPayload = candidate.draft.mechanicPayload as
+        | {
+            contextualClue?: { ar?: string };
+            clueLabel?: { ar?: string };
+          }
+        | undefined;
+      if (mechanicPayload?.clueLabel?.ar === FIRST_NOTE_CLUE_LABELS.album) {
+        const artistAr = (intent.subjectAr ?? '')
+          .split(' - ')
+          .slice(1)
+          .join(' - ');
+        const isSingle =
+          album &&
+          (/-\s*(single|ep)\s*$/i.test(album) ||
+            (title && normalizeAnswer(album) === normalizeAnswer(title)));
+        if (album && !isSingle) {
+          mechanicPayload.contextualClue = { ar: album };
+        } else if (artistAr) {
+          mechanicPayload.contextualClue = { ar: artistAr };
+          mechanicPayload.clueLabel = { ar: FIRST_NOTE_CLUE_LABELS.artist };
+        }
+      }
+    }
   }
   private parseOddPiece(item: unknown): ParsedCandidate {
     const value = item as Record<string, unknown>;

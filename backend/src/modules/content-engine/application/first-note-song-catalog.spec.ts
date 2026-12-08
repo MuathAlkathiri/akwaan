@@ -9,6 +9,8 @@ import {
   withoutClueLabel,
 } from './candidate-generator.service';
 import { DeterministicScreenService } from './deterministic-screen.service';
+import { interpretVocalStart } from './media-audio-check.service';
+import { ItunesSongPreviewDiscoveryProvider } from '../infrastructure/itunes-song-preview.discovery';
 import {
   FirstNoteSongCatalogService,
   formatFirstNoteSongCatalog,
@@ -354,7 +356,10 @@ describe('من أول نغمة picked from the catalog', () => {
 });
 
 describe('من أول نغمة clip from the chosen track', () => {
-  const build = (searchResults: unknown[] = []) => {
+  const build = (
+    searchResults: unknown[] = [],
+    vocals?: { status: string; startSeconds?: number },
+  ) => {
     const previewMp3 = Buffer.alloc(600_000, 1);
     const trimmer = {
       isAvailable: () => true,
@@ -387,12 +392,15 @@ describe('من أول نغمة clip from the chosen track', () => {
       undefined,
       undefined,
       undefined,
-      { isAvailable: () => false } as never,
+      {
+        isAvailable: () => Boolean(vocals),
+        locateVocalStart: jest.fn(async () => vocals),
+      } as never,
       { ingestBytes } as never,
       songPreviews as never,
       trimmer as never,
     );
-    return { service, songPreviews };
+    return { service, songPreviews, trimmer, previewMp3 };
   };
   const slot = (): CandidateMediaSlot => ({
     slotKey: 'song-audio',
@@ -444,5 +452,160 @@ describe('من أول نغمة clip from the chosen track', () => {
     expect(
       (outcome.set.mediaPlan as CandidateMediaSlot[])[0].failureReason,
     ).toBe('AUDIO_NOT_FOUND');
+  });
+
+  it('starts the clip a second before the voice comes in', async () => {
+    const { service, trimmer, previewMp3 } = build([], {
+      status: 'located',
+      startSeconds: 9.5,
+    });
+    const outcome = await service.enrich({
+      mechanicKey: 'first-note',
+      scopeKey: 'saudi-music',
+      authoring: parse([picked()])[0].authoring,
+      mediaPlan: [slot()],
+    });
+    expect(trimmer.cutMp3).toHaveBeenCalledWith(previewMp3, {
+      startSeconds: 8,
+      durationSeconds: 15,
+    });
+    expect(
+      (outcome.set.mediaPlan as CandidateMediaSlot[])[0].provenance
+        ?.licenceNote,
+    ).toMatch(/from 8s, 15s/);
+  });
+
+  it('keeps the whole window inside the preview when the voice comes late', async () => {
+    const { service, trimmer, previewMp3 } = build([], {
+      status: 'located',
+      startSeconds: 24,
+    });
+    await service.enrich({
+      mechanicKey: 'first-note',
+      scopeKey: 'saudi-music',
+      authoring: parse([picked()])[0].authoring,
+      mediaPlan: [slot()],
+    });
+    expect(trimmer.cutMp3).toHaveBeenCalledWith(previewMp3, {
+      startSeconds: 15,
+      durationSeconds: 15,
+    });
+  });
+
+  it('attaches no clip when the preview holds no singing', async () => {
+    const { service, trimmer } = build([], { status: 'silent' });
+    const outcome = await service.enrich({
+      mechanicKey: 'first-note',
+      scopeKey: 'saudi-music',
+      authoring: parse([picked()])[0].authoring,
+      mediaPlan: [slot()],
+    });
+    expect(trimmer.cutMp3).not.toHaveBeenCalled();
+    expect(
+      (outcome.set.mediaPlan as CandidateMediaSlot[])[0].failureReason,
+    ).toBe('SONG_NO_VOCALS');
+  });
+});
+
+describe('من أول نغمة Arabic names from Apple Music', () => {
+  const withNames = async (
+    item: Record<string, unknown>,
+    names: { title?: string; album?: string },
+  ) => {
+    const [candidate] = parse([item]);
+    const catalogs = { arabicNames: jest.fn(async () => names) };
+    await (
+      generator() as unknown as {
+        withArabicSongNames: (
+          parsed: unknown[],
+          catalogs: unknown,
+        ) => Promise<void>;
+      }
+    ).withArabicSongNames([candidate], catalogs);
+    return candidate;
+  };
+
+  it('puts the store title first and names the album as Apple writes it', async () => {
+    const candidate = await withNames(
+      picked({
+        songId: 'S02',
+        songTitleAr: 'مقادير',
+        acceptedAnswers: ['مقادير'],
+        clueKind: 'album',
+        contextualClue: 'الأعظم',
+      }),
+      { title: 'مقادير', album: 'أعظم الأغاني' },
+    );
+    expect(
+      (candidate.draft.answerPayload as { acceptedAnswers: string[] })
+        .acceptedAnswers[0],
+    ).toBe('مقادير');
+    expect(candidate.draft.mechanicPayload).toEqual(
+      expect.objectContaining({
+        contextualClue: { ar: 'أعظم الأغاني' },
+        clueLabel: { ar: 'الألبوم' },
+      }),
+    );
+  });
+
+  it('names the artist, not the album, for a single', async () => {
+    const candidate = await withNames(
+      picked({ songId: 'S02', clueKind: 'album', contextualClue: 'مقادير' }),
+      { title: 'مقادير', album: 'مقادير - Single' },
+    );
+    expect(candidate.draft.mechanicPayload).toEqual(
+      expect.objectContaining({ clueLabel: { ar: 'الفنان' } }),
+    );
+  });
+
+  it('falls back to the artist when the album cannot be read', async () => {
+    const candidate = await withNames(
+      picked({ songId: 'S02', clueKind: 'album', contextualClue: 'عواجة' }),
+      {},
+    );
+    expect(candidate.draft.mechanicPayload).toEqual(
+      expect.objectContaining({
+        contextualClue: { ar: 'طلال مداح' },
+        clueLabel: { ar: 'الفنان' },
+      }),
+    );
+  });
+});
+
+describe('من أول نغمة vocal start and song page', () => {
+  it('reads where the voice comes in, or that there is none', () => {
+    expect(
+      interpretVocalStart('{"vocals":true,"firstVocalSeconds":7.5}', 30),
+    ).toEqual({ status: 'located', startSeconds: 7.5 });
+    expect(interpretVocalStart('{"vocals":false}', 30).status).toBe('silent');
+    expect(
+      interpretVocalStart('{"vocals":true,"firstVocalSeconds":45}', 30).status,
+    ).toBe('unchecked');
+    expect(interpretVocalStart('not json', 30).status).toBe('unchecked');
+  });
+
+  it('reads the Arabic title and album from the Apple Music song page', async () => {
+    const html = `<html><script id=schema:song type="application/ld+json">${JSON.stringify(
+      {
+        '@type': 'MusicComposition',
+        name: 'لا حول',
+        audio: {
+          '@type': 'MusicRecording',
+          name: '\u200fلا حول',
+          inAlbum: { '@type': 'MusicAlbum', name: 'اوجه المعني' },
+        },
+      },
+    )}</script></html>`;
+    const fetchImpl = jest.fn(
+      async () => new Response(html, { status: 200 }),
+    ) as unknown as typeof fetch;
+    const provider = new ItunesSongPreviewDiscoveryProvider({ fetchImpl });
+    expect(await provider.arabicNames(1792509922)).toEqual({
+      title: 'لا حول',
+      album: 'اوجه المعني',
+    });
+    expect((fetchImpl as jest.Mock).mock.calls[0][0]).toBe(
+      'https://music.apple.com/sa/song/1792509922?l=ar',
+    );
   });
 });

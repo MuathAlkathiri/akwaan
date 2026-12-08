@@ -60,6 +60,43 @@ export interface SongPartLocateResult {
   reason?: string;
 }
 
+export interface VocalStartInput extends ListenInput {
+  songTitle: string;
+  artist: string;
+  previewSeconds: number;
+}
+
+export interface VocalStartResult {
+  /** `silent`: no voice is sung anywhere in the clip. */
+  status: 'located' | 'silent' | 'unchecked';
+  /** Seconds from the clip's start to the first sung word. */
+  startSeconds?: number;
+  heard?: string;
+}
+
+/**
+ * Reads where the singing begins. Unreadable is "unchecked"; a clip the
+ * listener says holds no voice at all is "silent".
+ */
+export function interpretVocalStart(
+  raw: string,
+  previewSeconds: number,
+): VocalStartResult {
+  const parsed = parseJsonObject(raw);
+  if (!parsed || typeof parsed.vocals !== 'boolean') {
+    return { status: 'unchecked' };
+  }
+  const heard =
+    typeof parsed.heard === 'string' ? parsed.heard.trim().slice(0, 200) : '';
+  const notes = heard ? { heard } : {};
+  if (!parsed.vocals) return { status: 'silent', ...notes };
+  const start = Number(parsed.firstVocalSeconds);
+  if (!Number.isFinite(start) || start < 0 || start >= previewSeconds) {
+    return { status: 'unchecked', ...notes };
+  }
+  return { status: 'located', startSeconds: start, ...notes };
+}
+
 /** A sung part shorter than this is not worth imitating; longer is a verse. */
 export const SONG_PART_MIN_SECONDS = 3;
 export const SONG_PART_MAX_SECONDS = 8;
@@ -227,6 +264,29 @@ export class MediaAudioCheckService {
     const text = await this.listen(input, this.buildSongPrompt(input));
     if (!text) return { status: 'unchecked' };
     return interpretSongPart(text, input.previewSeconds);
+  }
+
+  /**
+   * من أول نغمة: where the voice comes in. A store preview often opens on a
+   * long instrumental intro, and fifteen seconds of it is music with no song
+   * to name (owner, 2026-12-08).
+   */
+  async locateVocalStart(input: VocalStartInput): Promise<VocalStartResult> {
+    if (!this.isAvailable()) return { status: 'unchecked' };
+    const text = await this.listen(input, this.buildVocalStartPrompt(input));
+    if (!text) return { status: 'unchecked' };
+    return interpretVocalStart(text, input.previewSeconds);
+  }
+
+  private buildVocalStartPrompt(input: VocalStartInput): string {
+    return [
+      'You are preparing a clip for an Arabic party game where players name a song from its first seconds.',
+      `The attached clip is a ${Math.round(input.previewSeconds)}-second store preview of "${input.songTitle}" by ${input.artist}.`,
+      'LISTEN and answer: is a human voice SINGING anywhere in this clip (not only instruments, not humming in the background)? If so, at what second does the first sung word begin?',
+      `firstVocalSeconds is measured from 0 to ${Math.round(input.previewSeconds)}, to the nearest half second.`,
+      'Reply with JSON ONLY (no markdown, no extra text):',
+      '{"heard":"brief description of the clip","vocals":false,"firstVocalSeconds":0}',
+    ].join('\n');
   }
 
   /**
