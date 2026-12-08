@@ -2,6 +2,25 @@ import { ConfigService } from '@nestjs/config';
 import { createHash } from 'crypto';
 import type { ResolvedAuthoringContext } from '../application/authoring-context.service';
 
+/**
+ * Thinking tokens come out of the same output budget as the answer, and a
+ * reasoning model spends roughly the same amount whether it writes three
+ * questions or ten. Without a fixed reserve a small batch has no room left
+ * for its JSON (finish_reason=length) after the model has thought.
+ */
+export const GENERATION_REASONING_RESERVE_TOKENS = 4_000;
+
+export function generationMaxOutputTokens(
+  targetCount: number,
+  outputTokensPerCandidate: number,
+  reasoningEffort: string | null | undefined,
+): number {
+  return (
+    targetCount * outputTokensPerCandidate +
+    (reasoningEffort ? GENERATION_REASONING_RESERVE_TOKENS : 0)
+  );
+}
+
 export const GENERATION_SPEC_VERSION = 'generation-spec-v1' as const;
 
 // 40 since 2026-11-28 (owner): one request should fill a review grid.
@@ -592,7 +611,11 @@ export const buildGenerationSpecification = (input: {
     omitTemperature,
     reasoningEffort,
     outputTokensPerCandidate,
-    maxOutputTokens: targetCount * outputTokensPerCandidate,
+    maxOutputTokens: generationMaxOutputTokens(
+      targetCount,
+      outputTokensPerCandidate,
+      reasoningEffort,
+    ),
     ...(batchIntentId ? { batchIntentId } : {}),
     ...(familyKeys ? { familyKeys } : {}),
   });
@@ -709,7 +732,14 @@ export const isGenerationSpecificationComplete = (
   }
   if (
     typeof spec.maxOutputTokens !== 'number' ||
-    spec.maxOutputTokens !== spec.targetCount * spec.outputTokensPerCandidate
+    (spec.maxOutputTokens !==
+      generationMaxOutputTokens(
+        spec.targetCount,
+        spec.outputTokensPerCandidate,
+        spec.reasoningEffort,
+      ) &&
+      // Specs frozen before the thinking reserve existed.
+      spec.maxOutputTokens !== spec.targetCount * spec.outputTokensPerCandidate)
   ) {
     return false;
   }

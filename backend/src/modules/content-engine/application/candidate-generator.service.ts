@@ -31,6 +31,7 @@ import {
   resolveReasoningEffort,
   resolveRequestedDifficulty,
   resolveRyoMixedDifficultyTargets,
+  generationMaxOutputTokens,
   GeneratorAnswerMode,
   generatorAnswerModeFor,
   promptVersionFor,
@@ -2091,7 +2092,12 @@ export class CandidateGeneratorService {
     const perCandidateTokens =
       spec?.outputTokensPerCandidate ?? this.outputTokensPerCandidate();
     const outputTokenBudget =
-      spec?.maxOutputTokens ?? count * perCandidateTokens;
+      spec?.maxOutputTokens ??
+      generationMaxOutputTokens(
+        count,
+        perCandidateTokens,
+        resolveReasoningEffort(this.config),
+      );
     const reservationId = `${input.jobId}:generation:${input.attempt}`;
     const providerName =
       spec?.provider ??
