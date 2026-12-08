@@ -26,7 +26,10 @@ import {
   MediaLibraryService,
 } from './media-library.service';
 import { MediaVisualCheckService } from './media-visual-check.service';
-import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
+import {
+  cropDonorPart,
+  OddPieceMediaEnrichmentService,
+} from './odd-piece-media-enrichment.service';
 
 const makeSolidPng = (
   width: number,
@@ -1936,7 +1939,9 @@ describe('OddPieceMediaEnrichmentService', () => {
     it('uses a matching library photo before Commons, reads bytes from storage directly, and records library provenance', async () => {
       const libEntry = makeLibraryEntry('lib1');
       const library = {
-        findVehiclePhotos: jest.fn(async () => [libEntry]),
+        findVehiclePhotos: jest.fn(async (q: { targetVehicleIdentity: string }) =>
+          q.targetVehicleIdentity === INTENT.targetVehicleIdentity ? [libEntry] : [],
+        ),
       };
       const readStoredBytes = jest.fn(async () => ({
         bytes: originalPng,
@@ -2046,7 +2051,9 @@ describe('OddPieceMediaEnrichmentService', () => {
       const libA = makeLibraryEntry('liba');
       const libB = makeLibraryEntry('libb');
       const library = {
-        findVehiclePhotos: jest.fn(async () => [libA, libB]),
+        findVehiclePhotos: jest.fn(async (q: { targetVehicleIdentity: string }) =>
+          q.targetVehicleIdentity === INTENT.targetVehicleIdentity ? [libA, libB] : [],
+        ),
       };
       const checkOddPieceOriginal = jest
         .fn()
@@ -2121,6 +2128,178 @@ describe('OddPieceMediaEnrichmentService', () => {
         status: 'failed',
         failureReason: 'ODD_PIECE_NO_MATCHING_PHOTO',
       });
+    });
+  });
+
+  describe('donor part reference', () => {
+    const makeStripedPng = (width: number, height: number): Buffer => {
+      const data = new Uint8Array(width * height * 4);
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const v = x % 4 < 2 ? 20 : 235;
+          const idx = (y * width + x) * 4;
+          data[idx] = v;
+          data[idx + 1] = v;
+          data[idx + 2] = v;
+          data[idx + 3] = 255;
+        }
+      }
+      return encodePng({ width, height, data } as RgbaImage);
+    };
+    const donorPng = makeStripedPng(200, 160);
+    const PART_BOX = { x: 0.25, y: 0.25, width: 0.5, height: 0.5 };
+    const BADGE_BOX = { x: 0.45, y: 0.45, width: 0.1, height: 0.1 };
+    const donorEntry = (): MediaLibraryEntryView => ({
+      id: 'donor1',
+      name: 'vehicle-photo:donor1000000000000',
+      nameAr: null,
+      aliases: [],
+      kind: 'vehicle-photo',
+      asset: {
+        url: '/uploads/world-content/content-items/engine-donor1.png',
+        mimetype: 'image/png',
+        width: 200,
+        height: 160,
+        sha256: 'd'.repeat(64),
+      },
+      vehicle: {
+        make: 'Mercedes-AMG',
+        model: 'C63',
+        generation: 'W205',
+        yearFrom: 2019,
+        yearTo: 2021,
+        identityKey: INTENT.intruderVehicleIdentity,
+        view: 'exterior-front',
+        visibleParts: ['front-grille'],
+        tagStatus: 'tagged',
+        tagReason: 'Front of a C63.',
+        taggedBy: 'vision',
+        taggedAt: '2026-12-08T00:00:00.000Z',
+      },
+      createdByEmail: 'owner@akwaan.test',
+      createdAt: '2026-12-08T00:00:00.000Z',
+    });
+    const donorHarness = (donorCheck: MediaVisualCheck) => {
+      const library = {
+        findVehiclePhotos: jest.fn(async (q: { targetVehicleIdentity: string }) =>
+          q.targetVehicleIdentity === INTENT.intruderVehicleIdentity
+            ? [donorEntry()]
+            : [],
+        ),
+      };
+      const readStoredBytes = jest.fn(async (url: string) => ({
+        bytes: url.includes('donor1') ? donorPng : makeSolidPng(100, 80, [40, 60, 80, 255]),
+        mimetype: 'image/png',
+      }));
+      const checkOddPieceOriginal = jest.fn(
+        async (q: { reservationKey: string }) =>
+          q.reservationKey.includes(':donor-part:') ? donorCheck : PASSING_CHECK,
+      );
+      return {
+        checkOddPieceOriginal,
+        ...buildHarness(
+          {},
+          {
+            library,
+            readStoredBytes,
+            visualCheck: { isAvailable: jest.fn(() => true), checkOddPieceOriginal },
+          },
+        ),
+      };
+    };
+
+    it('sends a crop of the donor part from the library as the edit reference', async () => {
+      const { service, editing, discovery, checkOddPieceOriginal } = donorHarness({
+        ...PASSING_CHECK,
+        oddPieceCheck: {
+          ...PASSING_CHECK.oddPieceCheck!,
+          partBoxes: [PART_BOX],
+          badgeBoxes: [BADGE_BOX],
+        },
+      });
+
+      const outcome = await service.enrichCandidate({
+        candidateId: 'cand-donor-1',
+        jobId: 'job-donor-1',
+        scopeKey: 'german-cars',
+        intent: INTENT,
+      });
+
+      expect(outcome.changed).toBe(true);
+      expect(checkOddPieceOriginal).toHaveBeenCalledWith(
+        expect.objectContaining({
+          reservationKey: 'cand-donor-1:donor-part:lib:donor1',
+          targetVehicleIdentity: INTENT.intruderVehicleIdentity,
+        }),
+      );
+      const [editCall] = (editing.editImage as jest.Mock).mock.calls[0] as [
+        { referenceImageBytes: Buffer; referenceMimetype: string },
+      ];
+      expect(editCall.referenceMimetype).toBe('image/png');
+      const meta = await sharp(editCall.referenceImageBytes).metadata();
+      // 50% of the donor photo plus an 8% margin on each side.
+      expect(meta.width).toBe(116);
+      expect(meta.height).toBe(94);
+      // The library crop replaces the web reference search.
+      expect(discovery.discoverImages).not.toHaveBeenCalledWith(
+        expect.objectContaining({ query: INTENT.intruderSearchQuery }),
+      );
+    });
+
+    it('falls back to the web reference when no donor photo shows the part', async () => {
+      const { service, editing, discovery } = donorHarness({
+        ...PASSING_CHECK,
+        oddPieceCheck: { ...PASSING_CHECK.oddPieceCheck!, partBoxes: [] },
+      });
+
+      await service.enrichCandidate({
+        candidateId: 'cand-donor-2',
+        jobId: 'job-donor-2',
+        scopeKey: 'german-cars',
+        intent: INTENT,
+      });
+
+      expect(discovery.discoverImages).toHaveBeenCalledWith(
+        expect.objectContaining({ query: INTENT.intruderSearchQuery }),
+      );
+      const [editCall] = (editing.editImage as jest.Mock).mock.calls[0] as [
+        { referenceImageBytes: Buffer },
+      ];
+      const meta = await sharp(editCall.referenceImageBytes).metadata();
+      expect(meta.width).toBe(100);
+    });
+
+    it('blurs the donor badge inside the crop', async () => {
+      const stdDevAtBadge = async (crop: Buffer) => {
+        // The badge sits at the centre of the crop.
+        const { data } = await sharp(crop)
+          .extract({ left: 52, top: 41, width: 12, height: 10 })
+          .greyscale()
+          .raw()
+          .toBuffer({ resolveWithObject: true });
+        const values = [...data];
+        const mean = values.reduce((a, b) => a + b, 0) / values.length;
+        return Math.sqrt(
+          values.reduce((a, b) => a + (b - mean) ** 2, 0) / values.length,
+        );
+      };
+      const plain = await cropDonorPart(donorPng, [PART_BOX], []);
+      const blurred = await cropDonorPart(donorPng, [PART_BOX], [BADGE_BOX]);
+      expect(await stdDevAtBadge(plain!)).toBeGreaterThan(80);
+      expect(await stdDevAtBadge(blurred!)).toBeLessThan(20);
+    });
+
+    it('keeps only the largest instance of the part', async () => {
+      const crop = await cropDonorPart(
+        donorPng,
+        [
+          { x: 0.05, y: 0.3, width: 0.3, height: 0.3 },
+          { x: 0.6, y: 0.3, width: 0.35, height: 0.3 },
+        ],
+        [],
+      );
+      const meta = await sharp(crop!).metadata();
+      expect(meta.width).toBeLessThan(90);
     });
   });
 });

@@ -112,6 +112,64 @@ const isSettled = (slot: CandidateMediaSlot | undefined): boolean =>
 
 const MAX_ODD_PIECE_DISCOVERY_CANDIDATES = 16;
 const MAX_ODD_PIECE_VISION_CHECKS = 10;
+/** Library photos of the donor car checked for a usable part crop. */
+const DONOR_PHOTOS_TRIED = 2;
+/** Context kept around the donor part, as a share of its own size. */
+const DONOR_CROP_MARGIN_SHARE = 0.08;
+
+/**
+ * Cuts the largest instance of the donor part (with a little context) out of
+ * the donor photo and blurs the donor's own badges inside it.
+ */
+export async function cropDonorPart(
+  bytes: Buffer,
+  partBoxes: readonly { x: number; y: number; width: number; height: number }[],
+  badgeBoxes: readonly { x: number; y: number; width: number; height: number }[],
+): Promise<Buffer | null> {
+  const meta = await sharp(bytes).metadata();
+  const W = meta.width ?? 0;
+  const H = meta.height ?? 0;
+  if (!W || !H || partBoxes.length === 0) return null;
+  // One instance is enough to show the design, and a tight crop keeps the
+  // rest of the donor car (and its badges) out of the edit model's view.
+  const largest = [...partBoxes].sort(
+    (a, b) => b.width * b.height - a.width * a.height,
+  )[0];
+  const x0 = largest.x;
+  const y0 = largest.y;
+  const x1 = largest.x + largest.width;
+  const y1 = largest.y + largest.height;
+  const mx = (x1 - x0) * DONOR_CROP_MARGIN_SHARE;
+  const my = (y1 - y0) * DONOR_CROP_MARGIN_SHARE;
+  const left = Math.max(0, Math.floor((x0 - mx) * W));
+  const top = Math.max(0, Math.floor((y0 - my) * H));
+  const width = Math.min(W, Math.ceil((x1 + mx) * W)) - left;
+  const height = Math.min(H, Math.ceil((y1 + my) * H)) - top;
+  if (width < 32 || height < 32) return null;
+  const rect = { left, top, width, height };
+  const blurs: sharp.OverlayOptions[] = [];
+  for (const b of badgeBoxes) {
+    const bl = Math.max(left, Math.floor((b.x - b.width * 0.15) * W));
+    const bt = Math.max(top, Math.floor((b.y - b.height * 0.15) * H));
+    const br = Math.min(left + width, Math.ceil((b.x + b.width * 1.15) * W));
+    const bb = Math.min(top + height, Math.ceil((b.y + b.height * 1.15) * H));
+    if (br - bl < 4 || bb - bt < 4) continue;
+    const patch = await sharp(bytes)
+      .extract({ left: bl, top: bt, width: br - bl, height: bb - bt })
+      .blur(Math.max(3, Math.min(br - bl, bb - bt) / 3))
+      .toBuffer();
+    blurs.push({ input: patch, left: bl - left, top: bt - top });
+  }
+  const cropped = await sharp(bytes).extract(rect).png().toBuffer();
+  const out = blurs.length
+    ? await sharp(cropped).composite(blurs).png().toBuffer()
+    : cropped;
+  // Large enough to read the design, small enough to stay cheap.
+  return sharp(out)
+    .resize({ width: 768, height: 768, fit: 'inside', withoutEnlargement: true })
+    .png()
+    .toBuffer();
+}
 // nano-banana returns standard ratios (3:2, 4:3, 16:9); only the masked part is
 // pasted back, so a few percent of stretch is invisible.
 const MAX_EDITED_ASPECT_RATIO_DELTA = 0.06;
@@ -210,6 +268,77 @@ export class OddPieceMediaEnrichmentService {
     @InjectModel(EngineCandidateDocument.name)
     private readonly candidates?: Model<EngineCandidateDocument>,
   ) {}
+
+  /**
+   * A close-up of the real donor part, cut from the owner's photo library:
+   * the edit model then copies a design it can see instead of redrawing one
+   * from the donor's name (which mostly gave back the host's own part).
+   * The donor's badge is blurred out so it cannot be copied across.
+   */
+  private async findDonorPartReference(input: {
+    jobId: string;
+    candidateId: string;
+    intent: OddPieceMediaIntent;
+  }): Promise<{ bytes: Buffer; libraryEntryId: string } | null> {
+    const { intent } = input;
+    if (
+      !this.library ||
+      !this.visualCheck ||
+      !intent.intruderVehicleIdentity ||
+      !intent.viewType
+    ) {
+      return null;
+    }
+    const matches = await this.library
+      .findVehiclePhotos({
+        targetVehicleIdentity: intent.intruderVehicleIdentity,
+        targetVehicleLabel: intent.intruderVehicleLabel,
+        viewType: intent.viewType,
+        intruderPartIdentity: intent.intruderPartIdentity,
+      })
+      .catch(() => []);
+    for (const entry of matches.slice(0, DONOR_PHOTOS_TRIED)) {
+      const stored = await this.ingestion
+        .readStoredBytes?.(entry.asset.url)
+        .catch(() => null);
+      if (!stored?.bytes?.length) continue;
+      const verdict = await this.visualCheck.checkOddPieceOriginal({
+        jobId: input.jobId,
+        reservationKey: `${input.candidateId}:donor-part:lib:${entry.id}`,
+        imageBytes: stored.bytes,
+        imageMimetype: stored.mimetype || entry.asset.mimetype,
+        targetVehicleIdentity: intent.intruderVehicleIdentity,
+        targetVehicleLabel: intent.intruderVehicleLabel,
+        viewType: intent.viewType,
+        intruderPartIdentity: intent.intruderPartIdentity,
+        partDescription:
+          intent.segmentationPrompt?.trim() ||
+          intent.intruderPartIdentity.replace(/-/g, ' '),
+      });
+      const check = verdict.oddPieceCheck;
+      // The donor photo only has to show the right car's part; a badge or
+      // banner that would spoil a question does not matter here.
+      if (
+        !check?.showsTargetVehicle ||
+        check.generationMatches === false ||
+        !check.partVisible ||
+        !check.partBoxes?.length
+      ) {
+        continue;
+      }
+      try {
+        const crop = await cropDonorPart(
+          stored.bytes,
+          check.partBoxes,
+          check.badgeBoxes ?? [],
+        );
+        if (crop) return { bytes: crop, libraryEntryId: entry.id };
+      } catch {
+        // try the next photo
+      }
+    }
+    return null;
+  }
 
   private async usedLibraryUrlsFor(
     assetUrls: readonly string[],
@@ -954,10 +1083,21 @@ export class OddPieceMediaEnrichmentService {
       }
     };
 
-    // Optional: fetch intruder reference image bytes (best-effort, SSRF-guarded).
+    // Reference for the donor part: first a crop from the owner's library,
+    // then (best-effort, SSRF-guarded) a web photo of the donor car.
     let referenceImageBytes: Buffer | undefined;
     let referenceMimetype: string | undefined;
-    if (this.discovery && input.intent.intruderSearchQuery?.trim()) {
+    const donorPart = await this.findDonorPartReference(input).catch(() => null);
+    this.logger.log({
+      event: 'odd_piece_donor_part',
+      candidateId: input.candidateId,
+      found: Boolean(donorPart),
+      libraryEntryId: donorPart?.libraryEntryId,
+    });
+    if (donorPart) {
+      referenceImageBytes = donorPart.bytes;
+      referenceMimetype = 'image/png';
+    } else if (this.discovery && input.intent.intruderSearchQuery?.trim()) {
       try {
         const refs = await this.discovery.discoverImages({
           query: input.intent.intruderSearchQuery,

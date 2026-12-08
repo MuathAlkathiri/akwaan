@@ -145,7 +145,7 @@ const ODD_PIECE_ORIGINAL_VISION_SCHEMA = {
     },
     badgeBoxes: {
       type: 'array',
-      maxItems: 2,
+      maxItems: 4,
       items: {
         type: 'object',
         additionalProperties: false,
@@ -168,6 +168,8 @@ const ODD_PIECE_EDIT_VISION_SCHEMA = {
   required: [
     'originalDesign',
     'editedDesign',
+    'originalBadges',
+    'editedBadges',
     'partShapeChanged',
     'onlyLightingChanged',
     'addedLogoOrText',
@@ -177,6 +179,8 @@ const ODD_PIECE_EDIT_VISION_SCHEMA = {
   properties: {
     originalDesign: { type: 'string' },
     editedDesign: { type: 'string' },
+    originalBadges: { type: 'string' },
+    editedBadges: { type: 'string' },
     partShapeChanged: { type: 'boolean' },
     onlyLightingChanged: { type: 'boolean' },
     addedLogoOrText: { type: 'boolean' },
@@ -652,7 +656,9 @@ export class MediaVisualCheckService {
       `- "editedDesign": describe the ${part} design in image 2 the same way, from what you see, not from what the edit was meant to do.`,
       `- "partShapeChanged": true only if the two descriptions name clearly different designs that a car fan would notice at phone size (different outline, a different number or shape of slats, a different mesh, different light graphics, a different spoke pattern). The same design redrawn, sharpened or re-textured is NOT a change, and neither is a change to a different part (for example the lower intake under a grille).`,
       '- "onlyLightingChanged": true if the main difference is that lamps are switched on, off, brighter or dimmer, while their shape is about the same.',
-      '- "addedLogoOrText": true if image 2 shows any emblem, logo, brand name, model name or lettering on or near the part that is NOT in image 1 (including a changed, garbled or different badge). The same badge as image 1 in the same place is fine.',
+      '- "originalBadges": list every emblem, logo, brand name or lettering visible anywhere in image 1, with its shape and place (for example "four interlocking rings above the plate"). "none" if there is none.',
+      '- "editedBadges": list every emblem, logo, brand name or lettering visible anywhere in image 2 the same way, from what you see.',
+      '- "addedLogoOrText": compare the two badge lists. True if image 2 has any badge or lettering that is not in image 1, or if a badge from image 1 changed shape, merged with another brand\'s emblem, became garbled or moved. Look closely at each emblem\'s exact shape: rings, a star, a propeller, a horse or a bowtie are different brands. Only the exact same badge in the same place is fine; a badge that disappeared is fine.',
       `- "damageOutsidePart": true if the body, bumper, plate or other parts around the ${part} look smeared, blurred, warped, doubled or cut in image 2.`,
       '- "reason": one short sentence naming the deciding observation.',
     ].join('\n');
@@ -836,7 +842,7 @@ export class MediaVisualCheckService {
         targetIsMainSubject: verdict.targetIsMainSubject,
         revealingText: verdict.revealingText,
         partBoxes: sanitizeNormalizedBoxes(verdict.partBoxes),
-        badgeBoxes: sanitizeNormalizedBoxes(verdict.badgeBoxes).slice(0, 2),
+        badgeBoxes: sanitizeNormalizedBoxes(verdict.badgeBoxes).slice(0, 4),
       };
       const reason =
         typeof verdict.reason === 'string'
@@ -1157,7 +1163,7 @@ export class MediaVisualCheckService {
       '- "targetIsMainSubject": true if the target vehicle (or its cockpit interior) is the clear main subject of the photo; people, spectators, buildings, or other cars in the background are acceptable. False ONLY if another vehicle competes for attention, it is a multi-car lineup/collage, or the target vehicle is distant or not the main subject.',
       FACTORY_TEXT_RULE,
       `- "partBoxes": one tight box per visible instance of the target part (${partLabel}) — each headlight, each taillight, each wheel rim — as {x, y, width, height} fractions of the image width and height, x/y at the top-left corner. Box only the part itself, never the bumper, body panel or the whole car. Empty array if the part is not visible.`,
-      `- "badgeBoxes": a tight box around the target car's own badge, emblem or wordmark when it sits on or inside the ${partLabel} (for example the logo in the middle of a grille), in the same fractions. Empty array if the part carries no badge.`,
+      `- "badgeBoxes": up to 4 tight boxes, one around each of the target car's own badges, emblems or wordmarks that sit on, inside or close to the ${partLabel} (for example the logo in the middle of a grille, or the emblem and model lettering between or above the taillights), in the same fractions. Empty array if there is no badge on or near the part.`,
       '- "reason": one short sentence explaining the deciding observation.',
     ].join('\n');
   }
