@@ -3,6 +3,7 @@
 import { Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { teamIdentityOf } from "@/lib/team-identity";
+import { MATCH_DOUBLE_VISIBLE } from "../double-visibility";
 
 export interface HudTeam {
   id: string;
@@ -169,6 +170,7 @@ function DoubleAffordance({
   pending: boolean;
   onArm: () => void;
 }) {
+  if (!MATCH_DOUBLE_VISIBLE) return null;
   if (!show || !status || status === "consumed") return null;
 
   if (status === "armed") {

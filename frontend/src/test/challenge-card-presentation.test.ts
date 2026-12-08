@@ -1,7 +1,10 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { challengeCardCopy } from "../features/live-game-session/match/challenge-card.presentation";
+import {
+  CHALLENGE_CARD_TILES,
+  challengeCardCopy,
+} from "../features/live-game-session/match/challenge-card.presentation";
 
 const KEYS = [
   "read-your-opponent",
@@ -21,23 +24,34 @@ const KEYS = [
 ];
 
 describe("challenge card copy", () => {
-  it("has a card for every shipped challenge", () => {
+  it("answers the same three questions for every shipped challenge", () => {
     for (const key of KEYS) {
       const card = challengeCardCopy(key);
       expect(card, key).toBeDefined();
-      expect(card!.line.length, key).toBeGreaterThan(0);
-      expect(card!.chips).toHaveLength(3);
-      for (const chip of card!.chips) expect(chip.length, key).toBeGreaterThan(0);
+      for (const tile of CHALLENGE_CARD_TILES)
+        expect(card![tile.key].length, `${key}.${tile.key}`).toBeGreaterThan(0);
+    }
+  });
+
+  it("never writes a line as a formula", () => {
+    for (const key of KEYS) {
+      const card = challengeCardCopy(key)!;
+      for (const text of [card.play, card.answer, card.win, card.heads ?? ""])
+        expect(text, key).not.toContain("=");
     }
   });
 
   it("uses the approved copy", () => {
     expect(challengeCardCopy("read-your-opponent")).toEqual({
-      line: "فريق يجاوب، والثاني يخمّن: يعرفون الجواب ولا لا؟",
-      chips: ["قراءة صح = نقطة", "القرار من الجوال", "3 أسئلة"],
+      play: "فريق يجاوب، وأنتم تقرون وجيههم: يعرفونه ولا يتفلسفون؟",
+      answer: "من جوالكم تختارون: «متأكد منهم» أو «شاكك فيهم»",
+      win: "قريتوهم صح؟ نقطة لكم. غلطتوا؟ تنقص عليكم نقطة",
+      heads: "شكّيتوا فيهم وطلعوا عارفين؟ هم بعد ياخذون نقطة.",
     });
-    expect(challengeCardCopy("combo")!.chips[2]).toBe("الخصم يقدر يورّطكم");
-    expect(challengeCardCopy("first-note")!.chips[0]).toBe("كل فريق يسمع ثوانيه");
+    expect(challengeCardCopy("combo")!.heads).toContain("كسر الكومبو");
+    expect(challengeCardCopy("odd-piece")!.win).toBe(
+      "لقيتوها؟ النقطة لكم. غلطتوا؟ الفرصة تروح لهم",
+    );
   });
 
   it("returns undefined for an unknown key", () => {
@@ -46,7 +60,7 @@ describe("challenge card copy", () => {
 });
 
 describe("challenge card layout", () => {
-  it("lets the chips wrap on a narrow screen", () => {
+  it("stacks the tiles on a narrow screen", () => {
     const source = readFileSync(
       resolve(
         process.cwd(),
@@ -54,6 +68,7 @@ describe("challenge card layout", () => {
       ),
       "utf8",
     );
-    expect(source).toContain("flex-wrap");
+    expect(source).toContain("grid-cols-1");
+    expect(source).toContain("sm:grid-cols-3");
   });
 });
