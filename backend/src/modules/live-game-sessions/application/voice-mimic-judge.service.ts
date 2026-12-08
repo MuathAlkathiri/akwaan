@@ -63,7 +63,9 @@ const DEFAULT_GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-flash-latest'];
 /**
  * Gemini counts thinking against the output limit and returns empty text when
  * thinking uses it all; 3.8 Flash thinks at "medium" by default. Room for the
- * thinking the calibration ran with, plus the short JSON verdict.
+ * thinking the calibration ran with, plus the short JSON verdict. The same
+ * cap applies through OpenRouter: at 600 the 2026-12-08 playtest lost takes
+ * to "unparseable JSON" — a verdict cut off mid-object after the thinking.
  */
 const GEMINI_MAX_OUTPUT_TOKENS = 2048;
 
@@ -595,7 +597,7 @@ export class VoiceMimicJudgeService {
       {
         model,
         temperature: 0,
-        max_tokens: 600,
+        max_tokens: GEMINI_MAX_OUTPUT_TOKENS,
         response_format: { type: 'json_object' },
         messages: [{ role: 'user', content }],
       },

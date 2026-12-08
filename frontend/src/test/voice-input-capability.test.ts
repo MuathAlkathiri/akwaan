@@ -417,16 +417,45 @@ describe("listening for a whole turn", () => {
     expect(FakeRecognition.instances).toHaveLength(3);
   });
 
-  it("hands an answer over at once and is listening again within a beat", () => {
+  it("hands an answer over at once and listens again as soon as the engine ends", () => {
     const { onFinalTranscript } = setup({ autoListen: true });
     act(() => void vi.advanceTimersByTime(RESTART));
+    const first = FakeRecognition.latest();
 
-    act(() => FakeRecognition.latest().emit("الهلال", true));
+    act(() => first.emit("الهلال", true));
     // No "recognised" pause in front of the answer…
     expect(onFinalTranscript).toHaveBeenCalledWith("الهلال", []);
-    // …and none behind it: a wrong answer's retry must be heard.
+    // …but no new engine while this one still holds the microphone: the
+    // browser refuses an overlapping start (2026-12-08 playtest).
     act(() => void vi.advanceTimersByTime(100));
+    expect(FakeRecognition.instances).toHaveLength(1);
+
+    act(() => first.onend?.());
+    act(() => void vi.advanceTimersByTime(50));
     expect(FakeRecognition.instances).toHaveLength(2);
+  });
+
+  it("lets go of an engine that never reports its end", () => {
+    setup({ autoListen: true });
+    act(() => void vi.advanceTimersByTime(RESTART));
+    act(() => FakeRecognition.latest().emit("الهلال", true));
+    act(() => void vi.advanceTimersByTime(900));
+    act(() => void vi.advanceTimersByTime(50));
+    expect(FakeRecognition.instances).toHaveLength(2);
+  });
+
+  it("recovers from a refusal once the microphone has already worked", () => {
+    const { result } = setup({ autoListen: true });
+    act(() => void vi.advanceTimersByTime(RESTART));
+    act(() => FakeRecognition.latest().emit("الهلال", true));
+    act(() => FakeRecognition.latest().onend?.());
+    act(() => void vi.advanceTimersByTime(50));
+    // The overlapping start is refused by the browser…
+    act(() => FakeRecognition.latest().fail("not-allowed"));
+    expect(result.current.state).not.toBe("permission-denied");
+    // …and the mic comes back by itself.
+    act(() => void vi.advanceTimersByTime(RESTART * 2));
+    expect(FakeRecognition.instances.length).toBeGreaterThanOrEqual(3);
   });
 
   it("goes quiet when the player mutes, and comes back when they unmute", () => {

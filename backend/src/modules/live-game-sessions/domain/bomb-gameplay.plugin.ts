@@ -668,20 +668,39 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     ];
     const matched = matchSpokenAnswer(heard, accepted)?.heard;
     const correct = matched !== undefined;
-    // The bomb's first arrival at a team goes to that team's initial holder;
-    // every later handoff follows Bomb's existing ownership rule.
-    const arrival = correct
+    // The bomb goes to the receiving team's chosen holder on EVERY arrival,
+    // not only the first (owner, 2026-12-08: the player a team picked holds
+    // its bomb for the whole challenge). Only when that holder is away does
+    // Bomb's existing ownership rule pick a connected teammate instead.
+    const receivingTeamId = otherTeam(
+      command.runtimeState,
+      _context.activeTeamId,
+    );
+    const firstArrival = correct
       ? firstArrivalHolder(
           command.runtimeState,
-          otherTeam(command.runtimeState, _context.activeTeamId),
+          receivingTeamId,
           _context.eligibleParticipants ?? [],
         )
+      : undefined;
+    const holder = correct
+      ? connectedBombHolder(
+          command.runtimeState,
+          receivingTeamId,
+          _context.eligibleParticipants ?? [],
+        )
+      : undefined;
+    const arrival = correct
+      ? {
+          setup: firstArrival?.setup,
+          participantId: holder,
+        }
       : undefined;
     return {
       runtimeState: correct
         ? {
             ...next.runtimeState,
-            ...(arrival
+            ...(arrival?.setup
               ? { holderSetupJson: JSON.stringify(arrival.setup) }
               : {}),
             outcomeHistoryJson: recordOutcome(
@@ -720,12 +739,10 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             itemIndex: round.itemIndex,
             heard: String(command.payload.answer).slice(0, 120),
           },
-      ...(arrival?.participantId && arrival.setup
+      ...(arrival?.participantId
         ? {
             assignment: {
-              teamId: String(
-                otherTeam(command.runtimeState, _context.activeTeamId),
-              ),
+              teamId: String(receivingTeamId),
               participantId: arrival.participantId,
             },
           }
