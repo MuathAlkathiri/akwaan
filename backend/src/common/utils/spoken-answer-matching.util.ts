@@ -21,12 +21,23 @@ import { normalizeAnswer } from './answer-normalization.util';
  * 3. A spelling difference: same word count, every word that differs is at least
  *    `FUZZY_FROM_LENGTH` letters long and one edit away. Short words and
  *    anything with a digit stay exact, because there one letter is another thing.
+ * 4. The same name in the other script. A recogniser listening in Arabic writes
+ *    «ناروتو» for an answer authored as "Naruto"; both are reduced to the
+ *    consonants they sound like and compared there (see `soundSkeleton`).
+ *
+ * Before any of that, every word loses a leading ال (so «هذا الهلال» holds
+ * «هلال» just as the authored «الهلال» does), and what was heard loses the
+ * hesitations and lead-ins a player says around a name («اممم», «اوه»,
+ * «هذا», «اعتقد انه»). A reading made only of those is not an answer.
  *
  * Server-side only. The matched answer must never reach a player before the
  * item resolves.
  */
 
 const MAX_EXTRA_WORDS = 3;
+
+const words = (value: string) => value.split(' ').filter(Boolean);
+const hasDigit = (value: string) => /\d/.test(value);
 const FUZZY_FROM_LENGTH = 5;
 
 const DIGITS: Record<string, string> = Object.fromEntries(
@@ -62,7 +73,91 @@ const NUMBER_WORDS: Record<string, string> = {
   عشره: '10',
 };
 
-export function normalizeSpokenAnswer(value: string): string {
+/**
+ * Words a player says around a name that are never the name: hesitation,
+ * surprise, pointing at the picture, and hedging. Already through
+ * `normalizeSpokenAnswer`, so «إنه» is «انه» and «الله» is «له».
+ *
+ * Removed from what was heard only, never from an accepted answer, and only
+ * as a second try: a reading is first compared as it was said.
+ */
+const FILLER_WORDS = new Set([
+  // hesitation and surprise
+  'ام',
+  'امم',
+  'اممم',
+  'امممم',
+  'مم',
+  'ممم',
+  'مممم',
+  'اه',
+  'ااه',
+  'اااه',
+  'اها',
+  'اوه',
+  'اووه',
+  'او',
+  'هم',
+  'همم',
+  'هممم',
+  'ايه',
+  'اي',
+  'ايوه',
+  'يي',
+  'ييي',
+  'واو',
+  'اوو',
+  // pointing at the picture
+  'هذا',
+  'هذي',
+  'هذه',
+  'هاذا',
+  'ذا',
+  'هو',
+  'هي',
+  // hedging and lead-ins
+  'اعتقد',
+  'اظن',
+  'احس',
+  'يمكن',
+  'اكيد',
+  'انه',
+  'انها',
+  'انو',
+  'ان',
+  'والله',
+  'وله',
+  'يعني',
+  'طيب',
+  'خلاص',
+  'يا',
+  'شباب',
+  'الجواب',
+  'جواب',
+  'الاجابه',
+  'اجابه',
+  'um',
+  'uh',
+  'umm',
+  'uhm',
+  'oh',
+  'ah',
+  'hmm',
+  'its',
+  'it',
+  'is',
+  'this',
+]);
+
+/** A leading ال on one word, as `normalizeAnswer` does for the first word only. */
+function withoutArticle(word: string): string {
+  return /^ال[\u0600-\u06ff]{2,}$/u.test(word) ? word.slice(2) : word;
+}
+
+export function normalizeSpokenAnswer(
+  value: string,
+  { keepArticles = false }: { keepArticles?: boolean } = {},
+): string {
   const base = normalizeAnswer(
     value.replace(/[٠-٩۰-۹]/g, (digit) => DIGITS[digit] ?? digit),
   )
@@ -72,12 +167,154 @@ export function normalizeSpokenAnswer(value: string): string {
   return base
     .split(' ')
     .filter(Boolean)
+    .map((word) => (keepArticles ? word : withoutArticle(word)))
     .map((word) => NUMBER_WORDS[word] ?? word)
     .join(' ');
 }
 
-const words = (value: string) => value.split(' ').filter(Boolean);
-const hasDigit = (value: string) => /\d/.test(value);
+/** What was heard without the words around the name; empty when that was all. */
+export function withoutFillers(said: string): string {
+  return words(said)
+    .filter((word) => !FILLER_WORDS.has(word))
+    .join(' ');
+}
+
+/** True when a reading holds nothing but hesitation and lead-ins. */
+export function isOnlyFiller(value: string): boolean {
+  const said = normalizeSpokenAnswer(value);
+  return Boolean(said) && !withoutFillers(said);
+}
+
+/*
+ * Sound skeleton: the consonants a name is heard as, in one alphabet shared
+ * by Arabic and Latin. Vowels — and the letters each script uses for them
+ * (ا و ي ى ه ع ح ء, a e i o u y w h) — are dropped, letters that the other
+ * script cannot tell apart are merged, and a doubled consonant is one.
+ *
+ * «بورش» and "Porsche" are both B R S; «ناروتو» and "Naruto" are N R T.
+ */
+const LATIN_DIGRAPHS: Array<[RegExp, string]> = [
+  [/sch/g, 'S'],
+  [/sh/g, 'S'],
+  [/ch/g, 'S'],
+  [/kh/g, 'K'],
+  [/gh/g, 'G'],
+  [/ph/g, 'F'],
+  [/th/g, 'T'],
+  [/ck/g, 'K'],
+  [/qu/g, 'K'],
+  [/c(?=[eiy])/g, 'S'],
+];
+
+const SOUND_OF: Record<string, string> = {
+  b: 'B',
+  p: 'B',
+  t: 'T',
+  d: 'D',
+  s: 'S',
+  z: 'Z',
+  c: 'K',
+  k: 'K',
+  q: 'K',
+  g: 'G',
+  j: 'G',
+  f: 'F',
+  v: 'F',
+  l: 'L',
+  m: 'M',
+  n: 'N',
+  r: 'R',
+  x: 'KS',
+  ب: 'B',
+  پ: 'B',
+  ت: 'T',
+  ط: 'T',
+  ث: 'T',
+  د: 'D',
+  ض: 'D',
+  ذ: 'D',
+  س: 'S',
+  ص: 'S',
+  ش: 'S',
+  ز: 'Z',
+  ظ: 'Z',
+  ك: 'K',
+  ق: 'K',
+  خ: 'K',
+  ج: 'G',
+  غ: 'G',
+  گ: 'G',
+  ف: 'F',
+  ڤ: 'F',
+  ل: 'L',
+  م: 'M',
+  ن: 'N',
+  ر: 'R',
+};
+
+export function soundSkeleton(value: string): string {
+  let text = value.toLowerCase().replace(/ /g, '');
+  for (const [pattern, sound] of LATIN_DIGRAPHS) {
+    text = text.replace(pattern, sound);
+  }
+  let skeleton = '';
+  // A doubled consonant is one sound ("Ferrari"'s rr), but the same consonant
+  // twice with a vowel between is two ("Kakashi" is K K S, «كاكاشي» too).
+  let previous = '';
+  for (const letter of text) {
+    const sound = /[A-Z]/.test(letter) ? letter : SOUND_OF[letter];
+    if (!sound) {
+      previous = '';
+      continue;
+    }
+    for (const part of sound) {
+      if (part !== previous) skeleton += part;
+      previous = part;
+    }
+  }
+  return skeleton;
+}
+
+const hasLatin = (value: string) => /[a-z]/.test(value);
+const hasArabic = (value: string) => /[\u0600-\u06ff]/u.test(value);
+/** Below this many consonants a skeleton names too many things to compare. */
+const SKELETON_MIN = 3;
+/** From this many, one consonant may differ. */
+const SKELETON_FUZZY_FROM = 5;
+
+function sameSound(said: string, answer: string): boolean {
+  // Only across scripts: within one script the spelling passes already
+  // decide, and a skeleton would only add guesses.
+  const crosses =
+    (hasLatin(answer) && hasArabic(said)) ||
+    (hasArabic(answer) && hasLatin(said));
+  if (!crosses || hasDigit(said) || hasDigit(answer)) return false;
+  const a = soundSkeleton(said);
+  const b = soundSkeleton(answer);
+  if (a.length < SKELETON_MIN || b.length < SKELETON_MIN) return false;
+  if (a === b) return true;
+  if (Math.min(a.length, b.length) < SKELETON_FUZZY_FROM) return false;
+  return editDistance(a, b, 1) <= 1;
+}
+
+/** Any run of the heard words, short enough to be an answer, that sounds like it. */
+function soundsInside(heard: string[], answer: string[]): boolean {
+  if (!answer.length || !heard.length) return false;
+  if (heard.length - answer.length > MAX_EXTRA_WORDS) return false;
+  const target = answer.join(' ');
+  for (
+    let size = 1;
+    size <= Math.min(heard.length, answer.length + 1);
+    size += 1
+  ) {
+    for (let start = 0; start + size <= heard.length; start += 1) {
+      if (sameSound(heard.slice(start, start + size).join(' '), target)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
 
 function containsInOrder(heard: string[], answer: string[]): boolean {
   if (!answer.length || heard.length < answer.length) return false;
@@ -114,14 +351,24 @@ export function matchSpokenAnswer(
   heard: readonly string[],
   acceptedAnswers: readonly string[],
 ): { heard: string; acceptedIndex: number } | undefined {
-  const accepted = acceptedAnswers.map(normalizeSpokenAnswer);
-  const acceptedCompact = accepted.map((answer) => answer.replace(/ /g, ''));
+  const accepted = acceptedAnswers.map((answer) =>
+    normalizeSpokenAnswer(answer),
+  );
+  // Spacing inside a compound name is compared with each ال kept where it
+  // was: «عبد الله» and «عبدالله» are one name only before ال is folded.
+  const compact = (value: string) =>
+    normalizeSpokenAnswer(value, { keepArticles: true }).replace(/ /g, '');
+  const acceptedCompact = acceptedAnswers.map(compact);
   const acceptedWords = accepted.map(words);
-  const passes: Array<(said: string, saidWords: string[]) => number> = [
-    (said) => {
+  const passes: Array<
+    (said: string, saidWords: string[], raw: string) => number
+  > = [
+    (said, _saidWords, raw) => {
       const exact = accepted.indexOf(said);
       if (exact !== -1) return exact;
-      return said ? acceptedCompact.indexOf(said.replace(/ /g, '')) : -1;
+      if (!said) return -1;
+      const index = acceptedCompact.indexOf(said.replace(/ /g, ''));
+      return index !== -1 ? index : acceptedCompact.indexOf(compact(raw));
     },
     (_said, saidWords) =>
       acceptedWords.findIndex((answer) => containsInOrder(saidWords, answer)),
@@ -129,15 +376,28 @@ export function matchSpokenAnswer(
       acceptedWords.findIndex((answer) =>
         withinSpellingDifference(saidWords, answer),
       ),
+    (_said, saidWords) =>
+      acceptedWords.findIndex((answer) => soundsInside(saidWords, answer)),
   ];
+  // Every reading as it was said, then the same reading without the words
+  // around the name — so «اوه هذا الهلال» is also tried as «هلال», while an
+  // answer that happens to contain one of those words still matches whole.
   const readings = heard
     .map((raw) => ({ raw, said: normalizeSpokenAnswer(String(raw ?? '')) }))
     .filter((reading) => reading.said);
+  // Bare forms come after every reading as said, so an exact second reading
+  // still beats the first reading with its lead-in removed.
+  for (const reading of [...readings]) {
+    const bare = withoutFillers(reading.said);
+    if (bare && bare !== reading.said) {
+      readings.push({ raw: reading.raw, said: bare });
+    }
+  }
   // Strictest pass first across every reading, so a looser match on the best
   // reading never beats an exact match on the second.
   for (const pass of passes) {
     for (const reading of readings) {
-      const index = pass(reading.said, words(reading.said));
+      const index = pass(reading.said, words(reading.said), reading.raw);
       if (index !== -1) return { heard: reading.raw, acceptedIndex: index };
     }
   }

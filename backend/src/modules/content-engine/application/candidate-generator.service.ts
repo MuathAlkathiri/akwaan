@@ -919,7 +919,7 @@ export const BOMB_CANDIDATE_SCHEMA: Record<string, unknown> = {
             maxItems: 10,
             items: { type: 'string' },
             description:
-              'The typed answer, graded by text match. The SHORTEST widely recognised unique name first, then only genuinely DIFFERENT forms a correct player would type: a well-known nickname or short form, the full name beside the common one, a widely used Latin transliteration. Do NOT list spelling variants that differ only in أ/إ/آ, ة/ه, ى/ي, diacritics, punctuation, letter case, or a leading ال — grading already folds those. Never a different entity, a broader category, or a near-miss that should be wrong.',
+              'The answer, graded by text match. Bomb is mostly answered OUT LOUD and the phone hears Arabic, so a name said in English (a character, car, club, player, game) is written down in Arabic letters by the recogniser: ALWAYS include its usual Arabic spelling («ناروتو», «بورش», «ريال مدريد»), and also the English form when players know it in English. The SHORTEST widely recognised unique name first, then only genuinely DIFFERENT forms a correct player would say or type: a well-known nickname or short form, the full name beside the common one. Do NOT list spelling variants that differ only in أ/إ/آ, ة/ه, ى/ي, diacritics, punctuation, letter case, or a leading ال — grading already folds those. Never a different entity, a broader category, or a near-miss that should be wrong.',
           },
           factualClaims: {
             type: 'array',

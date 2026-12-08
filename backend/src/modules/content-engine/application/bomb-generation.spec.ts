@@ -688,6 +688,28 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       );
     });
 
+    it('warns when every accepted answer is in Latin letters', () => {
+      expect(
+        findings(
+          {
+            answerPayload: { mode: 'match', acceptedAnswers: ['Porsche'] },
+          },
+          { severity: 'warning' },
+        ),
+      ).toContain('BOMB_ANSWER_HAS_NO_ARABIC_SPELLING');
+      expect(
+        findings(
+          {
+            answerPayload: {
+              mode: 'match',
+              acceptedAnswers: ['بورش', 'Porsche'],
+            },
+          },
+          { severity: 'warning' },
+        ),
+      ).not.toContain('BOMB_ANSWER_HAS_NO_ARABIC_SPELLING');
+    });
+
     it('blocks an empty grading contract', () => {
       expect(
         findings({ answerPayload: { mode: 'match', acceptedAnswers: [] } }),

@@ -417,6 +417,18 @@ describe("listening for a whole turn", () => {
     expect(FakeRecognition.instances).toHaveLength(3);
   });
 
+  it("hands an answer over at once and is listening again within a beat", () => {
+    const { onFinalTranscript } = setup({ autoListen: true });
+    act(() => void vi.advanceTimersByTime(RESTART));
+
+    act(() => FakeRecognition.latest().emit("الهلال", true));
+    // No "recognised" pause in front of the answer…
+    expect(onFinalTranscript).toHaveBeenCalledWith("الهلال", []);
+    // …and none behind it: a wrong answer's retry must be heard.
+    act(() => void vi.advanceTimersByTime(100));
+    expect(FakeRecognition.instances).toHaveLength(2);
+  });
+
   it("goes quiet when the player mutes, and comes back when they unmute", () => {
     const { result } = setup({ autoListen: true });
     act(() => void vi.advanceTimersByTime(RESTART));
