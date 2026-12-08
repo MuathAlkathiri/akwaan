@@ -2,6 +2,8 @@ import { createHash } from 'crypto';
 import {
   CanonicalFamily,
   CanonicalFamilyCatalog,
+  CatalogAudioSource,
+  CATALOG_AUDIO_SOURCES,
   CatalogPictureSubject,
   CatalogUnpicturableKind,
   CLOSEST_SLIDER_MODES,
@@ -965,6 +967,48 @@ export function parsePictureSubject(
 }
 
 /**
+ * The Scope's `audioSource`, if its family block declares one. Strict for the
+ * same reason as `pictureSubject`: a misspelt value would silently leave every
+ * audio slot to a reviewer.
+ */
+export function parseAudioSource(
+  text: string,
+  source: string,
+): CatalogAudioSource | undefined {
+  FAMILY_BLOCK.lastIndex = 0;
+  let found: CatalogAudioSource | undefined;
+  for (const match of text.matchAll(FAMILY_BLOCK)) {
+    let record: Record<string, unknown> | undefined;
+    try {
+      record = asRecord(JSON.parse(match[1].trim()));
+    } catch {
+      continue;
+    }
+    const value = record?.audioSource;
+    if (value === undefined) continue;
+    if (
+      typeof value !== 'string' ||
+      !(CATALOG_AUDIO_SOURCES as readonly string[]).includes(value)
+    ) {
+      throw new FamilyResolutionError(
+        'INVALID_AUDIO_SOURCE',
+        source,
+        `audioSource must be one of: ${CATALOG_AUDIO_SOURCES.join(', ')}`,
+      );
+    }
+    if (found) {
+      throw new FamilyResolutionError(
+        'DUPLICATE_AUDIO_SOURCE',
+        source,
+        'audioSource is declared more than once',
+      );
+    }
+    found = value as CatalogAudioSource;
+  }
+  return found;
+}
+
+/**
  * `pictureSubject.unpicturable`, read strictly: a bar the screen cannot match
  * (no terms) or cannot explain (no reason) would be a silent no-op.
  */
@@ -1016,6 +1060,7 @@ export function resolveCanonicalFamilies(
   const seenKeys = new Map<string, string>();
 
   let pictureSubject: CatalogPictureSubject | undefined;
+  let audioSource: CatalogAudioSource | undefined;
 
   for (const section of sections) {
     const parsed = parseFamilyBlock(section.text, section.source, context);
@@ -1031,6 +1076,17 @@ export function resolveCanonicalFamilies(
         );
       }
       pictureSubject = declared;
+    }
+    const declaredAudio = parseAudioSource(section.text, section.source);
+    if (declaredAudio) {
+      if (audioSource) {
+        throw new FamilyResolutionError(
+          'DUPLICATE_AUDIO_SOURCE',
+          section.source,
+          'audioSource is declared in more than one source',
+        );
+      }
+      audioSource = declaredAudio;
     }
 
     structuredSources.push(section.source);
@@ -1061,6 +1117,7 @@ export function resolveCanonicalFamilies(
     digest,
     structuredSources,
     ...(pictureSubject ? { pictureSubject } : {}),
+    ...(audioSource ? { audioSource } : {}),
   };
 
   if (!options?.skipParityCheck && catalog.families.length > 0) {

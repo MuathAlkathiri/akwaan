@@ -37,9 +37,12 @@ WORKDIR /app
 
 # python3 stays for wigolo (content-engine evidence retrieval), which shells out
 # to it for its optional SearXNG backend and falls back to its core backend
-# without it. ffmpeg and yt-dlp left with the legacy audio pipeline.
+# without it. yt-dlp left with the legacy audio pipeline and stays gone.
+# ffmpeg is back (owner, 2026-12-08) for one job only: the content engine
+# cuts the sung part of a song out of its 30-second store preview
+# (AudioTrimmerService). It downloads nothing itself.
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends ca-certificates python3 tini \
+  && apt-get install -y --no-install-recommends ca-certificates ffmpeg python3 tini \
   && rm -rf /var/lib/apt/lists/*
 
 ENV NODE_ENV=production

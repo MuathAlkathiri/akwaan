@@ -1546,6 +1546,8 @@ export function composeGenerationPrompt(
   const formattedPlan = planner.formatPlanForPrompt(generationPlan, {
     // A Scope about a game asks for its pictures from inside the game.
     pictureSubject: context.canonicalFamilies?.pictureSubject,
+    // A Music Scope's clips are parts of real songs the engine fetches.
+    audioSource: context.canonicalFamilies?.audioSource,
   });
   const assignedFamilyKeys = new Set(
     (generationPlan.slots ?? [])
@@ -2506,6 +2508,20 @@ export class CandidateGeneratorService {
         (mergedAuthoring as { audioIntent?: unknown }).audioIntent = {
           ...(audio as Record<string, unknown>),
           fandomWiki: pictureSubject.fandomWiki,
+        };
+      }
+      // A Music Scope says its clips are parts of real songs: enrichment
+      // fetches the song's store preview and cuts the part itself.
+      const audioAfterWiki = (mergedAuthoring as { audioIntent?: unknown })
+        .audioIntent;
+      if (
+        input.context.canonicalFamilies?.audioSource === 'song-preview' &&
+        audioAfterWiki &&
+        typeof audioAfterWiki === 'object'
+      ) {
+        (mergedAuthoring as { audioIntent?: unknown }).audioIntent = {
+          ...(audioAfterWiki as Record<string, unknown>),
+          songPreview: true,
         };
       }
       const candidateAuthoring =

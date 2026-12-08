@@ -116,6 +116,8 @@ import { WikidataDiscoveryProvider } from './infrastructure/wikidata.discovery';
 import { BraveImageSearchDiscoveryProvider } from './infrastructure/brave-image-search.discovery';
 import { FandomWikiDiscoveryProvider } from './infrastructure/fandom-wiki.discovery';
 import { MyInstantsAudioDiscoveryProvider } from './infrastructure/myinstants-audio.discovery';
+import { ItunesSongPreviewDiscoveryProvider } from './infrastructure/itunes-song-preview.discovery';
+import { AudioTrimmerService } from './infrastructure/audio-trimmer.service';
 import { MediaRightsModule } from '../media-rights/media-rights.module';
 import { EnginePricingService } from './domain/engine-pricing.service';
 import { EngineJobAdminService } from './application/engine-job-admin.service';
@@ -418,6 +420,32 @@ import {
             undefined,
         });
       },
+    },
+    {
+      // On by default (owner, 2026-12-08): used only by a Scope whose catalog
+      // declares `audioSource: "song-preview"` (the Music World). Set
+      // ENGINE_MEDIA_SONG_PREVIEW_ENABLED=false to leave song clips to a
+      // reviewer.
+      provide: ItunesSongPreviewDiscoveryProvider,
+      inject: [ConfigService],
+      useFactory: (
+        config: ConfigService,
+      ): ItunesSongPreviewDiscoveryProvider | null => {
+        const toggle = config
+          .get<string>('ENGINE_MEDIA_SONG_PREVIEW_ENABLED')
+          ?.trim()
+          .toLowerCase();
+        if (toggle && ['false', '0', 'no', 'off'].includes(toggle)) return null;
+        return new ItunesSongPreviewDiscoveryProvider({
+          userAgent:
+            config.get<string>(ENGINE_MEDIA_DISCOVERY_USER_AGENT)?.trim() ||
+            undefined,
+        });
+      },
+    },
+    {
+      provide: AudioTrimmerService,
+      useFactory: (): AudioTrimmerService => new AudioTrimmerService(),
     },
     MediaDiscoveryService,
     MediaVisualCheckService,

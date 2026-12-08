@@ -45,6 +45,12 @@ import {
 } from './media-library.service';
 import { MediaVisualCheckService } from './media-visual-check.service';
 import { MediaAudioCheckService } from './media-audio-check.service';
+import {
+  ITUNES_PREVIEW_LICENCE_NOTE,
+  ITUNES_SONG_PREVIEW_PROVIDER,
+  ItunesSongPreviewDiscoveryProvider,
+} from '../infrastructure/itunes-song-preview.discovery';
+import { AudioTrimmerService } from '../infrastructure/audio-trimmer.service';
 
 /** One image attached and up to three more to choose from. */
 export const ENRICHMENT_DISCOVERY_LIMIT = 4;
@@ -57,6 +63,10 @@ const AUDIO_AUDITION_MAX_CHECKS = 5;
 const AUDIO_AUDITION_MAX_BYTES = 2 * 1024 * 1024;
 /** Anything smaller is a stub or an error page, not a clip worth a call. */
 const AUDIO_AUDITION_MIN_BYTES = 4_000;
+/** Store previews heard per song slot: each is one Gemini call. */
+const SONG_PREVIEW_MAX_CHECKS = 3;
+/** The trimmer writes 160 kbps CBR MP3, so bytes give the length. */
+const TRIMMED_MP3_BITS_PER_SECOND = 160_000;
 
 /** One clip a source found, with how the server downloads it to listen. */
 interface AudioClipCandidate {
@@ -150,6 +160,9 @@ export class CandidateMediaEnrichmentService {
     @Optional() private readonly myInstants?: MyInstantsAudioDiscoveryProvider,
     @Optional() private readonly audioCheck?: MediaAudioCheckService,
     @Optional() private readonly audioIngestion?: EngineAudioIngestionService,
+    @Optional()
+    private readonly songPreviews?: ItunesSongPreviewDiscoveryProvider,
+    @Optional() private readonly trimmer?: AudioTrimmerService,
   ) {}
 
   /** False when no discovery provider is switched on. */
@@ -157,7 +170,8 @@ export class CandidateMediaEnrichmentService {
     return (
       this.discovery.isAvailable() ||
       Boolean(this.fandom) ||
-      Boolean(this.myInstants)
+      Boolean(this.myInstants) ||
+      Boolean(this.songPreviews)
     );
   }
 
@@ -638,6 +652,9 @@ export class CandidateMediaEnrichmentService {
   } | null> {
     const intent = audioIntentOf(input.authoring, requirement.slotKey);
     if (!intent) return null;
+    if (intent.songPreview) {
+      return this.offerSongPart(input, requirement, plan, revision, intent);
+    }
     const fandom = intent.fandomWiki ? this.fandom : undefined;
     if (!fandom && !this.myInstants) return null;
 
@@ -815,6 +832,141 @@ export class CandidateMediaEnrichmentService {
       suggestions: offered,
       failureReason: offered.length ? 'AUDIO_PICK_REQUIRED' : 'AUDIO_NOT_FOUND',
     };
+  }
+
+  /**
+   * The Music World's clips: the part of a real song a question asks players
+   * to sing. The song's official store preview is found, Gemini listens to it
+   * to confirm it is the original song and to say where that part is, and
+   * ffmpeg cuts that window. The clip is attached unreviewed with its rights
+   * marked advisory (D-012); the reviewer still approves it. Nothing found
+   * leaves the slot for a reviewer to upload, as every audio slot was before.
+   */
+  private async offerSongPart(
+    input: MediaEnrichmentInput,
+    requirement: ReturnType<typeof resolveMediaRequirements>[number],
+    plan: CandidateMediaSlot[],
+    revision: number,
+    intent: NonNullable<ReturnType<typeof audioIntentOf>>,
+  ): Promise<{
+    suggestions: CandidateMediaSuggestion[];
+    failureReason: string;
+    attached?: {
+      mediaPlan: CandidateMediaSlot[];
+      mediaReviewRevision: number;
+      assetUrl: string;
+    };
+  }> {
+    const none = (failureReason: string) => ({ suggestions: [], failureReason });
+    if (
+      !this.songPreviews ||
+      !this.trimmer?.isAvailable() ||
+      !this.audioIngestion ||
+      !this.audioCheck?.isAvailable()
+    ) {
+      return none('SONG_AUDIO_UNAVAILABLE');
+    }
+
+    let songs: Awaited<
+      ReturnType<ItunesSongPreviewDiscoveryProvider['searchSongs']>
+    >;
+    try {
+      songs = await this.songPreviews.searchSongs(
+        {
+          // "Al Amaken - Mohammed Abdu" searches better without the dash.
+          term: intent.subject.replace(/\s+[-–—]\s+/g, ' '),
+          ...(intent.subjectAr
+            ? { termAr: intent.subjectAr.replace(/\s+[-–—]\s+/g, ' ') }
+            : {}),
+        },
+        { limit: SONG_PREVIEW_MAX_CHECKS },
+      );
+    } catch (error) {
+      this.logger.warn(
+        `song preview search failed (${intent.subject}): ${error instanceof Error ? error.message : String(error)}`,
+      );
+      return none('AUDIO_SEARCH_FAILED');
+    }
+    if (!songs.length) return none('AUDIO_NOT_FOUND');
+
+    for (const song of songs.slice(0, SONG_PREVIEW_MAX_CHECKS)) {
+      const clipTitle = `${song.trackName} — ${song.artistName}`;
+      let preview: Buffer;
+      try {
+        preview = await this.trimmer.toMp3(
+          await this.songPreviews.fetchPreviewBytes(song.previewUrl),
+        );
+      } catch (error) {
+        this.logger.warn(
+          `song preview unusable (${clipTitle}): ${error instanceof Error ? error.message : String(error)}`,
+        );
+        continue;
+      }
+      const previewSeconds =
+        (preview.length * 8) / TRIMMED_MP3_BITS_PER_SECOND;
+      const located = await this.audioCheck.locateSongPart({
+        jobId: input.check?.jobId,
+        reservationKey: `${input.check?.candidateId ?? 'cand'}:${requirement.slotKey}:song:${createHash('sha256').update(song.previewUrl).digest('hex').slice(0, 12)}`,
+        audioBytes: preview,
+        mimetype: 'audio/mpeg',
+        clipTitle,
+        songTitle: intent.subjectAr
+          ? `${intent.subject} (${intent.subjectAr})`
+          : intent.subject,
+        artist:
+          input.check?.voiceMimic?.characterOrSource || song.artistName,
+        partCue: intent.cue,
+        referenceTranscript: input.check?.voiceMimic?.referenceTranscript,
+        previewSeconds,
+      });
+      if (
+        located.status !== 'located' ||
+        located.startSeconds === undefined ||
+        located.durationSeconds === undefined
+      ) {
+        continue;
+      }
+      let clip: Buffer;
+      try {
+        clip = await this.trimmer.cutMp3(preview, {
+          startSeconds: located.startSeconds,
+          durationSeconds: located.durationSeconds,
+        });
+      } catch (error) {
+        this.logger.warn(
+          `song part cut failed (${clipTitle}): ${error instanceof Error ? error.message : String(error)}`,
+        );
+        continue;
+      }
+      const ingested = await this.audioIngestion.ingestBytes(clip);
+      if (ingested.status !== 'resolved') continue;
+      const next = replaceMediaSlotAsset(
+        { mediaPlan: plan, mediaReviewRevision: revision },
+        {
+          requirement,
+          expectedMediaReviewRevision: revision,
+          asset: ingested.asset,
+          provenance: {
+            ...ingested.provenance,
+            acquisition: 'retrieve',
+            provider: ITUNES_SONG_PREVIEW_PROVIDER,
+            sourceUrl: song.trackViewUrl,
+            licenceNote: `${ITUNES_PREVIEW_LICENCE_NOTE} · ${clipTitle} · ${located.startSeconds}s +${located.durationSeconds}s`,
+          },
+          rights: ingested.rights,
+        },
+      );
+      return {
+        suggestions: [],
+        failureReason: '',
+        attached: {
+          mediaPlan: next.mediaPlan,
+          mediaReviewRevision: next.mediaReviewRevision,
+          assetUrl: ingested.asset.url,
+        },
+      };
+    }
+    return none('SONG_PART_NOT_FOUND');
   }
 
   private async fandomSearch(

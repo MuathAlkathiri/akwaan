@@ -159,6 +159,12 @@ export interface CandidateAudioIntent {
    * engine looks for this clip's original file to offer the reviewer.
    */
   fandomWiki?: string;
+  /**
+   * The clip is part of a real song (the Scope's `audioSource` is
+   * `song-preview`): enrichment finds the song's store preview, hears where
+   * the part is, and cuts it. `subject` names the song and its artist.
+   */
+  songPreview?: boolean;
 }
 
 export function audioIntentOf(
@@ -187,6 +193,7 @@ export function audioIntentOf(
     FANDOM_WIKI_SUBDOMAIN_PATTERN.test(intent.fandomWiki.trim().toLowerCase())
       ? { fandomWiki: intent.fandomWiki.trim().toLowerCase() }
       : {}),
+    ...(intent.songPreview === true ? { songPreview: true } : {}),
   };
 }
 

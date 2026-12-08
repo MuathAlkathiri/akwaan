@@ -68,6 +68,10 @@ const FAILURE_REASON_LABELS: Record<string, string> = {
     "ما لقينا مقطع مطابق تلقائيًا. ارفع ملف MP3 أو WAV من عندك.",
   AUDIO_SEARCH_FAILED:
     "البحث الصوتي ما اشتغل هالمرة. ارفع ملف MP3 أو WAV من عندك.",
+  SONG_PART_NOT_FOUND:
+    "لقينا الأغنية، لكن البارت المطلوب مو موجود في المعاينة (30 ثانية) أو النسخة مو الأصلية. ارفع المقطع من عندك.",
+  SONG_AUDIO_UNAVAILABLE:
+    "جلب مقاطع الأغاني مو شغّال على هالسيرفر (ffmpeg أو فحص الصوت مطفي). ارفع المقطع من عندك.",
   MEDIA_UPLOAD_REQUIRED:
     "الوسيط الأصلي مطلوب. ارفعه ثم راجعه قبل اعتماد السؤال.",
   MEDIA_DISCOVERY_NO_CONFIDENT_MATCH:
@@ -87,6 +91,7 @@ const PROVIDER_LABELS: Record<string, string> = {
   "brave-search": "بحث الويب",
   "fandom-wiki": "ويكي فاندوم",
   myinstants: "MyInstants",
+  "itunes-preview": "معاينة iTunes",
 };
 
 const CONFLICT_NOTICE =
