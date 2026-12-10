@@ -1,0 +1,3972 @@
+{
+ "dataset": "big-mac-index",
+ "scope": "food/restaurants-fast-food",
+ "family": "مين أقرب (big-mac-index)",
+ "generated": "2026-12-10",
+ "latestRelease": "2026-07-01",
+ "note": "Switzerland (7.30 CHF = $9.04) and United States ($6.22) for 2026-07-01 are verified by a second outlet. All other rows are single (Economist GitHub only). Saudi 2004 row withheld.",
+ "records": [
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Argentina (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 22,
+   "value_exact": 22.18,
+   "unit": "SAR",
+   "local_price": 8700.0,
+   "currency": "ARS",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Australia (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 22,
+   "value_exact": 22.34,
+   "unit": "SAR",
+   "local_price": 8.5,
+   "currency": "AUD",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Azerbaijan (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 16,
+   "value_exact": 16.01,
+   "unit": "SAR",
+   "local_price": 7.25,
+   "currency": "AZN",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Bahrain (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 18,
+   "value_exact": 17.93,
+   "unit": "SAR",
+   "local_price": 1.8,
+   "currency": "BHD",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Brazil (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 18,
+   "value_exact": 17.67,
+   "unit": "SAR",
+   "local_price": 23.9,
+   "currency": "BRL",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Britain (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 28,
+   "value_exact": 27.79,
+   "unit": "SAR",
+   "local_price": 5.49,
+   "currency": "GBP",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Canada (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 22,
+   "value_exact": 21.83,
+   "unit": "SAR",
+   "local_price": 8.17,
+   "currency": "CAD",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Chile (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 20,
+   "value_exact": 20.31,
+   "unit": "SAR",
+   "local_price": 4990.0,
+   "currency": "CLP",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — China (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 15,
+   "value_exact": 14.7,
+   "unit": "SAR",
+   "local_price": 26.5,
+   "currency": "CNY",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Colombia (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 30,
+   "value_exact": 30.05,
+   "unit": "SAR",
+   "local_price": 25900.0,
+   "currency": "COP",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Costa Rica (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 26,
+   "value_exact": 26.27,
+   "unit": "SAR",
+   "local_price": 3150.0,
+   "currency": "CRC",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Czech Republic (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 20,
+   "value_exact": 20.41,
+   "unit": "SAR",
+   "local_price": 115.0,
+   "currency": "CZK",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Denmark (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 26,
+   "value_exact": 26.43,
+   "unit": "SAR",
+   "local_price": 46.0,
+   "currency": "DKK",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Egypt (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 11,
+   "value_exact": 10.78,
+   "unit": "SAR",
+   "local_price": 145.0,
+   "currency": "EGP",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Euro area (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 27,
+   "value_exact": 26.58,
+   "unit": "SAR",
+   "local_price": 6.19,
+   "currency": "EUR",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Guatemala (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 17,
+   "value_exact": 16.75,
+   "unit": "SAR",
+   "local_price": 34.0,
+   "currency": "GTQ",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Honduras (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 19,
+   "value_exact": 19.5,
+   "unit": "SAR",
+   "local_price": 139.0,
+   "currency": "HNL",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Hong Kong (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 12,
+   "value_exact": 12.21,
+   "unit": "SAR",
+   "local_price": 25.5,
+   "currency": "HKD",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Hungary (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 20,
+   "value_exact": 19.89,
+   "unit": "SAR",
+   "local_price": 1660.0,
+   "currency": "HUF",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — India (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 9,
+   "value_exact": 9.22,
+   "unit": "SAR",
+   "local_price": 236.25,
+   "currency": "INR",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Indonesia (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 9,
+   "value_exact": 8.94,
+   "unit": "SAR",
+   "local_price": 43000.0,
+   "currency": "IDR",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Israel (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 29,
+   "value_exact": 28.8,
+   "unit": "SAR",
+   "local_price": 23.0,
+   "currency": "ILS",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Japan (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 12,
+   "value_exact": 11.58,
+   "unit": "SAR",
+   "local_price": 500.0,
+   "currency": "JPY",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Jordan (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 13,
+   "value_exact": 13.24,
+   "unit": "SAR",
+   "local_price": 2.5,
+   "currency": "JOD",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Kuwait (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 17,
+   "value_exact": 16.99,
+   "unit": "SAR",
+   "local_price": 1.4,
+   "currency": "KWD",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Lebanon (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 20,
+   "value_exact": 20.13,
+   "unit": "SAR",
+   "local_price": 480000.0,
+   "currency": "LBP",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Malaysia (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 13,
+   "value_exact": 13.4,
+   "unit": "SAR",
+   "local_price": 14.55,
+   "currency": "MYR",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Mexico (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 24,
+   "value_exact": 23.54,
+   "unit": "SAR",
+   "local_price": 109.0,
+   "currency": "MXN",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Moldova (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 17,
+   "value_exact": 17.12,
+   "unit": "SAR",
+   "local_price": 80.0,
+   "currency": "MDL",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — New Zealand (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 19,
+   "value_exact": 19.29,
+   "unit": "SAR",
+   "local_price": 8.8,
+   "currency": "NZD",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Nicaragua (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 19,
+   "value_exact": 19.17,
+   "unit": "SAR",
+   "local_price": 187.0,
+   "currency": "NIO",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Norway (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 30,
+   "value_exact": 30.24,
+   "unit": "SAR",
+   "local_price": 78.0,
+   "currency": "NOK",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Oman (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 15,
+   "value_exact": 14.92,
+   "unit": "SAR",
+   "local_price": 1.53,
+   "currency": "OMR",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Pakistan (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 15,
+   "value_exact": 14.59,
+   "unit": "SAR",
+   "local_price": 1080.0,
+   "currency": "PKR",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Peru (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 19,
+   "value_exact": 18.74,
+   "unit": "SAR",
+   "local_price": 16.9,
+   "currency": "PEN",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Philippines (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 10,
+   "value_exact": 10.29,
+   "unit": "SAR",
+   "local_price": 169.0,
+   "currency": "PHP",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Poland (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 23,
+   "value_exact": 23.35,
+   "unit": "SAR",
+   "local_price": 23.5,
+   "currency": "PLN",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Qatar (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 19,
+   "value_exact": 18.56,
+   "unit": "SAR",
+   "local_price": 18.0,
+   "currency": "QAR",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Romania (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 15,
+   "value_exact": 15.04,
+   "unit": "SAR",
+   "local_price": 18.35,
+   "currency": "RON",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Saudi Arabia (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 19,
+   "value_exact": 19.0,
+   "unit": "SAR",
+   "local_price": 19.0,
+   "currency": "SAR",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Singapore (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 22,
+   "value_exact": 21.69,
+   "unit": "SAR",
+   "local_price": 7.45,
+   "currency": "SGD",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — South Africa (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 13,
+   "value_exact": 13.09,
+   "unit": "SAR",
+   "local_price": 56.9,
+   "currency": "ZAR",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — South Korea (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 14,
+   "value_exact": 14.4,
+   "unit": "SAR",
+   "local_price": 5700.0,
+   "currency": "KRW",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Sweden (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 27,
+   "value_exact": 26.89,
+   "unit": "SAR",
+   "local_price": 69.0,
+   "currency": "SEK",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Switzerland (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 34,
+   "value_exact": 33.95,
+   "unit": "SAR",
+   "local_price": 7.3,
+   "currency": "CHF",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    },
+    {
+     "name": "CNBC Indonesia (quoting the Economist July 2026 index): Swiss Big Mac 7.30 CHF = US$9.04",
+     "url": "https://www.cnbcindonesia.com/research/20260802095711-128-755781/pesan-tersembunyi-di-balik-harga-big-mac-indonesia-termurah-di-dunia",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Taiwan (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 9,
+   "value_exact": 9.1,
+   "unit": "SAR",
+   "local_price": 78.0,
+   "currency": "TWD",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Thailand (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 15,
+   "value_exact": 15.08,
+   "unit": "SAR",
+   "local_price": 135.0,
+   "currency": "THB",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Turkey (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 26,
+   "value_exact": 25.95,
+   "unit": "SAR",
+   "local_price": 325.0,
+   "currency": "TRY",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Ukraine (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 13,
+   "value_exact": 12.53,
+   "unit": "SAR",
+   "local_price": 149.0,
+   "currency": "UAH",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — United Arab Emirates (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 19,
+   "value_exact": 19.42,
+   "unit": "SAR",
+   "local_price": 19.0,
+   "currency": "AED",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — United States (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 23,
+   "value_exact": 23.36,
+   "unit": "SAR",
+   "local_price": 6.22,
+   "currency": "USD",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    },
+    {
+     "name": "JNS (Economist 2026 index published 2026-07-30): US $6.22, Switzerland first, Israel second",
+     "url": "https://www.jns.org/news/israel-news/israel-ranked-second-in-big-mac-index-2026",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "confidence": "verified"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Uruguay (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 34,
+   "value_exact": 33.56,
+   "unit": "SAR",
+   "local_price": 359.0,
+   "currency": "UYU",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Venezuela (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 17,
+   "value_exact": 16.92,
+   "unit": "SAR",
+   "local_price": 3267.0,
+   "currency": "VES",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Vietnam (2026-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-07-01",
+   "value": 11,
+   "value_exact": 10.87,
+   "unit": "SAR",
+   "local_price": 76000.0,
+   "currency": "VND",
+   "usd_to_sar": 3.755,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Argentina (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 21,
+   "value_exact": 20.75,
+   "unit": "SAR",
+   "local_price": 8000.0,
+   "currency": "ARS",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Australia (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 21,
+   "value_exact": 21.36,
+   "unit": "SAR",
+   "local_price": 8.5,
+   "currency": "AUD",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Azerbaijan (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 15,
+   "value_exact": 14.65,
+   "unit": "SAR",
+   "local_price": 6.65,
+   "currency": "AZN",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Bahrain (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 18,
+   "value_exact": 17.9,
+   "unit": "SAR",
+   "local_price": 1.8,
+   "currency": "BHD",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Brazil (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 17,
+   "value_exact": 16.69,
+   "unit": "SAR",
+   "local_price": 23.9,
+   "currency": "BRL",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Britain (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 27,
+   "value_exact": 26.55,
+   "unit": "SAR",
+   "local_price": 5.29,
+   "currency": "GBP",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Canada (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 21,
+   "value_exact": 20.79,
+   "unit": "SAR",
+   "local_price": 7.7,
+   "currency": "CAD",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Chile (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 20,
+   "value_exact": 20.32,
+   "unit": "SAR",
+   "local_price": 4790.0,
+   "currency": "CLP",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — China (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 14,
+   "value_exact": 13.73,
+   "unit": "SAR",
+   "local_price": 25.5,
+   "currency": "CNY",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Colombia (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 23,
+   "value_exact": 23.29,
+   "unit": "SAR",
+   "local_price": 22900.0,
+   "currency": "COP",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Costa Rica (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 23,
+   "value_exact": 22.65,
+   "unit": "SAR",
+   "local_price": 2990.0,
+   "currency": "CRC",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Czech Republic (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 21,
+   "value_exact": 20.61,
+   "unit": "SAR",
+   "local_price": 115.0,
+   "currency": "CZK",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Denmark (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 27,
+   "value_exact": 26.79,
+   "unit": "SAR",
+   "local_price": 46.0,
+   "currency": "DKK",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Egypt (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 10,
+   "value_exact": 9.92,
+   "unit": "SAR",
+   "local_price": 125.0,
+   "currency": "EGP",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Euro area (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 26,
+   "value_exact": 26.11,
+   "unit": "SAR",
+   "local_price": 6.0,
+   "currency": "EUR",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Guatemala (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 16,
+   "value_exact": 16.14,
+   "unit": "SAR",
+   "local_price": 33.0,
+   "currency": "GTQ",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Honduras (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 19,
+   "value_exact": 18.98,
+   "unit": "SAR",
+   "local_price": 134.0,
+   "currency": "HNL",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Hong Kong (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 12,
+   "value_exact": 12.02,
+   "unit": "SAR",
+   "local_price": 25.0,
+   "currency": "HKD",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Hungary (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 19,
+   "value_exact": 18.73,
+   "unit": "SAR",
+   "local_price": 1660.0,
+   "currency": "HUF",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — India (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 9,
+   "value_exact": 9.43,
+   "unit": "SAR",
+   "local_price": 227.0,
+   "currency": "INR",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Indonesia (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 9,
+   "value_exact": 9.44,
+   "unit": "SAR",
+   "local_price": 42500.0,
+   "currency": "IDR",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Israel (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 24,
+   "value_exact": 23.87,
+   "unit": "SAR",
+   "local_price": 20.0,
+   "currency": "ILS",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Japan (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 11,
+   "value_exact": 11.35,
+   "unit": "SAR",
+   "local_price": 480.0,
+   "currency": "JPY",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Jordan (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 13,
+   "value_exact": 13.24,
+   "unit": "SAR",
+   "local_price": 2.5,
+   "currency": "JOD",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Kuwait (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 17,
+   "value_exact": 17.03,
+   "unit": "SAR",
+   "local_price": 1.4,
+   "currency": "KWD",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Lebanon (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 20,
+   "value_exact": 20.1,
+   "unit": "SAR",
+   "local_price": 480000.0,
+   "currency": "LBP",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Malaysia (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 13,
+   "value_exact": 12.72,
+   "unit": "SAR",
+   "local_price": 13.75,
+   "currency": "MYR",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Mexico (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 23,
+   "value_exact": 23.13,
+   "unit": "SAR",
+   "local_price": 109.0,
+   "currency": "MXN",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Moldova (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 15,
+   "value_exact": 15.34,
+   "unit": "SAR",
+   "local_price": 70.0,
+   "currency": "MDL",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — New Zealand (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 19,
+   "value_exact": 18.52,
+   "unit": "SAR",
+   "local_price": 8.6,
+   "currency": "NZD",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Nicaragua (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 18,
+   "value_exact": 17.82,
+   "unit": "SAR",
+   "local_price": 174.0,
+   "currency": "NIO",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Norway (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 28,
+   "value_exact": 28.18,
+   "unit": "SAR",
+   "local_price": 76.0,
+   "currency": "NOK",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Oman (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 15,
+   "value_exact": 14.9,
+   "unit": "SAR",
+   "local_price": 1.53,
+   "currency": "OMR",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Pakistan (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 14,
+   "value_exact": 14.47,
+   "unit": "SAR",
+   "local_price": 1080.0,
+   "currency": "PKR",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Peru (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 19,
+   "value_exact": 18.86,
+   "unit": "SAR",
+   "local_price": 16.9,
+   "currency": "PEN",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Philippines (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 11,
+   "value_exact": 10.66,
+   "unit": "SAR",
+   "local_price": 169.0,
+   "currency": "PHP",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Poland (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 23,
+   "value_exact": 23.45,
+   "unit": "SAR",
+   "local_price": 22.7,
+   "currency": "PLN",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Qatar (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 18,
+   "value_exact": 17.51,
+   "unit": "SAR",
+   "local_price": 17.0,
+   "currency": "QAR",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Romania (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 15,
+   "value_exact": 14.92,
+   "unit": "SAR",
+   "local_price": 17.45,
+   "currency": "RON",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Saudi Arabia (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 19,
+   "value_exact": 19.0,
+   "unit": "SAR",
+   "local_price": 19.0,
+   "currency": "SAR",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07). TrendForce DataTrack shows 5.07 USD for Saudi Q1 2026 (close, not identical); not counted as second source.",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Singapore (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 22,
+   "value_exact": 21.68,
+   "unit": "SAR",
+   "local_price": 7.45,
+   "currency": "SGD",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — South Africa (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 13,
+   "value_exact": 12.59,
+   "unit": "SAR",
+   "local_price": 54.9,
+   "currency": "ZAR",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — South Korea (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 14,
+   "value_exact": 14.03,
+   "unit": "SAR",
+   "local_price": 5500.0,
+   "currency": "KRW",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Sweden (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 27,
+   "value_exact": 27.22,
+   "unit": "SAR",
+   "local_price": 67.0,
+   "currency": "SEK",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Switzerland (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 34,
+   "value_exact": 34.07,
+   "unit": "SAR",
+   "local_price": 7.3,
+   "currency": "CHF",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Taiwan (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 9,
+   "value_exact": 9.27,
+   "unit": "SAR",
+   "local_price": 78.0,
+   "currency": "TWD",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Thailand (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 16,
+   "value_exact": 16.13,
+   "unit": "SAR",
+   "local_price": 135.0,
+   "currency": "THB",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Turkey (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 22,
+   "value_exact": 22.14,
+   "unit": "SAR",
+   "local_price": 255.0,
+   "currency": "TRY",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Ukraine (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 12,
+   "value_exact": 11.97,
+   "unit": "SAR",
+   "local_price": 139.0,
+   "currency": "UAH",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — United Arab Emirates (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 19,
+   "value_exact": 19.4,
+   "unit": "SAR",
+   "local_price": 19.0,
+   "currency": "AED",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — United States (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 23,
+   "value_exact": 22.95,
+   "unit": "SAR",
+   "local_price": 6.12,
+   "currency": "USD",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Uruguay (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 33,
+   "value_exact": 32.85,
+   "unit": "SAR",
+   "local_price": 339.0,
+   "currency": "UYU",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Venezuela (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 15,
+   "value_exact": 15.17,
+   "unit": "SAR",
+   "local_price": 1370.0,
+   "currency": "VES",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Vietnam (2026-01-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2026-01-01",
+   "value": 11,
+   "value_exact": 10.85,
+   "unit": "SAR",
+   "local_price": 76000.0,
+   "currency": "VND",
+   "usd_to_sar": 3.7501,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Argentina (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 19,
+   "value_exact": 19.25,
+   "unit": "SAR",
+   "local_price": 6600.0,
+   "currency": "ARS",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Australia (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 20,
+   "value_exact": 19.56,
+   "unit": "SAR",
+   "local_price": 8.0,
+   "currency": "AUD",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Azerbaijan (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 14,
+   "value_exact": 14.25,
+   "unit": "SAR",
+   "local_price": 6.46,
+   "currency": "AZN",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Bahrain (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 18,
+   "value_exact": 17.91,
+   "unit": "SAR",
+   "local_price": 1.8,
+   "currency": "BHD",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Brazil (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 16,
+   "value_exact": 16.14,
+   "unit": "SAR",
+   "local_price": 23.9,
+   "currency": "BRL",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Britain (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 26,
+   "value_exact": 25.57,
+   "unit": "SAR",
+   "local_price": 5.09,
+   "currency": "GBP",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Canada (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 21,
+   "value_exact": 20.5,
+   "unit": "SAR",
+   "local_price": 7.5,
+   "currency": "CAD",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Chile (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 17,
+   "value_exact": 17.44,
+   "unit": "SAR",
+   "local_price": 4490.0,
+   "currency": "CLP",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — China (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 13,
+   "value_exact": 13.31,
+   "unit": "SAR",
+   "local_price": 25.5,
+   "currency": "CNY",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Colombia (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 21,
+   "value_exact": 21.38,
+   "unit": "SAR",
+   "local_price": 22900.0,
+   "currency": "COP",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Costa Rica (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 22,
+   "value_exact": 22.31,
+   "unit": "SAR",
+   "local_price": 2990.0,
+   "currency": "CRC",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Czech Republic (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 19,
+   "value_exact": 19.25,
+   "unit": "SAR",
+   "local_price": 109.0,
+   "currency": "CZK",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Denmark (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 26,
+   "value_exact": 26.27,
+   "unit": "SAR",
+   "local_price": 45.0,
+   "currency": "DKK",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Egypt (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 9,
+   "value_exact": 9.5,
+   "unit": "SAR",
+   "local_price": 125.0,
+   "currency": "EGP",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Euro area (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 26,
+   "value_exact": 25.97,
+   "unit": "SAR",
+   "local_price": 5.96,
+   "currency": "EUR",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Guatemala (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 15,
+   "value_exact": 15.16,
+   "unit": "SAR",
+   "local_price": 31.0,
+   "currency": "GTQ",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Honduras (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 16,
+   "value_exact": 16.0,
+   "unit": "SAR",
+   "local_price": 112.0,
+   "currency": "HNL",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Hong Kong (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 12,
+   "value_exact": 11.94,
+   "unit": "SAR",
+   "local_price": 25.0,
+   "currency": "HKD",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Hungary (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 17,
+   "value_exact": 16.75,
+   "unit": "SAR",
+   "local_price": 1540.0,
+   "currency": "HUF",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — India (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 10,
+   "value_exact": 9.87,
+   "unit": "SAR",
+   "local_price": 225.75,
+   "currency": "INR",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Indonesia (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 10,
+   "value_exact": 9.69,
+   "unit": "SAR",
+   "local_price": 42000.0,
+   "currency": "IDR",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Israel (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 22,
+   "value_exact": 22.28,
+   "unit": "SAR",
+   "local_price": 20.0,
+   "currency": "ILS",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Japan (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 12,
+   "value_exact": 12.1,
+   "unit": "SAR",
+   "local_price": 480.0,
+   "currency": "JPY",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Jordan (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 13,
+   "value_exact": 13.22,
+   "unit": "SAR",
+   "local_price": 2.5,
+   "currency": "JOD",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Kuwait (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 17,
+   "value_exact": 17.17,
+   "unit": "SAR",
+   "local_price": 1.4,
+   "currency": "KWD",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Lebanon (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 20,
+   "value_exact": 20.1,
+   "unit": "SAR",
+   "local_price": 480000.0,
+   "currency": "LBP",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Malaysia (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 12,
+   "value_exact": 11.98,
+   "unit": "SAR",
+   "local_price": 13.55,
+   "currency": "MYR",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Mexico (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 20,
+   "value_exact": 19.79,
+   "unit": "SAR",
+   "local_price": 99.0,
+   "currency": "MXN",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Moldova (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 16,
+   "value_exact": 15.6,
+   "unit": "SAR",
+   "local_price": 70.0,
+   "currency": "MDL",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — New Zealand (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 19,
+   "value_exact": 19.19,
+   "unit": "SAR",
+   "local_price": 8.6,
+   "currency": "NZD",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Nicaragua (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 17,
+   "value_exact": 17.31,
+   "unit": "SAR",
+   "local_price": 169.0,
+   "currency": "NIO",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Norway (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 28,
+   "value_exact": 27.53,
+   "unit": "SAR",
+   "local_price": 75.0,
+   "currency": "NOK",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Oman (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 15,
+   "value_exact": 14.87,
+   "unit": "SAR",
+   "local_price": 1.526,
+   "currency": "OMR",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Pakistan (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 14,
+   "value_exact": 14.23,
+   "unit": "SAR",
+   "local_price": 1080.0,
+   "currency": "PKR",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Peru (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 18,
+   "value_exact": 17.76,
+   "unit": "SAR",
+   "local_price": 16.9,
+   "currency": "PEN",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Philippines (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 11,
+   "value_exact": 11.17,
+   "unit": "SAR",
+   "local_price": 169.0,
+   "currency": "PHP",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Poland (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 22,
+   "value_exact": 21.78,
+   "unit": "SAR",
+   "local_price": 21.3,
+   "currency": "PLN",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Qatar (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 18,
+   "value_exact": 17.51,
+   "unit": "SAR",
+   "local_price": 17.0,
+   "currency": "QAR",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Romania (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 15,
+   "value_exact": 14.55,
+   "unit": "SAR",
+   "local_price": 16.95,
+   "currency": "RON",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Saudi Arabia (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 19,
+   "value_exact": 19.0,
+   "unit": "SAR",
+   "local_price": 19.0,
+   "currency": "SAR",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Singapore (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 20,
+   "value_exact": 20.28,
+   "unit": "SAR",
+   "local_price": 6.95,
+   "currency": "SGD",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — South Africa (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 11,
+   "value_exact": 11.31,
+   "unit": "SAR",
+   "local_price": 53.9,
+   "currency": "ZAR",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — South Korea (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 15,
+   "value_exact": 14.95,
+   "unit": "SAR",
+   "local_price": 5500.0,
+   "currency": "KRW",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Sweden (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 27,
+   "value_exact": 27.45,
+   "unit": "SAR",
+   "local_price": 71.0,
+   "currency": "SEK",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Switzerland (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 34,
+   "value_exact": 33.73,
+   "unit": "SAR",
+   "local_price": 7.2,
+   "currency": "CHF",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Taiwan (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 10,
+   "value_exact": 9.98,
+   "unit": "SAR",
+   "local_price": 78.0,
+   "currency": "TWD",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Thailand (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 16,
+   "value_exact": 15.62,
+   "unit": "SAR",
+   "local_price": 135.0,
+   "currency": "THB",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Turkey (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 21,
+   "value_exact": 20.98,
+   "unit": "SAR",
+   "local_price": 225.0,
+   "currency": "TRY",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Ukraine (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 12,
+   "value_exact": 11.84,
+   "unit": "SAR",
+   "local_price": 132.0,
+   "currency": "UAH",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — United Arab Emirates (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 19,
+   "value_exact": 19.4,
+   "unit": "SAR",
+   "local_price": 19.0,
+   "currency": "AED",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — United States (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 23,
+   "value_exact": 22.54,
+   "unit": "SAR",
+   "local_price": 6.01,
+   "currency": "USD",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Uruguay (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 29,
+   "value_exact": 29.21,
+   "unit": "SAR",
+   "local_price": 315.0,
+   "currency": "UYU",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Venezuela (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 16,
+   "value_exact": 15.79,
+   "unit": "SAR",
+   "local_price": 487.0,
+   "currency": "VES",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  },
+  {
+   "scope": "food/restaurants-fast-food",
+   "subject_en": "Big Mac — Vietnam (2025-07-01)",
+   "subject_ar": null,
+   "metric": "local_price_sar",
+   "date": "2025-07-01",
+   "value": 11,
+   "value_exact": 10.91,
+   "unit": "SAR",
+   "local_price": 76000.0,
+   "currency": "VND",
+   "usd_to_sar": 3.7505,
+   "note": "priceSar = dollar_price x SAR-per-USD of the Saudi row of the same date. Saudi own price: 19 SAR (2025-07, 2026-01, 2026-07).",
+   "sources": [
+    {
+     "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+     "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+     "retrieved": "2026-12-10",
+     "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+    }
+   ],
+   "confidence": "single"
+  }
+ ],
+ "saudiHistory": [
+  {
+   "date": "2004-05-01",
+   "priceSar": 2.4,
+   "withheld": "2.4 SAR looks like the dollar price entered as the local price (2005: 9 SAR); not used"
+  },
+  {
+   "date": "2005-06-01",
+   "priceSar": 9.0,
+   "withheld": null
+  },
+  {
+   "date": "2006-05-01",
+   "priceSar": 9.0,
+   "withheld": null
+  },
+  {
+   "date": "2007-01-01",
+   "priceSar": 9.0,
+   "withheld": null
+  },
+  {
+   "date": "2007-06-01",
+   "priceSar": 9.0,
+   "withheld": null
+  },
+  {
+   "date": "2008-06-01",
+   "priceSar": 10.0,
+   "withheld": null
+  },
+  {
+   "date": "2009-07-01",
+   "priceSar": 11.0,
+   "withheld": null
+  },
+  {
+   "date": "2010-01-01",
+   "priceSar": 10.0,
+   "withheld": null
+  },
+  {
+   "date": "2010-07-01",
+   "priceSar": 10.0,
+   "withheld": null
+  },
+  {
+   "date": "2011-07-01",
+   "priceSar": 10.0,
+   "withheld": null
+  },
+  {
+   "date": "2012-01-01",
+   "priceSar": 10.0,
+   "withheld": null
+  },
+  {
+   "date": "2012-07-01",
+   "priceSar": 10.0,
+   "withheld": null
+  },
+  {
+   "date": "2013-01-01",
+   "priceSar": 11.0,
+   "withheld": null
+  },
+  {
+   "date": "2013-07-01",
+   "priceSar": 10.0,
+   "withheld": null
+  },
+  {
+   "date": "2014-01-01",
+   "priceSar": 11.0,
+   "withheld": null
+  },
+  {
+   "date": "2014-07-01",
+   "priceSar": 11.0,
+   "withheld": null
+  },
+  {
+   "date": "2015-01-01",
+   "priceSar": 11.0,
+   "withheld": null
+  },
+  {
+   "date": "2015-07-01",
+   "priceSar": 12.0,
+   "withheld": null
+  },
+  {
+   "date": "2016-01-01",
+   "priceSar": 12.0,
+   "withheld": null
+  },
+  {
+   "date": "2016-07-01",
+   "priceSar": 12.0,
+   "withheld": null
+  },
+  {
+   "date": "2017-01-01",
+   "priceSar": 12.0,
+   "withheld": null
+  },
+  {
+   "date": "2017-07-01",
+   "priceSar": 12.0,
+   "withheld": null
+  },
+  {
+   "date": "2018-01-01",
+   "priceSar": 12.0,
+   "withheld": null
+  },
+  {
+   "date": "2018-07-01",
+   "priceSar": 12.0,
+   "withheld": null
+  },
+  {
+   "date": "2019-01-01",
+   "priceSar": 12.0,
+   "withheld": null
+  },
+  {
+   "date": "2019-07-09",
+   "priceSar": 13.0,
+   "withheld": null
+  },
+  {
+   "date": "2020-01-14",
+   "priceSar": 13.0,
+   "withheld": null
+  },
+  {
+   "date": "2020-07-01",
+   "priceSar": 14.0,
+   "withheld": null
+  },
+  {
+   "date": "2021-01-01",
+   "priceSar": 14.0,
+   "withheld": null
+  },
+  {
+   "date": "2021-07-01",
+   "priceSar": 14.0,
+   "withheld": null
+  },
+  {
+   "date": "2022-01-01",
+   "priceSar": 15.0,
+   "withheld": null
+  },
+  {
+   "date": "2022-07-01",
+   "priceSar": 17.0,
+   "withheld": null
+  },
+  {
+   "date": "2023-01-01",
+   "priceSar": 19.0,
+   "withheld": null
+  },
+  {
+   "date": "2023-07-01",
+   "priceSar": 19.0,
+   "withheld": null
+  },
+  {
+   "date": "2024-01-01",
+   "priceSar": 19.0,
+   "withheld": null
+  },
+  {
+   "date": "2024-07-01",
+   "priceSar": 19.0,
+   "withheld": null
+  },
+  {
+   "date": "2025-01-01",
+   "priceSar": 19.0,
+   "withheld": null
+  },
+  {
+   "date": "2025-07-01",
+   "priceSar": 19.0,
+   "withheld": null
+  },
+  {
+   "date": "2026-01-01",
+   "priceSar": 19.0,
+   "withheld": null
+  },
+  {
+   "date": "2026-07-01",
+   "priceSar": 19.0,
+   "withheld": null
+  }
+ ],
+ "sourcesAll": [
+  {
+   "name": "TheEconomist/big-mac-data, big-mac-raw-index.csv (MIT licence)",
+   "url": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+   "retrieved": "2026-12-10",
+   "note": "repo last pushed 2026-08-04; latest GitHub *release* is the Jan 2025 one, so the 2026 rows are in the repo only"
+  },
+  {
+   "name": "The Economist, Big Mac index page",
+   "url": "https://www.economist.com/big-mac-index",
+   "retrieved": "2026-12-10",
+   "note": "BLOCKED: Cloudflare challenge on plain HTTP and headless; second source for the 2026 rows not obtained"
+  },
+  {
+   "name": "CNBC Indonesia (quoting the Economist July 2026 index): Swiss Big Mac 7.30 CHF = US$9.04",
+   "url": "https://www.cnbcindonesia.com/research/20260802095711-128-755781/pesan-tersembunyi-di-balik-harga-big-mac-indonesia-termurah-di-dunia",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "name": "JNS (Economist 2026 index published 2026-07-30): US $6.22, Switzerland first, Israel second",
+   "url": "https://www.jns.org/news/israel-news/israel-ranked-second-in-big-mac-index-2026",
+   "retrieved": "2026-12-10"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "scope": "food/world-dishes",
+ "dataset": "bomb-entities",
+ "generated": "2026-12-10",
+ "note": "Entities a Saudi 18-35 would name on sight; NOT fact-checked data. nameAr/aliases are accepted spoken answers (Arabic and English forms). pictureAmbiguity flags entities whose picture looks like another dish. No pictures fetched; mascots/logo entities need the media step to crop text. Brands shown neutrally.",
+ "entities": [
+  {
+   "nameAr": "بيتزا",
+   "aliases": [
+    "pizza",
+    "بيتزا مارغريتا"
+   ],
+   "nameEn": "Pizza",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "سوشي",
+   "aliases": [
+    "sushi"
+   ],
+   "nameEn": "Sushi",
+   "variant": "dish",
+   "pictureAmbiguity": "تشبه الساشيمي"
+  },
+  {
+   "nameAr": "رامن",
+   "aliases": [
+    "رامين",
+    "Ramen"
+   ],
+   "nameEn": "Ramen",
+   "variant": "dish",
+   "pictureAmbiguity": "يشبه الفو والأودون"
+  },
+  {
+   "nameAr": "تاكو",
+   "aliases": [
+    "تاكوس",
+    "tacos"
+   ],
+   "nameEn": "Taco",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "باييا",
+   "aliases": [
+    "بايلا",
+    "paella"
+   ],
+   "nameEn": "Paella",
+   "variant": "dish",
+   "pictureAmbiguity": "تشبه البرياني والريزوتو"
+  },
+  {
+   "nameAr": "برياني",
+   "aliases": [
+    "biryani",
+    "برياني"
+   ],
+   "nameEn": "Biryani",
+   "variant": "dish",
+   "pictureAmbiguity": "يشبه الكبسة بالصورة"
+  },
+  {
+   "nameAr": "لازانيا",
+   "aliases": [
+    "lasagna",
+    "lasagne"
+   ],
+   "nameEn": "Lasagna",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "باد تاي",
+   "aliases": [
+    "pad thai"
+   ],
+   "nameEn": "Pad thai",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "كيمتشي",
+   "aliases": [
+    "kimchi"
+   ],
+   "nameEn": "Kimchi",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "سلطة سيزر",
+   "aliases": [
+    "سيزر",
+    "caesar salad"
+   ],
+   "nameEn": "Caesar salad",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "فيش آند تشيبس",
+   "aliases": [
+    "fish and chips"
+   ],
+   "nameEn": "Fish and chips",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "بيبمباب",
+   "aliases": [
+    "bibimbap"
+   ],
+   "nameEn": "Bibimbap",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "بوريتو",
+   "aliases": [
+    "burrito"
+   ],
+   "nameEn": "Burrito",
+   "variant": "dish",
+   "pictureAmbiguity": "يشبه الشاورما الملفوفة"
+  },
+  {
+   "nameAr": "ريزوتو",
+   "aliases": [
+    "risotto"
+   ],
+   "nameEn": "Risotto",
+   "variant": "dish",
+   "pictureAmbiguity": "يشبه الباييا"
+  },
+  {
+   "nameAr": "غيوزا",
+   "aliases": [
+    "gyoza",
+    "دمبلنغ"
+   ],
+   "nameEn": "Gyoza",
+   "variant": "dish",
+   "pictureAmbiguity": "يشبه الموموز والداميلنغ"
+  }
+ ]
+}

@@ -1,3 +1,5 @@
+import { validateLaTahriqhaPayload } from '../../world-content/domain/la-tahriqha-content.policy';
+import type { LaTahriqhaPayload } from '../../world-content/domain/world-content.types';
 import {
   BadRequestException,
   ConflictException,
@@ -4225,9 +4227,19 @@ export class ContentEngineReviewService {
         'moving-xo',
         'marhala',
         'first-note',
+        // لا تحرقها: the batch card shows the dish whole — name, picture and
+        // the eight cards with the five marked — so it is judged there.
+        'la-tahriqha',
       ].includes(job.mechanicKey)
     )
       reasons.push('تتطلب الميكانيكية مراجعة تفصيلية.');
+    if (
+      job?.mechanicKey === 'la-tahriqha' &&
+      validateLaTahriqhaPayload(
+        candidate.draft?.mechanicPayload as Partial<LaTahriqhaPayload> | undefined,
+      ).length
+    )
+      reasons.push('بطاقات الطبق غير مكتملة: ثمانية، خمس صحيحة وثلاث مشتتة.');
     if (
       job?.mechanicKey === 'bomb' ||
       job?.mechanicKey === 'combo' ||

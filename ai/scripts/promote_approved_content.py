@@ -597,6 +597,8 @@ CANONICAL_WORLD_ALIASES: dict[str, tuple[str, ...]] = {
     "cars": ("cars", "world-1787503872700", "عالم السيارات"),
     "general-knowledge": ("general-knowledge", "world-1787503939420", "عالم المعلومات"),
     "music": ("music", "الأغاني", "عالم الأغاني", "عالم الاغاني", "اغاني"),
+    # Food (owner, 2026-12-10) — no runtime World yet; expected on the canonical slug.
+    "food": ("food", "الأكل", "الاكل", "عالم الأكل", "عالم الاكل"),
 }
 
 CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
@@ -629,6 +631,14 @@ CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
     "iraqi-music": ("iraqi-music", "أغاني عراقية", "اغاني عراقية"),
     "sheilat": ("sheilat", "شيلات", "الشيلات"),
     "maghreb-music": ("maghreb-music", "أغاني مغاربية", "اغاني مغاربية"),
+    # Food — PROVISIONAL keys and names (2026-12-10) until the Families role's
+    # ANGLES.md lands; mirrored in authoring-target-aliases.ts.
+    "saudi-gulf-dishes": ("saudi-gulf-dishes", "أكلات سعودية وخليجية"),
+    "restaurants-fast-food": ("restaurants-fast-food", "مطاعم ووجبات سريعة"),
+    "world-dishes": ("world-dishes", "أكلات عالمية"),
+    "sweets-coffee": ("sweets-coffee", "حلويات وقهوة"),
+    "arab-cuisine": ("arab-cuisine", "مطبخ عربي"),
+    "snacks-baqala": ("snacks-baqala", "سناكات البقالة"),
 }
 
 CANONICAL_CHALLENGE_TYPE_ALIASES: dict[str, tuple[str, ...]] = {

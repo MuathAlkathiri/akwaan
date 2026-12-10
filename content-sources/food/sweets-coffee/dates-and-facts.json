@@ -1,0 +1,133 @@
+{
+ "scope": "food/sweets-coffee",
+ "dataset": "dates-and-launches",
+ "generated": "2026-12-10",
+ "note": "verified = both sources confirm the year in a sentence about the item; single = one source only; unverified = could not be read. Only verified is usable. Wikipedia en and ar are two editions of one publisher.",
+ "records": [
+  {
+   "id": "nescafe",
+   "kind": "launch",
+   "claim_ar": "نسكافيه",
+   "claim_en": "Nescafé launched",
+   "value": 1938,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Nescaf%C3%A9",
+     "confirmed": true,
+     "quote": "Nestlé first introduced their flagship coffee brand in Switzerland on April 1, 1938."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D9%86%D8%B3%D9%83%D8%A7%D9%81%D9%8A%D9%87",
+     "confirmed": true,
+     "quote": "قدمت نستله علامتها التجارية الرائدة للقهوة لأول مرة في سويسرا في 1 أبريل 1938."
+    }
+   ],
+   "note": "two Wikipedia language editions (en + ar): same publisher, so independence is weak",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "moka-pot",
+   "kind": "launch",
+   "claim_ar": "موكا بوت",
+   "claim_en": "Moka pot patented (Bialetti)",
+   "value": 1933,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Moka_pot",
+     "confirmed": true,
+     "quote": "Named after the Yemeni city of Mokha, it was popularized by Italian aluminum vendor Alfonso Bialetti and his son Renato starting from 1933."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D8%A5%D8%A8%D8%B1%D9%8A%D9%82_%D8%A7%D9%84%D9%85%D9%88%D9%83%D8%A7",
+     "confirmed": true,
+     "quote": "اخترع إبريق الموكا الإيطالي ألفونسو بياليتي Alfonso Bialetti سنة 1933، وأسماه نسبة إلى مدينة المخا اليمنية؛ وأصبح جزءاً من الثقافة الإيطالية."
+    }
+   ],
+   "note": "two Wikipedia language editions (en + ar): same publisher, so independence is weak",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "aeropress",
+   "kind": "launch",
+   "claim_ar": "إيروبريس",
+   "claim_en": "AeroPress",
+   "value": 2005,
+   "unit": "year",
+   "confidence": "single",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/AeroPress",
+     "confirmed": true,
+     "quote": "=== Release ===\nThe device was officially unveiled in November 2005, at the CoffeeFest trade show in Seattle."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "chemex",
+   "kind": "launch",
+   "claim_ar": "كيمكس",
+   "claim_en": "Chemex",
+   "value": 1941,
+   "unit": "year",
+   "confidence": "unverified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "arabic-coffee-unesco",
+   "kind": "inscription",
+   "claim_ar": "القهوة العربية في اليونسكو",
+   "claim_en": "Arabic coffee inscribed by UNESCO",
+   "value": 2015,
+   "unit": "year",
+   "confidence": "single",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D9%82%D9%87%D9%88%D8%A9_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+     "confirmed": true,
+     "quote": "وهي مدرجة ضمن القائمة التمثيلية للتراث الثقافي غير المادي في منظمة الأمم المتحدة للتربية والعلم والثقافة لعام 2015."
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  }
+ ]
+}

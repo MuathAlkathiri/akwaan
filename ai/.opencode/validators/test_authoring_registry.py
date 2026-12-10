@@ -27,13 +27,14 @@ class CanonicalAuthoringRegistryTests(unittest.TestCase):
     def test_canonical_manifest_inventory(self) -> None:
         # 12 → 13 Worlds (Celebrities) and 59 → 71 Scopes (its 10 plus two
         # Football Scopes); 73 with Football's next two; 75 when Cars moved
-        # from four Scopes to the six approved 2026-11-20. Matches
-        # test_authoring_context.
-        self.assertEqual(len(self.manifest["worlds"]), 13)
-        self.assertEqual(len(self.manifest["scopes"]), 75)
+        # from four Scopes to the six approved 2026-11-20; 79 with Music's four
+        # expansion Scopes; 14 Worlds and 85 Scopes with Food and its six
+        # (owner, 2026-12-10). Matches test_authoring_context.
+        self.assertEqual(len(self.manifest["worlds"]), 14)
+        self.assertEqual(len(self.manifest["scopes"]), 85)
         self.assertEqual(
             sum(len(world["scopes"]) for world in self.manifest["worlds"].values()),
-            75,
+            85,
         )
         for combo, scope in self.manifest["scopes"].items():
             world, slug = combo.split("/", 1)

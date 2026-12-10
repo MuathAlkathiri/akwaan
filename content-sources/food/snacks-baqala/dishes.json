@@ -1,0 +1,357 @@
+{
+ "version": 1,
+ "scopeKey": "snacks-baqala",
+ "about": "لا تحرقها dish records for this Scope (schema: backend/src/modules/content-engine/domain/la-tahriqha-dishes.ts). Owned by the Data role. The engine draws only records with confidence 'verified', at least 3 sources, every canonical card listed in every source and every distractor checked absent from every source. Seeded 2026-12-10 by the Engine role from the Families worked examples in docs/content/scopes/food/<scope>/ANGLES.md that carry no (يحتاج تحقق); one source each, so pending. Here a «dish» is a بقالة product (owner, Gate 1, 2026-12-10). Empty: every product in the Families examples is marked (يحتاج تحقق).",
+ "dishes": [
+  {
+   "dishKey": "kitkat",
+   "dishName": {
+    "ar": "كيت كات",
+    "en": "KitKat"
+   },
+   "canonical": [
+    {
+     "ar": "ويفر"
+    },
+    {
+     "ar": "شوكولاتة"
+    },
+    {
+     "ar": "سكر"
+    },
+    {
+     "ar": "حليب"
+    },
+    {
+     "ar": "دقيق"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "فول سوداني",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "كراميل",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "لوز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "تمر",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "جوز هند",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "بندق",
+    "كريمة",
+    "زبدة"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ منتج تجاري: رتب المكونات حسب معروفها العام"
+  },
+  {
+   "dishKey": "snickers",
+   "dishName": {
+    "ar": "سنيكرز",
+    "en": "Snickers"
+   },
+   "canonical": [
+    {
+     "ar": "فول سوداني"
+    },
+    {
+     "ar": "كراميل"
+    },
+    {
+     "ar": "شوكولاتة"
+    },
+    {
+     "ar": "نوجا"
+    },
+    {
+     "ar": "سكر"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "ويفر",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "جوز هند",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "توت",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "بسكويت",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "تمر",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "لوز",
+    "حليب"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ منتج تجاري"
+  },
+  {
+   "dishKey": "oreo",
+   "dishName": {
+    "ar": "أوريو",
+    "en": "Oreo"
+   },
+   "canonical": [
+    {
+     "ar": "كريمة"
+    },
+    {
+     "ar": "كاكاو"
+    },
+    {
+     "ar": "سكر"
+    },
+    {
+     "ar": "دقيق"
+    },
+    {
+     "ar": "زيت"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "فول سوداني",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "جوز هند",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "تمر",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "مربى",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "لوز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "فانيلا",
+    "حليب",
+    "شوكولاتة"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ منتج تجاري"
+  },
+  {
+   "dishKey": "kinder-bueno",
+   "dishName": {
+    "ar": "كيندر بوينو",
+    "en": "Kinder Bueno"
+   },
+   "canonical": [
+    {
+     "ar": "ويفر"
+    },
+    {
+     "ar": "بندق"
+    },
+    {
+     "ar": "شوكولاتة"
+    },
+    {
+     "ar": "حليب"
+    },
+    {
+     "ar": "كريمة"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "فول سوداني",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "كراميل",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "جوز هند",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "لوز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "تمر",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "سكر",
+    "كاكاو"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ منتج تجاري"
+  },
+  {
+   "dishKey": "nutella",
+   "dishName": {
+    "ar": "نوتيلا",
+    "en": "Nutella"
+   },
+   "canonical": [
+    {
+     "ar": "بندق"
+    },
+    {
+     "ar": "كاكاو"
+    },
+    {
+     "ar": "سكر"
+    },
+    {
+     "ar": "حليب"
+    },
+    {
+     "ar": "زيت"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "فول سوداني",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "عسل",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "قهوة",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "كراميل",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "تمر",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "فانيلا",
+    "زبدة"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ منتج تجاري"
+  },
+  {
+   "dishKey": "twix",
+   "dishName": {
+    "ar": "تويكس",
+    "en": "Twix"
+   },
+   "canonical": [
+    {
+     "ar": "بسكويت"
+    },
+    {
+     "ar": "كراميل"
+    },
+    {
+     "ar": "شوكولاتة"
+    },
+    {
+     "ar": "سكر"
+    },
+    {
+     "ar": "حليب"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "فول سوداني",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "جوز هند",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "نوجا",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "بندق",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "تمر",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "ويفر",
+    "لوز"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ منتج تجاري"
+  }
+ ]
+}

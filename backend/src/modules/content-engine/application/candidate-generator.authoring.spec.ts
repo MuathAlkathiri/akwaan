@@ -986,6 +986,9 @@ describe('buildPrompt', () => {
       // the request hash changes when the composition does.
       top_5: 'top5-v1',
       odd_piece: 'odd-piece-v8',
+      // لا تحرقها, the same way: composed from verified dish records, never
+      // asked of the model (2026-12-10).
+      la_tahriqha: 'la-tahriqha-v1',
     });
     expect(RYO_CANDIDATE_SCHEMA).toBeDefined();
     expect(CLOSEST_CANDIDATE_SCHEMA).toBeDefined();

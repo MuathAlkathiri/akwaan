@@ -72,6 +72,10 @@ export const MECHANIC_ANSWER_MODES = {
   // auction over how few seconds of it a team needs. The model names the song
   // and its pre-auction clue; the engine fetches the clip.
   'first-note': 'match',
+  // لا تحرقها: one dish, eight cards, five of them in it. Like توب ٥ every
+  // family of it is composed — here from an approved dish record — so the
+  // model writes nothing (`domain/la-tahriqha-dishes.ts`).
+  'la-tahriqha': 'la_tahriqha',
 } as const;
 
 export type GeneratorMechanicKey = keyof typeof MECHANIC_ANSWER_MODES;
@@ -95,6 +99,7 @@ export const PROMPT_VERSIONS: Record<GeneratorAnswerMode, string> = {
   match: 'combo-v4',
   top_5: 'top5-v1',
   odd_piece: 'odd-piece-v8',
+  la_tahriqha: 'la-tahriqha-v1',
 };
 
 /**

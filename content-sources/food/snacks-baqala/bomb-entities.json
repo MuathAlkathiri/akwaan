@@ -1,0 +1,145 @@
+{
+ "scope": "food/snacks-baqala",
+ "dataset": "bomb-entities",
+ "generated": "2026-12-10",
+ "note": "Entities a Saudi 18-35 would name on sight; NOT fact-checked data. nameAr/aliases are accepted spoken answers (Arabic and English forms). pictureAmbiguity flags entities whose picture looks like another dish. No pictures fetched; mascots/logo entities need the media step to crop text. Brands shown neutrally.",
+ "entities": [
+  {
+   "nameAr": "سنيكرز",
+   "aliases": [
+    "سنكرز",
+    "Snickers"
+   ],
+   "nameEn": "Snickers",
+   "variant": "unwrapped",
+   "pictureAmbiguity": "مقطعه يشبه مارس لكن بفول سوداني"
+  },
+  {
+   "nameAr": "كيت كات",
+   "aliases": [
+    "كتكات",
+    "KitKat",
+    "Kit Kat"
+   ],
+   "nameEn": "KitKat",
+   "variant": "unwrapped",
+   "pictureAmbiguity": "نقش الاسم بالحديث"
+  },
+  {
+   "nameAr": "تويكس",
+   "aliases": [
+    "Twix"
+   ],
+   "nameEn": "Twix",
+   "variant": "unwrapped",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "بونتي",
+   "aliases": [
+    "Bounty"
+   ],
+   "nameEn": "Bounty",
+   "variant": "unwrapped",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "بيكنك",
+   "aliases": [
+    "Picnic"
+   ],
+   "nameEn": "Picnic",
+   "variant": "unwrapped",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "كندر بوينو",
+   "aliases": [
+    "بوينو",
+    "Kinder Bueno"
+   ],
+   "nameEn": "Kinder Bueno",
+   "variant": "unwrapped",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "فيريرو روشيه",
+   "aliases": [
+    "روشيه",
+    "Ferrero Rocher"
+   ],
+   "nameEn": "Ferrero Rocher",
+   "variant": "unwrapped",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "تشيتوس",
+   "aliases": [
+    "شيتوس",
+    "Cheetos",
+    "تشيتوز"
+   ],
+   "nameEn": "Cheetos (Chester Cheetah)",
+   "variant": "mascot",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "برينقلز",
+   "aliases": [
+    "برنجلز",
+    "Pringles"
+   ],
+   "nameEn": "Pringles (Mr. P)",
+   "variant": "mascot",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "ڤيمتو",
+   "aliases": [
+    "فيمتو",
+    "Vimto"
+   ],
+   "nameEn": "Vimto",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "إندومي",
+   "aliases": [
+    "اندومي",
+    "Indomie"
+   ],
+   "nameEn": "Indomie",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "شيبس عمان",
+   "aliases": [
+    "Chips Oman",
+    "شبس عمان"
+   ],
+   "nameEn": "Chips Oman",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "دوريتوس",
+   "aliases": [
+    "Doritos"
+   ],
+   "nameEn": "Doritos",
+   "variant": "unwrapped",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "أوريو",
+   "aliases": [
+    "Oreo"
+   ],
+   "nameEn": "Oreo",
+   "variant": "unwrapped",
+   "pictureAmbiguity": "اسم منقوش على البسكوت"
+  }
+ ]
+}
