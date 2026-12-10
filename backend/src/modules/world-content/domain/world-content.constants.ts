@@ -191,6 +191,13 @@ export const BOMB_SLUG = 'bomb';
 export const MOVING_XO_SLUG = 'moving-xo';
 
 /**
+ * Animals special challenge «قصّ الأثر»: a hidden animal found through a
+ * shared table of clues. It plays from a reviewed list in code and consumes no
+ * content items.
+ */
+export const QASSA_ATHAR_SLUG = 'qassa-athar';
+
+/**
  * The two binary answer contracts Moving XO can consume (§23.11 V1).
  *
  * This list is shared by READY enforcement, runtime compatibility and the

@@ -71,6 +71,8 @@ const DEADLINE_CONTRACT: Record<
   // The dish window itself: thirty seconds of choosing, armed at Fair-Start.
   'la-tahriqha': { kind: 'runtime-state' },
   'moving-xo': { kind: 'runtime-state' },
+  // The sixty-second turn; a round's first turn is armed at Fair-Start.
+  'qassa-athar': { kind: 'runtime-state' },
 };
 
 /** A live runtime carrying whatever the mechanic uses to express a deadline. */

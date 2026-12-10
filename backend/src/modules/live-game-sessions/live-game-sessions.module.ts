@@ -134,6 +134,7 @@ import { StartMarhalaGameplay } from './application/start-marhala-gameplay.use-c
 import { MarhalaQuestionSourceRegistry } from './application/marhala-question-source.registry';
 import { MarhalaTurnSupplier } from './application/marhala-turn.supplier';
 import { StartMovingXoGameplay } from './application/start-moving-xo-gameplay.use-case';
+import { StartQassaAtharGameplay } from './application/start-qassa-athar-gameplay.use-case';
 import { MovingXoQuestionSourceRegistry } from './application/moving-xo-question-source.registry';
 import { MovingXoTurnSupplier } from './application/moving-xo-turn.supplier';
 import { StartComboGameplay } from './application/start-combo-gameplay.use-case';
@@ -280,6 +281,7 @@ const applicationProviders = [
     MarhalaQuestionSourceRegistry,
     MarhalaTurnSupplier,
     StartMovingXoGameplay,
+    StartQassaAtharGameplay,
     MovingXoQuestionSourceRegistry,
     MovingXoTurnSupplier,
     LiveGameModeRegistry,
@@ -352,6 +354,7 @@ const applicationProviders = [
     StartMarhalaGameplay,
     MovingXoQuestionSourceRegistry,
     StartMovingXoGameplay,
+    StartQassaAtharGameplay,
     CancelGameplayRuntime,
     GameplayObserverRegistry,
     GetLiveGameSession,

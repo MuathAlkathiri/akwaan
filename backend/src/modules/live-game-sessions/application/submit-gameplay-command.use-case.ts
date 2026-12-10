@@ -55,6 +55,7 @@ import { EKSHIFNI_MODE_KEY } from '../domain/ekshifni-gameplay.plugin';
 import { LA_TAHRIQHA_MODE_KEY } from '../domain/la-tahriqha-gameplay.plugin';
 import { FIRST_NOTE_MODE_KEY } from '../domain/first-note-gameplay.plugin';
 import { MOVING_XO_MODE_KEY } from '../domain/moving-xo-board';
+import { QASSA_ATHAR_MODE_KEY } from '../domain/qassa-athar-gameplay.plugin';
 
 /**
  * The authority behind `expire-team`, against the server clock and the
@@ -538,6 +539,11 @@ export class SubmitGameplayCommand {
         command,
         now,
       );
+      const qassaAtharTerminal = this.completeQassaAtharIfTerminal(
+        runtime,
+        command,
+        now,
+      );
       if (sessionChanged || activatedSession) {
         await context.saveSession(session, previousSessionRevision);
       }
@@ -556,7 +562,8 @@ export class SubmitGameplayCommand {
           firstNoteTerminal ||
           ekshifniTerminal ||
           laTahriqhaTerminal ||
-          movingXoTerminal,
+          movingXoTerminal ||
+          qassaAtharTerminal,
       };
     });
 
@@ -1071,6 +1078,40 @@ export class SubmitGameplayCommand {
    * Match reads that verdict once through the canonical convergence path, and
    * the internal dish points never touch a Match score on their own.
    */
+  /**
+   * Three rounds are done, so «قصّ الأثر» is done.
+   *
+   * The round carries the challenge's own verdict; the Match reads it once
+   * through the canonical convergence path, and the internal 3/2/1 points
+   * never touch a Match score on their own.
+   */
+  private completeQassaAtharIfTerminal(
+    runtime: import('../domain/gameplay-runtime').GameplayRuntime,
+    command: GameplayRuntimeCommand,
+    now: Date,
+  ): boolean {
+    if (runtime.modeKey !== QASSA_ATHAR_MODE_KEY) return false;
+    const state = runtime.serialize();
+    if (state.runtimeState.phase !== 'completed') return false;
+    const round = state.activeRound;
+    if (round) {
+      runtime.completeRound({
+        roundId: round.id,
+        commandId: `${command.commandId}:round-complete`,
+        actorId: command.actor.actorId,
+        reason: 'qassa-athar-three-rounds-completed',
+        result: { resultJson: state.runtimeState.resultJson },
+        now,
+      });
+    }
+    runtime.complete(
+      `${command.commandId}:runtime-complete`,
+      command.actor.actorId,
+      now,
+    );
+    return true;
+  }
+
   private completeLaTahriqhaIfTerminal(
     runtime: import('../domain/gameplay-runtime').GameplayRuntime,
     command: GameplayRuntimeCommand,
