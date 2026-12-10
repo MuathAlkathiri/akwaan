@@ -127,17 +127,6 @@
           ]
         },
         {
-          "ar": "قرفة",
-          "sisterDish": "رز بالحليب",
-          "whyWrong": "«قرفة» من رز بالحليب، وما يدخل في بلاليط",
-          "absentFromSourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
           "ar": "فستق",
           "sisterDish": "كنافة",
           "whyWrong": "«فستق» من كنافة، وما يدخل في بلاليط"
@@ -149,12 +138,13 @@
         }
       ],
       "neverCard": [
-        "سمن"
+        "سمن",
+        "قرفة"
       ],
       "confidence": "verified",
       "verifiedBy": "Data role (scripted presence check + read)",
       "verifiedAt": "2026-12-10",
-      "notes": "traps rewritten (twin-dish rule) 2026-12-10"
+      "notes": "traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «قرفة» ما تطلع بطاقة (بعض البيوت تحطها)"
     },
     {
       "dishKey": "chicken-kabsa",
@@ -243,11 +233,6 @@
           "whyWrong": "«نعناع» من برياني، وما يدخل في كبسة دجاج"
         },
         {
-          "ar": "لبن",
-          "sisterDish": "برياني",
-          "whyWrong": "«لبن» من برياني، وما يدخل في كبسة دجاج"
-        },
-        {
           "ar": "شعيرية",
           "sisterDish": "رز بالشعيرية",
           "whyWrong": "«شعيرية» من رز بالشعيرية، وما يدخل في كبسة دجاج",
@@ -286,12 +271,13 @@
         "زعفران",
         "كزبرة",
         "بصل",
-        "طماطم"
+        "طماطم",
+        "لبن"
       ],
       "confidence": "verified",
       "verifiedBy": "Data role (scripted presence check + read)",
       "verifiedAt": "2026-12-10",
-      "notes": "Wikipedia (en) lists onions only as an optional addition and tomato only as the daqqus side sauce, so both are neverCard although the three recipes use them. «دجاج» is never a card (dish name). «قرنفل» is absent from one recipe, «زعفران» is in Wikipedia's spice list: neither is usable. | traps rewritten (twin-dish rule) 2026-12-10"
+      "notes": "Wikipedia (en) lists onions only as an optional addition and tomato only as the daqqus side sauce, so both are neverCard although the three recipes use them. «دجاج» is never a card (dish name). «قرنفل» is absent from one recipe, «زعفران» is in Wikipedia's spice list: neither is usable. | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «لبن» ما يطلع بطاقة (يتقدم معها)"
     },
     {
       "dishKey": "mandi-lahm",
@@ -300,7 +286,7 @@
         "en": "Mandi (lamb)"
       },
       "dishNote": {
-        "ar": "الحجازية واليمنية"
+        "ar": "الحضرمي"
       },
       "canonical": [
         {
@@ -355,7 +341,7 @@
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: الوصف صار «الحضرمي»",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -397,19 +383,19 @@
           "whyWrong": "«جزر» من مرقوق، وما يدخل في جريش"
         },
         {
-          "ar": "خبز",
-          "sisterDish": "ثريد",
-          "whyWrong": "«خبز» من ثريد، وما يدخل في جريش"
-        },
-        {
-          "ar": "دقيق",
-          "sisterDish": "مطازيز",
-          "whyWrong": "«دقيق» من مطازيز، وما يدخل في جريش"
-        },
-        {
           "ar": "قرنفل",
           "sisterDish": "كبسة",
           "whyWrong": "«قرنفل» من كبسة، وما يدخل في جريش"
+        },
+        {
+          "ar": "شعيرية",
+          "sisterDish": "شوربة الشعيرية",
+          "whyWrong": "«شعيرية» من شوربة الشعيرية، وما يدخل في جريش"
+        },
+        {
+          "ar": "عدس",
+          "sisterDish": "حليم",
+          "whyWrong": "«عدس» من حليم، وما يدخل في جريش"
         }
       ],
       "neverCard": [
@@ -417,11 +403,13 @@
         "كمون",
         "هيل",
         "طماطم",
-        "لحم"
+        "لحم",
+        "دقيق",
+        "خبز"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10: «لحم» صار لا يطلع بطاقة (يُطبخ بلحم أو دجاج)، وبداله «مرق»",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10: «لحم» صار لا يطلع بطاقة (يُطبخ بلحم أو دجاج)، وبداله «مرق» | 2026-12-10 مراجعة العدل: «دقيق» و«خبز» من القمح نفسه، ما يصيرون فخ",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10",
       "imageSubject": "Jareesh Saudi dish"
@@ -462,35 +450,37 @@
           "whyWrong": "«بامية» من مرق البامية، وما يدخل في مرقوق"
         },
         {
-          "ar": "قمح",
-          "sisterDish": "جريش",
-          "whyWrong": "«قمح» من جريش، وما يدخل في مرقوق"
-        },
-        {
           "ar": "لبن",
           "sisterDish": "جريش",
           "whyWrong": "«لبن» من جريش، وما يدخل في مرقوق"
         },
         {
-          "ar": "خبز",
-          "sisterDish": "قرصان",
-          "whyWrong": "«خبز» من قرصان، وما يدخل في مرقوق"
-        },
-        {
           "ar": "زبيب",
           "sisterDish": "رز بخاري",
           "whyWrong": "«زبيب» من رز بخاري، وما يدخل في مرقوق"
+        },
+        {
+          "ar": "شعيرية",
+          "sisterDish": "شوربة الشعيرية",
+          "whyWrong": "«شعيرية» من شوربة الشعيرية، وما يدخل في مرقوق"
+        },
+        {
+          "ar": "رز",
+          "sisterDish": "كبسة",
+          "whyWrong": "«رز» من كبسة، وما يدخل في مرقوق"
         }
       ],
       "neverCard": [
         "باذنجان",
         "بطاطس",
         "ثوم",
-        "كزبرة"
+        "كزبرة",
+        "قمح",
+        "خبز"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «قمح» و«خبز» ما يصيرون فخ والدقيق صح",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -522,16 +512,6 @@
       ],
       "distractors": [
         {
-          "ar": "خبز",
-          "sisterDish": "قرصان",
-          "whyWrong": "«خبز» من قرصان، وما يدخل في مطازيز"
-        },
-        {
-          "ar": "قمح",
-          "sisterDish": "جريش",
-          "whyWrong": "«قمح» من جريش، وما يدخل في مطازيز"
-        },
-        {
           "ar": "لبن",
           "sisterDish": "جريش",
           "whyWrong": "«لبن» من جريش، وما يدخل في مطازيز"
@@ -545,16 +525,28 @@
           "ar": "شعيرية",
           "sisterDish": "شوربة الشعيرية",
           "whyWrong": "«شعيرية» من شوربة الشعيرية، وما يدخل في مطازيز"
+        },
+        {
+          "ar": "رز",
+          "sisterDish": "كبسة",
+          "whyWrong": "«رز» من كبسة، وما يدخل في مطازيز"
+        },
+        {
+          "ar": "زبيب",
+          "sisterDish": "رز بخاري",
+          "whyWrong": "«زبيب» من رز بخاري، وما يدخل في مطازيز"
         }
       ],
       "neverCard": [
         "كوسا",
         "بطاطس",
-        "ثوم"
+        "ثوم",
+        "قمح",
+        "خبز"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «قمح» و«خبز» ما يصيرون فخ والدقيق صح",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -591,11 +583,6 @@
           "whyWrong": "«لبن» من جريش، وما يدخل في هريس"
         },
         {
-          "ar": "دقيق",
-          "sisterDish": "عصيدة",
-          "whyWrong": "«دقيق» من عصيدة، وما يدخل في هريس"
-        },
-        {
           "ar": "كوسا",
           "sisterDish": "مرقوق",
           "whyWrong": "«كوسا» من مرقوق، وما يدخل في هريس"
@@ -614,11 +601,12 @@
       "neverCard": [
         "دجاج",
         "قرفة",
-        "بهارات"
+        "بهارات",
+        "دقيق"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ البصل والهيل يختلفون من بيت لبيت",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ البصل والهيل يختلفون من بيت لبيت | 2026-12-10 مراجعة العدل: «دقيق» ما يصير فخ والقمح صح",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -765,26 +753,16 @@
           "ar": "حليب"
         },
         {
-          "ar": "دجاج"
-        },
-        {
           "ar": "مرق"
         },
         {
           "ar": "سمن"
+        },
+        {
+          "ar": "مستكة"
         }
       ],
       "distractors": [
-        {
-          "ar": "لومي",
-          "sisterDish": "كبسة",
-          "whyWrong": "«لومي» من كبسة، وما يدخل في سليق"
-        },
-        {
-          "ar": "زبيب",
-          "sisterDish": "رز بخاري",
-          "whyWrong": "«زبيب» من رز بخاري، وما يدخل في سليق"
-        },
         {
           "ar": "جزر",
           "sisterDish": "رز بخاري",
@@ -794,17 +772,36 @@
           "ar": "سكر",
           "sisterDish": "رز بالحليب",
           "whyWrong": "«سكر» من رز بالحليب، وما يدخل في سليق"
+        },
+        {
+          "ar": "شعيرية",
+          "sisterDish": "رز بالشعيرية",
+          "whyWrong": "«شعيرية» من رز بالشعيرية، وما يدخل في سليق"
+        },
+        {
+          "ar": "كركم",
+          "sisterDish": "برياني",
+          "whyWrong": "«كركم» من برياني، وما يدخل في سليق"
+        },
+        {
+          "ar": "زعفران",
+          "sisterDish": "برياني",
+          "whyWrong": "«زعفران» من برياني، وما يدخل في سليق"
         }
       ],
       "neverCard": [
         "طماطم",
         "دقوس",
         "بهارات",
-        "زبدة"
+        "زبدة",
+        "دجاج",
+        "لحم",
+        "زبيب",
+        "لومي"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «دجاج» ما يطلع بطاقة (يتسوى بلحم كذلك) وبداله «مستكة»؛ «زبيب» و«لومي» ما يصيرون فخ (الزبيب يتزين به)",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -841,11 +838,6 @@
           "whyWrong": "«طحينة» من حلاوة طحينية، وما يدخل في معصوب"
         },
         {
-          "ar": "لوز",
-          "sisterDish": "حلويات الرز",
-          "whyWrong": "«لوز» من حلويات الرز، وما يدخل في معصوب"
-        },
-        {
           "ar": "جوز هند",
           "sisterDish": "بسبوسة",
           "whyWrong": "«جوز هند» من بسبوسة، وما يدخل في معصوب"
@@ -854,17 +846,23 @@
           "ar": "سميد",
           "sisterDish": "بسبوسة",
           "whyWrong": "«سميد» من بسبوسة، وما يدخل في معصوب"
+        },
+        {
+          "ar": "ماء ورد",
+          "sisterDish": "مهلبية",
+          "whyWrong": "«ماء ورد» من مهلبية، وما يدخل في معصوب"
         }
       ],
       "neverCard": [
         "حليب",
         "قرفة",
         "سكر",
-        "زبدة"
+        "زبدة",
+        "لوز"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «لوز» ما يصير فخ (يتزين به أحيانًا)",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -906,25 +904,31 @@
           "whyWrong": "«لبن» من فتة، وما يدخل في ثريد"
         },
         {
-          "ar": "دقيق",
-          "sisterDish": "مرقوق",
-          "whyWrong": "«دقيق» من مرقوق، وما يدخل في ثريد"
-        },
-        {
           "ar": "شعيرية",
           "sisterDish": "شوربة الشعيرية",
           "whyWrong": "«شعيرية» من شوربة الشعيرية، وما يدخل في ثريد"
+        },
+        {
+          "ar": "رز",
+          "sisterDish": "كبسة",
+          "whyWrong": "«رز» من كبسة، وما يدخل في ثريد"
+        },
+        {
+          "ar": "عدس",
+          "sisterDish": "شوربة العدس",
+          "whyWrong": "«عدس» من شوربة العدس، وما يدخل في ثريد"
         }
       ],
       "neverCard": [
         "طماطم",
         "جزر",
         "بطاطس",
-        "ثوم"
+        "ثوم",
+        "دقيق"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «دقيق» ما يصير فخ والخبز صح",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -935,7 +939,7 @@
         "en": "Samboosa"
       },
       "dishNote": {
-        "ar": "السعودية"
+        "ar": "حشوة اللحم"
       },
       "canonical": [
         {
@@ -956,35 +960,37 @@
       ],
       "distractors": [
         {
-          "ar": "ملفوف",
-          "sisterDish": "سبرنغ رول",
-          "whyWrong": "«ملفوف» من سبرنغ رول، وما يدخل في سمبوسة"
-        },
-        {
           "ar": "سبانخ",
           "sisterDish": "فطيرة السبانخ",
           "whyWrong": "«سبانخ» من فطيرة السبانخ، وما يدخل في سمبوسة"
         },
         {
-          "ar": "بازلاء",
-          "sisterDish": "سموسة هندية",
-          "whyWrong": "«بازلاء» من سموسة هندية، وما يدخل في سمبوسة"
-        },
-        {
           "ar": "عدس",
           "sisterDish": "سمبوسة حبشية",
           "whyWrong": "«عدس» من سمبوسة حبشية، وما يدخل في سمبوسة"
+        },
+        {
+          "ar": "رز",
+          "sisterDish": "ورق عنب",
+          "whyWrong": "«رز» من ورق عنب، وما يدخل في سمبوسة"
+        },
+        {
+          "ar": "زعتر",
+          "sisterDish": "مناقيش",
+          "whyWrong": "«زعتر» من مناقيش، وما يدخل في سمبوسة"
         }
       ],
       "neverCard": [
         "جبن",
         "بطاطس",
         "ثوم",
-        "بهارات"
+        "بهارات",
+        "ملفوف",
+        "بازلاء"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: الطبق صار «سمبوسة (حشوة اللحم)»؛ «ملفوف» و«بازلاء» ما يصيرون فخ (سمبوسة الخضار)",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -1180,9 +1186,6 @@
       },
       "canonical": [
         {
-          "ar": "لحم"
-        },
-        {
           "ar": "جزر"
         },
         {
@@ -1193,14 +1196,12 @@
         },
         {
           "ar": "قرفة"
+        },
+        {
+          "ar": "هيل"
         }
       ],
       "distractors": [
-        {
-          "ar": "لومي",
-          "sisterDish": "كبسة",
-          "whyWrong": "«لومي» من كبسة، وما يدخل في رز بخاري"
-        },
         {
           "ar": "نعناع",
           "sisterDish": "برياني",
@@ -1226,11 +1227,13 @@
         "دجاج",
         "لوز",
         "طماطم",
-        "ثوم"
+        "ثوم",
+        "لحم",
+        "لومي"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «لحم» ما يطلع بطاقة (يتسوى بدجاج كذلك) وبداله «هيل»؛ «لومي» ما يصير فخ",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -1267,16 +1270,6 @@
           "whyWrong": "«جزر» من رز بخاري، وما يدخل في مكبوس ربيان"
         },
         {
-          "ar": "زبيب",
-          "sisterDish": "رز بخاري",
-          "whyWrong": "«زبيب» من رز بخاري، وما يدخل في مكبوس ربيان"
-        },
-        {
-          "ar": "لبن",
-          "sisterDish": "برياني",
-          "whyWrong": "«لبن» من برياني، وما يدخل في مكبوس ربيان"
-        },
-        {
           "ar": "شعيرية",
           "sisterDish": "رز بالشعيرية",
           "whyWrong": "«شعيرية» من رز بالشعيرية، وما يدخل في مكبوس ربيان"
@@ -1285,16 +1278,23 @@
           "ar": "نعناع",
           "sisterDish": "برياني",
           "whyWrong": "«نعناع» من برياني، وما يدخل في مكبوس ربيان"
+        },
+        {
+          "ar": "حليب",
+          "sisterDish": "سليق",
+          "whyWrong": "«حليب» من سليق، وما يدخل في مكبوس ربيان"
         }
       ],
       "neverCard": [
         "ثوم",
         "كزبرة",
-        "قرفة"
+        "قرفة",
+        "زبيب",
+        "لبن"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «زبيب» (الحشو) و«لبن» ما يصيرون فخ",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -1336,11 +1336,6 @@
           "whyWrong": "«لبن» من فتة، وما يدخل في قرصان"
         },
         {
-          "ar": "قمح",
-          "sisterDish": "جريش",
-          "whyWrong": "«قمح» من جريش، وما يدخل في قرصان"
-        },
-        {
           "ar": "بامية",
           "sisterDish": "مرق البامية",
           "whyWrong": "«بامية» من مرق البامية، وما يدخل في قرصان"
@@ -1354,11 +1349,12 @@
       "neverCard": [
         "بصل",
         "طماطم",
-        "بطاطس"
+        "بطاطس",
+        "قمح"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «قمح» ما يصير فخ والخبز صح",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     }
