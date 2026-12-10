@@ -88,3 +88,27 @@ describe('ItunesSongPreviewDiscoveryProvider', () => {
     expect(isItunesPreviewUrl(preview('a'))).toBe(true);
   });
 });
+
+describe('ItunesSongPreviewDiscoveryProvider.lookupTracks', () => {
+  it('reads pinned tracks by id with their length, live takes included', async () => {
+    const fetchImpl = jest.fn(async (_url: string) =>
+      json([
+        row({ trackId: 841088461, artistId: 514550666, trackName: 'Makader', trackTimeMillis: 1233673 }),
+        row({ trackId: 2, artistId: 9, trackName: 'Anady (Live)', previewUrl: preview('l'), trackTimeMillis: 1350000 }),
+        row({ trackId: 3, artistId: 9, previewUrl: 'https://evil.example/x.m4a' }),
+        { wrapperType: 'artist', artistId: 9 },
+      ]),
+    );
+    const provider = new ItunesSongPreviewDiscoveryProvider({
+      fetchImpl: fetchImpl as never,
+    });
+    const found = await provider.lookupTracks([841088461, 2, 3, 841088461]);
+    const url = new URL(fetchImpl.mock.calls[0][0]);
+    expect(url.pathname).toBe('/lookup');
+    expect(url.searchParams.get('id')).toBe('841088461,2,3');
+    expect(found.map((song) => [song.trackId, song.trackSeconds])).toEqual([
+      [841088461, 1234],
+      [2, 1350],
+    ]);
+  });
+});

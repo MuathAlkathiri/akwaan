@@ -4,6 +4,12 @@ import type { FirstNoteArtistTiers } from './first-note-artists';
  * The owner's من أول نغمة artists (2026-12-08), each pinned to its store
  * artist id. Generated from the owner's lists; an artist the store does not
  * carry under one clear id is left out.
+ *
+ * 2026-12-10: Data's verified artists for iraqi, levantine, maghreb and
+ * sheilat, and its additions to saudi, gulf and international, with Data's
+ * proposed tiers; every id passed Engine's store check (artistTerm search,
+ * country=sa, own tracks with previews). Ambiguous and not-found artists are
+ * left out.
  */
 export const FIRST_NOTE_ARTIST_REGISTRY: Readonly<
   Record<string, FirstNoteArtistTiers>
@@ -101,6 +107,15 @@ export const FIRST_NOTE_ARTIST_REGISTRY: Readonly<
         nameAr: 'خالد عبدالرحمن',
         itunesName: 'Khaled Abdul Rahman',
         artistId: 283888648,
+        alsoCreditedAs: [
+          { artistId: 1825783412, itunesName: 'Khaled Abdelrahman' },
+        ],
+      },
+      {
+        name: 'Fouad Abdulwahed',
+        nameAr: 'فؤاد عبدالواحد',
+        itunesName: 'Fouad Abdulwahed',
+        artistId: 504285667,
       },
     ],
     mid: [
@@ -165,6 +180,7 @@ export const FIRST_NOTE_ARTIST_REGISTRY: Readonly<
         nameAr: 'طلال مداح',
         itunesName: 'Talal Maddah',
         artistId: 514550666,
+        alsoCreditedAs: [{ artistId: 1589045407, itunesName: 'Talal Madaah' }],
       },
       {
         name: 'Abu Bakr Salem',
@@ -189,6 +205,13 @@ export const FIRST_NOTE_ARTIST_REGISTRY: Readonly<
         nameAr: 'سلامة العبدالله',
         itunesName: 'سلامة العبدالله',
         artistId: 1611744509,
+      },
+      // Data's id; the store also has 1485009207.
+      {
+        name: 'Etab',
+        nameAr: 'عتاب',
+        itunesName: 'Etaab',
+        artistId: 514547559,
       },
     ],
   },
@@ -291,6 +314,13 @@ export const FIRST_NOTE_ARTIST_REGISTRY: Readonly<
         nameAr: 'عيضة المنهالي',
         itunesName: 'Eidha Al-Menhali',
         artistId: 422566455,
+      },
+      // Data's id; the store also has 1792558623.
+      {
+        name: 'Waleed Al Shami',
+        nameAr: 'وليد الشامي',
+        itunesName: 'Waleed Al Shami',
+        artistId: 421088092,
       },
     ],
     mid: [
@@ -706,6 +736,30 @@ export const FIRST_NOTE_ARTIST_REGISTRY: Readonly<
         itunesName: 'BLACKPINK',
         artistId: 1141774019,
       },
+      {
+        name: 'sombr',
+        nameAr: 'sombr',
+        itunesName: 'sombr',
+        artistId: 1589842503,
+      },
+      {
+        name: 'Cigarettes After Sex',
+        nameAr: 'Cigarettes After Sex',
+        itunesName: 'Cigarettes After Sex',
+        artistId: 1069739468,
+      },
+      {
+        name: 'Khalid',
+        nameAr: 'Khalid',
+        itunesName: 'Khalid',
+        artistId: 82842423,
+      },
+      {
+        name: 'Tate McRae',
+        nameAr: 'Tate McRae',
+        itunesName: 'Tate McRae',
+        artistId: 1446365464,
+      },
     ],
     famous: [
       {
@@ -792,6 +846,79 @@ export const FIRST_NOTE_ARTIST_REGISTRY: Readonly<
         itunesName: 'Post Malone',
         artistId: 966309175,
       },
+      {
+        name: 'Ravyn Lenae',
+        nameAr: 'Ravyn Lenae',
+        itunesName: 'Ravyn Lenae',
+        artistId: 1044417443,
+      },
+      {
+        name: 'HUNTR/X',
+        nameAr: 'HUNTR/X',
+        itunesName: 'HUNTR/X',
+        artistId: 1478164763,
+      },
+      // Data's id; the store also has 1587899989.
+      {
+        name: 'ROSÉ',
+        nameAr: 'ROSÉ',
+        itunesName: 'ROSÉ',
+        artistId: 1406242696,
+      },
+      {
+        name: 'The Neighbourhood',
+        nameAr: 'The Neighbourhood',
+        itunesName: 'The Neighbourhood',
+        artistId: 219350813,
+      },
+      {
+        name: 'Conan Gray',
+        nameAr: 'Conan Gray',
+        itunesName: 'Conan Gray',
+        artistId: 1168567308,
+      },
+      {
+        name: 'Halsey',
+        nameAr: 'Halsey',
+        itunesName: 'Halsey',
+        artistId: 324916925,
+      },
+      {
+        name: 'Lorde',
+        nameAr: 'Lorde',
+        itunesName: 'Lorde',
+        artistId: 602767352,
+      },
+      {
+        name: 'd4vd',
+        nameAr: 'd4vd',
+        itunesName: 'd4vd',
+        artistId: 1599361691,
+      },
+      {
+        name: 'Joji',
+        nameAr: 'Joji',
+        itunesName: 'Joji',
+        artistId: 1258279972,
+      },
+      {
+        name: 'Beach House',
+        nameAr: 'Beach House',
+        itunesName: 'Beach House',
+        artistId: 200823564,
+      },
+      {
+        name: 'Men I Trust',
+        nameAr: 'Men I Trust',
+        itunesName: 'Men I Trust',
+        artistId: 886240553,
+      },
+      {
+        name: 'Troye Sivan',
+        nameAr: 'Troye Sivan',
+        itunesName: 'Troye Sivan',
+        artistId: 396295677,
+      },
     ],
     mid: [
       {
@@ -872,6 +999,13 @@ export const FIRST_NOTE_ARTIST_REGISTRY: Readonly<
         itunesName: 'ZAYN',
         artistId: 973181994,
       },
+      // Data's id; the store also has 1032095439.
+      {
+        name: 'Arash',
+        nameAr: 'Arash',
+        itunesName: 'Arash',
+        artistId: 49315081,
+      },
     ],
     classic: [
       {
@@ -945,6 +1079,340 @@ export const FIRST_NOTE_ARTIST_REGISTRY: Readonly<
         nameAr: 'فرانك سيناترا',
         itunesName: 'Frank Sinatra',
         artistId: 171366,
+      },
+    ],
+  },
+  'iraqi-music': {
+    trend: [
+      // Data's id; the store also has 1069320361, 1629060605.
+      {
+        name: 'Sabah Mahmoud',
+        nameAr: 'صباح محمود',
+        itunesName: 'Sabah Mahmod',
+        artistId: 975466526,
+      },
+      // Data's id; the store also has 1472251427.
+      {
+        name: 'Ali Hatem',
+        nameAr: 'علي حاتم',
+        itunesName: 'علي حاتم',
+        artistId: 828995923,
+      },
+      // Data's id; the store also has 1527836773.
+      {
+        name: 'Ahmed Sattar',
+        nameAr: 'أحمد ستار',
+        itunesName: 'Ahmed Sattar',
+        artistId: 1472735164,
+      },
+      {
+        name: 'Raad & Maitham',
+        nameAr: 'رعد وميثاق',
+        itunesName: 'Raad And Methaq',
+        artistId: 1089151616,
+      },
+      {
+        name: 'Ali Badr',
+        nameAr: 'علي بدر',
+        itunesName: 'علي بدر',
+        artistId: 945357975,
+      },
+      // Data's id; the store also has 1678742855.
+      {
+        name: 'Rahma Riad',
+        nameAr: 'رحمة رياض',
+        itunesName: 'Rahma Riad',
+        artistId: 930009495,
+      },
+    ],
+    famous: [
+      {
+        name: 'Hussein Ghazal',
+        nameAr: 'حسين غزال',
+        itunesName: 'حسين غزال',
+        artistId: 482329095,
+      },
+      // Data's id; the store also has 1798070406.
+      {
+        name: 'Aseel Hameem',
+        nameAr: 'أصيل هميم',
+        itunesName: 'اصيل هميم',
+        artistId: 1000638938,
+      },
+      // Data's id; the store also has 890446339, 1503088158, 815516414.
+      {
+        name: 'Mohammed Abdul Jabbar',
+        nameAr: 'محمد عبد الجبار',
+        itunesName: 'محمد عبد الجبار',
+        artistId: 945363010,
+      },
+      {
+        name: 'Mahmoud Al Turki',
+        nameAr: 'محمود التركي',
+        itunesName: 'محمود التركي',
+        artistId: 1466110721,
+      },
+      {
+        name: 'Saif Nabeel',
+        nameAr: 'سيف نبيل',
+        itunesName: 'سيف نبيل',
+        artistId: 1091953119,
+      },
+      // Data's id; the store also has 428690832, 1445466149.
+      {
+        name: 'Ali Saber',
+        nameAr: 'علي صابر',
+        itunesName: 'علي صابر',
+        artistId: 828995916,
+      },
+      // Data's id; the store also has 1031545512.
+      {
+        name: 'Hussam Al Rassam',
+        nameAr: 'حسام الرسام',
+        itunesName: 'حسام الرسام',
+        artistId: 591024251,
+      },
+      {
+        name: 'Saif Amer',
+        nameAr: 'سيف عامر',
+        itunesName: 'سيف عامر',
+        artistId: 1458806897,
+      },
+      {
+        name: 'Hatem Al Iraqi',
+        nameAr: 'حاتم العراقي',
+        itunesName: 'حاتم العراقي',
+        artistId: 733870003,
+      },
+    ],
+    mid: [
+      {
+        name: 'Aws Al Saber',
+        nameAr: 'أوس الصابر',
+        itunesName: 'Aws Al Saber',
+        artistId: 1528206081,
+      },
+      {
+        name: 'Zaid Al Habeeb',
+        nameAr: 'زيد الحبيب',
+        itunesName: 'Zaid Al Habeeb',
+        artistId: 1636309021,
+      },
+    ],
+  },
+  'levantine-music': {
+    trend: [
+      // Data's id; the store also has 1866891949.
+      {
+        name: 'Abu Ward',
+        nameAr: 'أبو ورد',
+        itunesName: 'ABU WARD',
+        artistId: 1628830702,
+      },
+      // Data's id; the store also has 1404271393.
+      {
+        name: 'Bissan Ismail',
+        nameAr: 'بيسان إسماعيل',
+        itunesName: 'Bessan Ismail',
+        artistId: 1483578743,
+      },
+      {
+        name: 'Fouad Junaid',
+        nameAr: 'فؤاد جنيد',
+        itunesName: 'Fouad Jned',
+        artistId: 1516141833,
+      },
+      // Data's id; the store also has 1677990238.
+      {
+        name: 'Al Shami',
+        nameAr: 'الشامي',
+        itunesName: 'AL SHAMI',
+        artistId: 1561525029,
+      },
+      {
+        name: 'Ziad Bourji',
+        nameAr: 'زياد برجي',
+        itunesName: 'Ziad Bourji',
+        artistId: 739248971,
+      },
+      {
+        name: 'Amjad Jomaa',
+        nameAr: 'أمجد جمعة',
+        itunesName: 'Amjad Jomaa',
+        artistId: 1518046390,
+      },
+    ],
+    famous: [
+      // Data's id; the store also has 1570221380.
+      {
+        name: 'Nassif Zeytoun',
+        nameAr: 'ناصيف زيتون',
+        itunesName: 'ناصيف زيتون',
+        artistId: 615269641,
+      },
+      {
+        name: 'Nancy Ajram',
+        nameAr: 'نانسي عجرم',
+        itunesName: 'Nancy Ajram',
+        artistId: 14826472,
+      },
+      {
+        name: 'Wael Kfoury',
+        nameAr: 'وائل كفوري',
+        itunesName: 'Wael Kfoury',
+        artistId: 14821667,
+      },
+      // Data's id; the store also has 1217529880, 1493830240.
+      {
+        name: 'Fadel Shaker',
+        nameAr: 'فضل شاكر',
+        itunesName: 'Fadel Chaker',
+        artistId: 160709603,
+      },
+      {
+        name: 'Melhem Zein',
+        nameAr: 'ملحم زين',
+        itunesName: 'Melhem Zein',
+        artistId: 298726618,
+      },
+      {
+        name: 'Wael Jassar',
+        nameAr: 'وائل جسار',
+        itunesName: 'وائل جسار',
+        artistId: 92425927,
+      },
+      // Data's id; the store also has 1489175000, 1743207319.
+      {
+        name: 'Yara',
+        nameAr: 'يارا',
+        itunesName: 'Yara',
+        artistId: 92434796,
+      },
+      {
+        name: 'Joseph Attieh',
+        nameAr: 'جوزيف عطية',
+        itunesName: 'Joseph Attieh',
+        artistId: 287622374,
+      },
+    ],
+    classic: [
+      // Data's id; the store also has 1654590232.
+      {
+        name: 'Mayada El Hennawy',
+        nameAr: 'ميادة الحناوي',
+        itunesName: 'Mayada El Henawy',
+        artistId: 770026895,
+      },
+    ],
+  },
+  'maghreb-music': {
+    famous: [
+      {
+        name: 'DYSTINCT',
+        nameAr: 'DYSTINCT',
+        itunesName: 'DYSTINCT',
+        artistId: 1140248754,
+      },
+    ],
+    classic: [
+      {
+        name: 'Warda Al Jazairia',
+        nameAr: 'وردة الجزائرية',
+        itunesName: 'Warda',
+        artistId: 14746533,
+      },
+    ],
+  },
+  sheilat: {
+    trend: [
+      {
+        name: 'Mansour Al Wayli',
+        nameAr: 'منصور الوايلي',
+        itunesName: 'منصور الوايلي',
+        artistId: 1457013530,
+      },
+      // Data's id; the store also has 1723881795, 1603242864.
+      {
+        name: 'Abdullah Al Farwan',
+        nameAr: 'عبدالله آل فروان',
+        itunesName: 'عبدالله ال فروان',
+        artistId: 1542510925,
+      },
+      {
+        name: 'Hamza Al Azzi',
+        nameAr: 'حمزة العزي',
+        itunesName: 'حمزه العزي',
+        artistId: 1459843489,
+      },
+      {
+        name: 'Nader Al Sharari',
+        nameAr: 'نادر الشراري',
+        itunesName: 'Nadir Alsharari',
+        artistId: 1592265381,
+      },
+      {
+        name: 'Dhaham Al Obaiwi',
+        nameAr: 'دحام العبيوي',
+        itunesName: 'دحام العبيوي',
+        artistId: 1526806728,
+      },
+      {
+        name: 'Sultan Al Breiki',
+        nameAr: 'سلطان البريكي',
+        itunesName: 'سلطان البريكي',
+        artistId: 1469336005,
+      },
+      {
+        name: 'Bandar Bin Awair',
+        nameAr: 'بندر بن عوير',
+        itunesName: 'بندر بن عوير',
+        artistId: 1171056089,
+      },
+    ],
+    famous: [
+      {
+        name: 'Ghareeb Al Mukhles',
+        nameAr: 'غريب آل مخلص',
+        itunesName: 'غريب ال مخلص',
+        artistId: 1456440871,
+      },
+      {
+        name: 'Badr Al Azzi',
+        nameAr: 'بدر العزي',
+        itunesName: 'Badr Al Ezzy',
+        artistId: 1456440932,
+      },
+      {
+        name: 'Fahad Bin Fasla',
+        nameAr: 'فهد بن فصلا',
+        itunesName: 'فهد بن فصلا',
+        artistId: 1434294405,
+      },
+      // Data's id; the store also has 1457013599.
+      {
+        name: 'Abdullah Al Mukhles',
+        nameAr: 'عبدالله آل مخلص',
+        itunesName: 'Abdullah Al Mukhles',
+        artistId: 1582809675,
+      },
+      {
+        name: 'Fallah Al Mesrdi',
+        nameAr: 'فلاح المسردي',
+        itunesName: 'Falah Almasradi',
+        artistId: 1057000325,
+      },
+      // Data's id; the store also has 427789873, 1602686267.
+      {
+        name: 'Al Wasmi',
+        nameAr: 'الوسمي',
+        itunesName: 'الوسمي',
+        artistId: 920338856,
+      },
+      {
+        name: 'Mohammed Bin Ghurman',
+        nameAr: 'محمد بن غرمان',
+        itunesName: 'Mohammed Bin Grman Al Omari',
+        artistId: 982829482,
       },
     ],
   },

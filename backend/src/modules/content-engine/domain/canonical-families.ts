@@ -426,6 +426,10 @@ export function parseFamilyBlock(
                 (CLOSEST_SLIDER_MODES as readonly string[]).includes(
                   String((entry as FamilyVariant).closestSliderMode),
                 )) &&
+              ((entry as FamilyVariant).share === undefined ||
+                (typeof (entry as FamilyVariant).share === 'number' &&
+                  (entry as FamilyVariant).share! > 0 &&
+                  (entry as FamilyVariant).share! < 1)) &&
               ((entry as FamilyVariant).status === undefined ||
                 FAMILY_GENERATION_STATUSES.includes(
                   (entry as FamilyVariant).status as FamilyGenerationStatus,
@@ -446,7 +450,7 @@ export function parseFamilyBlock(
           throw new FamilyResolutionError(
             'INVALID_FAMILY_VARIANTS',
             source,
-            `variants on family "${familyKey}" must have unique kebab-case keys and valid evidence, slider and pause fields`,
+            `variants on family "${familyKey}" must have unique kebab-case keys and valid evidence, slider, share and pause fields`,
           );
         }
         variants = (raw as FamilyVariant[]).map((entry) => ({
@@ -464,6 +468,7 @@ export function parseFamilyBlock(
           ...(entry.closestSliderMode
             ? { closestSliderMode: entry.closestSliderMode }
             : {}),
+          ...(entry.share !== undefined ? { share: entry.share } : {}),
           ...(entry.status ? { status: entry.status } : {}),
           ...(entry.pausedReason?.trim()
             ? { pausedReason: entry.pausedReason.trim() }

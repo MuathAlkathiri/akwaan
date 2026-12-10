@@ -199,7 +199,8 @@
         "levantine-music",
         "maghreb-music",
         "saudi-music",
-        "sheilat"
+        "sheilat",
+        "zaman-al-tayyibin"
       ]
     },
     "puzzles": {
@@ -552,6 +553,12 @@
       "scopePath": "ai/.opencode/skills/worlds/music/scopes/sheilat/SCOPE.md",
       "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/sheilat/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/sheilat/EXEMPLARS.md"
+    },
+    "music/zaman-al-tayyibin": {
+      "world": "music",
+      "scopePath": "ai/.opencode/skills/worlds/music/scopes/zaman-al-tayyibin/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/music/scopes/zaman-al-tayyibin/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/music/scopes/zaman-al-tayyibin/EXEMPLARS.md"
     },
     "puzzles/observation-illusions": {
       "world": "puzzles",

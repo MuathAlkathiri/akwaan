@@ -629,6 +629,7 @@ CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
     "iraqi-music": ("iraqi-music", "أغاني عراقية", "اغاني عراقية"),
     "sheilat": ("sheilat", "شيلات", "الشيلات"),
     "maghreb-music": ("maghreb-music", "أغاني مغاربية", "اغاني مغاربية"),
+    "zaman-al-tayyibin": ("zaman-al-tayyibin", "زمن الطيبين", "زمن الطيّبين"),
 }
 
 CANONICAL_CHALLENGE_TYPE_ALIASES: dict[str, tuple[str, ...]] = {

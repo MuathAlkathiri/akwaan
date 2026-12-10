@@ -45,6 +45,7 @@ describe('catalog audioSource', () => {
       'iraqi-music',
       'sheilat',
       'maghreb-music',
+      'zaman-al-tayyibin',
     ]) {
       const path = join(
         __dirname,

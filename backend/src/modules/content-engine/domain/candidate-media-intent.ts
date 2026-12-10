@@ -182,6 +182,13 @@ export interface CandidateAudioIntent {
    * else: no search, no closest title, no fallback to another result.
    */
   songTrack?: CandidateSongTrack;
+  /**
+   * من أول نغمة, «زمن الطيبين»: the song's titles. The clip window must hold
+   * the singer's voice and none of these sung; a preview with no such window
+   * gets no clip (`SONG_TITLE_IN_CLIP`). In طرب the title is the opening line,
+   * so a clip from the first sung word would sing the answer.
+   */
+  avoidSungTitles?: string[];
 }
 
 /** One store track, as the من أول نغمة song catalog recorded it. */
@@ -261,6 +268,17 @@ export function audioIntentOf(
       ? { minReleaseYear: intent.minReleaseYear }
       : {}),
     ...(songTrack ? { songTrack } : {}),
+    ...(Array.isArray(intent.avoidSungTitles) &&
+    intent.avoidSungTitles.some(
+      (title) => typeof title === 'string' && title.trim(),
+    )
+      ? {
+          avoidSungTitles: intent.avoidSungTitles
+            .filter((title): title is string => typeof title === 'string')
+            .map((title) => title.trim())
+            .filter(Boolean),
+        }
+      : {}),
   };
 }
 

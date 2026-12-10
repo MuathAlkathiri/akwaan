@@ -1,6 +1,12 @@
 import { ConfigService } from '@nestjs/config';
 import { CandidateMediaSlot } from '../domain/candidate-media-plan';
-import { firstNoteArtistsOf } from '../domain/first-note-artists';
+import {
+  FIRST_NOTE_MIN_RECENT_ARTISTS,
+  firstNoteArtistsOf,
+  recentArtistCount,
+  type FirstNoteArtistTiers,
+} from '../domain/first-note-artists';
+import { FIRST_NOTE_ARTIST_REGISTRY } from '../domain/first-note-artists.data';
 import type { ArtistSong } from '../infrastructure/itunes-song-preview.discovery';
 import { CandidateMediaEnrichmentService } from './candidate-media-enrichment.service';
 import {
@@ -78,7 +84,58 @@ describe('من أول نغمة artist registry', () => {
         }
       }
     }
-    expect(firstNoteArtistsOf('iraqi-music')).toBeNull();
+    expect(firstNoteArtistsOf('spacetoon')).toBeNull();
+  });
+
+  it("holds Data's verified artists for iraqi, levantine and sheilat", () => {
+    for (const scope of ['iraqi-music', 'levantine-music', 'sheilat']) {
+      const tiers = firstNoteArtistsOf(scope);
+      expect(tiers).not.toBeNull();
+      expect(recentArtistCount(tiers!)).toBeGreaterThanOrEqual(
+        FIRST_NOTE_MIN_RECENT_ARTISTS,
+      );
+    }
+  });
+
+  it('treats a Scope with too few recent artists as having none (maghreb)', () => {
+    expect(FIRST_NOTE_ARTIST_REGISTRY['maghreb-music']).toBeDefined();
+    expect(firstNoteArtistsOf('maghreb-music')).toBeNull();
+    const thin: FirstNoteArtistTiers = {
+      famous: [
+        { name: 'A', nameAr: 'أ', itunesName: 'A', artistId: 1 },
+        { name: 'B', nameAr: 'ب', itunesName: 'B', artistId: 2 },
+        { name: 'C', nameAr: 'ج', itunesName: 'C', artistId: 3 },
+      ],
+      classic: [{ name: 'D', nameAr: 'د', itunesName: 'D', artistId: 4 }],
+    };
+    expect(firstNoteArtistsOf('x', { x: thin })).toBeNull();
+    expect(
+      firstNoteArtistsOf('x', {
+        x: {
+          ...thin,
+          trend: [{ name: 'E', nameAr: 'هـ', itunesName: 'E', artistId: 5 }],
+        },
+      }),
+    ).not.toBeNull();
+  });
+
+  it('never lists one store id twice in a Scope, and every id is a whole number', () => {
+    for (const [scope, tiers] of Object.entries(FIRST_NOTE_ARTIST_REGISTRY)) {
+      const ids = Object.values(tiers).flatMap((artists) =>
+        artists!.flatMap((artist) => [
+          artist.artistId,
+          ...(artist.alsoCreditedAs ?? []).map((alias) => alias.artistId),
+        ]),
+      );
+      expect({
+        scope,
+        dupes: ids.filter((id, i) => ids.indexOf(id) !== i),
+      }).toEqual({
+        scope,
+        dupes: [],
+      });
+      for (const id of ids) expect(Number.isInteger(id)).toBe(true);
+    }
   });
 });
 
@@ -155,10 +212,10 @@ describe('من أول نغمة song catalog', () => {
 
   it('has nothing to offer a Scope with no chosen artists', async () => {
     const { service, fake } = catalogService(() => [track(1, 2025)]);
-    expect(service.covers('iraqi-music')).toBe(false);
+    expect(service.covers('maghreb-music')).toBe(false);
     expect(
       await service.build({
-        scopeKey: 'iraqi-music',
+        scopeKey: 'maghreb-music',
         count: 2,
         variantKeys: [],
       }),
@@ -607,5 +664,102 @@ describe('من أول نغمة vocal start and song page', () => {
     expect((fetchImpl as jest.Mock).mock.calls[0][0]).toBe(
       'https://music.apple.com/sa/song/1792509922?l=ar',
     );
+  });
+});
+
+describe('من أول نغمة song catalog: thin pools and second store ids', () => {
+  const saudi = FIRST_NOTE_ARTIST_REGISTRY['saudi-music'];
+
+  it('hands the slots of a tier that gave nothing to the other recent tiers', async () => {
+    const midIds = new Set(saudi.mid!.map((artist) => artist.artistId));
+    const { service, fake } = catalogService((artistId) =>
+      midIds.has(artistId)
+        ? [track(artistId * 10, 2001, { artistId })]
+        : [track(artistId * 10, 2025, { artistId })],
+    );
+    const catalog = await service.build({
+      scopeKey: 'saudi-music',
+      count: 2,
+      variantKeys: ['mid-fame', 'mid-fame'],
+    });
+    const tiers = new Set(catalog!.songs.map((song) => song.tier));
+    expect(tiers.has('mid')).toBe(false);
+    expect(tiers.has('classic')).toBe(false);
+    expect(catalog!.songs.length).toBeGreaterThan(0);
+    // Bounded: never more store calls than one batch may make.
+    expect(fake.listArtistSongs.mock.calls.length).toBeLessThanOrEqual(14);
+    expect(formatFirstNoteSongCatalog(catalog)).toContain(
+      "This Scope's list is thin",
+    );
+  });
+
+  it('ends with nothing, not a loop, when every artist gives nothing', async () => {
+    const { service, fake } = catalogService(() => []);
+    expect(
+      await service.build({
+        scopeKey: 'sheilat',
+        count: 6,
+        variantKeys: [
+          'trend',
+          'big-hit',
+          'mid-fame',
+          'trend',
+          'big-hit',
+          'mid-fame',
+        ],
+      }),
+    ).toBeNull();
+    expect(fake.listArtistSongs.mock.calls.length).toBeLessThanOrEqual(14);
+  });
+
+  it("reads a singer's second store id and keeps one song per title", async () => {
+    const khalid = saudi.famous!.find(
+      (artist) => artist.artistId === 283888648,
+    )!;
+    expect(khalid.alsoCreditedAs).toEqual([
+      { artistId: 1825783412, itunesName: 'Khaled Abdelrahman' },
+    ]);
+    const { service, fake } = catalogService((artistId) =>
+      artistId === 283888648
+        ? [track(1, 2020, { artistId, trackName: 'Ya Shoug' })]
+        : artistId === 1825783412
+          ? [
+              track(2, 2025, { artistId, trackName: 'Ya Shoug' }),
+              track(3, 2025, { artistId, trackName: 'انتظرته' }),
+            ]
+          : [],
+    );
+    const catalog = await service.build({
+      scopeKey: 'saudi-music',
+      count: 1,
+      variantKeys: ['big-hit'],
+    });
+    expect(fake.listArtistSongs).toHaveBeenCalledWith(
+      { artistId: 1825783412, name: 'Khaled Abdelrahman' },
+      { limit: 25 },
+    );
+    expect(catalog!.songs.map((song) => song.track.trackId)).toEqual([1, 3]);
+    expect(catalog!.songs.every((song) => song.artist === khalid)).toBe(true);
+  });
+
+  it('keeps the main id songs when the second id fails', async () => {
+    const fake = {
+      listArtistSongs: jest.fn(async (artist: { artistId: number }) => {
+        if (artist.artistId === 1825783412) throw new Error('HTTP 500');
+        return artist.artistId === 283888648
+          ? [track(1, 2020, { artistId: 283888648 })]
+          : [];
+      }),
+    };
+    const service = new FirstNoteSongCatalogService(fake, {
+      sleep: async () => undefined,
+      random: () => 0,
+    });
+    const catalog = await service.build({
+      scopeKey: 'saudi-music',
+      count: 1,
+      variantKeys: ['big-hit'],
+    });
+    expect(catalog!.songs.map((song) => song.track.trackId)).toEqual([1]);
   });
 });

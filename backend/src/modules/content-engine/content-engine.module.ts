@@ -119,6 +119,7 @@ import { MyInstantsAudioDiscoveryProvider } from './infrastructure/myinstants-au
 import { ItunesSongPreviewDiscoveryProvider } from './infrastructure/itunes-song-preview.discovery';
 import { AudioTrimmerService } from './infrastructure/audio-trimmer.service';
 import { FirstNoteSongCatalogService } from './application/first-note-song-catalog.service';
+import { SongLengthQuestionService } from './application/song-length-question.service';
 import { MediaRightsModule } from '../media-rights/media-rights.module';
 import { EnginePricingService } from './domain/engine-pricing.service';
 import { EngineJobAdminService } from './application/engine-job-admin.service';
@@ -457,6 +458,17 @@ import {
         store: ItunesSongPreviewDiscoveryProvider | null,
       ): FirstNoteSongCatalogService | null =>
         store ? new FirstNoteSongCatalogService(store) : null,
+    },
+    {
+      provide: SongLengthQuestionService,
+      inject: [FirstNoteSongCatalogService, ItunesSongPreviewDiscoveryProvider],
+      useFactory: (
+        catalogs: FirstNoteSongCatalogService | null,
+        store: ItunesSongPreviewDiscoveryProvider | null,
+      ): SongLengthQuestionService | null =>
+        catalogs
+          ? new SongLengthQuestionService(catalogs, store ?? undefined)
+          : null,
     },
     MediaDiscoveryService,
     MediaVisualCheckService,

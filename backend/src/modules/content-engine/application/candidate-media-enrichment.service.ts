@@ -1086,7 +1086,36 @@ export class CandidateMediaEnrichmentService {
         // auction fifteen seconds of music with no song in it. Start a
         // second before the voice comes in, keeping the full window inside
         // the preview. With no listener configured, the opening as it is.
-        if (this.audioCheck?.isAvailable()) {
+        // A song whose title must not be sung (زمن الطيبين) needs a listener:
+        // without one there is no clip, never an unchecked opening.
+        if (intent.avoidSungTitles?.length) {
+          if (!this.audioCheck?.isAvailable()) {
+            failure = 'VOCALS_NOT_LOCATED';
+            continue;
+          }
+          const window = await this.audioCheck.locateTitleFreeWindow({
+            jobId: input.check?.jobId,
+            reservationKey: `${input.check?.candidateId ?? 'cand'}:${requirement.slotKey}:title-free:${createHash('sha256').update(song.previewUrl).digest('hex').slice(0, 12)}`,
+            audioBytes: preview,
+            mimetype: 'audio/mpeg',
+            clipTitle,
+            songTitle: song.trackName,
+            artist: song.artistName,
+            previewSeconds,
+            titles: intent.avoidSungTitles,
+            windowSeconds: seconds,
+          });
+          if (window.status !== 'located') {
+            failure =
+              window.status === 'silent'
+                ? 'SONG_NO_VOCALS'
+                : window.status === 'title-in-clip'
+                  ? 'SONG_TITLE_IN_CLIP'
+                  : 'VOCALS_NOT_LOCATED';
+            continue;
+          }
+          startSeconds = window.startSeconds ?? 0;
+        } else if (this.audioCheck?.isAvailable()) {
           const vocals = await this.audioCheck.locateVocalStart({
             jobId: input.check?.jobId,
             reservationKey: `${input.check?.candidateId ?? 'cand'}:${requirement.slotKey}:vocals:${createHash('sha256').update(song.previewUrl).digest('hex').slice(0, 12)}`,

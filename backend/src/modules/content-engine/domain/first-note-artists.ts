@@ -22,6 +22,23 @@ export interface FirstNoteArtist {
   itunesName: string;
   /** The store's artist id: a song is the artist's only under this id. */
   artistId: number;
+  /**
+   * Other store ids of the same singer that hold songs the main id lacks
+   * (the store files طلال مداح under two ids: «Talal Maddah» and «Talal
+   * Madaah»). Each is searched by its own credit name, and a song under any
+   * of them is the artist's.
+   */
+  alsoCreditedAs?: readonly { artistId: number; itunesName: string }[];
+}
+
+/** Every store id a song of this artist may sit under. */
+export function storeIdsOf(
+  artist: Pick<FirstNoteArtist, 'artistId' | 'alsoCreditedAs'>,
+): number[] {
+  return [
+    artist.artistId,
+    ...(artist.alsoCreditedAs ?? []).map((alias) => alias.artistId),
+  ];
 }
 
 export type FirstNoteArtistTiers = Readonly<
@@ -62,10 +79,32 @@ export const FIRST_NOTE_TIER_LABELS: Readonly<
   classic: 'CLASSIC',
 };
 
+/**
+ * The fewest recent (non-classic) artists a Scope needs before its من أول
+ * نغمة and «كم مدة الأغنية؟» draw from the registry. Below it every question
+ * would be the same one or two singers: the Scope is treated as having no
+ * registry at all (maghreb, 2026-12-10: DYSTINCT and Warda only).
+ */
+export const FIRST_NOTE_MIN_RECENT_ARTISTS = 4;
+
+/** How many artists a Scope has outside the classic tier. */
+export function recentArtistCount(tiers: FirstNoteArtistTiers): number {
+  return (['trend', 'famous', 'mid'] as const).reduce(
+    (sum, tier) => sum + (tiers[tier]?.length ?? 0),
+    0,
+  );
+}
+
 export function firstNoteArtistsOf(
   scopeKey: string,
+  registry: Readonly<
+    Record<string, FirstNoteArtistTiers>
+  > = FIRST_NOTE_ARTIST_REGISTRY,
 ): FirstNoteArtistTiers | null {
-  return FIRST_NOTE_ARTIST_REGISTRY[scopeKey] ?? null;
+  const tiers = registry[scopeKey];
+  if (!tiers || recentArtistCount(tiers) < FIRST_NOTE_MIN_RECENT_ARTISTS)
+    return null;
+  return tiers;
 }
 
 export function firstNoteTierOfVariant(

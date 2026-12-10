@@ -31,7 +31,7 @@ class TestAuthoringContext(unittest.TestCase):
         scopes = self.manifest["scopes"]
         
         self.assertEqual(len(worlds), 13, "Should have exactly 13 worlds")
-        self.assertEqual(len(scopes), 79, "Should have exactly 79 scopes")
+        self.assertEqual(len(scopes), 80, "Should have exactly 80 scopes")
         
         total_scopes = 0
         for w, wdata in worlds.items():
@@ -39,7 +39,7 @@ class TestAuthoringContext(unittest.TestCase):
             for s in wdata["scopes"]:
                 self.assertIn(f"{w}/{s}", scopes)
         
-        self.assertEqual(total_scopes, 79, "Sum of per-world scopes must equal 79")
+        self.assertEqual(total_scopes, 80, "Sum of per-world scopes must equal 80")
         
         for s_slug, s_data in scopes.items():
             self.assertTrue(os.path.exists(s_data["scopePath"]))
@@ -97,7 +97,7 @@ class TestAuthoringContext(unittest.TestCase):
         self.assertEqual(run_resolver("odd-piece", "cars", "german-cars").returncode, 0)
         
         # first-note + music + egyptian-music + expansion scopes -> PASS
-        for music_scope in ("egyptian-music", "levantine-music", "iraqi-music", "sheilat", "maghreb-music"):
+        for music_scope in ("egyptian-music", "levantine-music", "iraqi-music", "sheilat", "maghreb-music", "zaman-al-tayyibin"):
             self.assertEqual(run_resolver("first-note", "music", music_scope).returncode, 0)
         
         # laqatha + movies + marvel -> PASS

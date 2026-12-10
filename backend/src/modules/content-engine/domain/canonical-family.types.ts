@@ -114,6 +114,14 @@ export interface FamilyVariant {
   imagePartCount?: number;
   /** Closest presentation requested by this template; independent of evidence. */
   closestSliderMode?: ClosestSliderMode;
+  /**
+   * The most of its family's slots this template may take, as a fraction
+   * (0 < share < 1). Absent means an equal turn in the rotation. A template
+   * with a share is drawn for a slot only with that probability, so 0.01
+   * keeps it to about one slot in a hundred (owner 2026-12-10: classics in a
+   * country Music Scope).
+   */
+  share?: number;
   /** A blocked template need not pause the other templates of its family. */
   status?: FamilyGenerationStatus;
   pausedReason?: string;
