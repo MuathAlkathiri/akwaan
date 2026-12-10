@@ -5,10 +5,23 @@ import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import { EnginePricingService } from '../domain/engine-pricing.service';
 import { EngineBudgetService } from './engine-budget.service';
 
-const DEFAULT_OPENROUTER_AUDIO_MODEL = 'google/gemini-2.5-flash';
-const DEFAULT_GEMINI_AUDIO_MODEL = 'gemini-2.5-flash';
+/**
+ * `google/gemini-2.5-flash` was the default until OpenRouter retired it: every
+ * listen answered HTTP 404 and a whole «من أول نغمة» batch came back without
+ * sound (staging job 6b1b048483296ae0aca79bc7, 2026-12-10). The voice judge
+ * moved to this model on 2026-12-06 for the same reason.
+ */
+const DEFAULT_OPENROUTER_AUDIO_MODEL = 'google/gemini-3.8-flash';
+/** Asked when the first model is gone (HTTP 404): an alias that follows the current Flash. */
+const FALLBACK_OPENROUTER_AUDIO_MODEL = '~google/gemini-flash-latest';
+const DEFAULT_GEMINI_AUDIO_MODEL = 'gemini-3.8-flash';
 const AUDIO_PROMPT_TOKENS = 1_200;
-const AUDIO_MAX_OUTPUT_TOKENS = 400;
+/**
+ * Gemini counts thinking against the output limit and returns empty text when
+ * thinking uses it all; 3.8 Flash thinks by default. The voice judge lost
+ * verdicts at 600 (2026-12-08) and settled on this.
+ */
+const AUDIO_MAX_OUTPUT_TOKENS = 2048;
 const AUDIO_CHECK_TIMEOUT_MS = 18_000;
 
 /** OpenRouter's `input_audio.format` for each format the check accepts. */
@@ -490,7 +503,24 @@ export class MediaAudioCheckService {
     } | null = null;
     try {
       if (openRouterKey) {
-        reply = await this.askOpenRouter(openRouterKey, model, prompt, input);
+        try {
+          reply = await this.askOpenRouter(openRouterKey, model, prompt, input);
+        } catch (error) {
+          // A retired model answers 404 for every clip. One more try on the
+          // alias keeps the batch's sound instead of losing all of it.
+          const gone =
+            error instanceof Error && /HTTP 404\b/.test(error.message);
+          if (!gone || model === FALLBACK_OPENROUTER_AUDIO_MODEL) throw error;
+          this.logger.warn(
+            `audio model ${model} is gone (HTTP 404); asking ${FALLBACK_OPENROUTER_AUDIO_MODEL}`,
+          );
+          reply = await this.askOpenRouter(
+            openRouterKey,
+            FALLBACK_OPENROUTER_AUDIO_MODEL,
+            prompt,
+            input,
+          );
+        }
       } else if (geminiKey) {
         const geminiModel = model.startsWith('google/')
           ? model.replace(/^google\//, '')

@@ -77,7 +77,7 @@ describe('MediaAudioCheckService', () => {
       expect.objectContaining({
         stage: 'media_audio',
         provider: 'openrouter',
-        model: 'google/gemini-2.5-flash',
+        model: 'google/gemini-3.8-flash',
       }),
     );
     expect(budget.settle).toHaveBeenCalledWith(
@@ -85,6 +85,42 @@ describe('MediaAudioCheckService', () => {
         usage: { promptTokens: 900, completionTokens: 75 },
       }),
     );
+  });
+
+  it('asks the rolling alias once when the configured model is gone (HTTP 404)', async () => {
+    const service = new MediaAudioCheckService(config(ON) as never);
+    const asked: string[] = [];
+    service.fetchOverride = jest.fn(async (_url: string, init: { body: string }) => {
+      const model = (JSON.parse(init.body) as { model: string }).model;
+      asked.push(model);
+      if (asked.length === 1) return { ok: false, status: 404 };
+      return {
+        ok: true,
+        json: async () => ({
+          choices: [
+            {
+              message: {
+                content: JSON.stringify({
+                  heard: 'Raikiri!',
+                  language: 'japanese',
+                  matchesCharacter: true,
+                  matchesPhrase: true,
+                  cleanOriginalClip: true,
+                  matches: true,
+                  reason: 'ok',
+                }),
+              },
+            },
+          ],
+        }),
+      };
+    }) as unknown as typeof fetch;
+    const result = await service.check(sampleInput);
+    expect(result.status).toBe('matched');
+    expect(asked).toEqual([
+      'google/gemini-3.8-flash',
+      '~google/gemini-flash-latest',
+    ]);
   });
 
   it('rejects Portuguese/Spanish dubs and wrong quotes even if matches is set true', async () => {
