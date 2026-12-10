@@ -81,6 +81,7 @@ import { MinecraftCraftingComposer } from './application/minecraft-crafting-comp
 import { MinecraftCraftingQuestionService } from './application/minecraft-crafting-question.service';
 import { SourcedNumberQuestionService } from './application/sourced-number-question.service';
 import { LaTahriqhaDishService } from './application/la-tahriqha-dish.service';
+import { BombPictureService } from './application/bomb-picture.service';
 import { FcCard, FcCardSchema } from '../world-content/schemas/fc-card.schema';
 import { DifferenceSceneService } from './application/difference-scene.service';
 import { DifferenceSceneStore } from './infrastructure/difference-scene.store';
@@ -320,6 +321,7 @@ import {
     MinecraftCraftingQuestionService,
     SourcedNumberQuestionService,
     LaTahriqhaDishService,
+    BombPictureService,
     DifferenceSceneStore,
     DifferenceSceneService,
     CandidateMediaReviewService,

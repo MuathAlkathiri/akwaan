@@ -58,6 +58,8 @@ import { ResolvedAuthoringContext } from './authoring-context.service';
 import { ComposedVisualService } from './composed-visual.service';
 import { FcCardQuestionService } from './fc-card-question.service';
 import { SourcedNumberQuestionService } from './sourced-number-question.service';
+import { BombPictureService } from './bomb-picture.service';
+import type { BombPicturePlan } from '../domain/bomb-pictures';
 import {
   SongLengthQuestionService,
   isSongLengthSlot,
@@ -2106,6 +2108,7 @@ export class CandidateGeneratorService {
     @Optional() private readonly songCatalogs?: FirstNoteSongCatalogService,
     @Optional() private readonly songLengths?: SongLengthQuestionService,
     @Optional() private readonly dishes?: LaTahriqhaDishService,
+    @Optional() private readonly bombPictures?: BombPictureService,
   ) {}
   maxBatchSize(): number {
     return resolveMaxBatchSize(this.config);
@@ -2315,6 +2318,28 @@ export class CandidateGeneratorService {
         `no unused verified record fits slot(s) ${sourced.unplanned.join(', ')} — the dataset is missing, holds no verified record for the template, or every one is already in the library`,
       );
     }
+    // القنبلة in a Scope that holds a list of pictured subjects: the engine
+    // draws the subject and its owner-chosen picture before the model is
+    // asked. A Scope with no list plans nothing here.
+    const pictures: {
+      plans: Map<number, BombPicturePlan>;
+      unplanned: number[];
+    } = this.bombPictures
+      ? this.bombPictures.planBatch({
+          jobId: input.jobId,
+          worldKey: input.context.worldKey ?? '',
+          scopeKey: input.context.scopeKey,
+          mechanicKey: input.context.mechanicKey,
+          slots: fcSlots,
+          usedEntityIds: input.existingEntityIds,
+        })
+      : { plans: new Map(), unplanned: [] };
+    if (pictures.unplanned.length) {
+      throw new CandidateParseError(
+        'BOMB_PICTURES_EXHAUSTED',
+        `no unused pictured subject is left for slot(s) ${pictures.unplanned.join(', ')} — every subject in this Scope's bomb-pictures.json is already approved or under review`,
+      );
+    }
     // «كم مدة الأغنية؟»: the engine picks the store track and its duration
     // is the answer, before the model is asked; the question is the
     // engine's too, so the model's slot is a placeholder.
@@ -2423,6 +2448,7 @@ export class CandidateGeneratorService {
       (fc.plans.size ||
         sourced.plans.size ||
         crafting.plans.size ||
+        pictures.plans.size ||
         songLength.plans.size) &&
       input.generationPlan?.slots
         ? {
@@ -2432,6 +2458,13 @@ export class CandidateGeneratorService {
                 return {
                   ...slot,
                   creativeAngle: this.songLengths!.brief(),
+                };
+              const picture = pictures.plans.get(ordinal);
+              if (picture)
+                return {
+                  ...slot,
+                  variantPrompt: picture.record.prompt,
+                  creativeAngle: `${slot.creativeAngle}\n    ${this.bombPictures!.brief(picture)}`,
                 };
               const numbers = sourced.plans.get(ordinal);
               if (numbers)
@@ -2778,6 +2811,17 @@ export class CandidateGeneratorService {
         factualClaims = built.factualClaims;
         authoring = built.authoring as CandidateAuthoring;
       }
+      const picturePlan = pictures.plans.get(ordinal);
+      if (picturePlan && this.bombPictures) {
+        const built = this.bombPictures.build({
+          plan: picturePlan,
+          draft: draft as Record<string, unknown>,
+          authoring: authoring as Record<string, unknown> | undefined,
+        });
+        draft = built.draft as typeof draft;
+        factualClaims = built.factualClaims;
+        authoring = built.authoring as CandidateAuthoring;
+      }
       const lengthPlan = songLength.plans.get(ordinal);
       if (lengthPlan && this.songLengths) {
         const built = await this.songLengths.build(lengthPlan);
@@ -2865,10 +2909,14 @@ export class CandidateGeneratorService {
                 // An FC walkout fixes its own question by the card's
                 // gender («مين هذي اللاعبة؟»), and the screen holds the
                 // item to that one.
-                ...(fcPlan?.fixedPrompt || assignedSlot.variantPrompt
+                ...(fcPlan?.fixedPrompt ||
+                picturePlan?.record.prompt ||
+                assignedSlot.variantPrompt
                   ? {
                       variantPrompt:
-                        fcPlan?.fixedPrompt ?? assignedSlot.variantPrompt,
+                        fcPlan?.fixedPrompt ??
+                        picturePlan?.record.prompt ??
+                        assignedSlot.variantPrompt,
                     }
                   : {}),
               },
