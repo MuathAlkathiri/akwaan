@@ -758,6 +758,80 @@ describe('CandidateMediaEnrichmentService', () => {
     });
   });
 
+  describe('a picture named after the subject that shows something else', () => {
+    const checked = () =>
+      input({
+        check: {
+          jobId: 'job-1',
+          candidateId: 'cand-1',
+          question: 'من هذا المدرب؟',
+          acceptedAnswers: ['أرسين فينغر'],
+        },
+      });
+
+    it('asks whether the picture shows the subject, outside a game Scope', async () => {
+      const { service, check } = build({ looks: {} });
+      await service.enrich(checked());
+      expect(check.mock.calls[0][0]).toMatchObject({
+        subject: { name: 'Arsène Wenger', nameAr: 'أرسين فينغر' },
+      });
+    });
+
+    it('skips it and attaches the next one that shows the subject', async () => {
+      const { service, ingestRemote } = build({
+        found: [media('a'), media('b')],
+        looks: { a: 'off-subject' },
+      });
+      const outcome = await service.enrich(checked());
+      expect(ingestRemote.mock.calls.map(([call]) => call.url)).toEqual([
+        media('b').downloadUrl,
+      ]);
+      expect(outcome.resolved).toEqual(['item-image']);
+      const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      // A picture of something else is not a choice worth showing.
+      expect(slot.suggestions ?? []).toEqual([]);
+    });
+
+    it('attaches nothing when every picture shows something else', async () => {
+      const { service, ingestRemote } = build({
+        found: [media('a'), media('b')],
+        looks: { a: 'off-subject', b: 'off-subject' },
+      });
+      const outcome = await service.enrich(checked());
+      expect(ingestRemote).not.toHaveBeenCalled();
+      expect(outcome.unresolved).toEqual(['item-image']);
+      const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      expect(slot.failureReason).toBe('MEDIA_DISCOVERY_NO_CONFIDENT_MATCH');
+    });
+
+    it("does not put the question to the owner's pinned picture", async () => {
+      const { service, check } = build({ looks: {} });
+      await service.enrich(
+        input({
+          authoring: {
+            ...authoring,
+            mediaIntent: {
+              ...authoring.mediaIntent,
+              pinned: {
+                url: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/pinned.jpg',
+                pageUrl: 'https://commons.wikimedia.org/wiki/File:pinned.jpg',
+                licence: 'CC BY-SA 4.0',
+              },
+            },
+          },
+          check: {
+            jobId: 'job-1',
+            candidateId: 'cand-1',
+            question: 'وش مكوّنات هذا الطبق؟',
+            acceptedAnswers: [],
+          },
+        }),
+      );
+      expect(check).toHaveBeenCalledTimes(1);
+      expect(check.mock.calls[0][0]).not.toHaveProperty('subject');
+    });
+  });
+
   describe('a picture pinned to the record', () => {
     const PIN = 'https://upload.wikimedia.org/wikipedia/commons/a/ab/pinned.jpg';
     const pinnedInput = () =>

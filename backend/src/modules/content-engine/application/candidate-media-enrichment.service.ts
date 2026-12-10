@@ -305,8 +305,12 @@ export class CandidateMediaEnrichmentService {
       // What a model saw written in each image it was shown. Empty when the
       // check is off; a missing entry always means "nobody looked".
       const looks = new Map<string, MediaVisualCheck>();
+      // `ownerChosen`: a picture the owner picked for this subject (pinned on
+      // the record, or uploaded to the library) is not asked whether it shows
+      // the subject; the owner already answered that.
       const lookAt = async (
         imageUrl: string,
+        ownerChosen = false,
       ): Promise<MediaVisualCheck | undefined> => {
         if (!input.check || !this.visual?.isAvailable()) return undefined;
         const known = looks.get(imageUrl);
@@ -333,7 +337,15 @@ export class CandidateMediaEnrichmentService {
                   ...(intent.altText ? { description: intent.altText } : {}),
                 },
               }
-            : {}),
+            : ownerChosen
+              ? {}
+              : {
+                  subject: {
+                    name: intent.subject,
+                    ...(intent.subjectAr ? { nameAr: intent.subjectAr } : {}),
+                    ...(intent.altText ? { description: intent.altText } : {}),
+                  },
+                }),
           ...(colourTargetPart ? { colourTargetPart } : {}),
         });
         looks.set(imageUrl, verdict);
@@ -341,7 +353,8 @@ export class CandidateMediaEnrichmentService {
       };
       const shown = (media: DiscoveredMedia) =>
         media.previewUrl ?? media.downloadUrl;
-      const look = (media: DiscoveredMedia) => lookAt(shown(media));
+      const look = (media: DiscoveredMedia) =>
+        lookAt(shown(media), media.provider === PINNED_MEDIA_PROVIDER);
       const suggest = async (
         offered: DiscoveredMedia[],
       ): Promise<CandidateMediaSuggestion[]> => {
@@ -384,7 +397,7 @@ export class CandidateMediaEnrichmentService {
         // Only a public address can be shown to a model; a local one is used
         // unlooked-at, which records as "nobody looked", never as clear.
         const seen = /^https:\/\//i.test(owned.asset.url)
-          ? await lookAt(owned.asset.url)
+          ? await lookAt(owned.asset.url, true)
           : undefined;
         const usableOwned =
           seen?.status !== 'leaks' &&
@@ -576,6 +589,12 @@ export class CandidateMediaEnrichmentService {
           lastFailure = 'MEDIA_ANSWER_VISIBLE';
           continue;
         }
+        // Named after the subject and showing something else: the planet
+        // for the chocolate bar. Its name earned it a look, not a place.
+        if (seenFirst?.status === 'off-subject') {
+          lastFailure = 'MEDIA_SUBJECT_NOT_SHOWN';
+          continue;
+        }
         if (guessed && seenFirst?.status !== 'clear') {
           lastFailure = 'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH';
           continue;
@@ -659,6 +678,11 @@ export class CandidateMediaEnrichmentService {
           await offer('MEDIA_ANSWER_VISIBLE_IN_ALL', [
             ...found,
             ...(await this.webSearch(intent)),
+          ]);
+        } else if (lastFailure === 'MEDIA_SUBJECT_NOT_SHOWN') {
+          await offer('MEDIA_DISCOVERY_NO_CONFIDENT_MATCH', [
+            ...found,
+            ...(webAsked ? [] : await this.webSearch(intent)),
           ]);
         } else {
           wait(lastFailure);
