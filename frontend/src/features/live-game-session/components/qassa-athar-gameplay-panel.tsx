@@ -19,8 +19,6 @@ import { useLiveSession } from "../hooks/live-session-context";
 import type { GameplayRuntimeSnapshot } from "../model";
 import {
   QASSA_ATHAR_CHALLENGE_NAME,
-  QASSA_ATHAR_COLUMNS,
-  QASSA_ATHAR_COLUMN_LABELS,
   qassaAtharClueText,
   qassaAtharGuessCountLabel,
   qassaAtharPointsLabel,
@@ -29,6 +27,7 @@ import {
   readQassaAtharView,
   searchQassaAtharAnimals,
   type QassaAtharCellView,
+  type QassaAtharColumnView,
   type QassaAtharClueView,
   type QassaAtharRowView,
   type QassaAtharView,
@@ -59,9 +58,11 @@ type Density = ReturnType<typeof qassaAtharTableDensity>;
 function VerdictDisc({
   cell,
   size,
+  columns,
 }: {
   cell: QassaAtharCellView;
   size: number;
+  columns: readonly QassaAtharColumnView[];
 }) {
   const Icon =
     cell.verdict === "match"
@@ -84,7 +85,7 @@ function VerdictDisc({
         strokeWidth={3}
         style={{ width: size * 0.58, height: size * 0.58 }}
       />
-      <span className="sr-only">{qassaAtharVerdictText(cell)}</span>
+      <span className="sr-only">{qassaAtharVerdictText(cell, columns)}</span>
     </span>
   );
 }
@@ -229,13 +230,13 @@ function ClueTable({
       <span
         className={cn(
           "truncate font-display font-bold",
-          cell.column === "legs" && "akwaan-numeral",
+          /^[\d.]+$/.test(cell.labelAr) && "akwaan-numeral",
           roomy ? "text-[17px]" : tight ? "text-[14px]" : "text-[16px]",
         )}
       >
         {cell.labelAr}
       </span>
-      <VerdictDisc cell={cell} size={disc} />
+      <VerdictDisc cell={cell} size={disc} columns={view.columns} />
     </div>
   );
 
@@ -257,30 +258,30 @@ function ClueTable({
       data-testid="qassa-athar-table"
       data-density={density}
       data-rows={rowCount}
-      className="grid shrink-0 grid-cols-[220px_repeat(5,minmax(0,1fr))]"
+      className="grid shrink-0"
       style={{
+        gridTemplateColumns: `220px repeat(${Math.max(view.columns.length, 1)}, minmax(0, 1fr))`,
         gap: packed ? 4 : tight ? 5 : 8,
         gridTemplateRows: `${tight ? 32 : 38}px repeat(${Math.max(rowCount, 1)}, ${packed ? 34 : QASSA_ATHAR_ROW_HEIGHT[density]}px)`,
       }}
     >
-      {[
-        "التخمين",
-        ...QASSA_ATHAR_COLUMNS.map((c) => QASSA_ATHAR_COLUMN_LABELS[c]),
-      ].map((label) => (
-        <div
-          key={label}
-          role="columnheader"
-          className="box-border flex items-center justify-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender text-[15px] font-bold"
-        >
-          {label}
-        </div>
-      ))}
+      {["التخمين", ...view.columns.map((column) => column.labelAr)].map(
+        (label) => (
+          <div
+            key={label}
+            role="columnheader"
+            className="box-border flex items-center justify-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender text-[15px] font-bold"
+          >
+            {label}
+          </div>
+        ),
+      )}
       {view.rows.map((row) => [
         guessCell(row),
         ...(row.kind === "guess"
           ? row.cells.map((cell) => valueCell(cell, String(row.guessNumber)))
-          : QASSA_ATHAR_COLUMNS.map((column) =>
-              blank(`t-${row.guessNumber}-${column}`),
+          : view.columns.map((column) =>
+              blank(`t-${row.guessNumber}-${column.key}`),
             )),
       ])}
       {answer && (
@@ -317,7 +318,7 @@ function ClueTable({
               {teamName(view.activeTeamId)} يختارون…
             </span>
           </div>
-          {QASSA_ATHAR_COLUMNS.map((column) => blank(`turn-${column}`))}
+          {view.columns.map((column) => blank(`turn-${column.key}`))}
         </>
       )}
     </div>
@@ -460,7 +461,13 @@ function RevealSticker({
   );
 }
 
-function ClueSummary({ clues }: { clues: QassaAtharClueView[] }) {
+function ClueSummary({
+  clues,
+  columns,
+}: {
+  clues: QassaAtharClueView[];
+  columns: readonly QassaAtharColumnView[];
+}) {
   return (
     <section
       aria-label="خلاصة الأدلة"
@@ -483,7 +490,7 @@ function ClueSummary({ clues }: { clues: QassaAtharClueView[] }) {
                 (clue.kind === "above" || clue.kind === "below") && "bg-white",
               )}
             >
-              {qassaAtharClueText(clue)}
+              {qassaAtharClueText(clue, columns)}
             </li>
           ))}
         </ul>
@@ -851,7 +858,7 @@ export function QassaAtharGameplayPanel({
           )}
 
           {view.phase !== "preparing" && view.phase !== "completed" && (
-            <ClueSummary clues={view.clues} />
+            <ClueSummary clues={view.clues} columns={view.columns} />
           )}
 
           {ended && view.phase !== "completed" && (

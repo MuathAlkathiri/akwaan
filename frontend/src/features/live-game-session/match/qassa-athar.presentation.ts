@@ -10,28 +10,24 @@ export const QASSA_ATHAR_CHALLENGE_NAME = "قصّ الأثر";
  * client can work the answer out early by reading its own state.
  */
 
-export const QASSA_ATHAR_COLUMNS = [
-  "class",
-  "diet",
-  "habitat",
-  "sizeBand",
-  "legs",
-] as const;
-export type QassaAtharColumn = (typeof QASSA_ATHAR_COLUMNS)[number];
-
-export const QASSA_ATHAR_COLUMN_LABELS: Record<QassaAtharColumn, string> = {
-  class: "الفئة",
-  diet: "الأكل",
-  habitat: "البيئة",
-  sizeBand: "الحجم",
-  legs: "الأرجل",
-};
+/**
+ * One column of the clue table, as the server declares it.
+ *
+ * The columns are data: the animal list says which exist and in what order,
+ * and no screen names one. `categorical` cells are a match or not; `ordinal`
+ * and `numeric` cells can also point up or down.
+ */
+export interface QassaAtharColumnView {
+  key: string;
+  labelAr: string;
+  kind: "categorical" | "ordinal" | "numeric";
+}
 
 /** `higher` / `lower` describe the hidden animal relative to the guess. */
 export type QassaAtharVerdict = "match" | "mismatch" | "higher" | "lower";
 
 export interface QassaAtharCellView {
-  column: QassaAtharColumn;
+  column: string;
   value: string | number;
   labelAr: string;
   verdict: QassaAtharVerdict;
@@ -52,13 +48,13 @@ export type QassaAtharRowView =
 
 export type QassaAtharClueView =
   | {
-      column: QassaAtharColumn;
+      column: string;
       kind: "confirmed" | "excluded";
       value: string | number;
       labelAr: string;
     }
   | {
-      column: QassaAtharColumn;
+      column: string;
       kind: "above" | "below";
       value: string | number;
       labelAr: string;
@@ -101,6 +97,8 @@ export interface QassaAtharView {
   activeTeamId?: string;
   deadlineAt?: string;
   teamIds: string[];
+  /** The table's columns, in the order it draws them. */
+  columns: QassaAtharColumnView[];
   rows: QassaAtharRowView[];
   clues: QassaAtharClueView[];
   /** The whole searchable list. Names only — no attributes travel with it. */
@@ -157,6 +155,7 @@ export function readQassaAtharView(
       ? { deadlineAt: state.deadlineAt }
       : {}),
     teamIds: json<string[]>(state.teamIdsJson, []),
+    columns: json<QassaAtharColumnView[]>(state.columnsJson, []),
     rows: json<QassaAtharRowView[]>(state.rowsJson, []),
     clues: json<QassaAtharClueView[]>(state.cluesJson, []),
     animals: json<Array<{ id: string; nameAr: string }>>(state.animalsJson, []),
@@ -190,40 +189,45 @@ export function qassaAtharGuessCountLabel(count: number): string {
   return `${count} تخمينات`;
 }
 
-function legsLabel(legs: number): string {
-  if (legs === 0) return "بدون أرجل";
-  if (legs === 2) return "رجلين";
-  return `${legs} أرجل`;
-}
+const columnOf = (
+  columns: readonly QassaAtharColumnView[],
+  key: string,
+): QassaAtharColumnView | undefined =>
+  columns.find((column) => column.key === key);
 
 /**
  * One chip of «اللي عرفناه لين الحين», in words.
  *
- * The chip states its verdict in text — «مو لاحم», «أكبر من الحصان» — because
- * its colour may never be the only thing carrying it.
+ * The chip states its verdict in text — «مو لاحم», «الوزن أكثر من الحصان» —
+ * because its colour may never be the only thing carrying it. A number is
+ * named by its column, since «4» alone says nothing; a bound is named by the
+ * guess that set it, which a team remembers better than a figure.
  */
-export function qassaAtharClueText(clue: QassaAtharClueView): string {
+export function qassaAtharClueText(
+  clue: QassaAtharClueView,
+  columns: readonly QassaAtharColumnView[],
+): string {
+  const column = columnOf(columns, clue.column);
+  const header = column?.labelAr ?? "";
   if (clue.kind === "confirmed") {
-    return clue.column === "legs"
-      ? legsLabel(Number(clue.value))
+    return column?.kind === "numeric" && header
+      ? `${header}: ${clue.labelAr}`
       : clue.labelAr;
   }
   if (!("animalNameAr" in clue)) return `مو ${clue.labelAr}`;
-  const above = clue.kind === "above";
-  if (clue.column === "legs") {
-    return `أرجله ${above ? "أكثر" : "أقل"} من ${clue.labelAr}`;
-  }
-  return `${above ? "أكبر" : "أصغر"} من ${clue.animalNameAr}`;
+  const direction = clue.kind === "above" ? "أكثر" : "أقل";
+  return `${header} ${direction} من ${clue.animalNameAr}`.trim();
 }
 
 /** What a screen reader says for one cell's disc. */
-export function qassaAtharVerdictText(cell: QassaAtharCellView): string {
+export function qassaAtharVerdictText(
+  cell: QassaAtharCellView,
+  columns: readonly QassaAtharColumnView[],
+): string {
   if (cell.verdict === "match") return "يطابق";
   if (cell.verdict === "mismatch") return "ما يطابق";
-  if (cell.column === "legs") {
-    return cell.verdict === "higher" ? "المخفي أرجله أكثر" : "المخفي أرجله أقل";
-  }
-  return cell.verdict === "higher" ? "المخفي أكبر" : "المخفي أصغر";
+  const header = columnOf(columns, cell.column)?.labelAr ?? "";
+  return `${header} المخفي ${cell.verdict === "higher" ? "أكثر" : "أقل"}`.trim();
 }
 
 /**

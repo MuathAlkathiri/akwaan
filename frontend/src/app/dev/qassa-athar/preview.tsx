@@ -45,7 +45,7 @@ const row = (
   animalId: `a-${guessNumber}`,
   nameAr,
   correct,
-  cells: (["class", "diet", "habitat", "sizeBand", "legs"] as const).map(
+  cells: (["class", "diet", "habitat", "weightKg", "legs"] as const).map(
     (column, index) => cell(column, values[index][0], values[index][1]),
   ),
 });
@@ -55,21 +55,21 @@ const ROWS: QassaAtharRowView[] = [
     ["ثدييات", "match"],
     ["لاحم", "mismatch"],
     ["سافانا", "mismatch"],
-    ["متوسط", "higher"],
+    ["190 كجم", "higher"],
     ["4", "match"],
   ]),
   row(2, "النسر", [
     ["طيور", "mismatch"],
     ["لاحم", "mismatch"],
     ["جبال", "mismatch"],
-    ["صغير", "higher"],
+    ["5 كجم", "higher"],
     ["2", "higher"],
   ]),
   row(3, "الحصان", [
     ["ثدييات", "match"],
     ["عاشب", "match"],
     ["سهول", "mismatch"],
-    ["كبير", "higher"],
+    ["500 كجم", "higher"],
     ["4", "match"],
   ]),
   { kind: "timeout", guessNumber: 4, teamId: B },
@@ -77,21 +77,21 @@ const ROWS: QassaAtharRowView[] = [
     ["ثدييات", "match"],
     ["عاشب", "match"],
     ["سافانا", "mismatch"],
-    ["ضخم", "match"],
+    ["5.4 طن", "lower"],
     ["4", "match"],
   ]),
   row(6, "وحيد القرن", [
     ["ثدييات", "match"],
     ["عاشب", "match"],
     ["سافانا", "mismatch"],
-    ["ضخم", "match"],
+    ["2.3 طن", "lower"],
     ["4", "match"],
   ]),
   row(7, "الأخطبوط", [
     ["رخويات", "mismatch"],
     ["لاحم", "mismatch"],
     ["بحر", "mismatch"],
-    ["صغير", "higher"],
+    ["5 كجم", "higher"],
     ["8", "lower"],
   ]),
   row(
@@ -101,11 +101,20 @@ const ROWS: QassaAtharRowView[] = [
       ["ثدييات", "match"],
       ["عاشب", "match"],
       ["صحراء", "match"],
-      ["ضخم", "match"],
+      ["600 كجم", "match"],
       ["4", "match"],
     ],
     true,
   ),
+];
+
+/** The starting column set; illustrative values below, for layout only. */
+const COLUMNS = [
+  { key: "class", labelAr: "الفئة", kind: "categorical" },
+  { key: "diet", labelAr: "الأكل", kind: "categorical" },
+  { key: "habitat", labelAr: "البيئة", kind: "categorical" },
+  { key: "weightKg", labelAr: "الوزن", kind: "numeric" },
+  { key: "legs", labelAr: "الأرجل", kind: "numeric" },
 ];
 
 const ANIMALS = [
@@ -151,7 +160,7 @@ function stateFor(surface: string, rowCount: number, phase: string) {
             cell("class", "ثدييات", "match"),
             cell("diet", "عاشب", "match"),
             cell("habitat", "صحراء", "match"),
-            cell("sizeBand", "ضخم", "match"),
+            cell("weightKg", "600 كجم", "match"),
             cell("legs", "4", "match"),
           ],
         }
@@ -176,6 +185,7 @@ function stateFor(surface: string, rowCount: number, phase: string) {
     activeTeamId,
     deadlineAt: ended ? null : "2026-12-11T18:00:38.000Z",
     teamIdsJson: JSON.stringify([A, B]),
+    columnsJson: JSON.stringify(COLUMNS),
     rowsJson: JSON.stringify(rows),
     cluesJson: JSON.stringify(
       rows.length >= 3
@@ -212,10 +222,10 @@ function stateFor(surface: string, rowCount: number, phase: string) {
               labelAr: "سهول",
             },
             {
-              column: "sizeBand",
+              column: "weightKg",
               kind: "above",
-              value: "l",
-              labelAr: "كبير",
+              value: 500,
+              labelAr: "500 كجم",
               animalId: "a-3",
               animalNameAr: "الحصان",
             },

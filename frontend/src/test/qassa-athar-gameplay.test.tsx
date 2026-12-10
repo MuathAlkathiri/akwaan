@@ -5,6 +5,7 @@ import { LiveSessionContext } from "@/features/live-game-session/hooks/live-sess
 import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
 import {
   normalizeArabicSearch,
+  type QassaAtharColumnView,
   qassaAtharClueText,
   qassaAtharTableDensity,
   readQassaAtharView,
@@ -58,10 +59,23 @@ const guess = (
       labelAr: "سافانا",
       verdict: "mismatch",
     },
-    { column: "sizeBand", value: "m", labelAr: "متوسط", verdict: "higher" },
+    {
+      column: "weightKg",
+      value: 190,
+      labelAr: "190 كجم",
+      verdict: "higher",
+    },
     { column: "legs", value: 8, labelAr: "8", verdict: "lower" },
   ],
 });
+
+const COLUMNS: QassaAtharColumnView[] = [
+  { key: "class", labelAr: "الفئة", kind: "categorical" },
+  { key: "diet", labelAr: "الأكل", kind: "categorical" },
+  { key: "habitat", labelAr: "البيئة", kind: "categorical" },
+  { key: "weightKg", labelAr: "الوزن", kind: "numeric" },
+  { key: "legs", labelAr: "الأرجل", kind: "numeric" },
+];
 
 const ANIMALS = [
   { id: "lion", nameAr: "الأسد" },
@@ -74,10 +88,10 @@ const CLUES = [
   { column: "class", kind: "confirmed", value: "mammal", labelAr: "ثدييات" },
   { column: "habitat", kind: "excluded", value: "savanna", labelAr: "سافانا" },
   {
-    column: "sizeBand",
+    column: "weightKg",
     kind: "above",
-    value: "m",
-    labelAr: "متوسط",
+    value: 190,
+    labelAr: "190 كجم",
     animalId: "lion",
     animalNameAr: "الأسد",
   },
@@ -95,6 +109,7 @@ const baseState = (over: Record<string, unknown> = {}) => ({
   activeTeamId: A,
   deadlineAt: "2026-12-11T18:00:40.000Z",
   teamIdsJson: JSON.stringify([A, B]),
+  columnsJson: JSON.stringify(COLUMNS),
   rowsJson: JSON.stringify([
     guess(1, "lion", "الأسد"),
     { kind: "timeout", guessNumber: 2, teamId: B },
@@ -206,14 +221,56 @@ describe("the قصّ الأثر table on the shared screen", () => {
   it("draws each guess with the verdict it was sent, in words as well as colour", () => {
     renderScreen();
     expect(screen.getByTestId("qassa-athar-row-1")).toHaveTextContent("الأسد");
-    const size = screen.getByTestId("qassa-athar-cell-1-sizeBand");
-    expect(size).toHaveTextContent("متوسط");
+    const size = screen.getByTestId("qassa-athar-cell-1-weightKg");
+    expect(size).toHaveTextContent("190 كجم");
     expect(size).toHaveAttribute("data-verdict", "higher");
     expect(screen.getByTestId("qassa-athar-cell-1-legs")).toHaveAttribute(
       "data-verdict",
       "lower",
     );
     expect(screen.getByTestId("qassa-athar-legend")).toBeInTheDocument();
+  });
+
+  it("draws whatever columns the server declares, a sixth one included", () => {
+    const columns = [
+      ...COLUMNS,
+      { key: "speed", labelAr: "السرعة", kind: "ordinal" },
+    ];
+    const wide = guess(1, "lion", "الأسد");
+    renderScreen(
+      baseState({
+        columnsJson: JSON.stringify(columns),
+        rowsJson: JSON.stringify([
+          {
+            ...wide,
+            cells: [
+              ...wide.cells,
+              {
+                column: "speed",
+                value: "fast",
+                labelAr: "سريع",
+                verdict: "lower",
+              },
+            ],
+          },
+        ]),
+      }),
+    );
+    const headers = screen
+      .getAllByRole("columnheader")
+      .map((header) => header.textContent);
+    expect(headers).toEqual([
+      "التخمين",
+      "الفئة",
+      "الأكل",
+      "البيئة",
+      "الوزن",
+      "الأرجل",
+      "السرعة",
+    ]);
+    const speed = screen.getByTestId("qassa-athar-cell-1-speed");
+    expect(speed).toHaveTextContent("سريع");
+    expect(speed).toHaveTextContent("السرعة المخفي أقل");
   });
 
   it("keeps a timed-out turn as a row, so the guess number still counts", () => {
@@ -319,9 +376,9 @@ describe("the قصّ الأثر table on the shared screen", () => {
               verdict: "match",
             },
             {
-              column: "sizeBand",
+              column: "weightKg",
               value: "large",
-              labelAr: "كبير",
+              labelAr: "500 كجم",
               verdict: "match",
             },
             { column: "legs", value: 4, labelAr: "4", verdict: "match" },
@@ -383,7 +440,7 @@ describe("the phone the decision sits with", () => {
     const summary = screen.getByTestId("qassa-athar-summary");
     expect(summary).toHaveTextContent("ثدييات");
     expect(summary).toHaveTextContent("مو سافانا");
-    expect(summary).toHaveTextContent("أكبر من الأسد");
+    expect(summary).toHaveTextContent("الوزن أكثر من الأسد");
   });
 
   it("sends the chosen animal with the assignment it was given", () => {
@@ -487,9 +544,31 @@ describe("reading the projected state", () => {
 
 describe("the helpers", () => {
   it("words each kind of clue", () => {
-    expect(qassaAtharClueText(CLUES[0] as never)).toBe("ثدييات");
-    expect(qassaAtharClueText(CLUES[1] as never)).toBe("مو سافانا");
-    expect(qassaAtharClueText(CLUES[2] as never)).toBe("أكبر من الأسد");
+    expect(qassaAtharClueText(CLUES[0] as never, COLUMNS)).toBe("ثدييات");
+    expect(qassaAtharClueText(CLUES[1] as never, COLUMNS)).toBe("مو سافانا");
+    expect(qassaAtharClueText(CLUES[2] as never, COLUMNS)).toBe(
+      "الوزن أكثر من الأسد",
+    );
+    // A confirmed number is named by its column: «4» alone says nothing.
+    expect(
+      qassaAtharClueText(
+        { column: "legs", kind: "confirmed", value: 4, labelAr: "4" },
+        COLUMNS,
+      ),
+    ).toBe("الأرجل: 4");
+    expect(
+      qassaAtharClueText(
+        {
+          column: "legs",
+          kind: "below",
+          value: 8,
+          labelAr: "8",
+          animalId: "spider",
+          animalNameAr: "العنكبوت",
+        },
+        COLUMNS,
+      ),
+    ).toBe("الأرجل أقل من العنكبوت");
   });
 
   it("treats hamza, taa marbuta and diacritics as the same letters", () => {
