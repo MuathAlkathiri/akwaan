@@ -11,6 +11,7 @@ import {
   REVIEWABLE_PIPELINE_STATUSES,
 } from '../domain/content-engine.constants';
 import { SourcedNumberQuestionService } from './sourced-number-question.service';
+import { SongLengthQuestionService } from './song-length-question.service';
 import { FcCardQuestionService } from './fc-card-question.service';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import {
@@ -123,6 +124,8 @@ export class ContentEngineOrchestratorService {
     private readonly oddPieceMedia?: OddPieceMediaEnrichmentService,
     @Optional()
     private readonly mediaLibrary?: MediaLibraryService,
+    @Optional()
+    private readonly songLengths?: SongLengthQuestionService,
     @Optional()
     private readonly dishes?: LaTahriqhaDishService,
   ) {}
@@ -715,6 +718,7 @@ export class ContentEngineOrchestratorService {
         // record it was drawn from (`la-tahriqha-dishes.ts`).
         const result =
           this.sourcedNumbers?.verify(row) ??
+          (await this.songLengths?.verify(row)) ??
           (await this.fcCards?.verify(row)) ??
           this.dishRecords().verify(row) ??
           (await this.facts.verify(row.factualClaims ?? [], {

@@ -72,6 +72,39 @@ function isOriginalVersion(trackName: string, collectionName?: string): boolean 
   return !NOT_THE_ORIGINAL.test(`${trackName} ${collectionName ?? ''}`);
 }
 
+const LOOKUP_URL = 'https://itunes.apple.com/lookup';
+/** Ids one lookup call carries. */
+const LOOKUP_BATCH = 50;
+
+/** One store row as a song with its ids, or null when it is not a playable track. */
+function artistSongOf(row: Record<string, unknown>): ArtistSong | null {
+  const str = (key: string) =>
+    typeof row[key] === 'string' ? (row[key] as string).trim() : '';
+  const { trackId, artistId } = row;
+  if (typeof trackId !== 'number' || !Number.isInteger(trackId)) return null;
+  if (typeof artistId !== 'number' || !Number.isInteger(artistId)) return null;
+  const previewUrl = str('previewUrl');
+  const trackName = str('trackName');
+  const artistName = str('artistName');
+  if (!trackName || !artistName || !isItunesPreviewUrl(previewUrl)) return null;
+  const collectionName = str('collectionName') || undefined;
+  const year = Number.parseInt(str('releaseDate').slice(0, 4), 10);
+  const millis = row.trackTimeMillis;
+  return {
+    trackId,
+    artistId,
+    trackName,
+    artistName,
+    ...(collectionName ? { collectionName } : {}),
+    previewUrl,
+    trackViewUrl: str('trackViewUrl') || previewUrl,
+    ...(Number.isFinite(year) ? { releaseYear: year } : {}),
+    ...(typeof millis === 'number' && millis > 0
+      ? { trackSeconds: Math.round(millis / 1000) }
+      : {}),
+  };
+}
+
 /**
  * Finds a song's official 30-second preview through the iTunes Search API —
  * free, keyless, and the source the Music World's first audio came from
@@ -214,6 +247,38 @@ export class ItunesSongPreviewDiscoveryProvider {
           : {}),
       });
       if (songs.length >= limit) break;
+    }
+    return songs;
+  }
+
+  /**
+   * Store tracks by id, for songs a person pinned (`first-note-songs.ts`).
+   * No version filter: the pin is the choice, made by listening. A track the
+   * store no longer carries, or one without a preview, is simply absent.
+   */
+  async lookupTracks(
+    trackIds: readonly number[],
+    options: { country?: string } = {},
+  ): Promise<ArtistSong[]> {
+    const ids = [...new Set(trackIds)].filter(
+      (id) => Number.isInteger(id) && id > 0,
+    );
+    const songs: ArtistSong[] = [];
+    for (let at = 0; at < ids.length; at += LOOKUP_BATCH) {
+      const url = new URL(LOOKUP_URL);
+      url.searchParams.set('id', ids.slice(at, at + LOOKUP_BATCH).join(','));
+      url.searchParams.set('country', options.country ?? 'sa');
+      const response = await this.request(url.toString(), SEARCH_TIMEOUT_MS);
+      if (!response.ok) {
+        throw new Error(`iTunes lookup HTTP ${response.status}`);
+      }
+      const data = (await response.json()) as {
+        results?: Array<Record<string, unknown>>;
+      };
+      for (const row of data.results ?? []) {
+        const song = artistSongOf(row);
+        if (song) songs.push(song);
+      }
     }
     return songs;
   }

@@ -1,3 +1,4 @@
+import { scopeQuestionBansOf } from '../domain/scope-question-bans';
 import { Injectable, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
@@ -1240,6 +1241,13 @@ export class DeterministicScreenService {
 
     // A slot whose template fixed the question was not asked for a wording.
     findings.push(...this.screenFixedPrompt(prompt, authoring));
+
+    // Questions the Scope's owner ruled out, whatever family wrote them.
+    for (const ban of scopeQuestionBansOf(screenOptions?.scopeKey)) {
+      if (ban.asks({ prompt, mechanicKey: screenOptions?.mechanicKey })) {
+        findings.push(blocking(ban.code, ban.reason));
+      }
+    }
 
     // --- answer payload integrity (mirrors the backend policy's rules) ---
     if (payload.mode === 'la_tahriqha') {

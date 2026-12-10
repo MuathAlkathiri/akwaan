@@ -318,6 +318,7 @@ describe('the generator', () => {
       undefined,
       undefined,
       undefined,
+      undefined,
       dishes,
     );
   };

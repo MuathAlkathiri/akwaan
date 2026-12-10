@@ -59,6 +59,11 @@ import { ComposedVisualService } from './composed-visual.service';
 import { FcCardQuestionService } from './fc-card-question.service';
 import { SourcedNumberQuestionService } from './sourced-number-question.service';
 import {
+  SongLengthQuestionService,
+  isSongLengthSlot,
+  type SongLengthPlan,
+} from './song-length-question.service';
+import {
   LaTahriqhaDishService,
   LaTahriqhaDishUnavailableError,
 } from './la-tahriqha-dish.service';
@@ -87,6 +92,10 @@ import {
   FIRST_NOTE_TIER_LABELS,
   FIRST_NOTE_TIER_MIN_YEAR,
 } from '../domain/first-note-artists';
+import {
+  FIRST_NOTE_SONG_FAME_LABELS,
+  decadeLabelAr,
+} from '../domain/first-note-songs';
 import { GenerationJobService } from './generation-job.service';
 /**
  * Output tokens allowed per requested candidate.
@@ -1185,6 +1194,19 @@ export const FIRST_NOTE_CATALOG_TASK_GUIDANCE = [
   'Vary the artists: no two items by the same artist in one batch.',
   'The answer is the song title, typed. If people would not agree on how to write its title in Arabic, choose another song.',
 ].join('\n');
+/**
+ * من أول نغمة from a pinned song list («زمن الطيبين»): classics, no tiers by
+ * year, no store year or album as a clue, one song per singer.
+ */
+export const FIRST_NOTE_PINNED_TASK_GUIDANCE = [
+  '## FIRST NOTE TASK',
+  `من أول نغمة is an auction. Both teams see one clue, then bid on how few seconds of the song they need to name it (${FIRST_NOTE_MAX_BID_SECONDS} at most). The winner hears exactly that many seconds and types the title.`,
+  'Each item is ONE song from the SONG CATALOG below, named by its id. These are classics a person pinned to one recording; the engine cuts a clip of the singer that does not sing the title.',
+  "Each slot names its fame in its Direction (ICON or KNOWN); choose from that fame's list. ICON: a song today's 20–35 year-olds know even if they never lived it. KNOWN: a song those raised on it with their parents know.",
+  'Clues: artist (the engine writes the singer), era (only where the catalog lists one; the engine writes the decade), other (the colour and country of the song, e.g. «طرب كويتي», «طرب حضرمي»). Never a year, never an album, never a word of the title or a lyric, never a label like «الفنان:».',
+  'One song per singer in the batch.',
+  'The answer is the song title; the catalog gives it. Add only other names fans really use for it.',
+].join('\n');
 /** Steps a slider may fall back to, roundest first. */
 const CLOSEST_ROUND_STEPS = [
   1000, 500, 250, 200, 100, 50, 25, 20, 10, 5, 2, 1,
@@ -1826,7 +1848,9 @@ export function composeGenerationPrompt(
           : context.mechanicKey === FIRST_NOTE_SLUG
             ? options?.songCatalog?.songs.length
               ? [
-                  FIRST_NOTE_CATALOG_TASK_GUIDANCE,
+                  options.songCatalog.songs.some((song) => song.pinned)
+                    ? FIRST_NOTE_PINNED_TASK_GUIDANCE
+                    : FIRST_NOTE_CATALOG_TASK_GUIDANCE,
                   formatFirstNoteSongCatalog(options.songCatalog),
                 ].join('\n\n')
               : FIRST_NOTE_TASK_GUIDANCE
@@ -1938,6 +1962,11 @@ export interface CandidateAuthoring {
   releaseYearFloor?: number | null;
   /** من أول نغمة: the fame tier of the catalog song chosen. */
   fameTier?: string;
+  /** من أول نغمة, pinned song: its registry key (`first-note-songs.ts`). */
+  pinnedSong?: string;
+  /** A sourced original release year, never the store's. */
+  originalYear?: number;
+  originalYearSource?: string;
   /**
    * من أول نغمة: the model named a song id the batch's catalog does not hold.
    * The item is held back; the rest of the batch is not.
@@ -2075,6 +2104,7 @@ export class CandidateGeneratorService {
     @Optional() private readonly sourcedNumbers?: SourcedNumberQuestionService,
     @Optional() private readonly craftingGrids?: MinecraftCraftingQuestionService,
     @Optional() private readonly songCatalogs?: FirstNoteSongCatalogService,
+    @Optional() private readonly songLengths?: SongLengthQuestionService,
     @Optional() private readonly dishes?: LaTahriqhaDishService,
   ) {}
   maxBatchSize(): number {
@@ -2214,12 +2244,18 @@ export class CandidateGeneratorService {
     // model to write: what it returned would be discarded slot by slot. So
     // nobody is asked, nothing is reserved, and the batch costs nothing.
     const plannedSlots = input.generationPlan?.slots ?? [];
+    // A song-length slot is the engine's too: its question and answer come
+    // from the store track (`SongLengthQuestionService`).
     const fullyComposed =
-      Boolean(this.composedVisuals) &&
       plannedSlots.length >= count &&
       plannedSlots
         .slice(0, count)
-        .every((slot) => isComposedFamily(slot.familyKey));
+        .every(
+          (slot) =>
+            (Boolean(this.composedVisuals) &&
+              isComposedFamily(slot.familyKey)) ||
+            isSongLengthSlot(input.context.mechanicKey, slot.familyKey),
+        );
     // FC card questions (video-games/fifa): the engine picks each slot's
     // card and answer BEFORE the model is asked, so the model words a
     // question about a card that exists, and nothing is spent on a batch
@@ -2277,6 +2313,40 @@ export class CandidateGeneratorService {
       throw new CandidateParseError(
         'SOURCED_NUMBERS_EXHAUSTED',
         `no unused verified record fits slot(s) ${sourced.unplanned.join(', ')} — the dataset is missing, holds no verified record for the template, or every one is already in the library`,
+      );
+    }
+    // «كم مدة الأغنية؟»: the engine picks the store track and its duration
+    // is the answer, before the model is asked; the question is the
+    // engine's too, so the model's slot is a placeholder.
+    const songLengthOrdinals = fcSlots
+      .map((slot, ordinal) =>
+        isSongLengthSlot(input.context.mechanicKey, slot?.familyKey)
+          ? ordinal
+          : -1,
+      )
+      .filter((ordinal) => ordinal >= 0);
+    if (songLengthOrdinals.length && !this.songLengths) {
+      throw new CandidateParseError(
+        'SONG_LENGTH_NOT_CONFIGURED',
+        'a song-length slot was planned and no song-length service is bound',
+      );
+    }
+    const songLength: {
+      plans: Map<number, SongLengthPlan>;
+      unplanned: number[];
+    } =
+      songLengthOrdinals.length && this.songLengths
+        ? await this.songLengths.planBatch({
+            jobId: input.jobId,
+            scopeKey: input.context.scopeKey,
+            ordinals: songLengthOrdinals,
+            usedEntityIds: input.existingEntityIds,
+          })
+        : { plans: new Map(), unplanned: [] };
+    if (songLength.unplanned.length) {
+      throw new CandidateParseError(
+        'SONG_LENGTH_CATALOG_EXHAUSTED',
+        `no unused store track with a length fits slot(s) ${songLength.unplanned.join(', ')} — the Scope has no song catalog, the store returned none, or every one is already in the library`,
       );
     }
     // Minecraft crafting (D-127): the engine picks the recipe and the slot
@@ -2350,11 +2420,19 @@ export class CandidateGeneratorService {
       }
     }
     const promptPlan =
-      (fc.plans.size || sourced.plans.size || crafting.plans.size) &&
+      (fc.plans.size ||
+        sourced.plans.size ||
+        crafting.plans.size ||
+        songLength.plans.size) &&
       input.generationPlan?.slots
         ? {
             ...input.generationPlan,
             slots: input.generationPlan.slots.map((slot, ordinal) => {
+              if (songLength.plans.has(ordinal))
+                return {
+                  ...slot,
+                  creativeAngle: this.songLengths!.brief(),
+                };
               const numbers = sourced.plans.get(ordinal);
               if (numbers)
                 return {
@@ -2573,12 +2651,14 @@ export class CandidateGeneratorService {
               .filter((ordinal) => ordinal >= 0)
               .concat([...fc.plans.keys()])
               .concat([...sourced.plans.keys()])
-              .concat([...crafting.plans.keys()]),
+              .concat([...crafting.plans.keys()])
+              .concat([...songLength.plans.keys()]),
           ),
           rawOrdinals: new Set([
             ...fc.plans.keys(),
             ...sourced.plans.keys(),
             ...crafting.plans.keys(),
+            ...songLength.plans.keys(),
           ]),
           providerDiagnostics,
           providerUsage,
@@ -2694,6 +2774,13 @@ export class CandidateGeneratorService {
           plan: sourcedPlan,
           raw: parsed[ordinal].raw,
         });
+        draft = built.draft;
+        factualClaims = built.factualClaims;
+        authoring = built.authoring as CandidateAuthoring;
+      }
+      const lengthPlan = songLength.plans.get(ordinal);
+      if (lengthPlan && this.songLengths) {
+        const built = await this.songLengths.build(lengthPlan);
         draft = built.draft;
         factualClaims = built.factualClaims;
         authoring = built.authoring as CandidateAuthoring;
@@ -3379,12 +3466,21 @@ export class CandidateGeneratorService {
       );
     }
     acceptedAnswers.splice(COMBO_MAX_ACCEPTED_ANSWERS);
+    // A pinned catalog (زمن الطيبين) also holds a batch to one song per
+    // singer: the Scope is few voices, and three طلال مداح in one challenge
+    // is one question asked three times.
+    const singer = song?.pinned ? `artist:${song.artist.artistId}` : '';
     const miss = !song
       ? songId || '(none)'
       : picked.has(songId)
         ? `${songId} (twice)`
-        : '';
-    if (song && !miss) picked.add(songId);
+        : singer && picked.has(singer)
+          ? `${songId} (singer twice)`
+          : '';
+    if (song && !miss) {
+      picked.add(songId);
+      if (singer) picked.add(singer);
+    }
     if (!song || miss) {
       const clue = withoutClueLabel(text(value.contextualClue)) ?? '';
       return {
@@ -3403,6 +3499,14 @@ export class CandidateGeneratorService {
           songCatalogMiss: miss || '(none)',
         },
       };
+    }
+    if (song.pinned) {
+      return this.firstNoteFromPin(
+        song,
+        value,
+        factualClaims,
+        acceptedAnswers,
+      );
     }
     const { track, artist, tier } = song;
     const isSingle =
@@ -3477,6 +3581,100 @@ export class CandidateGeneratorService {
     };
   }
   /**
+   * من أول نغمة from a pinned song (زمن الطيبين). The registry is the truth:
+   * the Arabic title and its other names lead the answers, the clue is the
+   * singer, a decade from a sourced original year, or the model's short
+   * «other» clue; never the store's year or album, both a reissue's. The clip
+   * must avoid the sung title (`avoidSungTitles`).
+   */
+  private firstNoteFromPin(
+    song: FirstNoteSongCatalog['songs'][number],
+    value: { concept?: unknown; clueKind?: unknown; contextualClue?: unknown },
+    factualClaims: string[],
+    modelAnswers: string[],
+  ): ParsedCandidate {
+    const pin = song.pinned!;
+    const { track, artist } = song;
+    const answers: string[] = [];
+    const seen = new Set<string>();
+    for (const answer of [
+      pin.titleAr,
+      ...(pin.alternates ?? []),
+      ...modelAnswers,
+      pin.titleStore,
+    ]) {
+      const key = normalizeAnswer(answer);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      answers.push(answer);
+    }
+    answers.splice(COMBO_MAX_ACCEPTED_ANSWERS);
+    const decade = decadeLabelAr(pin.originalYear?.year);
+    const asked = text(value.clueKind);
+    const modelClue = withoutClueLabel(text(value.contextualClue));
+    const clueKind: FirstNoteClueKind =
+      asked === 'era' && decade
+        ? 'era'
+        : asked === 'other' && modelClue
+          ? 'other'
+          : 'artist';
+    const clue =
+      clueKind === 'era'
+        ? decade!
+        : clueKind === 'other'
+          ? modelClue!
+          : artist.nameAr;
+    const titles = [pin.titleAr, pin.titleStore, ...(pin.alternates ?? [])];
+    const audioIntent: CandidateAudioIntent = {
+      slotKey: FIRST_NOTE_AUDIO_SLOT,
+      subject: `${track.trackName} - ${track.artistName}`,
+      subjectAr: `${pin.titleAr} - ${artist.nameAr}`,
+      cue: "the singer's voice, with no word of the title sung",
+      sourceContext: `pinned store track ${track.trackId} by ${track.artistName}`,
+      songPreview: true,
+      openingClipSeconds: FIRST_NOTE_MAX_BID_SECONDS,
+      songTrack: {
+        trackId: track.trackId,
+        trackName: track.trackName,
+        artistName: track.artistName,
+        ...(track.collectionName
+          ? { collectionName: track.collectionName }
+          : {}),
+        previewUrl: track.previewUrl,
+        trackViewUrl: track.trackViewUrl,
+      },
+      avoidSungTitles: titles,
+    };
+    return {
+      factualClaims,
+      draft: {
+        prompt: { ar: FIRST_NOTE_PROMPT_AR },
+        answerPayload: { mode: 'match', acceptedAnswers: answers },
+        mechanicPayload: {
+          variant: 'first-note',
+          contextualClue: { ar: clue },
+          clueLabel: { ar: FIRST_NOTE_CLUE_LABELS[clueKind] },
+        },
+        metadata: { entityId: firstNoteEntityId(track.trackId) },
+      },
+      authoring: {
+        ...(text(value.concept) ? { concept: text(value.concept) } : {}),
+        // The store year is a reissue's: the tier has no floor, and only a
+        // sourced original year is ever carried.
+        releaseYearFloor: null,
+        ...(pin.originalYear
+          ? {
+              originalYear: pin.originalYear.year,
+              originalYearSource: pin.originalYear.source,
+            }
+          : {}),
+        fameTier: FIRST_NOTE_SONG_FAME_LABELS[pin.fame],
+        pinnedSong: pin.key,
+        audioIntent,
+      },
+    };
+  }
+  /**
    * من أول نغمة from the catalog: the store's Arabic names replace what the
    * model wrote back from Latin letters. The title leads the accepted
    * answers; an album clue names the album as Apple Music writes it, and a
@@ -3490,6 +3688,9 @@ export class CandidateGeneratorService {
       const intent = candidate.authoring?.audioIntent;
       const track = intent?.songTrack;
       if (!intent || !track) continue;
+      // A pinned song's Arabic title is the registry's, chosen by a person.
+      if ((candidate.authoring as { pinnedSong?: unknown }).pinnedSong)
+        continue;
       const names = await catalogs.arabicNames(track.trackId);
       const arabic = (value: string | undefined) =>
         value && /[\u0600-\u06FF]/.test(value) ? value : undefined;

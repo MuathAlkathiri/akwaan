@@ -97,6 +97,123 @@ export function interpretVocalStart(
   return { status: 'located', startSeconds: start, ...notes };
 }
 
+export interface TitleFreeWindowInput extends VocalStartInput {
+  /** Every name of the song; none may be sung inside the window. */
+  titles: readonly string[];
+  /** How long the window is: the auction ceiling. */
+  windowSeconds: number;
+}
+
+export type SecondsSpan = readonly [number, number];
+
+export interface SungSpansResult {
+  /** `silent`: no voice sung anywhere; `unchecked`: the reply was unreadable. */
+  status: 'heard' | 'silent' | 'unchecked';
+  sung?: SecondsSpan[];
+  titleSung?: SecondsSpan[];
+  heard?: string;
+}
+
+export interface TitleFreeWindowResult {
+  /**
+   * `located`: a window with the singer and no sung title. `title-in-clip`:
+   * singing was heard, but every window of that length sings the title.
+   */
+  status: 'located' | 'silent' | 'title-in-clip' | 'unchecked';
+  startSeconds?: number;
+  heard?: string;
+}
+
+function spansOf(raw: unknown, previewSeconds: number): SecondsSpan[] | null {
+  if (!Array.isArray(raw)) return null;
+  const spans: SecondsSpan[] = [];
+  for (const entry of raw) {
+    if (!Array.isArray(entry) || entry.length !== 2) return null;
+    const start = Number(entry[0]);
+    const end = Number(entry[1]);
+    if (!Number.isFinite(start) || !Number.isFinite(end)) return null;
+    const from = Math.max(0, Math.min(start, end));
+    const to = Math.min(previewSeconds, Math.max(start, end));
+    if (to > from) spans.push([from, to]);
+  }
+  return spans;
+}
+
+/**
+ * Reads where the singer sings and where the title is sung. Both lists are
+ * required: a reply that does not say where the title is cannot clear a
+ * window of it.
+ */
+export function interpretSungSpans(
+  raw: string,
+  previewSeconds: number,
+): SungSpansResult {
+  const parsed = parseJsonObject(raw);
+  if (!parsed || typeof parsed.vocals !== 'boolean') {
+    return { status: 'unchecked' };
+  }
+  const heard =
+    typeof parsed.heard === 'string' ? parsed.heard.trim().slice(0, 200) : '';
+  const notes = heard ? { heard } : {};
+  if (!parsed.vocals) return { status: 'silent', ...notes };
+  const sung = spansOf(parsed.sungSpans, previewSeconds);
+  const titleSung = spansOf(parsed.titleSpans, previewSeconds);
+  if (!sung?.length || !titleSung) return { status: 'unchecked', ...notes };
+  return { status: 'heard', sung, titleSung, ...notes };
+}
+
+/** Seconds of singing a window must hold to count as the singer's voice. */
+export const TITLE_FREE_MIN_SUNG_SECONDS = 2;
+/** Room kept between the window and a sung title, for a listener's rounding. */
+const TITLE_MARGIN_SECONDS = 0.5;
+
+/**
+ * The earliest window of `windowSeconds` that starts a second before a sung
+ * phrase, holds at least two seconds of singing and overlaps no sung title.
+ * Null when there is none: the song gets no clip (`SONG_TITLE_IN_CLIP`).
+ */
+export function chooseTitleFreeWindow(input: {
+  previewSeconds: number;
+  windowSeconds: number;
+  sung: readonly SecondsSpan[];
+  titleSung: readonly SecondsSpan[];
+}): number | null {
+  const length = Math.min(input.windowSeconds, input.previewSeconds);
+  const latest = Math.max(0, input.previewSeconds - length);
+  const overlap = (a: SecondsSpan, from: number, to: number) =>
+    Math.max(0, Math.min(a[1], to) - Math.max(a[0], from));
+  // A second before a sung phrase first, as the clip has always started;
+  // then every half second, so a title sung right after a phrase begins does
+  // not rule out the rest of that phrase.
+  const phraseStarts = [
+    ...new Set(
+      input.sung.map(([from]) =>
+        Math.max(0, Math.min(Math.floor(from - 1), Math.floor(latest))),
+      ),
+    ),
+  ].sort((a, b) => a - b);
+  const grid: number[] = [];
+  for (let at = 0; at <= latest; at += 0.5) grid.push(at);
+  for (const start of [...phraseStarts, ...grid]) {
+    const end = start + length;
+    const sung = input.sung.reduce(
+      (sum, span) => sum + overlap(span, start, end),
+      0,
+    );
+    if (sung < TITLE_FREE_MIN_SUNG_SECONDS) continue;
+    const clean = input.titleSung.every(
+      (span) =>
+        overlap(
+          [span[0] - TITLE_MARGIN_SECONDS, span[1] + TITLE_MARGIN_SECONDS],
+          start,
+          end,
+        ) === 0,
+    );
+    if (clean) return start;
+  }
+  return null;
+}
+
 /** A sung part shorter than this is not worth imitating; longer is a verse. */
 export const SONG_PART_MIN_SECONDS = 3;
 export const SONG_PART_MAX_SECONDS = 8;
@@ -276,6 +393,46 @@ export class MediaAudioCheckService {
     const text = await this.listen(input, this.buildVocalStartPrompt(input));
     if (!text) return { status: 'unchecked' };
     return interpretVocalStart(text, input.previewSeconds);
+  }
+
+  /**
+   * «زمن الطيبين»: a window with the singer's voice and no sung title. In
+   * طرب the title is the opening line and the refrain, so a clip from the
+   * first sung word would hand the answer to anyone who bids two seconds.
+   */
+  async locateTitleFreeWindow(
+    input: TitleFreeWindowInput,
+  ): Promise<TitleFreeWindowResult> {
+    if (!this.isAvailable()) return { status: 'unchecked' };
+    const text = await this.listen(input, this.buildTitleFreePrompt(input));
+    if (!text) return { status: 'unchecked' };
+    const heard = interpretSungSpans(text, input.previewSeconds);
+    const notes = heard.heard ? { heard: heard.heard } : {};
+    if (heard.status !== 'heard') return { status: heard.status, ...notes };
+    const start = chooseTitleFreeWindow({
+      previewSeconds: input.previewSeconds,
+      windowSeconds: input.windowSeconds,
+      sung: heard.sung!,
+      titleSung: heard.titleSung!,
+    });
+    return start === null
+      ? { status: 'title-in-clip', ...notes }
+      : { status: 'located', startSeconds: start, ...notes };
+  }
+
+  private buildTitleFreePrompt(input: TitleFreeWindowInput): string {
+    const seconds = Math.round(input.previewSeconds);
+    return [
+      'You are preparing a clip for an Arabic party game where players name a song from a few seconds of it, so the clip must not sing the song\'s title.',
+      `The attached clip is a ${seconds}-second store preview of "${input.songTitle}" by ${input.artist}.`,
+      `The song's title, in each form it goes by: ${input.titles.map((title) => `«${title}»`).join(' / ')}.`,
+      'LISTEN and answer:',
+      '1. sungSpans: every stretch where the lead singer is SINGING words (not instruments only, not a chorus alone), as [start, end] in seconds.',
+      '2. titleSpans: every stretch where the title, or a distinctive word of it, is sung by anyone (ignore small words such as يا، في، من، على). An empty list only if the title is never sung in this clip.',
+      `Seconds run from 0 to ${seconds}, to the nearest half second.`,
+      'Reply with JSON ONLY (no markdown, no extra text):',
+      '{"heard":"brief description of the clip","vocals":false,"sungSpans":[[0,0]],"titleSpans":[]}',
+    ].join('\n');
   }
 
   private buildVocalStartPrompt(input: VocalStartInput): string {

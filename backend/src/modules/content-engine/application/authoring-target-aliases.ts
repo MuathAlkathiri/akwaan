@@ -84,6 +84,7 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
   'iraqi-music': ['iraqi-music', 'أغاني عراقية', 'اغاني عراقية'],
   sheilat: ['sheilat', 'شيلات', 'الشيلات'],
   'maghreb-music': ['maghreb-music', 'أغاني مغاربية', 'اغاني مغاربية'],
+  'zaman-al-tayyibin': ['zaman-al-tayyibin', 'زمن الطيبين', 'زمن الطيّبين'],
   // Food — six Scopes for the beta (owner, 2026-12-10). PROVISIONAL keys and
   // names until the Families role lands docs/content/scopes/food/ANGLES.md;
   // food-world-registration.spec.ts fails if this block and the authoring

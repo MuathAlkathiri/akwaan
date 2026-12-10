@@ -956,14 +956,23 @@ function pickVariant(
       ),
   );
   if (variants.length === 0) return undefined;
-  const unusedHere = variants.filter(
+  // A template with a share takes its turn only when the draw lets it: the
+  // rotation would otherwise give it an equal turn whatever its share.
+  const rationed = variants.some((variant) => variant.share !== undefined);
+  const drawn = rationed
+    ? variants.filter(
+        (variant) => variant.share === undefined || rng() < variant.share,
+      )
+    : variants;
+  if (drawn.length === 0) return undefined;
+  const unusedHere = drawn.filter(
     (variant) => !usedInBatch.includes(variant.key),
   );
   const fresh = unusedHere.filter(
     (variant) => !usedRecently.includes(variant.key),
   );
   const pool =
-    fresh.length > 0 ? fresh : unusedHere.length > 0 ? unusedHere : variants;
+    fresh.length > 0 ? fresh : unusedHere.length > 0 ? unusedHere : drawn;
   return pool[Math.floor(rng() * pool.length) % pool.length];
 }
 
