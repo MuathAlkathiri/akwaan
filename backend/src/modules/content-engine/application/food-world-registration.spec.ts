@@ -267,3 +267,19 @@ describeIf('Food World registration', () => {
     }
   });
 });
+
+describe('the server image', () => {
+  it('ships the Food dish records the engine reads at runtime', () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { readFileSync } = require('fs') as typeof import('fs');
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { join } = require('path') as typeof import('path');
+    const dockerfile = readFileSync(
+      join(__dirname, '../../../../Dockerfile'),
+      'utf8',
+    );
+    expect(dockerfile).toContain(
+      '/app/content-sources/food ./content-sources/food',
+    );
+  });
+});

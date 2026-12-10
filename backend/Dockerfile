@@ -61,6 +61,9 @@ COPY --from=build --chown=node:node /app/ai/.opencode ./ai/.opencode
 # Sourced datasets the engine reads at runtime (FC27 card sidecars, GTA store
 # prices). Without them sourced families refuse every slot as exhausted.
 COPY --from=build --chown=node:node /app/content-sources/video-games ./content-sources/video-games
+# The Food World's dish records and sourced numbers. Without them «لا تحرقها»
+# refuses every batch with LA_TAHRIQHA_NO_APPROVED_DISH.
+COPY --from=build --chown=node:node /app/content-sources/food ./content-sources/food
 
 ENV ENGINE_AUTHORING_ROOT=/app
 
