@@ -557,6 +557,56 @@ describe("Moving XO result recap", () => {
   });
 });
 
+describe("قصّ الأثر result recap", () => {
+  const rounds = [
+    {
+      roundIndex: 0,
+      outcome: "won",
+      animalId: "camel",
+      nameAr: "الجمل",
+      winnerTeamId: TEAM_A,
+      points: 3,
+      guessesUsed: 2,
+    },
+    {
+      roundIndex: 1,
+      outcome: "exhausted",
+      animalId: "shark",
+      nameAr: "القرش",
+      winnerTeamId: null,
+      points: 0,
+      guessesUsed: 8,
+    },
+  ];
+
+  it("shows each round's animal and who found it", () => {
+    renderRouter(
+      match({
+        challengeResult: top5Result({
+          challengeKey: "qassa-athar",
+          challengeName: "قصّ الأثر",
+          winnerTeamId: TEAM_A,
+          tie: false,
+          matchPoints: [
+            { teamId: TEAM_A, points: 1 },
+            { teamId: TEAM_B, points: 0 },
+          ],
+          details: { tie: false, totals: { [TEAM_A]: 3, [TEAM_B]: 0 }, rounds },
+        }),
+      }),
+    );
+    expect(screen.getByTestId("qassa-athar-result-round-0")).toHaveTextContent(
+      "الجمل",
+    );
+    expect(screen.getByTestId("qassa-athar-result-round-0")).toHaveTextContent(
+      "عرفوه بعد تخمينين",
+    );
+    expect(screen.getByTestId("qassa-athar-result-round-1")).toHaveTextContent(
+      "ما أحد عرفه",
+    );
+  });
+});
+
 describe("phone lifecycle across a challenge result", () => {
   it("shows one combined result and waiting screen, and no board", () => {
     renderRouter(match({ challengeResult: top5Result() }), {
