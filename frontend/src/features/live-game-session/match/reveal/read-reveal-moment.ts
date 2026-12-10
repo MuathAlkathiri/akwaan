@@ -50,6 +50,8 @@ export const REVEAL_EXCEPTIONS: Record<string, string> = {
   "top-5": "per-card reveal lives in top5-result-reveal (spec 6c)",
   rakkibha:
     "cancelled by the owner (2026-12-05); isolated, kept for possible reuse",
+  "qassa-athar":
+    "the guess's row on the clue table is the reveal; a round nobody wins shows the animal's own row (owner, 2026-12-11)",
 };
 
 /**

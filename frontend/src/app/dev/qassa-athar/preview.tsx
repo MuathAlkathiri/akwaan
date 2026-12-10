@@ -145,6 +145,17 @@ function stateFor(surface: string, rowCount: number, phase: string) {
     winnerTeamId: phase === "won" && last ? last.teamId : null,
     points: phase === "won" ? pointsFor(rows.length) : 0,
     guessesUsed: rows.length,
+    ...(phase === "exhausted"
+      ? {
+          answerCells: [
+            cell("class", "ثدييات", "match"),
+            cell("diet", "عاشب", "match"),
+            cell("habitat", "صحراء", "match"),
+            cell("sizeBand", "ضخم", "match"),
+            cell("legs", "4", "match"),
+          ],
+        }
+      : {}),
   };
   const actorTeamId =
     surface === "tv"

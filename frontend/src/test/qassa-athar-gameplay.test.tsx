@@ -287,6 +287,63 @@ describe("the قصّ الأثر table on the shared screen", () => {
     expect(reveal).toHaveTextContent("ما أحد عرفه");
   });
 
+  it("closes the table with the animal's own row when nobody found it", () => {
+    renderScreen(
+      wonState({
+        phase: "exhausted",
+        revealJson: JSON.stringify({
+          roundIndex: 0,
+          outcome: "exhausted",
+          animalId: "camel",
+          nameAr: "الجمل",
+          winnerTeamId: null,
+          points: 0,
+          guessesUsed: 8,
+          answerCells: [
+            {
+              column: "class",
+              value: "mammal",
+              labelAr: "ثدييات",
+              verdict: "match",
+            },
+            {
+              column: "diet",
+              value: "herbivore",
+              labelAr: "عاشب",
+              verdict: "match",
+            },
+            {
+              column: "habitat",
+              value: "desert",
+              labelAr: "صحراء",
+              verdict: "match",
+            },
+            {
+              column: "sizeBand",
+              value: "large",
+              labelAr: "كبير",
+              verdict: "match",
+            },
+            { column: "legs", value: 4, labelAr: "4", verdict: "match" },
+          ],
+        }),
+      }),
+    );
+    expect(screen.getByTestId("qassa-athar-answer-row")).toHaveTextContent(
+      "الجمل",
+    );
+    const habitat = screen.getByTestId("qassa-athar-cell-answer-habitat");
+    expect(habitat).toHaveTextContent("صحراء");
+    expect(habitat).toHaveAttribute("data-verdict", "match");
+  });
+
+  it("adds no answer row to a round that was won", () => {
+    renderScreen(wonState());
+    expect(
+      screen.queryByTestId("qassa-athar-answer-row"),
+    ).not.toBeInTheDocument();
+  });
+
   it("names the challenge winner at the end, or a tie", () => {
     renderScreen(
       baseState({

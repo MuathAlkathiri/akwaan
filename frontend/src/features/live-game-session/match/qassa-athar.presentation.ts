@@ -75,6 +75,11 @@ export interface QassaAtharRoundResultView {
   points: number;
   /** Guess slots the round used, timeouts included. */
   guessesUsed: number;
+  /**
+   * The hidden animal's own row. Sent only when nobody found it: a won round
+   * already has that row on the table, as the winning guess.
+   */
+  answerCells?: QassaAtharCellView[];
 }
 
 export interface QassaAtharView {

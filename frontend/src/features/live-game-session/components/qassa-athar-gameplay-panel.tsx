@@ -137,7 +137,16 @@ function ClueTable({
   dotOf: (teamId: string) => string;
 }) {
   const choosing = view.phase === "awaiting_guess" && view.activeTeamId;
-  const rowCount = view.rows.length + (choosing ? 1 : 0);
+  // Nobody found it: the animal's own row closes the table, so the room sees
+  // what the answer's values were.
+  const answer =
+    view.phase === "exhausted" && view.reveal?.answerCells?.length
+      ? { nameAr: view.reveal.nameAr, cells: view.reveal.answerCells }
+      : undefined;
+  const rowCount = view.rows.length + (choosing ? 1 : 0) + (answer ? 1 : 0);
+  // Eight spent guesses plus the answer row is the fullest the table gets;
+  // it draws at the same overall height as eight rows.
+  const packed = rowCount > 8;
   const density: Density = qassaAtharTableDensity(rowCount);
   const tight = density === "tight";
   const roomy = density === "roomy";
@@ -204,6 +213,32 @@ function ClueTable({
     </div>
   );
 
+  const valueCell = (cell: QassaAtharCellView, rowKey: string) => (
+    <div
+      key={`c-${rowKey}-${cell.column}`}
+      role="cell"
+      data-testid={`qassa-athar-cell-${rowKey}-${cell.column}`}
+      data-verdict={cell.verdict}
+      className={cn(
+        cellBase,
+        NAVY,
+        "justify-between gap-1.5 px-3",
+        cell.verdict === "match" ? "bg-brand-mint-tint" : "bg-brand-coral-tint",
+      )}
+    >
+      <span
+        className={cn(
+          "truncate font-display font-bold",
+          cell.column === "legs" && "akwaan-numeral",
+          roomy ? "text-[17px]" : tight ? "text-[14px]" : "text-[16px]",
+        )}
+      >
+        {cell.labelAr}
+      </span>
+      <VerdictDisc cell={cell} size={disc} />
+    </div>
+  );
+
   const blank = (key: string) => (
     <div
       key={key}
@@ -224,8 +259,8 @@ function ClueTable({
       data-rows={rowCount}
       className="grid shrink-0 grid-cols-[220px_repeat(5,minmax(0,1fr))]"
       style={{
-        gap: tight ? 5 : 8,
-        gridTemplateRows: `${tight ? 32 : 38}px repeat(${Math.max(rowCount, 1)}, ${QASSA_ATHAR_ROW_HEIGHT[density]}px)`,
+        gap: packed ? 4 : tight ? 5 : 8,
+        gridTemplateRows: `${tight ? 32 : 38}px repeat(${Math.max(rowCount, 1)}, ${packed ? 34 : QASSA_ATHAR_ROW_HEIGHT[density]}px)`,
       }}
     >
       {[
@@ -243,41 +278,30 @@ function ClueTable({
       {view.rows.map((row) => [
         guessCell(row),
         ...(row.kind === "guess"
-          ? row.cells.map((cell) => (
-              <div
-                key={`c-${row.guessNumber}-${cell.column}`}
-                role="cell"
-                data-testid={`qassa-athar-cell-${row.guessNumber}-${cell.column}`}
-                data-verdict={cell.verdict}
-                className={cn(
-                  cellBase,
-                  NAVY,
-                  "justify-between gap-1.5 px-3",
-                  cell.verdict === "match"
-                    ? "bg-brand-mint-tint"
-                    : "bg-brand-coral-tint",
-                )}
-              >
-                <span
-                  className={cn(
-                    "truncate font-display font-bold",
-                    cell.column === "legs" && "akwaan-numeral",
-                    roomy
-                      ? "text-[17px]"
-                      : tight
-                        ? "text-[14px]"
-                        : "text-[16px]",
-                  )}
-                >
-                  {cell.labelAr}
-                </span>
-                <VerdictDisc cell={cell} size={disc} />
-              </div>
-            ))
+          ? row.cells.map((cell) => valueCell(cell, String(row.guessNumber)))
           : QASSA_ATHAR_COLUMNS.map((column) =>
               blank(`t-${row.guessNumber}-${column}`),
             )),
       ])}
+      {answer && (
+        <>
+          <div
+            role="rowheader"
+            data-testid="qassa-athar-answer-row"
+            className={cn(
+              cellBase,
+              NAVY,
+              "justify-between gap-2 bg-[hsl(var(--brand-gold))] px-3.5 shadow-[3px_4px_0_hsl(var(--brand-navy))]",
+            )}
+          >
+            <span className="truncate font-display text-[16px] font-extrabold">
+              {answer.nameAr}
+            </span>
+            <span className="flex-none text-[12px] font-bold">الجواب</span>
+          </div>
+          {answer.cells.map((cell) => valueCell(cell, "answer"))}
+        </>
+      )}
       {choosing && view.activeTeamId && (
         <>
           <div
