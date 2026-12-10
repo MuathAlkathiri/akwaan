@@ -1,300 +1,68 @@
 import { QassaAtharDataset } from './qassa-athar-clues';
 
 /**
- * The «قصّ الأثر» animal list and the vocabularies it is written in.
+ * The «قصّ الأثر» animal list and the columns its table is drawn from.
  *
- * The vocabularies are owner-approved (Muath, 2026-12-11): three diets, a
- * fixed list of habitats, and four size bands cut at 10, 100 and 1000 kg of
- * typical adult mass.
+ * The columns are data (Amendment 1, Muath, 2026-12-11): the server, the
+ * shared screen and the phones all read them from here, so adding or removing
+ * one is an edit to this file and a new `version` — no other code changes. The
+ * set is the same in every round and every Scope, because the guess list is
+ * the whole World.
  *
- * The animal list is the owner-approved first version (Muath, 2026-12-11):
- * 27 animals a Gulf family recognises, each with one clear value in every
- * column. Values come from sourced research (Animal Diversity Web, with
- * National Geographic, Smithsonian, NOAA or San Diego Zoo as a second source
- * where one was found). Eleven animals rest on a single source in at least one
- * column, and leg counts follow plain anatomy rather than a quoted page.
+ * The class, diet and habitat vocabularies are the owner-approved ones. Weight
+ * is one pinned number per animal — a typical adult, from one named source,
+ * rounded — and matches only when exactly equal.
  *
- * Three pairs share all five values and are kept knowingly: sand cat and
- * desert hedgehog, bluefin tuna and tiger shark, whale shark and manta ray.
- * Guessing one while the other is hidden earns five matches and is still not
- * the answer. An animal only belongs here if it has one clear value in every
- * column; adding or changing one is a content decision for the owner.
+ * **The animal list is empty on purpose.** The first list (27 animals, owner,
+ * 2026-12-11) was written in size bands with no weight and no Scope, and held
+ * three pairs the table could not tell apart; the amendment retires all three.
+ * Animals come back only with a sourced weight and exactly one Scope each.
+ * Until then the list does not validate and the launcher refuses to start the
+ * challenge. Each animal's `scopeId` is its Scope's slug in the Animals World.
  */
 export const QASSA_ATHAR_DATASET: QassaAtharDataset = {
-  version: 1,
-  classes: [
-    { id: 'mammal', labelAr: 'ثدييات' },
-    { id: 'bird', labelAr: 'طيور' },
-    { id: 'reptile', labelAr: 'زواحف' },
-    { id: 'amphibian', labelAr: 'برمائيات' },
-    { id: 'fish', labelAr: 'أسماك' },
-    { id: 'insect', labelAr: 'حشرات' },
-    { id: 'arachnid', labelAr: 'عنكبوتيات' },
+  version: 2,
+  columns: [
+    {
+      key: 'class',
+      labelAr: 'الفئة',
+      kind: 'categorical',
+      vocabulary: [
+        { id: 'mammal', labelAr: 'ثدييات' },
+        { id: 'bird', labelAr: 'طيور' },
+        { id: 'reptile', labelAr: 'زواحف' },
+        { id: 'amphibian', labelAr: 'برمائيات' },
+        { id: 'fish', labelAr: 'أسماك' },
+        { id: 'insect', labelAr: 'حشرات' },
+        { id: 'arachnid', labelAr: 'عنكبوتيات' },
+      ],
+    },
+    {
+      key: 'diet',
+      labelAr: 'الأكل',
+      kind: 'categorical',
+      vocabulary: [
+        { id: 'carnivore', labelAr: 'لاحم' },
+        { id: 'herbivore', labelAr: 'عاشب' },
+        { id: 'omnivore', labelAr: 'قارت' },
+      ],
+    },
+    {
+      key: 'habitat',
+      labelAr: 'البيئة',
+      kind: 'categorical',
+      vocabulary: [
+        { id: 'savanna', labelAr: 'سافانا' },
+        { id: 'desert', labelAr: 'صحراء' },
+        { id: 'forest', labelAr: 'غابة' },
+        { id: 'mountains', labelAr: 'جبال' },
+        { id: 'polar', labelAr: 'قطبي' },
+        { id: 'sea', labelAr: 'بحر' },
+        { id: 'freshwater', labelAr: 'مياه عذبة' },
+      ],
+    },
+    { key: 'weightKg', labelAr: 'الوزن', kind: 'numeric', unit: 'kg' },
+    { key: 'legs', labelAr: 'الأرجل', kind: 'numeric', unit: 'count' },
   ],
-  diets: [
-    { id: 'carnivore', labelAr: 'لاحم' },
-    { id: 'herbivore', labelAr: 'عاشب' },
-    { id: 'omnivore', labelAr: 'قارت' },
-  ],
-  habitats: [
-    { id: 'savanna', labelAr: 'سافانا' },
-    { id: 'desert', labelAr: 'صحراء' },
-    { id: 'forest', labelAr: 'غابة' },
-    { id: 'mountains', labelAr: 'جبال' },
-    { id: 'polar', labelAr: 'قطبي' },
-    { id: 'sea', labelAr: 'بحر' },
-    { id: 'freshwater', labelAr: 'مياه عذبة' },
-  ],
-  // Smallest first. Typical adult mass: under 10 kg, 10–100, 100–1000, over.
-  sizeBands: [
-    { id: 'small', labelAr: 'صغير' },
-    { id: 'medium', labelAr: 'متوسط' },
-    { id: 'large', labelAr: 'كبير' },
-    { id: 'huge', labelAr: 'ضخم' },
-  ],
-  animals: [
-    {
-      id: 'lion',
-      nameAr: 'الأسد',
-      class: 'mammal',
-      diet: 'carnivore',
-      habitat: 'savanna',
-      sizeBand: 'large',
-      legs: 4,
-    },
-    {
-      id: 'dromedary-camel',
-      nameAr: 'الجمل',
-      class: 'mammal',
-      diet: 'herbivore',
-      habitat: 'desert',
-      sizeBand: 'large',
-      legs: 4,
-    },
-    {
-      id: 'giraffe',
-      nameAr: 'الزرافة',
-      class: 'mammal',
-      diet: 'herbivore',
-      habitat: 'savanna',
-      sizeBand: 'huge',
-      legs: 4,
-    },
-    {
-      id: 'polar-bear',
-      nameAr: 'الدب القطبي',
-      class: 'mammal',
-      diet: 'carnivore',
-      habitat: 'polar',
-      sizeBand: 'large',
-      legs: 4,
-    },
-    {
-      id: 'bottlenose-dolphin',
-      nameAr: 'الدلفين',
-      class: 'mammal',
-      diet: 'carnivore',
-      habitat: 'sea',
-      sizeBand: 'large',
-      legs: 0,
-    },
-    {
-      id: 'fennec-fox',
-      nameAr: 'ثعلب الفنك',
-      class: 'mammal',
-      diet: 'omnivore',
-      habitat: 'desert',
-      sizeBand: 'small',
-      legs: 4,
-    },
-    {
-      id: 'sand-cat',
-      nameAr: 'قط الرمال',
-      class: 'mammal',
-      diet: 'carnivore',
-      habitat: 'desert',
-      sizeBand: 'small',
-      legs: 4,
-    },
-    {
-      id: 'plains-zebra',
-      nameAr: 'حمار الوحش',
-      class: 'mammal',
-      diet: 'herbivore',
-      habitat: 'savanna',
-      sizeBand: 'large',
-      legs: 4,
-    },
-    {
-      id: 'hippopotamus',
-      nameAr: 'فرس النهر',
-      class: 'mammal',
-      diet: 'herbivore',
-      habitat: 'freshwater',
-      sizeBand: 'huge',
-      legs: 4,
-    },
-    {
-      id: 'blue-whale',
-      nameAr: 'الحوت الأزرق',
-      class: 'mammal',
-      diet: 'carnivore',
-      habitat: 'sea',
-      sizeBand: 'huge',
-      legs: 0,
-    },
-    {
-      id: 'snow-leopard',
-      nameAr: 'النمر الثلجي',
-      class: 'mammal',
-      diet: 'carnivore',
-      habitat: 'mountains',
-      sizeBand: 'medium',
-      legs: 4,
-    },
-    {
-      id: 'llama',
-      nameAr: 'اللاما',
-      class: 'mammal',
-      diet: 'herbivore',
-      habitat: 'mountains',
-      sizeBand: 'large',
-      legs: 4,
-    },
-    {
-      id: 'jerboa',
-      nameAr: 'اليربوع',
-      class: 'mammal',
-      diet: 'herbivore',
-      habitat: 'desert',
-      sizeBand: 'small',
-      legs: 4,
-    },
-    {
-      id: 'desert-hedgehog',
-      nameAr: 'قنفذ الصحراء',
-      class: 'mammal',
-      diet: 'carnivore',
-      habitat: 'desert',
-      sizeBand: 'small',
-      legs: 4,
-    },
-    {
-      id: 'sloth',
-      nameAr: 'الكسلان',
-      class: 'mammal',
-      diet: 'herbivore',
-      habitat: 'forest',
-      sizeBand: 'small',
-      legs: 4,
-    },
-    {
-      id: 'eurasian-beaver',
-      nameAr: 'القندس',
-      class: 'mammal',
-      diet: 'herbivore',
-      habitat: 'freshwater',
-      sizeBand: 'medium',
-      legs: 4,
-    },
-    {
-      id: 'leopard-seal',
-      nameAr: 'فقمة النمر',
-      class: 'mammal',
-      diet: 'carnivore',
-      habitat: 'polar',
-      sizeBand: 'large',
-      legs: 0,
-    },
-    {
-      id: 'emperor-penguin',
-      nameAr: 'البطريق الإمبراطوري',
-      class: 'bird',
-      diet: 'carnivore',
-      habitat: 'polar',
-      sizeBand: 'medium',
-      legs: 2,
-    },
-    {
-      id: 'adelie-penguin',
-      nameAr: 'بطريق أديلي',
-      class: 'bird',
-      diet: 'carnivore',
-      habitat: 'polar',
-      sizeBand: 'small',
-      legs: 2,
-    },
-    {
-      id: 'nile-crocodile',
-      nameAr: 'التمساح النيلي',
-      class: 'reptile',
-      diet: 'carnivore',
-      habitat: 'freshwater',
-      sizeBand: 'large',
-      legs: 4,
-    },
-    {
-      id: 'red-eyed-tree-frog',
-      nameAr: 'ضفدع الشجر',
-      class: 'amphibian',
-      diet: 'carnivore',
-      habitat: 'forest',
-      sizeBand: 'small',
-      legs: 4,
-    },
-    {
-      id: 'bluefin-tuna',
-      nameAr: 'التونة',
-      class: 'fish',
-      diet: 'carnivore',
-      habitat: 'sea',
-      sizeBand: 'large',
-      legs: 0,
-    },
-    {
-      id: 'whale-shark',
-      nameAr: 'قرش الحوت',
-      class: 'fish',
-      diet: 'carnivore',
-      habitat: 'sea',
-      sizeBand: 'huge',
-      legs: 0,
-    },
-    {
-      id: 'tiger-shark',
-      nameAr: 'قرش النمر',
-      class: 'fish',
-      diet: 'carnivore',
-      habitat: 'sea',
-      sizeBand: 'large',
-      legs: 0,
-    },
-    {
-      id: 'giant-manta-ray',
-      nameAr: 'المانتا',
-      class: 'fish',
-      diet: 'carnivore',
-      habitat: 'sea',
-      sizeBand: 'huge',
-      legs: 0,
-    },
-    {
-      id: 'common-carp',
-      nameAr: 'الكارب',
-      class: 'fish',
-      diet: 'omnivore',
-      habitat: 'freshwater',
-      sizeBand: 'small',
-      legs: 0,
-    },
-    {
-      id: 'deathstalker-scorpion',
-      nameAr: 'العقرب الأصفر',
-      class: 'arachnid',
-      diet: 'carnivore',
-      habitat: 'desert',
-      sizeBand: 'small',
-      legs: 8,
-    },
-  ],
+  animals: [],
 };

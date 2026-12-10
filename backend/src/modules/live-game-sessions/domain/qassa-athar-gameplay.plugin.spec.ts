@@ -19,46 +19,58 @@ import {
  */
 const DATASET: QassaAtharDataset = {
   version: 1,
-  classes: [
-    { id: 'mammal', labelAr: 'ثدييات' },
-    { id: 'bird', labelAr: 'طيور' },
-    { id: 'fish', labelAr: 'أسماك' },
+  columns: [
+    {
+      key: 'class',
+      labelAr: 'الفئة',
+      kind: 'categorical',
+      vocabulary: [
+        { id: 'mammal', labelAr: 'ثدييات' },
+        { id: 'bird', labelAr: 'طيور' },
+        { id: 'fish', labelAr: 'أسماك' },
+      ],
+    },
+    {
+      key: 'diet',
+      labelAr: 'الأكل',
+      kind: 'categorical',
+      vocabulary: [
+        { id: 'carnivore', labelAr: 'لاحم' },
+        { id: 'herbivore', labelAr: 'عاشب' },
+      ],
+    },
+    {
+      key: 'habitat',
+      labelAr: 'البيئة',
+      kind: 'categorical',
+      vocabulary: [
+        { id: 'savanna', labelAr: 'سافانا' },
+        { id: 'desert', labelAr: 'صحراء' },
+        { id: 'sea', labelAr: 'بحر' },
+        { id: 'mountains', labelAr: 'جبال' },
+      ],
+    },
+    { key: 'weightKg', labelAr: 'الوزن', kind: 'numeric', unit: 'kg' },
+    { key: 'legs', labelAr: 'الأرجل', kind: 'numeric', unit: 'count' },
   ],
-  diets: [
-    { id: 'carnivore', labelAr: 'لاحم' },
-    { id: 'herbivore', labelAr: 'عاشب' },
-  ],
-  habitats: [
-    { id: 'savanna', labelAr: 'سافانا' },
-    { id: 'desert', labelAr: 'صحراء' },
-    { id: 'sea', labelAr: 'بحر' },
-    { id: 'mountains', labelAr: 'جبال' },
-  ],
-  sizeBands: [
-    { id: 'small', labelAr: 'صغير' },
-    { id: 'medium', labelAr: 'متوسط' },
-    { id: 'large', labelAr: 'كبير' },
-    { id: 'huge', labelAr: 'ضخم' },
-  ],
-  animals: [
-    ['lion', 'الأسد', 'mammal', 'carnivore', 'savanna', 'large', 4],
-    ['camel', 'الجمل', 'mammal', 'herbivore', 'desert', 'large', 4],
-    ['giraffe', 'الزرافة', 'mammal', 'herbivore', 'savanna', 'huge', 4],
-    ['eagle', 'النسر', 'bird', 'carnivore', 'mountains', 'small', 2],
-    ['shark', 'القرش', 'fish', 'carnivore', 'sea', 'huge', 0],
-    ['dolphin', 'الدلفين', 'mammal', 'carnivore', 'sea', 'large', 0],
-    ['goat', 'الماعز', 'mammal', 'herbivore', 'mountains', 'medium', 4],
-    ['falcon', 'الصقر', 'bird', 'carnivore', 'desert', 'small', 2],
-    ['zebra', 'الحمار الوحشي', 'mammal', 'herbivore', 'savanna', 'large', 4],
-    ['whale', 'الحوت', 'mammal', 'carnivore', 'sea', 'huge', 0],
-  ].map(([id, nameAr, cls, diet, habitat, sizeBand, legs]) => ({
-    id: id as string,
-    nameAr: nameAr as string,
-    class: cls as string,
-    diet: diet as string,
-    habitat: habitat as string,
-    sizeBand: sizeBand as string,
-    legs: legs as number,
+  animals: (
+    [
+      ['lion', 'الأسد', 'mammal', 'carnivore', 'savanna', 190, 4],
+      ['camel', 'الجمل', 'mammal', 'herbivore', 'desert', 600, 4],
+      ['giraffe', 'الزرافة', 'mammal', 'herbivore', 'savanna', 1200, 4],
+      ['eagle', 'النسر', 'bird', 'carnivore', 'mountains', 5, 2],
+      ['shark', 'القرش', 'fish', 'carnivore', 'sea', 1100, 0],
+      ['dolphin', 'الدلفين', 'mammal', 'carnivore', 'sea', 300, 0],
+      ['goat', 'الماعز', 'mammal', 'herbivore', 'mountains', 60, 4],
+      ['falcon', 'الصقر', 'bird', 'carnivore', 'desert', 1, 2],
+      ['zebra', 'الحمار الوحشي', 'mammal', 'herbivore', 'savanna', 350, 4],
+      ['whale', 'الحوت', 'mammal', 'carnivore', 'sea', 5400, 0],
+    ] as const
+  ).map(([id, nameAr, cls, diet, habitat, weightKg, legs]) => ({
+    id,
+    nameAr,
+    scopeId: 'fixture',
+    values: { class: cls, diet, habitat, weightKg, legs },
   })),
 };
 
@@ -258,12 +270,12 @@ describe('قصّ الأثر — a guess', () => {
       nameAr: 'الأسد',
       correct: false,
     });
-    // Lion against the hidden camel: same class, size and legs; not the rest.
+    // Lion against the hidden camel: same class and legs, and lighter.
     expect(
       (rows[0] as Extract<QassaAtharRow, { kind: 'guess' }>).cells.map(
         (cell) => cell.verdict,
       ),
-    ).toEqual(['match', 'mismatch', 'mismatch', 'match', 'match']);
+    ).toEqual(['match', 'mismatch', 'mismatch', 'higher', 'match']);
     expect(field(state, 'activeTeamId')).toBe(B);
     expect(field(state, 'guessNumber')).toBe(2);
     expect(field(state, 'deadlineAt')).toBe(
@@ -356,12 +368,12 @@ describe('قصّ الأثر — eight guesses', () => {
       view(state),
       'revealJson',
     );
-    // The camel: mammal, herbivore, desert, large, four legs — all its own.
+    // The camel: mammal, herbivore, desert, 600 kg, four legs — all its own.
     expect(reveal.answerCells.map((cell) => cell.value)).toEqual([
       'mammal',
       'herbivore',
       'desert',
-      'large',
+      600,
       4,
     ]);
     expect(reveal.answerCells.every((cell) => cell.verdict === 'match')).toBe(
@@ -674,18 +686,32 @@ describe('قصّ الأثر — the hidden animal never leaks', () => {
     }
   });
 
+  it('sends the table’s columns as key, header and kind, and no vocabulary', () => {
+    const columns = json<Array<Record<string, unknown>>>(
+      view(start()),
+      'columnsJson',
+    );
+    expect(columns).toEqual([
+      { key: 'class', labelAr: 'الفئة', kind: 'categorical' },
+      { key: 'diet', labelAr: 'الأكل', kind: 'categorical' },
+      { key: 'habitat', labelAr: 'البيئة', kind: 'categorical' },
+      { key: 'weightKg', labelAr: 'الوزن', kind: 'numeric' },
+      { key: 'legs', labelAr: 'الأرجل', kind: 'numeric' },
+    ]);
+  });
+
   it('carries only the guessed animal’s own values in a row', () => {
     const state = guess(start(), 'eagle');
     const row = json<QassaAtharRow[]>(view(state), 'rowsJson')[0] as Extract<
       QassaAtharRow,
       { kind: 'guess' }
     >;
-    // Eagle is small with 2 legs; the hidden camel is large with 4.
+    // Eagle weighs 5 kg with 2 legs; the hidden camel 600 kg with 4.
     expect(row.cells.map((cell) => cell.value)).toEqual([
       'bird',
       'carnivore',
       'mountains',
-      'small',
+      5,
       2,
     ]);
     expect(row.cells.map((cell) => cell.verdict)).toEqual([

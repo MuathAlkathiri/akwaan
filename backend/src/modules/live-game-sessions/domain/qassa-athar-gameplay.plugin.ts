@@ -681,6 +681,15 @@ export function createQassaAtharPlugin(
           ),
         ),
       ),
+      // The table's shape. Clients draw whatever columns the list declares;
+      // vocabularies stay here, since a cell already carries its own label.
+      columnsJson: JSON.stringify(
+        dataset.columns.map((column) => ({
+          key: column.key,
+          labelAr: column.labelAr,
+          kind: column.kind,
+        })),
+      ),
       // Names only. No attribute travels with the list, so it cannot be used
       // to work the table backwards.
       animalsJson: JSON.stringify(

@@ -10,8 +10,17 @@ import {
   QASSA_ATHAR_MODE_KEY,
   qassaAtharResult,
 } from '../../live-game-sessions/domain/qassa-athar-gameplay.plugin';
-import { StartQassaAtharGameplay } from '../../live-game-sessions/application/start-qassa-athar-gameplay.use-case';
+import {
+  qassaAtharHiddenPool,
+  StartQassaAtharGameplay,
+} from '../../live-game-sessions/application/start-qassa-athar-gameplay.use-case';
+import { QASSA_ATHAR_ROUND_COUNT } from '../../live-game-sessions/domain/qassa-athar-clues';
+import { ScopeRepository } from '../../world-content/persistence/scope.repository';
 import { MatchDomainError } from '../domain/match.errors';
+import {
+  MATCH_REPOSITORY,
+  MatchRepository,
+} from '../persistence/match.repository';
 import {
   ChallengeLauncherRegistry,
   MatchChallengeCompletionSummary,
@@ -27,6 +36,9 @@ import {
  * nothing is drawn, reserved or spent from the account's content. The
  * challenge's own 3/2/1 points stay inside it; the Match is told the winner,
  * or nobody when the three rounds end level.
+ *
+ * The hidden animals come only from the Scopes this World occurrence was set
+ * up with; the launcher reads those Scopes here and hands their slugs on.
  */
 @Injectable()
 export class QassaAtharChallengeLauncher
@@ -50,7 +62,20 @@ export class QassaAtharChallengeLauncher
     private readonly startQassaAthar: StartQassaAtharGameplay,
     @Inject(GAMEPLAY_RUNTIME_REPOSITORY)
     private readonly runtimes: GameplayRuntimeRepository,
+    @Inject(MATCH_REPOSITORY)
+    private readonly matches: MatchRepository,
+    private readonly scopes: ScopeRepository,
   ) {}
+
+  /** Slugs of the Scopes chosen for this occurrence of the World. */
+  private async chosenScopeSlugs(
+    context: MatchChallengeLaunchContext,
+  ): Promise<string[]> {
+    const match = await this.matches.findById(context.matchId);
+    const ids = match?.selectedScopeIds(context.occurrenceIndex) ?? [];
+    if (!ids.length) return [];
+    return (await this.scopes.findByIds(ids)).map((scope) => scope.slug);
+  }
 
   onModuleInit(): void {
     this.registry.register(this);
@@ -63,7 +88,7 @@ export class QassaAtharChallengeLauncher
     );
   }
 
-  validateLaunch(context: MatchChallengeLaunchContext): Promise<void> {
+  async validateLaunch(context: MatchChallengeLaunchContext): Promise<void> {
     if (context.contentItemIds.length) {
       throw new MatchDomainError(
         'QASSA_ATHAR_TAKES_NO_LAUNCH_CONTENT',
@@ -84,7 +109,17 @@ export class QassaAtharChallengeLauncher
         'The قصّ الأثر animal list is not ready to play',
       );
     }
-    return Promise.resolve();
+    // One hidden animal per round, each from a chosen Scope and none twice.
+    const pool = qassaAtharHiddenPool(
+      QASSA_ATHAR_DATASET,
+      await this.chosenScopeSlugs(context),
+    );
+    if (pool.length < QASSA_ATHAR_ROUND_COUNT) {
+      throw new MatchDomainError(
+        'QASSA_ATHAR_SCOPE_POOL_TOO_SMALL',
+        'The chosen Scopes hold too few animals for قصّ الأثر',
+      );
+    }
   }
 
   async launch(
@@ -96,6 +131,7 @@ export class QassaAtharChallengeLauncher
       worldId: context.worldId,
       slotKey: context.slotKey,
       startingTeamId: context.startingTeamId,
+      hiddenScopeIds: await this.chosenScopeSlugs(context),
     });
     const runtime = await this.runtimes.findBySessionId(context.sessionId);
     if (!runtime) {

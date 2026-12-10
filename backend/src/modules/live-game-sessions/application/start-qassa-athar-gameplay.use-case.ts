@@ -34,16 +34,33 @@ import {
 import { eligibleParticipantsOf, teamCaptainsOf } from './start-top5.use-case';
 
 /**
- * The hidden animals for one challenge: one per round, never the same twice.
+ * The animals that may be hidden in this match: those of the Scopes it was set
+ * up with. Guesses are still taken from the whole list — an animal outside the
+ * chosen Scopes can be guessed, it just can never be the answer.
+ */
+export function qassaAtharHiddenPool(
+  dataset: QassaAtharDataset,
+  scopeIds: readonly string[],
+): string[] {
+  const chosen = new Set(scopeIds);
+  return dataset.animals
+    .filter((animal) => chosen.has(animal.scopeId))
+    .map((animal) => animal.id);
+}
+
+/**
+ * The hidden animals for one challenge: one per round, never the same twice,
+ * all from the match's chosen Scopes.
  *
  * `randomIndex` is injected so the draw can be tested; the caller passes a
  * cryptographic source.
  */
 export function drawQassaAtharSecrets(
   dataset: QassaAtharDataset,
+  scopeIds: readonly string[],
   randomIndex: (exclusiveMax: number) => number,
 ): string[] {
-  const pool = dataset.animals.map((animal) => animal.id);
+  const pool = qassaAtharHiddenPool(dataset, scopeIds);
   const drawn: string[] = [];
   while (drawn.length < QASSA_ATHAR_ROUND_COUNT && pool.length) {
     drawn.push(...pool.splice(randomIndex(pool.length), 1));
@@ -83,6 +100,8 @@ export class StartQassaAtharGameplay {
     slotKey: WorldChallengeSlotKey;
     /** The team that picked the tile; it opens round 1. */
     startingTeamId?: string;
+    /** Slugs of the Scopes chosen for this match; the hidden animals' pool. */
+    hiddenScopeIds: string[];
   }) {
     // An unreviewed or empty list is not playable. Refused here, before any
     // session state changes, so a failed launch leaves nothing behind.
@@ -90,6 +109,16 @@ export class StartQassaAtharGameplay {
       throw new LiveSessionDomainError(
         'QASSA_ATHAR_DATASET_NOT_READY',
         'The قصّ الأثر animal list is not ready to play',
+      );
+    }
+    // Three rounds need three different animals from the chosen Scopes.
+    if (
+      qassaAtharHiddenPool(QASSA_ATHAR_DATASET, input.hiddenScopeIds).length <
+      QASSA_ATHAR_ROUND_COUNT
+    ) {
+      throw new LiveSessionDomainError(
+        'QASSA_ATHAR_SCOPE_POOL_TOO_SMALL',
+        'The chosen Scopes hold too few animals to hide one per round',
       );
     }
     const session = await this.sessions.findById(input.sessionId);
@@ -190,7 +219,11 @@ export class StartQassaAtharGameplay {
         activeTeamId: startingTeamId,
         // Drawn once, here, and never sent to any client.
         secretIdsJson: JSON.stringify(
-          drawQassaAtharSecrets(QASSA_ATHAR_DATASET, randomInt),
+          drawQassaAtharSecrets(
+            QASSA_ATHAR_DATASET,
+            input.hiddenScopeIds,
+            randomInt,
+          ),
         ),
         teamActionJson: serializeTeamActionAssignments(rotations),
       } as never,
