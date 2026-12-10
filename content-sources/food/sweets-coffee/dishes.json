@@ -179,7 +179,13 @@
       "confidence": "verified",
       "verifiedBy": "Data role (scripted presence check + read)",
       "verifiedAt": "2026-12-10",
-      "notes": ""
+      "notes": "",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Classic_Italian_Tiramisu-3_%2829989504485%29.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Classic_Italian_Tiramisu-3_(29989504485).jpg",
+        "licence": "CC BY 2.0",
+        "author": "Sharon Chen from Austin, United States"
+      }
     },
     {
       "dishKey": "knafeh",
@@ -243,7 +249,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Kunafa%2C_Bangalore_%282025%29_06.jpg/1280px-Kunafa%2C_Bangalore_%282025%29_06.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kunafa,_Bangalore_(2025)_06.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Gpkp"
+      }
     },
     {
       "dishKey": "basbousa",
@@ -299,7 +311,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Basboosa.jpg/1280px-Basboosa.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Basboosa.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "stu_spivack"
+      }
     },
     {
       "dishKey": "umm-ali",
@@ -359,7 +377,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «ماء ورد» ما يصير فخ",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Umm_Ali.JPG/1280px-Umm_Ali.JPG",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Umm_Ali.JPG",
+        "licence": "CC0",
+        "author": "Miansari66"
+      }
     },
     {
       "dishKey": "cheesecake",
@@ -420,7 +444,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Souffl%C3%A9-style_cheesecake_001.jpg/1280px-Souffl%C3%A9-style_cheesecake_001.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Souffl%C3%A9-style_cheesecake_001.jpg",
+        "licence": "CC0",
+        "author": "Ocdp"
+      }
     },
     {
       "dishKey": "brownie",
@@ -476,7 +506,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «حليب» ما يصير فخ",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Brownie_IMG_001.jpg/1280px-Brownie_IMG_001.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Brownie_IMG_001.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Phadke09"
+      }
     },
     {
       "dishKey": "pancake",
@@ -540,7 +576,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Pancake_on_plate.jpg/1280px-Pancake_on_plate.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Pancake_on_plate.jpg",
+        "licence": "CC BY 4.0",
+        "author": "Shisma"
+      }
     },
     {
       "dishKey": "waffle",
@@ -599,7 +641,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Waffle_with_strawberries_and_confectioner%27s_sugar.jpg/1280px-Waffle_with_strawberries_and_confectioner%27s_sugar.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Waffle_with_strawberries_and_confectioner%27s_sugar.jpg",
+        "licence": "CC BY 2.0",
+        "author": "Ralph Daily"
+      }
     },
     {
       "dishKey": "croissant",
@@ -662,7 +710,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Croissants_au_beurre_%2818953292873%29.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Croissants_au_beurre_(18953292873).jpg",
+        "licence": "CC0",
+        "author": "Herry Wibisono (herryway)"
+      }
     },
     {
       "dishKey": "donut",
@@ -723,7 +777,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Vanilla-iced_mini-donut_with_chocolate_sprinkles_1.jpg/1280px-Vanilla-iced_mini-donut_with_chocolate_sprinkles_1.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Vanilla-iced_mini-donut_with_chocolate_sprinkles_1.jpg",
+        "licence": "CC BY 2.0",
+        "author": "James St. John"
+      }
     },
     {
       "dishKey": "mocha",
@@ -778,7 +838,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ كريمة مخفوقة: اختيارية في بعض المقاهي",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Mocha_-_Garden_Caf%C3%A9_Brighton_2023-12-30.jpg/1280px-Mocha_-_Garden_Caf%C3%A9_Brighton_2023-12-30.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Mocha_-_Garden_Caf%C3%A9_Brighton_2023-12-30.jpg",
+        "licence": "CC0",
+        "author": "Andy Li"
+      }
     },
     {
       "dishKey": "muhallabia",
@@ -839,7 +905,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Turkish_muhallebi.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Turkish_muhallebi.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "E4024"
+      }
     },
     {
       "dishKey": "qatayef",
@@ -894,7 +966,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الحشوة: جوز أو قشطة أو جبن حسب البيت | 2026-12-10 مراجعة العدل: «زبيب» ما يصير فخ (حشوة الجوز والزبيب)",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D9%85%D8%AD%D8%B4%D9%88%D8%A9_%D8%A8%D8%A7%D9%84%D8%AC%D8%A8%D9%86.jpg/1280px-%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D9%85%D8%AD%D8%B4%D9%88%D8%A9_%D8%A8%D8%A7%D9%84%D8%AC%D8%A8%D9%86.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D9%85%D8%AD%D8%B4%D9%88%D8%A9_%D8%A8%D8%A7%D9%84%D8%AC%D8%A8%D9%86.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Fjmustak"
+      }
     },
     {
       "dishKey": "baklava",
@@ -955,7 +1033,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Baklava%281%29.png",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Baklava(1).png",
+        "licence": "CC BY-SA 4.0",
+        "author": "Sakaman"
+      }
     }
   ],
   "bombOnly": []

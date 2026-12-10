@@ -172,7 +172,13 @@
       "confidence": "verified",
       "verifiedBy": "Data role (scripted presence check + read)",
       "verifiedAt": "2026-12-10",
-      "notes": ""
+      "notes": "",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Greek_Salad_Choriatiki.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Greek_Salad_Choriatiki.jpg",
+        "licence": "CC BY 2.0",
+        "author": "https://www.flickr.com/photos/zone41/"
+      }
     },
     {
       "dishKey": "gazpacho",
@@ -310,7 +316,13 @@
       "confidence": "verified",
       "verifiedBy": "Data role (scripted presence check + read)",
       "verifiedAt": "2026-12-10",
-      "notes": "audit 2026-12-10: Wikipedia lists onion only as a garnish and olive oil was optional in a recipe source; demoted"
+      "notes": "audit 2026-12-10: Wikipedia lists onion only as a garnish and olive oil was optional in a recipe source; demoted",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Gazpacho_Cazuela_Barro.jpg/1280px-Gazpacho_Cazuela_Barro.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Gazpacho_Cazuela_Barro.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "Bocadorada"
+      }
     },
     {
       "dishKey": "ratatouille",
@@ -492,7 +504,13 @@
       "confidence": "verified",
       "verifiedBy": "Data role (scripted presence check + read)",
       "verifiedAt": "2026-12-10",
-      "notes": ""
+      "notes": "",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Ratatouille.jpg/1280px-Ratatouille.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Ratatouille.jpg",
+        "licence": "CC BY 2.0",
+        "author": "Marcus Guimarães"
+      }
     },
     {
       "dishKey": "california-roll",
@@ -736,7 +754,13 @@
       "confidence": "verified",
       "verifiedBy": "Data role (scripted presence check + read)",
       "verifiedAt": "2026-12-10",
-      "notes": ""
+      "notes": "",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Eq_it-na_pizza-margherita_sep2005_sml.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Eq_it-na_pizza-margherita_sep2005_sml.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Valerio Capello at English Wikipedia"
+      }
     },
     {
       "dishKey": "lasagna",
@@ -796,7 +820,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Meaty_Lasagna_8of8_%288736299782%29.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Meaty_Lasagna_8of8_(8736299782).jpg",
+        "licence": "CC BY 2.0",
+        "author": "Breville USA"
+      }
     },
     {
       "dishKey": "ramen",
@@ -860,7 +890,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Soy_Milk_Ramen_and_Tonkotsu_Miso_Ramen_by_Goemon_Ramen_Bar.jpg/1280px-Soy_Milk_Ramen_and_Tonkotsu_Miso_Ramen_by_Goemon_Ramen_Bar.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Soy_Milk_Ramen_and_Tonkotsu_Miso_Ramen_by_Goemon_Ramen_Bar.jpg",
+        "licence": "CC0",
+        "author": "Andy Li"
+      }
     },
     {
       "dishKey": "paella",
@@ -925,7 +961,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Paella_kamilo.jpg/1280px-Paella_kamilo.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Paella_kamilo.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "2020 kamilo"
+      }
     },
     {
       "dishKey": "bolognese",
@@ -991,7 +1033,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Spaghetti_Bolognese_-_Figaros%2C_Brighton_2023-10-06.jpg/1280px-Spaghetti_Bolognese_-_Figaros%2C_Brighton_2023-10-06.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Spaghetti_Bolognese_-_Figaros,_Brighton_2023-10-06.jpg",
+        "licence": "CC0",
+        "author": "Andy Li"
+      }
     },
     {
       "dishKey": "guacamole",
@@ -1055,7 +1103,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Guacamole_IMGP1271.jpg/1280px-Guacamole_IMGP1271.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Guacamole_IMGP1271.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Nikodem Nijaki"
+      }
     },
     {
       "dishKey": "moussaka",
@@ -1177,7 +1231,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Tzatziki_IMGP1376.jpg/1280px-Tzatziki_IMGP1376.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Tzatziki_IMGP1376.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Nikodem Nijaki"
+      }
     },
     {
       "dishKey": "caprese",
@@ -1240,7 +1300,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Caprese-1.jpg/1280px-Caprese-1.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Caprese-1.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Rainer Zenz"
+      }
     },
     {
       "dishKey": "pesto",
@@ -1304,7 +1370,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Pesto_alla_genovese.jpg/1280px-Pesto_alla_genovese.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Pesto_alla_genovese.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "AlfonsoLucifredi"
+      }
     },
     {
       "dishKey": "ceviche",
@@ -1368,7 +1440,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Ceviche_del_Per%C3%BA.jpg/1280px-Ceviche_del_Per%C3%BA.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Ceviche_del_Per%C3%BA.jpg",
+        "licence": "CC BY 3.0",
+        "author": "Manuel González Olaechea"
+      }
     },
     {
       "dishKey": "onion-soup",
@@ -1432,7 +1510,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Mmm...onion_soup_%285344349906%29.jpg/1280px-Mmm...onion_soup_%285344349906%29.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Mmm...onion_soup_(5344349906).jpg",
+        "licence": "CC BY 2.0",
+        "author": "jeffreyw"
+      }
     },
     {
       "dishKey": "sushi",
@@ -1492,7 +1576,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «بيض» ما يصير فخ (تاماغو)",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Sushi_roll.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Sushi_roll.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Ralbahitha"
+      }
     },
     {
       "dishKey": "taco-lahm",
@@ -1551,7 +1641,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg/1280px-001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "Larry Miller"
+      }
     },
     {
       "dishKey": "burrito",
@@ -1615,7 +1711,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Burrito.JPG/1280px-Burrito.JPG",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Burrito.JPG",
+        "licence": "CC0",
+        "author": "samuelfernandezrivera"
+      }
     },
     {
       "dishKey": "biryani-dajaj",
@@ -1674,7 +1776,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Chicken_Dum_Biryani_03.jpg/1280px-Chicken_Dum_Biryani_03.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Dum_Biryani_03.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Vis M"
+      }
     },
     {
       "dishKey": "stroganoff",
@@ -1734,7 +1842,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «بابريكا» ما تصير فخ (تدخل في وصفات كثيرة)",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Beef_Stroganoff-02_cropped.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Beef_Stroganoff-02_cropped.jpg",
+        "licence": "CC BY 2.0",
+        "author": "Pittaya Sroilong  (original file) ; cropped and retouched by Off-shell"
+      }
     }
   ],
   "bombOnly": [

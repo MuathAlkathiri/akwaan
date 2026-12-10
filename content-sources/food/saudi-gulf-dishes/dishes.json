@@ -144,7 +144,13 @@
       "confidence": "verified",
       "verifiedBy": "Data role (scripted presence check + read)",
       "verifiedAt": "2026-12-10",
-      "notes": "traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «قرفة» ما تطلع بطاقة (بعض البيوت تحطها)"
+      "notes": "traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «قرفة» ما تطلع بطاقة (بعض البيوت تحطها)",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Balaleet_2019.jpg/1280px-Balaleet_2019.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Balaleet_2019.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Droodkin"
+      }
     },
     {
       "dishKey": "chicken-kabsa",
@@ -277,7 +283,13 @@
       "confidence": "verified",
       "verifiedBy": "Data role (scripted presence check + read)",
       "verifiedAt": "2026-12-10",
-      "notes": "Wikipedia (en) lists onions only as an optional addition and tomato only as the daqqus side sauce, so both are neverCard although the three recipes use them. «دجاج» is never a card (dish name). «قرنفل» is absent from one recipe, «زعفران» is in Wikipedia's spice list: neither is usable. | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «لبن» ما يطلع بطاقة (يتقدم معها)"
+      "notes": "Wikipedia (en) lists onions only as an optional addition and tomato only as the daqqus side sauce, so both are neverCard although the three recipes use them. «دجاج» is never a card (dish name). «قرنفل» is absent from one recipe, «زعفران» is in Wikipedia's spice list: neither is usable. | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «لبن» ما يطلع بطاقة (يتقدم معها)",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Kabsa.jpg/1280px-Kabsa.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kabsa.jpg",
+        "licence": "Public domain",
+        "author": "Basel15 at en.wikipedia"
+      }
     },
     {
       "dishKey": "mandi-lahm",
@@ -343,7 +355,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: الوصف صار «الحضرمي»",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Mandi_Lamb_Shank%2C_Lepak_%40_Sultan%2C_62_Bussorah_St%2C_Singapore_%2801%29.jpg/1280px-Mandi_Lamb_Shank%2C_Lepak_%40_Sultan%2C_62_Bussorah_St%2C_Singapore_%2801%29.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Mandi_Lamb_Shank,_Lepak_@_Sultan,_62_Bussorah_St,_Singapore_(01).jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Moheen Reeyad"
+      }
     },
     {
       "dishKey": "jareesh",
@@ -549,7 +567,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «قمح» و«خبز» ما يصيرون فخ والدقيق صح",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/1%D9%85%D8%B7%D8%A7%D8%B2%D9%8A%D8%B2.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:1%D9%85%D8%B7%D8%A7%D8%B2%D9%8A%D8%B2.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "MrJoker07 cropped photo fom the original work by  Ali from Riyadh : )"
+      }
     },
     {
       "dishKey": "harees",
@@ -609,7 +633,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ البصل والهيل يختلفون من بيت لبيت | 2026-12-10 مراجعة العدل: «دقيق» ما يصير فخ والقمح صح",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Armenian_Harisa.JPG/1280px-Armenian_Harisa.JPG",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Armenian_Harisa.JPG",
+        "licence": "CC BY-SA 4.0",
+        "author": "Ketone16"
+      }
     },
     {
       "dishKey": "luqaimat",
@@ -675,7 +705,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الدبس أو العسل أو القطر: كلها تقدّم معها | 2026-12-10: فخ «جلاش» انشال (واضح)، وبداله «سميد»",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Loukoumades.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Loukoumades.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "Flickr.com user \"avlxyz\""
+      }
     },
     {
       "dishKey": "mutabbaq",
@@ -735,7 +771,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Murtabak.jpg/1280px-Murtabak.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Murtabak.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Mojackjutaily"
+      }
     },
     {
       "dishKey": "saleeg",
@@ -804,7 +846,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «دجاج» ما يطلع بطاقة (يتسوى بلحم كذلك) وبداله «مستكة»؛ «زبيب» و«لومي» ما يصيرون فخ (الزبيب يتزين به)",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/The_Hijazi_Saleeg.jpg/1280px-The_Hijazi_Saleeg.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:The_Hijazi_Saleeg.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Sayom"
+      }
     },
     {
       "dishKey": "masoub",
@@ -865,7 +913,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «لوز» ما يصير فخ (يتزين به أحيانًا)",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Yemeni_Masoob.jpg/1280px-Yemeni_Masoob.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Yemeni_Masoob.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "SharabSalam"
+      }
     },
     {
       "dishKey": "thareed",
@@ -931,7 +985,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «دقيق» ما يصير فخ والخبز صح",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Tharid..JPG/1280px-Tharid..JPG",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Tharid..JPG",
+        "licence": "CC0",
+        "author": "Miansari66"
+      }
     },
     {
       "dishKey": "samboosa",
@@ -993,7 +1053,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: الطبق صار «سمبوسة (حشوة اللحم)»؛ «ملفوف» و«بازلاء» ما يصيرون فخ (سمبوسة الخضار)",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Vegetarian_Samosa.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Vegetarian_Samosa.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Ralbahitha"
+      }
     },
     {
       "dishKey": "saudi-coffee",
@@ -1055,7 +1121,13 @@
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الزنجبيل والزعفران يختلفان من منطقة لمنطقة",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10",
-      "imageSubject": "Arabic coffee dallah"
+      "imageSubject": "Arabic coffee dallah",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Canbel"
+      }
     },
     {
       "dishKey": "kleija",
@@ -1114,7 +1186,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Kleeja_1.JPG/1280px-Kleeja_1.JPG",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kleeja_1.JPG",
+        "licence": "CC BY-SA 3.0",
+        "author": "Abodi009"
+      }
     },
     {
       "dishKey": "areeka",
@@ -1178,7 +1256,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10: «خبز» صار «دقيق بر» | ⚠️ القشطة: تجي مع عريكة المطاعم، ومو كل بيت يحطها",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Arika%2C_a_Saudi_dish.jpg/1280px-Arika%2C_a_Saudi_dish.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Arika,_a_Saudi_dish.jpg",
+        "licence": "CC0",
+        "author": "sayom"
+      }
     },
     {
       "dishKey": "bukhari-rice",
@@ -1237,7 +1321,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «لحم» ما يطلع بطاقة (يتسوى بدجاج كذلك) وبداله «هيل»؛ «لومي» ما يصير فخ",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Afghan_Palo.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Afghan_Palo.jpg",
+        "licence": "CC BY-SA 1.0",
+        "author": "Jost Wagner"
+      }
     },
     {
       "dishKey": "makbous-rubyan",

@@ -758,6 +758,53 @@ describe('CandidateMediaEnrichmentService', () => {
     });
   });
 
+  describe('a picture pinned to the record', () => {
+    const PIN = 'https://upload.wikimedia.org/wikipedia/commons/a/ab/pinned.jpg';
+    const pinnedInput = () =>
+      input({
+        authoring: {
+          ...authoring,
+          mediaIntent: {
+            ...authoring.mediaIntent,
+            pinned: {
+              url: PIN,
+              pageUrl: 'https://commons.wikimedia.org/wiki/File:pinned.jpg',
+              licence: 'CC BY-SA 4.0',
+              author: 'Someone',
+            },
+          },
+        },
+      });
+
+    it('fetches the pinned file and searches for nothing', async () => {
+      const { service, discover, ingestRemote } = build({});
+      const outcome = await service.enrich(pinnedInput());
+      expect(discover).not.toHaveBeenCalled();
+      expect(ingestRemote).toHaveBeenCalledTimes(1);
+      expect(ingestRemote.mock.calls[0][0]).toMatchObject({
+        url: PIN,
+        provenance: { provider: 'owner-pinned' },
+      });
+      expect(
+        (ingestRemote.mock.calls[0][0] as unknown as {
+          provenance: { licenceNote: string };
+        }).provenance.licenceNote,
+      ).toContain('CC BY-SA 4.0');
+      expect(outcome.resolved).toEqual(['item-image']);
+    });
+
+    it('waits with the reason when the pinned file cannot be fetched, without searching', async () => {
+      const { service, discover } = build({
+        ingest: () => failed('HTTP_STATUS_404'),
+      });
+      const outcome = await service.enrich(pinnedInput());
+      expect(discover).not.toHaveBeenCalled();
+      expect(outcome.unresolved).toEqual(['item-image']);
+      const [slot] = outcome.set.mediaPlan as CandidateMediaSlot[];
+      expect(slot.failureReason).toBe('MEDIA_RETRIEVAL_FAILED:HTTP_STATUS_404');
+    });
+  });
+
   describe("the Admin's own library", () => {
     const LOCAL = '/uploads/world-content/content-items/engine-lib.png';
     const PUBLIC = 'https://media.example/engine-lib.png';

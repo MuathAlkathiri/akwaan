@@ -90,7 +90,13 @@
       "status": "approved",
       "basis": "common-knowledge",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Big_Mac_variations_2018.jpg/1280px-Big_Mac_variations_2018.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Big_Mac_variations_2018.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Mojo0306"
+      }
     },
     {
       "dishKey": "burger-lahm",
@@ -154,7 +160,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «جرجير» ما يصير فخ (يجي في بعض البرقر)",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/NCI_Visuals_Food_Hamburger.jpg/1280px-NCI_Visuals_Food_Hamburger.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:NCI_Visuals_Food_Hamburger.jpg",
+        "licence": "Public domain",
+        "author": "Len Rizzi (photographer)"
+      }
     },
     {
       "dishKey": "shawarma-dajaj",
@@ -213,7 +225,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الخس: بعض المحلات ما تحطه",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Chicken_Shawarma_Platter_-_Lavash_2025-02-10.jpg/1280px-Chicken_Shawarma_Platter_-_Lavash_2025-02-10.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Shawarma_Platter_-_Lavash_2025-02-10.jpg",
+        "licence": "CC0",
+        "author": "Andy Li"
+      }
     },
     {
       "dishKey": "broasted",
@@ -261,11 +279,6 @@
           "ar": "طحينة",
           "sisterDish": "شاورما لحم",
           "whyWrong": "«طحينة» من شاورما لحم، وما يدخل في بروستد"
-        },
-        {
-          "ar": "رز",
-          "sisterDish": "كبسة",
-          "whyWrong": "«رز» من كبسة، وما يدخل في بروستد"
         }
       ],
       "neverCard": [
@@ -273,13 +286,20 @@
         "كاتشب",
         "شطة",
         "ليمون",
-        "حمص"
+        "حمص",
+        "رز"
       ],
       "status": "approved",
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «حمص» ما يصير فخ (يتقدم معه أحيانًا)",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Chicken_Broast.JPG/1280px-Chicken_Broast.JPG",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Broast.JPG",
+        "licence": "Public domain",
+        "author": "Miansari66"
+      }
     },
     {
       "dishKey": "pizza-pepperoni",
@@ -344,7 +364,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الفلفل الأحمر: بهار البيبروني، ما كل أحد يعرفه | 2026-12-10 مراجعة العدل: «فلفل أحمر» انشالت (تلخبط مع فخ «فلفل رومي») وبدالها «لحم بقري»",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Pizza_Tradici%C3%B3n_Napolitana.jpg/1280px-Pizza_Tradici%C3%B3n_Napolitana.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Pizza_Tradici%C3%B3n_Napolitana.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Rjcastillo"
+      }
     },
     {
       "dishKey": "club-sandwich",
@@ -402,7 +428,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/City_Centre_Club_Sandwich_for_room_service_at_Holiday_Inn_Qingdao_City_Centre_%2820191004082448%29.jpg/1280px-City_Centre_Club_Sandwich_for_room_service_at_Holiday_Inn_Qingdao_City_Centre_%2820191004082448%29.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:City_Centre_Club_Sandwich_for_room_service_at_Holiday_Inn_Qingdao_City_Centre_(20191004082448).jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "N509FZ"
+      }
     },
     {
       "dishKey": "shawarma-lahm",
@@ -519,7 +551,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «باذنجان» و«بيض» ما يصيرون فخ (يجون في ساندويتش الفلافل)",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Falafel_and_samun_sandwich_Erbil%2C_the_Kurdistan_Region_DSF4363.jpg/1280px-Falafel_and_samun_sandwich_Erbil%2C_the_Kurdistan_Region_DSF4363.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Falafel_and_samun_sandwich_Erbil,_the_Kurdistan_Region_DSF4363.jpg",
+        "licence": "CC0",
+        "author": "Levi Meir Clancy"
+      }
     },
     {
       "dishKey": "zinger",
@@ -578,7 +616,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الجبن والمخلل: تختلف بين المطاعم",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Zinger_Parmi_Burger_Box%2C_KFC_Karawara%2C_2026_%2803%29.jpg/1280px-Zinger_Parmi_Burger_Box%2C_KFC_Karawara%2C_2026_%2803%29.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Zinger_Parmi_Burger_Box,_KFC_Karawara,_2026_(03).jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Bahnfrend"
+      }
     },
     {
       "dishKey": "pasta-alfredo",
@@ -639,7 +683,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Chicken_fettuccine_alfredo.JPG/1280px-Chicken_fettuccine_alfredo.JPG",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_fettuccine_alfredo.JPG",
+        "licence": "CC BY-SA 4.0",
+        "author": "Dllu"
+      }
     },
     {
       "dishKey": "caesar-salad",
@@ -700,7 +750,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Caesar_Salad_-_Purezza_2023-11-22.jpg/1280px-Caesar_Salad_-_Purezza_2023-11-22.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Caesar_Salad_-_Purezza_2023-11-22.jpg",
+        "licence": "CC0",
+        "author": "Andy Li"
+      }
     },
     {
       "dishKey": "pizza-khudar",
@@ -761,7 +817,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Vegetable_pizza_food.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Vegetable_pizza_food.jpg",
+        "licence": "CC BY 4.0",
+        "author": "Waran R Samay"
+      }
     },
     {
       "dishKey": "tuna-sandwich",
@@ -822,7 +884,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Mmm..._tuna_salad_on_rye.jpg/1280px-Mmm..._tuna_salad_on_rye.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Mmm..._tuna_salad_on_rye.jpg",
+        "licence": "CC BY 2.0",
+        "author": "jeffreyw"
+      }
     },
     {
       "dishKey": "burger-dajaj",
@@ -886,7 +954,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Chicken-burger-combo_%281%29.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken-burger-combo_(1).jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Chikex"
+      }
     },
     {
       "dishKey": "fajita-dajaj",
@@ -950,7 +1024,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Chicken_fajitas_-_La_Hacienda_-_Sarah_Stierch.jpg/1280px-Chicken_fajitas_-_La_Hacienda_-_Sarah_Stierch.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_fajitas_-_La_Hacienda_-_Sarah_Stierch.jpg",
+        "licence": "CC BY 4.0",
+        "author": "Missvain"
+      }
     }
   ]
 }

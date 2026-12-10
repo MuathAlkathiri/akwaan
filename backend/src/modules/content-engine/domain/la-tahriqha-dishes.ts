@@ -7,6 +7,7 @@ import {
 } from '../../world-content/domain/world-content.constants';
 import type { LaTahriqhaPayload } from '../../world-content/domain/world-content.types';
 import { COMPOSED_ENTITY_PREFIX } from './content-identity.policy';
+import { pinnedMediaOf, type PinnedMedia } from './candidate-media-intent';
 import type {
   ClaimVerificationResult,
   FactVerificationResult,
@@ -118,6 +119,12 @@ export interface DishRecord {
    * thing ("Jareesh" finds raw cracked wheat). Optional.
    */
   imageSubject?: string;
+  /**
+   * The picture the owner chose for the dish. When set the engine attaches
+   * this file and searches for nothing (owner, 2026-12-10: the search by name
+   * brought the wrong dish too often).
+   */
+  image?: PinnedMedia;
   /** The owner's review of the dish list. `pending` is kept and never drawn. */
   status?: DishStatus;
   basis?: DishBasis;
@@ -414,6 +421,14 @@ export function dishRecordProblems(record: DishRecord): DishProblem[] {
       );
     }
   });
+  if (record?.image !== undefined && !pinnedMediaOf(record.image)) {
+    problems.push(
+      problem(
+        'DISH_IMAGE_INCOMPLETE',
+        'a pinned picture needs an https url, the https page that states its licence, and the licence',
+      ),
+    );
+  }
   const never = (record?.neverCard ?? []).map(ingredientKey).filter(Boolean);
   [...canonical, ...distractors].forEach((card) => {
     const names = [card?.ar ?? '', ...(card?.aliases ?? [])]
@@ -597,6 +612,7 @@ export interface ComposedDishItem {
     kind: 'object';
     mustNotShow: string[];
     altText: string;
+    pinned?: PinnedMedia;
   };
 }
 
@@ -679,6 +695,9 @@ export function composeDishItem(
       // the picture gives nothing away there.
       mustNotShow: [],
       altText: `صورة ${record.dishName.ar.trim()}`,
+      ...(pinnedMediaOf(record.image)
+        ? { pinned: pinnedMediaOf(record.image) }
+        : {}),
     },
   };
 }
