@@ -239,7 +239,8 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
   // mechanic needed an answer mode even though the model never authors one.
   // A mechanic with no authored answer mode at all takes its place. القطعة
   // الدخيلة held it until 2026-12-07, when the engine learned to author it;
-  // اكشفني has no authored answer mode yet.
+  // اكشفني has no authored answer mode yet. لا تحرقها held it from its
+  // registration until 2026-12-10, when the engine learned to compose it.
   it.each(['ekshifni'])(
     'keeps %s authoring-resolvable but blocks generation capability',
     async (mechanicKey) => {
@@ -272,6 +273,21 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
     const { service } = build(TOP5_SLUG);
 
     const result = await service.preflight(request(TOP5_SLUG));
+
+    expect(result.resolvable).toBe(true);
+    expect(result.generatorSupported).toBe(true);
+    expect(result.diagnostic?.code).not.toBe('MECHANIC_NOT_GENERATABLE');
+  });
+
+  /**
+   * لا تحرقها became generatable on 2026-12-10 the way توب ٥ did: composed
+   * from a verified dish record, never written by a model. Whether a Scope
+   * can fill a batch is then its records' business, not the mechanic's.
+   */
+  it('authors لا تحرقها, because the engine composes it from dish records', async () => {
+    const { service } = build('la-tahriqha');
+
+    const result = await service.preflight(request('la-tahriqha'));
 
     expect(result.resolvable).toBe(true);
     expect(result.generatorSupported).toBe(true);

@@ -1,0 +1,499 @@
+import { readFileSync } from 'fs';
+import { join, resolve } from 'path';
+import { validateLaTahriqhaPayload } from '../../world-content/domain/la-tahriqha-content.policy';
+import {
+  composeDishItem,
+  dishCanReturn,
+  dishCardProblems,
+  dishDrawOrder,
+  dishEntityId,
+  dishRecordProblems,
+  dishRecordsPath,
+  dishBasis,
+  dishRecordApprovalGaps,
+  isDishApproved,
+  pickDishRecord,
+  readDishRecordFile,
+  usableDishRecords,
+  verifyDishAgainstRecord,
+  type DishRecord,
+} from './la-tahriqha-dishes';
+
+/**
+ * «لا تحرقها» from owner-approved dish records: the card flags are data, never
+ * a model's memory. These pin the record schema, the approval gate (owner,
+ * 2026-12-10: common knowledge, his review is the approval), the card checks
+ * run before any judge, the deterministic five-and-three draw, and the
+ * record-backed fact check.
+ */
+
+const SOURCES = ['wiki', 'book', 'site'].map((id) => ({
+  id,
+  name: id,
+  url: `https://example.org/${id}`,
+}));
+const ALL = SOURCES.map((source) => source.id);
+
+/** An approved record: six known cards, four clearly-absent ones, no sources. */
+const record = (over: Partial<DishRecord> = {}): DishRecord => ({
+  dishKey: 'koshary',
+  dishName: { ar: 'كشري', en: 'Koshary' },
+  canonical: ['رز', 'عدس', 'معكرونة', 'حمص حب', 'صلصة طماطم', 'بصل مقلي'].map(
+    (ar) => ({ ar }),
+  ),
+  distractors: ['لحم مفروم', 'فول', 'برغل', 'جبن'].map((ar) => ({
+    ar,
+    sisterDish: 'جار',
+    whyWrong: 'مو فيه',
+  })),
+  neverCard: ['دقة', 'شطة'],
+  status: 'approved',
+  basis: 'common-knowledge',
+  approvedBy: 'owner',
+  approvedAt: '2026-12-10',
+  ...over,
+});
+
+/** A record verified under the earlier three-source rule (no `status`). */
+const sourced = (): DishRecord => {
+  const rest = record();
+  delete rest.status;
+  delete rest.basis;
+  delete rest.approvedBy;
+  delete rest.approvedAt;
+  return {
+    ...rest,
+    sources: SOURCES,
+    canonical: rest.canonical.map((card) => ({ ...card, sourceIds: ALL })),
+    distractors: rest.distractors.map((card) => ({
+      ...card,
+      absentFromSourceIds: ALL,
+    })),
+    confidence: 'verified',
+  };
+};
+
+const codes = (problems: { code: string }[]) => problems.map((p) => p.code);
+
+describe('a لا تحرقها dish record', () => {
+  it('is usable when well formed and approved, with no source at all', () => {
+    expect(dishRecordProblems(record())).toEqual([]);
+    expect(dishRecordApprovalGaps(record())).toEqual([]);
+    expect(record().sources).toBeUndefined();
+    expect(usableDishRecords([record()])).toHaveLength(1);
+    expect(dishBasis(record())).toBe('common-knowledge');
+  });
+
+  it('is never drawn from while pending or unreviewed', () => {
+    expect(
+      codes(dishRecordApprovalGaps(record({ status: 'pending' }))),
+    ).toEqual(['DISH_NOT_APPROVED']);
+    expect(usableDishRecords([record({ status: 'pending' })])).toEqual([]);
+    const unreviewed = record();
+    delete unreviewed.status;
+    expect(isDishApproved(unreviewed)).toBe(false);
+    expect(usableDishRecords([unreviewed])).toEqual([]);
+    // An unknown status is not an approval.
+    expect(
+      isDishApproved(record({ status: 'verified' as unknown as 'approved' })),
+    ).toBe(false);
+  });
+
+  it('keeps a record verified under the earlier source rule approved', () => {
+    expect(isDishApproved(sourced())).toBe(true);
+    expect(usableDishRecords([sourced()])).toHaveLength(1);
+    expect(dishBasis(sourced())).toBe('sourced');
+    // `status` decides once present: the owner can still hold one back.
+    expect(isDishApproved({ ...sourced(), status: 'pending' })).toBe(false);
+    expect(isDishApproved({ ...sourced(), confidence: 'pending' })).toBe(false);
+  });
+
+  it('needs five always-present cards, three distractors and why each is wrong', () => {
+    const thin = record({
+      canonical: record().canonical.slice(0, 4),
+      distractors: record().distractors.slice(0, 2),
+    });
+    expect(codes(dishRecordProblems(thin))).toEqual(
+      expect.arrayContaining([
+        'DISH_CANONICAL_TOO_FEW',
+        'DISH_DISTRACTORS_TOO_FEW',
+      ]),
+    );
+    const bare = record();
+    bare.distractors[0] = { ...bare.distractors[0], sisterDish: '' };
+    expect(codes(dishRecordProblems(bare))).toContain(
+      'DISH_DISTRACTOR_RATIONALE_REQUIRED',
+    );
+    expect(
+      codes(dishRecordProblems(record({ dishKey: 'Koshary Egypt' }))),
+    ).toContain('DISH_KEY_INVALID');
+    expect(
+      codes(dishRecordProblems(record({ dishName: { ar: 'كشري', en: '' } }))),
+    ).toContain('DISH_NAME_REQUIRED');
+  });
+
+  it('never lets a "sometimes added" ingredient become a card', () => {
+    expect(codes(dishRecordProblems(record({ neverCard: ['فول'] })))).toContain(
+      'DISH_SOMETIMES_ADDED_AS_CARD',
+    );
+  });
+});
+
+describe('the card checks', () => {
+  const check = (dish: string, cards: [string, boolean][]) =>
+    codes(
+      dishCardProblems(
+        dish,
+        cards.map(([label, correct]) => ({ label, correct })),
+      ),
+    );
+
+  it('refuses two names for one ingredient, folded for Arabic spelling', () => {
+    expect(
+      check('كبسة', [
+        ['طماطم', true],
+        ['بندورة', false],
+      ]),
+    ).toContain('LA_TAHRIQHA_DISTRACTOR_IS_SYNONYM_OF_CORRECT');
+    expect(
+      check('كبسة', [
+        ['طحينة', true],
+        ['الطحينه', true],
+      ]),
+    ).toContain('LA_TAHRIQHA_CARDS_DUPLICATE');
+    expect(
+      check('كبسة', [
+        ['هيل', true],
+        ['حبهان', true],
+      ]),
+    ).toContain('LA_TAHRIQHA_CARDS_DUPLICATE');
+  });
+
+  it('refuses a distractor that is a kind of a correct card, either way round', () => {
+    expect(
+      check('برجر', [
+        ['جبن', true],
+        ['جبن شيدر', false],
+      ]),
+    ).toContain('LA_TAHRIQHA_DISTRACTOR_IS_SUBTYPE_OF_CORRECT');
+    expect(
+      check('سلطة', [
+        ['جبن فيتا', true],
+        ['الجبن', false],
+      ]),
+    ).toContain('LA_TAHRIQHA_DISTRACTOR_IS_SUBTYPE_OF_CORRECT');
+    // Two different cheeses are two different cards.
+    expect(
+      check('سلطة', [
+        ['جبن فيتا', true],
+        ['جبن بارميزان', false],
+      ]),
+    ).toEqual([]);
+  });
+
+  it('refuses a card the dish name hands out', () => {
+    expect(check('كبسة دجاج', [['دجاج', true]])).toContain(
+      'LA_TAHRIQHA_CARD_GIVEN_BY_DISH_NAME',
+    );
+    expect(check('حمص', [['حمص حب', true]])).toContain(
+      'LA_TAHRIQHA_CARD_GIVEN_BY_DISH_NAME',
+    );
+  });
+
+  it('refuses water, salt, pork, alcohol and a card longer than three words', () => {
+    expect(check('كشري', [['ملح', true]])).toContain(
+      'LA_TAHRIQHA_CARD_TRIVIAL',
+    );
+    expect(check('كشري', [['ماء', true]])).toContain(
+      'LA_TAHRIQHA_CARD_TRIVIAL',
+    );
+    expect(check('كربونارا', [['بيكون', true]])).toContain(
+      'LA_TAHRIQHA_CARD_FORBIDDEN',
+    );
+    expect(check('تيراميسو', [['نبيذ ماسالا', false]])).toContain(
+      'LA_TAHRIQHA_CARD_FORBIDDEN',
+    );
+    expect(check('كشري', [['صلصة طماطم بالثوم والخل', true]])).toContain(
+      'LA_TAHRIQHA_CARD_LABEL_TOO_LONG',
+    );
+  });
+});
+
+describe('composing a dish item', () => {
+  it('draws five correct and three distractors into the runtime payload', () => {
+    const item = composeDishItem(record(), 'job:0', 'arab-cuisine')!;
+    expect(validateLaTahriqhaPayload(item.payload)).toEqual([]);
+    expect(item.payload.dishName).toEqual({ ar: 'كشري' });
+    expect(item.payload.ingredients.map((card) => card.localId)).toEqual(
+      Array.from({ length: 8 }, (_, index) => `ingredient-${index + 1}`),
+    );
+    const correct = item.payload.ingredients.filter((card) => card.correct);
+    expect(correct).toHaveLength(5);
+    const canonical = record().canonical.map((card) => card.ar);
+    const absent = record().distractors.map((card) => card.ar);
+    for (const card of item.payload.ingredients) {
+      expect(card.correct ? canonical : absent).toContain(card.label.ar);
+    }
+    expect(item.entityId).toBe(dishEntityId('arab-cuisine', 'koshary'));
+    expect(item.stamp).toEqual(
+      expect.objectContaining({
+        dataset: dishRecordsPath('arab-cuisine'),
+        dishKey: 'koshary',
+      }),
+    );
+    expect(item.mediaIntent).toEqual(
+      expect.objectContaining({
+        slotKey: 'dish-image',
+        subject: 'Koshary',
+        mustNotShow: [],
+      }),
+    );
+  });
+
+  it('is the same item for the same seed, and rotates the cards across seeds', () => {
+    const one = composeDishItem(record(), 'job:0', 'arab-cuisine')!;
+    expect(composeDishItem(record(), 'job:0', 'arab-cuisine')).toEqual(one);
+    const sets = new Set(
+      Array.from({ length: 12 }, (_, index) =>
+        composeDishItem(record(), `job:${index}`, 'arab-cuisine')!
+          .payload.ingredients.map((card) => card.label.ar)
+          .sort()
+          .join('|'),
+      ),
+    );
+    expect(sets.size).toBeGreaterThan(1);
+  });
+
+  it('declines a record that fails a card check rather than patching it', () => {
+    expect(
+      composeDishItem(record({ neverCard: ['فول'] }), 'job:0', 'arab-cuisine'),
+    ).toBeNull();
+  });
+});
+
+describe('picking a dish for a slot', () => {
+  const dishes = ['a', 'b', 'c'].map((key) =>
+    record({ dishKey: `dish-${key}` }),
+  );
+
+  it('gives every slot of a batch its own dish, then nothing', () => {
+    const picked = [0, 1, 2, 3].map(
+      (ordinal) =>
+        pickDishRecord(dishes, { seed: 'job', ordinal }, 'arab-cuisine')
+          ?.dishKey ?? null,
+    );
+    expect(new Set(picked.slice(0, 3)).size).toBe(3);
+    expect(picked[3]).toBeNull();
+  });
+
+  it('skips a dish the library already holds', () => {
+    const used = [dishEntityId('arab-cuisine', 'dish-a')];
+    const picked = [0, 1].map(
+      (ordinal) =>
+        pickDishRecord(dishes, { seed: 'job', ordinal }, 'arab-cuisine', used)
+          ?.dishKey,
+    );
+    expect(picked).not.toContain('dish-a');
+    expect(
+      pickDishRecord(dishes, { seed: 'job', ordinal: 2 }, 'arab-cuisine', used),
+    ).toBeNull();
+  });
+});
+
+describe('a commercial product', () => {
+  it('is a record like any dish: approved, no official list required', () => {
+    const product = record({
+      dishKey: 'indomie-chicken',
+      dishName: { ar: 'إندومي', en: 'Indomie chicken' },
+    });
+    expect(usableDishRecords([product])).toHaveLength(1);
+  });
+});
+
+describe('a dish the library already holds', () => {
+  const spare = () =>
+    record({
+      dishKey: 'roomy',
+      canonical: [...record().canonical, { ar: 'شعيرية' }],
+      distractors: [
+        ...record().distractors,
+        {
+          ar: 'زيتون',
+          sisterDish: 'جار',
+          whyWrong: 'مو فيه',
+        },
+      ],
+    });
+
+  it('comes back only when its record can change three cards (owner, Gate 1)', () => {
+    // record(): six canonical + four distractors = two spare cards.
+    expect(dishCanReturn(record())).toBe(false);
+    expect(dishCanReturn(spare())).toBe(true);
+    const used = [
+      dishEntityId('arab-cuisine', 'koshary'),
+      dishEntityId('arab-cuisine', 'roomy'),
+    ];
+    expect(
+      dishDrawOrder([record(), spare()], 'job', 'arab-cuisine', used).map(
+        (dish) => dish.dishKey,
+      ),
+    ).toEqual(['roomy']);
+  });
+
+  it('is drawn after every dish the library does not hold', () => {
+    const fresh = record({ dishKey: 'fresh' });
+    const order = dishDrawOrder([spare(), fresh], 'job', 'arab-cuisine', [
+      dishEntityId('arab-cuisine', 'roomy'),
+    ]).map((dish) => dish.dishKey);
+    expect(order).toEqual(['fresh', 'roomy']);
+  });
+});
+
+describe('the fact check against the record', () => {
+  const composed = () => composeDishItem(record(), 'job:0', 'arab-cuisine')!;
+
+  it('supports every card of a dish drawn from an approved record', () => {
+    const item = composed();
+    const result = verifyDishAgainstRecord({
+      stamp: item.stamp,
+      mechanicPayload: item.payload,
+      records: [record()],
+    })!;
+    expect(result.state).toBe('SUPPORTED');
+    expect(result.automaticAdvance).toBe(true);
+    expect(result.claims).toHaveLength(8);
+    // The approved record itself is the evidence when it has no sources.
+    expect(result.claims[0].evidence).toHaveLength(1);
+    expect(result.claims[0].evidence[0].sourceId).toBe(
+      `dataset:${dishRecordsPath('arab-cuisine')}#koshary`,
+    );
+    expect(result.claims.map((claim) => claim.reason)).toEqual(
+      expect.arrayContaining([
+        'LA_TAHRIQHA_CORRECT_CARD_IN_RECORD',
+        'LA_TAHRIQHA_DISTRACTOR_IN_RECORD',
+      ]),
+    );
+    expect(item.stamp.basis).toBe('common-knowledge');
+  });
+
+  it('cites the sources too when the record has them', () => {
+    const item = composeDishItem(sourced(), 'job:0', 'arab-cuisine')!;
+    const result = verifyDishAgainstRecord({
+      stamp: item.stamp,
+      mechanicPayload: item.payload,
+      records: [sourced()],
+    })!;
+    expect(result.state).toBe('SUPPORTED');
+    expect(result.claims[0].evidence).toHaveLength(4);
+    expect(item.stamp.basis).toBe('sourced');
+  });
+
+  it('contradicts, by name, a card whose flag the record does not bear out', () => {
+    const item = composed();
+    const flipped = {
+      ...item.payload,
+      ingredients: item.payload.ingredients.map((card) =>
+        card.correct ? card : { ...card, correct: true },
+      ),
+    };
+    const result = verifyDishAgainstRecord({
+      stamp: item.stamp,
+      mechanicPayload: flipped,
+      records: [record()],
+    })!;
+    expect(result.state).toBe('CONTRADICTED');
+    expect(result.claims.map((claim) => claim.reason)).toEqual(
+      expect.arrayContaining([
+        'LA_TAHRIQHA_CORRECT_CARD_NOT_IN_RECORD',
+        'LA_TAHRIQHA_PAYLOAD_INVALID',
+      ]),
+    );
+  });
+
+  it('contradicts a card that became a "sometimes added" one', () => {
+    const item = composed();
+    const edited = {
+      ...item.payload,
+      ingredients: item.payload.ingredients.map((card, index) =>
+        index === 0 ? { ...card, label: { ar: 'شطة' } } : card,
+      ),
+    };
+    const result = verifyDishAgainstRecord({
+      stamp: item.stamp,
+      mechanicPayload: edited,
+      records: [record()],
+    })!;
+    expect(result.state).toBe('CONTRADICTED');
+    expect(result.claims[0].reason).toBe('LA_TAHRIQHA_CARD_IS_SOMETIMES_ADDED');
+  });
+
+  it('leaves a dish whose record is gone or no longer approved unsupported', () => {
+    const item = composed();
+    expect(
+      verifyDishAgainstRecord({
+        stamp: item.stamp,
+        mechanicPayload: item.payload,
+        records: [],
+      })!.claims[0].reason,
+    ).toBe('LA_TAHRIQHA_RECORD_MISSING');
+    const pending = verifyDishAgainstRecord({
+      stamp: item.stamp,
+      mechanicPayload: item.payload,
+      records: [record({ status: 'pending' })],
+    })!;
+    expect(pending.state).toBe('UNSUPPORTED');
+    expect(pending.claims[0].reason).toBe('LA_TAHRIQHA_RECORD_NOT_APPROVED');
+  });
+
+  it('says nothing about a candidate that is not a composed dish', () => {
+    expect(
+      verifyDishAgainstRecord({
+        stamp: null,
+        mechanicPayload: {},
+        records: [],
+      }),
+    ).toBeNull();
+  });
+});
+
+/**
+ * Data owns these files and is still writing them, so this pins only what must
+ * hold whatever they contain: every file parses, a `pending` record is never
+ * drawn, and every record the engine would draw composes into a valid item.
+ * What each record still needs is `LaTahriqhaDishService.readiness`.
+ */
+describe('the Food dish files', () => {
+  const ROOT = resolve(__dirname, '../../../../..');
+  const scopes = [
+    'saudi-gulf-dishes',
+    'restaurants-fast-food',
+    'world-dishes',
+    'sweets-coffee',
+    'arab-cuisine',
+    'snacks-baqala',
+  ];
+  const read = (scope: string) =>
+    readDishRecordFile(
+      JSON.parse(readFileSync(join(ROOT, dishRecordsPath(scope)), 'utf8')),
+    );
+
+  it.each(scopes)('%s parses, and draws only approved records', (scope) => {
+    const raw = JSON.parse(
+      readFileSync(join(ROOT, dishRecordsPath(scope)), 'utf8'),
+    ) as { scopeKey?: string; dishes?: unknown };
+    expect(raw.scopeKey).toBe(scope);
+    expect(Array.isArray(raw.dishes)).toBe(true);
+    const dishes = read(scope);
+    for (const dish of usableDishRecords(dishes)) {
+      expect(isDishApproved(dish)).toBe(true);
+      const item = composeDishItem(dish, 'check', scope);
+      expect({ dish: dish.dishKey, composes: Boolean(item) }).toEqual({
+        dish: dish.dishKey,
+        composes: true,
+      });
+    }
+    for (const dish of dishes.filter((d) => d.status === 'pending')) {
+      expect(usableDishRecords([dish])).toEqual([]);
+    }
+  });
+});

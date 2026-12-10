@@ -52,6 +52,7 @@ import {
 } from './deterministic-screen.service';
 import { EngineBudgetService } from './engine-budget.service';
 import { FactVerificationService } from './fact-verification.service';
+import { LaTahriqhaDishService } from './la-tahriqha-dish.service';
 import {
   APPROVED_PLAN_CHECKPOINT_STAGE,
   GenerationJobService,
@@ -122,7 +123,17 @@ export class ContentEngineOrchestratorService {
     private readonly oddPieceMedia?: OddPieceMediaEnrichmentService,
     @Optional()
     private readonly mediaLibrary?: MediaLibraryService,
+    @Optional()
+    private readonly dishes?: LaTahriqhaDishService,
   ) {}
+
+  /** The dish records a composed لا تحرقها item is checked against. */
+  private dishRecords(): LaTahriqhaDishService {
+    return (this.dishRecordsFallback ??=
+      this.dishes ?? new LaTahriqhaDishService(this.config));
+  }
+
+  private dishRecordsFallback?: LaTahriqhaDishService;
 
   async runNext(owner: string): Promise<{ jobId: string } | null> {
     const leased = await this.jobs.lease({ owner });
@@ -700,9 +711,12 @@ export class ContentEngineOrchestratorService {
         // An answer taken from a dataset record is checked against that record,
         // not searched for again: its two sources are the evidence. So is an
         // FC card question, against the stored card it shows.
+        // A لا تحرقها dish is checked card by card against the verified
+        // record it was drawn from (`la-tahriqha-dishes.ts`).
         const result =
           this.sourcedNumbers?.verify(row) ??
           (await this.fcCards?.verify(row)) ??
+          this.dishRecords().verify(row) ??
           (await this.facts.verify(row.factualClaims ?? [], {
             jobId: job.jobId,
             candidateId: row.candidateId ?? String(row._id),

@@ -1,0 +1,1411 @@
+{
+ "version": 1,
+ "scopeKey": "saudi-gulf-dishes",
+ "about": "لا تحرقها dish records. Rule: correct card in every one of three independent sources; distractor in none; partial = neverCard. Written by the Data role.",
+ "dishes": [
+  {
+   "dishKey": "balaleet",
+   "dishName": {
+    "ar": "بلاليط",
+    "en": "Balaleet"
+   },
+   "angle": "home-dish",
+   "sources": [
+    {
+     "id": "s1",
+     "name": "gulfspoon.com",
+     "url": "https://gulfspoon.com/recipes/emirati-balaleet/",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "id": "s2",
+     "name": "ninefoods.com.pk",
+     "url": "https://ninefoods.com.pk/arabian-foods/emirati-foods/emirati-balaleet/",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "id": "s3",
+     "name": "eeina.com",
+     "url": "https://eeina.com/en/recipes/balaleet.html",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "id": "s4",
+     "name": "forkue.com",
+     "url": "https://forkue.com/recipe/balaleet-emirati-sweet-vermicelli-and-eggs/",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "canonical": [
+    {
+     "ar": "شعيرية",
+     "sourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "سكر",
+     "sourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "هيل",
+     "sourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "زعفران",
+     "sourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "بيض",
+     "sourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "ماء ورد",
+     "sourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "دبس تمر",
+     "sisterDish": "لقيمات وعصيدة",
+     "whyWrong": "دبس التمر يخص الحلا الثاني",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "جوز هند",
+     "sisterDish": "بسبوسة",
+     "whyWrong": "مكانه الحلويات الجافة",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "نشا",
+     "sisterDish": "مهلبية",
+     "whyWrong": "للمهلبية",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "حليب",
+     "sisterDish": "رز بحليب",
+     "whyWrong": "ما يدخل في البلاليط",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "قرفة",
+     "sisterDish": "حلا الرز",
+     "whyWrong": "نكهة حلويات ثانية",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "بطاطس",
+     "sisterDish": "سمبوسة",
+     "whyWrong": "تحمّر مع البيض أحيانًا بس",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "فانيلا",
+     "sisterDish": "كيك",
+     "whyWrong": "نكهة غربية",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "لوز",
+     "sisterDish": "حلويات",
+     "whyWrong": "مكسرات",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    }
+   ],
+   "neverCard": [
+    "سمن"
+   ],
+   "confidence": "verified",
+   "verifiedBy": "Data role (scripted presence check + read)",
+   "verifiedAt": "2026-12-10",
+   "notes": ""
+  },
+  {
+   "dishKey": "chicken-kabsa",
+   "dishName": {
+    "ar": "كبسة دجاج",
+    "en": "Chicken Kabsa"
+   },
+   "angle": "spice-pot",
+   "sources": [
+    {
+     "id": "s1",
+     "name": "manusmenu.com",
+     "url": "https://www.manusmenu.com/chicken-kabsa",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "id": "s2",
+     "name": "eatingheritage.com",
+     "url": "https://www.eatingheritage.com/chicken-kabsa-recipe/",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "id": "s3",
+     "name": "notsoordinaryrecipes.com",
+     "url": "https://notsoordinaryrecipes.com/recipes/chicken-kabsa-saudi-chicken-rice/",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "id": "s4",
+     "name": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/wiki/Kabsa",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "canonical": [
+    {
+     "ar": "رز",
+     "sourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "هيل",
+     "sourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "لومي",
+     "sourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "قرفة",
+     "sourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "ورق غار",
+     "sourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "سماق",
+     "sisterDish": "فتوش وتبولة",
+     "whyWrong": "بهار شامي",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "زعتر",
+     "sisterDish": "مناقيش",
+     "whyWrong": "بهار شامي",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "شعيرية",
+     "sisterDish": "رز الشعيرية",
+     "whyWrong": "من الرز المصري والشامي",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "بطاطس",
+     "sisterDish": "ثريد",
+     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "حمص حب",
+     "sisterDish": "رز شامي",
+     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    }
+   ],
+   "neverCard": [
+    "جزر",
+    "زعفران",
+    "كزبرة",
+    "بصل",
+    "طماطم"
+   ],
+   "confidence": "verified",
+   "verifiedBy": "Data role (scripted presence check + read)",
+   "verifiedAt": "2026-12-10",
+   "notes": "Wikipedia (en) lists onions only as an optional addition and tomato only as the daqqus side sauce, so both are neverCard although the three recipes use them. «دجاج» is never a card (dish name). «قرنفل» is absent from one recipe, «زعفران» is in Wikipedia's spice list: neither is usable."
+  },
+  {
+   "dishKey": "mandi-lahm",
+   "dishName": {
+    "ar": "مندي لحم",
+    "en": "Mandi (lamb)"
+   },
+   "dishNote": {
+    "ar": "الحجازية واليمنية"
+   },
+   "canonical": [
+    {
+     "ar": "رز"
+    },
+    {
+     "ar": "هيل"
+    },
+    {
+     "ar": "قرنفل"
+    },
+    {
+     "ar": "قرفة"
+    },
+    {
+     "ar": "ورق غار"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "بطاطس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "معكرونة",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "حمص",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "بيض",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "خيار",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "طماطم",
+    "بصل",
+    "لومي",
+    "زبيب",
+    "دقوس"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الهيل والقرنفل: يتجادلون هل مندي «ببهارات» فقط"
+  },
+  {
+   "dishKey": "jareesh",
+   "dishName": {
+    "ar": "جريش",
+    "en": "Jareesh"
+   },
+   "dishNote": {
+    "ar": "السعودية"
+   },
+   "canonical": [
+    {
+     "ar": "قمح"
+    },
+    {
+     "ar": "لبن"
+    },
+    {
+     "ar": "بصل"
+    },
+    {
+     "ar": "سمن"
+    },
+    {
+     "ar": "لحم"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "رز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "عدس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "حمص",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "طماطم",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "فاصوليا",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "دجاج",
+    "كمون",
+    "هيل"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ لحم أو دجاج"
+  },
+  {
+   "dishKey": "marqooq",
+   "dishName": {
+    "ar": "مرقوق",
+    "en": "Marqooq"
+   },
+   "dishNote": {
+    "ar": "نجد"
+   },
+   "canonical": [
+    {
+     "ar": "لحم"
+    },
+    {
+     "ar": "كوسا"
+    },
+    {
+     "ar": "جزر"
+    },
+    {
+     "ar": "طماطم"
+    },
+    {
+     "ar": "بصل"
+    },
+    {
+     "ar": "دقيق"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "رز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "عدس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "حليب",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "تمر",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "فاصوليا",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "باذنجان",
+    "بطاطس",
+    "ثوم",
+    "كزبرة"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ خضار المرقوق تختلف من بيت لبيت"
+  },
+  {
+   "dishKey": "mataziz",
+   "dishName": {
+    "ar": "مطازيز",
+    "en": "Mataziz"
+   },
+   "dishNote": {
+    "ar": "القصيم"
+   },
+   "canonical": [
+    {
+     "ar": "دقيق"
+    },
+    {
+     "ar": "لحم"
+    },
+    {
+     "ar": "بصل"
+    },
+    {
+     "ar": "طماطم"
+    },
+    {
+     "ar": "جزر"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "رز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "قمح",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "لبن",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "حمص",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "عدس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "كوسا",
+    "بطاطس",
+    "ثوم"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ قريب من المرقوق والخضار تختلف"
+  },
+  {
+   "dishKey": "harees",
+   "dishName": {
+    "ar": "هريس",
+    "en": "Harees"
+   },
+   "dishNote": {
+    "ar": "السعودية"
+   },
+   "canonical": [
+    {
+     "ar": "قمح"
+    },
+    {
+     "ar": "لحم"
+    },
+    {
+     "ar": "سمن"
+    },
+    {
+     "ar": "بصل"
+    },
+    {
+     "ar": "هيل"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "رز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "عدس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "طماطم",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "شعيرية",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "حمص",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "دجاج",
+    "قرفة",
+    "بهارات"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ لحم أو دجاج، والتتبيلة تختلف"
+  },
+  {
+   "dishKey": "luqaimat",
+   "dishName": {
+    "ar": "لقيمات",
+    "en": "Luqaimat"
+   },
+   "dishNote": {
+    "ar": "الخليجية"
+   },
+   "canonical": [
+    {
+     "ar": "دقيق"
+    },
+    {
+     "ar": "خميرة"
+    },
+    {
+     "ar": "زيت"
+    },
+    {
+     "ar": "دبس"
+    },
+    {
+     "ar": "هيل"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "لبن",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "جبن",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "فلفل",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "بطاطس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "خل",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "عسل",
+    "سكر",
+    "قطر",
+    "زعفران",
+    "سمسم"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ دبس أو عسل أو قطر"
+  },
+  {
+   "dishKey": "mutabbaq",
+   "dishName": {
+    "ar": "مطبق",
+    "en": "Mutabbaq"
+   },
+   "dishNote": {
+    "ar": "السعودي المالح"
+   },
+   "canonical": [
+    {
+     "ar": "عجين"
+    },
+    {
+     "ar": "بيض"
+    },
+    {
+     "ar": "لحم"
+    },
+    {
+     "ar": "بصل"
+    },
+    {
+     "ar": "كراث"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "رز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "تمر",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "عدس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "لبن",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "حمص",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "جبن",
+    "فلفل",
+    "طماطم",
+    "موز"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ حشوات كثيرة"
+  },
+  {
+   "dishKey": "saleeg",
+   "dishName": {
+    "ar": "سليق",
+    "en": "Saleeg"
+   },
+   "dishNote": {
+    "ar": "الحجازي"
+   },
+   "canonical": [
+    {
+     "ar": "رز"
+    },
+    {
+     "ar": "حليب"
+    },
+    {
+     "ar": "دجاج"
+    },
+    {
+     "ar": "مرق"
+    },
+    {
+     "ar": "سمن"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "لومي",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "زبيب",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "عدس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "حمص",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "فلفل",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "طماطم",
+    "دقوس",
+    "بهارات",
+    "زبدة"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ سمن أو زبدة"
+  },
+  {
+   "dishKey": "masoub",
+   "dishName": {
+    "ar": "معصوب",
+    "en": "Masoub"
+   },
+   "dishNote": {
+    "ar": "جازان"
+   },
+   "canonical": [
+    {
+     "ar": "خبز"
+    },
+    {
+     "ar": "موز"
+    },
+    {
+     "ar": "سمن"
+    },
+    {
+     "ar": "عسل"
+    },
+    {
+     "ar": "قشطة"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "لحم",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "رز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "بيض",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "بصل",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "طماطم",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "حليب",
+    "قرفة",
+    "سكر",
+    "زبدة"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ القشطة والعسل يختلفون عليها"
+  },
+  {
+   "dishKey": "thareed",
+   "dishName": {
+    "ar": "ثريد",
+    "en": "Thareed"
+   },
+   "dishNote": {
+    "ar": "السعودية"
+   },
+   "canonical": [
+    {
+     "ar": "خبز"
+    },
+    {
+     "ar": "لحم"
+    },
+    {
+     "ar": "مرق"
+    },
+    {
+     "ar": "كوسا"
+    },
+    {
+     "ar": "بصل"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "رز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "عدس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "حمص",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "شعيرية",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "جبن",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "طماطم",
+    "جزر",
+    "بطاطس",
+    "ثوم"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الخضار تختلف"
+  },
+  {
+   "dishKey": "samboosa",
+   "dishName": {
+    "ar": "سمبوسة",
+    "en": "Samboosa"
+   },
+   "dishNote": {
+    "ar": "السعودية"
+   },
+   "canonical": [
+    {
+     "ar": "عجين"
+    },
+    {
+     "ar": "لحم"
+    },
+    {
+     "ar": "بصل"
+    },
+    {
+     "ar": "كراث"
+    },
+    {
+     "ar": "فلفل"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "عدس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "حمص",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "تمر",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "شوكولاتة",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "رز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "جبن",
+    "بطاطس",
+    "ثوم",
+    "بهارات"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الحشوة مختلفة (لحم/جبن/خضار)"
+  },
+  {
+   "dishKey": "saudi-coffee",
+   "dishName": {
+    "ar": "قهوة سعودية",
+    "en": "Saudi coffee"
+   },
+   "canonical": [
+    {
+     "ar": "بن"
+    },
+    {
+     "ar": "هيل"
+    },
+    {
+     "ar": "زعفران"
+    },
+    {
+     "ar": "قرنفل"
+    },
+    {
+     "ar": "زنجبيل"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "حليب",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "كاكاو",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "فانيلا",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "كراميل",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "شوكولاتة",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "سكر",
+    "قرفة",
+    "ورد"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الزنجبيل والقرنفل يختلفون عليها"
+  },
+  {
+   "dishKey": "kleija",
+   "dishName": {
+    "ar": "كليجا",
+    "en": "Kleija"
+   },
+   "dishNote": {
+    "ar": "القصيم"
+   },
+   "canonical": [
+    {
+     "ar": "دقيق"
+    },
+    {
+     "ar": "تمر"
+    },
+    {
+     "ar": "سمن"
+    },
+    {
+     "ar": "هيل"
+    },
+    {
+     "ar": "قرفة"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "جبن",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "لبن",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "لحم",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "شوكولاتة",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "رز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "سكر",
+    "سمسم",
+    "زعفران"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الحشوة والتوابل تختلف"
+  },
+  {
+   "dishKey": "areeka",
+   "dishName": {
+    "ar": "عريكة",
+    "en": "Areeka"
+   },
+   "dishNote": {
+    "ar": "الجنوبية"
+   },
+   "canonical": [
+    {
+     "ar": "خبز"
+    },
+    {
+     "ar": "تمر"
+    },
+    {
+     "ar": "سمن"
+    },
+    {
+     "ar": "عسل"
+    },
+    {
+     "ar": "قشطة"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "لحم",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "رز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "بصل",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "طماطم",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "فلفل",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "حليب",
+    "موز",
+    "بيض"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الإضافات تختلف بين الجنوب والوسط"
+  },
+  {
+   "dishKey": "bukhari-rice",
+   "dishName": {
+    "ar": "رز بخاري",
+    "en": "Bukhari rice"
+   },
+   "canonical": [
+    {
+     "ar": "لحم"
+    },
+    {
+     "ar": "جزر"
+    },
+    {
+     "ar": "زبيب"
+    },
+    {
+     "ar": "بصل"
+    },
+    {
+     "ar": "قرفة"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "حمص",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "بطاطس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "فول",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "زيتون",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "خيار",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "دجاج",
+    "لوز",
+    "طماطم",
+    "ثوم"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ لحم أو دجاج"
+  },
+  {
+   "dishKey": "makbous-rubyan",
+   "dishName": {
+    "ar": "مكبوس ربيان",
+    "en": "Shrimp machboos"
+   },
+   "dishNote": {
+    "ar": "الخليجي"
+   },
+   "canonical": [
+    {
+     "ar": "رز"
+    },
+    {
+     "ar": "بصل"
+    },
+    {
+     "ar": "طماطم"
+    },
+    {
+     "ar": "لومي"
+    },
+    {
+     "ar": "هيل"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "دجاج",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "بطاطس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "حمص",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "جزر",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "عدس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "ثوم",
+    "كزبرة",
+    "قرفة"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10)"
+  },
+  {
+   "dishKey": "qursan",
+   "dishName": {
+    "ar": "قرصان",
+    "en": "Qursan"
+   },
+   "dishNote": {
+    "ar": "نجد"
+   },
+   "canonical": [
+    {
+     "ar": "خبز"
+    },
+    {
+     "ar": "لحم"
+    },
+    {
+     "ar": "مرق"
+    },
+    {
+     "ar": "كوسا"
+    },
+    {
+     "ar": "جزر"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "رز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "عدس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "حمص",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "شعيرية",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "لبن",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "بصل",
+    "طماطم",
+    "بطاطس"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الخضار تختلف"
+  }
+ ],
+ "bombOnly": [
+  {
+   "reason": "audit 2026-12-10: ghee/butter and chicken/other meat are alternatives in sources; only 3 unconditional cards (رز، حليب، مرق)",
+   "key": "saleeg"
+  }
+ ]
+}

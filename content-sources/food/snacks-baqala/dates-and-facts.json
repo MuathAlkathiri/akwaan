@@ -1,0 +1,358 @@
+{
+ "scope": "food/snacks-baqala",
+ "dataset": "dates-and-launches",
+ "generated": "2026-12-10",
+ "note": "verified = both sources confirm the year in a sentence about the item; single = one source only; unverified = could not be read. Only verified is usable. Wikipedia en and ar are two editions of one publisher.",
+ "records": [
+  {
+   "id": "kitkat",
+   "kind": "launch",
+   "claim_ar": "كيت كات (باسم Rowntree's Chocolate Crisp)",
+   "claim_en": "KitKat first made (Chocolate Crisp)",
+   "value": 1935,
+   "unit": "year",
+   "confidence": "single",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/KitKat",
+     "confirmed": true,
+     "quote": "It was launched in September 1935 in the UK as Rowntree's Chocolate Crisp and the later two-finger version was launched in 1936."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D9%83%D9%8A%D8%AA_%D9%83%D8%A7%D8%AA",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "snickers",
+   "kind": "launch",
+   "claim_ar": "سنيكرز",
+   "claim_en": "Snickers introduced",
+   "value": 1930,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Snickers",
+     "confirmed": true,
+     "quote": "Snickers was introduced by Mars in 1930 and named after the Mars family's favorite horse."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D8%B3%D9%86%D9%8A%D9%83%D8%B1%D8%B2",
+     "confirmed": true,
+     "quote": "== تاريخ ==\nفي عام 1930، قدمت مارس سنيكرز، الذي سمي على اسم الحصان المفضل لعائلة مارس."
+    }
+   ],
+   "note": "two Wikipedia language editions (en + ar): same publisher, so independence is weak",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "twix",
+   "kind": "launch",
+   "claim_ar": "تويكس",
+   "claim_en": "Twix introduced (UK)",
+   "value": 1967,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Twix",
+     "confirmed": true,
+     "quote": "== History ==\nTwix was first produced in the United Kingdom in 1967 at Mars's Slough factory."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D8%AA%D9%88%D9%8A%D9%83%D8%B3",
+     "confirmed": true,
+     "quote": "تويكس (الإنجليزية: Twix) أول أصبع بسكويت بالكراميل، تم تقديمه في بريطانيا بتاريخ 1967 تم تقديمه في الولايات المتحدة الأمريكية وكان في عام 1979 مع بسكويت مقرمش وكراميل."
+    }
+   ],
+   "note": "two Wikipedia language editions (en + ar): same publisher, so independence is weak",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "bounty",
+   "kind": "launch",
+   "claim_ar": "بونتي",
+   "claim_en": "Bounty introduced",
+   "value": 1951,
+   "unit": "year",
+   "confidence": "single",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Bounty_%28chocolate_bar%29",
+     "confirmed": true,
+     "quote": "since 1951."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "toblerone",
+   "kind": "launch",
+   "claim_ar": "توبلرون",
+   "claim_en": "Toblerone",
+   "value": 1908,
+   "unit": "year",
+   "confidence": "unverified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "vimto",
+   "kind": "launch",
+   "claim_ar": "ڤيمتو",
+   "claim_en": "Vimto created (Manchester)",
+   "value": 1908,
+   "unit": "year",
+   "confidence": "unverified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "pringles",
+   "kind": "launch",
+   "claim_ar": "برينقلز",
+   "claim_en": "Pringles introduced",
+   "value": 1968,
+   "unit": "year",
+   "confidence": "unverified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "doritos",
+   "kind": "launch",
+   "claim_ar": "دوريتوس",
+   "claim_en": "Doritos",
+   "value": 1964,
+   "unit": "year",
+   "confidence": "unverified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "cheetos",
+   "kind": "launch",
+   "claim_ar": "تشيتوس",
+   "claim_en": "Cheetos",
+   "value": 1948,
+   "unit": "year",
+   "confidence": "unverified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "oreo",
+   "kind": "launch",
+   "claim_ar": "أوريو",
+   "claim_en": "Oreo",
+   "value": 1912,
+   "unit": "year",
+   "confidence": "unverified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "nutella",
+   "kind": "launch",
+   "claim_ar": "نوتيلا",
+   "claim_en": "Nutella",
+   "value": 1964,
+   "unit": "year",
+   "confidence": "unverified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "kinder-bueno",
+   "kind": "launch",
+   "claim_ar": "كندر بوينو",
+   "claim_en": "Kinder Bueno",
+   "value": 1990,
+   "unit": "year",
+   "confidence": "unverified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "indomie",
+   "kind": "launch",
+   "claim_ar": "إندومي",
+   "claim_en": "Indomie first produced",
+   "value": 1972,
+   "unit": "year",
+   "confidence": "unverified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    },
+    {
+     "name": "ar.wiki",
+     "url": "",
+     "confirmed": false,
+     "quote": null
+    }
+   ],
+   "note": "",
+   "retrieved": "2026-12-10"
+  },
+  {
+   "id": "tang",
+   "kind": "launch",
+   "claim_ar": "تانج",
+   "claim_en": "Tang invented",
+   "value": 1957,
+   "unit": "year",
+   "confidence": "verified",
+   "sources": [
+    {
+     "name": "en.wiki",
+     "url": "https://en.wikipedia.org/wiki/Tang_%28drink_mix%29",
+     "confirmed": true,
+     "quote": "Mitchell and chemist William Bruce James in 1957, and first marketed in powdered form in 1959."
+    },
+    {
+     "name": "ar.wiki",
+     "url": "https://ar.wikipedia.org/wiki/%D8%AA%D8%A7%D9%86%D8%AC_%28%D8%B4%D8%B1%D8%A7%D8%A8%29",
+     "confirmed": true,
+     "quote": "تانج (الإنجليزية: Tang) هو شراب تجاري جاهز بطعم الفاكهة، صُنِّع من قبل المؤسسة العامة للأغذية الغذاء من قبل عالم وليام أليكس ميتشل في العام 1957، تم تسويقه لأول مرة على شكل مسحوق في عام 1959."
+    }
+   ],
+   "note": "two Wikipedia language editions (en + ar): same publisher, so independence is weak",
+   "retrieved": "2026-12-10"
+  }
+ ]
+}

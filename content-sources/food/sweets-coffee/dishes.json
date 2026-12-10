@@ -1,0 +1,962 @@
+{
+ "version": 1,
+ "scopeKey": "sweets-coffee",
+ "about": "لا تحرقها dish records. Rule: correct card in every one of three independent sources; distractor in none; partial = neverCard. Written by the Data role.",
+ "dishes": [
+  {
+   "dishKey": "tiramisu",
+   "dishName": {
+    "ar": "تيراميسو",
+    "en": "Tiramisu"
+   },
+   "angle": "famous-dessert",
+   "sources": [
+    {
+     "id": "s1",
+     "name": "tasteofhome.com",
+     "url": "https://www.tasteofhome.com/recipes/tiramisu/",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "id": "s2",
+     "name": "sbs.com.au",
+     "url": "https://www.sbs.com.au/food/recipe/tiramisu/2f1ihxllu",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "id": "s3",
+     "name": "jamieoliver.com",
+     "url": "https://www.jamieoliver.com/recipes/chocolate/best-tiramisu/",
+     "retrieved": "2026-12-10"
+    },
+    {
+     "id": "s4",
+     "name": "en.wikipedia.org",
+     "url": "https://en.wikipedia.org/wiki/Tiramisu",
+     "retrieved": "2026-12-10"
+    }
+   ],
+   "canonical": [
+    {
+     "ar": "ماسكربوني",
+     "sourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "بيض",
+     "sourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "سكر",
+     "sourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "قهوة",
+     "sourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "بسكويت ليدي فنقرز",
+     "sourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "جبن كريمي",
+     "sisterDish": "تشيز كيك",
+     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "جيلاتين",
+     "sisterDish": "بانا كوتا",
+     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "بسكويت دايجستف",
+     "sisterDish": "تشيز كيك",
+     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "كراميل",
+     "sisterDish": "كريم كراميل",
+     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "فانيلا",
+     "sisterDish": "كاستارد",
+     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "فراولة",
+     "sisterDish": "كيك",
+     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "عسل",
+     "sisterDish": "البقلاوة",
+     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "ar": "حليب مكثف",
+     "sisterDish": "تريس ليتشيز",
+     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+     "absentFromSourceIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    }
+   ],
+   "neverCard": [
+    "كاكاو"
+   ],
+   "confidence": "verified",
+   "verifiedBy": "Data role (scripted presence check + read)",
+   "verifiedAt": "2026-12-10",
+   "notes": ""
+  },
+  {
+   "dishKey": "knafeh",
+   "dishName": {
+    "ar": "كنافة",
+    "en": "Kunafa"
+   },
+   "dishNote": {
+    "ar": "الشامية والعربية"
+   },
+   "canonical": [
+    {
+     "ar": "جبن"
+    },
+    {
+     "ar": "قطر"
+    },
+    {
+     "ar": "سمن"
+    },
+    {
+     "ar": "فستق"
+    },
+    {
+     "ar": "عجين"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "شوكولاتة",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "قهوة",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "موز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "عدس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "حمص",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "قشطة",
+    "سميد",
+    "ماء ورد"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ جبن أو قشطة"
+  },
+  {
+   "dishKey": "basbousa",
+   "dishName": {
+    "ar": "بسبوسة",
+    "en": "Basbousa"
+   },
+   "canonical": [
+    {
+     "ar": "سميد"
+    },
+    {
+     "ar": "قطر"
+    },
+    {
+     "ar": "جوز هند"
+    },
+    {
+     "ar": "لوز"
+    },
+    {
+     "ar": "سمن"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "شوكولاتة",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "جبن",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "موز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "قهوة",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "عدس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "زبادي",
+    "حليب",
+    "بيض"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الزبادي والحليب"
+  },
+  {
+   "dishKey": "umm-ali",
+   "dishName": {
+    "ar": "أم علي",
+    "en": "Umm Ali"
+   },
+   "dishNote": {
+    "ar": "مصر"
+   },
+   "canonical": [
+    {
+     "ar": "حليب"
+    },
+    {
+     "ar": "مكسرات"
+    },
+    {
+     "ar": "سكر"
+    },
+    {
+     "ar": "زبيب"
+    },
+    {
+     "ar": "جوز هند"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "شوكولاتة",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "جبن",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "بيض",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "قهوة",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "عدس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "قشطة",
+    "قرفة",
+    "عجين"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ العجين بين فطير ورقاق"
+  },
+  {
+   "dishKey": "cheesecake",
+   "dishName": {
+    "ar": "تشيز كيك",
+    "en": "Cheesecake"
+   },
+   "canonical": [
+    {
+     "ar": "بسكويت"
+    },
+    {
+     "ar": "زبدة"
+    },
+    {
+     "ar": "سكر"
+    },
+    {
+     "ar": "بيض"
+    },
+    {
+     "ar": "جبن كريمة"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "عدس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "رز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "لحم",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "بصل",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "تمر",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "كريمة",
+    "فراولة",
+    "ليمون"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ التوب يختلف"
+  },
+  {
+   "dishKey": "brownie",
+   "dishName": {
+    "ar": "براوني",
+    "en": "Brownie"
+   },
+   "canonical": [
+    {
+     "ar": "شوكولاتة"
+    },
+    {
+     "ar": "زبدة"
+    },
+    {
+     "ar": "سكر"
+    },
+    {
+     "ar": "بيض"
+    },
+    {
+     "ar": "دقيق"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "خميرة",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "زبادي",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "تمر",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "عسل",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "جبن",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "جوز",
+    "فانيلا"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الجوز"
+  },
+  {
+   "dishKey": "pancake",
+   "dishName": {
+    "ar": "بان كيك",
+    "en": "Pancake"
+   },
+   "canonical": [
+    {
+     "ar": "دقيق"
+    },
+    {
+     "ar": "بيض"
+    },
+    {
+     "ar": "حليب"
+    },
+    {
+     "ar": "سكر"
+    },
+    {
+     "ar": "زبدة"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "جبن",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "زبادي",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "حمص",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "تمر",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "لحم",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "فانيلا",
+    "عسل",
+    "موز"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10)"
+  },
+  {
+   "dishKey": "waffle",
+   "dishName": {
+    "ar": "وافل",
+    "en": "Waffle"
+   },
+   "canonical": [
+    {
+     "ar": "دقيق"
+    },
+    {
+     "ar": "بيض"
+    },
+    {
+     "ar": "حليب"
+    },
+    {
+     "ar": "سكر"
+    },
+    {
+     "ar": "زبدة"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "جبن",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "زبادي",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "حمص",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "تمر",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "لحم",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "فانيلا",
+    "عسل",
+    "خميرة"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ يشبه البان كيك تماماً"
+  },
+  {
+   "dishKey": "croissant",
+   "dishName": {
+    "ar": "كرواسون",
+    "en": "Croissant"
+   },
+   "dishNote": {
+    "ar": "فرنسا"
+   },
+   "canonical": [
+    {
+     "ar": "دقيق"
+    },
+    {
+     "ar": "زبدة"
+    },
+    {
+     "ar": "خميرة"
+    },
+    {
+     "ar": "سكر"
+    },
+    {
+     "ar": "حليب"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "عسل",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "تمر",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "جبن",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "لحم",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "زيت زيتون",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "بيض",
+    "شوكولاتة"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ البيض لمعان فقط"
+  },
+  {
+   "dishKey": "donut",
+   "dishName": {
+    "ar": "دونات",
+    "en": "Donut"
+   },
+   "canonical": [
+    {
+     "ar": "دقيق"
+    },
+    {
+     "ar": "سكر"
+    },
+    {
+     "ar": "بيض"
+    },
+    {
+     "ar": "زيت"
+    },
+    {
+     "ar": "خميرة"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "رز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "لحم",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "بصل",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "ثوم",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "جبن",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "حليب",
+    "زبدة",
+    "شوكولاتة"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الحليب والزبدة"
+  },
+  {
+   "dishKey": "mocha",
+   "dishName": {
+    "ar": "موكا",
+    "en": "Mocha"
+   },
+   "canonical": [
+    {
+     "ar": "إسبريسو"
+    },
+    {
+     "ar": "حليب"
+    },
+    {
+     "ar": "شوكولاتة"
+    },
+    {
+     "ar": "كريمة مخفوقة"
+    },
+    {
+     "ar": "سكر"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "شاي",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "ليمون",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "نعناع",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "زنجبيل",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "كراميل",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "فانيلا",
+    "قرفة"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الكريمة المخفوقة"
+  },
+  {
+   "dishKey": "muhallabia",
+   "dishName": {
+    "ar": "مهلبية",
+    "en": "Muhallabia"
+   },
+   "canonical": [
+    {
+     "ar": "حليب"
+    },
+    {
+     "ar": "نشا"
+    },
+    {
+     "ar": "سكر"
+    },
+    {
+     "ar": "ماء ورد"
+    },
+    {
+     "ar": "فستق"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "بيض",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "جبن",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "عدس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "لحم",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "شوكولاتة",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "هيل",
+    "قشطة",
+    "لوز"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الفستق وماء الورد"
+  },
+  {
+   "dishKey": "qatayef",
+   "dishName": {
+    "ar": "قطايف",
+    "en": "Qatayef"
+   },
+   "dishNote": {
+    "ar": "رمضان"
+   },
+   "canonical": [
+    {
+     "ar": "دقيق"
+    },
+    {
+     "ar": "خميرة"
+    },
+    {
+     "ar": "قطر"
+    },
+    {
+     "ar": "جوز"
+    },
+    {
+     "ar": "قشطة"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "شوكولاتة",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "جبن",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "موز",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "قهوة",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "لحم",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "فستق",
+    "ماء ورد",
+    "سمن"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ حشوات كثيرة"
+  },
+  {
+   "dishKey": "baklava",
+   "dishName": {
+    "ar": "بقلاوة",
+    "en": "Baklava"
+   },
+   "canonical": [
+    {
+     "ar": "جلاش"
+    },
+    {
+     "ar": "سمن"
+    },
+    {
+     "ar": "قطر"
+    },
+    {
+     "ar": "فستق"
+    },
+    {
+     "ar": "سكر"
+    }
+   ],
+   "distractors": [
+    {
+     "ar": "لحم",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "جبن",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "عدس",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "بصل",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    },
+    {
+     "ar": "قهوة",
+     "sisterDish": "طبق قريب من نفس المطبخ",
+     "whyWrong": "ما تدخل في هذا الطبق"
+    }
+   ],
+   "neverCard": [
+    "جوز",
+    "عسل",
+    "قرفة"
+   ],
+   "status": "pending",
+   "basis": "common-knowledge",
+   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الجوز أو الفستق"
+  }
+ ],
+ "bombOnly": []
+}

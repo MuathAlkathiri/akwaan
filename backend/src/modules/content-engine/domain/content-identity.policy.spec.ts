@@ -718,6 +718,48 @@ describe('ContentIdentityPolicy (Slice 2B Hardening)', () => {
     );
     expect(compDish.result).toBe('DUPLICATE');
 
+    // 13b'. La Tahriqha (owner, Gate 1, 2026-12-10): the same dish is a new
+    // question only when three or more of its eight cards differ; a
+    // different dish is always a different question.
+    const plate = (dish: string, cards: string[]): RawContentItemInput => ({
+      prompt: 'وش مكوّنات هذا الطبق؟',
+      answerPayload: { mode: ChallengeAnswerMode.LA_TAHRIQHA },
+      mechanicPayload: {
+        dishName: { ar: dish },
+        ingredients: cards.map((label, index) => ({
+          label: { ar: label },
+          correct: index < 5,
+        })),
+      },
+      scopeKey: 'arab-cuisine',
+    });
+    const base = ['رز', 'عدس', 'معكرونة', 'حمص حب', 'صلصة طماطم', 'لحم مفروم', 'فول', 'برغل'];
+    const compare = (a: RawContentItemInput, b: RawContentItemInput) =>
+      compareContentIdentities(
+        extractContentIdentity(a),
+        extractContentIdentity(b),
+      );
+    const twoChanged = [...base.slice(0, 6), 'جبن', 'بيض'];
+    const threeChanged = [...base.slice(0, 5), 'جبن', 'بيض', 'زيتون'];
+    expect(compare(plate('كشري', base), plate('كشري', twoChanged))).toEqual(
+      expect.objectContaining({
+        result: 'DUPLICATE',
+        reasonCode: 'SAME_DISH_FEW_CARDS_CHANGED',
+      }),
+    );
+    expect(compare(plate('كشري', base), plate('الكشري', base)).result).toBe(
+      'DUPLICATE',
+    );
+    expect(compare(plate('كشري', base), plate('كشري', threeChanged))).toEqual(
+      expect.objectContaining({
+        result: 'DISTINCT',
+        reasonCode: 'DISTINCT_DISH_CARD_SET',
+      }),
+    );
+    expect(compare(plate('كشري', base), plate('مجدرة', base)).result).toBe(
+      'DISTINCT',
+    );
+
     // 13c. Odd piece different vehicle -> DISTINCT
     const oddA: RawContentItemInput = {
       prompt: 'القطعة الدخيلة',

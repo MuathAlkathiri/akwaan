@@ -217,7 +217,17 @@ export class CandidateMediaEnrichmentService {
       const slot = plan[index];
       // Only a slot that is still waiting. One that holds an asset, a decision
       // or an acknowledgment belongs to whoever put it there.
-      if (!slot || slot.status !== 'planned' || slot.asset?.url) continue;
+      // An optional picture is planned as `skipped` (nothing waits for it),
+      // but one the candidate asked for by name is still worth finding: the
+      // لا تحرقها dish picture shown at the reveal.
+      const wanted =
+        slot?.status === 'planned' ||
+        (slot?.status === 'skipped' &&
+          !requirement.required &&
+          requirement.mediaType === 'image' &&
+          requirement.acquisition.includes('retrieve') &&
+          mediaIntentOf(input.authoring, requirement.slotKey) !== null);
+      if (!slot || !wanted || slot.asset?.url) continue;
       if (requirement.mediaType === 'audio') {
         const offered = await this.offerAudio(
           input,
