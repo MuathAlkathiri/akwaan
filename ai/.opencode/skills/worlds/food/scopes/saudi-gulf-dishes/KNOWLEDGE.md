@@ -132,7 +132,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
     {
       "familyKey": "food-per-capita",
       "name": "نصيب الفرد",
-      "description": "كم كيلو من صنف (دجاج، غنم، بقر، سمك) نصيب الفرد في السعودية أو دولة خليجية بالسنة. الرقم من FAOSTAT «food available for consumption» (عن طريق Our World in Data)، والسنة مكتوبة في السؤال دائمًا (D-005)، والصياغة «نصيب الفرد» مو «كم ياكل». المؤشر مشترك للعائلة: من 0 إلى 100 كيلو بخطوة 1. لا سؤال عن لحم الخنزير. ما يجتمع سؤالان منها في دفعة وحدة من خمسة.",
+      "description": "كم كيلو من صنف (دجاج، غنم، بقر، سمك، رز، تمر، قهوة، حليب، سكر…) نصيب الفرد في السعودية أو دولة خليجية بالسنة. الرقم من FAOSTAT «food available for consumption» (اللحوم والسمك مؤكدة من Our World in Data أيضًا؛ الباقي من FAOSTAT وحده، ومصدر واحد معتبر يكفي في الأكل)، والسنة مكتوبة في السؤال دائمًا (D-005)، وآخر سنة في الملف فقط، والأصناف اللي أقل من 5 كيلو ما تدخل، والصياغة «نصيب الفرد» مو «كم ياكل». المؤشر يبنيه المحرك حول الرقم بخطوة 1 (كيلو)، والرقم ما يجي في النص. لا سؤال عن لحم الخنزير. ما يجتمع سؤالان منها في دفعة وحدة من خمسة.",
       "playerSolve": "قدّر الكيلوات بمرساة («تقريبًا كيلو في الأسبوع؟») وتجادلوا.",
       "modality": "numeric-estimation",
       "evidenceType": "none",
@@ -147,8 +147,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "closest"
       ],
-      "status": "paused",
-      "pausedReason": "يتركّب من سجل أرقام (content-sources/food/saudi-gulf-dishes/numbers-per-capita.json) عن طريق sourced-numbers.ts، مثل أرقام GTA وماينكرافت. ينقصه: السجل من Data (موثّق، بسنته وتقريبه)، ومدخل SourcedNumberFamily للسكوب بمقياس per_capita_kg في المحرك. الملف موجود من Data بشكل rows، وsourced-numbers.ts يقرأ records بشكل GTA (metric/value/sources/confidence لكل سجل)، فيلزم توحيد الشكل. يُضاف المدخل لما يعلّم Data البيانات ready.",
+      "status": "active",
       "variants": [
         {
           "key": "per-capita-kg",

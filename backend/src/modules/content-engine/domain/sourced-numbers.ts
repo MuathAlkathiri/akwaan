@@ -7,6 +7,7 @@ import type {
   FactVerificationResult,
   RetrievedFactEvidence,
 } from './fact-verification.types';
+import { FOOD_SOURCED_NUMBER_FAMILIES } from './sourced-numbers-food';
 
 /**
  * Numbers the engine takes from a sourced dataset, never from a model.
@@ -17,9 +18,12 @@ import type {
  * names a dataset here, the engine picks the record and fixes the answer, and
  * the model only words the question — the pattern of the FC card questions.
  *
- * Only `confidence: "verified"` records are ever used: two independent sources
- * agree on the value (and on the store, where both name one). `single` and
- * `disputed` stay in the file for Data's next pass and never reach a player.
+ * By default only `confidence: "verified"` records are ever used: two
+ * independent sources agree on the value (and on the store, where both name
+ * one). A family may also take `single` records from one reputable publisher
+ * (`acceptsSingleSource`: the owner's rule for Food, where FAOSTAT or The
+ * Economist is the source of record). `disputed` and anything else stay in the
+ * file for Data's next pass and never reach a player.
  */
 
 export interface SourcedNumberSource {
@@ -29,7 +33,8 @@ export interface SourcedNumberSource {
 
 /** One row of a Data-owned dataset (DATA.md). */
 export interface SourcedNumberRecord {
-  game: string;
+  /** The game a video-game record is about; absent on Food records. */
+  game?: string | null;
   subject_en: string;
   subject_ar?: string | null;
   metric: string;
@@ -40,6 +45,21 @@ export interface SourcedNumberRecord {
   sources: SourcedNumberSource[];
   retrieved?: string | null;
   confidence: string;
+  /** The year a statistic is for (FAOSTAT): the question states it. */
+  year?: number | null;
+  /** The release a price is from (`YYYY-MM-DD`): the question states it. */
+  date?: string | null;
+  /** The figure before Data rounded it to `value`. */
+  value_exact?: number | null;
+  local_price?: number | null;
+  currency?: string | null;
+  usd_to_sar?: number | null;
+  /**
+   * Set by the engine (`SourcedNumberFamily.prepare`), never by Data: a
+   * number the question gives as a reference, as the Saudi Big Mac price of
+   * the same release.
+   */
+  anchor_value?: number | null;
 }
 
 /** How one metric is asked, shown and claimed. */
@@ -52,6 +72,12 @@ export interface SourcedMetricSpec {
   mustMention: (record: SourcedNumberRecord) => string[][];
   /** What the model is told the question is about. */
   brief: (record: SourcedNumberRecord) => string;
+  /** Words the question must never carry («كم ياكل» for a supply figure). */
+  mustNotMention?: (record: SourcedNumberRecord) => string[];
+  /** The claim's first sentence, when the default (game-shaped) one misreads. */
+  claim?: (record: SourcedNumberRecord) => string;
+  /** How a player reasons toward the number (`authoring.playerReasoningStrategy`). */
+  strategy?: (record: SourcedNumberRecord) => string;
 }
 
 export interface SourcedNumberFamily {
@@ -66,6 +92,19 @@ export interface SourcedNumberFamily {
   /** Template → the metrics its records may come from. */
   variants: Record<string, string[]>;
   metrics: Record<string, SourcedMetricSpec>;
+  /**
+   * Take `single` records too (one reputable publisher). Only where the owner
+   * has said one source is enough for the Scope (Food, 2026-12-10).
+   */
+  acceptsSingleSource?: boolean;
+  /**
+   * The records a question may be about, from the usable ones: a family
+   * narrows them to what a player can guess (known countries, the latest
+   * release) and may set `anchor_value`. Default: all of them.
+   */
+  prepare?: (records: readonly SourcedNumberRecord[]) => SourcedNumberRecord[];
+  /** A fixed slider step; default the roundest step the value lands on. */
+  sliderStep?: number;
 }
 
 const ONLINE = [
@@ -364,20 +403,24 @@ export const SOURCED_NUMBER_FAMILIES: readonly SourcedNumberFamily[] = [
         unit: 'mph',
         template: (r) =>
           `كم السرعة القصوى المقاسة لـ ${r.subject_en} في ${r.game} بالميل في الساعة؟`,
-        mustMention: (r) => [[r.subject_en], [r.game], ['سرعة', 'السرعة']],
+        mustMention: (r) => [
+          [r.subject_en],
+          [r.game ?? ''],
+          ['سرعة', 'السرعة'],
+        ],
         brief: (r) =>
           `the measured top speed of "${r.subject_en}" in ${r.game}, in mph`,
       },
       max_wanted_stars: {
         unit: 'نجوم',
         template: (r) => `كم أقصى عدد نجوم مطلوب في ${r.game}؟`,
-        mustMention: (r) => [[r.game], ['نجم', 'نجوم']],
+        mustMention: (r) => [[r.game ?? ''], ['نجم', 'نجوم']],
         brief: (r) => `the maximum wanted level, in stars, in ${r.game}`,
       },
       playable_protagonists: {
         unit: '',
         template: (r) => `كم عدد الأبطال اللي تلعب فيهم في قصة ${r.game}؟`,
-        mustMention: (r) => [[r.game], ['بطل', 'أبطال', 'شخصي']],
+        mustMention: (r) => [[r.game ?? ''], ['بطل', 'أبطال', 'شخصي']],
         brief: (r) =>
           `how many protagonists the player controls in the story of ${r.game}`,
       },
@@ -513,15 +556,16 @@ export const SOURCED_NUMBER_FAMILIES: readonly SourcedNumberFamily[] = [
       },
     },
   },
+  ...FOOD_SOURCED_NUMBER_FAMILIES,
 ];
 
 /** The game as a question names it: the edition is always explicit. */
-function gowGame(game: string): string {
-  return isValhalla(game) ? 'God of War Ragnarök' : game;
+function gowGame(game: string | null | undefined): string {
+  return isValhalla(game) ? 'God of War Ragnarök' : (game ?? '');
 }
 
-function isValhalla(game: string): boolean {
-  return /Valhalla/.test(game);
+function isValhalla(game: string | null | undefined): boolean {
+  return /Valhalla/.test(game ?? '');
 }
 
 /**
@@ -529,10 +573,10 @@ function isValhalla(game: string): boolean {
  * 2018 game must carry its year, Ragnarök its name, the Greek games their
  * numeral or subtitle.
  */
-function gowEdition(game: string): string[] {
-  if (/Ragnar/.test(game))
+function gowEdition(game: string | null | undefined): string[] {
+  if (/Ragnar/.test(game ?? ''))
     return ['Ragnarök', 'Ragnarok', 'راغناروك', 'راجناروك'];
-  return [game];
+  return [game ?? ''];
 }
 
 /** The collectible's name, without the dataset's own notes or region. */
@@ -558,13 +602,13 @@ function gowRegion(r: SourcedNumberRecord): string {
 }
 
 /** God of War III's 36 is the PS3 original; the remaster has 35. */
-function trophyEdition(game: string): string {
+function trophyEdition(game: string | null | undefined): string {
   if (game === 'God of War III') return ' الأصلية (لا Remastered)';
   if (game === 'God of War Ragnarök') return ' الأساسية (بدون Valhalla)';
   return '';
 }
 
-function trophyEditionMention(game: string): string[][] {
+function trophyEditionMention(game: string | null | undefined): string[][] {
   if (game === 'God of War III') return [['الاصلي', 'Remastered']];
   if (game === 'God of War Ragnarök')
     return [['Valhalla', 'فالهالا', 'الاساسي']];
@@ -594,8 +638,46 @@ export function sourcedNumberFamilyOf(
   );
 }
 
-/** The rows a question may use: verified, finite, positive, fully sourced. */
-export function usableSourcedRecords(rows: unknown): SourcedNumberRecord[] {
+export interface SourcedRecordPolicy {
+  /** `single` records with one source count too (`acceptsSingleSource`). */
+  acceptsSingleSource?: boolean;
+}
+
+/** Whether a record's confidence and sources are enough under the policy. */
+export function sourcedRecordIsBacked(
+  row: Pick<SourcedNumberRecord, 'confidence' | 'sources'>,
+  policy: SourcedRecordPolicy = {},
+): boolean {
+  if (!Array.isArray(row.sources)) return false;
+  if (row.confidence === 'verified') return row.sources.length >= 2;
+  return (
+    policy.acceptsSingleSource === true &&
+    row.confidence === 'single' &&
+    row.sources.length >= 1
+  );
+}
+
+/**
+ * The policy of a dataset: single-source records count when a family that
+ * reads it accepts them. Families on one dataset share one Scope's rule.
+ */
+export function sourcedDatasetPolicy(datasetPath: string): SourcedRecordPolicy {
+  return {
+    acceptsSingleSource: SOURCED_NUMBER_FAMILIES.some(
+      (family) =>
+        family.datasetPath === datasetPath && family.acceptsSingleSource,
+    ),
+  };
+}
+
+/**
+ * The rows a question may use: backed (verified, or single where the policy
+ * allows), finite, positive, whole, sourced.
+ */
+export function usableSourcedRecords(
+  rows: unknown,
+  policy: SourcedRecordPolicy = {},
+): SourcedNumberRecord[] {
   const list = Array.isArray(rows)
     ? rows
     : Array.isArray((rows as { records?: unknown })?.records)
@@ -604,18 +686,27 @@ export function usableSourcedRecords(rows: unknown): SourcedNumberRecord[] {
   return (list as SourcedNumberRecord[]).filter(
     (row) =>
       row &&
-      row.confidence === 'verified' &&
+      sourcedRecordIsBacked(row, policy) &&
       typeof row.subject_en === 'string' &&
       row.subject_en.trim() !== '' &&
-      typeof row.game === 'string' &&
+      (row.game === undefined ||
+        row.game === null ||
+        typeof row.game === 'string') &&
       typeof row.metric === 'string' &&
       typeof row.value === 'number' &&
       Number.isFinite(row.value) &&
       Number.isInteger(row.value) &&
-      row.value > 0 &&
-      Array.isArray(row.sources) &&
-      row.sources.length >= 2,
+      row.value > 0,
   );
+}
+
+/** The year or release a record is for, as a stamp carries it. */
+export function sourcedRecordPeriod(
+  record: Pick<SourcedNumberRecord, 'year' | 'date'>,
+): string | undefined {
+  if (typeof record.year === 'number') return String(record.year);
+  if (typeof record.date === 'string' && record.date) return record.date;
+  return undefined;
 }
 
 /**
@@ -623,10 +714,11 @@ export function usableSourcedRecords(rows: unknown): SourcedNumberRecord[] {
  * the overlap check recognises it in any later batch.
  */
 export function sourcedNumberEntityId(
-  family: Pick<SourcedNumberFamily, 'scopeKey'>,
+  family: Pick<SourcedNumberFamily, 'scopeKey' | 'familyKey'>,
   record: Pick<SourcedNumberRecord, 'game' | 'metric' | 'subject_en'>,
 ): string {
-  return `${SOURCED_NUMBER_ENTITY_PREFIX}${family.scopeKey}:${sourcedSlug(record.game)}:${record.metric}:${sourcedSlug(record.subject_en)}`;
+  // A record with no game (Food) is grouped under its family instead.
+  return `${SOURCED_NUMBER_ENTITY_PREFIX}${family.scopeKey}:${sourcedSlug(record.game ?? family.familyKey)}:${record.metric}:${sourcedSlug(record.subject_en)}`;
 }
 
 export interface SourcedSlider {
@@ -644,8 +736,16 @@ export interface SourcedNumberPlan {
   unit: string;
   templatePrompt: string;
   mustMention: string[][];
+  /** Words that send the model's wording back to the template. */
+  mustNotMention?: string[];
   brief: string;
   datasetPath: string;
+  /** The claim's first sentence (`SourcedMetricSpec.claim`). */
+  claimLead?: string;
+  /** How a player reasons toward the number. */
+  strategy?: string;
+  /** The record's year or release (`sourcedRecordPeriod`). */
+  period?: string;
 }
 
 const hash = (value: string): number =>
@@ -670,9 +770,14 @@ const ROUND = [
 export function sourcedNumberSlider(
   value: number,
   seed: string,
+  fixedStep?: number,
 ): SourcedSlider {
+  // A fixed step (Food: 1) where the roundest one would leave three
+  // positions: 20 riyals would otherwise move in tens.
   const step =
-    ROUND.filter((r) => r <= 1_000).find((r) => value % r === 0) ?? 1;
+    fixedStep && fixedStep > 0 && value % fixedStep === 0
+      ? fixedStep
+      : (ROUND.filter((r) => r <= 1_000).find((r) => value % r === 0) ?? 1);
   const grid = Math.max(step, ROUND.find((r) => r <= value / 4) ?? 1);
   const width =
     Math.ceil((value * (1.6 + unit(`${seed}:width`) * 1.2)) / grid) * grid;
@@ -710,7 +815,10 @@ export function planSourcedNumberItem(input: {
       ? input.variantKey
       : family.defaultVariant;
   const metrics = family.variants[variantKey] ?? [];
-  const pool = input.records
+  const candidates = family.prepare
+    ? family.prepare(input.records)
+    : input.records;
+  const pool = candidates
     .filter(
       (record) =>
         metrics.includes(record.metric) && family.metrics[record.metric],
@@ -733,12 +841,20 @@ export function planSourcedNumberItem(input: {
     variantKey,
     record,
     entityId,
-    slider: sourcedNumberSlider(record.value, input.seed),
+    slider: sourcedNumberSlider(record.value, input.seed, family.sliderStep),
     unit: spec.unit,
     templatePrompt: spec.template(record),
     mustMention: spec.mustMention(record),
+    ...(spec.mustNotMention
+      ? { mustNotMention: spec.mustNotMention(record) }
+      : {}),
     brief: spec.brief(record),
     datasetPath: family.datasetPath,
+    ...(spec.claim ? { claimLead: spec.claim(record) } : {}),
+    ...(spec.strategy ? { strategy: spec.strategy(record) } : {}),
+    ...(sourcedRecordPeriod(record)
+      ? { period: sourcedRecordPeriod(record) }
+      : {}),
   };
 }
 
@@ -746,7 +862,7 @@ export function planSourcedNumberItem(input: {
 export function sourcedNumberBrief(plan: SourcedNumberPlan): string {
   return [
     `ENGINE-FIXED ITEM from a sourced dataset. The question is about ${plan.brief}.`,
-    'Write ONLY the Arabic prompt (and a one-line concept). Do not state, hint at or round any number; do not invent a price, speed or count from memory.',
+    'Write ONLY the Arabic prompt (and a one-line concept). Do not state, hint at or round the answer; write no other number than one this brief tells the prompt to state (a year, a release, a reference price), in Western digits; do not invent a price, speed or count from memory.',
     'Whatever you return for correctValue, the slider, the unit or the reasoning is discarded: the engine sets the answer and the slider from the dataset.',
   ].join(' ');
 }
@@ -756,7 +872,9 @@ const fold = (value: string) =>
     .toLowerCase()
     .replace(/[إأآ]/g, 'ا')
     .replace(/ى/g, 'ي')
-    .replace(/ة/g, 'ه');
+    .replace(/ة/g, 'ه')
+    // Harakat and tatweel: «عُمان» is «عمان».
+    .replace(/[\u064B-\u0652\u0640]/g, '');
 
 /**
  * The model's wording, kept only when it names what the answer depends on and
@@ -781,66 +899,92 @@ export function settleSourcedNumberPrompt(
     if (!options.some((option) => option && folded.includes(fold(option))))
       return fallback(`PROMPT_MISSING:${options[0]}`);
   }
-  // Names may carry digits («9F», «PCJ 600»); nothing else may.
+  for (const word of plan.mustNotMention ?? [])
+    if (word && folded.includes(fold(word)))
+      return fallback(`PROMPT_FORBIDDEN:${word}`);
+  // Names may carry digits («9F», «PCJ 600»), and so may the numbers the
+  // question must state (a year, a release, a reference price); nothing else
+  // may.
+  const required = plan.mustMention
+    .flat()
+    .filter((option) => /[0-9]/.test(option))
+    .sort((a, b) => b.length - a.length);
   let rest = prompt;
   for (const name of [
     plan.record.subject_en,
     plan.record.store ?? '',
-    plan.record.game,
+    plan.record.game ?? '',
+    ...required,
   ])
     if (name) rest = rest.split(name).join(' ');
   if (/[0-9٠-٩]/.test(rest)) return fallback('PROMPT_STATES_A_NUMBER');
   return { prompt, source: 'model' };
 }
 
-/** The claim the fact check and the reviewer read, with both sources. */
+/** What a record is about besides its subject: its game, else its period. */
+export function sourcedRecordContext(
+  record: Pick<SourcedNumberRecord, 'game' | 'year' | 'date'>,
+): string {
+  return record.game ?? sourcedRecordPeriod(record) ?? '';
+}
+
+/** The claim the fact check and the reviewer read, with its sources. */
 export function sourcedNumberClaim(plan: SourcedNumberPlan): string {
   const r = plan.record;
-  return `${r.subject_en} — ${r.metric} in ${r.game}${r.store ? ` (${r.store})` : ''}: ${r.value}${plan.unit ? ` ${plan.unit}` : ''}. Sources: ${r.sources.map((s) => `${s.name} ${s.url}`).join('; ')}${r.retrieved ? ` (retrieved ${r.retrieved})` : ''}.`;
+  const lead =
+    plan.claimLead ??
+    `${r.subject_en} — ${r.metric}${r.game ? ` in ${r.game}` : ''}${r.store ? ` (${r.store})` : ''}: ${r.value}${plan.unit ? ` ${plan.unit}` : ''}.`;
+  return `${lead} Sources: ${r.sources.map((s) => `${s.name} ${s.url}`).join('; ')}${r.retrieved ? ` (retrieved ${r.retrieved})` : ''}.`;
 }
 
 /** What a generated item records about its record (`authoring.sourcedNumber`). */
 export interface SourcedNumberStamp {
   dataset?: string;
-  game?: string;
+  game?: string | null;
   subject?: string;
   metric?: string;
   value?: number;
   store?: string;
+  /** The record's year or release, where it has one (Food). */
+  period?: string;
 }
 
 /**
  * The fact check for an item whose answer came from a dataset: the record
  * itself is the evidence. SUPPORTED only when the record is still in the
- * dataset as verified, with two sources, and the item's answer is the
- * record's value; an answer that differs from it is CONTRADICTED by it.
- * `null` when the item names no record this dataset holds — the ordinary
- * retrieval then decides.
+ * dataset as verified with two sources (or, under a single-source policy,
+ * as `single` with one), and the item's answer is the record's value; an
+ * answer that differs from it is CONTRADICTED by it. `null` when the item
+ * names no record this dataset holds — the ordinary retrieval then decides.
  */
 export function verifySourcedNumber(input: {
   stamp: SourcedNumberStamp | null | undefined;
   correctValue: unknown;
   claim: string;
   records: readonly SourcedNumberRecord[];
+  policy?: SourcedRecordPolicy;
 }): FactVerificationResult | null {
   const { stamp } = input;
-  if (!stamp?.subject || !stamp.metric || !stamp.game) return null;
+  if (!stamp?.subject || !stamp.metric) return null;
+  // A video-game record is named by its game; a Food record has none and is
+  // named by its year or release instead.
+  if (!stamp.game && !stamp.period) return null;
   const record = input.records.find(
     (row) =>
-      row.game === stamp.game &&
+      (row.game ?? undefined) === (stamp.game ?? undefined) &&
       row.metric === stamp.metric &&
       row.subject_en === stamp.subject &&
-      (row.store ?? undefined) === (stamp.store ?? undefined),
+      (row.store ?? undefined) === (stamp.store ?? undefined) &&
+      sourcedRecordPeriod(row) === (stamp.period ?? undefined),
   );
-  if (!record || record.confidence !== 'verified' || record.sources.length < 2)
-    return null;
+  if (!record || !sourcedRecordIsBacked(record, input.policy)) return null;
   const matches =
     stamp.value === record.value && input.correctValue === record.value;
   const evidence: RetrievedFactEvidence[] = record.sources.map((source) => ({
     sourceId: `dataset:${source.url}`,
     sourceName: source.name,
     url: source.url,
-    excerpt: `${record.subject_en} — ${record.metric} in ${record.game}${record.store ? ` (${record.store})` : ''}: ${record.value}. Verified record of ${stamp.dataset ?? 'the Scope dataset'}.`,
+    excerpt: `${record.subject_en} — ${record.metric}${record.game ? ` in ${record.game}` : ''}${record.store ? ` (${record.store})` : ''}${!record.game && sourcedRecordPeriod(record) ? ` (${sourcedRecordPeriod(record)})` : ''}: ${record.value}. ${record.confidence === 'verified' ? 'Verified' : 'Single-source'} record of ${stamp.dataset ?? 'the Scope dataset'}.`,
     retrievedAt: record.retrieved ?? '',
     relation: matches ? 'supports' : 'contradicts',
   }));

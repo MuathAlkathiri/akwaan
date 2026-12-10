@@ -111,7 +111,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
     {
       "familyKey": "big-mac-index",
       "name": "مؤشر البيق ماك",
-      "description": "سعر البيق ماك في دولة بالريال، مثبّت بتاريخ المؤشر (The Economist big-mac-data، ترخيص MIT). سعرنا مرساة في السؤال. السعر والتاريخ في السؤال دائمًا (D-005).",
+      "description": "سعر البيق ماك في دولة بالريال، مثبّت بتاريخ المؤشر (The Economist big-mac-data، ترخيص MIT). سعرنا مرساة في السؤال. السعر والتاريخ في السؤال دائمًا (D-005). آخر إصدار لكل دولة، ودول معروفة فقط (المحرك يحددها)، والدولة اللي سعرها نفس سعرنا ما تدخل لأن المرساة تكشف الجواب. مصدر واحد معتبر (The Economist) يكفي في الأكل.",
       "playerSolve": "ابدأ من سعرنا («أغلى منا أكيد، بكم؟») وقدّر.",
       "modality": "numeric-estimation",
       "evidenceType": "none",
@@ -126,8 +126,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "closest"
       ],
-      "status": "paused",
-      "pausedReason": "يتركّب من سجل أرقام (content-sources/food/restaurants-fast-food/big-mac-index.json) عن طريق sourced-numbers.ts. ينقصه: السجل من Data، ومدخل SourcedNumberFamily بمقياس local_price_sar في المحرك. الملف موجود من Data بشكل rows، وsourced-numbers.ts يقرأ records بشكل GTA، فيلزم توحيد الشكل. يُضاف المدخل لما يعلّم Data البيانات ready.",
+      "status": "active",
       "variants": [
         {
           "key": "price-in-country",

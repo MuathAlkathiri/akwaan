@@ -11,6 +11,7 @@ import {
   familyModalityOf,
   resolveMediaRequirements,
 } from '../domain/media-requirements';
+import { sourcedNumberFamilyOf } from '../domain/sourced-numbers';
 import { LaTahriqhaDishService } from './la-tahriqha-dish.service';
 import {
   AuthoringContextService,
@@ -235,6 +236,48 @@ describeIf('Food World registration', () => {
       );
       if (dish?.status === 'paused') {
         expect(dish.pausedReason).toContain(dishRecordsPath(scopeKey));
+      }
+    }
+  });
+
+  /**
+   * The two sourced «مين أقرب» families (2026-12-10): active in the catalog
+   * only because the engine draws their numbers from Data's files. Each
+   * catalog variant is a template of the registry entry, so a slot never
+   * reaches the model without a record.
+   */
+  it('opens food-per-capita and big-mac-index only where the engine sources their numbers', () => {
+    const expected: Record<string, string[]> = {
+      'saudi-gulf-dishes': ['food-per-capita'],
+      'arab-cuisine': ['food-per-capita'],
+      'world-dishes': ['food-per-capita'],
+      'restaurants-fast-food': ['big-mac-index'],
+    };
+    for (const scopeKey of foodScopes) {
+      const families = service.resolveCanonicalFamiliesForScope({
+        worldKey: 'food',
+        scopeKey,
+      }).families;
+      for (const familyKey of ['food-per-capita', 'big-mac-index']) {
+        const family = families.find((f) => f.familyKey === familyKey);
+        const sourced = sourcedNumberFamilyOf(scopeKey, familyKey, 'closest');
+        if (!(expected[scopeKey] ?? []).includes(familyKey)) {
+          expect({
+            scopeKey,
+            familyKey,
+            found: Boolean(family || sourced),
+          }).toEqual({ scopeKey, familyKey, found: false });
+          continue;
+        }
+        expect(family).toMatchObject({
+          status: 'active',
+          closestSliderMode: 'numeric-range',
+        });
+        expect(family!.pausedReason).toBeUndefined();
+        expect(sourced).toBeDefined();
+        expect(existsSync(resolve(ROOT, sourced!.datasetPath))).toBe(true);
+        for (const variant of family!.variants ?? [])
+          expect(sourced!.variants[variant.key]).toBeDefined();
       }
     }
   });
