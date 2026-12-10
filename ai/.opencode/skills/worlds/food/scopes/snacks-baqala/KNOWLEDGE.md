@@ -59,8 +59,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تنتظر دور Data: البيانات اللي تقوم عليها (قائمة العناصر وأسماؤها المقبولة) ما انعلّمت `ready` في docs/content/scopes/food/snacks-baqala/DATA.md بعد، والمحرك ما يولّد زاوية بياناتها ناقصة (خط الإنتاج، الخطوة 1).",
+      "status": "active",
       "variants": [
         {
           "key": "unwrapped",
@@ -94,8 +93,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "paused",
-      "pausedReason": "تنتظر دور Data: البيانات اللي تقوم عليها (بلد المنشأ من مصدرين) ما انعلّمت `ready` في docs/content/scopes/food/snacks-baqala/DATA.md بعد، والمحرك ما يولّد زاوية بياناتها ناقصة (خط الإنتاج، الخطوة 1).",
+      "status": "active",
       "variants": [
         {
           "key": "country-of-origin",
@@ -122,8 +120,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "paused",
-      "pausedReason": "تنتظر دور Data: البيانات اللي تقوم عليها (الشركة الصانعة من مرجعين مع التاريخ) ما انعلّمت `ready` في docs/content/scopes/food/snacks-baqala/DATA.md بعد، والمحرك ما يولّد زاوية بياناتها ناقصة (خط الإنتاج، الخطوة 1).",
+      "status": "active",
       "variants": [
         {
           "key": "maker",
@@ -156,8 +153,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "closest"
       ],
-      "status": "paused",
-      "pausedReason": "تنتظر دور Data: البيانات اللي تقوم عليها (سنوات النزول من مصدرين) ما انعلّمت `ready` في docs/content/scopes/food/snacks-baqala/DATA.md بعد، والمحرك ما يولّد زاوية بياناتها ناقصة (خط الإنتاج، الخطوة 1).",
+      "status": "active",
       "variants": [
         {
           "key": "timeline-anchors",
