@@ -62,7 +62,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Kit-Kat-Split.jpg/1280px-Kit-Kat-Split.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kit-Kat-Split.jpg",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
     },
     {
       "dishKey": "snickers",
@@ -122,7 +128,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Snickers-broken.JPG/1280px-Snickers-broken.JPG",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Snickers-broken.JPG",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
     },
     {
       "dishKey": "oreo",
@@ -183,7 +195,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Oreo-Two-Cookies.jpg/1280px-Oreo-Two-Cookies.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Oreo-Two-Cookies.jpg",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
     },
     {
       "dishKey": "kinder-bueno",
@@ -243,7 +261,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Kinder-Bueno-Split.jpg/1280px-Kinder-Bueno-Split.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kinder-Bueno-Split.jpg",
+        "licence": "Public domain",
+        "author": "Evan-Amos"
+      }
     },
     {
       "dishKey": "nutella",
@@ -303,7 +327,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Nutella_for_breakfast_-_Flickr_-_love.jsc.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Nutella_for_breakfast_-_Flickr_-_love.jsc.jpg",
+        "licence": "CC BY 2.0",
+        "author": "Janine from South Korea, United States"
+      }
     },
     {
       "dishKey": "twix",
@@ -363,7 +393,13 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Twix_opened.jpg/1280px-Twix_opened.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Twix_opened.jpg",
+        "licence": "Public domain",
+        "author": "Scott Ehardt"
+      }
     }
   ]
 }
