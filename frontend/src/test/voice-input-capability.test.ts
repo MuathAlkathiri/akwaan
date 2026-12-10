@@ -401,20 +401,21 @@ describe("listening for a whole turn", () => {
     expect(FakeRecognition.instances).toHaveLength(1);
   });
 
-  it("listens again after an answer, and after a silence", () => {
+  it("keeps listening after an answer, and listens again after a silence", () => {
     setup({ autoListen: true });
     act(() => void vi.advanceTimersByTime(RESTART));
 
     act(() => FakeRecognition.latest().emit("ميسي", true));
-    // The result settles first, and only then does the mic come back: the
-    // restart is scheduled by the state that settling produces.
-    act(() => void vi.advanceTimersByTime(AFTER_RESULT));
-    act(() => void vi.advanceTimersByTime(RESTART));
-    expect(FakeRecognition.instances).toHaveLength(2);
+    // The engine that heard the answer is still the one listening: stopping
+    // it and opening another left the phone deaf while the player repeated
+    // the name (2026-12-10 diagnosis).
+    act(() => void vi.advanceTimersByTime(AFTER_RESULT + RESTART));
+    expect(FakeRecognition.instances).toHaveLength(1);
+    expect(FakeRecognition.latest().stopped).toBe(0);
 
     act(() => FakeRecognition.latest().fail("no-speech"));
     act(() => void vi.advanceTimersByTime(RESTART));
-    expect(FakeRecognition.instances).toHaveLength(3);
+    expect(FakeRecognition.instances).toHaveLength(2);
   });
 
   it("hands an answer over at once and listens again as soon as the engine ends", () => {
@@ -435,13 +436,15 @@ describe("listening for a whole turn", () => {
     expect(FakeRecognition.instances).toHaveLength(2);
   });
 
-  it("lets go of an engine that never reports its end", () => {
+  it("never stops the engine itself, so there is no end to wait for", () => {
     setup({ autoListen: true });
     act(() => void vi.advanceTimersByTime(RESTART));
     act(() => FakeRecognition.latest().emit("الهلال", true));
     act(() => void vi.advanceTimersByTime(900));
     act(() => void vi.advanceTimersByTime(50));
-    expect(FakeRecognition.instances).toHaveLength(2);
+    expect(FakeRecognition.instances).toHaveLength(1);
+    expect(FakeRecognition.latest().stopped).toBe(0);
+    expect(FakeRecognition.latest().aborted).toBe(0);
   });
 
   it("recovers from a refusal once the microphone has already worked", () => {

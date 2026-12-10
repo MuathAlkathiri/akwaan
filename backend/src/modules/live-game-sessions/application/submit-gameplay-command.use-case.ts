@@ -132,6 +132,47 @@ export function resolveGameplayCommandRepresentative(
   return findEligibleTeamParticipant(state.participants, requirement)?.id;
 }
 
+/**
+ * One line per judged Bomb answer. Carries the player's own words and the
+ * phone's measurements — never an accepted answer.
+ */
+export function bombAnswerLogEntry(
+  payload: GameplayCommandPayload,
+  eventType: string | undefined,
+  itemIndex: number,
+): Record<string, unknown> {
+  let alternatives = 0;
+  try {
+    const parsed: unknown = JSON.parse(
+      String(payload.alternativesJson ?? '[]'),
+    );
+    alternatives = Array.isArray(parsed) ? parsed.length : 0;
+  } catch {
+    alternatives = 0;
+  }
+  let client: unknown;
+  try {
+    client =
+      typeof payload.clientJson === 'string'
+        ? JSON.parse(payload.clientJson)
+        : undefined;
+  } catch {
+    client = undefined;
+  }
+  return {
+    itemIndex,
+    verdict:
+      eventType === 'bomb-answer-correct'
+        ? 'correct'
+        : eventType === 'bomb-answer-incorrect'
+          ? 'wrong'
+          : (eventType ?? 'unknown'),
+    heard: String(payload.answer ?? '').slice(0, 120),
+    alternatives,
+    ...(client && typeof client === 'object' ? { client } : {}),
+  };
+}
+
 @Injectable()
 export class SubmitGameplayCommand {
   private readonly logger = new Logger(SubmitGameplayCommand.name);
@@ -163,6 +204,9 @@ export class SubmitGameplayCommand {
      */
     provenance?: { serverOwned: true },
   ) {
+    // What a Bomb answer was heard as and how it was judged, with whatever the
+    // phone measured about it — for reading a playtest back per device.
+    let bombJudged: Record<string, unknown> | undefined;
     const result = await this.unitOfWork.execute(async (context) => {
       const session = await context.findSession(command.sessionId);
       if (!session) throw new LiveSessionNotFoundError(command.sessionId);
@@ -279,6 +323,16 @@ export class SubmitGameplayCommand {
           roundState: round.modeState,
         },
       );
+      if (
+        runtimeState.modeKey === BOMB_MODE_KEY &&
+        command.commandType === 'submit-answer'
+      ) {
+        bombJudged = bombAnswerLogEntry(
+          payload,
+          handled.eventType,
+          Number(round.modeState.itemIndex),
+        );
+      }
       if (
         runtime.modeKey === TOP5_MODE_KEY &&
         handled.roundState.phase === 'completed' &&
@@ -539,6 +593,14 @@ export class SubmitGameplayCommand {
     // No deadline wiring here. `notifyRuntimeMutated` above already converged
     // this session's timer against what was just committed — including clearing
     // it when the command was the one that resolved the deadline.
+    if (bombJudged) {
+      this.logger.log({
+        event: 'bomb_answer_judged',
+        sessionId: command.sessionId,
+        actorId: command.actor.actorId,
+        ...bombJudged,
+      });
+    }
     this.logger.log({
       event: 'gameplay_command_accepted',
       sessionId: command.sessionId,
