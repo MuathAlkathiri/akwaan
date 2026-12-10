@@ -61,6 +61,36 @@ export interface CandidateMediaIntent {
   assemblyInstruction?: string;
   /** Set for a Scope about a game: the picture is from inside the game. */
   pictureSubject?: MediaIntentPictureSubject;
+  /**
+   * The one picture the owner chose for this subject. When set, nothing is
+   * searched for: this file is fetched and attached.
+   */
+  pinned?: PinnedMedia;
+}
+
+/** A picture chosen by the owner ahead of time, with where it came from. */
+export interface PinnedMedia {
+  /** The file to download (https). */
+  url: string;
+  /** The page that states its licence and author. */
+  pageUrl: string;
+  licence: string;
+  author?: string;
+}
+
+/** A stored pinned picture, read strictly; anything incomplete is absent. */
+export function pinnedMediaOf(value: unknown): PinnedMedia | undefined {
+  const record = value as Partial<PinnedMedia> | null | undefined;
+  if (!record || typeof record !== 'object') return undefined;
+  const text = (entry: unknown) =>
+    typeof entry === 'string' ? entry.trim() : '';
+  const url = text(record.url);
+  const pageUrl = text(record.pageUrl);
+  const licence = text(record.licence);
+  if (!/^https:\/\//i.test(url) || !/^https:\/\//i.test(pageUrl) || !licence)
+    return undefined;
+  const author = text(record.author);
+  return { url, pageUrl, licence, ...(author ? { author } : {}) };
 }
 
 /** The realm a stored intent declares, read strictly; anything else is absent. */
@@ -326,6 +356,9 @@ export function mediaIntentOf(
       : {}),
     ...(pictureSubjectOf(intent.pictureSubject)
       ? { pictureSubject: pictureSubjectOf(intent.pictureSubject) }
+      : {}),
+    ...(pinnedMediaOf(intent.pinned)
+      ? { pinned: pinnedMediaOf(intent.pinned) }
       : {}),
   };
 }

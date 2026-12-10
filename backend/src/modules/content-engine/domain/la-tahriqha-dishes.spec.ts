@@ -250,6 +250,25 @@ describe('composing a dish item', () => {
     );
   });
 
+  it('carries the picture pinned to the record, and refuses an incomplete one', () => {
+    const image = {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/k/ko/Koshary.jpg',
+      pageUrl: 'https://commons.wikimedia.org/wiki/File:Koshary.jpg',
+      licence: 'CC BY-SA 4.0',
+    };
+    const item = composeDishItem(record({ image }), 'job:0', 'arab-cuisine')!;
+    expect(item.mediaIntent.pinned).toEqual(image);
+    expect(dishRecordProblems(record({ image }))).toEqual([]);
+    expect(
+      dishRecordProblems(
+        record({ image: { ...image, licence: '' } }),
+      ).map((entry) => entry.code),
+    ).toContain('DISH_IMAGE_INCOMPLETE');
+    expect(
+      composeDishItem(record(), 'job:0', 'arab-cuisine')!.mediaIntent.pinned,
+    ).toBeUndefined();
+  });
+
   it('is the same item for the same seed, and rotates the cards across seeds', () => {
     const one = composeDishItem(record(), 'job:0', 'arab-cuisine')!;
     expect(composeDishItem(record(), 'job:0', 'arab-cuisine')).toEqual(one);

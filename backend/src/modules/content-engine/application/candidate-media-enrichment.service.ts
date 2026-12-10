@@ -106,6 +106,8 @@ export function auditionMimeOf(
 const WEB_SUGGESTION_LIMIT = 6;
 /** Between download attempts, so a batch is never a burst at one host. */
 const DEFAULT_PAUSE_MS = 1_000;
+/** Provenance name for a picture the owner pinned to a record. */
+export const PINNED_MEDIA_PROVIDER = 'owner-pinned';
 
 export interface MediaEnrichmentInput {
   mechanicKey: string;
@@ -433,7 +435,34 @@ export class CandidateMediaEnrichmentService {
 
       let found: DiscoveredMedia[];
       let webAsked = false;
-      if (inGame) {
+      if (intent.pinned) {
+        // The owner's choice for this subject: fetched as it is. If it cannot
+        // be fetched the slot waits with that reason; another picture is not
+        // searched for in its place.
+        found = [
+          {
+            provider: PINNED_MEDIA_PROVIDER,
+            rank: 0,
+            matchedPhrase: intent.subject,
+            title: intent.subject,
+            downloadUrl: intent.pinned.url,
+            width: 0,
+            height: 0,
+            originalUrl: intent.pinned.url,
+            pageUrl: intent.pinned.pageUrl,
+            originalMimetype: '',
+            licence: {
+              name: intent.pinned.licence,
+              url: null,
+              attributionRequired: null,
+            },
+            author: intent.pinned.author ?? null,
+            credit: null,
+            subjectVerified: true,
+          },
+        ];
+        webAsked = true;
+      } else if (inGame) {
         // Ask Brave web search for both `in-game` and `in-anime` Scopes, and
         // exclude `wikia.nocookie.net` URLs: Fandom's CDN returns HTTP 403 to
         // cloud datacenter IPs (staging jobs `6b148136`, `6b15437f`, and
