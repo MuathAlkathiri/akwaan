@@ -113,6 +113,11 @@ export interface DishRecord {
   distractors: DishDistractorCard[];
   /** "Sometimes added": never a card, correct or not. */
   neverCard?: string[];
+  /**
+   * What to search a picture for when the dish's English name finds the wrong
+   * thing ("Jareesh" finds raw cracked wheat). Optional.
+   */
+  imageSubject?: string;
   /** The owner's review of the dish list. `pending` is kept and never drawn. */
   status?: DishStatus;
   basis?: DishBasis;
@@ -667,7 +672,7 @@ export function composeDishItem(
     },
     mediaIntent: {
       slotKey: LA_TAHRIQHA_DISH_IMAGE_SLOT,
-      subject: record.dishName.en.trim(),
+      subject: (record.imageSubject?.trim() || record.dishName.en).trim(),
       subjectAr: record.dishName.ar.trim(),
       kind: 'object',
       // Shown at the reveal, after every card is out: the name written on

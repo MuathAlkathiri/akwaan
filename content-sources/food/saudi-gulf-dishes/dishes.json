@@ -382,7 +382,7 @@
           "ar": "سمن"
         },
         {
-          "ar": "لحم"
+          "ar": "مرق"
         }
       ],
       "distractors": [
@@ -416,13 +416,15 @@
         "دجاج",
         "كمون",
         "هيل",
-        "طماطم"
+        "طماطم",
+        "لحم"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10: «لحم» صار لا يطلع بطاقة (يُطبخ بلحم أو دجاج)، وبداله «مرق»",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "imageSubject": "Jareesh Saudi dish"
     },
     {
       "dishKey": "marqooq",
@@ -668,9 +670,9 @@
           "whyWrong": "«جبن» من كنافة، وما يدخل في لقيمات"
         },
         {
-          "ar": "جلاش",
-          "sisterDish": "بقلاوة",
-          "whyWrong": "«جلاش» من بقلاوة، وما يدخل في لقيمات"
+          "ar": "سميد",
+          "sisterDish": "بسبوسة",
+          "whyWrong": "«سميد» من بسبوسة، وما يدخل في لقيمات"
         }
       ],
       "neverCard": [
@@ -682,7 +684,7 @@
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الدبس أو العسل أو القطر: كلها تقدّم معها",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الدبس أو العسل أو القطر: كلها تقدّم معها | 2026-12-10: فخ «جلاش» انشال (واضح)، وبداله «سميد»",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -1117,7 +1119,7 @@
       },
       "canonical": [
         {
-          "ar": "خبز"
+          "ar": "دقيق بر"
         },
         {
           "ar": "تمر"
@@ -1166,7 +1168,7 @@
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10: «خبز» صار «دقيق بر» | ⚠️ القشطة: تجي مع عريكة المطاعم، ومو كل بيت يحطها",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
