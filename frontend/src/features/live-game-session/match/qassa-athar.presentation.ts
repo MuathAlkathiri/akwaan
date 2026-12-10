@@ -1,0 +1,290 @@
+export const QASSA_ATHAR_MODE_KEY = "qassa-athar";
+export const QASSA_ATHAR_CHALLENGE_NAME = "قصّ الأثر";
+
+/**
+ * «قصّ الأثر» as the server projects it.
+ *
+ * Nothing here knows the hidden animal. A row arrives already judged — each
+ * cell carries the guessed animal's own value and a verdict — and the animal's
+ * name only appears once the round has ended and the server releases it. So no
+ * client can work the answer out early by reading its own state.
+ */
+
+export const QASSA_ATHAR_COLUMNS = [
+  "class",
+  "diet",
+  "habitat",
+  "sizeBand",
+  "legs",
+] as const;
+export type QassaAtharColumn = (typeof QASSA_ATHAR_COLUMNS)[number];
+
+export const QASSA_ATHAR_COLUMN_LABELS: Record<QassaAtharColumn, string> = {
+  class: "الفئة",
+  diet: "الأكل",
+  habitat: "البيئة",
+  sizeBand: "الحجم",
+  legs: "الأرجل",
+};
+
+/** `higher` / `lower` describe the hidden animal relative to the guess. */
+export type QassaAtharVerdict = "match" | "mismatch" | "higher" | "lower";
+
+export interface QassaAtharCellView {
+  column: QassaAtharColumn;
+  value: string | number;
+  labelAr: string;
+  verdict: QassaAtharVerdict;
+}
+
+export type QassaAtharRowView =
+  | {
+      kind: "guess";
+      guessNumber: number;
+      teamId: string;
+      animalId: string;
+      nameAr: string;
+      cells: QassaAtharCellView[];
+      /** True only on the guess that found the animal. */
+      correct: boolean;
+    }
+  | { kind: "timeout"; guessNumber: number; teamId: string };
+
+export type QassaAtharClueView =
+  | {
+      column: QassaAtharColumn;
+      kind: "confirmed" | "excluded";
+      value: string | number;
+      labelAr: string;
+    }
+  | {
+      column: QassaAtharColumn;
+      kind: "above" | "below";
+      value: string | number;
+      labelAr: string;
+      animalId: string;
+      animalNameAr: string;
+    };
+
+export interface QassaAtharRoundResultView {
+  roundIndex: number;
+  outcome: "won" | "exhausted";
+  animalId: string;
+  nameAr: string;
+  winnerTeamId: string | null;
+  points: number;
+  /** Guess slots the round used, timeouts included. */
+  guessesUsed: number;
+}
+
+export interface QassaAtharView {
+  phase:
+    | "preparing"
+    | "awaiting_guess"
+    | "revealing"
+    | "won"
+    | "exhausted"
+    | "completed";
+  roundIndex: number;
+  roundNumber: number;
+  roundCount: number;
+  guessNumber: number;
+  maxGuesses: number;
+  /** What finding the animal on the current guess is worth. */
+  pointsNow: number;
+  maxPoints: number;
+  activeTeamId?: string;
+  deadlineAt?: string;
+  teamIds: string[];
+  rows: QassaAtharRowView[];
+  clues: QassaAtharClueView[];
+  /** The whole searchable list. Names only — no attributes travel with it. */
+  animals: Array<{ id: string; nameAr: string }>;
+  /** Public on purpose: a team needs to know who to argue with. */
+  assignedParticipantId?: string;
+  ownAssignmentSequence?: number;
+  /** The challenge's own standing. Never a Match score. */
+  totals: Record<string, number>;
+  reveal?: QassaAtharRoundResultView;
+  result?: {
+    winnerTeamId: string | null;
+    tie: boolean;
+    totals: Record<string, number>;
+  };
+  actorTeamId?: string;
+  isActiveTeam: boolean;
+  isAssignedActor: boolean;
+}
+
+const json = <T>(value: unknown, fallback: T): T => {
+  if (typeof value !== "string") return fallback;
+  try {
+    return JSON.parse(value) as T;
+  } catch {
+    return fallback;
+  }
+};
+
+export function readQassaAtharView(
+  state: Record<string, string | number | boolean | null>,
+): QassaAtharView {
+  const roundIndex = Number(state.roundIndex ?? 0);
+  const actorTeamId =
+    typeof state.actorTeamId === "string" ? state.actorTeamId : undefined;
+  const activeTeamId =
+    typeof state.activeTeamId === "string" ? state.activeTeamId : undefined;
+  const reveal = json<QassaAtharRoundResultView | undefined>(
+    state.revealJson,
+    undefined,
+  );
+  const result = json<QassaAtharView["result"]>(state.resultJson, undefined);
+  return {
+    phase: String(state.phase ?? "preparing") as QassaAtharView["phase"],
+    roundIndex,
+    roundNumber: roundIndex + 1,
+    roundCount: Number(state.roundCount ?? 3),
+    guessNumber: Number(state.guessNumber ?? 1),
+    maxGuesses: Number(state.maxGuesses ?? 8),
+    pointsNow: Number(state.pointsNow ?? 0),
+    maxPoints: Number(state.maxPoints ?? 3),
+    ...(activeTeamId ? { activeTeamId } : {}),
+    ...(typeof state.deadlineAt === "string"
+      ? { deadlineAt: state.deadlineAt }
+      : {}),
+    teamIds: json<string[]>(state.teamIdsJson, []),
+    rows: json<QassaAtharRowView[]>(state.rowsJson, []),
+    clues: json<QassaAtharClueView[]>(state.cluesJson, []),
+    animals: json<Array<{ id: string; nameAr: string }>>(state.animalsJson, []),
+    ...(typeof state.assignedParticipantId === "string" &&
+    state.assignedParticipantId
+      ? { assignedParticipantId: state.assignedParticipantId }
+      : {}),
+    ...(typeof state.ownAssignmentSequence === "number"
+      ? { ownAssignmentSequence: state.ownAssignmentSequence }
+      : {}),
+    totals: json<Record<string, number>>(state.totalsJson, {}),
+    ...(reveal ? { reveal } : {}),
+    ...(result ? { result } : {}),
+    ...(actorTeamId ? { actorTeamId } : {}),
+    isActiveTeam: Boolean(actorTeamId && actorTeamId === activeTeamId),
+    isAssignedActor: state.isAssignedActor === true,
+  };
+}
+
+/** «نقطة», «نقطتين», «3 نقاط» — never «2 نقاط». */
+export function qassaAtharPointsLabel(points: number): string {
+  if (points === 1) return "نقطة";
+  if (points === 2) return "نقطتين";
+  return `${points} نقاط`;
+}
+
+/** «تخمين واحد», «تخمينين», «4 تخمينات». */
+export function qassaAtharGuessCountLabel(count: number): string {
+  if (count === 1) return "تخمين واحد";
+  if (count === 2) return "تخمينين";
+  return `${count} تخمينات`;
+}
+
+function legsLabel(legs: number): string {
+  if (legs === 0) return "بدون أرجل";
+  if (legs === 2) return "رجلين";
+  return `${legs} أرجل`;
+}
+
+/**
+ * One chip of «اللي عرفناه لين الحين», in words.
+ *
+ * The chip states its verdict in text — «مو لاحم», «أكبر من الحصان» — because
+ * its colour may never be the only thing carrying it.
+ */
+export function qassaAtharClueText(clue: QassaAtharClueView): string {
+  if (clue.kind === "confirmed") {
+    return clue.column === "legs"
+      ? legsLabel(Number(clue.value))
+      : clue.labelAr;
+  }
+  if (!("animalNameAr" in clue)) return `مو ${clue.labelAr}`;
+  const above = clue.kind === "above";
+  if (clue.column === "legs") {
+    return `أرجله ${above ? "أكثر" : "أقل"} من ${clue.labelAr}`;
+  }
+  return `${above ? "أكبر" : "أصغر"} من ${clue.animalNameAr}`;
+}
+
+/** What a screen reader says for one cell's disc. */
+export function qassaAtharVerdictText(cell: QassaAtharCellView): string {
+  if (cell.verdict === "match") return "يطابق";
+  if (cell.verdict === "mismatch") return "ما يطابق";
+  if (cell.column === "legs") {
+    return cell.verdict === "higher" ? "المخفي أرجله أكثر" : "المخفي أرجله أقل";
+  }
+  return cell.verdict === "higher" ? "المخفي أكبر" : "المخفي أصغر";
+}
+
+/**
+ * Arabic text as a player types it, folded to what they meant.
+ *
+ * Diacritics and tatweel are dropped, the alef forms collapse to a bare alef,
+ * the final yeh forms to one yeh and taa marbuta to heh — the spellings a
+ * phone keyboard produces for the same word.
+ */
+export function normalizeArabicSearch(value: string): string {
+  return value
+    .normalize("NFKC")
+    .replace(/[ً-ٰٟـ]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/[ىئ]/g, "ي")
+    .replace(/ؤ/g, "و")
+    .replace(/ة/g, "ه")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+const withoutArticle = (value: string) => value.replace(/^ال/, "");
+
+/**
+ * The animals a search matches, names that *start* with it first.
+ *
+ * «حص» finds «الحصان» whether or not the player typed the «ال». An empty
+ * search returns the whole list in its authored order.
+ */
+export function searchQassaAtharAnimals<T extends { nameAr: string }>(
+  animals: readonly T[],
+  query: string,
+): T[] {
+  const needle = normalizeArabicSearch(query);
+  if (!needle) return [...animals];
+  const bare = withoutArticle(needle);
+  const starts: T[] = [];
+  const contains: T[] = [];
+  for (const animal of animals) {
+    const name = normalizeArabicSearch(animal.nameAr);
+    const nameBare = withoutArticle(name);
+    if (
+      name.startsWith(needle) ||
+      nameBare.startsWith(needle) ||
+      (bare && nameBare.startsWith(bare))
+    ) {
+      starts.push(animal);
+    } else if (name.includes(needle) || (bare && nameBare.includes(bare))) {
+      contains.push(animal);
+    }
+  }
+  return [...starts, ...contains];
+}
+
+/**
+ * How tightly the shared screen draws its table.
+ *
+ * The approved card shows four rows at full height. A round can reach eight,
+ * which does not fit at that height, so the rows tighten as they fill rather
+ * than the table scrolling on a television nobody can scroll.
+ */
+export function qassaAtharTableDensity(
+  rowCount: number,
+): "roomy" | "snug" | "tight" {
+  if (rowCount <= 4) return "roomy";
+  if (rowCount <= 6) return "snug";
+  return "tight";
+}
