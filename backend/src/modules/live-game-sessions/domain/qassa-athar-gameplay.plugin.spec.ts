@@ -350,6 +350,30 @@ describe('قصّ الأثر — eight guesses', () => {
     });
   });
 
+  it('shows the hidden animal’s own row when nobody found it', () => {
+    const state = guess(miss(start(), 7), 'eagle');
+    const reveal = json<{ answerCells: Array<Record<string, unknown>> }>(
+      view(state),
+      'revealJson',
+    );
+    // The camel: mammal, herbivore, desert, large, four legs — all its own.
+    expect(reveal.answerCells.map((cell) => cell.value)).toEqual([
+      'mammal',
+      'herbivore',
+      'desert',
+      'large',
+      4,
+    ]);
+    expect(reveal.answerCells.every((cell) => cell.verdict === 'match')).toBe(
+      true,
+    );
+  });
+
+  it('adds no answer row to a round that was won', () => {
+    const state = guess(start(), 'camel');
+    expect(json(view(state), 'revealJson')).not.toHaveProperty('answerCells');
+  });
+
   it('accepts no further guess once the round is over', () => {
     const state = guess(miss(start(), 7), 'eagle');
     expect(code(() => guess(state, 'camel'))).toBe('QASSA_ATHAR_ROUND_OVER');

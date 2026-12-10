@@ -99,6 +99,13 @@ export interface QassaAtharRoundResult {
   guessesUsed: number;
   /** Who opened this round; the next round's tie rule reads it. */
   starterTeamId: string;
+  /**
+   * The hidden animal's own row, present only when nobody found it. A won
+   * round already has that row on the table — the winning guess — so this is
+   * what lets the room see the answer's values after a round with no winner
+   * (owner, 2026-12-11).
+   */
+  answerCells?: QassaAtharCell[];
 }
 
 export interface QassaAtharResult {
@@ -346,6 +353,15 @@ export function createQassaAtharPlugin(
       points,
       guessesUsed: runtime.guessNumber,
       starterTeamId: runtime.starterTeamId,
+      ...(winnerTeamId
+        ? {}
+        : {
+            answerCells: computeQassaAtharFeedback(
+              dataset,
+              hidden.id,
+              hidden.id,
+            ),
+          }),
     };
     return {
       ...closeTurn(runtime),
