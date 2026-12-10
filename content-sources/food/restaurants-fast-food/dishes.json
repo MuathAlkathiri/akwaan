@@ -1,935 +1,956 @@
 {
- "version": 1,
- "scopeKey": "restaurants-fast-food",
- "about": "لا تحرقها dish records for this Scope (schema: backend/src/modules/content-engine/domain/la-tahriqha-dishes.ts). Owned by the Data role. The engine draws only records with confidence 'verified', at least 3 sources, every canonical card listed in every source and every distractor checked absent from every source. Seeded 2026-12-10 by the Engine role from the Families worked examples in docs/content/scopes/food/<scope>/ANGLES.md that carry no (يحتاج تحقق); one source each, so pending.",
- "dishes": [
-  {
-   "dishKey": "big-mac",
-   "dishName": {
-    "ar": "بيق ماك",
-    "en": "Big Mac"
-   },
-   "angle": "famous-sandwich",
-   "sources": [
+  "version": 1,
+  "scopeKey": "restaurants-fast-food",
+  "about": "لا تحرقها dish records for this Scope (schema: backend/src/modules/content-engine/domain/la-tahriqha-dishes.ts). Owned by the Data role. The engine draws only records with confidence 'verified', at least 3 sources, every canonical card listed in every source and every distractor checked absent from every source. Seeded 2026-12-10 by the Engine role from the Families worked examples in docs/content/scopes/food/<scope>/ANGLES.md that carry no (يحتاج تحقق); one source each, so pending.",
+  "dishes": [
     {
-     "id": "wiki-en",
-     "name": "Wikipedia (en)",
-     "url": "https://en.wikipedia.org/wiki/Big_Mac",
-     "retrieved": "2026-12-10"
+      "dishKey": "big-mac",
+      "dishName": {
+        "ar": "بيق ماك",
+        "en": "Big Mac"
+      },
+      "angle": "famous-sandwich",
+      "sources": [
+        {
+          "id": "wiki-en",
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Big_Mac",
+          "retrieved": "2026-12-10"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "خس",
+          "sourceIds": [
+            "wiki-en"
+          ]
+        },
+        {
+          "ar": "جبن",
+          "sourceIds": [
+            "wiki-en"
+          ]
+        },
+        {
+          "ar": "مخلل",
+          "sourceIds": [
+            "wiki-en"
+          ]
+        },
+        {
+          "ar": "بصل",
+          "sourceIds": [
+            "wiki-en"
+          ]
+        },
+        {
+          "ar": "خبزة وسطانية",
+          "sourceIds": [
+            "wiki-en"
+          ]
+        },
+        {
+          "ar": "لحم بقر"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "طماطم",
+          "sisterDish": "وبر",
+          "whyWrong": "«طماطم» من وبر، وما يدخل في بيق ماك",
+          "absentFromSourceIds": [
+            "wiki-en"
+          ]
+        },
+        {
+          "ar": "كاتشب",
+          "sisterDish": "كوارتر باوندر",
+          "whyWrong": "«كاتشب» من كوارتر باوندر، وما يدخل في بيق ماك",
+          "absentFromSourceIds": [
+            "wiki-en"
+          ]
+        },
+        {
+          "ar": "بيض",
+          "sisterDish": "ماك مافن",
+          "whyWrong": "«بيض» من ماك مافن، وما يدخل في بيق ماك"
+        },
+        {
+          "ar": "فطر",
+          "sisterDish": "برقر المشروم",
+          "whyWrong": "«فطر» من برقر المشروم، وما يدخل في بيق ماك"
+        }
+      ],
+      "neverCard": [
+        "مايونيز",
+        "خردل"
+      ],
+      "confidence": "pending",
+      "notes": "Families: no sauce card, «صوص البيق ماك» gives itself away. Challenge rule: never with Whopper in one challenge. | traps rewritten (twin-dish rule) 2026-12-10",
+      "status": "approved",
+      "basis": "common-knowledge",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "burger-lahm",
+      "dishName": {
+        "ar": "برقر لحم",
+        "en": "Beef burger"
+      },
+      "dishNote": {
+        "ar": "برقر"
+      },
+      "canonical": [
+        {
+          "ar": "خس"
+        },
+        {
+          "ar": "طماطم"
+        },
+        {
+          "ar": "مخلل"
+        },
+        {
+          "ar": "جبن"
+        },
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "كاتشب"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "طحينة",
+          "sisterDish": "شاورما",
+          "whyWrong": "«طحينة» من شاورما، وما يدخل في برقر لحم"
+        },
+        {
+          "ar": "كول سلو",
+          "sisterDish": "بروستد",
+          "whyWrong": "«كول سلو» من بروستد، وما يدخل في برقر لحم"
+        },
+        {
+          "ar": "فلفل رومي",
+          "sisterDish": "فاهيتا",
+          "whyWrong": "«فلفل رومي» من فاهيتا، وما يدخل في برقر لحم"
+        },
+        {
+          "ar": "جرجير",
+          "sisterDish": "سلطة الجرجير",
+          "whyWrong": "«جرجير» من سلطة الجرجير، وما يدخل في برقر لحم"
+        },
+        {
+          "ar": "بقدونس",
+          "sisterDish": "فلافل",
+          "whyWrong": "«بقدونس» من فلافل، وما يدخل في برقر لحم"
+        }
+      ],
+      "neverCard": [
+        "مايونيز",
+        "فطر",
+        "خردل",
+        "مشروم"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "shawarma-dajaj",
+      "dishName": {
+        "ar": "شاورما دجاج",
+        "en": "Chicken shawarma"
+      },
+      "dishNote": {
+        "ar": "ساندويتش"
+      },
+      "canonical": [
+        {
+          "ar": "ثوم"
+        },
+        {
+          "ar": "مخلل"
+        },
+        {
+          "ar": "بطاطس"
+        },
+        {
+          "ar": "خبز"
+        },
+        {
+          "ar": "خس"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "سماق",
+          "sisterDish": "شاورما لحم",
+          "whyWrong": "«سماق» من شاورما لحم، وما يدخل في شاورما دجاج"
+        },
+        {
+          "ar": "بقدونس",
+          "sisterDish": "شاورما لحم",
+          "whyWrong": "«بقدونس» من شاورما لحم، وما يدخل في شاورما دجاج"
+        },
+        {
+          "ar": "فلفل رومي",
+          "sisterDish": "فاهيتا",
+          "whyWrong": "«فلفل رومي» من فاهيتا، وما يدخل في شاورما دجاج"
+        },
+        {
+          "ar": "جرجير",
+          "sisterDish": "سلطة الجرجير",
+          "whyWrong": "«جرجير» من سلطة الجرجير، وما يدخل في شاورما دجاج"
+        }
+      ],
+      "neverCard": [
+        "طماطم",
+        "بصل",
+        "كاتشب"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الخس: بعض المحلات ما تحطه",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "broasted",
+      "dishName": {
+        "ar": "بروستد",
+        "en": "Broasted chicken"
+      },
+      "dishNote": {
+        "ar": "وجبة"
+      },
+      "canonical": [
+        {
+          "ar": "دجاج"
+        },
+        {
+          "ar": "بطاطس"
+        },
+        {
+          "ar": "ثوم"
+        },
+        {
+          "ar": "خبز"
+        },
+        {
+          "ar": "مخلل"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "تورتيلا",
+          "sisterDish": "فاهيتا",
+          "whyWrong": "«تورتيلا» من فاهيتا، وما يدخل في بروستد"
+        },
+        {
+          "ar": "فلفل رومي",
+          "sisterDish": "فاهيتا",
+          "whyWrong": "«فلفل رومي» من فاهيتا، وما يدخل في بروستد"
+        },
+        {
+          "ar": "حمص",
+          "sisterDish": "شاورما",
+          "whyWrong": "«حمص» من شاورما، وما يدخل في بروستد"
+        },
+        {
+          "ar": "جبن شيدر",
+          "sisterDish": "برقر دجاج",
+          "whyWrong": "«جبن شيدر» من برقر دجاج، وما يدخل في بروستد"
+        }
+      ],
+      "neverCard": [
+        "كول سلو",
+        "كاتشب",
+        "شطة",
+        "ليمون"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "pizza-pepperoni",
+      "dishName": {
+        "ar": "بيتزا بيبروني",
+        "en": "Pepperoni pizza"
+      },
+      "dishNote": {
+        "ar": "بيتزا"
+      },
+      "canonical": [
+        {
+          "ar": "عجين"
+        },
+        {
+          "ar": "جبن"
+        },
+        {
+          "ar": "صلصة طماطم"
+        },
+        {
+          "ar": "أوريجانو"
+        },
+        {
+          "ar": "فلفل أحمر"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "فطر",
+          "sisterDish": "بيتزا الفطر",
+          "whyWrong": "«فطر» من بيتزا الفطر، وما يدخل في بيتزا بيبروني"
+        },
+        {
+          "ar": "أناناس",
+          "sisterDish": "بيتزا هاواي",
+          "whyWrong": "«أناناس» من بيتزا هاواي، وما يدخل في بيتزا بيبروني"
+        },
+        {
+          "ar": "زيتون",
+          "sisterDish": "بيتزا الخضار",
+          "whyWrong": "«زيتون» من بيتزا الخضار، وما يدخل في بيتزا بيبروني"
+        },
+        {
+          "ar": "ذرة",
+          "sisterDish": "بيتزا الخضار",
+          "whyWrong": "«ذرة» من بيتزا الخضار، وما يدخل في بيتزا بيبروني"
+        },
+        {
+          "ar": "فلفل رومي",
+          "sisterDish": "بيتزا الخضار",
+          "whyWrong": "«فلفل رومي» من بيتزا الخضار، وما يدخل في بيتزا بيبروني"
+        }
+      ],
+      "neverCard": [
+        "بصل",
+        "ريحان",
+        "ثوم"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الفلفل الأحمر: بهار البيبروني، ما كل أحد يعرفه",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "club-sandwich",
+      "dishName": {
+        "ar": "كلوب ساندويتش",
+        "en": "Club sandwich"
+      },
+      "canonical": [
+        {
+          "ar": "دجاج"
+        },
+        {
+          "ar": "خس"
+        },
+        {
+          "ar": "طماطم"
+        },
+        {
+          "ar": "مايونيز"
+        },
+        {
+          "ar": "توست"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "تونة",
+          "sisterDish": "ساندويتش التونة",
+          "whyWrong": "«تونة» من ساندويتش التونة، وما يدخل في كلوب ساندويتش"
+        },
+        {
+          "ar": "ذرة",
+          "sisterDish": "ساندويتش التونة",
+          "whyWrong": "«ذرة» من ساندويتش التونة، وما يدخل في كلوب ساندويتش"
+        },
+        {
+          "ar": "فطر",
+          "sisterDish": "ستيك ساندويتش",
+          "whyWrong": "«فطر» من ستيك ساندويتش، وما يدخل في كلوب ساندويتش"
+        },
+        {
+          "ar": "ثوم",
+          "sisterDish": "شاورما",
+          "whyWrong": "«ثوم» من شاورما، وما يدخل في كلوب ساندويتش"
+        }
+      ],
+      "neverCard": [
+        "بيض",
+        "خيار",
+        "مخلل",
+        "جبن",
+        "ديك رومي"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "shawarma-lahm",
+      "dishName": {
+        "ar": "شاورما لحم",
+        "en": "Beef shawarma"
+      },
+      "dishNote": {
+        "ar": "ساندويتش"
+      },
+      "canonical": [
+        {
+          "ar": "طحينة"
+        },
+        {
+          "ar": "مخلل"
+        },
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "طماطم"
+        },
+        {
+          "ar": "خبز"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "كاتشب",
+          "sisterDish": "برقر",
+          "whyWrong": "«كاتشب» من برقر، وما يدخل في شاورما لحم"
+        },
+        {
+          "ar": "خردل",
+          "sisterDish": "برقر",
+          "whyWrong": "«خردل» من برقر، وما يدخل في شاورما لحم"
+        },
+        {
+          "ar": "فطر",
+          "sisterDish": "برقر المشروم",
+          "whyWrong": "«فطر» من برقر المشروم، وما يدخل في شاورما لحم"
+        },
+        {
+          "ar": "جرجير",
+          "sisterDish": "سلطة الجرجير",
+          "whyWrong": "«جرجير» من سلطة الجرجير، وما يدخل في شاورما لحم"
+        }
+      ],
+      "neverCard": [
+        "بقدونس",
+        "ثوم",
+        "خس"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "falafel-sandwich",
+      "dishName": {
+        "ar": "ساندويتش فلافل",
+        "en": "Falafel sandwich"
+      },
+      "canonical": [
+        {
+          "ar": "طماطم"
+        },
+        {
+          "ar": "مخلل"
+        },
+        {
+          "ar": "طحينة"
+        },
+        {
+          "ar": "خبز"
+        },
+        {
+          "ar": "خس"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "باذنجان",
+          "sisterDish": "ساندويتش الباذنجان",
+          "whyWrong": "«باذنجان» من ساندويتش الباذنجان، وما يدخل في ساندويتش فلافل"
+        },
+        {
+          "ar": "بيض",
+          "sisterDish": "ساندويتش البيض",
+          "whyWrong": "«بيض» من ساندويتش البيض، وما يدخل في ساندويتش فلافل"
+        },
+        {
+          "ar": "حلوم",
+          "sisterDish": "ساندويتش الحلوم",
+          "whyWrong": "«حلوم» من ساندويتش الحلوم، وما يدخل في ساندويتش فلافل"
+        },
+        {
+          "ar": "تونة",
+          "sisterDish": "ساندويتش التونة",
+          "whyWrong": "«تونة» من ساندويتش التونة، وما يدخل في ساندويتش فلافل"
+        },
+        {
+          "ar": "لبنة",
+          "sisterDish": "ساندويتش اللبنة",
+          "whyWrong": "«لبنة» من ساندويتش اللبنة، وما يدخل في ساندويتش فلافل"
+        }
+      ],
+      "neverCard": [
+        "بصل",
+        "بقدونس",
+        "فلفل"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "zinger",
+      "dishName": {
+        "ar": "زنجر دجاج",
+        "en": "Zinger chicken burger"
+      },
+      "dishNote": {
+        "ar": "برقر"
+      },
+      "canonical": [
+        {
+          "ar": "خس"
+        },
+        {
+          "ar": "مايونيز"
+        },
+        {
+          "ar": "خبز"
+        },
+        {
+          "ar": "مخلل"
+        },
+        {
+          "ar": "جبن"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "فطر",
+          "sisterDish": "برقر المشروم",
+          "whyWrong": "«فطر» من برقر المشروم، وما يدخل في زنجر دجاج"
+        },
+        {
+          "ar": "أفوكادو",
+          "sisterDish": "برقر الأفوكادو",
+          "whyWrong": "«أفوكادو» من برقر الأفوكادو، وما يدخل في زنجر دجاج"
+        },
+        {
+          "ar": "ثوم",
+          "sisterDish": "شاورما",
+          "whyWrong": "«ثوم» من شاورما، وما يدخل في زنجر دجاج"
+        },
+        {
+          "ar": "جرجير",
+          "sisterDish": "سلطة الجرجير",
+          "whyWrong": "«جرجير» من سلطة الجرجير، وما يدخل في زنجر دجاج"
+        }
+      ],
+      "neverCard": [
+        "طماطم",
+        "كاتشب",
+        "بصل"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الجبن والمخلل: تختلف بين المطاعم",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "pasta-alfredo",
+      "dishName": {
+        "ar": "باستا ألفريدو",
+        "en": "Pasta Alfredo"
+      },
+      "canonical": [
+        {
+          "ar": "كريمة"
+        },
+        {
+          "ar": "جبن"
+        },
+        {
+          "ar": "ثوم"
+        },
+        {
+          "ar": "زبدة"
+        },
+        {
+          "ar": "دجاج"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "صلصة طماطم",
+          "sisterDish": "أرابياتا",
+          "whyWrong": "«صلصة طماطم» من أرابياتا، وما يدخل في باستا ألفريدو"
+        },
+        {
+          "ar": "لحم مفروم",
+          "sisterDish": "بولونيز",
+          "whyWrong": "«لحم مفروم» من بولونيز، وما يدخل في باستا ألفريدو"
+        },
+        {
+          "ar": "بيض",
+          "sisterDish": "كاربونارا",
+          "whyWrong": "«بيض» من كاربونارا، وما يدخل في باستا ألفريدو"
+        },
+        {
+          "ar": "صنوبر",
+          "sisterDish": "بيستو",
+          "whyWrong": "«صنوبر» من بيستو، وما يدخل في باستا ألفريدو"
+        },
+        {
+          "ar": "زيتون",
+          "sisterDish": "بوتانيسكا",
+          "whyWrong": "«زيتون» من بوتانيسكا، وما يدخل في باستا ألفريدو"
+        }
+      ],
+      "neverCard": [
+        "فطر",
+        "بقدونس",
+        "بروكلي"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "caesar-salad",
+      "dishName": {
+        "ar": "سلطة سيزر",
+        "en": "Caesar salad"
+      },
+      "canonical": [
+        {
+          "ar": "خس"
+        },
+        {
+          "ar": "دجاج"
+        },
+        {
+          "ar": "جبن"
+        },
+        {
+          "ar": "خبز محمص"
+        },
+        {
+          "ar": "صوص"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "زيتون",
+          "sisterDish": "سلطة يونانية",
+          "whyWrong": "«زيتون» من سلطة يونانية، وما يدخل في سلطة سيزر"
+        },
+        {
+          "ar": "ذرة",
+          "sisterDish": "سلطة الكوب",
+          "whyWrong": "«ذرة» من سلطة الكوب، وما يدخل في سلطة سيزر"
+        },
+        {
+          "ar": "ملفوف",
+          "sisterDish": "كول سلو",
+          "whyWrong": "«ملفوف» من كول سلو، وما يدخل في سلطة سيزر"
+        },
+        {
+          "ar": "فجل",
+          "sisterDish": "فتوش",
+          "whyWrong": "«فجل» من فتوش، وما يدخل في سلطة سيزر"
+        },
+        {
+          "ar": "جزر",
+          "sisterDish": "سلطة مشكلة",
+          "whyWrong": "«جزر» من سلطة مشكلة، وما يدخل في سلطة سيزر"
+        }
+      ],
+      "neverCard": [
+        "طماطم",
+        "خيار",
+        "بيض"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "pizza-khudar",
+      "dishName": {
+        "ar": "بيتزا خضار",
+        "en": "Vegetable pizza"
+      },
+      "canonical": [
+        {
+          "ar": "فلفل رومي"
+        },
+        {
+          "ar": "فطر"
+        },
+        {
+          "ar": "زيتون"
+        },
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "جبن"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "بيبروني",
+          "sisterDish": "بيتزا بيبروني",
+          "whyWrong": "«بيبروني» من بيتزا بيبروني، وما يدخل في بيتزا خضار"
+        },
+        {
+          "ar": "دجاج",
+          "sisterDish": "بيتزا الدجاج",
+          "whyWrong": "«دجاج» من بيتزا الدجاج، وما يدخل في بيتزا خضار"
+        },
+        {
+          "ar": "لحم مفروم",
+          "sisterDish": "بيتزا اللحم",
+          "whyWrong": "«لحم مفروم» من بيتزا اللحم، وما يدخل في بيتزا خضار"
+        },
+        {
+          "ar": "تونة",
+          "sisterDish": "بيتزا التونة",
+          "whyWrong": "«تونة» من بيتزا التونة، وما يدخل في بيتزا خضار"
+        },
+        {
+          "ar": "ربيان",
+          "sisterDish": "بيتزا البحرية",
+          "whyWrong": "«ربيان» من بيتزا البحرية، وما يدخل في بيتزا خضار"
+        }
+      ],
+      "neverCard": [
+        "ذرة",
+        "طماطم",
+        "أناناس"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "tuna-sandwich",
+      "dishName": {
+        "ar": "ساندويتش تونة",
+        "en": "Tuna sandwich"
+      },
+      "canonical": [
+        {
+          "ar": "خبز"
+        },
+        {
+          "ar": "مايونيز"
+        },
+        {
+          "ar": "ذرة"
+        },
+        {
+          "ar": "خس"
+        },
+        {
+          "ar": "مخلل"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "طحينة",
+          "sisterDish": "ساندويتش الفلافل",
+          "whyWrong": "«طحينة» من ساندويتش الفلافل، وما يدخل في ساندويتش تونة"
+        },
+        {
+          "ar": "ثوم",
+          "sisterDish": "شاورما",
+          "whyWrong": "«ثوم» من شاورما، وما يدخل في ساندويتش تونة"
+        },
+        {
+          "ar": "كاتشب",
+          "sisterDish": "برقر",
+          "whyWrong": "«كاتشب» من برقر، وما يدخل في ساندويتش تونة"
+        },
+        {
+          "ar": "فطر",
+          "sisterDish": "ستيك ساندويتش",
+          "whyWrong": "«فطر» من ستيك ساندويتش، وما يدخل في ساندويتش تونة"
+        },
+        {
+          "ar": "جرجير",
+          "sisterDish": "سلطة الجرجير",
+          "whyWrong": "«جرجير» من سلطة الجرجير، وما يدخل في ساندويتش تونة"
+        }
+      ],
+      "neverCard": [
+        "طماطم",
+        "بصل",
+        "خيار"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "burger-dajaj",
+      "dishName": {
+        "ar": "برقر دجاج",
+        "en": "Chicken burger"
+      },
+      "dishNote": {
+        "ar": "برقر"
+      },
+      "canonical": [
+        {
+          "ar": "خس"
+        },
+        {
+          "ar": "طماطم"
+        },
+        {
+          "ar": "مخلل"
+        },
+        {
+          "ar": "مايونيز"
+        },
+        {
+          "ar": "خبز"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "طحينة",
+          "sisterDish": "شاورما",
+          "whyWrong": "«طحينة» من شاورما، وما يدخل في برقر دجاج"
+        },
+        {
+          "ar": "فلفل رومي",
+          "sisterDish": "فاهيتا",
+          "whyWrong": "«فلفل رومي» من فاهيتا، وما يدخل في برقر دجاج"
+        },
+        {
+          "ar": "سماق",
+          "sisterDish": "شاورما لحم",
+          "whyWrong": "«سماق» من شاورما لحم، وما يدخل في برقر دجاج"
+        },
+        {
+          "ar": "حلوم",
+          "sisterDish": "ساندويتش الحلوم",
+          "whyWrong": "«حلوم» من ساندويتش الحلوم، وما يدخل في برقر دجاج"
+        },
+        {
+          "ar": "كول سلو",
+          "sisterDish": "بروستد",
+          "whyWrong": "«كول سلو» من بروستد، وما يدخل في برقر دجاج"
+        }
+      ],
+      "neverCard": [
+        "جبن",
+        "بصل",
+        "كاتشب"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "fajita-dajaj",
+      "dishName": {
+        "ar": "فاهيتا دجاج",
+        "en": "Chicken fajita"
+      },
+      "canonical": [
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "فلفل رومي"
+        },
+        {
+          "ar": "تورتيلا"
+        },
+        {
+          "ar": "ليمون"
+        },
+        {
+          "ar": "كمون"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "خس",
+          "sisterDish": "تاكو",
+          "whyWrong": "«خس» من تاكو، وما يدخل في فاهيتا دجاج"
+        },
+        {
+          "ar": "مخلل",
+          "sisterDish": "شاورما دجاج",
+          "whyWrong": "«مخلل» من شاورما دجاج، وما يدخل في فاهيتا دجاج"
+        },
+        {
+          "ar": "ثوم",
+          "sisterDish": "شاورما دجاج",
+          "whyWrong": "«ثوم» من شاورما دجاج، وما يدخل في فاهيتا دجاج"
+        },
+        {
+          "ar": "فطر",
+          "sisterDish": "ستيك مشروم",
+          "whyWrong": "«فطر» من ستيك مشروم، وما يدخل في فاهيتا دجاج"
+        },
+        {
+          "ar": "زيتون",
+          "sisterDish": "بيتزا",
+          "whyWrong": "«زيتون» من بيتزا، وما يدخل في فاهيتا دجاج"
+        }
+      ],
+      "neverCard": [
+        "طماطم",
+        "ذرة",
+        "فاصوليا",
+        "جبن",
+        "كريمة",
+        "قشطة"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
     }
-   ],
-   "canonical": [
-    {
-     "ar": "خس",
-     "sourceIds": [
-      "wiki-en"
-     ]
-    },
-    {
-     "ar": "جبن",
-     "sourceIds": [
-      "wiki-en"
-     ]
-    },
-    {
-     "ar": "مخلل",
-     "sourceIds": [
-      "wiki-en"
-     ]
-    },
-    {
-     "ar": "بصل",
-     "sourceIds": [
-      "wiki-en"
-     ]
-    },
-    {
-     "ar": "خبزة وسطانية",
-     "sourceIds": [
-      "wiki-en"
-     ]
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "طماطم",
-     "sisterDish": "وبر",
-     "whyWrong": "في الوبر، ما هي في البيق ماك",
-     "absentFromSourceIds": [
-      "wiki-en"
-     ]
-    },
-    {
-     "ar": "مايونيز",
-     "sisterDish": "وبر",
-     "whyWrong": "في الوبر، ما هي في البيق ماك",
-     "absentFromSourceIds": [
-      "wiki-en"
-     ]
-    },
-    {
-     "ar": "كاتشب",
-     "sisterDish": "وبر",
-     "whyWrong": "في الوبر، ما هي في البيق ماك",
-     "absentFromSourceIds": [
-      "wiki-en"
-     ]
-    }
-   ],
-   "neverCard": [],
-   "confidence": "pending",
-   "notes": "Families: no sauce card, «صوص البيق ماك» gives itself away. Challenge rule: never with Whopper in one challenge."
-  },
-  {
-   "dishKey": "burger-lahm",
-   "dishName": {
-    "ar": "برقر لحم",
-    "en": "Beef burger"
-   },
-   "dishNote": {
-    "ar": "برقر"
-   },
-   "canonical": [
-    {
-     "ar": "خس"
-    },
-    {
-     "ar": "طماطم"
-    },
-    {
-     "ar": "مخلل"
-    },
-    {
-     "ar": "جبن"
-    },
-    {
-     "ar": "بصل"
-    },
-    {
-     "ar": "كاتشب"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "أناناس",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "زيتون",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "سبانخ",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "باذنجان",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "مايونيز",
-    "فطر",
-    "خردل",
-    "مشروم"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10)"
-  },
-  {
-   "dishKey": "shawarma-dajaj",
-   "dishName": {
-    "ar": "شاورما دجاج",
-    "en": "Chicken shawarma"
-   },
-   "dishNote": {
-    "ar": "ساندويتش"
-   },
-   "canonical": [
-    {
-     "ar": "ثوم"
-    },
-    {
-     "ar": "مخلل"
-    },
-    {
-     "ar": "بطاطس"
-    },
-    {
-     "ar": "خبز"
-    },
-    {
-     "ar": "خس"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "طحينة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "باذنجان",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "جبن",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "زيتون",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "طماطم",
-    "بصل",
-    "كاتشب"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الطماطم والخس يختلفون عليها"
-  },
-  {
-   "dishKey": "broasted",
-   "dishName": {
-    "ar": "بروستد",
-    "en": "Broasted chicken"
-   },
-   "dishNote": {
-    "ar": "وجبة"
-   },
-   "canonical": [
-    {
-     "ar": "دجاج"
-    },
-    {
-     "ar": "بطاطس"
-    },
-    {
-     "ar": "ثوم"
-    },
-    {
-     "ar": "خبز"
-    },
-    {
-     "ar": "مخلل"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "رز",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "باذنجان",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "عدس",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "معكرونة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "كول سلو",
-    "كاتشب",
-    "شطة"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10)"
-  },
-  {
-   "dishKey": "pizza-pepperoni",
-   "dishName": {
-    "ar": "بيتزا بيبروني",
-    "en": "Pepperoni pizza"
-   },
-   "dishNote": {
-    "ar": "بيتزا"
-   },
-   "canonical": [
-    {
-     "ar": "عجين"
-    },
-    {
-     "ar": "جبن"
-    },
-    {
-     "ar": "صلصة طماطم"
-    },
-    {
-     "ar": "أوريجانو"
-    },
-    {
-     "ar": "فلفل أحمر"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "فطر",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "زيتون",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "أناناس",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "سبانخ",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "دجاج",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "بصل",
-    "ريحان",
-    "ثوم"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الأوريجانو والفلفل الأحمر ما يذكرها الكل"
-  },
-  {
-   "dishKey": "club-sandwich",
-   "dishName": {
-    "ar": "كلوب ساندويتش",
-    "en": "Club sandwich"
-   },
-   "canonical": [
-    {
-     "ar": "دجاج"
-    },
-    {
-     "ar": "خس"
-    },
-    {
-     "ar": "طماطم"
-    },
-    {
-     "ar": "جبن"
-    },
-    {
-     "ar": "مايونيز"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "سمك",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "فلافل",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "باذنجان",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "تونة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "بيض",
-    "خيار",
-    "مخلل"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ دجاج أو ديك رومي، وبعضهم يضيف بيض"
-  },
-  {
-   "dishKey": "shawarma-lahm",
-   "dishName": {
-    "ar": "شاورما لحم",
-    "en": "Beef shawarma"
-   },
-   "dishNote": {
-    "ar": "ساندويتش"
-   },
-   "canonical": [
-    {
-     "ar": "طحينة"
-    },
-    {
-     "ar": "مخلل"
-    },
-    {
-     "ar": "بصل"
-    },
-    {
-     "ar": "طماطم"
-    },
-    {
-     "ar": "خبز"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "جبن",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "فطر",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "سبانخ",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "أناناس",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "بيض",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "بقدونس",
-    "ثوم",
-    "خس"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الثوم يدخل عند بعضهم"
-  },
-  {
-   "dishKey": "falafel-sandwich",
-   "dishName": {
-    "ar": "ساندويتش فلافل",
-    "en": "Falafel sandwich"
-   },
-   "canonical": [
-    {
-     "ar": "طماطم"
-    },
-    {
-     "ar": "مخلل"
-    },
-    {
-     "ar": "طحينة"
-    },
-    {
-     "ar": "خبز"
-    },
-    {
-     "ar": "خس"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "دجاج",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "جبن",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "بيض",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "تونة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "لحم",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "بصل",
-    "بقدونس",
-    "فلفل"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10)"
-  },
-  {
-   "dishKey": "zinger",
-   "dishName": {
-    "ar": "زنجر دجاج",
-    "en": "Zinger chicken burger"
-   },
-   "dishNote": {
-    "ar": "برقر"
-   },
-   "canonical": [
-    {
-     "ar": "خس"
-    },
-    {
-     "ar": "مايونيز"
-    },
-    {
-     "ar": "خبز"
-    },
-    {
-     "ar": "مخلل"
-    },
-    {
-     "ar": "جبن"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "أفوكادو",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "زيتون",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "سبانخ",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "باذنجان",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "طماطم",
-    "كاتشب",
-    "بصل"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الجبن والمخلل يختلفون عليها"
-  },
-  {
-   "dishKey": "pasta-alfredo",
-   "dishName": {
-    "ar": "باستا ألفريدو",
-    "en": "Pasta Alfredo"
-   },
-   "canonical": [
-    {
-     "ar": "كريمة"
-    },
-    {
-     "ar": "جبن"
-    },
-    {
-     "ar": "ثوم"
-    },
-    {
-     "ar": "زبدة"
-    },
-    {
-     "ar": "دجاج"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "صلصة طماطم",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "لحم مفروم",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "فلفل أحمر",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "زيتون",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "بيض",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "فطر",
-    "بقدونس",
-    "بروكلي"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الدجاج إضافة عند بعضهم"
-  },
-  {
-   "dishKey": "caesar-salad",
-   "dishName": {
-    "ar": "سلطة سيزر",
-    "en": "Caesar salad"
-   },
-   "canonical": [
-    {
-     "ar": "خس"
-    },
-    {
-     "ar": "دجاج"
-    },
-    {
-     "ar": "جبن"
-    },
-    {
-     "ar": "خبز محمص"
-    },
-    {
-     "ar": "صوص"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "ذرة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "زيتون",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "أناناس",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "بنجر",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "رمان",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "طماطم",
-    "خيار",
-    "بيض"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الدجاج إضافة عند بعضهم"
-  },
-  {
-   "dishKey": "pizza-khudar",
-   "dishName": {
-    "ar": "بيتزا خضار",
-    "en": "Vegetable pizza"
-   },
-   "canonical": [
-    {
-     "ar": "فلفل رومي"
-    },
-    {
-     "ar": "فطر"
-    },
-    {
-     "ar": "زيتون"
-    },
-    {
-     "ar": "بصل"
-    },
-    {
-     "ar": "جبن"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "لحم مفروم",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "دجاج",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "تونة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "سمك",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "بيبروني",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "ذرة",
-    "طماطم",
-    "أناناس"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الذرة والطماطم يختلفون"
-  },
-  {
-   "dishKey": "tuna-sandwich",
-   "dishName": {
-    "ar": "ساندويتش تونة",
-    "en": "Tuna sandwich"
-   },
-   "canonical": [
-    {
-     "ar": "خبز"
-    },
-    {
-     "ar": "مايونيز"
-    },
-    {
-     "ar": "ذرة"
-    },
-    {
-     "ar": "خس"
-    },
-    {
-     "ar": "مخلل"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "دجاج",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "جبن",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "بيض",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "فلافل",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "لحم",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "طماطم",
-    "بصل",
-    "خيار"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الذرة والمخلل يختلفون"
-  },
-  {
-   "dishKey": "burger-dajaj",
-   "dishName": {
-    "ar": "برقر دجاج",
-    "en": "Chicken burger"
-   },
-   "dishNote": {
-    "ar": "برقر"
-   },
-   "canonical": [
-    {
-     "ar": "خس"
-    },
-    {
-     "ar": "طماطم"
-    },
-    {
-     "ar": "مخلل"
-    },
-    {
-     "ar": "مايونيز"
-    },
-    {
-     "ar": "خبز"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "أناناس",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "زيتون",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "سبانخ",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "باذنجان",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "جبن",
-    "بصل",
-    "كاتشب"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10)"
-  },
-  {
-   "dishKey": "fajita-dajaj",
-   "dishName": {
-    "ar": "فاهيتا دجاج",
-    "en": "Chicken fajita"
-   },
-   "canonical": [
-    {
-     "ar": "بصل"
-    },
-    {
-     "ar": "فلفل رومي"
-    },
-    {
-     "ar": "تورتيلا"
-    },
-    {
-     "ar": "جبن"
-    },
-    {
-     "ar": "كريمة"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "رز",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "باذنجان",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "عدس",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "معكرونة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "طماطم",
-    "ذرة",
-    "فاصوليا"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الكريمة والجبن يختلفون"
-  }
- ]
+  ]
 }

@@ -39,8 +39,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "la_tahriqha"
       ],
-      "status": "paused",
-      "pausedReason": "«الطبق» هنا منتج بقالة (موافقة المالك، البوابة 1). لا تحرقها يتركّب من سجل أطباق يكتبه دور Data (content-sources/food/snacks-baqala/dishes.json) ويعتمده المالك: المحرك ما يكتب المكوّنات من ذاكرة الموديل (D-006). المكوّنات هي المعروفة عند الناس، مو وصفة بمصادر (المالك، 2026-12-10)، ومراجعة المالك لقائمة الأطباق هي الاعتماد: الطبق يُسحب لما يكون status \"approved\"، و\"pending\" ما يُسحب. تنفتح العائلة بقرار المالك بعد ما يعتمد قائمة أطباق هذا السكوب.",
+      "status": "active",
       "capacity": 25
     },
     {

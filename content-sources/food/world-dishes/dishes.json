@@ -1,1802 +1,1812 @@
 {
- "version": 1,
- "scopeKey": "world-dishes",
- "about": "لا تحرقها dish records. Rule: correct card in every one of three independent sources; distractor in none; partial = neverCard. Written by the Data role.",
- "dishes": [
-  {
-   "dishKey": "greek-salad",
-   "dishName": {
-    "ar": "سلطة يونانية",
-    "en": "Greek salad"
-   },
-   "dishNote": {
-    "ar": "الأصلية"
-   },
-   "angle": "original-dish",
-   "sources": [
+  "version": 1,
+  "scopeKey": "world-dishes",
+  "about": "لا تحرقها dish records. Rule: correct card in every one of three independent sources; distractor in none; partial = neverCard. Written by the Data role.",
+  "dishes": [
     {
-     "id": "s1",
-     "name": "jamieoliver.com",
-     "url": "https://www.jamieoliver.com/recipes/cheese-recipes/horiatiki-salad/",
-     "retrieved": "2026-12-10"
+      "dishKey": "greek-salad",
+      "dishName": {
+        "ar": "سلطة يونانية",
+        "en": "Greek salad"
+      },
+      "dishNote": {
+        "ar": "الأصلية"
+      },
+      "angle": "original-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "jamieoliver.com",
+          "url": "https://www.jamieoliver.com/recipes/cheese-recipes/horiatiki-salad/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s2",
+          "name": "sbs.com.au",
+          "url": "https://www.sbs.com.au/food/recipes/greek-salad-horiatiki-salata",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s3",
+          "name": "jamieoliver.com",
+          "url": "https://www.jamieoliver.com/recipes/vegetables/yiayia-margarita-s-horiatiki-village-salad-from-santorini/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s4",
+          "name": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Greek_salad",
+          "retrieved": "2026-12-10"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "طماطم",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "خيار",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "بصل",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "جبن فيتا",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "زيت زيتون",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "أوريجانو",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "خبز محمص",
+          "sisterDish": "فتوش وسيزر",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "جبن بارميزان",
+          "sisterDish": "سيزر",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "ثوم",
+          "sisterDish": "التومية",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "جرجير",
+          "sisterDish": "سلطة الجرجير",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "ذرة",
+          "sisterDish": "سلطة مكسيكية",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "تونة",
+          "sisterDish": "سلطة نيسواز",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "neverCard": [
+        "فجل",
+        "خس",
+        "ليمون",
+        "مايونيز"
+      ],
+      "confidence": "verified",
+      "verifiedBy": "Data role (scripted presence check + read)",
+      "verifiedAt": "2026-12-10",
+      "notes": ""
     },
     {
-     "id": "s2",
-     "name": "sbs.com.au",
-     "url": "https://www.sbs.com.au/food/recipes/greek-salad-horiatiki-salata",
-     "retrieved": "2026-12-10"
+      "dishKey": "gazpacho",
+      "dishName": {
+        "ar": "غازباتشو",
+        "en": "Gazpacho"
+      },
+      "angle": "original-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/gazpacho/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s2",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/gazpacho/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s3",
+          "name": "quirkyfoodster.com",
+          "url": "https://quirkyfoodster.com/recipes/gazpacho-andaluz-chilled-andalusian-tomato-and-vegetable-soup/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s4",
+          "name": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Gazpacho",
+          "retrieved": "2026-12-10"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "طماطم",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "خيار",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "فلفل رومي",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "ثوم",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "خل",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "حمص",
+          "sisterDish": "حمص بالطحينة",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "زبادي",
+          "sisterDish": "فتة وتزاتزيكي",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "جزر",
+          "sisterDish": "شوربة الخضار",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "بطاطس",
+          "sisterDish": "سلطة البطاطس",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "neverCard": [
+        "زيت زيتون",
+        "نعناع",
+        "كزبرة",
+        "أفوكادو",
+        "بصل"
+      ],
+      "confidence": "verified",
+      "verifiedBy": "Data role (scripted presence check + read)",
+      "verifiedAt": "2026-12-10",
+      "notes": "audit 2026-12-10: Wikipedia lists onion only as a garnish and olive oil was optional in a recipe source; demoted"
     },
     {
-     "id": "s3",
-     "name": "jamieoliver.com",
-     "url": "https://www.jamieoliver.com/recipes/vegetables/yiayia-margarita-s-horiatiki-village-salad-from-santorini/",
-     "retrieved": "2026-12-10"
+      "dishKey": "ratatouille",
+      "dishName": {
+        "ar": "راتاتوي",
+        "en": "Ratatouille"
+      },
+      "angle": "original-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/ratatouille/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s2",
+          "name": "recipetineats.com",
+          "url": "https://www.recipetineats.com/ratatouille/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s3",
+          "name": "quirkyfoodster.com",
+          "url": "https://quirkyfoodster.com/recipes/ratatouille/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s4",
+          "name": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Ratatouille",
+          "retrieved": "2026-12-10"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "باذنجان",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "كوسا",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "طماطم",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "بصل",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "ثوم",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "فلفل رومي",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "زيت زيتون",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "بطاطس",
+          "sisterDish": "موساكا",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "جزر",
+          "sisterDish": "شوربة الخضار",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "فطر",
+          "sisterDish": "بيتزا الفطر",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "جبن",
+          "sisterDish": "الفطائر والبيتزا",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "لحم مفروم",
+          "sisterDish": "موساكا",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "بيض",
+          "sisterDish": "الشكشوكة",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "رز",
+          "sisterDish": "مقلوبة",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "confidence": "verified",
+      "verifiedBy": "Data role (scripted presence check + read)",
+      "verifiedAt": "2026-12-10",
+      "notes": ""
     },
     {
-     "id": "s4",
-     "name": "en.wikipedia.org",
-     "url": "https://en.wikipedia.org/wiki/Greek_salad",
-     "retrieved": "2026-12-10"
+      "dishKey": "california-roll",
+      "dishName": {
+        "ar": "رول كاليفورنيا",
+        "en": "California roll"
+      },
+      "angle": "original-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/california-roll/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s2",
+          "name": "natashaskitchen.com",
+          "url": "https://natashaskitchen.com/sushi-rice-and-california-rolls-recipe/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s3",
+          "name": "justonecookbook.com",
+          "url": "https://www.justonecookbook.com/california-roll/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s4",
+          "name": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/California_roll",
+          "retrieved": "2026-12-10"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "رز",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "ورق نوري",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "كابوريا",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "أفوكادو",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "خيار",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "جبن كريمي",
+          "sisterDish": "فيلادلفيا رول",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "جمبري",
+          "sisterDish": "رول التمبورا",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "مانجو",
+          "sisterDish": "رولات الفواكه",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "بيض",
+          "sisterDish": "الشكشوكة",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "neverCard": [
+        "سلمون",
+        "تونة"
+      ],
+      "confidence": "verified",
+      "verifiedBy": "Data role (scripted presence check + read)",
+      "verifiedAt": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "dishKey": "margherita",
+      "dishName": {
+        "ar": "بيتزا مارغريتا",
+        "en": "Pizza Margherita"
+      },
+      "angle": "original-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "tasteofhome.com",
+          "url": "https://www.tasteofhome.com/recipes/margherita-pizza/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s2",
+          "name": "tasteofhome.com",
+          "url": "https://www.tasteofhome.com/recipes/pizza-margherita/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s3",
+          "name": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Pizza_Margherita",
+          "retrieved": "2026-12-10"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "عجينة",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "طماطم",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "موزاريلا",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "ريحان",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "زيت زيتون",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "فطر",
+          "sisterDish": "بيتزا الفطر",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "بيبروني",
+          "sisterDish": "بيبروني",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "بصل",
+          "sisterDish": "بيتزا الخضار",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "ar": "فلفل رومي",
+          "sisterDish": "بيتزا الخضار",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "neverCard": [
+        "أوريجانو",
+        "ثوم"
+      ],
+      "confidence": "verified",
+      "verifiedBy": "Data role (scripted presence check + read)",
+      "verifiedAt": "2026-12-10",
+      "notes": ""
+    },
+    {
+      "dishKey": "lasagna",
+      "dishName": {
+        "ar": "لازانيا",
+        "en": "Lasagna"
+      },
+      "dishNote": {
+        "ar": "إيطاليا"
+      },
+      "canonical": [
+        {
+          "ar": "صلصة طماطم"
+        },
+        {
+          "ar": "لحم مفروم"
+        },
+        {
+          "ar": "بشاميل"
+        },
+        {
+          "ar": "جبن"
+        },
+        {
+          "ar": "صفائح معكرونة"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "باذنجان",
+          "sisterDish": "موساكا",
+          "whyWrong": "«باذنجان» من موساكا، وما يدخل في لازانيا"
+        },
+        {
+          "ar": "بطاطس",
+          "sisterDish": "موساكا",
+          "whyWrong": "«بطاطس» من موساكا، وما يدخل في لازانيا"
+        },
+        {
+          "ar": "بيض",
+          "sisterDish": "كاربونارا",
+          "whyWrong": "«بيض» من كاربونارا، وما يدخل في لازانيا"
+        },
+        {
+          "ar": "دجاج",
+          "sisterDish": "باستا ألفريدو",
+          "whyWrong": "«دجاج» من باستا ألفريدو، وما يدخل في لازانيا"
+        }
+      ],
+      "neverCard": [
+        "ثوم",
+        "فطر",
+        "سبانخ",
+        "بصل"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "ramen",
+      "dishName": {
+        "ar": "رامن",
+        "en": "Ramen"
+      },
+      "dishNote": {
+        "ar": "اليابان"
+      },
+      "canonical": [
+        {
+          "ar": "بيض"
+        },
+        {
+          "ar": "بصل أخضر"
+        },
+        {
+          "ar": "نوري"
+        },
+        {
+          "ar": "مرق"
+        },
+        {
+          "ar": "لحم"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "فول سوداني",
+          "sisterDish": "باد تاي",
+          "whyWrong": "«فول سوداني» من باد تاي، وما يدخل في رامن"
+        },
+        {
+          "ar": "حليب جوز الهند",
+          "sisterDish": "لاكسا",
+          "whyWrong": "«حليب جوز الهند» من لاكسا، وما يدخل في رامن"
+        },
+        {
+          "ar": "ليمون",
+          "sisterDish": "باد تاي",
+          "whyWrong": "«ليمون» من باد تاي، وما يدخل في رامن"
+        },
+        {
+          "ar": "ريحان",
+          "sisterDish": "فو",
+          "whyWrong": "«ريحان» من فو، وما يدخل في رامن"
+        },
+        {
+          "ar": "صلصة سمك",
+          "sisterDish": "فو",
+          "whyWrong": "«صلصة سمك» من فو، وما يدخل في رامن"
+        }
+      ],
+      "neverCard": [
+        "ذرة",
+        "سمسم",
+        "فطر"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "paella",
+      "dishName": {
+        "ar": "باييلا",
+        "en": "Paella"
+      },
+      "dishNote": {
+        "ar": "إسبانيا"
+      },
+      "canonical": [
+        {
+          "ar": "رز"
+        },
+        {
+          "ar": "زعفران"
+        },
+        {
+          "ar": "طماطم"
+        },
+        {
+          "ar": "ثوم"
+        },
+        {
+          "ar": "زيت زيتون"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "كريمة",
+          "sisterDish": "ريزوتو",
+          "whyWrong": "«كريمة» من ريزوتو، وما يدخل في باييلا"
+        },
+        {
+          "ar": "شعيرية",
+          "sisterDish": "فيديوا",
+          "whyWrong": "«شعيرية» من فيديوا، وما يدخل في باييلا"
+        },
+        {
+          "ar": "جبن بارميزان",
+          "sisterDish": "ريزوتو",
+          "whyWrong": "«جبن بارميزان» من ريزوتو، وما يدخل في باييلا"
+        },
+        {
+          "ar": "زبيب",
+          "sisterDish": "برياني",
+          "whyWrong": "«زبيب» من برياني، وما يدخل في باييلا"
+        },
+        {
+          "ar": "نعناع",
+          "sisterDish": "برياني",
+          "whyWrong": "«نعناع» من برياني، وما يدخل في باييلا"
+        }
+      ],
+      "neverCard": [
+        "ربيان",
+        "دجاج",
+        "بازلاء",
+        "فلفل رومي"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "bolognese",
+      "dishName": {
+        "ar": "سباغيتي بولونيز",
+        "en": "Spaghetti Bolognese"
+      },
+      "dishNote": {
+        "ar": "إيطاليا"
+      },
+      "canonical": [
+        {
+          "ar": "لحم مفروم"
+        },
+        {
+          "ar": "صلصة طماطم"
+        },
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "جزر"
+        },
+        {
+          "ar": "كرفس"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "بيض",
+          "sisterDish": "كاربونارا",
+          "whyWrong": "«بيض» من كاربونارا، وما يدخل في سباغيتي بولونيز"
+        },
+        {
+          "ar": "بشاميل",
+          "sisterDish": "لازانيا",
+          "whyWrong": "«بشاميل» من لازانيا، وما يدخل في سباغيتي بولونيز"
+        },
+        {
+          "ar": "زيتون",
+          "sisterDish": "بوتانيسكا",
+          "whyWrong": "«زيتون» من بوتانيسكا، وما يدخل في سباغيتي بولونيز"
+        },
+        {
+          "ar": "دجاج",
+          "sisterDish": "باستا ألفريدو",
+          "whyWrong": "«دجاج» من باستا ألفريدو، وما يدخل في سباغيتي بولونيز"
+        },
+        {
+          "ar": "صنوبر",
+          "sisterDish": "بيستو",
+          "whyWrong": "«صنوبر» من بيستو، وما يدخل في سباغيتي بولونيز"
+        }
+      ],
+      "neverCard": [
+        "جبن",
+        "ريحان",
+        "فلفل",
+        "ثوم",
+        "فطر"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "guacamole",
+      "dishName": {
+        "ar": "غواكامولي",
+        "en": "Guacamole"
+      },
+      "dishNote": {
+        "ar": "المكسيك"
+      },
+      "canonical": [
+        {
+          "ar": "أفوكادو"
+        },
+        {
+          "ar": "ليمون"
+        },
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "كزبرة"
+        },
+        {
+          "ar": "طماطم"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "جبن",
+          "sisterDish": "كيسو",
+          "whyWrong": "«جبن» من كيسو، وما يدخل في غواكامولي"
+        },
+        {
+          "ar": "فاصوليا",
+          "sisterDish": "فاصوليا مقلية",
+          "whyWrong": "«فاصوليا» من فاصوليا مقلية، وما يدخل في غواكامولي"
+        },
+        {
+          "ar": "زبادي",
+          "sisterDish": "تزاتزيكي",
+          "whyWrong": "«زبادي» من تزاتزيكي، وما يدخل في غواكامولي"
+        },
+        {
+          "ar": "طحينة",
+          "sisterDish": "حمص",
+          "whyWrong": "«طحينة» من حمص، وما يدخل في غواكامولي"
+        },
+        {
+          "ar": "خيار",
+          "sisterDish": "تزاتزيكي",
+          "whyWrong": "«خيار» من تزاتزيكي، وما يدخل في غواكامولي"
+        }
+      ],
+      "neverCard": [
+        "ثوم",
+        "فلفل",
+        "كمون"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "moussaka",
+      "dishName": {
+        "ar": "موساكا",
+        "en": "Moussaka"
+      },
+      "dishNote": {
+        "ar": "اليونان"
+      },
+      "canonical": [
+        {
+          "ar": "باذنجان"
+        },
+        {
+          "ar": "لحم"
+        },
+        {
+          "ar": "بشاميل"
+        },
+        {
+          "ar": "طماطم"
+        },
+        {
+          "ar": "بصل"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "معكرونة",
+          "sisterDish": "باستيتسيو",
+          "whyWrong": "«معكرونة» من باستيتسيو، وما يدخل في موساكا"
+        },
+        {
+          "ar": "رز",
+          "sisterDish": "دولمادس",
+          "whyWrong": "«رز» من دولمادس، وما يدخل في موساكا"
+        },
+        {
+          "ar": "سبانخ",
+          "sisterDish": "سبانكوبيتا",
+          "whyWrong": "«سبانخ» من سبانكوبيتا، وما يدخل في موساكا"
+        },
+        {
+          "ar": "فلفل رومي",
+          "sisterDish": "جميستا",
+          "whyWrong": "«فلفل رومي» من جميستا، وما يدخل في موساكا"
+        }
+      ],
+      "neverCard": [
+        "بطاطس",
+        "جبن",
+        "كوسا"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "tzatziki",
+      "dishName": {
+        "ar": "تزاتزيكي",
+        "en": "Tzatziki"
+      },
+      "dishNote": {
+        "ar": "اليونان"
+      },
+      "canonical": [
+        {
+          "ar": "زبادي"
+        },
+        {
+          "ar": "خيار"
+        },
+        {
+          "ar": "ثوم"
+        },
+        {
+          "ar": "زيت زيتون"
+        },
+        {
+          "ar": "شبت"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "طحينة",
+          "sisterDish": "حمص",
+          "whyWrong": "«طحينة» من حمص، وما يدخل في تزاتزيكي"
+        },
+        {
+          "ar": "باذنجان",
+          "sisterDish": "متبل",
+          "whyWrong": "«باذنجان» من متبل، وما يدخل في تزاتزيكي"
+        },
+        {
+          "ar": "جبن فيتا",
+          "sisterDish": "تيروكافتيري",
+          "whyWrong": "«جبن فيتا» من تيروكافتيري، وما يدخل في تزاتزيكي"
+        },
+        {
+          "ar": "كزبرة",
+          "sisterDish": "غواكامولي",
+          "whyWrong": "«كزبرة» من غواكامولي، وما يدخل في تزاتزيكي"
+        },
+        {
+          "ar": "كمون",
+          "sisterDish": "حمص",
+          "whyWrong": "«كمون» من حمص، وما يدخل في تزاتزيكي"
+        }
+      ],
+      "neverCard": [
+        "نعناع",
+        "ليمون"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "caprese",
+      "dishName": {
+        "ar": "سلطة كابريزي",
+        "en": "Caprese salad"
+      },
+      "dishNote": {
+        "ar": "إيطاليا"
+      },
+      "canonical": [
+        {
+          "ar": "طماطم"
+        },
+        {
+          "ar": "موزاريلا"
+        },
+        {
+          "ar": "ريحان"
+        },
+        {
+          "ar": "زيت زيتون"
+        },
+        {
+          "ar": "خل بلسمي"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "جبن فيتا",
+          "sisterDish": "سلطة يونانية",
+          "whyWrong": "«جبن فيتا» من سلطة يونانية، وما يدخل في سلطة كابريزي"
+        },
+        {
+          "ar": "جرجير",
+          "sisterDish": "سلطة الجرجير",
+          "whyWrong": "«جرجير» من سلطة الجرجير، وما يدخل في سلطة كابريزي"
+        },
+        {
+          "ar": "خبز محمص",
+          "sisterDish": "بانزانيلا",
+          "whyWrong": "«خبز محمص» من بانزانيلا، وما يدخل في سلطة كابريزي"
+        },
+        {
+          "ar": "خيار",
+          "sisterDish": "سلطة يونانية",
+          "whyWrong": "«خيار» من سلطة يونانية، وما يدخل في سلطة كابريزي"
+        },
+        {
+          "ar": "بصل",
+          "sisterDish": "فتوش",
+          "whyWrong": "«بصل» من فتوش، وما يدخل في سلطة كابريزي"
+        }
+      ],
+      "neverCard": [
+        "فلفل",
+        "ثوم"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "pesto",
+      "dishName": {
+        "ar": "بيستو جنوفيزي",
+        "en": "Pesto genovese"
+      },
+      "dishNote": {
+        "ar": "إيطاليا"
+      },
+      "canonical": [
+        {
+          "ar": "ريحان"
+        },
+        {
+          "ar": "صنوبر"
+        },
+        {
+          "ar": "ثوم"
+        },
+        {
+          "ar": "زيت زيتون"
+        },
+        {
+          "ar": "جبن بارميزان"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "كريمة",
+          "sisterDish": "ألفريدو",
+          "whyWrong": "«كريمة» من ألفريدو، وما يدخل في بيستو جنوفيزي"
+        },
+        {
+          "ar": "سبانخ",
+          "sisterDish": "بيستو السبانخ",
+          "whyWrong": "«سبانخ» من بيستو السبانخ، وما يدخل في بيستو جنوفيزي"
+        },
+        {
+          "ar": "جرجير",
+          "sisterDish": "بيستو الجرجير",
+          "whyWrong": "«جرجير» من بيستو الجرجير، وما يدخل في بيستو جنوفيزي"
+        },
+        {
+          "ar": "كزبرة",
+          "sisterDish": "بيستو الكزبرة",
+          "whyWrong": "«كزبرة» من بيستو الكزبرة، وما يدخل في بيستو جنوفيزي"
+        },
+        {
+          "ar": "فلفل حار",
+          "sisterDish": "أرابياتا",
+          "whyWrong": "«فلفل حار» من أرابياتا، وما يدخل في بيستو جنوفيزي"
+        }
+      ],
+      "neverCard": [
+        "لوز",
+        "جوز",
+        "بقدونس"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "ceviche",
+      "dishName": {
+        "ar": "سيفيتشي",
+        "en": "Ceviche"
+      },
+      "dishNote": {
+        "ar": "بيرو"
+      },
+      "canonical": [
+        {
+          "ar": "سمك"
+        },
+        {
+          "ar": "ليمون"
+        },
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "كزبرة"
+        },
+        {
+          "ar": "فلفل حار"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "صويا",
+          "sisterDish": "بوكي",
+          "whyWrong": "«صويا» من بوكي، وما يدخل في سيفيتشي"
+        },
+        {
+          "ar": "سمسم",
+          "sisterDish": "بوكي",
+          "whyWrong": "«سمسم» من بوكي، وما يدخل في سيفيتشي"
+        },
+        {
+          "ar": "وسابي",
+          "sisterDish": "سوشي",
+          "whyWrong": "«وسابي» من سوشي، وما يدخل في سيفيتشي"
+        },
+        {
+          "ar": "زيت زيتون",
+          "sisterDish": "كارباتشيو",
+          "whyWrong": "«زيت زيتون» من كارباتشيو، وما يدخل في سيفيتشي"
+        },
+        {
+          "ar": "حليب جوز الهند",
+          "sisterDish": "كوكودا",
+          "whyWrong": "«حليب جوز الهند» من كوكودا، وما يدخل في سيفيتشي"
+        }
+      ],
+      "neverCard": [
+        "طماطم",
+        "أفوكادو",
+        "ذرة"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "onion-soup",
+      "dishName": {
+        "ar": "شوربة البصل الفرنسية",
+        "en": "French onion soup"
+      },
+      "dishNote": {
+        "ar": "فرنسا"
+      },
+      "canonical": [
+        {
+          "ar": "جبن"
+        },
+        {
+          "ar": "خبز"
+        },
+        {
+          "ar": "مرق"
+        },
+        {
+          "ar": "زبدة"
+        },
+        {
+          "ar": "زعتر"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "كريمة",
+          "sisterDish": "شوربة الكريمة",
+          "whyWrong": "«كريمة» من شوربة الكريمة، وما يدخل في شوربة البصل الفرنسية"
+        },
+        {
+          "ar": "كراث",
+          "sisterDish": "فيشيسواز",
+          "whyWrong": "«كراث» من فيشيسواز، وما يدخل في شوربة البصل الفرنسية"
+        },
+        {
+          "ar": "طماطم",
+          "sisterDish": "شوربة الطماطم",
+          "whyWrong": "«طماطم» من شوربة الطماطم، وما يدخل في شوربة البصل الفرنسية"
+        },
+        {
+          "ar": "جزر",
+          "sisterDish": "شوربة الخضار",
+          "whyWrong": "«جزر» من شوربة الخضار، وما يدخل في شوربة البصل الفرنسية"
+        },
+        {
+          "ar": "كرفس",
+          "sisterDish": "مينسترون",
+          "whyWrong": "«كرفس» من مينسترون، وما يدخل في شوربة البصل الفرنسية"
+        }
+      ],
+      "neverCard": [
+        "ثوم",
+        "نبيذ",
+        "بطاطس"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "sushi",
+      "dishName": {
+        "ar": "سوشي",
+        "en": "Sushi"
+      },
+      "dishNote": {
+        "ar": "اليابان"
+      },
+      "canonical": [
+        {
+          "ar": "رز"
+        },
+        {
+          "ar": "نوري"
+        },
+        {
+          "ar": "وسابي"
+        },
+        {
+          "ar": "صويا"
+        },
+        {
+          "ar": "زنجبيل"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "بيض",
+          "sisterDish": "رامن",
+          "whyWrong": "«بيض» من رامن، وما يدخل في سوشي"
+        },
+        {
+          "ar": "جزر",
+          "sisterDish": "كيمباب",
+          "whyWrong": "«جزر» من كيمباب، وما يدخل في سوشي"
+        },
+        {
+          "ar": "كيمتشي",
+          "sisterDish": "كيمباب",
+          "whyWrong": "«كيمتشي» من كيمباب، وما يدخل في سوشي"
+        },
+        {
+          "ar": "مرق",
+          "sisterDish": "رامن",
+          "whyWrong": "«مرق» من رامن، وما يدخل في سوشي"
+        }
+      ],
+      "neverCard": [
+        "سلمون",
+        "أفوكادو",
+        "خيار"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "taco-lahm",
+      "dishName": {
+        "ar": "تاكو لحم",
+        "en": "Beef taco"
+      },
+      "dishNote": {
+        "ar": "المكسيك"
+      },
+      "canonical": [
+        {
+          "ar": "تورتيلا"
+        },
+        {
+          "ar": "خس"
+        },
+        {
+          "ar": "جبن"
+        },
+        {
+          "ar": "طماطم"
+        },
+        {
+          "ar": "بصل"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "رز",
+          "sisterDish": "بوريتو",
+          "whyWrong": "«رز» من بوريتو، وما يدخل في تاكو لحم"
+        },
+        {
+          "ar": "فلفل رومي",
+          "sisterDish": "فاهيتا",
+          "whyWrong": "«فلفل رومي» من فاهيتا، وما يدخل في تاكو لحم"
+        },
+        {
+          "ar": "زيتون",
+          "sisterDish": "بيتزا",
+          "whyWrong": "«زيتون» من بيتزا، وما يدخل في تاكو لحم"
+        },
+        {
+          "ar": "سبانخ",
+          "sisterDish": "كيساديا السبانخ",
+          "whyWrong": "«سبانخ» من كيساديا السبانخ، وما يدخل في تاكو لحم"
+        }
+      ],
+      "neverCard": [
+        "كزبرة",
+        "أفوكادو",
+        "فاصوليا"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "burrito",
+      "dishName": {
+        "ar": "بوريتو",
+        "en": "Burrito"
+      },
+      "dishNote": {
+        "ar": "المكسيك"
+      },
+      "canonical": [
+        {
+          "ar": "تورتيلا"
+        },
+        {
+          "ar": "رز"
+        },
+        {
+          "ar": "فاصوليا"
+        },
+        {
+          "ar": "جبن"
+        },
+        {
+          "ar": "كريمة"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "طحينة",
+          "sisterDish": "راب الفلافل",
+          "whyWrong": "«طحينة» من راب الفلافل، وما يدخل في بوريتو"
+        },
+        {
+          "ar": "مخلل",
+          "sisterDish": "راب الشاورما",
+          "whyWrong": "«مخلل» من راب الشاورما، وما يدخل في بوريتو"
+        },
+        {
+          "ar": "ثوم",
+          "sisterDish": "راب الشاورما",
+          "whyWrong": "«ثوم» من راب الشاورما، وما يدخل في بوريتو"
+        },
+        {
+          "ar": "حمص",
+          "sisterDish": "راب الفلافل",
+          "whyWrong": "«حمص» من راب الفلافل، وما يدخل في بوريتو"
+        },
+        {
+          "ar": "زيتون",
+          "sisterDish": "بيتزا",
+          "whyWrong": "«زيتون» من بيتزا، وما يدخل في بوريتو"
+        }
+      ],
+      "neverCard": [
+        "لحم",
+        "دجاج",
+        "أفوكادو"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "biryani-dajaj",
+      "dishName": {
+        "ar": "برياني دجاج",
+        "en": "Chicken biryani"
+      },
+      "dishNote": {
+        "ar": "الهند"
+      },
+      "canonical": [
+        {
+          "ar": "رز"
+        },
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "لبن"
+        },
+        {
+          "ar": "زعفران"
+        },
+        {
+          "ar": "هيل"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "لومي",
+          "sisterDish": "كبسة",
+          "whyWrong": "«لومي» من كبسة، وما يدخل في برياني دجاج"
+        },
+        {
+          "ar": "جزر",
+          "sisterDish": "رز بخاري",
+          "whyWrong": "«جزر» من رز بخاري، وما يدخل في برياني دجاج"
+        },
+        {
+          "ar": "شعيرية",
+          "sisterDish": "رز بالشعيرية",
+          "whyWrong": "«شعيرية» من رز بالشعيرية، وما يدخل في برياني دجاج"
+        },
+        {
+          "ar": "حمص حب",
+          "sisterDish": "رز شامي",
+          "whyWrong": "«حمص حب» من رز شامي، وما يدخل في برياني دجاج"
+        }
+      ],
+      "neverCard": [
+        "قرفة",
+        "بطاطس",
+        "نعناع"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
+    },
+    {
+      "dishKey": "stroganoff",
+      "dishName": {
+        "ar": "ستروغانوف",
+        "en": "Beef stroganoff"
+      },
+      "dishNote": {
+        "ar": "لحم بقر"
+      },
+      "canonical": [
+        {
+          "ar": "لحم"
+        },
+        {
+          "ar": "فطر"
+        },
+        {
+          "ar": "كريمة"
+        },
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "مخلل"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "بابريكا",
+          "sisterDish": "غولاش",
+          "whyWrong": "«بابريكا» من غولاش، وما يدخل في ستروغانوف"
+        },
+        {
+          "ar": "جزر",
+          "sisterDish": "غولاش",
+          "whyWrong": "«جزر» من غولاش، وما يدخل في ستروغانوف"
+        },
+        {
+          "ar": "فلفل رومي",
+          "sisterDish": "غولاش",
+          "whyWrong": "«فلفل رومي» من غولاش، وما يدخل في ستروغانوف"
+        },
+        {
+          "ar": "كرفس",
+          "sisterDish": "بوف بورغينيون",
+          "whyWrong": "«كرفس» من بوف بورغينيون، وما يدخل في ستروغانوف"
+        },
+        {
+          "ar": "بازلاء",
+          "sisterDish": "بوف بورغينيون",
+          "whyWrong": "«بازلاء» من بوف بورغينيون، وما يدخل في ستروغانوف"
+        }
+      ],
+      "neverCard": [
+        "ثوم",
+        "خردل",
+        "زبدة"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-10"
     }
-   ],
-   "canonical": [
+  ],
+  "bombOnly": [
     {
-     "ar": "طماطم",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
+      "key": "guacamole",
+      "ar": "غواكامولي",
+      "correctPass": 4,
+      "distractorPass": 6,
+      "reason": ""
     },
     {
-     "ar": "خيار",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
+      "key": "tzatziki",
+      "ar": "تزازيكي",
+      "correctPass": 3,
+      "distractorPass": 3,
+      "reason": ""
     },
     {
-     "ar": "بصل",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
+      "key": "caprese-salad",
+      "ar": "سلطة كابريزي",
+      "correctPass": 4,
+      "distractorPass": 5,
+      "reason": ""
     },
     {
-     "ar": "جبن فيتا",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
+      "key": "pesto-genovese",
+      "ar": "صلصة بيستو",
+      "correctPass": 5,
+      "distractorPass": 2,
+      "reason": ""
     },
     {
-     "ar": "زيت زيتون",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
+      "key": "spaghetti-aglio-olio",
+      "ar": "سباغيتي أليو أوليو",
+      "correctPass": 3,
+      "distractorPass": 4,
+      "reason": ""
     },
     {
-     "ar": "أوريجانو",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
+      "key": "ceviche",
+      "ar": "سيفيتشي",
+      "correctPass": 4,
+      "distractorPass": 4,
+      "reason": ""
+    },
+    {
+      "key": "moussaka",
+      "ar": "موساكا",
+      "correctPass": 6,
+      "distractorPass": 2,
+      "reason": ""
+    },
+    {
+      "key": "french-onion-soup",
+      "ar": "شوربة البصل الفرنسية",
+      "correctPass": 4,
+      "distractorPass": 4,
+      "reason": ""
     }
-   ],
-   "distractors": [
-    {
-     "ar": "خبز محمص",
-     "sisterDish": "فتوش وسيزر",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "جبن بارميزان",
-     "sisterDish": "سيزر",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "ثوم",
-     "sisterDish": "التومية",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "جرجير",
-     "sisterDish": "سلطة الجرجير",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "ذرة",
-     "sisterDish": "سلطة مكسيكية",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "تونة",
-     "sisterDish": "سلطة نيسواز",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    }
-   ],
-   "neverCard": [
-    "فجل",
-    "خس",
-    "ليمون",
-    "مايونيز"
-   ],
-   "confidence": "verified",
-   "verifiedBy": "Data role (scripted presence check + read)",
-   "verifiedAt": "2026-12-10",
-   "notes": ""
-  },
-  {
-   "dishKey": "gazpacho",
-   "dishName": {
-    "ar": "غازباتشو",
-    "en": "Gazpacho"
-   },
-   "angle": "original-dish",
-   "sources": [
-    {
-     "id": "s1",
-     "name": "196flavors.com",
-     "url": "https://www.196flavors.com/gazpacho/",
-     "retrieved": "2026-12-10"
-    },
-    {
-     "id": "s2",
-     "name": "recipetineats.com",
-     "url": "https://www.recipetineats.com/gazpacho/",
-     "retrieved": "2026-12-10"
-    },
-    {
-     "id": "s3",
-     "name": "quirkyfoodster.com",
-     "url": "https://quirkyfoodster.com/recipes/gazpacho-andaluz-chilled-andalusian-tomato-and-vegetable-soup/",
-     "retrieved": "2026-12-10"
-    },
-    {
-     "id": "s4",
-     "name": "en.wikipedia.org",
-     "url": "https://en.wikipedia.org/wiki/Gazpacho",
-     "retrieved": "2026-12-10"
-    }
-   ],
-   "canonical": [
-    {
-     "ar": "طماطم",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "خيار",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "فلفل رومي",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "ثوم",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "خل",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "حمص",
-     "sisterDish": "حمص بالطحينة",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "زبادي",
-     "sisterDish": "فتة وتزاتزيكي",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "جزر",
-     "sisterDish": "شوربة الخضار",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "بطاطس",
-     "sisterDish": "سلطة البطاطس",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    }
-   ],
-   "neverCard": [
-    "زيت زيتون",
-    "نعناع",
-    "كزبرة",
-    "أفوكادو",
-    "بصل"
-   ],
-   "confidence": "verified",
-   "verifiedBy": "Data role (scripted presence check + read)",
-   "verifiedAt": "2026-12-10",
-   "notes": "audit 2026-12-10: Wikipedia lists onion only as a garnish and olive oil was optional in a recipe source; demoted"
-  },
-  {
-   "dishKey": "ratatouille",
-   "dishName": {
-    "ar": "راتاتوي",
-    "en": "Ratatouille"
-   },
-   "angle": "original-dish",
-   "sources": [
-    {
-     "id": "s1",
-     "name": "196flavors.com",
-     "url": "https://www.196flavors.com/ratatouille/",
-     "retrieved": "2026-12-10"
-    },
-    {
-     "id": "s2",
-     "name": "recipetineats.com",
-     "url": "https://www.recipetineats.com/ratatouille/",
-     "retrieved": "2026-12-10"
-    },
-    {
-     "id": "s3",
-     "name": "quirkyfoodster.com",
-     "url": "https://quirkyfoodster.com/recipes/ratatouille/",
-     "retrieved": "2026-12-10"
-    },
-    {
-     "id": "s4",
-     "name": "en.wikipedia.org",
-     "url": "https://en.wikipedia.org/wiki/Ratatouille",
-     "retrieved": "2026-12-10"
-    }
-   ],
-   "canonical": [
-    {
-     "ar": "باذنجان",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "كوسا",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "طماطم",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "بصل",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "ثوم",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "فلفل رومي",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "زيت زيتون",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "بطاطس",
-     "sisterDish": "موساكا",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "جزر",
-     "sisterDish": "شوربة الخضار",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "فطر",
-     "sisterDish": "بيتزا الفطر",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "جبن",
-     "sisterDish": "الفطائر والبيتزا",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "لحم مفروم",
-     "sisterDish": "موساكا",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "بيض",
-     "sisterDish": "الشكشوكة",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "رز",
-     "sisterDish": "مقلوبة",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    }
-   ],
-   "confidence": "verified",
-   "verifiedBy": "Data role (scripted presence check + read)",
-   "verifiedAt": "2026-12-10",
-   "notes": ""
-  },
-  {
-   "dishKey": "california-roll",
-   "dishName": {
-    "ar": "رول كاليفورنيا",
-    "en": "California roll"
-   },
-   "angle": "original-dish",
-   "sources": [
-    {
-     "id": "s1",
-     "name": "196flavors.com",
-     "url": "https://www.196flavors.com/california-roll/",
-     "retrieved": "2026-12-10"
-    },
-    {
-     "id": "s2",
-     "name": "natashaskitchen.com",
-     "url": "https://natashaskitchen.com/sushi-rice-and-california-rolls-recipe/",
-     "retrieved": "2026-12-10"
-    },
-    {
-     "id": "s3",
-     "name": "justonecookbook.com",
-     "url": "https://www.justonecookbook.com/california-roll/",
-     "retrieved": "2026-12-10"
-    },
-    {
-     "id": "s4",
-     "name": "en.wikipedia.org",
-     "url": "https://en.wikipedia.org/wiki/California_roll",
-     "retrieved": "2026-12-10"
-    }
-   ],
-   "canonical": [
-    {
-     "ar": "رز",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "ورق نوري",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "كابوريا",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "أفوكادو",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "خيار",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "جبن كريمي",
-     "sisterDish": "فيلادلفيا رول",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "جمبري",
-     "sisterDish": "رول التمبورا",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "مانجو",
-     "sisterDish": "رولات الفواكه",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    },
-    {
-     "ar": "بيض",
-     "sisterDish": "الشكشوكة",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3",
-      "s4"
-     ]
-    }
-   ],
-   "neverCard": [
-    "سلمون",
-    "تونة"
-   ],
-   "confidence": "verified",
-   "verifiedBy": "Data role (scripted presence check + read)",
-   "verifiedAt": "2026-12-10",
-   "notes": ""
-  },
-  {
-   "dishKey": "margherita",
-   "dishName": {
-    "ar": "بيتزا مارغريتا",
-    "en": "Pizza Margherita"
-   },
-   "angle": "original-dish",
-   "sources": [
-    {
-     "id": "s1",
-     "name": "tasteofhome.com",
-     "url": "https://www.tasteofhome.com/recipes/margherita-pizza/",
-     "retrieved": "2026-12-10"
-    },
-    {
-     "id": "s2",
-     "name": "tasteofhome.com",
-     "url": "https://www.tasteofhome.com/recipes/pizza-margherita/",
-     "retrieved": "2026-12-10"
-    },
-    {
-     "id": "s3",
-     "name": "en.wikipedia.org",
-     "url": "https://en.wikipedia.org/wiki/Pizza_Margherita",
-     "retrieved": "2026-12-10"
-    }
-   ],
-   "canonical": [
-    {
-     "ar": "عجينة",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3"
-     ]
-    },
-    {
-     "ar": "طماطم",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3"
-     ]
-    },
-    {
-     "ar": "موزاريلا",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3"
-     ]
-    },
-    {
-     "ar": "ريحان",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3"
-     ]
-    },
-    {
-     "ar": "زيت زيتون",
-     "sourceIds": [
-      "s1",
-      "s2",
-      "s3"
-     ]
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "فطر",
-     "sisterDish": "بيتزا الفطر",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3"
-     ]
-    },
-    {
-     "ar": "بيبروني",
-     "sisterDish": "بيبروني",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3"
-     ]
-    },
-    {
-     "ar": "بصل",
-     "sisterDish": "بيتزا الخضار",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3"
-     ]
-    },
-    {
-     "ar": "فلفل رومي",
-     "sisterDish": "بيتزا الخضار",
-     "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-     "absentFromSourceIds": [
-      "s1",
-      "s2",
-      "s3"
-     ]
-    }
-   ],
-   "neverCard": [
-    "أوريجانو",
-    "ثوم"
-   ],
-   "confidence": "verified",
-   "verifiedBy": "Data role (scripted presence check + read)",
-   "verifiedAt": "2026-12-10",
-   "notes": ""
-  },
-  {
-   "dishKey": "lasagna",
-   "dishName": {
-    "ar": "لازانيا",
-    "en": "Lasagna"
-   },
-   "dishNote": {
-    "ar": "إيطاليا"
-   },
-   "canonical": [
-    {
-     "ar": "صلصة طماطم"
-    },
-    {
-     "ar": "لحم مفروم"
-    },
-    {
-     "ar": "بشاميل"
-    },
-    {
-     "ar": "جبن"
-    },
-    {
-     "ar": "بصل"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "دجاج",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "بطاطس",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "عدس",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "تونة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "ثوم",
-    "فطر",
-    "سبانخ"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10)"
-  },
-  {
-   "dishKey": "ramen",
-   "dishName": {
-    "ar": "رامن",
-    "en": "Ramen"
-   },
-   "dishNote": {
-    "ar": "اليابان"
-   },
-   "canonical": [
-    {
-     "ar": "بيض"
-    },
-    {
-     "ar": "بصل أخضر"
-    },
-    {
-     "ar": "نوري"
-    },
-    {
-     "ar": "مرق"
-    },
-    {
-     "ar": "لحم"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "جبن",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "طماطم",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "خيار",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "زبدة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "ذرة",
-    "سمسم",
-    "فطر"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ اللحم المقدد غالباً لحم خنزير: يدخل كلحم فقط"
-  },
-  {
-   "dishKey": "paella",
-   "dishName": {
-    "ar": "باييلا",
-    "en": "Paella"
-   },
-   "dishNote": {
-    "ar": "إسبانيا"
-   },
-   "canonical": [
-    {
-     "ar": "رز"
-    },
-    {
-     "ar": "زعفران"
-    },
-    {
-     "ar": "طماطم"
-    },
-    {
-     "ar": "ثوم"
-    },
-    {
-     "ar": "زيت زيتون"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "كريمة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "جبن",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "بطاطس",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "شعير",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "ربيان",
-    "دجاج",
-    "بازلاء",
-    "فلفل رومي"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ المأكولات البحرية أو الدجاج"
-  },
-  {
-   "dishKey": "bolognese",
-   "dishName": {
-    "ar": "سباغيتي بولونيز",
-    "en": "Spaghetti Bolognese"
-   },
-   "dishNote": {
-    "ar": "إيطاليا"
-   },
-   "canonical": [
-    {
-     "ar": "لحم مفروم"
-    },
-    {
-     "ar": "صلصة طماطم"
-    },
-    {
-     "ar": "بصل"
-    },
-    {
-     "ar": "ثوم"
-    },
-    {
-     "ar": "جزر"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "كريمة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "فطر",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "دجاج",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "سبانخ",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "زبدة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "جبن",
-    "ريحان",
-    "فلفل"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الجزر والثوم يختلفون عليها"
-  },
-  {
-   "dishKey": "guacamole",
-   "dishName": {
-    "ar": "غواكامولي",
-    "en": "Guacamole"
-   },
-   "dishNote": {
-    "ar": "المكسيك"
-   },
-   "canonical": [
-    {
-     "ar": "أفوكادو"
-    },
-    {
-     "ar": "ليمون"
-    },
-    {
-     "ar": "بصل"
-    },
-    {
-     "ar": "كزبرة"
-    },
-    {
-     "ar": "طماطم"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "طحينة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "لبن",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "باذنجان",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "فول",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "ثوم",
-    "فلفل",
-    "كمون"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الطماطم"
-  },
-  {
-   "dishKey": "moussaka",
-   "dishName": {
-    "ar": "موساكا",
-    "en": "Moussaka"
-   },
-   "dishNote": {
-    "ar": "اليونان"
-   },
-   "canonical": [
-    {
-     "ar": "باذنجان"
-    },
-    {
-     "ar": "لحم"
-    },
-    {
-     "ar": "بشاميل"
-    },
-    {
-     "ar": "طماطم"
-    },
-    {
-     "ar": "بصل"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "دجاج",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "رز",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "عدس",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "سمك",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "بطاطس",
-    "جبن",
-    "كوسا"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ البطاطس عند بعضهم"
-  },
-  {
-   "dishKey": "tzatziki",
-   "dishName": {
-    "ar": "تزاتزيكي",
-    "en": "Tzatziki"
-   },
-   "dishNote": {
-    "ar": "اليونان"
-   },
-   "canonical": [
-    {
-     "ar": "زبادي"
-    },
-    {
-     "ar": "خيار"
-    },
-    {
-     "ar": "ثوم"
-    },
-    {
-     "ar": "زيت زيتون"
-    },
-    {
-     "ar": "شبت"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "طماطم",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "فلفل",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "بصل",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "طحينة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "نعناع",
-    "ليمون"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الشبت أو النعناع"
-  },
-  {
-   "dishKey": "caprese",
-   "dishName": {
-    "ar": "سلطة كابريزي",
-    "en": "Caprese salad"
-   },
-   "dishNote": {
-    "ar": "إيطاليا"
-   },
-   "canonical": [
-    {
-     "ar": "طماطم"
-    },
-    {
-     "ar": "موزاريلا"
-    },
-    {
-     "ar": "ريحان"
-    },
-    {
-     "ar": "زيت زيتون"
-    },
-    {
-     "ar": "خل بلسمي"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "خيار",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "بصل",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "خس",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "فطر",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "جزر",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "فلفل",
-    "ثوم"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الخل البلسمي"
-  },
-  {
-   "dishKey": "pesto",
-   "dishName": {
-    "ar": "بيستو جنوفيزي",
-    "en": "Pesto genovese"
-   },
-   "dishNote": {
-    "ar": "إيطاليا"
-   },
-   "canonical": [
-    {
-     "ar": "ريحان"
-    },
-    {
-     "ar": "صنوبر"
-    },
-    {
-     "ar": "ثوم"
-    },
-    {
-     "ar": "زيت زيتون"
-    },
-    {
-     "ar": "جبن بارميزان"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "طماطم",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "فطر",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "بصل",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "كريمة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "كزبرة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "لوز",
-    "جوز",
-    "بقدونس"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الصنوبر والجبن"
-  },
-  {
-   "dishKey": "ceviche",
-   "dishName": {
-    "ar": "سيفيتشي",
-    "en": "Ceviche"
-   },
-   "dishNote": {
-    "ar": "بيرو"
-   },
-   "canonical": [
-    {
-     "ar": "سمك"
-    },
-    {
-     "ar": "ليمون"
-    },
-    {
-     "ar": "بصل"
-    },
-    {
-     "ar": "كزبرة"
-    },
-    {
-     "ar": "فلفل حار"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "كريمة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "جبن",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "بطاطس",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "رز",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "طماطم",
-    "أفوكادو",
-    "ذرة"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الليمون الأخضر"
-  },
-  {
-   "dishKey": "onion-soup",
-   "dishName": {
-    "ar": "شوربة البصل الفرنسية",
-    "en": "French onion soup"
-   },
-   "dishNote": {
-    "ar": "فرنسا"
-   },
-   "canonical": [
-    {
-     "ar": "جبن"
-    },
-    {
-     "ar": "خبز"
-    },
-    {
-     "ar": "مرق"
-    },
-    {
-     "ar": "زبدة"
-    },
-    {
-     "ar": "زعتر"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "دجاج",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "جزر",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "طماطم",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "كريمة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "ثوم",
-    "نبيذ",
-    "بطاطس"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الزعتر"
-  },
-  {
-   "dishKey": "sushi",
-   "dishName": {
-    "ar": "سوشي",
-    "en": "Sushi"
-   },
-   "dishNote": {
-    "ar": "اليابان"
-   },
-   "canonical": [
-    {
-     "ar": "رز"
-    },
-    {
-     "ar": "نوري"
-    },
-    {
-     "ar": "وسابي"
-    },
-    {
-     "ar": "صويا"
-    },
-    {
-     "ar": "زنجبيل"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "خبز",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "طماطم",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "كريمة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "جبن",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "سلمون",
-    "أفوكادو",
-    "خيار"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الحشوة تختلف"
-  },
-  {
-   "dishKey": "taco-lahm",
-   "dishName": {
-    "ar": "تاكو لحم",
-    "en": "Beef taco"
-   },
-   "dishNote": {
-    "ar": "المكسيك"
-   },
-   "canonical": [
-    {
-     "ar": "تورتيلا"
-    },
-    {
-     "ar": "خس"
-    },
-    {
-     "ar": "جبن"
-    },
-    {
-     "ar": "طماطم"
-    },
-    {
-     "ar": "بصل"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "سبانخ",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "باذنجان",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "زيتون",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "رز",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "كزبرة",
-    "أفوكادو",
-    "فاصوليا"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الأكثر شيوعاً أمريكياً: قشرة مقرمشة"
-  },
-  {
-   "dishKey": "burrito",
-   "dishName": {
-    "ar": "بوريتو",
-    "en": "Burrito"
-   },
-   "dishNote": {
-    "ar": "المكسيك"
-   },
-   "canonical": [
-    {
-     "ar": "تورتيلا"
-    },
-    {
-     "ar": "رز"
-    },
-    {
-     "ar": "فاصوليا"
-    },
-    {
-     "ar": "جبن"
-    },
-    {
-     "ar": "كريمة"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "باذنجان",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "زيتون",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "سبانخ",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "عدس",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "لحم",
-    "دجاج",
-    "أفوكادو"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ الحشوة تختلف"
-  },
-  {
-   "dishKey": "biryani-dajaj",
-   "dishName": {
-    "ar": "برياني دجاج",
-    "en": "Chicken biryani"
-   },
-   "dishNote": {
-    "ar": "الهند"
-   },
-   "canonical": [
-    {
-     "ar": "رز"
-    },
-    {
-     "ar": "بصل"
-    },
-    {
-     "ar": "لبن"
-    },
-    {
-     "ar": "زعفران"
-    },
-    {
-     "ar": "هيل"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "طحينة",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "عدس",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "باذنجان",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "فول",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "قرفة",
-    "بطاطس",
-    "نعناع"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ البطاطس والنعناع"
-  },
-  {
-   "dishKey": "stroganoff",
-   "dishName": {
-    "ar": "ستروغانوف",
-    "en": "Beef stroganoff"
-   },
-   "dishNote": {
-    "ar": "لحم بقر"
-   },
-   "canonical": [
-    {
-     "ar": "لحم"
-    },
-    {
-     "ar": "فطر"
-    },
-    {
-     "ar": "كريمة"
-    },
-    {
-     "ar": "بصل"
-    },
-    {
-     "ar": "مخلل"
-    }
-   ],
-   "distractors": [
-    {
-     "ar": "رز",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "حمص",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "عدس",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "باذنجان",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    },
-    {
-     "ar": "سبانخ",
-     "sisterDish": "طبق قريب من نفس المطبخ",
-     "whyWrong": "ما تدخل في هذا الطبق"
-    }
-   ],
-   "neverCard": [
-    "ثوم",
-    "خردل",
-    "زبدة"
-   ],
-   "status": "pending",
-   "basis": "common-knowledge",
-   "notes": "awaiting owner approval (common knowledge, 2026-12-10) | ⚠️ المخلل"
-  }
- ],
- "bombOnly": [
-  {
-   "key": "guacamole",
-   "ar": "غواكامولي",
-   "correctPass": 4,
-   "distractorPass": 6,
-   "reason": ""
-  },
-  {
-   "key": "tzatziki",
-   "ar": "تزازيكي",
-   "correctPass": 3,
-   "distractorPass": 3,
-   "reason": ""
-  },
-  {
-   "key": "caprese-salad",
-   "ar": "سلطة كابريزي",
-   "correctPass": 4,
-   "distractorPass": 5,
-   "reason": ""
-  },
-  {
-   "key": "pesto-genovese",
-   "ar": "صلصة بيستو",
-   "correctPass": 5,
-   "distractorPass": 2,
-   "reason": ""
-  },
-  {
-   "key": "spaghetti-aglio-olio",
-   "ar": "سباغيتي أليو أوليو",
-   "correctPass": 3,
-   "distractorPass": 4,
-   "reason": ""
-  },
-  {
-   "key": "ceviche",
-   "ar": "سيفيتشي",
-   "correctPass": 4,
-   "distractorPass": 4,
-   "reason": ""
-  },
-  {
-   "key": "moussaka",
-   "ar": "موساكا",
-   "correctPass": 6,
-   "distractorPass": 2,
-   "reason": ""
-  },
-  {
-   "key": "french-onion-soup",
-   "ar": "شوربة البصل الفرنسية",
-   "correctPass": 4,
-   "distractorPass": 4,
-   "reason": ""
-  }
- ]
+  ]
 }
