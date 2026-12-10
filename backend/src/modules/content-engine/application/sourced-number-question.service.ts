@@ -7,8 +7,10 @@ import {
   planSourcedNumberItem,
   settleSourcedNumberPrompt,
   sourcedNumberBrief,
+  sourcedDatasetPolicy,
   sourcedNumberClaim,
   sourcedNumberFamilyOf,
+  sourcedRecordContext,
   usableSourcedRecords,
   verifySourcedNumber,
   type SourcedNumberStamp,
@@ -44,7 +46,10 @@ export class SourcedNumberQuestionService {
     if (cached) return cached;
     const file = join(this.authoringRoot(), datasetPath);
     const rows = existsSync(file)
-      ? usableSourcedRecords(JSON.parse(readFileSync(file, 'utf8')) as unknown)
+      ? usableSourcedRecords(
+          JSON.parse(readFileSync(file, 'utf8')) as unknown,
+          sourcedDatasetPolicy(datasetPath),
+        )
       : [];
     this.cache.set(datasetPath, rows);
     return rows;
@@ -106,8 +111,9 @@ export class SourcedNumberQuestionService {
       )?.answerPayload?.correctValue,
       claim:
         candidate.factualClaims?.[0] ??
-        `${stamp.subject} — ${stamp.metric} in ${stamp.game}: ${stamp.value}`,
+        `${stamp.subject} — ${stamp.metric} in ${stamp.game ?? stamp.period ?? ''}: ${stamp.value}`,
       records: this.records(stamp.dataset),
+      policy: sourcedDatasetPolicy(stamp.dataset),
     });
   }
 
@@ -125,10 +131,11 @@ export class SourcedNumberQuestionService {
     const settled = settleSourcedNumberPrompt(plan, raw.prompt);
     const { min, max, step } = plan.slider;
     const record = plan.record;
+    const context = sourcedRecordContext(record);
     const concept =
       typeof raw.concept === 'string' && raw.concept.trim()
         ? raw.concept.trim()
-        : `${record.metric} · ${record.subject_en} (${record.game})`;
+        : `${record.metric} · ${record.subject_en}${context ? ` (${context})` : ''}`;
     return {
       draft: {
         prompt: { ar: settled.prompt },
@@ -143,7 +150,7 @@ export class SourcedNumberQuestionService {
           },
         },
         metadata: {
-          notes: `Answer from ${plan.datasetPath} (verified: ${record.sources.map((s) => s.name).join(' + ')}); question worded by the model (${settled.source}).`,
+          notes: `Answer from ${plan.datasetPath} (${record.confidence}: ${record.sources.map((s) => s.name).join(' + ')}); question worded by the model (${settled.source}).`,
           entityId: plan.entityId,
         },
       },
@@ -151,13 +158,16 @@ export class SourcedNumberQuestionService {
       authoring: {
         concept,
         answerBasis: 'knowledge-anchored',
-        playerReasoningStrategy: `Place ${record.subject_en} against the other ${record.game} prices you know: its class, its store and what it does.`,
-        domainDescription: `${record.metric} in ${record.game}${record.store ? `, ${record.store}` : ''}, ${min} to ${max}`,
+        playerReasoningStrategy:
+          plan.strategy ??
+          `Place ${record.subject_en} against the other ${record.game ?? ''} prices you know: its class, its store and what it does.`,
+        domainDescription: `${record.metric}${context ? ` in ${context}` : ''}${record.store ? `, ${record.store}` : ''}, ${min} to ${max}`,
         stepsFromMin: (record.value - min) / step,
         sourcedNumber: {
           dataset: plan.datasetPath,
           variantKey: plan.variantKey,
-          game: record.game,
+          ...(record.game ? { game: record.game } : {}),
+          ...(plan.period ? { period: plan.period } : {}),
           subject: record.subject_en,
           metric: record.metric,
           value: record.value,
