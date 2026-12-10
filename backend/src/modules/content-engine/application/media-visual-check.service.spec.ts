@@ -315,6 +315,64 @@ describe('MediaVisualCheckService', () => {
     });
   });
 
+  describe('a picture that must show a named subject, outside a game', () => {
+    const mars = {
+      ...request,
+      question: 'وش اسم هالشوكولاتة؟',
+      acceptedAnswers: ['مارس', 'Mars'],
+      mustNotShow: [],
+      subject: { name: 'Mars', nameAr: 'مارس', description: 'صورة شوكولاتة مارس' },
+    };
+
+    it('asks whether the picture shows it, and names what it is', async () => {
+      const { service, provider } = build({
+        reply: { readableText: '', leaks: false, depictsSubject: true, reason: 'a chocolate bar' },
+      });
+      await expect(service.check(mars)).resolves.toEqual({ status: 'clear' });
+      const [call] = provider.generateText.mock.calls[0] as unknown as [
+        { prompt: string; responseSchema: { required: string[] } },
+      ];
+      expect(call.prompt).toContain('The picture is meant to show: Mars (مارس)');
+      expect(call.prompt).toContain('صورة شوكولاتة مارس');
+      expect(call.responseSchema.required).toContain('depictsSubject');
+      expect(call.responseSchema.required).not.toContain('inGame');
+    });
+
+    it('is off-subject when the picture shows something else of that name', async () => {
+      const { service } = build({
+        reply: { readableText: '', leaks: false, depictsSubject: false, reason: 'the planet Mars' },
+      });
+      await expect(service.check(mars)).resolves.toEqual({
+        status: 'off-subject',
+        evidence: 'does not show Mars — the planet Mars',
+      });
+    });
+
+    it('still reports a leak first', async () => {
+      const { service } = build({
+        reply: { readableText: 'MARS', leaks: true, depictsSubject: true, reason: 'wrapper' },
+      });
+      await expect(service.check(mars)).resolves.toMatchObject({ status: 'leaks' });
+    });
+
+    it('is unchecked, never clear, when the question was not answered', async () => {
+      const { service } = build({
+        reply: { readableText: '', leaks: false, reason: 'no text' },
+      });
+      await expect(service.check(mars)).resolves.toEqual({ status: 'unchecked' });
+    });
+
+    it('does not ask when no subject is given', async () => {
+      const { service, provider } = build();
+      await service.check(request);
+      const [call] = provider.generateText.mock.calls[0] as unknown as [
+        { prompt: string; responseSchema: { required: string[] } },
+      ];
+      expect(call.prompt).not.toContain('depictsSubject');
+      expect(call.responseSchema.required).not.toContain('depictsSubject');
+    });
+  });
+
   describe('an empty or cut-off answer is a look that did not happen', () => {
     it.each([
       ['an empty reply', ''],

@@ -70,6 +70,19 @@ const SUBJECT_VISION_SCHEMA = {
   },
 } as const;
 
+/** The leak look, plus: is this the kind of thing the question is about? */
+const PLAIN_SUBJECT_VISION_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['readableText', 'leaks', 'depictsSubject', 'reason'],
+  properties: {
+    readableText: { type: 'string' },
+    leaks: { type: 'boolean' },
+    depictsSubject: { type: 'boolean' },
+    reason: { type: 'string' },
+  },
+} as const;
+
 const COLOUR_VISION_SCHEMA = {
   type: 'object',
   additionalProperties: false,
@@ -308,6 +321,16 @@ export interface MediaVisualCheckInput {
     description?: string;
   };
   /**
+   * What the picture must show, outside a game Scope. Given, the model is
+   * also asked whether the picture shows this subject, and a picture that
+   * clearly shows something else is `off-subject`. A catalogue search by name
+   * attached the planet Mars to a question about the chocolate bar and a
+   * man's portrait to one about a crisps mascot (staging job
+   * 6b1b10d783296ae0aca7e2eb): nothing in either was written, so the leak
+   * check passed them. Ignored when `inGameSubject` is given.
+   */
+  subject?: { name: string; nameAr?: string; description?: string };
+  /**
    * For `closest` `colour-hue` items: the visible part of the picture whose
    * chromatic hex colour must be measured from this exact image.
    */
@@ -503,7 +526,9 @@ export class MediaVisualCheckService {
         : COLOUR_VISION_SCHEMA
       : input.inGameSubject
         ? SUBJECT_VISION_SCHEMA
-        : VISION_SCHEMA;
+        : input.subject
+          ? PLAIN_SUBJECT_VISION_SCHEMA
+          : VISION_SCHEMA;
     try {
       const response = await this.provider.generateText({
         model,
@@ -577,6 +602,23 @@ export class MediaVisualCheckService {
             !verdict.inGame
               ? `not from inside ${input.inGameSubject.title}`
               : `does not show ${input.inGameSubject.name}`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+      }
+      if (
+        !input.inGameSubject &&
+        !input.colourTargetPart &&
+        input.subject
+      ) {
+        // Asked and not answered is a look that did not finish.
+        if (typeof verdict.depictsSubject !== 'boolean') {
+          return { status: 'unchecked' };
+        }
+        if (!verdict.depictsSubject) {
+          const evidence = evidenceOf([
+            `does not show ${input.subject.name}`,
             verdict.reason,
           ]);
           return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
@@ -1203,6 +1245,13 @@ export class MediaVisualCheckService {
               `Set "inGame" to true if the picture is the game's own graphics, in any form: a gameplay screenshot; a menu, loadout or HUD screen; a perk, killstreak, equipment or item icon; a weapon or vehicle render cut out on a plain background; official key art. A clean render with no game UI around it is still the game's — do not mark it false only because it looks realistic or has no interface.`,
               `Set "inGame" to false only for a picture that is clearly NOT the game's graphics: a real-world photograph (a real place, real people, a real object in hands or on a table, a box, a shop listing, engraved maker's markings), a physical replica, toy, model or merchandise, real-life cosplay, fan art in a different style, or another game's graphics.`,
             ]
+        : []),
+      ...(!input.inGameSubject && !input.colourTargetPart && input.subject
+        ? [
+            `The picture is meant to show: ${input.subject.name}${input.subject.nameAr ? ` (${input.subject.nameAr})` : ''}.${input.subject.description ? ` As its author described it: ${input.subject.description}` : ''} The question above tells you what kind of thing that is.`,
+            'Set "depictsSubject" to false only if the picture clearly shows a different kind of thing: something else that merely shares the name (the planet Mars for the Mars chocolate bar, a city for a dish named after it), a real person\'s portrait when the subject is a product, a mascot, a dish or a logo, a building, map, chart, document or landscape when the subject is an object, or a plainly different dish, product, animal or object.',
+            'Otherwise set it to true. You are not asked to prove identity: a person you cannot name, a crest you do not recognise, or a dish or product that could well be the one named is true. Loose ingredients or packaging alone are true only if the subject is itself an ingredient or a packaged product.',
+          ]
         : []),
       ...(input.colourTargetPart
         ? [
