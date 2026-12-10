@@ -95,12 +95,19 @@ export function useBombVoiceInput({
   lifecycleKey,
   onAnswer,
   onSkip,
+  onReading,
 }: {
   enabled: boolean;
   connection: LiveSessionConnectionState;
   lifecycleKey: string;
   onAnswer: (answer: string, alternatives: string[]) => void;
   onSkip: () => void;
+  /**
+   * The sentence in progress, each time its reading changes. The caller asks
+   * the server whether the answer is in it yet; a reading that is only a
+   * command or a hesitation is never offered.
+   */
+  onReading?: (reading: string) => void;
 }) {
   const onFinalTranscript = useCallback(
     (finalTranscript: string, alternatives: string[]) => {
@@ -118,10 +125,21 @@ export function useBombVoiceInput({
     [onAnswer, onSkip],
   );
 
+  const onInterimTranscript = useCallback(
+    (reading: string) => {
+      // "تخطي" half-heard is a command on its way, not a guess at the name.
+      if (SKIP_WORDS.has(normalizeVoiceCommand(reading))) return;
+      if (isOnlyHesitation(reading)) return;
+      onReading?.(reading);
+    },
+    [onReading],
+  );
+
   return useVoiceInput({
     enabled,
     connection,
     lifecycleKey,
+    onInterimTranscript,
     // Bomb listens for the whole turn. See `useVoiceInput`'s own note: the
     // phone that is not holding the bomb is never enabled, so the room cannot
     // answer for the player holding it.

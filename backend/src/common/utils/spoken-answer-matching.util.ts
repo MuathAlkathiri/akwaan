@@ -15,15 +15,21 @@ import { normalizeAnswer } from './answer-normalization.util';
  *
  * 1. Equal after `normalizeAnswer` plus the spoken folds below — digits in any
  *    script, number words, hamza seats, and spacing inside compound names.
- * 2. The accepted answer said inside a short sentence: its words appear, in
- *    order and together, in what was heard, with at most `MAX_EXTRA_WORDS` around
- *    them. A long sentence is not an answer — it is someone reading a list.
+ * 2. The accepted answer said inside a sentence: its words appear, in order
+ *    and together, anywhere in the last `MAX_HEARD_WORDS` words that were heard.
  * 3. A spelling difference: same word count, every word that differs is at least
  *    `FUZZY_FROM_LENGTH` letters long and one edit away. Short words and
  *    anything with a digit stay exact, because there one letter is another thing.
  * 4. The same name in the other script. A recogniser listening in Arabic writes
  *    «ناروتو» for an answer authored as "Naruto"; both are reduced to the
  *    consonants they sound like and compared there (see `soundSkeleton`).
+ * 5. The name as a recogniser bends it: nearly the answer, anywhere in what was
+ *    heard, by a distance in which vowels, endings and look-alike consonants
+ *    cost half (see `closeInside`). The answer is known, so this is matching
+ *    against a closed vocabulary, not dictation.
+ *
+ * Passes 3 to 5 are loose, and are refused when what was heard is another
+ * answer in the same pool, or as near to one (`otherAnswers`).
  *
  * Before any of that, every word loses a leading ال (so «هذا الهلال» holds
  * «هلال» just as the authored «الهلال» does), and what was heard loses the
@@ -35,6 +41,13 @@ import { normalizeAnswer } from './answer-normalization.util';
  */
 
 const MAX_EXTRA_WORDS = 3;
+/**
+ * How much of a long reading is searched for the answer. A room talking over
+ * the player makes one long sentence; the name is looked for anywhere in its
+ * last words (owner, 2026-12-10: if the right answer is among what was heard,
+ * it counts).
+ */
+const MAX_HEARD_WORDS = 16;
 
 const words = (value: string) => value.split(' ').filter(Boolean);
 const hasDigit = (value: string) => /\d/.test(value);
@@ -298,7 +311,11 @@ function sameSound(said: string, answer: string): boolean {
 }
 
 /** Any run of the heard words, short enough to be an answer, that sounds like it. */
-function soundsInside(heard: string[], answer: string[]): boolean {
+function soundsInside(
+  heard: string[],
+  answer: string[],
+  isAnother: (window: string) => boolean,
+): boolean {
   if (!answer.length || !heard.length) return false;
   if (heard.length - answer.length > MAX_EXTRA_WORDS) return false;
   const target = answer.join(' ');
@@ -308,9 +325,122 @@ function soundsInside(heard: string[], answer: string[]): boolean {
     size += 1
   ) {
     for (let start = 0; start + size <= heard.length; start += 1) {
-      if (sameSound(heard.slice(start, start + size).join(' '), target)) {
-        return true;
+      const window = heard.slice(start, start + size);
+      if (isAnother(window.join(''))) continue;
+      if (sameSound(window.join(' '), target)) return true;
+    }
+  }
+  return false;
+}
+
+/*
+ * Closed-vocabulary closeness.
+ *
+ * The answer is known, so this is not dictation: the question is only whether
+ * what the engine wrote could be this name. A recogniser listening in Arabic
+ * bends a foreign name toward Arabic word shapes — «جيرايا» comes back as
+ * «جيرية» — and what it bends is the vowels, the ending and a handful of
+ * consonant pairs it cannot tell apart. Those cost half a difference; any other
+ * letter costs a whole one, and the allowance grows with the length of the name.
+ */
+const WEAK_LETTERS = new Set([...'اويهaeiouy']);
+const SWAPPED_LETTERS = [
+  'تط',
+  'سصث',
+  'دضذ',
+  'زظذ',
+  'كق',
+  'قغج',
+  'bp',
+  'fv',
+  'ckq',
+  'sz',
+  'gj',
+].map((group) => new Set([...group]));
+
+function letterCost(letter: string): number {
+  return WEAK_LETTERS.has(letter) ? 0.5 : 1;
+}
+
+function swapCost(left: string, right: string): number {
+  if (left === right) return 0;
+  if (WEAK_LETTERS.has(left) && WEAK_LETTERS.has(right)) return 0.5;
+  return SWAPPED_LETTERS.some((group) => group.has(left) && group.has(right))
+    ? 0.5
+    : 1;
+}
+
+/** Weighted edit distance between two spellings without spaces. */
+export function spokenDistance(left: string, right: string): number {
+  const a = [...left];
+  const b = [...right];
+  let previous = [0];
+  for (let j = 1; j <= b.length; j += 1) {
+    previous[j] = previous[j - 1] + letterCost(b[j - 1]);
+  }
+  for (let i = 1; i <= a.length; i += 1) {
+    const row = [previous[0] + letterCost(a[i - 1])];
+    for (let j = 1; j <= b.length; j += 1) {
+      row[j] = Math.min(
+        previous[j] + letterCost(a[i - 1]),
+        row[j - 1] + letterCost(b[j - 1]),
+        previous[j - 1] + swapCost(a[i - 1], b[j - 1]),
+      );
+    }
+    previous = row;
+  }
+  return previous[b.length];
+}
+
+/** How far a reading may be from a name of this many letters. */
+function allowance(letters: number): number {
+  if (letters < 3) return 0;
+  if (letters === 3) return 0.5;
+  if (letters <= 5) return 1;
+  if (letters <= 8) return 1.5;
+  return 2;
+}
+
+const sameScript = (left: string, right: string) =>
+  (hasArabic(left) &&
+    hasArabic(right) &&
+    !hasLatin(left) &&
+    !hasLatin(right)) ||
+  (hasLatin(left) && hasLatin(right) && !hasArabic(left) && !hasArabic(right));
+
+/**
+ * The answer, nearly, anywhere in what was heard — unless that stretch of
+ * speech is as near or nearer to another answer in the same pool, in which
+ * case it is that item's name being said and not this one's.
+ */
+function closeInside(
+  heard: string[],
+  answer: string[],
+  others: readonly string[],
+): boolean {
+  const target = answer.join('');
+  const letters = [...target].length;
+  const limit = allowance(letters);
+  if (!limit || hasDigit(target)) return false;
+  for (
+    let size = 1;
+    size <= Math.min(heard.length, answer.length + 2);
+    size += 1
+  ) {
+    for (let start = 0; start + size <= heard.length; start += 1) {
+      const window = heard.slice(start, start + size).join('');
+      if (hasDigit(window) || !sameScript(window, target)) continue;
+      // Half-cost letters must not add up to half a name: «جير» is not
+      // «جيرايا», however cheap each missing vowel is.
+      if (Math.abs([...window].length - letters) > (letters >= 7 ? 2 : 1)) {
+        continue;
       }
+      const distance = spokenDistance(window, target);
+      if (distance > limit) continue;
+      if (others.some((other) => spokenDistance(window, other) <= distance)) {
+        continue;
+      }
+      return true;
     }
   }
   return false;
@@ -318,7 +448,6 @@ function soundsInside(heard: string[], answer: string[]): boolean {
 
 function containsInOrder(heard: string[], answer: string[]): boolean {
   if (!answer.length || heard.length < answer.length) return false;
-  if (heard.length - answer.length > MAX_EXTRA_WORDS) return false;
   for (let start = 0; start + answer.length <= heard.length; start += 1) {
     if (answer.every((word, offset) => heard[start + offset] === word)) {
       return true;
@@ -350,6 +479,16 @@ function withinSpellingDifference(heard: string[], answer: string[]): boolean {
 export function matchSpokenAnswer(
   heard: readonly string[],
   acceptedAnswers: readonly string[],
+  {
+    otherAnswers = [],
+  }: {
+    /**
+     * Accepted answers of the other items in the same pool. A loose match is
+     * refused when what was heard is as near to one of these: near names in
+     * one pool must never answer for each other.
+     */
+    otherAnswers?: readonly string[];
+  } = {},
 ): { heard: string; acceptedIndex: number } | undefined {
   const accepted = acceptedAnswers.map((answer) =>
     normalizeSpokenAnswer(answer),
@@ -360,6 +499,14 @@ export function matchSpokenAnswer(
     normalizeSpokenAnswer(value, { keepArticles: true }).replace(/ /g, '');
   const acceptedCompact = acceptedAnswers.map(compact);
   const acceptedWords = accepted.map(words);
+  const joined = (value: string) =>
+    normalizeSpokenAnswer(value).replace(/ /g, '');
+  const own = new Set(acceptedAnswers.map(joined));
+  // Another item's answer that this item also accepts blocks nothing.
+  const others = [...new Set(otherAnswers.map(joined))].filter(
+    (other) => other && !own.has(other),
+  );
+  const isAnother = (window: string) => others.includes(window);
   const passes: Array<
     (said: string, saidWords: string[], raw: string) => number
   > = [
@@ -373,17 +520,30 @@ export function matchSpokenAnswer(
     (_said, saidWords) =>
       acceptedWords.findIndex((answer) => containsInOrder(saidWords, answer)),
     (_said, saidWords) =>
+      isAnother(saidWords.join(''))
+        ? -1
+        : acceptedWords.findIndex((answer) =>
+            withinSpellingDifference(saidWords, answer),
+          ),
+    (_said, saidWords) =>
       acceptedWords.findIndex((answer) =>
-        withinSpellingDifference(saidWords, answer),
+        soundsInside(saidWords, answer, isAnother),
       ),
     (_said, saidWords) =>
-      acceptedWords.findIndex((answer) => soundsInside(saidWords, answer)),
+      acceptedWords.findIndex((answer) =>
+        closeInside(saidWords, answer, others),
+      ),
   ];
   // Every reading as it was said, then the same reading without the words
   // around the name — so «اوه هذا الهلال» is also tried as «هلال», while an
   // answer that happens to contain one of those words still matches whole.
   const readings = heard
-    .map((raw) => ({ raw, said: normalizeSpokenAnswer(String(raw ?? '')) }))
+    .map((raw) => ({
+      raw,
+      said: words(normalizeSpokenAnswer(String(raw ?? '')))
+        .slice(-MAX_HEARD_WORDS)
+        .join(' '),
+    }))
     .filter((reading) => reading.said);
   // Bare forms come after every reading as said, so an exact second reading
   // still beats the first reading with its lead-in removed.

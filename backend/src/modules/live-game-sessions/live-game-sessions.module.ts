@@ -108,6 +108,7 @@ import {
   StartGameplayRuntime,
 } from './application/gameplay-runtime.lifecycle';
 import { SubmitGameplayCommand } from './application/submit-gameplay-command.use-case';
+import { ProbeBombAnswer } from './application/probe-bomb-answer.use-case';
 import { GameplayRuntimeSocketFacade } from './application/gameplay-runtime.socket-facade';
 import { GameplayRuntimeController } from './presentation/gameplay-runtime.controller';
 import { GameplayInteractionUseCases } from './application/gameplay-interaction.use-cases';
@@ -210,6 +211,7 @@ const applicationProviders = [
   CompleteGameplayRound,
   CancelGameplayRound,
   SubmitGameplayCommand,
+  ProbeBombAnswer,
   CompleteGameplayRuntime,
   CancelGameplayRuntime,
   GameplayRuntimeSocketFacade,

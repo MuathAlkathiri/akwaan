@@ -22,9 +22,14 @@ import {
   type GameplayCommandDelivery,
 } from "../hooks/live-session-context";
 import {
+  type BombInterimProbe,
+  createBombInterimProbe,
+} from "../hooks/bomb-interim-probe";
+import {
   type BombVoiceState,
   useBombVoiceInput,
 } from "../hooks/use-bomb-voice-input";
+import type { VoiceAttemptMeta } from "../hooks/use-voice-input";
 import { useTeamClockDisplay } from "../hooks/use-team-clock-display";
 import {
   countdownSeconds,
@@ -291,7 +296,8 @@ export function BombGameplayPanel({
   runtime: GameplayRuntimeSnapshot;
 }) {
   const scopeName = runtimeScopeName(runtime);
-  const { snapshot, gameplayCommand, connection } = useLiveSession();
+  const { snapshot, gameplayCommand, bombProbe, connection } =
+    useLiveSession();
   // Which surface is rendering this, from the shell that mounted it. The shared
   // screen reads `false` and keeps its existing room presentation untouched.
   const phone = useMobileSurface();
@@ -314,6 +320,11 @@ export function BombGameplayPanel({
   const submitAnswerRef = useRef<
     (value: string, alternatives?: string[], spoken?: boolean) => void
   >(() => {});
+  // What the mic measured about the reading it last handed over. Read through
+  // a ref because the voice hook is created below the senders that use it.
+  const voiceMetaRef = useRef<() => VoiceAttemptMeta | undefined>(
+    () => undefined,
+  );
   const [acknowledged, setAcknowledged] = useState(0);
   const [notice, setNotice] = useState<AnswerNotice>();
   // What the server judged wrong, in the player's own words. With the mic on,
@@ -380,6 +391,8 @@ export function BombGameplayPanel({
     queuedRef.current = undefined;
     setSending(false);
     setNotice(undefined);
+    // Nor is a reading that was waiting to be asked about.
+    interimProbeRef.current?.reset();
   }, [itemIndex, activeTeamId, phase, canSubmit, canSkip, roundId]);
 
   // An answer handed back for another try belongs to the question it was
@@ -528,6 +541,10 @@ export function BombGameplayPanel({
       const heardToo = alternatives
         .map((alternative) => alternative.trim())
         .filter((alternative) => alternative && alternative !== trimmed);
+      // What the phone measured about this attempt, for the server's log.
+      const clientJson = JSON.stringify(
+        spoken ? (voiceMetaRef.current() ?? { src: "final" }) : { src: "typed" },
+      );
       try {
         gameplayCommand(
           "gameplay-command",
@@ -539,6 +556,7 @@ export function BombGameplayPanel({
               ...(heardToo.length
                 ? { alternativesJson: JSON.stringify(heardToo) }
                 : {}),
+              clientJson,
             },
           },
           follow("answer", trimmed),
@@ -580,13 +598,44 @@ export function BombGameplayPanel({
     }
   }, [canSkip, connection, follow, gameplayCommand, roundId, release]);
 
+  // A reading still being spoken is offered to the server, which alone knows
+  // whether the answer is in it. A hit passes the bomb at once — without
+  // waiting for the speech engine to decide the sentence is over, which in a
+  // loud room it never does. A miss is nothing: no "غلط", no attempt.
+  const probeTargetRef = useRef({ roundId, itemIndex, answerEnabled });
+  probeTargetRef.current = { roundId, itemIndex, answerEnabled };
+  const bombProbeRef = useRef(bombProbe);
+  bombProbeRef.current = bombProbe;
+  const interimProbeRef = useRef<BombInterimProbe>();
+  if (!interimProbeRef.current) {
+    interimProbeRef.current = createBombInterimProbe((heard) => {
+      const target = probeTargetRef.current;
+      if (!target.answerEnabled || !target.roundId) return;
+      bombProbeRef.current?.({
+        roundId: target.roundId,
+        itemIndex: target.itemIndex,
+        heard,
+        clientJson: JSON.stringify(
+          voiceMetaRef.current() ?? { src: "interim" },
+        ),
+      });
+    });
+  }
+  useEffect(() => () => interimProbeRef.current?.reset(), []);
+  const offerReading = useCallback(
+    (reading: string) => interimProbeRef.current?.offer(reading),
+    [],
+  );
+
   const voice = useBombVoiceInput({
     enabled: answerEnabled,
     connection,
     lifecycleKey: `${roundId}:${activeTeamId ?? ""}:${itemIndex}:${phase}`,
     onAnswer: submitSpokenAnswer,
     onSkip: skipItem,
+    onReading: offerReading,
   });
+  voiceMetaRef.current = voice.meta ?? (() => undefined);
 
   function submit(event: FormEvent) {
     event.preventDefault();
