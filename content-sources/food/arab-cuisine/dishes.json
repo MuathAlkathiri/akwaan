@@ -305,17 +305,6 @@
           ]
         },
         {
-          "ar": "سماق",
-          "sisterDish": "فتوش",
-          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-          "absentFromSourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
-        },
-        {
           "ar": "بطاطس",
           "sisterDish": "سلطة",
           "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
@@ -352,7 +341,10 @@
       "confidence": "verified",
       "verifiedBy": "Data role (scripted presence check + read)",
       "verifiedAt": "2026-12-10",
-      "notes": ""
+      "notes": " | 2026-12-10 مراجعة العدل: «سماق» ما يصير فخ",
+      "neverCard": [
+        "سماق"
+      ]
     },
     {
       "dishKey": "fattoush",
@@ -579,16 +571,6 @@
       ],
       "distractors": [
         {
-          "ar": "زبادي",
-          "sisterDish": "فتة وتزاتزيكي",
-          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-          "absentFromSourceIds": [
-            "s1",
-            "s2",
-            "s3"
-          ]
-        },
-        {
           "ar": "حمص",
           "sisterDish": "حمص بالطحينة",
           "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
@@ -617,17 +599,23 @@
             "s2",
             "s3"
           ]
+        },
+        {
+          "ar": "خيار",
+          "sisterDish": "تزاتزيكي",
+          "whyWrong": "«خيار» من تزاتزيكي، وما يدخل في بابا غنوج"
         }
       ],
       "neverCard": [
         "جبن",
         "طماطم",
-        "كزبرة"
+        "كزبرة",
+        "زبادي"
       ],
       "confidence": "verified",
       "verifiedBy": "Data role (scripted presence check + read)",
       "verifiedAt": "2026-12-10",
-      "notes": ""
+      "notes": " | 2026-12-10 مراجعة العدل: «زبادي» ما يصير فخ (يدخل في المتبل عند كثير)"
     },
     {
       "dishKey": "hummus",
@@ -900,18 +888,13 @@
           "ar": "مرق"
         },
         {
-          "ar": "دجاج"
+          "ar": "ليمون"
         },
         {
-          "ar": "ليمون"
+          "ar": "سمن"
         }
       ],
       "distractors": [
-        {
-          "ar": "طماطم",
-          "sisterDish": "مسقعة",
-          "whyWrong": "«طماطم» من مسقعة، وما يدخل في ملوخية"
-        },
         {
           "ar": "سبانخ",
           "sisterDish": "سبانخ مطبوخة",
@@ -926,16 +909,24 @@
           "ar": "بقدونس",
           "sisterDish": "تبولة",
           "whyWrong": "«بقدونس» من تبولة، وما يدخل في ملوخية"
+        },
+        {
+          "ar": "حمص حب",
+          "sisterDish": "فتة",
+          "whyWrong": "«حمص حب» من فتة، وما يدخل في ملوخية"
         }
       ],
       "neverCard": [
         "رز",
         "أرانب",
-        "خبز"
+        "خبز",
+        "دجاج",
+        "لحم",
+        "طماطم"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «دجاج» ما يطلع بطاقة (تتسوى بلحم أو أرانب) وبدالها «سمن»؛ «طماطم» ما تصير فخ",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -946,14 +937,11 @@
         "en": "Stuffed grape leaves"
       },
       "dishNote": {
-        "ar": "الشام"
+        "ar": "يالنجي (بالزيت)"
       },
       "canonical": [
         {
           "ar": "رز"
-        },
-        {
-          "ar": "لحم"
         },
         {
           "ar": "طماطم"
@@ -963,6 +951,9 @@
         },
         {
           "ar": "نعناع"
+        },
+        {
+          "ar": "بقدونس"
         }
       ],
       "distractors": [
@@ -989,12 +980,12 @@
       ],
       "neverCard": [
         "ليمون",
-        "بقدونس",
-        "زيت زيتون"
+        "زيت زيتون",
+        "لحم"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: الطبق صار «يالنجي»، و«لحم» ما يطلع بطاقة وبداله «بقدونس»",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -1031,11 +1022,6 @@
           "whyWrong": "«لبن» من كبة لبنية، وما يدخل في كبة"
         },
         {
-          "ar": "نعناع",
-          "sisterDish": "كبة لبنية",
-          "whyWrong": "«نعناع» من كبة لبنية، وما يدخل في كبة"
-        },
-        {
           "ar": "عدس",
           "sisterDish": "مجدرة",
           "whyWrong": "«عدس» من مجدرة، وما يدخل في كبة"
@@ -1044,16 +1030,27 @@
           "ar": "كوسا",
           "sisterDish": "محشي كوسا",
           "whyWrong": "«كوسا» من محشي كوسا، وما يدخل في كبة"
+        },
+        {
+          "ar": "حمص",
+          "sisterDish": "فلافل",
+          "whyWrong": "«حمص» من فلافل، وما يدخل في كبة"
+        },
+        {
+          "ar": "جبن",
+          "sisterDish": "سمبوسة الجبن",
+          "whyWrong": "«جبن» من سمبوسة الجبن، وما يدخل في كبة"
         }
       ],
       "neverCard": [
         "بقدونس",
         "جوز",
-        "فلفل"
+        "فلفل",
+        "نعناع"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «نعناع» ما يصير فخ",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -1192,13 +1189,13 @@
           "ar": "سحاوق"
         },
         {
-          "ar": "رز"
-        },
-        {
           "ar": "لحم"
         },
         {
           "ar": "بطاطس"
+        },
+        {
+          "ar": "مرق"
         }
       ],
       "distractors": [
@@ -1226,11 +1223,12 @@
       "neverCard": [
         "بيض",
         "خضار",
-        "زيت"
+        "زيت",
+        "رز"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «رز» انشالت (مو أساسي) وبدالها «مرق»",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -1390,24 +1388,25 @@
           "whyWrong": "«بقدونس» من كباب، وما يدخل في شيش طاووق"
         },
         {
-          "ar": "زعتر",
-          "sisterDish": "مناقيش",
-          "whyWrong": "«زعتر» من مناقيش، وما يدخل في شيش طاووق"
-        },
-        {
           "ar": "نعناع",
           "sisterDish": "تبولة",
           "whyWrong": "«نعناع» من تبولة، وما يدخل في شيش طاووق"
+        },
+        {
+          "ar": "طحينة",
+          "sisterDish": "شاورما لحم",
+          "whyWrong": "«طحينة» من شاورما لحم، وما يدخل في شيش طاووق"
         }
       ],
       "neverCard": [
         "فلفل",
         "بابريكا",
-        "خردل"
+        "خردل",
+        "زعتر"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «زعتر» ما يصير فخ (يدخل في بعض التتبيلات)",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -1518,21 +1517,17 @@
           "ar": "ذرة",
           "sisterDish": "شوربة الذرة",
           "whyWrong": "«ذرة» من شوربة الذرة، وما يدخل في شوربة عدس"
-        },
-        {
-          "ar": "شوفان",
-          "sisterDish": "شوربة الشوفان",
-          "whyWrong": "«شوفان» من شوربة الشوفان، وما يدخل في شوربة عدس"
         }
       ],
       "neverCard": [
         "طماطم",
         "بطاطس",
-        "كزبرة"
+        "كزبرة",
+        "شوفان"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «شوفان» ما يصير فخ (شوربة العدس بالشوفان معروفة)",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },

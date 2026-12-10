@@ -138,11 +138,6 @@
           "whyWrong": "«فلفل رومي» من فاهيتا، وما يدخل في برقر لحم"
         },
         {
-          "ar": "جرجير",
-          "sisterDish": "سلطة الجرجير",
-          "whyWrong": "«جرجير» من سلطة الجرجير، وما يدخل في برقر لحم"
-        },
-        {
           "ar": "بقدونس",
           "sisterDish": "فلافل",
           "whyWrong": "«بقدونس» من فلافل، وما يدخل في برقر لحم"
@@ -152,11 +147,12 @@
         "مايونيز",
         "فطر",
         "خردل",
-        "مشروم"
+        "مشروم",
+        "جرجير"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «جرجير» ما يصير فخ (يجي في بعض البرقر)",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -257,25 +253,31 @@
           "whyWrong": "«فلفل رومي» من فاهيتا، وما يدخل في بروستد"
         },
         {
-          "ar": "حمص",
-          "sisterDish": "شاورما",
-          "whyWrong": "«حمص» من شاورما، وما يدخل في بروستد"
-        },
-        {
           "ar": "جبن شيدر",
           "sisterDish": "برقر دجاج",
           "whyWrong": "«جبن شيدر» من برقر دجاج، وما يدخل في بروستد"
+        },
+        {
+          "ar": "طحينة",
+          "sisterDish": "شاورما لحم",
+          "whyWrong": "«طحينة» من شاورما لحم، وما يدخل في بروستد"
+        },
+        {
+          "ar": "رز",
+          "sisterDish": "كبسة",
+          "whyWrong": "«رز» من كبسة، وما يدخل في بروستد"
         }
       ],
       "neverCard": [
         "كول سلو",
         "كاتشب",
         "شطة",
-        "ليمون"
+        "ليمون",
+        "حمص"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «حمص» ما يصير فخ (يتقدم معه أحيانًا)",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -302,7 +304,7 @@
           "ar": "أوريجانو"
         },
         {
-          "ar": "فلفل أحمر"
+          "ar": "لحم بقري"
         }
       ],
       "distractors": [
@@ -335,11 +337,12 @@
       "neverCard": [
         "بصل",
         "ريحان",
-        "ثوم"
+        "ثوم",
+        "فلفل أحمر"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الفلفل الأحمر: بهار البيبروني، ما كل أحد يعرفه",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الفلفل الأحمر: بهار البيبروني، ما كل أحد يعرفه | 2026-12-10 مراجعة العدل: «فلفل أحمر» انشالت (تلخبط مع فخ «فلفل رومي») وبدالها «لحم بقري»",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -485,16 +488,6 @@
       ],
       "distractors": [
         {
-          "ar": "باذنجان",
-          "sisterDish": "ساندويتش الباذنجان",
-          "whyWrong": "«باذنجان» من ساندويتش الباذنجان، وما يدخل في ساندويتش فلافل"
-        },
-        {
-          "ar": "بيض",
-          "sisterDish": "ساندويتش البيض",
-          "whyWrong": "«بيض» من ساندويتش البيض، وما يدخل في ساندويتش فلافل"
-        },
-        {
           "ar": "حلوم",
           "sisterDish": "ساندويتش الحلوم",
           "whyWrong": "«حلوم» من ساندويتش الحلوم، وما يدخل في ساندويتش فلافل"
@@ -508,16 +501,23 @@
           "ar": "لبنة",
           "sisterDish": "ساندويتش اللبنة",
           "whyWrong": "«لبنة» من ساندويتش اللبنة، وما يدخل في ساندويتش فلافل"
+        },
+        {
+          "ar": "ذرة",
+          "sisterDish": "ساندويتش التونة",
+          "whyWrong": "«ذرة» من ساندويتش التونة، وما يدخل في ساندويتش فلافل"
         }
       ],
       "neverCard": [
         "بصل",
         "بقدونس",
-        "فلفل"
+        "فلفل",
+        "باذنجان",
+        "بيض"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «باذنجان» و«بيض» ما يصيرون فخ (يجون في ساندويتش الفلافل)",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },

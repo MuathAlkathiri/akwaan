@@ -607,17 +607,6 @@
             "s3",
             "s4"
           ]
-        },
-        {
-          "ar": "بيض",
-          "sisterDish": "الشكشوكة",
-          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
-          "absentFromSourceIds": [
-            "s1",
-            "s2",
-            "s3",
-            "s4"
-          ]
         }
       ],
       "neverCard": [
@@ -627,7 +616,7 @@
       "confidence": "verified",
       "verifiedBy": "Data role (scripted presence check + read)",
       "verifiedAt": "2026-12-10",
-      "notes": ""
+      "notes": " | 2026-12-10 مراجعة العدل: فخ «بيض» انشال (ما له علاقة)"
     },
     {
       "dishKey": "margherita",
@@ -1473,11 +1462,6 @@
       ],
       "distractors": [
         {
-          "ar": "بيض",
-          "sisterDish": "رامن",
-          "whyWrong": "«بيض» من رامن، وما يدخل في سوشي"
-        },
-        {
           "ar": "جزر",
           "sisterDish": "كيمباب",
           "whyWrong": "«جزر» من كيمباب، وما يدخل في سوشي"
@@ -1491,16 +1475,22 @@
           "ar": "مرق",
           "sisterDish": "رامن",
           "whyWrong": "«مرق» من رامن، وما يدخل في سوشي"
+        },
+        {
+          "ar": "فول سوداني",
+          "sisterDish": "باد تاي",
+          "whyWrong": "«فول سوداني» من باد تاي، وما يدخل في سوشي"
         }
       ],
       "neverCard": [
         "سلمون",
         "أفوكادو",
-        "خيار"
+        "خيار",
+        "بيض"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «بيض» ما يصير فخ (تاماغو)",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -1714,11 +1704,6 @@
       ],
       "distractors": [
         {
-          "ar": "بابريكا",
-          "sisterDish": "غولاش",
-          "whyWrong": "«بابريكا» من غولاش، وما يدخل في ستروغانوف"
-        },
-        {
           "ar": "جزر",
           "sisterDish": "غولاش",
           "whyWrong": "«جزر» من غولاش، وما يدخل في ستروغانوف"
@@ -1742,11 +1727,12 @@
       "neverCard": [
         "ثوم",
         "خردل",
-        "زبدة"
+        "زبدة",
+        "بابريكا"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «بابريكا» ما تصير فخ (تدخل في وصفات كثيرة)",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     }

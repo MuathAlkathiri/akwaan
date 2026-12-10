@@ -334,11 +334,6 @@
           "whyWrong": "«نشا» من مهلبية، وما يدخل في أم علي"
         },
         {
-          "ar": "ماء ورد",
-          "sisterDish": "مهلبية",
-          "whyWrong": "«ماء ورد» من مهلبية، وما يدخل في أم علي"
-        },
-        {
           "ar": "سميد",
           "sisterDish": "بسبوسة",
           "whyWrong": "«سميد» من بسبوسة، وما يدخل في أم علي"
@@ -357,11 +352,12 @@
       "neverCard": [
         "قشطة",
         "قرفة",
-        "عجين"
+        "عجين",
+        "ماء ورد"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «ماء ورد» ما يصير فخ",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -451,11 +447,6 @@
       ],
       "distractors": [
         {
-          "ar": "حليب",
-          "sisterDish": "كيك الشوكولاتة",
-          "whyWrong": "«حليب» من كيك الشوكولاتة، وما يدخل في براوني"
-        },
-        {
           "ar": "خميرة",
           "sisterDish": "دونات",
           "whyWrong": "«خميرة» من دونات، وما يدخل في براوني"
@@ -478,11 +469,12 @@
       ],
       "neverCard": [
         "جوز",
-        "فانيلا"
+        "فانيلا",
+        "حليب"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «حليب» ما يصير فخ",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
@@ -887,11 +879,6 @@
           "whyWrong": "«دبس» من لقيمات، وما يدخل في قطايف"
         },
         {
-          "ar": "زبيب",
-          "sisterDish": "أم علي",
-          "whyWrong": "«زبيب» من أم علي، وما يدخل في قطايف"
-        },
-        {
           "ar": "نشا",
           "sisterDish": "مهلبية",
           "whyWrong": "«نشا» من مهلبية، وما يدخل في قطايف"
@@ -900,11 +887,12 @@
       "neverCard": [
         "فستق",
         "ماء ورد",
-        "سمن"
+        "سمن",
+        "زبيب"
       ],
       "status": "approved",
       "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الحشوة: جوز أو قشطة أو جبن حسب البيت",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الحشوة: جوز أو قشطة أو جبن حسب البيت | 2026-12-10 مراجعة العدل: «زبيب» ما يصير فخ (حشوة الجوز والزبيب)",
       "approvedBy": "owner",
       "approvedAt": "2026-12-10"
     },
