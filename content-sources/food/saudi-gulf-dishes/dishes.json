@@ -482,7 +482,8 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «قمح» و«خبز» ما يصيرون فخ والدقيق صح",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "imageSubject": "Margoog Saudi stew dish"
     },
     {
       "dishKey": "mataziz",
@@ -1053,7 +1054,8 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الزنجبيل والزعفران يختلفان من منطقة لمنطقة",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "imageSubject": "Arabic coffee dallah"
     },
     {
       "dishKey": "kleija",
@@ -1356,7 +1358,8 @@
       "basis": "common-knowledge",
       "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «قمح» ما يصير فخ والخبز صح",
       "approvedBy": "owner",
-      "approvedAt": "2026-12-10"
+      "approvedAt": "2026-12-10",
+      "imageSubject": "Qursan Saudi food dish"
     }
   ],
   "bombOnly": [
