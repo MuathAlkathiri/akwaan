@@ -44,6 +44,7 @@ import { DifferenceSceneService } from './difference-scene.service';
 import {
   ComposedDishItem,
   LA_TAHRIQHA_PROMPT_AR,
+  dishSourceLine,
   isLaTahriqhaDishFamily,
 } from '../domain/la-tahriqha-dishes';
 import { LaTahriqhaDishService } from './la-tahriqha-dish.service';
@@ -213,7 +214,7 @@ export class ComposedVisualService {
         metadata: {
           notes: `Composed from the approved dish record ${item.stamp.dishKey} of ${item.stamp.dataset}; no model wrote a card.`,
           entityId: item.entityId,
-          source: item.stamp.sources.map((source) => source.url).join(' | '),
+          source: dishSourceLine(item.stamp.sources),
         },
       },
       authoring: {

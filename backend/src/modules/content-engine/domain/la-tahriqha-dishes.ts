@@ -702,6 +702,29 @@ export function composeDishItem(
   };
 }
 
+/** `ContentMetadataDto.source` holds at most this many characters. */
+const CONTENT_SOURCE_MAX = 200;
+
+/**
+ * The dish's sources as one content-item `source` line: whole URLs only, as
+ * many as fit. A record with four sources ran to 234 characters and the item
+ * could not be approved (staging job 6b1b1ab783296ae0aca82f42, فتوش). Every
+ * source stays on the candidate's stamp; this line is only the short form.
+ */
+export function dishSourceLine(
+  sources: ReadonlyArray<{ url?: string }> | undefined,
+): string {
+  let line = '';
+  for (const source of sources ?? []) {
+    const url = source?.url?.trim();
+    if (!url) continue;
+    const next = line ? `${line} | ${url}` : url;
+    if (next.length > CONTENT_SOURCE_MAX) continue;
+    line = next;
+  }
+  return line;
+}
+
 /**
  * The fact check for a composed dish: the record is the evidence.
  *

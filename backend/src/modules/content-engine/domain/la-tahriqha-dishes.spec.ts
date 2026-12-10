@@ -9,6 +9,7 @@ import {
   dishEntityId,
   dishRecordProblems,
   dishRecordsPath,
+  dishSourceLine,
   dishBasis,
   dishRecordApprovalGaps,
   isDishApproved,
@@ -267,6 +268,24 @@ describe('composing a dish item', () => {
     expect(
       composeDishItem(record(), 'job:0', 'arab-cuisine')!.mediaIntent.pinned,
     ).toBeUndefined();
+  });
+
+  it('keeps the source line inside the content item limit, whole URLs only', () => {
+    const urls = [
+      'https://www.sbs.com.au/food/recipes/food-safaris-fattoush',
+      'https://www.196flavors.com/lebanon-fattoush-salad/',
+      'https://www.sbs.com.au/food/the-cook-up-with-adam-liaw/recipe/fattoush/m0mghh1lf',
+      'https://en.wikipedia.org/wiki/Fattoush',
+    ];
+    const line = dishSourceLine(urls.map((url) => ({ url })));
+    expect(urls.join(' | ').length).toBeGreaterThan(200);
+    expect(line.length).toBeLessThanOrEqual(200);
+    for (const part of line.split(' | ')) expect(urls).toContain(part);
+    expect(line.split(' | ').length).toBe(3);
+    expect(dishSourceLine([{ url: 'https://a.example/x' }])).toBe(
+      'https://a.example/x',
+    );
+    expect(dishSourceLine(undefined)).toBe('');
   });
 
   it('is the same item for the same seed, and rotates the cards across seeds', () => {
