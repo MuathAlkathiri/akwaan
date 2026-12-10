@@ -59,8 +59,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تنتظر دور Data: البيانات اللي تقوم عليها (قائمة العناصر وأسماؤها المقبولة) ما انعلّمت `ready` في docs/content/scopes/food/saudi-gulf-dishes/DATA.md بعد، والمحرك ما يولّد زاوية بياناتها ناقصة (خط الإنتاج، الخطوة 1).",
+      "status": "active",
       "variants": [
         {
           "key": "dish",
@@ -88,8 +87,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "paused",
-      "pausedReason": "تنتظر دور Data: البيانات اللي تقوم عليها (ربط الطبق بالمنطقة من مصدرين) ما انعلّمت `ready` في docs/content/scopes/food/saudi-gulf-dishes/DATA.md بعد، والمحرك ما يولّد زاوية بياناتها ناقصة (خط الإنتاج، الخطوة 1).",
+      "status": "active",
       "variants": [
         {
           "key": "dish-to-region",
@@ -121,8 +119,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "paused",
-      "pausedReason": "تنتظر دور Data: البيانات اللي تقوم عليها (الأسماء البديلة من مصدرين) ما انعلّمت `ready` في docs/content/scopes/food/saudi-gulf-dishes/DATA.md بعد، والمحرك ما يولّد زاوية بياناتها ناقصة (خط الإنتاج، الخطوة 1).",
+      "status": "active",
       "variants": [
         {
           "key": "alias-by-place",

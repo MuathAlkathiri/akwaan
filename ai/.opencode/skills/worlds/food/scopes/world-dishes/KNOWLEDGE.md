@@ -59,8 +59,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تنتظر دور Data: البيانات اللي تقوم عليها (قائمة العناصر وأسماؤها المقبولة) ما انعلّمت `ready` في docs/content/scopes/food/world-dishes/DATA.md بعد، والمحرك ما يولّد زاوية بياناتها ناقصة (خط الإنتاج، الخطوة 1).",
+      "status": "active",
       "variants": [
         {
           "key": "dish",
@@ -94,8 +93,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "paused",
-      "pausedReason": "تنتظر دور Data: البيانات اللي تقوم عليها (الأصل وقصة الاسم من مصدرين) ما انعلّمت `ready` في docs/content/scopes/food/world-dishes/DATA.md بعد، والمحرك ما يولّد زاوية بياناتها ناقصة (خط الإنتاج، الخطوة 1).",
+      "status": "active",
       "variants": [
         {
           "key": "adapted-from",
@@ -127,8 +125,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "paused",
-      "pausedReason": "تنتظر دور Data: البيانات اللي تقوم عليها (بلد كل أكلة من مصدرين) ما انعلّمت `ready` في docs/content/scopes/food/world-dishes/DATA.md بعد، والمحرك ما يولّد زاوية بياناتها ناقصة (خط الإنتاج، الخطوة 1).",
+      "status": "active",
       "variants": [
         {
           "key": "not-from-country",

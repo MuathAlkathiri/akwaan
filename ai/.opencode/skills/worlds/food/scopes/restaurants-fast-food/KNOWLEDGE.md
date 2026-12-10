@@ -59,8 +59,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "match"
       ],
-      "status": "paused",
-      "pausedReason": "تنتظر دور Data: البيانات اللي تقوم عليها (قائمة العناصر وأسماؤها المقبولة) ما انعلّمت `ready` في docs/content/scopes/food/restaurants-fast-food/DATA.md بعد، والمحرك ما يولّد زاوية بياناتها ناقصة (خط الإنتاج، الخطوة 1).",
+      "status": "active",
       "variants": [
         {
           "key": "which-chain",
@@ -94,8 +93,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "multiple_choice"
       ],
-      "status": "paused",
-      "pausedReason": "تنتظر دور Data: البيانات اللي تقوم عليها (تواريخ ومدن الفروع الأولى من مصدرين) ما انعلّمت `ready` في docs/content/scopes/food/restaurants-fast-food/DATA.md بعد، والمحرك ما يولّد زاوية بياناتها ناقصة (خط الإنتاج، الخطوة 1).",
+      "status": "active",
       "variants": [
         {
           "key": "first-branch",
@@ -158,8 +156,7 @@ The Food Signature «لا تحرقها» (roadmap §16.10), composed by the engi
       "answerModes": [
         "closest"
       ],
-      "status": "paused",
-      "pausedReason": "تنتظر دور Data: البيانات اللي تقوم عليها (سنوات الافتتاح من مصدرين) ما انعلّمت `ready` في docs/content/scopes/food/restaurants-fast-food/DATA.md بعد، والمحرك ما يولّد زاوية بياناتها ناقصة (خط الإنتاج، الخطوة 1).",
+      "status": "active",
       "variants": [
         {
           "key": "timeline-anchors",

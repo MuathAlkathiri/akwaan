@@ -193,9 +193,11 @@ describeIf('Food World registration', () => {
         difficultyQuotas: { medium: 2 },
         catalog,
         seed: `food-colour-${scopeKey}`,
+        // Asked for by name: other Closest families (order-position) are
+        // active in some Food Scopes since 2026-12-10.
+        scopeConstraints: { allowedFamilyKeys: ['character-colour-recall'] },
       }).slots;
-      // Every other Closest family in Food is paused today, so both slots
-      // are colour recall.
+      expect(slots.length).toBe(2);
       for (const slot of slots) {
         expect([scopeKey, slot.familyKey, slot.closestSliderMode]).toEqual([
           scopeKey,
