@@ -13,8 +13,10 @@ import {
 } from './gameplay-runtime.lifecycle';
 import { GetGameplayRuntime } from './gameplay-runtime.queries';
 import { LiveSessionActor } from './live-session-actor';
+import { ProbeBombAnswer } from './probe-bomb-answer.use-case';
 import { SubmitGameplayCommand } from './submit-gameplay-command.use-case';
 import {
+  BombProbeSocketDto,
   CompleteGameplayRoundSocketDto,
   GameplayRoundSocketMutationDto,
   GameplaySocketMutationDto,
@@ -36,6 +38,7 @@ export class GameplayRuntimeSocketFacade {
     private readonly completeRuntime: CompleteGameplayRuntime,
     private readonly cancelRuntime: CancelGameplayRuntime,
     private readonly presentationReadyAck: PresentationReady,
+    private readonly bombProbe: ProbeBombAnswer,
   ) {}
 
   snapshot(actor: LiveSessionActor, sessionId: string) {
@@ -79,6 +82,10 @@ export class GameplayRuntimeSocketFacade {
   }
   submit(actor: LiveSessionActor, body: SubmitGameplaySocketCommandDto) {
     return this.command.execute({ ...body, actor });
+  }
+  /** A Bomb reading still being spoken; a miss changes nothing. */
+  probeBombAnswer(actor: LiveSessionActor, body: BombProbeSocketDto) {
+    return this.bombProbe.execute({ ...body, actor });
   }
   complete(actor: LiveSessionActor, body: GameplaySocketMutationDto) {
     return this.completeRuntime.execute({ ...body, actor });

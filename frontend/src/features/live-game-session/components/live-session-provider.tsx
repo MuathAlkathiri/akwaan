@@ -229,6 +229,18 @@ export function LiveSessionProvider({
     [sessionId, state.snapshot],
   );
 
+  const bombProbe = useCallback(
+    (input: {
+      roundId: string;
+      itemIndex: number;
+      heard: string;
+      clientJson?: string;
+    }) => {
+      socketRef.current?.probeBombAnswer({ sessionId, ...input });
+    },
+    [sessionId],
+  );
+
   const gameplayCommand = useCallback(
     (
       action: string,
@@ -380,6 +392,7 @@ export function LiveSessionProvider({
       connectionEpoch,
       command,
       gameplayCommand,
+      bombProbe,
       presentationReady,
       presentationReadySocket,
       recordContentSignal: sendContentSignal,
@@ -390,6 +403,7 @@ export function LiveSessionProvider({
     [
       command,
       gameplayCommand,
+      bombProbe,
       presentationReady,
       presentationReadySocket,
       adoptSnapshot,

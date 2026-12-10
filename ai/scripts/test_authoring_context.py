@@ -30,8 +30,8 @@ class TestAuthoringContext(unittest.TestCase):
         worlds = self.manifest["worlds"]
         scopes = self.manifest["scopes"]
         
-        self.assertEqual(len(worlds), 13, "Should have exactly 13 worlds")
-        self.assertEqual(len(scopes), 80, "Should have exactly 80 scopes")
+        self.assertEqual(len(worlds), 14, "Should have exactly 14 worlds")
+        self.assertEqual(len(scopes), 86, "Should have exactly 86 scopes")
         
         total_scopes = 0
         for w, wdata in worlds.items():
@@ -39,7 +39,7 @@ class TestAuthoringContext(unittest.TestCase):
             for s in wdata["scopes"]:
                 self.assertIn(f"{w}/{s}", scopes)
         
-        self.assertEqual(total_scopes, 80, "Sum of per-world scopes must equal 80")
+        self.assertEqual(total_scopes, 86, "Sum of per-world scopes must equal 86")
         
         for s_slug, s_data in scopes.items():
             self.assertTrue(os.path.exists(s_data["scopePath"]))
@@ -48,7 +48,7 @@ class TestAuthoringContext(unittest.TestCase):
     def test_mechanics_inventory(self):
         mechs = self.manifest["mechanics"]
         
-        expected_authorable = ["bomb", "marhala", "combo", "read-your-opponent", "closest", "top-5", "moving-xo", "odd-piece", "first-note", "laqatha"]
+        expected_authorable = ["bomb", "marhala", "combo", "read-your-opponent", "closest", "top-5", "moving-xo", "odd-piece", "first-note", "laqatha", "la-tahriqha"]
         expected_retained_inactive = ["distributed-information"]
         expected_legacy = ["one-clue", "guess-your-teammate", "twenty-inquiries", "same-wavelength", "split", "split-clue", "who-among-us"]
         
@@ -102,6 +102,11 @@ class TestAuthoringContext(unittest.TestCase):
         
         # laqatha + movies + marvel -> PASS
         self.assertEqual(run_resolver("laqatha", "movies", "marvel").returncode, 0)
+
+        # la-tahriqha + food + every Food Scope -> PASS; la-tahriqha + cars -> FAIL
+        for food_scope in self.manifest["worlds"]["food"]["scopes"]:
+            self.assertEqual(run_resolver("la-tahriqha", "food", food_scope).returncode, 0)
+        self.assertNotEqual(run_resolver("la-tahriqha", "cars", "german-cars").returncode, 0)
 
     def test_moving_xo_and_rakkibha_discovery_are_independent(self):
         mechs = self.manifest["mechanics"]

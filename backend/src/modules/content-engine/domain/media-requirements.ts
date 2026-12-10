@@ -8,6 +8,7 @@ import {
   BOMB_SLUG,
   EKSHIFNI_SLUG,
   FIRST_NOTE_SLUG,
+  LA_TAHRIQHA_SLUG,
   MARHALA_SLUG,
   MOVING_XO_SLUG,
   ODD_PIECE_SLUG,
@@ -199,6 +200,25 @@ export const MEDIA_REQUIREMENTS: readonly MediaRequirementEntry[] = [
         aspectPolicy: 'native',
         derivedFromSlot: 'original-image',
         uploadUnsupportedReason: 'ODD_PIECE_V2_IMAGE_FIELDS_NOT_SUPPORTED',
+      },
+    ],
+  },
+  {
+    // لا تحرقها: the dish picture is optional (§16.10) and shown only at the
+    // reveal. A photo during play shows the ingredients, so it never goes in
+    // `media`; it goes in `revealMedia`. Decorative and not required: a dish
+    // with no picture is a whole dish. Found by the same discovery as every
+    // other picture, from the record's latin dish name.
+    mechanicKey: LA_TAHRIQHA_SLUG,
+    slots: [
+      {
+        slotKey: 'dish-image',
+        purpose: 'decorative',
+        required: false,
+        mediaType: 'image',
+        targetPath: 'revealMedia',
+        acquisition: ['retrieve', 'upload'],
+        aspectPolicy: 'native',
       },
     ],
   },

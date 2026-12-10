@@ -28,6 +28,9 @@ export const CANONICAL_WORLD_ALIASES: Record<string, readonly string[]> = {
   ],
   // Music's runtime World carries its canonical slug (roadmap §25.6).
   music: ['music', 'الأغاني', 'عالم الأغاني', 'عالم الاغاني', 'اغاني'],
+  // Food (owner, 2026-12-10). No runtime World exists yet; it is expected to be
+  // created with the canonical slug, so the key and the Arabic name suffice.
+  food: ['food', 'الأكل', 'الاكل', 'عالم الأكل', 'عالم الاكل'],
 };
 
 export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
@@ -82,6 +85,16 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
   sheilat: ['sheilat', 'شيلات', 'الشيلات'],
   'maghreb-music': ['maghreb-music', 'أغاني مغاربية', 'اغاني مغاربية'],
   'zaman-al-tayyibin': ['zaman-al-tayyibin', 'زمن الطيبين', 'زمن الطيّبين'],
+  // Food — six Scopes for the beta (owner, 2026-12-10). PROVISIONAL keys and
+  // names until the Families role lands docs/content/scopes/food/ANGLES.md;
+  // food-world-registration.spec.ts fails if this block and the authoring
+  // manifest drift apart. No runtime Scope exists yet.
+  'saudi-gulf-dishes': ['saudi-gulf-dishes', 'أكلات سعودية وخليجية'],
+  'restaurants-fast-food': ['restaurants-fast-food', 'مطاعم ووجبات سريعة'],
+  'world-dishes': ['world-dishes', 'أكلات عالمية'],
+  'sweets-coffee': ['sweets-coffee', 'حلويات وقهوة'],
+  'arab-cuisine': ['arab-cuisine', 'مطبخ عربي'],
+  'snacks-baqala': ['snacks-baqala', 'سناكات البقالة'],
   'wordplay-letters': [
     'wordplay-letters',
     'تلاعب بالكلمات',

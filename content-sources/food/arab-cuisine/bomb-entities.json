@@ -1,0 +1,196 @@
+{
+ "scope": "food/arab-cuisine",
+ "dataset": "bomb-entities",
+ "generated": "2026-12-10",
+ "note": "Entities a Saudi 18-35 would name on sight; NOT fact-checked data. nameAr/aliases are accepted spoken answers (Arabic and English forms). pictureAmbiguity flags entities whose picture looks like another dish. No pictures fetched; mascots/logo entities need the media step to crop text. Brands shown neutrally.",
+ "entities": [
+  {
+   "nameAr": "كشري",
+   "aliases": [
+    "كشري مصري",
+    "koshari",
+    "koshary"
+   ],
+   "nameEn": "Koshari",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "ملوخية",
+   "aliases": [
+    "الملوخية",
+    "molokhia",
+    "mulukhiyah"
+   ],
+   "nameEn": "Molokhia",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "فول مدمس",
+   "aliases": [
+    "فول",
+    "ful medames"
+   ],
+   "nameEn": "Ful medames",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "فلافل",
+   "aliases": [
+    "طعمية",
+    "falafel"
+   ],
+   "nameEn": "Falafel",
+   "variant": "dish",
+   "pictureAmbiguity": "الطعمية المصرية خضراء من الفول"
+  },
+  {
+   "nameAr": "حمص",
+   "aliases": [
+    "hummus",
+    "humus"
+   ],
+   "nameEn": "Hummus",
+   "variant": "dish",
+   "pictureAmbiguity": "يشبه المتبل في صورة بعيدة"
+  },
+  {
+   "nameAr": "متبل",
+   "aliases": [
+    "بابا غنوج",
+    "baba ganoush",
+    "mutabbal"
+   ],
+   "nameEn": "Mutabbal",
+   "variant": "dish",
+   "pictureAmbiguity": "يشبه الحمص"
+  },
+  {
+   "nameAr": "تبولة",
+   "aliases": [
+    "tabbouleh",
+    "tabouli"
+   ],
+   "nameEn": "Tabbouleh",
+   "variant": "dish",
+   "pictureAmbiguity": "تشبه الفتوش في صورة سيئة"
+  },
+  {
+   "nameAr": "فتوش",
+   "aliases": [
+    "fattoush"
+   ],
+   "nameEn": "Fattoush",
+   "variant": "dish",
+   "pictureAmbiguity": "تشبه التبولة"
+  },
+  {
+   "nameAr": "منسف",
+   "aliases": [
+    "mansaf"
+   ],
+   "nameEn": "Mansaf",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "مقلوبة",
+   "aliases": [
+    "maqluba",
+    "maqlouba"
+   ],
+   "nameEn": "Maqluba",
+   "variant": "dish",
+   "pictureAmbiguity": "صورة القلب نفسه فقط"
+  },
+  {
+   "nameAr": "كبة",
+   "aliases": [
+    "kibbeh"
+   ],
+   "nameEn": "Kibbeh",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "محشي ورق عنب",
+   "aliases": [
+    "ورق عنب",
+    "يبرق",
+    "دولمة",
+    "dolma"
+   ],
+   "nameEn": "Stuffed grape leaves",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "شكشوكة",
+   "aliases": [
+    "shakshuka"
+   ],
+   "nameEn": "Shakshuka",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "كسكس",
+   "aliases": [
+    "couscous",
+    "كسكسي"
+   ],
+   "nameEn": "Couscous",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "طاجين",
+   "aliases": [
+    "tagine",
+    "tajine"
+   ],
+   "nameEn": "Tagine",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "شاورما",
+   "aliases": [
+    "shawarma"
+   ],
+   "nameEn": "Shawarma",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "فتة",
+   "aliases": [
+    "fatteh",
+    "فتة حمص"
+   ],
+   "nameEn": "Fatteh",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "مسخن",
+   "aliases": [
+    "musakhan"
+   ],
+   "nameEn": "Musakhan",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  },
+  {
+   "nameAr": "حريرة",
+   "aliases": [
+    "harira"
+   ],
+   "nameEn": "Harira",
+   "variant": "dish",
+   "pictureAmbiguity": null
+  }
+ ]
+}

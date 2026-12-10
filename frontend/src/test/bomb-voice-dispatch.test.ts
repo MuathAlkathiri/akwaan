@@ -56,6 +56,7 @@ const speak = (text: string) => {
 const setup = () => {
   const onAnswer = vi.fn();
   const onSkip = vi.fn();
+  const onReading = vi.fn();
   const view = renderHook(() =>
     useBombVoiceInput({
       enabled: true,
@@ -63,10 +64,11 @@ const setup = () => {
       lifecycleKey: "item-1",
       onAnswer,
       onSkip,
+      onReading,
     }),
   );
   act(() => view.result.current.start());
-  return { ...view, onAnswer, onSkip };
+  return { ...view, onAnswer, onSkip, onReading };
 };
 
 describe("Bomb decides what a sentence means", () => {
@@ -160,5 +162,25 @@ describe("an engine that ends without a final result", () => {
     act(() => FakeRecognition.latest().onend?.());
     act(() => void vi.advanceTimersByTime(200));
     expect(onAnswer).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("a reading still being spoken", () => {
+  it("is offered for judging before the engine calls it final", () => {
+    const { onReading, onAnswer } = setup();
+    act(() => FakeRecognition.latest().emit("هذا جيرايا", false));
+    expect(onReading).toHaveBeenCalledWith("هذا جيرايا");
+    // Offered, not answered: only a finished sentence is an attempt.
+    expect(onAnswer).not.toHaveBeenCalled();
+  });
+
+  it("is not offered when it is only a skip word or a hesitation", () => {
+    const { onReading, onSkip } = setup();
+    act(() => FakeRecognition.latest().emit("تخطي", false));
+    act(() => FakeRecognition.latest().emit("اممم", false));
+    act(() => FakeRecognition.latest().emit("اممم هذا", false));
+    expect(onReading).not.toHaveBeenCalled();
+    // A half-heard "تخطي" does not skip either: only the finished word does.
+    expect(onSkip).not.toHaveBeenCalled();
   });
 });

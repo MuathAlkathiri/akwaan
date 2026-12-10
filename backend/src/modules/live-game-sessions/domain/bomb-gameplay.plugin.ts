@@ -15,10 +15,31 @@ import { LiveSessionDomainError } from './live-session.errors';
  * Browser recognition returns a ranked list, and in a room with eight people
  * talking the word the player actually said is often second rather than first.
  * Taking the list is the cheapest accuracy available — the engine's own ranked
- * guesses, not a looser match on our side. Capped at two because this is a
- * transcription aid, not a way to submit a handful of guesses in one tap.
+ * guesses, not a looser match on our side. Capped at five: the list is one
+ * sentence heard five ways, never five answers — a player cannot write it.
  */
-export const BOMB_MAX_VOICE_ALTERNATIVES = 2;
+export const BOMB_MAX_VOICE_ALTERNATIVES = 5;
+
+/**
+ * What the phone measured about one spoken attempt — which engine, how long
+ * from the first sound to the send, how it ended. Opaque to the mechanic: it
+ * is carried to the server's log so a playtest that says "it was slow" or "it
+ * went deaf" can be read back per device. Never judged, never stored.
+ */
+export const BOMB_MAX_CLIENT_JSON_LENGTH = 600;
+
+function parseClientJson(value: unknown): string | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value !== 'string') {
+    throw new LiveSessionDomainError(
+      'INVALID_BOMB_ANSWER',
+      'Client measurements must be a JSON string',
+    );
+  }
+  // Too long is dropped rather than refused: a measurement must never cost a
+  // player their answer.
+  return value.length <= BOMB_MAX_CLIENT_JSON_LENGTH ? value : undefined;
+}
 
 /**
  * The authored answer bound, restated rather than imported.
@@ -185,6 +206,32 @@ function questions(state: GameplayModeState): BombRuntimeQuestion[] {
   } catch {
     return [];
   }
+}
+
+/**
+ * Is the item on screen among what was heard? The reading that matched, or
+ * nothing.
+ *
+ * One judgement for a finished answer and for a reading still being spoken
+ * (see `ProbeBombAnswer`), so the two can never disagree. A loose match is
+ * refused when what was heard is as near to another item of the same pool:
+ * near names in one run must not answer for each other.
+ */
+export function matchBombAnswer(
+  runtimeState: GameplayModeState,
+  roundState: GameplayModeState,
+  heard: readonly string[],
+): string | undefined {
+  const accepted = JSON.parse(String(roundState.answersJson)) as string[];
+  const current = Number(roundState.itemIndex);
+  const otherAnswers = questions(runtimeState).flatMap((question) =>
+    question.items.flatMap((item, index) =>
+      question.id === roundState.questionId && index === current
+        ? []
+        : (item.acceptedAnswers ?? []),
+    ),
+  );
+  return matchSpokenAnswer(heard, accepted, { otherAnswers })?.heard;
 }
 
 function validateRuntime(state: GameplayModeState): GameplayModeState {
@@ -483,7 +530,10 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
           const keys = Object.keys(payload);
           if (
             keys.some(
-              (key) => key !== 'answer' && key !== 'alternativesJson',
+              (key) =>
+                key !== 'answer' &&
+                key !== 'alternativesJson' &&
+                key !== 'clientJson',
             ) ||
             typeof payload.answer !== 'string' ||
             !payload.answer.trim()
@@ -494,11 +544,13 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             );
           }
           const alternatives = parseVoiceAlternatives(payload.alternativesJson);
+          const clientJson = parseClientJson(payload.clientJson);
           return {
             answer: payload.answer.trim(),
             ...(alternatives.length
               ? { alternativesJson: JSON.stringify(alternatives) }
               : {}),
+            ...(clientJson ? { clientJson } : {}),
           };
         },
       };
@@ -657,7 +709,6 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         ],
       };
     }
-    const accepted = JSON.parse(String(round.answersJson)) as string[];
     // What the player said, the engine's best guess first. A typed answer is a
     // list of one, so both paths run the same comparison — the spoken one,
     // because القنبلة is mostly answered out loud and a recogniser spells
@@ -666,7 +717,7 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       String(command.payload.answer),
       ...parseVoiceAlternatives(command.payload.alternativesJson),
     ];
-    const matched = matchSpokenAnswer(heard, accepted)?.heard;
+    const matched = matchBombAnswer(command.runtimeState, round, heard);
     const correct = matched !== undefined;
     // The bomb goes to the receiving team's chosen holder on EVERY arrival,
     // not only the first (owner, 2026-12-08: the player a team picked holds

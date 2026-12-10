@@ -63,6 +63,11 @@ import {
   isSongLengthSlot,
   type SongLengthPlan,
 } from './song-length-question.service';
+import {
+  LaTahriqhaDishService,
+  LaTahriqhaDishUnavailableError,
+} from './la-tahriqha-dish.service';
+import { isLaTahriqhaDishFamily } from '../domain/la-tahriqha-dishes';
 import { MinecraftCraftingQuestionService } from './minecraft-crafting-question.service';
 import { isCraftingGridSlot } from '../domain/minecraft-crafting';
 import { sourcedNumberFamilyOf } from '../domain/sourced-numbers';
@@ -2100,6 +2105,7 @@ export class CandidateGeneratorService {
     @Optional() private readonly craftingGrids?: MinecraftCraftingQuestionService,
     @Optional() private readonly songCatalogs?: FirstNoteSongCatalogService,
     @Optional() private readonly songLengths?: SongLengthQuestionService,
+    @Optional() private readonly dishes?: LaTahriqhaDishService,
   ) {}
   maxBatchSize(): number {
     return resolveMaxBatchSize(this.config);
@@ -2368,6 +2374,26 @@ export class CandidateGeneratorService {
         'CRAFTING_GRID_EXHAUSTED',
         `no unused recipe fits slot(s) ${crafting.unplanned.join(', ')} — the dataset is missing or every askable slot is already in the library`,
       );
+    }
+    // لا تحرقها: every dish comes from a verified record of the Scope. A batch
+    // the records cannot fill is refused here, by name, before anything is
+    // stored — never handed to a model to fill from memory.
+    const dishSlots = fcSlots.filter((slot) =>
+      isLaTahriqhaDishFamily(slot?.familyKey),
+    ).length;
+    if (dishSlots && this.composedVisuals) {
+      try {
+        (this.dishes ?? new LaTahriqhaDishService(this.config)).assertCanFill({
+          scopeKey: input.context.scopeKey,
+          dishSlots,
+          usedEntityIds: input.existingEntityIds,
+        });
+      } catch (error) {
+        if (error instanceof LaTahriqhaDishUnavailableError) {
+          throw new CandidateParseError(error.code, error.message);
+        }
+        throw error;
+      }
     }
     // من أول نغمة: the songs come from the store's catalogue of the Scope's
     // chosen artists, read before the model is asked. A Scope with chosen
@@ -2723,7 +2749,14 @@ export class CandidateGeneratorService {
           // The pool is walked from one place per job, so fourteen slots
           // drawn from six lineups are fourteen different boards until the
           // six run out — not five distinct ones and nine repeats.
-          { seed: input.jobId, ordinal },
+          {
+            seed: input.jobId,
+            ordinal,
+            // A dish already in the library is not drawn again.
+            ...(isLaTahriqhaDishFamily(assignedSlot.familyKey)
+              ? { usedEntityIds: input.existingEntityIds }
+              : {}),
+          },
         );
         draft = composed.draft;
         factualClaims = composed.factualClaims;
@@ -4435,6 +4468,12 @@ export class CandidateGeneratorService {
       throw new CandidateParseError(
         'MECHANIC_NOT_AUTHORED_BY_MODEL',
         'توب ٥ is composed from a ranked table, never written by the model; a slot reached the parser, so its family is not one the engine composes',
+      );
+    }
+    if (answerMode === 'la_tahriqha') {
+      throw new CandidateParseError(
+        'MECHANIC_NOT_AUTHORED_BY_MODEL',
+        'لا تحرقها is composed from an approved dish record, never written by the model; a slot reached the parser, so its family is not one the engine composes',
       );
     }
     return orderedCandidates.map((item, ordinal) => {

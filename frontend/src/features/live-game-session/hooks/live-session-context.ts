@@ -66,6 +66,17 @@ export interface LiveSessionContextValue {
     delivery?: GameplayCommandDelivery,
   ) => void;
   /**
+   * القنبلة only: ask the server whether a reading still being spoken holds
+   * the answer. Fire-and-forget — a miss changes nothing anywhere, and a hit
+   * arrives as the snapshot of the answer it became.
+   */
+  bombProbe?: (input: {
+    roundId: string;
+    itemIndex: number;
+    heard: string;
+    clientJson?: string;
+  }) => void;
+  /**
    * Fair-start: acknowledge this surface can present the runtime at exactly these
    * revisions. The caller supplies the revisions from the snapshot it is looking
    * at, so delivery does not depend on any provider-internal ref catching up.

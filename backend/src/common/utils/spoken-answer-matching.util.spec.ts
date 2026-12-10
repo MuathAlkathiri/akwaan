@@ -25,10 +25,12 @@ describe('spoken answer matching', () => {
     expect(hit(['اعتقد انه ريال مدريد'], ['ريال مدريد'])).toBe(0);
   });
 
-  it('refuses a long sentence that only mentions the answer', () => {
+  it('takes the answer out of a long, overlapping sentence', () => {
+    // Owner, 2026-12-10: when voices overlap and the right answer is among
+    // what was heard, it counts. This used to be refused as "reading a list".
     expect(
       hit(['برشلونة ولا اتلتيكو ولا يوفنتوس ولا ريال مدريد'], ['ريال مدريد']),
-    ).toBeUndefined();
+    ).toBe(0);
   });
 
   it('forgives one spelling difference in a long word', () => {
@@ -120,6 +122,82 @@ describe('spoken answer matching', () => {
     it('leaves names too short to tell apart to their spellings', () => {
       // L F is Luffy, but also too many other things.
       expect(hit(['لوفي'], ['Luffy'])).toBeUndefined();
+    });
+  });
+
+  describe('a name the recogniser misheard (closed vocabulary)', () => {
+    const pool = (heard: string[], accepted: string[], others: string[]) =>
+      matchSpokenAnswer(heard, accepted, { otherAnswers: others })
+        ?.acceptedIndex;
+
+    it("accepts the owner's case: «جيرايا» heard as «جيرية»", () => {
+      expect(hit(['جيرية'], ['جيرايا'])).toBe(0);
+      expect(hit(['جيرية'], ['Jiraiya', 'جيرايا'])).toBe(1);
+    });
+
+    it('treats long vowels and a final ة/ا/ه as half a difference', () => {
+      expect(hit(['اتاشي'], ['ايتاتشي'])).toBe(0);
+      expect(hit(['زرو'], ['زورو'])).toBe(0);
+      expect(hit(['لفي'], ['لوفي'])).toBe(0);
+      expect(hit(['مانشستر ستي'], ['مانشستر سيتي'])).toBe(0);
+    });
+
+    it('treats letters a recogniser swaps as half a difference', () => {
+      expect(hit(['جوكو'], ['غوكو'])).toBe(0);
+      expect(hit(['قوكو'], ['غوكو'])).toBe(0);
+      expect(hit(['طنجيرو'], ['تانجيرو'])).toBe(0);
+    });
+
+    it('ignores where the recogniser put the spaces', () => {
+      expect(hit(['بن زيمه'], ['بنزيما'])).toBe(0);
+      expect(hit(['ليه فاي'], ['ليفاي'])).toBe(0);
+    });
+
+    it('finds a misheard name inside a long, overlapping sentence', () => {
+      expect(hit(['قول قول بسرعه الوقت يخلص جيرايا'], ['جيرايا'])).toBe(0);
+      expect(hit(['قول قول بسرعه الوقت يخلص جيرية'], ['جيرايا'])).toBe(0);
+      expect(hit(['ناروتو لا ساسكي لا جيرايا صح'], ['جيرايا'])).toBe(0);
+      expect(
+        hit(['برشلونه لا لا ريال مدري يا رجال بسرعه'], ['ريال مدريد']),
+      ).toBe(0);
+    });
+
+    it('still refuses a different name', () => {
+      expect(hit(['ناروتو'], ['جيرايا'])).toBeUndefined();
+      // A name half said is not said: this is what an interim reading looks
+      // like a moment before the player finishes the word.
+      expect(hit(['جير'], ['جيرايا'])).toBeUndefined();
+      expect(hit(['كاكا'], ['كاكاشي'])).toBeUndefined();
+      expect(hit(['ساكورا'], ['ساسكي'])).toBeUndefined();
+      expect(hit(['رونالدينيو'], ['رونالدو'])).toBeUndefined();
+      expect(hit(['النصر'], ['الهلال'])).toBeUndefined();
+      expect(hit(['قط'], ['قطر'])).toBeUndefined();
+      expect(hit(['2019'], ['2018'])).toBeUndefined();
+      expect(hit(['يا شباب بسرعه الوقت يخلص'], ['جيرايا'])).toBeUndefined();
+    });
+
+    it('never lets a near name in the same pool cross-accept', () => {
+      // «ايران» is one letter from «ايرين», and is itself another item.
+      expect(pool(['ايران'], ['ايرين'], ['ايران'])).toBeUndefined();
+      expect(pool(['ايران'], ['ايرين'], [])).toBe(0);
+      // Said the other item, nearly: closer to it than to this one.
+      expect(pool(['موسي'], ['ميسي'], ['موسى'])).toBeUndefined();
+      expect(pool(['غوهان'], ['غوكو'], ['غوهان'])).toBeUndefined();
+      expect(pool(['كاكا'], ['كاكاشي'], ['كاكا'])).toBeUndefined();
+      // Halfway between two items is nobody's answer.
+      expect(pool(['سانو'], ['سانجي'], ['سابو'])).toBeUndefined();
+      // The item's own answer is never blocked by another item's.
+      expect(pool(['ايرين'], ['ايرين'], ['ايران'])).toBe(0);
+      expect(pool(['جيرية'], ['جيرايا'], ['ناروتو', 'ساسكي'])).toBe(0);
+      // An answer two items share blocks neither.
+      expect(pool(['ميسي'], ['ميسي'], ['ميسي'])).toBe(0);
+    });
+
+    it('applies the pool check to the one-letter and cross-script passes', () => {
+      // «كاكا» sounds like the start of "Kakashi", but it is another item.
+      expect(pool(['كاكاشي'], ['Kakashi'], ['كاكا'])).toBe(0);
+      expect(pool(['كريستيانو'], ['كرستيانو'], ['كريستيانو'])).toBeUndefined();
+      expect(pool(['بورشه'], ['Porsche'], ['بورشه'])).toBeUndefined();
     });
   });
 });

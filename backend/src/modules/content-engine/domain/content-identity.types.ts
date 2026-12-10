@@ -109,6 +109,8 @@ export interface MechanicPayloadIdentity {
   ingredients?: {
     correct: string[];
     traps: string[];
+    /** The dish's name, folded; absent on a payload that carries none. */
+    dish?: string;
   };
   /** Raw payload digest if non-standard. */
   rawPayloadDigest?: string;
@@ -141,6 +143,8 @@ export interface ContentIdentity {
 export type ComparisonReasonCode =
   | 'IDENTICAL_GAMEPLAY_TASK'
   | 'SAME_SOURCED_RECORD'
+  | 'SAME_DISH_FEW_CARDS_CHANGED'
+  | 'DISTINCT_DISH_CARD_SET'
   | 'DISTINCT_SOURCED_RECORD'
   | 'SAME_TASK_REWORDED_PROMPT'
   | 'SAME_PUZZLE_REORDERED_OPTIONS'

@@ -63,6 +63,9 @@ import {
 } from '../domain/content-identity.types';
 import { classifyHistoricalApprovals } from './historical-approved-inventory';
 import { evaluateFamilyCompliance } from '../domain/family-compliance.policy';
+import { dishCardProblems } from '../domain/la-tahriqha-dishes';
+import { validateLaTahriqhaPayload } from '../../world-content/domain/la-tahriqha-content.policy';
+import type { LaTahriqhaPayload } from '../../world-content/domain/world-content.types';
 import {
   candidateIdentityMetadata,
   CandidateIdentityConflictError,
@@ -1247,6 +1250,16 @@ export class DeterministicScreenService {
     }
 
     // --- answer payload integrity (mirrors the backend policy's rules) ---
+    if (payload.mode === 'la_tahriqha') {
+      // لا تحرقها: the eight cards are the answer. The runtime contract and
+      // the card checks, whoever produced the dish.
+      findings.push(...this.screenLaTahriqha(draft));
+      findings.push(...this.deferredNotes());
+      return {
+        passed: !findings.some((finding) => finding.severity === 'blocking'),
+        findings,
+      };
+    }
     if (payload.mode === 'top_5') {
       findings.push(...this.screenTop5(draft, prompt));
       findings.push(...this.deferredNotes());
@@ -2097,6 +2110,30 @@ export class DeterministicScreenService {
    * gates publication; what is checked here is the shape a reviewer would
    * otherwise have to open the card to see.
    */
+  /**
+   * لا تحرقها: exactly eight cards, five correct, stable ids (the runtime
+   * policy), then the card checks a record already passed — no two names for
+   * one ingredient, no distractor that is a kind of a correct card, no card
+   * the dish name hands out, no water, salt, pork or alcohol.
+   */
+  private screenLaTahriqha(draft: Record<string, unknown>): ScreenFinding[] {
+    const payload = draft.mechanicPayload as Partial<LaTahriqhaPayload> | undefined;
+    const findings = validateLaTahriqhaPayload(payload).map((entry) =>
+      blocking(entry.code, entry.message),
+    );
+    const cards = Array.isArray(payload?.ingredients) ? payload.ingredients : [];
+    findings.push(
+      ...dishCardProblems(
+        String(payload?.dishName?.ar ?? ''),
+        cards.map((card) => ({
+          label: String(card?.label?.ar ?? ''),
+          correct: card?.correct === true,
+        })),
+      ).map((entry) => blocking(entry.code, entry.message)),
+    );
+    return findings;
+  }
+
   private screenTop5(
     draft: Record<string, unknown>,
     prompt: string,

@@ -82,6 +82,12 @@
       "status": "AUTHORABLE",
       "profile": "ai/.opencode/skills/challenge-types/laqatha/SKILL.md"
     },
+    "la-tahriqha": {
+      "category": "SIGNATURE",
+      "boundWorld": "food",
+      "status": "AUTHORABLE",
+      "profile": "ai/.opencode/skills/challenge-types/la-tahriqha/SKILL.md"
+    },
     "one-clue": {
       "category": "SHARED",
       "status": "LEGACY",
@@ -155,6 +161,17 @@
         "non-arab-media-stars",
         "non-arab-music-stars",
         "non-arab-sports-stars"
+      ]
+    },
+    "food": {
+      "profile": "ai/.opencode/skills/worlds/food/WORLD.md",
+      "scopes": [
+        "arab-cuisine",
+        "restaurants-fast-food",
+        "saudi-gulf-dishes",
+        "snacks-baqala",
+        "sweets-coffee",
+        "world-dishes"
       ]
     },
     "football": {
@@ -403,6 +420,42 @@
       "scopePath": "ai/.opencode/skills/worlds/celebrities/scopes/non-arab-media-stars/SCOPE.md",
       "knowledgePath": "ai/.opencode/skills/worlds/celebrities/scopes/non-arab-media-stars/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/celebrities/scopes/non-arab-media-stars/EXEMPLARS.md"
+    },
+    "food/saudi-gulf-dishes": {
+      "world": "food",
+      "scopePath": "ai/.opencode/skills/worlds/food/scopes/saudi-gulf-dishes/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/food/scopes/saudi-gulf-dishes/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/food/scopes/saudi-gulf-dishes/EXEMPLARS.md"
+    },
+    "food/restaurants-fast-food": {
+      "world": "food",
+      "scopePath": "ai/.opencode/skills/worlds/food/scopes/restaurants-fast-food/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/food/scopes/restaurants-fast-food/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/food/scopes/restaurants-fast-food/EXEMPLARS.md"
+    },
+    "food/world-dishes": {
+      "world": "food",
+      "scopePath": "ai/.opencode/skills/worlds/food/scopes/world-dishes/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/food/scopes/world-dishes/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/food/scopes/world-dishes/EXEMPLARS.md"
+    },
+    "food/sweets-coffee": {
+      "world": "food",
+      "scopePath": "ai/.opencode/skills/worlds/food/scopes/sweets-coffee/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/food/scopes/sweets-coffee/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/food/scopes/sweets-coffee/EXEMPLARS.md"
+    },
+    "food/arab-cuisine": {
+      "world": "food",
+      "scopePath": "ai/.opencode/skills/worlds/food/scopes/arab-cuisine/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/food/scopes/arab-cuisine/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/food/scopes/arab-cuisine/EXEMPLARS.md"
+    },
+    "food/snacks-baqala": {
+      "world": "food",
+      "scopePath": "ai/.opencode/skills/worlds/food/scopes/snacks-baqala/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/food/scopes/snacks-baqala/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/food/scopes/snacks-baqala/EXEMPLARS.md"
     },
     "football/champions-league": {
       "world": "football",

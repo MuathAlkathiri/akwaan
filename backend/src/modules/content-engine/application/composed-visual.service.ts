@@ -41,6 +41,12 @@ import { resolveMediaRequirements } from '../domain/media-requirements';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
 import { SvgRasterizer } from '../infrastructure/svg-rasterizer';
 import { DifferenceSceneService } from './difference-scene.service';
+import {
+  ComposedDishItem,
+  LA_TAHRIQHA_PROMPT_AR,
+  isLaTahriqhaDishFamily,
+} from '../domain/la-tahriqha-dishes';
+import { LaTahriqhaDishService } from './la-tahriqha-dish.service';
 
 export const COMPOSED_VISUAL_PROVIDER = 'akwaan-composer';
 
@@ -100,7 +106,20 @@ export class ComposedVisualService {
      * a board simply draws no faces, which is a valid board.
      */
     @Optional() private readonly storage?: LocalImageStorageService,
+    /**
+     * Verified «لا تحرقها» dish records. Optional like the rest; without it
+     * the records are read from the repository directly, which is what a
+     * unit test composing a dish wants.
+     */
+    @Optional() private readonly dishes?: LaTahriqhaDishService,
   ) {}
+
+  private dishRecords(): LaTahriqhaDishService {
+    return (this.dishRecordsFallback ??=
+      this.dishes ?? new LaTahriqhaDishService());
+  }
+
+  private dishRecordsFallback?: LaTahriqhaDishService;
 
   /**
    * Stored pictures already read, as data URIs, by their asset URL.
@@ -173,6 +192,40 @@ export class ComposedVisualService {
           variantKey: item.variantKey,
           recordedFact: true,
         },
+      },
+    };
+  }
+
+  /**
+   * A لا تحرقها dish: eight cards drawn from one verified record, and no
+   * picture in play. The answer is the `correct` flag on each card, so
+   * `answerPayload` carries the mode and nothing else, as the runtime contract
+   * has it. The dish picture is asked for through `mediaIntent` and lands in
+   * `revealMedia`, never in `media` (a photo during play shows ingredients).
+   */
+  private dishCandidate(item: ComposedDishItem): ComposedCandidate {
+    return {
+      factualClaims: [item.factualClaim],
+      draft: {
+        prompt: { ar: LA_TAHRIQHA_PROMPT_AR },
+        answerPayload: { mode: 'la_tahriqha' },
+        mechanicPayload: item.payload,
+        metadata: {
+          notes: `Composed from the approved dish record ${item.stamp.dishKey} of ${item.stamp.dataset}; no model wrote a card.`,
+          entityId: item.entityId,
+          source: item.stamp.sources.map((source) => source.url).join(' | '),
+        },
+      },
+      authoring: {
+        concept: item.concept,
+        composedVisual: {
+          familyKey: 'dish-ingredients',
+          variant: 'dish',
+          variantKey: item.stamp.dishKey,
+          recordedFact: true,
+        },
+        laTahriqhaDish: item.stamp,
+        mediaIntent: item.mediaIntent,
       },
     };
   }
@@ -342,8 +395,25 @@ export class ComposedVisualService {
      * fourteen (owner, 2026-12-01). With the batch known, the pool is WALKED
      * from one place: every item is different until the pool runs out.
      */
-    batch?: { seed: string; ordinal: number },
+    batch?: { seed: string; ordinal: number; usedEntityIds?: readonly string[] },
   ): Promise<ComposedCandidate> {
+    // لا تحرقها: a dish from a verified record. Throws a named refusal when
+    // the Scope has none left, rather than letting anyone write one.
+    if (isLaTahriqhaDishFamily(familyKey)) {
+      return this.dishCandidate(
+        this.dishRecords().compose({
+          scopeKey: target?.scopeKey ?? '',
+          seed,
+          ...(batch
+            ? {
+                place: { seed: batch.seed, ordinal: batch.ordinal },
+                usedEntityIds: batch.usedEntityIds,
+              }
+            : {}),
+        }),
+      );
+    }
+
     // Composed from recorded fact, and the only kind that draws nothing: it
     // returns before the picture machinery below is reached at all.
     // توب ٥ is composed like the fact families, and draws nothing either —
