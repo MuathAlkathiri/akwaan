@@ -1141,8 +1141,7 @@
    },
    "aliasesAr": [
     "التايغر"
-   ],
-   "reason": "habitat forest is a proposal (ADW names seven biomes, no main one); weight is the midpoint across subspecies, smallest Sumatran female to largest Siberian male - owner decides"
+   ]
   },
   {
    "id": "springbok",
@@ -1278,8 +1277,7 @@
     "weightKg": 1555,
     "legs": 4
    },
-   "aliasesAr": [],
-   "reason": "added 2026-12-11 after the length column was dropped; ADW Range mass 1180 to 1930 kg, midpoint 1555; ADW lists savanna and scrub forest, savanna chosen - owner confirms"
+   "aliasesAr": []
   }
  ],
  "heldBack": [
