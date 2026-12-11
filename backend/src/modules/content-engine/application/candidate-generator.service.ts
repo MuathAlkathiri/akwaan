@@ -82,8 +82,12 @@ import {
   selectOddPiecePrompt,
 } from '../domain/odd-piece-prompt';
 import {
+  OPEN_SONG_SPARES,
+  openSongClue,
   openSongEntityId,
   openSongGuidance,
+  openSongPin,
+  openSongSlotFames,
   pinsCoverBatch,
   usedSongLabels,
 } from '../domain/first-note-open-songs';
@@ -102,6 +106,7 @@ import {
   FIRST_NOTE_SONG_FAME_LABELS,
   decadeLabelAr,
   firstNoteSongsOf,
+  type FirstNoteSongFame,
   type FirstNoteSongScope,
 } from '../domain/first-note-songs';
 import { GenerationJobService } from './generation-job.service';
@@ -1129,6 +1134,33 @@ export const FIRST_NOTE_OPEN_CANDIDATE_SCHEMA: Record<string, unknown> =
       "The year the song was FIRST released by the singer who made it famous, never a reissue's year.";
     fields.songTitle.description =
       'The song title in Latin script (transliterated: "Al Amaken").';
+    // Spares: the same item with its fame, taken by a slot whose song is
+    // held back (`OPEN_SONG_SPARES`).
+    const item = schema.properties.candidates.items as unknown as {
+      required: string[];
+      properties: Record<string, unknown>;
+    };
+    (schema as unknown as { required: string[] }).required = [
+      'candidates',
+      'spares',
+    ];
+    (schema.properties as Record<string, unknown>).spares = {
+      type: 'array',
+      description:
+        'Spare songs under the same rules, by singers used nowhere else in the reply. A slot whose song cannot be used takes the first spare of its fame.',
+      items: {
+        ...item,
+        required: ['fame', ...item.required],
+        properties: {
+          fame: {
+            type: 'string',
+            enum: ['icon', 'known'],
+            description: 'ICON or KNOWN, as the slots define them.',
+          },
+          ...item.properties,
+        },
+      },
+    };
     return schema;
   })();
 export const FIRST_NOTE_TASK_GUIDANCE = [
@@ -1894,6 +1926,7 @@ export function composeGenerationPrompt(
                     options.openSongs.scope,
                     options.openSongs.usedEntityIds,
                   ),
+                  spares: OPEN_SONG_SPARES,
                 })
               : options?.songCatalog?.songs.length
                 ? [
@@ -2023,6 +2056,11 @@ export interface CandidateAuthoring {
    * The item is held back; the rest of the batch is not.
    */
   songCatalogMiss?: string;
+  /**
+   * من أول نغمة, model-named songs: this slot's own song was held back for
+   * this reason and a spare took its place.
+   */
+  spareFor?: string;
   /** For `colour-hue` Closest items: visible part whose hex hue is measured from the retrieved picture. */
   colourTargetPart?: string;
   /** Which Closest direction this item takes. Absent on pre-2g candidates. */
@@ -2124,6 +2162,8 @@ export interface OpenSongsBatch {
   scopeKey: string;
   scope: FirstNoteSongScope;
   usedEntityIds: readonly string[];
+  /** The fame each slot asks for; a spare of the same fame replaces it. */
+  slotFames?: readonly (FirstNoteSongFame | null)[];
 }
 interface ParsedCandidate {
   draft: Record<string, unknown>;
@@ -2491,6 +2531,9 @@ export class CandidateGeneratorService {
           scopeKey: input.context.scopeKey,
           scope: pinned,
           usedEntityIds: input.existingEntityIds ?? [],
+          slotFames: openSongSlotFames(
+            plannedSlots.slice(0, count).map((slot) => slot?.variantKey),
+          ),
         };
       } else if (!songCatalog) {
         throw new CandidateParseError(
@@ -2560,13 +2603,15 @@ export class CandidateGeneratorService {
     // failure of the two.
     const perCandidateTokens =
       spec?.outputTokensPerCandidate ?? this.outputTokensPerCandidate();
+    // Model-named songs come with spares, written in the same reply: their
+    // tokens are reserved and sent with the rest.
     const outputTokenBudget =
-      spec?.maxOutputTokens ??
-      generationMaxOutputTokens(
-        count,
-        perCandidateTokens,
-        resolveReasoningEffort(this.config),
-      );
+      (spec?.maxOutputTokens ??
+        generationMaxOutputTokens(
+          count,
+          perCandidateTokens,
+          resolveReasoningEffort(this.config),
+        )) + (openSongs ? OPEN_SONG_SPARES * perCandidateTokens : 0);
     const reservationId = `${input.jobId}:generation:${input.attempt}`;
     const providerName =
       spec?.provider ??
@@ -3398,6 +3443,8 @@ export class CandidateGeneratorService {
       songTitleAr?: unknown;
       artist?: unknown;
       artistAr?: unknown;
+      clueKind?: unknown;
+      contextualClue?: unknown;
     };
     const answers = (
       (parsed.draft.answerPayload as { acceptedAnswers?: string[] })
@@ -3434,10 +3481,27 @@ export class CandidateGeneratorService {
     const { minReleaseYear: _floor, ...audioIntent } = (authoring.audioIntent ??
       {}) as CandidateAudioIntent;
     void _floor;
+    // The model's year is a claim, not a source: it guards the ceiling above
+    // and is never shown as an era or kept as the original year.
+    const shown = openSongClue({
+      pin: openSongPin(open.scope, entityId),
+      asked: text(value.clueKind),
+      modelClue: withoutClueLabel(text(value.contextualClue)),
+      artistAr: artists[0] ?? '',
+    });
+    const mechanicPayload = (parsed.draft.mechanicPayload ?? {}) as Record<
+      string,
+      unknown
+    >;
     return {
       ...parsed,
       draft: {
         ...parsed.draft,
+        mechanicPayload: {
+          ...mechanicPayload,
+          contextualClue: { ar: shown.clue },
+          clueLabel: { ar: FIRST_NOTE_CLUE_LABELS[shown.kind] },
+        },
         metadata: { entityId },
       },
       authoring: {
@@ -3445,7 +3509,12 @@ export class CandidateGeneratorService {
         // The era is the Scope's ceiling, checked above: the recent-songs
         // floor of the other Music Scopes does not apply.
         releaseYearFloor: null,
-        ...(typeof year === 'number' ? { originalYear: year } : {}),
+        ...(shown.originalYear
+          ? {
+              originalYear: shown.originalYear.year,
+              originalYearSource: shown.originalYear.source,
+            }
+          : {}),
         openSong: true,
         ...(miss ? { songCatalogMiss: miss } : {}),
         ...(authoring.audioIntent
@@ -3461,6 +3530,72 @@ export class CandidateGeneratorService {
           : {}),
       },
     };
+  }
+  /**
+   * من أول نغمة, model-named songs: each slot is read, then a slot whose song
+   * is held back (already asked, a singer twice, after the era) or cannot be
+   * read takes the first valid spare of its fame. A slot no spare can fill
+   * keeps its held-back song, or fails the batch as before if it could not
+   * be read at all.
+   */
+  private withOpenSpares(
+    items: unknown[],
+    spares: unknown,
+    open: OpenSongsBatch,
+    picked: Set<string>,
+    isComposed: (ordinal: number) => boolean,
+    discarded: (item?: unknown, ordinal?: number) => ParsedCandidate,
+  ): ParsedCandidate[] {
+    const results: (ParsedCandidate | CandidateParseError)[] = items.map(
+      (item, ordinal) => {
+        if (isComposed(ordinal)) return discarded(item, ordinal);
+        try {
+          return this.parseFirstNoteOpen(item, open, picked);
+        } catch (error) {
+          if (error instanceof CandidateParseError) return error;
+          throw error;
+        }
+      },
+    );
+    const pool = (Array.isArray(spares) ? spares : []).slice(
+      0,
+      OPEN_SONG_SPARES,
+    );
+    const spent = new Set<number>();
+    results.forEach((result, ordinal) => {
+      const held =
+        result instanceof CandidateParseError
+          ? result.message
+          : result.authoring?.songCatalogMiss;
+      if (!held) return;
+      const fame = open.slotFames?.[ordinal] ?? null;
+      for (let index = 0; index < pool.length; index += 1) {
+        if (spent.has(index)) continue;
+        const spare = pool[index] as { fame?: unknown } | null;
+        if (fame && spare?.fame !== fame) continue;
+        spent.add(index);
+        let parsed: ParsedCandidate;
+        try {
+          parsed = this.parseFirstNoteOpen(spare, open, picked);
+        } catch (error) {
+          if (error instanceof CandidateParseError) continue;
+          throw error;
+        }
+        if (parsed.authoring?.songCatalogMiss) continue;
+        this.logger.log(
+          `FIRST_NOTE_OPEN_SPARE: slot ${ordinal} took a spare in place of ${held}`,
+        );
+        results[ordinal] = {
+          ...parsed,
+          authoring: { ...parsed.authoring, spareFor: held },
+        };
+        return;
+      }
+    });
+    return results.map((result) => {
+      if (result instanceof CandidateParseError) throw result;
+      return result;
+    });
   }
   /**
    * من أول نغمة: one song. The prompt is fixed — the player always names the
@@ -4616,6 +4751,20 @@ export class CandidateGeneratorService {
                       )
                     : this.parseFirstNote(item)
             : (item: unknown) => this.parseCombo(item);
+      if (
+        options?.mechanicKey === FIRST_NOTE_SLUG &&
+        options.openSongs &&
+        !options.songCatalog?.songs.length
+      ) {
+        return this.withOpenSpares(
+          orderedCandidates,
+          (payload as { spares?: unknown }).spares,
+          options.openSongs,
+          pickedSongIds,
+          (ordinal) => composedOrdinals?.has(ordinal) ?? false,
+          discarded,
+        );
+      }
       return orderedCandidates.map((item, ordinal) =>
         composedOrdinals?.has(ordinal) ? discarded(item, ordinal) : parseOne(item),
       );
