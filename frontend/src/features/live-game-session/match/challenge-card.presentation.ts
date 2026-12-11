@@ -94,6 +94,11 @@ export const CHALLENGE_CARD_CAPTIONS: Record<
     answer: "أول من يضغط يلمسها",
     win: "لقيتوها؟ النقطة لكم",
   },
+  "qassa-athar": {
+    play: "حيوان مخفي، وكل تخمين دليل",
+    answer: "اختاروا حيوان من جوالكم",
+    win: "عرفتوه بدري؟ نقاط أكثر",
+  },
 };
 
 export const CHALLENGE_CARD_COPY: Record<string, ChallengeCardCopy> = {
