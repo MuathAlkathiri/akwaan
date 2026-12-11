@@ -159,7 +159,8 @@ export function formatQassaAtharNumber(
   }
   if (unit !== 'kg') return plain(value);
   if (value < 1) return `${plain(value * 1000)} جرام`;
-  if (value >= 1000) return `${plain(value / 1000)} طن`;
+  // Tonnes keep two decimals: 1250 and 1300 kg are not both «1.3 طن».
+  if (value >= 1000) return `${String(Math.round(value / 10) / 100)} طن`;
   return `${plain(value)} كجم`;
 }
 
