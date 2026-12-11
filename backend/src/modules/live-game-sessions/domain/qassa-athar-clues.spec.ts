@@ -234,6 +234,8 @@ describe('قصّ الأثر numbers as the table writes them', () => {
     [999, '999 كجم'],
     [1000, '1 طن'],
     [5400, '5.4 طن'],
+    [1250, '1.25 طن'],
+    [190000, '190 طن'],
   ])('writes %p kg as «%s»', (value, label) => {
     expect(formatQassaAtharNumber(value, 'kg')).toBe(label);
   });
@@ -453,11 +455,11 @@ describe('قصّ الأثر list validation', () => {
   });
 
   it('refuses two different numbers that the table would print the same', () => {
-    // 5440 and 5400 kg are both «5.4 طن»: the arrow would contradict the cell.
+    // 5404 and 5400 kg are both «5.4 طن»: the arrow would contradict the cell.
     const heavy = withValues('a-camel', { weightKg: 5400 });
     const animals = heavy.animals.map((entry) =>
       entry.id === 'a-horse'
-        ? { ...entry, values: { ...entry.values, weightKg: 5440 } }
+        ? { ...entry, values: { ...entry.values, weightKg: 5404 } }
         : entry,
     );
     expect(paths({ ...heavy, animals })).toEqual(['animals.weightKg']);

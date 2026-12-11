@@ -38,6 +38,7 @@ import {
   ContentItemSchema,
 } from '../world-content/schemas/content-item.schema';
 import { MovingXoChallengeLauncher } from './application/moving-xo-challenge.launcher';
+import { QassaAtharChallengeLauncher } from './application/qassa-athar-challenge.launcher';
 import { MovingXoQuestionSourceProvider } from './application/moving-xo-question-source';
 import { ComboChallengeLauncher } from './application/combo-challenge.launcher';
 import {
@@ -166,6 +167,7 @@ import { MatchStatsReader } from './persistence/match-stats.reader';
     AnswerGuardCatalogReader,
     AnswerAliasCatalogReader,
     MovingXoChallengeLauncher,
+    QassaAtharChallengeLauncher,
     MovingXoQuestionSourceProvider,
     OneClueChallengeLauncher,
     OddPieceChallengeLauncher,
