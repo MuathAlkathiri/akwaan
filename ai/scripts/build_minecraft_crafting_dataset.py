@@ -219,6 +219,8 @@ def main() -> None:
 
     dataset = {
         "version": 1,
+        # Read by the engine's recipe compositor to pick how it draws.
+        "layout": "minecraft-crafting-grid",
         "game": "Minecraft Java Edition",
         "gameVersion": args.version,
         "retrieved": date.today().isoformat(),

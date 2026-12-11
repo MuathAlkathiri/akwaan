@@ -7,8 +7,6 @@ import {
   CRAFTING_PROMPT,
   craftingBrief,
   craftingClaim,
-  isCraftingGridSlot,
-  planCraftingItem,
   readCraftingDataset,
   settleCraftingAcceptedAnswers,
   type CraftingDataset,
@@ -16,10 +14,6 @@ import {
 } from '../domain/minecraft-crafting';
 import { ComposedVisualService } from './composed-visual.service';
 import { MinecraftCraftingComposer } from './minecraft-crafting-composer.service';
-
-export interface CraftingSlotLike {
-  familyKey?: string | null;
-}
 
 export interface CraftingBuiltCandidate {
   draft: Record<string, unknown>;
@@ -36,11 +30,15 @@ const ANSWER_CAP = 10;
  * Minecraft «طاولة التصنيع» (D-127): the engine picks the recipe and the
  * missing slot before the model is asked, the model words the question, and
  * the engine draws the grid — the FC card pattern (D-116).
+ *
+ * Which slots are Crafting grids, and the plan for each, is the recipe
+ * compositor's (`RecipeQuestionService`): the family declares its dataset
+ * in `recipeImage`, and the dataset's `layout` sends it here to be built.
  */
 @Injectable()
 export class MinecraftCraftingQuestionService {
-  private datasetCache?: CraftingDataset | null;
-  private iconCache?: Map<string, Buffer>;
+  private readonly datasets = new Map<string, CraftingDataset | null>();
+  private readonly iconSets = new Map<string, Map<string, Buffer>>();
 
   constructor(
     @Optional() private readonly composer?: MinecraftCraftingComposer,
@@ -48,65 +46,34 @@ export class MinecraftCraftingQuestionService {
     @Optional() private readonly config?: ConfigService,
   ) {}
 
-  dataset(): CraftingDataset | null {
-    if (this.datasetCache !== undefined) return this.datasetCache;
-    const file = join(this.authoringRoot(), CRAFTING_DATASET_PATH);
-    this.datasetCache = existsSync(file)
+  /**
+   * A Crafting dataset by its repo-relative path — the one a family names in
+   * its `recipeImage` (recipe compositor); Minecraft's by default.
+   */
+  dataset(path: string = CRAFTING_DATASET_PATH): CraftingDataset | null {
+    if (this.datasets.has(path)) return this.datasets.get(path)!;
+    const file = join(this.authoringRoot(), path);
+    const dataset = existsSync(file)
       ? readCraftingDataset(JSON.parse(readFileSync(file, 'utf8')) as unknown)
       : null;
-    return this.datasetCache;
+    this.datasets.set(path, dataset);
+    return dataset;
   }
 
-  icons(): Map<string, Buffer> {
-    if (this.iconCache) return this.iconCache;
-    const dataset = this.dataset();
-    const folder = dirname(join(this.authoringRoot(), CRAFTING_DATASET_PATH));
+  icons(path: string = CRAFTING_DATASET_PATH): Map<string, Buffer> {
+    const cached = this.iconSets.get(path);
+    if (cached) return cached;
+    const folder = dirname(join(this.authoringRoot(), path));
     const icons = new Map<string, Buffer>();
-    for (const [item, meta] of Object.entries(dataset?.items ?? {})) {
+    for (const [item, meta] of Object.entries(
+      this.dataset(path)?.items ?? {},
+    )) {
       if (!meta.icon) continue;
       const file = join(folder, meta.icon);
       if (existsSync(file)) icons.set(item, readFileSync(file));
     }
-    this.iconCache = icons;
+    this.iconSets.set(path, icons);
     return icons;
-  }
-
-  /**
-   * One plan per crafting slot, seeded by the job. A slot with no recipe
-   * left is reported and the caller refuses the batch before any spend.
-   */
-  planBatch(input: {
-    jobId: string;
-    scopeKey: string;
-    slots: ReadonlyArray<CraftingSlotLike | undefined>;
-    usedEntityIds?: readonly string[];
-  }): { plans: Map<number, CraftingItemPlan>; unplanned: number[] } {
-    const plans = new Map<number, CraftingItemPlan>();
-    const unplanned: number[] = [];
-    const ordinals = input.slots
-      .map((slot, ordinal) =>
-        isCraftingGridSlot(input.scopeKey, slot?.familyKey) ? ordinal : -1,
-      )
-      .filter((ordinal) => ordinal >= 0);
-    if (!ordinals.length) return { plans, unplanned };
-    const dataset = this.dataset();
-    const takenRecipes = new Set<string>();
-    const takenAnswers = new Set<string>();
-    const used = new Set(input.usedEntityIds ?? []);
-    for (const ordinal of ordinals) {
-      const plan = dataset
-        ? planCraftingItem({
-            dataset,
-            seed: `${input.jobId}:${ordinal}`,
-            takenRecipes,
-            takenAnswers,
-            used,
-          })
-        : null;
-      if (plan) plans.set(ordinal, plan);
-      else unplanned.push(ordinal);
-    }
-    return { plans, unplanned };
   }
 
   brief(plan: CraftingItemPlan): string {
@@ -119,10 +86,14 @@ export class MinecraftCraftingQuestionService {
     raw: unknown;
     seed: string;
     target: { mechanicKey: string; scopeKey: string };
+    /** The dataset the plan came from; Minecraft's by default. */
+    dataset?: string;
   }): Promise<CraftingBuiltCandidate> {
     const { plan } = input;
     const raw = (input.raw ?? {}) as Record<string, unknown>;
-    const otherNames = Object.values(this.dataset()?.items ?? {}).map(
+    const otherNames = Object.values(
+      this.dataset(input.dataset)?.items ?? {},
+    ).map(
       (item) => item.name,
     );
     const acceptedAnswers = settleCraftingAcceptedAnswers(
@@ -139,7 +110,7 @@ export class MinecraftCraftingQuestionService {
         entityId: plan.entityId,
       },
     };
-    const picture = await this.picture(plan, input.target);
+    const picture = await this.picture(plan, input.target, input.dataset);
     if (picture.media) draft.media = picture.media;
     const authoring: Record<string, unknown> = {
       concept:
@@ -187,11 +158,12 @@ export class MinecraftCraftingQuestionService {
   async picture(
     plan: CraftingItemPlan,
     target: { mechanicKey: string; scopeKey: string },
+    dataset?: string,
   ): Promise<Awaited<ReturnType<ComposedVisualService['storePicture']>>> {
     if (!this.composer || !this.composed)
       return { failureReason: 'CRAFTING_COMPOSER_NOT_CONFIGURED' };
     try {
-      const png = await this.composer.compose(plan, this.icons());
+      const png = await this.composer.compose(plan, this.icons(dataset));
       return await this.composed.storePicture(
         png,
         `شبكة Crafting لـ${plan.resultName} وفيها خانة ناقصة`,

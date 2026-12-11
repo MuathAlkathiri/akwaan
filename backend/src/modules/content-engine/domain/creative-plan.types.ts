@@ -3,6 +3,7 @@ import {
   ClosestSliderMode,
   FamilyEvidenceType,
   FamilyImageAcquisition,
+  FamilyRecipeImage,
   MechanicFitRating,
 } from './canonical-family.types';
 import { ScopeHistoricalCoverageReport } from './historical-coverage.types';
@@ -35,6 +36,12 @@ export interface GenerationSlot {
   /** Image acquisition selected by the family or template. */
   imageAcquisition?: FamilyImageAcquisition;
   imagePartCount?: number;
+  /**
+   * The template's picture is a recipe the engine draws from a Scope dataset
+   * (recipe compositor): the engine picks the recipe and the hidden spot
+   * before the model is asked.
+   */
+  recipeImage?: FamilyRecipeImage;
   /** Closest interaction chosen for this template, independent of evidence. */
   closestSliderMode?: ClosestSliderMode;
   /** Strategic generation mode. */

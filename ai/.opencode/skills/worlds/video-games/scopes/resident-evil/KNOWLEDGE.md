@@ -95,12 +95,22 @@ Capcom's pioneering survival horror franchise. Focuses on iconic bio-weapons, me
         {
           "key": "ingredients",
           "name": "الناتج من المكونات",
-          "brief": "صور المكونات؛ ما الناتج من دمجها في الجزء المحدد؟"
+          "brief": "المحرك يرسم وصفة دمج حقيقية من الجزء المكتوب على الصورة (المكوّنات ظاهرة والناتج مخفي)؛ اللاعب يكتب اسم الناتج بالإنجليزي كما تكتبه اللعبة.",
+          "prompt": "وش يطلع لك لو دمجتهم؟",
+          "recipeImage": {
+            "dataset": "content-sources/video-games/resident-evil/recipes.json",
+            "hidden": "result"
+          }
         },
         {
           "key": "missing-ingredient",
           "name": "المكون الناقص",
-          "brief": "الناتج ظاهر ومكوّن واحد مخفي؛ تحديد المكوّن الناقص"
+          "brief": "المحرك يرسم وصفة دمج حقيقية من الجزء المكتوب على الصورة (الناتج ظاهر ومكوّن واحد مخفي، ولا يناسب الخانة إلا عنصر واحد)؛ اللاعب يكتب اسم المكوّن الناقص بالإنجليزي كما تكتبه اللعبة.",
+          "prompt": "كمّل الوصفة: وش الشي الناقص؟",
+          "recipeImage": {
+            "dataset": "content-sources/video-games/resident-evil/recipes.json",
+            "hidden": "input"
+          }
         },
         {
           "key": "resource-amount",

@@ -1153,3 +1153,96 @@ describe('a template held to its share of the batch (batchShare)', () => {
     expect([...keys].sort()).toEqual(['a', 'b', 'c']);
   });
 });
+
+describe('CreativeSlotAllocator · recipe templates', () => {
+  it('carries a template’s recipeImage onto its slots, and nothing onto others', () => {
+    const recipeImage = {
+      dataset: 'content-sources/video-games/resident-evil/recipes.json',
+      hidden: 'input' as const,
+    };
+    const catalog: CanonicalFamilyCatalog = {
+      version: 1,
+      worldKey: 'video-games',
+      scopeKey: 'resident-evil',
+      digest: 'd',
+      structuredSources: ['k.md'],
+      families: [
+        {
+          familyKey: 'survival-recipes',
+          name: 'وصفات النجاة',
+          description: 'd',
+          scopeKey: 'resident-evil',
+          worldKey: 'video-games',
+          modality: 'image',
+          evidenceType: 'image',
+          source: 'k.md',
+          mechanicFit: { marhala: 'EXCELLENT' },
+          variants: [
+            { key: 'missing-ingredient', name: 'ن', brief: 'b', recipeImage },
+            { key: 'other', name: 'م', brief: 'b' },
+          ],
+        },
+      ],
+    };
+    const result = allocateCreativeSlots({
+      worldKey: 'video-games',
+      scopeKey: 'resident-evil',
+      mechanicKey: 'marhala',
+      count: 6,
+      difficultyQuotas: { medium: 6, easy: 0, hard: 0 },
+      catalog,
+      seed: 'recipe-seed',
+    });
+    expect(result.slots.length).toBe(6);
+    for (const slot of result.slots) {
+      if (slot.variantKey === 'missing-ingredient')
+        expect(slot.recipeImage).toEqual(recipeImage);
+      else expect(slot.recipeImage).toBeUndefined();
+    }
+    expect(
+      result.slots.some((slot) => slot.variantKey === 'missing-ingredient'),
+    ).toBe(true);
+  });
+});
+
+describe('CreativeSlotAllocator · a family-wide recipe', () => {
+  it('carries the family’s recipeImage onto every slot of it (Minecraft’s grid)', () => {
+    const recipeImage = {
+      dataset: 'content-sources/video-games/minecraft/crafting-recipes.json',
+      hidden: 'input' as const,
+    };
+    const catalog: CanonicalFamilyCatalog = {
+      version: 1,
+      worldKey: 'video-games',
+      scopeKey: 'minecraft',
+      digest: 'd',
+      structuredSources: ['k.md'],
+      families: [
+        {
+          familyKey: 'crafting-grid',
+          name: 'طاولة التصنيع',
+          description: 'd',
+          scopeKey: 'minecraft',
+          worldKey: 'video-games',
+          modality: 'image',
+          evidenceType: 'image',
+          source: 'k.md',
+          mechanicFit: { bomb: 'EXCELLENT' },
+          recipeImage,
+        },
+      ],
+    };
+    const result = allocateCreativeSlots({
+      worldKey: 'video-games',
+      scopeKey: 'minecraft',
+      mechanicKey: 'bomb',
+      count: 3,
+      difficultyQuotas: { medium: 3, easy: 0, hard: 0 },
+      catalog,
+      seed: 'family-recipe',
+    });
+    expect(result.slots.length).toBe(3);
+    for (const slot of result.slots)
+      expect(slot.recipeImage).toEqual(recipeImage);
+  });
+});

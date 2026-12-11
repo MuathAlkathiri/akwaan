@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "scopeKey": "resident-evil",
+  "game": "Resident Evil 2 (2019)",
+  "title": "Resident Evil 2 · 2019",
+  "layout": "combine-row",
+  "retrieved": "2026-12-11",
+  "sources": [
+    {
+      "name": "Evil Resource — Resident Evil 2 Remake items and weaponry",
+      "url": "https://www.evilresource.com/resident-evil-2-remake/items"
+    },
+    {
+      "name": "Resident Evil Wiki — file «Uses of Gunpowder» (RE2 remake)",
+      "url": "https://residentevil.fandom.com/wiki/Uses_of_Gunpowder"
+    }
+  ],
+  "items": {
+    "gunpowder": {
+      "name": "Gunpowder",
+      "page": "https://www.evilresource.com/resident-evil-2-remake/weaponry/gunpowder",
+      "icon": "recipe-icons/gunpowder.png",
+      "iconSource": "https://www.evilresource.com/images/data/full/re2remake/gunpowder.png",
+      "iconRights": "unknown (Capcom game art, via Evil Resource)"
+    },
+    "gunpowder-large": {
+      "name": "Gunpowder (Large)",
+      "page": "https://www.evilresource.com/resident-evil-2-remake/weaponry/gunpowder-large",
+      "icon": "recipe-icons/gunpowder-large.png",
+      "iconSource": "https://www.evilresource.com/images/data/full/re2remake/gunpowder-large.png",
+      "iconRights": "unknown (Capcom game art, via Evil Resource)"
+    },
+    "high-grade-gunpowder-yellow": {
+      "name": "High-Grade Gunpowder (Yellow)",
+      "page": "https://www.evilresource.com/resident-evil-2-remake/weaponry/high-grade-gunpowder-yellow",
+      "aliases": [
+        "High-Grade Gunpowder",
+        "Yellow Gunpowder"
+      ],
+      "icon": "recipe-icons/high-grade-gunpowder-yellow.png",
+      "iconSource": "https://www.evilresource.com/images/data/full/re2remake/high-grade-gunpowder-yellow.png",
+      "iconRights": "unknown (Capcom game art, via Evil Resource)"
+    },
+    "high-grade-gunpowder-white": {
+      "name": "High-Grade Gunpowder (White)",
+      "page": "https://www.evilresource.com/resident-evil-2-remake/weaponry/high-grade-gunpowder-white",
+      "aliases": [
+        "High-Grade Gunpowder",
+        "White Gunpowder"
+      ],
+      "icon": "recipe-icons/high-grade-gunpowder-white.png",
+      "iconSource": "https://www.evilresource.com/images/data/full/re2remake/high-grade-gunpowder-white.png",
+      "iconRights": "unknown (Capcom game art, via Evil Resource)"
+    },
+    "handgun-ammo": {
+      "name": "Handgun Ammo",
+      "page": "https://www.evilresource.com/resident-evil-2-remake/weaponry/handgun-ammo",
+      "icon": "recipe-icons/handgun-ammo.png",
+      "iconSource": "https://www.evilresource.com/images/data/full/re2remake/handgun-ammo.png",
+      "iconRights": "unknown (Capcom game art, via Evil Resource)"
+    },
+    "shotgun-shells": {
+      "name": "Shotgun Shells",
+      "page": "https://www.evilresource.com/resident-evil-2-remake/weaponry/shotgun-shells",
+      "icon": "recipe-icons/shotgun-shells.png",
+      "iconSource": "https://www.evilresource.com/images/data/full/re2remake/shotgun-shells.png",
+      "iconRights": "unknown (Capcom game art, via Evil Resource)"
+    },
+    "mag-ammo": {
+      "name": "MAG Ammo",
+      "page": "https://www.evilresource.com/resident-evil-2-remake/weaponry/mag-ammo",
+      "aliases": [
+        "Magnum Ammo"
+      ],
+      "icon": "recipe-icons/mag-ammo.png",
+      "iconSource": "https://www.evilresource.com/images/data/full/re2remake/mag-ammo.png",
+      "iconRights": "unknown (Capcom game art, via Evil Resource)"
+    },
+    "acid-rounds": {
+      "name": "Acid Rounds",
+      "page": "https://www.evilresource.com/resident-evil-2-remake/weaponry/acid-rounds",
+      "icon": "recipe-icons/acid-rounds.png",
+      "iconSource": "https://www.evilresource.com/images/data/full/re2remake/acid-rounds.png",
+      "iconRights": "unknown (Capcom game art, via Evil Resource)"
+    },
+    "submachine-gun-ammo": {
+      "name": "Submachine Gun Ammo",
+      "page": "https://www.evilresource.com/resident-evil-2-remake/weaponry/submachine-gun-ammo",
+      "aliases": [
+        "SMG Ammo"
+      ],
+      "icon": "recipe-icons/submachine-gun-ammo.png",
+      "iconSource": "https://www.evilresource.com/images/data/full/re2remake/submachine-gun-ammo.png",
+      "iconRights": "unknown (Capcom game art, via Evil Resource)"
+    },
+    "battery": {
+      "name": "Battery",
+      "page": "https://www.evilresource.com/resident-evil-2-remake/items/battery",
+      "icon": "recipe-icons/battery.png",
+      "iconSource": "https://www.evilresource.com/images/data/full/re2remake/battery.png",
+      "iconRights": "unknown (Capcom game art, via Evil Resource)"
+    },
+    "electronic-gadget": {
+      "name": "Electronic Gadget",
+      "page": "https://www.evilresource.com/resident-evil-2-remake/items/electronic-gadget",
+      "icon": "recipe-icons/electronic-gadget.png",
+      "iconSource": "https://www.evilresource.com/images/data/full/re2remake/electronic-gadget.png",
+      "iconRights": "unknown (Capcom game art, via Evil Resource)"
+    },
+    "detonator": {
+      "name": "Detonator",
+      "page": "https://www.evilresource.com/resident-evil-2-remake/items/detonator",
+      "icon": "recipe-icons/detonator.png",
+      "iconSource": "https://www.evilresource.com/images/data/full/re2remake/detonator.png",
+      "iconRights": "unknown (Capcom game art, via Evil Resource)"
+    }
+  },
+  "recipes": [
+    {
+      "id": "handgun-ammo-1",
+      "inputs": [
+        "gunpowder",
+        "gunpowder"
+      ],
+      "result": "handgun-ammo",
+      "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/gunpowder"
+    },
+    {
+      "id": "handgun-ammo-2",
+      "inputs": [
+        "gunpowder",
+        "gunpowder-large"
+      ],
+      "result": "handgun-ammo",
+      "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/gunpowder-large"
+    },
+    {
+      "id": "handgun-ammo-3",
+      "inputs": [
+        "gunpowder-large",
+        "gunpowder-large"
+      ],
+      "result": "handgun-ammo",
+      "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/gunpowder-large"
+    },
+    {
+      "id": "shotgun-shells-1",
+      "inputs": [
+        "gunpowder",
+        "high-grade-gunpowder-yellow"
+      ],
+      "result": "shotgun-shells",
+      "only": "Leon",
+      "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/high-grade-gunpowder-yellow"
+    },
+    {
+      "id": "shotgun-shells-2",
+      "inputs": [
+        "gunpowder-large",
+        "high-grade-gunpowder-yellow"
+      ],
+      "result": "shotgun-shells",
+      "only": "Leon",
+      "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/high-grade-gunpowder-yellow"
+    },
+    {
+      "id": "mag-ammo-1",
+      "inputs": [
+        "high-grade-gunpowder-yellow",
+        "high-grade-gunpowder-yellow"
+      ],
+      "result": "mag-ammo",
+      "only": "Leon",
+      "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/high-grade-gunpowder-yellow"
+    },
+    {
+      "id": "acid-rounds-1",
+      "inputs": [
+        "gunpowder",
+        "high-grade-gunpowder-white"
+      ],
+      "result": "acid-rounds",
+      "only": "Claire",
+      "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/high-grade-gunpowder-white"
+    },
+    {
+      "id": "acid-rounds-2",
+      "inputs": [
+        "gunpowder-large",
+        "high-grade-gunpowder-white"
+      ],
+      "result": "acid-rounds",
+      "only": "Claire",
+      "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/high-grade-gunpowder-white"
+    },
+    {
+      "id": "submachine-gun-ammo-1",
+      "inputs": [
+        "high-grade-gunpowder-white",
+        "high-grade-gunpowder-white"
+      ],
+      "result": "submachine-gun-ammo",
+      "only": "Claire",
+      "source": "https://www.evilresource.com/resident-evil-2-remake/weaponry/high-grade-gunpowder-white"
+    },
+    {
+      "id": "detonator-1",
+      "inputs": [
+        "battery",
+        "electronic-gadget"
+      ],
+      "result": "detonator",
+      "notFor": [
+        "marhala"
+      ],
+      "source": "https://www.evilresource.com/resident-evil-2-remake/items/detonator"
+    }
+  ]
+}

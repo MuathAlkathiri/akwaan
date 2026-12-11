@@ -39,6 +39,11 @@ export interface CanonicalFamily {
   /** Fixed number of authentic source pictures flattened into one reviewed gameplay image. */
   imagePartCount?: number;
   /**
+   * The family's picture is a recipe the engine draws from a Scope dataset
+   * (recipe compositor); a template's own `recipeImage` wins over it.
+   */
+  recipeImage?: FamilyRecipeImage;
+  /**
    * How this picture family shows its subject (`close-up`, `full-photo`), for
    * a Scope whose owner ruled that two presentations of one subject are two
    * questions (animals/wild, owner 2026-12-11).
@@ -122,6 +127,30 @@ export interface CanonicalFamily {
   source: string;
 }
 
+/**
+ * A template whose picture is a recipe the engine draws (recipe compositor):
+ * the Scope's dataset (repo-relative, under `content-sources/`) and the spot
+ * the player names. The dataset says which game and which layout.
+ */
+export interface FamilyRecipeImage {
+  dataset: string;
+  hidden: 'input' | 'result';
+}
+
+const RECIPE_DATASET_PATH = /^content-sources\/[a-z0-9][a-z0-9/-]*\.json$/;
+
+/** A `recipeImage` as the catalogue may write it, or null when it is not one. */
+export function parseRecipeImage(raw: unknown): FamilyRecipeImage | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const { dataset, hidden, ...rest } = raw as Record<string, unknown>;
+  if (Object.keys(rest).length) return null;
+  if (typeof dataset !== 'string' || !RECIPE_DATASET_PATH.test(dataset))
+    return null;
+  if (dataset.includes('..')) return null;
+  if (hidden !== 'input' && hidden !== 'result') return null;
+  return { dataset, hidden };
+}
+
 export interface FamilyVariant {
   /** Stable kebab-case identifier, unique inside its family. */
   key: string;
@@ -147,6 +176,11 @@ export interface FamilyVariant {
   imageAcquisition?: FamilyImageAcquisition;
   /** Overrides the family's fixed source-picture count. */
   imagePartCount?: number;
+  /**
+   * The picture is a recipe drawn by the engine from a Scope dataset, not a
+   * found photo. Only on an image template.
+   */
+  recipeImage?: FamilyRecipeImage;
   /** Closest presentation requested by this template; independent of evidence. */
   closestSliderMode?: ClosestSliderMode;
   /**
