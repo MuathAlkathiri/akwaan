@@ -1056,3 +1056,31 @@ describe('a Scope that pictures a game', () => {
     }
   });
 });
+
+describe('the Animals Signature column', () => {
+  /**
+   * «خمّن المخفي» (`qassa-athar`, D-136) draws no family, but a Scope table
+   * may rate it. Each of its headers lands on the key, so the parity check
+   * compares that column instead of dropping it.
+   */
+  it.each([
+    'خمّن المخفي',
+    'خمن المخفي',
+    'قصّ الأثر',
+    'قص الأثر',
+    '`qassa-athar`',
+    'Qassa Athar',
+  ])('reads the %s column as qassa-athar', (header) => {
+    const text = [
+      `| Family | ${header} | القنبلة |`,
+      '|---|---|---|',
+      '| animal-close-up | DO_NOT_FORCE | EXCELLENT |',
+      '',
+    ].join('\n');
+    const [family] = extractFamilyTables(text, 'KNOWLEDGE.md');
+    expect(family.mechanicFit).toEqual({
+      'qassa-athar': 'DO_NOT_FORCE',
+      bomb: 'EXCELLENT',
+    });
+  });
+});

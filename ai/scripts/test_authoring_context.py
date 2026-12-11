@@ -30,8 +30,9 @@ class TestAuthoringContext(unittest.TestCase):
         worlds = self.manifest["worlds"]
         scopes = self.manifest["scopes"]
         
-        self.assertEqual(len(worlds), 14, "Should have exactly 14 worlds")
-        self.assertEqual(len(scopes), 86, "Should have exactly 86 scopes")
+        # 15 Worlds and 87 Scopes with Animals and savanna (owner, 2026-12-11).
+        self.assertEqual(len(worlds), 15, "Should have exactly 15 worlds")
+        self.assertEqual(len(scopes), 87, "Should have exactly 87 scopes")
         
         total_scopes = 0
         for w, wdata in worlds.items():
@@ -39,7 +40,7 @@ class TestAuthoringContext(unittest.TestCase):
             for s in wdata["scopes"]:
                 self.assertIn(f"{w}/{s}", scopes)
         
-        self.assertEqual(total_scopes, 86, "Sum of per-world scopes must equal 86")
+        self.assertEqual(total_scopes, 87, "Sum of per-world scopes must equal 87")
         
         for s_slug, s_data in scopes.items():
             self.assertTrue(os.path.exists(s_data["scopePath"]))
@@ -107,6 +108,13 @@ class TestAuthoringContext(unittest.TestCase):
         for food_scope in self.manifest["worlds"]["food"]["scopes"]:
             self.assertEqual(run_resolver("la-tahriqha", "food", food_scope).returncode, 0)
         self.assertNotEqual(run_resolver("la-tahriqha", "cars", "german-cars").returncode, 0)
+
+        # Animals / savanna (owner, 2026-12-11): the Shared Core resolves. Its
+        # Signature «خمّن المخفي» plays from code and draws no family, so it is
+        # not an authoring mechanic and the resolver refuses it.
+        for mechanic in ("bomb", "read-your-opponent", "closest"):
+            self.assertEqual(run_resolver(mechanic, "animals", "savanna").returncode, 0)
+        self.assertNotEqual(run_resolver("qassa-athar", "animals", "savanna").returncode, 0)
 
     def test_moving_xo_and_rakkibha_discovery_are_independent(self):
         mechs = self.manifest["mechanics"]

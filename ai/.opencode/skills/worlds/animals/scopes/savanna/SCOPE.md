@@ -2,7 +2,7 @@
 
 Approved at Gate 1 (owner, 2026-12-11). Families and worked examples from the
 Families role, `docs/content/scopes/animals/savanna/ANGLES.md` (version 2);
-data state from `docs/content/scopes/animals/savanna/DATA.md` (version 2);
+data state from `docs/content/scopes/animals/savanna/DATA.md` (version 3);
 family catalog and fact bank in `KNOWLEDGE.md`.
 
 - `scopeId`: `animals.savanna`

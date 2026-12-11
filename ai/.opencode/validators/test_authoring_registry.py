@@ -29,12 +29,14 @@ class CanonicalAuthoringRegistryTests(unittest.TestCase):
         # Football Scopes); 73 with Football's next two; 75 when Cars moved
         # from four Scopes to the six approved 2026-11-20; 79 with Music's four
         # expansion Scopes; 14 Worlds and 85 Scopes with Food and its six
-        # (owner, 2026-12-10). Matches test_authoring_context.
-        self.assertEqual(len(self.manifest["worlds"]), 14)
-        self.assertEqual(len(self.manifest["scopes"]), 85)
+        # (owner, 2026-12-10); 86 with Music's زمن الطيبين; 15 Worlds and 87
+        # Scopes with Animals and savanna (owner, 2026-12-11). Matches
+        # test_authoring_context.
+        self.assertEqual(len(self.manifest["worlds"]), 15)
+        self.assertEqual(len(self.manifest["scopes"]), 87)
         self.assertEqual(
             sum(len(world["scopes"]) for world in self.manifest["worlds"].values()),
-            85,
+            87,
         )
         for combo, scope in self.manifest["scopes"].items():
             world, slug = combo.split("/", 1)
