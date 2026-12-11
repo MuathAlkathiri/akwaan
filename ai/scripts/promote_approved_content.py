@@ -289,6 +289,26 @@ MILESTONES: dict[str, Milestone] = {
         world_slug="celebrities",
         external_source=True,
     ),
+    # عالم الأفلام, owner-approved 2026-12-11: the whole beta World in one pack.
+    # 4 Scopes × 9 items for each of the four board mechanics (القطها Signature,
+    # اقرأ خصمك, مين أقرب, القنبلة). Unlike every milestone above it carries more
+    # than one mechanic, so each pack item names its own with `mechanicSlug`.
+    "movies-world-2026-12-11": Milestone(
+        key="movies-world-2026-12-11",
+        label="Movies World beta (4 Scopes × 9 × القطها / RYO / Closest / Bomb)",
+        scope_slugs=("superheroes", "fantasy", "disney-pixar", "movies-mix"),
+        source_prefix="movies-world-2026-12-11",
+        expected_by_mechanic={
+            "laqatha": 36,
+            "read-your-opponent": 36,
+            "closest": 36,
+            "bomb": 36,
+        },
+        expected_items=144,
+        world_slug="movies",
+        external_source=True,
+        per_scope_items=36,
+    ),
 }
 
 
@@ -744,7 +764,13 @@ ASSET_REDUNDANT_FIELDS = ("type",)
 #: The slider modes a *new* مين أقرب item may be authored with. `legacy` — an
 #: item with no slider at all — is a runtime backward-compatibility allowance for
 #: content authored before the contract, never something promotion may create.
-CLOSEST_SLIDER_MODES = ("numeric-range", "between-anchors")
+CLOSEST_SLIDER_MODES = ("numeric-range", "between-anchors", "colour-hue", "voice-mimic")
+#: Fixed ranges the runtime owns for the two non-numeric modes
+#: (`content-item-compatibility.policy.ts`): the colour wheel, and a 0–100 similarity score.
+CLOSEST_FIXED_RANGES = {"colour-hue": (0, 360), "voice-mimic": (0, 100)}
+CLOSEST_VOICE_CLIP_KINDS = ("speech", "sound-effect")
+#: Optional voice-mimic keys carried through exactly as authored.
+CLOSEST_VOICE_KEYS = ("maxRecordSeconds", "clipSeconds", "characterOrSource", "referenceTranscript")
 CLOSEST_DISPLAY_FORMATS = ("number", "calendar-year")
 
 
@@ -806,6 +832,18 @@ def closest_slider(question: dict, milestone_key: str, qid: str) -> dict:
         slider["unit"] = raw["unit"]
     if display is not None:
         slider["displayFormat"] = display
+    if mode in CLOSEST_FIXED_RANGES and (raw["min"], raw["max"]) != CLOSEST_FIXED_RANGES[mode]:
+        low_high = CLOSEST_FIXED_RANGES[mode]
+        refuse(f"a {mode} slider spans exactly {low_high[0]}–{low_high[1]}")
+    if mode == "colour-hue" and raw.get("revealSeconds") is not None:
+        slider["revealSeconds"] = raw["revealSeconds"]
+    if mode == "voice-mimic":
+        if raw.get("clipKind") not in CLOSEST_VOICE_CLIP_KINDS:
+            refuse(f"a voice-mimic slider needs clipKind in {list(CLOSEST_VOICE_CLIP_KINDS)}")
+        slider["clipKind"] = raw["clipKind"]
+        for key in CLOSEST_VOICE_KEYS:
+            if raw.get(key) is not None:
+                slider[key] = raw[key]
     if mode == "between-anchors":
         # Dropping an anchor would leave an unreadable scale — the same class of
         # silent loss this function exists to prevent.
@@ -815,6 +853,43 @@ def closest_slider(question: dict, milestone_key: str, qid: str) -> dict:
                 refuse(f"a between-anchors slider needs a non-empty {key}")
             slider[key] = text
     return slider
+
+
+LAQATHA_VALUES = (5, 4, 3, 2, 1)
+
+
+def laqatha_payload(question: dict, milestone_key: str, qid: str) -> dict:
+    """The القطها clue ladder, projected to the runtime contract (§16.5).
+
+    Fails closed: exactly five clues, ordered 1..5, worth 5..1, each with Arabic
+    text or a media reference. Anything else is refused here rather than created
+    and then blocked by the compatibility policy on the far side.
+    """
+    raw = question.get("mechanicPayload") or {}
+
+    def refuse(detail: str) -> None:
+        raise PromotionError(f"{milestone_key}: {qid} cannot be promoted as القطها — {detail}.")
+
+    if raw.get("variant") != "laqatha":
+        refuse("mechanicPayload.variant must be 'laqatha'")
+    clues = raw.get("clues")
+    if not isinstance(clues, list) or len(clues) != len(LAQATHA_VALUES):
+        refuse("exactly five clues are required")
+    projected = []
+    for index, clue in enumerate(clues):
+        if clue.get("order") != index + 1 or clue.get("value") != LAQATHA_VALUES[index]:
+            refuse(f"clue {index + 1} must have order {index + 1} and value {LAQATHA_VALUES[index]}")
+        text = ((clue.get("text") or {}).get("ar") or "").strip()
+        media = clue.get("media")
+        if not text and not media:
+            refuse(f"clue {index + 1} has neither Arabic text nor media")
+        out = {"order": clue["order"], "value": clue["value"]}
+        if text:
+            out["text"] = {"ar": text}
+        if media:
+            out["media"] = media
+        projected.append(out)
+    return {"variant": "laqatha", "clues": projected}
 
 
 def canonical_media(media: dict | None) -> tuple[dict | None, str | None]:
@@ -988,7 +1063,10 @@ def build_manifest_from_file(
     with open(path, encoding="utf-8") as handle:
         data = json.load(handle)
 
-    mechanic = next(iter(milestone.expected_by_mechanic))  # the milestone's single mechanic
+    # A single-mechanic milestone applies its one mechanic to every item. A
+    # milestone declaring several (a whole World) needs each item to name its own,
+    # and a name it did not declare is refused rather than guessed.
+    declared = list(milestone.expected_by_mechanic)
     items: list[ManifestItem] = []
     # A final pack records replaced items beside their replacements. Everything
     # below builds a *promotable* payload, so it may only ever see the forward
@@ -996,6 +1074,11 @@ def build_manifest_from_file(
     for question in select_forward_items(data, source=milestone.source_file):
         qid = str(question.get("id") or "")
         marker = f"{milestone.source_prefix}:{qid}"
+        mechanic = question.get("mechanicSlug") or (declared[0] if len(declared) == 1 else None)
+        if mechanic not in declared:
+            raise PromotionError(
+                f"{milestone.key}: {qid} names mechanic {mechanic!r}; the milestone declares {declared}"
+            )
 
         # Answer payload: prefer the pre-built `answerPayload` when the source
         # carries it (bomb-style). Fall back to the marhala convention
@@ -1075,6 +1158,8 @@ def build_manifest_from_file(
             # lives in the runtime policy and is untouched here. Promotion only
             # ever creates new items, so it fails closed instead.
             mechanic_payload = {"closestSlider": closest_slider(question, milestone.key, qid)}
+        elif mechanic == "laqatha":
+            mechanic_payload = laqatha_payload(question, milestone.key, qid)
 
         # Media: read from the source when present and non-trivial. A `type: "none"`
         # entry means the item is text-only, which is valid for multimodal Bomb.
@@ -1099,7 +1184,15 @@ def build_manifest_from_file(
             # A pre-lifecycle pack (no `status` on any item) keeps the historical
             # default so the already-promoted milestones stay reproducible.
             "status": question.get("status") or "ready",
-            "metadata": {"source": marker, "notes": None, "tags": None},
+            # Notes and the family key travel when the pack states them, so
+            # family-aware selection reads the same item on every runtime.
+            "metadata": {
+                "source": marker,
+                "notes": (question.get("metadata") or {}).get("notes"),
+                "tags": None,
+                **({"familyKey": question["metadata"]["familyKey"]}
+                   if (question.get("metadata") or {}).get("familyKey") else {}),
+            },
         }
         items.append(
             ManifestItem(
@@ -1233,6 +1326,9 @@ def validate_item(item: ManifestItem, target_index: RuntimeIndex) -> str | None:
     # Bomb items may be text-only (multimodal bomb is deployed — BombItemText,
     # BombItemImage, BombItemAudio). Media is validated when present but is not
     # required for every item.
+    if "laqatha" in item.mechanic_slugs and (payload.get("variant") != "laqatha"
+                                            or len(payload.get("clues") or []) != 5):
+        return "القطها item without its five-clue ladder"
     if "marhala" in item.mechanic_slugs and payload.get("marhalaDifficulty") not in (
         "easy", "medium", "hard"
     ):
