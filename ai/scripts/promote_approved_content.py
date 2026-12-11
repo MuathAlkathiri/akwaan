@@ -634,6 +634,7 @@ CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
     "sheilat": ("sheilat", "شيلات", "الشيلات"),
     "maghreb-music": ("maghreb-music", "أغاني مغاربية", "اغاني مغاربية"),
     "zaman-al-tayyibin": ("zaman-al-tayyibin", "زمن الطيبين", "زمن الطيّبين"),
+    "spacetoon": ("spacetoon", "سبيستون", "سبيس تون"),
     # Food — PROVISIONAL keys and names (2026-12-10) until the Families role's
     # ANGLES.md lands; mirrored in authoring-target-aliases.ts.
     "saudi-gulf-dishes": ("saudi-gulf-dishes", "أكلات سعودية وخليجية"),

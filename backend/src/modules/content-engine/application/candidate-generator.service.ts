@@ -109,6 +109,18 @@ import {
   type FirstNoteSongFame,
   type FirstNoteSongScope,
 } from '../domain/first-note-songs';
+import {
+  FIRST_NOTE_THEME_PROMPT_AR,
+  firstNoteThemesOf,
+  formatThemeBatch,
+  themeAnswers,
+  themeBatchEntries,
+  themeClue,
+  themeEntityId,
+  themeTaskGuidance,
+  themesCoverBatch,
+  type ThemeBatchEntry,
+} from '../domain/first-note-themes';
 import { GenerationJobService } from './generation-job.service';
 /**
  * Output tokens allowed per requested candidate.
@@ -1180,6 +1192,44 @@ export const FIRST_NOTE_TASK_GUIDANCE = [
  * Scope's chosen artists and the model picks one by id. Title, artist, year
  * and clip all come from that one track.
  */
+/** من أول نغمة from a theme list: the model chooses, the engine writes. */
+export const FIRST_NOTE_THEME_CANDIDATE_SCHEMA: Record<string, unknown> = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['candidates'],
+  properties: {
+    candidates: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['concept', 'themeId', 'clueKind', 'factualClaims'],
+        properties: {
+          concept: {
+            type: 'string',
+            description:
+              'Why someone who grew up on Spacetoon names this cartoon within a few seconds of its theme.',
+          },
+          themeId: {
+            type: 'string',
+            description: 'The id of the chosen theme in the THEME LIST ("T07").',
+          },
+          clueKind: {
+            type: 'string',
+            enum: ['artist', 'other'],
+            description:
+              'artist only where the THEME LIST allows it; other everywhere.',
+          },
+          factualClaims: {
+            type: 'array',
+            minItems: 1,
+            items: { type: 'string' },
+          },
+        },
+      },
+    },
+  },
+};
 export const FIRST_NOTE_CATALOG_CANDIDATE_SCHEMA: Record<string, unknown> = {
   type: 'object',
   additionalProperties: false,
@@ -1767,6 +1817,8 @@ export interface BuildPromptOptions {
    * so the model names the songs itself; see `first-note-open-songs.ts`.
    */
   openSongs?: OpenSongsBatch | null;
+  /** من أول نغمة only: the Scope asks a closed list of cartoon themes. */
+  themes?: ThemeBatch | null;
   /** Odd piece only: cars the owner's photo library can supply. */
   vehiclePhotoLibrary?: readonly VehiclePhotoHostSummary[];
   /** Combo only: the Scope's answer-library names; see `formatAnswerLibrary`. */
@@ -1911,7 +1963,12 @@ export function composeGenerationPrompt(
         ? context.mechanicKey === BOMB_SLUG
           ? BOMB_TASK_GUIDANCE
           : context.mechanicKey === FIRST_NOTE_SLUG
-            ? options?.openSongs
+            ? options?.themes
+              ? [
+                  themeTaskGuidance(FIRST_NOTE_MAX_BID_SECONDS),
+                  formatThemeBatch(options.themes.entries),
+                ].join('\n\n')
+              : options?.openSongs
               ? openSongGuidance({
                   maxBidSeconds: FIRST_NOTE_MAX_BID_SECONDS,
                   maxOriginalYear: options.openSongs.scope.maxOriginalYear,
@@ -2048,6 +2105,8 @@ export interface CandidateAuthoring {
   fameTier?: string;
   /** من أول نغمة, pinned song: its registry key (`first-note-songs.ts`). */
   pinnedSong?: string;
+  /** من أول نغمة, theme list: the theme's key (`first-note-themes.data.ts`). */
+  theme?: string;
   /** A sourced original release year, never the store's. */
   originalYear?: number;
   originalYearSource?: string;
@@ -2164,6 +2223,13 @@ export interface OpenSongsBatch {
   usedEntityIds: readonly string[];
   /** The fame each slot asks for; a spare of the same fame replaces it. */
   slotFames?: readonly (FirstNoteSongFame | null)[];
+}
+/** A من أول نغمة batch over a theme list; see `parseFirstNoteTheme`. */
+export interface ThemeBatch {
+  scopeKey: string;
+  entries: readonly ThemeBatchEntry[];
+  /** What the reviewer's YouTube search adds to the cartoon's name. */
+  searchSuffixAr: string;
 }
 interface ParsedCandidate {
   draft: Record<string, unknown>;
@@ -2498,7 +2564,38 @@ export class CandidateGeneratorService {
     // rather than letting the model name songs from memory.
     let songCatalog: FirstNoteSongCatalog | null = null;
     let openSongs: OpenSongsBatch | null = null;
-    if (
+    let themes: ThemeBatch | null = null;
+    // A theme Scope («سبيستون») asks its own closed list: no store, no
+    // model-named songs. A list too short for the batch fails here, before
+    // any spend.
+    const themeScope =
+      input.context.mechanicKey === FIRST_NOTE_SLUG
+        ? firstNoteThemesOf(input.context.scopeKey)
+        : null;
+    if (themeScope) {
+      const entries = themeBatchEntries(
+        input.context.scopeKey,
+        themeScope,
+        input.existingEntityIds,
+      );
+      if (
+        !themesCoverBatch(
+          entries,
+          plannedSlots.slice(0, count).map((slot) => slot?.variantKey),
+          count,
+        )
+      ) {
+        throw new CandidateParseError(
+          'FIRST_NOTE_THEMES_EXHAUSTED',
+          `the Scope's theme list has ${entries.length} unused themes, too few for this batch's ${count} slots and their fame`,
+        );
+      }
+      themes = {
+        scopeKey: input.context.scopeKey,
+        entries,
+        searchSuffixAr: themeScope.searchSuffixAr,
+      };
+    } else if (
       input.context.mechanicKey === FIRST_NOTE_SLUG &&
       this.songCatalogs?.covers(input.context.scopeKey)
     ) {
@@ -2596,6 +2693,7 @@ export class CandidateGeneratorService {
       vehiclePhotoLibrary: input.vehiclePhotoLibrary,
       songCatalog,
       openSongs,
+      themes,
     });
     // Reserved *and* sent, so actual output cost cannot exceed what the cap
     // approved. Sized with headroom: a bound tight enough to truncate the JSON
@@ -2656,7 +2754,9 @@ export class CandidateGeneratorService {
           ? input.context.mechanicKey === BOMB_SLUG
             ? BOMB_CANDIDATE_SCHEMA
             : input.context.mechanicKey === FIRST_NOTE_SLUG
-              ? songCatalog
+              ? themes
+                ? FIRST_NOTE_THEME_CANDIDATE_SCHEMA
+                : songCatalog
                 ? FIRST_NOTE_CATALOG_CANDIDATE_SCHEMA
                 : openSongs
                   ? FIRST_NOTE_OPEN_CANDIDATE_SCHEMA
@@ -2766,6 +2866,7 @@ export class CandidateGeneratorService {
           mechanicKey: input.context.mechanicKey,
           songCatalog,
           openSongs,
+          themes,
           // The slots the engine draws. Their model output is discarded a few
           // lines below, so holding it to the mechanic's contract can only
           // throw away the rest of a paid batch.
@@ -3603,6 +3704,100 @@ export class CandidateGeneratorService {
    * is the opening of the song's store preview, cut to the auction ceiling by
    * the media stage; the auction decides how much of it is heard.
    */
+  /**
+   * من أول نغمة from a theme list («سبيستون»): the model named a theme by id
+   * and a clue kind; the list is the truth for everything else. The answer
+   * is the cartoon's name (Arabic, fan forms, original title), the prompt
+   * «وش الكرتون؟», the clue the verified voice or the genre. The recording is
+   * the reviewer's YouTube pick, and the clip must not sing the cartoon's
+   * name. An unknown id or a theme twice holds back that item only.
+   */
+  private parseFirstNoteTheme(
+    item: unknown,
+    batch: ThemeBatch,
+    picked: Set<string>,
+  ): ParsedCandidate {
+    const value = (item ?? {}) as {
+      concept?: unknown;
+      themeId?: unknown;
+      clueKind?: unknown;
+      factualClaims?: unknown;
+    };
+    const id = (text(value.themeId) ?? '').toUpperCase();
+    const entry = batch.entries.find((candidate) => candidate.id === id);
+    if (!entry) {
+      throw new CandidateParseError(
+        'FIRST_NOTE_THEME_UNKNOWN',
+        `theme id "${id}" is not in the batch's theme list`,
+      );
+    }
+    const { theme } = entry;
+    const entityId = themeEntityId(batch.scopeKey, theme.key);
+    const miss = picked.has(entityId) ? `${theme.titleAr} (twice)` : '';
+    picked.add(entityId);
+    const seen = new Set<string>();
+    const acceptedAnswers: string[] = [];
+    for (const answer of themeAnswers(theme)) {
+      const key = normalizeAnswer(answer);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      acceptedAnswers.push(answer);
+    }
+    acceptedAnswers.splice(COMBO_MAX_ACCEPTED_ANSWERS);
+    const shown = themeClue(theme, text(value.clueKind));
+    const modelClaims = Array.isArray(value.factualClaims)
+      ? value.factualClaims.filter(
+          (claim): claim is string =>
+            typeof claim === 'string' && Boolean(claim.trim()),
+        )
+      : [];
+    const factualClaims = [
+      `«${theme.titleAr}» هو الاسم العربي لـ ${theme.originalTitle} كما عُرض على سبيستون`,
+      ...(shown.kind === 'artist'
+        ? [`شارة «${theme.titleAr}» العربية بصوت ${shown.clue}`]
+        : []),
+      ...modelClaims,
+    ];
+    const audioIntent: CandidateAudioIntent = {
+      slotKey: FIRST_NOTE_AUDIO_SLOT,
+      subject: `${theme.originalTitle} Arabic opening - Spacetoon`,
+      subjectAr: `شارة ${theme.titleAr} - ${batch.searchSuffixAr}`,
+      cue: "the original Arabic theme as aired, with no word of the cartoon's name sung",
+      sourceContext: `original Arabic Spacetoon theme of ${theme.titleAr}${theme.version ? ` (${theme.version})` : ''}; not a remake, cover, piano version or medley`,
+      songPreview: true,
+      openingClipSeconds: FIRST_NOTE_MAX_BID_SECONDS,
+      skipStore: true,
+      avoidSungTitles: acceptedAnswers,
+    };
+    return {
+      factualClaims,
+      draft: {
+        prompt: { ar: FIRST_NOTE_THEME_PROMPT_AR },
+        answerPayload: { mode: 'match', acceptedAnswers },
+        mechanicPayload: {
+          variant: 'first-note',
+          contextualClue: { ar: shown.clue },
+          clueLabel: { ar: FIRST_NOTE_CLUE_LABELS[shown.kind] },
+        },
+        metadata: { entityId },
+      },
+      authoring: {
+        ...(text(value.concept) ? { concept: text(value.concept) } : {}),
+        // No year floor: every theme is older than the recent-songs rule.
+        releaseYearFloor: null,
+        ...(theme.originalYear
+          ? {
+              originalYear: theme.originalYear.year,
+              originalYearSource: theme.originalYear.source,
+            }
+          : {}),
+        fameTier: FIRST_NOTE_SONG_FAME_LABELS[theme.fame],
+        theme: theme.key,
+        ...(miss ? { songCatalogMiss: miss } : {}),
+        audioIntent,
+      },
+    };
+  }
   private parseFirstNote(item: unknown): ParsedCandidate {
     const value = item as {
       concept?: unknown;
@@ -4495,6 +4690,8 @@ export class CandidateGeneratorService {
       songCatalog?: FirstNoteSongCatalog | null;
       /** من أول نغمة: the model named the songs itself. */
       openSongs?: OpenSongsBatch | null;
+      /** من أول نغمة: the Scope's closed theme list. */
+      themes?: ThemeBatch | null;
       providerDiagnostics?: Record<string, unknown>;
       providerUsage?: {
         promptTokens?: number;
@@ -4737,7 +4934,13 @@ export class CandidateGeneratorService {
           ? (item: unknown) => this.parseBomb(item)
           : options?.mechanicKey === FIRST_NOTE_SLUG
             ? (item: unknown) =>
-                options?.songCatalog?.songs.length
+                options?.themes
+                  ? this.parseFirstNoteTheme(
+                      item,
+                      options.themes,
+                      pickedSongIds,
+                    )
+                  : options?.songCatalog?.songs.length
                   ? this.parseFirstNoteFromCatalog(
                       item,
                       options.songCatalog,

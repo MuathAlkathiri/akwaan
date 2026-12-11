@@ -30,9 +30,10 @@ class TestAuthoringContext(unittest.TestCase):
         worlds = self.manifest["worlds"]
         scopes = self.manifest["scopes"]
         
-        # 15 Worlds and 87 Scopes with Animals and savanna (owner, 2026-12-11).
+        # 15 Worlds and 88 Scopes with Animals and savanna, and Music's
+        # spacetoon (owner, 2026-12-11).
         self.assertEqual(len(worlds), 15, "Should have exactly 15 worlds")
-        self.assertEqual(len(scopes), 87, "Should have exactly 87 scopes")
+        self.assertEqual(len(scopes), 88, "Should have exactly 88 scopes")
         
         total_scopes = 0
         for w, wdata in worlds.items():
@@ -40,7 +41,7 @@ class TestAuthoringContext(unittest.TestCase):
             for s in wdata["scopes"]:
                 self.assertIn(f"{w}/{s}", scopes)
         
-        self.assertEqual(total_scopes, 87, "Sum of per-world scopes must equal 87")
+        self.assertEqual(total_scopes, 88, "Sum of per-world scopes must equal 88")
         
         for s_slug, s_data in scopes.items():
             self.assertTrue(os.path.exists(s_data["scopePath"]))

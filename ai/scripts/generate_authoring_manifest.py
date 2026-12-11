@@ -24,7 +24,7 @@ CANONICAL_WORLDS = {
     "football": ["champions-league", "premier-league", "saudi-league", "world-cup", "football-legends", "la-liga", "serie-a", "uefa-super-cup", "saudi-national-team"],
     "general-knowledge": ["history", "human-body-nature", "inventions-discoveries", "science"],
     "movies": ["disney-pixar", "harry-potter", "marvel", "movies-mix"],
-    "music": ["egyptian-music", "gulf-music", "international-music", "iraqi-music", "levantine-music", "maghreb-music", "saudi-music", "sheilat", "zaman-al-tayyibin"],
+    "music": ["egyptian-music", "gulf-music", "international-music", "iraqi-music", "levantine-music", "maghreb-music", "saudi-music", "sheilat", "spacetoon", "zaman-al-tayyibin"],
     # Puzzles: the six forward Scopes (roadmap §23.11, slugs approved 2026-10-09).
     # The earlier nine-Scope set is SUPERSEDED and removed; there is no second
     # Puzzles taxonomy.
