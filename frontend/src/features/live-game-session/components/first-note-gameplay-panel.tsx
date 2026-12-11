@@ -539,7 +539,7 @@ export function FirstNoteGameplayPanel({
                   <div className="flex flex-1 flex-col items-center justify-center gap-1">
                     <p className="text-small font-bold text-brand-slate">مزايدتكم</p>
                     <p
-                      className="font-display text-numeral font-black"
+                      className="font-display text-numeral font-black leading-[1.4]"
                       data-testid="first-note-bid-value"
                     >
                       {secondsLabel(chosen)}

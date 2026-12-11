@@ -278,7 +278,7 @@ export function WaitingRoom() {
       // may shrink it but must not blow it up: zoomed past 1 its panels were
       // squeezed until the steps under the QR ran into each other.
       data-fit-max-zoom="1"
-      className="flex min-h-0 flex-1 flex-col gap-5"
+      className="flex flex-1 flex-col gap-5"
     >
       {/* What this room is for, before anybody reads a team: which Worlds, in
           which order, and how many people have made it in. */}
@@ -321,12 +321,12 @@ export function WaitingRoom() {
         </span>
       </div>
 
-      <div className="grid min-h-0 flex-1 items-stretch gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="grid flex-1 items-stretch gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {/* The way in. One panel, one job: the code is the largest thing in
             the room because every phone in it is pointed here. */}
         <section
           className={cn(
-            "flex min-h-0 flex-col gap-5 rounded-[28px] bg-brand-lavender px-6 py-6 sm:px-[30px]",
+            "flex flex-col gap-5 rounded-[28px] bg-brand-lavender px-6 py-6 sm:px-[30px]",
             STICKER.base,
           )}
         >
@@ -343,7 +343,7 @@ export function WaitingRoom() {
               // A short screen takes the square down rather than pushing the
               // start button off the bottom; the code stays the biggest thing
               // in the room on a tall one.
-              className="grid aspect-square w-full max-w-[min(340px,calc(100dvh-33rem))] place-items-center rounded-3xl border-4 border-[hsl(var(--brand-navy))] bg-white p-4 shadow-[7px_8px_0_hsl(var(--brand-navy))]"
+              className="grid aspect-square w-full max-w-[clamp(11rem,calc(100dvh-33rem),340px)] place-items-center rounded-3xl border-4 border-[hsl(var(--brand-navy))] bg-white p-4 shadow-[7px_8px_0_hsl(var(--brand-navy))]"
             >
               {joinUrl ? (
                 <ScannableQr value={joinUrl} fluid />
@@ -443,8 +443,8 @@ export function WaitingRoom() {
           </span>
         </section>
 
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-5">
-          <div className="flex min-h-0 flex-1 flex-col gap-5 lg:overflow-y-auto">
+        <div className="flex min-w-0 flex-1 flex-col gap-5 lg:min-h-0">
+          <div className="flex flex-1 flex-col gap-5 lg:min-h-0 lg:overflow-y-auto">
             {teams.map((team) => {
               const side = sideOf(team.id);
               const captainId = captainOf(team.id);
