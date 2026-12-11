@@ -360,6 +360,9 @@ export class CandidateMediaEnrichmentService {
                     ...(intent.altText ? { description: intent.altText } : {}),
                     ...(intent.photographOnly ? { photographOnly: true } : {}),
                     ...(intent.partFillsFrame ? { partFillsFrame: true } : {}),
+                    ...(intent.partFillsFrame && intent.requiredPart
+                      ? { requiredPart: intent.requiredPart }
+                      : {}),
                   },
                 }),
           ...(colourTargetPart ? { colourTargetPart } : {}),

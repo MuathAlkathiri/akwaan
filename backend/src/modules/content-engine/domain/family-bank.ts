@@ -26,17 +26,50 @@ export interface FamilyBankSlider {
   unit: string;
 }
 
+/** One source's own words for the entry's fact, as Data recorded them. */
+export interface FamilyBankReading {
+  /** The source's name («Animal Diversity Web»). */
+  source: string;
+  url?: string;
+  /** The page's wording, quoted. */
+  quote: string;
+}
+
 export interface FamilyBankEntry {
   /** Stable kebab-case key, unique in the family. */
   key: string;
   /** The template (variant key) this entry is drawn for; absent: any. */
   variant?: string;
-  /** What the item is about, in a sentence the model writes from. */
+  /**
+   * What the item is about, in a sentence the model writes from. It is also
+   * the item's concept: the engine writes it over the model's.
+   */
   brief: string;
+  /**
+   * Names of the entry's subject («الغوريلا», «gorilla»). A draft whose own
+   * concept (or own question, where the entry fixes none) names none of them
+   * is about something else and is refused (animals/wild round 3: a gorilla
+   * question was saved with the model's hyena concept and hyena claims).
+   */
+  subject?: string[];
+  /**
+   * The sources' own words for the fact. Given, they are the item's
+   * `factualClaims` — what the fact check reads — instead of whatever the
+   * model wrote (round 3: «commonly cited as about 62 km/h», a figure no
+   * source states). A number entry must carry at least one.
+   */
+  readings?: FamilyBankReading[];
   /** The question, word for word, when its wording is not the model's. */
   prompt?: string;
   /** Multiple choice: the options, the correct one first. */
   options?: string[];
+  /**
+   * Multiple choice: why each wrong option tempts a player, in the order of
+   * `options` after the correct one. Given, it is the item's
+   * `distractorRationale` instead of the model's reasons (Families wrote
+   * them with the option set).
+   */
+  reasons?: string[];
   /** «مين أقرب»: the answer on the slider. */
   correctValue?: number;
   slider?: FamilyBankSlider;
@@ -127,10 +160,40 @@ export function parseFamilyBank(
       };
     if (value.prompt !== undefined && !text(value.prompt))
       return { error: `${at} (${key}) has an empty prompt` };
+    let subject: string[] | undefined;
+    if (value.subject !== undefined) {
+      const names = Array.isArray(value.subject) ? value.subject.map(text) : [];
+      if (!names.length || names.some((name) => !name))
+        return {
+          error: `${at} (${key}) needs a non-empty list of subject names`,
+        };
+      subject = names as string[];
+    }
+    let readings: FamilyBankReading[] | undefined;
+    if (value.readings !== undefined) {
+      const rows = Array.isArray(value.readings) ? value.readings : [];
+      const parsed = rows.map((row) => {
+        const reading = (row ?? {}) as Record<string, unknown>;
+        const source = text(reading.source);
+        const quote = text(reading.quote);
+        const url = text(reading.url);
+        if (!source || !quote) return null;
+        if (reading.url !== undefined && !(url && /^https:\/\//i.test(url)))
+          return null;
+        return { source, ...(url ? { url } : {}), quote };
+      });
+      if (!parsed.length || parsed.some((reading) => !reading))
+        return {
+          error: `${at} (${key}) needs readings of {source, quote, url?} with an https url`,
+        };
+      readings = parsed as FamilyBankReading[];
+    }
     const entry: FamilyBankEntry = {
       key,
       ...(variant ? { variant } : {}),
       brief,
+      ...(subject ? { subject } : {}),
+      ...(readings ? { readings } : {}),
       ...(text(value.prompt) ? { prompt: text(value.prompt) } : {}),
     };
 
@@ -159,6 +222,20 @@ export function parseFamilyBank(
           error: `${at} (${key}): «${labels[nested[0]]}» is contained in «${labels[nested[1]]}»`,
         };
       entry.options = labels;
+    }
+    if (value.reasons !== undefined) {
+      const reasons = Array.isArray(value.reasons)
+        ? value.reasons.map(text)
+        : [];
+      if (
+        !entry.options ||
+        reasons.length !== entry.options.length - 1 ||
+        reasons.some((reason) => !reason)
+      )
+        return {
+          error: `${at} (${key}) needs one reason per wrong option`,
+        };
+      entry.reasons = reasons as string[];
     }
 
     if (value.correctValue !== undefined || value.slider !== undefined) {
@@ -195,6 +272,12 @@ export function parseFamilyBank(
       )
         return {
           error: `${at} (${key}): ${value.correctValue} is not on its slider`,
+        };
+      // The number is checked against what the sources say, never against a
+      // sentence the model wrote about it.
+      if (!readings)
+        return {
+          error: `${at} (${key}): a number needs the readings that state it`,
         };
       entry.correctValue = value.correctValue;
       entry.slider = checked;
@@ -234,6 +317,7 @@ export function planFamilyBank(input: {
   const plans = new Map<number, FamilyBankPlan>();
   const unplanned: number[] = [];
   const taken = new Set<string>();
+  const subjects = new Set<string>();
   input.slots.forEach((slot, ordinal) => {
     const family = input.families.find(
       (candidate) => candidate.familyKey === slot?.familyKey,
@@ -250,13 +334,20 @@ export function planFamilyBank(input: {
       (entry) =>
         !input.used?.has(familyBankEntityId(family.familyKey, entry.key)),
     );
-    const pool = fresh.length ? fresh : fits;
+    const unseen = fresh.length ? fresh : fits;
+    // Two entries about one animal (two rhino facts) are not drawn into one
+    // batch while an entry about another is left.
+    const otherSubject = unseen.filter(
+      (entry) => !entry.subject?.length || !subjects.has(entry.subject[0]),
+    );
+    const pool = otherSubject.length ? otherSubject : unseen;
     if (!pool.length) {
       unplanned.push(ordinal);
       return;
     }
     const entry = pick(pool, `${input.seed}:${ordinal}`);
     taken.add(entry.key);
+    if (entry.subject?.length) subjects.add(entry.subject[0]);
     plans.set(ordinal, { familyKey: family.familyKey, entry });
   });
   return { plans, unplanned };
@@ -273,6 +364,9 @@ export function familyBankEntityId(
 export function familyBankBrief(entry: FamilyBankEntry): string {
   return [
     `This slot is the catalog bank entry «${entry.key}»: ${entry.brief}. Write about this entry only.`,
+    entry.subject?.length
+      ? `Its subject is «${entry.subject[0]}»: name it in your concept; a draft about another subject is refused.`
+      : '',
     entry.prompt
       ? `The question is fixed; write it exactly: «${entry.prompt}».`
       : '',
@@ -287,6 +381,72 @@ export function familyBankBrief(entry: FamilyBankEntry): string {
   ]
     .filter(Boolean)
     .join(' ');
+}
+
+/**
+ * The item's claims for the fact check: each source's own words, named and
+ * linked; the brief where the entry records no reading.
+ */
+export function familyBankClaims(entry: FamilyBankEntry): string[] {
+  if (!entry.readings?.length) return [entry.brief];
+  return entry.readings.map(
+    (reading) =>
+      `${reading.source}${reading.url ? ` (${reading.url})` : ''}: «${reading.quote}»`,
+  );
+}
+
+export const FAMILY_BANK_OFF_SUBJECT = 'FAMILY_BANK_OFF_SUBJECT';
+
+/** What the engine records on the candidate about the draft's subject. */
+export interface FamilyBankSubjectStamp {
+  status: 'matched' | 'off-subject';
+  /** What the model wrote, kept for the reviewer when it is refused. */
+  modelConcept?: string;
+  modelPrompt?: string;
+}
+
+/**
+ * Whether the model wrote about the entry's subject: its own concept, and
+ * its own question where the entry fixes none, must each name the subject.
+ * A missing concept is not a wrong one: the fixed text alone is enough.
+ * `undefined` for an entry that names no subject (nothing to compare).
+ */
+export function familyBankSubjectCheck(
+  entry: FamilyBankEntry,
+  written: { concept?: unknown; prompt?: unknown },
+): FamilyBankSubjectStamp | undefined {
+  if (!entry.subject?.length) return undefined;
+  const names = entry.subject.map(normalizeAnswer).filter(Boolean);
+  const mentions = (value: string) => {
+    const said = normalizeAnswer(value);
+    return names.some((name) => said.includes(name));
+  };
+  const concept =
+    typeof written.concept === 'string' ? written.concept.trim() : '';
+  const promptText = (() => {
+    const value = written.prompt as { ar?: unknown } | string | undefined;
+    const raw =
+      typeof value === 'string'
+        ? value
+        : typeof value?.ar === 'string'
+          ? value.ar
+          : '';
+    return raw.trim();
+  })();
+  // A draft with no concept of its own says nothing off-subject: the item's
+  // text is then what decides, and an entry that fixes its question text
+  // fixes the subject with it (the concept is the entry's brief either way).
+  const conceptOk = concept ? mentions(concept) : true;
+  const promptOk =
+    entry.prompt !== undefined || (Boolean(promptText) && mentions(promptText));
+  if (conceptOk && promptOk) return { status: 'matched' };
+  return {
+    status: 'off-subject',
+    ...(concept ? { modelConcept: concept.slice(0, 300) } : {}),
+    ...(!entry.prompt && promptText
+      ? { modelPrompt: promptText.slice(0, 300) }
+      : {}),
+  };
 }
 
 type OptionLike = { id?: unknown; label?: { ar?: unknown } | unknown };
@@ -341,6 +501,30 @@ export function remapDistractorRationale(
     kept.push({ ...entry, optionId: id });
   }
   return kept;
+}
+
+/**
+ * The entry's own reasons for its wrong options, on the ids the engine's
+ * options carry in this draft; `undefined` for an entry without reasons.
+ */
+export function familyBankRationale(
+  entry: FamilyBankEntry,
+  applied: Record<string, unknown>,
+): Array<{ optionId: string; why: string }> | undefined {
+  if (!entry.options || !entry.reasons) return undefined;
+  const idOf = new Map(
+    optionsOf(applied).map((option) => [
+      labelOf(option),
+      String(option.id ?? '').trim(),
+    ]),
+  );
+  // A reason whose option is not on the draft is dropped, never pinned to
+  // an empty id: the screen reads the gap as incomplete coverage (a
+  // warning), where an empty id would be an unknown option (blocking).
+  return entry.reasons.flatMap((why, index) => {
+    const optionId = idOf.get(entry.options![index + 1]);
+    return optionId ? [{ optionId, why }] : [];
+  });
 }
 
 /**

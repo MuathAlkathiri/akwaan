@@ -4,9 +4,9 @@ Six Scopes approved by name by the owner (2026-12-11,
 `docs/content/scopes/animals/WORLD_PLAN.md` §1). The owner then replaced
 السافانا with the wider «حيوانات البر» (`wild`, 2026-12-11,
 `docs/content/scopes/animals/wild/ANGLES.md`): well-known animals with one
-common Arabic name. Only `wild` is declared in this catalog so far; the other
-five Scopes (الغابة، بحرية، طيور، صحراوية، سامّة) get a folder when their own
-Gate 1 passes. Ledger entries D-137 to D-139 are drafts
+common Arabic name. `marine` «البحر», `birds` «الطيور» and `desert`, shown as
+«البادية», passed Gate 1 on 2026-12-12 and are declared too; `jungle` and
+`venomous` get a folder when their own Gate 1 passes. Ledger entries D-137 to D-139 are drafts
 (`docs/content/scopes/animals/LEDGER_PROPOSED_*.md`) and are not cited here as
 decisions.
 
@@ -56,9 +56,9 @@ decisions.
   and films, split into six Scopes by where they live or what they are.
 - Scopes (approved by name, owner 2026-12-11; `wild` replaced `savanna` the
   same day): `wild` (حيوانات البر), `jungle`
-  (الغابة), `marine` (بحرية), `birds` (طيور), `desert` (صحراوية), `venomous`
-  (سامّة). Names are shown as they are: «حيوانات البر» carries the word, the
-  others are shown without «حيوانات» before them. Each
+  (الغابة), `marine` (البحر), `birds` (الطيور), `desert` (البادية; owner,
+  2026-12-12), `venomous` (سامّة). Names are shown as they are: «حيوانات البر»
+  carries the word, the others are shown without «حيوانات» before them. Each
   animal belongs to exactly one Scope; its Scope is the `scopeId` it carries in
   `backend/src/modules/live-game-sessions/domain/qassa-athar-animals.json`, the
   reviewed animal list. A question about an animal belongs to that animal's

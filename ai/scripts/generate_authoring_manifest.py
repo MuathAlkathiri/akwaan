@@ -10,9 +10,10 @@ import sys
 CANONICAL_WORLDS = {
     # Animals: six Scopes approved by name (owner, 2026-12-11,
     # docs/content/scopes/animals/WORLD_PLAN.md). The owner replaced savanna
-    # with the wider «حيوانات البر» (wild) the same day; it is the only one
-    # registered. The others join when their Gate 1 passes.
-    "animals": ["wild"],
+    # with the wider «حيوانات البر» (wild) the same day. marine «البحر», birds
+    # «الطيور» and desert (shown as «البادية») passed Gate 1 on 2026-12-12.
+    # jungle and venomous join when their Gate 1 passes.
+    "animals": ["wild", "marine", "birds", "desert"],
     "anime": ["attack-on-titan", "bleach", "naruto", "one-piece", "demon-slayer", "dragon-ball", "jujutsu-kaisen"],
     "cars": ["american-cars", "chinese-cars", "german-cars", "japanese-cars", "korean-cars", "sports-cars"],
     "celebrities": ["arab-acting-stars", "non-arab-acting-stars", "arab-music-stars", "non-arab-music-stars", "arab-sports-stars", "non-arab-sports-stars", "arab-content-creators", "non-arab-content-creators", "arab-media-stars", "non-arab-media-stars"],

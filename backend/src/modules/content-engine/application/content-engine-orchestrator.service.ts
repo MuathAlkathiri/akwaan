@@ -736,7 +736,9 @@ export class ContentEngineOrchestratorService {
         // "The animal pictured is X" is the picture's to settle, not the
         // web's: for a match question on a retrieved picture such a claim is
         // recorded as settled by the vision check and never searched for.
-        const claims = splitPictureIdentityClaims(row);
+        const claims = splitPictureIdentityClaims(row, {
+          worldKey: job.worldKey,
+        });
         const result =
           this.sourcedNumbers?.verify(row) ??
           (await this.songLengths?.verify(row)) ??

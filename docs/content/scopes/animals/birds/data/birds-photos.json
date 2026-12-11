@@ -1,0 +1,562 @@
+[
+  {
+    "scope": "birds",
+    "animal": "falcon",
+    "scientific_name_checked": "Falco",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Falcon",
+      "totalhits": 117251,
+      "first5_titles": [
+        "File:Dassault Falcon 8X, Paris Air Show 2019, Le Bourget (SIAE8623).jpg",
+        "File:Falcon, Mississippi.jpg",
+        "File:Brown falcon1444.jpg",
+        "File:Dassault Falcon 2000S EASY II.jpg",
+        "File:2016 Falcon 9 at Vandenberg Air Force Base.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Falcon close-up",
+      "totalhits": 10731,
+      "first5_titles": [
+        "File:Animation of Falcon 9 RB Booster around Moon - Close-up.gif",
+        "File:Upper Part close-up of an Falcon 9 ready for WDR.jpg",
+        "File:Falcon 1970 close up.jpg",
+        "File:Falcon 9 close up.jpeg",
+        "File:Prairie falcon close up - DPLA - 99961a8f82c13e1c8bf565382b0ceaed.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Falcon",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Falco",
+      "files": 7
+    },
+    "photo_like_of_10_sampled": 2,
+    "judgement": "thin",
+    "request_failures": []
+  },
+  {
+    "scope": "birds",
+    "animal": "eagle",
+    "scientific_name_checked": "Aquila",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Eagle",
+      "totalhits": 395913,
+      "first5_titles": [
+        "File:Kaiseradler Aquila heliaca 2 amk.jpg",
+        "File:African hawk-eagle (Aquila spilogaster).jpg",
+        "File:African fish eagle (Haliaeetus vocifer) Ethiopia.jpg",
+        "File:An adult and a juvenile white-tailed eagle (Haliaeetus albicilla) fighting.jpg",
+        "File:Double Eagle Pendant MET DT7482.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Eagle close-up",
+      "totalhits": 70460,
+      "first5_titles": [
+        "File:001 Wild Golden Eagle and Majinghorn Pfyn-Finges Photo by Giles Laurent.jpg",
+        "File:Eagle Close-up - geograph.org.uk - 5608093.jpg",
+        "File:Crested serpent-eagle looking at camera (close-up).jpg",
+        "File:Eagle Close Up.jpg",
+        "File:Close up of the brass eagle lectern - geograph.org.uk - 4709507.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Eagle",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Aquila",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 8,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "birds",
+    "animal": "owl",
+    "scientific_name_checked": "Strigiformes",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Owl",
+      "totalhits": 197222,
+      "first5_titles": [
+        "File:Eurasian eagle-owl (44088).jpg",
+        "File:Burrowing Owl 4354.jpg",
+        "File:Athene cunicularia 1 edited.JPG",
+        "File:Athene cunicularia 20110524 02.jpg",
+        "File:Händkakk 2014.JPG"
+      ]
+    },
+    "search_close_up": {
+      "query": "Owl close-up",
+      "totalhits": 29917,
+      "first5_titles": [
+        "File:Screech Owl Close-up (51833260697).jpg",
+        "File:Close-up, Owl and birds.jpg",
+        "File:Birds of Prey Centre - A close up of a snowy owl - geograph.org.uk - 8067150.jpg",
+        "File:Ural owl close-up (53637330942).jpg",
+        "File:Ural owl close-up (53637337952).jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Owl",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Strigiformes",
+      "files": 1
+    },
+    "photo_like_of_10_sampled": 9,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "birds",
+    "animal": "peacock",
+    "scientific_name_checked": "Pavo cristatus",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Peacock",
+      "totalhits": 57072,
+      "first5_titles": [
+        "File:Paonroue.JPG",
+        "File:White Peacock, Palmitos Park, May 2018.jpg",
+        "File:Peacock Dancer with Body Art -2.jpg",
+        "File:012 Indian peafowl in Keoladeo National Park Photo by Giles Laurent.jpg",
+        "File:023 Indian peafowl in Jim Corbett National Park Photo by Giles Laurent.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Peacock close-up",
+      "totalhits": 17512,
+      "first5_titles": [
+        "File:Peacock feather close-up.jpg",
+        "File:Close-up picture of Peacock in Albay.jpg",
+        "File:Close-up picture of Peacock in Albay 2.jpg",
+        "File:Close-up shot of Peacock in Albay Park and Wildlife.jpg",
+        "File:Prinknash Bird ^ Deer Park - A close-up of a peacock - geograph.org.uk - 8067023.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Peacock",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Pavo cristatus",
+      "files": 87
+    },
+    "photo_like_of_10_sampled": 8,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "birds",
+    "animal": "ostrich",
+    "scientific_name_checked": "Struthio camelus",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Ostrich",
+      "totalhits": 181248,
+      "first5_titles": [
+        "File:Struthio camelus portrait Whipsnade Zoo.jpg",
+        "File:104 Juvenile South African ostrich in the Kalahari Desert of Namibia Photo by Giles Laurent.jpg",
+        "File:Struthio camelus MHNT.ZOO.2010.11.1.1.jpg",
+        "File:Avestruz alta.jpg",
+        "File:Struthio camelus (captive) in Jardim Zoológico de Curitiba.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Ostrich close-up",
+      "totalhits": 11056,
+      "first5_titles": [
+        "File:Ostrich feather fern close-up 2025.jpg",
+        "File:OSTRICH CLOSE UP.jpg",
+        "File:(Ostrich close-up in Australia) - DPLA - ec33bd09e5605151ddd5081e6fe28922.jpg",
+        "File:Ostrich Up Close.jpg",
+        "File:Ostrich chick close up - DPLA - c59804032248f09bb7a748e12e3b5bb1.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Ostrich",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Struthio camelus",
+      "files": 59
+    },
+    "photo_like_of_10_sampled": 9,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "birds",
+    "animal": "penguin",
+    "scientific_name_checked": "Spheniscidae",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Penguin",
+      "totalhits": 26202,
+      "first5_titles": [
+        "File:Sander-pinguins.jpg",
+        "File:African penguin, Cape Town ( 1050598).jpg",
+        "File:King Penguins (Youngs).jpg",
+        "File:Adelie Penguins on iceberg.jpg",
+        "File:2019-03-03 Chinstrap penguin on Barrientos Island, Antarctica.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Penguin close-up",
+      "totalhits": 2924,
+      "first5_titles": [
+        "File:Pesto (penguin) close-up.jpg",
+        "File:African Penguin Close-up.jpg",
+        "File:Penguins Bench Close-Up (2367653171).jpg",
+        "File:African Penguin (Spheniscus demersus) close-up ... (Photo JC PLE) (52672956849).jpg",
+        "File:P..P..Pick up a penguin - geograph.org.uk - 1098023.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Penguin",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Spheniscidae",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 9,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "birds",
+    "animal": "parrot",
+    "scientific_name_checked": "Psittaciformes",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Parrot",
+      "totalhits": 45984,
+      "first5_titles": [
+        "File:Ara ararauna Luc Viatour.jpg",
+        "File:Orange-winged parrots (Amazona amazonica tobagensis).jpg",
+        "File:Portrait of Yellow-headed Amazon Parrot.jpg",
+        "File:Parrot crater 4101 h2.jpg",
+        "File:Rotkehlchenportrait aus ca. 1 Meter Entfernung.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Parrot close-up",
+      "totalhits": 16339,
+      "first5_titles": [
+        "File:Swift Parrot close-up.jpg",
+        "File:Puerto Rican parrot close up.jpg",
+        "File:Parrot POT close up.JPG",
+        "File:Close-up Princess Parrot.JPG",
+        "File:Macaw bird close up, Zoo safari Dubai city, UAE.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Parrot",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Psittaciformes",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 8,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "birds",
+    "animal": "pigeon",
+    "scientific_name_checked": "Columba livia",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Pigeon",
+      "totalhits": 92626,
+      "first5_titles": [
+        "File:Feral Pigeon Columba livia, Bangalore, Karnataka, India.jpg",
+        "File:Common pigeon at Waterlow Park, London 01.jpg",
+        "File:Pigeon portrait 4861.jpg",
+        "File:Common pigeon at Waterlow Park, London, United Kingdom 01.jpg",
+        "File:Perching pigeon in Birkenhead Park.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Pigeon close-up",
+      "totalhits": 32545,
+      "first5_titles": [
+        "File:Close-up picture of a common wood pigeon.jpg",
+        "File:Pigeon-close-up-on-head.jpg",
+        "File:Pigeon Close up 5058.JPG",
+        "File:Feral pigeon (Columba livia domestica) head close-up.jpg",
+        "File:Pigeon carving close-up - geograph.org.uk - 7640205.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Pigeon",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Columba livia",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 9,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "birds",
+    "animal": "hoopoe",
+    "scientific_name_checked": "Upupa epops",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Hoopoe",
+      "totalhits": 3382,
+      "first5_titles": [
+        "File:008 Eurasian hoopoe eating in Keoladeo National Park Photo by Giles Laurent.jpg",
+        "File:Eurasian hoopoe (Upupa epops) juvenile in nest box 2.jpg",
+        "File:Upupa in posa.jpg",
+        "File:Eurasian hoopoe (Upupa epops) juvenile in nest box.jpg",
+        "File:Upupa epops in Central Mongolia 02.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Hoopoe close-up",
+      "totalhits": 779,
+      "first5_titles": [
+        "File:Close-up portrait of a Hoopoe perched on a branch in an African wildlife reserve.jpg",
+        "File:027 Wild Eurasian hoopoe in flight at Pfyn-Finges Photo by Giles Laurent.jpg",
+        "File:028 Wild Eurasian hoopoe at Pfyn-Finges Photo by Giles Laurent.jpg",
+        "File:Upupa in posa.jpg",
+        "File:Hoopoe (31969866748).jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Hoopoe",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Upupa epops",
+      "files": 49
+    },
+    "photo_like_of_10_sampled": 10,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "birds",
+    "animal": "flamingo",
+    "scientific_name_checked": "Phoenicopterus",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Flamingo",
+      "totalhits": 16921,
+      "first5_titles": [
+        "File:Reflection of the Flamingo Hotel in front of the Bellagio.jpg",
+        "File:017 Greater flamingo drinking in the Camargue Photo by Giles Laurent.jpg",
+        "File:Flamants à Thyna (Sfax).jpg",
+        "File:001 Greater flamingo in flight in the Camargue Photo by Giles Laurent.jpg",
+        "File:Phoenicopterus ruber in São Paulo Zoo.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Flamingo close-up",
+      "totalhits": 3383,
+      "first5_titles": [
+        "File:003 Greater flamingo close-up in the Camargue Photo by Giles Laurent.jpg",
+        "File:Chilean Flamingo Head Close Up.jpg",
+        "File:Close-up of flamingos.jpg",
+        "File:Close up of Chilean Flamingo - Phoenicopterus chilensis - geograph.org.uk - 6238012.jpg",
+        "File:Flamingo close-up here.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Flamingo",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Phoenicopterus",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 9,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "birds",
+    "animal": "rooster",
+    "scientific_name_checked": "Gallus gallus",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Rooster",
+      "totalhits": 246690,
+      "first5_titles": [
+        "File:A 95 year old woman with her pet rooster, Havana, Cuba.jpg",
+        "File:Rooster04 adjusted.jpg",
+        "File:Rooster portrait2.jpg",
+        "File:Chicken February 2009-1.jpg",
+        "File:Junglefowl on tree.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Rooster close-up",
+      "totalhits": 5103,
+      "first5_titles": [
+        "File:Rooster close-up (5866854319).jpg",
+        "File:Rooster-Close-Up-2010.jpg",
+        "File:A close-up of rooster 25.JPG",
+        "File:A close-up of rooster 29.JPG",
+        "File:A close-up of rooster 24.JPG"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Rooster",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Gallus gallus",
+      "files": 0
+    },
+    "photo_like_of_10_sampled": 7,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "birds",
+    "animal": "duck",
+    "scientific_name_checked": "Anas platyrhynchos",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Duck",
+      "totalhits": 121542,
+      "first5_titles": [
+        "File:Male mallard duck 2.jpg",
+        "File:West Indian whistling duck (Dendrocygna arborea) head.JPG",
+        "File:Female Mallard Duck Rest 3.jpg",
+        "File:Muscovy duck head at golden hour in Don Det Laos.jpg",
+        "File:Mandarin duck (Aix galericulata).jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Duck close-up",
+      "totalhits": 33979,
+      "first5_titles": [
+        "File:Male and female Muscovy Duck close up.jpg",
+        "File:Eider duck colony, close up - geograph.org.uk - 839385.jpg",
+        "File:Close up of cotton duck canvas.JPG",
+        "File:Muscovy duck head at golden hour in Don Det Laos.jpg",
+        "File:Close-up of a Muscovy duck in a parking lot.jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Duck",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Anas platyrhynchos",
+      "files": 175
+    },
+    "photo_like_of_10_sampled": 9,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "birds",
+    "animal": "crow",
+    "scientific_name_checked": "Corvus",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Crow",
+      "totalhits": 114502,
+      "first5_titles": [
+        "File:2014-04-29 01 Northwestern crow (Corvus brachyrhynchos caurinus).jpg",
+        "File:Carrion crow (Corvus corone) head.jpg",
+        "File:Krähe 65(loz).JPG",
+        "File:Corvus coronoides - Doughboy Head.jpg",
+        "File:Hooded crow – Wrona zwyczajna – Corvus corone cornix.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Crow close-up",
+      "totalhits": 46115,
+      "first5_titles": [
+        "File:Jungle crow (Close-up of the head area), Tennōji Park, Osaka II.jpg",
+        "File:Carrion crow (Corvus corone) head.jpg",
+        "File:Long-branded blue crow (Euploea algea menetriesii) underside Phi Phi.jpg",
+        "File:Fish-Crow-Up-Close-Portrait.jpg",
+        "File:Hooded Crow (Corvus cornix) close up - head.JPG"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Crow",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Corvus",
+      "files": 5
+    },
+    "photo_like_of_10_sampled": 9,
+    "judgement": "plenty",
+    "request_failures": []
+  },
+  {
+    "scope": "birds",
+    "animal": "stork",
+    "scientific_name_checked": "Ciconia ciconia",
+    "source": "Wikimedia Commons API (commons.wikimedia.org/w/api.php), File namespace search and categoryinfo",
+    "read_on": "2026-12-12",
+    "search_plain": {
+      "query": "Stork",
+      "totalhits": 29740,
+      "first5_titles": [
+        "File:Black-necked Stork in Kaziranga National Park March 2025 by Tisha Mukherjee 02.jpg",
+        "File:Black-necked Stork in Kaziranga National Park March 2025 by Tisha Mukherjee 04.jpg",
+        "File:Zentbechhofen Störche Nest-20200319-RM-151747.jpg",
+        "File:Asian Woolly-necked Stork in Jawai Bandh April 2025 by Tisha Mukherjee 01.jpg",
+        "File:Black-necked Stork in Kaziranga National Park March 2025 by Tisha Mukherjee 05.jpg"
+      ]
+    },
+    "search_close_up": {
+      "query": "Stork close-up",
+      "totalhits": 8018,
+      "first5_titles": [
+        "File:Painted stork close up) - DPLA - fbe46c2d846a1242794854a00cacd6e7.jpg",
+        "File:Close-up of Stork-billed kingfisher perching on branch.jpg",
+        "File:Black-necked Stork in Kaziranga National Park March 2025 by Tisha Mukherjee 01.jpg",
+        "File:Asian Woolly-necked Stork in Bhigwan January 2026 by Tisha Mukherjee 06.jpg",
+        "File:Kazimír - Kazimír Castle, the last remaining wall, close-up on a white stork nest atop the wall (August 2008).jpg"
+      ]
+    },
+    "quality_category_common": {
+      "name": "Category:Quality images of Stork",
+      "files": 0
+    },
+    "quality_category_scientific": {
+      "name": "Category:Quality images of Ciconia ciconia",
+      "files": 135
+    },
+    "photo_like_of_10_sampled": 8,
+    "judgement": "plenty",
+    "request_failures": []
+  }
+]

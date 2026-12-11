@@ -666,6 +666,11 @@ CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
     # Animals — wild, «حيوانات البر», which replaced savanna (owner,
     # 2026-12-11); mirrored in authoring-target-aliases.ts.
     "wild": ("wild", "حيوانات البر", "البر"),
+    # marine, birds and desert «البادية» (owner, 2026-12-12); mirrored in
+    # authoring-target-aliases.ts.
+    "marine": ("marine", "البحر"),
+    "birds": ("birds", "الطيور"),
+    "desert": ("desert", "البادية", "الصحراء"),
 }
 
 CANONICAL_CHALLENGE_TYPE_ALIASES: dict[str, tuple[str, ...]] = {

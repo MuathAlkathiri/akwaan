@@ -1060,6 +1060,100 @@ describe('never asking a family for more answers than it has left', () => {
   });
 });
 
+/**
+ * Animals/wild round 3: two very-easy standing photos in a bomb of three, and
+ * «مين أقرب» to be gestation with one speed at most. A template's
+ * `batchShare` caps it to its part of the batch and lets the family's other
+ * templates go first; a family without one is drawn as before.
+ */
+describe('a template held to its share of the batch (batchShare)', () => {
+  const catalog = (
+    variants: Array<{ key: string; batchShare?: number }>,
+  ): CanonicalFamilyCatalog => ({
+    version: 1,
+    worldKey: 'animals',
+    scopeKey: 'wild',
+    digest: 'catalog-batch-share',
+    structuredSources: ['k.md'],
+    families: [
+      {
+        familyKey: 'estimate',
+        name: 'تقدير',
+        description: 'd',
+        playerSolve: 'p',
+        scopeKey: 'wild',
+        worldKey: 'animals',
+        modality: 'numeric-estimation',
+        closestSliderMode: 'numeric-range',
+        evidenceType: 'none',
+        answerModes: ['closest'],
+        source: 'k.md',
+        mechanicFit: { closest: 'EXCELLENT' },
+        variants: variants.map((v) => ({ ...v, name: v.key, brief: v.key })),
+      },
+    ],
+  });
+  const draw = (
+    variants: Array<{ key: string; batchShare?: number }>,
+    count: number,
+    seed: string,
+    recent?: string[],
+  ) =>
+    allocateCreativeSlots({
+      worldKey: 'animals',
+      scopeKey: 'wild',
+      mechanicKey: 'closest',
+      count,
+      difficultyQuotas: { medium: count },
+      catalog: catalog(variants),
+      seed,
+      ...(recent
+        ? { recent: { familyKeys: [], variantKeys: { estimate: recent } } }
+        : {}),
+    }).slots.map((slot) => slot.variantKey);
+
+  it.each(['a', 'b', 'c', 'd', 'e', 'f'])(
+    'gives a batch of three two of the open template and one of the capped one (seed %s)',
+    (seed) => {
+      const keys = draw(
+        [{ key: 'gestation' }, { key: 'top-speed', batchShare: 0.34 }],
+        3,
+        seed,
+      );
+      expect(keys.filter((k) => k === 'top-speed')).toHaveLength(1);
+      expect(keys.filter((k) => k === 'gestation')).toHaveLength(2);
+      // The open template takes its turn first.
+      expect(keys[0]).toBe('gestation');
+    },
+  );
+
+  it('never draws the capped template in a one-slot batch while another is open', () => {
+    for (const seed of ['a', 'b', 'c', 'd'])
+      expect(
+        draw(
+          [{ key: 'in-action' }, { key: 'adult', batchShare: 0.34 }],
+          1,
+          seed,
+          ['in-action'],
+        ),
+      ).toEqual(['in-action']);
+  });
+
+  it('scales the cap with the batch', () => {
+    const keys = draw(
+      [{ key: 'gestation' }, { key: 'top-speed', batchShare: 0.34 }],
+      6,
+      'six',
+    );
+    expect(keys.filter((k) => k === 'top-speed')).toHaveLength(2);
+  });
+
+  it('rotates a family without batchShare as before', () => {
+    const keys = draw([{ key: 'a' }, { key: 'b' }, { key: 'c' }], 3, 'plain');
+    expect([...keys].sort()).toEqual(['a', 'b', 'c']);
+  });
+});
+
 describe('CreativeSlotAllocator · recipe templates', () => {
   it('carries a template’s recipeImage onto its slots, and nothing onto others', () => {
     const recipeImage = {

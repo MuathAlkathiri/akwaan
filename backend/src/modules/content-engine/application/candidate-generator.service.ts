@@ -81,7 +81,11 @@ import { sourcedNumberFamilyOf } from '../domain/sourced-numbers';
 import {
   applyFamilyBankEntry,
   familyBankBrief,
+  familyBankClaims,
   familyBankEntityId,
+  familyBankRationale,
+  familyBankSubjectCheck,
+  type FamilyBankSubjectStamp,
   planFamilyBank,
   remapDistractorRationale,
 } from '../domain/family-bank';
@@ -3174,8 +3178,24 @@ export class CandidateGeneratorService {
       // replace the model's (family-bank.ts), and the entry is the item's
       // identity, so the library is not asked it twice.
       const banked = bank.plans.get(ordinal);
+      let bankSubject: FamilyBankSubjectStamp | undefined;
       if (banked) {
         const written = draft;
+        // The item is the entry's, not the model's: a draft about another
+        // subject is refused by the screen, never written over (round 3:
+        // a gorilla question saved with a hyena concept and hyena claims).
+        bankSubject = familyBankSubjectCheck(banked.entry, {
+          concept: (authoring as { concept?: unknown } | undefined)?.concept,
+          prompt: written.prompt,
+        });
+        // The concept is the entry's brief and the claims the fact check
+        // reads are the sources' own words, never the model's paraphrase
+        // («commonly cited as about 62 km/h»).
+        authoring = {
+          ...(authoring ?? {}),
+          concept: banked.entry.brief,
+        } as typeof authoring;
+        factualClaims = familyBankClaims(banked.entry);
         draft = applyFamilyBankEntry(
           draft,
           banked.entry,
@@ -3191,7 +3211,13 @@ export class CandidateGeneratorService {
             stepsFromMin: Math.round((correctValue - slider.min) / slider.step),
           } as typeof authoring;
         }
-        if (banked.entry.options && rationale !== undefined) {
+        const entryRationale = familyBankRationale(banked.entry, draft);
+        if (entryRationale) {
+          authoring = {
+            ...(authoring ?? {}),
+            distractorRationale: entryRationale,
+          } as typeof authoring;
+        } else if (banked.entry.options && rationale !== undefined) {
           authoring = {
             ...(authoring ?? {}),
             distractorRationale: remapDistractorRationale(
@@ -3213,6 +3239,7 @@ export class CandidateGeneratorService {
       // (catalog-answers.ts): the model only chose which animal.
       let catalogAnswer: CatalogAnswerStamp | undefined;
       let catalogSearch: string | undefined;
+      let catalogCloseUpPart: string | undefined;
       let slotDifficulty = assignedSlot?.difficulty;
       const answerPayload = draft.answerPayload as
         { mode?: unknown; acceptedAnswers?: unknown } | undefined;
@@ -3237,6 +3264,7 @@ export class CandidateGeneratorService {
             assignedSlot?.difficulty,
           );
           catalogSearch = match.entry.search;
+          catalogCloseUpPart = match.entry.closeUpPart;
           catalogAnswer = { status: 'matched', answer: match.entry.answer };
         } else {
           catalogAnswer =
@@ -3251,6 +3279,7 @@ export class CandidateGeneratorService {
       const mergedAuthoring = {
         ...(authoring ?? {}),
         ...(banked ? { familyBankEntry: banked.entry.key } : {}),
+        ...(bankSubject ? { familyBankSubject: bankSubject } : {}),
         ...(catalogAnswer ? { catalogAnswer } : {}),
         ...(assignedSlot
           ? {
@@ -3357,7 +3386,14 @@ export class CandidateGeneratorService {
           ...(pictureIntent as Record<string, unknown>),
           ...(slotFamily?.photographOnly ? { photographOnly: true } : {}),
           ...(slotVariant?.pictureFraming === 'detail'
-            ? { partFillsFrame: true }
+            ? {
+                partFillsFrame: true,
+                // The part the catalog says this animal's close-up shows:
+                // the vision check refuses a picture without it (round 3).
+                ...(catalogCloseUpPart
+                  ? { requiredPart: catalogCloseUpPart }
+                  : {}),
+              }
             : {}),
           ...(closeUpSearch ? { searchPhrases: [closeUpSearch] } : {}),
         };

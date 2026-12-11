@@ -76,6 +76,11 @@ export interface CandidateMediaIntent {
   photographOnly?: boolean;
   /** The template's picture is one part filling the frame (`pictureFraming`). */
   partFillsFrame?: boolean;
+  /**
+   * The part the picture must show, from the catalog's answer
+   * (`closeUpPart`), never the model's. Written only with `partFillsFrame`.
+   */
+  requiredPart?: string;
 }
 
 /** A picture chosen by the owner ahead of time, with where it came from. */
@@ -391,5 +396,10 @@ export function mediaIntentOf(
       : {}),
     ...(intent.photographOnly === true ? { photographOnly: true } : {}),
     ...(intent.partFillsFrame === true ? { partFillsFrame: true } : {}),
+    ...(intent.partFillsFrame === true &&
+    typeof intent.requiredPart === 'string' &&
+    intent.requiredPart.trim()
+      ? { requiredPart: intent.requiredPart.trim().slice(0, 200) }
+      : {}),
   };
 }

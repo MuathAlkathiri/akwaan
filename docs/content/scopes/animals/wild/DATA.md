@@ -1,7 +1,8 @@
 # حيوانات البر (`wild`) — DATA.md
 
-> **التاريخ:** 2026-12-11 (**نسخة 1**). **النطاق:** يحلّ محل السافانا (`savanna`) بقرار المالك: حيوان يعرفه أغلب السعوديين من النظرة الأولى باسم عربي شائع واحد. **المنهج:** صفحات خام بـcurl أو API بدون متصفح؛ كل اقتباس في ملفات `data/` مطابَق بالسكربت على نص الصفحة المحمّلة (أي اقتباس غير موجود يوقف السكربت). المصادر: ADW، ويكيبيديا (API)، San Diego Zoo Wildlife Alliance، Smithsonian National Zoo، National Geographic، Australian Museum، SeaWorld، Zoo d'Amneville، Diergaarde Blijdorp، Scientific American، Live Science، ScienceInsights.
-> **الحالات:** `verified` صفحتان مستقلتان أو أكثر وفرق بين المصادر ≤ 15%؛ `disputed` فرق أعلى من 15% أو تعارض داخل الصفحة (القيمة محجوبة ولا نختار)؛ `unverified` صفحة واحدة أو لا شيء؛ `blocked` ما لا يقدر قرار القاعدة أن يعطيه.
+> **التاريخ:** 2026-12-11 (**نسخة 2**، بعد مراجعة الجولة 3). **النطاق:** يحلّ محل السافانا (`savanna`) بقرار المالك: حيوان يعرفه أغلب السعوديين من النظرة الأولى باسم عربي شائع واحد. **المنهج:** صفحات خام بـcurl أو API بدون متصفح؛ كل اقتباس في ملفات `data/` مطابَق بالسكربت على نص الصفحة المحمّلة (أي اقتباس غير موجود يوقف السكربت). المصادر: ADW، ويكيبيديا (API)، San Diego Zoo Wildlife Alliance، Smithsonian National Zoo، National Geographic، Australian Museum، SeaWorld، Zoo d'Amneville، Diergaarde Blijdorp، Scientific American، Live Science، ScienceInsights.
+> **الحالات:** `verified` صفحتان مستقلتان أو أكثر **تذكران الرقم نفسه** (بعد قاعدة نصف الشهر للحمل، وهي تحويل مذكور) وفرق ≤ 15%؛ `disputed` فرق أعلى من 15% أو تعارض داخل الصفحة (القيمة محجوبة ولا نختار)؛ `unverified` صفحة واحدة أو لا شيء؛ `blocked` ما لا يقدر قرار القاعدة أن يعطيه.
+> **تغيير النسخة 2 (2026-12-11):** الجولة 3 وجدت أن أرقامًا `verified` لا تذكرها أي صفحة (منتصف مدى أو منتصف رقمين مختلفين). كل رقم من هذا النوع صار `disputed` (أو `unverified` إن ذكرته صفحة واحدة)، والقراءات الأصلية محفوظة في `data/wild-data-stats.json` (`previousStatus`، `previousValue`). أُضيفت قراءات SDZWA للكنغر والفهد والذئب. **لا تستعمل أي رقم وزن أو سرعة قديم من هذا الملف كجواب.**
 > **قاعدة الشهور (من السافانا):** الشهور = الأيام ÷ 30.44، لأقرب نصف شهر، ولا تُقبل إلا داخل مدى المصدر أو إذا ذكر المصدر الشهور.
 
 ## 1. الجدول الرئيسي: كل حاجة، حالتها، سعتها
@@ -9,10 +10,10 @@
 | الحاجة | الحالة | السعة | ما ينقص |
 |---|---|---|---|
 | قائمة اللعبة «خمّن المخفي» (§2) | `verified` مع **3 أحكام مطلوبة** | **18 حيوانًا** (16 جواب صورة + الفهد وفرس النهر أرقام فقط). لا صفّان متطابقان في الأعمدة الخمسة، ولا تعارض مع بقية الملف | الأرجل للغوريلا والشمبانزي والكنغر؛ اسم «النمر»؛ نوع الغزال (§3) |
-| رقم الحيوان: **الوزن** (§4.1) | `verified` | **5 من 16** (الأسد 199، الضبع 63، الحمار الوحشي 280، الباندا 103، الغزال 16.5) + فرس النهر 2900 أرقام فقط = **6** | 11 محجوبة (متنازع): معظمها لأن الذكر والأنثى بينهما مرتين أو أكثر |
-| رقم الحيوان: **الحمل / الحضانة** (§4.2) | `verified` | **14 من 16** + الفهد 3.0 = **15** (الكنغر بالأيام أفضل؛ الدب والباندا تحفظ تعريف) | الضبع وفرس النهر متنازعان (تعارض داخل صفحة ADW)، الثعلب لا تعطيه القاعدة قيمة |
-| رقم الحيوان: **أعلى سرعة** (§4.3) | `verified` | **5 من 16** (الذئب 60، الثعلب 50، الضبع 60، الزرافة 60، الكنغر 62) + الفهد 100 = **6** | الحمار الوحشي ووحيد القرن وفرس النهر متنازعة؛ 9 بصفحة واحدة أو بلا صفحة |
-| رقم الحيوان: **العمر في البرية** (§4.4) | `verified` | **5** (الأسد 14، الدب 25، الثعلب 3، الغوريلا 37.5، التمساح 45) | 6 متنازعة (+ فرس النهر)، 5 بصفحة واحدة؛ لا شيء للفهد |
+| رقم الحيوان: **الوزن** (§4.1) | `blocked` | **0 من 16**. كل «الأوزان المؤكدة» القديمة (الأسد 199، الضبع 63، الحمار الوحشي 280، الباندا 103، فرس النهر 2900) كانت منتصف مدى، والغزال 16.5 تذكره ADW وحدها (`unverified`) | يفتح لو قرّر المنسّق قبول «متوسط البالغين المذكور» من صفحة واحدة، أو سمح بمدى بدل رقم |
+| رقم الحيوان: **الحمل / الحضانة** (§4.2) | `verified` | **9 من 16**: الأسد 3.5، النمر 3.5، الذئب 2، الفيل 22، الغوريلا 8.5، القرد 7.5، الكنغر 1 (بالأيام 33 أفضل)، التمساح 3، الغزال 6 + الفهد 3.0 = **10** (الأخير أرقام فقط) | صارت متنازعة في الجولة 3: الدب، الزرافة (15 مقابل 14)، الحمار الوحشي، وحيد القرن، الباندا؛ والضبع وفرس النهر من قبل؛ الثعلب لا تعطيه القاعدة قيمة |
+| رقم الحيوان: **أعلى سرعة** (§4.3) | `partial` | **2 من 16**: الضبع 60 (ثلاث صفحات)، الزرافة 60 (ADW أعلى المدى وWP «up to 60»؛ SDZWA 56 معارضة 7%) | صارت متنازعة: الذئب (ADW 55–70، WP 56–64، SDZWA 61)، الثعلب (48 مقابل 50)، الكنغر (ADW 64، WP ~60، SDZWA 56)، الفهد (مرشح 112 لقرار المنسّق)، + الحمار الوحشي ووحيد القرن وفرس النهر من قبل |
+| رقم الحيوان: **العمر في البرية** (§4.4) | `partial` | **2**: الدب 25 (ثلاث صفحات)، التمساح 45 (ثلاث صفحات). بركة صغيرة جدًا | الأسد 14 والثعلب 3 (صفحة واحدة) صارا `unverified`؛ الغوريلا 37.5 منتصف فصار `disputed` |
 | خرافة وإلا حقيقة (§5) | `verified` | **18 عبارة** (10 صحيحة، 8 خاطئة) عن **14 حيوانًا**، لكل عبارة صفحتان. حيوان واحد في التحدي الواحد: التحدي حتى 14 سؤالًا | ما بقي محجوبًا في §5.2 |
 | صور القنبلة (§6) | `partial` | بركة صور موجودة على Commons للـ16، لكن **لم تُفتح صورة**؛ «واضحة نهارية بجسم كامل» لم تتأكد من أي رقم | الكنغر (3 QI)، الباندا (11)، الشمبانزي (13)، الزرافة (18): بركة ضيقة؛ الغزال بلا فئة QI |
 
@@ -73,24 +74,24 @@
 ### 4.1 الوزن (كجم)
 | الحيوان | القيمة | الحالة | الفرق بين المصادر | المصادر | ملاحظة |
 |---|---|---|---|---|---|
-| الأسد | **199** kg | verified | 4.2% | ADW, SDZWA | Same figure as the game list (ADW midpoint). SDZWA pooled midpoint 191, 4% lower. |
+| الأسد | —  | disputed | 4.2% | ADW, SDZWA | ROUND 3: لا صفحة تذكر هذا الرقم؛ كان منتصف مدى/أرقام مختلفة (كانت verified). ADW مدى 126–272؛ SDZWA أنثى 122–180 وذكر 150–260. |
 | النمر | —  | disputed | 42.8% | ADW, SDZWA, WP | Game-list value 257 (ADW species midpoint) is not a Bengal figure; Bengal pooled midpoint is 180. |
 | الذئب | —  | disputed | 28.7% | ADW, NZP, NatGeo, WP | Game-list value 40 = Wikipedia stated mean (the only stated average). Others use range midpoints near 50. |
 | الدب | —  | disputed | 110.6% | ADW, NatGeo, SDZWA, WP | Game-list 340 = ADW range midpoint; population averages are 152 to 217. Withheld for estimates. |
 | الثعلب | —  | disputed | 23.2% | ADW, NatGeo, WP | Game-list 8.5 = ADW midpoint. NatGeo is 23% lower. |
-| الضبع | **63** kg | verified | 4.0% | ADW, SDZWA, WP | Matches game list (63). |
+| الضبع | —  | disputed | 4.0% | ADW, SDZWA, WP | ROUND 3: لا صفحة تذكر هذا الرقم؛ كان منتصف مدى/أرقام مختلفة (كانت verified). ADW مدى 45–80؛ SDZWA 40–86؛ WP متوسط مدى 60–70. |
 | الفيل | —  | disputed | 48.1% | ADW, WP | Game-list 4050 is a computed ADW midpoint (see savanna DATA §1). Not comparable with male-only figures. Withheld for estimates. |
 | الزرافة | —  | disputed | 54.0% | ADW, SDZWA, WP | Game-list 1555 = ADW midpoint; the other two are ~35% lower. Withheld. |
-| الحمار الوحشي | **280** kg | verified | 12.7% | ADW, WP | 13% apart, inside the 15% line. Matches game list (280). |
+| الحمار الوحشي | —  | disputed | 12.7% | ADW, WP | ROUND 3: متنازع بحكم المنسّق (فرق 22%): ADW مدى 175–385؛ WP ذكر 220–322 وأنثى 175–250. لا صفحة تذكر هذا الرقم؛ كان منتصف مدى/أرقام مختلفة (كانت verified). |
 | وحيد القرن | —  | disputed | 17.9% | ADW, WP | 18% apart. Game-list 2300 is the ADW midpoint. |
 | الغوريلا | —  | disputed | 44.6% | ADW, SDZWA, WP | Game-list 180 = ADW stated average; the pooled midpoints are about 125 (45% apart). Withheld. |
 | القرد | —  | disputed | 37.1% | ADW, SDZWA, WP | Game-list 48 = ADW midpoint; WP means imply 35 (37% apart). Withheld. |
 | الكنغر | —  | disputed | 27.2% | ADW, SDZWA, WP | Sex difference is a factor of two; no single adult figure is stated. Game-list value 72.5 = WP male-typical midpoint, a choice. |
-| الباندا | **103** kg | verified | 10.3% | ADW, SDZWA, WP | 10% spread. Matches game list (103). |
+| الباندا | —  | disputed | 10.3% | ADW, SDZWA, WP | ROUND 3: لا صفحة تذكر هذا الرقم؛ كان منتصف مدى/أرقام مختلفة (كانت verified). ADW مدى 80–125؛ WP 100–115؛ SDZWA 70–125. |
 | التمساح | —  | disputed | 473.5% | NatGeo, SDZWA (ielc fact sheet), WP, Zoo d'Amneville | Game-list 227 = National Geographic stated average (500 lb). Others 85 to 487. Withheld. |
 | الفهد (أرقام فقط) | —  | disputed | 19.8% | ADW, NZP, SDZWA, WP | 20% apart. Game-list 47. Withheld. |
-| فرس النهر (أرقام فقط) | **2900** kg | verified | 1.7% | ADW, SDZWA | 2% apart. Matches game list (2900). |
-| الغزال | **16.5** kg | verified | 6.1% | ADW, WP | 6% apart. |
+| فرس النهر (أرقام فقط) | —  | disputed | 1.7% | ADW, SDZWA | ROUND 3: لا صفحة تذكر هذا الرقم؛ كان منتصف مدى/أرقام مختلفة (كانت verified). ADW مدى 1300–4500؛ SDZWA أنثى 1400 وذكر 1600–4500. |
+| الغزال | — | unverified | 6.1% | ADW | ROUND 3: ADW وحدها تذكر متوسط 16.5؛ WP مدى 15–20. (كانت verified) |
 
 ### 4.2 الحمل بالشهور (الحضانة للتمساح)
 | الحيوان | القيمة | الحالة | الفرق بين المصادر | المصادر | ملاحظة |
@@ -98,17 +99,17 @@
 | الأسد | **3.5** months | verified | 14.3% | ADW, NZP, SDZWA, WP | Three pages say 3.5 months, SDZWA says almost 4. |
 | النمر | **3.5** months | verified | 12.7% | ADW, SDZWA, WP | 3.5 lies inside the ADW range (3.15 to 3.65 months). |
 | الذئب | **2** months | verified | 11.4% | ADW, NZP, WP | 2.0 months = 60.9 days, inside the ADW range (60 to 63); just under the WP and NZP lower bound (62). |
-| الدب | **7.5** months | verified | 4.7% | ADW, SDZWA, WP | DEFINITION CAVEAT: the figure includes delayed implantation; the pregnancy proper is about eight weeks (ADW, WP). 7.5 is inside the ADW range (5.9 to 8.7) and the SDZWA range. |
+| الدب | —  | disputed | 4.7% | ADW, SDZWA, WP | ROUND 3: لا صفحتان تذكران 7.5: ADW مدى 180–266 يوم؛ SDZWA 6–8 شهور؛ WP نحو 8 أسابيع بعد 6 شهور تأخير. (كانت verified) |
 | الثعلب | —  | blocked | 2.9% | ADW, WP | Both sources agree (about 52 days = 1.7 months) but 1.5 months (45.7 d) lies outside both ranges and 2.0 months (60.9 d) too, so the half-month rule gives no value. Usable only in days. |
 | الضبع | —  | disputed | 16.6% | ADW, SDZWA, WP | Savanna DATA blocked this on the ADW page conflict (110 days vs 4 months). Two independent pages (SDZWA 98 to 111 d, WP 110 d) back 110 days; 3.5 months = 106.5 d is inside the SDZWA range. WITHHELD by the 15% rule: with the AD... |
 | الفيل | **22** months | verified | 0.0% | ADW, WP |  |
-| الزرافة | **15** months | verified | 7.2% | ADW, SDZWA, WP | 15 inside the ADW range and the WP range (13.1 to 15.1). |
-| الحمار الوحشي | **12.5** months | verified | 8.3% | ADW, SDZWA, WP | 12.5 months = 380 d, inside the ADW range and the SDZWA range (SDZWA page covers zebras generally). |
-| وحيد القرن | **17.5** months | verified | 10.9% | ADW, WP | 9% apart. Savanna DATA used 17.5; WP says 16. 17.5 is inside the ADW range (17.4 to 18.1). |
+| الزرافة | —  | disputed | 7.2% | ADW, SDZWA, WP | ROUND 3: ADW متوسط 457 يوم (15.0 شهر)؛ SDZWA 14 شهر؛ WP 400–460 يوم. 15 مقابل 14 لم تتوحد. (كانت verified) |
+| الحمار الوحشي | —  | disputed | 8.3% | ADW, SDZWA, WP | ROUND 3: ADW مدى 360–396 يوم؛ SDZWA مدى 12–14 شهر؛ WP «نحو سنة». لا صفحة تذكر 12.5. (كانت verified) |
+| وحيد القرن | —  | disputed | 10.9% | ADW, WP | ROUND 3: ADW مدى 530–550 يوم (17.4–18.1)؛ WP 16 شهر. 17.5 تحويل مدى لا تذكره صفحة. (كانت verified) |
 | الغوريلا | **8.5** months | verified | 7.0% | ADW, NZP, NatGeo, SDZWA | 256 d = 8.41 months; 8.5 stated by NZP. |
 | القرد | **7.5** months | verified | 6.7% | ADW, SDZWA, WP | WP says 8, 7% higher. |
 | الكنغر | **1** months | verified | 0.0% | ADW, Australian Museum, SDZWA (ielc fact sheet) | 33 days = 1.08 months. Three pages agree in DAYS; the months rule gives 1.0, which is 30.4 days (8% below). Better asked in days. |
-| الباندا | **4.5** months | verified | 7.9% | ADW, SDZWA, WP | DEFINITION CAVEAT: delayed implantation; SDZWA says the fetus itself takes about 50 days. 4.5 months (137 d) is inside all three ranges. |
+| الباندا | —  | disputed | 7.9% | ADW, SDZWA, WP | ROUND 3: ADW 112–163 يوم؛ WP 95–160؛ SDZWA 84–184: ثلاثة مدى بلا رقم مذكور. (كانت verified) |
 | التمساح | **3** months | verified | 13.6% | Diergaarde Blijdorp, SDZWA (ielc fact sheet), WP, Zoo d'Amneville (labelled "gestation") | Three pages in days (84 to 90), one in months (3 to 3.5). 3.0 = 91 days, one day over the day-ranges but stated in months by Blijdorp. |
 | الفهد (أرقام فقط) | **3** months | verified | 1.3% | ADW, SDZWA, WP | Inside the ADW range (2.96 to 3.12). |
 | فرس النهر (أرقام فقط) | — | disputed | 32.6% | ADW, SDZWA, WP | ADW تذكر 324 يومًا (10.6 شهر) و234 يومًا (7.7) في الصفحة نفسها؛ محجوب بنفس قاعدة الضبع. بدون الـ324: SDZWA وويكيبيديا 8 شهور وADW 234 يوم = 7.7، فتصح 8. للمنسّق أن يقرّر أن الـ324 خطأ مطبعي. |
@@ -119,9 +120,9 @@
 |---|---|---|---|---|---|
 | الأسد | —  | unverified | 38.5% | WP | One page only; ADW, NZP, SDZWA give none. Withheld. |
 | النمر | —  | unverified | — | WP | One page only. Withheld. |
-| الذئب | **60** km/h | verified | 4.2% | ADW, WP | Both ranges overlap; 60 is inside both. Value is derived (midpoint). |
+| الذئب | —  | disputed | 4.2% | ADW, WP | ROUND 3: لا رقم تذكره صفحتان. ADW «up to 55 to 70»؛ WP «56–64 km/h»؛ SDZWA (جديدة) «up to 38 mph (61 km/h)». كان 60 منتصفًا. (كانت verified) |
 | الدب | —  | unverified | — | NatGeo | One page only. Withheld. |
-| الثعلب | **50** km/h | verified | 4.2% | ADW, WP | 4% apart. |
+| الثعلب | —  | disputed | 4.2% | ADW, WP | ROUND 3: ADW 48 مقابل WP 50؛ لا رقم مشترك. (كانت verified) |
 | الضبع | **60** km/h | verified | 0.0% | ADW, SDZWA, WP | Same as savanna cross-check. |
 | الفيل | —  | unverified | — | ADW | One page only. |
 | الزرافة | **60** km/h | verified | 7.1% | ADW, SDZWA, WP | SDZWA 56 is 7% lower. |
@@ -129,27 +130,27 @@
 | وحيد القرن | —  | disputed | 60.0% | ADW, WP | Carried from the savanna cross-check (5 institutional pages at 40, WP at 64 and 48 to 50). Withheld. |
 | الغوريلا | —  | unverified | — |  | No page read gives a running speed. |
 | القرد | —  | unverified | — |  | No page read gives a running speed. |
-| الكنغر | **62** km/h | verified | 6.7% | ADW, WP | 7% apart; value derived (midpoint). |
+| الكنغر | —  | disputed | 6.7% | ADW, WP | ROUND 3: كان 62 منتصف ADW 64 وWP «around 60». SDZWA (صفحة kangaroo-and-wallaby، قُرئت 2026-12-11): الكنغر الأحمر «up to almost 35 miles (56 kilometers) per hour»، والصفحة نفسها تقول 48 كم/س للكنغر الأكبر والإناث. لا رقم تذكره صفحتان. (كانت verified) |
 | الباندا | —  | unverified | — |  | No page read gives a running speed. |
 | التمساح | —  | unverified | 132.1% | WP | One page only; land vs water not comparable. |
-| الفهد (أرقام فقط) | **100** km/h | verified | 8.3% | ADW, NZP, WP | Ranges overlap at 96 to 104; 100 is derived (middle of the overlap). |
+| الفهد (أرقام فقط) | —  | disputed | 8.3% | ADW, NZP, WP | ROUND 3: كان 100 «وسط تداخل» ولا صفحة تذكره. ADW مدى 80–112؛ WP 93–104 (الأعلى الموثوق 104)؛ NZP 60–70 ميل (96–112)؛ SDZWA «up to 70 mph (112 km/h)». مرشّح 112: تذكره SDZWA صراحة وتنتهي عنده مدى ADW وNZP، لكن WP تقول 104؛ القرار للمنسّق. (كانت verified) |
 | فرس النهر (أرقام فقط) | —  | disputed | 0.0% | ADW, SDZWA | Carried from savanna cross-check (NatGeo 22 mph = 35 km/h, 18% apart). Withheld. |
 | الغزال | —  | unverified | — | WP | One page only; ADW has none. |
 
 ### 4.4 العمر في البرية (سنة)
 | الحيوان | القيمة | الحالة | الفرق بين المصادر | المصادر | ملاحظة |
 |---|---|---|---|---|---|
-| الأسد | **14** years | verified | 3.6% | ADW, WP | Average in the wild. |
+| الأسد | — | unverified | — | ADW | ROUND 3: صفحة ADW وحدها تذكر 14؛ WP مدى 12–17. (كانت verified) |
 | النمر | —  | disputed | 50.0% | ADW, WP | Withheld. |
 | الذئب | —  | disputed | 27.3% | ADW, NatGeo | Withheld (27% apart). |
 | الدب | **25** years | verified | 0.0% | NatGeo, SDZWA, WP | Three pages. |
-| الثعلب | **3** years | verified | 0.0% | ADW, NatGeo, WP | Average in the wild. |
+| الثعلب | — | unverified | — | ADW | ROUND 3: ADW وحدها تذكر 3.0؛ NatGeo «2 to 4»؛ WP لا تتجاوز 5. (كانت verified) |
 | الضبع | —  | unverified | — | ADW | One page only. |
 | الفيل | —  | unverified | 11.5% | ADW, WP | Average vs maximum: not the same measure. |
 | الزرافة | —  | disputed | 204.0% | ADW, WP | Withheld. |
 | الحمار الوحشي | —  | disputed | 25.0% | ADW, WP | ADW page also lists a 9-year wild average. Withheld. |
 | وحيد القرن | —  | disputed | 17.1% | ADW, WP | ADW lists two different wild figures. Withheld. |
-| الغوريلا | **37.5** years | verified | 14.3% | ADW, NatGeo, WP | Range 35 to 40; 14% between ends. Value is derived (midpoint). |
+| الغوريلا | —  | disputed | 14.3% | ADW, NatGeo, WP | ROUND 3: كان 37.5 منتصف: ADW مدى 35–40؛ NatGeo 35؛ WP حتى 40. (كانت verified) |
 | القرد | —  | disputed | 112.9% | WP | Same page, 13 to 33 depending on site. Withheld. |
 | الكنغر | —  | unverified | 4.5% | ADW, NatGeo | Both are maxima, not averages. |
 | الباندا | —  | unverified | — | ADW | One page only. |
@@ -163,6 +164,10 @@
 **وزن ذكر الغوريلا (طلب ANGLES §4.1، D-139):** `disputed`، مصادر ثلاثة للذكر وحده: ويكيبيديا 145–191 (168)، SDZWA 136–181 (158.5)، NZP متوسط 136.1؛ الفرق 23%، محجوب. مدى الذكر والأنثى لا يتداخلان في أي مصدر (الأنثى 58–98).
 
 **السرعات المحجوبة المنقولة من السافانا:** وحيد القرن (40 مقابل 64، ويكيبيديا ذاتها 48–50)، فرس النهر (30 مقابل 35.4)، غزال طومسون (60–90). الحمار الوحشي جديد: ADW 88 كم/س (55 ميلًا) مقابل SDZWA 64.
+
+**الجولة 3، ما قد يُستعمل:** (أ) الكنغر: لا رقم تذكره صفحتان (64 / ~60 / 56)، فلا يُستعمل رقم. (ب) الذئب: لا (55–70 / 56–64 / 61). (ج) الفهد: 112 كم/س (70 ميل) تذكره SDZWA صراحة وتنتهي عنده مدى ADW وNZP، ويعارضه WP (الأعلى الموثوق 104)؛ **مرشّح لا جاهز**، حكم للمنسّق. (د) الزرافة 60: تذكرها ADW (أعلى مدى 32–60) وWP («up to 60»)، فصالحة بملاحظة SDZWA 56. (هـ) غزال الجبل (mountain) سرعته 80 تذكرها ADW وWP صراحة، لكنه ليس الغزال المقترح (dorcas: WP وحدها 80/96).
+
+**سعة كل مقياس بعد الجولة 3 (من 16 جواب صورة):** الوزن 0؛ الحمل/الحضانة 9 (+الفهد = 10)؛ السرعة 2؛ العمر في البرية 2.
 
 ## 5. خرافة وإلا حقيقة — `data/wild-data-myths.json`
 
