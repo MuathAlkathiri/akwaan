@@ -83,6 +83,7 @@ import { RecipeCompositor } from './application/recipe-compositor.service';
 import { RecipeQuestionService } from './application/recipe-question.service';
 import { SourcedNumberQuestionService } from './application/sourced-number-question.service';
 import { LaTahriqhaDishService } from './application/la-tahriqha-dish.service';
+import { BombPictureService } from './application/bomb-picture.service';
 import { FcCard, FcCardSchema } from '../world-content/schemas/fc-card.schema';
 import { DifferenceSceneService } from './application/difference-scene.service';
 import { DifferenceSceneStore } from './infrastructure/difference-scene.store';
@@ -328,6 +329,7 @@ import {
     RecipeQuestionService,
     SourcedNumberQuestionService,
     LaTahriqhaDishService,
+    BombPictureService,
     YoutubeProbeService,
     DifferenceSceneStore,
     DifferenceSceneService,
