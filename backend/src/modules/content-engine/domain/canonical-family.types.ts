@@ -158,6 +158,16 @@ export interface FamilyVariant {
    */
   share?: number;
   /**
+   * The most of a batch this template may fill, as a fraction of the batch
+   * (0 < batchShare <= 1): at most max(1, floor(count × batchShare)) slots,
+   * so 1/3 is one slot in a batch of three. A template with a batchShare is
+   * also drawn only after the family's templates without one have had their
+   * turn in the batch. Animals/wild round 3: two very-easy standing photos in
+   * a bomb of three, and «مين أقرب» kept to gestation with one speed at most.
+   * Absent: the template rotates as before.
+   */
+  batchShare?: number;
+  /**
    * `detail`: this template's picture is one part of the subject filling the
    * frame (a coat pattern, a horn), so a picture showing the whole head or
    * face is refused even when it is "part" of the subject (animals/wild

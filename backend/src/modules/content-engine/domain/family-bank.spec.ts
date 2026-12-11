@@ -1,6 +1,9 @@
 import {
   applyFamilyBankEntry,
   familyBankBrief,
+  familyBankClaims,
+  familyBankRationale,
+  familyBankSubjectCheck,
   nestedOptionPair,
   parseFamilyBank,
   planFamilyBank,
@@ -94,6 +97,13 @@ describe('parseFamilyBank', () => {
       prompt: 'كم شهر تحمل اللبوة تقريبًا؟',
       correctValue: 3.5,
       slider: { min: 0, max: 24, step: 0.5, unit: 'شهر' },
+      readings: [
+        {
+          source: 'Animal Diversity Web',
+          url: 'https://animaldiversity.org/accounts/Panthera_leo/',
+          quote: 'Average gestation period 3.5 months',
+        },
+      ],
     };
     expect(parseFamilyBank([entry], CLOSEST)).toEqual({ entries: [entry] });
     const off = parseFamilyBank([{ ...entry, correctValue: 3.25 }], CLOSEST);
@@ -102,6 +112,133 @@ describe('parseFamilyBank', () => {
     expect('error' in outside && outside.error).toContain('not on its slider');
     const onMc = parseFamilyBank([{ ...entry, variant: undefined }], MC);
     expect('error' in onMc && onMc.error).toContain('not closest');
+  });
+
+  // Round 3: a number checked against a sentence the model wrote
+  // («commonly cited as about 62 km/h») instead of what the sources say.
+  it('refuses a number without the readings that state it', () => {
+    const parsed = parseFamilyBank(
+      [
+        {
+          key: 'kangaroo-speed',
+          variant: 'gestation',
+          brief: 'b',
+          correctValue: 62,
+          slider: { min: 0, max: 120, step: 1, unit: 'كم/س' },
+        },
+      ],
+      CLOSEST,
+    );
+    expect('error' in parsed && parsed.error).toContain(
+      'needs the readings that state it',
+    );
+  });
+
+  it.each([
+    ['an empty list', []],
+    ['a reading without a quote', [{ source: 'ADW' }]],
+    ['a reading without a source', [{ quote: 'x' }]],
+    ['a plain-http url', [{ source: 'ADW', quote: 'x', url: 'http://a.org' }]],
+  ])('refuses readings with %s', (_label, readings) => {
+    const parsed = parseFamilyBank([{ ...myth(), readings }], MC);
+    expect('error' in parsed && parsed.error).toContain('needs readings');
+  });
+
+  it('reads a subject list and refuses an empty one', () => {
+    expect(
+      parseFamilyBank([{ ...myth(), subject: ['أسد', 'lion'] }], MC),
+    ).toEqual({ entries: [{ ...myth(), subject: ['أسد', 'lion'] }] });
+    for (const subject of [[], [''], 'lion']) {
+      const parsed = parseFamilyBank([{ ...myth(), subject }], MC);
+      expect('error' in parsed && parsed.error).toContain('subject names');
+    }
+  });
+});
+
+describe('the bank entry owns the concept and the claims (round 3)', () => {
+  const gorilla: FamilyBankEntry = {
+    key: 'gorilla-plant-diet',
+    variant: 'fix-the-myth',
+    brief: 'الغوريلا البرية تعيش أساسًا على النبات',
+    subject: ['غوريلا', 'gorilla'],
+    prompt: 'وش أغلب أكل الغوريلا البرية؟',
+    readings: [
+      {
+        source: 'Smithsonian National Zoo',
+        url: 'https://nationalzoo.si.edu/animals/western-lowland-gorilla',
+        quote: 'Gorillas are primarily herbivorous',
+      },
+      { source: 'ADW', quote: 'Wild gorillas are herbivores' },
+    ],
+  };
+
+  it('sends the sources’ own words to the fact check, named and linked', () => {
+    expect(familyBankClaims(gorilla)).toEqual([
+      'Smithsonian National Zoo (https://nationalzoo.si.edu/animals/western-lowland-gorilla): «Gorillas are primarily herbivorous»',
+      'ADW: «Wild gorillas are herbivores»',
+    ]);
+    const { readings: _r, ...bare } = gorilla;
+    void _r;
+    expect(familyBankClaims(bare)).toEqual([gorilla.brief]);
+  });
+
+  it('refuses the round 3 draft: a hyena concept under a gorilla entry', () => {
+    expect(
+      familyBankSubjectCheck(gorilla, {
+        concept:
+          'Spotted hyenas are widely believed to be scavengers, but they are mainly active hunters.',
+        prompt: { ar: 'وش أغلب أكل الغوريلا البرية؟' },
+      }),
+    ).toEqual({
+      status: 'off-subject',
+      modelConcept:
+        'Spotted hyenas are widely believed to be scavengers, but they are mainly active hunters.',
+    });
+  });
+
+  it('passes a concept that names the subject, in either language, «ال» or not', () => {
+    for (const concept of [
+      'Wild gorillas eat mostly plants.',
+      'الغوريلا تاكل نبات أساسًا',
+    ])
+      expect(familyBankSubjectCheck(gorilla, { concept })).toEqual({
+        status: 'matched',
+      });
+  });
+
+  it('also holds the model’s own question to the subject where the entry fixes none', () => {
+    const hyena: FamilyBankEntry = {
+      key: 'hyena-hunts-its-food',
+      brief: 'الضبع المرقط صيّاد',
+      subject: ['ضبع', 'hyena'],
+    };
+    expect(
+      familyBankSubjectCheck(hyena, {
+        concept: 'Hyenas hunt most of their food.',
+        prompt: { ar: 'وش أغلب أكل الغوريلا؟' },
+      }),
+    ).toMatchObject({
+      status: 'off-subject',
+      modelPrompt: 'وش أغلب أكل الغوريلا؟',
+    });
+    expect(
+      familyBankSubjectCheck(hyena, {
+        concept: 'Hyenas hunt most of their food.',
+        prompt: { ar: 'أغلب أكل الضبع المرقط من وين؟' },
+      }),
+    ).toEqual({ status: 'matched' });
+  });
+
+  it('checks nothing for an entry that names no subject', () => {
+    const { subject: _s, ...bare } = gorilla;
+    void _s;
+    expect(
+      familyBankSubjectCheck(bare, { concept: 'Koalas.' }),
+    ).toBeUndefined();
+  });
+
+  it('tells the model the subject', () => {
+    expect(familyBankBrief(gorilla)).toContain('Its subject is «غوريلا»');
   });
 });
 
@@ -293,5 +430,74 @@ describe('applyFamilyBankEntry', () => {
     expect(brief).toContain('«lion-hunt»');
     expect(brief).toContain('«اللبوات» (correct)');
     expect(brief).toContain(entry.prompt!);
+  });
+});
+
+describe('the entry’s own reasons for its wrong options', () => {
+  const entry: FamilyBankEntry = {
+    key: 'rhino-horn-keratin',
+    brief: 'Rhino horn is keratin.',
+    prompt: 'قرن وحيد القرن من إيش مصنوع؟',
+    options: ['كيراتين', 'عظم', 'عاج', 'غضروف'],
+    reasons: ['the myth', 'tusks are ivory', 'the nose is cartilage'],
+  };
+
+  it('reads one reason per wrong option and refuses any other count', () => {
+    expect(
+      parseFamilyBank([{ ...entry, variant: 'fix-the-myth' }], MC),
+    ).toEqual({ entries: [{ ...entry, variant: 'fix-the-myth' }] });
+    for (const reasons of [
+      ['a', 'b'],
+      ['a', 'b', 'c', 'd'],
+      ['a', '', 'c'],
+    ]) {
+      const parsed = parseFamilyBank([{ ...entry, reasons }], MC);
+      expect('error' in parsed && parsed.error).toContain(
+        'one reason per wrong option',
+      );
+    }
+    const { options: _o, ...noOptions } = entry;
+    void _o;
+    const parsed = parseFamilyBank([noOptions], MC);
+    expect('error' in parsed && parsed.error).toContain('one reason');
+  });
+
+  it('pins each reason to the id its option got in the draft', () => {
+    const applied = applyFamilyBankEntry({}, entry, 'seed-r');
+    const rationale = familyBankRationale(entry, applied)!;
+    const options = (
+      applied.answerPayload as {
+        options: { id: string; label: { ar: string } }[];
+        correctOptionId: string;
+      }
+    ).options;
+    const label = (id: string) => options.find((o) => o.id === id)?.label.ar;
+    expect(rationale.map((r) => [label(r.optionId), r.why])).toEqual([
+      ['عظم', 'the myth'],
+      ['عاج', 'tusks are ivory'],
+      ['غضروف', 'the nose is cartilage'],
+    ]);
+    const { reasons: _r, ...bare } = entry;
+    void _r;
+    expect(familyBankRationale(bare, applied)).toBeUndefined();
+  });
+});
+
+describe('two entries about one animal in a batch', () => {
+  it('draws another animal while one is left', () => {
+    const bank: FamilyBankEntry[] = [
+      { key: 'rhino-a', brief: 'a', subject: ['وحيد القرن'] },
+      { key: 'rhino-b', brief: 'b', subject: ['وحيد القرن'] },
+      { key: 'tiger', brief: 'c', subject: ['نمر'] },
+    ];
+    for (const seed of ['a', 'b', 'c', 'd', 'e', 'f']) {
+      const { plans } = planFamilyBank({
+        families: [{ familyKey: 'myth', bank }],
+        slots: [{ familyKey: 'myth' }, { familyKey: 'myth' }],
+        seed,
+      });
+      const subjects = [...plans.values()].map((p) => p.entry.subject![0]);
+      expect(new Set(subjects).size).toBe(2);
+    }
   });
 });

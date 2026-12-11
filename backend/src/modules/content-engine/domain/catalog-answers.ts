@@ -27,6 +27,13 @@ export interface FamilyAnswerEntry {
   search?: string;
   /** Variant keys under which this answer's picture is very easy. */
   veryEasy?: string[];
+  /**
+   * The part a close-up of this answer must show, in English, for the
+   * vision check («the horn on its snout»). Animals/wild round 3: a rhino
+   * close-up of an eye and muddy skin passed as `clear` for an alt text
+   * that named the horn, because nothing asked whether the horn was there.
+   */
+  closeUpPart?: string;
 }
 
 const text = (value: unknown): string | undefined =>
@@ -72,6 +79,9 @@ export function parseFamilyAnswers(
     const search = text(value.search);
     if (value.search !== undefined && !search)
       return { error: `${at} (${answer}) has an empty search name` };
+    const closeUpPart = text(value.closeUpPart);
+    if (value.closeUpPart !== undefined && !closeUpPart)
+      return { error: `${at} (${answer}) has an empty closeUpPart` };
     const veryEasy = Array.isArray(value.veryEasy)
       ? value.veryEasy.map(text)
       : value.veryEasy === undefined
@@ -89,6 +99,7 @@ export function parseFamilyAnswers(
       accepted: accepted as string[],
       ...(search ? { search } : {}),
       ...(veryEasy.length ? { veryEasy: veryEasy as string[] } : {}),
+      ...(closeUpPart ? { closeUpPart } : {}),
     };
     const names = catalogAcceptedAnswers(entry);
     if (names.length > MAX_NAMES)

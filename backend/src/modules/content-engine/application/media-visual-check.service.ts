@@ -126,15 +126,27 @@ const DETAIL_FRAMINGS = ['whole', 'head', 'detail'] as const;
 function plainSubjectSchema(subject: {
   photographOnly?: boolean;
   partFillsFrame?: boolean;
+  requiredPart?: string;
 }): Record<string, unknown> {
   if (!subject.photographOnly && !subject.partFillsFrame)
     return PLAIN_SUBJECT_VISION_SCHEMA as unknown as Record<string, unknown>;
   const base = PLAIN_SUBJECT_VISION_SCHEMA;
+  // A detail template also says which part it shows (animals/wild round
+  // 3): the part the description names, whether it is in the picture, and
+  // the part the catalog requires.
+  const partQuestions = subject.partFillsFrame
+    ? [
+        'namedPart',
+        'namedPartVisible',
+        ...(subject.requiredPart ? ['requiredPartVisible'] : []),
+      ]
+    : [];
   return {
     ...base,
     required: [
       ...base.required.filter((field) => field !== 'reason'),
       ...(subject.photographOnly ? ['medium'] : []),
+      ...partQuestions,
       'reason',
     ],
     properties: {
@@ -143,7 +155,14 @@ function plainSubjectSchema(subject: {
         ? { medium: { type: 'string', enum: [...PICTURE_MEDIA] } }
         : {}),
       ...(subject.partFillsFrame
-        ? { shownFraming: { type: 'string', enum: [...DETAIL_FRAMINGS] } }
+        ? {
+            shownFraming: { type: 'string', enum: [...DETAIL_FRAMINGS] },
+            namedPart: { type: 'string' },
+            namedPartVisible: { type: 'boolean' },
+            ...(subject.requiredPart
+              ? { requiredPartVisible: { type: 'boolean' } }
+              : {}),
+          }
         : {}),
     },
   };
@@ -403,6 +422,11 @@ export interface MediaVisualCheckInput {
     photographOnly?: boolean;
     /** Refuse a whole head or face where one part must fill the frame. */
     partFillsFrame?: boolean;
+    /**
+     * With `partFillsFrame`: the part the catalog says the picture must show
+     * («the horn on its snout»). A picture without it is `off-subject`.
+     */
+    requiredPart?: string;
   };
   /**
    * For `closest` `colour-hue` items: the visible part of the picture whose
@@ -652,6 +676,9 @@ export class MediaVisualCheckService {
         claimedFraming?: unknown;
         shownFraming?: unknown;
         medium?: unknown;
+        namedPart?: unknown;
+        namedPartVisible?: unknown;
+        requiredPartVisible?: unknown;
         reason?: unknown;
       };
       if (typeof verdict.leaks !== 'boolean') return { status: 'unchecked' };
@@ -728,11 +755,18 @@ export class MediaVisualCheckService {
         )
           ? (verdict.medium as (typeof PICTURE_MEDIA)[number])
           : null;
+        const requiredPart = strictPart
+          ? input.subject.requiredPart?.trim()
+          : undefined;
         if (
           typeof verdict.overlaidText !== 'boolean' ||
           !claimed ||
           !shown ||
-          (input.subject.photographOnly && !medium)
+          (input.subject.photographOnly && !medium) ||
+          (strictPart &&
+            (typeof verdict.namedPart !== 'string' ||
+              typeof verdict.namedPartVisible !== 'boolean')) ||
+          (requiredPart && typeof verdict.requiredPartVisible !== 'boolean')
         ) {
           return { status: 'unchecked' };
         }
@@ -766,6 +800,29 @@ export class MediaVisualCheckService {
             verdict.reason,
           ]);
           return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        // The part itself must be there (animals/wild round 3): a rhino
+        // close-up of an eye and muddy skin is "detail", and passed as
+        // `clear` for a description and a catalog that both named the horn.
+        if (strictPart) {
+          const named =
+            typeof verdict.namedPart === 'string'
+              ? verdict.namedPart.trim()
+              : '';
+          if (requiredPart && verdict.requiredPartVisible !== true) {
+            const evidence = evidenceOf([
+              `the close-up of the ${input.subject.name} must show ${requiredPart}; the picture does not`,
+              verdict.reason,
+            ]);
+            return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+          }
+          if (named && verdict.namedPartVisible !== true) {
+            const evidence = evidenceOf([
+              `the description names the ${named}; the picture does not show it`,
+              verdict.reason,
+            ]);
+            return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+          }
         }
         // The author's written claim of what the picture shows (D-116): a
         // head portrait is not "the whole body in frame", and a whole animal
@@ -1412,6 +1469,17 @@ export class MediaVisualCheckService {
             input.subject.partFillsFrame
               ? `Set "shownFraming" from the picture: "whole" if the ${input.subject.name} is shown entire, at most its feet, tail tips or edges cut by the frame; "head" if the whole head or the whole face is visible (a head or head-and-shoulders portrait, a face with both eyes or the eye, ear and muzzle together); "detail" only if one part or patch fills most of the frame and the whole head or face is NOT visible (a patch of coat pattern, a horn on the snout, the tip of a trunk, a pouch).`
               : `Set "shownFraming" from the picture: "whole" if the ${input.subject.name} is shown entire, at most its feet, tail tips or edges cut by the frame; "part" if it shows only a part of it (a head or head-and-shoulders portrait, a face, a patch of skin, a single feature).`,
+            ...(input.subject.partFillsFrame
+              ? [
+                  `Set "namedPart" from the author's description only: the one body part or feature it says the close-up shows, in a few English words (for example "horn", "trunk tip", "joey in the pouch", "paw holding bamboo", "neck stripes", "teeth"); empty string if it names none${input.subject.description ? '' : ' (no description was given, so empty)'}.`,
+                  'Set "namedPartVisible" from the picture: true only if that exact part is clearly visible in this picture. An eye, an eyelid, eyelashes, wrinkled or muddy skin, or bare hide is NOT a horn, a trunk, a tusk, a pouch, a paw or a mouth of teeth: if the description names one of those and the picture shows only an eye or skin, it is false. True when "namedPart" is empty.',
+                  ...(input.subject.requiredPart
+                    ? [
+                        `Set "requiredPartVisible" from the picture: true only if it clearly shows ${input.subject.requiredPart}. Anything else of the ${input.subject.name} (an eye, skin, another part) is false.`,
+                      ]
+                    : []),
+                ]
+              : []),
             ...(input.subject.photographOnly
               ? [
                   'Set "medium" to "photograph" only for a real camera photograph of a real scene. Set "ai-generated" for a picture made by an image generator, even a photorealistic one: look for anatomy that does not add up (legs, hooves, paws, toes or eyes that differ from each other or do not match the animal), waxy or painted-looking fur, skin or lips, impossibly clean HDR colour, and a background that melts or repeats. Set "illustration" for a drawing, painting, engraving, cartoon or scanned book plate, and "render" for a 3D or CGI image or a toy or model. When unsure between a real photograph and a generated one, do not choose "photograph".',

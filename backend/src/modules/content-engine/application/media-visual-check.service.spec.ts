@@ -499,6 +499,8 @@ describe('MediaVisualCheckService', () => {
       overlaidText: false,
       claimedFraming: 'part',
       shownFraming: 'detail',
+      namedPart: 'neck stripes',
+      namedPartVisible: true,
     };
     const zebra = {
       ...request,
@@ -632,6 +634,123 @@ describe('MediaVisualCheckService', () => {
           subject: { ...zebra.subject, partFillsFrame: false },
         }),
       ).resolves.toEqual({ status: 'clear' });
+    });
+
+    describe('the part the description and the catalog name (round 3 rhino)', () => {
+      const rhino = {
+        ...zebra,
+        acceptedAnswers: ['وحيد القرن', 'Rhino'],
+        subject: {
+          name: 'White rhinoceros horn close-up',
+          nameAr: 'قرن وحيد القرن الأبيض',
+          description:
+            'لقطة مقرّبة لقرن على خطم حيوان ضخم، والجلد يظهر حول القرن.',
+          photographOnly: true,
+          partFillsFrame: true,
+          requiredPart: 'the horn on the snout',
+        },
+      };
+      // What the round 3 picture was: an eye and muddy wrinkled skin.
+      const eyeAndSkin = {
+        ...plain,
+        medium: 'photograph',
+        namedPart: 'horn',
+        namedPartVisible: false,
+        requiredPartVisible: false,
+        reason: 'an eye with lashes in wrinkled, muddy skin; no horn',
+      };
+
+      it('asks which part is named, whether it is there, and for the catalog part', async () => {
+        const asked = build({
+          reply: {
+            ...eyeAndSkin,
+            namedPartVisible: true,
+            requiredPartVisible: true,
+          },
+        });
+        await asked.service.check(rhino);
+        const sent = call(asked.provider);
+        expect(sent.responseSchema.required).toEqual(
+          expect.arrayContaining([
+            'namedPart',
+            'namedPartVisible',
+            'requiredPartVisible',
+          ]),
+        );
+        expect(sent.prompt).toContain('the horn on the snout');
+        expect(sent.prompt).toContain('is NOT a horn');
+
+        const noCatalog = build({ reply: { ...plain, medium: 'photograph' } });
+        await noCatalog.service.check(zebra);
+        expect(call(noCatalog.provider).responseSchema.required).not.toContain(
+          'requiredPartVisible',
+        );
+      });
+
+      it('refuses the eye-and-skin picture the round 3 check passed as clear', async () => {
+        const { service } = build({ reply: eyeAndSkin });
+        const verdict = await service.check(rhino);
+        expect(verdict.status).toBe('off-subject');
+        expect(verdict.evidence).toContain('the horn on the snout');
+      });
+
+      it('refuses a picture without the part the description names, with no catalog part', async () => {
+        const { service } = build({ reply: eyeAndSkin });
+        const verdict = await service.check({
+          ...rhino,
+          subject: { ...rhino.subject, requiredPart: undefined },
+        });
+        expect(verdict.status).toBe('off-subject');
+        expect(verdict.evidence).toContain('names the horn');
+      });
+
+      it('is clear when the horn is there', async () => {
+        const { service } = build({
+          reply: {
+            ...eyeAndSkin,
+            namedPartVisible: true,
+            requiredPartVisible: true,
+            reason: 'horn on the snout fills the frame',
+          },
+        });
+        await expect(service.check(rhino)).resolves.toEqual({
+          status: 'clear',
+        });
+      });
+
+      it('is unchecked, never clear, when the part answers are missing', async () => {
+        for (const missing of [
+          'namedPart',
+          'namedPartVisible',
+          'requiredPartVisible',
+        ]) {
+          const reply: Record<string, unknown> = {
+            ...eyeAndSkin,
+            namedPartVisible: true,
+            requiredPartVisible: true,
+          };
+          delete reply[missing];
+          const { service } = build({ reply });
+          await expect(service.check(rhino)).resolves.toEqual({
+            status: 'unchecked',
+          });
+        }
+      });
+
+      it('asks nothing about parts where no detail is required', async () => {
+        const { service, provider } = build({
+          reply: { ...plain, shownFraming: 'part', medium: 'photograph' },
+        });
+        await expect(
+          service.check({
+            ...rhino,
+            subject: { ...rhino.subject, partFillsFrame: false },
+          }),
+        ).resolves.toEqual({ status: 'clear' });
+        expect(call(provider).responseSchema.required).not.toContain(
+          'namedPart',
+        );
+      });
     });
 
     it('is unchecked, never clear, when the medium is missing or unknown', async () => {

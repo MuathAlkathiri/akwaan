@@ -460,6 +460,10 @@ export function parseFamilyBlock(
                 (typeof (entry as FamilyVariant).share === 'number' &&
                   (entry as FamilyVariant).share! > 0 &&
                   (entry as FamilyVariant).share! < 1)) &&
+              ((entry as FamilyVariant).batchShare === undefined ||
+                (typeof (entry as FamilyVariant).batchShare === 'number' &&
+                  (entry as FamilyVariant).batchShare! > 0 &&
+                  (entry as FamilyVariant).batchShare! <= 1)) &&
               ((entry as FamilyVariant).pictureFraming === undefined ||
                 ((entry as FamilyVariant).pictureFraming === 'detail' &&
                   ((entry as FamilyVariant).evidenceType ??
@@ -503,6 +507,9 @@ export function parseFamilyBlock(
             ? { closestSliderMode: entry.closestSliderMode }
             : {}),
           ...(entry.share !== undefined ? { share: entry.share } : {}),
+          ...(entry.batchShare !== undefined
+            ? { batchShare: entry.batchShare }
+            : {}),
           ...(entry.pictureFraming
             ? { pictureFraming: entry.pictureFraming }
             : {}),

@@ -44,6 +44,47 @@ describe('picture identity claims', () => {
   });
 
   it.each([
+    'والصورة تُظهر ذئبًا واحدًا كاملًا',
+    'الحيوان في الصورة هو الزرافة',
+    'هالصورة لذئب رمادي',
+    'الذئب كامل في الإطار',
+    'اللقطة لعين تمساح النيل',
+    'الحيوان المصوَّر ذئب',
+  ])(
+    'reads the Arabic «%s» as a claim about the picture (round 3)',
+    (claim) => {
+      expect(isPictureIdentityClaim(claim)).toBe(true);
+    },
+  );
+
+  it.each([
+    'الذئب الرمادي حيوان معروف يعوي',
+    'يعيش الذئب بصورة جماعية في قطيع',
+    'تتغير صورة القطيع مع المواسم',
+    'قرن وحيد القرن الأبيض مكوّن من الكيراتين',
+  ])('reads the Arabic «%s» as a fact to check', (claim) => {
+    expect(isPictureIdentityClaim(claim)).toBe(false);
+  });
+
+  it('sends the animal half of a mixed claim to the web and settles the picture half (round 3 wolf)', () => {
+    const row = pictureRow([
+      'الذئب الرمادي حيوان معروف يعوي، والصورة تُظهر ذئبًا واحدًا كاملًا.',
+    ]);
+    expect(splitPictureIdentityClaims(row)).toEqual({
+      web: ['الذئب الرمادي حيوان معروف يعوي'],
+      settled: ['والصورة تُظهر ذئبًا واحدًا كاملًا.'],
+    });
+  });
+
+  it('keeps a claim whole when every clause is about the picture', () => {
+    const claim = 'The animal pictured is a kangaroo, shown whole in frame.';
+    expect(splitPictureIdentityClaims(pictureRow([claim]))).toEqual({
+      web: [],
+      settled: [claim],
+    });
+  });
+
+  it.each([
     [
       'a multiple-choice item',
       { draft: { answerPayload: { mode: 'multiple_choice' } } },

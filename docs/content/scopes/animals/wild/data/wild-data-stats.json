@@ -19,8 +19,8 @@
    "pictureAnswer": true,
    "needs": {
     "weight": {
-     "status": "verified",
-     "value": 199,
+     "status": "disputed",
+     "value": null,
      "unit": "kg",
      "spreadPct": 4.2,
      "readings": [
@@ -39,7 +39,10 @@
        "note": "midpoint of pooled 122 to 260"
       }
      ],
-     "note": "Same figure as the game list (ADW midpoint). SDZWA pooled midpoint 191, 4% lower."
+     "note": "Round 3 (2026-12-11): no page states this figure; it was a computed midpoint of ranges/differing figures, so it is withheld.",
+     "previousStatus": "verified",
+     "previousValue": 199,
+     "round3": true
     },
     "gestation": {
      "status": "verified",
@@ -99,8 +102,8 @@
      "note": "One page only; ADW, NZP, SDZWA give none. Withheld."
     },
     "lifespan_wild": {
-     "status": "verified",
-     "value": 14,
+     "status": "unverified",
+     "value": null,
      "unit": "years",
      "spreadPct": 3.6,
      "readings": [
@@ -118,7 +121,10 @@
        "note": "midpoint of range"
       }
      ],
-     "note": "Average in the wild."
+     "note": "Round 3: only ADW states 14 (average wild lifespan); WP gives a 12-17 range.",
+     "previousStatus": "verified",
+     "previousValue": 14,
+     "round3": true
     }
    }
   },
@@ -295,8 +301,8 @@
      "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
     },
     "speed": {
-     "status": "verified",
-     "value": 60,
+     "status": "disputed",
+     "value": null,
      "unit": "km/h",
      "spreadPct": 4.2,
      "readings": [
@@ -313,9 +319,19 @@
        "value": 60,
        "wording": "Wolves can run at 56–64 km/h",
        "note": "midpoint"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/wolf",
+       "value": 61,
+       "wording": "When hunting, wolves can spring up to 38 miles per hour (61 kilometers per hour)",
+       "note": "read 2026-12-11"
       }
      ],
-     "note": "Both ranges overlap; 60 is inside both. Value is derived (midpoint)."
+     "note": "Round 3: 60 was a midpoint. ADW \"up to 55 to 70 km/hr\"; WP \"56-64 km/h\"; SDZWA (new reading) \"can spring up to 38 miles per hour (61 kilometers per hour)\". No figure stated by two pages.",
+     "previousStatus": "verified",
+     "previousValue": 60,
+     "round3": true
     },
     "lifespan_wild": {
      "status": "disputed",
@@ -383,8 +399,8 @@
      "note": "Game-list 340 = ADW range midpoint; population averages are 152 to 217. Withheld for estimates."
     },
     "gestation": {
-     "status": "verified",
-     "value": 7.5,
+     "status": "disputed",
+     "value": null,
      "unit": "months",
      "spreadPct": 4.7,
      "readings": [
@@ -408,8 +424,11 @@
        "note": "fertilised egg floats six months, then about eight weeks"
       }
      ],
-     "note": "DEFINITION CAVEAT: the figure includes delayed implantation; the pregnancy proper is about eight weeks (ADW, WP). 7.5 is inside the ADW range (5.9 to 8.7) and the SDZWA range.",
-     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+     "note": "Round 3: the half-month value is not stated by two pages. ADW 180-266 days (7.33 mo, range); SDZWA 6-8 months; WP gives about eight weeks after six months of delayed implantation.",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months.",
+     "previousStatus": "verified",
+     "previousValue": 7.5,
+     "round3": true
     },
     "speed": {
      "status": "unverified",
@@ -512,8 +531,8 @@
      "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
     },
     "speed": {
-     "status": "verified",
-     "value": 50,
+     "status": "disputed",
+     "value": null,
      "unit": "km/h",
      "spreadPct": 4.2,
      "readings": [
@@ -530,11 +549,14 @@
        "wording": "maximum running speed of 50 km/h"
       }
      ],
-     "note": "4% apart."
+     "note": "Round 3: ADW 48 km/h vs WP 50 km/h; 50 is stated only by WP, 48 only by ADW; no shared figure.",
+     "previousStatus": "verified",
+     "previousValue": 50,
+     "round3": true
     },
     "lifespan_wild": {
-     "status": "verified",
-     "value": 3,
+     "status": "unverified",
+     "value": null,
      "unit": "years",
      "spreadPct": 0.0,
      "readings": [
@@ -558,7 +580,10 @@
        "note": "upper bound, consistent"
       }
      ],
-     "note": "Average in the wild."
+     "note": "Round 3: only ADW states 3.0; NatGeo says 2 to 4; WP says typically not past 5.",
+     "previousStatus": "verified",
+     "previousValue": 3,
+     "round3": true
     }
    }
   },
@@ -569,8 +594,8 @@
    "pictureAnswer": true,
    "needs": {
     "weight": {
-     "status": "verified",
-     "value": 63,
+     "status": "disputed",
+     "value": null,
      "unit": "kg",
      "spreadPct": 4.0,
      "readings": [
@@ -593,7 +618,10 @@
        "wording": "with the females larger than males with a mean weight range of 60–70 kg"
       }
      ],
-     "note": "Matches game list (63)."
+     "note": "Round 3 (2026-12-11): no page states this figure; it was a computed midpoint of ranges/differing figures, so it is withheld.",
+     "previousStatus": "verified",
+     "previousValue": 63,
+     "round3": true
     },
     "gestation": {
      "status": "disputed",
@@ -799,8 +827,8 @@
      "note": "Game-list 1555 = ADW midpoint; the other two are ~35% lower. Withheld."
     },
     "gestation": {
-     "status": "verified",
-     "value": 15,
+     "status": "disputed",
+     "value": null,
      "unit": "months",
      "spreadPct": 7.2,
      "readings": [
@@ -824,8 +852,11 @@
        "wording": "Gestation: 14 months"
       }
      ],
-     "note": "15 inside the ADW range and the WP range (13.1 to 15.1).",
-     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+     "note": "Round 3: the half-month value is not stated by two pages. ADW average 457 days (15.0 mo); SDZWA 14 months; WP 400-460 days. 15 vs 14 not reconciled.",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months.",
+     "previousStatus": "verified",
+     "previousValue": 15,
+     "round3": true
     },
     "speed": {
      "status": "verified",
@@ -886,8 +917,8 @@
    "pictureAnswer": true,
    "needs": {
     "weight": {
-     "status": "verified",
-     "value": 280,
+     "status": "disputed",
+     "value": null,
      "unit": "kg",
      "spreadPct": 12.7,
      "readings": [
@@ -905,11 +936,14 @@
        "note": "pooled 175 to 322 midpoint"
       }
      ],
-     "note": "13% apart, inside the 15% line. Matches game list (280)."
+     "note": "Round 3 (2026-12-11): no page states this figure; it was a computed midpoint of ranges/differing figures, so it is withheld. Plains zebra: coordinator ruling, 22% spread (ADW 175-385 kg vs WP males 220-322 / females 175-250 kg).",
+     "previousStatus": "verified",
+     "previousValue": 280,
+     "round3": true
     },
     "gestation": {
-     "status": "verified",
-     "value": 12.5,
+     "status": "disputed",
+     "value": null,
      "unit": "months",
      "spreadPct": 8.3,
      "readings": [
@@ -932,8 +966,11 @@
        "wording": "The gestation period lasts around a year"
       }
      ],
-     "note": "12.5 months = 380 d, inside the ADW range and the SDZWA range (SDZWA page covers zebras generally).",
-     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+     "note": "Round 3: the half-month value is not stated by two pages. ADW 360-396 days range; SDZWA 12-14 months range; WP \"around a year\". No page states 12.5.",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months.",
+     "previousStatus": "verified",
+     "previousValue": 12.5,
+     "round3": true
     },
     "speed": {
      "status": "disputed",
@@ -1015,8 +1052,8 @@
      "note": "18% apart. Game-list 2300 is the ADW midpoint."
     },
     "gestation": {
-     "status": "verified",
-     "value": 17.5,
+     "status": "disputed",
+     "value": null,
      "unit": "months",
      "spreadPct": 10.9,
      "readings": [
@@ -1033,8 +1070,11 @@
        "wording": "The gestation period of a white rhino is 16 months"
       }
      ],
-     "note": "9% apart. Savanna DATA used 17.5; WP says 16. 17.5 is inside the ADW range (17.4 to 18.1).",
-     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+     "note": "Round 3: the half-month value is not stated by two pages. ADW 530-550 days range (17.4-18.1 mo); WP 16 months. 17.5 is a range-converted value no page states.",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months.",
+     "previousStatus": "verified",
+     "previousValue": 17.5,
+     "round3": true
     },
     "speed": {
      "status": "disputed",
@@ -1195,8 +1235,8 @@
      "note": "No page read gives a running speed."
     },
     "lifespan_wild": {
-     "status": "verified",
-     "value": 37.5,
+     "status": "disputed",
+     "value": null,
      "unit": "years",
      "spreadPct": 14.3,
      "readings": [
@@ -1221,7 +1261,10 @@
        "note": "upper bound"
       }
      ],
-     "note": "Range 35 to 40; 14% between ends. Value is derived (midpoint)."
+     "note": "Round 3: 37.5 was a midpoint. ADW range 35-40; NatGeo 35; WP up to 40.",
+     "previousStatus": "verified",
+     "previousValue": 37.5,
+     "round3": true
     }
    }
   },
@@ -1383,8 +1426,8 @@
      "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
     },
     "speed": {
-     "status": "verified",
-     "value": 62,
+     "status": "disputed",
+     "value": null,
      "unit": "km/h",
      "spreadPct": 6.7,
      "readings": [
@@ -1399,9 +1442,19 @@
        "url": "https://en.wikipedia.org/wiki/Red_kangaroo",
        "value": 60,
        "wording": "They can reach speeds of around 60 km/h"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/kangaroo-and-wallaby",
+       "value": 56,
+       "wording": "The red kangaroo is the fastest jumper in mammal land, bouncing up to almost 35 miles (56 kilometers) per hour",
+       "note": "read 2026-12-11; same page also says 48 km/h"
       }
      ],
-     "note": "7% apart; value derived (midpoint)."
+     "note": "Round 3: 62 was the midpoint of ADW 64 and WP ~60. SDZWA kangaroo-and-wallaby page (read 2026-12-11) says the red kangaroo bounces \"up to almost 35 miles (56 kilometers) per hour\"; the same page also says 30 mph (48 km/h) for larger kangaroos and females. No figure stated by two pages.",
+     "previousStatus": "verified",
+     "previousValue": 62,
+     "round3": true
     },
     "lifespan_wild": {
      "status": "unverified",
@@ -1435,8 +1488,8 @@
    "pictureAnswer": true,
    "needs": {
     "weight": {
-     "status": "verified",
-     "value": 103,
+     "status": "disputed",
+     "value": null,
      "unit": "kg",
      "spreadPct": 10.3,
      "readings": [
@@ -1460,11 +1513,14 @@
        "note": "pooled 70 to 125 midpoint"
       }
      ],
-     "note": "10% spread. Matches game list (103)."
+     "note": "Round 3 (2026-12-11): no page states this figure; it was a computed midpoint of ranges/differing figures, so it is withheld.",
+     "previousStatus": "verified",
+     "previousValue": 103,
+     "round3": true
     },
     "gestation": {
-     "status": "verified",
-     "value": 4.5,
+     "status": "disputed",
+     "value": null,
      "unit": "months",
      "spreadPct": 7.9,
      "readings": [
@@ -1488,8 +1544,11 @@
        "note": "midpoint of 84 to 184"
       }
      ],
-     "note": "DEFINITION CAVEAT: delayed implantation; SDZWA says the fetus itself takes about 50 days. 4.5 months (137 d) is inside all three ranges.",
-     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+     "note": "Round 3: the half-month value is not stated by two pages. ADW 112-163 days; WP 95-160 days; SDZWA 84-184 days: three ranges, no stated figure; 4.5 is a range-midpoint conversion.",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months.",
+     "previousStatus": "verified",
+     "previousValue": 4.5,
+     "round3": true
     },
     "speed": {
      "status": "unverified",
@@ -1711,8 +1770,8 @@
      "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
     },
     "speed": {
-     "status": "verified",
-     "value": 100,
+     "status": "disputed",
+     "value": null,
      "unit": "km/h",
      "spreadPct": 8.3,
      "readings": [
@@ -1736,9 +1795,19 @@
        "value": 104,
        "wording": "That top speed averages between 60 and 70 miles per hour (96 and 112",
        "note": "midpoint of 96 to 112"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/cheetah",
+       "value": 112,
+       "wording": "a cheetah can run up to 70 miles per hour (112 kilometers per hour)",
+       "note": "read 2026-12-11"
       }
      ],
-     "note": "Ranges overlap at 96 to 104; 100 is derived (middle of the overlap)."
+     "note": "Round 3: 100 was a derived middle of overlapping ranges; no page states 100. Candidate 112 km/h (70 mph): SDZWA states it outright (\"can run up to 70 miles per hour (112 kilometers per hour)\"), NZP gives 60-70 mph (96-112) and ADW range tops at 112; but WP says the highest reliable figure is 104. Coordinator decides whether 112 may be used.",
+     "previousStatus": "verified",
+     "previousValue": 100,
+     "round3": true
     },
     "lifespan_wild": {
      "status": "unverified",
@@ -1757,8 +1826,8 @@
    "pictureAnswer": false,
    "needs": {
     "weight": {
-     "status": "verified",
-     "value": 2900,
+     "status": "disputed",
+     "value": null,
      "unit": "kg",
      "spreadPct": 1.7,
      "readings": [
@@ -1776,7 +1845,10 @@
        "note": "pooled 1,400 to 4,500 midpoint"
       }
      ],
-     "note": "2% apart. Matches game list (2900)."
+     "note": "Round 3 (2026-12-11): no page states this figure; it was a computed midpoint of ranges/differing figures, so it is withheld.",
+     "previousStatus": "verified",
+     "previousValue": 2900,
+     "round3": true
     },
     "gestation": {
      "status": "disputed",
@@ -1866,8 +1938,8 @@
    "species": "Gazella dorcas (dorcas gazelle; Arabic Wikipedia title: غزال أعفر)",
    "needs": {
     "weight": {
-     "status": "verified",
-     "value": 16.5,
+     "status": "unverified",
+     "value": null,
      "unit": "kg",
      "spreadPct": 6.1,
      "readings": [
@@ -1885,7 +1957,10 @@
        "note": "midpoint"
       }
      ],
-     "note": "6% apart."
+     "note": "Round 3: only ADW states 16.5 kg (average mass); Wikipedia gives 15-20 kg, a range. One page states it, so it is not verified.",
+     "previousStatus": "verified",
+     "previousValue": 16.5,
+     "round3": true
     },
     "gestation": {
      "status": "verified",
@@ -2036,8 +2111,8 @@
    "species": "Eudorcas thomsonii (Thomson's gazelle) - already in the file under scope savanna",
    "needs": {
     "weight": {
-     "status": "verified",
-     "value": 25,
+     "status": "disputed",
+     "value": null,
      "unit": "kg",
      "spreadPct": 0.0,
      "readings": [
@@ -2055,11 +2130,14 @@
        "note": "pooled 15 to 35 midpoint"
       }
      ],
-     "note": "Matches the existing entry (25)."
+     "note": "Round 3 (2026-12-11): no page states this figure; it was a computed midpoint of ranges/differing figures, so it is withheld.",
+     "previousStatus": "verified",
+     "previousValue": 25,
+     "round3": true
     },
     "gestation": {
-     "status": "verified",
-     "value": 6.0,
+     "status": "unverified",
+     "value": null,
      "unit": "months",
      "spreadPct": 9.1,
      "readings": [
@@ -2076,8 +2154,11 @@
        "wording": "five- to six-month gestation period"
       }
      ],
-     "note": "Matches savanna DATA (6).",
-     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+     "note": "Round 3: only ADW states 6 months; Wikipedia says five- to six-month. One page states 6.",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months.",
+     "previousStatus": "verified",
+     "previousValue": 6.0,
+     "round3": true
     },
     "speed": {
      "status": "disputed",
@@ -2104,5 +2185,6 @@
     }
    }
   }
- ]
+ ],
+ "round3": "2026-12-11 round 3: a value is verified only when 2+ pages state the same figure (half-month rule for gestation kept). Midpoints of ranges or differing figures were moved to disputed (previousStatus/previousValue kept on each changed need). Giraffe speed 60 stays verified (ADW top of range 60, WP up to 60) with SDZWA 56 as dissent."
 }

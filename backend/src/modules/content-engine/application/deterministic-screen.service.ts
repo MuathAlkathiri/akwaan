@@ -71,7 +71,11 @@ import {
   CATALOG_ANSWER_NOT_LISTED,
   type CatalogAnswerStamp,
 } from '../domain/catalog-answers';
-import { nestedOptionPair } from '../domain/family-bank';
+import {
+  FAMILY_BANK_OFF_SUBJECT,
+  nestedOptionPair,
+  type FamilyBankSubjectStamp,
+} from '../domain/family-bank';
 import {
   candidateIdentityMetadata,
   CandidateIdentityConflictError,
@@ -1655,6 +1659,24 @@ export class DeterministicScreenService {
     authoring?: Record<string, unknown> | null,
   ): ScreenFinding[] {
     const findings: ScreenFinding[] = [];
+    // An item drawn from a catalog bank whose draft was about another
+    // subject (family-bank.ts): its question and claims are the entry's,
+    // but what else the model wrote is not, so it is refused, not patched.
+    const bankSubject = (
+      authoring as { familyBankSubject?: FamilyBankSubjectStamp } | null
+    )?.familyBankSubject;
+    if (bankSubject?.status === 'off-subject') {
+      findings.push(
+        blocking(
+          FAMILY_BANK_OFF_SUBJECT,
+          `the draft is not about the bank entry's subject${
+            bankSubject.modelConcept
+              ? ` (the model wrote: «${bankSubject.modelConcept}»)`
+              : ''
+          }`,
+        ),
+      );
+    }
     const assignedSlot = (
       authoring as { assignedSlot?: { familyKey?: string } } | undefined
     )?.assignedSlot;

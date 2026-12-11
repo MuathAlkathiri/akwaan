@@ -23,10 +23,47 @@ import type {
 const ABOUT_THE_PICTURE =
   /\b(?:pictured|depicted|in\s+(?:the|this)\s+(?:picture|photo|photograph|image|frame)|(?:the|this)\s+(?:picture|photo|photograph|image)\s+(?:shows|is\s+of)|shown\s+(?:whole\s+)?in\s+(?:the\s+)?frame|whole\s+in\s+frame)\b/i;
 
+/**
+ * The same in Arabic (animals/wild round 3: «الذئب الرمادي حيوان معروف يعوي،
+ * والصورة تُظهر ذئبًا واحدًا كاملًا» reached the web check). «الصورة»,
+ * «هالصورة», «اللقطة» with any of و/ف/ب before them, and «في الإطار». A bare
+ * «بصورة» («in a manner») is ordinary prose and is not matched. `\b` does not
+ * see Arabic letters, so the start is "not after an Arabic letter".
+ */
+const ABOUT_THE_PICTURE_AR =
+  /(?:^|[^\u0621-\u064A])[وفب]?(?:ال|هال|هذه\s+ال|هذي\s+ال)(?:صور[ةه]|لقط[ةه])(?![\u0621-\u064A])|(?:في|داخل)\s+(?:ال)?إطار|(?:^|[^\u0621-\u064A])المصوَّ?ر(?![\u0621-\u064A])/u;
+
 export const SETTLED_BY_PICTURE_CHECK = 'SETTLED_BY_PICTURE_CHECK';
 
 export function isPictureIdentityClaim(claim: string): boolean {
-  return ABOUT_THE_PICTURE.test(claim);
+  return ABOUT_THE_PICTURE.test(claim) || ABOUT_THE_PICTURE_AR.test(claim);
+}
+
+/**
+ * A claim cut into its clauses, at «،», «؛», commas, semicolons and full
+ * stops. A claim that joins a fact about the animal to a sentence about the
+ * picture is two claims written as one.
+ */
+function clausesOf(claim: string): string[] {
+  return claim
+    .split(/\s*[،؛,;]\s*|\.\s+/u)
+    .map((clause) => clause.trim())
+    .filter(Boolean);
+}
+
+/**
+ * The claim split into what the web can check and what only the picture
+ * check can: the clauses that do not talk about the picture, joined back,
+ * and the ones that do.
+ */
+function splitClaim(claim: string): { web?: string; settled?: string } {
+  if (!isPictureIdentityClaim(claim)) return { web: claim };
+  const clauses = clausesOf(claim);
+  const about = clauses.filter(isPictureIdentityClaim);
+  const rest = clauses.filter((clause) => !isPictureIdentityClaim(clause));
+  // Every clause is about the picture, or the clauses cannot be told apart.
+  if (!rest.length || !about.length) return { settled: claim };
+  return { web: rest.join('، '), settled: about.join('، ') };
 }
 
 /** A question answered by naming the picture the engine retrieves for it. */
@@ -54,10 +91,14 @@ export function splitPictureIdentityClaims(row: {
 }): { web: string[]; settled: string[] } {
   const claims = [...(row.factualClaims ?? [])];
   if (!isRetrievedPictureMatch(row)) return { web: claims, settled: [] };
-  return {
-    web: claims.filter((claim) => !isPictureIdentityClaim(claim)),
-    settled: claims.filter((claim) => isPictureIdentityClaim(claim)),
-  };
+  const web: string[] = [];
+  const settled: string[] = [];
+  for (const claim of claims) {
+    const split = splitClaim(claim);
+    if (split.web) web.push(split.web);
+    if (split.settled) settled.push(split.settled);
+  }
+  return { web, settled };
 }
 
 /**
