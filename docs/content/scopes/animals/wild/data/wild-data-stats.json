@@ -1,0 +1,2108 @@
+{
+ "asOf": "2026-12-11",
+ "what": "Numbers for «قدّر رقم الحيوان»: adult weight, gestation (incubation for the crocodile) in months by the half-month rule, top speed, lifespan in the wild. Every reading is the page's own wording, matched by pattern against the raw page text the script fetched (curl, no browser). spreadPct = (max-min)/min across the readings with a value. Rule: 2+ independent pages, spread above ~15% = disputed and withheld.",
+ "sourcePages": "raw pages fetched 2026-12-11: ADW (animaldiversity.org), Wikipedia en (API extract), San Diego Zoo Wildlife Alliance (animals.sandiegozoo.org, ielc.libguides.com/sdzg), Smithsonian National Zoo (nationalzoo.si.edu), National Geographic (nationalgeographic.com), Australian Museum, SeaWorld, Zoo d'Amneville, Diergaarde Blijdorp.",
+ "notReached": [
+  "britannica.com (403)",
+  "animalia.bio (403)",
+  "denverzoo.org (403)",
+  "SDZWA slugs for gray-wolf, red-fox, african-elephant, white-rhino, red-kangaroo, nile-crocodile (404)",
+  "nationalzoo.si.edu slugs for kangaroo, elephant, giraffe, chimpanzee, bear, fox, crocodile, hyena, rhino, zebra, hippo (404)",
+  "No workaround attempted for any of these."
+ ],
+ "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months.",
+ "animals": [
+  {
+   "id": "lion",
+   "nameAr": "الأسد",
+   "species": "Panthera leo (African lion)",
+   "pictureAnswer": true,
+   "needs": {
+    "weight": {
+     "status": "verified",
+     "value": 199,
+     "unit": "kg",
+     "spreadPct": 4.2,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+       "value": 199,
+       "wording": "Range mass 126 to 272 kg",
+       "note": "midpoint of ADW range"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/lion",
+       "value": 191,
+       "wording": "Weight: Females weigh 270 to 400 pounds (122 to 180 kilograms); males weigh 330 to 570 pounds (150 to 260 kilograms)",
+       "note": "midpoint of pooled 122 to 260"
+      }
+     ],
+     "note": "Same figure as the game list (ADW midpoint). SDZWA pooled midpoint 191, 4% lower."
+    },
+    "gestation": {
+     "status": "verified",
+     "value": 3.5,
+     "unit": "months",
+     "spreadPct": 14.3,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+       "value": 3.5,
+       "wording": "Average gestation period 3.5 months Average gestation period 109 days"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Lion",
+       "value": 3.61,
+       "wording": "The average gestation period is around 110 days"
+      },
+      {
+       "src": "Smithsonian National Zoo",
+       "url": "https://nationalzoo.si.edu/animals/lion",
+       "value": 3.5,
+       "wording": "after a gestation of about 3 1/2 months"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/lion",
+       "value": 4.0,
+       "wording": "Gestation: Almost 4 months",
+       "note": "\"almost 4\"; 14% above 3.5"
+      }
+     ],
+     "note": "Three pages say 3.5 months, SDZWA says almost 4.",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "unverified",
+     "value": null,
+     "unit": "km/h",
+     "spreadPct": 38.5,
+     "readings": [
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Lion",
+       "value": 53.5,
+       "wording": "lions run quickly only in short bursts at about 48–59 km/h"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Lion",
+       "value": 74.1,
+       "wording": "recorded a lion running at a top speed of 74.1 km/h",
+       "note": "same page, a 2018 study"
+      }
+     ],
+     "note": "One page only; ADW, NZP, SDZWA give none. Withheld."
+    },
+    "lifespan_wild": {
+     "status": "verified",
+     "value": 14,
+     "unit": "years",
+     "spreadPct": 3.6,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Panthera_leo/",
+       "value": 14,
+       "wording": "Average lifespan Status: wild 14 years"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Lion",
+       "value": 14.5,
+       "wording": "Lions may live 12–17 years in the wild",
+       "note": "midpoint of range"
+      }
+     ],
+     "note": "Average in the wild."
+    }
+   }
+  },
+  {
+   "id": "tiger",
+   "nameAr": "النمر",
+   "species": "Panthera tigris tigris (Bengal tiger) for the picture; game-list weight is the ADW whole-species range midpoint",
+   "pictureAnswer": true,
+   "needs": {
+    "weight": {
+     "status": "disputed",
+     "value": null,
+     "unit": "kg",
+     "spreadPct": 42.8,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Panthera_tigris/",
+       "value": 257,
+       "wording": "Range mass 91 to 423 kg",
+       "note": "midpoint, whole species"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/tiger",
+       "value": 200,
+       "wording": "Weight: 165 to 716 pounds (75 to 325 kilograms)",
+       "note": "midpoint"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Tiger",
+       "value": 180,
+       "wording": "Male Bengal tigers weigh 200–260 kg (440–570 lb), and females weigh 100–160 kg",
+       "note": "pooled 100 to 260, Bengal only"
+      }
+     ],
+     "note": "Game-list value 257 (ADW species midpoint) is not a Bengal figure; Bengal pooled midpoint is 180."
+    },
+    "gestation": {
+     "status": "verified",
+     "value": 3.5,
+     "unit": "months",
+     "spreadPct": 12.7,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Panthera_tigris/",
+       "value": 3.38,
+       "wording": "gestation period of about 103 days (from 96 to 111 days)"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/tiger",
+       "value": 3.38,
+       "wording": "Gestation: About 103 days"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Tiger",
+       "value": 3.0,
+       "wording": "Gestation lasts around or over three months"
+      }
+     ],
+     "note": "3.5 lies inside the ADW range (3.15 to 3.65 months).",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "unverified",
+     "value": null,
+     "unit": "km/h",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Tiger",
+       "value": 56,
+       "wording": "A tiger can sprint 56 km/h"
+      }
+     ],
+     "note": "One page only. Withheld."
+    },
+    "lifespan_wild": {
+     "status": "disputed",
+     "value": null,
+     "unit": "years",
+     "spreadPct": 50.0,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Panthera_tigris/",
+       "value": 9,
+       "wording": "Typical lifespan Status: wild 8 to 10 years"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Tiger",
+       "value": 13.5,
+       "wording": "Wild Bengal tigers live 12–15 years"
+      }
+     ],
+     "note": "Withheld."
+    }
+   }
+  },
+  {
+   "id": "gray-wolf",
+   "nameAr": "الذئب",
+   "species": "Canis lupus (gray wolf)",
+   "pictureAnswer": true,
+   "needs": {
+    "weight": {
+     "status": "disputed",
+     "value": null,
+     "unit": "kg",
+     "spreadPct": 28.7,
+     "readings": [
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Gray_wolf",
+       "value": 40,
+       "wording": "The mean body mass of the wolf is 40 kg"
+      },
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Canis_lupus/",
+       "value": 51.5,
+       "wording": "Range mass 23.0 to 80 kg",
+       "note": "midpoint"
+      },
+      {
+       "src": "Smithsonian National Zoo",
+       "url": "https://nationalzoo.si.edu/animals/gray-wolf",
+       "value": 51.5,
+       "wording": "male wolves weigh males between 65 and 175 pounds (30 to 80 kilograms) and females weigh between 50 and 120 pounds (23 to 55 kilograms)",
+       "note": "pooled 23 to 80 midpoint"
+      },
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/mammals/facts/gray-wolf",
+       "value": 48.5,
+       "wording": "Weight : 40 to 175 pounds",
+       "note": "midpoint in kg"
+      }
+     ],
+     "note": "Game-list value 40 = Wikipedia stated mean (the only stated average). Others use range midpoints near 50."
+    },
+    "gestation": {
+     "status": "verified",
+     "value": 2.0,
+     "unit": "months",
+     "spreadPct": 11.4,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Canis_lupus/",
+       "value": 2.02,
+       "wording": "The gestation period lasts between 60 and 63 days"
+      },
+      {
+       "src": "Smithsonian National Zoo",
+       "url": "https://nationalzoo.si.edu/animals/gray-wolf",
+       "value": 2.05,
+       "wording": "The gestation period is 62 to 63 day"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Gray_wolf",
+       "value": 2.25,
+       "wording": "The gestation period lasts 62–75 days"
+      }
+     ],
+     "note": "2.0 months = 60.9 days, inside the ADW range (60 to 63); just under the WP and NZP lower bound (62).",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "verified",
+     "value": 60,
+     "unit": "km/h",
+     "spreadPct": 4.2,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Canis_lupus/",
+       "value": 62.5,
+       "wording": "run at speeds up to 55 to 70 km/hr",
+       "note": "midpoint of \"up to 55 to 70\""
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Gray_wolf",
+       "value": 60,
+       "wording": "Wolves can run at 56–64 km/h",
+       "note": "midpoint"
+      }
+     ],
+     "note": "Both ranges overlap; 60 is inside both. Value is derived (midpoint)."
+    },
+    "lifespan_wild": {
+     "status": "disputed",
+     "value": null,
+     "unit": "years",
+     "spreadPct": 27.3,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Canis_lupus/",
+       "value": 5.5,
+       "wording": "Gray wolves may live thirteen years in the wild, though average lifespan is 5 to 6"
+      },
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/mammals/facts/gray-wolf",
+       "value": 7,
+       "wording": "Average Life Span In The Wild : 6 to 8 years"
+      }
+     ],
+     "note": "Withheld (27% apart)."
+    }
+   }
+  },
+  {
+   "id": "brown-bear",
+   "nameAr": "الدب",
+   "species": "Ursus arctos (brown bear)",
+   "pictureAnswer": true,
+   "needs": {
+    "weight": {
+     "status": "disputed",
+     "value": null,
+     "unit": "kg",
+     "spreadPct": 110.6,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Ursus_arctos/",
+       "value": 340,
+       "wording": "Range mass 80 to 600 kg",
+       "note": "midpoint"
+      },
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/mammals/facts/brown-bear",
+       "value": 317.5,
+       "wording": "Weight : 700 pounds"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/brown-bear",
+       "value": 388.5,
+       "wording": "Weight: Females are 215 to 660 pounds (97 to 300 kilograms); males are 330 to 1,500 pounds (150 to 680 kilograms)",
+       "note": "pooled 97 to 680 midpoint"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Brown_bear",
+       "value": 184.5,
+       "wording": "The average weight of adult male bears, from 19 populations, was found to be 217 kg (478 lb) while adult females from 24 populations were found to average 152 kg",
+       "note": "mean of the male and female population averages"
+      }
+     ],
+     "note": "Game-list 340 = ADW range midpoint; population averages are 152 to 217. Withheld for estimates."
+    },
+    "gestation": {
+     "status": "verified",
+     "value": 7.5,
+     "unit": "months",
+     "spreadPct": 4.7,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Ursus_arctos/",
+       "value": 7.33,
+       "wording": "Range gestation period 180 to 266 days"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/brown-bear",
+       "value": 7.0,
+       "wording": "Gestation: 6 to 8 months, including a delayed implantation period that can last up to 6 months"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Brown_bear",
+       "value": null,
+       "wording": "The cubs are born eight weeks later",
+       "note": "fertilised egg floats six months, then about eight weeks"
+      }
+     ],
+     "note": "DEFINITION CAVEAT: the figure includes delayed implantation; the pregnancy proper is about eight weeks (ADW, WP). 7.5 is inside the ADW range (5.9 to 8.7) and the SDZWA range.",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "unverified",
+     "value": null,
+     "unit": "km/h",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/mammals/facts/brown-bear",
+       "value": 48.3,
+       "wording": "clocked at speeds of 30 miles per hour"
+      }
+     ],
+     "note": "One page only. Withheld."
+    },
+    "lifespan_wild": {
+     "status": "verified",
+     "value": 25,
+     "unit": "years",
+     "spreadPct": 0.0,
+     "readings": [
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Brown_bear",
+       "value": 25,
+       "wording": "average lifespan of 25 years in the wild"
+      },
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/mammals/facts/brown-bear",
+       "value": 25,
+       "wording": "Average Life Span In The Wild : 25 years"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/brown-bear",
+       "value": 25,
+       "wording": "about 25 years in the wilderness"
+      }
+     ],
+     "note": "Three pages."
+    }
+   }
+  },
+  {
+   "id": "red-fox",
+   "nameAr": "الثعلب",
+   "species": "Vulpes vulpes (red fox)",
+   "pictureAnswer": true,
+   "needs": {
+    "weight": {
+     "status": "disputed",
+     "value": null,
+     "unit": "kg",
+     "spreadPct": 23.2,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+       "value": 8.5,
+       "wording": "Range mass 3 to 14 kg"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Red_fox",
+       "value": 8.1,
+       "wording": "Weights range from 2.2–14 kg"
+      },
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/mammals/facts/red-fox",
+       "value": 6.9,
+       "wording": "Weight : 6.5 to 24 pounds",
+       "note": "midpoint in kg"
+      }
+     ],
+     "note": "Game-list 8.5 = ADW midpoint. NatGeo is 23% lower."
+    },
+    "gestation": {
+     "status": "blocked_by_rule",
+     "value": null,
+     "unit": "months",
+     "spreadPct": 2.9,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+       "value": 1.71,
+       "wording": "Range gestation period 49 to 55 days"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Red_fox",
+       "value": 1.76,
+       "wording": "The gestation period lasts 49–58 days"
+      }
+     ],
+     "note": "Both sources agree (about 52 days = 1.7 months) but 1.5 months (45.7 d) lies outside both ranges and 2.0 months (60.9 d) too, so the half-month rule gives no value. Usable only in days.",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "verified",
+     "value": 50,
+     "unit": "km/h",
+     "spreadPct": 4.2,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+       "value": 48,
+       "wording": "Top speed is about 48 km/h"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Red_fox",
+       "value": 50,
+       "wording": "maximum running speed of 50 km/h"
+      }
+     ],
+     "note": "4% apart."
+    },
+    "lifespan_wild": {
+     "status": "verified",
+     "value": 3,
+     "unit": "years",
+     "spreadPct": 0.0,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+       "value": 3,
+       "wording": "Average lifespan Status: wild 3.0 years"
+      },
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/mammals/facts/red-fox",
+       "value": 3,
+       "wording": "Average Life Span In The Wild : 2 to 4 years"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Red_fox",
+       "value": null,
+       "wording": "in the wild they typically do not survive past 5 years",
+       "note": "upper bound, consistent"
+      }
+     ],
+     "note": "Average in the wild."
+    }
+   }
+  },
+  {
+   "id": "spotted-hyena",
+   "nameAr": "الضبع",
+   "species": "Crocuta crocuta (spotted hyena)",
+   "pictureAnswer": true,
+   "needs": {
+    "weight": {
+     "status": "verified",
+     "value": 63,
+     "unit": "kg",
+     "spreadPct": 4.0,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+       "value": 62.5,
+       "wording": "Range mass 45 to 80 kg"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/spotted-hyena",
+       "value": 63,
+       "wording": "Weight: 88 to 190 pounds (40 to 86 kilograms)"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Spotted_hyena",
+       "value": 65,
+       "wording": "with the females larger than males with a mean weight range of 60–70 kg"
+      }
+     ],
+     "note": "Matches game list (63)."
+    },
+    "gestation": {
+     "status": "disputed",
+     "value": null,
+     "unit": "months",
+     "spreadPct": 16.6,
+     "readings": [
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/spotted-hyena",
+       "value": 3.43,
+       "wording": "Gestation: 98 to 111 days"
+      },
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+       "value": 3.61,
+       "wording": "Average gestation period 110 days"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Spotted_hyena",
+       "value": 3.61,
+       "wording": "the average length is 110 days"
+      },
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+       "value": 4.0,
+       "wording": "The gestation period is 4 months",
+       "note": "ADW prose, same page as 110 days"
+      }
+     ],
+     "note": "Savanna DATA blocked this on the ADW page conflict (110 days vs 4 months). Two independent pages (SDZWA 98 to 111 d, WP 110 d) back 110 days; 3.5 months = 106.5 d is inside the SDZWA range. WITHHELD by the 15% rule: with the ADW sentence \"4 months\" the readings span 16.6%. Without that sentence 3.5 is clean (about 110 days on three pages). Coordinator may rule that the ADW sentence is a rounding of 110 days; then 3.5 is usable.",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "verified",
+     "value": 60,
+     "unit": "km/h",
+     "spreadPct": 0.0,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+       "value": 60,
+       "wording": "speeds up to 60 km/hr"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Spotted_hyena",
+       "value": 60,
+       "wording": "at speeds of up to 60 kilometres per hour"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/spotted-hyena",
+       "value": 60,
+       "wording": "at up to 37 miles per hour (60 kilometers per hour)"
+      }
+     ],
+     "note": "Same as savanna cross-check."
+    },
+    "lifespan_wild": {
+     "status": "unverified",
+     "value": null,
+     "unit": "years",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+       "value": 20,
+       "wording": "lives about 20 years in the wild"
+      }
+     ],
+     "note": "One page only."
+    }
+   }
+  },
+  {
+   "id": "african-bush-elephant",
+   "nameAr": "الفيل",
+   "species": "Loxodonta africana (African bush elephant)",
+   "pictureAnswer": true,
+   "needs": {
+    "weight": {
+     "status": "disputed",
+     "value": null,
+     "unit": "kg",
+     "spreadPct": 48.1,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+       "value": 4050,
+       "wording": "Range mass 2000 to 6100 kg",
+       "note": "midpoint of the whole range"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/African_bush_elephant",
+       "value": 6000,
+       "wording": "fully grown mature males are about 3.20 m (10.5 ft) tall at the shoulder and weigh 6.0 t",
+       "note": "males only"
+      }
+     ],
+     "note": "Game-list 4050 is a computed ADW midpoint (see savanna DATA §1). Not comparable with male-only figures. Withheld for estimates."
+    },
+    "gestation": {
+     "status": "verified",
+     "value": 22,
+     "unit": "months",
+     "spreadPct": 0.0,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+       "value": 22,
+       "wording": "Average gestation period 22 months Average gestation period 670 days"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/African_bush_elephant",
+       "value": 22,
+       "wording": "females will undergo a gestation of 22 months"
+      }
+     ],
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "unverified",
+     "value": null,
+     "unit": "km/h",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+       "value": 24,
+       "wording": "they can reach speeds of up to 24 km/hour when running"
+      }
+     ],
+     "note": "One page only."
+    },
+    "lifespan_wild": {
+     "status": "unverified",
+     "value": null,
+     "unit": "years",
+     "spreadPct": 11.5,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Loxodonta_africana/",
+       "value": 65,
+       "wording": "Average lifespan Status: wild 60-70 years"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/African_bush_elephant",
+       "value": 72.5,
+       "wording": "The maximum lifespan of the African bush elephant is between 70 and 75 years",
+       "note": "maximum, not average"
+      }
+     ],
+     "note": "Average vs maximum: not the same measure."
+    }
+   }
+  },
+  {
+   "id": "giraffe",
+   "nameAr": "الزرافة",
+   "species": "Giraffa camelopardalis (giraffe, species-level pages)",
+   "pictureAnswer": true,
+   "needs": {
+    "weight": {
+     "status": "disputed",
+     "value": null,
+     "unit": "kg",
+     "spreadPct": 54.0,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+       "value": 1555,
+       "wording": "Range mass 1180 to 1930 kg"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Giraffe",
+       "value": 1010,
+       "wording": "The average weight is 1,192 kg (2,628 lb) for an adult male and 828 kg",
+       "note": "mean of the two sex averages"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/giraffe",
+       "value": 1020,
+       "wording": "Weight: Females, up to 1,500 pounds (680 kilograms); males, up to 3,000 pounds (1,360 kilograms)",
+       "note": "mean of the two \"up to\" figures"
+      }
+     ],
+     "note": "Game-list 1555 = ADW midpoint; the other two are ~35% lower. Withheld."
+    },
+    "gestation": {
+     "status": "verified",
+     "value": 15,
+     "unit": "months",
+     "spreadPct": 7.2,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+       "value": 15.01,
+       "wording": "Range gestation period 400 to 468 days Average gestation period 457 days"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Giraffe",
+       "value": 14.1,
+       "wording": "Giraffe gestation lasts 400–460 days",
+       "note": "midpoint of 400 to 460"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/giraffe",
+       "value": 14,
+       "wording": "Gestation: 14 months"
+      }
+     ],
+     "note": "15 inside the ADW range and the WP range (13.1 to 15.1).",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "verified",
+     "value": 60,
+     "unit": "km/h",
+     "spreadPct": 7.1,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+       "value": 60,
+       "wording": "reading speeds from 32 to 60 km/h",
+       "note": "top of range"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Giraffe",
+       "value": 60,
+       "wording": "sprint speed of up to 60 km/h"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/giraffe",
+       "value": 56,
+       "wording": "The record running speed of a giraffe is 34.7 miles per hour (56 kilometers per hour)"
+      }
+     ],
+     "note": "SDZWA 56 is 7% lower."
+    },
+    "lifespan_wild": {
+     "status": "disputed",
+     "value": null,
+     "unit": "years",
+     "spreadPct": 204.0,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+       "value": 12.5,
+       "wording": "Typical lifespan Status: wild 10 to 15 years"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Giraffe",
+       "value": 38,
+       "wording": "an unusually long lifespan compared to other ruminants, up to 38 years",
+       "note": "maximum"
+      }
+     ],
+     "note": "Withheld."
+    }
+   }
+  },
+  {
+   "id": "plains-zebra",
+   "nameAr": "الحمار الوحشي",
+   "species": "Equus quagga (plains zebra; ADW page is under Equus burchellii)",
+   "pictureAnswer": true,
+   "needs": {
+    "weight": {
+     "status": "verified",
+     "value": 280,
+     "unit": "kg",
+     "spreadPct": 12.7,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Equus_burchellii/",
+       "value": 280,
+       "wording": "Range mass 175 to 385 kg"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Plains_zebra",
+       "value": 248.5,
+       "wording": "Males weigh 220–322 kg (485–710 lb) while females weigh 175–250 kg",
+       "note": "pooled 175 to 322 midpoint"
+      }
+     ],
+     "note": "13% apart, inside the 15% line. Matches game list (280)."
+    },
+    "gestation": {
+     "status": "verified",
+     "value": 12.5,
+     "unit": "months",
+     "spreadPct": 8.3,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Equus_burchellii/",
+       "value": 12.42,
+       "wording": "Range gestation period 360 to 396 days"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/zebra",
+       "value": 13,
+       "wording": "Gestation: 12 to 14 months"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Plains_zebra",
+       "value": 12,
+       "wording": "The gestation period lasts around a year"
+      }
+     ],
+     "note": "12.5 months = 380 d, inside the ADW range and the SDZWA range (SDZWA page covers zebras generally).",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "disputed",
+     "value": null,
+     "unit": "km/h",
+     "spreadPct": 38.3,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Equus_burchellii/",
+       "value": 88.5,
+       "wording": "up to 55 miles per hour"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Plains_zebra",
+       "value": 65,
+       "wording": "an adult zebra can run at 60–70 km/h"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/zebra",
+       "value": 64,
+       "wording": "can run more than 40 miles per hour (64 kilometers per hour)"
+      }
+     ],
+     "note": "ADW is 38% above SDZWA. Withheld."
+    },
+    "lifespan_wild": {
+     "status": "disputed",
+     "value": null,
+     "unit": "years",
+     "spreadPct": 25.0,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Equus_burchellii/",
+       "value": 20,
+       "wording": "Average lifespan Status: wild 20 years"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Plains_zebra",
+       "value": 25,
+       "wording": "average lifespan of 25 years in the wild"
+      }
+     ],
+     "note": "ADW page also lists a 9-year wild average. Withheld."
+    }
+   }
+  },
+  {
+   "id": "white-rhinoceros",
+   "nameAr": "وحيد القرن",
+   "species": "Ceratotherium simum (white rhinoceros)",
+   "pictureAnswer": true,
+   "needs": {
+    "weight": {
+     "status": "disputed",
+     "value": null,
+     "unit": "kg",
+     "spreadPct": 17.9,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+       "value": 2300,
+       "wording": "Range mass 1000 to 3600 kg",
+       "note": "midpoint"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/White_rhinoceros",
+       "value": 1950,
+       "wording": "averaging about 2,000–2,300 kg (4,410–5,070 lb) is heavier than the cow, at an average of about 1,600–1,700 kg",
+       "note": "pooled 1,600 to 2,300 midpoint"
+      }
+     ],
+     "note": "18% apart. Game-list 2300 is the ADW midpoint."
+    },
+    "gestation": {
+     "status": "verified",
+     "value": 17.5,
+     "unit": "months",
+     "spreadPct": 10.9,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+       "value": 17.74,
+       "wording": "Range gestation period 530 to 550 days"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/White_rhinoceros",
+       "value": 16,
+       "wording": "The gestation period of a white rhino is 16 months"
+      }
+     ],
+     "note": "9% apart. Savanna DATA used 17.5; WP says 16. 17.5 is inside the ADW range (17.4 to 18.1).",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "disputed",
+     "value": null,
+     "unit": "km/h",
+     "spreadPct": 60.0,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+       "value": 40,
+       "wording": "can reach up to 40 km/hr for short periods of time"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/White_rhinoceros",
+       "value": 64,
+       "wording": "White rhinoceros can run up to 40 mph (64 km/h) for very short bursts"
+      }
+     ],
+     "note": "Carried from the savanna cross-check (5 institutional pages at 40, WP at 64 and 48 to 50). Withheld."
+    },
+    "lifespan_wild": {
+     "status": "disputed",
+     "value": null,
+     "unit": "years",
+     "spreadPct": 17.1,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+       "value": 48,
+       "wording": "Average lifespan Status: wild 46 to 50 years"
+      },
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+       "value": 41,
+       "wording": "Typical lifespan Status: wild 39 to 43 years"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/White_rhinoceros",
+       "value": 45,
+       "wording": "White rhinos can live to be up to 40–50 years old"
+      }
+     ],
+     "note": "ADW lists two different wild figures. Withheld."
+    }
+   }
+  },
+  {
+   "id": "western-gorilla",
+   "nameAr": "الغوريلا",
+   "species": "Gorilla gorilla (western gorilla; western lowland subspecies for NZP/NatGeo)",
+   "pictureAnswer": true,
+   "needs": {
+    "weight": {
+     "status": "disputed",
+     "value": null,
+     "unit": "kg",
+     "spreadPct": 44.6,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Gorilla_gorilla/",
+       "value": 180,
+       "wording": "Average mass 180 kg",
+       "note": "ADW stated average"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Western_gorilla",
+       "value": 124.5,
+       "wording": "males weighing 145–191 kg (320–421 lb) and females weighing 58–72 kg",
+       "note": "pooled 58 to 191 midpoint"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/gorilla",
+       "value": 126.5,
+       "wording": "Weight: Females, 159 to 216 pounds (72 to 98 kilograms); males, 300 to 400 pounds (136 to 181 kilograms)",
+       "note": "pooled 72 to 181 midpoint"
+      }
+     ],
+     "note": "Game-list 180 = ADW stated average; the pooled midpoints are about 125 (45% apart). Withheld."
+    },
+    "weight_male": {
+     "status": "disputed",
+     "value": null,
+     "unit": "kg",
+     "spreadPct": 23.4,
+     "readings": [
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Western_gorilla",
+       "value": 168,
+       "wording": "males weighing 145–191 kg (320–421 lb)",
+       "note": "males, midpoint"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/gorilla",
+       "value": 158.5,
+       "wording": "males, 300 to 400 pounds (136 to 181 kilograms)",
+       "note": "males, midpoint"
+      },
+      {
+       "src": "Smithsonian National Zoo",
+       "url": "https://nationalzoo.si.edu/animals/western-lowland-gorilla",
+       "value": 136.1,
+       "wording": "Adult males weigh an average of 300 pounds (136.1 kilograms)",
+       "note": "males, stated average"
+      }
+     ],
+     "note": "Male-only (ANGLES asked for the male because the female has no source in D-139). 23% apart, so withheld too; the three pages overlap at 145 to 181 (ranges) and NZP gives an average of 136."
+    },
+    "gestation": {
+     "status": "verified",
+     "value": 8.5,
+     "unit": "months",
+     "spreadPct": 7.0,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Gorilla_gorilla/",
+       "value": 8.41,
+       "wording": "Average gestation period 9 months Average gestation period 256 days"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/gorilla",
+       "value": 8.5,
+       "wording": "Gestation: 8 to 9 months"
+      },
+      {
+       "src": "Smithsonian National Zoo",
+       "url": "https://nationalzoo.si.edu/animals/western-lowland-gorilla",
+       "value": 8.5,
+       "wording": "gestation lasts about eight and a half months"
+      },
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/mammals/facts/western-lowland-gorilla",
+       "value": 9,
+       "wording": "a pregnancy of nearly nine months"
+      }
+     ],
+     "note": "256 d = 8.41 months; 8.5 stated by NZP.",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "unverified",
+     "value": null,
+     "unit": "km/h",
+     "spreadPct": null,
+     "readings": [],
+     "note": "No page read gives a running speed."
+    },
+    "lifespan_wild": {
+     "status": "verified",
+     "value": 37.5,
+     "unit": "years",
+     "spreadPct": 14.3,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Gorilla_gorilla/",
+       "value": 37.5,
+       "wording": "Range lifespan Status: wild 35 to 40 years",
+       "note": "midpoint"
+      },
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/mammals/facts/western-lowland-gorilla",
+       "value": 35,
+       "wording": "Average Life Span In The Wild : 35 years"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Western_gorilla",
+       "value": 40,
+       "wording": "may survive for as long as 40 years in the wild",
+       "note": "upper bound"
+      }
+     ],
+     "note": "Range 35 to 40; 14% between ends. Value is derived (midpoint)."
+    }
+   }
+  },
+  {
+   "id": "chimpanzee",
+   "nameAr": "القرد",
+   "species": "Pan troglodytes (common chimpanzee)",
+   "pictureAnswer": true,
+   "needs": {
+    "weight": {
+     "status": "disputed",
+     "value": null,
+     "unit": "kg",
+     "spreadPct": 37.1,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Pan_troglodytes/",
+       "value": 48,
+       "wording": "Range mass 26 to 70 kg"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Chimpanzee",
+       "value": 35,
+       "wording": "males weigh an average of 40 kg (88 lb), while females weigh an average of 30 kg"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/chimpanzee",
+       "value": 43.5,
+       "wording": "Weight: Females 70 to 100 pounds (32 to 45 kilograms); males 90 to 120 pounds (40 to 55 kilograms)",
+       "note": "pooled 32 to 55 midpoint"
+      }
+     ],
+     "note": "Game-list 48 = ADW midpoint; WP means imply 35 (37% apart). Withheld."
+    },
+    "gestation": {
+     "status": "verified",
+     "value": 7.5,
+     "unit": "months",
+     "spreadPct": 6.7,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Pan_troglodytes/",
+       "value": 7.56,
+       "wording": "Range gestation period 202 to 260 days Average gestation period 230 days"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/chimpanzee",
+       "value": 7.5,
+       "wording": "Gestation: 7.5 months"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Chimpanzee",
+       "value": 8,
+       "wording": "The gestation period is eight months"
+      }
+     ],
+     "note": "WP says 8, 7% higher.",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "unverified",
+     "value": null,
+     "unit": "km/h",
+     "spreadPct": null,
+     "readings": [],
+     "note": "No page read gives a running speed."
+    },
+    "lifespan_wild": {
+     "status": "disputed",
+     "value": null,
+     "unit": "years",
+     "spreadPct": 112.9,
+     "readings": [
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Chimpanzee",
+       "value": 33,
+       "wording": "chimpanzees have an average life expectancy of nearly 33 years"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Chimpanzee",
+       "value": 15.5,
+       "wording": "The life expectancy of chimpanzees at Gombe and Taï average 18 and 13 years respectively"
+      }
+     ],
+     "note": "Same page, 13 to 33 depending on site. Withheld."
+    }
+   }
+  },
+  {
+   "id": "red-kangaroo",
+   "nameAr": "الكنغر",
+   "species": "Osphranter rufus / Macropus rufus (red kangaroo)",
+   "pictureAnswer": true,
+   "needs": {
+    "weight": {
+     "status": "disputed",
+     "value": null,
+     "unit": "kg",
+     "spreadPct": 27.2,
+     "readings": [
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Red_kangaroo",
+       "value": 72.5,
+       "wording": "Females can weigh from 18 to 40 kg (40 to 88 lb), while males typically weigh about twice as much at 55 to 90 kg",
+       "note": "male typical midpoint (female 29)"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/red-kangaroo",
+       "value": 57,
+       "wording": "Male: 22-92 kg (49-203 lb) Female: 17-39 kg",
+       "note": "male midpoint (female 28)"
+      },
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Macropus_rufus/",
+       "value": null,
+       "wording": "Range mass 90 (high) kg",
+       "note": "maximum only"
+      }
+     ],
+     "note": "Sex difference is a factor of two; no single adult figure is stated. Game-list value 72.5 = WP male-typical midpoint, a choice."
+    },
+    "gestation": {
+     "status": "verified",
+     "value": 1.0,
+     "unit": "months",
+     "spreadPct": 0.0,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Macropus_rufus/",
+       "value": 1.08,
+       "wording": "Average gestation period 33 days"
+      },
+      {
+       "src": "Australian Museum",
+       "url": "https://australian.museum/learn/animals/mammals/red-kangaroo/",
+       "value": 1.08,
+       "wording": "the gestation period is around 33 days"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance (ielc fact sheet)",
+       "url": "https://ielc.libguides.com/sdzg/factsheets/redkangaroo",
+       "value": 1.08,
+       "wording": "About 33 days"
+      }
+     ],
+     "note": "33 days = 1.08 months. Three pages agree in DAYS; the months rule gives 1.0, which is 30.4 days (8% below). Better asked in days.",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "verified",
+     "value": 62,
+     "unit": "km/h",
+     "spreadPct": 6.7,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Macropus_rufus/",
+       "value": 64,
+       "wording": "running speed of 64kph"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Red_kangaroo",
+       "value": 60,
+       "wording": "They can reach speeds of around 60 km/h"
+      }
+     ],
+     "note": "7% apart; value derived (midpoint)."
+    },
+    "lifespan_wild": {
+     "status": "unverified",
+     "value": null,
+     "unit": "years",
+     "spreadPct": 4.5,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Macropus_rufus/",
+       "value": 22,
+       "wording": "Range lifespan Status: wild 22 (high) years",
+       "note": "maximum"
+      },
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/mammals/facts/red-kangaroo",
+       "value": 23,
+       "wording": "Average Life Span In The Wild : Up to 23 years",
+       "note": "maximum"
+      }
+     ],
+     "note": "Both are maxima, not averages."
+    }
+   }
+  },
+  {
+   "id": "giant-panda",
+   "nameAr": "الباندا",
+   "species": "Ailuropoda melanoleuca (giant panda)",
+   "pictureAnswer": true,
+   "needs": {
+    "weight": {
+     "status": "verified",
+     "value": 103,
+     "unit": "kg",
+     "spreadPct": 10.3,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+       "value": 102.5,
+       "wording": "Range mass 80 to 125 kg"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Giant_panda",
+       "value": 107.5,
+       "wording": "adult individuals weigh 100 to 115 kg"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/giant-panda",
+       "value": 97.5,
+       "wording": "Weight: Females, 155 to 220 pounds (70 to 100 kilograms); males, 190 to 275 pounds (86 to 125 kilograms)",
+       "note": "pooled 70 to 125 midpoint"
+      }
+     ],
+     "note": "10% spread. Matches game list (103)."
+    },
+    "gestation": {
+     "status": "verified",
+     "value": 4.5,
+     "unit": "months",
+     "spreadPct": 7.9,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+       "value": 4.52,
+       "wording": "Range gestation period 112 to 163 days"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Giant_panda",
+       "value": 4.19,
+       "wording": "The gestation period is somewhere between 95 and 160 days"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/giant-panda",
+       "value": 4.4,
+       "wording": "Gestation lasts between 84 to 184 days",
+       "note": "midpoint of 84 to 184"
+      }
+     ],
+     "note": "DEFINITION CAVEAT: delayed implantation; SDZWA says the fetus itself takes about 50 days. 4.5 months (137 d) is inside all three ranges.",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "unverified",
+     "value": null,
+     "unit": "km/h",
+     "spreadPct": null,
+     "readings": [],
+     "note": "No page read gives a running speed."
+    },
+    "lifespan_wild": {
+     "status": "unverified",
+     "value": null,
+     "unit": "years",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+       "value": 12.5,
+       "wording": "Typical lifespan Status: wild 10 to 15 years"
+      }
+     ],
+     "note": "One page only."
+    }
+   }
+  },
+  {
+   "id": "nile-crocodile",
+   "nameAr": "التمساح",
+   "species": "Crocodylus niloticus (Nile crocodile)",
+   "pictureAnswer": true,
+   "needs": {
+    "weight": {
+     "status": "disputed",
+     "value": null,
+     "unit": "kg",
+     "spreadPct": 473.5,
+     "readings": [
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/reptiles/facts/nile-crocodile",
+       "value": 226.8,
+       "wording": "Weight : 500 pounds"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Nile_crocodile",
+       "value": 487.5,
+       "wording": "adult male Nile crocodile is between 3.5 and 5 m (11 ft 6 in and 16 ft 5 in) in length and weighs 225 to 750 kg",
+       "note": "males, midpoint"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance (ielc fact sheet)",
+       "url": "https://ielc.libguides.com/sdzg/factsheets/nile_crocodile/characteristics",
+       "value": 85,
+       "wording": "70-100 kg (154-220 lb)",
+       "note": "same page notes \"Adults weighing 1,000 kg have been reported\""
+      },
+      {
+       "src": "Zoo d'Amneville",
+       "url": "https://zoo-amneville.com/en/nile-crocodile/",
+       "value": 475,
+       "wording": "Weight 200-750 kg"
+      }
+     ],
+     "note": "Game-list 227 = National Geographic stated average (500 lb). Others 85 to 487. Withheld."
+    },
+    "incubation": {
+     "status": "verified",
+     "value": 3.0,
+     "unit": "months",
+     "spreadPct": 13.6,
+     "readings": [
+      {
+       "src": "San Diego Zoo Wildlife Alliance (ielc fact sheet)",
+       "url": "https://ielc.libguides.com/sdzg/factsheets/nile_crocodile/reproduction",
+       "value": 2.86,
+       "wording": "Eggs are incubated 84 to 90 days"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Nile_crocodile",
+       "value": 2.96,
+       "wording": "reported incubation period of about 90 days"
+      },
+      {
+       "src": "Diergaarde Blijdorp",
+       "url": "https://diergaardeblijdorp.nl/en/discover/animals-plants/nile-crocodile",
+       "value": 3.25,
+       "wording": "Incubation Period 3 – 3.5 months"
+      },
+      {
+       "src": "Zoo d'Amneville (labelled \"gestation\")",
+       "url": "https://zoo-amneville.com/en/nile-crocodile/",
+       "value": 2.86,
+       "wording": "Gestation 84-90 days"
+      }
+     ],
+     "note": "Three pages in days (84 to 90), one in months (3 to 3.5). 3.0 = 91 days, one day over the day-ranges but stated in months by Blijdorp.",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "unverified",
+     "value": null,
+     "unit": "km/h",
+     "spreadPct": 132.1,
+     "readings": [
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Nile_crocodile",
+       "value": 14,
+       "wording": "briefly reaching up to 14 km/h",
+       "note": "land"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Nile_crocodile",
+       "value": 32.5,
+       "wording": "a maximum known swimming speed of 30 to 35 km/h",
+       "note": "water"
+      }
+     ],
+     "note": "One page only; land vs water not comparable."
+    },
+    "lifespan_wild": {
+     "status": "verified",
+     "value": 45,
+     "unit": "years",
+     "spreadPct": 0.0,
+     "readings": [
+      {
+       "src": "National Geographic",
+       "url": "https://www.nationalgeographic.com/animals/reptiles/facts/nile-crocodile",
+       "value": 45,
+       "wording": "Average Life Span In The Wild : 45 years"
+      },
+      {
+       "src": "SeaWorld",
+       "url": "https://seaworld.org/animals/facts/reptiles/nile-crocodile",
+       "value": 45,
+       "wording": "Average approximately 45 years in the wild"
+      },
+      {
+       "src": "Diergaarde Blijdorp",
+       "url": "https://diergaardeblijdorp.nl/en/discover/animals-plants/nile-crocodile",
+       "value": 45,
+       "wording": "Lifespan ± 45 years"
+      }
+     ],
+     "note": "Three pages."
+    }
+   }
+  },
+  {
+   "id": "cheetah",
+   "nameAr": "الفهد",
+   "species": "Acinonyx jubatus (cheetah) - facts and numbers only",
+   "pictureAnswer": false,
+   "needs": {
+    "weight": {
+     "status": "disputed",
+     "value": null,
+     "unit": "kg",
+     "spreadPct": 19.8,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+       "value": 46.5,
+       "wording": "Range mass 21 to 72 kg"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Cheetah",
+       "value": 43,
+       "wording": "Adults weigh between 21 and 65 kg"
+      },
+      {
+       "src": "Smithsonian National Zoo",
+       "url": "https://nationalzoo.si.edu/animals/cheetah",
+       "value": 49,
+       "wording": "An adult cheetah weighs 75 to 140 pounds (34 to 64 kilograms)"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/cheetah",
+       "value": 51.5,
+       "wording": "Weight: 84 to 143 pounds (38 to 65 kilograms)"
+      }
+     ],
+     "note": "20% apart. Game-list 47. Withheld."
+    },
+    "gestation": {
+     "status": "verified",
+     "value": 3.0,
+     "unit": "months",
+     "spreadPct": 1.3,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+       "value": 3.04,
+       "wording": "Range gestation period 90 to 95 days"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/cheetah",
+       "value": 3.0,
+       "wording": "Gestation: 3 months"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Cheetah",
+       "value": 3.0,
+       "wording": "After a gestation of nearly three months"
+      }
+     ],
+     "note": "Inside the ADW range (2.96 to 3.12).",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "verified",
+     "value": 100,
+     "unit": "km/h",
+     "spreadPct": 8.3,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+       "value": 96,
+       "wording": "reported maximum speeds ranging from 80 to 112 kilometers per hour",
+       "note": "midpoint"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Cheetah",
+       "value": 98.5,
+       "wording": "capable of running at 93–104 km/h",
+       "note": "midpoint; the page says the highest reliable figure is 104"
+      },
+      {
+       "src": "Smithsonian National Zoo",
+       "url": "https://nationalzoo.si.edu/animals/cheetah",
+       "value": 104,
+       "wording": "That top speed averages between 60 and 70 miles per hour (96 and 112",
+       "note": "midpoint of 96 to 112"
+      }
+     ],
+     "note": "Ranges overlap at 96 to 104; 100 is derived (middle of the overlap)."
+    },
+    "lifespan_wild": {
+     "status": "unverified",
+     "value": null,
+     "unit": "years",
+     "spreadPct": null,
+     "readings": [],
+     "note": "Not collected."
+    }
+   }
+  },
+  {
+   "id": "hippopotamus",
+   "nameAr": "فرس النهر",
+   "species": "Hippopotamus amphibius (hippopotamus) - facts and numbers only",
+   "pictureAnswer": false,
+   "needs": {
+    "weight": {
+     "status": "verified",
+     "value": 2900,
+     "unit": "kg",
+     "spreadPct": 1.7,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Hippopotamus_amphibius/",
+       "value": 2900,
+       "wording": "Range mass 1300 to 4500 kg"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/hippo",
+       "value": 2950,
+       "wording": "Weight: Females, 3,000 pounds (1,400 kilograms) average; males, 3,500 to 9,920 pounds (1,600 to 4,500 kilograms)",
+       "note": "pooled 1,400 to 4,500 midpoint"
+      }
+     ],
+     "note": "2% apart. Matches game list (2900)."
+    },
+    "gestation": {
+     "status": "disputed",
+     "value": null,
+     "unit": "months",
+     "spreadPct": 0.0,
+     "readings": [
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/hippo",
+       "value": 8,
+       "wording": "Gestation: 8 months"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Hippopotamus",
+       "value": 8,
+       "wording": "a gestation period of eight months"
+      },
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Hippopotamus_amphibius/",
+       "value": null,
+       "wording": "Average gestation period 324 days Average gestation period 234 days",
+       "note": "ADW lists both 324 d (10.6 months) and 234 d (7.7 months) on one page"
+      }
+     ],
+     "note": "Savanna DATA blocked this on the ADW conflict and the same rule is applied here as for the hyena: ADW lists 324 d (10.6 months) and 234 d (7.7 months) on one page, so with it the readings span 33%. WITHHELD. Without the 324 reading, SDZWA and WP say 8 months and ADW 234 d is 7.7: 8 would be clean. Coordinator may rule the 324 a typo.",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "disputed",
+     "value": null,
+     "unit": "km/h",
+     "spreadPct": 0.0,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Hippopotamus_amphibius/",
+       "value": 30,
+       "wording": "speeds up to 30 km per hour"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/hippo",
+       "value": 30,
+       "wording": "a hippo can charge at up to 14 miles per hour (30 kilometers per hour)",
+       "note": "the page prints 14 mph and 30 km/h; 14 mph is 22.5 km/h"
+      }
+     ],
+     "note": "Carried from savanna cross-check (NatGeo 22 mph = 35 km/h, 18% apart). Withheld."
+    },
+    "lifespan_wild": {
+     "status": "disputed",
+     "value": null,
+     "unit": "years",
+     "spreadPct": 100.0,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Hippopotamus_amphibius/",
+       "value": 55,
+       "wording": "Average lifespan Status: wild 55 years"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Hippopotamus",
+       "value": 45,
+       "wording": "A hippo's lifespan is typically 40 to 50 years"
+      },
+      {
+       "src": "San Diego Zoo Wildlife Alliance",
+       "url": "https://animals.sandiegozoo.org/animals/hippo",
+       "value": 27.5,
+       "wording": "Hippos have an average life span of 25 to 30"
+      }
+     ],
+     "note": "Withheld."
+    }
+   }
+  }
+ ],
+ "gazelleCandidates": [
+  {
+   "id": "dorcas-gazelle",
+   "nameAr": "الغزال",
+   "species": "Gazella dorcas (dorcas gazelle; Arabic Wikipedia title: غزال أعفر)",
+   "needs": {
+    "weight": {
+     "status": "verified",
+     "value": 16.5,
+     "unit": "kg",
+     "spreadPct": 6.1,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Gazella_dorcas/",
+       "value": 16.5,
+       "wording": "Average mass 16.5 kg"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Dorcas_gazelle",
+       "value": 17.5,
+       "wording": "a weight of 15–20 kg",
+       "note": "midpoint"
+      }
+     ],
+     "note": "6% apart."
+    },
+    "gestation": {
+     "status": "verified",
+     "value": 6.0,
+     "unit": "months",
+     "spreadPct": 0.3,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Gazella_dorcas/",
+       "value": 5.98,
+       "wording": "Average gestation period 6 months Average gestation period 182 days"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Dorcas_gazelle",
+       "value": 6.0,
+       "wording": "Gestation takes six months"
+      }
+     ],
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "unverified",
+     "value": null,
+     "unit": "km/h",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Dorcas_gazelle",
+       "value": 80,
+       "wording": "can run at speeds up to 80 km/h (50 mph) and may even reach 96 km/h",
+       "note": "and \"may even reach 96\""
+      }
+     ],
+     "note": "One page only; ADW has none."
+    },
+    "lifespan_wild": {
+     "status": "unverified",
+     "value": null,
+     "unit": "years",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Gazella_dorcas/",
+       "value": null,
+       "wording": "Average lifespan in the wild is unknown and may vary by population"
+      }
+     ],
+     "note": "ADW says the wild average is unknown."
+    }
+   }
+  },
+  {
+   "id": "mountain-gazelle",
+   "nameAr": "غزال الجبل",
+   "species": "Gazella gazella (mountain gazelle)",
+   "needs": {
+    "weight": {
+     "status": "disputed",
+     "value": null,
+     "unit": "kg",
+     "spreadPct": 19.7,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Gazella_gazella/",
+       "value": 22.75,
+       "wording": "Male mountain gazelles weigh between 17 and 29.5 kg, whereas the smaller females weigh 16-25 kg",
+       "note": "pooled 16 to 29.5 midpoint"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Mountain_gazelle",
+       "value": 19,
+       "wording": "A mature male can range from 15 to 25 kg, while females are 13–20 kg in weight",
+       "note": "pooled 13 to 25 midpoint"
+      }
+     ],
+     "note": "20% apart."
+    },
+    "gestation": {
+     "status": "unverified",
+     "value": 6.0,
+     "unit": "months",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Gazella_gazella/",
+       "value": 5.91,
+       "wording": "The gestation period is 180 days"
+      }
+     ],
+     "note": "One page read (WP mountain-gazelle page has no figure).",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "verified",
+     "value": 80,
+     "unit": "km/h",
+     "spreadPct": 0.0,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Gazella_gazella/",
+       "value": 80,
+       "wording": "speeds of 80 kilometers per hour"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Mountain_gazelle",
+       "value": 80,
+       "wording": "running speeds of up to 80 km/h"
+      }
+     ],
+     "note": "Both pages give 80. Not independent in origin possibly (neither cites a measurement)."
+    },
+    "lifespan_wild": {
+     "status": "verified",
+     "value": 8,
+     "unit": "years",
+     "spreadPct": 0.0,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Gazella_gazella/",
+       "value": 8,
+       "wording": "Average lifespan Status: wild 8 years"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Mountain_gazelle",
+       "value": 8,
+       "wording": "rarely survive past the age of eight",
+       "note": "upper bound"
+      }
+     ],
+     "note": "ADW prose: \"rarely live more then eight years in nature\". Both are about the same limit."
+    }
+   }
+  },
+  {
+   "id": "thomsons-gazelle",
+   "nameAr": "غزال طومسون",
+   "species": "Eudorcas thomsonii (Thomson's gazelle) - already in the file under scope savanna",
+   "needs": {
+    "weight": {
+     "status": "verified",
+     "value": 25,
+     "unit": "kg",
+     "spreadPct": 0.0,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/",
+       "value": 25,
+       "wording": "Range mass 15 to 35 kg"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Thomson%27s_gazelle",
+       "value": 25,
+       "wording": "Males weigh 20–35 kg (44–77 lb), while the slightly lighter females weigh 15–25 kg",
+       "note": "pooled 15 to 35 midpoint"
+      }
+     ],
+     "note": "Matches the existing entry (25)."
+    },
+    "gestation": {
+     "status": "verified",
+     "value": 6.0,
+     "unit": "months",
+     "spreadPct": 9.1,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/",
+       "value": 6.0,
+       "wording": "Average gestation period 6 months"
+      },
+      {
+       "src": "Wikipedia (en)",
+       "url": "https://en.wikipedia.org/wiki/Thomson%27s_gazelle",
+       "value": 5.5,
+       "wording": "five- to six-month gestation period"
+      }
+     ],
+     "note": "Matches savanna DATA (6).",
+     "rule": "Months = days / 30.44, nearest half month, accepted only if inside the source range or the source states months."
+    },
+    "speed": {
+     "status": "disputed",
+     "value": null,
+     "unit": "km/h",
+     "spreadPct": null,
+     "readings": [],
+     "note": "Carried from savanna cross-check: 60 to 90 km/h across seven pages (50% apart). Withheld."
+    },
+    "lifespan_wild": {
+     "status": "unverified",
+     "value": null,
+     "unit": "years",
+     "spreadPct": null,
+     "readings": [
+      {
+       "src": "Animal Diversity Web",
+       "url": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/",
+       "value": 10.5,
+       "wording": "Average lifespan Status: wild 10.5 years"
+      }
+     ],
+     "note": "One page only."
+    }
+   }
+  }
+ ]
+}
