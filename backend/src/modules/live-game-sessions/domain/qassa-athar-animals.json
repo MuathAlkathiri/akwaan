@@ -359,7 +359,7 @@
     "class": "amphibian",
     "diet": "carnivore",
     "habitat": "forest",
-    "weightKg": 0.01,
+    "weightKg": 0.011,
     "legs": 4,
     "lengthCm": 5.5
    },
@@ -847,7 +847,7 @@
     "class": "mammal",
     "diet": "herbivore",
     "habitat": "desert",
-    "weightKg": 0.06,
+    "weightKg": 0.055,
     "legs": 4,
     "lengthCm": 10
    },
@@ -1110,6 +1110,121 @@
    },
    "reason": "weight: ADW page shows only Range mass 126-272 (midpoint 199); round 1 used 158 (excluded record weights). Uniform rule vs typical adult - owner decides",
    "aliasesAr": []
+  },
+  {
+   "id": "thomsons-gazelle",
+   "nameAr": "غزال طومسون",
+   "scopeId": "savanna",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "savanna",
+    "weightKg": 25,
+    "legs": 4,
+    "lengthCm": 100
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "waterbuck",
+   "nameAr": "ظبي الماء",
+   "scopeId": "savanna",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "savanna",
+    "weightKg": 230,
+    "legs": 4,
+    "lengthCm": 206
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "hartebeest",
+   "nameAr": "الهارتبيست",
+   "scopeId": "savanna",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "savanna",
+    "weightKg": 138,
+    "legs": 4,
+    "lengthCm": 198
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "three-toed-sloth",
+   "nameAr": "الكسلان ثلاثي الأصابع",
+   "scopeId": "jungle",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "forest",
+    "weightKg": 3.9,
+    "legs": 4,
+    "lengthCm": 61
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "common-dolphin",
+   "nameAr": "الدلفين الشائع",
+   "scopeId": "marine",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "sea",
+    "weightKg": 118,
+    "legs": 0,
+    "lengthCm": 198
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "arabian-oryx",
+   "nameAr": "المها العربي",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "herbivore",
+    "habitat": "desert",
+    "weightKg": 155,
+    "legs": 4,
+    "lengthCm": 194
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "long-eared-hedgehog",
+   "nameAr": "القنفذ طويل الأذن",
+   "scopeId": "desert",
+   "values": {
+    "class": "mammal",
+    "diet": "omnivore",
+    "habitat": "desert",
+    "weightKg": 0.34,
+    "legs": 4,
+    "lengthCm": 19.5
+   },
+   "aliasesAr": []
+  },
+  {
+   "id": "tiger",
+   "nameAr": "النمر",
+   "scopeId": "jungle",
+   "values": {
+    "class": "mammal",
+    "diet": "carnivore",
+    "habitat": "forest",
+    "weightKg": 257,
+    "legs": 4,
+    "lengthCm": 284
+   },
+   "aliasesAr": [
+    "التايغر"
+   ],
+   "reason": "habitat forest is a proposal (ADW names seven biomes, no main one); weight and length are midpoints across subspecies, smallest Sumatran female to largest Siberian male - owner decides"
   }
  ],
  "heldBack": [
@@ -1129,19 +1244,6 @@
   }
  ],
  "missingLength": [
-  {
-   "id": "thomsons-gazelle",
-   "nameAr": "غزال طومسون",
-   "scopeId": "savanna",
-   "values": {
-    "class": "mammal",
-    "diet": "herbivore",
-    "habitat": "savanna",
-    "weightKg": 25,
-    "legs": 4
-   },
-   "reason": "no comparable length in ADW"
-  },
   {
    "id": "springbok",
    "nameAr": "السبرينغبوك",
@@ -1169,32 +1271,6 @@
    "reason": "no comparable length in ADW"
   },
   {
-   "id": "waterbuck",
-   "nameAr": "ظبي الماء",
-   "scopeId": "savanna",
-   "values": {
-    "class": "mammal",
-    "diet": "herbivore",
-    "habitat": "savanna",
-    "weightKg": 230,
-    "legs": 4
-   },
-   "reason": "no comparable length in ADW"
-  },
-  {
-   "id": "hartebeest",
-   "nameAr": "الهارتبيست",
-   "scopeId": "savanna",
-   "values": {
-    "class": "mammal",
-    "diet": "herbivore",
-    "habitat": "savanna",
-    "weightKg": 138,
-    "legs": 4
-   },
-   "reason": "no comparable length in ADW"
-  },
-  {
    "id": "african-bush-elephant",
    "nameAr": "الفيل الأفريقي",
    "scopeId": "savanna",
@@ -1203,19 +1279,6 @@
     "diet": "herbivore",
     "habitat": "savanna",
     "weightKg": 4050,
-    "legs": 4
-   },
-   "reason": "no comparable length in ADW"
-  },
-  {
-   "id": "three-toed-sloth",
-   "nameAr": "الكسلان ثلاثي الأصابع",
-   "scopeId": "jungle",
-   "values": {
-    "class": "mammal",
-    "diet": "herbivore",
-    "habitat": "forest",
-    "weightKg": 3.9,
     "legs": 4
    },
    "reason": "no comparable length in ADW"
@@ -1242,19 +1305,6 @@
     "diet": "carnivore",
     "habitat": "sea",
     "weightKg": 40,
-    "legs": 0
-   },
-   "reason": "no comparable length in ADW"
-  },
-  {
-   "id": "common-dolphin",
-   "nameAr": "الدلفين الشائع",
-   "scopeId": "marine",
-   "values": {
-    "class": "mammal",
-    "diet": "carnivore",
-    "habitat": "sea",
-    "weightKg": 118,
     "legs": 0
    },
    "reason": "no comparable length in ADW"
@@ -1310,32 +1360,6 @@
     "legs": 4
    },
    "reason": "no comparable length in ADW"
-  },
-  {
-   "id": "arabian-oryx",
-   "nameAr": "المها العربي",
-   "scopeId": "desert",
-   "values": {
-    "class": "mammal",
-    "diet": "herbivore",
-    "habitat": "desert",
-    "weightKg": 155,
-    "legs": 4
-   },
-   "reason": "no comparable length in ADW"
-  },
-  {
-   "id": "long-eared-hedgehog",
-   "nameAr": "القنفذ طويل الأذن",
-   "scopeId": "desert",
-   "values": {
-    "class": "mammal",
-    "diet": "omnivore",
-    "habitat": "desert",
-    "weightKg": 0.34,
-    "legs": 4
-   },
-   "reason": "no comparable length in ADW"
   }
  ],
  "namesToReview": [
@@ -1351,6 +1375,7 @@
   "ثعلب الرمل",
   "جرذ الرمل السمين",
   "النرْوال",
-  "الأداكس"
+  "الأداكس",
+  "الهارتبيست"
  ]
 }
