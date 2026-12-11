@@ -21,6 +21,7 @@ import {
   FamilyEvidenceType,
   FAMILY_IMAGE_ACQUISITIONS,
   FamilyImageAcquisition,
+  parseRecipeImage,
 } from './canonical-family.types';
 import { FamilyAnswerEntry, parseFamilyAnswers } from './catalog-answers';
 import { FamilyBankEntry, parseFamilyBank } from './family-bank';
@@ -452,6 +453,11 @@ export function parseFamilyBlock(
                     item.evidenceType) === 'image' &&
                   ((entry as FamilyVariant).imageAcquisition ??
                     item.imageAcquisition) === 'upload')) &&
+              ((entry as FamilyVariant).recipeImage === undefined ||
+                (parseRecipeImage((entry as FamilyVariant).recipeImage) !==
+                  null &&
+                  ((entry as FamilyVariant).evidenceType ??
+                    item.evidenceType) === 'image')) &&
               ((entry as FamilyVariant).closestSliderMode === undefined ||
                 (CLOSEST_SLIDER_MODES as readonly string[]).includes(
                   String((entry as FamilyVariant).closestSliderMode),
@@ -498,6 +504,9 @@ export function parseFamilyBlock(
             : {}),
           ...(entry.imagePartCount
             ? { imagePartCount: entry.imagePartCount }
+            : {}),
+          ...(entry.recipeImage
+            ? { recipeImage: parseRecipeImage(entry.recipeImage)! }
             : {}),
           ...(entry.closestSliderMode
             ? { closestSliderMode: entry.closestSliderMode }

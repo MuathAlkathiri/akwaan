@@ -142,7 +142,7 @@ function craftingGridSvg(picture: RecipePicture, need: Need): string {
 function combineRowSvg(picture: RecipePicture, need: Need): string {
   const L = COMBINE_LAYOUT;
   const n = picture.cells.length;
-  const total = (n + 1) * L.tileW + (n - 1) * L.gap + L.gap + L.arrow;
+  const total = (n + 1) * L.tileW + (n - 1) * L.gap + L.gap / 2 + L.arrow;
   let x = Math.round((L.width - total) / 2);
   const y = L.rowY;
   const tile = (left: number, item: string | null, asked: boolean) => {
@@ -222,7 +222,9 @@ export class RecipeCompositor {
 
   /** True when every item the picture draws has its icon. */
   canDraw(picture: RecipePicture, icons: ReadonlyMap<string, Buffer>): boolean {
-    return drawnItems(picture).every((item) => Boolean(icons.get(item)?.length));
+    return drawnItems(picture).every((item) =>
+      Boolean(icons.get(item)?.length),
+    );
   }
 
   async compose(

@@ -310,8 +310,7 @@ export function settleCombineAcceptedAnswers(
   const seen = new Set<string>();
   const add = (value: string) => {
     const key = normalizeAnswer(value);
-    if (!value || seen.has(key) || others.has(key) || out.length >= cap)
-      return;
+    if (!value || seen.has(key) || others.has(key) || out.length >= cap) return;
     seen.add(key);
     out.push(value);
   };

@@ -18,12 +18,18 @@ import { SvgRasterizer } from '../infrastructure/svg-rasterizer';
  * the move (staging a000a8ed), as SHA-256 of the markup, for fixed seeds.
  */
 const BEFORE: Record<string, string> = {
-  'parity-1': '52510c6bdef48d4d3b81000a385bbc506fe49f944fe86c78130be3006425d35d',
-  'parity-2': 'a0bb2ef4a968c0de16b213863ab2c64be1064a3c2461c317f0447ae8b790afa8',
-  'parity-3': '57518380a7ec8e4d5ab85556eb04b09789f39430e7eb72731840d24bca71813b',
-  'parity-5': '7d45c7db34d46d88a89539ac3ca89ea92898933e8312f0ea250c743f8b1ce572',
-  'parity-6': '21660cf457d3dd1b83f72c4048d2285e610add2ec3d17fa9c39232ad2eb34ffd',
-  'parity-7': '31e07151fa42b0837d9fafbe4f9a6eaa4541d20c2464b6a5f2205fcab2473210',
+  'parity-1':
+    '52510c6bdef48d4d3b81000a385bbc506fe49f944fe86c78130be3006425d35d',
+  'parity-2':
+    'a0bb2ef4a968c0de16b213863ab2c64be1064a3c2461c317f0447ae8b790afa8',
+  'parity-3':
+    '57518380a7ec8e4d5ab85556eb04b09789f39430e7eb72731840d24bca71813b',
+  'parity-5':
+    '7d45c7db34d46d88a89539ac3ca89ea92898933e8312f0ea250c743f8b1ce572',
+  'parity-6':
+    '21660cf457d3dd1b83f72c4048d2285e610add2ec3d17fa9c39232ad2eb34ffd',
+  'parity-7':
+    '31e07151fa42b0837d9fafbe4f9a6eaa4541d20c2464b6a5f2205fcab2473210',
 };
 
 const STACKED =
@@ -55,9 +61,7 @@ const file = join(ROOT, CRAFTING_DATASET_PATH);
         used: new Set(),
       })!;
       const svg = composer.buildSvg(plan, icons);
-      expect(createHash('sha256').update(svg).digest('hex')).toBe(
-        BEFORE[seed],
-      );
+      expect(createHash('sha256').update(svg).digest('hex')).toBe(BEFORE[seed]);
     });
 
     it('draws a stacked result (count > 1) exactly as before', () => {

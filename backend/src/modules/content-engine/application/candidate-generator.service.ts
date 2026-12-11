@@ -71,6 +71,7 @@ import {
 import { isLaTahriqhaDishFamily } from '../domain/la-tahriqha-dishes';
 import { MinecraftCraftingQuestionService } from './minecraft-crafting-question.service';
 import { isCraftingGridSlot } from '../domain/minecraft-crafting';
+import { isRecipeSlot, RecipeQuestionService } from './recipe-question.service';
 import { sourcedNumberFamilyOf } from '../domain/sourced-numbers';
 import {
   applyFamilyBankEntry,
@@ -2283,6 +2284,7 @@ export class CandidateGeneratorService {
     @Optional() private readonly songCatalogs?: FirstNoteSongCatalogService,
     @Optional() private readonly songLengths?: SongLengthQuestionService,
     @Optional() private readonly dishes?: LaTahriqhaDishService,
+    @Optional() private readonly recipes?: RecipeQuestionService,
   ) {}
   maxBatchSize(): number {
     return resolveMaxBatchSize(this.config);
@@ -2567,6 +2569,31 @@ export class CandidateGeneratorService {
         `no unused recipe fits slot(s) ${crafting.unplanned.join(', ')} — the dataset is missing or every askable slot is already in the library`,
       );
     }
+    // Recipe compositor: a template with `recipeImage` has its recipe and
+    // hidden spot picked from the Scope's dataset before the model is asked,
+    // and its picture drawn by the engine. A slot it cannot fill refuses the
+    // batch here, before any spend.
+    const hasRecipeSlots = fcSlots.some((slot) => isRecipeSlot(slot));
+    if (hasRecipeSlots && !this.recipes) {
+      throw new CandidateParseError(
+        'RECIPE_IMAGE_NOT_CONFIGURED',
+        'a recipe slot was planned and no recipe service is bound',
+      );
+    }
+    const recipeSlots =
+      hasRecipeSlots && this.recipes
+        ? this.recipes.planBatch({
+            jobId: input.jobId,
+            slots: fcSlots,
+            usedEntityIds: input.existingEntityIds,
+          })
+        : { plans: new Map(), unplanned: [] as number[] };
+    if (recipeSlots.unplanned.length) {
+      throw new CandidateParseError(
+        'RECIPE_IMAGE_EXHAUSTED',
+        `no unused recipe fits slot(s) ${recipeSlots.unplanned.join(', ')} — the dataset is missing, has no drawable recipe for the hidden spot, or every one is already in the library`,
+      );
+    }
     // لا تحرقها: every dish comes from a verified record of the Scope. A batch
     // the records cannot fill is refused here, by name, before anything is
     // stored — never handed to a model to fill from memory.
@@ -2672,6 +2699,7 @@ export class CandidateGeneratorService {
       (fc.plans.size ||
         sourced.plans.size ||
         crafting.plans.size ||
+        recipeSlots.plans.size ||
         songLength.plans.size ||
         bank.plans.size) &&
       input.generationPlan?.slots
@@ -2695,6 +2723,16 @@ export class CandidateGeneratorService {
                   ...slot,
                   creativeAngle: `${slot.creativeAngle}\n    ${this.sourcedNumbers!.brief(numbers)}`,
                 };
+              const drawn = recipeSlots.plans.get(ordinal);
+              if (drawn) {
+                const { imageAcquisition: _drawnRecipe, ...kept } = slot;
+                void _drawnRecipe;
+                return {
+                  ...kept,
+                  evidenceType: 'none' as const,
+                  creativeAngle: `${slot.creativeAngle}\n    ${this.recipes!.brief(drawn)}`,
+                };
+              }
               const grid = crafting.plans.get(ordinal);
               if (grid) {
                 const { imageAcquisition: _drawn, ...kept } = slot;
@@ -3050,6 +3088,26 @@ export class CandidateGeneratorService {
         draft = built.draft;
         factualClaims = built.factualClaims;
         authoring = built.authoring as CandidateAuthoring;
+      }
+      const recipePlan = recipeSlots.plans.get(ordinal);
+      if (recipePlan && this.recipes) {
+        const built = await this.recipes.build({
+          planned: recipePlan,
+          raw: parsed[ordinal].raw,
+          target: {
+            mechanicKey: input.context.mechanicKey,
+            scopeKey: input.context.scopeKey,
+          },
+        });
+        draft = built.draft;
+        factualClaims = built.factualClaims;
+        authoring = built.authoring as CandidateAuthoring;
+        if (built.mediaPlan) {
+          composedMedia = {
+            mediaPlan: built.mediaPlan,
+            mediaReviewRevision: built.mediaReviewRevision ?? 1,
+          };
+        }
       }
       const craftingPlan = crafting.plans.get(ordinal);
       if (craftingPlan && this.craftingGrids) {
