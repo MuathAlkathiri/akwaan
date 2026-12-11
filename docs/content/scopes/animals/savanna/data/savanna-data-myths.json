@@ -1,0 +1,438 @@
+{
+  "items": [
+    {
+      "id": "mf-giraffe-mute",
+      "statementAr": "الزرافة حيوان أخرس لا يصدر أي صوت.",
+      "truth": "false",
+      "explanationAr": "الزرافة تصدر أصواتًا مثل الشخير والنخير، وسجّل الباحثون همهمات تصدرها ليلًا.",
+      "sources": [
+        {
+          "title": "Baotic et al. 2015, BMC Research Notes (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4565008",
+          "claim": "Recordings at three zoos captured nocturnal humming plus known snorts, bursts and grunts."
+        },
+        {
+          "title": "Smithsonian Magazine",
+          "url": "https://www.smithsonianmag.com/smart-news/giraffes-spend-their-nights-quietly-constantly-humming-180956683/",
+          "claim": "Article says the old belief that giraffes are silent is not supported; they hum at night."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "VERIFIED",
+      "notes": "Statement must say 'any sound at all' (as worded). Humming is night-only and its function is unclear, but the mute claim is plainly false."
+    },
+    {
+      "id": "mf-cheetah-roar",
+      "statementAr": "الفهد (الشيتا) يستطيع الزئير مثل الأسد.",
+      "truth": "false",
+      "explanationAr": "الفهد لا يزأر؛ بل يخرخر ويزقزق بسبب تركيب عظمة اللسان والحنجرة عنده.",
+      "sources": [
+        {
+          "title": "Panthera - Which big cats purr?",
+          "url": "https://panthera.org/blog-post/which-big-cats-purr",
+          "claim": "Only lion, tiger, leopard, jaguar roar; cheetah has fully ossified hyoid and purrs."
+        },
+        {
+          "title": "Smithsonian National Zoo - Cheetah facts",
+          "url": "https://nationalzoo.si.edu/node/10504",
+          "claim": "Says cheetahs do not roar; they purr, chirp, growl, hiss."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "VERIFIED",
+      "notes": "Use 'الفهد (الشيتا)' since Gulf Arabic often says فهد for leopard too; keep the Cheetah picture on the question to avoid ambiguity."
+    },
+    {
+      "id": "mf-ostrich-head-sand",
+      "statementAr": "النعامة تدفن رأسها في الرمل عندما تخاف.",
+      "truth": "false",
+      "explanationAr": "النعامة لا تدفن رأسها؛ تخفضه إلى الأرض أو تقلّب بيضها في حفرة الرمل فيبدو كأن رأسها اختفى.",
+      "sources": [
+        {
+          "title": "McGill Office for Science and Society",
+          "url": "https://www.mcgill.ca/oss/article/did-you-know/ostriches-their-heads-sand",
+          "claim": "Ostriches do not bury heads; lowering heads to blend in and tending buried eggs cause the myth."
+        }
+      ],
+      "confidenceBand": "too-obvious",
+      "verdict": "VERIFIED",
+      "notes": "Most players will know this is a myth (likely over 85% confidence). Keep only as a warm-up filler or drop."
+    },
+    {
+      "id": "mf-elephant-mouse",
+      "statementAr": "الفيل يخاف من الفأر.",
+      "truth": "false",
+      "explanationAr": "لا يوجد دليل على ذلك؛ الفيل قد ينتفض من الحركة المفاجئة فقط، وفي تجربة تلفزيونية لم يهتم بالفئران.",
+      "sources": [
+        {
+          "title": "Live Science",
+          "url": "https://livescience.com/33261-elephants-afraid-of-mice-.html",
+          "claim": "No evidence of fear; elephants only startle at sudden movement; elephants seemed bored by mice in a 2006 ABC test."
+        },
+        {
+          "title": "Snopes",
+          "url": "https://www.snopes.com/fact-check/of-mice-and-then/",
+          "claim": "Rates the claim False; elephants are fearless animals that rarely notice mice."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "VERIFIED",
+      "notes": "Borderline: it is a famous cartoon myth, so could drift toward too-obvious in the Gulf. Snopes is not on the preferred-source list; Live Science is a secondary source too. A university or zoo page would be stronger if the owner wants a harder bar."
+    },
+    {
+      "id": "mf-hippo-blood-sweat",
+      "statementAr": "السائل الأحمر الذي يفرزه فرس النهر هو دم.",
+      "truth": "false",
+      "explanationAr": "هو إفراز زيتي من غدد في الجلد، ليس دمًا ولا عرقًا عاديًا، ويحمي الجلد ويقاوم البكتيريا.",
+      "sources": [
+        {
+          "title": "Scientific American",
+          "url": "https://www.scientificamerican.com/article/do-hippopotamuses-actuall/",
+          "claim": "Red fluid is an oily skin-gland secretion, not blood or normal sweat; moisturizes and has antibacterial effect."
+        },
+        {
+          "title": "Nature news (2004)",
+          "url": "https://www.nature.com/news/2004/040524/full/news040524-7.html",
+          "claim": "Coverage of the pigments in hippo 'blood sweat' (search result only; page not opened - use SciAm as the verified source)."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "VERIFIED",
+      "notes": "Second source was NOT opened; only the Scientific American page is verified. Avoid wording 'hippos sweat red' (the secretion is often called red sweat); the statement targets 'it is blood'."
+    },
+    {
+      "id": "mf-white-rhino-colour",
+      "statementAr": "لون وحيد القرن الأبيض أفتح بكثير من لون وحيد القرن الأسود.",
+      "truth": "false",
+      "explanationAr": "كلاهما رمادي؛ وسُمّي الأبيض بهذا الاسم على الأرجح بسبب شفته العريضة وليس لونه.",
+      "sources": [
+        {
+          "title": "Taronga Zoo",
+          "url": "https://taronga.org.au/animals/white-rhinoceros",
+          "claim": "White rhinos are grey like black rhinos; 'white' is said to come from Afrikaans word for wide, for the broad lips."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "VERIFIED",
+      "notes": "The origin of the name ('wyd' misheard) is often called folklore by some sources, so the explanation says 'على الأرجح'. The colour claim itself (both grey) is solid."
+    },
+    {
+      "id": "mf-hyena-scavenger",
+      "statementAr": "الضبع المرقط يعيش أساسًا على جيف الحيوانات التي تقتلها حيوانات أخرى.",
+      "truth": "false",
+      "explanationAr": "الضبع المرقط صياد ماهر ويحصل على معظم طعامه من صيده هو.",
+      "sources": [
+        {
+          "title": "Animal Diversity Web - Crocuta crocuta",
+          "url": "https://animaldiversity.org/accounts/Crocuta_crocuta",
+          "claim": "Scavenger reputation is inaccurate; a Kalahari study found about 70% of diet from direct kills."
+        },
+        {
+          "title": "Britannica - Hyena",
+          "url": "https://www.britannica.com/animal/hyena",
+          "claim": "In East and Southern Africa spotted hyenas mostly hunt their own prey, also eat carrion."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "VERIFIED",
+      "notes": "Keep 'المرقط' (spotted only): striped and brown hyenas scavenge much more. Regional: the 70% figure is from the Kalahari, Britannica says East and Southern Africa; the wording avoids a number."
+    },
+    {
+      "id": "mf-rhino-horn-bone",
+      "statementAr": "قرن وحيد القرن مصنوع من العظم.",
+      "truth": "false",
+      "explanationAr": "القرن مصنوع من الكيراتين، وهو نفس البروتين الموجود في الأظافر والشعر، وليس فيه عظم.",
+      "sources": [
+        {
+          "title": "Save the Rhino International",
+          "url": "https://www.savetherhino.org/our-work/protecting-rhinos/what-is-rhino-horn-made-of",
+          "claim": "Horn is mainly keratin, same protein as hair and fingernails; no mention of bone."
+        },
+        {
+          "title": "Lawrence Witmer, Ohio University",
+          "url": "https://people.ohio.edu/witmerl/2006_rhino_horn.htm",
+          "claim": "Horn is keratin tubes in a keratin matrix, with no bony core unlike cattle horns."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "VERIFIED",
+      "notes": "Avoid the common 'compressed hair' phrasing in any explainer; Save the Rhino calls that a mistake."
+    },
+    {
+      "id": "mf-zebra-skin-white",
+      "statementAr": "جلد الحمار الوحشي تحت فروه أبيض اللون.",
+      "truth": "false",
+      "explanationAr": "جلد الحمار الوحشي داكن؛ والخطوط البيضاء ناتجة عن غياب الصبغة في الشعر فقط.",
+      "sources": [
+        {
+          "title": "Britannica - Zebra",
+          "url": "https://britannica.com/EBchecked/topic/656157/zebra",
+          "claim": "All zebras have dark skin; stripes arise from melanin in some hairs."
+        },
+        {
+          "title": "Live Science",
+          "url": "https://www.livescience.com/zebras-black-and-white",
+          "claim": "Zebras have black skin; black seems the default and white hairs switch pigment off."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "VERIFIED",
+      "notes": "Do NOT use the broader 'white with black stripes or black with white stripes?' question: Live Science says the processes behind stripes are not fully known, so that one is withheld. This item only claims the skin colour."
+    },
+    {
+      "id": "mf-lioness-hunt",
+      "statementAr": "في السافانا المفتوحة، اللبوات هن من يقمن بمعظم الصيد في القطيع.",
+      "truth": "true",
+      "explanationAr": "اللبوات تصطاد غالبًا في الأراضي المفتوحة بينما يأكل الذكور من فرائسها.",
+      "sources": [
+        {
+          "title": "Britannica - Lion",
+          "url": "https://www.britannica.com/animal/lion",
+          "claim": "Lionesses do most hunting in open savanna; males often feed on their kills, but hunt more in scrub."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "VERIFIED",
+      "notes": "Keep the 'open savanna' qualifier: Britannica says males hunt most of their own food in scrub/woodland. Do not reuse as 'lions never hunt'."
+    },
+    {
+      "id": "mf-giraffe-7-vertebrae",
+      "statementAr": "عدد فقرات رقبة الزرافة هو نفسه عند الإنسان: سبع فقرات.",
+      "truth": "true",
+      "explanationAr": "لدى الزرافة والإنسان سبع فقرات عنقية، لكن فقرات الزرافة أطول بكثير.",
+      "sources": [
+        {
+          "title": "Danowitz & Solounias 2015, PLoS ONE (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4547811",
+          "claim": "Treats giraffe as having 7 cervical vertebrae, like most mammals; notes some argued 8 because T1 resembles C7."
+        },
+        {
+          "title": "Snopes",
+          "url": "https://www.snopes.com/fact-check/giraffes-neck-bones-humans/",
+          "claim": "Rates true: both have seven neck vertebrae (C1-C7), giraffe's much longer."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "VERIFIED",
+      "notes": "Minor anatomical footnote: the PLoS ONE paper mentions a past proposal of 8 (T1 looking like C7) but itself treats the count as 7. Consensus is 7; owner may accept or drop. The PMC page does not mention humans; the human count comes from Snopes (secondary)."
+    },
+    {
+      "id": "mf-elephant-jump",
+      "statementAr": "الفيل لا يستطيع القفز.",
+      "truth": "true",
+      "explanationAr": "وزن الفيل الثقيل وبنية ساقيه العمودية تمنعانه من رفع أقدامه عن الأرض بالقفز.",
+      "sources": [
+        {
+          "title": "Smithsonian Magazine - Ask Smithsonian",
+          "url": "https://www.smithsonianmag.com/smithsonian-institution/ask-smithsonian-can-elephants-jump-180957921/",
+          "claim": "Elephants cannot jump: heavy weight on column-like legs, skeleton built for load not spring."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "VERIFIED",
+      "notes": "Never add 'the only mammal that can't jump': Smithsonian page does not support it (sloths, hippos, rhinos also debated). Single source."
+    },
+    {
+      "id": "mf-zebra-stripes-unique",
+      "statementAr": "لكل حمار وحشي نمط خطوط فريد يميّزه عن غيره.",
+      "truth": "true",
+      "explanationAr": "خطوط كل حمار وحشي كالبصمة، ويستخدمها العلماء للتعرف على الأفراد.",
+      "sources": [
+        {
+          "title": "Britannica - Zebra",
+          "url": "https://britannica.com/EBchecked/topic/656157/zebra",
+          "claim": "Each zebra's stripes are like fingerprints; scientists identify individuals across all three species."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "VERIFIED",
+      "notes": "Likely sits at the upper end (about 75-80% say true). Single source."
+    },
+    {
+      "id": "mf-meerkat-sentry",
+      "statementAr": "الميركات يتناوبون على الحراسة ويراقبون الخطر بينما يأكل الباقون.",
+      "truth": "true",
+      "explanationAr": "يقف فرد من المجموعة حارسًا ويطلق إنذارًا عند رؤية عدو، ويتبادل الأفراد هذا الدور.",
+      "sources": [
+        {
+          "title": "Britannica Kids - Meerkat",
+          "url": "https://kids.britannica.com/students/article/meerkat/576755",
+          "claim": "One meerkat stands sentinel on a mound; members take turns; alarm call when predator seen."
+        }
+      ],
+      "confidenceBand": "too-obvious",
+      "verdict": "VERIFIED",
+      "notes": "Very well-known (Timon). Probably over 85% confidence. Source is Britannica Kids; a research paper (e.g. Clutton-Brock) would be better but was not opened."
+    },
+    {
+      "id": "mf-warthog-kneel",
+      "statementAr": "الورثوغ (الخنزير البري الأفريقي) يركع على ركبتيه الأماميتين ليأكل.",
+      "truth": "true",
+      "explanationAr": "للورثوغ ركبتان أماميتان سميكتان يركع عليهما ليرعى العشب القصير أو ينبش الغذاء.",
+      "sources": [
+        {
+          "title": "African Wildlife Foundation",
+          "url": "https://awf.org/node/5184",
+          "claim": "Warthogs kneel on padded, callused front knees to graze short grass."
+        },
+        {
+          "title": "San Diego Zoo Wildlife Alliance",
+          "url": "https://animals.sandiegozoo.org/node/249",
+          "claim": "Warthogs often kneel on front legs to dig up food with snouts."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "VERIFIED",
+      "notes": "Use the picture of a warthog; the word الورثوغ may be unfamiliar, so add 'الخنزير البري الأفريقي' as in the statement."
+    },
+    {
+      "id": "mf-hippo-cant-swim",
+      "statementAr": "فرس النهر لا يستطيع السباحة ولا الطفو على الماء.",
+      "truth": "true",
+      "explanationAr": "جسمه كثيف جدًا فيغوص، ويتحرك بالمشي أو القفز البطيء على قاع النهر.",
+      "sources": [
+        {
+          "title": "National Geographic - Hippopotamus",
+          "url": "https://www.nationalgeographic.com/animals/mammals/facts/hippopotamus",
+          "claim": "Hippos can't swim or float; so dense they sink; they walk or run along the riverbed."
+        },
+        {
+          "title": "Snopes - Hippos dense swim",
+          "url": "https://www.snopes.com/fact-check/hippos-dense-swim/",
+          "claim": "Too dense to float; move along the bottom by pushing off and bounding in slow motion."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "VERIFIED",
+      "notes": "Risk: other pages and videos casually say hippos 'swim' because they move in water (wording differs by source). Keep the statement as 'cannot swim nor float' and use the bottom-walking explanation. Hippos are also not strictly savanna dwellers, but live in African savanna rivers."
+    },
+    {
+      "id": "mf-lion-cub-spots",
+      "statementAr": "يولد صغار الأسد وعلى فرائها بقع داكنة.",
+      "truth": "true",
+      "explanationAr": "تولد الأشبال ببقع تتلاشى عادةً مع نموها.",
+      "sources": [
+        {
+          "title": "Britannica - Lion (reproduction and life cycle)",
+          "url": "https://www.britannica.com/animal/lion/Reproduction-and-life-cycle",
+          "claim": "Newborn cubs have dark spots on a thick coat; spots usually fade as they mature."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "VERIFIED",
+      "notes": "Single source (Britannica). Smithsonian National Zoo pages searched did not state it, so a second source is still wanted. Some adults retain faint spots; wording says 'usually'."
+    },
+    {
+      "id": "mf-hyena-female-dominant",
+      "statementAr": "في عشيرة الضباع المرقطة، الإناث هي المسيطرة على الذكور.",
+      "truth": "true",
+      "explanationAr": "كل أنثى في العشيرة تعلو مرتبة كل الذكور، والإناث أكبر حجمًا.",
+      "sources": [
+        {
+          "title": "Animal Diversity Web - Crocuta crocuta",
+          "url": "https://animaldiversity.org/accounts/Crocuta_crocuta",
+          "claim": "All females rank above all males; females stay in natal clan and are larger on average."
+        },
+        {
+          "title": "Britannica - Hyena",
+          "url": "https://www.britannica.com/animal/hyena",
+          "claim": "Even lowest-ranking female outranks highest-ranking male in spotted hyenas."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "VERIFIED",
+      "notes": "Keep 'المرقطة' (spotted). Two independent authoritative sources agree."
+    },
+    {
+      "id": "mf-hyena-cats",
+      "statementAr": "الضبع أقرب في القرابة إلى القطط منه إلى الكلاب.",
+      "truth": "true",
+      "explanationAr": "الضباع تنحدر من مجموعة القطط، وانفصلت عنها قبل نحو 30 مليون سنة.",
+      "sources": [
+        {
+          "title": "Britannica - Hyena",
+          "url": "https://www.britannica.com/animal/hyena",
+          "claim": "Hyenas arose from the cat group; family split off about 30 million years ago."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "VERIFIED",
+      "notes": "Single source; Animal Diversity Web page opened did not state the suborder, so a second source (phylogenetic paper) is recommended. The 30 mya figure is a date estimate, so do not put it in the question text (it is only in the explanation)."
+    },
+    {
+      "id": "mf-wildebeest-calf",
+      "statementAr": "عجل النو يقف ويركض مع القطيع بعد دقائق قليلة من ولادته.",
+      "truth": "true",
+      "explanationAr": "يقف العجل خلال نحو ست دقائق ويركض مع القطيع خلال نحو عشر دقائق تقريبًا.",
+      "sources": [
+        {
+          "title": "Britannica - Gnu (wildebeest)",
+          "url": "https://www.britannica.com/animal/gnu",
+          "claim": "Calves can run with the herd within about 10 minutes of birth."
+        },
+        {
+          "title": "PBS Nature - Blue wildebeest",
+          "url": "https://www.pbs.org/wnet/nature/animal-guide-blue-wildebeest/3255",
+          "claim": "Calf can stand on its own about six minutes after birth."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "VERIFIED",
+      "notes": "Safer to keep 'a few minutes' vague, as the two pages give 6 and about 10 min."
+    },
+    {
+      "id": "mf-giraffe-tongue-dark",
+      "statementAr": "لسان الزرافة داكن اللون، أزرق مائل إلى الأسود أو البنفسجي.",
+      "truth": "true",
+      "explanationAr": "لسان الزرافة طويل نحو 45 إلى 50 سم ولونه داكن، ويُعتقد أن ذلك يحميه من حروق الشمس.",
+      "sources": [
+        {
+          "title": "Giraffe Conservation Foundation",
+          "url": "https://giraffeconservation.org/facts-about-giraffe/how-long-is-a-giraffes-tongue-what-color-is-it/",
+          "claim": "Tongue about 45-50 cm and blue-black-purple; sunburn theory not fully accepted."
+        }
+      ],
+      "confidenceBand": "too-obvious",
+      "verdict": "VERIFIED",
+      "notes": "Colour is solid; the sunburn explanation is only a theory (okapi also has a dark tongue), so it says 'يُعتقد'. Widely known, likely over 80% true."
+    },
+    {
+      "id": "mf-hippo-kills-more-than-lions",
+      "statementAr": "فرس النهر يقتل من البشر في أفريقيا أكثر مما يقتل الأسد.",
+      "truth": "true",
+      "explanationAr": "الأرقام تقديرية وضعيفة المصدر، فلا يمكن الجزم بالمقارنة.",
+      "sources": [
+        {
+          "title": "Africa Check",
+          "url": "https://www.africacheck.org/fact-checks/fbchecks/yes-hippos-kill-around-500-people-year-africa",
+          "claim": "Hippo deaths estimated about 500 per year in Africa; page gives no lion comparison and no primary data."
+        },
+        {
+          "title": "KING 5 Verify",
+          "url": "https://www.king5.com/article/news/verify/no-hippos-are-not-the-deadliest-animal-in-the-world/536-d09a667b-d2e4-47e4-9447-49690cbfede8",
+          "claim": "No official annual hippo death tallies; 500-3,000 estimate traces to weak sources."
+        }
+      ],
+      "confidenceBand": "good",
+      "verdict": "DISPUTED",
+      "notes": "WITHHOLD. No authoritative lion-vs-hippo comparison was found; hippo death figures are unofficial estimates (NatGeo: 500-3,000, exact unknown). Truth value in the file is a placeholder, not a verdict."
+    }
+  ],
+  "summary": {
+    "verified": 21,
+    "wrong": 0,
+    "disputed": 1,
+    "unverifiable": 0,
+    "good": 18
+  },
+  "notes": [
+    "Researched 2026-12-11. Every VERIFIED verdict rests on a page opened with WebFetch (a model summary of the page); URLs are listed per item. Exceptions: the Nature 2004 URL in mf-hippo-blood-sweat was only seen in search results, not opened.",
+    "summary.good counts items that are both VERIFIED and band 'good'.",
+    "Confidence bands are my own guess; none have been playtested. The 40-80% test needs a quick poll of real players.",
+    "Withheld: 'white with black stripes or black with white stripes' (Live Science: stripe mechanism not fully known); 'hippos kill more people than lions' (unreliable death figures); 'elephants are the only mammal that cannot jump' (not supported by the Smithsonian page); not researched: rhino/elephant/lion population counts or records, per the dated-fact rule.",
+    "Single-source items (second source wanted): ostrich, meerkat, lion cub spots, hyena-cats, elephant jump, zebra stripes unique, lioness hunt, white rhino, giraffe tongue.",
+    "Preferred-source gap: several explanations lean on Snopes or Live Science (secondary). Where a university, ADW or museum page was not found, the item notes it.",
+    "Truth balance: 9 false, 12 true, 1 disputed (22 items). Several items overlap by animal (giraffe x3, hyena x3, hippo x3, rhino x2); a batch should not use two items of the same animal in a row.",
+    "No repo, engine or database was touched."
+  ]
+}

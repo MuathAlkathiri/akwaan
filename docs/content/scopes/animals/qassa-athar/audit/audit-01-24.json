@@ -1,0 +1,984 @@
+[
+ {
+  "id": "plains-zebra",
+  "nameAr": "الحمار الوحشي",
+  "sourceUrl": "https://animaldiversity.org/accounts/Equus_burchellii/",
+  "checks": {
+   "weightKg": {
+    "stored": 280,
+    "status": "confirmed",
+    "quote": "Range mass: 175 to 385 kg",
+    "computed": 280,
+    "note": "midpoint 280.0"
+   },
+   "lengthCm": {
+    "stored": 232,
+    "status": "confirmed",
+    "quote": "Range length: 217 to 246 cm",
+    "computed": 232,
+    "note": "midpoint 231.5 -> 232"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "herbivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: herbivore (folivore)"
+   },
+   "habitat": {
+    "stored": "savanna",
+    "status": "confirmed",
+    "quote": "Terrestrial Biomes: savanna or grassland"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "hippopotamus",
+  "nameAr": "فرس النهر",
+  "sourceUrl": "https://animaldiversity.org/accounts/Hippopotamus_amphibius/",
+  "checks": {
+   "weightKg": {
+    "stored": 2900,
+    "status": "confirmed",
+    "quote": "Range mass: 1300 to 4500 kg",
+    "computed": 2900,
+    "note": "midpoint 2900"
+   },
+   "lengthCm": {
+    "stored": 398,
+    "status": "confirmed",
+    "quote": "Range length: 290 to 505 cm",
+    "computed": 398,
+    "note": "midpoint 397.5 -> 398"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "herbivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: herbivore; Animal Foods: carrion; Plant Foods: leaves, wood/bark/stems, flowers"
+   },
+   "habitat": {
+    "stored": "freshwater",
+    "status": "confirmed",
+    "quote": "Habitat Regions: freshwater; Aquatic Biomes: lakes and ponds, rivers and streams, temporary pools; Wetlands: swamp",
+    "note": "freshwater from Habitat Regions"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "blue-wildebeest",
+  "nameAr": "النو الأزرق",
+  "sourceUrl": "https://animaldiversity.org/accounts/Connochaetes_taurinus/",
+  "checks": {
+   "weightKg": {
+    "stored": 194,
+    "status": "confirmed",
+    "quote": "Range mass: 118 to 270 kg",
+    "computed": 194,
+    "note": "midpoint 194; no Average mass field"
+   },
+   "lengthCm": {
+    "stored": 123,
+    "status": "confirmed",
+    "quote": "Average length: 123 cm",
+    "computed": 123
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "herbivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: herbivore (folivore)"
+   },
+   "habitat": {
+    "stored": "savanna",
+    "status": "confirmed",
+    "quote": "Terrestrial Biomes: savanna or grassland"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "warthog",
+  "nameAr": "الخنزير الوحشي",
+  "sourceUrl": "https://animaldiversity.org/accounts/Phacochoerus_africanus/",
+  "checks": {
+   "weightKg": {
+    "stored": 100,
+    "status": "confirmed",
+    "quote": "Range mass: 50 to 150 kg",
+    "computed": 100,
+    "note": "midpoint 100"
+   },
+   "lengthCm": {
+    "stored": 120,
+    "status": "confirmed",
+    "quote": "Range length: 900 to 1500 mm",
+    "computed": 120,
+    "note": "midpoint 1200 mm = 120 cm"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "omnivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: omnivore; Animal Foods: carrion; Plant Foods: leaves, roots and tubers, wood/bark/stems"
+   },
+   "habitat": {
+    "stored": "savanna",
+    "status": "confirmed",
+    "quote": "Terrestrial Biomes: savanna or grassland; Other Habitat Features: agricultural"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "serval",
+  "nameAr": "السرفال",
+  "sourceUrl": "https://animaldiversity.org/accounts/Leptailurus_serval/",
+  "checks": {
+   "weightKg": {
+    "stored": 14,
+    "status": "confirmed",
+    "quote": "Average mass: 14 kg (Range mass 9 to 18 kg)",
+    "computed": 14
+   },
+   "lengthCm": {
+    "stored": 60,
+    "status": "confirmed",
+    "quote": "Average length: 60 cm",
+    "computed": 60
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "carnivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: carnivore (eats terrestrial vertebrates)"
+   },
+   "habitat": {
+    "stored": "savanna",
+    "status": "confirmed",
+    "quote": "Terrestrial Biomes: savanna or grassland"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "aardwolf",
+  "nameAr": "ذئب الأرض",
+  "sourceUrl": "https://animaldiversity.org/accounts/Proteles_cristata/",
+  "checks": {
+   "weightKg": {
+    "stored": 11,
+    "status": "confirmed",
+    "quote": "Range mass: 8 to 14 kg",
+    "computed": 11,
+    "note": "midpoint 11"
+   },
+   "lengthCm": {
+    "stored": 95,
+    "status": "confirmed",
+    "quote": "Range length: 850 to 1050 mm",
+    "computed": 95,
+    "note": "midpoint 950 mm = 95 cm"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "carnivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: carnivore (insectivore)"
+   },
+   "habitat": {
+    "stored": "savanna",
+    "status": "confirmed",
+    "quote": "Terrestrial Biomes: savanna or grassland"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "bat-eared-fox",
+  "nameAr": "ثعلب الخفاش",
+  "sourceUrl": "https://animaldiversity.org/accounts/Otocyon_megalotis/",
+  "checks": {
+   "weightKg": {
+    "stored": 4.2,
+    "status": "confirmed",
+    "quote": "Range mass: 3 to 5.3 kg",
+    "computed": 4.2,
+    "note": "midpoint 4.15 -> 4.2 (half-up)"
+   },
+   "lengthCm": {
+    "stored": 56,
+    "status": "confirmed",
+    "quote": "Range length: 460 to 660 mm",
+    "computed": 56,
+    "note": "midpoint 560 mm = 56 cm"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "carnivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: carnivore (insectivore)"
+   },
+   "habitat": {
+    "stored": "savanna",
+    "status": "confirmed",
+    "quote": "ADW has no Terrestrial Biomes field for this page (Habitat Regions: terrestrial only). Prose: \"Bat-eared foxes are found in arid grasslands and savannas, preferring areas where the grass is short.\"",
+    "note": "savanna taken from the Habitat prose, not a biome field"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "cheetah",
+  "nameAr": "الفهد",
+  "sourceUrl": "https://animaldiversity.org/accounts/Acinonyx_jubatus/",
+  "checks": {
+   "weightKg": {
+    "stored": 47,
+    "status": "confirmed",
+    "quote": "Range mass: 21 to 72 kg",
+    "computed": 47,
+    "note": "midpoint 46.5 -> 47"
+   },
+   "lengthCm": {
+    "stored": 131,
+    "status": "confirmed",
+    "quote": "Range length: 112 to 150 cm",
+    "computed": 131,
+    "note": "midpoint 131"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "carnivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: carnivore (eats terrestrial vertebrates)"
+   },
+   "habitat": {
+    "stored": "savanna",
+    "status": "confirmed",
+    "quote": "Terrestrial Biomes: desert or dune, savanna or grassland",
+    "note": "owner-assigned savanna per D-139 (ADW lists desert or dune first)"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "spotted-hyena",
+  "nameAr": "الضبع المرقط",
+  "sourceUrl": "https://animaldiversity.org/accounts/Crocuta_crocuta/",
+  "checks": {
+   "weightKg": {
+    "stored": 63,
+    "status": "confirmed",
+    "quote": "Range mass: 45 to 80 kg",
+    "computed": 63,
+    "note": "midpoint 62.5 -> 63"
+   },
+   "lengthCm": {
+    "stored": 130,
+    "status": "confirmed",
+    "quote": "Average length: 130 cm (Range length 95 to 150 cm, midpoint 122.5)",
+    "computed": 130,
+    "note": "Average length present so used first per rule"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "carnivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: carnivore (eats terrestrial vertebrates)"
+   },
+   "habitat": {
+    "stored": "savanna",
+    "status": "confirmed",
+    "quote": "Terrestrial Biomes: desert or dune, savanna or grassland, forest, scrub forest, mountains; Other Habitat Features: riparian",
+    "note": "owner-assigned savanna per D-139"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "white-rhinoceros",
+  "nameAr": "وحيد القرن الأبيض",
+  "sourceUrl": "https://animaldiversity.org/accounts/Ceratotherium_simum/",
+  "checks": {
+   "weightKg": {
+    "stored": 2300,
+    "status": "confirmed",
+    "quote": "Range mass: 1000 to 3600 kg",
+    "computed": 2300,
+    "note": "midpoint 2300"
+   },
+   "lengthCm": {
+    "stored": 356,
+    "status": "confirmed",
+    "quote": "Range length: 3.35 to 3.77 m",
+    "computed": 356,
+    "note": "midpoint 3.56 m = 356 cm"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "herbivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: herbivore (folivore)"
+   },
+   "habitat": {
+    "stored": "savanna",
+    "status": "confirmed",
+    "quote": "Terrestrial Biomes: savanna or grassland, forest, scrub forest",
+    "note": "owner-assigned savanna per D-139 (savanna is first listed)"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "jaguar",
+  "nameAr": "الجاغوار",
+  "sourceUrl": "https://animaldiversity.org/accounts/Panthera_onca/",
+  "checks": {
+   "weightKg": {
+    "stored": 100,
+    "status": "confirmed",
+    "quote": "Average mass: 100 kg (Range mass 68 to 136 kg)",
+    "computed": 100
+   },
+   "lengthCm": {
+    "stored": 175,
+    "status": "confirmed",
+    "quote": "Average length: 1.75 m (Range length 1.5 to 1.85 m)",
+    "computed": 175
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "carnivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: carnivore (eats terrestrial vertebrates)"
+   },
+   "habitat": {
+    "stored": "forest",
+    "status": "confirmed",
+    "quote": "Terrestrial Biomes: forest, rainforest, scrub forest; Other Habitat Features: riparian; Wetlands: swamp"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "giant-panda",
+  "nameAr": "الباندا العملاقة",
+  "sourceUrl": "https://animaldiversity.org/accounts/Ailuropoda_melanoleuca/",
+  "checks": {
+   "weightKg": {
+    "stored": 103,
+    "status": "confirmed",
+    "quote": "Range mass: 80 to 125 kg",
+    "computed": 103,
+    "note": "midpoint 102.5 -> 103"
+   },
+   "lengthCm": {
+    "stored": 165,
+    "status": "confirmed",
+    "quote": "Range length: 1.5 to 1.8 m",
+    "computed": 165,
+    "note": "midpoint 1.65 m"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "herbivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: herbivore (folivore)"
+   },
+   "habitat": {
+    "stored": "forest",
+    "status": "confirmed",
+    "quote": "Terrestrial Biomes: forest"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "red-panda",
+  "nameAr": "الباندا الحمراء",
+  "sourceUrl": "https://animaldiversity.org/accounts/Ailurus_fulgens/",
+  "checks": {
+   "weightKg": {
+    "stored": 5,
+    "status": "confirmed",
+    "quote": "Range mass: 3.7 to 6.2 kg",
+    "computed": 5.0,
+    "note": "midpoint 4.95 -> 5.0 (stored 5)"
+   },
+   "lengthCm": {
+    "stored": 59,
+    "status": "confirmed",
+    "quote": "Range length: 560 to 625 mm",
+    "computed": 59,
+    "note": "midpoint 592.5 mm = 59.25 cm -> 59"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "herbivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: herbivore (folivore)"
+   },
+   "habitat": {
+    "stored": "forest",
+    "status": "confirmed",
+    "quote": "Terrestrial Biomes: forest, mountains"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "okapi",
+  "nameAr": "الأوكابي",
+  "sourceUrl": "https://animaldiversity.org/accounts/Okapia_johnstoni/",
+  "checks": {
+   "weightKg": {
+    "stored": 290,
+    "status": "confirmed",
+    "quote": "Average mass: 290 kg (Range mass 210 to 350 kg)",
+    "computed": 290
+   },
+   "lengthCm": {
+    "stored": 215,
+    "status": "confirmed",
+    "quote": "Range length: 180 to 250 cm",
+    "computed": 215,
+    "note": "midpoint 215; no Average length"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "herbivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: herbivore (folivore)"
+   },
+   "habitat": {
+    "stored": "forest",
+    "status": "confirmed",
+    "quote": "Terrestrial Biomes: rainforest; Other Habitat Features: riparian",
+    "note": "rainforest mapped to forest"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "south-american-tapir",
+  "nameAr": "التابير",
+  "sourceUrl": "https://animaldiversity.org/accounts/Tapirus_terrestris/",
+  "checks": {
+   "weightKg": {
+    "stored": 200,
+    "status": "confirmed",
+    "quote": "Range mass: 150 to 250 kg",
+    "computed": 200,
+    "note": "midpoint 200"
+   },
+   "lengthCm": {
+    "stored": 212,
+    "status": "confirmed",
+    "quote": "Range length: 204 to 220 cm",
+    "computed": 212,
+    "note": "midpoint 212"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "herbivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: herbivore (folivore)"
+   },
+   "habitat": {
+    "stored": "forest",
+    "status": "confirmed",
+    "quote": "Terrestrial Biomes: forest, rainforest, mountains; Wetlands: swamp"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "sumatran-rhinoceros",
+  "nameAr": "وحيد القرن السومطري",
+  "sourceUrl": "https://animaldiversity.org/accounts/Dicerorhinus_sumatrensis/",
+  "checks": {
+   "weightKg": {
+    "stored": 800,
+    "status": "confirmed",
+    "quote": "Range mass: 600 to 1,000 kg",
+    "computed": 800,
+    "note": "midpoint 800"
+   },
+   "lengthCm": {
+    "stored": 300,
+    "status": "confirmed",
+    "quote": "Range length: 2 to 4 m",
+    "computed": 300,
+    "note": "midpoint 300 cm. Arithmetically correct, but the source range is very wide (2 to 4 m); owner may want to review"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "herbivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: herbivore (folivore)"
+   },
+   "habitat": {
+    "stored": "forest",
+    "status": "rule-question",
+    "quote": "Terrestrial Biomes: savanna or grassland, forest; Wetlands: swamp",
+    "note": "ADW lists savanna or grassland FIRST, then forest. Stored 'forest' is a choice among two biomes with no owner exception recorded in D-139"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "eurasian-lynx",
+  "nameAr": "الوشق الأوراسي",
+  "sourceUrl": "https://animaldiversity.org/accounts/Lynx_lynx/",
+  "checks": {
+   "weightKg": {
+    "stored": 27,
+    "status": "confirmed",
+    "quote": "Range mass: 18 to 36 kg",
+    "computed": 27,
+    "note": "midpoint 27"
+   },
+   "lengthCm": {
+    "stored": 100,
+    "status": "confirmed",
+    "quote": "Range length: 70 to 130 cm",
+    "computed": 100,
+    "note": "midpoint 100"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "carnivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: carnivore (eats terrestrial vertebrates)"
+   },
+   "habitat": {
+    "stored": "forest",
+    "status": "rule-question",
+    "quote": "Terrestrial Biomes: taiga, desert or dune, forest, scrub forest, mountains; Other Habitat Features: agricultural",
+    "note": "ADW lists taiga FIRST; stored 'forest' is third of five biomes, no owner exception in D-139"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "kinkajou",
+  "nameAr": "الكينكاجو",
+  "sourceUrl": "https://animaldiversity.org/accounts/Potos_flavus/",
+  "checks": {
+   "weightKg": {
+    "stored": 3.3,
+    "status": "confirmed",
+    "quote": "Range mass: 2.0 to 4.6 kg",
+    "computed": 3.3,
+    "note": "midpoint 3.3"
+   },
+   "lengthCm": {
+    "stored": 108,
+    "status": "confirmed",
+    "quote": "Range length: 820 to 1,330 mm",
+    "computed": 108,
+    "note": "midpoint 1075 mm = 107.5 cm -> 108"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "herbivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: herbivore (frugivore)"
+   },
+   "habitat": {
+    "stored": "forest",
+    "status": "confirmed",
+    "quote": "Terrestrial Biomes: forest, rainforest"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "sun-bear",
+  "nameAr": "دب الشمس",
+  "sourceUrl": "https://animaldiversity.org/accounts/Helarctos_malayanus/",
+  "checks": {
+   "weightKg": {
+    "stored": 46,
+    "status": "confirmed",
+    "quote": "Range mass: 27 to 65 kg",
+    "computed": 46,
+    "note": "midpoint 46"
+   },
+   "lengthCm": {
+    "stored": 135,
+    "status": "confirmed",
+    "quote": "Range length: 1.2 to 1.5 m",
+    "computed": 135,
+    "note": "midpoint 1.35 m"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "omnivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: omnivore"
+   },
+   "habitat": {
+    "stored": "forest",
+    "status": "confirmed",
+    "quote": "Terrestrial Biomes: forest, rainforest"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "clouded-leopard",
+  "nameAr": "النمر الملبّد",
+  "sourceUrl": "https://animaldiversity.org/accounts/Neofelis_nebulosa/",
+  "checks": {
+   "weightKg": {
+    "stored": 20,
+    "status": "rule-question",
+    "quote": "Average mass: 18-22 kg (a span, not a single value); Range mass: 11 to 23 kg",
+    "note": "Stored 20 = midpoint of the Average-mass span 18-22. Range midpoint would be 17. Rule says Average if given, but this Average is a span"
+   },
+   "lengthCm": {
+    "stored": 175,
+    "status": "rule-question",
+    "quote": "Average length: 154-195 cm (a span); Range length: 123 to 200 cm",
+    "note": "Stored 175 = midpoint of the Average-length span (174.5 -> 175). Range midpoint would be 161.5 -> 162"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "carnivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: carnivore (eats terrestrial vertebrates)"
+   },
+   "habitat": {
+    "stored": "forest",
+    "status": "rule-question",
+    "quote": "Terrestrial Biomes: savanna or grassland, forest, rainforest, scrub forest, mountains; Wetlands: swamp",
+    "note": "ADW lists savanna or grassland FIRST; stored 'forest', no owner exception in D-139"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "asiatic-black-bear",
+  "nameAr": "الدب الأسود الآسيوي",
+  "sourceUrl": "https://animaldiversity.org/accounts/Ursus_thibetanus/",
+  "checks": {
+   "weightKg": {
+    "stored": 100,
+    "status": "confirmed",
+    "quote": "Average mass: 100 kg (Range mass 65 to 150 kg)",
+    "computed": 100
+   },
+   "lengthCm": {
+    "stored": 150,
+    "status": "confirmed",
+    "quote": "Range length: 120 to 180 cm",
+    "computed": 150,
+    "note": "midpoint 150"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "omnivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: omnivore"
+   },
+   "habitat": {
+    "stored": "forest",
+    "status": "confirmed",
+    "quote": "Terrestrial Biomes: forest"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "green-iguana",
+  "nameAr": "الإغوانا الخضراء",
+  "sourceUrl": "https://animaldiversity.org/accounts/Iguana_iguana/",
+  "checks": {
+   "weightKg": {
+    "stored": 7,
+    "status": "confirmed",
+    "quote": "Average mass: 7 kg (Range mass 4 to 8 kg)",
+    "computed": 7
+   },
+   "lengthCm": {
+    "stored": 175,
+    "status": "confirmed",
+    "quote": "Average length: 1.75 m (Range length: 2 (high) m)",
+    "computed": 175
+   },
+   "class": {
+    "stored": "reptile",
+    "status": "confirmed",
+    "quote": "Class: Reptilia (turtles, snakes, lizards, and relatives)"
+   },
+   "diet": {
+    "stored": "herbivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: herbivore (folivore)"
+   },
+   "habitat": {
+    "stored": "forest",
+    "status": "confirmed",
+    "quote": "Terrestrial Biomes: forest, rainforest; Aquatic Biomes: lakes and ponds, rivers and streams, temporary pools, coastal, brackish water"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "red-eyed-tree-frog",
+  "nameAr": "ضفدع الشجر أحمر العينين",
+  "sourceUrl": "https://animaldiversity.org/accounts/Agalychnis_callidryas/",
+  "checks": {
+   "weightKg": {
+    "stored": 0.01,
+    "status": "mismatch",
+    "quote": "Range mass: 6 to 15 g",
+    "computed": 0.011,
+    "note": "midpoint 10.5 g = 0.0105 kg; two significant figures half-up = 0.011. Stored 0.01 is one significant figure (or round-half-even 0.010). Rule ambiguity at the half boundary; decide 0.01 vs 0.011"
+   },
+   "lengthCm": {
+    "stored": 5.5,
+    "status": "confirmed",
+    "quote": "Range length: 4 to 7 cm",
+    "computed": 5.5,
+    "note": "midpoint 5.5"
+   },
+   "class": {
+    "stored": "amphibian",
+    "status": "confirmed",
+    "quote": "Class: Amphibia (frogs, salamanders, and caecilians)"
+   },
+   "diet": {
+    "stored": "carnivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: carnivore (insectivore)"
+   },
+   "habitat": {
+    "stored": "forest",
+    "status": "confirmed",
+    "quote": "Terrestrial Biomes: rainforest",
+    "note": "rainforest mapped to forest"
+   },
+   "legs": {
+    "stored": 4,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page)"
+   }
+  }
+ },
+ {
+  "id": "blue-whale",
+  "nameAr": "الحوت الأزرق",
+  "sourceUrl": "https://animaldiversity.org/accounts/Balaenoptera_musculus/",
+  "checks": {
+   "weightKg": {
+    "stored": 190000,
+    "status": "confirmed",
+    "quote": "Average mass: 190000 kg (Range mass: 190000 (high) kg)",
+    "computed": 190000
+   },
+   "lengthCm": {
+    "stored": 2600,
+    "status": "confirmed",
+    "quote": "Average length: 25-27 m (a span); Range length: 33.5 (high) m",
+    "computed": 2600,
+    "note": "midpoint of the Average span 26 m = 2600 cm; no usable Range alternative (only a high bound), so a single reading. Note the span is not a single average"
+   },
+   "class": {
+    "stored": "mammal",
+    "status": "confirmed",
+    "quote": "Class: Mammalia (mammals)"
+   },
+   "diet": {
+    "stored": "carnivore",
+    "status": "confirmed",
+    "quote": "Primary Diet: carnivore (eats non-insect arthropods)"
+   },
+   "habitat": {
+    "stored": "sea",
+    "status": "confirmed",
+    "quote": "Aquatic Biomes: pelagic; Habitat Regions: saltwater or marine"
+   },
+   "legs": {
+    "stored": 0,
+    "status": "confirmed",
+    "note": "D-139 anatomical rule (not stated on ADW page); whale has flippers = 0"
+   }
+  }
+ }
+]

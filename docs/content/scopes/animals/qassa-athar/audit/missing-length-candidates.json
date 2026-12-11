@@ -1,0 +1,127 @@
+[
+  {
+    "id": "thomsons-gazelle", "nameAr": "غزال طومسون", "scientificName": "Eudorcas thomsonii",
+    "adw": {"url": "https://animaldiversity.org/accounts/Eudorcas_thomsonii/", "sizeQuote": "Thomson's gazelles have a head and body length of 80 to 120 cm, a tail length of 15 to 27 cm, and height at the shoulder of 55 to 82 cm.", "hasBodyLength": true},
+    "secondSource": null,
+    "adwDerivedCm": 100,
+    "note": "ADW DOES give a head-and-body range. The earlier 'no comparable length' finding was wrong. Midpoint of 80-120 = 100 cm. Read 2026-12-11."
+  },
+  {
+    "id": "springbok", "nameAr": "السبرينغبوك", "scientificName": "Antidorcas marsupialis",
+    "adw": {"url": "https://animaldiversity.org/accounts/Antidorcas_marsupialis/", "sizeQuote": "It stands approximately 80cm high at the shoulders ... Larger males can have horns 36-48cm in length. [Range mass 33 to 46 kg]", "hasBodyLength": false},
+    "secondSource": null,
+    "note": "No body length in ADW (shoulder height only). No citable second source found: Britannica pages return HTTP 403 to curl and WebFetch (bot block); San Diego Zoo, Smithsonian National Zoo, Dallas Zoo, Fort Worth Zoo have no springbok page (404); AWF has no springbok page. Search snippets showing 120-150 cm come from Wikipedia only, which is excluded. Britannica reportedly gives only shoulder height 69-87 cm."
+  },
+  {
+    "id": "topi", "nameAr": "التوبي", "scientificName": "Damaliscus lunatus",
+    "adw": {"url": "https://animaldiversity.org/accounts/Damaliscus_lunatus/", "sizeQuote": "Topis are medium sized antelopes and range in height from 104 cm - 126 cm in males and 105 cm - 118 cm.", "hasBodyLength": false},
+    "secondSource": null,
+    "note": "ADW gives height only. African Wildlife Foundation (https://www.awf.org/wildlife-conservation/topi) also gives only 'Size 104 centimeters to 126 centimeters in height'. Britannica blocked (403). Only Wikipedia and ultimateungulate.com (150-205 cm, not a zoo/museum/IUCN source) state a length; not recorded as usable."
+  },
+  {
+    "id": "waterbuck", "nameAr": "ظبي الماء", "scientificName": "Kobus ellipsiprymnus",
+    "adw": {"url": "https://animaldiversity.org/accounts/Kobus_ellipsiprymnus/", "sizeQuote": "Their head and body length ranges from 177 - 235 cm and shoulder height from 120 - 136 cm.", "hasBodyLength": true},
+    "secondSource": null,
+    "adwDerivedCm": 206,
+    "note": "ADW DOES give head-and-body length. Midpoint of 177-235 = 206 cm."
+  },
+  {
+    "id": "hartebeest", "nameAr": "الهارتبيست", "scientificName": "Alcelaphus buselaphus",
+    "adw": {"url": "https://animaldiversity.org/accounts/Alcelaphus_buselaphus/", "sizeQuote": "The hartebeest is a large ungulate ranging from 1.5 m to 2.45 m in length. Its tail is 300 to 700 mm and shoulder height is 1.1 to 1.5 m.", "hasBodyLength": true},
+    "secondSource": null,
+    "adwDerivedCm": 198,
+    "note": "ADW DOES give a length range (not labelled head-and-body; tail is given separately, so it reads as head-and-body). Midpoint of 150-245 = 197.5, rounded to 198 cm. Species-wide range across subspecies."
+  },
+  {
+    "id": "african-bush-elephant", "nameAr": "الفيل الأفريقي", "scientificName": "Loxodonta africana",
+    "adw": {"url": "https://animaldiversity.org/accounts/Loxodonta_africana/", "sizeQuote": "Female elephants can range from 2,000 to 3,500kg in mass and stand 2.2 to 2.6m at shoulder height. Male elephants are larger, ranging from 4,500 to 6,100kg in mass and standing 3.2 to 4m at shoulder height. [Range length 2.2 to 4 m]", "hasBodyLength": false},
+    "secondSource": null,
+    "note": "ADW's 'Range length 2.2 to 4 m' is the shoulder-height figure (same numbers as the text), not body length. No body length found: San Diego Zoo (https://animals.sandiegozoo.org/animals/elephant) gives only 'Height at shoulder: Females average 8 feet (2.4 meters), males average 10 to 10.5 (3 to 3.2 meters)'. National Geographic gives only a maximum, 'Up to 24 feet long and 13 feet tall'. AWF 'Size Up to 4 meters'. Britannica and WWF return 403. Owner option: a shoulder-height midpoint is available (ADW 220-400 cm, midpoint 310) but that is not body length."
+  },
+  {
+    "id": "three-toed-sloth", "nameAr": "الكسلان ثلاثي الأصابع", "scientificName": "Bradypus tridactylus",
+    "adw": {"url": "https://animaldiversity.org/accounts/Bradypus_tridactylus/", "sizeQuote": "Bradypus tridactylus grows to a length of between 1.5 and 2.5 ft.", "hasBodyLength": true},
+    "secondSource": null,
+    "adwDerivedCm": 61,
+    "note": "ADW DOES give a length range, in feet (uncited, unlabelled as head-and-body). 1.5-2.5 ft = 45.7-76.2 cm, midpoint 61.0 cm. The Smithsonian National Zoo sloth page (53-74 cm) is for the two-toed sloth, a different species; not used."
+  },
+  {
+    "id": "sperm-whale", "nameAr": "حوت العنبر", "scientificName": "Physeter macrocephalus (ADW page: Physeter catodon)",
+    "adw": {"url": "https://animaldiversity.org/accounts/Physeter_catodon/", "sizeQuote": "Males may reach 19 m while females are only 12 meters.", "hasBodyLength": false},
+    "secondSource": {"name": "NOAA Fisheries, Sperm Whale species page (Quick Facts)", "url": "https://www.fisheries.noaa.gov/species/sperm-whale", "quote": "Length 40 feet (females) to 52 feet (males)", "measure": "total length", "derivedCm": 1402},
+    "note": "ADW gives only single values per sex ('may reach'), not an adult range. NOAA: 40-52 ft = 12.19-15.85 m, midpoint 14.02 m = 1402 cm (midpoint between the two sexes). If ADW's 12 and 19 m were used instead, midpoint = 1550 cm. Owner/judgement call on which. Read 2026-12-11."
+  },
+  {
+    "id": "great-barracuda", "nameAr": "الباراكودا", "scientificName": "Sphyraena barracuda",
+    "adw": {"url": "https://animaldiversity.org/accounts/Sphyraena_barracuda/", "sizeQuote": "They can reach up to 2 meters in length (Grosvenor 1978).", "hasBodyLength": false},
+    "secondSource": {"name": "FishBase, Sphyraena barracuda (a named fish database, not in the preferred list of museum/zoo/NOAA/Britannica)", "url": "https://fishbase.se/summary/SpeciesSummary.php?id=1235", "quote": "Max length : 200 cm TL male/unsexed; (Ref. 7251 ); common length : 140 cm TL male/unsexed; (Ref. 3692 )", "measure": "total length", "derivedCm": 140},
+    "note": "ADW gives only a maximum. FishBase 'common length' 140 cm TL is a single typical value, not an adult range. Florida Museum of Natural History (https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/sphyraena-barracuda/) gives only: 'The record for a hook and line caught great barracuda is 1.7 meters (5.5 feet), 44 kg (103 lbs) and the species is reported to attain a size of 2 meters, 50 kg.' No museum/NOAA typical length found. Owner decides whether FishBase is acceptable."
+  },
+  {
+    "id": "common-dolphin", "nameAr": "الدلفين الشائع", "scientificName": "Delphinus delphis",
+    "adw": {"url": "https://animaldiversity.org/accounts/Delphinus_delphis/", "sizeQuote": "Overall length can vary from 5 feet to a maximum of 8 feet.", "hasBodyLength": true},
+    "secondSource": null,
+    "adwDerivedCm": 198,
+    "note": "ADW DOES give an overall (total) length range. 5-8 ft = 152.4-243.8 cm, midpoint 198 cm. NOAA common dolphin page returned 404."
+  },
+  {
+    "id": "manta-ray", "nameAr": "شيطان البحر (المانتا)", "scientificName": "Mobula birostris (ADW page: Manta birostris)",
+    "adw": {"url": "https://animaldiversity.org/accounts/Manta_birostris/", "sizeQuote": "Manta rays show little dimorphism between the sexes with wingspan in males ranging from 5.2 - 6.1 meters and females ranging from 5.5 - 6.8 meters.", "hasBodyLength": false},
+    "secondSource": null,
+    "note": "Only disc width / wingspan exists, no body or total length. NOAA Fisheries (https://www.fisheries.noaa.gov/species/giant-manta-ray) Quick Facts: 'Length Disc width up to 26 feet' (a maximum, and a width). Cannot be used under the length rule; a width-based rule would be a new decision (ADW wingspan 5.2-6.8 m, midpoint 600 cm)."
+  },
+  {
+    "id": "secretarybird", "nameAr": "الطائر الكاتب", "scientificName": "Sagittarius serpentarius",
+    "adw": {"url": "https://animaldiversity.org/accounts/Sagittarius_serpentarius/", "sizeQuote": "Secretary birds stand around 0.9 to 1.2 meters tall and weigh between 2.3 to 4.27 kg. Wingspans of females range from 1.2 to 1.32 m, while those of males range between 1.26 to 1.35 m.", "hasBodyLength": false},
+    "secondSource": {"name": "San Diego Zoo Wildlife Alliance, Secretary Bird", "url": "https://animals.sandiegozoo.org/animals/secretary-bird", "quote": "SIZE Height: 4.1 to 4.9 feet (1.2 to 1.5 meters) tall WIngspan: 6.9 feet (2.1 meters)", "measure": "height", "derivedCm": 135},
+    "note": "Height is the natural measure for this bird. ADW height 0.9-1.2 m (midpoint 105 cm) and San Diego Zoo 1.2-1.5 m (midpoint 135 cm) disagree; unresolved. Two sources, two numbers."
+  },
+  {
+    "id": "ostrich", "nameAr": "النعامة", "scientificName": "Struthio camelus",
+    "adw": {"url": "https://animaldiversity.org/accounts/Struthio_camelus/", "sizeQuote": "Huge (stands 2 m tall), terrestrial bird.", "hasBodyLength": false},
+    "secondSource": {"name": "San Diego Zoo Wildlife Alliance, Ostrich", "url": "https://animals.sandiegozoo.org/animals/ostrich", "quote": "SIZE Height: Female, 5.7 to 6.2 feet (1.7 to 1.9 meters); male, 6.9 to 9 feet (21. to 2.7 meters)", "measure": "height", "derivedCm": 220},
+    "note": "Height is the natural measure. The page prints '21. to 2.7 meters' (typo for 2.1). Derived 220 = midpoint of the whole 1.7-2.7 m span (female low to male high); ADW single figure is 200 cm. Smithsonian National Zoo (https://nationalzoo.si.edu/animals/ostrich): 'Including their necks, a fully-grown ostrich can measure up to 9 feet tall' (a maximum). Owner/judgement: 200 (ADW) vs 220 (SDZ)."
+  },
+  {
+    "id": "dromedary-camel", "nameAr": "الجمل (الإبل العربية)", "scientificName": "Camelus dromedarius",
+    "adw": {"url": "https://animaldiversity.org/accounts/Camelus_dromedarius/", "sizeQuote": "Male dromedaries, in comparison to females, are about 10% heavier, weighing 400-600 kg, and are about 10 cm taller at shoulder height, measuring 1.8-2.0 m.", "hasBodyLength": false},
+    "secondSource": {"name": "San Diego Zoo Wildlife Alliance, Camel", "url": "https://animals.sandiegozoo.org/animals/camel", "quote": "Dromedary: 7.2 to 11.2 feet (2.2 to 3.4 meters) long; 5.9 to 6.6 feet (1.6 to 1.8 meters) tall at the shoulder; weights 880 to 1,320 pounds (400 to 600 kilograms) when grown.", "measure": "body length", "derivedCm": 280},
+    "note": "ADW has shoulder height only. San Diego Zoo says 'long' without saying head-and-body versus total; midpoint of 220-340 = 280 cm."
+  },
+  {
+    "id": "arabian-oryx", "nameAr": "المها العربي", "scientificName": "Oryx leucoryx",
+    "adw": {"url": "https://animaldiversity.org/accounts/Oryx_leucoryx/", "sizeQuote": "Head and body length of O. leucoryx varies from 1,530 to 2,350 mm. Tail length is 450-900 mm, and shoulder height is 900-1,400 mm.", "hasBodyLength": true},
+    "secondSource": null,
+    "adwDerivedCm": 194,
+    "note": "ADW DOES give head-and-body length. Midpoint of 153-235 cm = 194 cm."
+  },
+  {
+    "id": "long-eared-hedgehog", "nameAr": "القنفذ طويل الأذن", "scientificName": "Hemiechinus auritus",
+    "adw": {"url": "https://animaldiversity.org/accounts/Hemiechinus_auritus/", "sizeQuote": "Length of the head and body of Hemiechinus auritus is approximately 120-270mm, and the tail is 10-50mm long.", "hasBodyLength": true},
+    "secondSource": null,
+    "adwDerivedCm": 19.5,
+    "note": "ADW DOES give head-and-body length. Midpoint of 12-27 cm = 19.5 cm. The range is wide (approximate)."
+  },
+  {
+    "id": "giraffe", "nameAr": "الزرافة", "scientificName": "Giraffa camelopardalis",
+    "adw": {"url": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/", "sizeQuote": "Male giraffes (bulls) stand a total of 5.7 m from the ground to their horns: 3.3 m at the shoulders with a long neck of 2.4 m. Female giraffes (cows) are 0.7 to 1 m shorter than bulls. [Range length 4.7 to 5.7 m]", "hasBodyLength": false},
+    "secondSource": {"name": "San Diego Zoo Wildlife Alliance, Giraffe", "url": "https://animals.sandiegozoo.org/animals/giraffe", "quote": "SIZE Height: Females, up to 14 feet (4.3 meters); males, up to 18 feet (5.5 meters)", "measure": "height", "derivedCm": 490},
+    "note": "ADW's 'Range length 4.7 to 5.7 m' is standing height (ground to horns), midpoint 520 cm. San Diego Zoo gives 'up to' maxima 4.3 and 5.5 m, midpoint 490 cm. Two sources, two numbers.",
+    "proposedValues": {"class": "mammal", "diet": "herbivore", "habitat": "savanna", "habitatQuote": "Terrestrial Biomes savanna or grassland, scrub forest (ADW lists two; savanna chosen as the main one, owner may confirm)", "weightKg": 1555, "weightQuote": "Bulls weigh up to 1,930 kg, while cows can weigh up to 1,180 kg. [Range mass 1180 to 1930 kg]", "weightRule": "no ADW average; midpoint of range 1180-1930 = 1555", "legs": 4}
+  },
+  {
+    "id": "tiger", "nameAr": "النمر / التايغر", "scientificName": "Panthera tigris",
+    "adw": {"url": "https://animaldiversity.org/accounts/Panthera_tigris/", "sizeQuote": "Male Siberian tigers can grow to 3.7 meters and weigh over 423 kg; females are up to 2.4 meters in length and 168 kg. [Range mass 91 to 423 kg; Range length 1.98 to 3.7 m]", "hasBodyLength": true},
+    "secondSource": null,
+    "adwDerivedCm": 284,
+    "note": "ADW range length 1.98-3.7 m is total length spanning smallest-female-Sumatran to largest-male-Siberian, so midpoint 284 cm (198-370) is a species-wide extreme-to-extreme figure, and the weight midpoint 257 kg likewise. Judgement: the extremes of subspecies make these shaky.",
+    "proposedValues": {"class": "mammal", "diet": "carnivore", "habitat": "forest", "habitatQuote": "Terrestrial Biomes tundra, taiga, savanna or grassland, forest, rainforest, scrub forest, mountains (ADW names no single main habitat; forest is a proposal needing the owner)", "weightKg": 257, "weightQuote": "[Range mass 91 to 423 kg]", "weightRule": "no ADW average; midpoint of range 91-423 = 257", "legs": 4}
+  },
+  {
+    "id": "western-gorilla", "nameAr": "الغوريلا", "scientificName": "Gorilla gorilla",
+    "adw": {"url": "https://animaldiversity.org/accounts/Gorilla_gorilla/", "sizeQuote": "In the wild, male gorillas average 180 kg, with females often almost half that weight. Male gorillas have stocky bodies standing usually 1.75 meters in height with bent knees. On average, females are only 1.25 meters tall. [Average mass 180 kg; Range mass 275 (high) kg]", "hasBodyLength": false},
+    "secondSource": {"name": "San Diego Zoo Wildlife Alliance, Gorilla (also Smithsonian National Zoo, Western lowland gorilla: https://nationalzoo.si.edu/animals/western-lowland-gorilla)", "url": "https://animals.sandiegozoo.org/animals/gorilla", "quote": "SIZE Height: Females, up to 5 feet (1.5 meters); males, up to 5.7 feet (1.75 meters) Weight: Females, 159 to 216 pounds (72 to 98 kilograms); males, 300 to 400 pounds (136 to 181 kilograms)", "measure": "height", "derivedCm": 150},
+    "note": "No body length anywhere; standing height only (ADW 125 and 175, midpoint 150 cm; SDZ 150 and 175, midpoint 162.5). The ledger dropped the gorilla because ADW gives no female weight; ADW 'Average mass 180 kg' is male-only. SDZ gives both sexes (female 72-98, male 136-181 kg; midpoint of whole span 126.5 kg). Smithsonian National Zoo: 'Adult males weigh an average of 300 pounds (136.1 kilograms) and up to 500 pounds (226.8 kilograms) ... Adult females weigh from 150 to 200 pounds (113.4 kilograms)'. Sources disagree; unresolved.",
+    "proposedValues": {"class": "mammal", "diet": "herbivore", "habitat": "forest", "habitatQuote": "Terrestrial Biomes forest, rainforest; Wild gorillas are herbivores, subsisting mainly on juicy stemmed plants.", "weightKg": null, "weightQuote": "ADW Average mass 180 kg (males only); females 'often almost half that weight' (no number)", "weightRule": "D-139 average rule would give 180 but it is male-only; not handed on as usable", "legs": 2}
+  }
+]

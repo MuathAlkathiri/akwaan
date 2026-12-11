@@ -1,0 +1,1977 @@
+{
+ "ranAt": "2026-12-11 02:24:56",
+ "pauseSeconds": 8,
+ "results": [
+  {
+   "scope": "savanna",
+   "en": "lion",
+   "failed": false,
+   "hits": [
+    {
+     "provider": "commons",
+     "title": "File:An interview with Margaret Killjoy on Creating Culture, Anarchism, and her New EP (IA tfsrmargaretkilljoyandeverybreathourlast20191117).mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:An_interview_with_Margaret_Killjoy_on_Creating_Culture,_Anarchism,_and_her_New_EP_(IA_tfsrmargaretkilljoyandeverybreathourlast20191117).mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/7/7f/An_interview_with_Margaret_Killjoy_on_Creating_Culture%2C_Anarchism%2C_and_her_New_EP_%28IA_tfsrmargaretkilljoyandeverybreathourlast20191117%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 3480.032625,
+     "licence": "PDM-owner",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:An interview with Margaret Killjoy on Creating Culture, Anarchism, and her New EP (IA tfsrmargaretkilljoyandeverybreathourlast20191117-2).mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:An_interview_with_Margaret_Killjoy_on_Creating_Culture,_Anarchism,_and_her_New_EP_(IA_tfsrmargaretkilljoyandeverybreathourlast20191117-2).mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/c/c0/An_interview_with_Margaret_Killjoy_on_Creating_Culture%2C_Anarchism%2C_and_her_New_EP_%28IA_tfsrmargaretkilljoyandeverybreathourlast20191117-2%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 3640.4766875,
+     "licence": "PDM-owner",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Books And Stuff Podcast Episode 3 (IA BooksAndStuffPodcastEpisode3).mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Books_And_Stuff_Podcast_Episode_3_(IA_BooksAndStuffPodcastEpisode3).mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/2/27/Books_And_Stuff_Podcast_Episode_3_%28IA_BooksAndStuffPodcastEpisode3%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 2391.672068051212,
+     "licence": "CC BY 4.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Camille Saint-Saëns - The Carnival of the Animals.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Sa%C3%ABns_-_The_Carnival_of_the_Animals.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Camille_Saint-Sa%C3%ABns_-_The_Carnival_of_the_Animals.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1372.2933333333333,
+     "licence": "CC BY-SA 2.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:De-Golfe du Lion.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:De-Golfe_du_Lion.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/6/67/De-Golfe_du_Lion.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 2.03,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:De-Lion Feuchtwanger.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:De-Lion_Feuchtwanger.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/9/9f/De-Lion_Feuchtwanger.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 2.46,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:De-Löwenstatue.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:De-L%C3%B6wenstatue.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/0/05/De-L%C3%B6wenstatue.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 2.66,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:De-Löwenstatue2.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:De-L%C3%B6wenstatue2.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/c/c8/De-L%C3%B6wenstatue2.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 2.57,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:De-Löwentor.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:De-L%C3%B6wentor.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/4/4c/De-L%C3%B6wentor.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 2.11,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Episode 2 (IA Episode2 20140830).mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Episode_2_(IA_Episode2_20140830).mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/7/77/Episode_2_%28IA_Episode2_20140830%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 3778.513748752202,
+     "licence": "CC BY 3.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:FilmWonk Podcast - Episode -48 - \"Blended\" (dir. Frank Coraci) (IA FilmwonkPodcast-Episode48-blendeddir.FrankCoraci).mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:FilmWonk_Podcast_-_Episode_-48_-_%22Blended%22_(dir._Frank_Coraci)_(IA_FilmwonkPodcast-Episode48-blendeddir.FrankCoraci).mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/8/89/FilmWonk_Podcast_-_Episode_-48_-_%22Blended%22_%28dir._Frank_Coraci%29_%28IA_FilmwonkPodcast-Episode48-blendeddir.FrankCoraci%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 1495.5362916666666,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Inleiding Pianoduo Genova & Dimitrov (audio).mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Inleiding_Pianoduo_Genova_%26_Dimitrov_(audio).mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/b/be/Inleiding_Pianoduo_Genova_%26_Dimitrov_%28audio%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 1826.8394166666667,
+     "licence": "CC BY 4.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Lion Mad.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Lion_Mad.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/8/88/Lion_Mad.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 8.870113378684808,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Lion sound effect.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:Lion_sound_effect.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Lion_sound_effect.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 317.23102040816326,
+     "licence": "CC0",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Lví silou March 1911.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Lv%C3%AD_silou_March_1911.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Lv%C3%AD_silou_March_1911.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 154.01608333333334,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:MAN Lion's Coach Supreme - Euro 6 - Engine sound from rear seats climbing - 15% Hill in France.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:MAN_Lion%27s_Coach_Supreme_-_Euro_6_-_Engine_sound_from_rear_seats_climbing_-_15%25_Hill_in_France.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/1/1e/MAN_Lion%27s_Coach_Supreme_-_Euro_6_-_Engine_sound_from_rear_seats_climbing_-_15%25_Hill_in_France.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 111.97868480725623,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Mark Janza - The Lion Tamer Rag (1903).ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Mark_Janza_-_The_Lion_Tamer_Rag_(1903).ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Mark_Janza_-_The_Lion_Tamer_Rag_%281903%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 326.1579375,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Nombres et histoire du lion à la guerre - Nadio de Nanga, voix Tranché, Togo ou Cameroun.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Nombres_et_histoire_du_lion_%C3%A0_la_guerre_-_Nadio_de_Nanga,_voix_Tranch%C3%A9,_Togo_ou_Cameroun.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/7/72/Nombres_et_histoire_du_lion_%C3%A0_la_guerre_-_Nadio_de_Nanga%2C_voix_Tranch%C3%A9%2C_Togo_ou_Cameroun.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 189.30938775510205,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Solser-en-Hesse-op-Anker-record -Bij-den-fotograaf.- 1909.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Solser-en-Hesse-op-Anker-record_-Bij-den-fotograaf.-_1909.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Solser-en-Hesse-op-Anker-record_-Bij-den-fotograaf.-_1909.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 188.70857142857142,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:The Billboard - U.S. Air Force Band.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:The_Billboard_-_U.S._Air_Force_Band.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/c/c8/The_Billboard_-_U.S._Air_Force_Band.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 136.72489795918366,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    }
+   ]
+  },
+  {
+   "scope": "savanna",
+   "en": "elephant",
+   "failed": false,
+   "hits": [
+    {
+     "provider": "commons",
+     "title": "File:Bee-Threat-Elicits-Alarm-Call-in-African-Elephants-pone.0010346.s001.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Bee-Threat-Elicits-Alarm-Call-in-African-Elephants-pone.0010346.s001.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Bee-Threat-Elicits-Alarm-Call-in-African-Elephants-pone.0010346.s001.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 4.517732426303855,
+     "licence": "CC BY 2.5",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Bee-Threat-Elicits-Alarm-Call-in-African-Elephants-pone.0010346.s002.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Bee-Threat-Elicits-Alarm-Call-in-African-Elephants-pone.0010346.s002.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Bee-Threat-Elicits-Alarm-Call-in-African-Elephants-pone.0010346.s002.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 4.099773242630386,
+     "licence": "CC BY 2.5",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Bee-Threat-Elicits-Alarm-Call-in-African-Elephants-pone.0010346.s003.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Bee-Threat-Elicits-Alarm-Call-in-African-Elephants-pone.0010346.s003.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Bee-Threat-Elicits-Alarm-Call-in-African-Elephants-pone.0010346.s003.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 6.421768707482993,
+     "licence": "CC BY 2.5",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Crushing by elephant.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Crushing_by_elephant.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/2/25/Crushing_by_elephant.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1234.5770294784581,
+     "licence": "CC BY-SA 3.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Elephant sound effect.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:Elephant_sound_effect.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Elephant_sound_effect.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 255.07990929705215,
+     "licence": "CC0",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Elephant voice - trumpeting.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/4/40/Elephant_voice_-_trumpeting.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1.4396371882086167,
+     "licence": "CC0",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:En-au-baby elephant in the room.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:En-au-baby_elephant_in_the_room.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/a/ae/En-au-baby_elephant_in_the_room.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 2.471904761904762,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:En-au-elephant in the room.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:En-au-elephant_in_the_room.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/ed/En-au-elephant_in_the_room.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 2.8309750566893426,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:En-au-elephant juice.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:En-au-elephant_juice.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/5/54/En-au-elephant_juice.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1.3610657596371882,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:En-elephant garlic.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:En-elephant_garlic.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/ea/En-elephant_garlic.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1.32,
+     "licence": "CC0",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:En-us-elephant in the corner.oga",
+     "url": "https://commons.wikimedia.org/wiki/File:En-us-elephant_in_the_corner.oga",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/5/52/En-us-elephant_in_the_corner.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1.5789569160997732,
+     "licence": "CC0",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:En-us-elephant shrew.oga",
+     "url": "https://commons.wikimedia.org/wiki/File:En-us-elephant_shrew.oga",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/9/95/En-us-elephant_shrew.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1.0959863945578232,
+     "licence": "CC0",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Jataka, Elephant blanc du roi.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Jataka,_Elephant_blanc_du_roi.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Jataka%2C_Elephant_blanc_du_roi.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 165.1675963718821,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:John Henry (Norman Clapham) - 'John Henry's Wireless Elephant' - 78rpm gramophone recording - 1923.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:John_Henry_(Norman_Clapham)_-_%27John_Henry%27s_Wireless_Elephant%27_-_78rpm_gramophone_recording_-_1923.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/7/7e/John_Henry_%28Norman_Clapham%29_-_%27John_Henry%27s_Wireless_Elephant%27_-_78rpm_gramophone_recording_-_1923.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 192.53308333333334,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:LL-Q1860 (eng)-Vealhurl-elephant seal.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-elephant_seal.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/b/b5/LL-Q1860_%28eng%29-Vealhurl-elephant_seal.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 1.3066666666666666,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:LL-Q7979-Soundguys-Elephant and Castle.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:LL-Q7979-Soundguys-Elephant_and_Castle.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/2/2b/LL-Q7979-Soundguys-Elephant_and_Castle.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 1.5706666666666667,
+     "licence": "CC0",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Little Elephant's Christmas.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Little_Elephant%27s_Christmas.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/0/04/Little_Elephant%27s_Christmas.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 1019.742,
+     "licence": "CC0",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Malvin M. Franklin - Elephant Rag (1913).ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Malvin_M._Franklin_-_Elephant_Rag_(1913).ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Malvin_M._Franklin_-_Elephant_Rag_%281913%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 145.97260416666666,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Ml-Aana(Elephant) Part1.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Ml-Aana(Elephant)_Part1.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/8/87/Ml-Aana%28Elephant%29_Part1.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 592.1181632653061,
+     "licence": "CC BY-SA 3.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Mystery mystery - Identity unknown XC541684.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Mystery_mystery_-_Identity_unknown_XC541684.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Mystery_mystery_-_Identity_unknown_XC541684.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 8.086352409787526,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    }
+   ]
+  },
+  {
+   "scope": "savanna",
+   "en": "spotted hyena",
+   "failed": false,
+   "hits": [
+    {
+     "provider": "commons",
+     "title": "File:Giggling call of a spotted hyena (Crocuta crocuta) - 1472-6785-10-9-S4.oga",
+     "url": "https://commons.wikimedia.org/wiki/File:Giggling_call_of_a_spotted_hyena_(Crocuta_crocuta)_-_1472-6785-10-9-S4.oga",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/d/de/Giggling_call_of_a_spotted_hyena_%28Crocuta_crocuta%29_-_1472-6785-10-9-S4.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1.0231292517006803,
+     "licence": "CC BY 2.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    }
+   ]
+  },
+  {
+   "scope": "savanna",
+   "en": "wildebeest",
+   "failed": false,
+   "hits": []
+  },
+  {
+   "scope": "savanna",
+   "en": "giraffe",
+   "failed": false,
+   "hits": []
+  },
+  {
+   "scope": "savanna",
+   "en": "buffalo",
+   "failed": false,
+   "hits": [
+    {
+     "provider": "commons",
+     "title": "File:Buffalo and bison sound effect.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:Buffalo_and_bison_sound_effect.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Buffalo_and_bison_sound_effect.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 94.9231746031746,
+     "licence": "CC0",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:De-Buffaloer.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:De-Buffaloer.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/3/30/De-Buffaloer.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1.96,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:George L. Cobb - Buffalo Means Business (1909).ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:George_L._Cobb_-_Buffalo_Means_Business_(1909).ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/b/be/George_L._Cobb_-_Buffalo_Means_Business_%281909%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 205.03160416666665,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Scathing Atheist 116- Sexually Transmited Edition (IA scathingatheist116sexuallytransmitededition).mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Scathing_Atheist_116-_Sexually_Transmited_Edition_(IA_scathingatheist116sexuallytransmitededition).mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Scathing_Atheist_116-_Sexually_Transmited_Edition_%28IA_scathingatheist116sexuallytransmitededition%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 3600.091495130477,
+     "licence": "CC BY 4.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Soundwalk through CFA.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Soundwalk_through_CFA.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/5/56/Soundwalk_through_CFA.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 633.161723356009,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:The Billboard - U.S. Air Force Band.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:The_Billboard_-_U.S._Air_Force_Band.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/c/c8/The_Billboard_-_U.S._Air_Force_Band.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 136.72489795918366,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Tom Turpin - The Buffalo Rag (1904).ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Tom_Turpin_-_The_Buffalo_Rag_(1904).ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/3/32/Tom_Turpin_-_The_Buffalo_Rag_%281904%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 137.5054375,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Tom Turpin - Vess L. Ossman - The Buffalo Rag.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Tom_Turpin_-_Vess_L._Ossman_-_The_Buffalo_Rag.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Tom_Turpin_-_Vess_L._Ossman_-_The_Buffalo_Rag.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 131.23768707482992,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    }
+   ]
+  },
+  {
+   "scope": "jungle",
+   "en": "orangutan",
+   "failed": false,
+   "hits": []
+  },
+  {
+   "scope": "jungle",
+   "en": "bear",
+   "failed": false,
+   "hits": [
+    {
+     "provider": "commons",
+     "title": "File:Albert A. Williams - Teddy Bear March (1907).ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Albert_A._Williams_-_Teddy_Bear_March_(1907).ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/2/23/Albert_A._Williams_-_Teddy_Bear_March_%281907%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 131.20141666666666,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Gene Greene - Stop That Bear Cat Sadie (1912).ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Gene_Greene_-_Stop_That_Bear_Cat_Sadie_(1912).ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/d/de/Gene_Greene_-_Stop_That_Bear_Cat_Sadie_%281912%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 152.1814375,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:George Botsford - Grizzly Bear Rag (1910).ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:George_Botsford_-_Grizzly_Bear_Rag_(1910).ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/7/73/George_Botsford_-_Grizzly_Bear_Rag_%281910%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 210.53725,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Grizzly Bear (1910).ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Grizzly_Bear_(1910).ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/7/72/Grizzly_Bear_%281910%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 237.95639583333335,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Grizzly Bear Rag (1911).ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Grizzly_Bear_Rag_(1911).ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Grizzly_Bear_Rag_%281911%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 146.757125,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Grizzly bear sound effect.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:Grizzly_bear_sound_effect.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/d/db/Grizzly_bear_sound_effect.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 123.68399092970522,
+     "licence": "CC0",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:JFK inaugural address.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:JFK_inaugural_address.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/d/d5/JFK_inaugural_address.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 840.2283446712019,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Mamata Banerjee Oath of Office.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Mamata_Banerjee_Oath_of_Office.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Mamata_Banerjee_Oath_of_Office.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 80.50503401360544,
+     "licence": "CC BY-SA 3.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Polar bear sound effect.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:Polar_bear_sound_effect.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/1/12/Polar_bear_sound_effect.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 60.25578231292517,
+     "licence": "CC0",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Teddy Bear Waltz (ISRC USUAN1700064).mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Teddy_Bear_Waltz_(ISRC_USUAN1700064).mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Teddy_Bear_Waltz_%28ISRC_USUAN1700064%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 195.2653125,
+     "licence": "CC BY 3.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:That Society Bear.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:That_Society_Bear.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/a/a4/That_Society_Bear.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 173.66210271011337,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:The Evil TeddyBear Podcast Ep36- Talkin' Teddy Bear News (IA TheEvilTeddybearPodcastEp36TalkinTeddyBearNews).mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:The_Evil_TeddyBear_Podcast_Ep36-_Talkin%27_Teddy_Bear_News_(IA_TheEvilTeddybearPodcastEp36TalkinTeddyBearNews).mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/c/c1/The_Evil_TeddyBear_Podcast_Ep36-_Talkin%27_Teddy_Bear_News_%28IA_TheEvilTeddybearPodcastEp36TalkinTeddyBearNews%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 4234.971428732557,
+     "licence": "CC BY 3.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:The Evil TeddyBear Podcast Ep 89- CBMR Begins!! (IA TheEvilTeddybearPodcastEp89CbmrBegins).mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:The_Evil_TeddyBear_Podcast_Ep_89-_CBMR_Begins!!_(IA_TheEvilTeddybearPodcastEp89CbmrBegins).mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/4/4e/The_Evil_TeddyBear_Podcast_Ep_89-_CBMR_Begins%21%21_%28IA_TheEvilTeddybearPodcastEp89CbmrBegins%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 4334.4363125,
+     "licence": "CC BY 3.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:The three bears (Adeline Francis, 1916).ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:The_three_bears_(Adeline_Francis,_1916).ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/9/90/The_three_bears_%28Adeline_Francis%2C_1916%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 194.00830208333332,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Will You Be My Teddy Bear (1907).mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Will_You_Be_My_Teddy_Bear_(1907).mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/8/85/Will_You_Be_My_Teddy_Bear_%281907%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 123.61142875628138,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Yellowstone sound library - Grizzly Bear Eating - 001.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Grizzly_Bear_Eating_-_001.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/0/08/Yellowstone_sound_library_-_Grizzly_Bear_Eating_-_001.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 13.781333333333333,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Yellowstone sound library - Grizzly Bear Eating - 002.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Grizzly_Bear_Eating_-_002.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Yellowstone_sound_library_-_Grizzly_Bear_Eating_-_002.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 54.053333333333335,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Yellowstone sound library - Grizzly Bear Eating - 003.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Grizzly_Bear_Eating_-_003.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Yellowstone_sound_library_-_Grizzly_Bear_Eating_-_003.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 91.58391666666667,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Yellowstone sound library - Grizzly Bear vocalizations - 001.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Grizzly_Bear_vocalizations_-_001.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/4/41/Yellowstone_sound_library_-_Grizzly_Bear_vocalizations_-_001.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 65.13541666666667,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Yellowstone sound library - Grizzly Bears Roar - 001.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Grizzly_Bears_Roar_-_001.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Yellowstone_sound_library_-_Grizzly_Bears_Roar_-_001.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 10.565333333333333,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    }
+   ]
+  },
+  {
+   "scope": "jungle",
+   "en": "giant panda",
+   "failed": false,
+   "hits": [
+    {
+     "provider": "commons",
+     "title": "File:Now's The Time 2C Panda's Dance Variation Jason Exercise.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Now%27s_The_Time_2C_Panda%27s_Dance_Variation_Jason_Exercise.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Now%27s_The_Time_2C_Panda%27s_Dance_Variation_Jason_Exercise.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 47.15866213151927,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    }
+   ]
+  },
+  {
+   "scope": "jungle",
+   "en": "chimpanzee",
+   "failed": false,
+   "hits": [
+    {
+     "provider": "commons",
+     "title": "File:Chimpanzee-Alarm-Call-Production-Meets-Key-Criteria-for-Intentionality-pone.0076674.s004.oga",
+     "url": "https://commons.wikimedia.org/wiki/File:Chimpanzee-Alarm-Call-Production-Meets-Key-Criteria-for-Intentionality-pone.0076674.s004.oga",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Chimpanzee-Alarm-Call-Production-Meets-Key-Criteria-for-Intentionality-pone.0076674.s004.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1.0840816326530611,
+     "licence": "CC BY 2.5",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Chimpanzee-Alarm-Call-Production-Meets-Key-Criteria-for-Intentionality-pone.0076674.s005.oga",
+     "url": "https://commons.wikimedia.org/wiki/File:Chimpanzee-Alarm-Call-Production-Meets-Key-Criteria-for-Intentionality-pone.0076674.s005.oga",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/a/af/Chimpanzee-Alarm-Call-Production-Meets-Key-Criteria-for-Intentionality-pone.0076674.s005.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1.2045351473922903,
+     "licence": "CC BY 2.5",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Chimpanzee-Alarm-Call-Production-Meets-Key-Criteria-for-Intentionality-pone.0076674.s006.oga",
+     "url": "https://commons.wikimedia.org/wiki/File:Chimpanzee-Alarm-Call-Production-Meets-Key-Criteria-for-Intentionality-pone.0076674.s006.oga",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/1/19/Chimpanzee-Alarm-Call-Production-Meets-Key-Criteria-for-Intentionality-pone.0076674.s006.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 0.7560997732426303,
+     "licence": "CC BY 2.5",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    }
+   ]
+  },
+  {
+   "scope": "marine",
+   "en": "humpback whale",
+   "failed": false,
+   "hits": [
+    {
+     "provider": "commons",
+     "title": "File:Akhumphi1x.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Akhumphi1x.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Akhumphi1x.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 47.12575,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Humpback whale moo.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Humpback_whale_moo.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/6/67/Humpback_whale_moo.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 30.45877551020408,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Humpback whale wheezeblow.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Humpback_whale_wheezeblow.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Humpback_whale_wheezeblow.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 61.23102040816327,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Sound Effect Humpback Whale.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Sound_Effect_Humpback_Whale.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/7/72/Sound_Effect_Humpback_Whale.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 27.910385487528345,
+     "licence": "CC BY 3.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    }
+   ]
+  },
+  {
+   "scope": "marine",
+   "en": "orca",
+   "failed": false,
+   "hits": [
+    {
+     "provider": "commons",
+     "title": "File:De-Orca.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:De-Orca.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/e1/De-Orca.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1.73,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:De-Orcas.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:De-Orcas.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/7/73/De-Orcas.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1.89,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Killer whale.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Killer_whale.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/7/79/Killer_whale.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 29.779591836734692,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Killer whale residents broadband.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Killer_whale_residents_broadband.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Killer_whale_residents_broadband.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 85.06775510204082,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Killer whale simple.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Killer_whale_simple.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/2/21/Killer_whale_simple.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 15.777959183673469,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Orca-mathml-example-1.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:Orca-mathml-example-1.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/d/db/Orca-mathml-example-1.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 6.013968253968254,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Orca-mathml-example-2.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:Orca-mathml-example-2.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Orca-mathml-example-2.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 10.47219954648526,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Orca-mathml-example-3.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:Orca-mathml-example-3.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Orca-mathml-example-3.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 6.884716553287982,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Orca-mathml-example-4.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:Orca-mathml-example-4.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/5/53/Orca-mathml-example-4.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 10.286439909297052,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Orca-mathml-example-5.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:Orca-mathml-example-5.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/4/45/Orca-mathml-example-5.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 9.1718820861678,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Orca-mathml-example-6.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:Orca-mathml-example-6.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/1/14/Orca-mathml-example-6.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 52.291337868480724,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Orca-mathml-example-7.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:Orca-mathml-example-7.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Orca-mathml-example-7.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 12.979954648526077,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    }
+   ]
+  },
+  {
+   "scope": "marine",
+   "en": "sea lion",
+   "failed": false,
+   "hits": []
+  },
+  {
+   "scope": "marine",
+   "en": "seal",
+   "failed": false,
+   "hits": [
+    {
+     "provider": "commons",
+     "title": "File:Arctocephalus forsteri - sound.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Arctocephalus_forsteri_-_sound.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/5/56/Arctocephalus_forsteri_-_sound.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 31.268571428571427,
+     "licence": "CC BY 4.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Bizarre Sounds of Saturn’s Radio Emissions (PIA07967).wav",
+     "url": "https://commons.wikimedia.org/wiki/File:Bizarre_Sounds_of_Saturn%E2%80%99s_Radio_Emissions_(PIA07967).wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Bizarre_Sounds_of_Saturn%E2%80%99s_Radio_Emissions_%28PIA07967%29.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 12.975,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Brazen Hearts, Fresh, On Sticks - Chapter 12- Aunt Sadie's Greens (IA BrazenHeartsFreshOnSticks Chapter12).mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Brazen_Hearts,_Fresh,_On_Sticks_-_Chapter_12-_Aunt_Sadie%27s_Greens_(IA_BrazenHeartsFreshOnSticks_Chapter12).mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Brazen_Hearts%2C_Fresh%2C_On_Sticks_-_Chapter_12-_Aunt_Sadie%27s_Greens_%28IA_BrazenHeartsFreshOnSticks_Chapter12%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 821.29775,
+     "licence": "CC BY-SA 3.0 us",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:De-MHD.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:De-MHD.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/e7/De-MHD.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1.96,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:De-SEAL.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:De-SEAL.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/ef/De-SEAL.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1.76,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:De-SEALs.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:De-SEALs.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/0/01/De-SEALs.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1.86,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Eerie Sounds of Saturn’s Radio Emissions (PIA07966).wav",
+     "url": "https://commons.wikimedia.org/wiki/File:Eerie_Sounds_of_Saturn%E2%80%99s_Radio_Emissions_(PIA07966).wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/d/de/Eerie_Sounds_of_Saturn%E2%80%99s_Radio_Emissions_%28PIA07966%29.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 73.4928,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Fireside Chat 1 On the Banking Crisis (March 12, 1933) Franklin Delano Roosevelt.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Fireside_Chat_1_On_the_Banking_Crisis_(March_12,_1933)_Franklin_Delano_Roosevelt.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Fireside_Chat_1_On_the_Banking_Crisis_%28March_12%2C_1933%29_Franklin_Delano_Roosevelt.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 788.6367346938775,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Monsters & Metal -32 (IA MonstersMetal32).mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Monsters_%26_Metal_-32_(IA_MonstersMetal32).mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/1/19/Monsters_%26_Metal_-32_%28IA_MonstersMetal32%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 9879.536333333333,
+     "licence": "CC BY 4.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:NASA’s InSight Records the Sound of a Martian Impact (PIA25582).wav",
+     "url": "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_InSight_Records_the_Sound_of_a_Martian_Impact_(PIA25582).wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/3/38/NASA%E2%80%99s_InSight_Records_the_Sound_of_a_Martian_Impact_%28PIA25582%29.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 28.028,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:NewsReal Episode 015 (06-28-2019) (IA newsreal015).mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:NewsReal_Episode_015_(06-28-2019)_(IA_newsreal015).mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/b/b2/NewsReal_Episode_015_%2806-28-2019%29_%28IA_newsreal015%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 3616.000049342622,
+     "licence": "CC0",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Sounds of the Ancient Universe (PIA16881).wav",
+     "url": "https://commons.wikimedia.org/wiki/File:Sounds_of_the_Ancient_Universe_(PIA16881).wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/4/45/Sounds_of_the_Ancient_Universe_%28PIA16881%29.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 10,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Svalbard Sample for Wiki.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Svalbard_Sample_for_Wiki.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/9/97/Svalbard_Sample_for_Wiki.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 28.698027210884355,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:The Fag And Hag Show Episode 10.5 - The Fag Seal Of Approval (IA StephenRadford VictoriaCollierTheFagAndHagShowEpisode10.5-TheFagSealOfApproval).mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:The_Fag_And_Hag_Show_Episode_10.5_-_The_Fag_Seal_Of_Approval_(IA_StephenRadford_VictoriaCollierTheFagAndHagShowEpisode10.5-TheFagSealOfApproval).mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/1/10/The_Fag_And_Hag_Show_Episode_10.5_-_The_Fag_Seal_Of_Approval_%28IA_StephenRadford_VictoriaCollierTheFagAndHagShowEpisode10.5-TheFagSealOfApproval%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 1112.0587857142857,
+     "licence": "CC BY 2.5",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:The Sound of MOXIE at Work on Mars (PIA26041).wav",
+     "url": "https://commons.wikimedia.org/wiki/File:The_Sound_of_MOXIE_at_Work_on_Mars_(PIA26041).wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/9/98/The_Sound_of_MOXIE_at_Work_on_Mars_%28PIA26041%29.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 74.8384,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:UmVsNettkast4 (An apology to the Internet) (IA umvsnettkast4).mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:UmVsNettkast4_(An_apology_to_the_Internet)_(IA_umvsnettkast4).mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/9/9c/UmVsNettkast4_%28An_apology_to_the_Internet%29_%28IA_umvsnettkast4%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 1223.3160221119135,
+     "licence": "PDM-owner",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Vorzer.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Vorzer.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Vorzer.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1.5383219954648526,
+     "licence": "CC BY 4.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:WWS Formfillsealmachine.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:WWS_Formfillsealmachine.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/e9/WWS_Formfillsealmachine.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 44.486,
+     "licence": "CC BY 4.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:WWS Pneumaticlamp.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:WWS_Pneumaticlamp.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/f/f9/WWS_Pneumaticlamp.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 82.30167800453515,
+     "licence": "CC BY 4.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:WWS Waterbathforaerosolcans.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:WWS_Waterbathforaerosolcans.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/4/4e/WWS_Waterbathforaerosolcans.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 70.63466666666666,
+     "licence": "CC BY 4.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    }
+   ]
+  },
+  {
+   "scope": "birds",
+   "en": "falcon",
+   "failed": false,
+   "hits": [
+    {
+     "provider": "commons",
+     "title": "File:De-F-16.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:De-F-16.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/2/2e/De-F-16.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 2.14,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Falco amurensis - Amur Falcon XC342709.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Falco_amurensis_-_Amur_Falcon_XC342709.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/9/92/Falco_amurensis_-_Amur_Falcon_XC342709.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 82.74671875,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Falco amurensis - Amur Falcon XC342710.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Falco_amurensis_-_Amur_Falcon_XC342710.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Falco_amurensis_-_Amur_Falcon_XC342710.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 107.012,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Micrastur buckleyi - Buckley's Forest Falcon XC251111.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Micrastur_buckleyi_-_Buckley%27s_Forest_Falcon_XC251111.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/5/53/Micrastur_buckleyi_-_Buckley%27s_Forest_Falcon_XC251111.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 72.8156875,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Micrastur gilvicollis - Lined Forest Falcon XC251112.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Micrastur_gilvicollis_-_Lined_Forest_Falcon_XC251112.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/8/81/Micrastur_gilvicollis_-_Lined_Forest_Falcon_XC251112.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 56.3565,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Micrastur ruficollis - Barred Forest Falcon XC251113.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Micrastur_ruficollis_-_Barred_Forest_Falcon_XC251113.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Micrastur_ruficollis_-_Barred_Forest_Falcon_XC251113.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 110.092375,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Micrastur ruficollis - Barred Forest Falcon XC251114.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Micrastur_ruficollis_-_Barred_Forest_Falcon_XC251114.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/7/76/Micrastur_ruficollis_-_Barred_Forest_Falcon_XC251114.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 55.70675,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Micrastur ruficollis - Barred Forest Falcon XC251115.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Micrastur_ruficollis_-_Barred_Forest_Falcon_XC251115.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Micrastur_ruficollis_-_Barred_Forest_Falcon_XC251115.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 35.77575,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Micrastur ruficollis - Barred Forest Falcon XC251116.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Micrastur_ruficollis_-_Barred_Forest_Falcon_XC251116.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/1/17/Micrastur_ruficollis_-_Barred_Forest_Falcon_XC251116.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 30.3393125,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Micrastur ruficollis - Barred Forest Falcon XC251117.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Micrastur_ruficollis_-_Barred_Forest_Falcon_XC251117.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Micrastur_ruficollis_-_Barred_Forest_Falcon_XC251117.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 52.47375,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Micrastur ruficollis - Barred Forest Falcon XC251118.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Micrastur_ruficollis_-_Barred_Forest_Falcon_XC251118.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Micrastur_ruficollis_-_Barred_Forest_Falcon_XC251118.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 59.603625,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Micrastur ruficollis - Barred Forest Falcon XC251119.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Micrastur_ruficollis_-_Barred_Forest_Falcon_XC251119.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Micrastur_ruficollis_-_Barred_Forest_Falcon_XC251119.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 147.271125,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Micrastur semitorquatus - Collared Forest Falcon XC463744.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Micrastur_semitorquatus_-_Collared_Forest_Falcon_XC463744.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/8/88/Micrastur_semitorquatus_-_Collared_Forest_Falcon_XC463744.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 21.851625,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Peregrine falcon call recorded in February 2010 at Yana, Karnataka.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:Peregrine_falcon_call_recorded_in_February_2010_at_Yana,_Karnataka.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/2/24/Peregrine_falcon_call_recorded_in_February_2010_at_Yana%2C_Karnataka.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 26.007074829931973,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:SpaceX CLPS IM-2 Live Launch Coverage - Program (1), Liftoff Sound (2) (KSC-20250226-AU-ILW01-0004-SpaceX CLPS IM-2 Live Launch Coverage Program-1 LOS-2).wav",
+     "url": "https://commons.wikimedia.org/wiki/File:SpaceX_CLPS_IM-2_Live_Launch_Coverage_-_Program_(1),_Liftoff_Sound_(2)_(KSC-20250226-AU-ILW01-0004-SpaceX_CLPS_IM-2_Live_Launch_Coverage_Program-1_LOS-2).wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/9/95/SpaceX_CLPS_IM-2_Live_Launch_Coverage_-_Program_%281%29%2C_Liftoff_Sound_%282%29_%28KSC-20250226-AU-ILW01-0004-SpaceX_CLPS_IM-2_Live_Launch_Coverage_Program-1_LOS-2%29.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 6788.014583333334,
+     "licence": "Public domain",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:The Space Bros Podcast Episode 40 – Leaky Falcon (IA TheSpaceBros40).mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:The_Space_Bros_Podcast_Episode_40_%E2%80%93_Leaky_Falcon_(IA_TheSpaceBros40).mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/6/63/The_Space_Bros_Podcast_Episode_40_%E2%80%93_Leaky_Falcon_%28IA_TheSpaceBros40%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 3628.9305625,
+     "licence": "CC BY-SA 3.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    }
+   ]
+  },
+  {
+   "scope": "birds",
+   "en": "ostrich",
+   "failed": false,
+   "hits": [
+    {
+     "provider": "commons",
+     "title": "File:UmVsNettkast4 (An apology to the Internet) (IA umvsnettkast4).mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:UmVsNettkast4_(An_apology_to_the_Internet)_(IA_umvsnettkast4).mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/9/9c/UmVsNettkast4_%28An_apology_to_the_Internet%29_%28IA_umvsnettkast4%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 1223.3160221119135,
+     "licence": "PDM-owner",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:WWS Eastereggdrilling.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:WWS_Eastereggdrilling.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/6/6e/WWS_Eastereggdrilling.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 77.53333333333333,
+     "licence": "CC BY 4.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:WWS Eastereggintagliomotifs.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:WWS_Eastereggintagliomotifs.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/7/70/WWS_Eastereggintagliomotifs.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 79.06666666666666,
+     "licence": "CC BY 4.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    }
+   ]
+  },
+  {
+   "scope": "birds",
+   "en": "owl",
+   "failed": false,
+   "hits": [
+    {
+     "provider": "commons",
+     "title": "File:32-distant-light.opus",
+     "url": "https://commons.wikimedia.org/wiki/File:32-distant-light.opus",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/0/0f/32-distant-light.opus?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 54.093333333333334,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Costa Rican Pygmy Owl (Glaucidium costaricanum) call.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Costa_Rican_Pygmy_Owl_(Glaucidium_costaricanum)_call.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Costa_Rican_Pygmy_Owl_%28Glaucidium_costaricanum%29_call.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 11.448,
+     "licence": "CC BY 4.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Female-vibrato-1.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:Female-vibrato-1.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Female-vibrato-1.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 9.494126984126984,
+     "licence": "CC0",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Glaucidium jardinii - Andean Pygmy Owl XC250873.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Glaucidium_jardinii_-_Andean_Pygmy_Owl_XC250873.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Glaucidium_jardinii_-_Andean_Pygmy_Owl_XC250873.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 12.7066875,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Glaucidium peruanum - Pacific Pygmy Owl XC250874.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Glaucidium_peruanum_-_Pacific_Pygmy_Owl_XC250874.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Glaucidium_peruanum_-_Pacific_Pygmy_Owl_XC250874.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 9.8866875,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Kcg-a̱kuluu (owl).ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kcg-a%CC%B1kuluu_(owl).ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Kcg-a%CC%B1kuluu_%28owl%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1.249002267573696,
+     "licence": "CC0",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Kcg-a̱nywak (spotted eagle owl).ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kcg-a%CC%B1nywak_(spotted_eagle_owl).ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/4/43/Kcg-a%CC%B1nywak_%28spotted_eagle_owl%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1.1480045351473922,
+     "licence": "CC0",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Megascops albogularis - White-throated Screech Owl XC251088.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Megascops_albogularis_-_White-throated_Screech_Owl_XC251088.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/4/46/Megascops_albogularis_-_White-throated_Screech_Owl_XC251088.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 67.6980625,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Megascops ingens - Rufescent Screech Owl XC251092.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Megascops_ingens_-_Rufescent_Screech_Owl_XC251092.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Megascops_ingens_-_Rufescent_Screech_Owl_XC251092.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 97.74025,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Megascops napensis - Napo Screech Owl XC251099.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Megascops_napensis_-_Napo_Screech_Owl_XC251099.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Megascops_napensis_-_Napo_Screech_Owl_XC251099.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 43.511125,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Megascops roboratus - West Peruvian Screech Owl XC251095.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Megascops_roboratus_-_West_Peruvian_Screech_Owl_XC251095.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Megascops_roboratus_-_West_Peruvian_Screech_Owl_XC251095.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 16.7334375,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Megascops roboratus - West Peruvian Screech Owl XC251096.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Megascops_roboratus_-_West_Peruvian_Screech_Owl_XC251096.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Megascops_roboratus_-_West_Peruvian_Screech_Owl_XC251096.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 195.5993125,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Megascops roboratus - West Peruvian Screech Owl XC251097.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Megascops_roboratus_-_West_Peruvian_Screech_Owl_XC251097.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/7/70/Megascops_roboratus_-_West_Peruvian_Screech_Owl_XC251097.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 252.8596875,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Pacific Pygmy Owl call (Glaucidium peruanum).ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Pacific_Pygmy_Owl_call_(Glaucidium_peruanum).ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/6/64/Pacific_Pygmy_Owl_call_%28Glaucidium_peruanum%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 7.523265306122449,
+     "licence": "CC BY 4.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Pulsatrix melanota - Band-bellied Owl XC251443.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Pulsatrix_melanota_-_Band-bellied_Owl_XC251443.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Pulsatrix_melanota_-_Band-bellied_Owl_XC251443.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 87.9648125,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Pulsatrix perspicillata - Spectacled Owl XC251445.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Pulsatrix_perspicillata_-_Spectacled_Owl_XC251445.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Pulsatrix_perspicillata_-_Spectacled_Owl_XC251445.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 80.989125,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Strix huhula - Black-banded Owl XC250651.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Strix_huhula_-_Black-banded_Owl_XC250651.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Strix_huhula_-_Black-banded_Owl_XC250651.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 8.60675,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Strix virgata - Mottled Owl XC251572.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Strix_virgata_-_Mottled_Owl_XC251572.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Strix_virgata_-_Mottled_Owl_XC251572.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 16.9133125,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Tawny owl calling at night in Tuntorp, Brastad, Sweden.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Tawny_owl_calling_at_night_in_Tuntorp,_Brastad,_Sweden.ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Tawny_owl_calling_at_night_in_Tuntorp%2C_Brastad%2C_Sweden.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 390.8,
+     "licence": "CC BY 4.0",
+     "licenceClass": "cc-by",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Tyto furcata - American Barn Owl XC611957.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Tyto_furcata_-_American_Barn_Owl_XC611957.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Tyto_furcata_-_American_Barn_Owl_XC611957.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 32.97533615898048,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    }
+   ]
+  },
+  {
+   "scope": "birds",
+   "en": "parrot",
+   "failed": false,
+   "hits": [
+    {
+     "provider": "commons",
+     "title": "File:African grey parrot sound.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:African_grey_parrot_sound.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/2/2d/African_grey_parrot_sound.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 12.416,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Kcg-a̱kaguk (parrot).ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kcg-a%CC%B1kaguk_(parrot).ogg",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Kcg-a%CC%B1kaguk_%28parrot%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "application/ogg",
+     "duration_s": 1.1989795918367347,
+     "licence": "CC0",
+     "licenceClass": "pd/cc0",
+     "attributionRequired": "false"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Loriculus sclateri - Sula Hanging Parrot XC176869.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Loriculus_sclateri_-_Sula_Hanging_Parrot_XC176869.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Loriculus_sclateri_-_Sula_Hanging_Parrot_XC176869.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 11.677666666666667,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Loriculus sclateri - Sula Hanging Parrot XC176916.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Loriculus_sclateri_-_Sula_Hanging_Parrot_XC176916.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Loriculus_sclateri_-_Sula_Hanging_Parrot_XC176916.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 28.760458333333332,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Pionus menstruus - Blue-headed Parrot XC251378.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Pionus_menstruus_-_Blue-headed_Parrot_XC251378.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Pionus_menstruus_-_Blue-headed_Parrot_XC251378.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 10.3066875,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Pionus seniloides - White-capped Parrot XC251379.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Pionus_seniloides_-_White-capped_Parrot_XC251379.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Pionus_seniloides_-_White-capped_Parrot_XC251379.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 58.3433125,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Pionus seniloides - White-capped Parrot XC251380.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Pionus_seniloides_-_White-capped_Parrot_XC251380.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Pionus_seniloides_-_White-capped_Parrot_XC251380.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 11.6623125,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Pionus seniloides - White-capped Parrot XC251381.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Pionus_seniloides_-_White-capped_Parrot_XC251381.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Pionus_seniloides_-_White-capped_Parrot_XC251381.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 19.210875,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Pionus seniloides - White-capped Parrot XC251382.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Pionus_seniloides_-_White-capped_Parrot_XC251382.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Pionus_seniloides_-_White-capped_Parrot_XC251382.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 21.379375,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Pionus seniloides - White-capped Parrot XC251383.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Pionus_seniloides_-_White-capped_Parrot_XC251383.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/9/90/Pionus_seniloides_-_White-capped_Parrot_XC251383.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 56.7275625,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Pionus sordidus - Red-billed Parrot XC251384.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Pionus_sordidus_-_Red-billed_Parrot_XC251384.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Pionus_sordidus_-_Red-billed_Parrot_XC251384.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 15.397125,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Pyrilia pulchra - Rose-faced Parrot XC251376.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Pyrilia_pulchra_-_Rose-faced_Parrot_XC251376.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Pyrilia_pulchra_-_Rose-faced_Parrot_XC251376.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 55.33825,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Pyrilia pulchra - Rose-faced Parrot XC251377.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Pyrilia_pulchra_-_Rose-faced_Parrot_XC251377.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/4/40/Pyrilia_pulchra_-_Rose-faced_Parrot_XC251377.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 7.53325,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Sporophila peruviana - Parrot-billed Seedeater XC243119.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Sporophila_peruviana_-_Parrot-billed_Seedeater_XC243119.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/6/61/Sporophila_peruviana_-_Parrot-billed_Seedeater_XC243119.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 47.5115625,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Sporophila peruviana - Parrot-billed Seedeater XC243120.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Sporophila_peruviana_-_Parrot-billed_Seedeater_XC243120.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/6/67/Sporophila_peruviana_-_Parrot-billed_Seedeater_XC243120.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 34.5536875,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Sporophila peruviana - Parrot-billed Seedeater XC243121.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Sporophila_peruviana_-_Parrot-billed_Seedeater_XC243121.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/8/83/Sporophila_peruviana_-_Parrot-billed_Seedeater_XC243121.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 34.394,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Sporophila peruviana - Parrot-billed Seedeater XC243122.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Sporophila_peruviana_-_Parrot-billed_Seedeater_XC243122.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Sporophila_peruviana_-_Parrot-billed_Seedeater_XC243122.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 7.6185,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Sporophila peruviana - Parrot-billed Seedeater XC243123.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Sporophila_peruviana_-_Parrot-billed_Seedeater_XC243123.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/9/92/Sporophila_peruviana_-_Parrot-billed_Seedeater_XC243123.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 13.9725625,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Sporophila peruviana - Parrot-billed Seedeater XC243124.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Sporophila_peruviana_-_Parrot-billed_Seedeater_XC243124.mp3",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Sporophila_peruviana_-_Parrot-billed_Seedeater_XC243124.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/mpeg",
+     "duration_s": 31.1821875,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    },
+    {
+     "provider": "commons",
+     "title": "File:Vernal hanging parrot flight call recorded in February 2010 at Kulgi, Karnataka.wav",
+     "url": "https://commons.wikimedia.org/wiki/File:Vernal_hanging_parrot_flight_call_recorded_in_February_2010_at_Kulgi,_Karnataka.wav",
+     "file": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Vernal_hanging_parrot_flight_call_recorded_in_February_2010_at_Kulgi%2C_Karnataka.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "mime": "audio/wav",
+     "duration_s": 6.316689342403628,
+     "licence": "CC BY-SA 4.0",
+     "licenceClass": "cc-by-sa",
+     "attributionRequired": "true"
+    }
+   ]
+  }
+ ],
+ "errors": []
+}
