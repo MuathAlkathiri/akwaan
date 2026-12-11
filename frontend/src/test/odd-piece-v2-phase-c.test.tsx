@@ -368,4 +368,50 @@ describe("Odd Piece V2 Phase C player surface", () => {
       vi.useRealTimers();
     }
   });
+
+  it("rings both changed lamps of a paired part on the reveal", () => {
+    render(
+      <OddPieceGameplayPanel
+        runtime={runtime(
+          v2State({
+            phase: "revealed",
+            revealJson: JSON.stringify({
+              originalImage: image("https://media.test/original.jpg"),
+              targetVehicleLabel: "BMW M4 G82",
+              intruderVehicleLabel: "Mercedes-AMG C63 W206",
+              intruderPartLabel: "مصباح أمامي",
+              hotspot: {
+                polygon: [
+                  { x: 0.1, y: 0.4 },
+                  { x: 0.3, y: 0.4 },
+                  { x: 0.3, y: 0.6 },
+                  { x: 0.1, y: 0.6 },
+                ],
+                secondaryPolygon: [
+                  { x: 0.7, y: 0.4 },
+                  { x: 0.9, y: 0.4 },
+                  { x: 0.9, y: 0.6 },
+                  { x: 0.7, y: 0.6 },
+                ],
+                tolerance: 0.01,
+              },
+            }),
+            resultJson: JSON.stringify({
+              winnerTeamId: "team-a",
+              tie: false,
+              points: { "team-a": 1, "team-b": 0 },
+            }),
+          }),
+          { availableActions: [] },
+        )}
+        actor="shared-screen"
+      />,
+    );
+    expect(
+      screen.getByTestId("odd-piece-v2-reveal-hotspot-pin").style.left,
+    ).toBe("20%");
+    expect(
+      screen.getByTestId("odd-piece-v2-reveal-hotspot-pin-secondary").style.left,
+    ).toBe("80%");
+  });
 });

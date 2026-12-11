@@ -242,6 +242,34 @@ describe("OddPieceCompareViewer", () => {
     expect(toggleBtn).toHaveTextContent("إخفاء منطقة التعديل");
   });
 
+  it("draws the second answer area of a paired part", () => {
+    const base = makeOddPieceCandidate();
+    const payload = (base.draft as { mechanicPayload: Record<string, unknown> })
+      .mechanicPayload;
+    const candidate = {
+      ...base,
+      draft: {
+        ...base.draft,
+        mechanicPayload: {
+          ...payload,
+          hotspot: {
+            ...(payload.hotspot as object),
+            secondaryPolygon: [
+              { x: 0.7, y: 0.4 },
+              { x: 0.9, y: 0.4 },
+              { x: 0.9, y: 0.6 },
+              { x: 0.7, y: 0.6 },
+            ],
+          },
+        },
+      },
+    } as ReviewCandidate;
+    render(<OddPieceCompareViewer candidate={candidate} />);
+    expect(
+      screen.getByTestId("odd-piece-hotspot-polygon-secondary").getAttribute("points"),
+    ).toBe("70.00,40.00 90.00,40.00 90.00,60.00 70.00,60.00");
+  });
+
   it("shows a dimension mismatch warning when widths or heights differ", () => {
     const mismatched = makeOddPieceCandidate({
       mediaPlan: [

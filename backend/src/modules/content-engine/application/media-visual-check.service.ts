@@ -253,6 +253,7 @@ const ODD_PIECE_EDIT_VISION_SCHEMA = {
     'onlyLightingChanged',
     'addedLogoOrText',
     'damageOutsidePart',
+    'visiblePatchOrSeam',
     'reason',
   ],
   properties: {
@@ -264,6 +265,7 @@ const ODD_PIECE_EDIT_VISION_SCHEMA = {
     onlyLightingChanged: { type: 'boolean' },
     addedLogoOrText: { type: 'boolean' },
     damageOutsidePart: { type: 'boolean' },
+    visiblePatchOrSeam: { type: 'boolean' },
     reason: { type: 'string' },
   },
 } as const;
@@ -858,6 +860,7 @@ export class MediaVisualCheckService {
       '- "editedBadges": list every emblem, logo, brand name or lettering visible anywhere in image 2 the same way, from what you see.',
       '- "addedLogoOrText": compare the two badge lists. True if image 2 has any badge or lettering that is not in image 1, or if a badge from image 1 changed shape, merged with another brand\'s emblem, became garbled or moved. Look closely at each emblem\'s exact shape: rings, a star, a propeller, a horse or a bowtie are different brands. Only the exact same badge in the same place is fine; a badge that disappeared is fine.',
       `- "damageOutsidePart": true if the body, bumper, plate or other parts around the ${part} look smeared, blurred, warped, doubled or cut in image 2.`,
+      `- "visiblePatchOrSeam": true if image 2 shows a visible rectangle, block or square of different texture, a black or grey box, a hard seam, or a smeared or blurred strip on or around the ${part} (for example a leftover patch of the old design around the badge, or a smudged line along the hood edge). A clean, natural-looking part is false.`,
       '- "reason": one short sentence naming the deciding observation.',
     ].join('\n');
 
@@ -899,6 +902,7 @@ export class MediaVisualCheckService {
         'onlyLightingChanged',
         'addedLogoOrText',
         'damageOutsidePart',
+        'visiblePatchOrSeam',
       ] as const;
       if (flags.some((key) => typeof verdict[key] !== 'boolean')) {
         return unchecked;
@@ -908,6 +912,8 @@ export class MediaVisualCheckService {
       if (verdict.onlyLightingChanged) issues.push('only the lighting changed');
       if (!verdict.partShapeChanged) issues.push('part shape not changed');
       if (verdict.damageOutsidePart) issues.push('damage around the part');
+      if (verdict.visiblePatchOrSeam)
+        issues.push('visible patch or seam on the part');
       const reason =
         typeof verdict.reason === 'string'
           ? verdict.reason.trim().slice(0, 300)

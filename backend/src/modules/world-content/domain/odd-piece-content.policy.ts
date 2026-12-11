@@ -285,6 +285,12 @@ export function validateOddPieceHotspotPayload(
       ),
     );
   const polygonProblems = validateNormalizedPolygon(raw?.hotspot?.polygon);
+  if (raw?.hotspot?.secondaryPolygon !== undefined)
+    polygonProblems.push(
+      ...validateNormalizedPolygon(raw.hotspot.secondaryPolygon).map(
+        (message) => `Second answer area: ${message}`,
+      ),
+    );
   const toleranceProblems = validateHotspotTolerance(raw?.hotspot?.tolerance);
   polygonProblems.forEach((message) =>
     problems.push(issue('ODD_PIECE_HOTSPOT_INVALID', message)),

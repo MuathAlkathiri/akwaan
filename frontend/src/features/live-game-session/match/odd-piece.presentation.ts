@@ -40,7 +40,12 @@ export interface OddPieceHotspotView {
     targetVehicleLabel: string;
     intruderVehicleLabel: string;
     intruderPartLabel: string;
-    hotspot: { polygon: Array<{ x: number; y: number }>; tolerance: number };
+    hotspot: {
+      polygon: Array<{ x: number; y: number }>;
+      /** The other instance of a paired part; a tap on either is correct. */
+      secondaryPolygon?: Array<{ x: number; y: number }>;
+      tolerance: number;
+    };
   };
   result?: {
     winnerTeamId: string | null;

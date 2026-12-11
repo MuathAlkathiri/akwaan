@@ -1,4 +1,5 @@
 import type { BinaryMask2D } from './odd-piece-mask-geometry';
+import type { RgbaImage } from './pixel-lock-compositor';
 
 /**
  * Pure helpers that keep the odd-piece edit inside the part:
@@ -368,21 +369,50 @@ export function describeInstancePosition(box: NormalizedBox): string {
   return 'centre';
 }
 
+/** Inside this share of the badge oval the original pixels come back fully. */
+const BADGE_CORE_SHARE = 0.85;
+/** Beyond this share of the badge oval the edit is left as it is. */
+const BADGE_FADE_END_SHARE = 1.2;
+
 /**
- * The edit area minus the car's own badge (plus a small margin), so the
- * original badge pixels survive the composite whatever the model drew there.
+ * Puts the car's own badge back over the edited image: original pixels in an
+ * oval inscribed in each badge box, fading smoothly into the edit around it.
+ * A hard rectangle here left a visible patch of the old part around badges
+ * that sit inside a grille.
  */
-export function carveBoxesFromMask(
-  mask: BinaryMask2D,
+export function restoreBadgesSoftly(
+  original: RgbaImage,
+  edited: RgbaImage,
   boxes: readonly NormalizedBox[],
-): BinaryMask2D {
-  if (boxes.length === 0) return mask;
-  const { width, height } = mask;
-  const data = new Uint8Array(mask.data);
+): RgbaImage {
+  if (boxes.length === 0) return edited;
+  const { width, height } = edited;
+  const data = new Uint8Array(edited.data);
   for (const box of boxes) {
-    const r = boxToPixels(box, width, height, true);
-    for (let y = r.y0; y < r.y1; y += 1) {
-      data.fill(0, y * width + r.x0, y * width + r.x1);
+    const cx = (box.x + box.width / 2) * width;
+    const cy = (box.y + box.height / 2) * height;
+    const rx = Math.max(1, (box.width / 2) * width);
+    const ry = Math.max(1, (box.height / 2) * height);
+    const x0 = Math.max(0, Math.floor(cx - rx * BADGE_FADE_END_SHARE));
+    const x1 = Math.min(width, Math.ceil(cx + rx * BADGE_FADE_END_SHARE));
+    const y0 = Math.max(0, Math.floor(cy - ry * BADGE_FADE_END_SHARE));
+    const y1 = Math.min(height, Math.ceil(cy + ry * BADGE_FADE_END_SHARE));
+    for (let y = y0; y < y1; y += 1) {
+      for (let x = x0; x < x1; x += 1) {
+        const d = Math.hypot((x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry);
+        if (d >= BADGE_FADE_END_SHARE) continue;
+        const t =
+          d <= BADGE_CORE_SHARE
+            ? 1
+            : 1 - (d - BADGE_CORE_SHARE) / (BADGE_FADE_END_SHARE - BADGE_CORE_SHARE);
+        const alpha = t * t * (3 - 2 * t);
+        const i = (y * width + x) * 4;
+        for (let c = 0; c < 3; c += 1) {
+          data[i + c] = Math.round(
+            original.data[i + c] * alpha + data[i + c] * (1 - alpha),
+          );
+        }
+      }
     }
   }
   return { width, height, data };
