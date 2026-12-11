@@ -8,6 +8,7 @@ import {
 } from './content-exposure.service';
 import { MatchDomainError } from '../domain/match.errors';
 import { ScopeRepository } from '../../world-content/persistence/scope.repository';
+import { subjectPresentationOf } from '../../world-content/domain/subject-presentation';
 import {
   MatchChallengeLaunchRequirements,
   MatchSelectableContentItem,
@@ -222,6 +223,7 @@ export class MatchContentSelector {
       selectedScopeIds: input.selectedScopeIds,
       scopeTurn: input.scopeTurn,
       maxMatchingItems: cap,
+      subjectGuard: input.requirements.subjectGuard,
     });
   }
 
@@ -240,6 +242,7 @@ export class MatchContentSelector {
       selectedScopeIds: string[];
       scopeTurn?: ScopeTurn;
       maxMatchingItems?: MatchChallengeLaunchRequirements['maxMatchingItems'];
+      subjectGuard?: MatchChallengeLaunchRequirements['subjectGuard'];
     },
   ): string[] {
     const random = seededRandom(`${matchId}:${positionKey}`);
@@ -265,6 +268,18 @@ export class MatchContentSelector {
     const cap = rotation?.maxMatchingItems;
     const maxMatching = cap ? Math.max(0, cap.max) : Infinity;
     let matchedCount = 0;
+    // Subject keys of everything drawn, and of the guarded items drawn: a
+    // guarded candidate may share no key with anything drawn, and nothing may
+    // share a key with a guarded item already drawn.
+    const guard = rotation?.subjectGuard;
+    const drawnKeys = new Set<string>();
+    const guardedKeys = new Set<string>();
+    const clashes = (candidate: MatchSelectableContentItem): boolean => {
+      if (!guard) return false;
+      const keys = guard.keysOf(candidate);
+      const against = guard.guards(candidate) ? drawnKeys : guardedKeys;
+      return keys.some((key) => against.has(key));
+    };
     while (selected.length < required) {
       let tookOne = false;
       for (const scopeId of scopes) {
@@ -277,12 +292,18 @@ export class MatchContentSelector {
           if (cap && cap.predicate(candidate) && matchedCount >= maxMatching) {
             continue;
           }
+          if (clashes(candidate)) continue;
           item = candidate;
           break;
         }
         if (!item) continue;
         if (cap && cap.predicate(item)) {
           matchedCount += 1;
+        }
+        if (guard) {
+          const keys = guard.keysOf(item);
+          for (const key of keys) drawnKeys.add(key);
+          if (guard.guards(item)) for (const key of keys) guardedKeys.add(key);
         }
         selected.push(item.id);
         tookOne = true;
@@ -354,6 +375,9 @@ export class MatchContentSelector {
         : {}),
       ...(typeof closestSlider?.mode === 'string'
         ? { closestSliderMode: closestSlider.mode }
+        : {}),
+      ...(subjectPresentationOf(payload)
+        ? { subjectPresentation: subjectPresentationOf(payload) }
         : {}),
     };
   }

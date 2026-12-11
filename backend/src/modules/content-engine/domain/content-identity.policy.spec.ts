@@ -1442,3 +1442,113 @@ describe('Odd Piece V2 shared neutral prompt deduplication', () => {
     expect(dup.result).toBe('DUPLICATE');
   });
 });
+
+/**
+ * Owner, animals/wild, 2026-12-11: a close-up and a full photo of the same
+ * animal are two bomb questions. Only items whose family declared a
+ * presentation in the catalog carry one (the engine writes it), and only
+ * those of one Scope with different presentations are held distinct.
+ */
+describe('declared subject presentations (animals/wild)', () => {
+  const picture = (
+    url: string,
+    acceptedAnswers: string[],
+    over: Partial<RawContentItemInput> & { presentation?: string } = {},
+  ): RawContentItemInput => {
+    const { presentation, ...rest } = over;
+    return {
+      scopeKey: 'wild',
+      worldKey: 'animals',
+      prompt: 'وش هذا الحيوان؟',
+      answerPayload: { mode: ChallengeAnswerMode.MATCH, acceptedAnswers },
+      media: { type: 'image', assets: [{ url, subject: url }] },
+      ...(presentation
+        ? { mechanicPayload: { subjectPresentation: presentation } }
+        : {}),
+      ...rest,
+    };
+  };
+  const compare = (a: RawContentItemInput, b: RawContentItemInput) =>
+    compareContentIdentities(
+      extractContentIdentity(a),
+      extractContentIdentity(b),
+    );
+
+  it('reads the presentation into the payload identity, and only when there is one', () => {
+    expect(
+      extractContentIdentity(
+        picture('a.jpg', ['الأسد'], { presentation: 'close-up' }),
+      ).mechanicPayload.subjectPresentation,
+    ).toBe('close-up');
+    expect(
+      extractContentIdentity(picture('a.jpg', ['الأسد'])).mechanicPayload,
+    ).not.toHaveProperty('subjectPresentation');
+  });
+
+  it('holds a close-up and a full photo of the same animal to be two questions', () => {
+    const result = compare(
+      picture('lion-eye.jpg', ['الأسد', 'Lion'], { presentation: 'close-up' }),
+      picture('lion-whole.jpg', ['الأسد', 'أسد', 'Lion'], {
+        presentation: 'full-photo',
+      }),
+    );
+    expect(result.result).toBe('DISTINCT');
+    expect(result.reasonCode).toBe('DISTINCT_SUBJECT_PRESENTATION');
+  });
+
+  it('still calls two pictures of one animal in the same presentation a repeat', () => {
+    const result = compare(
+      picture('lion-eye.jpg', ['الأسد'], { presentation: 'close-up' }),
+      picture('lion-mane.jpg', ['الأسد'], { presentation: 'close-up' }),
+    );
+    expect(result.result).toBe('DUPLICATE');
+  });
+
+  it('does not let one declared presentation free an item with none', () => {
+    const result = compare(
+      picture('lion-eye.jpg', ['الأسد'], { presentation: 'close-up' }),
+      picture('lion-whole.jpg', ['الأسد']),
+    );
+    expect(result.reasonCode).not.toBe('DISTINCT_SUBJECT_PRESENTATION');
+    expect(result.result).toBe('DUPLICATE');
+  });
+
+  it('decides nothing across Scopes, or without a Scope', () => {
+    const across = compare(
+      picture('lion-eye.jpg', ['الأسد'], { presentation: 'close-up' }),
+      picture('lion-whole.jpg', ['الأسد'], {
+        presentation: 'full-photo',
+        scopeKey: 'jungle',
+      }),
+    );
+    expect(across.reasonCode).not.toBe('DISTINCT_SUBJECT_PRESENTATION');
+    const unscoped = compare(
+      picture('lion-eye.jpg', ['الأسد'], {
+        presentation: 'close-up',
+        scopeKey: undefined,
+      }),
+      picture('lion-whole.jpg', ['الأسد'], {
+        presentation: 'full-photo',
+        scopeKey: undefined,
+      }),
+    );
+    expect(unscoped.result).toBe('DUPLICATE');
+  });
+
+  it('leaves two undeclared pictures with one answer exactly as before', () => {
+    // Every other World: the same answer under the same question is a repeat.
+    const result = compare(
+      picture('wenger-1.jpg', ['فينغر'], {
+        scopeKey: 'premier-league',
+        worldKey: 'football',
+        prompt: 'من هذا المدرب؟',
+      }),
+      picture('wenger-2.jpg', ['فينغر'], {
+        scopeKey: 'premier-league',
+        worldKey: 'football',
+        prompt: 'من هذا المدرب؟',
+      }),
+    );
+    expect(result.result).toBe('DUPLICATE');
+  });
+});

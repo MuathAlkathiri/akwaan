@@ -12,7 +12,7 @@ import { QassaAtharChallengeLauncher } from './qassa-athar-challenge.launcher';
 const A = 'team-a';
 const B = 'team-b';
 
-function launcher(scopeSlugs: string[] = ['savanna', 'desert']) {
+function launcher(scopeSlugs: string[] = ['wild', 'desert']) {
   const registry = { register: jest.fn() };
   const start = { execute: jest.fn() };
   const runtimes = {
@@ -177,15 +177,15 @@ describe('drawing the hidden animals', () => {
     animals: ['a', 'b', 'c', 'd', 'e', 'x', 'y'].map((id) => ({
       id,
       nameAr: id,
-      // Five savanna animals, two marine ones.
-      scopeId: id === 'x' || id === 'y' ? 'marine' : 'savanna',
+      // Five wild animals, two marine ones.
+      scopeId: id === 'x' || id === 'y' ? 'marine' : 'wild',
       values: {},
     })),
   };
 
   it('draws one animal per round and never the same one twice', () => {
     // Always index 0: a draw that put animals back would repeat `a`.
-    expect(drawQassaAtharSecrets(dataset, ['savanna'], () => 0)).toEqual([
+    expect(drawQassaAtharSecrets(dataset, ['wild'], () => 0)).toEqual([
       'a',
       'b',
       'c',
@@ -194,7 +194,7 @@ describe('drawing the hidden animals', () => {
       let calls = 0;
       const drawn = drawQassaAtharSecrets(
         dataset,
-        ['savanna', 'marine'],
+        ['wild', 'marine'],
         (max) => (seed * 7 + (calls += 1) * 3) % max,
       );
       expect(drawn).toHaveLength(3);
@@ -203,9 +203,11 @@ describe('drawing the hidden animals', () => {
   });
 
   it('follows the random source it is given', () => {
-    expect(
-      drawQassaAtharSecrets(dataset, ['savanna'], (max) => max - 1),
-    ).toEqual(['e', 'd', 'c']);
+    expect(drawQassaAtharSecrets(dataset, ['wild'], (max) => max - 1)).toEqual([
+      'e',
+      'd',
+      'c',
+    ]);
   });
 
   it('hides only animals of the chosen Scopes', () => {
@@ -214,7 +216,7 @@ describe('drawing the hidden animals', () => {
     for (let seed = 0; seed < 50; seed += 1) {
       const drawn = drawQassaAtharSecrets(
         dataset,
-        ['savanna'],
+        ['wild'],
         (max) => (seed * 5) % max,
       );
       expect(drawn.some((id) => id === 'x' || id === 'y')).toBe(false);

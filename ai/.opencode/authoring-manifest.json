@@ -128,7 +128,7 @@
     "animals": {
       "profile": "ai/.opencode/skills/worlds/animals/WORLD.md",
       "scopes": [
-        "savanna"
+        "wild"
       ]
     },
     "anime": {
@@ -290,11 +290,11 @@
     }
   },
   "scopes": {
-    "animals/savanna": {
+    "animals/wild": {
       "world": "animals",
-      "scopePath": "ai/.opencode/skills/worlds/animals/scopes/savanna/SCOPE.md",
-      "knowledgePath": "ai/.opencode/skills/worlds/animals/scopes/savanna/KNOWLEDGE.md",
-      "exemplarsPath": "ai/.opencode/skills/worlds/animals/scopes/savanna/EXEMPLARS.md"
+      "scopePath": "ai/.opencode/skills/worlds/animals/scopes/wild/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/animals/scopes/wild/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/animals/scopes/wild/EXEMPLARS.md"
     },
     "anime/attack-on-titan": {
       "world": "anime",

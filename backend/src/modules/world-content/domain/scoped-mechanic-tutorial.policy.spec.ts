@@ -233,11 +233,11 @@ describe('scoped mechanic tutorial flow contract', () => {
     };
     const otherAnimals = {
       ...baseline,
-      hiddenAnimalId: 'serval',
+      hiddenAnimalId: 'red-fox',
       guesses: [
-        { team: 'team-a' as const, animalId: 'warthog' },
-        { team: 'team-b' as const, animalId: 'aardwolf' },
-        { team: 'team-a' as const, animalId: 'serval' },
+        { team: 'team-a' as const, animalId: 'gray-wolf' },
+        { team: 'team-b' as const, animalId: 'brown-bear' },
+        { team: 'team-a' as const, animalId: 'red-fox' },
       ],
     };
     expect(
