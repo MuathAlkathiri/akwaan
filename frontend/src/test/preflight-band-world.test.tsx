@@ -51,12 +51,13 @@ describe("the pre-challenge band", () => {
 
     const layer = screen.getByTestId("preflight-band-world");
     expect(layer).toHaveAttribute("aria-hidden");
-    expect(layer).toHaveClass("left-0", "w-[72%]", "overflow-hidden");
+    expect(layer).toHaveClass("left-0", "w-[41%]", "overflow-hidden");
     expect(layer.style.maskImage).toContain("transparent 100%");
     const img = layer.querySelector("img")!;
     expect(img).toHaveAttribute("src", "https://cdn.example/planet.webp");
     expect(img).not.toHaveClass("object-cover");
-    expect(img).toHaveClass("w-[120%]", "-translate-x-[16%]");
+    expect(img).toHaveClass("w-[127%]", "-translate-x-[16%]");
+    expect(img.className).not.toMatch(/blur/);
   });
 
   it("is plain navy when the World has no picture", () => {

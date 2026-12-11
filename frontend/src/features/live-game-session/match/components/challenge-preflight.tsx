@@ -172,11 +172,11 @@ export function ChallengePreflight({
           who starts on the other. */}
       <header
         data-testid="preflight-band"
-        className="relative min-h-[112px] flex-none overflow-hidden rounded-[22px] border-[3px] border-brand-navy bg-brand-navy text-white shadow-[6px_7px_0_hsl(var(--brand-gold))] sm:h-[120px] md:h-[100px] md:min-h-0"
+        className="relative min-h-[112px] flex-none overflow-hidden rounded-[22px] border-[3px] border-brand-navy bg-brand-navy text-white shadow-[6px_7px_0_hsl(var(--brand-gold))] sm:h-[120px] md:h-[118px] md:min-h-0"
       >
         {bannerUrl && (
-          // The World's planet, blown up and laid into the band's left end so
-          // its surface reads as texture, fading into the navy before the
+          // The World's planet, laid into the band's left end so
+          // its surface reads as a backdrop, fading into the navy before the
           // title. The picture is a transparent square with the planet filling
           // about four fifths of it, so cropping it to the band with `cover`
           // showed a blurry slice and the transparent margin at the edge.
@@ -185,7 +185,7 @@ export function ChallengePreflight({
           <span
             aria-hidden
             data-testid="preflight-band-world"
-            className="pointer-events-none absolute inset-y-0 left-0 w-[72%] overflow-hidden max-sm:w-[30%]"
+            className="pointer-events-none absolute inset-y-0 left-0 w-[41%] overflow-hidden max-sm:w-[30%]"
             style={{
               WebkitMaskImage:
                 "linear-gradient(to right, #000 0%, #000 42%, transparent 100%)",
@@ -197,7 +197,10 @@ export function ChallengePreflight({
             <img
               src={bannerUrl}
               alt=""
-              // Side = 1.2 × the layer; pulled left by 16% of its own side so
+              // Side ≈ 52% of the band (1.27 × the layer, which is 41%), so
+              // the 768px picture is drawn near its own resolution on a laptop
+              // and stays sharp; the layer's fade ends at the planet's edge,
+              // and there is no blur. Pulled left by 16% of its own side so
               // the planet's surface, not the picture's transparent margin and
               // rim glow, starts at the band's edge; centred vertically on the
               // planet's middle band.
@@ -207,11 +210,13 @@ export function ChallengePreflight({
               // the side comes from the band's height instead, and the layer
               // is kept to the band's far end, so the title and pills stay on
               // plain navy.
-              className="absolute left-0 top-1/2 aspect-square w-[120%] max-w-none -translate-x-[16%] -translate-y-1/2 opacity-60 blur-[1.5px] max-sm:h-[190%] max-sm:w-auto"
+              className="absolute left-0 top-1/2 aspect-square w-[127%] max-w-none -translate-x-[16%] -translate-y-1/2 opacity-60 max-sm:h-[190%] max-sm:w-auto"
             />
           </span>
         )}
-        <div className="relative flex min-h-[112px] flex-col items-start justify-center gap-2.5 px-5 py-4 text-start sm:absolute sm:inset-0 sm:px-8 sm:py-0 md:min-h-0 md:gap-2">
+        {/* The title's top is a hamza («اقرأ»), which rises above the line box;
+            the band leaves room for it and seats the title a little low. */}
+        <div className="relative flex min-h-[112px] flex-col items-start justify-center gap-2.5 px-5 py-4 text-start sm:absolute sm:inset-0 sm:px-8 sm:pb-0 sm:pt-2 md:min-h-0 md:gap-2">
           <h1 className="font-display text-display font-black leading-tight">
             {preflight.challengeName}
           </h1>
